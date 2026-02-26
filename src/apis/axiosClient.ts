@@ -1,4 +1,4 @@
-import { CURRENCY, LOCALE_COOKIE, TRAVELER_ACCESS_TOKEN, TRAVELER_REFRESH_TOKEN } from "@/constants/cookies";
+import { CURRENCY, LOCALE_COOKIE, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 import axios from "axios";
 import Cookies from "js-cookie";
 import queryString from "query-string";
@@ -11,7 +11,7 @@ const axiosClient = axios.create({
 })
 
 axiosClient.interceptors.request.use(async (config: any) => {
-  const access_token = Cookies.get(TRAVELER_ACCESS_TOKEN);
+  const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
   const currency = Cookies.get(CURRENCY) || "USD";
   const lang = Cookies.get(LOCALE_COOKIE) || "en";
   config.headers = {
@@ -74,10 +74,10 @@ axiosClient.interceptors.response.use(
       isRefreshing = true;
 
       const getRefreshToken = () => {
-        const cookieToken = Cookies.get(TRAVELER_REFRESH_TOKEN);
+        const cookieToken = Cookies.get(MEBI_REFRESH_TOKEN);
         if(cookieToken) return cookieToken;
         if (typeof window !== 'undefined') {
-          const sessionToken = sessionStorage.getItem(TRAVELER_REFRESH_TOKEN);
+          const sessionToken = sessionStorage.getItem(MEBI_REFRESH_TOKEN);
           return sessionToken || null;
         }
         return null;
@@ -86,8 +86,8 @@ axiosClient.interceptors.response.use(
       const refreshToken = getRefreshToken();
 
       if (!refreshToken) {
-        Cookies.remove(TRAVELER_ACCESS_TOKEN);
-        Cookies.remove(TRAVELER_REFRESH_TOKEN);
+        Cookies.remove(MEBI_ACCESS_TOKEN);
+        Cookies.remove(MEBI_REFRESH_TOKEN);
         // getDispatch()(logOut(null))
         return Promise.reject(error);
       }
@@ -103,7 +103,7 @@ axiosClient.interceptors.response.use(
         });
 
         const newAccessToken = data.access;
-        Cookies.set(TRAVELER_ACCESS_TOKEN, newAccessToken, {
+        Cookies.set(MEBI_ACCESS_TOKEN, newAccessToken, {
           expires: 7,
           path: "/",
           secure: true,
@@ -115,8 +115,8 @@ axiosClient.interceptors.response.use(
         return axiosClient(originalRequest);
       } catch (err) {
         processQueue(err, null);
-        Cookies.remove(TRAVELER_ACCESS_TOKEN);
-        Cookies.remove(TRAVELER_REFRESH_TOKEN);
+        Cookies.remove(MEBI_ACCESS_TOKEN);
+        Cookies.remove(MEBI_REFRESH_TOKEN);
         return Promise.reject(err);
       } finally {
         isRefreshing = false;

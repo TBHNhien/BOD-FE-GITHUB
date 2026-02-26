@@ -266,7 +266,7 @@ a.btn-white-link:hover svg path {
 
 .container-page{
   min-height: 100vh;
-  width: 95%;
+  width: 1280px;
   margin-left: auto;
   margin-right: auto;
 }

@@ -2,7 +2,7 @@ import { addMonths, format, isAfter, isBefore, parseISO, startOfDay } from 'date
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
-import { CURRENCY, TRAVELER_ACCESS_TOKEN, TRAVELER_REFRESH_TOKEN } from '@/constants/cookies';
+import { CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 
 export function infoTotalTable(
   page: number,
@@ -156,14 +156,14 @@ export const saveAuthToStorage = (data)  => {
 }
 
 export const setTokenAuth = (payload: { access: string, refresh: string }) => {
-  Cookies.set(TRAVELER_ACCESS_TOKEN, payload.access, {
+  Cookies.set(MEBI_ACCESS_TOKEN, payload.access, {
     expires: 7, 
     path: "/",
     secure: true,
     sameSite: "Lax",
   });
 
-  Cookies.set(TRAVELER_REFRESH_TOKEN, payload.refresh, {
+  Cookies.set(MEBI_REFRESH_TOKEN, payload.refresh, {
     expires: 7,
     path: "/",
     secure: true,
@@ -172,13 +172,13 @@ export const setTokenAuth = (payload: { access: string, refresh: string }) => {
 };
 
 export const setTokenSession = (payload: { access: string, refresh: string }) => {
-  sessionStorage.setItem(TRAVELER_ACCESS_TOKEN, payload.access);
-  sessionStorage.setItem(TRAVELER_REFRESH_TOKEN, payload.refresh)
+  sessionStorage.setItem(MEBI_ACCESS_TOKEN, payload.access);
+  sessionStorage.setItem(MEBI_REFRESH_TOKEN, payload.refresh)
 }
 
 export const removeTokenAuth = () => {
-  Cookies.remove(TRAVELER_ACCESS_TOKEN);
-  Cookies.remove(TRAVELER_REFRESH_TOKEN);
+  Cookies.remove(MEBI_ACCESS_TOKEN);
+  Cookies.remove(MEBI_REFRESH_TOKEN);
 }
 
 export const setCurrencyCookie = (code: string) => {

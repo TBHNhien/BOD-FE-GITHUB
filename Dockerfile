@@ -9,7 +9,6 @@ COPY package.json pnpm-lock.yaml ./
 # clear cache pnpm
 RUN pnpm store prune
 
-## dùng pnpm install 
 RUN pnpm install
 
 COPY . ./

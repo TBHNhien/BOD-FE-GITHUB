@@ -10,8 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // const title = data?.title;
   // const slug = [data?.meta.slug];
   return {
-    title: "",
-    description: 'TripMego',
+    title: "Home",
+    description: 'MebiFarm',
     keywords: "",
   };
 }
