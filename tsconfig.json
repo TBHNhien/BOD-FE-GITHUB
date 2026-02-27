@@ -24,6 +24,6 @@
       "@/redux/*": ["./redux/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/[locale]/(main)/mortality/passages/[id]"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/(main)/mortality/passages/[id]"],
   "exclude": ["node_modules"]
 }
