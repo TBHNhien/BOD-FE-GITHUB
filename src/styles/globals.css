@@ -84,16 +84,20 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
   body {
     font-family: 'Poppins', sans-serif;
     @apply bg-background text-foreground;
   }
-}
 
-@media only screen and (max-width: 545px) {
-  html, body {
-    overflow-x: hidden;
-  }
 }
 
 svg.active {
@@ -266,7 +270,25 @@ a.btn-white-link:hover svg path {
 
 .container-page{
   min-height: 100vh;
-  width: 1280px;
+  width: 100%;
+  max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
+  box-sizing: border-box;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-page {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
