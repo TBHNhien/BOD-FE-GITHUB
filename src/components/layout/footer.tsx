@@ -1,19 +1,18 @@
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
-import Link from 'next/link'
 import React from 'react'
 
 const Footer = () => {
   return (
     <footer
-      className="w-full h-[350px] bg-cover bg-center bg-no-repeat text-white"
+      className="w-full bg-cover bg-center bg-no-repeat text-white"
       style={{
         backgroundImage: `url(${appImages.bgFooter.src})`
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 h-full flex flex-col gap-2 py-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col gap-4 py-4 sm:py-6">
 
-        <div className="h-[25%] flex justify-center items-center">
+        <div className="flex justify-center items-center">
           <Image
             src={appImages.logoFooter}
             alt="logo-footer"
@@ -23,7 +22,7 @@ const Footer = () => {
           />
         </div>
 
-        <div className="h-[50%] grid grid-cols-5 gap-8 text-sm pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 text-sm pt-2">
           <div className="space-y-1">
             <h4 className="text-[#ffffff] text-sm font-bold">Công ty CP Mebi Farm</h4>
             <p className='font-normal text-sm text-white'>Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng</p>
@@ -70,12 +69,12 @@ const Footer = () => {
               <div className="flex gap-2">
                 <Image src={appImages.googlePlay} alt="google-play" width={114} height={33.9} />
                 <Image src={appImages.appleStore} alt="app-store" width={114} height={33.9} />
-            </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="h-[25%] flex flex-col items-center justify-center text-sm">
+        <div className="flex flex-col items-center justify-center text-sm pt-2">
           <Image
             src={appImages.logoIndustry}
             alt="bo-cong-thuong"
