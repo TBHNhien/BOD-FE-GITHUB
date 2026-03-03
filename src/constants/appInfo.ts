@@ -9,6 +9,7 @@ import masterCard from "@/public/images/icon-payment/master-card.png";
 import visa from "@/public/images/icon-payment/visa.png";
 import googlePlay from "@/public/images/content/google-play.png";
 import appleStore from "@/public/images/content/apple-store.png";
+import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
 
 const color = "#FF8500"
 
@@ -23,7 +24,8 @@ const appImages = {
     masterCard,
     visa,
     googlePlay,
-    appleStore
+    appleStore,
+    emptyCartIcon,
 }
 
 

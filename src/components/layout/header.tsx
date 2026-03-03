@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
-import RegisterModal from "../auth/registerModal";
+// import RegisterModal from "../auth/registerModal";
 
 export default function Header() {
   const [openRegisterModal, setOpenRegisterModal] = useState(false)
@@ -67,10 +67,10 @@ export default function Header() {
             </div>
           </div>
 
-          <RegisterModal
+          {/* <RegisterModal
             open={openRegisterModal}
             onClose={() => setOpenRegisterModal(false)}
-          />
+          /> */}
         </div>
       ) : (
         <div className="w-full flex flex-col">
@@ -113,10 +113,10 @@ export default function Header() {
                   </div>
                 </div>
 
-                <RegisterModal
+                {/* <RegisterModal
                   open={openRegisterModal}
                   onClose={() => setOpenRegisterModal(false)}
-                />
+                /> */}
               </div>
             </div>
           </div>
