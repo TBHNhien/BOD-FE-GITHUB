@@ -2,12 +2,57 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useIsMobile } from '@/hook/useIsMobile';
+import {
+  USE_MOCK_CART,
+  mockCartItems as initialMockItems,
+  type CartItem,
+} from '@/data/cart';
+import { formatVnd } from './utils';
+import { CartEmpty } from './CartEmpty';
+import { CartProductList } from './CartProductList';
+import { CartCtvSection } from './CartCtvSection';
+import { CartVoucherSection } from './CartVoucherSection';
+import { CartOrderSummary } from './CartOrderSummary';
+import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
 
 export default function CartPage() {
   const isMobile = useIsMobile(1024);
   const [windowWidth, setWindowWidth] = useState(0);
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+
+  const [ctvCode, setCtvCode] = useState('');
+  const [ctvError, setCtvError] = useState<string | null>(null);
+  const [ctvSuccess, setCtvSuccess] = useState<{
+    code: string;
+    referrerName: string;
+  } | null>(null);
+  const applyCtvCode = () => {
+    const value = ctvCode.trim();
+    setCtvError(null);
+    setCtvSuccess(null);
+    if (!value) {
+      setCtvError('Vui lòng nhập mã giới thiệu.');
+      return;
+    }
+    if (value.toUpperCase() !== 'TUAN12345') {
+      setCtvError('Mã giới thiệu không hợp lệ. Vui lòng nhập lại.');
+      return;
+    }
+    setCtvSuccess({ code: value, referrerName: 'Nguyễn Văn A' });
+  };
+
+  const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [voucherCode, setVoucherCode] = useState('');
+  const applyVoucher = () => {
+    const value = voucherCode.trim();
+    if (value.toUpperCase() === 'TUAN12345GIAMGIA') {
+      setAppliedDiscount(50000);
+    } else {
+      setAppliedDiscount(0);
+    }
+  };
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -16,7 +61,47 @@ export default function CartPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    if (USE_MOCK_CART) {
+      setItems(initialMockItems.map((i) => ({ ...i })));
+    }
+  }, []);
+
+  const summary =
+    !USE_MOCK_CART
+      ? null
+      : (() => {
+          const subtotal = items
+            .filter((i) => i.isAvailable)
+            .reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+          const discount = appliedDiscount;
+          const total = Math.max(0, subtotal - discount);
+          return { subtotal, discount, total };
+        })();
+
+  const updateQuantity = (id: string, delta: number) => {
+    setItems((prev) =>
+      prev.map((item) => {
+        if (item.id !== id || !item.isAvailable) return item;
+        const next = Math.max(0, item.quantity + delta);
+        return next === 0 ? item : { ...item, quantity: next };
+      })
+    );
+  };
+
+  const removeItem = (id: string) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const isNarrowScreen = windowWidth > 0 && windowWidth <= 375;
+  const showEmptyCart = !USE_MOCK_CART || items.length === 0;
+
+  const handleConfirmDelete = () => {
+    if (pendingDeleteId) {
+      removeItem(pendingDeleteId);
+      setPendingDeleteId(null);
+    }
+  };
 
   return (
     <div
@@ -35,40 +120,51 @@ export default function CartPage() {
           <span className="text-[#0A0A0A] font-medium">Giỏ hàng</span>
         </nav>
 
-        <div
-          className={`bg-white rounded-xl border border-gray-200 shadow-sm ${isMobile ? 'p-5' : 'p-8'}`}
-        >
-          <div className="flex flex-col items-center justify-center">
+        {showEmptyCart ? (
+          <CartEmpty isMobile={isMobile} />
+        ) : (
+          <div
+            className={`flex gap-6 ${isMobile ? 'flex-col' : 'flex-row'}`}
+          >
+            <CartProductList
+              items={items}
+              isMobile={isMobile}
+              formatVnd={formatVnd}
+              onUpdateQuantity={updateQuantity}
+              onDeleteClick={setPendingDeleteId}
+            />
             <div
-              className={`relative ${isMobile ? 'w-16 h-16 mb-4' : 'w-24 h-24 mb-5'}`}
+              className={`flex flex-col gap-4 ${isMobile ? 'w-full' : 'w-[380px] flex-shrink-0'}`}
             >
-              <Image
-                src="/images/icon/EmptyCartIcon.png"
-                alt="Giỏ hàng trống"
-                width={isMobile ? 64 : 96}
-                height={isMobile ? 64 : 96}
-                className="object-contain w-full h-full"
+              <CartCtvSection
+                code={ctvCode}
+                onChange={(v) => {
+                  setCtvCode(v);
+                  setCtvError(null);
+                }}
+                error={ctvError}
+                success={ctvSuccess}
+                onApply={applyCtvCode}
+                onDismissSuccess={() => setCtvSuccess(null)}
               />
+              <CartVoucherSection
+                value={voucherCode}
+                onChange={setVoucherCode}
+                onApply={applyVoucher}
+              />
+              {summary && (
+                <CartOrderSummary summary={summary} formatVnd={formatVnd} />
+              )}
             </div>
-            <p
-              className={`font-semibold text-[#0A0A0A] font-sans text-center ${isMobile ? 'text-sm' : 'text-base'}`}
-            >
-              Chưa có sản phẩm nào trong giỏ hàng
-            </p>
-            <p
-              className={`text-gray-500 text-center font-sans ${isMobile ? 'text-xs mt-1' : 'text-sm mt-0'}`}
-            >
-              Về trang chủ để chọn mua sản phẩm bạn nhé!!
-            </p>
-            <Link
-              href="/"
-              className={`rounded-[8px] bg-[#EB5E25] text-white font-sans mt-5 ${isMobile ? 'px-6 py-2 text-sm' : 'px-8 py-2.5'}`}
-            >
-              Khám phá ngay
-            </Link>
           </div>
-        </div>
+        )}
       </div>
+
+      <ConfirmDeleteDialog
+        open={pendingDeleteId !== null}
+        onClose={() => setPendingDeleteId(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }
