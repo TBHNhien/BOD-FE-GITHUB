@@ -7,10 +7,16 @@ import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import RegisterModal from "../auth/registerModal";
+import { ConfirmDialog } from "../modal/confirmModal";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
   const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const isMobile = useIsMobile()
+
+  {/*để thử modal confirm sign out*/ }
+  const [openConfirmSignOutModal, setOpenConfirmSignOutModal] = useState(false)
+  const router = useRouter()
 
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -28,11 +34,46 @@ export default function Header() {
               <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                 <Bell className="w-4 h-4 text-[#EB5E25]" />
               </button>
-              <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+              <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center" onClick={() => setOpenConfirmSignOutModal(true)}>
                 <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
               </button>
+              <ConfirmDialog
+                title="Đăng xuất tài khoản?"
+                content="Bạn có chắc chắn muốn đăng xuất tài khoản này không?"
+                open={openConfirmSignOutModal}
+                onClose={() => setOpenConfirmSignOutModal(false)}
+                onOk={() => {
+                  try {
+                    router.push('/')
+                    console.log('Đăng xuất')
+                    setOpenConfirmSignOutModal(false)
+                  } catch (error) {
+                    console.error(error)
+                  }
+                }}
+                okText="Đồng ý"
+                cancelText="Hủy"
+                okButtonProps={{
+                  variant: 'ghost',
+                  className:
+                    'h-10 px-4 rounded-lg text-sm font-medium ' +
+                    'bg-[#EB5E25] text-white ' +
+                    'hover:bg-[#FE7B2A] hover:text-white ' +
+                    'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
+                    'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+                }}
+                cancelButtonProps={{
+                  variant: 'ghost',
+                  className:
+                    'h-10 px-4 rounded-lg text-sm font-medium ' +
+                    'bg-[#F5F5F5] text-[#171717] ' +
+                    'hover:bg-[#E5E5E5] hover:text-[#171717] ' +
+                    'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
+                    'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+                }}
+              />
               <button
-                className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
+                className="h-10 px-3 rounded-[8px] border border-[#EB5E25] bg-[#FFFFFF] text-[#EB5E25] hover:bg-[#FFF8F5] text-sm font-medium whitespace-nowrap"
                 onClick={() => setOpenRegisterModal(true)}
               >
                 Đăng nhập/Đăng ký
@@ -41,7 +82,7 @@ export default function Header() {
           </div>
 
           <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-            <div className="flex gap-1 items-center text-sm min-w-0">
+            <div className="flex gap-1 px-1 items-center text-sm min-w-0">
               <div className="w-[16px] h-[16px] shrink-0">
                 <Image src={appImages.iconMapPin} alt="icon-map-pin" />
               </div>
@@ -100,15 +141,54 @@ export default function Header() {
                   />
                 </div>
 
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
-                <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
+                <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  <Bell className="w-4 h-4 text-[#EB5E25]" />
+                </button>
+                <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center" onClick={() => setOpenConfirmSignOutModal(true)}>
+                  <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                </button>
+                <ConfirmDialog
+                  title="Đăng xuất tài khoản?"
+                  content="Bạn có chắc chắn muốn đăng xuất tài khoản này không?"
+                  open={openConfirmSignOutModal}
+                  onClose={() => setOpenConfirmSignOutModal(false)}
+                  onOk={() => {
+                    try {
+                      router.push('/')
+                      console.log('Đăng xuất')
+                      setOpenConfirmSignOutModal(false)
+                    } catch (error) {
+                      console.error(error)
+                    }
+                  }}
+                  okText="Đồng ý"
+                  cancelText="Hủy"
+                  okButtonProps={{
+                    variant: 'ghost',
+                    className:
+                      'h-10 px-4 rounded-lg text-sm font-medium ' +
+                      'bg-[#EB5E25] text-white ' +
+                      'hover:bg-[#FE7B2A] hover:text-white ' +
+                      'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
+                      'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+                  }}
+                  cancelButtonProps={{
+                    variant: 'ghost',
+                    className:
+                      'h-10 px-4 rounded-lg text-sm font-medium ' +
+                      'bg-[#F5F5F5] text-[#171717] ' +
+                      'hover:bg-[#E5E5E5] hover:text-[#171717] ' +
+                      'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
+                      'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+                  }}
+                />
+                <div className="w-50 h-10 rounded-[8px] border-2 border-[#EB5E25] bg-[#FFFFFF] hover:opacity-95">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
-                      className="flex items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
+                      className="flex px-4 items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
                       onClick={() => setOpenRegisterModal(true)}
                     >
-                      Đăng nhập / Đăng ký
+                      Đăng nhập/Đăng ký
                     </button>
                   </div>
                 </div>

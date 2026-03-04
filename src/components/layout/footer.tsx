@@ -10,7 +10,7 @@ const Footer = () => {
         backgroundImage: `url(${appImages.bgFooter.src})`
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col gap-4 py-4 sm:py-6">
+      <div className="max-w-8xl mx-auto px-4 sm:px-48 h-full flex flex-col gap-2 py-4 sm:py-6">
 
         <div className="flex justify-center items-center">
           <Image
@@ -66,20 +66,53 @@ const Footer = () => {
 
             <div className='flex flex-col gap-2'>
               <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
-              <div className="flex gap-2">
-                <Image src={appImages.googlePlay} alt="google-play" width={114} height={33.9} />
-                <Image src={appImages.appleStore} alt="app-store" width={114} height={33.9} />
+              <div className="flex gap-2 ">
+                <Image
+                  src={appImages.googlePlay}
+                  alt="google-play"
+                  width={195.5}
+                  height={50.814815521240234}
+                  className="w-[167px] h-auto [@media(min-width:375px)]:!w-[167px]
+                    [@media(min-width:430px)]:!w-[195.5px] 
+                    [@media(min-width:768px)]:!w-[180px]
+                    [@media(min-width:820px)]:!w-[200px]
+                    [@media(min-width:834px)]:!w-[210px]
+                    [@media(min-width:992px)]:!w-[167px]
+                    [@media(min-width:1024px)]:!w-[172px]
+                    [@media(min-width:1200px)]:!w-[180px]
+                    [@media(min-width:1226px)]:!w-[185px]
+                    [@media(min-width:1440px)]:!w-[195px]
+                    [@media(min-width:1600px)]:!w-[205px]"
+                />
+                <Image
+                  src={appImages.appleStore}
+                  alt="app-store"
+                  width={195.5}
+                  height={50.814815521240234}
+                  className="w-[167px] h-auto [@media(min-width:375px)]:!w-[167px] 
+                    [@media(min-width:430px)]:!w-[195.5px]
+                    [@media(min-width:768px)]:!w-[180px]
+                    [@media(min-width:820px)]:!w-[200px]
+                    [@media(min-width:834px)]:!w-[210px]
+                    [@media(min-width:992px)]:!w-[167px]
+                    [@media(min-width:1024px)]:!w-[172px]
+                    [@media(min-width:1200px)]:!w-[180px]
+                    [@media(min-width:1226px)]:!w-[185px]
+                    [@media(min-width:1440px)]:!w-[195px]
+                    [@media(min-width:1600px)]:!w-[205px]"
+                />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center text-sm pt-2">
+        <div className="flex flex-col items-center justify-center text-sm">
           <Image
             src={appImages.logoIndustry}
             alt="bo-cong-thuong"
             width={149}
             height={45.88}
+            className="py-4"
           />
           <p>© 2025 Allrights reserved www.mebifarm.vn</p>
         </div>
