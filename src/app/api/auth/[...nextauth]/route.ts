@@ -2,6 +2,8 @@ import NextAuth, { AuthOptions } from "next-auth";
 import { JWT } from "next-auth/jwt";
 import FacebookProvider from "next-auth/providers/facebook";
 import GoogleProvider from "next-auth/providers/google";
+import CredentialsProvider from "next-auth/providers/credentials";
+import { login } from "@/views/Login/services/login.service";
 
 interface CustomJWT extends JWT {
   accessToken?: string;
@@ -15,6 +17,22 @@ interface CustomJWT extends JWT {
 
 const authOptions: AuthOptions = {
   providers: [
+    CredentialsProvider({
+      name: "Phone Login",
+      credentials: {
+        phoneNumber: { label: "Phone", type: "text" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials) {
+        if (!credentials) return null;
+        try {
+          const response = await login(credentials);
+          return response.data;
+        } catch (error) {
+          return null;
+        }
+      },
+    }),
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,

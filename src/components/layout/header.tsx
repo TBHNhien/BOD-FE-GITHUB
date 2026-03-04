@@ -6,10 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
+import LoginModal from "../auth/LoginModal";
 
 export default function Header() {
   const [openRegisterModal, setOpenRegisterModal] = useState(false)
+  const [openLoginModal, setOpenLoginModal] = useState(false)
   const isMobile = useIsMobile()
+
+  const handleCloseLoginModal = () => {
+    setOpenLoginModal(false)
+  }
 
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -32,7 +38,7 @@ export default function Header() {
               </button>
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
-                onClick={() => setOpenRegisterModal(true)}
+                onClick={() => setOpenLoginModal(true)}
               >
                 Đăng nhập/Đăng ký
               </button>
@@ -65,8 +71,6 @@ export default function Header() {
               />
             </div>
           </div>
-
-        
         </div>
       ) : (
         <div className="w-full flex flex-col">
@@ -116,13 +120,12 @@ export default function Header() {
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
                       className="flex items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
-                      onClick={() => setOpenRegisterModal(true)}
+                      onClick={() => setOpenLoginModal(true)}
                     >
                       Đăng nhập / Đăng ký
                     </button>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
@@ -155,6 +158,14 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      {
+        openLoginModal && (
+          <LoginModal
+            onClose={() => handleCloseLoginModal()} 
+          />
+        )
+      }
     </header>
   )
 }
