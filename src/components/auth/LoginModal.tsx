@@ -10,6 +10,7 @@ import { Eye, EyeOff, Lock, Phone, XCircle } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { FieldErrors, useForm } from 'react-hook-form'
 
+
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import {
@@ -26,7 +27,7 @@ import { Separator } from '../ui/separator'
 
 interface LoginModalProps {
   onClose: () => void
-  onSwitchToRegister?: () => void
+  onSwitchToRegister: () => void
 }
 
 export default function LoginModal({
@@ -36,6 +37,7 @@ export default function LoginModal({
   const [showPassword, setShowPassword] = useState(false)
   const [generalError, setGeneralError] = useState('')
   const [hasFormatError, setHasFormatError] = useState(false)
+
   const isMobile = useIsMobile()
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -169,11 +171,10 @@ export default function LoginModal({
                             inputMode="numeric"
                             maxLength={10}
                             placeholder="Nhập số điện thoại"
-                            className={`flex h-10 w-full rounded-md border border-input bg-white px-3 py-1 pl-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${
-                              form.formState.errors.phoneNumber
+                            className={`flex h-10 w-full rounded-md border border-input bg-white px-3 py-1 pl-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${form.formState.errors.phoneNumber
                                 ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
                                 : 'focus-visible:ring-[#EB5E25]'
-                            }`}
+                              }`}
                             {...field}
                             onChange={(e) => {
                               const onlyNums = e.target.value.replace(
@@ -220,11 +221,10 @@ export default function LoginModal({
                             type={showPassword ? 'text' : 'password'}
                             placeholder="Nhập mật khẩu"
                             maxLength={16}
-                            className={`flex h-10 w-full rounded-md border border-input bg-white px-4 py-2 pl-10 pr-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${
-                              form.formState.errors.password
+                            className={`flex h-10 w-full rounded-md border border-input bg-white px-4 py-2 pl-10 pr-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${form.formState.errors.password
                                 ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
                                 : 'focus-visible:ring-[#EB5E25]'
-                            }`}
+                              }`}
                             {...field}
                             onChange={(e) => {
                               const filtered = e.target.value.replace(
@@ -267,7 +267,7 @@ export default function LoginModal({
               Chưa có tài khoản?{' '}
               <button
                 type="button"
-                onClick={onSwitchToRegister}
+                onClick={()=>onSwitchToRegister()}
                 className="text-[#EB5E25] hover:underline"
               >
                 Đăng ký ngay

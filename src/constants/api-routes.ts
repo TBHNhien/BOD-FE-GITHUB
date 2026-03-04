@@ -5,7 +5,8 @@ const API = '/api/v1'
 const BASE_URL = `${API_URL + API}`
 
 export const ApiRouters = {
-    REGISTER : `${BASE_URL}/auth/register`,
+    SEND_OTP : `${BASE_URL}/auth/send-otp`,
     VERIFY_OTP : `${BASE_URL}/auth/verify-otp`,
+    REGISTER : `${BASE_URL}/auth/register`,
     LOGIN: `${BASE_URL}/auth/login`
 }

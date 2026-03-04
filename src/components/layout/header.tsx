@@ -6,14 +6,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
-import RegisterModal from "../auth/registerModal";
 import { ConfirmDialog } from "../modal/confirmModal";
 import { useRouter } from "next/navigation";
 import LoginModal from "../auth/LoginModal";
+import RegisterModal from "../auth/registerModal"; 
+
 
 export default function Header() {
-  const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const [openLoginModal, setOpenLoginModal] = useState(false)
+  const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const isMobile = useIsMobile()
 
   {/*để thử modal confirm sign out*/ }
@@ -22,6 +23,16 @@ export default function Header() {
   const handleCloseLoginModal = () => {
     setOpenLoginModal(false)
   }
+
+  const handleCloseRegisterModal = () => {
+    setOpenRegisterModal(false)
+  }
+
+  const onSwitch = () => {
+    setOpenRegisterModal(!openRegisterModal)
+    setOpenLoginModal(!openLoginModal)
+  }
+
 
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -142,7 +153,7 @@ export default function Header() {
                 </div>
 
                 <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Image 
+                  <Image
                     src={appImages.iconBell}
                     alt="icon-bell"
                     width={16}
@@ -150,7 +161,7 @@ export default function Header() {
                   />
                 </div>
                 <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Image 
+                  <Image
                     src={appImages.iconCart}
                     alt="icon-bell"
                     width={16}
@@ -203,7 +214,16 @@ export default function Header() {
       {
         openLoginModal && (
           <LoginModal
-            onClose={() => handleCloseLoginModal()} 
+            onClose={() => handleCloseLoginModal()}
+            onSwitchToRegister={() => onSwitch() }
+          />
+        )
+      }
+      {
+        openRegisterModal && (
+          <RegisterModal
+            onClose={() => handleCloseRegisterModal()}
+            onSwitchToLogin={() => onSwitch()}
           />
         )
       }

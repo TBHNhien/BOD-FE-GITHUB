@@ -10,7 +10,7 @@ import {
     FormLabel,
     FormMessage,
 } from '@/components/ui/form'
-import type { PhoneForm as PhoneFormType } from '@/views/Register/types'
+import type { PhoneForm as PhoneFormType } from '@/views/Register/schemas'
 
 interface PhoneFormProps {
     control: Control<PhoneFormType>
@@ -23,7 +23,7 @@ export default function PhoneForm({ control, onSubmit }: PhoneFormProps) {
             <FormField
                 control={control}
                 name="phone"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                     <FormItem className="space-y-1 pb-2">
                         <FormLabel required className="text-sm font-medium">
                             Số điện thoại
@@ -37,16 +37,13 @@ export default function PhoneForm({ control, onSubmit }: PhoneFormProps) {
                                     type="tel"
                                     inputMode="numeric"
                                     placeholder="Nhập số điện thoại"
-                                    className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${control._formState.errors?.phone
+                                    className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${fieldState.error
                                         ? '!border-[#EB5E25] focus-visible:!ring-[#FDDDC9]'
                                         : 'focus-visible:ring-[#EB5E25]'
                                         }`}
                                     {...field}
                                     onChange={(e) => {
-                                        const onlyNums = e.target.value.replace(
-                                            /[^0-9]/g,
-                                            ''
-                                        )
+                                        const onlyNums = e.target.value.replace(/[^0-9]/g, '')
                                         field.onChange(onlyNums)
                                     }}
                                     maxLength={10}

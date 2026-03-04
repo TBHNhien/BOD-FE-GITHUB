@@ -1,6 +1,6 @@
 'use client'
 
-import { Eye, EyeOff, Lock, Mail, Phone } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { Control } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import {
@@ -10,7 +10,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
-import type { PasswordForm as PasswordFormType } from '@/views/Register/types'
+import type { PasswordForm as PasswordFormType } from '@/views/Register/schemas'
 
 interface PasswordFormProps {
   control: Control<PasswordFormType>
@@ -36,7 +36,7 @@ export default function PasswordForm({
       <FormField
         control={control}
         name="email"
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <FormItem>
             <FormLabel>Email</FormLabel>
             <FormControl>
@@ -48,15 +48,12 @@ export default function PasswordForm({
                   placeholder="Nhập email"
                   {...field}
                   onChange={(e) => {
-                    const filtered = e.target.value.replace(
-                      /[^\x20-\x7E]/g,
-                      ''
-                    )
+                    const filtered = e.target.value.replace(/[^\x20-\x7E]/g, '')
                     field.onChange(filtered)
                   }}
-                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${control._formState.errors?.email
-                    ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
-                    : 'focus-visible:ring-[#EB5E25]'
+                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${fieldState.error
+                      ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
+                      : 'focus-visible:ring-[#EB5E25]'
                     }`}
                 />
               </div>
@@ -69,7 +66,7 @@ export default function PasswordForm({
       <FormField
         control={control}
         name="password"
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <FormItem>
             <FormLabel required>Mật khẩu</FormLabel>
             <FormControl>
@@ -80,16 +77,13 @@ export default function PasswordForm({
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Nhập mật khẩu"
-                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${control._formState.errors?.password
-                    ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
-                    : 'focus-visible:ring-[#EB5E25]'
+                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${fieldState.error
+                      ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
+                      : 'focus-visible:ring-[#EB5E25]'
                     }`}
                   {...field}
                   onChange={(e) => {
-                    const filtered = e.target.value.replace(
-                      /[^\x20-\x7E]/g,
-                      ''
-                    )
+                    const filtered = e.target.value.replace(/[^\x20-\x7E]/g, '')
                     field.onChange(filtered)
                   }}
                   minLength={7}
@@ -112,7 +106,7 @@ export default function PasswordForm({
       <FormField
         control={control}
         name="confirmPassword"
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <FormItem>
             <FormLabel required>Nhập lại mật khẩu</FormLabel>
             <FormControl>
@@ -123,21 +117,17 @@ export default function PasswordForm({
                 <input
                   type={showRePassword ? 'text' : 'password'}
                   placeholder="Nhập lại mật khẩu"
-                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${control._formState.errors?.confirmPassword
-                    ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
-                    : 'focus-visible:ring-[#EB5E25]'
+                  className={`flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 pl-10 text-sm shadow-md ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${fieldState.error
+                      ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
+                      : 'focus-visible:ring-[#EB5E25]'
                     }`}
                   {...field}
                   onChange={(e) => {
-                    const filtered = e.target.value.replace(
-                      /[^\x20-\x7E]/g,
-                      ''
-                    )
+                    const filtered = e.target.value.replace(/[^\x20-\x7E]/g, '')
                     field.onChange(filtered)
                   }}
                   minLength={7}
                   maxLength={16}
-
                 />
                 <button
                   type="button"
@@ -152,8 +142,6 @@ export default function PasswordForm({
           </FormItem>
         )}
       />
-
-
 
       <div className="flex flex-col gap-4 pt-1">
         <div className="rounded-lg border bg-gray-50 p-3 text-sm space-y-1">
