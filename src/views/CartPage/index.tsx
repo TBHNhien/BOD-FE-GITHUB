@@ -11,7 +11,6 @@ import {
 import { formatVnd } from './utils';
 import { CartEmpty } from './CartEmpty';
 import { CartProductList } from './CartProductList';
-import { CartCtvSection } from './CartCtvSection';
 import { CartVoucherSection } from './CartVoucherSection';
 import { CartOrderSummary } from './CartOrderSummary';
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
@@ -22,36 +21,29 @@ export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
-  const [ctvCode, setCtvCode] = useState('');
-  const [ctvError, setCtvError] = useState<string | null>(null);
-  const [ctvSuccess, setCtvSuccess] = useState<{
-    code: string;
-    referrerName: string;
-  } | null>(null);
-  const applyCtvCode = () => {
-    const value = ctvCode.trim();
-    setCtvError(null);
-    setCtvSuccess(null);
-    if (!value) {
-      setCtvError('Vui lòng nhập mã giới thiệu.');
-      return;
-    }
-    if (value.toUpperCase() !== 'TUAN12345') {
-      setCtvError('Mã giới thiệu không hợp lệ. Vui lòng nhập lại.');
-      return;
-    }
-    setCtvSuccess({ code: value, referrerName: 'Nguyễn Văn A' });
-  };
-
   const [appliedDiscount, setAppliedDiscount] = useState(0);
   const [voucherCode, setVoucherCode] = useState('');
+  const [voucherError, setVoucherError] = useState<string | null>(null);
+  const [voucherSuccess, setVoucherSuccess] = useState<{
+    code: string;
+    discountAmount: number;
+  } | null>(null);
   const applyVoucher = () => {
     const value = voucherCode.trim();
-    if (value.toUpperCase() === 'TUAN12345GIAMGIA') {
-      setAppliedDiscount(50000);
-    } else {
+    setVoucherError(null);
+    setVoucherSuccess(null);
+    if (!value) {
+      setVoucherError('Vui lòng nhập mã giảm giá.');
       setAppliedDiscount(0);
+      return;
     }
+    if (value.toUpperCase() !== 'TUAN12345GIAMGIA') {
+      setVoucherError('Mã giảm giá không hợp lệ. Vui lòng nhập lại.');
+      setAppliedDiscount(0);
+      return;
+    }
+    setAppliedDiscount(50000);
+    setVoucherSuccess({ code: value, discountAmount: 50000 });
   };
 
   useEffect(() => {
@@ -136,21 +128,20 @@ export default function CartPage() {
             <div
               className={`flex flex-col gap-4 ${isMobile ? 'w-full' : 'w-[380px] flex-shrink-0'}`}
             >
-              <CartCtvSection
-                code={ctvCode}
-                onChange={(v) => {
-                  setCtvCode(v);
-                  setCtvError(null);
-                }}
-                error={ctvError}
-                success={ctvSuccess}
-                onApply={applyCtvCode}
-                onDismissSuccess={() => setCtvSuccess(null)}
-              />
               <CartVoucherSection
                 value={voucherCode}
-                onChange={setVoucherCode}
+                onChange={(v) => {
+                  setVoucherCode(v);
+                  setVoucherError(null);
+                }}
                 onApply={applyVoucher}
+                error={voucherError}
+                success={voucherSuccess}
+                onDismissSuccess={() => {
+                  setVoucherSuccess(null);
+                  setAppliedDiscount(0);
+                }}
+                formatVnd={formatVnd}
               />
               {summary && (
                 <CartOrderSummary summary={summary} formatVnd={formatVnd} />
