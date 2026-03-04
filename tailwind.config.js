@@ -48,6 +48,7 @@ module.exports = {
         '2xl': '1600px',    // Big desktop
       },
       fontFamily: {
+        nunito: ['"Nunito Sans"', ...fontFamily.sans],
         poppins: ["Poppins", ...fontFamily.sans],
         kanit: ['Kanit', ...fontFamily.sans],
         acumin: ['"Acumin Pro Bold"', 'sans-serif'],
