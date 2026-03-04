@@ -101,7 +101,12 @@ export default function Header() {
                 </div>
 
                 <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
+                <Link
+                  href="/cart"
+                  className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                >
+                  <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                </Link>
                 <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button

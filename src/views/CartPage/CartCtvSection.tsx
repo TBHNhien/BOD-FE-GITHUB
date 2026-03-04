@@ -20,7 +20,7 @@ export function CartCtvSection({
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
       <h3 className="font-sans font-medium text-[#0A0A0A] text-sm pb-3 mb-3 border-b border-gray-200">
-        Mã Giới Thiệu CTV
+        Mã giới thiệu CTV
       </h3>
       <div className="flex flex-col gap-2">
         <div className="flex gap-2">
