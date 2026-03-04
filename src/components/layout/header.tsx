@@ -100,7 +100,14 @@ export default function Header() {
                   />
                 </div>
 
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
+                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  <Image 
+                    src={appImages.iconBell}
+                    alt="icon-bell"
+                    width={16}
+                    height={16}
+                  />
+                </div>
                 <Link
                   href="/cart"
                   className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
