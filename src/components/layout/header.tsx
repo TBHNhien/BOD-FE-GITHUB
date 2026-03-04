@@ -100,8 +100,22 @@ export default function Header() {
                   />
                 </div>
 
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]" />
+                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  <Image 
+                    src={appImages.iconBell}
+                    alt="icon-bell"
+                    width={16}
+                    height={16}
+                  />
+                </div>
+                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  <Image 
+                    src={appImages.iconCart}
+                    alt="icon-bell"
+                    width={16}
+                    height={16}
+                  />
+                </div>
                 <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
@@ -125,7 +139,7 @@ export default function Header() {
                 />
               </div>
               <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-              <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
+              {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
                 Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
               </h4>
               <Link
@@ -133,6 +147,12 @@ export default function Header() {
                 className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
               >
                 Thay đổi
+              </Link> */}
+              <Link
+                href="#"
+                className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
+              >
+                Thêm địa chỉ
               </Link>
             </div>
           </div>
