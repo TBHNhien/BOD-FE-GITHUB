@@ -81,6 +81,21 @@
     font-weight: 700;
     src: url('../../public/fonts/Kanit-Bold.ttf') format('truetype');
   }
+  @font-face {
+    font-family: "Nunito Sans";
+    src: url("/fonts/NunitoSans/NunitoSans-VariableFont_wght.ttf") format("truetype");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Nunito Sans";
+    src: url("/fonts/NunitoSans/NunitoSans-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+  }
   * {
     @apply border-border;
   }
@@ -94,7 +109,7 @@
   }
 
   body {
-    font-family: 'Poppins', sans-serif;
+    font-family: "Nunito Sans", sans-serif;
     @apply bg-background text-foreground;
   }
 
