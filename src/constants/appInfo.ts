@@ -10,6 +10,8 @@ import visa from "@/public/images/icon-payment/visa.png";
 import googlePlay from "@/public/images/content/google-play.png";
 import appleStore from "@/public/images/content/apple-store.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
+import iconBell from "@/public/images/icon/bell.png";
+import iconCart from "@/public/images/icon/cart.png";
 
 const color = "#FF8500"
 
@@ -26,6 +28,8 @@ const appImages = {
     googlePlay,
     appleStore,
     emptyCartIcon,
+    iconBell,
+    iconCart
 }
 
 

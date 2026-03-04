@@ -6,11 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
-// import RegisterModal from "../auth/registerModal";
+import LoginModal from "../auth/LoginModal";
 
 export default function Header() {
   const [openRegisterModal, setOpenRegisterModal] = useState(false)
+  const [openLoginModal, setOpenLoginModal] = useState(false)
   const isMobile = useIsMobile()
+
+  const handleCloseLoginModal = () => {
+    setOpenLoginModal(false)
+  }
 
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -33,7 +38,7 @@ export default function Header() {
               </button>
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
-                onClick={() => setOpenRegisterModal(true)}
+                onClick={() => setOpenLoginModal(true)}
               >
                 Đăng nhập/Đăng ký
               </button>
@@ -66,11 +71,6 @@ export default function Header() {
               />
             </div>
           </div>
-
-          {/* <RegisterModal
-            open={openRegisterModal}
-            onClose={() => setOpenRegisterModal(false)}
-          /> */}
         </div>
       ) : (
         <div className="w-full flex flex-col">
@@ -111,17 +111,12 @@ export default function Header() {
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
                       className="flex items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
-                      onClick={() => setOpenRegisterModal(true)}
+                      onClick={() => setOpenLoginModal(true)}
                     >
                       Đăng nhập / Đăng ký
                     </button>
                   </div>
                 </div>
-
-                {/* <RegisterModal
-                  open={openRegisterModal}
-                  onClose={() => setOpenRegisterModal(false)}
-                /> */}
               </div>
             </div>
           </div>
@@ -135,7 +130,7 @@ export default function Header() {
                 />
               </div>
               <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-              <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
+              {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
                 Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
               </h4>
               <Link
@@ -143,11 +138,25 @@ export default function Header() {
                 className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
               >
                 Thay đổi
+              </Link> */}
+              <Link
+                href="#"
+                className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
+              >
+                Thêm địa chỉ
               </Link>
             </div>
           </div>
         </div>
       )}
+
+      {
+        openLoginModal && (
+          <LoginModal
+            onClose={() => handleCloseLoginModal()} 
+          />
+        )
+      }
     </header>
   )
 }

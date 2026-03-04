@@ -21,11 +21,11 @@ const Breadcrumb = () => {
       className={`${isMortalityPage ? 'mortality-bg' : ''} flex flex-col gap-0.5`}
     >
       <div className="flex items-center gap-2 text-xs leading-5 text-[#767676]">
-        <Link href="/" className="hover:text-inherit">
-          {t("home")}
+        <Link href="/" className="hover:text-inherit text-sm">
+          Trang chủ
         </Link>
         <Icons.chevronRight size={14} />
-        <Link href={`${crumb.pathname}`} className="hover:text-inherit">
+        <Link href={`${crumb.pathname}`} className="hover:text-inherit text-black-2a font-sans text-sm">
           {crumb.name}
         </Link>
         {pathname.split('/').length > 2 && (
