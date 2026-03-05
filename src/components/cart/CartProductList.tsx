@@ -22,7 +22,7 @@ export function CartProductList({
 
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-200 shadow-sm h-fit ${isMobile ? 'p-5 flex-1' : 'p-8 flex-1'}`}
+      className={`bg-white !rounded-[8px] border border-gray-200 shadow-sm h-fit ${isMobile ? 'p-5 flex-1' : 'p-8 flex-1'}`}
     >
       {!isMobile && (
         <div className={`${gridCols} items-center pb-4 border-b border-gray-200 font-sans text-sm font-medium text-gray-600`}>
@@ -30,7 +30,7 @@ export function CartProductList({
             <p>Sản phẩm ({items.length})</p>
           </div>
           <div className="text-center">Số lượng</div>
-          <div className="text-center">Thành tiền</div>
+          <div className="text-center">Thành tiền</div> 
         </div>
       )}
 

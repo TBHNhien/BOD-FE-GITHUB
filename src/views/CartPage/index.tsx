@@ -9,11 +9,11 @@ import {
   type CartItem,
 } from '@/data/cart';
 import { formatVnd } from './utils';
-import { CartEmpty } from './CartEmpty';
-import { CartProductList } from './CartProductList';
-import { CartVoucherSection } from './CartVoucherSection';
-import { CartOrderSummary } from './CartOrderSummary';
-import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
+import { CartEmpty } from '../../components/cart/CartEmpty';
+import { CartProductList } from '../../components/cart/CartProductList';
+import { CartVoucherSection } from '../../components/cart/CartVoucherSection';
+import { CartOrderSummary } from '../../components/cart/CartOrderSummary';
+import { ConfirmDeleteDialog } from '../../components/cart/ConfirmDeleteDialog';
 
 export default function CartPage() {
   const isMobile = useIsMobile(1024);
@@ -37,7 +37,7 @@ export default function CartPage() {
       setAppliedDiscount(0);
       return;
     }
-    if (value.toUpperCase() !== 'TUAN12345GIAMGIA') {
+    if (value.toUpperCase() !== 'MAGIAMGIA') {
       setVoucherError('Mã giảm giá không hợp lệ. Vui lòng nhập lại.');
       setAppliedDiscount(0);
       return;

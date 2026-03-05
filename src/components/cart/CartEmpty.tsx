@@ -10,7 +10,7 @@ interface CartEmptyProps {
 export function CartEmpty({ isMobile }: CartEmptyProps) {
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-200 shadow-sm ${isMobile ? 'p-5' : 'p-8'}`}
+      className={`bg-white !rounded-[8px] border border-gray-200 shadow-sm ${isMobile ? 'p-5' : 'p-8'}`}
     >
       <div className="flex flex-col items-center justify-center">
         <div

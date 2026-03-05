@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import { appImages } from '@/constants/appInfo';
+
 interface CartVoucherSectionProps {
   value: string;
   onChange: (value: string) => void;
@@ -20,7 +23,7 @@ export function CartVoucherSection({
   formatVnd,
 }: CartVoucherSectionProps) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+    <div className="bg-white !rounded-[8px] border border-gray-200 shadow-sm p-5">
       <h3 className="font-sans font-medium text-[#0A0A0A] text-sm pb-3 mb-3 border-b border-gray-200">
         Mã giảm giá
       </h3>
@@ -52,21 +55,9 @@ export function CartVoucherSection({
             <button
               type="button"
               onClick={onDismissSuccess}
-              className="shrink-0 p-0.5 text-gray-600 hover:text-gray-900"
+              className="ml-auto"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
+              <Image src={appImages.iconX} alt="Xóa" width={16} height={16} />
             </button>
           </div>
         )}

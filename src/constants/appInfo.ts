@@ -12,6 +12,10 @@ import appleStore from "@/public/images/content/apple-store.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
 import iconBell from "@/public/images/icon/bell.png";
 import iconCart from "@/public/images/icon/cart.png";
+import iconPlus from "@/public/images/icon/plus.png";
+import iconMinus from "@/public/images/icon/minus.png";
+import iconX from "@/public/images/icon/x.png";
+
 
 const color = "#FF8500"
 
@@ -29,7 +33,11 @@ const appImages = {
     appleStore,
     emptyCartIcon,
     iconBell,
-    iconCart
+    iconCart,
+    iconPlus,
+    iconMinus,
+    iconX,
+    
 }
 
 
