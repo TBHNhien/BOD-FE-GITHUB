@@ -9,7 +9,7 @@ const Privacy = () => {
     useEffect(() => {
         setCrumb({
             name: "Chính sách bảo mật",
-            pathname: '/',
+            pathname: '#',
         })
     }, [setCrumb])
     return (

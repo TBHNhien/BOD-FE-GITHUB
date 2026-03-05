@@ -12,10 +12,18 @@ import appleStore from "@/public/images/content/apple-store.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
 import iconBell from "@/public/images/icon/bell.png";
 import iconCart from "@/public/images/icon/cart.png";
-import iconPlus from "@/public/images/icon/plus.png";
-import iconMinus from "@/public/images/icon/minus.png";
-import iconX from "@/public/images/icon/x.png";
-
+import iconPhone from "@/public/images/icon/icon-phone.png";
+import iconAddress from "@/public/images/icon/address.png";
+import iconWebsite from "@/public/images/icon/website.png";
+import iconMail from "@/public/images/icon/mail.png";
+import eggs from "@/public/images/content/eggs.png";
+import discount from "@/public/images/content/discount.png";
+import iconCheck from "@/public/images/icon/iconCheck.png";
+import iconShield from "@/public/images/icon/shield.png"; 
+import iconTruck from "@/public/images/icon/icon-truck.png";
+import iconGift from "@/public/images/icon/icon-gift.png";
+import iconClock from "@/public/images/icon/icon-clock.png";
+import banner from "@/public/images/content/banner.png";
 
 const color = "#FF8500"
 
@@ -34,15 +42,31 @@ const appImages = {
     emptyCartIcon,
     iconBell,
     iconCart,
-    iconPlus,
-    iconMinus,
-    iconX,
-    
+    iconPhone,
+    iconAddress,
+    iconWebsite,
+    iconMail,
+    eggs,
+    discount,
+    iconCheck,
+    iconShield,
+    iconTruck,
+    iconGift,
+    iconClock,
+    banner
 }
 
-
+const TAGS = [
+  "Tất cả",
+  "Hộp 6",
+  "Hộp 12",
+  "Khay 30",
+  "Thùng 150",
+  "Omega-3",
+];
 
 export{
     color,
     appImages,
+    TAGS
 }
