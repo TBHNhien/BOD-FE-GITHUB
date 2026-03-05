@@ -5,5 +5,7 @@ const API = '/api'
 const BASE_URL = `${API_URL + API}`
 
 export const ApiRouters = {
-    LOGIN: `${BASE_URL}/auth/login`
+    LOGIN: `${BASE_URL}/auth/login`,
+
+    CATEGORY: `${BASE_URL}/categories`,
 }
