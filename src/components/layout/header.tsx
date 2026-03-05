@@ -22,13 +22,14 @@ export default function Header() {
       {isMobile ? (
         <div className="w-full">
           <div className="w-full px-3 py-2 flex items-center justify-between gap-2 border-b border-[#E5E5E5]">
-            <Image
-              alt="logo"
-              src={appImages.logoMebiFarm}
-              width={64}
-              height={64}
-            />
-
+            <Link href="/" className="cursor-pointer">
+              <Image
+                alt="logo"
+                src={appImages.logoMebiFarm}
+                width={64}
+                height={64}
+              />
+            </Link>
             <div className="flex items-center gap-2 shrink-0">
               <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                 <Bell className="w-4 h-4 text-[#EB5E25]" />
@@ -77,12 +78,14 @@ export default function Header() {
           <div className="w-full border-b border-[#E5E5E5]">
             <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between sm:items-center">
               <div className="w-full min-w-0 flex items-center justify-between gap-2 sm:w-[45%]">
-                <Image
-                  alt="logo"
-                  src={appImages.logoMebiFarm}
-                  width={64}
-                  height={64}
-                />
+                <Link href="/" className="cursor-pointer">
+                  <Image
+                    alt="logo"
+                    src={appImages.logoMebiFarm}
+                    width={64}
+                    height={64}
+                  />
+                </Link>
               </div>
 
               <div className="w-full sm:w-[55%] h-auto sm:h-[50px] flex gap-2 sm:gap-3 items-center min-w-0">
