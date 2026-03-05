@@ -1,12 +1,11 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import {
   selectBreadcrumb,
   useBreadcrumbStore,
 } from '@/zustand/breadcrumb/store'
-import { useTranslations } from 'next-intl'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { Icons } from '../icons'
 
@@ -14,8 +13,6 @@ const Breadcrumb = () => {
   const { crumb } = useBreadcrumbStore(selectBreadcrumb)
   const pathname = usePathname()
   const isMortalityPage = pathname.includes('mortality')
-  const t = useTranslations("common")
-  // const t = useTranslations('Breadcrumb')
   return (
     <div
       className={`${isMortalityPage ? 'mortality-bg' : ''} flex flex-col gap-0.5`}
