@@ -24,6 +24,9 @@ import iconTruck from "@/public/images/icon/icon-truck.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
 import banner from "@/public/images/content/banner.png";
+import iconMinus from "@/public/images/icon/minus.png";
+import iconPlus from "@/public/images/icon/plus.png";
+import iconX from "@/public/images/icon/x.png";
 
 const color = "#FF8500"
 
@@ -53,7 +56,10 @@ const appImages = {
     iconTruck,
     iconGift,
     iconClock,
-    banner
+    banner,
+    iconMinus,
+    iconPlus,
+    iconX
 }
 
 const TAGS = [
