@@ -34,9 +34,12 @@ export default function Header() {
               <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                 <Bell className="w-4 h-4 text-[#EB5E25]" />
               </button>
-              <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+              <Link
+                href="/cart"
+                className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+              >
                 <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-              </button>
+              </Link>
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
                 onClick={() => setOpenLoginModal(true)}
@@ -111,14 +114,12 @@ export default function Header() {
                     height={16}
                   />
                 </div>
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Image 
-                    src={appImages.iconCart}
-                    alt="icon-bell"
-                    width={16}
-                    height={16}
-                  />
-                </div>
+                <Link
+                  href="/cart"
+                  className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                >
+                  <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                </Link>
                 <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
