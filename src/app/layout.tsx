@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     creator: '@_rdev7',
   },
   icons: {
-    icon: '/ico_windfarm.svg',
+    icon: "/favicon.ico",
   },
 }
 export default async function RootLayout({
