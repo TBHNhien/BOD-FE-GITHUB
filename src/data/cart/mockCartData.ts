@@ -8,6 +8,8 @@ export const mockCartItems: CartItem[] = [
     name: 'Trứng Gà Pinky Egg - Hộp 12 Quả',
     imageSrc: '/images/content/singleChickenEgg.webp',
     unitPrice: 50000,
+    originalPrice: 100000,
+    discountPercentage: 50,
     quantity: 1,
     isAvailable: true,
   },

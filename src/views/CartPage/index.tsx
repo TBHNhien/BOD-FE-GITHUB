@@ -28,8 +28,9 @@ export default function CartPage() {
     code: string;
     discountAmount: number;
   } | null>(null);
-  const applyVoucher = () => {
-    const value = voucherCode.trim();
+  const applyVoucher = (overrideCode?: string) => {
+    const value = (overrideCode ?? voucherCode).trim();
+    setVoucherCode(value);
     setVoucherError(null);
     setVoucherSuccess(null);
     if (!value) {
@@ -37,13 +38,14 @@ export default function CartPage() {
       setAppliedDiscount(0);
       return;
     }
-    if (value.toUpperCase() !== 'MAGIAMGIA') {
+    const isValid = value === 'MAGIAMGIA' || value === 'GIAM20%';
+    if (!isValid) {
       setVoucherError('Mã giảm giá không hợp lệ. Vui lòng nhập lại.');
       setAppliedDiscount(0);
       return;
     }
-    setAppliedDiscount(50000);
-    setVoucherSuccess({ code: value, discountAmount: 50000 });
+    setAppliedDiscount(20000);
+    setVoucherSuccess({ code: value, discountAmount: 20000 });
   };
 
   useEffect(() => {
@@ -97,7 +99,7 @@ export default function CartPage() {
 
   return (
     <div
-      className={`bg-[#F8F8F8] min-h-[55vh] ${isNarrowScreen ? 'w-[343px] mx-auto' : 'w-full'}`}
+      className={`bg-[#FFF8F5] min-h-[55vh] ${isNarrowScreen ? 'w-[343px] mx-auto' : 'w-full'}`}
     >
       <div
         className={`w-full max-w-[1280px] mx-auto ${isMobile ? 'py-4 px-3' : 'py-6 px-4'}`}
@@ -134,7 +136,8 @@ export default function CartPage() {
                   setVoucherCode(v);
                   setVoucherError(null);
                 }}
-                onApply={applyVoucher}
+                onApply={() => applyVoucher()}
+                onApplyWithCode={(code) => applyVoucher(code)}
                 error={voucherError}
                 success={voucherSuccess}
                 onDismissSuccess={() => {
