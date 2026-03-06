@@ -2,13 +2,15 @@
 
 import { useEffect } from 'react'
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
-import ProductDetail from './components/ProductDetail'
+
 import Breadcrumb from '@/components/layout/breadcrumb'
 import ProductCard from '@/components/products/ProductCard'
 
+import ProductDetail from './components/ProductDetail'
+
 const Index = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb)
-  
+
   useEffect(() => {
     setCrumb({
       name: '{Tên collection}',
@@ -18,22 +20,18 @@ const Index = () => {
 
   return (
     <div className="w-full bg-[#FFF8F5]">
-      <div className="container-page flex min-h-[100vh] flex-col gap-4 py-4">
+      <div className="container-page flex flex-col gap-4 !px-4 !py-4 lg:!py-6 xl1226:!px-0 ">
         <Breadcrumb />
         <section id="product-collection">
           <ProductDetail />
         </section>
 
-        <section id='product'>
-          <ProductCard 
-            title='Sản phẩm áp dụng'
-            showTag
-            showSeeMore
-          />
+        <section id="product" className="py-4 pt-2 lg:py-6">
+          <ProductCard title="Sản phẩm áp dụng" showTag showSeeMore />
         </section>
       </div>
     </div>
   )
 }
-    
+
 export default Index

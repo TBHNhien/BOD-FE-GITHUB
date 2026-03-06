@@ -13,30 +13,30 @@ const ProductDetail = () => {
           alt="img-product"
           className="rounded-md w-full lg:w-[600px] aspect-[4/3] object-cover"  
         />
-        <div className="flex flex-col gap-4 rounded-lg flex-1">
-          <h3 className="text-lg font-bold text-[#030712]">
+        <div className="flex flex-col gap-3 md:gap-4 rounded-lg flex-1">
+          <h3 className="text-lg leading-7 font-bold text-[#030712]">
             {'{Tên Collection}'}
           </h3>
 
           <div className="flex h-7 w-fit items-center gap-1 rounded-sm bg-[#EEFCF3] px-[10px] text-[#028037]">
             <Calendar width={12} height={12} />
-            <span className="text-sm  font-medium">
+            <span className="text-sm leading-7 font-medium">
               01/01/2026 - 28/02/2026
             </span>
           </div>
 
           <div className="flex flex-col gap-1">
-            <h3 className="font-nunito text-lg font-bold leading-6 text-[#0A0A0A]">
+            <h3 className="font-nunito text-md font-bold leading-6 text-[#0A0A0A]">
               Chi tiết chương trình
             </h3>
             <div className="flex flex-col gap-1">
-              <p className="text-sm text-[#737373]">
+              <p className="text-sm text-[#737373] leading-5">
                 Chào Tết Nguyên Đán 2026 <br/> 
                 Nhân dịp Tết đến Xuân về, Pinky Egg gửi đến quý khách hàng chương trình ưu đãi đặc biệt với giá cực hời
                 cho toàn bộ sản phẩm trứng gà tươi ngon.
               </p>
               <div className="flex flex-col gap-2 text-sm text-[#737373]">
-                <h4 className="font-nunito">Ưu đãi bao gồm</h4>
+                <h4 className="font-nunito leading-5">Ưu đãi bao gồm</h4>
                 <ul className="list-disc space-y-1 pl-6 leading-5">
                   <li>Giảm giá đến 20% các sản phẩm được chọn</li>
                   <li>Freeship cho đơn hàng từ 200.000đ</li>
@@ -44,7 +44,7 @@ const ProductDetail = () => {
                 </ul>
               </div>
               <div className="flex flex-col gap-2 text-sm text-[#737373]">
-                <h4 className="font-nunito">
+                <h4 className="font-nunito leading-5">
                   Điều kiện áp dụng
                 </h4>
                 <ul className="list-disc space-y-1 pl-6 leading-5">
