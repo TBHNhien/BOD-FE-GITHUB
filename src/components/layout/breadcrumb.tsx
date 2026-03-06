@@ -11,34 +11,37 @@ import { Icons } from '../icons'
 
 const Breadcrumb = () => {
   const { crumb } = useBreadcrumbStore(selectBreadcrumb)
-  const pathname = usePathname()
-  const isMortalityPage = pathname.includes('mortality')
+
   return (
-    <div
-      className={`${isMortalityPage ? 'mortality-bg' : ''} flex flex-col gap-0.5`}
-    >
-      <div className="flex items-center gap-2 text-xs leading-5 text-[#767676]">
-        <Link href="/" className="hover:text-inherit text-sm">
+    <div className="flex flex-col gap-0.5">
+      <div className="flex items-center gap-2 text-xs leading-5 text-black-69">
+        <Link href="/" className="text-sm hover:text-black">
           Trang chủ
         </Link>
+
         <Icons.chevronRight size={14} />
-        <Link href={`${crumb.pathname}`} className="hover:text-inherit text-black-2a font-sans text-sm">
-          {crumb.name}
-        </Link>
-        {pathname.split('/').length > 2 && (
+
+        {crumb.childName ? (
           <>
-            {crumb.subName && ( <Icons.chevronRight size={14} /> )}
-            <Link href={crumb.subPathName ?? ''} className="hover:text-inherit">
-              {crumb.subName}
+            <Link
+              href={crumb.pathname}
+              className="text-sm hover:text-black"
+            >
+              {crumb.name}
             </Link>
-          </>
-        )}
-        {crumb.childName && (
-          <>
+
             <Icons.chevronRight size={14} />
-            <span  className="hover:text-inherit">{crumb.childName}</span>
+
+            <span className="text-sm font-semibold text-black-69">
+              {crumb.childName}
+            </span>
           </>
+        ) : (
+          <span className="text-sm font-semibold text-black">
+            {crumb.name}
+          </span>
         )}
+
       </div>
     </div>
   )

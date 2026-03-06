@@ -39,7 +39,7 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Chính sách đổi trả</p>
             <Link
               className="font-nunito text-sm font-normal text-white"
-              href="/chinh-sach-bao-mat"
+              href="/privacy"
             > 
               Chính sách bảo mật
             </Link>
@@ -52,7 +52,7 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
             <Link
               className="font-nunito text-sm font-normal text-white"
-              href="/lien-he"
+              href="/contact"
             > 
               Liên hệ
             </Link>

@@ -28,6 +28,9 @@ import banner from "@/public/images/content/banner.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
 import iconX from "@/public/images/icon/x.png";
+import iconShare from "@/public/images/icon/icon-share.png";
+import thumbEgg from "@/public/images/content/thumb-egg.png";
+import packageEgg from "@/public/images/content/package-egg.png";
 
 const color = "#FF8500"
 
@@ -61,7 +64,10 @@ const appImages = {
     banner,
     iconMinus,
     iconPlus,
-    iconX
+    iconX,
+    iconShare,
+    thumbEgg,
+    packageEgg
 }
 
 const TAGS = [
