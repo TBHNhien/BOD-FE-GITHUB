@@ -2,14 +2,12 @@
 
 import { appImages } from "@/constants/appInfo";
 import { useIsMobile } from "@/hook/useIsMobile";
+import { Bell, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, ShoppingCart } from "lucide-react";
-import { useState } from "react";
-import { ConfirmDialog } from "../modal/confirmModal";
-import { useRouter } from "next/navigation";
-import LoginModal from "../auth/LoginModal";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import LoginModal from "../auth/LoginModal";
 
 export default function Header() {
   const [openLoginModal, setOpenLoginModal] = useState(false)
@@ -192,14 +190,6 @@ export default function Header() {
           <LoginModal
             onClose={() => handleCloseLoginModal()}
             onSwitchToRegister={() => onSwitch() }
-          />
-        )
-      }
-      {
-        openRegisterModal && (
-          <RegisterModal
-            onClose={() => handleCloseRegisterModal()}
-            onSwitchToLogin={() => onSwitch()}
           />
         )
       }
