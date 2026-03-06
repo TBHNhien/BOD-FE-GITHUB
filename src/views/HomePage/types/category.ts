@@ -2,14 +2,14 @@ export interface Category {
   name: string
   description: string
   code: string
-  image: string | null
+  image: number 
   priority: number
   id: number
   no: number
   creatorId: number
-  editorId: number | null
+  editorId: number 
   createdAt: string
   editedAt: string
-  creator: any
-  editor: any
+  creator?: any
+  editor?: any
 }
