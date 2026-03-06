@@ -115,7 +115,7 @@ const ProductCard = (props: Props) => {
 
             {showSeeMore && (
                 <div className='flex items-center justify-center'>
-                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-3 font-medium text-[#EB5E25] hover:opacity-85'>
+                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-3 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]'>
                         Xem thêm
                     </button>
                 </div>

@@ -17,6 +17,7 @@ import iconAddress from "@/public/images/icon/address.png";
 import iconWebsite from "@/public/images/icon/website.png";
 import iconMail from "@/public/images/icon/mail.png";
 import eggs from "@/public/images/content/eggs.png";
+import pinkyEgg from "@/public/images/content/pinkyEgg.jpg";
 import discount from "@/public/images/content/discount.png";
 import iconCheck from "@/public/images/icon/iconCheck.png";
 import iconShield from "@/public/images/icon/shield.png"; 
@@ -53,6 +54,7 @@ const appImages = {
     iconWebsite,
     iconMail,
     eggs,
+    pinkyEgg,
     discount,
     iconCheck,
     iconShield,
