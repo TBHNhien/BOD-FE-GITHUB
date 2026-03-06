@@ -1,10 +1,13 @@
 import { GET } from "@/app/api/auth/[...nextauth]/route"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL
-const API = '/api'
+const API = '/api/v1'
 const BASE_URL = `${API_URL + API}`
 
 export const ApiRouters = {
+    SEND_OTP : `${BASE_URL}/auth/send-otp`,
+    VERIFY_OTP : `${BASE_URL}/auth/verify-otp`,
+    REGISTER : `${BASE_URL}/auth/register`,
     LOGIN: `${BASE_URL}/auth/login`,
 
     CATEGORIES: `${BASE_URL}/categories`,
