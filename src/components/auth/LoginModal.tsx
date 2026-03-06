@@ -113,7 +113,7 @@ export default function LoginModal({
       <DialogContent
         className={
           isMobile
-            ? 'max-h-[90dvh] w-[calc(100vw-16px)] max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border-0 p-0 [&>button]:right-2 [&>button]:top-2'
+            ? 'max-h-[90dvh] w-[calc(100%-16px)] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border-0 p-0 [&>button]:right-2 [&>button]:top-2'
             : 'w-[calc(100vw-24px)] max-w-md rounded-lg border-0 p-0 [&>button]:right-3 [&>button]:top-3'
         }
       >

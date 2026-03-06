@@ -241,7 +241,7 @@ export default function RegisterModal({
             <DialogContent
                 className={
                     isMobile
-                        ? 'w-[calc(100vw-16px)] max-w-[calc(100vw-16px)] rounded-xl p-0 border-0 max-h-[90dvh] overflow-y-auto [&>button]:right-2 [&>button]:top-2'
+                        ? 'w-[calc(100%-16px)] max-w-[calc(100%-16px)] rounded-xl p-0 border-0 max-h-[90dvh] overflow-y-auto [&>button]:right-2 [&>button]:top-2'
                         : 'w-[calc(100vw-24px)] max-w-md rounded-lg p-0 border-0 [&>button]:right-3 [&>button]:top-3'
                 }
             >
