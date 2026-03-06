@@ -10,7 +10,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 
 export default function ProductTags() {
-  const [active, setActive] = useState<string | number>('all')
+  const [active, setActive] = useState<number>(0)
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -35,7 +35,7 @@ export default function ProductTags() {
     fetchCategories()
   }, [])
 
-  const renderTag = (tag: Category | { id: string; name: string }) => {
+  const renderTag = (tag: Category | { id: number; name: string }) => {
     const isActive = active === tag.id
 
     return (
@@ -78,7 +78,7 @@ export default function ProductTags() {
     )
   }
 
-  const allCategories = [{ id: 'all', name: 'Tất cả' }, ...categories]
+  const allCategories = [{ id: 0, name: 'Tất cả' }, ...categories]
 
   return (
     <>
