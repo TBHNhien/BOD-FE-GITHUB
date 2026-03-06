@@ -6,16 +6,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, ShoppingCart } from "lucide-react";
 import { useState } from "react";
+import { ConfirmDialog } from "../modal/confirmModal";
+import { useRouter } from "next/navigation";
 import LoginModal from "../auth/LoginModal";
+import RegisterModal from "../auth/registerModal"; 
+
 
 export default function Header() {
-  const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const [openLoginModal, setOpenLoginModal] = useState(false)
+  const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const isMobile = useIsMobile()
 
+  {/*để thử modal confirm sign out*/ }
+  const [openConfirmSignOutModal, setOpenConfirmSignOutModal] = useState(false)
+  const router = useRouter()
   const handleCloseLoginModal = () => {
     setOpenLoginModal(false)
   }
+
+  const handleCloseRegisterModal = () => {
+    setOpenRegisterModal(false)
+  }
+
+  const onSwitch = () => {
+    setOpenRegisterModal(!openRegisterModal)
+    setOpenLoginModal(!openLoginModal)
+  }
+
 
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -50,7 +67,7 @@ export default function Header() {
           </div>
 
           <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-            <div className="flex gap-1 items-center text-sm min-w-0">
+            <div className="flex gap-1 px-1 items-center text-sm min-w-0">
               <div className="w-[16px] h-[16px] shrink-0">
                 <Image src={appImages.iconMapPin} alt="icon-map-pin" />
               </div>
@@ -107,26 +124,28 @@ export default function Header() {
                 </div>
 
                 <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Image 
+                  <Image
                     src={appImages.iconBell}
                     alt="icon-bell"
                     width={16}
                     height={16}
                   />
                 </div>
-                <Link
-                  href="/cart"
-                  className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                >
-                  <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                </Link>
+                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  <Image
+                    src={appImages.iconCart}
+                    alt="icon-bell"
+                    width={16}
+                    height={16}
+                  />
+                </div>
                 <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
                       className="flex items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
                       onClick={() => setOpenLoginModal(true)}
                     >
-                      Đăng nhập / Đăng ký
+                      Đăng nhập/Đăng ký
                     </button>
                   </div>
                 </div>
@@ -166,7 +185,16 @@ export default function Header() {
       {
         openLoginModal && (
           <LoginModal
-            onClose={() => handleCloseLoginModal()} 
+            onClose={() => handleCloseLoginModal()}
+            onSwitchToRegister={() => onSwitch() }
+          />
+        )
+      }
+      {
+        openRegisterModal && (
+          <RegisterModal
+            onClose={() => handleCloseRegisterModal()}
+            onSwitchToLogin={() => onSwitch()}
           />
         )
       }
