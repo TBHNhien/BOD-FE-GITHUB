@@ -1,5 +1,6 @@
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 
 const Footer = () => {
@@ -36,7 +37,12 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Chính sách thanh toán</p>
             <p className='font-normal text-sm text-white'>Chính sách giao hàng & kiểm hàng</p>
             <p className='font-normal text-sm text-white'>Chính sách đổi trả</p>
-            <p className='font-normal text-sm text-white'>Chính sách bảo mật</p>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/chinh-sach-bao-mat"
+            > 
+              Chính sách bảo mật
+            </Link>
           </div>
 
           <div className="space-y-1">
@@ -44,7 +50,12 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Nông trại xanh</p>
             <p className='font-normal text-sm text-white'>Thực phẩm lành</p>
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
-            <p className='font-normal text-sm text-white'>Liên hệ</p>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/lien-he"
+            > 
+              Liên hệ
+            </Link>
           </div>
 
           <div className="space-y-1">

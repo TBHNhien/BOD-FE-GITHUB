@@ -39,55 +39,24 @@ export default function Header() {
       {isMobile ? (
         <div className="w-full">
           <div className="w-full px-3 py-2 flex items-center justify-between gap-2 border-b border-[#E5E5E5]">
-            <Image
-              alt="logo"
-              src={appImages.logoMebiFarm}
-              width={64}
-              height={64}
-            />
-
+            <Link href="/" className="cursor-pointer">
+              <Image
+                alt="logo"
+                src={appImages.logoMebiFarm}
+                width={64}
+                height={64}
+              />
+            </Link>
             <div className="flex items-center gap-2 shrink-0">
               <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                 <Bell className="w-4 h-4 text-[#EB5E25]" />
               </button>
-              <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center" onClick={() => setOpenConfirmSignOutModal(true)}>
+              <Link
+                href="/cart"
+                className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+              >
                 <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-              </button>
-              <ConfirmDialog
-                title="Đăng xuất tài khoản?"
-                content="Bạn có chắc chắn muốn đăng xuất tài khoản này không?"
-                open={openConfirmSignOutModal}
-                onClose={() => setOpenConfirmSignOutModal(false)}
-                onOk={() => {
-                  try {
-                    router.push('/')
-                    console.log('Đăng xuất')
-                    setOpenConfirmSignOutModal(false)
-                  } catch (error) {
-                    console.error(error)
-                  }
-                }}
-                okText="Đồng ý"
-                cancelText="Hủy"
-                okButtonProps={{
-                  variant: 'ghost',
-                  className:
-                    'h-10 px-4 rounded-lg text-sm font-medium ' +
-                    'bg-[#EB5E25] text-white ' +
-                    'hover:bg-[#FE7B2A] hover:text-white ' +
-                    'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
-                    'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-                }}
-                cancelButtonProps={{
-                  variant: 'ghost',
-                  className:
-                    'h-10 px-4 rounded-lg text-sm font-medium ' +
-                    'bg-[#F5F5F5] text-[#171717] ' +
-                    'hover:bg-[#E5E5E5] hover:text-[#171717] ' +
-                    'focus-visible:ring-2 focus-visible:ring-[#FDDDC9] ' +
-                    'focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-                }}
-              />
+              </Link>
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
                 onClick={() => setOpenLoginModal(true)}
@@ -129,12 +98,14 @@ export default function Header() {
           <div className="w-full border-b border-[#E5E5E5]">
             <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between sm:items-center">
               <div className="w-full min-w-0 flex items-center justify-between gap-2 sm:w-[45%]">
-                <Image
-                  alt="logo"
-                  src={appImages.logoMebiFarm}
-                  width={64}
-                  height={64}
-                />
+                <Link href="/" className="cursor-pointer">
+                  <Image
+                    alt="logo"
+                    src={appImages.logoMebiFarm}
+                    width={64}
+                    height={64}
+                  />
+                </Link>
               </div>
 
               <div className="w-full sm:w-[55%] h-auto sm:h-[50px] flex gap-2 sm:gap-3 items-center min-w-0">
