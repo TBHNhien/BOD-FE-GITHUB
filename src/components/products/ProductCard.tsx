@@ -40,9 +40,9 @@ const ProductCard = (props: Props) => {
         return () => clearTimeout(timer);
     }, []);
     return (
-        <div className='w-full min-h-[50vh] flex flex-col gap-4'>
+        <div className='w-full min-h-[50vh] flex flex-col gap-2 md:gap-4'>
             <div className='flex justify-between'>
-                <h3 className='text-xl font-bold font-nunito text-[#030712]'>{title}</h3>
+                <h3 className='text-xl font-bold font-nunito text-[#030712] leading-7'>{title}</h3>
                 {isDirectList ? (
                     <Link
                         href="#"
@@ -55,7 +55,7 @@ const ProductCard = (props: Props) => {
 
             {showTag && <ProductTags />}
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 lg:gap-6">
                 {loading ? Array.from({ length: 6 }).map((_, index) => (
                     <div
                         key={index}
@@ -115,7 +115,7 @@ const ProductCard = (props: Props) => {
 
             {showSeeMore && (
                 <div className='flex items-center justify-center'>
-                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-3 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]'>
+                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]'>
                         Xem thêm
                     </button>
                 </div>
