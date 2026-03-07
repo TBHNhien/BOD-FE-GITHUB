@@ -31,6 +31,7 @@ import iconX from "@/public/images/icon/x.png";
 import iconShare from "@/public/images/icon/icon-share.png";
 import thumbEgg from "@/public/images/content/thumb-egg.png";
 import packageEgg from "@/public/images/content/package-egg.png";
+import address from "@/public/images/content/address.png";
 
 const color = "#FF8500"
 
@@ -67,7 +68,8 @@ const appImages = {
     iconX,
     iconShare,
     thumbEgg,
-    packageEgg
+    packageEgg,
+    address
 }
 
 const TAGS = [
