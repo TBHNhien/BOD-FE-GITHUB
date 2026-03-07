@@ -3,6 +3,8 @@ export interface CartItem {
   name: string;
   imageSrc: string;
   unitPrice: number;
+  originalPrice?: number;
+  discountPercentage?: number;
   quantity: number;
   isAvailable: boolean;
 }

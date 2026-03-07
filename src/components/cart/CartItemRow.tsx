@@ -24,10 +24,35 @@ export function CartItemRow({
     <button
       type="button"
       onClick={() => onDeleteClick(item.id)}
-      className="p-1 hover:text-red-500"
+      className="p-1 hover:text-[#EB5E25]"
     >
       <Trash2 className="w-5 h-5" />
     </button>
+  );
+
+  const hasDiscount =
+    item.originalPrice != null &&
+    item.discountPercentage != null &&
+    item.originalPrice > item.unitPrice;
+
+  const priceBlock = (
+    <div className="flex flex-col gap-0.5">
+      <p
+        className={`font-sans font-semibold ${!item.isAvailable ? 'text-gray-400' : 'text-[#EB5E25]'}`}
+      >
+        {formatVnd(item.unitPrice)}
+      </p>
+      {hasDiscount && item.isAvailable && (
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-sans text-gray-500 line-through text-xs">
+            {formatVnd(item.originalPrice!)}
+          </span>
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#FFE4E0] text-[#EB5E25] font-sans text-xs font-medium">
+            -{item.discountPercentage}%
+          </span>
+        </div>
+      )}
+    </div>
   );
 
   const quantityControls = item.isAvailable ? (
@@ -70,7 +95,7 @@ export function CartItemRow({
 
   if (isMobile) {
     return (
-      <li className="flex gap-3 border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+      <li className="flex gap-3 border-b border-gray-100 pb-4 last:border-0 last:pb-0 first:pt-3">
         {imageBlock}
         <div className="flex-1 min-w-0 flex flex-col gap-2">
           <p
@@ -78,11 +103,7 @@ export function CartItemRow({
           >
             {item.name}
           </p>
-          <p
-            className={`font-sans text-xs font-semibold ${!item.isAvailable ? 'text-gray-400' : 'text-[#EB5E25]'}`}
-          >
-            {formatVnd(item.unitPrice)}
-          </p>
+          <div className="text-xs">{priceBlock}</div>
           <div className="flex items-center justify-between mt-auto">
             {quantityControls ?? <span />}
             {deleteButton}
@@ -102,11 +123,7 @@ export function CartItemRow({
           >
             {item.name}
           </p>
-          <p
-            className={`font-sans mt-1 text-sm ${!item.isAvailable ? 'text-gray-400' : 'text-[#EB5E25]'}`}
-          >
-            {formatVnd(item.unitPrice)}
-          </p>
+          <div className="mt-1 text-sm">{priceBlock}</div>
         </div>
       </div>
 
