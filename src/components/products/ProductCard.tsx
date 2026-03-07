@@ -26,7 +26,8 @@ const ProductCard = (props: Props) => {
         const timer = setTimeout(() => {
             const mockData = Array.from({ length: 8 }).map((_, i) => ({
                 id: i,
-                title: "Titleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                title: "Trứng gà thuần chay Pinky cao cấp",
+                slug: "trung-ga-thuan-chay",
                 sold: "341.7K đã bán",
                 price: "50.000đ",
                 oldPrice: "100.000đ",
@@ -67,7 +68,7 @@ const ProductCard = (props: Props) => {
                             <div className="h-4 bg-gray-200 rounded w-1/3" />
                         </div>
                     </div>
-                )): products.map((_, index) => (
+                )): products.map((item, index) => (
                     <div
                         key={index}
                         className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] flex flex-col border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
@@ -85,14 +86,22 @@ const ProductCard = (props: Props) => {
                                 <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">-50%</span>
                                 <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
                             </div>
-                            <Image 
-                                src={appImages.eggs}
-                                alt='img-product'
-                                className='rounded-[12px]'
-                            />
+                            <Link
+                                href={`/product/${item.slug}`}
+                            >
+                                <Image 
+                                    src={appImages.eggs}
+                                    alt='img-product'
+                                    className='rounded-[12px]'
+                                />
+                            </Link>
                         </div>  
-                        <div className='p-2 lg:p-4 flex flex-col gap-1'>
-                            <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base'>Titleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</p>
+                        <div className='p-[10px] flex flex-col gap-1'>
+                            <Link
+                                href={`/product/${item.slug}`}
+                            >
+                                <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer'>{item.title}</p>
+                            </Link>
                             <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
                             <p className='font-nunito font-bold text-base text-[#EB5E25]'>
                                 50.000đ 

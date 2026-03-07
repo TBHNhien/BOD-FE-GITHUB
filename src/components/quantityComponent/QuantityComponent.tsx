@@ -1,47 +1,73 @@
-"use client";
-import { Minus, Plus } from "lucide-react";
-import { useDispatch } from "react-redux";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+"use client"
+import { Minus, Plus } from "lucide-react"
+import "./style.css"
 
 interface Props {
-    value: number,
-    min?: number,
-    max?: number,
-    onIncrease: () => void,
-    onDecrease: () => void
+  value: number
+  onChange: (value: number) => void
+  min?: number
+  max?: number
 }
 
-const QuantityComponent = (props: Props) => {
-    const dispatch = useDispatch();
-    const { value, min, max, onIncrease, onDecrease } = props;
+export default function QuantitySelector({ value, min, max, onChange }: Props) {
+
+    const decrease = () => {
+        if (value > 1) 
+            onChange(value - 1)
+    }
+
+    const increase = () => {
+        onChange(value + 1)
+    }
+
+    const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const val = e.target.value
+        if (val === "") {
+            onChange(0)
+            return
+        }
+        const num = Number(val)
+        if (!Number.isNaN(num)) {
+            onChange(num)
+        }
+    }
+
+    const handleBlur = () => {
+        if (!value || value < (min ?? 1)) {
+            onChange(min ?? 1)
+        }
+
+        if (max && value > max) {
+            onChange(max)
+        }
+    }
 
     return (
-        <div className="flex items-center">
-            <Button
-                className="w-8 h-8 p-0 border border-gray-300 bg-white rounded-full hover:bg-transparent hover:text-gray-700"
-                type="button"
-                disabled={value === min}
-                variant="outline"
-                onClick={onDecrease}
+        <div className="flex items-center h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
+            <button
+                onClick={decrease}
+                className="w-[40px] h-full flex items-center justify-center text-gray-600"
             >
-                <Minus className="w-4 h-4"/>
-            </Button>
-            <Input 
-                readOnly
-                value={value}
-                className="w-12 text-center bg-transparent border-none"
+                <Minus size={16} />
+            </button>
+
+            <input
+                type="number"
+                value={value === 0 ? "" : value}
+                min={min}
+                max={max}
+                onChange={handleInput}
+                onBlur={handleBlur}
+                onFocus={(e) => e.target.select()}
+                className="w-[50px] text-center outline-none border-none appearance-none text-sm font-medium"
             />
-            <Button
-                className="w-8 h-8 p-0 border border-gray-300 bg-white rounded-full hover:bg-transparent"
-                type="button"
-                onClick={onIncrease}
-                disabled={value === max}
+
+            <button
+                onClick={increase}
+                className="w-[40px] h-full flex items-center justify-center text-gray-700"
             >
-                <Plus className="w-4 h-4"/>
-            </Button>
+                <Plus size={16} />
+            </button>
         </div>
     )
 }
-
-export default QuantityComponent;

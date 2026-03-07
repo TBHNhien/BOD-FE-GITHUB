@@ -246,3 +246,12 @@ export const getFirstDayOfMonths = ( data: {date: string}[] ) => {
   })
   return ticks;
 }
+
+export const formatPrice = (value: number | string) => {
+  if(!value)
+    return "0đ";
+
+  const number = typeof value === "string" ? Number(value) : value;
+  
+  return new Intl.NumberFormat("vi-VN").format(number) + "đ";
+}

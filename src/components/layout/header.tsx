@@ -2,24 +2,21 @@
 
 import { appImages } from "@/constants/appInfo";
 import { useIsMobile } from "@/hook/useIsMobile";
+import { Bell, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, ShoppingCart } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ConfirmDialog } from "../modal/confirmModal";
-import { useRouter } from "next/navigation";
 import LoginModal from "../auth/LoginModal";
-import RegisterModal from "../auth/registerModal"; 
-
 
 export default function Header() {
   const [openLoginModal, setOpenLoginModal] = useState(false)
   const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const isMobile = useIsMobile()
 
-  {/*để thử modal confirm sign out*/ }
-  const [openConfirmSignOutModal, setOpenConfirmSignOutModal] = useState(false)
-  const router = useRouter()
+  const pathName = usePathname();
+  const isAffiliatePage = pathName.includes("/affiliate");
+
   const handleCloseLoginModal = () => {
     setOpenLoginModal(false)
   }
@@ -51,12 +48,14 @@ export default function Header() {
               <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                 <Bell className="w-4 h-4 text-[#EB5E25]" />
               </button>
-              <Link
-                href="/cart"
-                className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-              >
-                <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-              </Link>
+              {!isAffiliatePage && (
+                <Link
+                  href="/cart"
+                  className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                >
+                  <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                </Link>
+              )}
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
                 onClick={() => setOpenLoginModal(true)}
@@ -66,17 +65,19 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-            <div className="flex gap-1 px-1 items-center text-sm min-w-0">
-              <div className="w-[16px] h-[16px] shrink-0">
-                <Image src={appImages.iconMapPin} alt="icon-map-pin" />
+          {!isAffiliatePage && (
+            <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
+              <div className="flex gap-1 items-center text-sm min-w-0">
+                <div className="w-[16px] h-[16px] shrink-0">
+                  <Image src={appImages.iconMapPin} alt="icon-map-pin" />
+                </div>
+                <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                <Link href="#" className="text-[#EB5E25] font-medium truncate">
+                  Thêm địa chỉ
+                </Link>
               </div>
-              <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-              <Link href="#" className="text-[#EB5E25] font-medium truncate">
-                Thêm địa chỉ
-              </Link>
             </div>
-          </div>
+          )}
 
           <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
             <div className="w-full h-[40px] rounded-[10px] border border-[#E5E5E5] px-3 flex items-center bg-white">
@@ -131,14 +132,14 @@ export default function Header() {
                     height={16}
                   />
                 </div>
-                <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Image
-                    src={appImages.iconCart}
-                    alt="icon-bell"
-                    width={16}
-                    height={16}
-                  />
-                </div>
+                {!isAffiliatePage && (
+                  <Link
+                    href="/cart"
+                    className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                  >
+                    <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                  </Link>
+                )}
                 <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                   <div className="w-full h-full flex items-center justify-center cursor-pointer">
                     <button
@@ -153,32 +154,34 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3">
-            <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0">
-              <div className="w-[16px] h-[16px] shrink-0">
-                <Image
-                  src={appImages.iconMapPin}
-                  alt="icon-map-pin"
-                />
+          {!isAffiliatePage && (
+            <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3">
+              <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0">
+                <div className="w-[16px] h-[16px] shrink-0">
+                  <Image
+                    src={appImages.iconMapPin}
+                    alt="icon-map-pin"
+                  />
+                </div>
+                <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
+                  Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
+                </h4>
+                <Link
+                  href="#"
+                  className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
+                >
+                  Thay đổi
+                </Link> */}
+                <Link
+                  href="#"
+                  className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
+                >
+                  Thêm địa chỉ
+                </Link>
               </div>
-              <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-              {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
-                Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
-              </h4>
-              <Link
-                href="#"
-                className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
-              >
-                Thay đổi
-              </Link> */}
-              <Link
-                href="#"
-                className="text-[#EB5E25] font-medium hover:opacity-95 shrink-0"
-              >
-                Thêm địa chỉ
-              </Link>
             </div>
-          </div>
+          )}
         </div>
       )}
 
@@ -187,14 +190,6 @@ export default function Header() {
           <LoginModal
             onClose={() => handleCloseLoginModal()}
             onSwitchToRegister={() => onSwitch() }
-          />
-        )
-      }
-      {
-        openRegisterModal && (
-          <RegisterModal
-            onClose={() => handleCloseRegisterModal()}
-            onSwitchToLogin={() => onSwitch()}
           />
         )
       }
