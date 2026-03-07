@@ -59,7 +59,7 @@ export default function QuantitySelector({ value, min, max, onChange }: Props) {
                 onChange={handleInput}
                 onBlur={handleBlur}
                 onFocus={(e) => e.target.select()}
-                className="w-[50px] text-center outline-none border-none appearance-none text-sm font-medium"
+                className="w-[40px] text-center outline-none border-none appearance-none text-sm font-medium leading-5"
             />
 
             <button

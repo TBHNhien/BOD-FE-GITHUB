@@ -13,13 +13,13 @@ export default function ProductGallery(props: Props) {
     const [activeIndex, setActiveIndex]= useState(0);
 
     return (
-        <div className="w-full flex flex-col gap-4">
-            <div className="relative w-full min-h-[441px] rounded-[8px] overflow-hidden">
+        <div className="w-full flex flex-col gap-2">
+            <div className="relative w-full aspect-[4/3] rounded-[8px] overflow-hidden">
                 <Image
                     src={images[activeIndex]}
                     alt="product"
                     fill
-                    className="object-contain"
+                    className="object-cover"
                 />
                 {outOfStock && (
                     <div className="absolute bottom-0 left-0 w-full h-[60px] bg-black-2a/70 flex items-center justify-center z-20">
@@ -29,11 +29,11 @@ export default function ProductGallery(props: Props) {
                     </div>
                 )}
 
-                <div className="absolute bottom-3 right-3 text-xs px-2 py-1 rounded-[8px] bg-white/80 font-nunito z-10">
+                <div className="absolute bottom-3 right-3 text-sm  px-[10px] h-7 rounded-[8px] bg-white/80 font-nunito z-10 flex items-center justify-center">
                     {activeIndex + 1}/{images.length}
                 </div>
             </div>
-            <div className="flex gap-3 overflow-auto">
+            <div className="flex gap-2 overflow-auto">
                 {images.map((img, index) => {
                     const active = index === activeIndex;
 
@@ -43,7 +43,7 @@ export default function ProductGallery(props: Props) {
                             onClick={() => {
                                 setActiveIndex(index)
                             }}
-                            className={`relative w-[80px] h-[80px] rounded-[8px] overflow-hidden border ${
+                            className={`relative w-[48px] h-[48px] md:w-[80px] md:h-[80px] rounded-[8px] overflow-hidden border ${
                                 active ? "border-[#EB5E25]" : "border-[#E5E5E5] hover:border-[#EB5E25]"
                             }`}
                         >
@@ -51,7 +51,7 @@ export default function ProductGallery(props: Props) {
                                 src={img}
                                 alt="thumb"
                                 fill
-                                className="object-contain"
+                                className="object-cover"
                             />
                         </button>
                     )
