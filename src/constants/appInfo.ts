@@ -34,6 +34,7 @@ import packageEgg from "@/public/images/content/package-egg.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
 import iconLock from "@/public/images/icon/lock.png";
 import userDefault from "@/public/images/content/user-default.png";
+import address from "@/public/images/content/address.png";
 
 const color = "#FF8500"
 
@@ -73,7 +74,8 @@ const appImages = {
     packageEgg,
     iconPhoneLogin,
     iconLock,
-    userDefault
+    userDefault,
+    address
 }
 
 const TAGS = [
