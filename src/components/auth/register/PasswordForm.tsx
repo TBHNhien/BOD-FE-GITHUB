@@ -21,7 +21,7 @@ interface PasswordFormProps {
   rules: { min6: boolean; upper: boolean; special: boolean }
   onSubmit: (e?: React.BaseSyntheticEvent) => void
 }
-
+  
 export default function PasswordForm({
   control,
   showPassword,

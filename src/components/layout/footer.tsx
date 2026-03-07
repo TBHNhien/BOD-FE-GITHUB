@@ -38,11 +38,19 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Chính sách giao hàng & kiểm hàng</p>
             <p className='font-normal text-sm text-white'>Chính sách đổi trả</p>
             <Link
-              className="font-nunito text-sm font-normal text-white"
+              className=" text-sm font-normal text-white"
               href="/chinh-sach-bao-mat"
             > 
               Chính sách bảo mật
             </Link>
+            <p className='!px-0 !m-0 !py-1'>
+              <Link
+              className=" text-sm font-normal text-white"
+              href="/affiliate"
+            > 
+              Tiếp thị liên kết
+            </Link>
+            </p>
           </div>
 
           <div className="space-y-1">
