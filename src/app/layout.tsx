@@ -19,6 +19,7 @@ const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScri
 import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import _document from '@/components/document/document'
 import { ToastProvider } from '@/components/toast/ToastProvider'
+import AuthManager from '@/redux/auth/authManager'
 
 
 interface RootLayoutProps {
@@ -87,7 +88,7 @@ export default async function RootLayout({
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
-                {/* <AuthManager /> */}
+                <AuthManager />
                 <ToastProvider />
                 <CookieScript />
                 <CookieConsent />

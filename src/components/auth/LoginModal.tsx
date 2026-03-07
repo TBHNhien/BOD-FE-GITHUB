@@ -1,281 +1,216 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import Image from 'next/image'
-import { appImages } from '@/constants/appInfo'
-import { useIsMobile } from '@/hook/useIsMobile'
-import { LoginFormValues, loginSchema } from '@/views/Login/types'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Eye, EyeOff, Lock, Phone, XCircle } from 'lucide-react'
-import { signIn } from 'next-auth/react'
-import { FieldErrors, useForm } from 'react-hook-form'
-
-
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { zodResolver } from "@hookform/resolvers/zod";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
-} from '@/components/ui/form'
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { appImages } from "@/constants/appInfo";
+import { Separator } from "@/components/ui/separator";
+import { Eye, EyeOff, Phone, Lock } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store/store";
+import { loginUser } from "@/redux/store/slices/auth/auth.action";
+import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 
-import { Alert, AlertDescription } from '../ui/alert'
-import { Separator } from '../ui/separator'
+const loginSchema = z.object({
+  phone: z
+    .string()
+    .min(8, "Số điện thoại không hợp lệ")
+    .regex(/^\d{8,15}$/, "Số điện thoại phải từ 8-15 số"),
+  password: z.string().min(1, "Vui lòng nhập mật khẩu"),
+});
 
-interface LoginModalProps {
-  onClose: () => void
-  onSwitchToRegister: () => void
+type LoginFormData = z.infer<typeof loginSchema>;
+
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-export default function LoginModal({
-  onClose,
-  onSwitchToRegister,
-}: LoginModalProps) {
-  const [showPassword, setShowPassword] = useState(false)
-  const [generalError, setGeneralError] = useState('')
-  const [hasFormatError, setHasFormatError] = useState(false)
-
-  const isMobile = useIsMobile()
-  const form = useForm<LoginFormValues>({
+export default function LoginModal({ isOpen, onClose }: Props) {
+  const [showPassword, setShowPassword] = useState(false);
+  const { errors, loading, status } = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
+  const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      phoneNumber: '',
-      password: '',
+      phone: "",
+      password: "",
     },
-  })
+  });
 
-  const REQUIRED_MESSAGES = [
-    'Vui lòng nhập số điện thoại.',
-    'Vui lòng nhập mật khẩu.',
-  ]
-
-  const isRequiredError = (fieldName: keyof LoginFormValues) => {
-    const error = form.formState.errors[fieldName]
-    if (!error) return false
-    return REQUIRED_MESSAGES.includes(error.message ?? '')
-  }
-
-  const handleValidationErrors = (errors: FieldErrors<LoginFormValues>) => {
-    const phoneMsg = errors.phoneNumber?.message
-    const passwordMsg = errors.password?.message
-
-    const hasError =
-      (phoneMsg && !REQUIRED_MESSAGES.includes(phoneMsg)) ||
-      (passwordMsg && !REQUIRED_MESSAGES.includes(passwordMsg))
-
-    if (hasError) {
-      setGeneralError(
-        'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại.'
-      )
-      setHasFormatError(true)
-    } else {
-      setGeneralError('')
-      setHasFormatError(false)
-    }
-  }
-
-  const handleSubmit = async (values: LoginFormValues) => {
-    setGeneralError('')
-    setHasFormatError(false)
-    console.log(values)
-    try {
-      // const result = await signIn('credentials', {
-      //   phoneNumber: values.phoneNumber,
-      //   password: values.password,
-      //   redirect: false,
-      // })
-      // if (result?.error) {
-      //   setGeneralError(
-      //     'Đăng nhập thất bại. Vui lòng nhập lại.'
-      //   )
-      //   setHasFormatError(true)
-      // } else if (result?.ok) {
-      //   const session = await getSession()
-      //   if (session) {
-      //     setTokenAuth({
-      //       access: session.accessToken,
-      //       refresh: session.refreshToken,
-      //     })
-      //   }
-      //   onClose()
-      // }
-    } catch (error) {
-      setGeneralError('Đăng nhập thất bại. Vui lòng nhập lại.')
-      setHasFormatError(true)
-    }
+  const onSubmit = (data: LoginFormData) => {
+    dispatch(loginUser(data))
+      .then(() => {
+        dispatch(closeAuthModal())
+      })
+      .catch((e) => {
+        console.log(e)
+      })
   }
 
   return (
-    <Dialog open={true} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent
-        className={
-          isMobile
-            ? 'max-h-[90dvh] w-[calc(100%-16px)] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border-0 p-0 [&>button]:right-2 [&>button]:top-2'
-            : 'w-[calc(100vw-24px)] max-w-md rounded-lg border-0 p-0 [&>button]:right-3 [&>button]:top-3'
-        }
-      >
-        <div className="flex flex-col gap-4 px-6 py-6">
-          <div className="flex flex-col items-center">
-            <Image
-              src={appImages.logoMebiFarm}
-              alt="Mebi Farm"
-              width={64}
-              height={64}
-            />
-          </div>
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+          />
 
-          <Separator className="border-t text-[#E5E5E5]" />
-
-          <div className="flex flex-col gap-4">
-            <h2 className="line-height-7 text-center text-lg font-semibold">
-              Đăng nhập
-            </h2>
-
-            <Form {...form}>
-              <form
-                className="space-y-4"
-                onSubmit={form.handleSubmit(
-                  handleSubmit,
-                  handleValidationErrors
-                )}
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="relative bg-white rounded-[8px] w-[450px] p-6">
+              <button
+                className="absolute right-4 top-4 text-gray-600"
+                onClick={onClose}
               >
-                {generalError && (
-                  <Alert className="border-[#E5E5E5] bg-white px-4 py-3 shadow-sm">
-                    <XCircle className="h-4 w-4  !text-[#DC2626]" />
-                    <AlertDescription className="text-[#DC2626]">
-                      {generalError}
-                    </AlertDescription>
-                  </Alert>
-                )}
-                <FormField
-                  control={form.control}
-                  name="phoneNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        required
-                        className="text-sm font-medium text-gray-800"
-                      >
-                        Số điện thoại
-                      </FormLabel>
-                      <FormControl>
-                        <div className="relative flex-1">
-                          <div className="absolute left-3 top-1/2 -translate-y-1/2 transform">
-                            <Phone className="h-4 w-4 text-[#737373]" />
-                          </div>
-                          <input
-                            type="tel"
-                            inputMode="numeric"
-                            maxLength={10}
-                            placeholder="Nhập số điện thoại"
-                            className={`flex h-10 w-full rounded-md border border-input bg-white px-3 py-1 pl-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${form.formState.errors.phoneNumber
-                                ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
-                                : 'focus-visible:ring-[#EB5E25]'
-                              }`}
-                            {...field}
-                            onChange={(e) => {
-                              const onlyNums = e.target.value.replace(
-                                /[^0-9]/g,
-                                ''
-                              )
-                              field.onChange(onlyNums)
-                              setGeneralError('')
-                              setHasFormatError(false)
-                            }}
-                          />
-                        </div>
-                      </FormControl>
-                      {isRequiredError('phoneNumber') && <FormMessage />}
-                    </FormItem>
-                  )}
-                />
+                ✕
+              </button>
 
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <div className="flex items-center justify-between">
-                        <FormLabel
-                          required
-                          className="text-sm font-medium text-gray-800"
-                        >
-                          Mật khẩu
-                        </FormLabel>
-                        <button
-                          type="button"
-                          className="text-sm text-[#3B82F6] hover:underline"
-                        >
-                          Quên mật khẩu?
-                        </button>
-                      </div>
-                      <FormControl>
-                        <div className="relative flex-1">
-                          <div className="absolute left-3 top-1/2 -translate-y-1/2 transform">
-                            <Lock className="h-4 w-4 text-[#737373]" />
+              <div className="flex justify-center">
+                <Image
+                  src={appImages.logoMebiFarm}
+                  alt="Mebi Farm"
+                  width={64}
+                  height={64}
+                />
+              </div>
+
+              <Separator className="my-4" />
+
+              <h2 className="text-center text-lg font-bold mb-6">
+                Đăng nhập
+              </h2>
+
+              <Form {...form}>
+                <form
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="space-y-5"
+                >
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <label className="text-sm font-medium">
+                          Số điện thoại*
+                        </label>
+
+                        <FormControl>
+                          <div className="relative">
+                            <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
+                              <Image 
+                                src={appImages.iconPhoneLogin}
+                                alt="icon-phone"
+                              />
+                            </div>
+
+                            <Input
+                              {...field}
+                              placeholder="Nhập số điện thoại"
+                              className="pl-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                            />
                           </div>
-                          <input
-                            type={showPassword ? 'text' : 'password'}
-                            placeholder="Nhập mật khẩu"
-                            maxLength={16}
-                            className={`flex h-10 w-full rounded-md border border-input bg-white px-4 py-2 pl-10 pr-10 text-sm shadow-sm ring-offset-background placeholder:text-[#737373] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50 ${form.formState.errors.password
-                                ? '!border-[#DC2626] focus-visible:!ring-[#FDDDC9]'
-                                : 'focus-visible:ring-[#EB5E25]'
-                              }`}
-                            {...field}
-                            onChange={(e) => {
-                              const filtered = e.target.value.replace(
-                                /[^\x20-\x7E]/g,
-                                ''
-                              )
-                              field.onChange(filtered)
-                              setGeneralError('')
-                              setHasFormatError(false)
-                            }}
-                          />
+                        </FormControl>
+
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="flex justify-between">
+                          <label className="text-sm font-medium">
+                            Mật khẩu*
+                          </label>
+
                           <button
                             type="button"
-                            onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 transform text-[#737373]"
+                            className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium"
                           >
-                            {showPassword ? (
-                              <EyeOff className="h-4 w-4" />
-                            ) : (
-                              <Eye className="h-4 w-4" />
-                            )}
+                            Quên mật khẩu?
                           </button>
                         </div>
-                      </FormControl>
-                      {isRequiredError('password') && <FormMessage />}
-                    </FormItem>
-                  )}
-                />
 
-                <Button
-                  type="submit"
-                  className="mt-2 h-10 w-full bg-[#EB5E25] text-[#FAFAFA] hover:bg-[#D94618]"
-                >
-                  Đăng nhập
-                </Button>
-              </form>
-            </Form>
+                        <FormControl>
+                          <div className="relative">
+                            <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
+                              <Image 
+                                src={appImages.iconLock}
+                                alt="icon-phone"
+                              />
+                            </div>
+                            <Input
+                              {...field}
+                              type={showPassword ? "text" : "password"}
+                              placeholder="Nhập mật khẩu"
+                              className="pl-9 pr-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                            />
 
-            <p className="text-center text-sm text-[#0A0A0A]">
-              Chưa có tài khoản?{' '}
-              <button
-                type="button"
-                onClick={()=>onSwitchToRegister()}
-                className="text-[#EB5E25] hover:underline"
-              >
-                Đăng ký ngay
-              </button>
-            </p>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  )
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setShowPassword(!showPassword)
+                              }
+                              className="absolute right-3 top-3"
+                            >
+                              {showPassword ? (
+                                <Eye size={18} />
+                              ) : (
+                                <EyeOff size={18} />
+                              )}
+                            </button>
+                          </div>
+                        </FormControl>
+
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Button
+                    type="submit"
+                    loading={loading}
+                    className="w-full h-12 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-sm"
+                  >
+                    Đăng nhập
+                  </Button>
+                </form>
+              </Form>
+
+              <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5">
+                Chưa có tài khoản?{" "}
+                <span className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85">
+                  Đăng ký ngay
+                </span>
+              </p>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
 }

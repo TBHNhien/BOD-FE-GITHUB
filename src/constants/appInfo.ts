@@ -31,7 +31,9 @@ import iconX from "@/public/images/icon/x.png";
 import iconShare from "@/public/images/icon/icon-share.png";
 import thumbEgg from "@/public/images/content/thumb-egg.png";
 import packageEgg from "@/public/images/content/package-egg.png";
-import address from "@/public/images/content/address.png";
+import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
+import iconLock from "@/public/images/icon/lock.png";
+import userDefault from "@/public/images/content/user-default.png";
 
 const color = "#FF8500"
 
@@ -69,7 +71,9 @@ const appImages = {
     iconShare,
     thumbEgg,
     packageEgg,
-    address
+    iconPhoneLogin,
+    iconLock,
+    userDefault
 }
 
 const TAGS = [
