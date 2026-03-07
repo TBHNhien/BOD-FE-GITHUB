@@ -22,8 +22,8 @@ export default function ProductBenefits() {
   const [expanded, setExpanded] = useState(false)
 
     return (
-        <div className="mt-1">
-        <p className="font-bold text-[#0A0A0A] font-nunito text-sm">Công dụng</p>
+        <div className="flex flex-col gap-1">
+        <p className="font-bold text-[#0A0A0A] font-nunito text-sm leading-5">Công dụng</p>
 
         <div className="relative">
 
@@ -33,7 +33,7 @@ export default function ProductBenefits() {
                 transition={{ duration: 0.45, ease: [0.25, 0.8, 0.25, 1] }}
                 className="overflow-hidden"
             >
-                <ul className="list-disc pl-5 mt-2 text-[#737373] text-sm font-nunito space-y-1">
+                <ul className="list-disc pl-6 text-[#737373] text-sm font-nunito space-y-1 leading-5">
                     {benefits.map((item, index) => (
                         <li key={index}>{item}</li>
                     ))}

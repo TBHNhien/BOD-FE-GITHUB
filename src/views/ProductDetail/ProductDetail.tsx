@@ -27,13 +27,13 @@ const ProductDetail = () => {
         <div className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-5'>
                 <Breadcrumb />
-                <div className="w-full min-h-[925px] bg-white shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
-                    <div className='w-[50%]'>
+                <div className="min-h-auto flex w-full flex-col md:gap-6 gap-4 rounded-md bg-white p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:min-h-[925px] md:flex-row md:gap-10 md:p-6">
+                    <div className='w-full md:w-[50%]'>
                         <ProductGallery 
                             images={images} 
                         />
                     </div>
-                    <div className='w-[50%]'>
+                    <div className='w-full md:w-[50%]'>
                         <ProductInfo />
                     </div>
                 </div>  

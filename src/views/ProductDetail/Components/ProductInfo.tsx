@@ -14,24 +14,28 @@ const ProductInfo = () => {
     const price = unitPrice * quantity;
     const oldPrice = unitOldPrice * quantity;
     return (
-        <div className='flex flex-col gap-5'>
-            <div className='flex flex-col gap-1'>
-                <h3 className='font-nunito text-lg font-bold text-[#0A0A0A]'>Hộp trứng gà Pinky Egg - Hộp 12 Quả</h3>
-                <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
+        <div className='flex flex-col'>
+            <div className='flex flex-col gap-4'>
+                <div className='flex flex-col gap-1'>
+                    <h3 className='font-nunito text-lg font-bold text-[#0A0A0A] leading-7'>Hộp trứng gà Pinky Egg - Hộp 12 Quả</h3>
+                    <p className='text-xs font-nunito text-[#737373] font-normal leading-4'>341.7K đã bán</p>
 
-                <div className='flex gap-3 items-center'>
-                    <p className='font-nunito font-bold text-lg text-[#EB5E25]'>
-                        {formatPrice(price)}
-                    </p>
-                    <span className='text-[#737373] text-xs line-through font-normal'>{formatPrice(oldPrice)}</span>
-                    <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
-                        -50%
-                    </span>
-                </div>  
+                    <div className='flex gap-3 items-center'>
+                        <p className='font-nunito font-bold text-lg text-[#EB5E25]'>
+                            {formatPrice(price)}
+                        </p>
+                        <span className='text-[#737373] text-xs line-through font-normal'>{formatPrice(oldPrice)}</span>
+                        <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
+                            -50%
+                        </span>
+                    </div>  
+                </div>
+
 
                 {!outOfStock && (
-                    <div className="h-[40px] w-full gap-5 mt-3 flex">
-                        <div className="w-[22%]">
+                    <div className='flex flex-col md:gap-4 gap-2'>
+                    <div className="h-[40px] w-full md:gap-4 gap-2 flex">
+                        <div className="w-fit">
                             <QuantitySelector 
                                 min={1}
                                 max={99}
@@ -49,24 +53,26 @@ const ProductInfo = () => {
                             </button>
                         </div>
                     </div>
+                    <button className='w-full h-[40px] flex items-center font-nunito cursor-pointer justify-center border bg-[#EB5E25] rounded-[8px] hover:opacity-85 text-white font-nunito text-sm font-medium'>Mua ngay</button>
+                    </div>
                 )}
                 
-                <hr className='bg-[#E5E5E5] w-full h-[1px] my-4'/>
+                <hr className='bg-[#E5E5E5] w-full h-[1px]'/>
 
-                <div className='flex flex-col gap-1'>
-                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A] mb-2'>Mô tả sản phẩm</h4>
+                <div className='flex flex-col gap-2'>
+                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A]'>Mô tả sản phẩm</h4>
 
-                    <div className='my-2'>
+                    <div className='flex flex-col gap-1 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Nhà sản xuất:</p>
-                        <p className='font-normal text-[#737373] font-nunito text-sm'>Trang trại Mebi Farm - Việt Nam</p>
+                        <p className='font-normal text-[#3c2222] font-nunito text-sm'>Trang trại Mebi Farm - Việt Nam</p>
                     </div>
 
-                    <div className='my-2'>
+                    <div className='flex flex-col gap-1 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Quy cách:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>12 quả/hộp</p>
                     </div>
 
-                    <div>
+                    <div className='flex flex-col gap-1 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Mô tả:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>
                             Khi cầm trên tay một quả trứng, nhiều người thường nghĩ đó là một “sản phẩm hoàn chỉnh”. 
@@ -77,14 +83,14 @@ const ProductInfo = () => {
                     </div>
                 </div>
 
-                <hr className='bg-[#E5E5E5] w-full h-[1px] my-4'/>
+                <hr className='bg-[#E5E5E5] w-full h-[1px]'/>
 
-                <div className='flex flex-col gap-1'>
-                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A] mb-2'>Chi tiết sản phẩm</h4>
+                <div className='flex flex-col gap-2'>
+                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A]'>Chi tiết sản phẩm</h4>
 
-                    <div className='my-2'>
-                        <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Thành phần</p>
-                         <ul className="list-disc pl-2 mt-2 text-[#737373] text-sm font-nunito space-y-1">
+                    <div className='flex flex-col gap-1'>
+                        <p className='font-bold text-[#0A0A0A] font-nunito text-sm leading-5'>Thành phần</p>
+                         <ul className="list-disc pl-6 text-[#737373] text-sm font-nunito space-y-1">
                             <li>
                                 100% trứng gà tươi. Không chứa chất bảo quản, không hormone tăng trưởng. 
                                 Gà được nuôi bằng thức ăn tự nhiên, không GMO.
