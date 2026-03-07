@@ -55,12 +55,12 @@ const ProductAffiliateCard = (props: Props) => {
             {showTag && <ProductTags />}
 
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {loading ? Array.from({ length: 6 }).map((_, index) => (
+                {loading ? Array.from({ length: 8 }).map((_, index) => (
                     <div
                         key={index}
-                        className="bg-white rounded-[8px] min-h-[251px] lg:min-h-[406px] border animate-pulse"
+                        className="bg-white rounded-[8px] h-[251px] lg:h-[406px] border animate-pulse"
                     >
-                        <div className="lg:min-h-[302px] bg-gray-200 rounded-t-[8px]" />
+                        <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
                         <div className="p-4 flex flex-col gap-2">
                             <div className="h-4 bg-gray-200 rounded w-3/4" />
                             <div className="h-3 bg-gray-200 rounded w-1/2" />
@@ -70,7 +70,7 @@ const ProductAffiliateCard = (props: Props) => {
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] flex flex-col border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
+                        className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
                     >
                         <div className='lg:min-h-[302px] border-b flex items-center justify-center relative'>
                             <div

@@ -1,16 +1,21 @@
+import { loadStateFromLocalStorage } from '@/lib/helper';
 import { injectDispatch } from '@/lib/storeInjector';
+import { baseApi } from '@/services/baseApi';
 import { configureStore } from '@reduxjs/toolkit';
+import authModal from './slices/auth/authModal.reducer';
+import authReducer from './slices/auth/authSlice.reducer';
+
 
 export const store = configureStore({
-  reducer:{}
-  // reducer: {
-   
-  //   [baseApi.reducerPath]: baseApi.reducer,
-  // },
-  // middleware: (getDefaultMiddleware) =>
-  //   getDefaultMiddleware().concat(baseApi.middleware),
-  // preloadedState: loadStateFromLocalStorage()
-});
+  reducer: {
+    auth: authReducer,
+    authModal:authModal,
+    [baseApi.reducerPath]: baseApi.reducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(baseApi.middleware),
+  preloadedState: loadStateFromLocalStorage(),
+})
 
 injectDispatch(store.dispatch);
 
