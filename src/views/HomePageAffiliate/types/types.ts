@@ -26,3 +26,7 @@ export interface AffiliateRegistrationPayload {
   verificationToken: string
   links: SocialLinkItem[]
 }
+
+export interface RegisterSuccessProps {
+  email?: string
+}

@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
-import { AffiliateFormValues } from '../../types';
-import AddLinkModal from './comon/AddLinkModal';
+import { AffiliateFormValues } from '../types/types';
+import AddLinkModal from './common/AddLinkModal';
 import { showMaxLinksToast } from '@/components/toast/CustomToast';
 
 const PLATFORMS = [
@@ -133,9 +133,7 @@ export default function SocialLinksField() {
 
                                         return (
                                             <div key={field.id} className="flex items-center gap-2 bg-gray-50 p-3 rounded-lg">
-                                                <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                                                </svg>
+                                                <Image src={appImages.iconCheck.src} alt="check" width={20} height={20} className="w-5 h-5 flex-shrink-0" style={{ filter: 'brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%)' }} />
                                                 <a
                                                     href={linkUrl}
                                                     target="_blank"

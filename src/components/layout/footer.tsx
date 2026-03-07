@@ -38,18 +38,18 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Chính sách giao hàng & kiểm hàng</p>
             <p className='font-normal text-sm text-white'>Chính sách đổi trả</p>
             <Link
-              className=" text-sm font-normal text-white"
-              href="/chinh-sach-bao-mat"
-            > 
+              className="font-nunito text-sm font-normal text-white"
+              href="/privacy"
+            >
               Chính sách bảo mật
             </Link>
             <p className='!px-0 !m-0 !py-1'>
               <Link
-              className=" text-sm font-normal text-white"
-              href="/affiliate"
-            > 
-              Tiếp thị liên kết
-            </Link>
+                className=" text-sm font-normal text-white"
+                href="/affiliate-program"
+              >
+                Tiếp thị liên kết
+              </Link>
             </p>
           </div>
 
@@ -60,8 +60,8 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
             <Link
               className="font-nunito text-sm font-normal text-white"
-              href="/lien-he"
-            > 
+              href="/contact"
+            >
               Liên hệ
             </Link>
           </div>

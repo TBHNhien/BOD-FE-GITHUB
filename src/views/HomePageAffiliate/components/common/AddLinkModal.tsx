@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { addLinkUrlSchema } from '@/views/Affiliate/schemas'
+import { addLinkUrlSchema } from '@/views/HomePageAffiliate/schemas'
 import { appImages } from '@/constants/appInfo'
 
 type AddLinkModalProps = {

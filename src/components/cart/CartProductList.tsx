@@ -22,9 +22,13 @@ export function CartProductList({
 
   return (
     <div
-      className={`bg-white !rounded-[8px] border border-gray-200 shadow-sm h-fit ${isMobile ? 'p-5 flex-1' : 'p-8 flex-1'}`}
+      className={`bg-white !rounded-[8px] border border-gray-200 shadow-sm h-fit ${isMobile ? 'p-4 flex-1' : 'p-8 flex-1'}`}
     >
-      {!isMobile && (
+      {isMobile ? (
+        <div className="border-b-[1px] border-black  px-0 font-sans">
+          <p className="font-semibold text-[#0A0A0A] mb-4 text-sm">Sản phẩm ({items.length})</p>
+        </div>
+      ) : (
         <div className={`${gridCols} items-center pb-4 border-b border-gray-200 font-sans text-sm font-medium text-gray-600`}>
           <div className="font-semibold text-[#0A0A0A] font-sans ">
             <p>Sản phẩm ({items.length})</p>

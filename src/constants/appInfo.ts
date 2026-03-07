@@ -17,6 +17,7 @@ import iconAddress from "@/public/images/icon/address.png";
 import iconWebsite from "@/public/images/icon/website.png";
 import iconMail from "@/public/images/icon/mail.png";
 import eggs from "@/public/images/content/eggs.png";
+import pinkyEgg from "@/public/images/content/pinkyEgg.jpg";
 import discount from "@/public/images/content/discount.png";
 import iconCheck from "@/public/images/icon/iconCheck.png";
 import iconShield from "@/public/images/icon/shield.png"; 
@@ -40,6 +41,11 @@ import Mailicon from "@/public/images/icon/iconmail.png"
 import Usericon from "@/public/images/icon/iconUser.png"
 import LinkIcon from "@/public/images/icon/iconLink2.png"
 import iconWarning from "@/public/images/icon/iconCircleX.png"
+import iconShare from "@/public/images/icon/icon-share.png";
+import thumbEgg from "@/public/images/content/thumb-egg.png";
+import packageEgg from "@/public/images/content/package-egg.png";
+import iconInfo from "@/public/images/icon/iconInfo.png";
+import iconSuccess from "@/public/images/icon/iconSuccessMaill.png";
 
 const color = "#FF8500"
 
@@ -63,6 +69,7 @@ const appImages = {
     iconWebsite,
     iconMail,
     eggs,
+    pinkyEgg,
     discount,
     iconCheck,
     iconShield,
@@ -86,6 +93,11 @@ const appImages = {
     Usericon,
     LinkIcon,
     iconWarning,
+    iconShare,
+    thumbEgg,
+    packageEgg,
+    iconInfo,
+    iconSuccess
 }
 
 const TAGS = [

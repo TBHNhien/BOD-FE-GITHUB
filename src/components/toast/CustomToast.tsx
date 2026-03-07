@@ -7,7 +7,7 @@ export const showMaxLinksToast = () => {
   toast(
     <div className="flex items-center gap-3 w-[264px] min-h-[44px] px-4 py-3 bg-white rounded-lg border border-[#E5E5E5]">
       <Image src={appImages.iconWarning.src} alt="warning" width={16} height={16} className="!w-4 !h-4 flex-shrink-0" />
-      <span className="text-sm !font-nunito font-medium text-[#DC2626]">Chỉ được thêm đối đa 10 liên kết</span>
+      <span className="text-sm font-medium text-[#DC2626]">Chỉ được thêm đối đa 10 liên kết</span>
     </div>,
     {
       position: 'top-center',
@@ -24,7 +24,7 @@ export const showMinLinksToast = () => {
   toast(
     <div className="flex items-center gap-3 w-[219px] min-h-[44px] !px-3 !py-2 bg-white rounded-lg border border-[#E5E5E5]">
       <Image src={appImages.iconWarning.src} alt="warning" width={16} height={16} className="!w-4 !h-4 flex-shrink-0" />
-      <span className="text-sm !font-nunito !font-medium text-[#DC2626]">Thêm ít nhất một liên kết</span>
+      <span className="text-sm !font-medium text-[#DC2626]">Thêm ít nhất một liên kết</span>
     </div>,
     {
       position: 'top-center',

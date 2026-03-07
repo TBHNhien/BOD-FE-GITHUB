@@ -1,65 +1,102 @@
-"use client";
-import { appImages, TAGS } from "@/constants/appInfo";
-import Image from "next/image";
-import { useState } from "react";
+'use client'
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { appImages } from '@/constants/appInfo'
+import { getCategories } from '@/views/HomePage/service/category.service'
+import { Category } from '@/views/HomePage/types/category'
+import { Swiper, SwiperSlide } from 'swiper/react'
+
+import 'swiper/css'
 
 export default function ProductTags() {
-    const [active, setActive] = useState("Tất cả");
+  const [active, setActive] = useState<number>(0)
+  const [categories, setCategories] = useState<Category[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-    const renderTag = (tag: string) => {
-        const isActive = active === tag;
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        setLoading(true)
+        const data = await getCategories()
+        setCategories(data)
+        if (data.length > 0) {
+          setActive(data[0].id)
+        }
+      } catch (err: any) {
+        setError(err.message || 'Failed to load categories')
+        console.error('Error fetching categories:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
 
-        return (
-            <button
-                key={tag}
-                onClick={() => setActive(tag)}
-                className={`relative flex items-center justify-center gap-2 px-6 h-[32px] rounded-[8px] border font-medium whitespace-nowrap transition
-                    ${
-                        isActive
-                            ? "border-[#EB5E25] text-[#EB5E25] bg-white"
-                            : "border-[#E5E5E5] bg-white text-[#737373] hover:border-[#EB5E25]"
-                    }`}
-            >
-                {isActive && (
-                    <>
-                        <span className="absolute top-0 left-0 w-0 h-0 border-t-[23px] border-t-[#EB5E25] border-r-[25px] border-r-transparent rounded-tl-[5px]" />
+    fetchCategories()
+  }, [])
 
-                            <span className="absolute top-[4px] left-[4px]">
-                            <Image
-                                src={appImages.iconCheck}
-                                alt="icon-check"
-                                width={9}
-                                height={6}
-                            />
-                        </span>
-                    </>
-                )}
-
-                {tag}
-            </button>
-        );
-    };
+  const renderTag = (tag: Category | { id: number; name: string }) => {
+    const isActive = active === tag.id
 
     return (
-        <>
-            <div className="md:hidden">
-                <Swiper
-                    spaceBetween={10}
-                    slidesPerView="auto"
-                >
-                    {TAGS.map((tag) => (
-                        <SwiperSlide key={tag} style={{ width: "auto" }}>
-                            {renderTag(tag)}
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </div>
-            <div className="hidden md:flex flex-wrap gap-4">
-                {TAGS.map((tag) => renderTag(tag))}
-            </div>
-        </>
-    );
+      <button
+        key={tag.id}
+        onClick={() => setActive(tag.id)}
+        className={`relative flex h-[32px] items-center justify-center gap-2 whitespace-nowrap rounded-[8px] border px-6 font-medium transition
+                    ${
+                      isActive
+                        ? 'border-[#EB5E25] bg-white text-[#EB5E25]'
+                        : 'border-[#E5E5E5] bg-white text-[#737373] hover:border-[#EB5E25]'
+                    }`}
+      >
+        {isActive && (
+          <>
+            <span className="absolute left-0 top-0 h-0 w-0 rounded-tl-[5px] border-r-[25px] border-t-[23px] border-r-transparent border-t-[#EB5E25]" />
+            <span className="absolute left-[4px] top-[4px]">
+              <Image
+                src={appImages.iconCheck}
+                alt="icon-check"
+                width={9}
+                height={6}
+              />
+            </span>
+          </>
+        )}
+
+        {tag.name}
+      </button>
+    )
+  }
+
+  if (loading) {
+    return <div className="flex h-[32px] items-center">Loading...</div>
+  }
+
+  if (error) {
+    return (
+      <div className="flex h-[32px] items-center text-red-500">{error}</div>
+    )
+  }
+
+  const allCategories = [{ id: 0, name: 'Tất cả' }, ...categories]
+
+  return (
+    <>
+      <div className="md:hidden">
+        <Swiper spaceBetween={10} slidesPerView="auto">
+          {allCategories.map((tag) => (
+            <SwiperSlide key={tag.id} style={{ width: 'auto' }}>
+              {renderTag(tag)}
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+      <div className="hidden gap-4 overflow-x-auto md:flex 
+                [&::-webkit-scrollbar]:display-none 
+                [-ms-overflow-style:none] 
+                [scrollbar-width:none]">
+        {allCategories.map((tag) => renderTag(tag))}
+      </div>
+    </>
+  )
 }
