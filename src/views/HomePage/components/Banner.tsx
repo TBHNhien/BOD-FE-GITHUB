@@ -21,7 +21,6 @@ export default function Banner() {
     <div className="w-full max-w-full md:w-full md:max-w-[1280px] mx-auto px-0 md:px-4 2xl:px-0">
       <Swiper
         modules={[Pagination, Autoplay]}
-        centeredSlides
         spaceBetween={24}
         slidesPerView={1.2}
         loop
@@ -56,7 +55,9 @@ export default function Banner() {
                 src={banner}
                 alt="banner"
                 fill
+                sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 33vw"
                 className="object-cover"
+                priority={index === 0}
               />
             </div>
           </SwiperSlide>
