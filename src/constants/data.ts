@@ -1,4 +1,6 @@
-const deliveryAddresses = [
+import { appImages } from "./appInfo"
+
+export const deliveryAddresses = [
   {
     id: 1,
     name: 'Nguyễn Văn An',
@@ -32,5 +34,188 @@ const deliveryAddresses = [
   },
 ]
 
+export const Products = [
+  {
+    id: 1,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.eggs
+  },
+  {
+    id: 2,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg4
+  },
+  {
+    id: 3,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg3
+  },
+  {
+    id: 4,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg2
+  },
+  {
+    id: 5,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg5
+  },
+  {
+    id: 6,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg6
+  },
+  {
+    id: 7,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg7
+  },
+  {
+    id: 8,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg8
+  }
+]
 
-export { deliveryAddresses }
+export const ProductsCate = [
+  {
+    id: 1,
+    title: "Trứng gà thuần chay Pinky cao cấp123",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac1
+  },
+  {
+    id: 2,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac2
+  },
+  {
+    id: 3,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.pac3
+  },
+  {
+    id: 4,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac4
+  },
+  {
+    id: 5,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac5
+  },
+  {
+    id: 6,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.pac6
+  },
+  {
+    id: 7,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac7
+  },
+  {
+    id: 8,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.pac8
+  },
+  {
+    id: 9,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.egg7
+  },
+  {
+    id: 10,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.egg6
+  },
+  {
+    id: 11,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 100000,
+    image: appImages.egg1
+  },
+  {
+    id: 12,
+    title: "Trứng gà thuần chay Pinky cao cấp",
+    slug: "trung-ga-thuan-chay",
+    sold: "341.7K đã bán",
+    price: 50000,
+    oldPrice: 0,
+    image: appImages.egg4
+  }
+]

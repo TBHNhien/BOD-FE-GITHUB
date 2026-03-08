@@ -6,6 +6,7 @@ import { appImages } from '@/constants/appInfo';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import React, { useEffect } from 'react'
 import ProductInfo from './Components/ProductInfo';
+import { ProductsCate } from '@/constants/data';
 
 const ProductDetail = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -42,6 +43,7 @@ const ProductDetail = () => {
                         title='Egg Gallery'
                         showSeeMore
                         showTag
+                        data={ProductsCate}
                     />
                 </div>
             </div>

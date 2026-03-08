@@ -35,6 +35,24 @@ import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
 import iconLock from "@/public/images/icon/lock.png";
 import userDefault from "@/public/images/content/user-default.png";
 import address from "@/public/images/content/address.png";
+import banner1 from "@/public/images/demo/banner1.png";
+import banner2 from "@/public/images/demo/banner2.png";
+import egg1 from "@/public/images/demo/egg1.png";
+import egg2 from "@/public/images/demo/egg2.png";
+import egg3 from "@/public/images/demo/egg3.png";
+import egg4 from "@/public/images/demo/egg4.png";
+import egg5 from "@/public/images/demo/egg5.png";
+import egg6 from "@/public/images/demo/egg6.png";
+import egg7 from "@/public/images/demo/egg7.png";
+import egg8 from "@/public/images/demo/egg8.png";
+import pac1 from "@/public/images/demo/pac1.png";
+import pac2 from "@/public/images/demo/pac2.png";
+import pac3 from "@/public/images/demo/pac3.png";
+import pac4 from "@/public/images/demo/pac4.png";
+import pac5 from "@/public/images/demo/pac5.png";
+import pac6 from "@/public/images/demo/pac6.png";
+import pac7 from "@/public/images/demo/pac7.png";
+import pac8 from "@/public/images/demo/pac8.png";
 
 const color = "#FF8500"
 
@@ -75,7 +93,27 @@ const appImages = {
     iconPhoneLogin,
     iconLock,
     userDefault,
-    address
+    address,
+    // demmo
+    banner1,
+    banner2,
+    egg1,
+    egg2,
+    egg3,
+    egg4,
+    egg5,
+    egg6,
+    egg7,
+    egg8,
+    pac1,
+    pac2,
+    pac3,
+    pac4,
+    pac5,
+    pac6,
+    pac7,
+    pac8,
+    // end demo
 }
 
 const TAGS = [
