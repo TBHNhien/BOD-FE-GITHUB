@@ -11,7 +11,7 @@ import { appImages } from "@/constants/appInfo";
 
 const banners = [
   appImages.banner1,
-  appImages.banner,
+  appImages.thumbEgg,
   appImages.banner,
   appImages.banner2,
 ];
