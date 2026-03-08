@@ -2,35 +2,35 @@
 
 import { appImages } from "@/constants/appInfo";
 import { useIsMobile } from "@/hook/useIsMobile";
+import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
+import { AppDispatch, RootState } from "@/redux/store/store";
 import { Bell, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import LoginModal from "../auth/LoginModal";
+import { useDispatch, useSelector } from "react-redux";
+import UserMenu from "../auth/UserMenu";
+import { signOut } from "next-auth/react";
+import { logOut } from "@/redux/store/slices/auth/authSlice.reducer";
+import { User } from "@/interface/auth";
 
 export default function Header() {
-  const [openLoginModal, setOpenLoginModal] = useState(false)
-  const [openRegisterModal, setOpenRegisterModal] = useState(false)
   const isMobile = useIsMobile()
-
+  const dispatch = useDispatch<AppDispatch>();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
 
-  const handleCloseLoginModal = () => {
-    setOpenLoginModal(false)
+  const auth: User = useSelector((state: RootState) => state.auth.user);
+
+  const handleShowModalLogin = () => {
+    dispatch(openLogin());
   }
 
-  const handleCloseRegisterModal = () => {
-    setOpenRegisterModal(false)
+  const handleLogOut = async() => {
+    await signOut({ callbackUrl: `/` });
+    dispatch(logOut(null)); 
+    window.location.reload();
   }
-
-  const onSwitch = () => {
-    setOpenRegisterModal(!openRegisterModal)
-    setOpenLoginModal(!openLoginModal)
-  }
-
-
   return (
     <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
       {isMobile ? (
@@ -58,7 +58,6 @@ export default function Header() {
               )}
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
-                onClick={() => setOpenLoginModal(true)}
               >
                 Đăng nhập/Đăng ký
               </button>
@@ -140,16 +139,24 @@ export default function Header() {
                     <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                   </Link>
                 )}
-                <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
-                  <div className="w-full h-full flex items-center justify-center cursor-pointer">
-                    <button
-                      className="flex items-center text-[#EB5E25] text-sm font-medium hover:opacity-95"
-                      onClick={() => setOpenLoginModal(true)}
-                    >
-                      Đăng nhập/Đăng ký
-                    </button>
+                {!auth ? (
+                  <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
+                    <div className="w-full h-full flex items-center justify-center cursor-pointer">
+                      <button
+                        className="flex items-center text-[#EB5E25] cursor-pointer text-sm font-medium hover:opacity-95"
+                        onClick={handleShowModalLogin}
+                      >
+                        Đăng nhập/Đăng ký
+                      </button>
+                    </div>
                   </div>
-                </div>
+                ): (
+                  <UserMenu 
+                    name={auth.fullName}
+                    avatar={auth.avatar}
+                    onLogOut={handleLogOut}
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -184,15 +191,6 @@ export default function Header() {
           )}
         </div>
       )}
-
-      {
-        openLoginModal && (
-          <LoginModal
-            onClose={() => handleCloseLoginModal()}
-            onSwitchToRegister={() => onSwitch() }
-          />
-        )
-      }
     </header>
   )
 }

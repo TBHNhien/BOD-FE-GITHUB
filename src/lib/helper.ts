@@ -149,22 +149,29 @@ export const saveCartToStorage = (data)  => {
   }
 }
 
-export const saveAuthToStorage = (data)  => {
-  if(window != null) {
-      window.localStorage.setItem('auth', JSON.stringify(data))
+export const saveAuthToStorage = (data: any) => {
+  if (typeof window !== "undefined") {
+    const now = new Date();
+
+    const item = {
+      value: data,
+      expiry: now.getTime() + 24 * 60 * 60 * 1000,
+    };
+
+    localStorage.setItem("auth", JSON.stringify(item));
   }
-}
+};
 
 export const setTokenAuth = (payload: { access: string, refresh: string }) => {
   Cookies.set(MEBI_ACCESS_TOKEN, payload.access, {
-    expires: 7, 
+    expires: 1, 
     path: "/",
     secure: true,
     sameSite: "Lax",
   });
 
   Cookies.set(MEBI_REFRESH_TOKEN, payload.refresh, {
-    expires: 7,
+    expires: 1,
     path: "/",
     secure: true,
     sameSite: "Lax",
@@ -195,19 +202,30 @@ export const getCurrencyFromCookie = () => {
 };
 
 export const loadStateFromLocalStorage = () => {
-  if (typeof window === 'undefined') return undefined;
+  if (typeof window === "undefined") return undefined;
+
   try {
-    const cart = localStorage.getItem('cart')
-    const auth = localStorage.getItem('auth')
-    return {
-      ...(cart ? { cart: JSON.parse(cart) } : {}),
-      ...(auth ? { auth: JSON.parse(auth) } : {}),
+    const authRaw = localStorage.getItem("auth");
+
+    if (!authRaw) return undefined;
+
+    const auth = JSON.parse(authRaw);
+
+    if (auth.expiry && Date.now() > auth.expiry) {
+      localStorage.removeItem("auth");
+      return undefined;
     }
+
+    return {
+      auth: {
+        ...auth.value,
+      },
+    };
   } catch (e) {
-    console.warn('Failed to load state from localStorage', e)
-    return undefined
+    console.warn("Failed to load state from localStorage", e);
+    return undefined;
   }
-}
+};
 
 /**
  *

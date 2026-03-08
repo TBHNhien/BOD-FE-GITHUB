@@ -9,7 +9,7 @@ export default function MainLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen overflow-y-hidden">
+    <div className="min-h-screen flex flex-col">
       <main className="w-full flex-1">
         <HeaderNavigationWrapper>
           <PageContainer>{children}</PageContainer>

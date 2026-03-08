@@ -46,6 +46,11 @@ import thumbEgg from "@/public/images/content/thumb-egg.png";
 import packageEgg from "@/public/images/content/package-egg.png";
 import iconInfo from "@/public/images/icon/iconInfo.png";
 import iconSuccess from "@/public/images/icon/iconSuccessMaill.png";
+import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
+import iconLock from "@/public/images/icon/lock.png";
+import userDefault from "@/public/images/content/user-default.png";
+import address from "@/public/images/content/address.png";
+import icontrash from "@/public/images/icon/iconTrash.png"
 
 const color = "#FF8500"
 
@@ -97,7 +102,12 @@ const appImages = {
     thumbEgg,
     packageEgg,
     iconInfo,
-    iconSuccess
+    iconSuccess,
+    iconPhoneLogin,
+    iconLock,
+    userDefault,
+    address,
+    icontrash,
 }
 
 const TAGS = [

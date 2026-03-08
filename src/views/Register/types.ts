@@ -24,6 +24,7 @@ export interface RegisterByOtpPayload {
 export type Step = 'phone' | 'otp' | 'password'
 
 export type RegisterModalProps = {
+  isOpen?: boolean
   onClose: () => void
   onSwitchToLogin?: () => void
   onRegisterByOtp?: (payload: RegisterByOtpPayload) => void
