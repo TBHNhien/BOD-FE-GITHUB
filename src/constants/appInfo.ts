@@ -28,9 +28,24 @@ import banner from "@/public/images/content/banner.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
 import iconX from "@/public/images/icon/x.png";
+import affiliateBanner from "@/public/images/content/affiliate-bg.png";
+import chevronRight from "@/public/images/icon/chevron-right.png";
+import iconGlobe from "@/public/images/icon/globe.png"
+import iconXsocial from "@/public/images/icon/iconx.png";
+import iconFacebook from "@/public/images/icon/iconFacebook.png";
+import iconInstagram from "@/public/images/icon/iconInstagram.png";
+import iconYoutube from "@/public/images/icon/iconYoutube.png";
+import iconTiktok from "@/public/images/icon/iconTiktok.png";
+import Shieldicon from "@/public/images/icon/iconshield.png"
+import Mailicon from "@/public/images/icon/iconmail.png"
+import Usericon from "@/public/images/icon/iconUser.png"
+import LinkIcon from "@/public/images/icon/iconLink2.png"
+import iconWarning from "@/public/images/icon/iconCircleX.png"
 import iconShare from "@/public/images/icon/icon-share.png";
 import thumbEgg from "@/public/images/content/thumb-egg.png";
 import packageEgg from "@/public/images/content/package-egg.png";
+import iconInfo from "@/public/images/icon/iconInfo.png";
+import iconSuccess from "@/public/images/icon/iconSuccessMaill.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
 import iconLock from "@/public/images/icon/lock.png";
 import userDefault from "@/public/images/content/user-default.png";
@@ -87,9 +102,24 @@ const appImages = {
     iconMinus,
     iconPlus,
     iconX,
+    affiliateBanner,
+    chevronRight,
+    iconGlobe,
+    iconXsocial,    
+    iconFacebook,
+    iconInstagram,
+    iconYoutube,
+    iconTiktok,
+    Shieldicon,
+    Mailicon,
+    Usericon,
+    LinkIcon,
+    iconWarning,
     iconShare,
     thumbEgg,
     packageEgg,
+    iconInfo,
+    iconSuccess,
     iconPhoneLogin,
     iconLock,
     userDefault,
