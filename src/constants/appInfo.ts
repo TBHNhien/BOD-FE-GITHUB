@@ -68,6 +68,9 @@ import pac5 from "@/public/images/demo/pac5.png";
 import pac6 from "@/public/images/demo/pac6.png";
 import pac7 from "@/public/images/demo/pac7.png";
 import pac8 from "@/public/images/demo/pac8.png";
+import iconVoucher from "@/public/images/icon/icon-voucher.png";
+import iconDelivery from "@/public/images/icon/icon-delivery.png";
+import iconPoint from "@/public/images/icon/icon-point.png";
 
 const color = "#FF8500"
 
@@ -144,6 +147,9 @@ const appImages = {
     pac7,
     pac8,
     // end demo
+    iconVoucher,
+    iconDelivery,
+    iconPoint
 }
 
 const TAGS = [
