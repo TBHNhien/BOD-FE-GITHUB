@@ -7,24 +7,34 @@ import { AppDispatch, RootState } from "@/redux/store/store";
 import { Bell, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import UserMenu from "../auth/UserMenu";
 import { signOut } from "next-auth/react";
 import { logOut } from "@/redux/store/slices/auth/authSlice.reducer";
 import { User } from "@/interface/auth";
+import { useState } from "react";
 
 export default function Header() {
   const isMobile = useIsMobile()
   const dispatch = useDispatch<AppDispatch>();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
+  const router = useRouter();
+
+  const [value, setValue] = useState("");
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
 
   const handleShowModalLogin = () => {
     dispatch(openLogin());
   }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && value.trim()) {
+      router.push(`/product-list/${encodeURIComponent(value.trim())}`);
+    }
+  };
 
   const handleLogOut = async() => {
     await signOut({ callbackUrl: `/` });
@@ -119,6 +129,9 @@ export default function Header() {
 
                   <input
                     type="text"
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
                     placeholder="Nhập sản phẩm bạn muốn tìm..."
                     className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
                   />
