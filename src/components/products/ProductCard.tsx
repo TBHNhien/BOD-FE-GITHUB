@@ -10,9 +10,11 @@ import ProductTags from './ProductTags';
 interface Props{
     showTag?: boolean
     showSeeMore?: boolean
-    title: string
+    title?: string
     isDirectList?: boolean
     data: any[]
+    cardClassName?: string
+    showTotal?: boolean
 }
 
 const ProductCard = (props: Props) => {
@@ -22,8 +24,10 @@ const ProductCard = (props: Props) => {
         showTag = false,
         showSeeMore = false,
         isDirectList = false,
+        showTotal = true,
         title,
-        data
+        data,
+        cardClassName
     } = props;
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -44,7 +48,7 @@ const ProductCard = (props: Props) => {
                     >
                         Xem tất cả
                     </Link>
-                ): <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
+                ): showTotal && <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
             </div>
 
             {showTag && <ProductTags />}
@@ -65,9 +69,11 @@ const ProductCard = (props: Props) => {
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
+                        className={`bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
+                                ${cardClassName}
+                            `}
                     >
-                        <div className='lg:min-h-[302px] border-b flex items-center justify-center relative'>
+                        <div className='border-b flex items-center justify-center relative'>
                             {item.oldPrice !== 0 && (
                                 <div
                                     className="absolute top-0 right-0 w-[40px] lg:w-[54px] rounded-[5px] h-[60px] lg:h-[80px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold"
