@@ -35,6 +35,9 @@ import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
 import iconLock from "@/public/images/icon/lock.png";
 import userDefault from "@/public/images/content/user-default.png";
 import address from "@/public/images/content/address.png";
+import iconVoucher from "@/public/images/icon/icon-voucher.png";
+import iconDelivery from "@/public/images/icon/icon-delivery.png";
+import iconPoint from "@/public/images/icon/icon-point.png";
 
 const color = "#FF8500"
 
@@ -75,7 +78,10 @@ const appImages = {
     iconPhoneLogin,
     iconLock,
     userDefault,
-    address
+    address,
+    iconVoucher,
+    iconDelivery,
+    iconPoint
 }
 
 const TAGS = [
