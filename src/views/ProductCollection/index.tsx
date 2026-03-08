@@ -7,13 +7,14 @@ import Breadcrumb from '@/components/layout/breadcrumb'
 import ProductCard from '@/components/products/ProductCard'
 
 import ProductDetail from './components/ProductDetail'
+import { ProductsCate } from '@/constants/data'
 
 const Index = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb)
 
   useEffect(() => {
     setCrumb({
-      name: '{Tên collection}',
+      name: 'Campaign',
       pathname: '#',
     })
   }, [setCrumb])
@@ -27,7 +28,12 @@ const Index = () => {
         </section>
 
         <section id="product" className="py-4 pt-2 lg:py-6">
-          <ProductCard title="Sản phẩm áp dụng" showTag showSeeMore />
+          <ProductCard 
+            title="Sản phẩm áp dụng" 
+            showTag 
+            showSeeMore 
+            data={ProductsCate}
+          />
         </section>
       </div>
     </div>
