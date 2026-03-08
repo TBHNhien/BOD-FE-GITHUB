@@ -6,7 +6,6 @@ import { Pagination, Autoplay } from "swiper/modules";
 import "./style.css";
 import "swiper/css";
 import "swiper/css/pagination";
-
 import { appImages } from "@/constants/appInfo";
 
 const banners = [
@@ -37,14 +36,17 @@ export default function Banner() {
           0: {
             slidesPerView: 1.1,
             spaceBetween: 16,
+            centeredSlides: true,
           },
           768: {
             slidesPerView: 2,
             spaceBetween: 20,
+            centeredSlides: false,
           },
           1024: {
             slidesPerView: 3,
             spaceBetween: 24,
+            centeredSlides: false,
           },
         }}
       >

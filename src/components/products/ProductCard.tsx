@@ -12,7 +12,7 @@ interface Props{
     showSeeMore?: boolean
     title: string
     isDirectList?: boolean
-    data?: any[]
+    data: any[]
 }
 
 const ProductCard = (props: Props) => {
@@ -39,7 +39,7 @@ const ProductCard = (props: Props) => {
                 <h3 className='text-xl font-bold font-nunito text-[#030712] leading-7'>{title}</h3>
                 {isDirectList ? (
                     <Link
-                        href="#"
+                        href='/product-collection/campaign'
                         className='font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85'
                     >
                         Xem tất cả
