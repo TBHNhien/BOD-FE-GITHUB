@@ -2,6 +2,7 @@
 import ProductAffiliateCard from '@/components/products/ProductAffiliateCard';
 import WhyChoosePinky from '@/components/whyChoose/WhyChoosePinky';
 import Banner from './components/Banner';
+import { Products, ProductsCate } from '@/constants/data';
 
 const index = () => {
   return (
@@ -13,8 +14,9 @@ const index = () => {
 
         <section id='product-eggs'>
           <ProductAffiliateCard 
-            title='Discount'
+            title='Campaign'
             isDirectList
+            data={Products}
           />
         </section>
 
@@ -23,6 +25,7 @@ const index = () => {
             title='Egg Gallery'
             showTag
             showSeeMore
+            data={ProductsCate}
           />
         </section>
       </div>  

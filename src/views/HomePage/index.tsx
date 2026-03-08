@@ -1,38 +1,41 @@
 "use client";
-import ProductCard from '@/components/products/ProductCard';
-import WhyChoosePinky from '@/components/whyChoose/WhyChoosePinky';
-import Banner from './components/Banner';
 
-const index = () => {
-  
+import Banner from "./components/Banner";
+import ProductCard from "@/components/products/ProductCard";
+import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
+import { Products, ProductsCate } from "@/constants/data";
+
+export default function HomePage() {
   return (
-    <div className='bg-[#FFF8F5] w-full'>
-      <div className='container-page flex flex-col gap-10 py-4 min-h-[100vh]'>
-        <section id='banner'>
+    <main className="w-full bg-[#FFF8F5] min-h-screen">
+      <div className="flex flex-col gap-10 py-4">
+        <section id="banner">
           <Banner />
         </section>
 
-        <section id='product-eggs'>
-          <ProductCard 
-            title='Discount'
-            isDirectList
-          />
-        </section>
+        <div className="container-page flex flex-col gap-10 py-4">
+          <section id="product-eggs">
+            <ProductCard 
+              title="Campaign" 
+              isDirectList 
+              data={Products}
+            />
+          </section>
 
-        <section id='product'>
-          <ProductCard 
-            title='Egg Gallery'
-            showTag
-            showSeeMore
-          />
-        </section>
+          <section id="product">
+            <ProductCard
+              title="Egg Gallery"
+              showTag
+              showSeeMore
+              data={ProductsCate}
+            />
+          </section>
 
-        <section id='why-choose-pinky-egg'>
-          <WhyChoosePinky />
-        </section>
-      </div>  
-    </div>
-  )
+          <section id="why-choose-pinky-egg">
+            <WhyChoosePinky />
+          </section>
+        </div>
+      </div>
+    </main>
+  );
 }
-
-export default index

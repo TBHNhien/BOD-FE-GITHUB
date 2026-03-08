@@ -11,6 +11,7 @@ interface Props{
     showSeeMore?: boolean
     title: string
     isDirectList?: boolean
+    data: any
 }
 
 const ProductAffiliateCard = (props: Props) => {
@@ -21,18 +22,11 @@ const ProductAffiliateCard = (props: Props) => {
         showSeeMore = false,
         isDirectList = false,
         title,
+        data
     } = props;
     useEffect(() => {
         const timer = setTimeout(() => {
-            const mockData = Array.from({ length: 8 }).map((_, i) => ({
-                id: i,
-                title: "Trứng gà thuần chay Pinky cao cấp",
-                sold: "341.7K đã bán",
-                price: "50.000đ",
-                oldPrice: "100.000đ",
-                image: appImages.eggs
-            }));
-            setProducts(mockData);
+            setProducts(data);
             setLoading(false);
         }, 300); 
 
@@ -86,7 +80,7 @@ const ProductAffiliateCard = (props: Props) => {
                                 <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
                             </div>
                             <Image 
-                                src={appImages.eggs}
+                                src={item.image}
                                 alt='img-product'
                                 className='rounded-[12px]'
                             />

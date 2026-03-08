@@ -40,8 +40,8 @@ export default function Header() {
               <Image
                 alt="logo"
                 src={appImages.logoMebiFarm}
-                width={64}
-                height={64}
+                width={40}
+                height={40}
               />
             </Link>
             <div className="flex items-center gap-2 shrink-0">
@@ -58,6 +58,7 @@ export default function Header() {
               )}
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
+                onClick={handleShowModalLogin}
               >
                 Đăng nhập/Đăng ký
               </button>
@@ -94,7 +95,7 @@ export default function Header() {
           </div>
         </div>
       ) : (
-        <div className="w-full flex flex-col">
+        <div className="w-full flex flex-col px-4">
           <div className="w-full border-b border-[#E5E5E5]">
             <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between sm:items-center">
               <div className="w-full min-w-0 flex items-center justify-between gap-2 sm:w-[45%]">
@@ -170,7 +171,7 @@ export default function Header() {
                     alt="icon-map-pin"
                   />
                 </div>
-                <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
                 {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
                   Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
                 </h4>

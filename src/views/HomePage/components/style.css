@@ -10,3 +10,16 @@
 .custom-pagination .swiper-pagination-bullet-active {
   background: #EB5E25;
 }
+
+.swiper-slide {
+  transition: transform 0.3s ease;
+}
+
+.swiper-slide-active {
+  transform: scale(1);
+}
+
+.swiper-slide-next,
+.swiper-slide-prev {
+  transform: scale(0.9);
+}

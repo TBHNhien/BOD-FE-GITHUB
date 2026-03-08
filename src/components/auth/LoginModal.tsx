@@ -41,6 +41,7 @@ interface Props {
 export default function LoginModal({ isOpen, onClose }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const { errors, loading, status } = useSelector((state: RootState) => state.auth);
+  const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -56,6 +57,7 @@ export default function LoginModal({ isOpen, onClose }: Props) {
         dispatch(closeAuthModal())
       })
       .catch((e) => {
+        setMsgError(e)
         console.log(e)
       })
   }
@@ -78,7 +80,7 @@ export default function LoginModal({ isOpen, onClose }: Props) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="relative bg-white rounded-[8px] w-[450px] p-6">
+            <div className="relative bg-white rounded-[8px] w-[90%] md:w-[450px] p-6">
               <button
                 className="absolute right-4 top-4 text-gray-600"
                 onClick={onClose}
@@ -190,7 +192,7 @@ export default function LoginModal({ isOpen, onClose }: Props) {
                       </FormItem>
                     )}
                   />
-
+                  {msgError && <p className="text-red-500 text-sm">{msgError}</p>}
                   <Button
                     type="submit"
                     loading={loading}
