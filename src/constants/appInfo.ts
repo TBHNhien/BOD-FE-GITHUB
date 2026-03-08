@@ -27,7 +27,7 @@ import iconClock from "@/public/images/icon/icon-clock.png";
 import banner from "@/public/images/content/banner.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
-import iconX from "@/public/images/icon/x.png";
+import iconX from "@/public/images/icon/icon-x.png";
 import affiliateBanner from "@/public/images/content/affiliate-bg.png";
 import chevronRight from "@/public/images/icon/chevron-right.png";
 import iconGlobe from "@/public/images/icon/globe.png"
