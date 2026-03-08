@@ -40,9 +40,17 @@ const Footer = () => {
             <Link
               className="font-nunito text-sm font-normal text-white"
               href="/privacy"
-            > 
+            >
               Chính sách bảo mật
             </Link>
+            <p className='!px-0 !m-0 !py-1'>
+              <Link
+                className=" text-sm font-normal text-white"
+                href="/affiliate-program"
+              >
+                Tiếp thị liên kết
+              </Link>
+            </p>
           </div>
 
           <div className="space-y-1">
@@ -53,7 +61,7 @@ const Footer = () => {
             <Link
               className="font-nunito text-sm font-normal text-white"
               href="/contact"
-            > 
+            >
               Liên hệ
             </Link>
           </div>
