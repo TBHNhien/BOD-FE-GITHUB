@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
 import { Plus } from 'lucide-react'
@@ -9,6 +8,7 @@ import Breadcrumb from '@/components/layout/breadcrumb'
 import { ConfirmDialog } from '@/components/modal/confirmModal'
 import AddressCard from './components/AddressCard'
 import { deliveryAddresses } from '@/constants/data'
+import Empty from '@/components/empty/Empty'
 
 const DeliveryAddress = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb)
@@ -21,7 +21,6 @@ const DeliveryAddress = () => {
       childName: 'Địa chỉ nhận hàng',
     })
   }, [setCrumb])
-
 
   const handleDeleteClick = (id: number) => {
     setDeleteModalOpen(true)
@@ -73,19 +72,11 @@ const DeliveryAddress = () => {
                 </div>
               ) : (
                 <div className="flex min-h-[500px] w-full flex-col items-center justify-center gap-4 p-4">
-                  <Image
-                    src={appImages.address}
-                    alt="No addresses"
-                    className="h-[120px] w-[120px] object-contain"
+                  <Empty
+                    image={appImages.address}
+                    title="Chưa có địa chỉ"
+                    description="Hãy thêm địa chỉ để mua hàng bạn nhé!"
                   />
-                  <div className="flex flex-col items-center justify-center text-center">
-                    <p className="font-nunito text-base font-normal leading-6 text-[#0A0A0A]">
-                      Chưa có địa chỉ
-                    </p>
-                    <p className="font-nunito text-sm leading-5 text-[#737373]">
-                      Hãy thêm địa chỉ để mua hàng bạn nhé!
-                    </p>
-                  </div>
                 </div>
               )}
             </div>
