@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { voucherSchema, type VoucherFormData, VOUCHER_MESSAGES } from './schemas';
 import { useIsMobile } from '@/hook/useIsMobile';
 import {
   USE_MOCK_CART,
   mockCartItems as initialMockItems,
+  mockVouchers,
   type CartItem,
 } from '@/data/cart';
 import { formatVnd } from './utils';
@@ -14,39 +18,37 @@ import { CartProductList } from '../../components/cart/CartProductList';
 import { CartVoucherSection } from '../../components/cart/CartVoucherSection';
 import { CartOrderSummary } from '../../components/cart/CartOrderSummary';
 import { ConfirmDeleteDialog } from '../../components/cart/ConfirmDeleteDialog';
+import { appImages } from '@/constants/appInfo';
+import Image from 'next/image';
+
+
 
 export default function CartPage() {
   const isMobile = useIsMobile(1024);
   const [windowWidth, setWindowWidth] = useState(0);
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(USE_MOCK_CART ? initialMockItems.map((i) => ({ ...i })) : []);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
+
   const [appliedDiscount, setAppliedDiscount] = useState(0);
-  const [voucherCode, setVoucherCode] = useState('');
-  const [voucherError, setVoucherError] = useState<string | null>(null);
   const [voucherSuccess, setVoucherSuccess] = useState<{
     code: string;
     discountAmount: number;
   } | null>(null);
-  const applyVoucher = (overrideCode?: string) => {
-    const value = (overrideCode ?? voucherCode).trim();
-    setVoucherCode(value);
-    setVoucherError(null);
-    setVoucherSuccess(null);
-    if (!value) {
-      setVoucherError('Vui lòng nhập mã giảm giá.');
-      setAppliedDiscount(0);
-      return;
-    }
-    const isValid = value === 'MAGIAMGIA' || value === 'GIAM20%';
-    if (!isValid) {
-      setVoucherError('Mã giảm giá không hợp lệ. Vui lòng nhập lại.');
-      setAppliedDiscount(0);
-      return;
-    }
-    setAppliedDiscount(20000);
-    setVoucherSuccess({ code: value, discountAmount: 20000 });
-  };
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    formState: { errors },
+    reset,
+  } = useForm<VoucherFormData>({
+    resolver: zodResolver(voucherSchema),
+    defaultValues: {
+      voucherCode: '',
+    },
+  });
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -55,23 +57,17 @@ export default function CartPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  useEffect(() => {
-    if (USE_MOCK_CART) {
-      setItems(initialMockItems.map((i) => ({ ...i })));
-    }
-  }, []);
-
   const summary =
     !USE_MOCK_CART
       ? null
       : (() => {
-          const subtotal = items
-            .filter((i) => i.isAvailable)
-            .reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-          const discount = appliedDiscount;
-          const total = Math.max(0, subtotal - discount);
-          return { subtotal, discount, total };
-        })();
+        const subtotal = items
+          .filter((i) => i.isAvailable)
+          .reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+        const discount = appliedDiscount;
+        const total = Math.max(0, subtotal - discount);
+        return { subtotal, discount, total };
+      })();
 
   const updateQuantity = (id: string, delta: number) => {
     setItems((prev) =>
@@ -97,55 +93,57 @@ export default function CartPage() {
     }
   };
 
+  const onApplyVoucher = (data: VoucherFormData) => {
+    const value = data.voucherCode.trim();
+    const foundVoucher = mockVouchers.find(v => v.code === value);
+
+    if (!foundVoucher) {
+      setError('voucherCode', { message: VOUCHER_MESSAGES.invalid });
+      return;
+    }
+
+    setAppliedDiscount(foundVoucher.discountAmount);
+    setVoucherSuccess({ code: foundVoucher.code, discountAmount: foundVoucher.discountAmount });
+  };
+
+  const handleDismissSuccess = () => {
+    setVoucherSuccess(null);
+    setAppliedDiscount(0);
+    reset();
+  };
+
   return (
-    <div
-      className={`bg-[#FFF8F5] min-h-[55vh] ${isNarrowScreen ? 'w-[343px] mx-auto' : 'w-full'}`}
-    >
-      <div
-        className={`w-full max-w-[1280px] mx-auto ${isMobile ? 'py-4 px-3' : 'py-6 px-4'}`}
-      >
-        <nav
-          className={`flex items-center gap-2 text-gray-500 ${isMobile ? 'text-xs mb-4' : 'text-sm mb-6'}`}
-        >
-          <Link href="/" className="transition-colors">
-            Trang chủ
-          </Link>
-          <span>&gt;</span>
-          <span className="text-[#0A0A0A] font-medium">Giỏ hàng</span>
+    <div className="bg-[#FFF8F5]  min-h-[55vh] w-full">
+      <div className="w-full max-w-[1280px] mx-auto py-4 px-3 md:py-6 md:px-4 xl:px-4">
+        <nav className="flex items-center gap-2 text-sm text-[#737373] !pb-4">
+          <Link href="/" className="hover:text-[#EB5E25] transition-colors">Trang chủ</Link>
+          <Image src={appImages.iconVector} alt="iconVector" width={6} height={6} />
+          <span className="text-[#0A0A0A]">Giỏ hàng</span>
         </nav>
 
         {showEmptyCart ? (
-          <CartEmpty isMobile={isMobile} />
+          <CartEmpty />
         ) : (
-          <div
-            className={`flex gap-6 ${isMobile ? 'flex-col' : 'flex-row'}`}
-          >
+          <div className="flex gap-6 flex-col lg:flex-row">
             <CartProductList
               items={items}
-              isMobile={isMobile}
               formatVnd={formatVnd}
               onUpdateQuantity={updateQuantity}
               onDeleteClick={setPendingDeleteId}
             />
             <div
-              className={`flex flex-col gap-4 ${isMobile ? 'w-full' : 'w-[380px] flex-shrink-0'}`}
+              className="flex flex-col gap-6 w-full min-[1280px]:w-[368px] min-[1280px]:flex-shrink-0"
             >
-              <CartVoucherSection
-                value={voucherCode}
-                onChange={(v) => {
-                  setVoucherCode(v);
-                  setVoucherError(null);
-                }}
-                onApply={() => applyVoucher()}
-                onApplyWithCode={(code) => applyVoucher(code)}
-                error={voucherError}
-                success={voucherSuccess}
-                onDismissSuccess={() => {
-                  setVoucherSuccess(null);
-                  setAppliedDiscount(0);
-                }}
-                formatVnd={formatVnd}
-              />
+              <form onSubmit={handleSubmit(onApplyVoucher)}>
+                <CartVoucherSection
+                  register={register}
+                  setValue={setValue}
+                  errors={errors}
+                  success={voucherSuccess}
+                  onDismissSuccess={handleDismissSuccess}
+                  formatVnd={formatVnd}
+                />
+              </form>
               {summary && (
                 <CartOrderSummary summary={summary} formatVnd={formatVnd} />
               )}

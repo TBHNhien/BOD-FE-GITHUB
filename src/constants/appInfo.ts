@@ -71,6 +71,9 @@ import pac8 from "@/public/images/demo/pac8.png";
 import iconVoucher from "@/public/images/icon/icon-voucher.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconPoint from "@/public/images/icon/icon-point.png";
+import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
+import iconTrash from "@/public/images/icon/iconTrash.png";
+import iconVector from "@/public/images/icon/iconVector.png";
 
 const color = "#FF8500"
 
@@ -149,7 +152,10 @@ const appImages = {
     // end demo
     iconVoucher,
     iconDelivery,
-    iconPoint
+    iconPoint,
+    iconPaymentCod,
+    iconTrash,
+    iconVector,
 }
 
 const TAGS = [

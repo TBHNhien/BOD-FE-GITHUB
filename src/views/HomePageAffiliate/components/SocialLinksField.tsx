@@ -72,7 +72,7 @@ export default function SocialLinksField() {
                                                     className="flex-shrink-0 p-1 hover:bg-gray-200 rounded-md transition-colors"
                                                 >
                                                     <Image
-                                                        src={appImages.icontrash.src}
+                                                        src={appImages.iconTrash.src}
                                                         alt="delete"
                                                         width={20}
                                                         height={20}
