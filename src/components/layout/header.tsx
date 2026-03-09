@@ -7,24 +7,34 @@ import { AppDispatch, RootState } from "@/redux/store/store";
 import { Bell, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import UserMenu from "../auth/UserMenu";
 import { signOut } from "next-auth/react";
 import { logOut } from "@/redux/store/slices/auth/authSlice.reducer";
 import { User } from "@/interface/auth";
+import { useState } from "react";
 
 export default function Header() {
   const isMobile = useIsMobile()
   const dispatch = useDispatch<AppDispatch>();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
+  const router = useRouter();
+
+  const [value, setValue] = useState("");
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
 
   const handleShowModalLogin = () => {
     dispatch(openLogin());
   }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && value.trim()) {
+      router.push(`/product-list/${encodeURIComponent(value.trim())}`);
+    }
+  };
 
   const handleLogOut = async() => {
     await signOut({ callbackUrl: `/` });
@@ -40,8 +50,8 @@ export default function Header() {
               <Image
                 alt="logo"
                 src={appImages.logoMebiFarm}
-                width={64}
-                height={64}
+                width={40}
+                height={40}
               />
             </Link>
             <div className="flex items-center gap-2 shrink-0">
@@ -58,6 +68,7 @@ export default function Header() {
               )}
               <button
                 className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
+                onClick={handleShowModalLogin}
               >
                 Đăng nhập/Đăng ký
               </button>
@@ -94,7 +105,7 @@ export default function Header() {
           </div>
         </div>
       ) : (
-        <div className="w-full flex flex-col">
+        <div className="w-full flex flex-col px-4">
           <div className="w-full border-b border-[#E5E5E5]">
             <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between sm:items-center">
               <div className="w-full min-w-0 flex items-center justify-between gap-2 sm:w-[45%]">
@@ -118,6 +129,9 @@ export default function Header() {
 
                   <input
                     type="text"
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
                     placeholder="Nhập sản phẩm bạn muốn tìm..."
                     className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
                   />
@@ -170,7 +184,7 @@ export default function Header() {
                     alt="icon-map-pin"
                   />
                 </div>
-                <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
                 {/* <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
                   Ấp Bắc, Tân bình, phường Tân Bình, Tphcm.
                 </h4>

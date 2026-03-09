@@ -1,16 +1,21 @@
 "use client";
 
 import { appImages } from '@/constants/appInfo';
+import { formatPrice } from '@/lib/helper';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 import ProductTags from './ProductTags';
 
 interface Props{
     showTag?: boolean
     showSeeMore?: boolean
-    title: string
+    title?: string
     isDirectList?: boolean
+    data: any[]
+    cardClassName?: string
+    discountClassName?: string
+    showTotal?: boolean
 }
 
 const ProductCard = (props: Props) => {
@@ -20,20 +25,15 @@ const ProductCard = (props: Props) => {
         showTag = false,
         showSeeMore = false,
         isDirectList = false,
+        showTotal = true,
         title,
+        data,
+        cardClassName = "min-w-[167px] lg:min-w-[302px] min-h-[251px] lg:min-h-[406px]",
+        discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]"
     } = props;
     useEffect(() => {
         const timer = setTimeout(() => {
-            const mockData = Array.from({ length: 8 }).map((_, i) => ({
-                id: i,
-                title: "Trứng gà thuần chay Pinky cao cấp",
-                slug: "trung-ga-thuan-chay",
-                sold: "341.7K đã bán",
-                price: "50.000đ",
-                oldPrice: "100.000đ",
-                image: appImages.eggs
-            }));
-            setProducts(mockData);
+            setProducts(data);
             setLoading(false);
         }, 300); 
 
@@ -45,12 +45,12 @@ const ProductCard = (props: Props) => {
                 <h3 className='text-xl font-bold font-nunito text-[#030712] leading-7'>{title}</h3>
                 {isDirectList ? (
                     <Link
-                        href="#"
+                        href='/product-collection/campaign'
                         className='font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85'
                     >
                         Xem tất cả
                     </Link>
-                ): <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
+                ): showTotal && <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
             </div>
 
             {showTag && <ProductTags />}
@@ -63,34 +63,38 @@ const ProductCard = (props: Props) => {
                     >
                         <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
                         <div className="p-4 flex flex-col gap-2">
-                        <div className="h-4 bg-gray-200 rounded w-3/4" />
-                        <div className="h-3 bg-gray-200 rounded w-1/2" />
-                        <div className="h-4 bg-gray-200 rounded w-1/3" />
+                            <div className="h-4 bg-gray-200 rounded w-3/4" />
+                            <div className="h-3 bg-gray-200 rounded w-1/2" />
+                            <div className="h-4 bg-gray-200 rounded w-1/3" />
                         </div>
                     </div>
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
+                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
+                                ${cardClassName}
+                            `}
                     >
-                        <div className='lg:min-h-[302px] border-b flex items-center justify-center relative'>
-                            <div
-                                className="absolute top-0 right-0 w-[40px] lg:w-[54px] rounded-[5px] h-[60px] lg:h-[80px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold"
-                                style={{
-                                    backgroundImage: `url(${appImages.discount.src})`,
-                                    backgroundSize: "contain",
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundPosition: "center",
-                                }}
-                            >
-                                <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">-50%</span>
-                                <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
-                            </div>
+                        <div className='border-b flex items-center justify-center relative'>
+                            {item.oldPrice !== 0 && (
+                                <div
+                                    className={`absolute top-0 right-0 rounded-[5px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                    style={{
+                                        backgroundImage: `url(${appImages.discount.src})`,
+                                        backgroundSize: "contain",
+                                        backgroundRepeat: "no-repeat",
+                                        backgroundPosition: "center",
+                                    }}
+                                >
+                                    <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">-50%</span>
+                                    <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
+                                </div>
+                            )}
                             <Link
                                 href={`/product/${item.slug}`}
                             >
                                 <Image 
-                                    src={appImages.eggs}
+                                    src={item.image}
                                     alt='img-product'
                                     className='rounded-[12px]'
                                 />
@@ -104,8 +108,8 @@ const ProductCard = (props: Props) => {
                             </Link>
                             <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
                             <p className='font-nunito font-bold text-base text-[#EB5E25]'>
-                                50.000đ 
-                                <span className='text-[#737373] text-xs line-through font-normal ml-1'>100.000đ</span>
+                                {formatPrice(item.price)}
+                                {item.oldPrice !== 0 && <span className='text-[#737373] text-xs line-through font-normal ml-1'>{formatPrice(item.oldPrice)}</span>}
                             </p>
                         </div>
                     </div>
