@@ -14,8 +14,8 @@ const Breadcrumb = () => {
 
   return (
     <div className="flex flex-col gap-0.5">
-      <div className="flex items-center gap-2 text-xs leading-5 text-black-69">
-        <Link href="/" className="text-sm hover:text-black">
+      <div className="flex items-center gap-2 text-xs leading-5">
+        <Link href="/" className="text-sm text-[#737373] hover:text-black">
           Trang chủ
         </Link>
 
@@ -37,7 +37,7 @@ const Breadcrumb = () => {
             </span>
           </>
         ) : (
-          <span className="text-sm font-semibold text-black">
+          <span className="text-sm font-semibold text-[#0A0A0A]">
             {crumb.name}
           </span>
         )}
