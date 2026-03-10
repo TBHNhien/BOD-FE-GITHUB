@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface ConfirmDeleteDialogProps {
   open: boolean;
@@ -29,33 +22,53 @@ export function ConfirmDeleteDialog({
   confirmLabel = 'Đồng ý',
 }: ConfirmDeleteDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent className="sm:max-w-md rounded-xl border-gray-200">
-        <DialogHeader>
-          <DialogTitle className="text-[#0A0A0A] font-semibold font-sans">
-            {title}
-          </DialogTitle>
-          <DialogDescription className="text-[#0A0A0A] pt-2 font-sans">
-            {description}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="flex flex-row justify-end gap-2 pt-6 sm:pt-6">
-          <button
-            type="button"
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div
+            className="fixed inset-0 bg-black/40 z-40"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={onClose}
-            className="rounded-lg border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          />
+
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
           >
-            {cancelLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className="rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
-          >
-            {confirmLabel}
-          </button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+            <div className="relative bg-white rounded-xl w-[90%] md:w-[512px] md:h-[156px] !p-6 md:!p-6 shadow-lg">
+              <div className="space-y-2">
+                <h2 className="text-[#0A0A0A] font-semibold font-sans text-lg">
+                  {title}
+                </h2>
+                <p className="text-[#0A0A0A] pt-1 pb-2 font-sans text-sm">
+                  {description}
+                </p>
+              </div>
+
+              <div className="flex flex-row justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-[58px] h-[36px] rounded-[8px] bg-[#F4F4F5] !px-4 !py-2 text-sm font-medium text-[#0A0A0A]] hover:bg-gray-200"
+                >
+                  {cancelLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={onConfirm}
+                  className="w-[78px] h-[36px] rounded-[8px] bg-[#EB5E25] !px-4 !py-2 text-sm font-medium text-[#FEF2F2] hover:bg-[#d4521f]"
+                >
+                  {confirmLabel}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 }

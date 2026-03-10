@@ -1,49 +1,36 @@
 'use client';
 
-import type { CartItem } from '@/data/cart';
+import type { CartItem } from '@/views/CartPage/types/types';
 import { CartItemRow } from './CartItemRow';
 
 interface CartProductListProps {
   items: CartItem[];
-  isMobile: boolean;
   formatVnd: (value: number) => string;
   onUpdateQuantity: (id: string, delta: number) => void;
   onDeleteClick: (id: string) => void;
 }
 
-export function CartProductList({
-  items,
-  isMobile,
-  formatVnd,
-  onUpdateQuantity,
-  onDeleteClick,
-}: CartProductListProps) {
-  const gridCols = 'grid grid-cols-[1fr_120px_140px] gap-4';
-
+export function CartProductList({ items, formatVnd, onUpdateQuantity, onDeleteClick }: CartProductListProps) {
   return (
-    <div
-      className={`bg-white !rounded-[8px] border border-gray-200 shadow-sm h-fit ${isMobile ? 'p-4 flex-1' : 'p-8 flex-1'}`}
-    >
-      {isMobile ? (
-        <div className="border-b-[1px] border-black  px-0 font-sans">
-          <p className="font-semibold text-[#0A0A0A] mb-4 text-sm">Sản phẩm ({items.length})</p>
-        </div>
-      ) : (
-        <div className={`${gridCols} items-center pb-4 border-b border-gray-200 font-sans text-sm font-medium text-gray-600`}>
-          <div className="font-semibold text-[#0A0A0A] font-sans ">
-            <p>Sản phẩm ({items.length})</p>
-          </div>
-          <div className="text-center">Số lượng</div>
-          <div className="text-center">Thành tiền</div> 
-        </div>
-      )}
+    <div className="bg-white min-[1280px]:!w-[856px] !rounded-[8px] ring-1 ring-gray-200 shadow-sm h-fit !px-4 !pt-3 lg:!pb-[15px] flex-1 min-[1280px]:flex-none">
 
-      <ul className={`${isMobile ? 'space-y-4' : ''}`}>
+      <div className="border-b-[1px] border-gray-200 -mx-4 px-4 pb-4 font-sans lg:hidden">
+        <p className="font-semibold text-[#0A0A0A]  text-sm">Sản phẩm ({items.length})</p>
+      </div>
+
+      <div className="hidden lg:grid lg:grid-cols-[1fr_120px_140px] gap-4 !pb-3 border-b border-gray-200 font-sans -mx-4 px-4">
+        <div className="font-semibold text-[16px] text-[#000000]">
+          <p>Sản phẩm ({items.length})</p>
+        </div>
+        <div className="text-center text-[16px] text-[#737373]">Số lượng</div>
+        <div className="text-right pr-10 text-[16px] text-[#737373]">Thành tiền</div>
+      </div>
+
+      <ul className="flex flex-col gap-4 pt-4 lg:gap-4 lg:!pt-2 lg:!pb-3">
         {items.map((item) => (
           <CartItemRow
             key={item.id}
             item={item}
-            isMobile={isMobile}
             formatVnd={formatVnd}
             onUpdateQuantity={onUpdateQuantity}
             onDeleteClick={onDeleteClick}
