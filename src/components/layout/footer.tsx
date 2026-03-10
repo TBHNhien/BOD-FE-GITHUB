@@ -83,25 +83,45 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className='flex flex-col gap-2'>
+            <div className='hidden lg:flex flex-col gap-2'>
               <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
-              <div className="flex gap-2 ">
+              <div className="flex gap-2">
                 <Image
                   src={appImages.googlePlay}
                   alt="google-play"
                   width={195.5}
                   height={50.814815521240234}
-                  className="!w-[172px] xs:!w-[167px] xsm:!w-[195.5px] md:!w-[180px] lg:!w-[95px] xl:!w-[108px] 2xl:!w-[127px]"
+                  className="w-full max-w-[95px] xl:max-w-[108px] 2xl:max-w-[127px]"
                 />
                 <Image
                   src={appImages.appleStore}
                   alt="app-store"
                   width={195.5}
                   height={50.814815521240234}
-                  className="!w-[172px] xs:!w-[167px] xsm:!w-[195.5px] md:!w-[180px] lg:!w-[95px] xl:!w-[108px] 2xl:!w-[127px]"
+                  className="w-full max-w-[95px] xl:max-w-[108px] 2xl:max-w-[127px]"
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="lg:hidden flex flex-col gap-2 w-full">
+          <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
+          <div className="flex gap-3">
+            <Image
+              src={appImages.googlePlay}
+              alt="google-play"
+              width={195.5}
+              height={50.814815521240234}
+              className="flex-1 w-0 min-w-0"
+            />
+            <Image
+              src={appImages.appleStore}
+              alt="app-store"
+              width={195.5}
+              height={50.814815521240234}
+              className="flex-1 w-0 min-w-0"
+            />
           </div>
         </div>
 

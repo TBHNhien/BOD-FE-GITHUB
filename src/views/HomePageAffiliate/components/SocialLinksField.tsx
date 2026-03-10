@@ -5,7 +5,7 @@ import { useFieldArray, useFormContext } from 'react-hook-form';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { AffiliateFormValues } from '../types/types';
-import { showMaxLinksToast } from '@/components/toast/CustomToast';
+import { showCustomToast } from '@/components/toast/CustomToast';
 import { PLATFORMS } from '../contants/platforms';
 import PlatformLinkItem from '@/components/form/PlatformLinkItem';
 import { addLinkUrlSchema } from '@/views/HomePageAffiliate/schemas';
@@ -42,7 +42,7 @@ export default function SocialLinksField() {
                             icon={platform.icon}
                             name={platform.name}
                             isMaxLinks={isMaxLinks}
-                            onMaxLinksReached={showMaxLinksToast}
+                            onMaxLinksReached={() => showCustomToast({ message: 'Chỉ được thêm đối đa 10 liên kết', type: 'error' })}
                             onAdd={(url) => append({ platform: platform.id, url })}
                             validate={validateLink}
                         >

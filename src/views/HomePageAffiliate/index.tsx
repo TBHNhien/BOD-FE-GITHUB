@@ -8,7 +8,7 @@ import { AffiliateFormValues } from './types/types';
 import SocialLinksField from './components/SocialLinksField';
 import PersonalInfoSection from './components/PersonalInfoSection';
 import Link from 'next/link';
-import { showMinLinksToast } from '@/components/toast/CustomToast';
+import { showCustomToast } from '@/components/toast/CustomToast';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store/store';
 import { useRouter } from 'next/navigation';
@@ -41,7 +41,7 @@ export default function AffiliateMain() {
     const onError = () => {
         const links = methods.getValues('links');
         if (!links || links.length === 0) {
-            showMinLinksToast();
+            showCustomToast({ message: 'Thêm ít nhất một liên kết', type: 'error' });
         }
     };
 
