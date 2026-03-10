@@ -1,0 +1,110 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import OTPInput from "@/components/ui/otp-input"
+import { useEffect, useState } from "react"
+
+interface Props {
+  phone: string
+  onVerify: (otp: string) => void
+  onResend?: () => void
+  onSwitchLogin?: () => void
+}
+
+export default function RegisterOtpStep({
+  phone,
+  onVerify,
+  onResend,
+  onSwitchLogin
+}: Props) {
+
+    const [otp, setOtp] = useState("")
+    const [timeLeft, setTimeLeft] = useState(59)
+
+    useEffect(() => {
+        if (timeLeft <= 0) 
+            return
+
+        const timer = setInterval(() => {
+            setTimeLeft(prev => prev - 1)
+        }, 1000)
+        return () => clearInterval(timer)
+    }, [timeLeft])
+
+    const handleResend = () => {
+        setTimeLeft(59)
+        onResend?.()
+    }
+
+    const handleSubmit = () => {
+        if (otp.length !== 4) 
+            return
+        onVerify(otp)
+    }
+
+    return (
+        <div className="flex flex-col items-center">
+            <h2 className="text-lg font-bold text-center mb-4 text-[#0A0A0A]">
+                Đăng ký
+            </h2>
+            <p className="text-center text-[#737373] text-sm font-normal">
+                Mã xác thực đã được gửi đến số điện thoại
+            </p>
+            <p className="font-bold text-center text-[#737373]">
+                +{phone}
+            </p>
+            <p className="text-center text-[#737373] text-sm mb-6">
+                Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
+            </p>
+
+            <OTPInput
+                value={otp}
+                onChange={setOtp}
+            />
+            <p className="text-sm text-[#0A0A0A] font-normal mt-3">
+                Không nhận được mã?{" "}
+                {timeLeft > 0 ? (
+                    <span className="text-[#EB5E25] font-medium">
+                        Gửi lại mã ({timeLeft})
+                    </span>
+                ) : (
+                    <button
+                        onClick={handleResend}
+                        className="text-[#EB5E25] font-bold"
+                    >
+                        Gửi lại mã
+                    </button>
+                )}
+
+            </p>
+            <Button
+                onClick={handleSubmit}
+                disabled={otp.length < 4}
+                className="w-full mt-6 h-11 rounded-[8px] bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-[#FAFAFA] text-sm font-medium cursor-pointer"
+            >
+                Tiếp Tục
+            </Button>
+            <p className="text-center text-sm mt-5">
+                Đã có tài khoản?{" "}
+                <span
+                    className="text-[#EB5E25] font-medium cursor-pointer"
+                    onClick={onSwitchLogin}
+                >
+                    Đăng nhập
+                </span>
+            </p>
+
+            <p className="mt-3 text-center text-xs text-[#737373]">
+                Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
+                <a href="/privacy" target="_blank" className="text-[#3B82F6]">
+                    Điều khoản dịch vụ
+                </a>{" "}
+                &{" "}
+                <a href="/privacy" target="_blank" className="text-[#3B82F6]">
+                    Chính sách bảo mật
+                </a>
+            </p>
+
+        </div>
+    )
+}

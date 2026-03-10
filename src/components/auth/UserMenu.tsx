@@ -5,6 +5,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { appImages } from "@/constants/appInfo";
 import { Arrow } from "@radix-ui/react-hover-card"
 import Link from "next/link";
+import { StaticImageData } from "next/image";
 
 interface Props {
   name?: string;
@@ -17,6 +18,7 @@ interface MenuItemProps {
   href?: string;
   onClick?: () => void;
   danger?: boolean;
+  icon?: StaticImageData;
 }
 
 
@@ -55,44 +57,67 @@ export default function UserMenu(props: Props) {
                 </div>
 
                 <div className="py-2 text-sm">
-                    <MenuItem label="Tài khoản" href="#"/>
-                    <MenuItem label="Thông tin cá nhân" href="#"/>
-                    <MenuItem label="Địa chỉ nhận hàng" href="#"/>
-                    <MenuItem label="Đơn hàng của tôi" href="#"/>
-                    <MenuItem label="Quản lý thanh toán" href="#"/>
-                    <MenuItem label="Đăng ký định kỳ" href="#"/>
-                    <MenuItem label="Quy chế xếp hạng" href="#"/>
-                    <MenuItem label="Lịch sử điểm thưởng" href="#"/>
-                    <MenuItem label="Voucher" href="#"/>
+                    <h3 className="px-4 font-bold text-[#737373]">Tài khoản</h3>
+                    <div className="px-2">
+                        <MenuItem label="Thông tin cá nhân" href="#" icon={appImages.CircleUser}/>
+                        <MenuItem label="Địa chỉ nhận hàng" href="#" icon={appImages.iconMapPin}/>
+                        <MenuItem label="Đơn hàng của tôi" href="#" icon={appImages.ShoppingCart}/>
+                        <MenuItem label="Quản lý thanh toán" href="#" icon={appImages.CreditCard}/>
+                        <MenuItem label="Đăng ký định kỳ" href="#" icon={appImages.Repeat}/>
+                        <MenuItem label="Quy chế xếp hạng" href="#" icon={appImages.Crown}/>
+                        <MenuItem label="Lịch sử điểm thưởng" href="#" icon={appImages.History}/>
+                        <MenuItem label="Voucher" href="#" icon={appImages.TicketPercent}/>
+                    </div>
 
                     <div className="border-t my-2" />
-
-                    <MenuItem label="Câu hỏi thường gặp" href="#"/>
-                    <MenuItem label="Thông báo" href="#"/>
-                    <MenuItem 
-                        label="Đăng xuất" 
-                        danger 
-                        onClick={onLogOut}
-                    />
+                    <h3 className="px-4 font-bold text-[#737373]">Thông tin chung</h3>
+                    <div className="px-2">
+                        <MenuItem label="Câu hỏi thường gặp" href="#" icon={appImages.CircleHelp}/>
+                        <MenuItem label="Thông báo" href="#" icon={appImages.Bell}/>
+                        <MenuItem 
+                            icon={appImages.LogOut}
+                            label="Đăng xuất" 
+                            danger 
+                            onClick={onLogOut}
+                        />
+                    </div>
                 </div>
             </HoverCardContent>
         </HoverCard>
     );
 }
 
-function MenuItem({ label, href, onClick, danger }: MenuItemProps) {
-    const className = `px-4 py-2 cursor-pointer hover:bg-gray-100 cursor-pointer flex items-center ${danger ? "text-red-500" : "text-gray-700"}`;
+function MenuItem({ label, href, onClick, danger, icon }: MenuItemProps) {
+    const className = `py-2 cursor-pointer flex items-center ${danger ? "text-red-500" : "text-gray-700"}`;
 
     if (href) {
         return (
-            <Link href={href} className={className}>
-                {label}
-            </Link>
+            <div className="flex items-center px-4 gap-2 hover:bg-gray-100 ">
+                {icon && (
+                    <div className="w-4 h-4">
+                        <Image 
+                            src={icon}
+                            alt="icon"
+                        />
+                    </div>
+                )}
+                <Link href={href} className={className}>
+                    {label}
+                </Link>
+            </div>
         );
     }
 
     return (
-        <button onClick={onClick} className={`${className} w-full text-left`}>
+        <button onClick={onClick} className={`${className} w-full text-left px-4 flex gap-2`}>
+            {icon && (
+                    <div className="w-4 h-4">
+                        <Image 
+                            src={icon}
+                            alt="icon"
+                        />
+                    </div>
+                )}
             {label}
         </button>
     );

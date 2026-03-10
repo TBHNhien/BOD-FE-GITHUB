@@ -6,6 +6,18 @@ class AuthenticationApi {
         const url = `${ApiRouters.AUTHENTICATION}/login`;
         return await callApi(url, data, 'post');
     }
+    sendOTP = async(data: any) => {
+        const url = `${ApiRouters.AUTHENTICATION}/send-otp`;
+        return await callApi(url, data, 'post')
+    }
+    verifyOTP = async(data: any) => {
+        const url = `${ApiRouters.AUTHENTICATION}/verify-otp`;
+        return await callApi(url, data, 'post')
+    }
+    register = async(data: any) => {
+        const url = `${ApiRouters.AUTHENTICATION}/register`;
+        return await callApi(url, data, 'post');
+    }
 }
 const authenticationapi = new AuthenticationApi();
 export default authenticationapi;
