@@ -46,14 +46,14 @@ const ProductInfo = () => {
 
                         <div className="flex-1">
                             <button
-                                className="w-full h-[40px] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] font-nunito text-sm font-medium"
+                                className="w-full h-[40px] flex items-center font-nunitos cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] font-nunito text-sm font-medium"
                                 onClick={() => console.log("okee")}
                             >
                                 Thêm vào giỏ hàng
                             </button>
                         </div>
                     </div>
-                    <button className='w-full h-[40px] flex items-center font-nunito cursor-pointer justify-center border bg-[#EB5E25] rounded-[8px] hover:opacity-85 text-white font-nunito text-sm font-medium'>Mua ngay</button>
+                    <button className='w-full h-[40px] flex items-center font-nunitos cursor-pointer justify-center border bg-[#EB5E25] rounded-[8px] hover:opacity-85 text-white font-nunito text-sm font-medium'>Mua ngay</button>
                     </div>
                 )}
                 

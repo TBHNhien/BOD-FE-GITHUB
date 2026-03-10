@@ -12,7 +12,7 @@ interface CartProductListProps {
 
 export function CartProductList({ items, formatVnd, onUpdateQuantity, onDeleteClick }: CartProductListProps) {
   return (
-    <div className="bg-white min-[1280px]:!w-[856px] !rounded-[8px] ring-1 ring-gray-200 shadow-sm h-fit !px-4 !pt-3 lg:!pb-[15px] flex-1 min-[1280px]:flex-none">
+    <div className="bg-white min-[1280px]:!w-[856px] !rounded-[8px] ring-1 ring-gray-200 ipadProLarge:!pb-10 xl:!pb-10 xl1226:!pb-[15px]  shadow-sm h-fit !px-4 !pt-3 !pb-4 lg:!pb-10 flex-1 min-[1280px]:flex-none">
 
       <div className="border-b-[1px] border-gray-200 -mx-4 px-4 pb-4 font-sans lg:hidden">
         <p className="font-semibold text-[#0A0A0A]  text-sm">Sản phẩm ({items.length})</p>

@@ -13,6 +13,7 @@ import {
   type CartItem,
 } from '@/data/cart';
 import { formatVnd } from './utils';
+import { showCustomToast } from '@/components/toast/CustomToast';
 import { CartEmpty } from '../../components/cart/CartEmpty';
 import { CartProductList } from '../../components/cart/CartProductList';
 import { CartVoucherSection } from '../../components/cart/CartVoucherSection';
@@ -41,6 +42,7 @@ export default function CartPage() {
     handleSubmit,
     setValue,
     setError,
+    trigger,
     formState: { errors },
     reset,
   } = useForm<VoucherFormData>({
@@ -102,19 +104,22 @@ export default function CartPage() {
       return;
     }
 
+
     setAppliedDiscount(foundVoucher.discountAmount);
     setVoucherSuccess({ code: foundVoucher.code, discountAmount: foundVoucher.discountAmount });
+    showCustomToast({ message: 'Đã thêm voucher thành công', type: 'success' });
   };
 
   const handleDismissSuccess = () => {
     setVoucherSuccess(null);
     setAppliedDiscount(0);
     reset();
+    showCustomToast({ message: 'Đã xóa voucher thành công', type: 'success' });
   };
 
   return (
-    <div className="bg-[#FFF8F5]  min-h-[55vh] w-full">
-      <div className="w-full max-w-[1280px] mx-auto py-4 px-3 md:py-6 md:px-4 xl:px-4">
+    <div className="bg-[#FFF8F5] w-full">
+      <div className="w-full max-w-[1280px] mx-auto py-4 px-3 md:py-4 md:px-4 xl:px-4">
         <nav className="flex items-center gap-2 text-sm text-[#737373] !pb-4">
           <Link href="/" className="hover:text-[#EB5E25] transition-colors">Trang chủ</Link>
           <Image src={appImages.iconVector} alt="iconVector" width={6} height={6} />
@@ -132,15 +137,17 @@ export default function CartPage() {
               onDeleteClick={setPendingDeleteId}
             />
             <div
-              className="flex flex-col gap-6 w-full min-[1280px]:w-[368px] min-[1280px]:flex-shrink-0"
+              className="flex flex-col gap-6 w-full lg:w-[400px] lg:flex-shrink-0"
             >
               <form onSubmit={handleSubmit(onApplyVoucher)}>
                 <CartVoucherSection
                   register={register}
                   setValue={setValue}
+                  trigger={trigger}
                   errors={errors}
                   success={voucherSuccess}
                   onDismissSuccess={handleDismissSuccess}
+                  onSubmit={handleSubmit(onApplyVoucher)}
                   formatVnd={formatVnd}
                 />
               </form>
