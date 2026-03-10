@@ -71,9 +71,18 @@ import pac8 from "@/public/images/demo/pac8.png";
 import iconVoucher from "@/public/images/icon/icon-voucher.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconPoint from "@/public/images/icon/icon-point.png";
-import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
-import iconTrash from "@/public/images/icon/iconTrash.png";
-import iconVector from "@/public/images/icon/iconVector.png";
+import CircleUser from "@/public/images/icon/account/CircleUser.png";
+import LogOut from "@/public/images/icon/account/LogOut.png";
+import ShoppingCart from "@/public/images/icon/account/ShoppingCart.png";
+import CreditCard from "@/public/images/icon/account/CreditCard.png";
+import Repeat from "@/public/images/icon/account/Repeat.png";
+import Crown from "@/public/images/icon/account/Crown.png";
+import History from "@/public/images/icon/account/History.png";
+import TicketPercent from "@/public/images/icon/account/TicketPercent.png";
+import CircleHelp from "@/public/images/icon/account/CircleHelp.png";
+import Bell from "@/public/images/icon/account/Bell.png";
+import iconMailSignIn from "@/public/images/icon/account/Mail.png";
+
 
 const color = "#FF8500"
 
@@ -153,9 +162,17 @@ const appImages = {
     iconVoucher,
     iconDelivery,
     iconPoint,
-    iconPaymentCod,
-    iconTrash,
-    iconVector,
+    CircleUser,
+    LogOut,
+    ShoppingCart,
+    CreditCard,
+    Repeat,
+    Crown,
+    History,
+    TicketPercent,
+    CircleHelp,
+    Bell,
+    iconMailSignIn
 }
 
 const TAGS = [

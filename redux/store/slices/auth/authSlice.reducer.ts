@@ -51,6 +51,10 @@ export const authSlice = createSlice({
             state.errors = '';
             removeTokenAuth();
             saveAuthToStorage(state);
+        },
+        setOtpSuccess: (state) => {
+            state.loading = false;
+            state.errors = null;
         }
     }
 })
@@ -62,5 +66,6 @@ export const {
     updateInformation,
     logOut,
     setLoading,
+    setOtpSuccess,
 } = actions;
 export default reducer;

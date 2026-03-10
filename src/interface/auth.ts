@@ -30,3 +30,10 @@ export interface User {
   isActivated: boolean
   createdStoreId: any
 }
+
+export interface UserRegister {
+  token: string,
+  phone: string,
+  email: string,
+  password: string
+}

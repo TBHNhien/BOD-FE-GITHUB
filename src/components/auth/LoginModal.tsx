@@ -35,10 +35,11 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 interface Props {
   isOpen: boolean;
+  onSwitchRegister: () => void;
   onClose: () => void;
 }
 
-export default function LoginModal({ isOpen, onClose }: Props) {
+export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const { errors, loading, status } = useSelector((state: RootState) => state.auth);
   const [msgError, setMsgError] = useState("");
@@ -205,7 +206,7 @@ export default function LoginModal({ isOpen, onClose }: Props) {
 
               <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5">
                 Chưa có tài khoản?{" "}
-                <span className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85">
+                <span className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85" onClick={onSwitchRegister}>
                   Đăng ký ngay
                 </span>
               </p>
