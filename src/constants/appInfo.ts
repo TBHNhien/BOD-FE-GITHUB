@@ -82,6 +82,9 @@ import TicketPercent from "@/public/images/icon/account/TicketPercent.png";
 import CircleHelp from "@/public/images/icon/account/CircleHelp.png";
 import Bell from "@/public/images/icon/account/Bell.png";
 import iconMailSignIn from "@/public/images/icon/account/Mail.png";
+import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
+import iconTrash from "@/public/images/icon/iconTrash.png";
+import iconVector from "@/public/images/icon/iconVector.png";
 
 
 const color = "#FF8500"
@@ -172,7 +175,10 @@ const appImages = {
     TicketPercent,
     CircleHelp,
     Bell,
-    iconMailSignIn
+    iconMailSignIn,
+    iconPaymentCod,
+    iconTrash,
+    iconVector,
 }
 
 const TAGS = [
