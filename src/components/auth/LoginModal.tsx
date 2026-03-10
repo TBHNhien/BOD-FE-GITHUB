@@ -83,7 +83,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
           >
             <div className="relative bg-white rounded-[8px] w-[90%] md:w-[450px] p-6">
               <button
-                className="absolute right-4 top-4 text-gray-600"
+                className="absolute right-4 top-4 text-gray-600 w-4 h-4"
                 onClick={onClose}
               >
                 ✕
@@ -98,24 +98,24 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                 />
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-4 h-[2px]" />
 
-              <h2 className="text-center text-lg font-bold mb-6">
+              <h2 className="text-center text-lg font-bold mb-4 md:mb-6 leading-7">
                 Đăng nhập
               </h2>
 
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-5"
+                  className="space-y-4"
                 >
                   <FormField
                     control={form.control}
                     name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <label className="text-sm font-medium">
-                          Số điện thoại*
+                    render={({ field, fieldState }) => (
+                      <FormItem >
+                        <label className="block h-[14px] text-sm font-medium leading-[14px]">
+                          Số điện thoại<span className="text-[#DC2626]">*</span>
                         </label>
 
                         <FormControl>
@@ -124,18 +124,21 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                               <Image 
                                 src={appImages.iconPhoneLogin}
                                 alt="icon-phone"
+                                className="w-4 h-4"
                               />
                             </div>
 
                             <Input
                               {...field}
                               placeholder="Nhập số điện thoại"
-                              className="pl-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                              className={`pl-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] 
+                                ${fieldState.error ? "border-[#DC2626]" : ""}
+                                `}
                             />
                           </div>
                         </FormControl>
 
-                        <FormMessage />
+                        <FormMessage className="text-[#DC2626] leading-5 font-normal" />
                       </FormItem>
                     )}
                   />
@@ -143,16 +146,16 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                   <FormField
                     control={form.control}
                     name="password"
-                    render={({ field }) => (
+                    render={({ field, fieldState }) => (
                       <FormItem>
                         <div className="flex justify-between">
-                          <label className="text-sm font-medium">
-                            Mật khẩu*
+                          <label className="block h-[14px] text-sm font-medium leading-[14px]">
+                            Mật khẩu<span className="text-[#DC2626]">*</span>
                           </label>
 
                           <button
                             type="button"
-                            className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium"
+                            className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium h-[14px]"
                           >
                             Quên mật khẩu?
                           </button>
@@ -164,13 +167,16 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                               <Image 
                                 src={appImages.iconLock}
                                 alt="icon-phone"
+                                className="w-4 h-4"
                               />
                             </div>
                             <Input
                               {...field}
                               type={showPassword ? "text" : "password"}
                               placeholder="Nhập mật khẩu"
-                              className="pl-9 pr-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                              className={`pl-9 pr-9 h-10 rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] ${
+                                fieldState.error ? "border-[#DC2626]" : "border-[#E5E5E5]"
+                              }`}
                             />
 
                             <button
@@ -181,15 +187,15 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                               className="absolute right-3 top-3"
                             >
                               {showPassword ? (
-                                <Eye size={18} />
+                                <Eye size={16} className="text-[#737373]" />
                               ) : (
-                                <EyeOff size={18} />
+                                <EyeOff size={16} className="text-[#737373]" />
                               )}
                             </button>
                           </div>
                         </FormControl>
 
-                        <FormMessage />
+                        <FormMessage className="text-[#DC2626] leading-5 font-normal"/>
                       </FormItem>
                     )}
                   />
@@ -197,14 +203,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                   <Button
                     type="submit"
                     loading={loading}
-                    className="w-full h-12 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-sm"
+                    className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-sm"
                   >
                     Đăng nhập
                   </Button>
                 </form>
               </Form>
 
-              <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5">
+              <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5 leading-5">
                 Chưa có tài khoản?{" "}
                 <span className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85" onClick={onSwitchRegister}>
                   Đăng ký ngay
