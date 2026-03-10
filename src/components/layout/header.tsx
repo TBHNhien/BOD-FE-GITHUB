@@ -66,12 +66,22 @@ export default function Header() {
                   <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                 </Link>
               )}
-              <button
-                className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
-                onClick={handleShowModalLogin}
-              >
-                Đăng nhập/Đăng ký
-              </button>
+              {
+                !auth ? (
+                  <button
+                    className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-xs md:text-sm font-medium whitespace-nowrap"
+                    onClick={handleShowModalLogin}
+                  >
+                    Đăng nhập/Đăng ký
+                  </button>
+                ) :(
+                  <UserMenu 
+                    name={auth.fullName}
+                    avatar={auth.avatar}
+                    onLogOut={handleLogOut}
+                  />
+                )
+              }
             </div>
           </div>
 
@@ -120,7 +130,7 @@ export default function Header() {
               </div>
 
               <div className="w-full sm:w-[55%] h-auto sm:h-[50px] flex gap-2 sm:gap-3 items-center min-w-0">
-                <div className="flex-1 min-w-0 h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
+                <div className="flex-1 min-w-0 max-w-[512px]  h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
                   <Image
                     src={appImages.iconSearch}
                     alt="search"
@@ -157,7 +167,7 @@ export default function Header() {
                   <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
                     <div className="w-full h-full flex items-center justify-center cursor-pointer">
                       <button
-                        className="flex items-center text-[#EB5E25] cursor-pointer text-sm font-medium hover:opacity-95"
+                        className="flex items-center text-[#EB5E25] cursor-pointer text-xs md:text-sm font-medium hover:opacity-95"
                         onClick={handleShowModalLogin}
                       >
                         Đăng nhập/Đăng ký
