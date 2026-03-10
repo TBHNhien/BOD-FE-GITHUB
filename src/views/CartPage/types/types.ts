@@ -14,3 +14,9 @@ export interface CartSummary {
   discount: number;
   total: number;
 }
+
+export interface Voucher {
+  code: string;
+  description: string;
+  discountAmount: number;
+}

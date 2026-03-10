@@ -3,6 +3,7 @@ import QuantitySelector from '@/components/quantityComponent/QuantityComponent';
 import { formatPrice } from '@/lib/helper';
 import React, { useState } from 'react'
 import ProductBenefits from './ProductBenefits';
+import { FileCheck } from 'lucide-react';
 
 const ProductInfo = () => {
     const unitPrice = 887241;
@@ -104,6 +105,14 @@ const ProductInfo = () => {
                     <div>
                         <ProductBenefits />
                     </div>
+                </div>
+
+                <hr className='bg-[#E5E5E5] w-full h-[1px]'/>
+                <div className="flex gap-2 text-[#EB5E25] items-center cursor-pointer">
+                    <FileCheck className='w-4 h-4 '/>
+                    <p className="text-xs md:text-sm leading-4 md:leading-5">
+                        Xem giấy công bố sản phẩm
+                    </p>
                 </div>
 
             </div>

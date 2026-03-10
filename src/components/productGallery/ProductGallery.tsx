@@ -14,7 +14,7 @@ export default function ProductGallery(props: Props) {
 
     return (
         <div className="w-full flex flex-col gap-2">
-            <div className="relative w-full aspect-[4/3] rounded-[8px] overflow-hidden">
+            <div className="relative w-full md:h-[441px] aspect-[4/3] rounded-[8px] overflow-hidden">
                 <Image
                     src={images[activeIndex]}
                     alt="product"

@@ -124,7 +124,7 @@ export default function Header() {
                   <Image
                     src={appImages.iconSearch}
                     alt="search"
-                    className="w-3 h-3 opacity-60"
+                    className="w-4 h-4 opacity-60"
                   />
 
                   <input
@@ -133,7 +133,7 @@ export default function Header() {
                     onChange={(e) => setValue(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="Nhập sản phẩm bạn muốn tìm..."
-                    className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
+                    className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
                   />
                 </div>
 
