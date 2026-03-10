@@ -1,5 +1,5 @@
 .custom-pagination .swiper-pagination-bullet {
-  width: 24px;
+  width: 16px;
   height: 3px;
   border-radius: 1px;
   background: #f3c8b4;
@@ -8,6 +8,7 @@
 }
 
 .custom-pagination .swiper-pagination-bullet-active {
+  width: 24px;
   background: #EB5E25;
 }
 
