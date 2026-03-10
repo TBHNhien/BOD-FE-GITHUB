@@ -46,7 +46,8 @@ export default function QuantitySelector({ value, min, max, onChange }: Props) {
         <div className="flex items-center h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
             <button
                 onClick={decrease}
-                className="w-[40px] h-full flex items-center justify-center text-gray-600"
+                disabled={value <= (min ?? 1)}
+                className="w-[40px] h-full flex items-center justify-center text-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Minus size={16} />
             </button>
@@ -64,7 +65,8 @@ export default function QuantitySelector({ value, min, max, onChange }: Props) {
 
             <button
                 onClick={increase}
-                className="w-[40px] h-full flex items-center justify-center text-gray-700"
+                disabled={value >= (max ?? 99)}
+                className="w-[40px] h-full flex items-center justify-center text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Plus size={16} />
             </button>

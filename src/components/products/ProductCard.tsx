@@ -75,10 +75,10 @@ const ProductCard = (props: Props) => {
                                 ${cardClassName}
                             `}
                     >
-                        <div className='border-b flex items-center justify-center relative'>
+                        <div className='flex items-center justify-center relative'>
                             {item.oldPrice !== 0 && (
                                 <div
-                                    className={`absolute top-0 right-0 rounded-[5px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                    className={`absolute top-0 right-0 rounded-r-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
                                     style={{
                                         backgroundImage: `url(${appImages.discount.src})`,
                                         backgroundSize: "contain",
@@ -96,17 +96,17 @@ const ProductCard = (props: Props) => {
                                 <Image 
                                     src={item.image}
                                     alt='img-product'
-                                    className='rounded-[12px]'
+                                    className='rounded-[12px] md:h-[302px] border-b rounded-b-none'
                                 />
                             </Link>
                         </div>  
-                        <div className='p-[10px] flex flex-col gap-1'>
+                        <div className='p-4 flex flex-col gap-1'>
                             <Link
                                 href={`/product/${item.slug}`}
                             >
                                 <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer'>{item.title}</p>
                             </Link>
-                            <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
+                            <p className='text-xs font-nunito text-[#737373] font-normal leading-4'>341.7K đã bán</p>
                             <p className='font-nunito font-bold text-base text-[#EB5E25]'>
                                 {formatPrice(item.price)}
                                 {item.oldPrice !== 0 && <span className='text-[#737373] text-xs line-through font-normal ml-1'>{formatPrice(item.oldPrice)}</span>}
