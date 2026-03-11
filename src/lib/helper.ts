@@ -195,14 +195,14 @@ export const getSelectedAddress = (): string | null => {
 
 export const setTokenAuth = (payload: { access: string, refresh: string }) => {
   Cookies.set(MEBI_ACCESS_TOKEN, payload.access, {
-    expires: 1, 
+    expires: 3, 
     path: "/",
     secure: true,
     sameSite: "Lax",
   });
 
   Cookies.set(MEBI_REFRESH_TOKEN, payload.refresh, {
-    expires: 1,
+    expires: 3,
     path: "/",
     secure: true,
     sameSite: "Lax",
