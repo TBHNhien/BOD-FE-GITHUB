@@ -10,7 +10,17 @@ export async function generateMetadata({ params }: { params: {slug: string} }): 
   };
 }
 
-export default async function Home() {
+
+/**
+ * 
+ * @param param0 
+ * slug = params.slug
+ * gọi qua getProductDetail (src/actions/product.ts)
+ * lấy data truyền lên prop component và bind data ra
+ * @returns 
+ */
+
+export default async function Home({ params }: { params: {slug: string} }) {
   return (
     <ProductDetail />
   );
