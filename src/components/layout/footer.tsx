@@ -11,7 +11,7 @@ const Footer = () => {
         backgroundImage: `url(${appImages.bgFooter.src})`
       }}
     >
-      <div className="max-w-8xl mx-auto px-3 sm:px-20 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
+      <div className="container-page px-3 sm:px-0 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
 
         <div className="flex justify-center items-center">
           <Image
