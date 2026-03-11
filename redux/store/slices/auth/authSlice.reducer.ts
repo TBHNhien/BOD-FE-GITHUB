@@ -1,4 +1,4 @@
-import { removeTokenAuth, saveAuthToStorage, setTokenAuth } from "@/lib/helper";
+import { removeTokenAuth, setTokenAuth } from "@/lib/helper";
 import { createSlice } from "@reduxjs/toolkit";
 
 
@@ -30,14 +30,12 @@ export const authSlice = createSlice({
             state.status = true;
             state.errors = '';
             setTokenAuth(action.payload.token);
-            saveAuthToStorage(state);
         },
         updateInformation: (state, action) => {
             state.user = action.payload;
             state.loading = false;
             state.status = true;
             state.errors = '';
-            saveAuthToStorage(state);
         },
         setAuthFail: (state, action) => {
             state.user = null;
@@ -46,11 +44,11 @@ export const authSlice = createSlice({
             state.errors = action.payload;
         },
         logOut: (state, action) => {
+            console.log("có chạy vào logout")
             state.user = action.payload;
             state.status = false;
             state.errors = '';
             removeTokenAuth();
-            saveAuthToStorage(state);
         },
         setOtpSuccess: (state) => {
             state.loading = false;

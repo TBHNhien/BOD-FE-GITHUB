@@ -9,5 +9,6 @@ export const ApiRouters = {
     VERIFY_OTP : `${BASE_URL}/auth/verify-otp`,
     REGISTER : `${BASE_URL}/auth/register`,
     AUTHENTICATION: `${BASE_URL}/auth`,
+    USER: `${BASE_URL}/profile`,
     CATEGORIES: `${BASE_URL}/categories`,
 }

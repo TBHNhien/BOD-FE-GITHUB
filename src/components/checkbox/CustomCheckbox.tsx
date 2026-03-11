@@ -1,10 +1,20 @@
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { Check } from "lucide-react";
 
-export default function CustomCheckbox({ checked, ...props }: any) {
+interface Props {
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+}
+
+export default function CustomCheckbox({
+  checked,
+  onCheckedChange,
+  ...props
+}: Props) {
   return (
     <CheckboxPrimitive.Root
       checked={checked}
+      onCheckedChange={onCheckedChange}
       className={`flex items-center justify-center 
       w-[16px] h-[16px] rounded-[4px] border 
       ${checked ? "bg-[#EB5E25] border-[#EB5E25]" : "bg-white border-[#E5E5E5]"}

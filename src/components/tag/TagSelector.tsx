@@ -4,19 +4,12 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
-type SortTag = {
-    name: string;
-    value: string;
-};
+interface Props{
+    tags: any[]
+}
 
-const SORT_TAGS: SortTag[] = [
-    { name: "Bán chạy", value: "best_seller" },
-    { name: "Mới nhất", value: "newest" },
-    { name: "Giá giảm dần", value: "price_desc" },
-    { name: "Giá tăng dần", value: "price_asc" },
-];
-
-export default function SortTags() {
+export default function TagSelector(props: Props) {
+    const { tags } = props;
     const [active, setActive] = useState<string | null>(null);
 
     return (
@@ -26,7 +19,7 @@ export default function SortTags() {
             grabCursor
             className="w-full"
         >
-            {SORT_TAGS.map((tag) => {
+            {tags.map((tag) => {
                 const isActive = active === tag.value;
 
                 return (

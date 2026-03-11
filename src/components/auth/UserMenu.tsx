@@ -6,6 +6,7 @@ import { appImages } from "@/constants/appInfo";
 import { Arrow } from "@radix-ui/react-hover-card"
 import Link from "next/link";
 import { StaticImageData } from "next/image";
+import { useState } from "react";
 
 interface Props {
   name?: string;
@@ -23,15 +24,16 @@ interface MenuItemProps {
 
 
 export default function UserMenu(props: Props) {
+    const [open, setOpen] = useState(false);
     const { 
         name = "Tên tài khoản",
         avatar,
         onLogOut
     } = props;
     return (
-        <HoverCard openDelay={100} closeDelay={200}>
+        <HoverCard openDelay={100} closeDelay={200} open={open} onOpenChange={setOpen}>
             <HoverCardTrigger asChild>
-                <div className="w-10 h-10 rounded-[8px] cursor-pointer">
+                <div className="w-10 h-10 rounded-[8px] cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
                     <Image
                         src={avatar || appImages.userDefault}
                         width={40}
@@ -43,7 +45,7 @@ export default function UserMenu(props: Props) {
             </HoverCardTrigger>
             <HoverCardContent
                 align="end"
-                className="relative w-[240px] p-0 rounded-[8px] -bottom-[10px] -right-5 shadow-lg before:absolute before:-top-2 before:right-[30px] before:w-4 before:h-4 before:bg-white before:rotate-45 before:border-t before:border-l"
+                className="relative w-[240px] p-0 rounded-[8px] -bottom-[10px] -right-[2.4px] md:-right-5 shadow-lg before:absolute before:-top-2 before:right-[30px] before:w-4 before:h-4 before:bg-white before:rotate-45 before:border-t before:border-l"
             >
                 <div className="p-3 border-b flex items-center gap-3">
                     <Image

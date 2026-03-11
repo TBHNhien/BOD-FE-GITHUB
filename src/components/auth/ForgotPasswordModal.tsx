@@ -80,6 +80,7 @@ export default function ForgotPasswordModal({
     try {
       const result = await dispatch(forgotPassword(data))
       if (result.success) {
+        showCustomToast({ message: "Khôi phục mật khẩu thành công", type: 'success' })
         dispatch(openLogin())
       }
     } catch (error) {
