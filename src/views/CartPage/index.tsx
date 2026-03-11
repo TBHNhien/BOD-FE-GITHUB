@@ -121,7 +121,7 @@ export default function CartPage() {
     <div className="bg-[#FFF8F5] w-full">
       <div className="w-full max-w-[1280px] mx-auto py-4 px-3 md:py-4 md:px-4 xl:px-4">
         <nav className="flex items-center gap-2 text-sm text-[#737373] !pb-4">
-          <Link href="/" className="hover:text-[#EB5E25] transition-colors">Trang chủ</Link>
+          <Link href="/" className="font-nunito text-[#737373] hover:text-[#EB5E25] transition-colors">Trang chủ</Link>
           <Image src={appImages.iconVector} alt="iconVector" width={6} height={6} />
           <span className="text-[#0A0A0A]">Giỏ hàng</span>
         </nav>
