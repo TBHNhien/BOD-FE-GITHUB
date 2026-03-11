@@ -1,37 +1,37 @@
 import { appImages } from '@/constants/appInfo';
 import Image from 'next/image';
-import { toast } from 'react-toastify';
+import { toast, ToastOptions } from 'react-toastify';
+import { CheckCircle2 } from 'lucide-react';
 
-export const showMaxLinksToast = () => {
+interface CustomToastProps {
+  message: string;
+  type: 'success' | 'error';
+  options?: ToastOptions;
+}
+
+export const showCustomToast = ({ message, type, options }: CustomToastProps) => {
   toast.dismiss();
+
+  const isSuccess = type === 'success';
+
   toast(
-    <div className="flex items-center gap-3 w-[264px] mx-auto min-h-[44px] !px-4 !py-3 bg-white rounded-lg border border-[#E5E5E5] mt-8 sm:mt-10">
-      <Image src={appImages.iconWarning.src} alt="warning" width={16} height={16} className="!w-4 !h-4 flex-shrink-0" />
-      <span className="text-sm font-medium text-[#DC2626]">Chỉ được thêm đối đa 10 liên kết</span>
+    <div className={`flex w-fit max-w-[90vw] items-center gap-2 mx-auto min-h-[44px] px-4 py-2 bg-white rounded-[8px] border ${isSuccess ? 'border-green-200 shadow-[0_4px_12px_rgba(0,0,0,0.08)]' : 'border-[#E5E5E5] mt-8 sm:mt-10'}`}>
+      {isSuccess ? (
+        <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
+      ) : (
+        <Image src={appImages.iconWarning.src} alt="warning" width={16} height={16} className="!w-4 !h-4 flex-shrink-0" />
+      )}
+      <span className={`text-sm ${isSuccess ? 'text-green-600 font-sans' : 'text-[#DC2626]'} font-medium`}>
+        {message}
+      </span>
     </div>,
     {
       position: 'top-center',
       autoClose: 2000,
       hideProgressBar: true,
       closeButton: false,
-      style: { background: 'transparent', boxShadow: 'none' },
-    }
-  );
-};
-
-export const showMinLinksToast = () => {
-  toast.dismiss();
-  toast(
-    <div className="flex items-center gap-3 w-[219px] mx-auto min-h-[44px] !px-3 !py-2 bg-white rounded-lg border border-[#E5E5E5] mt-8 sm:mt-10">
-      <Image src={appImages.iconWarning.src} alt="warning" width={16} height={16} className="!w-4 !h-4 flex-shrink-0" />
-      <span className="text-sm !font-medium text-[#DC2626]">Thêm ít nhất một liên kết</span>
-    </div>,
-    {
-      position: 'top-center',
-      autoClose: 2000,
-      hideProgressBar: true,
-      closeButton: false,
-      style: { background: 'transparent', boxShadow: 'none' },
+      style: { background: 'transparent', boxShadow: 'none', ...(isSuccess ? { top: '24px' } : {}) },
+      ...options
     }
   );
 };

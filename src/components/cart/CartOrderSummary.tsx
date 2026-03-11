@@ -10,7 +10,7 @@ interface CartOrderSummaryProps {
 
 export function CartOrderSummary({ summary, formatVnd }: CartOrderSummaryProps) {
   return (
-    <div className={`bg-white rounded-[8px] border border-gray-200 shadow-sm !px-4 !py-3 lg:w-[400px] w-full h-fit ${summary.discount > 0 ? 'lg:h-[230px]' : 'lg:h-[190px]'}`}>
+    <div className={`bg-white rounded-[8px] border border-gray-200 shadow-sm !px-4 !py-3 w-full h-fit ${summary.discount > 0 ? 'lg:h-[230px]' : 'lg:h-[190px]'}`}>
       <h3 className="font-sans font-medium text-[16px] text-[#000000] !pb-3 border-b border-gray-200 -mx-4 px-4">
         Chi tiết thanh toán
       </h3>

@@ -2,46 +2,51 @@
 
 import { useState } from 'react';
 import { Ticket, ChevronRight, X } from 'lucide-react';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
-import { UseFormRegister, UseFormSetValue, FieldErrors } from 'react-hook-form';
+import { UseFormRegister, UseFormSetValue, UseFormTrigger, FieldErrors } from 'react-hook-form';
 import { appImages } from '@/constants/appInfo';
 import Image from 'next/image';
-import { mockVouchers } from '@/data/cart/mockCartData';
+
 import { formatVnd } from '@/views/CartPage/utils';
+
 
 interface CartVoucherSectionProps {
   register: UseFormRegister<any>;
   setValue: UseFormSetValue<any>;
+  trigger: UseFormTrigger<any>;
   errors: FieldErrors;
   success: { code: string; discountAmount: number } | null;
   onDismissSuccess: () => void;
+  onSubmit: () => void;
   formatVnd: (value: number) => string;
 }
 
 export function CartVoucherSection({
   register,
   setValue,
+  trigger,
   errors,
   success,
   onDismissSuccess,
+  onSubmit,
   formatVnd,
 }: CartVoucherSectionProps) {
   const [voucherOpen, setVoucherOpen] = useState(false);
 
-  const handleSelectVoucher = (code: string) => {
-    setValue('voucherCode', code);
+  const handleSelectVoucher = async (code: string) => {
+    setValue('voucherCode', code, { shouldValidate: true, shouldDirty: true });
     setVoucherOpen(false);
+
+    const isValid = await trigger('voucherCode');
+    if (isValid) {
+      onSubmit();
+    }
   };
 
   const error = errors.voucherCode?.message as string | undefined;
 
   return (
-    <div className="bg-white !rounded-[8px] border !px-4 !py-3 border-gray-200 shadow-sm w-full h-fit lg:w-[400px]">
+    <div className="bg-white !rounded-[8px] border !px-4 !py-3 border-gray-200 shadow-sm w-full h-fit">
       <h3 className="font-sans font-medium text-[16px] text-[#000000] !pb-3 !px-4 border-b border-gray-200 -mx-4 ">
         Mã giảm giá
       </h3>
@@ -74,9 +79,9 @@ export function CartVoucherSection({
         </div>
         {error && <p className="text-[#DC2626] text-sm font-sans">{error}</p>}
         {success && (
-          <div className="flex gap-2 sm:w-[119px] items-center rounded-lg bg-green-50 border border-green-200 px-3 py-2.5 text-sm">
-            <div className="font-sans flex-1">
-              <p className="font-semibold text-green-800">{success.code}</p>
+          <div className="flex gap-2 w-fit max-w-full items-center rounded-lg bg-green-50 border border-green-200 px-3 py-2.5 text-sm mt-4">
+            <div className="font-sans flex-1 truncate">
+              <p className="font-semibold text-green-800 truncate">{success.code}</p>
             </div>
             <button
               type="button"
@@ -89,46 +94,25 @@ export function CartVoucherSection({
           </div>
         )}
 
-        <Collapsible open={voucherOpen} onOpenChange={setVoucherOpen}>
-          <CollapsibleTrigger
+        <button
+          type="button"
+          onClick={() => setVoucherOpen(true)}
+          className={cn(
+            'w-full !h-[40px] flex items-center gap-2 !rounded-[8px] !px-4 !py-2 text-left font-sans text-sm font-medium',
+            'bg-[#FFF8F5] text-[#EB5E25] hover:bg-[#EB5E25]/15 transition-colors'
+          )}
+        >
+          <Ticket className="w-4 h-4 shrink-0 text-[#EB5E25]" />
+          <span className="flex-1">
+            Chọn mã khuyến mãi
+          </span>
+          <ChevronRight
             className={cn(
-              'w-full !h-[40px] flex items-center gap-2 !rounded-[8px] !px-4 !py-2 text-left font-sans text-sm font-medium',
-              'bg-[#FFF8F5] text-[#EB5E25] hover:bg-[#EB5E25]/15 transition-colors'
+              'w-4 h-4 shrink-0 text-[#EB5E25] transition-transform',
+              voucherOpen && 'rotate-180'
             )}
-          >
-            <Ticket className="w-4 h-4 shrink-0 text-[#EB5E25]" />
-            <span className="flex-1">
-              Chọn mã khuyến mãi
-            </span>
-            <ChevronRight
-              className={cn(
-                'w-4 h-4 shrink-0 text-[#EB5E25] transition-transform',
-                voucherOpen && 'rotate-180'
-              )}
-            />
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <div className="pt-2 space-y-2">
-              {mockVouchers.filter(
-                (v) => !success || success.code !== v.code
-              ).map((voucher) => (
-                <button
-                  key={voucher.code}
-                  type="button"
-                  onClick={() => handleSelectVoucher(voucher.code)}
-                  className="w-full text-left rounded-lg bg-green-50 border border-green-200 px-3 py-2.5 text-sm hover:bg-green-100/80 transition-colors"
-                >
-                  <p className="font-sans font-semibold text-green-800">
-                    {voucher.code}
-                  </p>
-                  <p className="font-sans text-gray-600 mt-0.5">
-                    {voucher.description}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
+          />
+        </button>
       </div>
     </div>
   );
