@@ -3,6 +3,8 @@ import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
 import { CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { CustomerComment } from '@/interface/customer';
+import { COMMENT_STORAGE_KEY } from '@/constants/type';
 
 export function infoTotalTable(
   page: number,
@@ -227,6 +229,42 @@ export const setCurrencyCookie = (code: string) => {
     sameSite: "Lax",
   });
 }
+
+export const saveCommentUserInfo = (data: CustomerComment, remember: boolean) => {
+  if (typeof window === "undefined") 
+    return;
+
+  if (remember) {
+    localStorage.setItem(
+      COMMENT_STORAGE_KEY,
+      JSON.stringify(data)
+    );
+  } else {
+    localStorage.removeItem(COMMENT_STORAGE_KEY);
+  }
+}
+
+export const getCommentUserInfo = (): CustomerComment | null => {
+  if (typeof window === "undefined") 
+    return null;
+
+  const data = localStorage.getItem(COMMENT_STORAGE_KEY);
+
+  if (!data) 
+    return null;
+
+  try {
+    return JSON.parse(data);
+  } catch {
+    return null;
+  }
+};
+
+export const clearCommentUserInfo = () => {
+  if (typeof window === "undefined") 
+    return;
+  localStorage.removeItem(COMMENT_STORAGE_KEY);
+};
 
 export const getCurrencyFromCookie = () => {
   return Cookies.get(CURRENCY) || 'USD';

@@ -3,7 +3,7 @@ import { appImages } from "./appInfo"
 import { VoucherItem } from "@/views/Voucher/components/DiscountVouchers"
 import { VOUCHER_TYPES } from "@/views/Voucher/types"
 
-type SortTag = {
+type Tag = {
   name: string;
   value: string;
 };
@@ -295,9 +295,17 @@ export const ProductsCate = [
   }
 ]
 
-export const SORT_TAGS: SortTag[] = [
+export const SORT_TAGS: Tag[] = [
   { name: "Bán chạy", value: "best_seller" },
   { name: "Mới nhất", value: "newest" },
   { name: "Giá giảm dần", value: "price_desc" },
   { name: "Giá tăng dần", value: "price_asc" },
+];
+
+export const CommentTags: Tag[] = [
+  { name: "Trứng", value: "egg" },
+  { name: "MebiFarm", value: "mebifarm" },
+  { name: "Gà", value: "chicken" },
+  { name: "Môi trường sống", value: "living_enviroment" },
+  { name: "Thực phẩm", value: "food" },
 ];
