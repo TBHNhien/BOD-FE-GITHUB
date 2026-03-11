@@ -58,26 +58,24 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Nông trại xanh</p>
             <p className='font-normal text-sm text-white'>Thực phẩm lành</p>
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
-            <p className='!px-0 !m-0 !py-1'>
-              <Link
-                className="font-nunito text-sm font-normal text-white"
-                href="/contact"
-              >
-                Liên hệ
-              </Link>
-            </p>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/contact"
+            >
+              Liên hệ
+            </Link>
           </div>
 
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Truyền thông</h4>
-            <p className='font-normal text-sm text-white'>Truyền thông báo chí</p>
+            <p className='font-normal text-sm text-white'>Báo chí</p>
             <p className='font-normal text-sm text-white'>Nhà phân phối</p>
             <p className='font-normal text-sm text-white'>Tuyển dụng</p>
           </div>
 
           <div className="flex flex-col gap-6 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <div className='flex flex-col'>
-              <h4 className="font-bold">Hỗ trợ thanh toán</h4>
+              <h4 className="font-semibold">Hỗ trợ thanh toán</h4>
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
@@ -86,7 +84,7 @@ const Footer = () => {
             </div>
 
             <div className='hidden lg:flex flex-col gap-2'>
-              <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
+              <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
               <div className="flex gap-2">
                 <Image
                   src={appImages.googlePlay}
@@ -108,7 +106,7 @@ const Footer = () => {
         </div>
 
         <div className="lg:hidden flex flex-col gap-2 w-full">
-          <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
+          <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
           <div className="flex gap-3">
             <Image
               src={appImages.googlePlay}
