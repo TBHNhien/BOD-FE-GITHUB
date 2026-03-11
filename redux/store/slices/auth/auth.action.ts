@@ -1,4 +1,4 @@
-import { UserInterface, UserRegister } from "@/interface/auth";
+import { UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
 import { AppDispatch } from "../../store";
 import { setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import authenticationapi from "@/actions/auth";
@@ -31,26 +31,26 @@ export const loginUser = (data) => {
     }
 }
 
-export const sendOtp = (phone: string) => {
+export const sendOtp = (phone: string, purpose: string = "Register") => {
     return async(dispatch: AppDispatch) => {
         dispatch(setLoading())
         try {
             const payload = {
                 phoneNumber: phone,
-                purpose: "Register"
+                purpose: purpose
             }
                 const response = await authenticationapi.sendOTP(payload)
                 dispatch(setOtpSuccess())
                 return response.data
             } catch (error: any) {
-                const errorMsg = error?.response?.data?.message || "Không thể gửi mã OTP"
+                const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
                 dispatch(setAuthFail(errorMsg))
                 return Promise.reject(errorMsg)
             }
     }
 }
 
-export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpose: "Register"}) => {
+export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpose: string}) => {
     return async (dispatch: AppDispatch) => {
         dispatch(setLoading())
 
@@ -68,7 +68,7 @@ export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpo
             }
 
         } catch (error: any) {
-            const errorMsg = error?.response?.data?.message || "Xác thực OTP thất bại"
+            const errorMsg = error?.response?.data?.message || error?.message || "Xác thực OTP thất bại"
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
@@ -90,7 +90,28 @@ export const register = (payload: UserRegister) => {
             dispatch(setOtpSuccess())
             return res
         }catch(e){
-            const errorMsg = e?.response?.data?.message || "Đăng ký thất bại"
+            const errorMsg = e?.response?.data?.message || e?.message || "Đăng ký thất bại"
+            dispatch(setAuthFail(errorMsg))
+            return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const forgotPassword = (payload: UserForgotPassword) => {
+    return async (dispatch: AppDispatch) => {
+        const objData = {
+            phoneNumber: payload.phone,
+            verificationToken: payload.token,
+            newPassword: payload.newPassword,
+            confirmPassword: payload.confirmPassword
+        }
+        dispatch(setLoading());
+        try {
+            const res = await authenticationapi.forgotPassword(objData)
+            dispatch(setOtpSuccess())
+            return res
+        } catch(e) {
+            const errorMsg = e?.response?.data?.message || e?.message || "Khôi phục mật khẩu thất bại"
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
