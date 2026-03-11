@@ -1,8 +1,9 @@
 export interface UserInterface {
-  refresh: string
-  access: string
+  refreshToken: string
+  accessToken: string
   expiresIn: number
   user: User
+  id?: number
 }
 
 export interface User {

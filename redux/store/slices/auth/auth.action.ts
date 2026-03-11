@@ -2,6 +2,8 @@ import { UserInterface, UserRegister } from "@/interface/auth";
 import { AppDispatch } from "../../store";
 import { logOut, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import authenticationapi from "@/actions/auth";
+import Cookies from "js-cookie";
+import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 
 
 export const loginUser = (data) => {
@@ -18,8 +20,8 @@ export const loginUser = (data) => {
             const { id, ...restUser } = dataResponse.user;
             const user = {...restUser};
             const token = {
-                access: dataResponse.access,
-                refresh: dataResponse.refresh
+                access: dataResponse.accessToken,
+                refresh: dataResponse.refreshToken
             }
             dispatch(setAuth({user, token, isRemember}));
             return true;
@@ -102,9 +104,20 @@ export const getProfile = () => {
         dispatch(setLoading())
         try {
             const res = await authenticationapi.profile();
-            console.log(res);
+            const dataResponse: UserInterface = res.data;
+            const { id, ...restUser } = dataResponse;
+            const user = {...restUser};
+            const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
+            const refresh_token = Cookies.get(MEBI_REFRESH_TOKEN);
+            const token = {
+                access: access_token,
+                refresh: refresh_token
+            }
+            const isRemember = false;
+            dispatch(setAuth({user, token, isRemember}))
         } catch (error) {
             dispatch(logOut(null));
+            console.log("chay vao error")
             return Promise.reject(error);
         }
     }
