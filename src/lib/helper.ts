@@ -162,6 +162,37 @@ export const saveAuthToStorage = (data: any) => {
   }
 };
 
+export const saveAddressToStorage = (address: string) => {
+  if(typeof window !== "undefined"){
+    const now = new Date();
+    const item = {
+      value: address,
+      expiry: now.getTime() + 24 * 60 * 60 * 1000,
+    }
+    localStorage.setItem("selectedAddress", JSON.stringify(item));
+  }
+}
+
+export const getSelectedAddress = (): string | null => {
+  if (typeof window === "undefined") 
+    return null;
+  const itemStr = localStorage.getItem("selectedAddress");
+  if (!itemStr) 
+    return null;
+  try {
+    const item = JSON.parse(itemStr);
+
+    const now = new Date();
+    if (now.getTime() > item.expiry) {
+      localStorage.removeItem("selectedAddress");
+      return null;
+    }
+    return item.value;
+  } catch {
+    return null;
+  }
+};
+
 export const setTokenAuth = (payload: { access: string, refresh: string }) => {
   Cookies.set(MEBI_ACCESS_TOKEN, payload.access, {
     expires: 1, 

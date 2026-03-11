@@ -1,6 +1,6 @@
 import { UserInterface, UserRegister } from "@/interface/auth";
 import { AppDispatch } from "../../store";
-import { setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
+import { logOut, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import authenticationapi from "@/actions/auth";
 
 
@@ -93,6 +93,19 @@ export const register = (payload: UserRegister) => {
             const errorMsg = e?.response?.data?.message || "Đăng ký thất bại"
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const getProfile = () => {
+    return async (dispatch: AppDispatch) => {
+        dispatch(setLoading())
+        try {
+            const res = await authenticationapi.profile();
+            console.log(res);
+        } catch (error) {
+            dispatch(logOut(null));
+            return Promise.reject(error);
         }
     }
 }

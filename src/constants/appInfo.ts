@@ -85,6 +85,7 @@ import iconMailSignIn from "@/public/images/icon/account/Mail.png";
 import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
 import iconTrash from "@/public/images/icon/iconTrash.png";
 import iconVector from "@/public/images/icon/iconVector.png";
+import iconUser from "@/public/images/icon/icon-user.png";
 
 
 const color = "#FF8500"
@@ -179,6 +180,7 @@ const appImages = {
     iconPaymentCod,
     iconTrash,
     iconVector,
+    iconUser,
 }
 
 const TAGS = [
