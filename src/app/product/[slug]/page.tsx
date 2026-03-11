@@ -1,3 +1,4 @@
+import { getProductDetail } from '@/actions/product';
 import ProductDetail from '@/views/ProductDetail/ProductDetail';
 import { Metadata } from 'next';
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: { params: {slug: string} }): 
  */
 
 export default async function Home({ params }: { params: {slug: string} }) {
+  const data = await getProductDetail(params.slug)
   return (
-    <ProductDetail />
+    <ProductDetail data={data?.data} />
   );
 }
