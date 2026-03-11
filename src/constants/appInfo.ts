@@ -86,7 +86,20 @@ import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
 import iconTrash from "@/public/images/icon/iconTrash.png";
 import iconVector from "@/public/images/icon/iconVector.png";
 import iconUser from "@/public/images/icon/icon-user.png";
-
+import newsBanner from "@/public/images/content/news/banner.webp";
+import iconCalendar from "@/public/images/icon/calendar.png";
+import iconUserWhite from "@/public/images/icon/user-white.png";
+import chevronRightOrange from "@/public/images/icon/chevronRight.png";
+import related1 from "@/public/images/content/news/related/related1.webp";
+import related2 from "@/public/images/content/news/related/related2.webp";
+import related3 from "@/public/images/content/news/related/related3.webp";
+import related4 from "@/public/images/content/news/related/related4.webp";
+import related5 from "@/public/images/content/news/related/related5.webp";
+import externalLink from "@/public/images/icon/ExternalLink.png";
+import facebook from "@/public/images/content/news/icon/facebook.png";
+import google from "@/public/images/content/news/icon/google.png";
+import tiktok from "@/public/images/content/news/icon/tiktok.png";
+import tag from "@/public/images/content/news/icon/tag.png";
 
 const color = "#FF8500"
 
@@ -181,6 +194,20 @@ const appImages = {
     iconTrash,
     iconVector,
     iconUser,
+    newsBanner,
+    iconCalendar,
+    iconUserWhite,
+    chevronRightOrange,
+    related1,
+    related2,
+    related3,
+    related4,
+    related5,
+    externalLink,
+    facebook,
+    tiktok,
+    google,
+    tag
 }
 
 const TAGS = [

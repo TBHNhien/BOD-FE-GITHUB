@@ -68,7 +68,12 @@ const Footer = () => {
 
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Truyền thông</h4>
-            <p className='font-normal text-sm text-white'>Báo chí</p>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/media-news"
+            >
+              Truyền thông Báo chí
+            </Link>
             <p className='font-normal text-sm text-white'>Nhà phân phối</p>
             <p className='font-normal text-sm text-white'>Tuyển dụng</p>
           </div>

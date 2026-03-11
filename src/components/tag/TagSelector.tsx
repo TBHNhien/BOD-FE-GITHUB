@@ -6,10 +6,11 @@ import "swiper/css";
 
 interface Props{
     tags: any[]
+    textDefault?: string
 }
 
 export default function TagSelector(props: Props) {
-    const { tags } = props;
+    const { tags, textDefault =  "text-[#737373]"} = props;
     const [active, setActive] = useState<string | null>(null);
 
     return (
@@ -33,7 +34,7 @@ export default function TagSelector(props: Props) {
                                 ${
                                     isActive
                                     ? "border-[#EB5E25] text-[#EB5E25] bg-white"
-                                    : "border-[#E5E5E5] text-[#737373] bg-white hover:border-[#EB5E25]"
+                                    : `border-[#E5E5E5] ${textDefault} bg-white hover:border-[#EB5E25]`
                                 }`}
                         >
                             {tag.name}
