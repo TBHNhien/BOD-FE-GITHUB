@@ -49,7 +49,7 @@ const PersonalInformation = () => {
     resolver: zodResolver(personalInfoSchema),
     defaultValues: {
       fullName: auth?.fullName || '',
-      gender: auth?.sex || '',
+      gender: auth?.sex as "male" | "female" | "other",
       birthDate: auth?.dateOfBirth || '',
       phone: auth?.phone || '',
       email: auth?.email || '',

@@ -3,6 +3,11 @@ import { appImages } from "./appInfo"
 import { VoucherItem } from "@/views/Voucher/components/DiscountVouchers"
 import { VOUCHER_TYPES } from "@/views/Voucher/types"
 
+type SortTag = {
+  name: string;
+  value: string;
+};
+
 export const deliveryAddresses = [
   {
     id: 1,
@@ -289,3 +294,10 @@ export const ProductsCate = [
     image: appImages.egg4
   }
 ]
+
+export const SORT_TAGS: SortTag[] = [
+  { name: "Bán chạy", value: "best_seller" },
+  { name: "Mới nhất", value: "newest" },
+  { name: "Giá giảm dần", value: "price_desc" },
+  { name: "Giá tăng dần", value: "price_asc" },
+];

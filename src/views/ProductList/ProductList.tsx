@@ -2,9 +2,8 @@
 import CategoryFilter from '@/components/categoryFilter/CategoryFilter';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
-import ProductTags from '@/components/products/ProductTags';
-import SortTags from '@/components/sort/SortTag';
-import { ProductsCate } from '@/constants/data';
+import TagSelector from '@/components/tag/TagSelector';
+import { ProductsCate, SORT_TAGS } from '@/constants/data';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useEffect } from 'react';
 
@@ -34,7 +33,7 @@ const ProductList = (props: Props) => {
                         <div className="w-full flex items-center justify-between h-[32px]">
                             <p className="text-sm font-nunito text-[#737373]">Sắp xếp theo</p>
                             <div className="flex items-center gap-2 justify-end">
-                                <SortTags />
+                                <TagSelector tags={SORT_TAGS}/>
                             </div>
                         </div>
                         <ProductCard 

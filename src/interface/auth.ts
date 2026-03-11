@@ -7,28 +7,61 @@ export interface UserInterface {
 
 export interface User {
   id: number
-  firstName: string
-  lastName: string
-  fullName: string
+  code?: string
+  firstName?: string
+  lastName?: string
+  fullName?: string
+  phone?: string
+  email?: string
+  userName?: string
+  avatar?: string
+  sex?: string | null
+  dateOfBirth?: string | null
+  province?: string | null
+  district?: string | null
+  ward?: string | null
+  address?: string | null
+  rank?: string | null
+  createdSource?: string
+  createdTime?: string
+  lastOrder?: string
+  lastActivity?: string | null
+  isActivated?: boolean
+  lockoutEnabled?: boolean
+  phoneNumberConfirmed?: boolean
+  createdStoreId?: number | null
+  roles?: string[]
+  statistics?: UserStatistics
+  defaultAddress?: DefaultAddress
+  defaultPaymentMethod?: DefaultPaymentMethod
+}
+
+export interface DefaultAddress {
+  id: number
+  receiverName: string
   phone: string
-  email: string
-  sex: any
-  userName: string
-  avatar: string
-  province: any
-  district: any
-  ward: any
-  address: any
-  dateOfBirth: any
-  createdSource: string
-  rank: any
-  createdTime: string
-  lockoutEnabled: boolean
-  phoneNumberConfirmed: boolean
-  lastOrder: string
-  lastActivity: any
-  isActivated: boolean
-  createdStoreId: any
+  fullAddress: string
+  isDefault: boolean
+  addressType: string
+}
+
+export interface DefaultPaymentMethod {
+  type: string
+  maskedNumber: string
+}
+
+export interface AuthResponse {
+  accessToken: string
+  refreshToken: string
+  expiresIn: number
+  user: User
+}
+
+export interface UserStatistics {
+  totalSpend: number
+  totalOrders: number
+  returnedOrders: number
+  cancelledOrders: number
 }
 
 export interface UserRegister {

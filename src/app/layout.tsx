@@ -20,6 +20,7 @@ import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import _document from '@/components/document/document'
 import { ToastProvider } from '@/components/toast/ToastProvider'
 import AuthManager from '@/redux/auth/authManager'
+import AppWatcher from '@/redux/auth/authWatcher'
 
 
 interface RootLayoutProps {
@@ -88,6 +89,7 @@ export default async function RootLayout({
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
+                <AppWatcher />
                 <AuthManager />
                 <ToastProvider />
                 <CookieScript />

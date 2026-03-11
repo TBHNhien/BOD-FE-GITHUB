@@ -18,6 +18,10 @@ class AuthenticationApi {
         const url = `${ApiRouters.AUTHENTICATION}/register`;
         return await callApi(url, data, 'post');
     }
+    profile = async() => {
+        const url = `${ApiRouters.USER}`;
+        return await callApi(url)
+    }
 }
 const authenticationapi = new AuthenticationApi();
 export default authenticationapi;
