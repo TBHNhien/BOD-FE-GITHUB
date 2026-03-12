@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux"
 import RegisterCompleteStep from "./Register/RegisterCompleteStep"
 import RegisterOtpStep from "./Register/RegisterOtpStep"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
+import { showCustomToast } from "../toast/CustomToast"
 
 interface Props {
   isOpen: boolean
@@ -33,6 +34,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
             setPhone(phone)
             setStep("otp")
         } catch (error) {
+            showCustomToast({ message: error, type: 'error' })
             console.log(error)
         }
     }
@@ -57,7 +59,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                 dispatch(openLogin())
             }
         } catch (error) {
-            console.log(error)
+            showCustomToast({ message: error, type: 'error' })
         }
     }
 
@@ -65,10 +67,11 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
         try {
             const result = await dispatch(register(data));
             if(result.success){
+                showCustomToast({ message: "Đăng ký thành công", type: 'success' })
                 dispatch(openLogin())
             }
         } catch (error) {
-            console.log(error)
+            showCustomToast({ message: error, type: 'error' })
         }
     }
     
