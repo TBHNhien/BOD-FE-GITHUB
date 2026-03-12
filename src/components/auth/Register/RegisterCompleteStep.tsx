@@ -91,7 +91,7 @@ export default function RegisterCompleteStep({
                     render={({ field }) => (
                         <FormItem>
                             <label>
-                                Mật khẩu <span className="text-red-500">*</span>
+                                Mật khẩu<span className="text-red-500">*</span>
                             </label>
                             <FormControl>
                                 <div className="relative">
@@ -133,7 +133,7 @@ export default function RegisterCompleteStep({
                     render={({ field }) => (
                         <FormItem>
                             <label>
-                                Nhập lại mật khẩu <span className="text-red-500">*</span>
+                                Nhập lại mật khẩu<span className="text-red-500">*</span>
                             </label>
                             <FormControl>
                                 <div className="relative">
