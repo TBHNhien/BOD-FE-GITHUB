@@ -2,7 +2,6 @@ import HomePage from '@/views/HomePage';
 import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
-import Content4 from '@/views/News/BlogPages/Content4';
 import Privacy from '@/views/Privacy/Privacy';
 import { Metadata } from 'next';
 
@@ -20,9 +19,6 @@ const routeConfig: Record<
   },
    'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
-  },
-  'mebigroup-hanh-trinh-tu-chuan-muc-den-he-sinh-thai-nong-nghiep-ben-vung': {
-    component: Content4
   }
 }
 
