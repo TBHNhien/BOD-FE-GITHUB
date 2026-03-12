@@ -92,7 +92,6 @@ import newsBannerC32 from "@/public/images/content/news/banner2.webp";
 import newsBannerC33 from "@/public/images/content/news/banner3.webp";
 import newsBannerC34 from "@/public/images/content/news/banner4.webp";
 import newsBannerC35 from "@/public/images/content/news/banner5.webp";
-import newsBannerC36 from "@/public/images/content/news/banner6.webp";
 import mrThanhNga from "@/public/images/content/news/mrThanhNga.webp";
 import iconCalendar from "@/public/images/icon/calendar.png";
 import iconCalendarDays from "@/public/images/icon/iconCalendarDays.png";
@@ -210,7 +209,6 @@ const appImages = {
     newsBannerC33,
     newsBannerC34,
     newsBannerC35,
-    newsBannerC36,
     iconCalendarDays,
     mrThanhNga,
     iconCalendar,
