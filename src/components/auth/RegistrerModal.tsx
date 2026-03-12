@@ -113,7 +113,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                 />
                             </div>
 
-                            <Separator className="my-4" />
+                            <Separator className="mt-4 mb-[15px]" />
 
                             {step === "phone" && (
                                 <RegisterPhoneStep

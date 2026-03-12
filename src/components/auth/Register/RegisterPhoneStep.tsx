@@ -71,7 +71,7 @@ export default function RegisterPhoneStep(props:Props) {
                     <FormItem>
 
                         <label className="text-sm font-medium">
-                            Số điện thoại <span className="text-red-500">*</span>
+                            Số điện thoại<span className="text-red-500">*</span>
                         </label>
 
                         <FormControl>
