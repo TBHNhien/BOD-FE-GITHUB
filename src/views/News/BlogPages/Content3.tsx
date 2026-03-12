@@ -20,8 +20,7 @@ const Content3 = () => {
 
                     <div className='w-full md:min-w-[889px] '>
                         <h1
-                            className='text-[28px] md:text-[52px] font-black uppercase leading-[36px] md:leading-[60px] tracking-normal font-sans text-[#0A0A0A]'
-                            style={{ verticalAlign: 'middle' }}
+                            className='text-[28px] md:text-[52px] font-black uppercase leading-[36px] md:leading-[60px] tracking-normal text-[#0A0A0A]'
                         >
                             LÀM RA THỰC PHẨM SẠCH LÀ BỔN PHẬN NHÀ SẢN XUẤT
                         </h1>
