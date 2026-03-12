@@ -17,7 +17,6 @@ export default function RegisterOtpStep({
     onResend,
     onSwitchLogin
 }: Props) {
-
     const [otp, setOtp] = useState("")
     const [timeLeft, setTimeLeft] = useState(59)
 
@@ -53,7 +52,7 @@ export default function RegisterOtpStep({
                         Mã xác thực đã được gửi đến số điện thoại
                     </p>
                     <p className="text-center text-sm font-bold leading-5 text-[#737373]">
-                        +{phone}
+                        +{phone.startsWith("0") ? "84" + phone.slice(1) : phone}
                     </p>
                     <p className="text-center text-sm leading-5 text-[#737373]">
                         Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
