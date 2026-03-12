@@ -2,14 +2,18 @@
 
 import Image from "next/image"
 import { useState } from "react"
+import type { ProductGallery } from '@/views/ProductDetail/types/types';
 
 interface Props {
-    images: string[]
-    outOfStock?: boolean
+    data: ProductGallery
 }
 
-export default function ProductGallery(props: Props) {
-    const { images, outOfStock } = props;
+export default function ProductGallery({data}: Props) {
+    const images = data.image
+        ?.sort((a, b) => (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0))
+        ?.map((item) => item.url) || [];
+
+    const outOfStock = data.stockQuantity <= 0;
     const [activeIndex, setActiveIndex]= useState(0);
 
     return (

@@ -11,4 +11,5 @@ export const ApiRouters = {
     AUTHENTICATION: `${BASE_URL}/auth`,
     USER: `${BASE_URL}/profile`,
     CATEGORIES: `${BASE_URL}/categories`,
+    PRODUCT: `${BASE_URL}/products`,
 }

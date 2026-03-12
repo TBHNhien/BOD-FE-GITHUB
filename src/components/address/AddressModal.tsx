@@ -55,7 +55,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
             {isOpen && (
                 <>
                     <motion.div
-                        className="fixed inset-0 z-40 bg-black/50"
+                        className="fixed inset-0 z-40 bg-black/50 bg-[rgba(0,0,0,0.5)]"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -67,7 +67,9 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                     >
-                        <div className="relative bg-white min-h-[95vh] rounded-[10px] w-[90%] md:w-[450px] p-6 overflow-y-auto shadow-[0px_4px_6px_-4px_rgba(0,0,0,0.1),0px_10px_15px_-3px_rgba(0,0,0,0.1)]">
+                        <div
+                            className="relative bg-white w-[90%] md:w-[450px] h-auto max-h-[90vh] lg:h-[95vh] lg:max-h-[95vh] overflow-y-auto 2xl:overflow-y-hidden p-6 rounded-[10px] shadow-[0px_4px_6px_-4px_rgba(0,0,0,0.1),0px_10px_15px_-3px_rgba(0,0,0,0.1)]"
+                        >
                             <button
                                 className="absolute right-4 top-4 text-[#0A0A0A]"
                                 onClick={onClose}

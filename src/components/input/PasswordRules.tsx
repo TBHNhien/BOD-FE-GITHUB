@@ -14,7 +14,7 @@ export default function PasswordRules({ password }: Props) {
     }
 
     const Item = ({ ok, text }: { ok: boolean; text: string }) => (
-        <div className={`flex items-center gap-2 text-sm ${
+        <div className={`flex items-center gap-2 text-sm leading-5 ${
             ok ? "text-green-600" : "text-gray-400"
         }`}>
             <Check size={16} />
@@ -23,7 +23,7 @@ export default function PasswordRules({ password }: Props) {
     )
 
     return (
-        <div className="mt-2 p-3 rounded-[8px] bg-gray-50 border space-y-1">
+        <div className="mt-2 p-2 rounded-[8px] bg-gray-50 border space-y-2">
             <Item ok={rules.length} text="Nhiều hơn 6 ký tự" />
             <Item ok={rules.uppercase} text="Ít nhất 1 ký tự viết hoa" />
             <Item ok={rules.special} text="Ít nhất 1 ký tự đặc biệt" />

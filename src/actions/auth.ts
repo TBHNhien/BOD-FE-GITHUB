@@ -18,6 +18,10 @@ class AuthenticationApi {
         const url = `${ApiRouters.AUTHENTICATION}/register`;
         return await callApi(url, data, 'post');
     }
+    forgotPassword = async(data: any) => {
+        const url = `${ApiRouters.AUTHENTICATION}/set-password`;
+        return await callApi(url, data, 'post');
+    }
     profile = async() => {
         const url = `${ApiRouters.USER}`;
         return await callApi(url)
