@@ -19,7 +19,7 @@ const Breadcrumb = () => {
           Trang chủ
         </Link>
 
-        <Icons.chevronRight size={14} />
+        <Icons.chevronRight size={15} className="text-[#737373]"/>
 
         {crumb.childName ? (
           <>
