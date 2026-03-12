@@ -71,3 +71,10 @@ export interface UserRegister {
   email: string,
   password: string
 }
+
+export interface UserForgotPassword {
+  token: string,
+  phone: string,
+  newPassword: string,
+  confirmPassword: string
+}

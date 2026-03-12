@@ -36,10 +36,11 @@ type LoginFormData = z.infer<typeof loginSchema>;
 interface Props {
   isOpen: boolean;
   onSwitchRegister: () => void;
+  onSwitchForgotPassword: () => void;
   onClose: () => void;
 }
 
-export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props) {
+export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitchForgotPassword }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const { errors, loading, status } = useSelector((state: RootState) => state.auth);
   const [msgError, setMsgError] = useState("");
@@ -156,6 +157,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister }: Props)
                           <button
                             type="button"
                             className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium h-[14px]"
+                            onClick={onSwitchForgotPassword}
                           >
                             Quên mật khẩu?
                           </button>
