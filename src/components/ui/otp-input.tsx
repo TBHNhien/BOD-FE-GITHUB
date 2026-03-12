@@ -1,21 +1,48 @@
 "use client"
-import { useRef } from "react"
+import { useRef, useEffect } from "react"
 
 interface Props {
     length?: number
     value: string
     onChange: (value: string) => void
+    onComplete?: () => void
 }
 
 export default function OTPInput({
     length = 4,
     value,
-    onChange
+    onChange,
+    onComplete
 }: Props) {
     const inputs = useRef<(HTMLInputElement | null)[]>([])
+    const hasTriggeredRef = useRef(false)
+    
+    useEffect(() => {
+        const cleanValue = value.replace(/\s/g, "")
+        
+
+        if (cleanValue.length === length && !hasTriggeredRef.current && onComplete) {
+            hasTriggeredRef.current = true
+            onComplete()
+        }
+        
+        if (cleanValue.length < length) {
+            hasTriggeredRef.current = false
+        }
+    }, [value, length, onComplete])
+
     const handleChange = (index: number, val: string) => {
-        if (!/^[0-9]?$/.test(val)) 
+        if (!/^[0-9]*$/.test(val)) 
             return
+        
+        if (val === "") {
+            const before = value.substring(0, index)
+            const after = value.substring(index + 1)
+            const newValue = (before + " " + after).padEnd(length, " ")
+            onChange(newValue)
+            return
+        }
+        
         const newValue = value.substring(0, index) + val + value.substring(index + 1)
         onChange(newValue)
         if (val && index < length - 1) {
@@ -27,6 +54,16 @@ export default function OTPInput({
         index: number,
         e: React.KeyboardEvent<HTMLInputElement>
     ) => {
+        if (e.key === "ArrowLeft" && index > 0) {
+            e.preventDefault()
+            inputs.current[index - 1]?.focus()
+            return
+        }
+        if (e.key === "ArrowRight" && index < length - 1) {
+            e.preventDefault()
+            inputs.current[index + 1]?.focus()
+            return
+        }
 
         if (e.key === "Backspace" && !value[index] && index > 0) {
             inputs.current[index - 1]?.focus()
@@ -54,7 +91,7 @@ export default function OTPInput({
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
-                    value={value[index] ?? ""}
+                    value={value[index] === " " ? "" : (value[index] ?? "")}
                     onChange={(e) => handleChange(index, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePaste}
