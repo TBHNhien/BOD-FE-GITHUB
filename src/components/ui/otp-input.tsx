@@ -50,6 +50,10 @@ export default function OTPInput({
         }
     }
 
+    useEffect(() => {
+        inputs.current[0]?.focus()
+    }, [])
+
     const handleKeyDown = (
         index: number,
         e: React.KeyboardEvent<HTMLInputElement>

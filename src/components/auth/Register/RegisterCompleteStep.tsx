@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -43,6 +43,10 @@ export default function RegisterCompleteStep({
             confirmPassword: ""
         }
     })
+
+    useEffect(() => {
+        form.setFocus("email");
+    }, [form]);
 
     const handleSubmit = (data: RegisterFormData) => {
         const payload = {

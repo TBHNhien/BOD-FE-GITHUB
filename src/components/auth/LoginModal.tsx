@@ -69,6 +69,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
       if (!isOpen) {
         form.reset()
         setMsgError("")
+      }else {
+        form.setFocus("phone");
       }
   }, [isOpen, form])
 
