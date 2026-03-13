@@ -24,6 +24,11 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: "https",
+        hostname: "mebifarmdcontent.blob.core.windows.net",
+        pathname: "/**",
+      },
     ]
   }
 }

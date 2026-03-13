@@ -13,9 +13,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import { appImages } from "@/constants/appInfo";
 import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";

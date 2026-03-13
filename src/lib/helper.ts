@@ -342,3 +342,9 @@ export const formatPrice = (value: number | string) => {
   
   return new Intl.NumberFormat("vi-VN").format(number) + "đ";
 }
+
+export const calculateDiscountPercent = (originalPrice: number, unitPrice: number) => {
+  if (!originalPrice || originalPrice <= unitPrice) 
+    return 0;
+  return Math.round(((originalPrice - unitPrice) / originalPrice) * 100);
+};

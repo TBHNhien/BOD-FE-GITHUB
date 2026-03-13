@@ -14,10 +14,7 @@ const Content3 = () => {
         >
 
             <div className='w-full max-w-[921px] rounded-[8px] mx-auto'>
-
                 <div className='flex flex-col gap-4 md:gap-[24px] p-4 pt-0 px-0 '>
-
-
                     <div className='w-full md:min-w-[889px] '>
                         <h1
                             className='text-[28px] md:text-[52px] font-black uppercase leading-[36px] md:leading-[60px] tracking-normal text-[#0A0A0A]'
@@ -158,7 +155,7 @@ const Content3 = () => {
 
                         <div className='flex flex-col gap-[12px] w-full pt-6 md:pt-10'>
                             <h3 className='text-[16px] md:text-[18px] font-bold text-[#0A0A0A]'>
-                                Định hướng phát triển của Mebi Farm
+                                Định hướng phát triển của Mebi Farmpa
                             </h3>
                             <p className='text-[14px] md:text-[16px] font-normal leading-[22px] md:leading-[24px] text-[#0A0A0A]'>
                                 Trong thời gian tới, <span className='font-bold'>Mebi Farm</span> sẽ tiếp tục cải tiến quy trình công nghệ nhằm nâng cao hiệu quả sản xuất. Đồng thời, doanh nghiệp cũng nghiên cứu phát triển các dòng trứng giá trị gia tăng, hướng tới những phân khúc khách hàng cao cấp.

@@ -7,39 +7,39 @@ import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import React, { useEffect } from 'react'
 import ProductInfo from './Components/ProductInfo';
 import { ProductsCate } from '@/constants/data';
-import type { ProductDetail } from './types/types';
 
-interface Props {
-    data: ProductDetail
-}
-
-const ProductDetail = (props: Props) => {
-    const { data } = props;
+const ProductDetail = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     useEffect(() => {
         setCrumb({
             name: "Egg Gallery",
             pathname: "/egg-gallery",
+            childName: "Trứng gà thuần chay Pinky cao cấp"
         })
     }, [setCrumb])
+    const images = [
+        appImages.thumbEgg.src,
+        appImages.packageEgg.src,
+        appImages.packageEgg.src,
+        appImages.eggs.src,
+        appImages.thumbEgg.src,
+    ]
     return (
         <div className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-5'>
                 <Breadcrumb />
-                <div className="flex w-full flex-col gap-4 rounded-md bg-white p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] lg:flex-row lg:gap-10 lg:p-8 lg:pb-4">
-                    <div className='w-full lg:w-auto lg:shrink-0'>
-                        <ProductGallery
-                            data={{ image: data.basicInfo.images, stockQuantity: data.salesInfo.stockQuantity }}
+                <div className="w-full min-h-[925px] bg-white shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
+                    <div className='w-[50%]'>
+                        <ProductGallery 
+                            images={images} 
                         />
                     </div>
-                    <div className='w-full min-w-0'>
-                        <ProductInfo
-                            data={data}
-                        />
+                    <div className='w-[50%]'>
+                        <ProductInfo />
                     </div>
-                </div>
+                </div>  
                 <div className='mt-5'>
-                    <ProductCard
+                    <ProductCard 
                         title='Egg Gallery'
                         showSeeMore
                         showTag

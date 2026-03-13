@@ -1,8 +1,6 @@
-import HomePage from '@/views/HomePage';
 import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
-import Privacy from '@/views/Privacy/Privacy';
 import { Metadata } from 'next';
 
 const routeConfig: Record<
@@ -17,7 +15,7 @@ const routeConfig: Record<
   'doanh-nghiep-truoc-bai-toan-chuyen-doi-xanh-ky-nguyen-moi': {
     component: Content2
   },
-   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
+  'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
   }
 }
