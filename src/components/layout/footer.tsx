@@ -84,7 +84,7 @@ const Footer = () => {
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
-                <Image src={appImages.iconPaymentCod} alt="COD" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
+                <Image src={appImages.cod} alt="COD" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
               </div>
             </div>
 
