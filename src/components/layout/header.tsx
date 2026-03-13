@@ -65,12 +65,18 @@ export default function Header() {
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button>
                 {!isAffiliatePage && (
-                  <Link
-                    href="/cart"
-                    className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                  >
-                    <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                  </Link>
+                  auth ? (
+                    <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => dispatch(openLogin())}
+                      className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                    >
+                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    </button>
+                  )
                 )}
                 <button
                   className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
@@ -169,12 +175,18 @@ export default function Header() {
                     />
                   </div>
                   {!isAffiliatePage && (
-                    <Link
-                      href="/cart"
-                      className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                    >
-                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                    </Link>
+                    auth ? (
+                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                      </Link>
+                    ) : (
+                      <button
+                        onClick={() => dispatch(openLogin())}
+                        className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                      >
+                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                      </button>
+                    )
                   )}
                   {!auth ? (
                     <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
