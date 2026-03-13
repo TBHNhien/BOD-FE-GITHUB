@@ -133,6 +133,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                         console.log("resend otp")
                                     }}
                                     onSwitchLogin={onSwitchLogin}
+                                    error={errors}
                                 />
                             )}
                             {step === "complete" && (
