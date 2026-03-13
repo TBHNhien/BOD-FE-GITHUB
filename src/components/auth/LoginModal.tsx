@@ -17,11 +17,12 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { appImages } from "@/constants/appInfo";
 import { Separator } from "@/components/ui/separator";
-import { Eye, EyeOff, Phone, Lock } from "lucide-react";
+import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { loginUser } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
+import { Alert, AlertDescription } from "../ui/alert";
 
 const loginSchema = z.object({
   phone: z
@@ -117,6 +118,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   onSubmit={form.handleSubmit(onSubmit)}
                   className="space-y-4"
                 >
+                  {msgError && (
+                    <div className="h-[64px] flex items-start gap-3 border border-[#E5E5E5] bg-white px-4 py-3 rounded-[10px] shadow-sm">
+                      <XCircle size={16} className="!text-[#DC2626] shrink-0" />
+                      <p className="text-[#DC2626] text-sm leading-5">
+                        {msgError}
+                      </p>
+                    </div>
+                  )}
                   <FormField
                     control={form.control}
                     name="phone"
@@ -140,7 +149,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                               {...field}
                               placeholder="Nhập số điện thoại"
                               className={`pl-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] 
-                                ${fieldState.error ? "border-[#DC2626]" : ""}
+                                ${fieldState.error || msgError ? "border-[#DC2626]" : ""}
                                 `}
                             />
                           </div>
@@ -156,14 +165,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                     name="password"
                     render={({ field, fieldState }) => (
                       <FormItem>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between items-center">
                           <label className="block h-[14px] text-sm font-medium leading-[14px]">
                             Mật khẩu<span className="text-[#DC2626]">*</span>
                           </label>
 
                           <button
                             type="button"
-                            className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium h-[14px]"
+                            className="text-sm text-[#3B82F6] font-nunito  cursor-pointer hover:opacity-85 font-medium h-[14px] leading-[14px]"
                             onClick={onSwitchForgotPassword}
                           >
                             Quên mật khẩu?
@@ -184,7 +193,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                               type={showPassword ? "text" : "password"}
                               placeholder="Nhập mật khẩu"
                               className={`pl-9 pr-9 h-10 rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] ${
-                                fieldState.error ? "border-[#DC2626]" : "border-[#E5E5E5]"
+                                fieldState.error || msgError ? "border-[#DC2626]" : "border-[#E5E5E5]"
                               }`}
                             />
 
@@ -208,7 +217,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                       </FormItem>
                     )}
                   />
-                  {msgError && <p className="text-red-500 text-sm">{msgError}</p>}
+                  {/* {msgError && <p className="text-red-500 text-sm">{msgError}</p>} */}
                   <Button
                     type="submit"
                     loading={loading}

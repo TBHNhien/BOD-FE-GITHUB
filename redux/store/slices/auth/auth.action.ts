@@ -26,7 +26,7 @@ export const loginUser = (data) => {
             dispatch(setAuth({user, token, isRemember}));
             return true;
         } catch(e) {
-            const errorMsg = 'Số điện thọai hoặc mật khẩu không đúng.';
+            const errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại.';
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
