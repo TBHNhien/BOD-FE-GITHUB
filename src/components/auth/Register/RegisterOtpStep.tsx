@@ -72,7 +72,7 @@ export default function RegisterOtpStep({
                         <>
                             <span className="font-medium text-[#EB5E25]">Gửi lại mã</span>
                             <span className="font-normal text-[#737373]">
-                                {' (0:' + timeLeft + ')'}{' '}
+                                {' (0:' + String(timeLeft).padStart(2, '0') + ')'}{' '}
                             </span>
                         </>
                     ) : (

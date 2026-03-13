@@ -20,6 +20,9 @@ import { AppDispatch, RootState } from "@/redux/store/store";
 import { loginUser } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 import { Alert, AlertDescription } from "../ui/alert";
+import Image from "next/image";
+import { Button } from "../ui/button";
+import { appImages } from "@/constants/appInfo";
 
 const loginSchema = z.object({
   phone: z
