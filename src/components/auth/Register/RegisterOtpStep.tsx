@@ -9,15 +9,16 @@ interface Props {
     onVerify: (otp: string) => void
     onResend?: () => void
     onSwitchLogin?: () => void
+    error?: string
 }
 
 export default function RegisterOtpStep({
     phone,
     onVerify,
     onResend,
-    onSwitchLogin
+    onSwitchLogin,
+    error
 }: Props) {
-
     const [otp, setOtp] = useState("")
     const [timeLeft, setTimeLeft] = useState(59)
 
@@ -37,9 +38,10 @@ export default function RegisterOtpStep({
     }
 
     const handleSubmit = () => {
-        if (otp.length !== 4)
+        const cleanOtp = otp.replace(/\s/g, "")
+        if (cleanOtp.length !== 4)
             return
-        onVerify(otp)
+        onVerify(cleanOtp)
     }
 
     return (
@@ -53,33 +55,35 @@ export default function RegisterOtpStep({
                         Mã xác thực đã được gửi đến số điện thoại
                     </p>
                     <p className="text-center text-sm font-bold leading-5 text-[#737373]">
-                        +{phone}
+                        +{phone.startsWith("0") ? "84" + phone.slice(1) : phone}
                     </p>
                     <p className="text-center text-sm leading-5 text-[#737373]">
                         Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
                     </p>
                 </div>
 
-                <OTPInput value={otp} onChange={setOtp} />
-                <p className="text-sm text-[#0A0A0A] font-normal ">
-                    Không nhận được mã?{" "}
+                <OTPInput value={otp} onChange={setOtp} onComplete={handleSubmit} />
+                {error && (
+                    <p className="text-sm text-red-500 text-center">{error}</p>
+                )}
+                <p className="text-sm font-normal leading-5 text-[#0A0A0A]">
+                    Không nhận được mã?{' '}
                     {timeLeft > 0 ? (
-                        <span className="text-[#EB5E25] font-medium">
-                            Gửi lại mã ({timeLeft})
-                        </span>
+                        <>
+                            <span className="font-medium text-[#EB5E25]">Gửi lại mã</span>
+                            <span className="font-normal text-[#737373]">
+                                {' (0:' + timeLeft + ')'}{' '}
+                            </span>
+                        </>
                     ) : (
-                        <button
-                            onClick={handleResend}
-                            className="text-[#EB5E25] font-bold"
-                        >
+                        <button onClick={handleResend} className="font-bold text-[#EB5E25]">
                             Gửi lại mã
                         </button>
                     )}
-
                 </p>
                 <Button
                     onClick={handleSubmit}
-                    disabled={otp.length < 4}
+                    disabled={otp.replace(/\s/g, "").length < 4}
                     className="w-full h-11 rounded-[8px] bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-[#FAFAFA] text-sm font-medium cursor-pointer"
                 >
                     Tiếp Tục

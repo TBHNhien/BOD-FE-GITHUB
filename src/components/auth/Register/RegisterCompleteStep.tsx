@@ -6,11 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod"
 
 import { Button } from "@/components/ui/button"
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormMessage
 } from "@/components/ui/form"
 
 import { Input } from "@/components/ui/input"
@@ -37,7 +37,7 @@ export default function RegisterCompleteStep({
 
     const form = useForm<RegisterFormData>({
         resolver: zodResolver(registerSchema),
-            defaultValues: {
+        defaultValues: {
             email: "",
             password: "",
             confirmPassword: ""
@@ -73,15 +73,15 @@ export default function RegisterCompleteStep({
                             <FormControl>
                                 <div className="relative">
                                     <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
-                                        <Image 
+                                        <Image
                                             src={appImages.iconMailSignIn}
                                             alt="icon-phone"
                                         />
                                     </div>
                                     <Input
-                                      {...field}
-                                      placeholder="Nhập email"
-                                      className="pl-9 pr-9 pt-3 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                                        {...field}
+                                        placeholder="Nhập email"
+                                        className="pl-9 pr-9 pt-3 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                     />
                                 </div>
                             </FormControl>
@@ -100,7 +100,7 @@ export default function RegisterCompleteStep({
                             <FormControl>
                                 <div className="relative">
                                     <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
-                                        <Image 
+                                        <Image
                                             src={appImages.iconLock}
                                             alt="icon-phone"
                                         />
@@ -111,7 +111,7 @@ export default function RegisterCompleteStep({
                                         placeholder="Nhập mật khẩu"
                                         className="pl-9 pt-3 pr-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                     />
-                            
+
                                     <button
                                         type="button"
                                         onClick={() =>
@@ -142,7 +142,7 @@ export default function RegisterCompleteStep({
                             <FormControl>
                                 <div className="relative">
                                     <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
-                                        <Image 
+                                        <Image
                                             src={appImages.iconLock}
                                             alt="icon-phone"
                                         />
@@ -153,7 +153,7 @@ export default function RegisterCompleteStep({
                                         placeholder="Nhập lại mật khẩu"
                                         className="pl-9 pt-3 pr-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                     />
-                            
+
                                     <button
                                         type="button"
                                         onClick={() =>
@@ -169,7 +169,7 @@ export default function RegisterCompleteStep({
                                     </button>
                                 </div>
                             </FormControl>
-                        <FormMessage />
+                            <FormMessage />
                         </FormItem>
                     )}
                 />

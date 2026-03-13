@@ -20,7 +20,8 @@ const schema = z.object({
   phone: z
     .string()
     .min(8, "Số điện thoại không hợp lệ")
-    .regex(/^\d{8,15}$/, "Số điện thoại phải từ 8-15 số"),
+    .max(15, "Số điện thoại không hợp lệ")
+    .regex(/^\d{8,15}$/, "Số điện thoại không hợp lệ"),
 })
 
 type FormData = z.infer<typeof schema>
