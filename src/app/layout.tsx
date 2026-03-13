@@ -85,7 +85,7 @@ export default async function RootLayout({
         <ToastContainer />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
           <LoadingProvider>
-            <NextTopLoader color="#9CEE69" height={4} />
+            <NextTopLoader color="#EB5E25" height={2} />
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}

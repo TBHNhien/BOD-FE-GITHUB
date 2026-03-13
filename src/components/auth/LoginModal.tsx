@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
@@ -63,6 +63,13 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
         console.log(e)
       })
   }
+
+  useEffect(() => {
+      if (!isOpen) {
+        form.reset()
+        setMsgError("")
+      }
+  }, [isOpen, form])
 
   return (
     <AnimatePresence>
