@@ -6,18 +6,22 @@ import OTPInput from '@/components/ui/otp-input'
 
 interface Props {
   phone: string
+  error?: string
   onVerify: (otp: string) => void
   onResend?: () => void
   onSwitchLogin?: () => void
   onBack?: () => void
+  onClearError?: () => void
 }
 
 export default function ForgotPasswordOtpStep({
   phone,
+  error,
   onVerify,
   onResend,
   onSwitchLogin,
-  onBack
+  onBack,
+  onClearError 
 }: Props) {
   const [otp, setOtp] = useState('')
   const [timeLeft, setTimeLeft] = useState(59)
@@ -30,6 +34,11 @@ export default function ForgotPasswordOtpStep({
     }, 1000)
     return () => clearInterval(timer)
   }, [timeLeft])
+
+  const handleChangeOtp = (value: string) => {
+    setOtp(value);
+    onClearError?.();
+  }
 
   const handleResend = () => {
     setTimeLeft(59)
@@ -58,8 +67,12 @@ export default function ForgotPasswordOtpStep({
             Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
           </p>
         </div>
-
-        <OTPInput value={otp} onChange={setOtp} />
+        <div className="flex flex-col items-center gap-2">
+          <OTPInput value={otp} onChange={handleChangeOtp} error={!!error} />
+          {error && (
+            <p className="text-sm text-[#DC2626] text-center leading-5">{error}</p>
+          )}
+        </div>
 
         <p className="text-sm font-normal leading-5 text-[#0A0A0A]">
           Không nhận được mã?{' '}
