@@ -188,7 +188,7 @@ export const ProductsCate = [
   {
     id: 1,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -197,7 +197,7 @@ export const ProductsCate = [
   {
     id: 2,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -206,7 +206,7 @@ export const ProductsCate = [
   {
     id: 3,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 100000,
@@ -215,7 +215,7 @@ export const ProductsCate = [
   {
     id: 4,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -224,7 +224,7 @@ export const ProductsCate = [
   {
     id: 5,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -233,7 +233,7 @@ export const ProductsCate = [
   {
     id: 6,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 100000,
@@ -242,7 +242,7 @@ export const ProductsCate = [
   {
     id: 7,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -251,7 +251,7 @@ export const ProductsCate = [
   {
     id: 8,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -260,7 +260,7 @@ export const ProductsCate = [
   {
     id: 9,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -269,7 +269,7 @@ export const ProductsCate = [
   {
     id: 10,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -278,7 +278,7 @@ export const ProductsCate = [
   {
     id: 11,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 100000,
@@ -287,7 +287,7 @@ export const ProductsCate = [
   {
     id: 12,
     title: "Trứng gà thuần chay Pinky cao cấp",
-    slug: "trung-ga-thuan-chay",
+    slug: "trung-ga-pinky-egg-hop-cam-10-qua",
     sold: "341.7K đã bán",
     price: 50000,
     oldPrice: 0,
@@ -308,4 +308,25 @@ export const CommentTags: Tag[] = [
   { name: "Gà", value: "chicken" },
   { name: "Môi trường sống", value: "living_enviroment" },
   { name: "Thực phẩm", value: "food" },
+];
+
+export const mockCartItems: any[] = [
+  {
+    id: 1,
+    name: 'Trứng Gà Pinky Egg - Hộp 6 Quả dài ơi là dài dài ơi là dài dài thiệt là dài i là dài dài thiệt là dài dài dài thiệt là dài dài',
+    imageSrc: appImages.cartItem,
+    unitPrice: 80000,
+    originalPrice: 100000,
+    quantity: 1,
+    isAvailable: true,
+  },
+  {
+    id: 2,
+    name: 'Trứng Gà Pinky Egg - Hộp 6 Quả dài ơi là dài dài ơi là dài dài thiệt là dài i là dài dài thiệt là dài dài dài thiệt là dài dài',
+    imageSrc: appImages.cartItem,
+    unitPrice: 60000,
+    originalPrice: 0,
+    quantity: 1,
+    isAvailable: true,
+  },
 ];

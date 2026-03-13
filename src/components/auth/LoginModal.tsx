@@ -1,10 +1,6 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { AnimatePresence, motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -13,15 +9,19 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import { appImages } from "@/constants/appInfo";
 import { Separator } from "@/components/ui/separator";
-import { Eye, EyeOff, Phone, Lock } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/redux/store/store";
+import { appImages } from "@/constants/appInfo";
 import { loginUser } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
+import { AppDispatch, RootState } from "@/redux/store/store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
+import { Eye, EyeOff } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { z } from "zod";
 
 const loginSchema = z.object({
   phone: z
