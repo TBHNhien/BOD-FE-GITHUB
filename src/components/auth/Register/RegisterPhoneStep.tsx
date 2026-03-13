@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { appImages } from "@/constants/appInfo"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -20,7 +20,8 @@ const schema = z.object({
   phone: z
     .string()
     .min(8, "Số điện thoại không hợp lệ")
-    .regex(/^\d{8,15}$/, "Số điện thoại phải từ 8-15 số"),
+    .max(15, "Số điện thoại không hợp lệ")
+    .regex(/^\d{8,15}$/, "Số điện thoại không hợp lệ"),
 })
 
 type FormData = z.infer<typeof schema>
@@ -41,6 +42,10 @@ export default function RegisterPhoneStep(props:Props) {
             phone: "",
         },
     })
+
+    useEffect(() => {
+        form.setFocus("phone");
+    }, [form]);
 
     const handleSubmit = async (data: FormData) => {
         try {
@@ -71,7 +76,7 @@ export default function RegisterPhoneStep(props:Props) {
                     <FormItem>
 
                         <label className="text-sm font-medium">
-                            Số điện thoại <span className="text-red-500">*</span>
+                            Số điện thoại<span className="text-red-500">*</span>
                         </label>
 
                         <FormControl>
