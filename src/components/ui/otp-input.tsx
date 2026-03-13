@@ -1,5 +1,5 @@
 "use client"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
 interface Props {
     length?: number
@@ -22,6 +22,10 @@ export default function OTPInput({
             inputs.current[index + 1]?.focus()
         }
     }
+
+    useEffect(() => {
+        inputs.current[0]?.focus()
+    }, [])
 
     const handleKeyDown = (
         index: number,

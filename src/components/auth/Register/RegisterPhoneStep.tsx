@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { appImages } from "@/constants/appInfo"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -41,6 +41,10 @@ export default function RegisterPhoneStep(props:Props) {
             phone: "",
         },
     })
+
+    useEffect(() => {
+        form.setFocus("phone");
+    }, [form]);
 
     const handleSubmit = async (data: FormData) => {
         try {

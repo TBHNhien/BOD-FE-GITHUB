@@ -1,7 +1,7 @@
 import { appImages } from '@/constants/appInfo'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
@@ -33,6 +33,11 @@ export default function ForgotPasswordPhoneStep(props: Props) {
       phone: '',
     },
   })
+
+  useEffect(() => {
+    form.setFocus("phone");
+  }, [form]);
+
 
   const handleSubmit = async (data: PhoneForgotPasswordFormData) => {
     try {
