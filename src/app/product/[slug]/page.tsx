@@ -11,9 +11,11 @@ export async function generateMetadata({ params }: { params: {slug: string} }): 
 }
 
 export default async function Home({ params }: { params: {slug: string} }) {
-  const data = await getProductDetail(params.slug);
-  console.log(data)
+  const res = await getProductDetail(params.slug);
+  const data = res.data;
   return (
-    <ProductDetail  />
+    <ProductDetail  
+      data={data}
+    />
   );
 }

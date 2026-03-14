@@ -1,26 +1,32 @@
 "use client";
 
 import { appImages } from '@/constants/appInfo';
-import { formatPrice } from '@/lib/helper';
+import { calculateDiscountPercent, formatPrice } from '@/lib/helper';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import ProductTags from './ProductTags';
+import { Skeleton } from '../ui/skeleton';
+import { ProductInterface } from '@/interface/product';
+import { ProductsCampaign } from '@/constants/data';
 
 interface Props{
     showTag?: boolean
     showSeeMore?: boolean
     title?: string
     isDirectList?: boolean
-    data: any[]
+    data: ProductInterface[]
     cardClassName?: string
     discountClassName?: string
     showTotal?: boolean
+    isLoading?: boolean
+    onChangeCategory?: (id: number) => void;
+    totalProduct?: number;
 }
 
 const ProductCard = (props: Props) => {
     const [loading, setLoading] = useState(true);
-    const [products, setProducts] = useState<any[]>([]);
+    const [products, setProducts] = useState<ProductInterface[]>([]);
     const { 
         showTag = false,
         showSeeMore = false,
@@ -29,16 +35,15 @@ const ProductCard = (props: Props) => {
         title,
         data,
         cardClassName = "min-w-[167px] lg:min-w-[302px] min-h-[251px] lg:min-h-[406px]",
-        discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]"
+        discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]",
+        isLoading = false,
+        totalProduct,
+        onChangeCategory
     } = props;
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setProducts(data);
-            setLoading(false);
-        }, 300); 
-
-        return () => clearTimeout(timer);
-    }, []);
+        setProducts(data);
+        setLoading(isLoading);
+    }, [data, isLoading]);
     return (
         <div className='w-full min-h-[50vh] flex flex-col gap-2 md:gap-4'>
             <div className='flex justify-between'>
@@ -50,14 +55,14 @@ const ProductCard = (props: Props) => {
                     >
                         Xem tất cả
                     </Link>
-                ): showTotal && <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
+                ): showTotal && totalProduct > 0 && <p className='text-[#737373] text-sm font-nunito font-medium'>{totalProduct} sản phẩm</p>}
             </div>
 
-            {showTag && <ProductTags />}
+            {showTag && <ProductTags onChangeCategory={onChangeCategory}/>}
 
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 lg:gap-6">
                 {loading ? Array.from({ length: 8 }).map((_, index) => (
-                    <div
+                    <Skeleton
                         key={index}
                         className="bg-white rounded-[8px] h-[251px] lg:h-[406px] border animate-pulse"
                     >
@@ -67,7 +72,7 @@ const ProductCard = (props: Props) => {
                             <div className="h-3 bg-gray-200 rounded w-1/2" />
                             <div className="h-4 bg-gray-200 rounded w-1/3" />
                         </div>
-                    </div>
+                    </Skeleton>
                 )): products.map((item, index) => (
                     <div
                         key={index}
@@ -76,7 +81,7 @@ const ProductCard = (props: Props) => {
                             `}
                     >
                         <div className='flex items-center justify-center relative'>
-                            {item.oldPrice !== 0 && (
+                            {item.discount !== 0 && (
                                 <div
                                     className={`absolute top-0 right-0 rounded-r-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
                                     style={{
@@ -86,30 +91,31 @@ const ProductCard = (props: Props) => {
                                         backgroundPosition: "center",
                                     }}
                                 >
-                                    <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">-50%</span>
+                                    <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">{calculateDiscountPercent(item.sellingPrice, item.discount)}%</span>
                                     <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
                                 </div>
                             )}
                             <Link
                                 href={`/product/${item.slug}`}
                             >
-                                <Image 
-                                    src={item.image}
+                                <img 
+                                    src={item.defaultImageUrl || appImages.egg1.src}
                                     alt='img-product'
                                     className='rounded-[12px] md:h-[302px] border-b rounded-b-none'
+                                    loading="lazy"
                                 />
                             </Link>
                         </div>  
-                        <div className='p-4 flex flex-col gap-1'>
+                        <div className='p-4 flex flex-col gap-1 border-t'>
                             <Link
                                 href={`/product/${item.slug}`}
                             >
-                                <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer'>{item.title}</p>
+                                <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer'>{item.name}</p>
                             </Link>
                             <p className='text-xs font-nunito text-[#737373] font-normal leading-4'>341.7K đã bán</p>
                             <p className='font-nunito font-bold text-base text-[#EB5E25]'>
-                                {formatPrice(item.price)}
-                                {item.oldPrice !== 0 && <span className='text-[#737373] text-xs line-through font-normal ml-1'>{formatPrice(item.oldPrice)}</span>}
+                                {formatPrice(item.sellingPrice - item.discount)}
+                                {item.discount !== 0 && <span className='text-[#737373] text-xs line-through font-normal ml-1'>{formatPrice(item.discount)}</span>}
                             </p>
                         </div>
                     </div>

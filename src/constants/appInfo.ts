@@ -110,6 +110,7 @@ import tiktok from "@/public/images/content/news/icon/tiktok.png";
 import tag from "@/public/images/content/news/icon/tag.png";
 import cartItem from "@/public/images/content/singleChickenEgg.webp";
 import iconTrashCart from "@/public/images/icon/icon-trash-cart.png";
+import iconFileCheck from "@/public/images/icon/FileCheck.png";
 
 const color = "#FF8500"
 
@@ -227,7 +228,8 @@ const appImages = {
     google,
     tag,
     cartItem,
-    iconTrashCart
+    iconTrashCart,
+    iconFileCheck
 }
 
 const TAGS = [

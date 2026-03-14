@@ -1,4 +1,5 @@
 import { createAxiosServerSide } from "@/apis/axiosServer"
+import callApi from "@/apis/handleApi";
 import { ApiRouters } from "@/constants/api-routes";
 
 const getProductDetail = async(slug: string) => {
@@ -8,6 +9,21 @@ const getProductDetail = async(slug: string) => {
     return res
 }
 
+const getProductList = async(page: number, pageSize: number, cateId?: number) => {
+    const params = new URLSearchParams({
+        Page: String(page),
+        PageSize: String(pageSize),
+        IsAdmin: "true"
+    });
+    if(cateId) {
+        params.append("CategoryId", String(cateId))
+    }
+
+    const url = `${ApiRouters.PRODUCT}?${params.toString()}`
+    return await callApi(url)
+}
+
 export {
-    getProductDetail
+    getProductDetail,
+    getProductList
 }
