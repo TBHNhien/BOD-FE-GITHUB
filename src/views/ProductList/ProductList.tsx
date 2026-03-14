@@ -3,7 +3,7 @@ import CategoryFilter from '@/components/categoryFilter/CategoryFilter';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
 import TagSelector from '@/components/tag/TagSelector';
-import { ProductsCate, SORT_TAGS } from '@/constants/data';
+import { ProductsCampaign, SORT_TAGS } from '@/constants/data';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useEffect } from 'react';
 
@@ -37,7 +37,7 @@ const ProductList = (props: Props) => {
                             </div>
                         </div>
                         <ProductCard 
-                            data={ProductsCate}
+                            data={ProductsCampaign}
                             cardClassName='!lg:min-w-[224px] !lg:min-h-[328px]'
                             discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px] -top-[2px]"
                             showSeeMore
