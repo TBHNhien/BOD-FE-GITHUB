@@ -4,7 +4,8 @@ export const forgotPasswordSchema = z
     .object({
         newPassword: z
             .string()
-            .min(6, "Mật khẩu ít nhất 6 ký tự")
+            .min(1, "Mật khẩu không được để trống")
+            .min(7, "Mật khẩu phải lớn hơn 6 ký tự")
             .max(16, "Mật khẩu tối đa 16 ký tự")
             .regex(/^[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/, "Mật khẩu không được chứa ký tự không hợp lệ")
             .regex(/^\S+$/, "Mật khẩu không được chứa khoảng trắng")

@@ -21,10 +21,12 @@ interface Props {
   onSubmit: (phone: string) => Promise<void>
   onSwitchLogin: () => void
   loading: boolean
+  error?: string
+  onClearError?: () => void
 }
 
 export default function ForgotPasswordPhoneStep(props: Props) {
-  const { onSubmit, onSwitchLogin, loading } = props
+  const { onSubmit, onSwitchLogin, loading, error, onClearError } = props
   const [msgError, setMsgError] = useState('')
 
   const form = useForm<PhoneForgotPasswordFormData>({
@@ -81,8 +83,10 @@ export default function ForgotPasswordPhoneStep(props: Props) {
                         placeholder="Nhập số điện thoại"
                         maxLength={10}
                         inputMode="numeric"
-                        onChange={(e) =>
-                          field.onChange(e.target.value.replace(/\D/g, ''))
+                        onChange={(e) => {
+                            field.onChange(e.target.value.replace(/\D/g, ''))
+                            onClearError?.()
+                          }
                         }
                         className={`h-10 rounded-[8px] border-[#E5E5E5] pl-9 text-[#0A0A0A] placeholder:text-[#737373] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25] 
                                 ${fieldState.error ? 'border-[#DC2626]' : ''}
@@ -90,8 +94,13 @@ export default function ForgotPasswordPhoneStep(props: Props) {
                       />
                     </div>
                   </FormControl>
-
-                  <FormMessage className="font-normal leading-5 text-[#DC2626]" />
+                  {
+                    error ? (
+                      <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
+                    ) : (
+                      <FormMessage className="font-normal leading-5 text-[#DC2626]" />
+                    )
+                  }
                 </FormItem>
               )}
             />

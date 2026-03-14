@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react"
 interface Props {
     length?: number
     value: string
+    error?: boolean
     onChange: (value: string) => void
     onComplete?: () => void
 }
@@ -11,6 +12,7 @@ interface Props {
 export default function OTPInput({
     length = 4,
     value,
+    error = false,
     onChange,
     onComplete
 }: Props) {
@@ -99,7 +101,7 @@ export default function OTPInput({
                     onChange={(e) => handleChange(index, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     onPaste={handlePaste}
-                    className="w-9 h-9 text-center text-lg rounded-lg border border-gray-300 bg-white focus:outline-none focus:border-[#EB5E25] focus:ring-4 focus:ring-[#FDDDC9]"
+                    className={`w-9 h-9 text-center text-lg rounded-lg border focus:outline-none focus:border-[#EB5E25] focus:ring-4 focus:ring-[#FDDDC9] ${error ? 'border-[#DC2626]' : 'border-gray-300'}`}
                 />
             ))}
         </div>
