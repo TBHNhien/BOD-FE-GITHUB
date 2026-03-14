@@ -1,1 +1,12 @@
-{}
+{
+    "header": {
+        "green_farm": "Green Farm",
+        "healthy_food": "Headlthy Food",
+        "nutrition": "Nutrition",
+        "contact": "Contact",
+        "distributor": "Distributor",
+        "partner": "Partner",
+        "news": "News",
+        "recruitment": "Recruitment"
+    }
+}
