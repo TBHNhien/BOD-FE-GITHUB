@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect } from 'react'
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
+import { useEffect } from 'react'
 
 import Breadcrumb from '@/components/layout/breadcrumb'
 import ProductCard from '@/components/products/ProductCard'
 
+import { ProductsCampaign } from '@/constants/data'
 import ProductDetail from './components/ProductDetail'
-import { ProductsCate } from '@/constants/data'
 
 const Index = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb)
@@ -32,7 +32,7 @@ const Index = () => {
             title="Sản phẩm áp dụng" 
             showTag 
             showSeeMore 
-            data={ProductsCate}
+            data={ProductsCampaign}
           />
         </section>
       </div>
