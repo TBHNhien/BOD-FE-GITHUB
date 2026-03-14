@@ -1,32 +1,67 @@
 "use client";
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent';
-import { formatPrice } from '@/lib/helper';
-import React, { useState } from 'react'
+import { calculateDiscountPercent, calculateOldPrice, formatPrice } from '@/lib/helper';
+import React, { useMemo, useState } from 'react'
 import ProductBenefits from './ProductBenefits';
+import { ProductDetailInterface } from '@/interface/product';
+import Image from 'next/image';
+import { appImages } from '@/constants/appInfo';
 
-const ProductInfo = () => {
-    const unitPrice = 887241;
-    const unitOldPrice = 1083446;
+interface Props {
+    productDetail: ProductDetailInterface;
+}
+
+const ProductInfo = (props: Props) => {
+    const {
+        productDetail
+    } = props;
 
     const [outOfStock, setOutOfStock] = useState(false);
 
     const [quantity, setQuantity] = useState(1);
-    const price = unitPrice * quantity;
-    const oldPrice = unitOldPrice * quantity;
+
+    const { sellingPrice, discountPrice } = productDetail.salesInfo;
+
+    const unitPrice = useMemo<number>(() => {
+        return discountPrice !== 0
+            ? discountPrice
+            : sellingPrice;
+    }, [sellingPrice, discountPrice]);
+
+    const totalPrice = useMemo(() => {
+        return unitPrice * quantity;
+    }, [unitPrice, quantity]);
+
+    const originalTotalPrice = useMemo(() => {
+        return sellingPrice * quantity;
+    }, [sellingPrice, quantity]);
+
+    const discountPercent = useMemo(() => {
+        if (!discountPrice) 
+            return 0;
+        return calculateDiscountPercent(sellingPrice, discountPrice);
+    }, [sellingPrice, discountPrice]);
+    
     return (
         <div className='flex flex-col gap-5'>
             <div className='flex flex-col gap-1'>
-                <h3 className='font-nunito text-lg font-bold text-[#0A0A0A]'>Hộp trứng gà Pinky Egg - Hộp 12 Quả</h3>
-                <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
+                <h3 className='font-nunito text-lg font-bold text-[#0A0A0A]'>{productDetail.basicInfo.name}</h3>
+                <p className='text-xs font-nunito text-[#737373] font-normal'>{productDetail.salesInfo.soldQuantity} đã bán</p>
 
                 <div className='flex gap-3 items-center'>
                     <p className='font-nunito font-bold text-lg text-[#EB5E25]'>
-                        {formatPrice(price)}
+                        {formatPrice(totalPrice)}
                     </p>
-                    <span className='text-[#737373] text-xs line-through font-normal'>{formatPrice(oldPrice)}</span>
-                    <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
-                        -50%
-                    </span>
+                    {productDetail.salesInfo.discountPrice !== 0 && (
+                        <>
+                            <span className='text-[#737373] text-xs line-through font-normal'>
+                                {formatPrice(originalTotalPrice)}
+                            </span>
+                            <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#251d1d] flex items-center justify-center'>
+                                -{discountPercent}%
+                            </span>
+                        </>
+                    )}
                 </div>  
 
                 {!outOfStock && (
@@ -58,21 +93,18 @@ const ProductInfo = () => {
 
                     <div className='my-2'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Nhà sản xuất:</p>
-                        <p className='font-normal text-[#737373] font-nunito text-sm'>Trang trại Mebi Farm - Việt Nam</p>
+                        <p className='font-normal text-[#737373] font-nunito text-sm'>{productDetail.basicInfo.manufacturer}</p>
                     </div>
 
                     <div className='my-2'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Quy cách:</p>
-                        <p className='font-normal text-[#737373] font-nunito text-sm'>12 quả/hộp</p>
+                        <p className='font-normal text-[#737373] font-nunito text-sm'>{productDetail.basicInfo.unit}</p>
                     </div>
 
                     <div>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Mô tả:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>
-                            Khi cầm trên tay một quả trứng, nhiều người thường nghĩ đó là một “sản phẩm hoàn chỉnh”. 
-                            Nhưng thực tế, trứng không phải là sản phẩm cơ học được tạo ra từ dây chuyền vô tri. Về bản chất, trứng là một sản phẩm sinh học – 
-                            được hình thành mỗi ngày bên trong cơ thể gà mẹ. Vì vậy, mọi biến động về dinh dưỡng, môi trường sống hay trạng thái sinh 
-                            lý của gà đều sẽ phản ánh trực tiếp lên chất lượng quả trứng.
+                            {productDetail.basicInfo.description}
                         </p>
                     </div>
                 </div>
@@ -82,24 +114,34 @@ const ProductInfo = () => {
                 <div className='flex flex-col gap-1'>
                     <h4 className='font-nunito text-base font-bold text-[#0A0A0A] mb-2'>Chi tiết sản phẩm</h4>
 
-                    <div className='my-2'>
-                        <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Thành phần</p>
-                         <ul className="list-disc pl-2 mt-2 text-[#737373] text-sm font-nunito space-y-1">
-                            <li>
-                                100% trứng gà tươi. Không chứa chất bảo quản, không hormone tăng trưởng. 
-                                Gà được nuôi bằng thức ăn tự nhiên, không GMO.
-                            </li>
-                            <li>
-                                Thành phần dinh dưỡng trong mỗi quả trứng: 
-                                Protein: 6.5g – Chất béo: 5g – Carbohydrate: 0.6g – Cholesterol: 186mg
-                            </li>
+                    <div className="my-2">
+                        <p className="font-bold text-[#0A0A0A] font-nunito text-sm">Thành phần</p>
+
+                        <ul className="list-disc pl-6 mt-2 text-[#737373] text-sm font-nunito space-y-1">
+                            {productDetail.nutritionInfo?.ingredients
+                                ?.split("\n")
+                                .filter(Boolean)
+                                .map((item: string, index: number) => (
+                                    <li key={index}>{item}</li>
+                            ))}
                         </ul>
                     </div>
                     <div>
-                        <ProductBenefits />
+                        <ProductBenefits 
+                            uses={productDetail.nutritionInfo?.uses} 
+                        />
                     </div>
                 </div>
-
+                <hr className='bg-[#E5E5E5] w-full h-[1px]'/>
+                <div className='m-2 flex gap-3 items-center'>
+                    <div className='w-4 h-4'>
+                        <Image 
+                            src={appImages.iconFileCheck}
+                            alt='icon-file-check'
+                        />
+                    </div>
+                    <p className='text-sm font-semibold text-[#EB5E25] cursor-pointer'>Xem giấy công bố sản phẩm</p>
+                </div>
             </div>
         </div>
     )

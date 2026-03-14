@@ -1,11 +1,72 @@
 "use client";
 
-import Banner from "./components/Banner";
+import { getProductList } from "@/actions/product";
 import ProductCard from "@/components/products/ProductCard";
 import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
-import { Products, ProductsCate } from "@/constants/data";
+import { ProductsCampaign } from "@/constants/data";
+import { ProductInterface } from "@/interface/product";
+import { useEffect, useRef, useState } from "react";
+import Banner from "./components/Banner";
 
 export default function HomePage() {
+  const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
+  const [loading, setLoading] = useState(false);
+  const [hasFetched, setHasFetched] = useState(false);
+  const [categoryId, setCategoryId] = useState< number | null >(null)
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      async ([entry]) => {
+        if (entry.isIntersecting && !hasFetched) {
+          setHasFetched(true);
+          setLoading(true);
+
+          try {
+            const res = await getProductList(1, 12);
+            setProducts(res.data.items);
+          } catch (error) {
+            console.error(error);
+          } finally {
+            setLoading(false);
+          }
+
+          observer.disconnect();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "200px", 
+        threshold: 0.1,
+      }
+    );
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+    return () => observer.disconnect();
+  }, [hasFetched]);
+
+  useEffect(() => {
+    if(!categoryId)
+      return;
+
+    const fetchProduct = async() => {
+      setLoading(true)
+
+      try {
+        const res = await getProductList(1, 12, categoryId);
+        setProducts(res.data.items);
+      } catch (error) {
+        console.log(error)
+      } finally{
+        setLoading(false)
+      }
+    }
+    fetchProduct();
+  }, [categoryId])
+
+
   return (
     <main className="w-full bg-[#FFF8F5] min-h-screen">
       <div className="flex flex-col gap-10 py-4">
@@ -14,20 +75,23 @@ export default function HomePage() {
         </section>
 
         <div className="container-page flex flex-col gap-10 py-4">
-          <section id="product-eggs">
+          <section id="product-campaign">
             <ProductCard 
               title="Campaign" 
               isDirectList 
-              data={Products}
+              data={ProductsCampaign}
+              isLoading={false}
             />
           </section>
 
-          <section id="product">
+          <section id="product-egg" ref={sectionRef}>
             <ProductCard
               title="Egg Gallery"
               showTag
               showSeeMore
-              data={ProductsCate}
+              isLoading={loading}
+              data={products}
+              onChangeCategory={setCategoryId}
             />
           </section>
 

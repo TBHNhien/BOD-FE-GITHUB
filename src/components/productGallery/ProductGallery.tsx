@@ -1,10 +1,11 @@
 "use client"
 
+import { ImageProductDetail } from "@/interface/product"
 import Image from "next/image"
 import { useState } from "react"
 
 interface Props {
-    images: string[]
+    images: ImageProductDetail[]
     outOfStock?: boolean
 }
 
@@ -15,10 +16,10 @@ export default function ProductGallery(props: Props) {
     return (
         <div className="w-full flex flex-col gap-4">
             <div className="relative w-full min-h-[441px] rounded-[8px] overflow-hidden">
-                <Image
-                    src={images[activeIndex]}
+                <img
+                    src={images[activeIndex].url}
                     alt="product"
-                    fill
+                    loading="lazy"
                     className="object-contain"
                 />
                 {outOfStock && (
@@ -47,10 +48,10 @@ export default function ProductGallery(props: Props) {
                                 active ? "border-[#EB5E25]" : "border-[#E5E5E5] hover:border-[#EB5E25]"
                             }`}
                         >
-                            <Image 
-                                src={img}
+                            <img 
+                                src={img.url}
                                 alt="thumb"
-                                fill
+                                loading="lazy"
                                 className="object-contain"
                             />
                         </button>
