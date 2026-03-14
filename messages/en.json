@@ -8,5 +8,12 @@
         "partner": "Partner",
         "news": "News",
         "recruitment": "Recruitment"
+    },
+    "about": {
+        "banner_title": "From Green Farms to Healthy Food",
+        "explore": "Explore Journey",
+        "intro_mbf": "Introducing Mebi Farm",
+        "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
+        "pinky_egg": "PINKY EGGS"
     }
 }

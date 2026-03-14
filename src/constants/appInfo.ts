@@ -111,9 +111,19 @@ import tag from "@/public/images/content/news/icon/tag.png";
 import cartItem from "@/public/images/content/singleChickenEgg.webp";
 import iconTrashCart from "@/public/images/icon/icon-trash-cart.png";
 import iconFileCheck from "@/public/images/icon/FileCheck.png";
+import bgMark from "@/public/images/content/about/bg-mark.png";
+import sun from "@/public/images/content/about/sun.webp";
+import union from "@/public/images/content/about/Union.png";
+import EggBanner from "@/public/images/content/about/egg-banner.png";
+import scroll from "@/public/images/animation/scroll.gif";
+import Ellipse from "@/public/images/content/about/Ellipse.webp";
+import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
+import TvcLeft from "@/public/images/content/about/tvc-left.webp";
+import TvcRight from "@/public/images/content/about/tvc-right.webp";
 
 const color = "#FF8500"
-
+const SkyVideo = "/video/sky.mp4";
+const tvcVideo = "/video/tvc.mp4"
 const appImages = {
     iconSearch,
     logoMebiFarm,
@@ -229,7 +239,21 @@ const appImages = {
     tag,
     cartItem,
     iconTrashCart,
-    iconFileCheck
+    iconFileCheck,
+    bgMark,
+    sun,
+    union,
+    EggBanner,
+    scroll,
+    Ellipse,
+    BannerTVC,
+    TvcLeft,
+    TvcRight
+}
+
+const appVideo = {
+    SkyVideo,
+    tvcVideo
 }
 
 const TAGS = [
@@ -244,5 +268,6 @@ const TAGS = [
 export{
     color,
     appImages,
-    TAGS
+    TAGS,
+    appVideo
 }
