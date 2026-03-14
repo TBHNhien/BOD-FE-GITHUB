@@ -40,6 +40,8 @@ export default function ForgotPasswordModal({
   const [step, setStep] = useState<'phone' | 'otp' | 'complete'>('phone')
   const [phone, setPhone] = useState('')
   const [verificationToken, setVerificationToken] = useState('')
+  const [phoneError, setPhoneError] = useState(undefined)
+  const [otpError, setOtpError] = useState(undefined)
 
   const handleSendOtp = async (phone: string) => {
     try {
@@ -47,7 +49,8 @@ export default function ForgotPasswordModal({
       setPhone(phone)
       setStep('otp')
     } catch (error) {
-      showCustomToast({ message: error, type: 'error' })
+      setPhoneError(error)
+      // showCustomToast({ message: error, type: 'error' })
     }
   }
 
@@ -72,7 +75,8 @@ export default function ForgotPasswordModal({
         })
       }
     } catch (error) {
-      showCustomToast({ message: error, type: 'error' })
+      setOtpError(error)
+      // showCustomToast({ message: error, type: 'error' })
     }
   }
 
@@ -98,6 +102,9 @@ export default function ForgotPasswordModal({
     if (!isOpen) {
       setStep('phone')
       setPhone('')
+      setVerificationToken('')
+      setPhoneError(undefined)
+      setOtpError(undefined)
     }
   }, [isOpen])
 
@@ -143,6 +150,8 @@ export default function ForgotPasswordModal({
                   loading={loading}
                   onSubmit={(phone) => handleSendOtp(phone)}
                   onSwitchLogin={onSwitchLogin}
+                  error={phoneError}
+                  onClearError={() => setPhoneError(undefined)}
                 />
               )}
               {step === 'otp' && (
@@ -152,6 +161,8 @@ export default function ForgotPasswordModal({
                   onResend={() => handleSendOtp(phone)}
                   onSwitchLogin={onSwitchLogin}
                   onBack={()=> hanleBack()}
+                  error={otpError}
+                  onClearError={() => setOtpError(undefined)}
                 />
               )}
               {step === 'complete' && (
