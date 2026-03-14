@@ -3,12 +3,12 @@
 import PlayVideo from '@/components/video/PlayVideo'
 import VideoCard from '@/components/video/VideoCard'
 import { appImages } from '@/constants/appInfo'
-import { motion } from 'framer-motion'
+import { motion, Variants } from "framer-motion"
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
 
-const containerVariants = {
+const containerVariants: Variants = {
     hidden: {},
     visible: {
         transition: {
@@ -18,7 +18,7 @@ const containerVariants = {
     }
 }
 
-const cardVariants = {
+const cardVariants: Variants = {
     hidden: {
         opacity: 0,
         x: -40,
@@ -62,7 +62,7 @@ const Discover = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="relative h-full mx-auto flex items-center justify-center gap-6 xl1280:gap-8 2xl:gap-8 3xl:gap-15"
+                    className="relative h-full mx-auto flex items-center justify-center gap-6 gap-15"
                 >
                     <motion.div variants={cardVariants} className="relative z-10">
                         <VideoCard 

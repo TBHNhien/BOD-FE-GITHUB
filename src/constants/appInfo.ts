@@ -120,6 +120,7 @@ import Ellipse from "@/public/images/content/about/Ellipse.webp";
 import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
+import iconPlay from "@/public/images/icon/iconPlay.png";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -248,7 +249,8 @@ const appImages = {
     Ellipse,
     BannerTVC,
     TvcLeft,
-    TvcRight
+    TvcRight,
+    iconPlay
 }
 
 const appVideo = {
