@@ -315,3 +315,11 @@ a.btn-white-link:hover svg path {
     padding-right: 16px;
   }
 }
+
+.clip-vi {
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 0% 100%);
+}
+
+.clip-en {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%);
+}

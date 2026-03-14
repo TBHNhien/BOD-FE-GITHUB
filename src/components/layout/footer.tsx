@@ -55,6 +55,12 @@ const Footer = () => {
 
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Câu chuyện về Mebi Farm</h4>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/about"
+            >
+              Về chúng tôi
+            </Link>
             <p className='font-normal text-sm text-white'>Nông trại xanh</p>
             <p className='font-normal text-sm text-white'>Thực phẩm lành</p>
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
