@@ -139,7 +139,7 @@ export default function ForgotPasswordCompleteStep({
               </FormItem>
             )}
           />
-          <PasswordRules password={form.watch('confirmPassword') || ''} />
+          <PasswordRules password={form.watch('newPassword') || ''} />
           <Button
             type="submit"
             className="w-full bg-[#EB5E25] text-white hover:bg-[#EB5E25]"
