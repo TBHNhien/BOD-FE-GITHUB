@@ -111,9 +111,9 @@ import tag from "@/public/images/content/news/icon/tag.png";
 import cartItem from "@/public/images/content/singleChickenEgg.webp";
 import iconTrashCart from "@/public/images/icon/icon-trash-cart.png";
 import iconFileCheck from "@/public/images/icon/FileCheck.png";
-import bgMark from "@/public/images/content/about/bg-mark.png";
+import bgMark from "@/public/images/content/about/bg-mark.webp";
 import sun from "@/public/images/content/about/sun.webp";
-import union from "@/public/images/content/about/Union.png";
+import union from "@/public/images/content/about/Union.webp";
 import EggBanner from "@/public/images/content/about/egg-banner.png";
 import scroll from "@/public/images/animation/scroll.gif";
 import Ellipse from "@/public/images/content/about/Ellipse.webp";
@@ -121,6 +121,14 @@ import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
 import iconPlay from "@/public/images/icon/iconPlay.png";
+import infrastructure from "@/public/images/content/about/infrastructure.webp";
+import iconFarm from "@/public/images/content/about/farm.png";
+import DrainageSystem from "@/public/images/content/about/drainage-system.png";
+import EggCollectSystem from "@/public/images/content/about/egg-collect-system.png";
+import Factory from "@/public/images/content/about/factory.png";
+import ElectricalSystem from "@/public/images/content/about/electrical-system.png";
+import AirSystem from "@/public/images/content/about/air-system.png";
+
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -250,7 +258,14 @@ const appImages = {
     BannerTVC,
     TvcLeft,
     TvcRight,
-    iconPlay
+    iconPlay,
+    infrastructure,
+    iconFarm,
+    DrainageSystem,
+    EggCollectSystem,
+    Factory,
+    ElectricalSystem,
+    AirSystem
 }
 
 const appVideo = {
