@@ -6,11 +6,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function AboutHeader() {
     const cookie = useCookies()
-    const locale = cookie.get(LOCALE_COOKIE) ?? 'vi'
+    const locale = useLocale();
     const t = useTranslations("header")
     const [lang, setLang] = useState<"vi" | "en">(locale as "vi" | "en");
     const onChangeLanguage = (newLang: "vi" | "en") => {
