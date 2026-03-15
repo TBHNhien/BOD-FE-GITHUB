@@ -14,6 +14,28 @@
         "explore": "Khám Phá Hành Trình",
         "intro_mbf": "Giới thiệu mebi farm",
         "construction_journey": "HÀNH TRÌNH XÂY ƯỚC MƠ",
-        "pinky_egg": "TRỨNG GÀ HỒNG PINKY"
-    }
+        "pinky_egg": "TRỨNG GÀ HỒNG PINKY",
+
+        "title_dream": "Khởi nguồn của giấc mơ",
+        "dream_content1": "Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt. Chúng tôi chọn bắt đầu với gà đẻ trứng – một thực phẩm hoàn chỉnh, dinh dưỡng và phù hợp với mọi đối tượng. Xuất phát từ trăn trở: Tại sao những gì tốt nhất luôn dành để xuất khẩu, còn người Việt – nhất là người thu nhập thấp – lại ít có cơ hội tiếp cận? Mebi Farm ra đời để thay đổi điều đó, với khát vọng xây dựng một nền nông nghiệp tử tế, vì sức khỏe cộng đồng.",
+        "dream_content2": "Dựa trên hơn 21 năm kinh nghiệm trong lĩnh vực thuốc thú y và thủy sản, Công ty TNHH Sản xuất và Thương mại Mebipha đã chính thức khởi động dự án Mebi Farm vào ngày 08/03/2017. Nông trại được xây dựng theo mô hình nông trại đô thị sinh thái hiện đại, áp dụng tiêu chuẩn Nhật Bản và quy trình chăn nuôi khép kín, tạo nên chuỗi giá trị hoàn chỉnh cho sản phẩm trứng Pinky Egg chuẩn 5.0 – sạch, an toàn và đầy tâm huyết.",
+        "title_dream2": "Tầm nhìn & Sứ mệnh",
+        "vision_label": "Tầm nhìn",
+        "vision_content": "Phát triển Mebifarm thành nhà sản xuất thực phẩm bổ dưỡng và an toàn thông qua nông nghiệp ứng dụng công nghệ cao.",
+        "mission_label": "Sứ mệnh",
+        "mission_content1": "Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bởi phần mềm chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, phục vụ người tiêu dùng Việt Nam và hướng đến xuất khẩu dưới quy trình kiểm soát nghiêm ngặt đến từng chi tiết.",
+        "mission_content2": "Doanh nghiệp thiết lập và thường xuyên cải thiện quy trình sản xuất thân thiện môi trường làm nền tảng cho sự phát triển bền vững. Ưu tiên của chúng tôi là cống hiến nguồn thực phẩm bổ dưỡng và an toàn vì một cộng đồng khỏe mạnh và hạnh phúc.",
+        "core_values_label": "Giá trị cốt lõi",
+        "core_values_content": "Mebifarm theo đuổi các chiến lược phát triển bền vững, như tuân thủ pháp luật, bảo tồn môi trường, trách nhiệm xã hội, quản lý minh bạch và cân bằng lợi ích của các bên liên quan.",
+        "target_label": "Mục tiêu",
+        "target_content1": "Mebi Farm đạt sản lượng",
+        "target_content2": "375.000.000 quả trứng chất lượng cao / năm, vào 31/12/2030.",
+
+        "title_production1": "Quy Trình",
+        "title_production2": "Sản Xuất Khép Kín",
+        "production_desc": "Toàn bộ quy trình quản lý chặt chẽ bằng công nghệ cao, đảm bảo tính liên tục, đồng bộ và chất lượng sản phẩm cuối cùng.",
+        "step_1": "Kiểm soát thức ăn, nước uống",
+        "step_2": "Kiểm soát quy trình nuôi",
+        "step_3": "Kiểm soát quy trình đóng gói"
+  }
 }
