@@ -2,6 +2,7 @@
 import React, { useRef } from 'react'
 import BannerHero from './components/BannerHero'
 import Discover from './components/Discover'
+import Infrastructure from './components/Infrastructure'
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
@@ -56,16 +57,15 @@ const About = () => {
 
             </section>
             <section
-                className='w-full h-[11157px] border border-yellow-500'
+                className='w-full h-[1008px] border border-yellow-500'
                 id='he-thong-thu-gom-va-dong-goi-trung'
             >
 
             </section>
             <section
-                className='w-full h-[1080px] border border-orange-500'
                 id='co-so-ha-tang'
             >
-
+                <Infrastructure />
             </section>
             <section
                 className='w-full h-[821px] border border-green-500'
