@@ -5,24 +5,25 @@ import OTPInput from "@/components/ui/otp-input"
 import { useEffect, useState } from "react"
 
 interface Props {
-  phone: string
-  onVerify: (otp: string) => void
-  onResend?: () => void
-  onSwitchLogin?: () => void
+    phone: string
+    onVerify: (otp: string) => void
+    onResend?: () => void
+    onSwitchLogin?: () => void
+    error?: string
 }
 
 export default function RegisterOtpStep({
-  phone,
-  onVerify,
-  onResend,
-  onSwitchLogin
+    phone,
+    onVerify,
+    onResend,
+    onSwitchLogin,
+    error
 }: Props) {
-
     const [otp, setOtp] = useState("")
     const [timeLeft, setTimeLeft] = useState(59)
 
     useEffect(() => {
-        if (timeLeft <= 0) 
+        if (timeLeft <= 0)
             return
 
         const timer = setInterval(() => {
@@ -37,64 +38,69 @@ export default function RegisterOtpStep({
     }
 
     const handleSubmit = () => {
-        if (otp.length !== 4) 
+        const cleanOtp = otp.replace(/\s/g, "")
+        if (cleanOtp.length !== 4)
             return
-        onVerify(otp)
+        onVerify(cleanOtp)
     }
 
     return (
-        <div className="flex flex-col items-center">
-            <h2 className="text-lg font-bold text-center mb-4 text-[#0A0A0A]">
+        <div className="flex flex-col items-center gap-4">
+            <h2 className="text-center text-lg font-bold leading-7 text-[#0A0A0A] pb-[6px]">
                 Đăng ký
             </h2>
-            <p className="text-center text-[#737373] text-sm font-normal">
-                Mã xác thực đã được gửi đến số điện thoại
-            </p>
-            <p className="font-bold text-center text-[#737373]">
-                +{phone}
-            </p>
-            <p className="text-center text-[#737373] text-sm mb-6">
-                Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
-            </p>
+            <div className="flex flex-col items-center gap-4">
+                <div>
+                    <p className="text-center text-sm font-normal leading-5 text-[#737373]">
+                        Mã xác thực đã được gửi đến số điện thoại
+                    </p>
+                    <p className="text-center text-sm font-bold leading-5 text-[#737373]">
+                        +{phone.startsWith("0") ? "84" + phone.slice(1) : phone}
+                    </p>
+                    <p className="text-center text-sm leading-5 text-[#737373]">
+                        Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây
+                    </p>
+                </div>
 
-            <OTPInput
-                value={otp}
-                onChange={setOtp}
-            />
-            <p className="text-sm text-[#0A0A0A] font-normal mt-3">
-                Không nhận được mã?{" "}
-                {timeLeft > 0 ? (
-                    <span className="text-[#EB5E25] font-medium">
-                        Gửi lại mã ({timeLeft})
-                    </span>
-                ) : (
-                    <button
-                        onClick={handleResend}
-                        className="text-[#EB5E25] font-bold"
-                    >
-                        Gửi lại mã
-                    </button>
+                <OTPInput value={otp} onChange={setOtp} onComplete={handleSubmit} />
+                {error && (
+                    <p className="text-sm text-red-500 text-center">{error}</p>
                 )}
-
-            </p>
-            <Button
-                onClick={handleSubmit}
-                disabled={otp.length < 4}
-                className="w-full mt-6 h-11 rounded-[8px] bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-[#FAFAFA] text-sm font-medium cursor-pointer"
-            >
-                Tiếp Tục
-            </Button>
-            <p className="text-center text-sm mt-5">
-                Đã có tài khoản?{" "}
-                <span
-                    className="text-[#EB5E25] font-medium cursor-pointer"
-                    onClick={onSwitchLogin}
+                <p className="text-sm font-normal leading-5 text-[#0A0A0A]">
+                    Không nhận được mã?{' '}
+                    {timeLeft > 0 ? (
+                        <>
+                            <span className="font-medium text-[#EB5E25]">Gửi lại mã</span>
+                            <span className="font-normal text-[#737373]">
+                                {' (0:' + String(timeLeft).padStart(2, '0') + ')'}{' '}
+                            </span>
+                        </>
+                    ) : (
+                        <button onClick={handleResend} className="font-bold text-[#EB5E25]">
+                            Gửi lại mã
+                        </button>
+                    )}
+                </p>
+                <Button
+                    onClick={handleSubmit}
+                    disabled={otp.replace(/\s/g, "").length < 4}
+                    className="w-full h-11 rounded-[8px] bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-[#FAFAFA] text-sm font-medium cursor-pointer"
                 >
-                    Đăng nhập
-                </span>
-            </p>
+                    Tiếp Tục
+                </Button>
 
-            <p className="mt-3 text-center text-xs text-[#737373]">
+                <p className="text-center text-sm ">
+                    Đã có tài khoản?{" "}
+                    <span
+                        className="text-[#EB5E25] font-medium cursor-pointer"
+                        onClick={onSwitchLogin}
+                    >
+                        Đăng nhập
+                    </span>
+                </p>
+            </div>
+
+            <p className="text-center text-xs text-[#737373]">
                 Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
                 <a href="/privacy" target="_blank" className="text-[#3B82F6]">
                     Điều khoản dịch vụ

@@ -342,3 +342,23 @@ export const formatPrice = (value: number | string) => {
   
   return new Intl.NumberFormat("vi-VN").format(number) + "đ";
 }
+
+export const calculateDiscountPercent = (sellingPrice: number, discount: number) => {
+  if (!sellingPrice || !discount) 
+    return 0;
+  const percent = (discount / sellingPrice) * 100;
+  return Math.floor(percent * 100) / 100;
+};
+
+export const calculateOldPrice = (sellPrice: number, discount: number) => {
+  const price = Number(sellPrice);
+  const percent = Number(discount);
+
+  if (!percent || percent <= 0) return price + "đ";
+
+  if (percent >= 100) return price + "đ";
+
+  const oldPrice = price / (1 - percent / 100);
+
+  return Math.round(oldPrice) + "đ";
+};

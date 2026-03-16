@@ -7,7 +7,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { useGetApiCategoryQuery } from "@/services/category";
 
-export default function ProductTags() {
+interface Props {
+  onChangeCategory?: (id: number) => void;
+}
+
+export default function ProductTags(props: Props) {
+  const { 
+    onChangeCategory
+  } = props;
   const [active, setActive] = useState<number | null>(null);
   const { data: response } = useGetApiCategoryQuery();
 
@@ -20,7 +27,12 @@ export default function ProductTags() {
   if (!response?.data?.items?.length) 
     return null;
 
-  const categories = response.data.items[0];
+  const categories = response.data.items;
+
+  const handleClickTag = (id: number) => {
+    setActive(id);
+    onChangeCategory(id);
+  }
 
   const renderTag = (category: any) => {
     const isActive = active === category.id;
@@ -28,7 +40,7 @@ export default function ProductTags() {
     return (
       <button
         key={category.id}
-        onClick={() => setActive(category.id)}
+        onClick={() => handleClickTag(category.id)}
         className={`relative flex items-center justify-center gap-2 px-4 h-[32px] rounded-[8px] border border-[#E5E5E5] font-medium whitespace-nowrap transition text-xs
         ${
           isActive

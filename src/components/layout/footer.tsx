@@ -29,7 +29,7 @@ const Footer = () => {
             <p className='font-normal text-sm text-white'>Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng</p>
             <p className='font-normal text-sm text-white'>Hotline: <a href="tel: 1900 588 874">1900 588 874</a></p>
             <p className='font-normal text-sm text-white'>Email: <a href="mailto: info@mebifarm.vn">info@mebifarm.vn</a></p>
-            <p className='font-normal text-sm text-white'>Website: <a href='mebifarm.vn'>www.mebifarm.vn</a></p>
+            <p className='font-normal text-sm text-white'>Website: <a href='mebifarm.vn' className='underline'>www.mebifarm.vn</a></p>
           </div>
 
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
@@ -55,6 +55,12 @@ const Footer = () => {
 
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Câu chuyện về Mebi Farm</h4>
+            <Link
+              className="font-nunito text-sm font-normal text-white"
+              href="/about"
+            >
+              Về chúng tôi
+            </Link>
             <p className='font-normal text-sm text-white'>Nông trại xanh</p>
             <p className='font-normal text-sm text-white'>Thực phẩm lành</p>
             <p className='font-normal text-sm text-white'>Dinh dưỡng</p>
@@ -72,7 +78,7 @@ const Footer = () => {
               className="font-nunito text-sm font-normal text-white"
               href="/media-news"
             >
-              Truyền thông Báo chí
+              Truyền thông báo chí
             </Link>
             <p className='font-normal text-sm text-white'>Nhà phân phối</p>
             <p className='font-normal text-sm text-white'>Tuyển dụng</p>
@@ -84,7 +90,7 @@ const Footer = () => {
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
-                <Image src={appImages.iconPaymentCod} alt="COD" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
+                <Image src={appImages.cod} alt="COD" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
               </div>
             </div>
 

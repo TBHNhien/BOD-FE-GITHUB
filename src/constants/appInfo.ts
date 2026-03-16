@@ -20,7 +20,7 @@ import eggs from "@/public/images/content/eggs.png";
 import pinkyEgg from "@/public/images/content/pinkyEgg.jpg";
 import discount from "@/public/images/content/discount.png";
 import iconCheck from "@/public/images/icon/iconCheck.png";
-import iconShield from "@/public/images/icon/shield.png"; 
+import iconShield from "@/public/images/icon/shield.png";
 import iconTruck from "@/public/images/icon/icon-truck.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
@@ -108,11 +108,34 @@ import facebook from "@/public/images/content/news/icon/facebook.png";
 import google from "@/public/images/content/news/icon/google.png";
 import tiktok from "@/public/images/content/news/icon/tiktok.png";
 import tag from "@/public/images/content/news/icon/tag.png";
-
-
+import cartItem from "@/public/images/content/singleChickenEgg.webp";
+import iconTrashCart from "@/public/images/icon/icon-trash-cart.png";
+import iconFileCheck from "@/public/images/icon/FileCheck.png";
+import bgMark from "@/public/images/content/about/bg-mark.webp";
+import sun from "@/public/images/content/about/sun.webp";
+import union from "@/public/images/content/about/Union.webp";
+import EggBanner from "@/public/images/content/about/egg-banner.png";
+import scroll from "@/public/images/animation/scroll.gif";
+import Ellipse from "@/public/images/content/about/Ellipse.webp";
+import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
+import TvcLeft from "@/public/images/content/about/tvc-left.webp";
+import TvcRight from "@/public/images/content/about/tvc-right.webp";
+import iconPlay from "@/public/images/icon/iconPlay.png";
+import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.png";
+import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.png";
+import originTopMobile from "@/public/images/content/about/origin-top-mobile.png";
+import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.png";
+import infrastructure from "@/public/images/content/about/infrastructure.webp";
+import iconFarm from "@/public/images/content/about/farm.png";
+import DrainageSystem from "@/public/images/content/about/drainage-system.png";
+import EggCollectSystem from "@/public/images/content/about/egg-collect-system.png";
+import Factory from "@/public/images/content/about/factory.png";
+import ElectricalSystem from "@/public/images/content/about/electrical-system.png";
+import AirSystem from "@/public/images/content/about/air-system.png";
 
 const color = "#FF8500"
-
+const SkyVideo = "/video/sky.mp4";
+const tvcVideo = "/video/tvc.mp4"
 const appImages = {
     iconSearch,
     logoMebiFarm,
@@ -147,7 +170,7 @@ const appImages = {
     affiliateBanner,
     chevronRight,
     iconGlobe,
-    iconXsocial,    
+    iconXsocial,
     iconFacebook,
     iconInstagram,
     iconYoutube,
@@ -225,20 +248,50 @@ const appImages = {
     facebook,
     tiktok,
     google,
-    tag
+    tag,
+    cartItem,
+    iconTrashCart,
+    iconFileCheck,
+    bgMark,
+    sun,
+    union,
+    EggBanner,
+    scroll,
+    Ellipse,
+    BannerTVC,
+    TvcLeft,
+    TvcRight,
+    iconPlay,
+    originOfDream,
+    productionProcess,
+    originTopMobile,
+    originBottomMobile,
+    infrastructure,
+    iconFarm,
+    DrainageSystem,
+    EggCollectSystem,
+    Factory,
+    ElectricalSystem,
+    AirSystem,
+}
+
+const appVideo = {
+    SkyVideo,
+    tvcVideo
 }
 
 const TAGS = [
-  "Tất cả",
-  "Hộp 6",
-  "Hộp 12",
-  "Khay 30",
-  "Thùng 150",
-  "Omega-3",
+    "Tất cả",
+    "Hộp 6",
+    "Hộp 12",
+    "Khay 30",
+    "Thùng 150",
+    "Omega-3",
 ];
 
-export{
+export {
     color,
     appImages,
-    TAGS
+    TAGS,
+    appVideo
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -42,6 +42,10 @@ export default function ForgotPasswordCompleteStep({
       confirmPassword: '',
     },
   })
+
+  useEffect(() => {
+      form.setFocus("newPassword");
+  }, [form]);
 
   const handleSubmit = (data: ForgotPasswordFormData) => {
     const payload = {
@@ -135,7 +139,7 @@ export default function ForgotPasswordCompleteStep({
               </FormItem>
             )}
           />
-          <PasswordRules password={form.watch('confirmPassword') || ''} />
+          <PasswordRules password={form.watch('newPassword') || ''} />
           <Button
             type="submit"
             className="w-full bg-[#EB5E25] text-white hover:bg-[#EB5E25]"

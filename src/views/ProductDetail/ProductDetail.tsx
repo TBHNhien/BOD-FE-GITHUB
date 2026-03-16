@@ -1,53 +1,117 @@
 "use client";
+import { getProductList } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { appImages } from '@/constants/appInfo';
+import { ProductDetailInterface, ProductInterface } from '@/interface/product';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import React, { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react';
 import ProductInfo from './Components/ProductInfo';
-import { ProductsCate } from '@/constants/data';
-import type { ProductDetail } from './types/types';
+import { Loader } from '@/components/loading/loading';
 
-interface Props {
-    data: ProductDetail
+interface Props{
+    data: ProductDetailInterface;
 }
 
 const ProductDetail = (props: Props) => {
-    const { data } = props;
+    const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     useEffect(() => {
         setCrumb({
-            name: "Egg Gallery",
-            pathname: "/egg-gallery",
+            name: `${data.basicInfo.name}`,
+            pathname: "#",
         })
     }, [setCrumb])
+    const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
+    const [loading, setLoading] = useState(false);
+    const [hasFetched, setHasFetched] = useState(false);
+    const [categoryId, setCategoryId] = useState< number | null >(null);
+    const [total, setTotal] = useState(undefined);
+    const sectionRef = useRef<HTMLElement | null>(null);
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            async ([entry]) => {
+                if (entry.isIntersecting && !hasFetched) {
+                setHasFetched(true);
+                setLoading(true);
+
+                try {
+                    const res = await getProductList(1, 12);
+                    setProducts(res.data.items);
+                    setTotal(res.data.total)
+                } catch (error) {
+                    console.error(error);
+                } finally {
+                    setLoading(false);
+                }
+
+                observer.disconnect();
+                }
+            },
+            {
+                root: null,
+                rootMargin: "200px", 
+                threshold: 0.1,
+            }
+        );
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+        return () => observer.disconnect();
+    }, [hasFetched]);
+
+    useEffect(() => {
+        if(!categoryId)
+            return;
+
+        const fetchProduct = async() => {
+            setLoading(true)
+            try {
+                const res = await getProductList(1, 12, categoryId);
+                setProducts(res.data.items);
+            } catch (error) {
+                console.log(error)
+            } finally{
+                setLoading(false)
+            }
+        }
+        fetchProduct();
+    }, [categoryId])
+
+    console.log(data)
+
+    if(!data)
+        return <Loader />
+
     return (
-        <div className='bg-[#FFF8F5] w-full py-3'>
+        <main className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-5'>
                 <Breadcrumb />
-                <div className="flex w-full flex-col gap-4 rounded-md bg-white p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] lg:flex-row lg:gap-10 lg:p-8 lg:pb-4">
-                    <div className='w-full lg:w-auto lg:shrink-0'>
-                        <ProductGallery
-                            data={{ image: data.basicInfo.images, stockQuantity: data.salesInfo.stockQuantity }}
+                <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
+                    <div className='w-[50%]'>
+                        <ProductGallery 
+                            images={data.basicInfo.images} 
                         />
                     </div>
-                    <div className='w-full min-w-0'>
-                        <ProductInfo
-                            data={data}
+                    <div className='w-[50%]'>
+                        <ProductInfo 
+                            productDetail={data}
                         />
                     </div>
-                </div>
-                <div className='mt-5'>
-                    <ProductCard
+                </section>  
+                <section className='mt-5' ref={sectionRef} id="product-eggs">
+                    <ProductCard 
                         title='Egg Gallery'
                         showSeeMore
                         showTag
-                        data={ProductsCate}
+                        data={products}
+                        onChangeCategory={setCategoryId}
+                        totalProduct={total}
                     />
-                </div>
+                </section>
             </div>
-        </div>
+        </main>
     )
 }
 

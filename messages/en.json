@@ -1,1 +1,41 @@
-{}
+{
+    "header": {
+        "green_farm": "Green Farm",
+        "healthy_food": "Headlthy Food",
+        "nutrition": "Nutrition",
+        "contact": "Contact",
+        "distributor": "Distributor",
+        "partner": "Partner",
+        "news": "News",
+        "recruitment": "Recruitment"
+    },
+    "about": {
+        "banner_title": "From Green Farms to Healthy Food",
+        "explore": "Explore Journey",
+        "intro_mbf": "Introducing Mebi Farm",
+        "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
+        "pinky_egg": "PINKY EGGS",
+
+        "title_dream": "The Origin of a Dream",
+        "dream_content1": "Mebi Farm was born from a dream to provide clean, high-quality food for the Vietnamese people. We chose to start with laying hens—a complete, nutritious food source suitable for everyone. Born from a concern: Why is the best produce always reserved for export, while Vietnamese people—especially those with low incomes—have limited access? Mebi Farm was established to change that, with the aspiration to build an ethical agriculture for community health.",
+        "dream_content2": "Building on over 21 years of experience in the veterinary and aquaculture industry, Mebipha Production and Trading Co., Ltd. officially launched the Mebi Farm project on March 8, 2017. The farm is built as a modern ecological urban farm model, applying Japanese standards and a closed-loop farming process, creating a complete value chain for Pinky Egg products—5.0 standard: clean, safe, and full of dedication.",
+        "title_dream2": "Vision & Mission",
+        "vision_label": "Vision",
+        "vision_content": "To develop Mebifarm into a leading producer of nutritious and safe food through high-tech applied agriculture.",
+        "mission_label": "Mission",
+        "mission_content1": "Utilizing advanced technology and automated production systems managed by specialized farm management software, Mebifarm's professional team is committed to producing high-quality food for Vietnamese consumers and international export, all under strict control of every detail.",
+        "mission_content2": "The enterprise establishes and continuously improves environmentally friendly production processes as a foundation for sustainable development. Our priority is to provide nutritious and safe food for a healthy and happy community.",
+        "core_values_label": "Core Values",
+        "core_values_content": "Mebifarm pursues sustainable development strategies, such as legal compliance, environmental conservation, social responsibility, transparent management, and balancing the interests of all stakeholders.",
+        "target_label": "Our Goal",
+        "target_content1": "Mebi Farm aims to reach an output of",
+        "target_content2": "375,000,000 high-quality eggs per year by December 31, 2030.",
+
+        "title_production1": "Closed-Loop",
+        "title_production2": "Production Process",
+        "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
+        "step_1": "Control of feed and water sources",
+        "step_2": "Control of the farming process",
+        "step_3": "Control of the packaging process"
+    }
+}
