@@ -92,3 +92,9 @@ export const getMaxLength = (lengths: number[]) => {
   return lengths.length === 1 ? lengths[0] : Math.max(...lengths)
 }
 
+export const formatVnPhoneToE164 = (raw: string) => {
+  const digits = raw.replace(/\D/g, '')
+  if (digits.startsWith('84')) return `+${digits}`
+  if (digits.startsWith('0')) return `+84${digits.slice(1)}`
+  return `+${digits}`
+}

@@ -8,8 +8,8 @@ interface Props {
 export default function PasswordRules({ password }: Props) {
 
     const rules = {
-        length: password.length >= 6,
-        uppercase: /[A-Z]/.test(password),
+        length: password.length > 6,
+            uppercase: /[A-Z]/.test(password),
         special: /[!@#$%^&*(),.?":{}|<>]/.test(password),
     }
 
