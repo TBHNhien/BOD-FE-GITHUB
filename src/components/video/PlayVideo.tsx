@@ -5,11 +5,12 @@ import React from 'react'
 
 interface Props {
     openVideo: boolean
+    videoSrc: string | null
     onClose: () => void;
 }
 
 const PlayVideo = (props: Props) => {
-    const { openVideo, onClose } = props; 
+    const { openVideo, videoSrc, onClose } = props; 
     return (
         <AnimatePresence>
             {openVideo && (
@@ -33,7 +34,7 @@ const PlayVideo = (props: Props) => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <video
-                            src={appVideo.tvcVideo}
+                            src={videoSrc ?? ""}
                             controls
                             autoPlay
                             className="w-full rounded-xl"

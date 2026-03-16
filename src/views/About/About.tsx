@@ -6,6 +6,9 @@ import OriginOfDream from './components/OriginOfDream'
 import ProductionProcess from './components/ProductionProcess'
 import Infrastructure from './components/Infrastructure'
 import BreedingProcess from './components/BreedingProcess'
+import MebiEgg from './components/MebiEgg'
+import Nested from './components/Nested'
+import PartnerMebiFarm from './components/Partner'
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
@@ -72,6 +75,21 @@ const About = () => {
                 id='quy-trinh-chan-nuoi'
             >
                 <BreedingProcess />
+            </section>
+            <section
+                id='nested-sequence'
+            >
+                <Nested />
+            </section>
+            <section
+                id='san-pham-trung-mebi-egg-5'
+            >
+                <MebiEgg />
+            </section>
+            <section
+                id='partner-mebifarm'
+            >
+                <PartnerMebiFarm />
             </section>
         </main>
     )

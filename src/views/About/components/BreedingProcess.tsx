@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl'
 
 function BreedingProcess() {
   const t = useTranslations('about')
-
   const steps = [
     {
       id: 1,
@@ -89,17 +88,17 @@ function BreedingProcess() {
           <motion.div
             key={step.id}
             variants={cardVariants}
-            className="flex flex-col rounded-xl bg-[#0000000A] p-3"
+            whileHover={{
+              scale: 1.05,
+              y: -6,
+            }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="flex flex-col rounded-xl bg-[#0000000A] p-3 cursor-pointer"
           >
             <div className="group mb-3 overflow-hidden rounded-sm border-l-4 border-[#028037] bg-white pl-3">
-              <motion.h3
-                className="inline-block whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-2xl font-bold text-transparent"
-                initial={{ x: 0 }}
-                whileHover={{ x: '-10%' }}
-                transition={{ duration: 2, ease: 'linear' }}
-              >
+              <h3 className="inline-block whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-2xl font-bold text-transparent">
                 {step.title}
-              </motion.h3>
+              </h3>
             </div>
 
             <p className="mb-5 line-clamp-3 flex-grow text-lg leading-relaxed text-[#0F172A]">
@@ -110,7 +109,7 @@ function BreedingProcess() {
               <Image
                 src={step.img}
                 alt={step.title}
-                className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                className="h-full w-full object-cover"
               />
             </div>
           </motion.div>

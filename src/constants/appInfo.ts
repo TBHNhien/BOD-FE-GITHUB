@@ -137,10 +137,17 @@ import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.png"
 import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.png"
 import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.png"
 import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.png"
+import homeMebifarm from "@/public/images/content/about/home-mebi.webp";
+import backGround5 from "@/public/images/content/about/background-5.png";
+import backgroundNested from "@/public/images/content/about/nested.webp";
+import eggFood from "@/public/images/content/about/egg-food.webp";
+import aboutScience from "@/public/images/content/about/about-science.webp";
+import aboutLabor from "@/public/images/content/about/about-labor.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
-const tvcVideo = "/video/tvc.mp4"
+const tvcVideo = "/video/tvc-mebi.mp4"
+
 const appImages = {
     iconSearch,
     logoMebiFarm,
@@ -283,12 +290,17 @@ const appImages = {
     pipelineWater,
     pipelineDevice,
     pipelineEnvironment,
-    
+    homeMebifarm,
+    backGround5,
+    backgroundNested,
+    eggFood,
+    aboutScience,
+    aboutLabor
 }
 
 const appVideo = {
     SkyVideo,
-    tvcVideo
+    tvcVideo,
 }
 
 const TAGS = [
