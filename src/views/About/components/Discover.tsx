@@ -2,11 +2,11 @@
 
 import PlayVideo from '@/components/video/PlayVideo'
 import VideoCard from '@/components/video/VideoCard'
-import { appImages } from '@/constants/appInfo'
-import { motion, Variants } from "framer-motion"
+import { appImages, appVideo } from '@/constants/appInfo'
+import { motion, useInView, Variants } from "framer-motion"
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 const containerVariants: Variants = {
     hidden: {},
@@ -37,10 +37,13 @@ const cardVariants: Variants = {
 
 const Discover = () => {
     const [openVideo, setOpenVideo] = useState(false)
+    const [videoSrc, setVideoSrc] = useState<string | null>(null)
+    const ref = useRef(null)
+    const inView = useInView(ref, { once: true, margin: "-100px" })
     const t = useTranslations("about")
     return (
         <>
-            <div className="w-full h-[675px] relative overflow-hidden flex justify-center items-center">
+            <div ref={ref} className="w-full h-[675px] relative overflow-hidden flex justify-center items-center">
 
                 <motion.div
                     initial={{ scale: 0.6, opacity: 0 }}
@@ -68,7 +71,8 @@ const Discover = () => {
                         <VideoCard 
                             title={t("construction_journey")}
                             image={appImages.TvcLeft.src}
-                            onPlay={() => setOpenVideo(true)}
+                            video={appVideo.tvcVideo}
+                            onPlay={(src) => setVideoSrc(src)}
                         />
                     </motion.div>
 
@@ -76,7 +80,9 @@ const Discover = () => {
                         <VideoCard 
                             title={t("intro_mbf")}
                             isCenter 
-                            onPlay={() => setOpenVideo(true)}
+                            autoPlay={inView}
+                            video={appVideo.tvcVideo}
+                            onPlay={(src) => setVideoSrc(src)}
                         />
                     </motion.div>
 
@@ -84,14 +90,16 @@ const Discover = () => {
                         <VideoCard 
                             title={t("pinky_egg")}
                             image={appImages.TvcRight.src}
-                            onPlay={() => setOpenVideo(true)}
+                            video={appVideo.tvcVideo}
+                            onPlay={(src) => setVideoSrc(src)}
                         />
                     </motion.div>
                 </motion.div>
             </div>
             <PlayVideo 
-                openVideo={openVideo}
-                onClose={() => setOpenVideo(prev => !prev)}
+                openVideo={!!videoSrc}
+                videoSrc={videoSrc}
+                onClose={() => setVideoSrc(null)}
             />
         </>
     )

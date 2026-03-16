@@ -57,7 +57,7 @@ const ProductInfo = (props: Props) => {
                             <span className='text-[#737373] text-xs line-through font-normal'>
                                 {formatPrice(originalTotalPrice)}
                             </span>
-                            <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#251d1d] flex items-center justify-center'>
+                            <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
                                 -{discountPercent}%
                             </span>
                         </>

@@ -139,7 +139,8 @@ import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-tru
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
-const tvcVideo = "/video/tvc.mp4"
+const tvcVideo = "/video/tvc-mebi.mp4"
+
 const appImages = {
     iconSearch,
     logoMebiFarm,
@@ -281,12 +282,17 @@ const appImages = {
     pipelineWater,
     pipelineDevice,
     pipelineEnvironment,
-
+    homeMebifarm,
+    backGround5,
+    backgroundNested,
+    eggFood,
+    aboutScience,
+    aboutLabor
 }
 
 const appVideo = {
     SkyVideo,
-    tvcVideo
+    tvcVideo,
 }
 
 const TAGS = [
