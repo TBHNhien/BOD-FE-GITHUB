@@ -41,7 +41,7 @@ export default function ProductTags(props: Props) {
       <button
         key={category.id}
         onClick={() => handleClickTag(category.id)}
-        className={`relative flex items-center justify-center gap-2 px-6 h-[32px] rounded-[8px] border font-medium whitespace-nowrap transition
+        className={`relative flex items-center justify-center gap-2 px-4 h-[32px] rounded-[8px] border border-[#E5E5E5] font-medium whitespace-nowrap transition text-xs
         ${
           isActive
             ? "border-[#EB5E25] text-[#EB5E25] bg-white"
@@ -68,16 +68,16 @@ export default function ProductTags(props: Props) {
   };
   return (
     <Swiper
-      spaceBetween={12}
+      spaceBetween={8}
       slidesPerView="auto"
       grabCursor
       className="w-full"
       breakpoints={{
         768: {
-          spaceBetween: 16,
+          spaceBetween: 8,
         },
         1280: {
-          spaceBetween: 20,
+          spaceBetween: 8,
         },
       }}
     >
