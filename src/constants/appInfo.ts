@@ -121,10 +121,9 @@ import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
 import iconPlay from "@/public/images/icon/iconPlay.png";
-import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.png";
-import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.png";
-import originTopMobile from "@/public/images/content/about/origin-top-mobile.png";
-import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.png";
+import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.webp";
+import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.webp";
+import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.webp";
 import infrastructure from "@/public/images/content/about/infrastructure.webp";
 import iconFarm from "@/public/images/content/about/farm.png";
 import DrainageSystem from "@/public/images/content/about/drainage-system.png";
@@ -132,11 +131,11 @@ import EggCollectSystem from "@/public/images/content/about/egg-collect-system.p
 import Factory from "@/public/images/content/about/factory.png";
 import ElectricalSystem from "@/public/images/content/about/electrical-system.png";
 import AirSystem from "@/public/images/content/about/air-system.png";
-import pipelineChicken from "@/public/images/content/about/quy-trinh-ga-mai.png"
-import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.png"
-import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.png"
-import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.png"
-import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.png"
+import pipelineChicken from "@/public/images/content/about/quy-trinh-ga-mai.webp"
+import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.webp"
+import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.webp"
+import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.webp"
+import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.webp"
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -269,7 +268,6 @@ const appImages = {
     iconPlay,
     originOfDream,
     productionProcess,
-    originTopMobile,
     originBottomMobile,
     infrastructure,
     iconFarm,
@@ -283,7 +281,7 @@ const appImages = {
     pipelineWater,
     pipelineDevice,
     pipelineEnvironment,
-    
+
 }
 
 const appVideo = {
