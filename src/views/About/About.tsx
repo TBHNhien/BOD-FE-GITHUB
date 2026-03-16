@@ -5,6 +5,7 @@ import Discover from './components/Discover'
 import OriginOfDream from './components/OriginOfDream'
 import ProductionProcess from './components/ProductionProcess'
 import Infrastructure from './components/Infrastructure'
+import BreedingProcess from './components/BreedingProcess'
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
@@ -68,10 +69,9 @@ const About = () => {
                 <Infrastructure />
             </section>
             <section
-                className='w-full h-[821px] border border-green-500'
                 id='quy-trinh-chan-nuoi'
             >
-
+                <BreedingProcess />
             </section>
         </main>
     )

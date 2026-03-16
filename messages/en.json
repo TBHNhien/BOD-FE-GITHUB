@@ -36,6 +36,19 @@
         "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
         "step_1": "Control of feed and water sources",
         "step_2": "Control of the farming process",
-        "step_3": "Control of the packaging process"
+        "step_3": "Control of the packaging process",
+
+        "title_pipeline": "Livestock Production Process",
+        "pipeline_label1": "Hens",
+        "pipeline_label2": "Feed",
+        "pipeline_label3": "Drinking Water",
+        "pipeline_label4": "Equipment & Technology",
+        "pipeline_label5": "Environment",
+        "pipeline_content1": "Sourced from 100% healthy, disease-free parent hatcheries and strictly vaccinated on schedule.",
+        "pipeline_content2": "Produced daily on-site using MebiPha's scientific nutritional formulas (specialists in veterinary and aquaculture nutrition), ensuring fresh rations tailored to each growth stage.",
+        "pipeline_content3": "Water is treated via UF (Ultrafiltration) technology, retaining essential minerals while providing a safe source for the flock.",
+        "pipeline_content4": "Automated cooling pads and ventilation systems; Compost manure treatment technology; High-tech Japanese egg sterilization and packaging system.",
+        "pipeline_content5": "Environmental parameters like lighting and water temperature are auto-adjusted for optimal comfort. All staff and vehicles must undergo disinfection spraying before entering the farm."
+        
     }
 }

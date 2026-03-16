@@ -132,6 +132,11 @@ import EggCollectSystem from "@/public/images/content/about/egg-collect-system.p
 import Factory from "@/public/images/content/about/factory.png";
 import ElectricalSystem from "@/public/images/content/about/electrical-system.png";
 import AirSystem from "@/public/images/content/about/air-system.png";
+import pipelineChicken from "@/public/images/content/about/quy-trinh-ga-mai.png"
+import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.png"
+import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.png"
+import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.png"
+import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.png"
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -273,6 +278,12 @@ const appImages = {
     Factory,
     ElectricalSystem,
     AirSystem,
+    pipelineChicken,
+    pipelineFood,
+    pipelineWater,
+    pipelineDevice,
+    pipelineEnvironment,
+    
 }
 
 const appVideo = {
