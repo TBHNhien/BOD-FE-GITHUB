@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import OTPInput from "@/components/ui/otp-input"
+import { formatVnPhoneToE164 } from "@/lib/utils"
 import { useEffect, useState } from "react"
 
 interface Props {
@@ -55,7 +56,7 @@ export default function RegisterOtpStep({
                         Mã xác thực đã được gửi đến số điện thoại
                     </p>
                     <p className="text-center text-sm font-bold leading-5 text-[#737373]">
-                        +{phone.startsWith("0") ? "84" + phone.slice(1) : phone}
+                        {formatVnPhoneToE164(phone)}
                     </p>
                     <p className="text-center text-sm leading-5 text-[#737373]">
                         Vui lòng kiểm tra tin nhắn và nhập mã xác thực vào đây

@@ -89,7 +89,7 @@ export default function ForgotPasswordPhoneStep(props: Props) {
                           }
                         }
                         className={`h-10 rounded-[8px] border-[#E5E5E5] pl-9 text-[#0A0A0A] placeholder:text-[#737373] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25] 
-                                ${fieldState.error ? 'border-[#DC2626]' : ''}
+                                ${fieldState.error || error? 'border-[#DC2626]' : ''}
                                 `}
                       />
                     </div>

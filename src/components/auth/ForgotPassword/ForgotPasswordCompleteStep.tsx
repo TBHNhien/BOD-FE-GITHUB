@@ -23,12 +23,16 @@ import { ForgotPasswordFormData, forgotPasswordSchema } from './schema'
 interface Props {
   phone: string
   token: string
+  error?: string
+  onClearError?: () => void
   onSubmit: (data: any) => void
 }
 
 export default function ForgotPasswordCompleteStep({
   phone,
   token,
+  error,
+  onClearError,
   onSubmit,
 }: Props) {
   
@@ -68,7 +72,7 @@ export default function ForgotPasswordCompleteStep({
           <FormField
             control={form.control}
             name="newPassword"
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <FormItem>
                 <label className="block h-[14px] text-sm font-medium leading-[14px]">
                   Mật khẩu<span className="text-red-500">*</span>
@@ -83,10 +87,14 @@ export default function ForgotPasswordCompleteStep({
                       maxLength={16}
                       type={showPassword ? 'text' : 'password'}
                       placeholder="Nhập mật khẩu"
-                      onChange={(e) =>
+                      onChange={(e) => {
                         field.onChange(e.target.value.replace(/[\s\u00C0-\u024F\u1E00-\u1EFF]/g, ''))
+                        onClearError?.()
                       }
-                      className="h-10 rounded-[8px] border-[#E5E5E5] pl-9 pr-9 pt-3 focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                      }
+                      className={`h-10 rounded-[8px] border-[#E5E5E5] pl-9 pr-9 pt-3 focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]
+                        ${fieldState.error || error? 'border-[#DC2626]' : ''}
+                        `}
                     />
 
                     <button
@@ -105,7 +113,7 @@ export default function ForgotPasswordCompleteStep({
           <FormField
             control={form.control}
             name="confirmPassword"
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <FormItem>
                 <label className="block h-[14px] text-sm font-medium leading-[14px]">
                   Nhập lại mật khẩu<span className="text-red-500">*</span>
@@ -120,10 +128,13 @@ export default function ForgotPasswordCompleteStep({
                       maxLength={16}
                       type={showConfirm ? 'text' : 'password'}
                       placeholder="Nhập lại mật khẩu"
-                      onChange={(e) =>
+                      onChange={(e) => {
                         field.onChange(e.target.value.replace(/[\s\u00C0-\u024F\u1E00-\u1EFF]/g, ''))
-                      }
-                      className="h-10 rounded-[8px] border-[#E5E5E5] pl-9 pr-9 pt-3 focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                        onClearError?.()
+                      }}
+                      className={`h-10 rounded-[8px] border-[#E5E5E5] pl-9 pr-9 pt-3 focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]
+                        ${fieldState.error || error? 'border-[#DC2626]' : ''}
+                        `}
                     />
 
                     <button
@@ -135,7 +146,13 @@ export default function ForgotPasswordCompleteStep({
                     </button>
                   </div>
                 </FormControl>
-                <FormMessage />
+                  {
+                    error ? (
+                      <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
+                    ) : (
+                      <FormMessage className="font-normal leading-5 text-[#DC2626]" />
+                    )
+                  }
               </FormItem>
             )}
           />

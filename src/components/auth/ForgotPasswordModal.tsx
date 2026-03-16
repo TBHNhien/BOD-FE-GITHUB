@@ -42,6 +42,7 @@ export default function ForgotPasswordModal({
   const [verificationToken, setVerificationToken] = useState('')
   const [phoneError, setPhoneError] = useState(undefined)
   const [otpError, setOtpError] = useState(undefined)
+  const [newPasswordError, setNewPasswordError] = useState(undefined)
 
   const handleSendOtp = async (phone: string) => {
     try {
@@ -88,7 +89,8 @@ export default function ForgotPasswordModal({
         dispatch(openLogin())
       }
     } catch (error) {
-      showCustomToast({ message: error, type: 'error' })
+      setNewPasswordError(error)
+      // showCustomToast({ message: error, type: 'error' })
     }
   }
 
@@ -105,6 +107,7 @@ export default function ForgotPasswordModal({
       setVerificationToken('')
       setPhoneError(undefined)
       setOtpError(undefined)
+      setNewPasswordError(undefined)
     }
   }, [isOpen])
 
@@ -169,6 +172,8 @@ export default function ForgotPasswordModal({
                 <ForgotPasswordCompleteStep
                   phone={phone}
                   token={verificationToken}
+                  error={newPasswordError}
+                  onClearError={() => setNewPasswordError(undefined)}
                   onSubmit={handleForgotPassword}
                 />
               )}
