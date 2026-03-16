@@ -136,6 +136,12 @@ import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.webp"
 import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.webp"
 import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.webp"
 import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.webp"
+import homeMebifarm from "@/public/images/content/about/home-mebi.webp";
+import backGround5 from "@/public/images/content/about/background-5.png";
+import backgroundNested from "@/public/images/content/about/nested.webp";
+import eggFood from "@/public/images/content/about/egg-food.webp";
+import aboutScience from "@/public/images/content/about/about-science.webp";
+import aboutLabor from "@/public/images/content/about/about-labor.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
