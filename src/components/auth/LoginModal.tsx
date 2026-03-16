@@ -27,9 +27,8 @@ import { Button } from "../ui/button";
 const loginSchema = z.object({
   phone: z
     .string()
-    .min(8, "Số điện thoại không hợp lệ")
-    .regex(/^\d{8,15}$/, "Số điện thoại phải từ 8-15 số"),
-  password: z.string().min(1, "Vui lòng nhập mật khẩu"),
+    .regex(/^(03|05|07|08|09)\d{8}$/, "Số điện thoại không hợp lệ"),
+  password: z.string()
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -48,6 +47,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const dispatch = useDispatch<AppDispatch>();
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    mode: "onBlur",
     defaultValues: {
       phone: "",
       password: "",
@@ -149,6 +149,10 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
 
                             <Input
                               {...field}
+                              maxLength={10}
+                              onChange={(e) => {
+                                field.onChange(e.target.value.replace(/\D/g, ''))
+                              }}
                               placeholder="Nhập số điện thoại"
                               className={`pl-9 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] 
                                 ${fieldState.error || msgError ? "border-[#DC2626]" : ""}
@@ -192,6 +196,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                             </div>
                             <Input
                               {...field}
+                              maxLength={16}
                               type={showPassword ? "text" : "password"}
                               placeholder="Nhập mật khẩu"
                               className={`pl-9 pr-9 h-10 rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] ${
@@ -223,7 +228,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   <Button
                     type="submit"
                     loading={loading}
-                    className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-sm"
+                    disabled={!form.formState.isValid}
+                    className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-xs md:text-sm"
                   >
                     Đăng nhập
                   </Button>
