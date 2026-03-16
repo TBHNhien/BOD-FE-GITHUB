@@ -2,6 +2,8 @@
 import React, { useRef } from 'react'
 import BannerHero from './components/BannerHero'
 import Discover from './components/Discover'
+import OriginOfDream from './components/OriginOfDream'
+import ProductionProcess from './components/ProductionProcess'
 import Infrastructure from './components/Infrastructure'
 
 const About = () => {
@@ -51,16 +53,14 @@ const About = () => {
                 <Discover />
             </section>
             <section
-                className='w-full h-[900px] border border-amber-700'
                 id='khoi-nguon-cua-giac-mo'
             >
-
+                <OriginOfDream />
             </section>
             <section
-                className='w-full h-[1008px] border border-yellow-500'
                 id='he-thong-thu-gom-va-dong-goi-trung'
             >
-
+                <ProductionProcess />
             </section>
             <section
                 id='co-so-ha-tang'

@@ -20,7 +20,7 @@ import eggs from "@/public/images/content/eggs.png";
 import pinkyEgg from "@/public/images/content/pinkyEgg.jpg";
 import discount from "@/public/images/content/discount.png";
 import iconCheck from "@/public/images/icon/iconCheck.png";
-import iconShield from "@/public/images/icon/shield.png"; 
+import iconShield from "@/public/images/icon/shield.png";
 import iconTruck from "@/public/images/icon/icon-truck.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
@@ -121,6 +121,10 @@ import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
 import iconPlay from "@/public/images/icon/iconPlay.png";
+import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.png";
+import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.png";
+import originTopMobile from "@/public/images/content/about/origin-top-mobile.png";
+import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.png";
 import infrastructure from "@/public/images/content/about/infrastructure.webp";
 import iconFarm from "@/public/images/content/about/farm.png";
 import DrainageSystem from "@/public/images/content/about/drainage-system.png";
@@ -128,7 +132,6 @@ import EggCollectSystem from "@/public/images/content/about/egg-collect-system.p
 import Factory from "@/public/images/content/about/factory.png";
 import ElectricalSystem from "@/public/images/content/about/electrical-system.png";
 import AirSystem from "@/public/images/content/about/air-system.png";
-
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -167,7 +170,7 @@ const appImages = {
     affiliateBanner,
     chevronRight,
     iconGlobe,
-    iconXsocial,    
+    iconXsocial,
     iconFacebook,
     iconInstagram,
     iconYoutube,
@@ -259,13 +262,17 @@ const appImages = {
     TvcLeft,
     TvcRight,
     iconPlay,
+    originOfDream,
+    productionProcess,
+    originTopMobile,
+    originBottomMobile,
     infrastructure,
     iconFarm,
     DrainageSystem,
     EggCollectSystem,
     Factory,
     ElectricalSystem,
-    AirSystem
+    AirSystem,
 }
 
 const appVideo = {
@@ -274,15 +281,15 @@ const appVideo = {
 }
 
 const TAGS = [
-  "Tất cả",
-  "Hộp 6",
-  "Hộp 12",
-  "Khay 30",
-  "Thùng 150",
-  "Omega-3",
+    "Tất cả",
+    "Hộp 6",
+    "Hộp 12",
+    "Khay 30",
+    "Thùng 150",
+    "Omega-3",
 ];
 
-export{
+export {
     color,
     appImages,
     TAGS,
