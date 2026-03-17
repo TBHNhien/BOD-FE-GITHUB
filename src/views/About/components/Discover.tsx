@@ -43,7 +43,7 @@ const Discover = () => {
     const t = useTranslations("about")
     return (
         <>
-            <div ref={ref} className="w-full h-[675px] relative overflow-hidden flex justify-center items-center">
+            <div ref={ref} className="w-full p-4 md:p-20 relative overflow-hidden flex justify-center items-center">
 
                 <motion.div
                     initial={{ scale: 0.6, opacity: 0 }}
@@ -65,9 +65,9 @@ const Discover = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="relative h-full mx-auto flex items-center justify-center gap-6 gap-15"
+                    className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 md:flex-row md:gap-8"
                 >
-                    <motion.div variants={cardVariants} className="relative z-10">
+                    <motion.div variants={cardVariants} className="relative z-10 w-full flex justify-end">
                         <VideoCard 
                             title={t("construction_journey")}
                             image={appImages.TvcLeft.src}
@@ -86,7 +86,7 @@ const Discover = () => {
                         />
                     </motion.div>
 
-                    <motion.div variants={cardVariants} className="relative z-10">
+                    <motion.div variants={cardVariants} className="relative z-10 w-full">
                         <VideoCard 
                             title={t("pinky_egg")}
                             image={appImages.TvcRight.src}

@@ -26,8 +26,8 @@ const VideoCard = (props: Props) => {
         <div
             className={`rounded-[8px] overflow-hidden shadow-md ${
                 isCenter
-                    ? "w-[800px] h-[515px]"
-                    : "w-[400px] border-2 border-white mt-10 h-[290px]"
+                    ? "md:w-[800px] md:h-[515px]"
+                    : "w-full md:w-[400px] border-2 border-white"
             }`}
         >
             <div
@@ -40,7 +40,7 @@ const VideoCard = (props: Props) => {
                 {title}
             </div>
 
-            <div className={`relative ${isCenter ? 'h-[450px]' : 'h-[225px]'}`}>
+            <div className={`relative ${isCenter ? 'aspect-[800/450]' : 'aspect-[345/195]'}`}>
                 {showAutoVideo ? (
                     <video
                         src={appVideo.tvcVideo}
