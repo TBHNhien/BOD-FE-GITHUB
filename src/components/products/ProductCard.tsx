@@ -1,14 +1,12 @@
 "use client";
 
 import { appImages } from '@/constants/appInfo';
+import { ProductInterface } from '@/interface/product';
 import { calculateDiscountPercent, formatPrice } from '@/lib/helper';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import ProductTags from './ProductTags';
 import { Skeleton } from '../ui/skeleton';
-import { ProductInterface } from '@/interface/product';
-import { ProductsCampaign } from '@/constants/data';
+import ProductTags from './ProductTags';
 
 interface Props{
     showTag?: boolean
@@ -22,6 +20,7 @@ interface Props{
     isLoading?: boolean
     onChangeCategory?: (id: number) => void;
     totalProduct?: number;
+    imageHeight?: number;
 }
 
 const ProductCard = (props: Props) => {
@@ -34,10 +33,11 @@ const ProductCard = (props: Props) => {
         showTotal = true,
         title,
         data,
-        cardClassName = "min-w-[167px] lg:min-w-[302px] min-h-[251px] lg:min-h-[406px]",
+        cardClassName = "min-w-[167px] lg:min-w-[302px] max-h-[251px] lg:max-h-[406px]",
         discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]",
         isLoading = false,
         totalProduct,
+        imageHeight = 302,
         onChangeCategory
     } = props;
     useEffect(() => {
@@ -76,14 +76,14 @@ const ProductCard = (props: Props) => {
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
+                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] outline outline-1 outline-gray-200 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
                                 ${cardClassName}
                             `}
                     >
                         <div className='flex items-center justify-center relative'>
                             {item.discount !== 0 && (
                                 <div
-                                    className={`absolute top-0 right-0 rounded-r-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                    className={`absolute -top-[1px] -right-[1px] rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
                                     style={{
                                         backgroundImage: `url(${appImages.discount.src})`,
                                         backgroundSize: "contain",
@@ -98,15 +98,17 @@ const ProductCard = (props: Props) => {
                             <Link
                                 href={`/product/${item.slug}`}
                             >
+                                {/* height cho img này */}
                                 <img 
                                     src={item.defaultImageUrl || appImages.egg1.src}
                                     alt='img-product'
-                                    className='rounded-[12px] md:h-[302px] border-b rounded-b-none'
+                                    className='rounded-[12px] border-b rounded-b-none object-contain'
+                                    style={{ height: `${imageHeight}px` }}
                                     loading="lazy"
                                 />
                             </Link>
                         </div>  
-                        <div className='p-4 flex flex-col gap-1 border-t'>
+                        <div className='p-[16px] h-[104px] flex flex-col gap-1 border-t'>
                             <Link
                                 href={`/product/${item.slug}`}
                             >
