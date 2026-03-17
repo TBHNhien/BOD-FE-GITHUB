@@ -23,12 +23,16 @@ import { Eye, EyeOff } from "lucide-react"
 interface Props {
     phone: string
     token: string
+    error?: string
+    onClearError?: () => void
     onSubmit: (data: any) => void
 }
 
 export default function RegisterCompleteStep({
     phone,
     token,
+    error,
+    onClearError,
     onSubmit
 }: Props) {
 
@@ -169,7 +173,13 @@ export default function RegisterCompleteStep({
                                     </button>
                                 </div>
                             </FormControl>
-                            <FormMessage />
+                            {
+                                error ? (
+                                    <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
+                                ) : (
+                                    <FormMessage className="font-normal leading-5 text-[#DC2626]" />
+                                )
+                            }
                         </FormItem>
                     )}
                 />

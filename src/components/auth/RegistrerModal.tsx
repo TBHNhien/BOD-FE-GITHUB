@@ -27,6 +27,9 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
     const [step, setStep] = useState<"phone" | "otp" | "complete">("phone")
     const [phone, setPhone] = useState("")
     const [verificationToken, setVerificationToken] = useState("")
+    const [phoneError, setPhoneError] = useState(undefined)
+    const [otpError, setOtpError] = useState(undefined)
+    const [registerError, setRegisterError] = useState(undefined)
 
     const handleSendOtp = async(phone: string) => {
         try {
@@ -34,8 +37,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
             setPhone(phone)
             setStep("otp")
         } catch (error) {
-            showCustomToast({ message: error, type: 'error' })
-            console.log(error)
+            setPhoneError(error)
         }
     }
 
@@ -59,7 +61,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                 dispatch(openLogin())
             }
         } catch (error) {
-            showCustomToast({ message: error, type: 'error' })
+            setOtpError(error)
         }
     }
 
@@ -71,7 +73,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                 dispatch(openLogin())
             }
         } catch (error) {
-            showCustomToast({ message: error, type: 'error' })
+            setRegisterError(error)
         }
     }
     
@@ -79,6 +81,10 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
         if (!isOpen) {
             setStep("phone")
             setPhone("")
+            setVerificationToken("")
+            setPhoneError(undefined)
+            setOtpError(undefined)
+            setRegisterError(undefined)
         }
     }, [isOpen])
 
@@ -123,6 +129,8 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                     loading={loading}
                                     onSubmit={(phone) => handleSendOtp(phone)}
                                     onSwitchLogin={onSwitchLogin}
+                                    error={phoneError}
+                                    onClearError={() => setPhoneError(undefined)}
                                 />
                             )}
                             {step === "otp" && (
@@ -133,7 +141,8 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                         console.log("resend otp")
                                     }}
                                     onSwitchLogin={onSwitchLogin}
-                                    error={errors}
+                                    error={otpError}
+                                    onClearError={() => setOtpError(undefined)}
                                 />
                             )}
                             {step === "complete" && (
@@ -141,6 +150,8 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                     phone={phone}
                                     token={verificationToken}
                                     onSubmit={handleRegister}
+                                    error={registerError}
+                                    onClearError={() => setRegisterError(undefined)}
                                 />
                             )}
                         </div>

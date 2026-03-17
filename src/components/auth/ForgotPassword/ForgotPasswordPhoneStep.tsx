@@ -107,6 +107,7 @@ export default function ForgotPasswordPhoneStep(props: Props) {
             <div className="flex flex-col gap-4">
               <Button
                 type="submit"
+                disabled={!form.formState.isValid}
                 className="h-8 w-full cursor-pointer bg-[#EB5E25] font-nunito text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] hover:opacity-85 md:h-10"
               >
                 Gửi mã xác thực

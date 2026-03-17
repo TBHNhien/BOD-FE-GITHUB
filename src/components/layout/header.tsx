@@ -78,12 +78,22 @@ export default function Header() {
                     </button>
                   )
                 )}
-                <button
-                  className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-sm font-medium whitespace-nowrap"
-                  onClick={handleShowModalLogin}
-                >
-                  Đăng nhập/Đăng ký
-                </button>
+                {
+                  !auth ? (
+                    <button
+                      className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-xs md:text-sm font-medium whitespace-nowrap"
+                      onClick={handleShowModalLogin}
+                    >
+                      Đăng nhập/Đăng ký
+                    </button>
+                  ) :(
+                    <UserMenu 
+                      name={auth.fullName}
+                      avatar={auth.avatar}
+                      onLogOut={handleLogOut}
+                    />
+                  )
+                }
               </div>
             </div>
 

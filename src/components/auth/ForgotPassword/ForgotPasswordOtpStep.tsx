@@ -69,7 +69,7 @@ export default function ForgotPasswordOtpStep({
           </p>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <OTPInput value={otp} onChange={handleChangeOtp} error={!!error} />
+          <OTPInput value={otp} onChange={handleChangeOtp} onComplete={handleSubmit} error={!!error} />
           {error && (
             <p className="text-sm text-[#DC2626] text-center leading-5">{error}</p>
           )}
