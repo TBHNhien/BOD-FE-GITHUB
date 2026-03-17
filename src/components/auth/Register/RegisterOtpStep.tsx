@@ -11,6 +11,7 @@ interface Props {
     onResend?: () => void
     onSwitchLogin?: () => void
     error?: string
+    onClearError?: () => void
 }
 
 export default function RegisterOtpStep({
@@ -18,10 +19,12 @@ export default function RegisterOtpStep({
     onVerify,
     onResend,
     onSwitchLogin,
-    error
+    error,
+    onClearError
 }: Props) {
     const [otp, setOtp] = useState("")
     const [timeLeft, setTimeLeft] = useState(59)
+    const [focus, setFocus] = useState(true)
 
     useEffect(() => {
         if (timeLeft <= 0)
@@ -35,8 +38,17 @@ export default function RegisterOtpStep({
 
     const handleResend = () => {
         setTimeLeft(59)
+        setOtp("")
+        setFocus(false)
+        setTimeout(() => setFocus(true), 0) 
         onResend?.()
     }
+
+    const handleChangeOtp = (value: string) => {
+        setOtp(value);
+        onClearError?.();
+    }
+
 
     const handleSubmit = () => {
         const cleanOtp = otp.replace(/\s/g, "")
@@ -63,7 +75,7 @@ export default function RegisterOtpStep({
                     </p>
                 </div>
 
-                <OTPInput value={otp} onChange={setOtp} onComplete={handleSubmit} />
+                <OTPInput value={otp} onChange={handleChangeOtp} onComplete={handleSubmit} error={!!error} focus={focus}/>
                 {error && (
                     <p className="text-sm text-red-500 text-center">{error}</p>
                 )}

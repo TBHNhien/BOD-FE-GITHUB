@@ -159,6 +159,7 @@ export default function ForgotPasswordCompleteStep({
           <PasswordRules password={form.watch('newPassword') || ''} />
           <Button
             type="submit"
+            disabled={!form.formState.isValid}
             className="w-full bg-[#EB5E25] text-white hover:bg-[#EB5E25]"
           >
             Đổi mật khẩu

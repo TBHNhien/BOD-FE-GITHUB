@@ -19,9 +19,7 @@ import { z } from "zod"
 const schema = z.object({
   phone: z
     .string()
-    .min(8, "Số điện thoại không hợp lệ")
-    .max(15, "Số điện thoại không hợp lệ")
-    .regex(/^\d{8,15}$/, "Số điện thoại không hợp lệ"),
+    .regex(/^(03|05|07|08|09)\d{8}$/, "Số điện thoại không hợp lệ"),
 })
 
 type FormData = z.infer<typeof schema>
@@ -30,10 +28,12 @@ interface Props {
   onSubmit: (phone: string) => void
   onSwitchLogin: () => void
   loading: boolean
+  error?: string
+  onClearError?: () => void
 }
 
 export default function RegisterPhoneStep(props:Props) {
-    const { onSubmit, onSwitchLogin, loading } = props;
+    const { onSubmit, onSwitchLogin, loading, error, onClearError } = props;
     const [msgError, setMsgError] = useState("")
 
     const form = useForm<FormData>({
@@ -72,7 +72,7 @@ export default function RegisterPhoneStep(props:Props) {
                 <FormField
                     control={form.control}
                     name="phone"
-                    render={({ field }) => (
+                    render={({ field, fieldState }) => (
                     <FormItem>
 
                         <label className="text-sm font-medium">
@@ -93,15 +93,29 @@ export default function RegisterPhoneStep(props:Props) {
 
                                 <Input
                                     {...field}
+                                    maxLength={10}
+                                    inputMode="numeric"
+                                    onChange={(e) => {
+                                        field.onChange(e.target.value.replace(/\D/g, ''))
+                                        onClearError?.()
+                                    }}
                                     placeholder="Nhập số điện thoại"
-                                    className="pl-9 h-10 border-[#E5E5E5] rounded-[8px]
+                                    className={`pl-9 h-10 border-[#E5E5E5] rounded-[8px]
                                     focus-visible:ring-[#EB5E25]
-                                    focus-visible:border-[#EB5E25]"
+                                    focus-visible:border-[#EB5E25]
+                                    ${fieldState.error || error? 'border-[#DC2626]' : ''}`
+                                    }
                                 />
 
                             </div>
                         </FormControl>
-                        <FormMessage />
+                        {
+                            error ? (
+                                <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
+                            ) : (
+                                    <FormMessage className="font-normal leading-5 text-[#DC2626]" />
+                            )
+                        }
                     </FormItem>
                     )}
                 />
@@ -119,6 +133,7 @@ export default function RegisterPhoneStep(props:Props) {
                         hover:opacity-85
                         text-[#FAFAFA]
                         font-medium text-sm"
+                    disabled={!form.formState.isValid}
                 >
                     {loading ? "Đang gửi..." : "Gửi mã xác thực"}
                 </Button>

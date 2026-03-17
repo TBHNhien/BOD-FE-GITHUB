@@ -47,7 +47,6 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const dispatch = useDispatch<AppDispatch>();
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
-    mode: "onBlur",
     defaultValues: {
       phone: "",
       password: "",
