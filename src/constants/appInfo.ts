@@ -145,7 +145,8 @@ import aboutLabor from "@/public/images/content/about/about-labor.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
-const tvcVideo = "/video/tvc-mebi.mp4"
+const tvcVideo = "/video/tvc-mebi.mp4";
+const eggPinkVideo = "/video/kiem-tra-trung.mp4";
 
 const appImages = {
     iconSearch,
@@ -299,6 +300,7 @@ const appImages = {
 const appVideo = {
     SkyVideo,
     tvcVideo,
+    eggPinkVideo,
 }
 
 const TAGS = [
