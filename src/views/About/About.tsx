@@ -43,7 +43,7 @@ const About = () => {
     }
     return (
         <main className='w-full flex flex-col'>
-            {/* <section
+            <section
                 id='banner-hero'
             >
                 <BannerHero 
@@ -85,7 +85,7 @@ const About = () => {
                 id='san-pham-trung-mebi-egg-5'
             >
                 <MebiEgg />
-            </section> */}
+            </section>
             <section
                 id='partner-mebifarm'
             >
