@@ -48,7 +48,19 @@
         "pipeline_content2": "Sản xuất hàng ngày ngay tại trại với công thức dinh dưỡng khoa học của công ty sản xuất thuốc, dinh dưỡng và các sản phẩm dành cho thú y - thủy sản MebiPha, đảm bảo khảu phần ăn tươi mới và phù hợp với từng giai đoạn phát triển của đàn gà.",
         "pipeline_content3": "Hệ thống nước xử lý bằng công nghệ UF, giữ lại các khoáng chất cần thiết, cung cấp nguồn nước an toàn cho đàn gà.",
         "pipeline_content4": "Hệ thống Cooling pad và thông gió vận hành tự động, đảm bảo môi trường. Công nghệ xử lý phân Compost. Hệ thống công nghệ cao xử lý diệt khuẩn và đóng gói trứng của Nhật Bản.",
-        "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà. Tất cả CB-CNV và phương triện phải được phun khử trùng trước khi vào Farm."
-        
+        "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà. Tất cả CB-CNV và phương triện phải được phun khử trùng trước khi vào Farm.",
+        "label": {
+            "title_partner": "Trở thành đối tác của MebiFarm",
+            "sub_title_partner": "Để lại thông tin chúng tôi sẽ liên hệ lại"
+        },
+        "placeholder": {
+            "full_name": "Họ và tên...",
+            "phone": "Số điện thoại...",
+            "email": "Email...",
+            "message": "Nội dung lời nhắn..."
+        },
+        "button": {
+            "register_partner": "Đăng ký ngay"
+        }
   }
 }
