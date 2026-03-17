@@ -14,7 +14,7 @@ export default function AboutHeader() {
     const t = useTranslations("header")
     const [lang, setLang] = useState<"vi" | "en">(locale as "vi" | "en");
     const onChangeLanguage = (newLang: "vi" | "en") => {
-        if (newLang === lang) 
+        if (newLang === lang)
             return;
         setLang(newLang);
         cookie.set(LOCALE_COOKIE, newLang);
@@ -32,8 +32,30 @@ export default function AboutHeader() {
         <>
             <header className="w-full border-b border-[#E5E5E5] flex items-center justify-center py-4 overflow-x-hidden bg-white h-[100px]">
                 <div className="w-full max-w-[1280px] h-full relative flex items-center gap-8">
+                    <div className="relative w-[69px] h-[32px] border border-[#DEE4ED] rounded-[8px] flex items-center overflow-hidden">
+                        <div
+                            className={`absolute top-0 left-0 h-full w-1/2 bg-[#EB5E25] transition-all duration-300 ${lang === "vi"
+                                ? "clip-vi"
+                                : "translate-x-full clip-en"
+                                }`}
+                        />
+                        <button
+                            onClick={() => onChangeLanguage("vi")}
+                            className={`flex-1 text-base font-bold z-10 ${lang === "vi" ? "text-white" : "text-gray-500"
+                                }`}
+                        >
+                            VI
+                        </button>
+                        <button
+                            onClick={() => onChangeLanguage("en")}
+                            className={`flex-1 text-base font-bold z-10 ${lang === "en" ? "text-white" : "text-gray-500"
+                                }`}
+                        >
+                            EN
+                        </button>
+                    </div>
                     <div className="w-[45%]">
-                        <nav className="flex hover:opacity-85 items-center justify-end gap-6 text-[#EB5E25] font-bold text-lg">
+                        <nav className="flex hover:opacity-85 items-center justify-end gap-6 text-[#EB5E25] font-medium text-lg">
                             <Link href="/about">{t('green_farm')}</Link>
                             <Link href="/food">{t('healthy_food')}</Link>
                             <Link href="/nutrition">{t('nutrition')}</Link>
@@ -55,36 +77,11 @@ export default function AboutHeader() {
                         </Link>
                     </div>
                     <div className="w-[45%]">
-                        <nav className="flex items-center hover:opacity-85 justify-start gap-6 text-[#EB5E25] font-bold text-lg">
+                        <nav className="flex items-center hover:opacity-85 justify-start gap-6 text-[#EB5E25] font-medium text-lg">
                             <Link href="/distributor">{t('distributor')}</Link>
                             <Link href="/partner">{t('partner')}</Link>
                             <Link href="/news">{t('news')}</Link>
                             <Link href="/career">{t('recruitment')}</Link>
-                            <div className="relative w-[69px] h-[32px] border border-[#DEE4ED] rounded-[8px] flex items-center overflow-hidden">
-                                <div
-                                    className={`absolute top-0 left-0 h-full w-1/2 bg-[#EB5E25] transition-all duration-300 ${
-                                        lang === "vi"
-                                            ? "clip-vi"
-                                            : "translate-x-full clip-en"
-                                        }`}
-                                />
-                                <button
-                                    onClick={() => onChangeLanguage("vi")}
-                                    className={`flex-1 text-base font-bold z-10 ${
-                                        lang === "vi" ? "text-white" : "text-gray-500"
-                                    }`}
-                                >
-                                    VI
-                                </button>
-                                <button
-                                    onClick={() => onChangeLanguage("en")}
-                                    className={`flex-1 text-base font-bold z-10 ${
-                                        lang === "en" ? "text-white" : "text-gray-500"
-                                    }`}
-                                >
-                                    EN
-                                </button>
-                            </div>
                         </nav>
                     </div>
                 </div>
