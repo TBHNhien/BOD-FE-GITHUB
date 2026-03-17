@@ -79,7 +79,6 @@ const ProductDetail = (props: Props) => {
         fetchProduct();
     }, [categoryId])
 
-    console.log(data)
 
     if(!data)
         return <Loader />

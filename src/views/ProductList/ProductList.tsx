@@ -38,10 +38,11 @@ const ProductList = (props: Props) => {
                         </div>
                         <ProductCard 
                             data={ProductsCampaign}
-                            cardClassName='!lg:min-w-[224px] !lg:min-h-[328px]'
+                            cardClassName='w-[224px] h-[328px]'
                             discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px] -top-[2px]"
                             showSeeMore
                             showTotal={false}
+                            imageHeight={224}
                         />
                     </div>
                 </div>

@@ -1,8 +1,7 @@
-import React from 'react'
-import Image from 'next/image'
 import { appImages, appVideo } from '@/constants/appInfo'
-import { motion, Variants } from 'framer-motion'
+import { easeOut, motion, Variants } from "framer-motion"
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 const ProductionProcess = () => {
   const t = useTranslations('about')
@@ -22,13 +21,13 @@ const ProductionProcess = () => {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
+      transition: { duration: 0.6, ease: easeOut },
     },
   }
 
   const layerVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: 'easeOut' } },
+    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: easeOut } },
   }
 
   const ContentBox = ({ isMobile = false }) => (
