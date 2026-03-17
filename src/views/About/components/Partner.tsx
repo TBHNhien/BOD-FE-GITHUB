@@ -37,8 +37,8 @@ const PartnerMebiFarm = () => {
   })
 
   return (
-    <div className="w-full min-h-[900px] flex flex-col">
-      <div className="flex-1 relative overflow-hidden z-20">
+    <div className="w-full min-h-[714px] md:min-h-[800px] flex flex-col relative">
+      <div className="flex-1  z-20">
         <video
           autoPlay
           loop
@@ -52,18 +52,12 @@ const PartnerMebiFarm = () => {
         </video>
         <div className="absolute bottom-0 h-[40px] w-full bg-gradient-to-t from-white via-white/3 to-white/0 z-30 pointer-events-none" />
       </div>
-      <div
-        className="w-full h-[584px] bg-cover bg-center relative z-30 flex justify-center"
-        style={{
-          backgroundImage: `url(${appImages.bgMark.src})`,
-        }}
-      >
-        <div className="absolute left-1/2 top-[80px] flex h-fit w-full max-w-[600px] -translate-x-1/2 -translate-y-1/2 transform flex-col gap-4 rounded-[24px] bg-white p-8">
+        <div className="absolute left-1/2 -translate-x-1/2 top-[16px] md:top-[80px] z-30 flex h-fit w-full max-w-[300px] md:max-w-[600px] transform flex-col gap-4 rounded-[24px] bg-white p-8">
           <div>
             <h2 className="style-bold text-center text-[30px] font-bold leading-[38px] text-[#FF5F00]">
               {t('label.title_partner')}
             </h2>
-            <p className="text-center text-[20px] font-bold leading-[28px] text-[#1E293B]">
+            <p className="text-center text-4 md:text-[20px] font-bold leading-[24px] md:leading-[28px] text-[#1E293B]">
               {t('label.sub_title_partner')}
             </p>
           </div>
@@ -187,6 +181,12 @@ const PartnerMebiFarm = () => {
             </form>
           </Form>
         </div>
+      <div
+        className="border w-full h-[541px] bg-cover bg-center flex justify-center z-20"
+        style={{
+          backgroundImage: `url(${appImages.bgMark.src})`,
+        }}
+      >
       </div>
     </div>
   )
