@@ -6,14 +6,19 @@ import ProductBenefits from './ProductBenefits';
 import { ProductDetailInterface } from '@/interface/product';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
+import { Button } from '@/components/ui/button';
 
 interface Props {
     productDetail: ProductDetailInterface;
+    isLoading: boolean;
+    onAddToCart: (id: number, quantity: number) => void;
 }
 
 const ProductInfo = (props: Props) => {
     const {
-        productDetail
+        productDetail,
+        isLoading,
+        onAddToCart
     } = props;
 
     const [outOfStock, setOutOfStock] = useState(false);
@@ -76,12 +81,14 @@ const ProductInfo = (props: Props) => {
                         </div>
 
                         <div className="flex-1">
-                            <button
-                                className="w-full h-[40px] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] font-nunito text-sm font-medium"
-                                onClick={() => console.log("okee")}
+                            <Button
+                                loading={isLoading}
+                                disabled={isLoading}
+                                className="w-full h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] font-nunito text-sm font-medium"
+                                onClick={() => onAddToCart(productDetail.id, quantity)}
                             >
                                 Thêm vào giỏ hàng
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 )}
@@ -147,4 +154,4 @@ const ProductInfo = (props: Props) => {
     )
 }
 
-export default ProductInfo
+export default React.memo(ProductInfo)

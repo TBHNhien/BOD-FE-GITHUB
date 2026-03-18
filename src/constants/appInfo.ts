@@ -144,6 +144,7 @@ import eggFood from "@/public/images/content/about/egg-food.webp";
 import aboutScience from "@/public/images/content/about/about-science.webp";
 import aboutLabor from "@/public/images/content/about/about-labor.webp";
 import bgSky from "@/public/images/content/about/bg-sky.webp";
+import cartEmpty from "@/public/images/content/cartEmpty.png";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -298,7 +299,8 @@ const appImages = {
     eggFood,
     aboutScience,
     aboutLabor,
-    bgSky
+    bgSky,
+    cartEmpty
 }
 
 const appVideo = {

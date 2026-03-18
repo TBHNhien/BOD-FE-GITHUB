@@ -2,7 +2,7 @@
 
 import { ImageProductDetail } from "@/interface/product"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 interface Props {
     images: ImageProductDetail[]
@@ -12,15 +12,20 @@ interface Props {
 export default function ProductGallery(props: Props) {
     const { images, outOfStock } = props;
     const [activeIndex, setActiveIndex]= useState(0);
+    const imgRef = useRef<HTMLImageElement | null>(null);
+    useEffect(() => {
+        (window as any).__productImgRef = imgRef;
+    }, []);
 
     return (
         <div className="w-full flex flex-col gap-4">
-            <div className="relative w-full min-h-[441px] rounded-[8px] overflow-hidden">
+            <div className="relative w-full max-h-[588px] rounded-[8px] overflow-hidden">
                 <img
                     src={images[activeIndex].url}
                     alt="product"
                     loading="lazy"
                     className="object-contain"
+                    ref={imgRef}
                 />
                 {outOfStock && (
                     <div className="absolute bottom-0 left-0 w-full h-[60px] bg-black-2a/70 flex items-center justify-center z-20">
