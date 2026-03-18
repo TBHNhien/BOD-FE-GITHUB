@@ -106,7 +106,7 @@ const BannerHero = (props: Props) => {
                 initial="hidden"
                 animate={hasMounted ? "visible" : "hidden"}
                 style={{ y: eggY, opacity: eggOpacity }}
-                className="absolute bottom-[5px] left-1/2 -translate-x-1/2 z-20 h-[61px] w-[61px] lg:bottom-0 lg:h-[228px] lg:left-[39%] lg:w-[228px] lg:translate-y-[20px]"
+                className="absolute bottom-[5px] left-[39%] -translate-x-1/2 z-20 h-[61px] w-[61px] lg:bottom-0 lg:h-[228px] lg:w-[228px] lg:translate-y-[20px]"
               >
                 <Image
                   src={appImages.EggBanner}
