@@ -142,6 +142,7 @@ import backgroundNested from "@/public/images/content/about/nested.webp";
 import eggFood from "@/public/images/content/about/egg-food.webp";
 import aboutScience from "@/public/images/content/about/about-science.webp";
 import aboutLabor from "@/public/images/content/about/about-labor.webp";
+import bgSky from "@/public/images/content/about/bg-sky.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -294,7 +295,8 @@ const appImages = {
     backgroundNested,
     eggFood,
     aboutScience,
-    aboutLabor
+    aboutLabor,
+    bgSky
 }
 
 const appVideo = {

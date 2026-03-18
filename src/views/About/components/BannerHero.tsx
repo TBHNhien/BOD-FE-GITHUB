@@ -1,31 +1,81 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useTranslations } from 'next-intl'
+import { Variants, motion, useScroll, useTransform } from 'framer-motion'
 
 interface Props {
   scrollToDiscover: () => void
 }
 
+const unionVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.8 }
+  },
+}
+
+const eggVariants = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 1, delay: 0.2 }
+  },
+}
+
 const BannerHero = (props: Props) => {
   const t = useTranslations('about')
-  const { scrollToDiscover } = props
+  const { scrollToDiscover } = props;
+  const [videoLoaded, setVideoLoaded] = useState(false)
+  const [hasMounted, setHasMounted] = useState(false)
+  const ref = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"], 
+  })
+
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 150])
+  const videoOpacity = useTransform(scrollYProgress, [0, 0.8], [0.2, 0])
+
+  const unionY = useTransform(scrollYProgress, [0, 1], [0, 250])
+  const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
+  const eggY = useTransform(scrollYProgress, [0, 1], [0, 350])
+  const eggOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
   return (
-    <div className="relative flex min-h-[454px] w-full flex-col bg-white lg:min-h-[1080px]">
-      <div className="relative z-10 h-[268px] overflow-hidden lg:h-auto lg:flex-1">
-        <video
+    <div ref={ref} className="relative flex min-h-[454px] w-full flex-col bg-white lg:min-h-[1080px]">
+      <div 
+        className="relative z-10 h-[268px] overflow-hidden lg:h-auto lg:flex-1"
+        style={{
+          backgroundImage: `url(${appImages.bgSky.src})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <motion.video
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover opacity-20"
-          style={{ objectPosition: 'center bottom' }}
+          preload="metadata" 
+          onLoadedData={() => setVideoLoaded(true)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700`}
+          style={{
+            y: videoY,
+            opacity: videoOpacity,
+          }}
         >
           <source src={appVideo.SkyVideo} type="video/mp4" />
-        </video>
+        </motion.video>
         <div className="absolute -bottom-[18px] left-0 z-10 flex w-full justify-center lg:-bottom-[35px]">
           <div className="relative h-[270px] w-[375px] overflow-visible lg:h-[272px] lg:w-[1338px]">
             <div className="absolute left-[45%] top-[35%] z-0 -translate-x-1/2 lg:-top-[210px] lg:left-[48%]">
@@ -36,29 +86,43 @@ const BannerHero = (props: Props) => {
               />
             </div>
             <div className="absolute inset-0 z-10">
-              <Image
-                src={appImages.union}
-                alt="union"
-                fill
-                sizes="100vw"
-                className="object-contain object-bottom"
-              />
-              <div className="absolute bottom-[5px] left-[48%] z-20 h-[61px] w-[61px] -translate-x-1/2 lg:bottom-0 lg:left-[48%] lg:h-[228px] lg:w-[228px] lg:translate-y-[20px]">
+              <motion.div
+                variants={unionVariants}
+                initial="hidden"
+                animate={hasMounted ? "visible" : "hidden"}
+                style={{ y: unionY, opacity: unionOpacity }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={appImages.union}
+                  alt="union"
+                  fill
+                  sizes="100vw"
+                  className="object-contain object-bottom"
+                />
+              </motion.div>
+              <motion.div
+                variants={eggVariants}
+                initial="hidden"
+                animate={hasMounted ? "visible" : "hidden"}
+                style={{ y: eggY, opacity: eggOpacity }}
+                className="absolute bottom-[5px] left-1/2 -translate-x-1/2 z-20 h-[61px] w-[61px] lg:bottom-0 lg:h-[228px] lg:left-[39%] lg:w-[228px] lg:translate-y-[20px]"
+              >
                 <Image
                   src={appImages.EggBanner}
                   alt="egg"
                   fill
                   sizes="100vw"
-                  className="animate-egg-tilt object-contain"
+                  className="object-contain animate-egg-tilt"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
         <div className="via-white/3 pointer-events-none absolute bottom-0 z-30 h-[40px] w-full bg-gradient-to-t from-white to-white/0" />
       </div>
       <div
-        className="static z-10 flex h-[186px] w-full justify-center bg-cover bg-center lg:relative lg:h-[584px]"
+        className="static z-10 flex h-[186px] w-full justify-center bg-cover bg-center lg:relative lg:h-[541px]"
         style={{
           backgroundImage: `url(${appImages.bgMark.src})`,
         }}
