@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '../ui/skeleton';
 import ProductTags from './ProductTags';
+import { useIsMobile } from '@/hook/useIsMobile';
 
 interface Props{
     showTag?: boolean
@@ -26,6 +27,7 @@ interface Props{
 const ProductCard = (props: Props) => {
     const [loading, setLoading] = useState(true);
     const [products, setProducts] = useState<ProductInterface[]>([]);
+    const isMobile = useIsMobile();
     const { 
         showTag = false,
         showSeeMore = false,
@@ -33,11 +35,11 @@ const ProductCard = (props: Props) => {
         showTotal = true,
         title,
         data,
-        cardClassName = "min-w-[167px] lg:min-w-[302px] max-h-[251px] lg:max-h-[406px]",
+        cardClassName = "min-w-[167px] lg:min-w-[302px] lg:max-h-[406px]",
         discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]",
         isLoading = false,
         totalProduct,
-        imageHeight = 302,
+        imageHeight = !isMobile ? 302 : 167.5,
         onChangeCategory
     } = props;
     useEffect(() => {
@@ -60,7 +62,7 @@ const ProductCard = (props: Props) => {
 
             {showTag && <ProductTags onChangeCategory={onChangeCategory}/>}
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 lg:gap-6">
                 {loading ? Array.from({ length: 8 }).map((_, index) => (
                     <Skeleton
                         key={index}
@@ -98,7 +100,6 @@ const ProductCard = (props: Props) => {
                             <Link
                                 href={`/product/${item.slug}`}
                             >
-                                {/* height cho img này */}
                                 <img 
                                     src={item.defaultImageUrl || appImages.egg1.src}
                                     alt='img-product'
@@ -108,7 +109,7 @@ const ProductCard = (props: Props) => {
                                 />
                             </Link>
                         </div>  
-                        <div className='p-[16px] h-[104px] flex flex-col gap-1 border-t'>
+                        <div className='p-[16px] h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t'>
                             <Link
                                 href={`/product/${item.slug}`}
                             >

@@ -1,14 +1,20 @@
 "use client";
 import { getProductList } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
+import { Loader } from '@/components/loading/loading';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
-import { appImages } from '@/constants/appInfo';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
+import { addToCartAsync } from '@/redux/store/slices/cart/cart.action';
+import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import ProductInfo from './Components/ProductInfo';
-import { Loader } from '@/components/loading/loading';
+import { animateFlyToCart } from '@/lib/helper';
+import { showCustomToast } from '@/components/toast/CustomToast';
+
 
 interface Props{
     data: ProductDetailInterface;
@@ -17,9 +23,13 @@ interface Props{
 const ProductDetail = (props: Props) => {
     const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+    const auth = useSelector((state: RootState) => state.auth.user);
+    const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
+    const dispatch = useDispatch<AppDispatch>();
+        
     useEffect(() => {
         setCrumb({
-            name: `${data.basicInfo.name}`,
+            name: `${data.basicInfo.name ?? ''}`,
             pathname: "#",
         })
     }, [setCrumb])
@@ -79,38 +89,67 @@ const ProductDetail = (props: Props) => {
         fetchProduct();
     }, [categoryId])
 
+   
+    const handleAddToCart = useCallback(async(id: number, quantity: number) => {
+        const imgRef = (window as any).__productImgRef;
+        const cartRef = (window as any).__cartRef;
+        if(!auth){
+            dispatch(openLogin());
+            return;
+        }
+        try {
+            await dispatch(addToCartAsync({productId: id, quantity})).unwrap();
+            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' })
+            if (imgRef.current && cartRef.current) {
+                animateFlyToCart(imgRef.current, cartRef.current);
+            }
+        } catch (error) {
+            showCustomToast({
+                message: error || "Thêm giỏ hàng thất bại",
+                type: "error"
+            });
+        }
+    }, [
+        auth, 
+        dispatch
+    ]);
+
 
     if(!data)
         return <Loader />
 
     return (
-        <main className='bg-[#FFF8F5] w-full py-3'>
-            <div className='container-page py-3 flex flex-col gap-5'>
-                <Breadcrumb />
-                <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
-                    <div className='w-[50%]'>
-                        <ProductGallery 
-                            images={data.basicInfo.images} 
+        <>
+            <main className='bg-[#FFF8F5] w-full py-3'>
+                <div className='container-page py-3 flex flex-col gap-5'>
+                    <Breadcrumb />
+                    <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
+                        <div className='w-[50%]'>
+                            <ProductGallery 
+                                images={data.basicInfo.images} 
+                            />
+                        </div>
+                        <div className='w-[50%]'>
+                            <ProductInfo 
+                                productDetail={data}
+                                isLoading={isAddToCart}
+                                onAddToCart={handleAddToCart}
+                            />
+                        </div>
+                    </section>  
+                    <section className='mt-5' ref={sectionRef} id="product-eggs">
+                        <ProductCard 
+                            title='Egg Gallery'
+                            showSeeMore
+                            showTag
+                            data={products}
+                            onChangeCategory={setCategoryId}
+                            totalProduct={total}
                         />
-                    </div>
-                    <div className='w-[50%]'>
-                        <ProductInfo 
-                            productDetail={data}
-                        />
-                    </div>
-                </section>  
-                <section className='mt-5' ref={sectionRef} id="product-eggs">
-                    <ProductCard 
-                        title='Egg Gallery'
-                        showSeeMore
-                        showTag
-                        data={products}
-                        onChangeCategory={setCategoryId}
-                        totalProduct={total}
-                    />
-                </section>
-            </div>
-        </main>
+                    </section>
+                </div>
+            </main>
+        </>
     )
 }
 

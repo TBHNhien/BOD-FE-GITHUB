@@ -2,20 +2,25 @@
 
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import { appImages } from '@/constants/appInfo'
+import { CartProduct } from '@/interface/cart'
 import { calculateDiscountPercent, formatPrice } from '@/lib/helper'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 interface Props{
-    item: any,
+    item: CartProduct,
     onQuantityChange: (id: number, quantity: number) => void
     onDelete: (id: number) => void;
 }
 
 const ProductItem = (props: Props) => {
     const { item, onQuantityChange, onDelete } = props;
-
+    const [localQuantity, setLocalQuantity] = useState(item.quantity)
+    useEffect(() => {
+        setLocalQuantity(item.quantity)
+    }, [item.quantity])
     const handleChange = (value: number) => {
+        setLocalQuantity(value)
         onQuantityChange(item.id, value)
     }
     return (
@@ -32,18 +37,18 @@ const ProductItem = (props: Props) => {
                 </div>
                 <div className="flex flex-col">
                     <p className="text-sm text-black line-clamp-2">
-                        Trứng Gà Pinky Egg - Hộp 6 Quả dài ơi là dài dài  ơi là dài dài thiệt là dài i là dài dài thiệt là dài dài dài thiệt là dài dài dài dài thiệt là dài dài 
+                        {item.name}
                     </p>
                     <span className="text-[#EB5E25] text-base font-semibold">
-                        {formatPrice(item.unitPrice)}
+                        {formatPrice(item.price)}
                     </span>
-                    {item.originalPrice !== 0 && (
+                    {item.discount > 0 && (
                         <div className='flex items-center gap-2'>
                             <span className="text-[#737373] line-through text-xs font-semibold">
-                                {formatPrice(100000)}
+                                {formatPrice(item.price + item.discount)}
                             </span>
                             <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
-                                -{calculateDiscountPercent(item.originalPrice, item.unitPrice)}%
+                                -{calculateDiscountPercent(item.price + item.discount, item.price)}%
                             </span>
                         </div>
                     )}
@@ -53,13 +58,13 @@ const ProductItem = (props: Props) => {
                 <QuantitySelector
                     min={1}
                     max={99}
-                    value={item.quantity}
+                    value={localQuantity}
                     onChange={handleChange}
                 />
             </div>
 
             <div className="text-right text-[#EB5E25] font-semibold">
-                {formatPrice(item.unitPrice * item.quantity)}
+                 {formatPrice(item.totalPrice)}
             </div>
 
             <button className="flex items-center justify-center" onClick={() => onDelete(item.id)}>

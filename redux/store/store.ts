@@ -4,11 +4,13 @@ import { baseApi } from '@/services/baseApi';
 import { configureStore } from '@reduxjs/toolkit';
 import authModal from './slices/auth/authModal.reducer';
 import authReducer from './slices/auth/authSlice.reducer';
+import cartReducer from './slices/cart/cat.reducer';
 
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    cart: cartReducer,
     authModal:authModal,
     [baseApi.reducerPath]: baseApi.reducer,
   },
