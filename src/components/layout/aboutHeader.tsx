@@ -7,12 +7,14 @@ import { useState } from "react";
 import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
 import { useLocale, useTranslations } from "next-intl";
+import AboutHeaderSidebar from "../about/AboutHeaderSidebar";
 
 export default function AboutHeader() {
     const cookie = useCookies()
     const locale = useLocale();
     const t = useTranslations("header")
     const [lang, setLang] = useState<"vi" | "en">(locale as "vi" | "en");
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const onChangeLanguage = (newLang: "vi" | "en") => {
         if (newLang === lang)
             return;
@@ -30,7 +32,44 @@ export default function AboutHeader() {
     };
     return (
         <>
-            <header className="w-full border-b border-[#E5E5E5] flex items-center justify-center py-4 px-8 overflow-x-hidden bg-white h-[100px]">
+            <header className="w-full border-b border-[#E5E5E5] lg:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]">
+                <Link href="/" className="flex items-center gap-1">
+                    <Image
+                        src={appImages.logoMebiFarm}
+                        alt="Mebi Farm"
+                        width={52}
+                        height={48}
+                        priority
+                    />
+                </Link>
+                <div className="flex items-center gap-4">
+                    <Link
+                        href="/product-list/tat-ca"
+                        className="inline-flex h-[36px] w-[160px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
+                    >
+                        <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
+                        <Image
+                            src={appImages.iconCart}
+                            alt="cart"
+                            width={16}
+                            height={16}
+                        />
+                    </Link>
+                    <button
+                        onClick={() => setMobileMenuOpen(true)}
+                        className="w-[36px] h-[36px] flex items-center justify-center rounded-[8px] border border-[#EB5E25]"
+                    >
+                        <Image
+                            src={appImages.iconMenu}
+                            alt="cart"
+                            width={16}
+                            height={16}
+                        />
+                    </button>
+                </div>
+            </header>
+
+            <header className="hidden lg:flex w-full border-b border-[#E5E5E5] items-center justify-center py-4 px-8 overflow-x-hidden bg-white h-[100px]">
                 <div className="w-full max-w-[1440px] max-h-[64px] relative flex items-center gap-12">
 
                     <div className="w-[45%] gap-2">
@@ -99,6 +138,11 @@ export default function AboutHeader() {
                     </div>
                 </div>
             </header>
+
+            <AboutHeaderSidebar
+                open={mobileMenuOpen}
+                onOpenChange={setMobileMenuOpen}
+            />
         </>
     )
 }
