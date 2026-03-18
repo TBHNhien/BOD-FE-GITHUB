@@ -400,37 +400,37 @@ export const InfrastructureData: InfrastructureItem[] = [
   {
     id: 1,
     image: appImages.iconFarm,
-    title: "Chuồng trại",
-    description: "Được thiết kế và sản xuất bởi các tập đoàn danh tiếng như Hytem (Nhật Bản) và Big Herdsman (Trung Quốc), đảm bảo tiêu chuẩn an toàn sinh học và điều kiện nuôi dưỡng tối ưu"
+    title: "title1",
+    description: "description1"
   },
   {
     id: 2,
     image: appImages.DrainageSystem,
-    title: "Hệ thống xử lý nước",
-    description: "Nước thải: Xử lý đạt chuẩn loại A, giúp bảo vệ môi trường. Nước uống: Sử dụng công nghệ UF giúp loại bỏ tạp chất nhưng vẫn giữ lại các khoáng chất thiết yếu."
+    title: "title2",
+    description: "description2"
   },
   {
     id: 3,
     image: appImages.AirSystem,
-    title: "Hệ thống xử lý phân và không khí",
-    description: "Áp dụng công nghệ Compost trong xử lý phân, giảm thiểu mùi hôi và tái sử dụng phân làm phân bón. Hệ thống xử lý không khí đảm bảo môi trường chuồng luôn thông thoáng, loại bỏ mùi hôi của phân gà."
+    title: "title3",
+    description: "description3"
   },
   {
     id: 4,
     image: appImages.EggCollectSystem,
-    title: "Hệ thống thu gom và đóng gói trứng",
-    description: "Được ứng dụng công nghệ đóng gói của tập đoàn Nabel (Nhật Bản) với quy trình đường đi một chiều, từ lúc trứng đẻ ra, được xử lý, đóng gói cho đến khi đến tay người tiêu dùng; đảm bảo mỗi quả trứng có chất lượng đồng nhất và minh bạch."
+    title: "title4",
+    description: "description4"
   },
   {
     id: 5,
     image: appImages.Factory,
-    title: "Nhà máy sản xuất thức ăn",
-    description: "Sản xuất thức ăn ngay tại trại theo công thức dinh dưỡng khoa học, 100% thức ăn chay - không đạm động vật, đảm bảo gà luôn được cung cấp thức ăn tươi."
+    title: "title5",
+    description: "description5"
   },
   {
     id: 6,
     image: appImages.ElectricalSystem,
-    title: "Hệ thống điện năng lượng tái tạo",
-    description: "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành và bảo vệ môi trường."
+    title: "title6",
+    description: "description6"
   }
 ]

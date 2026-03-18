@@ -1,67 +1,83 @@
 {
-    "header": {
-        "green_farm": "Green Farm",
-        "healthy_food": "Headlthy Food",
-        "nutrition": "Nutrition",
-        "contact": "Contact",
-        "distributor": "Distributor",
-        "partner": "Partner",
-        "news": "News",
-        "recruitment": "Recruitment",
-        "cart": "Mebi Farm Shop"
+  "header": {
+    "green_farm": "Green Farm",
+    "healthy_food": "Headlthy Food",
+    "nutrition": "Nutrition",
+    "contact": "Contact",
+    "distributor": "Distributor",
+    "partner": "Partner",
+    "news": "News",
+    "recruitment": "Recruitment",
+    "cart": "Mebi Farm Shop"
+  },
+  "about": {
+    "banner_title": "From Green Farms to Healthy Food",
+    "explore": "Explore Journey",
+    "intro_mbf": "Introducing Mebi Farm",
+    "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
+    "pinky_egg": "PINKY EGGS",
+
+    "title_dream": "The Origin of a Dream",
+    "dream_content1": "Mebi Farm was born from a dream to provide clean, high-quality food for the Vietnamese people. We chose to start with laying hens—a complete, nutritious food source suitable for everyone. Born from a concern: Why is the best produce always reserved for export, while Vietnamese people—especially those with low incomes—have limited access? Mebi Farm was established to change that, with the aspiration to build an ethical agriculture for community health.",
+    "dream_content2": "Building on over 21 years of experience in the veterinary and aquaculture industry, Mebipha Production and Trading Co., Ltd. officially launched the Mebi Farm project on March 8, 2017. The farm is built as a modern ecological urban farm model, applying Japanese standards and a closed-loop farming process, creating a complete value chain for Pinky Egg products—5.0 standard: clean, safe, and full of dedication.",
+    "title_dream2": "Vision & Mission",
+    "vision_label": "Vision",
+    "vision_content": "To develop Mebifarm into a leading producer of nutritious and safe food through high-tech applied agriculture.",
+    "mission_label": "Mission",
+    "mission_content1": "Utilizing advanced technology and automated production systems managed by specialized farm management software, Mebifarm's professional team is committed to producing high-quality food for Vietnamese consumers and international export, all under strict control of every detail.",
+    "mission_content2": "The enterprise establishes and continuously improves environmentally friendly production processes as a foundation for sustainable development. Our priority is to provide nutritious and safe food for a healthy and happy community.",
+    "core_values_label": "Core Values",
+    "core_values_content": "Mebifarm pursues sustainable development strategies, such as legal compliance, environmental conservation, social responsibility, transparent management, and balancing the interests of all stakeholders.",
+    "target_label": "Our Goal",
+    "target_content1": "Mebi Farm aims to reach an output of",
+    "target_content2": "375,000,000 high-quality eggs per year by December 31, 2030.",
+
+    "title_production1": "Closed-Loop",
+    "title_production2": "Production Process",
+    "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
+    "step_1": "Control of feed and water sources",
+    "step_2": "Control of the farming process",
+    "step_3": "Control of the packaging process",
+
+    "title_pipeline": "Livestock Production Process",
+    "pipeline_label1": "Hens",
+    "pipeline_label2": "Feed",
+    "pipeline_label3": "Drinking Water",
+    "pipeline_label4": "Equipment & Technology",
+    "pipeline_label5": "Environment",
+    "pipeline_content1": "Sourced from 100% healthy, disease-free parent hatcheries and strictly vaccinated on schedule.",
+    "pipeline_content2": "Produced daily on-site using MebiPha's scientific nutritional formulas (specialists in veterinary and aquaculture nutrition), ensuring fresh rations tailored to each growth stage.",
+    "pipeline_content3": "Water is treated via UF (Ultrafiltration) technology, retaining essential minerals while providing a safe source for the flock.",
+    "pipeline_content4": "Automated cooling pads and ventilation systems; Compost manure treatment technology; High-tech Japanese egg sterilization and packaging system.",
+    "pipeline_content5": "Environmental parameters like lighting and water temperature are auto-adjusted for optimal comfort. All staff and vehicles must undergo disinfection spraying before entering the farm.",
+    "label": {
+      "title_partner": "Become a Partner of MebiFarm",
+      "sub_title_partner": "Leave your information and we will contact you back"
     },
-    "about": {
-        "banner_title": "From Green Farms to Healthy Food",
-        "explore": "Explore Journey",
-        "intro_mbf": "Introducing Mebi Farm",
-        "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
-        "pinky_egg": "PINKY EGGS",
-
-        "title_dream": "The Origin of a Dream",
-        "dream_content1": "Mebi Farm was born from a dream to provide clean, high-quality food for the Vietnamese people. We chose to start with laying hens—a complete, nutritious food source suitable for everyone. Born from a concern: Why is the best produce always reserved for export, while Vietnamese people—especially those with low incomes—have limited access? Mebi Farm was established to change that, with the aspiration to build an ethical agriculture for community health.",
-        "dream_content2": "Building on over 21 years of experience in the veterinary and aquaculture industry, Mebipha Production and Trading Co., Ltd. officially launched the Mebi Farm project on March 8, 2017. The farm is built as a modern ecological urban farm model, applying Japanese standards and a closed-loop farming process, creating a complete value chain for Pinky Egg products—5.0 standard: clean, safe, and full of dedication.",
-        "title_dream2": "Vision & Mission",
-        "vision_label": "Vision",
-        "vision_content": "To develop Mebifarm into a leading producer of nutritious and safe food through high-tech applied agriculture.",
-        "mission_label": "Mission",
-        "mission_content1": "Utilizing advanced technology and automated production systems managed by specialized farm management software, Mebifarm's professional team is committed to producing high-quality food for Vietnamese consumers and international export, all under strict control of every detail.",
-        "mission_content2": "The enterprise establishes and continuously improves environmentally friendly production processes as a foundation for sustainable development. Our priority is to provide nutritious and safe food for a healthy and happy community.",
-        "core_values_label": "Core Values",
-        "core_values_content": "Mebifarm pursues sustainable development strategies, such as legal compliance, environmental conservation, social responsibility, transparent management, and balancing the interests of all stakeholders.",
-        "target_label": "Our Goal",
-        "target_content1": "Mebi Farm aims to reach an output of",
-        "target_content2": "375,000,000 high-quality eggs per year by December 31, 2030.",
-
-        "title_production1": "Closed-Loop",
-        "title_production2": "Production Process",
-        "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
-        "step_1": "Control of feed and water sources",
-        "step_2": "Control of the farming process",
-        "step_3": "Control of the packaging process",
-
-        "title_pipeline": "Livestock Production Process",
-        "pipeline_label1": "Hens",
-        "pipeline_label2": "Feed",
-        "pipeline_label3": "Drinking Water",
-        "pipeline_label4": "Equipment & Technology",
-        "pipeline_label5": "Environment",
-        "pipeline_content1": "Sourced from 100% healthy, disease-free parent hatcheries and strictly vaccinated on schedule.",
-        "pipeline_content2": "Produced daily on-site using MebiPha's scientific nutritional formulas (specialists in veterinary and aquaculture nutrition), ensuring fresh rations tailored to each growth stage.",
-        "pipeline_content3": "Water is treated via UF (Ultrafiltration) technology, retaining essential minerals while providing a safe source for the flock.",
-        "pipeline_content4": "Automated cooling pads and ventilation systems; Compost manure treatment technology; High-tech Japanese egg sterilization and packaging system.",
-        "pipeline_content5": "Environmental parameters like lighting and water temperature are auto-adjusted for optimal comfort. All staff and vehicles must undergo disinfection spraying before entering the farm.",
-        "label": {
-            "title_partner": "Become a Partner of MebiFarm",
-            "sub_title_partner": "Leave your information and we will contact you back"
-        },
-        "placeholder": {
-            "full_name": "Full Name...",
-            "phone": "Phone Number...",
-            "email": "Email...",
-            "message": "Message..."
-        },
-        "button": {
-            "register_partner": "Register Now"
-        }        
+    "placeholder": {
+      "full_name": "Full Name...",
+      "phone": "Phone Number...",
+      "email": "Email...",
+      "message": "Message..."
+    },
+    "button": {
+      "register_partner": "Register Now"
+    },
+    "infrastructure": {
+      "infra_part_1": "",
+      "infra_part_2": "Infrastructure",
+      "title1": "Farm Housing",
+      "description1": "Designed and manufactured by prestigious corporations such as Hytem (Japan) and Big Herdsman (China), ensuring biosecurity standards and optimal breeding conditions.",
+      "title2": "Water Treatment System",
+      "description2": "Wastewater: Treated to Grade A standards to protect the environment. Drinking water: Utilizes UF technology to remove impurities while retaining essential minerals.",
+      "title3": "Waste & Air Management System",
+      "description3": "Employs Compost technology for manure treatment to minimize odors and recycle waste into fertilizer. The air filtration system ensures a well-ventilated environment by eliminating odors.",
+      "title4": "Egg Collection & Packaging System",
+      "description4": "Integrated with Nabel (Japan) packaging technology featuring a one-way process from laying and processing to packaging and delivery, ensuring consistent quality and transparency.",
+      "title5": "Feed Production Plant",
+      "description5": "Feed is produced on-site using scientific nutritional formulas: 100% vegetarian – no animal protein, ensuring fresh daily supply for the poultry.",
+      "title6": "Renewable Energy System",
+      "description6": "Investment in clean energy to reduce operational costs and contribute to environmental protection."
     }
+  }
 }
