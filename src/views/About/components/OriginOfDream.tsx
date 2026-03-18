@@ -2,6 +2,7 @@
 import { appImages, appVideo } from '@/constants/appInfo'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 const OriginOfDream = () => {
   const ref = useRef<HTMLDivElement | null>(null)
@@ -9,6 +10,7 @@ const OriginOfDream = () => {
   const [locked, setLocked] = useState(false)
   const lastScroll = useRef(0)
   const lastAnimation = useRef(0)
+  const t = useTranslations('about')
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,12 +52,12 @@ const OriginOfDream = () => {
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [locked])
+  }, [locked, step])
 
   return (
     <div
       ref={ref}
-      className="h-[900px] w-full relative bg-white flex justify-center overflow-hidden"
+      className="w-full relative bg-white flex justify-center p-4 pb-20 md:h-[900px] md:overflow-hidden md:pb-4"
     >
       <video
         autoPlay
@@ -69,7 +71,7 @@ const OriginOfDream = () => {
       </video>
 
       <AnimatePresence mode='wait'>
-        {step === 1 && (
+        {step === 1 ? (
           <motion.div
             key="box1"
             initial={{ opacity: 0, y: -120 }}
@@ -81,23 +83,20 @@ const OriginOfDream = () => {
               damping: 20,
               mass: 1
             }}
-            className="absolute top-0 mt-10 flex flex-col gap-8 bg-white p-8 rounded-2xl w-[900px]"
+            className="relative md:absolute top-0 md:top-10 flex flex-col gap-6 md:gap-8 bg-white p-4 md:p-8 rounded-2xl w-full md:w-[900px] z-10"
           >
-            <div className="w-[529px] border-b-[8px] border-[#028139] inline-block">
-              <h2 className="text-[48px] font-bold bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent">
-                Khởi nguồn của giấc mơ
-              </h2>
-            </div>
-            <div className='w-full h-[216px] flex flex-col justify-between gap-8'>
-              <p className='text-sm font-normal text-[#0F172A]'>Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt. Chúng tôi chọn bắt đầu với gà đẻ trứng – một thực phẩm hoàn chỉnh, dinh dưỡng và phù hợp với mọi đối tượng. Xuất phát từ trăn trở: Tại sao những gì tốt nhất luôn dành để xuất khẩu, còn người Việt – nhất là người thu nhập thấp – lại ít có cơ hội tiếp cận? Mebi Farm ra đời để thay đổi điều đó, với khát vọng xây dựng một nền nông nghiệp tử tế, vì sức khỏe cộng đồng.</p>
-              <p className='text-sm font-normal text-[#0F172A]'>Dựa trên hơn 21 năm kinh nghiệm trong lĩnh vực thuốc thú y và thủy sản, Công ty TNHH Sản xuất và Thương mại Mebipha đã chính thức khởi động dự án Mebi Farm vào ngày 08/03/2017. Nông trại được xây dựng theo mô hình nông trại đô thị sinh thái hiện đại, áp dụng tiêu chuẩn Nhật Bản và quy trình chăn nuôi khép kín, tạo nên chuỗi giá trị hoàn chỉnh cho sản phẩm trứng Pinky Egg chuẩn 5.0 - sạch, an toàn và đầy tâm huyết.</p>
+            <h2 className="text-3xl font-bold md:text-5xl">
+              <span className="inline-block border-b-8 pb-4 md:pb-2 border-[#028037] bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-transparent">
+                {t('title_dream')}
+              </span>
+            </h2>
+
+            <div className="space-y-4 md:space-y-8 text-justify leading-relaxed text-[#0F172A] text-lg">
+              <p>{t('dream_content1')}</p>
+              <p>{t('dream_content2')}</p>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {step === 2 && (
+        ) : (
           <motion.div
             key="box2"
             initial={{ opacity: 0, y: 120 }}
@@ -109,38 +108,40 @@ const OriginOfDream = () => {
               damping: 20,
               mass: 1
             }}
-            className="absolute top-0 mt-10 flex flex-col gap-8 w-[1200px] bg-white p-8 rounded-2xl"
+            className="relative md:absolute top-0 md:mt-10 flex flex-col gap-6 md:gap-8 w-full md:w-[1200px] bg-white p-4 md:p-8 rounded-2xl mx-auto z-10"
           >
-            <div className="w-[460px] border-b-[8px] border-[#028139] inline-block">
-              <h2 className="text-[48px] font-bold bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent">
-                Tầm nhìn & Sứ mệnh
-              </h2>
-            </div>
+            <h2 className="text-3xl font-bold md:text-5xl">
+              <span className="inline-block border-b-8 pb-4 md:pb-2 border-[#028037] bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-transparent">
+                {t('title_dream2')}
+              </span>
+            </h2>
 
-            <div className="w-full flex gap-8">
-              <div className="w-[68.5%] flex flex-col gap-10">
+            <div className="w-full flex gap-8 flex-col md:flex-row">
+              <div className="w-full md:w-[68.5%] flex flex-col gap-6">
                 <div>
-                  <h3 className="text-lg font-bold">TẦM NHÌN</h3>
-                  <p className='text-sm font-normal text-[#0F172A]'>Phát triển Mebifarm thành nhà sản xuất thực phẩm bổ dưỡng và an toàn thông qua nông nghiệp ứng dụng công nghệ cao.</p>
+                  <h3 className="text-lg font-bold uppercase">{t('vision_label')}</h3>
+                  <p className="text-lg font-normal text-justify text-[#0F172A]">{t('vision_content')}</p>
                 </div>
-
                 <div>
-                  <h3 className="text-lg font-bold">SỨ MỆNH</h3>
-                  <ul className='list-disc pl-6'>
-                    <li>Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bằng phần mềm quản lý trang trại chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, cung cấp cho người tiêu dùng Việt Nam và hướng đến xuất khẩu trong điều kiện được kiểm soát nghiêm ngặt đến từng chi tiết.</li>
-                    <li>Doanh nghiệp thiết lập và thường xuyên cải thiện quy trình sản xuất thân thiện môi trường làm nền tảng cho sự phát triển bền vững. Ưu tiên của chúng tôi là cống hiến nguồn thực phẩm bổ dưỡng và an toàn vì một cộng đồng khỏe mạnh và hạnh phúc.</li>
+                  <h3 className="text-lg font-bold uppercase">{t('mission_label')}</h3>
+                  <ul className="list-disc text-justify pl-6">
+                    <li className='text-lg'>{t('mission_content1')}</li>
+                    <li className='text-lg'>{t('mission_content2')}</li>
                   </ul>
                 </div>
               </div>
 
-              <div className='w-[39.5%] p-8 h-[280px] flex flex-col justify-between rounded-2xl bg-[#EEFCF3] border border-[#028037]'>
-                <div className='flex flex-col'>
-                  <h3 className='text-lg font-bold text-[#0F172A]'>GIÁ TRỊ CỐT LÕI</h3>
-                  <p className='text-sm font-normal text-[#0F172A]'>Mebifarm theo đuổi các chiến lược phát triển bền vững, như tuân thủ pháp luật, bảo tồn môi trường, trách nhiệm xã hội, quản lý minh bạch và cân bằng lợi ích của các bên liên quan.</p>
+              <div className="w-full md:w-[39.5%] p-8 flex flex-col justify-between rounded-2xl bg-[#EEFCF3] border border-[#028037] gap-6">
+                <div className="flex flex-col">
+                  <h3 className="text-lg font-bold text-[#0F172A] uppercase">{t('core_values_label')}</h3>
+                  <p className="text-lg font-normal text-justify text-[#0F172A]">{t('core_values_content')}</p>
                 </div>
-                <div className='flex flex-col'>
-                  <h3 className='text-lg font-bold text-[#0F172A]'>MỤC TIÊU</h3>
-                  <p className='text-sm font-normal text-[#0F172A]'>Mebi Farm đạt sản lượng <strong>375.000.000 quả trứng chất lượng cao / năm, vào 31/12/2030.</strong></p>
+                <div className="flex flex-col">
+                  <h3 className="text-lg font-bold text-[#0F172A] uppercase">{t('target_label')}</h3>
+                  <p className="text-lg font-normal text-justify text-[#0F172A]">
+                    {t('target_content1')}
+                    <strong className="pl-1">{t('target_content2')}</strong>
+                  </p>
                 </div>
               </div>
             </div>
@@ -148,7 +149,7 @@ const OriginOfDream = () => {
         )}
       </AnimatePresence>
       <div
-        className="w-full absolute bottom-0 h-[344px] bg-cover bg-center"
+        className="w-full absolute bottom-0 left-0 h-16 md:h-auto md:aspect-[1920/344] bg-cover bg-center"
         style={{
           backgroundImage: `url(${appImages.homeMebifarm.src})`
         }}
