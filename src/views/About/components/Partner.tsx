@@ -80,7 +80,7 @@ const PartnerMebiFarm = () => {
                     </FormItem>
                   )}
                 />
-                <div className="flex gap-[10px]">
+                <div className="flex flex-col md:flex-row gap-[10px]">
                   <div className="flex-1">
                     <FormField
                       control={form.control}
@@ -92,33 +92,47 @@ const PartnerMebiFarm = () => {
                               name="phone"
                               control={form.control}
                               render={({ field: phoneField }) => (
-                                <PhoneInput
-                                  country={'vn'}
-                                  onlyCountries={['vn']}
-                                  localization={{ vn: 'Việt Nam' }}
-                                  specialLabel=""
-                                  placeholder={t('placeholder.phone')}
-                                  value={phoneField.value}
-                                  onChange={phoneField.onChange}
-                                  inputStyle={{
-                                    width: '100%',
-                                    height: '32px',
-                                    fontSize: '14px',
-                                    paddingLeft: '50px',
-                                    border: '1px solid #DEE4ED',
-                                    borderRadius: '6px',
-                                  }}
-                                  buttonStyle={{
-                                    border: '1px solid #DEE4ED',
-                                    borderRadius: '6px 0 0 6px',
-                                  }}
-                                  onFocus={(e) => {
-                                    e.target.style.borderColor = '#EB5E25'
-                                  }}
-                                  onBlur={(e) => {
-                                    e.target.style.borderColor = '#DEE4ED'
-                                  }}
-                                />
+                                  <div className="flex h-8 w-full items-center rounded-[6px] border border-[#DEE4ED] bg-white transition-colors focus-within:border-[#EB5E25]">
+                                    <PhoneInput
+                                      country={'vn'}
+                                      preferredCountries={['vn']}
+                                      localization={{ vn: 'Việt Nam' }}
+                                      specialLabel=""
+                                      placeholder={t('placeholder.phone')}
+                                      value={phoneField.value}
+                                      onChange={phoneField.onChange}
+                                      containerStyle={{
+                                        width: '100%',
+                                        height: '100%',
+                                      }}
+                                      inputStyle={{
+                                        width: '100%',
+                                        height: '100%', 
+                                        fontSize: '14px',
+                                        paddingLeft: '64px',
+                                        border: 'none', 
+                                        outline: 'none',
+                                        background: 'transparent',
+                                      }}
+                                      buttonStyle={{
+                                        border: 'none',
+                                        background: 'transparent',
+                                        borderRight: '1px solid #DEE4ED',
+                                        borderRadius: '6px 0 0 6px',
+                                        height: '100%',
+                                        width: '52px',
+                                        paddingRight: '8px',
+                                        paddingLeft: '4px'
+                                      }}
+                                      dropdownStyle={{
+                                        maxWidth: '263px', 
+                                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)', 
+                                        borderRadius: '6px',
+                                        border: '1px solid #DEE4ED',
+                                        marginTop: '6px', 
+                                      }}
+                                    />
+                                  </div>
                               )}
                             />
                           </FormControl>
@@ -158,7 +172,7 @@ const PartnerMebiFarm = () => {
                         <Textarea
                           placeholder={t('placeholder.message')}
                           {...field}
-                          className="min-h-[93px] rounded-[6px] border border-[#E2E2E2] px-[12px] py-[5px] placeholder:text-[#94A3B8] focus-visible:border-[#EB5E25] focus-visible:ring-0 focus-visible:ring-offset-0"
+                          className="resize-none min-h-[93px] rounded-[6px] border border-[#E2E2E2] px-[12px] py-[5px] placeholder:text-[#94A3B8] focus-visible:border-[#EB5E25] focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                       </FormControl>
                       <FormMessage />
