@@ -120,6 +120,7 @@ import Ellipse from "@/public/images/content/about/Ellipse.webp";
 import BannerTVC from "@/public/images/content/about/banner-tvc.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
+import iconMenu from "@/public/images/icon/iconMenu.png";
 import iconPlay from "@/public/images/icon/iconPlay.png";
 import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.webp";
 import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.webp";
@@ -237,6 +238,7 @@ const appImages = {
     Bell,
     iconMailSignIn,
     iconPaymentCod,
+    iconMenu,
     iconTrash,
     iconVector,
     iconUser,
