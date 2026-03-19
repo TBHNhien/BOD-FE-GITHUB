@@ -24,23 +24,23 @@ const VideoCard = (props: Props) => {
 
     return (
         <div
-            className={`rounded-[8px] overflow-hidden shadow-md ${
+            className={`rounded-[8px] overflow-hidden shadow-md border-2 border-[#FF4900] lg:border-0 ${
                 isCenter
-                    ? "md:w-[800px] md:h-[515px]"
-                    : "w-full md:w-[400px] border-2 border-white"
+                    ? "lg:w-[450px] lg:h-[300px] xl:w-[600px] xl:h-[397.5px]"
+                    : "w-full lg:w-[280px] lg:h-[200px] xl:w-[400px] xl:h-[285px]"
             }`}
         >
             <div
                 className="bg-gradient-to-r from-[#FF804D] to-[#FF4900] text-white font-bold flex items-center justify-center"
                 style={{
-                    height: "65px",
-                    fontSize: isCenter ? "28px" : "20px"
+                    height: isCenter ? "65px" : "50px",
+                    fontSize: isCenter ? "28px" : "18px"
                 }}
             >
                 {title}
             </div>
 
-            <div className={`relative ${isCenter ? 'aspect-[800/450]' : 'aspect-[345/195]'}`}>
+            <div className={`relative ${isCenter ? 'lg:aspect-[600/332.5]' : 'aspect-[400/235]'}`}>
                 {showAutoVideo ? (
                     <video
                         src={appVideo.tvcVideo}

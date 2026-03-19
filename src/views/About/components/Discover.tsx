@@ -43,7 +43,7 @@ const Discover = () => {
     const t = useTranslations("about")
     return (
         <>
-            <div ref={ref} className="w-full p-4 md:p-20 relative overflow-hidden flex justify-center items-center">
+            <div ref={ref} className="w-full p-4 lg:p-20 relative overflow-hidden flex justify-center items-center max-w-[1432px] mx-auto">
 
                 <motion.div
                     initial={{ scale: 0.6, opacity: 0 }}
@@ -53,22 +53,23 @@ const Discover = () => {
                     className="absolute"
                 >
                     <div className='w-[1200px] h-[1200px]'>
-                        <Image 
-                            src={appImages.Ellipse} 
-                            alt="ellipse" 
+                        <Image
+                            src={appImages.Ellipse}
+                            alt="ellipse"
                             className="absolute z-0 pointer-events-none"
                         />
                     </div>
                 </motion.div>
+
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 md:flex-row md:gap-8"
+                    className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 lg:flex-row lg:gap-2 xl:gap-4"
                 >
-                    <motion.div variants={cardVariants} className="relative z-10 w-full flex justify-end">
-                        <VideoCard 
+                    <motion.div variants={cardVariants} className="relative z-10 w-full lg:flex lg:justify-end lg:items-center">
+                        <VideoCard
                             title={t("construction_journey")}
                             image={appImages.TvcLeft.src}
                             video={appVideo.tvcVideo}
@@ -77,17 +78,17 @@ const Discover = () => {
                     </motion.div>
 
                     <motion.div variants={cardVariants} className="relative z-20">
-                        <VideoCard 
+                        <VideoCard
                             title={t("intro_mbf")}
-                            isCenter 
+                            isCenter
                             autoPlay={inView}
                             video={appVideo.tvcVideo}
                             onPlay={(src) => setVideoSrc(src)}
                         />
                     </motion.div>
 
-                    <motion.div variants={cardVariants} className="relative z-10 w-full">
-                        <VideoCard 
+                    <motion.div variants={cardVariants} className="relative z-10 w-full lg:flex lg:items-center">
+                        <VideoCard
                             title={t("pinky_egg")}
                             image={appImages.TvcRight.src}
                             video={appVideo.tvcVideo}
@@ -96,7 +97,7 @@ const Discover = () => {
                     </motion.div>
                 </motion.div>
             </div>
-            <PlayVideo 
+            <PlayVideo
                 openVideo={!!videoSrc}
                 videoSrc={videoSrc}
                 onClose={() => setVideoSrc(null)}
