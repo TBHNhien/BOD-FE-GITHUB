@@ -15,13 +15,13 @@ const ScaleFarm = () => {
     const daily = useCountUp(1000000, 1500, 0, isInView)
     const invest = useCountUp(1500, 1500, 0, isInView)
     return (
-        <div ref={ref} className='w-full bg-white p-10'>
-            <div className='container-page h-[214px] flex flex-col items-center justify-between'>
-                <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[38px]">
+        <div ref={ref} className='w-full bg-white py-4 md:p-10'>
+            <div className='container-page flex flex-col items-center justify-between'>
+                <h3 className="bg-gradient-to-b mb-4 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[32px] md:text-[38px] leading-[57px]">
                     Quy Mô Trang Trại
                 </h3>
-                <div className='w-full flex justify-between rounded-2xl py-10 px-20 border border-[#028037]'>
-                    <div className='flex flex-col'>
+                <div className='w-full flex xl:flex-row flex-col items-center gap-[64px] justify-between rounded-2xl py-10 px-20 border border-[#028037] bg-[#FBFEFC]'>
+                    <div className='flex flex-col md:items-start items-center justify-center'>
                         <div className='flex gap-1 items-center'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {area}
@@ -37,7 +37,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Diện tích</p>
                     </div>
-                    <div className='flex flex-col'>
+                    <div className='flex flex-col md:items-start items-center justify-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {chickens}
@@ -50,8 +50,8 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà hậu bị</p>
                     </div>
-                    <div className='flex flex-col'>
-                        <div className='flex gap-1 items-center'>
+                    <div className='flex flex-col md:items-start items-center justify-center'>
+                        <div className='flex gap-1 items-center '>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {(eggs / 1000000).toFixed(1)}
                             </h3>
@@ -66,10 +66,10 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà đẻ trứng</p>
                     </div>
-                    <div className='flex flex-col'>
+                    <div className='flex flex-col md:items-start items-center justify-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
-                                {(daily / 1000000).toFixed(0)}
+                                {(daily / 1000000).toFixed(0)} Triệu
                             </h3>
                             <div className='flex flex-col justify-end'>
                                 <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
@@ -79,7 +79,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Cung cấp / ngày</p>
                     </div>
-                    <div className='flex flex-col'>
+                    <div className='flex flex-col md:items-start items-center justify-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {invest.toLocaleString('vi-VN')}
