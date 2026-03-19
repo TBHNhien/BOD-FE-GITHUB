@@ -1,28 +1,27 @@
 'use client'
 import React, { useRef } from 'react'
+import dynamic from 'next/dynamic'
 import BannerHero from './components/BannerHero'
-import Discover from './components/Discover'
-import OriginOfDream from './components/OriginOfDream'
-import ProductionProcess from './components/ProductionProcess'
-import Infrastructure from './components/Infrastructure'
-import BreedingProcess from './components/BreedingProcess'
-import MebiEgg from './components/MebiEgg'
-import Nested from './components/Nested'
-import PartnerMebiFarm from './components/Partner'
-import ScaleFarm from './components/ScaleFarm'
+import LazySection from '@/components/ui/lazysection'
+
+const Discover = dynamic(() => import('./components/Discover'))
+const OriginOfDream = dynamic(() => import('./components/OriginOfDream'))
+const ProductionProcess = dynamic(() => import('./components/ProductionProcess'))
+const Infrastructure = dynamic(() => import('./components/Infrastructure'))
+const BreedingProcess = dynamic(() => import('./components/BreedingProcess'))
+const MebiEgg = dynamic(() => import('./components/MebiEgg'))
+const PartnerMebiFarm = dynamic(() => import('./components/Partner'))
+const ScaleFarm = dynamic(() => import('./components/ScaleFarm'))
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
-
     const smoothScroll = (target: HTMLElement, duration = 1200) => {
         const start = window.scrollY
         const end = target.getBoundingClientRect().top + window.scrollY
         const distance = end - start
         const startTime = performance.now()
 
-        const easeInOut = (t: number) => t < 0.5
-            ? 2 * t * t
-            : 1 - Math.pow(-2 * t + 2, 2) / 2
+        const easeInOut = (t: number) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
 
         const animate = (currentTime: number) => {
             const elapsed = currentTime - startTime
@@ -34,63 +33,67 @@ const About = () => {
                 requestAnimationFrame(animate)
             }
         }
+
         requestAnimationFrame(animate)
     }
-
     const scrollToDiscover = () => {
         if (discoverRef.current) {
-        smoothScroll(discoverRef.current, 1600) 
+            smoothScroll(discoverRef.current, 1600)
         }
     }
+
     return (
         <main className='w-full flex flex-col'>
-            <section
-                id='banner-hero'
-            >
-                <BannerHero 
-                    scrollToDiscover={scrollToDiscover}
-                />
+            <section id='banner-hero'>
+                <BannerHero scrollToDiscover={scrollToDiscover} />
             </section>
-            <section
-                id='video'
-                ref={discoverRef}
-            >
-                <Discover />
+
+            <section id='video' ref={discoverRef}>
+                <LazySection placeholderHeight={700} rootMargin="400px">
+                    <Discover />
+                </LazySection>
             </section>
-            <section
-                id='khoi-nguon-cua-giac-mo'
-            >
-                <OriginOfDream />
+
+            <section id='khoi-nguon-cua-giac-mo'>
+                <LazySection placeholderHeight={900} rootMargin="400px">
+                    <OriginOfDream />
+                </LazySection>
             </section>
-            <section
-                id='quy-mo-trang-trai'
-            >
-                <ScaleFarm />
+
+            <section id='quy-mo-trang-trai'>
+                <LazySection placeholderHeight={320} rootMargin="400px">
+                    <ScaleFarm />
+                </LazySection>
             </section>
-            <section
-                id='he-thong-thu-gom-va-dong-goi-trung'
-            >
-                <ProductionProcess />
+
+            <section id='he-thong-thu-gom-va-dong-goi-trung'>
+                <LazySection placeholderHeight={800} rootMargin="400px">
+                    <ProductionProcess />
+                </LazySection>
             </section>
-            <section
-                id='co-so-ha-tang'
-            >
-                <Infrastructure />
+
+            <section id='co-so-ha-tang'>
+                <LazySection placeholderHeight={800} rootMargin="400px">
+                    <Infrastructure />
+                </LazySection>
             </section>
-            <section
-                id='quy-trinh-chan-nuoi'
-            >
-                <BreedingProcess />
+
+            <section id='quy-trinh-chan-nuoi'>
+                <LazySection placeholderHeight={800} rootMargin="400px">
+                    <BreedingProcess />
+                </LazySection>
             </section>
-            <section
-                id='san-pham-trung-mebi-egg-5'
-            >
-                <MebiEgg />
+
+            <section id='san-pham-trung-mebi-egg-5'>
+                <LazySection placeholderHeight={1200} rootMargin="400px">
+                    <MebiEgg />
+                </LazySection>
             </section>
-            <section
-                id='partner-mebifarm'
-            >
-                <PartnerMebiFarm />
+
+            <section id='partner-mebifarm'>
+                <LazySection placeholderHeight={600} rootMargin="400px">
+                    <PartnerMebiFarm />
+                </LazySection>
             </section>
         </main>
     )
