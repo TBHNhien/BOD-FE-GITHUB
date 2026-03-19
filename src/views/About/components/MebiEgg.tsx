@@ -95,7 +95,7 @@ const MebiEgg = () => {
                         </div>
 
                         <div className='flex-1 flex items-center'>
-                            <div className='p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
+                            <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
                                 <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
                                     {t('title1')}
                                 </h3>
@@ -138,7 +138,7 @@ const MebiEgg = () => {
                             </div>
                         </div>
                         <div className='flex-1 flex items-center'>
-                            <div className='p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
+                            <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
                                 <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
                                     {t('title2')}
                                 </h3>
@@ -178,7 +178,7 @@ const MebiEgg = () => {
                             </div>
                         </div>
                         <div className='flex-1 flex items-center'>
-                            <div className='p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
+                            <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
                                 <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
                                     {t('title3')}
                                 </h3>
