@@ -78,6 +78,34 @@
             "description5": "Sản xuất thức ăn ngay tại trại theo công thức dinh dưỡng khoa học, 100% thức ăn chay - không đạm động vật, đảm bảo gà luôn được cung cấp thức ăn tươi.",
             "title6": "Hệ thống điện năng lượng tái tạo",
             "description6": "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành và bảo vệ môi trường."
+        },
+        "mebi_egg": {
+            "egg_part_1": "Sản phẩm trứng mebi egg 5.0",
+            "egg_part_2": "Trứng Mebi Egg chuẩn 5.0 được hiểu qua ba khía cạnh",
+    
+            "title1": "Về thực phẩm",
+            "span1": "Trứng Tươi Nhất",
+            "description1": "Quy trình xử lý và đóng gói ngay trong ngày gà đẻ đảm bảo độ tươi ngon tối đa.",
+            "span2": "An Toàn Và Minh Bạch",
+            "description2": "Truy xuất nguồn gốc GAP - Mỗi quả trứng được kiểm soát chặt chẽ từ nguồn gốc đến tay người tiêu dùng; không tồn dư kháng sinh, không sử dụng chất cấm hay hoocmon tăng trưởng.",
+    
+            "title2": "Về người lao động",
+            "span3": "Với Môi Trường",
+            "description3": "Chúng tôi xây dựng mô hình chăn nuôi thân thiện, áp dụng công nghệ sạch, giảm thiểu tác động và bảo vệ hệ sinh thái xung quanh.",
+            "span4": "Với Người Lao Động",
+            "description4": "Mebi Farm ưu tiên tuyển dụng lao động địa phương, tạo việc làm ổn định, đảm bảo quyền lợi và chính sách theo quy định, đồng thời góp phần thúc đẩy phát triển kinh tế vùng.",
+            "span5": "Với Người Tiêu Dùng",
+            "description5": "Chúng tôi mang đến trứng sạch, giàu dinh dưỡng, đạt tiêu chuẩn xuất khẩu nhưng được phân phối với giá cả hợp lý, giúp người Việt dễ dàng tiếp cận thực phẩm chất lượng cao.",
+            "span6": "Với Cổ Đông",
+            "description6": "Mebi Farm phát triển bền vững, minh bạch tài chính và tối ưu hiệu quả hoạt động, mang lại giá trị lợi nhuận ổn định và lâu dài cho cổ đông, đồng thời gia tăng giá trị thương hiệu trên thị trường.",
+    
+            "title3": "Về khoa học",
+            "span7": "Ứng Dụng Công Nghệ Tiên Tiến",
+            "description7": "Tích hợp CNTT trong quản lý chăn nuôi, giám sát sản xuất và kiểm soát chất lượng tự động, chính xác.",
+            "span8": "An Toàn Vệ Sinh Dịch Tễ Và Sinh Học",
+            "description8": "Quy trình sản xuất được kiểm soát nghiêm ngặt, đảm bảo an toàn cho người lao động, vật nuôi và người tiêu dùng.",
+            "span9": "Kiểm Soát Dinh Dưỡng",
+            "description9": "Giám sát từ đầu vào đến sản phẩm cuối cùng, đảm bảo mỗi quả trứng chứa đựng giá trị dinh dưỡng cao."
         }
   }
 }
