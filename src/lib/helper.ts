@@ -156,6 +156,11 @@ export const saveCartToStorage = (data: CartStorage) => {
   }
 };
 
+export const RemoveCart = () => {
+  localStorage.removeItem("cart");
+}
+
+
 export const getBasketId = (): string | null => {
   if (typeof window === "undefined") 
     return null;

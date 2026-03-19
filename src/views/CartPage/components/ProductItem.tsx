@@ -23,16 +23,17 @@ const ProductItem = (props: Props) => {
         setLocalQuantity(value)
         onQuantityChange(item.id, value)
     }
+    console.log(item)
     return (
         <div className="grid grid-cols-[1fr_130px_80px_65px] items-start gap-4 py-4 ">
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
-                    <Image
-                        src={appImages.egg1}
+                    <img
+                        src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
                         alt="product"
                         width={80}
                         height={80}
-                        className="object-cover w-full h-full"
+                        className="object-contain w-full h-full"
                     />
                 </div>
                 <div className="flex flex-col">

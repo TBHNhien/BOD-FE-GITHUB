@@ -1,12 +1,12 @@
 'use client';
-import React, { useEffect } from 'react'
-import Cookies from "js-cookie";
 import { MEBI_ACCESS_TOKEN } from '@/constants/cookies';
+import { getBasketId } from '@/lib/helper';
+import Cookies from "js-cookie";
+import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { getProfile } from '../store/slices/auth/auth.action';
+import { getBasketAsync } from '../store/slices/cart/cart.action';
 import { AppDispatch } from '../store/store';
-import { getBasketId } from '@/lib/helper';
-import { getBasket } from '../store/slices/cart/cart.action';
 
 export default function AppWatcher () {
     const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
@@ -21,7 +21,7 @@ export default function AppWatcher () {
 
     useEffect(() => {
         if(basketId){
-            dispatch(getBasket(basketId))
+            dispatch(getBasketAsync(basketId))
         }
     }, [basketId])
 

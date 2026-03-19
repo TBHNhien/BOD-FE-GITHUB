@@ -3,7 +3,6 @@ import Breadcrumb from '@/components/layout/breadcrumb';
 import DeleteModal from '@/components/modal/deleteModal';
 import { appImages } from '@/constants/appInfo';
 import { mockCartItems } from '@/constants/data';
-import { updateQuantity } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import Image from 'next/image';
@@ -13,6 +12,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
 import VoucherCart from './components/Voucher';
+import { removeCartItemAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import { useRouter } from 'next/navigation';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -26,7 +28,8 @@ const Cart = () => {
 
   const [cartItems, setCartItems] = useState(mockCartItems)
   const [openModal, setOpenModal] = useState(false)
-  const [deleteId, setDeleteId] = useState<number | null>(null)
+  const [deleteId, setDeleteId] = useState(null)
+  const router = useRouter();
   const {
     data,
     totalDiscount,
@@ -34,7 +37,7 @@ const Cart = () => {
   } = useSelector((state: RootState) => state.cart);
 
   const handleQuantityChange = (productId: number, quantity: number) => {
-    dispatch(updateQuantity({ productId, quantity }))
+    dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
 
   const summary = {
@@ -43,13 +46,25 @@ const Cart = () => {
     total: totalPrice
   }
 
-  const handleDeleteItem = () => {
-    if (!deleteId) 
-      return
-
-    setCartItems(prev => prev.filter(item => item.id !== deleteId))
-    setDeleteId(null)
-  }
+  const handleDeleteItem = async () => {
+    if (deleteId == null) 
+      return;
+    try {
+      const res = await dispatch(removeCartItemAsync({ productId: deleteId })).unwrap();
+      showCustomToast({
+        message: "Xoá sản phẩm thành công",
+        type: "success",
+      });
+      if (res?.deletedBasket) {
+        router.push("/");
+      }
+    } catch (error: any) {
+      showCustomToast({
+        message: error || "Xoá sản phẩm thất bại",
+        type: "error",
+      });
+    }
+  };
 
   return (
     <>
