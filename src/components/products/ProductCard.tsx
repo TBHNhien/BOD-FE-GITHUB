@@ -126,11 +126,17 @@ const ProductCard = (props: Props) => {
                 ))}
             </div>
 
-            {showSeeMore && (
+            {data.length > 0 ? (
+                showSeeMore && (
+                    <div className='flex items-center justify-center'>
+                        <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]'>
+                            Xem thêm
+                        </button>
+                    </div>
+                )
+            ): (
                 <div className='flex items-center justify-center'>
-                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]'>
-                        Xem thêm
-                    </button>
+                    <p>Không tìm thấy sản phẩm!!!</p>
                 </div>
             )}
         </div>

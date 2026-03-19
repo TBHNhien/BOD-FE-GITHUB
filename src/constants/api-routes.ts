@@ -12,5 +12,7 @@ export const ApiRouters = {
     USER: `${BASE_URL}/profile`,
     CATEGORIES: `${BASE_URL}/categories`,
     PRODUCT: `${BASE_URL}/products`,
-    BASKET: `${BASE_URL}/baskets`
+    BASKET: `${BASE_URL}/baskets`,
+    PROVINCE: `${BASE_URL}/provinces`,
+    WARDS: `${BASE_URL}/wards`
 }

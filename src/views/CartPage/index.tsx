@@ -1,18 +1,18 @@
 'use client'
 import Breadcrumb from '@/components/layout/breadcrumb';
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import { useEffect, useMemo, useState } from 'react';
-import PaymentDetail from './components/PaymentDetail';
-import VoucherCart from './components/Voucher';
-import ProductItem from './components/ProductItem';
-import { mockCartItems } from '@/constants/data';
 import DeleteModal from '@/components/modal/deleteModal';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@/redux/store/store';
-import { updateQuantity } from '@/redux/store/slices/cart/cart.action';
-import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
+import { mockCartItems } from '@/constants/data';
+import { updateQuantity } from '@/redux/store/slices/cart/cart.action';
+import { AppDispatch, RootState } from '@/redux/store/store';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import PaymentDetail from './components/PaymentDetail';
+import ProductItem from './components/ProductItem';
+import VoucherCart from './components/Voucher';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);

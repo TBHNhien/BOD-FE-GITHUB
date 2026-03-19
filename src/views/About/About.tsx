@@ -9,6 +9,7 @@ import BreedingProcess from './components/BreedingProcess'
 import MebiEgg from './components/MebiEgg'
 import Nested from './components/Nested'
 import PartnerMebiFarm from './components/Partner'
+import ScaleFarm from './components/ScaleFarm'
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
@@ -60,6 +61,11 @@ const About = () => {
                 id='khoi-nguon-cua-giac-mo'
             >
                 <OriginOfDream />
+            </section>
+            <section
+                id='quy-mo-trang-trai'
+            >
+                <ScaleFarm />
             </section>
             <section
                 id='he-thong-thu-gom-va-dong-goi-trung'

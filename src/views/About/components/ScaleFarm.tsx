@@ -1,0 +1,101 @@
+'use client';
+import { useCountUp } from '@/hook/useCountUp';
+import { useInView } from 'framer-motion';
+import React, { useRef } from 'react'
+
+const ScaleFarm = () => {
+    const ref = useRef(null)
+    const isInView = useInView(ref, {
+        once: true, 
+        margin: "-100px"
+    })
+    const area = useCountUp(72, 1200, 0, isInView)
+    const chickens = useCountUp(400, 1200, 0, isInView)
+    const eggs = useCountUp(1200000, 1500, 0, isInView)
+    const daily = useCountUp(1000000, 1500, 0, isInView)
+    const invest = useCountUp(1500, 1500, 0, isInView)
+    return (
+        <div ref={ref} className='w-full bg-white p-10'>
+            <div className='container-page h-[214px] flex flex-col items-center justify-between'>
+                <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[38px]">
+                    Quy Mô Trang Trại
+                </h3>
+                <div className='w-full flex justify-between rounded-2xl py-10 px-20 border border-[#028037]'>
+                    <div className='flex flex-col'>
+                        <div className='flex gap-1 items-center'>
+                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                                {area}
+                            </h3>
+                            <div className='flex flex-col'>
+                                <p className='text-base bg-gradient-to-b from-[#FF804D] font-[900] to-[#FF4900] bg-clip-text text-transparent'>
+                                    +
+                                </p>
+                                <p className='text-base bg-gradient-to-b mb-1 font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                    ha
+                                </p>
+                            </div>
+                        </div>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Diện tích</p>
+                    </div>
+                    <div className='flex flex-col'>
+                        <div className='flex gap-1'>
+                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                                {chickens}
+                            </h3>
+                            <div className='flex flex-col justify-end'>
+                                <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                    ngàn
+                                </p>
+                            </div>
+                        </div>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà hậu bị</p>
+                    </div>
+                    <div className='flex flex-col'>
+                        <div className='flex gap-1 items-center'>
+                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                                {(eggs / 1000000).toFixed(1)}
+                            </h3>
+                            <div className='flex flex-col'>
+                                <p className='text-base bg-gradient-to-b from-[#FF804D] font-[900] to-[#FF4900] bg-clip-text text-transparent'>
+                                    +
+                                </p>
+                                <p className='text-base bg-gradient-to-b mb-1 font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                    triệu
+                                </p>
+                            </div>
+                        </div>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà đẻ trứng</p>
+                    </div>
+                    <div className='flex flex-col'>
+                        <div className='flex gap-1'>
+                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                                {(daily / 1000000).toFixed(0)}
+                            </h3>
+                            <div className='flex flex-col justify-end'>
+                                <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                    trứng
+                                </p>
+                            </div>
+                        </div>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Cung cấp / ngày</p>
+                    </div>
+                    <div className='flex flex-col'>
+                        <div className='flex gap-1'>
+                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                                {invest.toLocaleString('vi-VN')}
+                            </h3>
+                            <div className='flex flex-col justify-end'>
+                                <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                    tỷ
+                                </p>
+                            </div>
+                        </div>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Tổng mức đầu tư</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default ScaleFarm

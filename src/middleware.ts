@@ -1,11 +1,23 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { MEBI_ACCESS_TOKEN } from "./constants/cookies";
 
 const locales = ["vi", "en"];
 const defaultLocale = "vi";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const isCartPage = pathname.startsWith("/cart");
+
+  if(isCartPage) {
+    const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
+    if(!token){
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      return NextResponse.redirect(url)
+    }
+  }
 
   const isAboutPage =
     pathname === "/about" ||

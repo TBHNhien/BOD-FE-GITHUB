@@ -8,7 +8,6 @@ export const addressSchema = z.object({
         .max(11, "Số điện thoại không hợp lệ"),
 
     city: z.string().min(1, "Chọn tỉnh / thành"),
-    district: z.string().min(1, "Chọn quận / huyện"),
     ward: z.string().min(1, "Chọn phường / xã"),
 
     address: z.string().min(1, "Nhập địa chỉ cụ thể"),
