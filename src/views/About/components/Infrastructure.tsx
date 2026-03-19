@@ -39,7 +39,7 @@ const Infrastructure = () => {
     const t = useTranslations('about.infrastructure')
     
     return (
-        <div className='w-full relative min-h-screen md:h-[1080px] overflow-hidden flex items-center justify-center py-4'>
+        <div className='w-full relative min-h-screen md:h-[1080px] overflow-hidden flex items-center justify-center'>
             <video
                 autoPlay
                 loop
@@ -57,7 +57,7 @@ const Infrastructure = () => {
                     alt='infrastructure'
                 />
             </div>
-            <div className='w-full relative z-10 md:p-4 max-w-[95%] xl1300:max-w-[1400px] flex flex-col-reverse md:flex-row gap-4'>      
+            <div className='container-page py-4 relative z-10 md:p-4  xl1300:max-w-[1100px] flex flex-col-reverse md:flex-row gap-4'>      
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
@@ -69,20 +69,22 @@ const Infrastructure = () => {
                         <motion.div
                             key={item.id}
                             variants={cardVariants}
-                            className="flex flex-col items-center text-center h-full min-h-[220px] md:min-h-[252px] self-start p-6 gap-2 rounded-[16px] border border-[#FDB78C] bg-white/70 backdrop-blur-[40px]"
+                            className="flex flex-col items-center text-center h-full p-6 gap-2 rounded-[16px] border border-[#FDB78C] bg-white/70 backdrop-blur-[40px]"
                         >
-                            <Image
-                                src={item.image}
-                                alt=""
-                                width={80}
-                                height={80}
-                            />
+                            <div className='flex flex-col gap-4 items-center'>
+                                <Image
+                                    src={item.image}
+                                    alt=""
+                                    width={64}
+                                    height={64}
+                                />
 
-                            <h3 className="text-[#EB5E25] font-bold !m-0 text-xl">
-                                {t(item.title)}
-                            </h3>
+                                <h3 className="text-[#EB5E25] font-bold !m-0 text-xl leading-7">
+                                    {t(item.title)}
+                                </h3>
+                            </div>
 
-                            <p className="text-[#0F172A] font-normal text-sm xl1300:text-base text-justify">
+                            <p className="text-[#0F172A] font-normal leading-5 text-xs text-justify">
                                 {t(item.description)}
                             </p>
                         </motion.div>
@@ -98,14 +100,14 @@ const Infrastructure = () => {
                         />
                     </div>
                     <div className='md:absolute md:top-0 md:right-0 flex flex-col items-end w-full'>
-                        <div className='w-full md:w-auto flex flex-row md:flex-col items-end justify-end 
-                            gap-1 md:gap-0 border-b-[6px] md:border-b-[8px] border-[#FF4A00] pb-2 text-right
+                        <div className='w-full md:w-[186px] flex flex-row md:flex-col md:items-start md:justify-start justify-end
+                            gap-1 md:gap-0 border-b-[4px] md:border-b-[8px] border-[#FF4A00] pb-3 md:pb-4 text-right
                             bg-gradient-to-t from-[#FF4A00] to-[#FF804D] bg-clip-text text-transparent'
                         >
-                            <h3 className='font-bold text-3xl md:text-5xl leading-tight'>
+                            <h3 className='md:w-[150px] text-end font-bold text-[24px] md:text-[38px] leading-[32px] leading-[32[px] md:leading-[46px]'>
                                 {t('infra_part_1')}
                             </h3>
-                            <h3 className='font-bold text-3xl md:text-5xl leading-tight'>
+                            <h3 className='md:w-[150px] text-end md:text-start font-bold text-[24px] md:text-[38px] leading-[32px] leading-[32[px] md:leading-[46px]'>
                                 {t('infra_part_2')}
                             </h3>
                         </div>
