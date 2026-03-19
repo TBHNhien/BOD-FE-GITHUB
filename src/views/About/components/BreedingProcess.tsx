@@ -17,7 +17,7 @@ function BreedingProcess() {
       id: 2,
       title: t('pipeline_label2'),
       desc: t('pipeline_content2'),
-      img: appImages.pipelineFood,
+      img: appImages.infrastructure,
     },
     {
       id: 3,
@@ -67,7 +67,7 @@ function BreedingProcess() {
   }
 
   return (
-    <div className="w-full p-4 md:p-10">
+    <div className="w-full gap-8 p-[12px] md:px-10">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -82,7 +82,7 @@ function BreedingProcess() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid grid-cols-1 gap-8 lg:grid-cols-5"
       >
         {steps.map((step) => (
           <motion.div
@@ -92,24 +92,26 @@ function BreedingProcess() {
               scale: 1.05,
               y: -6,
             }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="flex flex-col rounded-xl bg-[#0000000A] p-3 cursor-pointer"
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+            className="flex w-[345px] max-w-[345px] flex-col gap-6 rounded-xl bg-[#0000000A] p-3"
           >
-            <div className="group mb-3 overflow-hidden rounded-sm border-l-4 border-[#028037] bg-white pl-3">
-              <h3 className="inline-block whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-2xl font-bold text-transparent">
-                {step.title}
-              </h3>
+            <div className="flex w-[321px] max-w-[321px] flex-col gap-2">
+              <div className="inline-flex h-10 w-fit items-center gap-1 rounded border-l-4 border-[#028037] bg-white px-3 py-2">
+                <h3 className="whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-[16px] font-bold leading-[24px] text-transparent">
+                  {step.title}
+                </h3>
+              </div>
+
+              <p className="w-[321px] max-w-[321px] text-sm font-normal leading-[22px] text-[#0F172A]">
+                {step.desc}
+              </p>
             </div>
 
-            <p className="mb-5 line-clamp-3 flex-grow text-lg leading-relaxed text-[#0F172A]">
-              {step.desc}
-            </p>
-
-            <div className="aspect-square overflow-hidden rounded-xl bg-gray-200">
+            <div className="flex h-[321px] w-[321px] max-w-[321px] items-center justify-center overflow-hidden rounded-xl bg-gray-200 ">
               <Image
                 src={step.img}
                 alt={step.title}
-                className="h-full w-full object-cover"
+                className="h-[321px] w-[321px] object-cover"
               />
             </div>
           </motion.div>
