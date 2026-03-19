@@ -52,21 +52,19 @@ const cartSlice = createSlice({
                 state.totalDiscount = totalDiscount;
             }
         },
-        // removeItemLocal: (state, action) => {
-        //     const id = action.payload;
-        //     state.data.products = state.data.products.filter(p => p.id !== id);
-        //     let totalPrice = 0;
-        //     let totalDiscount = 0;
-        //     state.data.products.forEach(p => {
-        //         totalPrice += p.totalPrice;
-
-        //         if (p.discount) {
-        //         totalDiscount += p.discount * p.quantity;
-        //         }
-        //     });
-        //     state.totalPrice = totalPrice;
-        //     state.totalDiscount = totalDiscount;
-        // },
+        clearCart: (state) => {
+            state.basketId = "";
+            state.totalDiscount = 0;
+            state.totalPrice = 0;
+            state.createdAt = "";
+            state.data.products = [];
+            state.data.bonusProducts = [];
+            state.data.voucher = null;
+            state.data.delivery = null;
+            state.data.orderType = "Delivery";
+            state.error = null;
+            state.message = null;
+        },
         setLoading: (state, action) => {
             state.loading = action.payload;
         },
@@ -85,7 +83,8 @@ export const {
     setMessage,
     setError,
     setCart,
-    updateQuantityCart
+    updateQuantityCart,
+    clearCart
 } = actions;
 
 export default reducer;

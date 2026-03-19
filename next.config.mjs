@@ -29,6 +29,11 @@ const nextConfig = {
         hostname: "mebifarmdcontent.blob.core.windows.net",
         pathname: "/**",
       },
+      {
+        protocol: 'https',
+        hostname: 'dev-be-farm.mebisoft.vn',
+        pathname: '/api/v1/files/images/**',
+      },
     ]
   }
 }

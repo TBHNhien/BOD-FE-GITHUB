@@ -6,7 +6,7 @@ import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
-import { addToCartAsync } from '@/redux/store/slices/cart/cart.action';
+import { addOrUpdateCartAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -98,7 +98,7 @@ const ProductDetail = (props: Props) => {
             return;
         }
         try {
-            await dispatch(addToCartAsync({productId: id, quantity})).unwrap();
+            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
             showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' })
             if (imgRef.current && cartRef.current) {
                 animateFlyToCart(imgRef.current, cartRef.current);
