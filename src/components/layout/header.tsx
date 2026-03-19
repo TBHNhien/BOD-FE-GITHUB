@@ -32,7 +32,6 @@ export default function Header() {
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
   const total = cartItem.length;
-  console.log({total})
   const address = getSelectedAddress();
 
   const handleShowModalLogin = () => {

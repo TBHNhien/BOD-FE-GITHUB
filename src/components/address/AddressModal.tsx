@@ -19,36 +19,44 @@ import { addressTypes, cities, districts, wards } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
 import { useEffect } from "react";
 import { saveAddressToStorage } from "@/lib/helper";
+import { useProvinces } from "@/hook/useProvinces";
+import { useWards } from "@/hook/useWards";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 export default function AddressModal({ isOpen, onClose }: Props) {
+    const { provinces, loadMore, loading } = useProvinces();
     const form = useForm<AddressFormValues>({
         resolver: zodResolver(addressSchema),
         defaultValues: {
             name: "",
             phone: "",
             city: "",
-            district: "",
             ward: "",
             address: "",
             type: "home",
             isDefault: false,
         },
     });
+    const selectedCity = form.watch("city");
+    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCity);
 
     useEffect(() => {
         if(!isOpen)
             form.reset();
     }, [isOpen])
+    useEffect(() => {
+        form.setValue("ward", "");
+    }, [selectedCity]);
     const onSubmit = (data: AddressFormValues) => {
         console.log("Address data", data);
         console.log(data.address);
         saveAddressToStorage(data.address);
         onClose();
     };
+
 
     return (
         <AnimatePresence>
@@ -68,7 +76,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         animate={{ opacity: 1, scale: 1 }}
                     >
                         <div
-                            className="relative bg-white w-[90%] md:w-[450px] h-auto max-h-[90vh] lg:h-[95vh] lg:max-h-[95vh] overflow-y-auto 2xl:overflow-y-hidden p-6 rounded-[10px] shadow-[0px_4px_6px_-4px_rgba(0,0,0,0.1),0px_10px_15px_-3px_rgba(0,0,0,0.1)]"
+                            className="relative bg-white w-[90%] md:w-[450px] h-auto overflow-y-auto 2xl:overflow-y-hidden p-6 rounded-[10px] shadow-[0px_4px_6px_-4px_rgba(0,0,0,0.1),0px_10px_15px_-3px_rgba(0,0,0,0.1)]"
                         >
                             <button
                                 className="absolute right-4 top-4 text-[#0A0A0A]"
@@ -167,41 +175,33 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                 </SelectTrigger>
                                                             </FormControl>
 
-                                                            <SelectContent>
-                                                                {cities.map((city) => (
-                                                                    <SelectItem key={city.value} value={city.value}>
-                                                                        {city.label}
+                                                           <SelectContent
+                                                                className="max-h-[400px] overflow-y-auto"
+                                                                onScrollCapture={(e) => {
+                                                                    const target = e.currentTarget;
+
+                                                                    const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+                                                                    if (isNearBottom) {
+                                                                        loadMore();
+                                                                    }
+                                                                }}
+                                                            >
+                                                                {provinces.map((city) => (
+                                                                    <SelectItem key={city.id} value={city.id} className="cursor-pointer">
+                                                                        {city.name}
                                                                     </SelectItem>
                                                                 ))}
+
+                                                                {loading && (
+                                                                    <div className="p-2 text-center text-sm text-gray-400">
+                                                                    Loading...
+                                                                    </div>
+                                                                )}
                                                             </SelectContent>
                                                         </Select>
                                                     </FormControl>
                                                     <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        />
-                                        <FormField
-                                            control={form.control}
-                                            name="district"
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <Select
-                                                        value={field.value}
-                                                        onValueChange={field.onChange}
-                                                    >
-                                                        <FormControl>
-                                                            <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
-                                                                <SelectValue placeholder="Chọn quận / huyện" />
-                                                            </SelectTrigger>
-                                                        </FormControl>
-                                                        <SelectContent>
-                                                            {districts.map((d) => (
-                                                            <SelectItem key={d.value} value={d.value}>
-                                                                {d.label}
-                                                            </SelectItem>
-                                                            ))}
-                                                        </SelectContent>
-                                                    </Select>
                                                 </FormItem>
                                             )}
                                         />
@@ -212,7 +212,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                 <FormItem>
                                                     <Select
                                                         value={field.value}
-                                                        onValueChange={field.onChange}
+                                                        onValueChange={(value) => field.onChange(Number(value))}
                                                     >
                                                         <FormControl>
                                                             <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
@@ -220,12 +220,29 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                             </SelectTrigger>
                                                         </FormControl>
 
-                                                        <SelectContent>
+                                                        <SelectContent
+                                                            className="max-h-[200px] overflow-y-auto"
+                                                            onScroll={(e) => {
+                                                                const target = e.currentTarget;
+
+                                                                const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+                                                                if (isNearBottom) {
+                                                                    loadMoreWard();
+                                                                }
+                                                            }}
+                                                        >
                                                             {wards.map((w) => (
-                                                                <SelectItem key={w.value} value={w.value}>
-                                                                    {w.label}
+                                                                <SelectItem key={w.id} value={String(w.id)}>
+                                                                    {w.name}
                                                                 </SelectItem>
                                                             ))}
+
+                                                            {loadingWard && (
+                                                                <div className="p-2 text-center text-sm text-gray-400">
+                                                                    Loading...
+                                                                </div>
+                                                            )}
                                                         </SelectContent>
                                                     </Select>
                                                 </FormItem>
