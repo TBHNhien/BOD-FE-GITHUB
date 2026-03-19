@@ -79,7 +79,7 @@ const Infrastructure = () => {
                                     height={64}
                                 />
 
-                                <h3 className="text-[#EB5E25] font-bold !m-0 text-xl leading-7">
+                                <h3 className="text-[#EB5E25] font-bold !m-0 text-xl leading-7 whitespace-pre-line">
                                     {t(item.title)}
                                 </h3>
                             </div>
