@@ -90,6 +90,13 @@ const Infrastructure = () => {
                 </motion.div>
 
                 <div className='w-full md:w-[30%] relative'>
+                    <div className="absolute -top-[135px] -right-[100px]">
+                        <img
+                            src={appImages.sun.src}
+                            alt="sun"
+                            className="w-[408px] h-[408px] animate-spin-slow"
+                        />
+                    </div>
                     <div className='md:absolute md:top-0 md:right-0 flex flex-col items-end w-full'>
                         <div className='w-full md:w-auto flex flex-row md:flex-col items-end justify-end 
                             gap-1 md:gap-0 border-b-[6px] md:border-b-[8px] border-[#FF4A00] pb-2 text-right
