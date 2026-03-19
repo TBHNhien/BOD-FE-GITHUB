@@ -77,11 +77,6 @@ const About = () => {
                 <BreedingProcess />
             </section>
             <section
-                id='nested-sequence'
-            >
-                <Nested />
-            </section>
-            <section
                 id='san-pham-trung-mebi-egg-5'
             >
                 <MebiEgg />
