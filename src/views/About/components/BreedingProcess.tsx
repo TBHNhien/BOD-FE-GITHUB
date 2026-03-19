@@ -69,7 +69,7 @@ function BreedingProcess() {
   return (
     <div className="w-full p-[12px] md:p-[40px]">
 
-      <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-8">
  
         <div className="flex w-full max-w-[366px] flex-col gap-1 border-b-8 border-[#028037] pb-6">
           <motion.h2
@@ -88,38 +88,33 @@ function BreedingProcess() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid lg:grid-cols-5 lg:gap-8"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-2 md:gap-4 lg:grid lg:grid-cols-3 xl:grid-cols-5 lg:gap-4"
         >
           {steps.map((step) => (
             <motion.div
               key={step.id}
               variants={cardVariants}
-              whileHover={{
-                scale: 1.05,
-                y: -6,
-              }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              className="flex h-full flex-col justify-between gap-6 rounded-[12px] border border-[#DEE4ED] bg-[#F7FAFD] p-3"
+              className={`flex w-full flex-col justify-between gap-6 rounded-[8px] border border-[#DEE4ED] bg-[#F7FAFD] p-3 xl:w-[263px] xl:mx-auto ${step.id === 1 ? 'xl:h-[393px] h-full' : 'xl:h-[415px] h-full'}`}
             >
 
               <div className="flex w-full flex-col gap-2">
-                <div className="inline-flex h-8 w-fit items-center gap-1 rounded border-l-4 border-[#028037] bg-white px-3 py-1 md:h-[32px] md:px-3">
-                  <h3 className="whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-base font-bold text-transparent md:text-sm">
+                <div className="inline-flex h-8 w-fit items-center gap-1 rounded-[8px] border-l-4 border-[#028037] bg-white px-3 py-1 lg:h-[32px] lg:px-3">
+                  <h3 className="whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-base font-bold leading-[20px] text-transparent md:text-sm">
                     {step.title}
                   </h3>
                 </div>
 
       
-                <p className="w-full text-sm font-normal leading-[22px] text-[#0F172A]">
+                <p className="w-full text-sm font-normal leading-[22px] text-[#0F172A] lg:line-clamp-4">
                   {step.desc}
                 </p>
               </div>
 
-              <div className="flex w-full items-center justify-center overflow-hidden rounded-[12px] bg-gray-200 md:rounded-[4px]">
+              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 lg:h-[239px] lg:w-[239px] lg:rounded-[8px]">
                 <Image
                   src={step.img}
                   alt={step.title}
-                  className="aspect-square w-full object-cover"
+                  className="h-full w-full object-cover lg:h-[239px] lg:w-[239px]"
                 />
               </div>
             </motion.div>
