@@ -78,7 +78,7 @@ const ProductCard = (props: Props) => {
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] outline outline-1 outline-gray-200 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
+                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
                                 ${cardClassName}
                             `}
                     >
