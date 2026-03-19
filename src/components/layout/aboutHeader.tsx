@@ -32,20 +32,20 @@ export default function AboutHeader() {
     };
     return (
         <>
-            <header className="w-full border-b border-[#E5E5E5] lg:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]">
+            <header className="w-full border-b border-[#E5E5E5] xl:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]">
                 <Link href="/" className="flex items-center gap-1">
                     <Image
                         src={appImages.logoMebiFarm}
                         alt="Mebi Farm"
-                        width={52}
-                        height={48}
+                        width={45}
+                        height={45}
                         priority
                     />
                 </Link>
                 <div className="flex items-center gap-4">
                     <Link
                         href="/product-list/tat-ca"
-                        className="inline-flex h-[36px] w-[160px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
+                        className="inline-flex h-[36px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                     >
                         <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
                         <Image
@@ -69,11 +69,12 @@ export default function AboutHeader() {
                 </div>
             </header>
 
-            <header className="hidden lg:flex w-full border-b border-[#E5E5E5] items-center justify-center py-4 px-8 overflow-x-hidden bg-white h-[100px]">
-                <div className="w-full max-w-[1440px] max-h-[64px] relative flex items-center gap-12">
+            <header className="hidden xl:flex w-full border-b border-[#E5E5E5] items-center justify-center py-4 px-8 overflow-x-hidden bg-white h-[100px]">
+                <div className="w-full max-w-[1440px] max-h-[64px] relative flex items-center">
 
-                    <div className="w-[45%] gap-2">
-                        <nav className="flex hover:opacity-85 items-center justify-end gap-12 text-[#EB5E25] font-medium text-sm leading-5">
+                    {/* == nav left == */}
+                    <div className="w-[45%]">
+                        <nav className="flex hover:opacity-85 items-center justify-between gap-2 text-[#EB5E25] font-medium text-sm leading-5">
                             <div className="relative w-[69px] h-[32px] border border-[#DEE4ED] rounded-[8px] flex items-center overflow-hidden">
                                 <div
                                     className={`absolute top-0 left-0 h-full w-1/2 bg-[#EB5E25] transition-all duration-300 ${lang === "vi"
@@ -102,6 +103,8 @@ export default function AboutHeader() {
                             <Link href="/contact">{t('contact')}</Link>
                         </nav>
                     </div>
+
+                    {/* == logo == */}
                     <div className=" flex items-center justify-center px-8">
                         <Link
                             href="/"
@@ -116,25 +119,27 @@ export default function AboutHeader() {
                             />
                         </Link>
                     </div>
-                    <div className="w-[45%] gap-2 flex items-center justify-between">
-                        <nav className="flex items-center hover:opacity-85 gap-12 text-[#EB5E25] font-medium text-sm leading-[20px]">
+                    
+                    {/* == nav right == */}
+                    <div className="w-[45%]">
+                        <nav className="flex hover:opacity-85 items-center justify-between gap-2 text-[#EB5E25] font-medium text-sm leading-5">
                             <Link href="/distributor">{t('distributor')}</Link>
                             <Link href="/partner">{t('partner')}</Link>
                             <Link href="/news">{t('news')}</Link>
                             <Link href="/career">{t('recruitment')}</Link>
+                            <Link
+                                href="/product-list/tat-ca"
+                                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
+                            >
+                                <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
+                                <Image
+                                    src={appImages.iconCart}
+                                    alt="cart"
+                                    width={16}
+                                    height={16}
+                                />
+                            </Link>
                         </nav>
-                        <Link
-                            href="/product-list/tat-ca"
-                            className="inline-flex h-[36px] w-[160px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
-                        >
-                            <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
-                            <Image
-                                src={appImages.iconCart}
-                                alt="cart"
-                                width={16}
-                                height={16}
-                            />
-                        </Link>
                     </div>
                 </div>
             </header>
