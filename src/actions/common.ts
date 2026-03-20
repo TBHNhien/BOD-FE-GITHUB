@@ -11,8 +11,19 @@ const getWards = async(page: number, size: number, id: number) => {
     return await callApi(url)
 }
 
+const updateAddress = async(payload: any) => {
+    const url = `${ApiRouters.ADDRESS}`;
+    return await callApi(url, payload, 'post')
+}
+
+const getAddress = async() => {
+    const url = `${ApiRouters.ADDRESS}`;
+    return await callApi(url)
+}
 
 export {
     getProvinces,
-    getWards
+    getWards,
+    updateAddress,
+    getAddress
 }

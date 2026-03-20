@@ -14,5 +14,6 @@ export const ApiRouters = {
     PRODUCT: `${BASE_URL}/products`,
     BASKET: `${BASE_URL}/baskets`,
     PROVINCE: `${BASE_URL}/provinces`,
-    WARDS: `${BASE_URL}/wards`
+    WARDS: `${BASE_URL}/wards`,
+    ADDRESS: `${BASE_URL}/addresses`
 }

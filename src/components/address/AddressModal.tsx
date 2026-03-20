@@ -7,27 +7,36 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { appImages } from "@/constants/appInfo";
+import { useProvinces } from "@/hook/useProvinces";
+import { useWards } from "@/hook/useWards";
+import { RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 import CornerTagSelector from "../tag/CornerTagSelector";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import { addressTypes, cities, districts, wards } from "./data";
+import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
-import { useEffect } from "react";
+import { updateAddress } from "@/actions/common";
+import { Button } from "../ui/button";
 import { saveAddressToStorage } from "@/lib/helper";
-import { useProvinces } from "@/hook/useProvinces";
-import { useWards } from "@/hook/useWards";
+import { showCustomToast } from "../toast/CustomToast";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 export default function AddressModal({ isOpen, onClose }: Props) {
+    const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const { provinces, loadMore, loading } = useProvinces();
+    const user = useSelector((state: RootState) => state.auth.user);
+    const [isSubmit, setIsSubmit] = useState(false);
     const form = useForm<AddressFormValues>({
         resolver: zodResolver(addressSchema),
         defaultValues: {
@@ -41,20 +50,65 @@ export default function AddressModal({ isOpen, onClose }: Props) {
         },
     });
     const selectedCity = form.watch("city");
-    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCity);
+    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCityId);
 
     useEffect(() => {
-        if(!isOpen)
-            form.reset();
-    }, [isOpen])
+        if (!isOpen) {
+            form.reset({
+                name: "",
+                phone: "",
+                city: "",
+                ward: "",
+                address: "",
+                type: "home",
+                isDefault: false,
+            });
+            return;
+        }
+
+        form.reset({
+            name: user?.fullName || "",
+            phone: user?.phone || "",
+            city: "",
+            ward: "",
+            address: "",
+            type: "home",
+            isDefault: false,
+        });
+    }, [isOpen, user, form]);
+
     useEffect(() => {
         form.setValue("ward", "");
     }, [selectedCity]);
-    const onSubmit = (data: AddressFormValues) => {
-        console.log("Address data", data);
-        console.log(data.address);
-        saveAddressToStorage(data.address);
-        onClose();
+
+    const onSubmit = async(data: AddressFormValues) => {
+        setIsSubmit(true)
+        try {
+            const payload = [
+                {
+                    fullAddress: data.address,
+                    address: data.address,
+                    ward: data.ward,
+                    province: data.city,
+                    phone: data.phone,
+                    isDefault: data.isDefault,
+                    customerName: data.name,
+                    addressType: data.type,
+                    lat: '10.801527660573356',
+                    long: '106.64133429618474'
+                }
+            ]
+            const res = await updateAddress(payload);
+            if(res.success){
+                saveAddressToStorage(data.address);
+                onClose();
+                showCustomToast({ message: "Thêm địa chỉ thành công", type: 'success' })
+            }
+        } catch (error) {
+            console.log(error)
+        } finally {
+            setIsSubmit(false)
+        }
     };
 
 
@@ -164,22 +218,27 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     <label className="text-sm font-medium">
                                                         Địa chỉ<span className="text-red-500">*</span>
                                                     </label>
-                                                    <FormControl>
-                                                        <Select
-                                                            value={field.value}
-                                                            onValueChange={field.onChange}
-                                                        >
-                                                            <FormControl>
-                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]">
-                                                                    <SelectValue placeholder="Chọn tỉnh / thành" />
-                                                                </SelectTrigger>
-                                                            </FormControl>
 
-                                                           <SelectContent
-                                                                className="max-h-[400px] overflow-y-auto"
-                                                                onScrollCapture={(e) => {
+                                                    <Select
+                                                        value={field.value}
+                                                        onValueChange={(value) => {
+                                                            const selectedProvince = provinces.find((item) => item.name === value);
+                                                            field.onChange(value); 
+                                                            setSelectedCityId(selectedProvince?.id ?? null); 
+                                                            form.setValue("ward", ""); 
+                                                        }}
+                                                    >
+                                                        <FormControl>
+                                                            <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]">
+                                                                <SelectValue placeholder="Chọn tỉnh / thành" />
+                                                            </SelectTrigger>
+                                                        </FormControl>
+
+                                                        <SelectContent className="max-h-[260px]">
+                                                            <SelectViewport
+                                                                className="max-h-[260px] overflow-y-auto"
+                                                                onScroll={(e) => {
                                                                     const target = e.currentTarget;
-
                                                                     const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
 
                                                                     if (isNearBottom) {
@@ -188,19 +247,23 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                 }}
                                                             >
                                                                 {provinces.map((city) => (
-                                                                    <SelectItem key={city.id} value={city.id} className="cursor-pointer">
+                                                                    <SelectItem
+                                                                        key={city.id}
+                                                                        value={city.name}
+                                                                        className="cursor-pointer"
+                                                                    >
                                                                         {city.name}
                                                                     </SelectItem>
                                                                 ))}
 
                                                                 {loading && (
                                                                     <div className="p-2 text-center text-sm text-gray-400">
-                                                                    Loading...
+                                                                        Loading...
                                                                     </div>
                                                                 )}
-                                                            </SelectContent>
-                                                        </Select>
-                                                    </FormControl>
+                                                            </SelectViewport>
+                                                        </SelectContent>
+                                                    </Select>
                                                     <FormMessage />
                                                 </FormItem>
                                             )}
@@ -212,39 +275,43 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                 <FormItem>
                                                     <Select
                                                         value={field.value}
-                                                        onValueChange={(value) => field.onChange(Number(value))}
+                                                        onValueChange={(value) => {
+                                                            field.onChange(value); 
+                                                        }}
+                                                        disabled={!selectedCityId}
                                                     >
                                                         <FormControl>
                                                             <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
-                                                            <SelectValue placeholder="Chọn phường / xã" />
+                                                                <SelectValue placeholder="Chọn phường / xã" />
                                                             </SelectTrigger>
                                                         </FormControl>
 
-                                                        <SelectContent
-                                                            className="max-h-[200px] overflow-y-auto"
-                                                            onScroll={(e) => {
-                                                                const target = e.currentTarget;
+                                                        <SelectContent className="max-h-[240px]">
+                                                            <SelectViewport
+                                                                className="max-h-[240px] overflow-y-auto"
+                                                                onScroll={(e) => {
+                                                                    const target = e.currentTarget;
+                                                                    const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+                                                                    if (isNearBottom) {
+                                                                        loadMoreWard();
+                                                                    }
+                                                                }}
+                                                            >
+                                                                {wards.map((w) => (
+                                                                    <SelectItem key={w.id} value={w.name}>
+                                                                        {w.name}
+                                                                    </SelectItem>
+                                                                ))}
 
-                                                                const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
-
-                                                                if (isNearBottom) {
-                                                                    loadMoreWard();
-                                                                }
-                                                            }}
-                                                        >
-                                                            {wards.map((w) => (
-                                                                <SelectItem key={w.id} value={String(w.id)}>
-                                                                    {w.name}
-                                                                </SelectItem>
-                                                            ))}
-
-                                                            {loadingWard && (
-                                                                <div className="p-2 text-center text-sm text-gray-400">
-                                                                    Loading...
-                                                                </div>
-                                                            )}
+                                                                {loadingWard && (
+                                                                    <div className="p-2 text-center text-sm text-gray-400">
+                                                                        Loading...
+                                                                    </div>
+                                                                )}
+                                                            </SelectViewport>
                                                         </SelectContent>
                                                     </Select>
+                                                    <FormMessage />
                                                 </FormItem>
                                             )}
                                         />
@@ -277,8 +344,21 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                             )}
                                         />
                                     </div>
-                                    <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
+                                    {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
                                         Google Map placeholder
+                                    </div> */}
+                                    <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
+                                        <iframe
+                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
+                                            width="100%"
+                                            height="100%"
+                                            style={{ border: 0 }}
+                                            allowFullScreen
+                                            loading="lazy"
+                                            referrerPolicy="no-referrer-when-downgrade"
+                                            title="Google Map"
+                                            className="w-full h-full"
+                                        />
                                     </div>
                                     {/* <AddressMap /> */}
                                     <FormField
@@ -327,12 +407,13 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                             Hủy
                                         </button>
 
-                                        <button
+                                        <Button
                                             type="submit"
-                                            className="px-4 py-2 bg-[#EB5E25] text-white rounded-[8px]"
+                                            loading={isSubmit}
+                                            className="px-4 py-2 bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-white rounded-[8px]"
                                         >
                                             Lưu địa chỉ
-                                        </button>
+                                        </Button>
                                     </div>
                                 </form>
                             </Form>

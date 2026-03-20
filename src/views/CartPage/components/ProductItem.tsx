@@ -10,11 +10,19 @@ import React, { useEffect, useState } from 'react'
 interface Props{
     item: CartProduct,
     onQuantityChange: (id: number, quantity: number) => void
-    onDelete: (id: number) => void;
+    onDelete?: (id: number) => void;
+    showQuantity?: boolean;
+    showDelete?: boolean
 }
 
 const ProductItem = (props: Props) => {
-    const { item, onQuantityChange, onDelete } = props;
+    const { 
+        item, 
+        showDelete = true, 
+        showQuantity = true, 
+        onQuantityChange, 
+        onDelete 
+    } = props;
     const [localQuantity, setLocalQuantity] = useState(item.quantity)
     useEffect(() => {
         setLocalQuantity(item.quantity)
@@ -25,7 +33,7 @@ const ProductItem = (props: Props) => {
     }
     console.log(item)
     return (
-        <div className="grid grid-cols-[1fr_130px_80px_65px] items-start gap-4 py-4 ">
+        <div className={`grid ${showQuantity ? 'grid-cols-[1fr_130px_80px_65px]' : 'grid-cols-[1fr_130px_105px_65px]'} items-start gap-4 py-4 `}>
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
                     <img
@@ -56,27 +64,31 @@ const ProductItem = (props: Props) => {
                 </div>
             </div>
             <div className="flex justify-center">
-                <QuantitySelector
-                    min={1}
-                    max={99}
-                    value={localQuantity}
-                    onChange={handleChange}
-                />
+                {showQuantity ? (
+                    <QuantitySelector
+                        min={1}
+                        max={99}
+                        value={localQuantity}
+                        onChange={handleChange}
+                    />
+                ) : <p>{localQuantity}</p>}
             </div>
 
             <div className="text-right text-[#EB5E25] font-semibold">
                  {formatPrice(item.totalPrice)}
             </div>
 
-            <button className="flex items-center justify-center" onClick={() => onDelete(item.id)}>
-                <Image
-                    src={appImages.iconTrashCart}
-                    alt="delete"
-                    width={16}
-                    height={16}
-                    className="cursor-pointer"
-                />
-            </button>
+            {showDelete && (
+                <button className="flex items-center justify-center" onClick={() => onDelete(item.id)}>
+                    <Image
+                        src={appImages.iconTrashCart}
+                        alt="delete"
+                        width={16}
+                        height={16}
+                        className="cursor-pointer"
+                    />
+                </button>
+            )}
         </div>
     )
 }

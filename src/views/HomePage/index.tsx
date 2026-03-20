@@ -15,7 +15,6 @@ export default function HomePage() {
   const [categoryId, setCategoryId] = useState< number | null >(null)
 
   const sectionRef = useRef<HTMLElement | null>(null);
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       async ([entry]) => {
