@@ -51,19 +51,21 @@ const Infrastructure = () => {
                 <source src={appVideo.SkyVideo} type="video/mp4" />
             </video>
 
-            <div className='w-[400px] md:w-[800px] absolute bottom-0 right-0 opacity-40 md:opacity-100'>
-                <Image 
+            <div className="absolute bottom-0 right-0 w-[33.333vw] opacity-40 md:opacity-100">
+                <Image
                     src={appImages.infrastructure}
-                    alt='infrastructure'
+                    alt="infrastructure"
+                    className="w-full h-auto"
+                    sizes="33vw"
                 />
             </div>
-            <div className='container-page py-4 relative z-10 md:p-4  xl1300:max-w-[1100px] flex flex-col-reverse md:flex-row gap-4'>      
+            <div className='relative z-10 container-page flex flex-col-reverse md:flex-row gap-4 py-3'>      
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="w-full md:w-[70%] h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar md:overflow-visible"
+                    className="container-page h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar md:overflow-visible"
                 >
                     {InfrastructureData.map((item) => (
                         <motion.div
@@ -92,14 +94,14 @@ const Infrastructure = () => {
                 </motion.div>
 
                 <div className='w-full md:w-[30%] relative'>
-                    <div className="absolute -top-[135px] -right-[100px]">
+                    <div className="absolute hidden md:block -top-[135px] -right-[100px]">
                         <img
                             src={appImages.sun.src}
                             alt="sun"
                             className="w-[408px] h-[408px] animate-spin-slow"
                         />
                     </div>
-                    <div className='md:absolute md:top-0 md:right-0 flex flex-col items-end w-full'>
+                    <div className='md:absolute md:top-0 md:right-0 flex flex-col my-3 items-end container-page'>
                         <div className='w-full md:w-[186px] flex flex-row md:flex-col md:items-start md:justify-start justify-end
                             gap-1 md:gap-0 border-b-[4px] md:border-b-[8px] border-[#FF4A00] pb-3 md:pb-4 text-right
                             bg-gradient-to-t from-[#FF4A00] to-[#FF804D] bg-clip-text text-transparent'

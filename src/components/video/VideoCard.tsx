@@ -26,8 +26,8 @@ const VideoCard = (props: Props) => {
         <div
             className={`rounded-[8px] overflow-hidden shadow-md border-2 border-[#FF4900] lg:border-0 ${
                 isCenter
-                    ? "lg:w-[450px] lg:h-[300px] xl:w-[600px] xl:h-[397.5px]"
-                    : "w-full lg:w-[280px] lg:h-[200px] xl:w-[400px] xl:h-[285px]"
+                    ? "lg:w-[450px] xl:w-[500px]"
+                    : "w-full lg:w-[280px] xl:w-[375px]"
             }`}
         >
             <div

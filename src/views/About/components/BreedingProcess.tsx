@@ -20,12 +20,6 @@ function BreedingProcess() {
       img: appImages.infrastructure,
     },
     {
-      id: 3,
-      title: t('pipeline_label3'),
-      desc: t('pipeline_content3'),
-      img: appImages.pipelineWater,
-    },
-    {
       id: 4,
       title: t('pipeline_label4'),
       desc: t('pipeline_content4'),
@@ -68,14 +62,14 @@ function BreedingProcess() {
 
   return (
     <div className="w-full p-[12px] md:p-[40px]">
-      <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-8">
-        <div className="flex w-full max-w-[366px] flex-col gap-1 border-b-8 border-[#028037] pb-6">
+      <div className="mx-auto flex w-full container-page flex-col md:items-start items-center gap-8">
+        <div className="flex w-full max-w-[231px] md:max-w-[366px] mt-2 flex-col gap-1 border-b-8 border-[#028037] justify-center items-center pb-2 md:pb-6">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             viewport={{ once: true }}
-            className="bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-3xl font-bold text-transparent md:text-[38px]"
+            className="bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-2xl font-bold text-transparent md:text-[38px]"
           >
             {t('title_pipeline')}
           </motion.h2>
@@ -85,33 +79,40 @@ function BreedingProcess() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-2 md:gap-4 lg:grid lg:grid-cols-3 xl:grid-cols-5 lg:gap-4"
+          className="flex flex-col md:flex-row justify-between gap-5"
         >
           {steps.map((step) => (
             <motion.div
               key={step.id}
               variants={cardVariants}
-              className={`flex w-full flex-col justify-between gap-6 rounded-[8px] border border-[#DEE4ED] bg-[#F7FAFD] p-3 xl:w-[263px] xl:mx-auto ${step.id === 1 ? 'xl:h-[393px] h-full' : 'xl:h-[415px] h-full'}`}
+              whileHover={{
+                scale: 1.04,
+                y: -6,
+                transition: { duration: 0.25, ease: 'easeOut' },
+              }}
+              whileTap={{ scale: 0.99 }}
+              className={`flex w-full flex-col justify-between gap-6 cursor-pointer rounded-[8px] border border-[#DEE4ED] bg-[#F7FAFD] p-3 xl:mx-auto`}
             >
 
               <div className="flex w-full flex-col gap-2">
                 <div className="inline-flex h-8 w-fit items-center gap-1 rounded-[8px] border-l-4 border-[#028037] bg-white px-3 py-1 lg:h-[32px] lg:px-3">
-                  <h3 className="whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-base font-bold leading-[20px] text-transparent md:text-sm">
+                  <h3 
+                    className="whitespace-nowrap bg-gradient-to-t cursor-pointer from-[#028037] to-[#029741] bg-clip-text text-base font-bold leading-[20px] text-transparent md:text-sm"
+                  >
                     {step.title}
                   </h3>
                 </div>
-
       
-                <p className="w-full text-sm font-normal leading-[22px] text-[#0F172A] lg:line-clamp-4">
+                <p className="w-full text-sm font-normal cursor-pointer leading-[22px] text-[#0F172A] lg:line-clamp-4">
                   {step.desc}
                 </p>
               </div>
 
-              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 lg:h-[239px] lg:w-[239px] lg:rounded-[8px]">
+              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 lg:rounded-[8px]">
                 <Image
                   src={step.img}
                   alt={step.title}
-                  className="h-full w-full object-cover lg:h-[239px] lg:w-[239px]"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </motion.div>
