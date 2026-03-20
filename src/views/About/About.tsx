@@ -4,14 +4,14 @@ import dynamic from 'next/dynamic'
 import BannerHero from './components/BannerHero'
 import LazySection from '@/components/ui/lazysection'
 
-const Discover = dynamic(() => import('./components/Discover'))
-const OriginOfDream = dynamic(() => import('./components/OriginOfDream'))
-const ProductionProcess = dynamic(() => import('./components/ProductionProcess'))
-const Infrastructure = dynamic(() => import('./components/Infrastructure'))
-const BreedingProcess = dynamic(() => import('./components/BreedingProcess'))
-const MebiEgg = dynamic(() => import('./components/MebiEgg'))
-const PartnerMebiFarm = dynamic(() => import('./components/Partner'))
-const ScaleFarm = dynamic(() => import('./components/ScaleFarm'))
+const Discover = dynamic(() => import('./components/Discover'), { ssr: false })
+const OriginOfDream = dynamic(() => import('./components/OriginOfDream'), { ssr: false })
+const ProductionProcess = dynamic(() => import('./components/ProductionProcess'), { ssr: false })
+const Infrastructure = dynamic(() => import('./components/Infrastructure'), { ssr: false })
+const BreedingProcess = dynamic(() => import('./components/BreedingProcess'), { ssr: false })
+const MebiEgg = dynamic(() => import('./components/MebiEgg'), { ssr: false })
+const PartnerMebiFarm = dynamic(() => import('./components/Partner'), { ssr: false })
+const ScaleFarm = dynamic(() => import('./components/ScaleFarm'), { ssr: false })
 
 const About = () => {
     const discoverRef = useRef<HTMLDivElement | null>(null)
