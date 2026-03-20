@@ -7,13 +7,17 @@ interface Props {
   onChange: (value: number) => void
   min?: number
   max?: number
+  onDecreaseAtMin?: () => void
 }
 
-export default function QuantitySelector({ value, min, max, onChange }: Props) {
+export default function QuantitySelector({ value, min, max, onChange, onDecreaseAtMin }: Props) {
 
     const decrease = () => {
         if (value > 1) 
             onChange(value - 1)
+        else if (value === 1) {
+            onDecreaseAtMin && onDecreaseAtMin()
+        }
     }
 
     const increase = () => {
@@ -46,7 +50,7 @@ export default function QuantitySelector({ value, min, max, onChange }: Props) {
         <div className="flex items-center h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
             <button
                 onClick={decrease}
-                disabled={value <= (min ?? 1)}
+                // disabled={value <= (min ?? 1)}
                 className="w-[40px] h-full flex items-center justify-center text-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Minus size={16} />
