@@ -28,6 +28,7 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [mounted, setMounted] = useState(false)
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);

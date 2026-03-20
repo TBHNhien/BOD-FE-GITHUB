@@ -78,3 +78,18 @@ export interface UserForgotPassword {
   newPassword: string,
   confirmPassword: string
 }
+
+export interface AddressInfo {
+  fullAddress: string
+  address: string
+  wardId: number
+  ward: string
+  provinceId: number
+  province: string
+  phone: string
+  isDefault: boolean
+  customerName: string
+  addressType: string
+  lat: string
+  long: string
+}

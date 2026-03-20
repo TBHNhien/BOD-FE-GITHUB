@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getWards } from "@/actions/common";
 
-export const useWards = (provinceId?: string) => {
+export const useWards = (provinceId?: number | null) => {
     const [data, setData] = useState<any[]>([]);
     const [page, setPage] = useState(1);
     const [totalPage, setTotalPage] = useState(1);
@@ -10,12 +10,9 @@ export const useWards = (provinceId?: string) => {
     const fetchData = async (pageNumber: number, reset = false) => {
         if (!provinceId || loading) 
             return;
-
         try {
             setLoading(true);
-
-            const res = await getWards(Number(provinceId), pageNumber, 10);
-
+            const res = await getWards(pageNumber, 10, provinceId);
             setData((prev) => {
                 if (reset) 
                     return res.data.items;
@@ -23,9 +20,9 @@ export const useWards = (provinceId?: string) => {
                 const newItems = res.data.items.filter(
                     (item: any) => !prev.some((p) => p.id === item.id)
                 );
+
                 return [...prev, ...newItems];
             });
-
             setTotalPage(res.data.totalPage);
             setPage(pageNumber);
         } finally {
@@ -37,7 +34,12 @@ export const useWards = (provinceId?: string) => {
         if (provinceId) {
             setData([]);
             setPage(1);
+            setTotalPage(1);
             fetchData(1, true);
+        } else {
+            setData([]);
+            setPage(1);
+            setTotalPage(1);
         }
     }, [provinceId]);
 
