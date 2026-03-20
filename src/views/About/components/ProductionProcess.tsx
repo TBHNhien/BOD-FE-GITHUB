@@ -71,7 +71,6 @@ const ProductionProcess = () => {
   return (
     <div className="relative w-full">
 
-      {/* Mobile view */}
       <div className="flex flex-col lg:hidden">
         <div className="container-page py-4">
           <ContentBox isMobile={true} />

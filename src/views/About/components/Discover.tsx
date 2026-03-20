@@ -43,7 +43,7 @@ const Discover = () => {
     const t = useTranslations("about")
     return (
         <>
-            <div ref={ref} className="w-full p-4 lg:p-20 relative overflow-hidden flex justify-center items-center max-w-[1432px] mx-auto">
+            <div ref={ref} className="w-full p-4 lg:p-20 relative overflow-hidden flex justify-center items-center container-page">
 
                 <motion.div
                     initial={{ scale: 0.6, opacity: 0 }}

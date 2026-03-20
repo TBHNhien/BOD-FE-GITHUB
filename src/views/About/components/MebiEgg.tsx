@@ -57,7 +57,7 @@ const MebiEgg = () => {
                 backgroundImage: `url(${appImages.backGround5.src})`
             }}
         >   
-            <div className='w-full max-w-[1200px] flex flex-col mx-auto'>
+            <div className='w-full container-page flex flex-col'>
                 <motion.div
                     variants={titleVariants}
                     initial="hidden"
@@ -65,10 +65,10 @@ const MebiEgg = () => {
                     viewport={{ once: true, margin: "-100px" }}
                     className="flex flex-col items-center justify-center"
                 >
-                    <h3 className="bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold md:font-[900] text-[40px] md:text-[56px] uppercase text-center">
+                    <h3 className="bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold md:font-[900] text-[30px] w-[80%] md:w-full md:text-[56px] uppercase text-center">
                         {t('egg_part_1')}
                     </h3>
-                    <p className="text-[#028D3E] text-[24px] md:text-[40px] mb-3 font-bold text-center">
+                    <p className="text-[#028D3E] text-[16px] md:text-[40px] mb-3 font-bold text-center">
                         {t('egg_part_2')}
                     </p>
                 </motion.div>
@@ -83,20 +83,9 @@ const MebiEgg = () => {
                         variants={itemVariants}
                         className='w-full flex flex-col md:flex-row gap-10'
                     >
-                        <div className='w-full md:hidden'>
-                            <div className='relative w-full aspect-[400/430]'>
-                                <Image
-                                    src={appImages.eggFood}
-                                    alt='egg-food'
-                                    fill
-                                    className='object-contain'
-                                />
-                            </div>
-                        </div>
-
-                        <div className='flex-1 flex items-center'>
+                        <div className='flex-1 flex items-center order-2 md:order-1'>
                             <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
-                                <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
+                                <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-center md:text-left text-transparent font-bold text-[30px] md:text-[32px] uppercase'>
                                     {t('title1')}
                                 </h3>
                                 <div className='flex flex-col gap-5 text-justify'>
@@ -112,7 +101,7 @@ const MebiEgg = () => {
                             </div>
                         </div>
 
-                        <div className='hidden md:block md:w-[400px] shrink-0'>
+                        <div className='w-full md:w-[40%] order-1 md:order-2'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.eggFood} 
@@ -127,7 +116,7 @@ const MebiEgg = () => {
                         variants={itemVariants}
                         className='w-full flex flex-col md:flex-row gap-10'
                     >
-                        <div className='w-full md:w-[400px] md:shrink-0'>
+                        <div className='w-full md:w-[40%]'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.aboutLabor}
@@ -139,7 +128,7 @@ const MebiEgg = () => {
                         </div>
                         <div className='flex-1 flex items-center'>
                             <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
-                                <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
+                                <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-center md:text-left text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
                                     {t('title2')}
                                 </h3>
                                 <div className='flex flex-col gap-5 text-justify'>
@@ -167,19 +156,9 @@ const MebiEgg = () => {
                         variants={itemVariants}
                         className='w-full flex flex-col md:flex-row gap-10'
                     >
-                        <div className='w-full md:hidden'>
-                            <div className='relative w-full aspect-[400/430]'>
-                                <Image
-                                    src={appImages.aboutScience}
-                                    alt='egg-food'
-                                    fill
-                                    className='object-contain'
-                                />
-                            </div>
-                        </div>
-                        <div className='flex-1 flex items-center'>
+                        <div className='flex-1 flex items-center order-2 md:order-1'>
                             <div className='p-4 md:p-8 w-full shadow-sm flex flex-col bg-white rounded-2xl border-l border-t border-[#EB5E25]'>
-                                <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
+                                <h3 className='bg-gradient-to-b text-center md:text-left from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold text-[28px] md:text-[32px] uppercase'>
                                     {t('title3')}
                                 </h3>
                                 <div className='flex flex-col gap-5 text-justify'>
@@ -198,7 +177,7 @@ const MebiEgg = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='hidden md:block md:w-[400px] shrink-0'>
+                        <div className='w-full md:w-[40%] order-1 md:order-2'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.aboutScience}
