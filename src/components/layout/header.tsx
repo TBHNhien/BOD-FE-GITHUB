@@ -28,7 +28,6 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
-  const [mounted, setMounted] = useState(false)
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
@@ -67,7 +66,15 @@ export default function Header() {
                   height={40}
                 />
               </Link>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-4 shrink-0">
+                <Link
+                    href="/about"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
+                  >
+                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                      Khám phá Mebi Farm
+                    </span>
+                  </Link>
                 <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button>
@@ -91,13 +98,19 @@ export default function Header() {
                   )
                 )}
                 {
+                  // onClick={handleShowModalLogin}
                   !auth ? (
                     <button
-                      className="h-10 px-3 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] text-[#EB5E25] text-xs md:text-sm font-medium whitespace-nowrap"
-                      onClick={handleShowModalLogin}
-                    >
-                      Đăng nhập/Đăng ký
-                    </button>
+                        onClick={() => dispatch(openLogin())}
+                        className="w-10 h-10 rounded-[8px] bg-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex items-center justify-center"
+                      >
+                        <Image 
+                          src={appImages.iconUserWhite}
+                          alt="icon-user"
+                          width={16}
+                          height={16}
+                        />
+                      </button>
                   ) :(
                     <UserMenu 
                       name={auth.fullName}
@@ -116,10 +129,10 @@ export default function Header() {
                     <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                   </div>
                   <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-                   {address ? (
+                   {auth ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
-                        {address}
+                        {auth.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}
@@ -158,8 +171,10 @@ export default function Header() {
         ) : (
           <div className="w-full flex flex-col px-4">
             <div className="w-full border-b border-[#E5E5E5]">
-              <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between sm:items-center">
-                <div className="w-full min-w-0 flex items-center justify-between gap-2 sm:w-[45%]">
+
+              <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex items-center gap-4">
+
+                <div className="flex items-center gap-10 shrink-0">
                   <Link href="/" className="cursor-pointer">
                     <Image
                       alt="logo"
@@ -168,28 +183,40 @@ export default function Header() {
                       height={64}
                     />
                   </Link>
+                  <Link
+                    href="/about"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden group transition-all duration-300 ease-out"
+                  >
+                    <span className="absolute inset-0 bg-[#EB5E25] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                      Khám phá Mebi Farm
+                    </span>
+                  </Link>
                 </div>
 
-                <div className="w-full sm:w-[55%] h-auto sm:h-[50px] flex gap-2 sm:gap-3 items-center min-w-0">
-                  <div className="flex-1 min-w-0 h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                    <Image
-                      src={appImages.iconSearch}
-                      alt="search"
-                      className="w-4 h-4 opacity-60"
-                    />
-
-                    <input
-                      type="text"
-                      value={value}
-                      onChange={(e) => setValue(e.target.value)}
-                      onKeyDown={handleKeyDown}
-                      placeholder="Nhập sản phẩm bạn muốn tìm..."
-                      className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
-                    />
+                <div className="flex-1 min-w-0 flex justify-center">
+                  <div className="w-full max-w-[600px]">
+                    <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
+                      <Image
+                        src={appImages.iconSearch}
+                        alt="search"
+                        className="w-4 h-4 opacity-60"
+                      />
+                      <input
+                        type="text"
+                        value={value}
+                        onChange={(e) => setValue(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        placeholder="Nhập sản phẩm bạn muốn tìm..."
+                        className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
+                      />
+                    </div>
                   </div>
+                </div>
 
+                <div className="flex items-center gap-3 shrink-0">
                   <div className="relative w-10 h-10">
-                    <div className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                       <Image
                         src={appImages.iconBell}
                         alt="icon-bell"
@@ -213,21 +240,21 @@ export default function Header() {
                       <div className="relative w-10 h-10">
                         <button
                           onClick={() => dispatch(openLogin())}
-                          className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                          className="w-10 h-10 btn-hover-glow rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
                         >
                           <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                         </button>
                         {cartItem.length > 0 && (
-                          <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                          <span className="absolute -top-1 btn-hover-glow -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
                         )}
                       </div>
                     )
                   )}
                   {!auth ? (
-                    <div className="w-40 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5]">
+                    <div className="w-40 h-10 rounded-[8px] bg-[#EB5E25] btn-hover-glow shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
                       <div className="w-full h-full flex items-center justify-center cursor-pointer">
                         <button
-                          className="flex items-center text-[#EB5E25] cursor-pointer text-sm font-medium hover:opacity-95"
+                          className="flex items-center text-[#FAFAFA] cursor-pointer text-sm font-medium hover:opacity-95"
                           onClick={handleShowModalLogin}
                         >
                           Đăng nhập/Đăng ký
@@ -242,7 +269,9 @@ export default function Header() {
                     />
                   )}
                 </div>
+
               </div>
+
             </div>
 
             {!isAffiliatePage && (
@@ -255,10 +284,10 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {address ? (
+                   {auth ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
-                        {address}
+                        {auth.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}
