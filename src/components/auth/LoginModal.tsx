@@ -42,7 +42,7 @@ interface Props {
 
 export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitchForgotPassword }: Props) {
   const [showPassword, setShowPassword] = useState(false);
-  const { errors, loading, status } = useSelector((state: RootState) => state.auth);
+  const { loading } = useSelector((state: RootState) => state.auth);
   const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
   const form = useForm<LoginFormData>({

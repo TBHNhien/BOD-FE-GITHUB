@@ -25,11 +25,11 @@ const Checkout = () => {
     const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
 
     useEffect(() => {
-        setCrumb({
-            name: "Giỏ hàng",
-            pathname: '/cart',
-            childName: 'Thanh toán'
-        })
+      setCrumb({
+        name: "Giỏ hàng",
+        pathname: '/cart',
+        childName: 'Thanh toán'
+      })
     }, [setCrumb])
     const {
         data,
@@ -45,6 +45,8 @@ const Checkout = () => {
       discount: totalDiscount,
       total: totalPrice
     }
+    if(!data)
+      return <Loader />
     return (
         <div className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-2 min-h-[100vh]'>
@@ -62,13 +64,13 @@ const Checkout = () => {
                                           width={24}
                                           height={20}
                                         />
-                                        <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName}</p>
+                                        <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
                                         <p className='text-[#E5E5E5]'>|</p>
-                                        <p className='text-sm font-normal text-[#737373]'>(+84) {user.phone}</p>
+                                        <p className='text-sm font-normal text-[#737373]'>(+84) {user.phone || ''}</p>
                                     </div>
                                     <ChevronRight width={20} height={20}/>
                                 </div>
-                                <h3 className='text-sm font-normal text-[#737373]'>{user.defaultAddress.fullAddress}</h3>
+                                <h3 className='text-sm font-normal text-[#737373]'>{user.defaultAddress.fullAddress || ''}</h3>
                             </div>
                             ): (
                               <div>

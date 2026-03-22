@@ -323,3 +323,13 @@ a.btn-white-link:hover svg path {
 .clip-en {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%);
 }
+
+@layer utilities {
+  .btn-hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .btn-hover-glow:hover {
+    box-shadow: 0 0 0 3px rgba(235, 94, 37, 0.2);
+  }
+}
