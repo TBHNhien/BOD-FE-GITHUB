@@ -7,6 +7,7 @@ import { Arrow } from "@radix-ui/react-hover-card"
 import Link from "next/link";
 import { StaticImageData } from "next/image";
 import { useState } from "react";
+import LogoutModal from "../modal/logoutModal";
 
 interface Props {
   name?: string;
@@ -25,12 +26,14 @@ interface MenuItemProps {
 
 export default function UserMenu(props: Props) {
     const [open, setOpen] = useState(false);
+    const [confirmLogOutOpen, setConfirmLogOutOpen] = useState(false);
     const { 
         name = "Tên tài khoản",
         avatar,
         onLogOut
     } = props;
     return (
+        <>
         <HoverCard openDelay={100} closeDelay={200} open={open} onOpenChange={setOpen}>
             <HoverCardTrigger asChild>
                 <div className="w-10 h-10 rounded-[8px] cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
@@ -58,7 +61,7 @@ export default function UserMenu(props: Props) {
                     <span className="font-semibold">{name}</span>
                 </div>
 
-                <div className="py-2 text-sm">
+                <div className="pt-2 text-sm">
                     <h3 className="px-4 font-bold text-[#737373]">Tài khoản</h3>
                     <div className="px-2">
                         <MenuItem label="Thông tin cá nhân" href="#" icon={appImages.CircleUser}/>
@@ -76,16 +79,28 @@ export default function UserMenu(props: Props) {
                     <div className="px-2">
                         <MenuItem label="Câu hỏi thường gặp" href="#" icon={appImages.CircleHelp}/>
                         <MenuItem label="Thông báo" href="#" icon={appImages.Bell}/>
+                    </div>
+                    <div className="border-t" />
+                    <div className="px-2 h-10">
                         <MenuItem 
                             icon={appImages.LogOut}
                             label="Đăng xuất" 
                             danger 
-                            onClick={onLogOut}
-                        />
+                            onClick={() => setConfirmLogOutOpen(true)}
+                        /> 
                     </div>
                 </div>
             </HoverCardContent>
         </HoverCard>
+        <LogoutModal 
+            isOpen={confirmLogOutOpen}
+            onClose={() => setConfirmLogOutOpen(false)}
+            onConfirm={() => {
+                setConfirmLogOutOpen(false)
+                onLogOut && onLogOut();
+            }}
+        />
+        </>
     );
 }
 

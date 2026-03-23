@@ -86,7 +86,7 @@ const Footer = () => {
 
           <div className="flex flex-col gap-6 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <div className='flex flex-col'>
-              <h4 className="font-semibold">Hỗ trợ thanh toán</h4>
+              <h4 className="font-bold">Hỗ trợ thanh toán</h4>
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} className="xl1440:!w-[40px] xl1440:!h-[27.1px]" />
@@ -95,7 +95,7 @@ const Footer = () => {
             </div>
 
             <div className='hidden lg:flex flex-col gap-2'>
-              <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
+              <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
               <div className="flex gap-2">
                 <Image
                   src={appImages.googlePlay}
