@@ -4,7 +4,7 @@ import iconMapPin from "@/public/images/icon/MapPin.png";
 import bgFooter from "@/public/images/content/bg-footer.png";
 import logoFooter from "@/public/images/logo/logo-footer.png";
 import logoIndustry from "@/public/images/content/bo-cong-thuong.png";
-import cod from "@/public/images/icon-payment/cod.png";
+import cod from "@/public/images/icon-payment/cod-vnd.png";
 import masterCard from "@/public/images/icon-payment/master-card.png";
 import visa from "@/public/images/icon-payment/visa.png";
 import googlePlay from "@/public/images/content/google-play.png";
@@ -145,6 +145,10 @@ import aboutScience from "@/public/images/content/about/about-science.webp";
 import aboutLabor from "@/public/images/content/about/about-labor.webp";
 import bgSky from "@/public/images/content/about/bg-sky.webp";
 import cartEmpty from "@/public/images/content/cartEmpty.png";
+import momo from "@/public/images/icon-payment/momo.png";
+import codPayment from "@/public/images/icon-payment/cod.png";
+import zaloPay from "@/public/images/icon-payment/zalopay.png";
+import shoppepay from "@/public/images/icon-payment/shopeepay.png";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -153,6 +157,10 @@ const eggPinkVideo = "/video/kiem-tra-trung.mp4";
 
 const appImages = {
     iconSearch,
+    momo,
+    codPayment,
+    zaloPay,
+    shoppepay,
     logoMebiFarm,
     iconMapPin,
     bgFooter,
@@ -318,9 +326,17 @@ const TAGS = [
     "Omega-3",
 ];
 
+const PAYMENT_ICONS: Record<string, string> = {
+    cod: codPayment.src,
+    momo: momo.src,
+    zalopay: zaloPay.src,
+    shopeepay: shoppepay.src,
+};
+
 export {
     color,
     appImages,
     TAGS,
-    appVideo
+    appVideo,
+    PAYMENT_ICONS
 }

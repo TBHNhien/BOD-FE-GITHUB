@@ -18,20 +18,26 @@ export default function ProductTags(props: Props) {
   const [active, setActive] = useState<number | null>(null);
   const { data: response } = useGetApiCategoryQuery();
 
+  const dataCategories = response?.data?.items ?? [];
+
+  const categories = [
+    {
+      id: 0,
+      name: "Tất cả",
+    },
+    ...dataCategories,
+  ];
+
   useEffect(() => {
-    if(response?.data?.items?.length && active === null){
-      setActive(response.data.items[0].id);
+    if(response?.data?.items?.length && active === null) {
+      setActive(0);
+      onChangeCategory?.(0)
     }
   }, [response, active])
-  
-  if (!response?.data?.items?.length) 
-    return null;
-
-  const categories = response.data.items;
 
   const handleClickTag = (id: number) => {
     setActive(id);
-    onChangeCategory(id);
+    onChangeCategory?.(id)
   }
 
   const renderTag = (category: any) => {
@@ -66,6 +72,8 @@ export default function ProductTags(props: Props) {
       </button>
     );
   };
+  if(!dataCategories.length)
+    return null;
   return (
     <Swiper
       spaceBetween={8}

@@ -1,7 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { UserForgotPassword } from '@/interface/auth'
 import {
@@ -11,11 +9,10 @@ import {
 } from '@/redux/store/slices/auth/auth.action'
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer'
 import { AppDispatch, RootState } from '@/redux/store/store'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useForm } from 'react-hook-form'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { z } from 'zod'
 
 import { Separator } from '@/components/ui/separator'
 

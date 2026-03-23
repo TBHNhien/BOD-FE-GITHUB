@@ -79,14 +79,14 @@ const VoucherCart = () => {
                     <Button
                         type="submit"
                         variant="outline"
-                        className="h-10 px-4 py-2 rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent hover:opacity-85"
+                        className="h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
                     >
                         Áp dụng
                     </Button>
                 </form>
             </Form>
             <div className='py-2 px-4'>
-                <div className='h-[40px] w-full rounded-[8px] flex gap-3 items-center bg-[#FFF8F5] py-2 px-4 cursor-pointer hover:bg-[#EB5E25]/15 transition-colors py-2 px-4'>
+                <div className='h-[40px] w-full rounded-[8px] flex gap-3 items-center bg-[#FFF8F5] py-2 px-4 cursor-pointer hover:bg-[#EB5E25]/15 transition-colors'>
                     <div className='w-[5%]'>
                         <Ticket className="w-4 h-4 shrink-0 text-[#EB5E25]" />
                     </div>
