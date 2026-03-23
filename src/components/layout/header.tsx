@@ -132,7 +132,7 @@ export default function Header() {
                    {auth ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
-                        {auth.defaultAddress.fullAddress || ''}
+                        {auth.defaultAddress?.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}
@@ -287,7 +287,7 @@ export default function Header() {
                    {auth ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
-                        {auth.defaultAddress.fullAddress || ''}
+                        {auth.defaultAddress?.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}

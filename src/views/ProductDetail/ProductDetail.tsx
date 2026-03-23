@@ -123,13 +123,13 @@ const ProductDetail = (props: Props) => {
             <main className='bg-[#FFF8F5] w-full py-3'>
                 <div className='container-page py-3 flex flex-col gap-5'>
                     <Breadcrumb />
-                    <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] p-8 flex gap-10">
-                        <div className='w-[50%]'>
+                    <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-8  flex flex-col md:flex-row md:gap-10 gap-4">
+                        <div className='w-full md:w-[50%] md:p-0 p-4 pb-0'>
                             <ProductGallery 
                                 images={data.basicInfo.images} 
                             />
                         </div>
-                        <div className='w-[50%]'>
+                        <div className='w-full md:w-[50%] md:p-0 p-4 pt-0'>
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
