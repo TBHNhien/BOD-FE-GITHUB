@@ -28,7 +28,7 @@ const loginSchema = z.object({
   phone: z
     .string()
     .regex(/^(03|05|07|08|09)\d{8}$/, "Số điện thoại không hợp lệ"),
-  password: z.string()
+  password: z.string().min(1, "Mật khẩu không được để trống"),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -52,6 +52,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
       password: "",
     },
   });
+  const phone = form.watch("phone");
+  const password = form.watch("password");
 
   const onSubmit = (data: LoginFormData) => {
     dispatch(loginUser(data))
@@ -196,6 +198,9 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                             <Input
                               {...field}
                               maxLength={16}
+                              onChange={(e) => {
+                                field.onChange(e.target.value.replace(/[^\x21-\x7E]/g, ''))
+                              }}
                               type={showPassword ? "text" : "password"}
                               placeholder="Nhập mật khẩu"
                               className={`pl-9 pr-9 h-10 rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] text-[#0A0A0A] placeholder:text-[#737373] ${
@@ -227,7 +232,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   <Button
                     type="submit"
                     loading={loading}
-                    disabled={!form.formState.isValid}
+                    disabled={!phone || phone.length !== 10 || !password}
                     className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-xs md:text-sm"
                   >
                     Đăng nhập
