@@ -17,7 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store/store";
-import { loginUser } from "@/redux/store/slices/auth/auth.action";
+import { getProfile, loginUser } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 import { Alert, AlertDescription } from "../ui/alert";
 import Image from "next/image";
@@ -56,6 +56,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const onSubmit = (data: LoginFormData) => {
     dispatch(loginUser(data))
       .then(() => {
+        dispatch(getProfile())
         dispatch(closeAuthModal())
       })
       .catch((e) => {

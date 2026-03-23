@@ -47,24 +47,22 @@ export default function HomePage() {
   }, [hasFetched]);
 
   useEffect(() => {
-    if(!categoryId)
+    if (categoryId === null || categoryId === undefined)
       return;
 
-    const fetchProduct = async() => {
-      setLoading(true)
-
+    const fetchProduct = async () => {
+      setLoading(true);
       try {
-        const res = await getProductList(1, 12, categoryId);
+        const res = categoryId === 0 ? await getProductList(1, 12) : await getProductList(1, 12, categoryId);
         setProducts(res.data.items);
       } catch (error) {
-        console.log(error)
-      } finally{
-        setLoading(false)
+        console.log(error);
+      } finally {
+        setLoading(false);
       }
-    }
+    };
     fetchProduct();
-  }, [categoryId])
-
+  }, [categoryId]);
 
   return (
     <main className="w-full bg-[#FFF8F5] min-h-screen">

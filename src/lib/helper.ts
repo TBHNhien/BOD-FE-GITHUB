@@ -6,6 +6,7 @@ import { CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/coo
 import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
+import { appImages, PAYMENT_ICONS } from '@/constants/appInfo';
 
 export function infoTotalTable(
   page: number,
@@ -421,4 +422,10 @@ export const animateFlyToCart = (
   setTimeout(() => {
     clone.remove();
   }, 800);
+};
+
+export const getPaymentIcon = (code?: string) => {
+  if (!code) 
+    return appImages.codPayment.src;
+  return PAYMENT_ICONS[code.toLowerCase()] || appImages.codPayment.src;
 };
