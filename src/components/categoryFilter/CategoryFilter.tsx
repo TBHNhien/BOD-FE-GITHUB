@@ -26,7 +26,7 @@ export default function CategoryFilter() {
   return (
     <div className="w-full flex flex-col gap-4 p-4 bg-white rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
       
-      <h3 className="text-lg font-semibold">Danh mục</h3>
+      <h3 className="text-[16px] font-semibold text-[#0A0A0A]">Danh mục</h3>
 
       <div className="flex flex-col gap-4">
         {categories.map((category: any) => {
