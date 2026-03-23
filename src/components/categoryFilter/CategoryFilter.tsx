@@ -7,18 +7,20 @@ import CustomCheckbox from "../checkbox/CustomCheckbox";
 
 export default function CategoryFilter() {
   const { data: response } = useGetApiCategoryQuery();
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number[]>([]);
 
   const categories = response?.data?.items || [];
 
   useEffect(() => {
-    if (categories.length && selected === null) {
-      setSelected(categories[0].id);
+    if (categories.length && selected.length === 0) {
+      setSelected([categories[0].id]);
     }
   }, [categories, selected]);
 
   const handleSelect = (id: number) => {
-    setSelected(id);
+    setSelected((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+    );
   };
 
   if (!categories.length) return null;
@@ -30,12 +32,10 @@ export default function CategoryFilter() {
 
       <div className="flex flex-col gap-4">
         {categories.map((category: any) => {
-          const checked = selected === category.id;
-
           return (
             <label className="flex items-center gap-3 cursor-pointer">
                 <CustomCheckbox
-                    checked={selected === category.id}
+                    checked={selected.includes(category.id)}
                     onCheckedChange={() => handleSelect(category.id)}
                 />
 
