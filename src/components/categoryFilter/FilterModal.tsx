@@ -76,7 +76,7 @@ export default function FilterModal({ open, onOpenChange }: FilterModalProps) {
                                     onOpenChange={() => toggleSection("category")}
                                 >
                                     <CollapsibleTrigger className="w-full px-4 py-3 flex items-center justify-between border-b border-[#E5E5E5] hover:bg-gray-50">
-                                        <span className="text-base font-bold text-[#0A0A0A]">Danh mục</span>
+                                        <span className="text-[16px] font-bold text-[#0A0A0A]">Danh mục</span>
                                         <Icons.chevronDown
                                             className={`w-4 h-4 text-[#737373] transition-transform ${openSections.category ? "rotate-180" : ""
                                                 }`}
