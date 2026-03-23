@@ -104,10 +104,7 @@ const ProductDetail = (props: Props) => {
                 animateFlyToCart(imgRef.current, cartRef.current);
             }
         } catch (error) {
-            showCustomToast({
-                message: error || "Thêm giỏ hàng thất bại",
-                type: "error"
-            });
+            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
         }
     }, [
         auth, 

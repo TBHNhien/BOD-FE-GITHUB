@@ -98,7 +98,6 @@ export default function Header() {
                   )
                 )}
                 {
-                  // onClick={handleShowModalLogin}
                   !auth ? (
                     <button
                         onClick={() => dispatch(openLogin())}
@@ -129,10 +128,10 @@ export default function Header() {
                     <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                   </div>
                   <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
-                   {auth ? (
+                   {auth?.defaultAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
-                        {auth.defaultAddress?.fullAddress || ''}
+                        {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}
@@ -284,10 +283,10 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {auth ? (
+                   {auth?.defaultAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
-                        {auth.defaultAddress?.fullAddress || ''}
+                        {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
                         onClick={() => setOpenAddressModal(true)}

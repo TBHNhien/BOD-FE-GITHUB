@@ -1,28 +1,70 @@
 'use client';
 import Breadcrumb from '@/components/layout/breadcrumb';
+import { Loader } from '@/components/loading/loading';
+import { appImages } from '@/constants/appInfo';
+import { MEBI_ACCESS_TOKEN } from '@/constants/cookies';
 import { updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import Cookies from "js-cookie";
+import { ChevronRight } from 'lucide-react';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
-import { AddressInfo } from '@/interface/auth';
-import { getAddress } from '@/actions/common';
-import { saveAddressToStorage } from '@/lib/helper';
-import { ChevronRight } from 'lucide-react';
-import Image from 'next/image';
-import { appImages } from '@/constants/appInfo';
-import Cookies from "js-cookie";
-import { MEBI_ACCESS_TOKEN } from '@/constants/cookies';
-import { Loader } from '@/components/loading/loading';
+import PaymentMethodList from '@/components/payment/PaymentMethodList';
+
+const paymentData = [
+  {
+    id: 1,
+    name: "Tiền mặt",
+    code: "COD",
+    icon: "",
+    isDefault: true,
+    isActive: true,
+  },
+  {
+    id: 4,
+    name: "Ví Momo",
+    code: "Momo",
+    icon: "",
+    isDefault: false,
+    isActive: true,
+  },
+  {
+    id: 5,
+    name: "Ví Zalopay",
+    code: "ZaloPay",
+    icon: "",
+    isDefault: false,
+    isActive: true,
+  },
+  {
+    id: 7,
+    name: "Ví Shopee",
+    code: "ShopeePay",
+    icon: "",
+    isDefault: false,
+    isActive: true,
+  },
+];
 
 const Checkout = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const dispatch = useDispatch<AppDispatch>();
     const user = useSelector((state: RootState) => state.auth.user);
     const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
+
+    const activeMethods = paymentData.filter((item) => item.isActive);
+
+const defaultPayment =
+  activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
+  activeMethods[0]?.code?.toLowerCase() ||
+  "";
+
+const [selectedPayment, setSelectedPayment] = useState(defaultPayment);
 
     useEffect(() => {
       setCrumb({
@@ -103,26 +145,30 @@ const Checkout = () => {
                           </div>
                           <div className='flex-1 py-3 px-4'>
                               <button className='w-full py-2 text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white'>
-                                Vui lòng nhập địa chỉ nhận hàng
+                                Vui lòng nhập chọn đơn vị vận chuyển
                               </button>
                           </div>
                         </div>
-                        <div className='w-full flex flex-col h-[344px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
+                        <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                           <div className='w-full h-[15%] border-b flex items-center p-4'>
                             <h3 className='text-base font-bold text-[#0A0A0A]'>Chọn hình thức thanh toán</h3>
                           </div>
                           <div className='flex-1 p-4'>
-                            
+                            <PaymentMethodList
+                              methods={paymentData}
+                              value={selectedPayment}
+                              onChange={setSelectedPayment}
+                            />
                           </div>
                         </div>
                     </div>
                     <div className='w-[31.3%] mt-3 flex flex-col gap-8'>
-                        <VoucherCart />
-                        <PaymentDetail 
-                            paymentText='Hoàn Tất Thanh Toán'
-                            isCheckout={true}
-                            summary={summary}
-                        />
+                      <VoucherCart />
+                      <PaymentDetail 
+                        paymentText='Hoàn Tất Thanh Toán'
+                        isCheckout={true}
+                        summary={summary}
+                      />
                     </div>
                 </div>
             </div>

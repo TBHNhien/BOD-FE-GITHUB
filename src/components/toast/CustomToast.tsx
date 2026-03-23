@@ -15,7 +15,7 @@ export const showCustomToast = ({ message, type, options }: CustomToastProps) =>
   const isSuccess = type === 'success';
 
   toast(
-    <div className={`flex w-fit max-w-[90vw] items-center gap-2 mx-auto min-h-[44px] px-4 py-2 bg-white rounded-[8px] border ${isSuccess ? 'border-green-200 shadow-[0_4px_12px_rgba(0,0,0,0.08)]' : 'border-[#E5E5E5] mt-8 sm:mt-10'}`}>
+    <div className={`flex w-fit items-center gap-2 mx-auto min-h-[44px] px-4 py-2 bg-white rounded-[8px] border ${isSuccess ? 'border-green-200 shadow-[0_4px_12px_rgba(0,0,0,0.08)]' : 'border-[#E5E5E5] mt-8 sm:mt-10'}`}>
       {isSuccess ? (
         <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
       ) : (
