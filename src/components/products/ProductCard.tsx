@@ -78,54 +78,62 @@ const ProductCard = (props: Props) => {
                 )): products.map((item, index) => (
                     <div
                         key={index}
-                        className={`bg-white rounded-[8px] cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
-                                ${cardClassName}
-                            `}
+                        className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]
+                            ${cardClassName}
+                        `}
                     >
-                        <div className='flex items-center justify-center relative'>
+                        <div className="relative w-full">
                             {item.discount !== 0 && (
-                                <div
-                                    className={`absolute -top-[1px] -right-[1px] rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
-                                    style={{
-                                        backgroundImage: `url(${appImages.discount.src})`,
-                                        backgroundSize: "contain",
-                                        backgroundRepeat: "no-repeat",
-                                        backgroundPosition: "center",
-                                    }}
-                                >
-                                    <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">{calculateDiscountPercent(item.sellingPrice, item.discount)}%</span>
-                                    <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
-                                </div>
-                            )}
-                            <Link
-                                href={`/product/${item.slug}`}
+                            <div
+                                className={`absolute -top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                style={{
+                                    backgroundImage: `url(${appImages.discount.src})`,
+                                    backgroundSize: "contain",
+                                    backgroundRepeat: "no-repeat",
+                                    backgroundPosition: "center",
+                                }}
                             >
-                                <img 
+                                <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">
+                                    {calculateDiscountPercent(item.sellingPrice, item.discount)}%
+                                </span>
+                                <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">
+                                    GIẢM
+                                </span>
+                            </div>
+                            )}
+
+                            <Link href={`/product/${item.slug}`} className="block w-full">
+                                <img
                                     src={item.defaultImageUrl || appImages.egg1.src}
-                                    alt='img-product'
-                                    className='rounded-[12px] border-b rounded-b-none object-contain'
+                                    alt="img-product"
+                                    className="block w-full object-cover"
                                     style={{ height: `${imageHeight}px` }}
                                     loading="lazy"
                                 />
                             </Link>
-                        </div>  
-                        <div className='p-[16px] h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t'>
-                            <Link
-                                href={`/product/${item.slug}`}
-                            >
-                                <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer'>{item.name}</p>
+                        </div>
+
+                        <div className="p-[16px] h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
+                            <Link href={`/product/${item.slug}`}>
+                                <p className="truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer">
+                                    {item.name}
+                                </p>
                             </Link>
-                            <p className='text-xs font-nunito text-[#737373] font-normal leading-4'>341.7K đã bán</p>
-                            <p className='font-nunito font-bold text-base text-[#EB5E25]'>
+                            <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
+                                {item.soldQuantity} đã bán
+                            </p>
+                            <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                 {formatPrice(item.sellingPrice - item.discount)}
-                                {item.discount !== 0 && <span className='text-[#737373] text-xs line-through font-normal ml-1'>{formatPrice(item.discount)}</span>}
+                                {item.discount !== 0 && (
+                                    <span className="text-[#737373] text-xs line-through font-normal ml-1">
+                                    {formatPrice(item.discount)}
+                                    </span>
+                                )}
                             </p>
                         </div>
                     </div>
-
                 ))}
             </div>
-
             {data.length > 0 ? (
                 showSeeMore && (
                     <div className='flex items-center justify-center'>

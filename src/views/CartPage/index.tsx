@@ -97,7 +97,9 @@ const Cart = () => {
               <div className='w-[31.3%] mt-3 flex flex-col gap-8'>
                 <VoucherCart />
                 <PaymentDetail 
+                  paymentText='Thanh Toán'
                   summary={summary}
+                  isCheckout={false}
                 />
               </div>
             </div>

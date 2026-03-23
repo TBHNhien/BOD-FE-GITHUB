@@ -152,6 +152,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                                     onSubmit={handleRegister}
                                     error={registerError}
                                     onClearError={() => setRegisterError(undefined)}
+                                    onSwitchLogin={onSwitchLogin}
                                 />
                             )}
                         </div>

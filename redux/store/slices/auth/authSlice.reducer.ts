@@ -44,9 +44,9 @@ export const authSlice = createSlice({
             state.errors = action.payload;
         },
         logOut: (state, action) => {
-            console.log("có chạy vào logout")
             state.user = action.payload;
             state.status = false;
+            state.loading = false;
             state.errors = '';
             removeTokenAuth();
         },
