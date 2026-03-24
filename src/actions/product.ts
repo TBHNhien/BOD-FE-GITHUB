@@ -13,7 +13,8 @@ const getProductList = async(page: number, pageSize: number, cateId?: number) =>
     const params = new URLSearchParams({
         Page: String(page),
         PageSize: String(pageSize),
-        IsAdmin: "true"
+        IsAdmin: "true",
+        IsActive: "true"
     });
     if(cateId) {
         params.append("CategoryId", String(cateId))

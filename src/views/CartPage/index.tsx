@@ -104,7 +104,7 @@ const Cart = () => {
               </div>
             </div>
           ) : (
-            <div className='w-full bg-white rounded-[8px] my-auto p-4 flex flex-col justify-between items-center'>
+            <div className='w-full bg-white rounded-[8px] my-auto p-4 flex flex-col justify-between items-center shadow-sm'>
               <Image 
                 src={appImages.cartEmpty}
                 alt='icon-cart-empty'

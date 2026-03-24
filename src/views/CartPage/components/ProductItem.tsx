@@ -90,6 +90,7 @@ const ProductItem = (props: Props) => {
                         max={99}
                         value={localQuantity}
                         onChange={handleChange}
+                        onDecreaseAtMin={() => onDelete(item.id)}
                     />
                 ) : <p>{localQuantity}</p>}
             </div>

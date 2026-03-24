@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { appImages } from "@/constants/appInfo";
 import { useLocale, useTranslations } from "next-intl";
 import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
+import { X } from "lucide-react";
 
 interface AboutHeaderSidebarProps {
     open: boolean;
@@ -63,12 +62,13 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
                         className="fixed inset-0 z-50 flex"
                         initial={{ x: "100%" }}
                         animate={{ x: 0 }}
-                        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                        exit={{ x: "100%" }}
+                        transition={{ type: "tween", damping: 25, stiffness: 300 }}
                     >
-                        <div className="w-full h-full sm:w-[400px] sm:max-w-[400px] bg-white flex flex-col sm:ml-auto">
+                        <div className="w-full h-full bg-white flex flex-col sm:ml-auto">
                             <div className="py-3 px-4 border-b border-gray-200 flex flex-row items-center justify-center shrink-0 relative">
                                 <button onClick={() => onOpenChange(false)} className="absolute left-4">
-                                    <Image src={appImages.chevronRight} alt="back" width={20} height={20} className="rotate-180" />
+                                    <X size={20} className="text-[#0F172A]" />
                                 </button>
                                 <h2 className="text-lg font-semibold text-black">Menu</h2>
                             </div>
@@ -85,33 +85,34 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
                                             {link.label}
                                         </Link>
                                     ))}
-                                </nav>
-                            </div>
 
-                            <div className="p-4 border-t border-gray-200">
-                                <div className="flex items-center justify-between pr-0">
-                                    <span className="text-sm font-medium text-[#0A0A0A]">Ngôn ngữ:</span>
-                                    <div className="flex gap-2">
-                                        <button
-                                            onClick={() => onChangeLanguage("vi")}
-                                            className={`px-3 py-1.5 rounded-[8px] text-sm font-medium transition ${lang === "vi"
-                                                ? "bg-[#EB5E25] text-white"
-                                                : "bg-gray-100 text-gray-500 hover:bg-[#EB5E25]/10"
-                                                }`}
-                                        >
-                                            VI
-                                        </button>
-                                        <button
-                                            onClick={() => onChangeLanguage("en")}
-                                            className={`px-3 py-1.5 rounded-[8px] text-sm font-medium transition ${lang === "en"
-                                                ? "bg-[#EB5E25] text-white"
-                                                : "bg-gray-100 text-gray-500 hover:bg-[#EB5E25]/10"
-                                                }`}
-                                        >
-                                            EN
-                                        </button>
+                                    <div className="my-2 border-t border-gray-100" />
+                                    <div className="py-2 px-4 flex items-center justify-between">
+                                        <span className="text-sm text-[#EB5E25]">Ngôn ngữ</span>
+                                        <div className="relative w-[69px] h-[32px] border border-[#DEE4ED] rounded-[8px] flex items-center overflow-hidden">
+                                            <div
+                                                className={`absolute top-0 left-0 h-full w-1/2 bg-[#EB5E25] transition-all duration-300 ${lang === "vi"
+                                                    ? "clip-vi"
+                                                    : "translate-x-full clip-en"
+                                                    }`}
+                                            />
+                                            <button
+                                                onClick={() => onChangeLanguage("vi")}
+                                                className={`flex-1 text-base font-bold z-10 ${lang === "vi" ? "text-white" : "text-gray-500"
+                                                    }`}
+                                            >
+                                                VI
+                                            </button>
+                                            <button
+                                                onClick={() => onChangeLanguage("en")}
+                                                className={`flex-1 text-base font-bold z-10 ${lang === "en" ? "text-white" : "text-gray-500"
+                                                    }`}
+                                            >
+                                                EN
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
+                                </nav>
                             </div>
                         </div>
                     </motion.div>

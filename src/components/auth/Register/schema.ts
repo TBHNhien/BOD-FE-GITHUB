@@ -5,7 +5,9 @@ export const registerSchema = z
         email: z
             .string()
             .min(1, "Email không được bỏ trống")
-            .email("Email không hợp lệ"),
+            .email("Email không hợp lệ")
+            .optional()
+            .or(z.literal("")),
 
         password: z
            .string()
