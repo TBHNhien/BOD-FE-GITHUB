@@ -41,15 +41,13 @@
 
     "title_pipeline": "Livestock Production Process",
     "pipeline_label1": "Hens",
-    "pipeline_label2": "Feed",
-    "pipeline_label3": "Drinking Water",
+    "pipeline_label2": "Food & water",
     "pipeline_label4": "Equipment & Technology",
     "pipeline_label5": "Environment",
-    "pipeline_content1": "Sourced from 100% healthy, disease-free parent hatcheries and strictly vaccinated on schedule.",
-    "pipeline_content2": "Produced daily on-site using MebiPha's scientific nutritional formulas (specialists in veterinary and aquaculture nutrition), ensuring fresh rations tailored to each growth stage.",
-    "pipeline_content3": "Water is treated via UF (Ultrafiltration) technology, retaining essential minerals while providing a safe source for the flock.",
-    "pipeline_content4": "Automated cooling pads and ventilation systems; Compost manure treatment technology; High-tech Japanese egg sterilization and packaging system.",
-    "pipeline_content5": "Environmental parameters like lighting and water temperature are auto-adjusted for optimal comfort. All staff and vehicles must undergo disinfection spraying before entering the farm.",
+    "pipeline_content1": "Hens are sourced from parent stock farms, ensuring they are completely disease-free and healthy.\n\nThe flock receives regular vaccinations for disease prevention.",
+    "pipeline_content2": "Feed is produced daily on-site using Mebipha's scientific nutritional formulas, ensuring fresh rations tailored to each growth stage of the flock.\n\nThe water system is treated with Ultra Filtration technology, retaining essential minerals while providing a safe water source for the chickens.",
+    "pipeline_content4": "Advanced Japanese high-tech systems ensure sterilization and safe egg packaging.\n\nAutomated Cooling Pad and ventilation systems maintain an optimal environment for the farm.\n\nCompost technology effectively processes organic waste into fertilizer.",
+    "pipeline_content5": "Environmental factors such as lighting and water temperature are automatically adjusted to optimal levels, ensuring maximum comfort for the flock.\n\nAll staff and vehicles must undergo strict disinfection spraying before entering the farm area.",
     "label": {
       "title_partner": "Become a Partner of MebiFarm",
       "sub_title_partner": "Leave your information and we will contact you back"
