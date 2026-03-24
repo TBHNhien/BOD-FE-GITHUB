@@ -72,12 +72,12 @@ const Cart = () => {
         <div className={`container-page py-3 ${data.products.length > 0 ? '' : 'min-h-[40vh]'} flex flex-col gap-2`}>
           <Breadcrumb />
           {data.products.length > 0 ? (
-            <div className='w-full flex gap-3 items-start'>
-              <div className="flex-1 mt-3  bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                <div className="grid grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+            <div className='w-full flex flex-col md:flex-row gap-3 items-start'>
+              <div className="flex-1 mt-3  bg-white w-full md:w-full rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+                <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
                   <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
-                  <h3 className="text-base text-[#737373] text-center">Số lượng</h3>
-                  <h3 className="text-base text-[#737373] text-right">Thành tiền</h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
                 <div className="px-4">
                   {data?.products?.map((item) => (
@@ -94,7 +94,7 @@ const Cart = () => {
                 </div>
               </div>
 
-              <div className='w-[31.3%] mt-3 flex flex-col gap-8'>
+              <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
                 <VoucherCart />
                 <PaymentDetail 
                   paymentText='Thanh Toán'

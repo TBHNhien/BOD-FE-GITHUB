@@ -5,6 +5,8 @@ const initialState: CartState = {
   basketId: "",
   totalDiscount: 0,
   totalPrice: 0,
+  finalPrice: 0,
+  delivery: null,
   createdAt: "",
   data: {
     products: [],
@@ -27,6 +29,8 @@ const cartSlice = createSlice({
             state.basketId = payload.basketId;
             state.totalPrice = payload.totalPrice;
             state.totalDiscount = payload.totalDiscount;
+            state.finalPrice = payload.finalPrice;
+            state.delivery = payload.delivery;
             state.data.products = payload.products || [];
             state.data.bonusProducts = payload.bonusProducts || [];
             state.data.voucher = payload.voucher || null;
@@ -64,6 +68,8 @@ const cartSlice = createSlice({
             state.data.orderType = "Delivery";
             state.error = null;
             state.message = null;
+            state.delivery = null;
+            state.finalPrice = 0;
         },
         setLoading: (state, action) => {
             state.loading = action.payload;

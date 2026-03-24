@@ -18,9 +18,12 @@ interface Props {
     discountClassName?: string;
     showTotal?: boolean;
     isLoading?: boolean;
+    isDirect?: boolean;
     onChangeCategory?: (id: number) => void;
     totalProduct?: number;
     imageHeight?: number;
+    onSeeMore?: () => void;
+    hasMore?: boolean;
 }
 
 const ProductCard = (props: Props) => {
@@ -29,6 +32,7 @@ const ProductCard = (props: Props) => {
         showTag = false,
         showSeeMore = false,
         isDirectList = false,
+        isDirect = false,
         showTotal = true,
         title,
         data,
@@ -37,27 +41,19 @@ const ProductCard = (props: Props) => {
         isLoading = false,
         totalProduct,
         imageHeight = !isMobile ? 302 : 167.5,
+        hasMore,
         onChangeCategory,
+        onSeeMore,
     } = props;
 
-    const [products, setProducts] = useState<ProductInterface[]>([]);
-    const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
+    const [cateSlug, setCateSlug] = useState("");
 
-    useEffect(() => {
-        if (data?.length > 0) {
-            setProducts(data);
-            setHasLoadedOnce(true);
-            return;
-        }
 
-        if (!isLoading) {
-            setProducts(data ?? []);
-            setHasLoadedOnce(true);
-        }
-    }, [data, isLoading]);
-
-    const isInitialLoading = isLoading && !hasLoadedOnce;
-    const isRefetching = isLoading && hasLoadedOnce;
+    const products = data ?? [];
+    const isInitialLoading = isLoading && products.length === 0;
+    const isRefetching = isLoading && products.length > 0;
+    const hasMorePropProvided = typeof hasMore !== "undefined";
+    const shouldShowSeeMore = showSeeMore && products.length > 0 && (!hasMorePropProvided || hasMore);
 
     const renderSkeleton = useMemo(() =>
         Array.from({ length: 8 }).map((_, index) => (
@@ -89,15 +85,17 @@ const ProductCard = (props: Props) => {
                         Xem tất cả
                     </Link>
                 ) : (
-                    showTotal &&
-                    (totalProduct ?? 0) > 0 && (
+                    showTotal && (totalProduct ?? 0) > 0 && (
                         <p className="text-[#737373] text-sm font-nunito font-medium">
-                        {totalProduct} sản phẩm
+                            {totalProduct} sản phẩm
                         </p>
                     )
                 )}
             </div>
-            {showTag && <ProductTags onChangeCategory={onChangeCategory} />}
+            {showTag && <ProductTags onChangeCategory={(id, slug) => {
+                onChangeCategory(id);
+                setCateSlug(slug)
+            }} />}
             <div className="relative">
                 {isInitialLoading ? (
                     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-2 lg:gap-6">
@@ -106,7 +104,7 @@ const ProductCard = (props: Props) => {
                 ) : (
                     <>
                         <div
-                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
+                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1280:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
                                 isRefetching ? "opacity-60" : "opacity-100"
                             }`}
                         >
@@ -173,15 +171,26 @@ const ProductCard = (props: Props) => {
                 )}
             </div>
 
-            {!isLoading && products.length > 0 ? (
-                showSeeMore && (
-                    <div className="flex items-center justify-center">
-                        <button className="w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF]">
+            {!isLoading && shouldShowSeeMore && (
+                <div className="flex items-center justify-center">
+                    {isDirect ? (
+                        <Link
+                            href={`/product-list/${cateSlug}`}
+                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
                             Xem thêm
+                        </Link>
+                    ) : (
+                        <button
+                            onClick={onSeeMore}
+                            disabled={isLoading}
+                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {isLoading ? "Đang tải..." : "Xem thêm"}
                         </button>
-                    </div>
-                )
-            ) : null}
+                    )}
+                </div>
+            )}
 
             {!isLoading && products.length === 0 && (
                 <div className="flex items-center justify-center">
