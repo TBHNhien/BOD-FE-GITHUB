@@ -11,7 +11,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
 interface Props {
-  slug: string
+    slug: string
 }
 
 type ProductParams = {
@@ -153,19 +153,8 @@ const ProductList = (props: Props) => {
                     </div>
                 </div>
             </div>
-            <ProductCard
-              data={ProductsCampaign}
-              cardClassName="w-[224px] h-[328px]"
-              discountClassName="w-[40px] lg:w-[50px] h-[60px] lg:h-[76px] -top-[2px]"
-              showSeeMore
-              showTotal={false}
-              imageHeight={224}
-            />
-          </div>
         </div>
-      </div>
-    </div>
-  )
+    )
 }
 
 export default ProductList
