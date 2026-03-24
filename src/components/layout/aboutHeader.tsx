@@ -54,7 +54,7 @@ export default function AboutHeader() {
         <>
             <header className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#E5E5E5] 
                 xl:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]
-                transition-transform duration-300 ease-in-out 
+                transition-transform duration-700 ease-in-out 
                 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
             }>
                 <Link href="/" className="flex items-center gap-1">
@@ -96,7 +96,7 @@ export default function AboutHeader() {
             <header className={`fixed top-0 left-0 right-0 z-50 hidden xl:flex w-full 
                 border-b border-[#E5E5E5] items-center justify-center py-4 px-8 
                 overflow-x-hidden bg-white h-[100px]
-                transition-transform duration-300 ease-in-out 
+                transition-transform duration-700 ease-in-out 
                 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
             }>
                 <div className="w-full max-w-[1440px] max-h-[64px] relative flex items-center">
