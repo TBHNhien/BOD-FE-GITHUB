@@ -21,9 +21,21 @@ const getAddress = async() => {
     return await callApi(url)
 }
 
+const getPayments = async() => {
+    const url = `${ApiRouters.PAYMENTS.METHOD}`;
+    return await callApi(url)
+}
+
+const getDeliveryMethods = async() => {
+    const url = `${ApiRouters.DELIVERY.METHOD}`;
+    return await callApi(url)
+}
+
 export {
     getProvinces,
     getWards,
     updateAddress,
-    getAddress
+    getAddress,
+    getPayments,
+    getDeliveryMethods
 }

@@ -4,35 +4,28 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
-interface Props{
-    tags: any[]
-    textDefault?: string
+interface Props {
+  tags: any[];
+  value?: string | null;
+  onChange?: (value: string) => void;
+  textDefault?: string;
 }
 
 export default function TagSelector(props: Props) {
-    const { tags, textDefault =  "text-[#737373]"} = props;
-    const [active, setActive] = useState<string | null>(null);
+    const { tags, value, onChange, textDefault = "text-[#737373]" } = props;
 
     return (
-        <Swiper
-            slidesPerView="auto"
-            spaceBetween={12}
-            grabCursor
-            className="w-full"
-        >
+        <Swiper slidesPerView="auto" spaceBetween={12} grabCursor className="w-full">
             {tags.map((tag) => {
-                const isActive = active === tag.value;
+                const isActive = value === tag.value;
 
                 return (
-                    <SwiperSlide
-                        key={tag.value}
-                        className="!w-auto last:!mr-0"
-                    >
+                    <SwiperSlide key={tag.value} className="!w-auto last:!mr-0">
                         <button
-                            onClick={() => setActive(tag.value)}
+                            onClick={() => onChange?.(tag.value)}
                             className={`px-4 h-[32px] rounded-[8px] border text-sm font-medium whitespace-nowrap transition
                                 ${
-                                    isActive
+                                isActive
                                     ? "border-[#EB5E25] text-[#EB5E25] bg-white"
                                     : `border-[#E5E5E5] ${textDefault} bg-white hover:border-[#EB5E25]`
                                 }`}

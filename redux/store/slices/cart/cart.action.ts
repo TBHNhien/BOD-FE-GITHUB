@@ -1,8 +1,10 @@
 import basket from "@/actions/basket";
+import { User } from "@/interface/auth";
+import { PaymentMethodItem } from "@/interface/cart";
 import { RemoveCart, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { clearCart, setCart, setLoading, updateQuantityCart } from "./cat.reducer";
 import { RootState } from "../../store";
+import { clearCart, setCart, setLoading } from "./cat.reducer";
 
 interface CartPayload {
     productId: number;
@@ -17,6 +19,20 @@ interface BasketItemPayload {
   quantity: number;
 }
 
+interface DeliveryPayload {
+    address: string;
+    deliveryId: number;
+}
+
+interface Payment { 
+    baseUrl: string;
+    paymentMethod: string;
+}
+
+interface CheckoutBasket {
+    paymentInfo: PaymentMethodItem;
+    baseUrl: string;
+}
 
 /**
  * @param products 
@@ -78,6 +94,27 @@ export const buildNextProductsForRemove = (prevProducts: any[] = [], productId: 
     })).filter((item) => item.id !== targetId);
 };
 
+/**
+ * 
+ * @param fullName 
+ * @returns 
+ */
+export const splitFullName = (fullName?: string) => {
+    if (!fullName) {
+        return { firstName: '', lastName: '' }
+    }
+    const parts = fullName.trim().split(/\s+/)
+    if (parts.length === 1) {
+        return {
+            firstName: parts[0],
+            lastName: ''
+        }
+    }
+    return {
+        firstName: parts.slice(0, -1).join(' '), 
+        lastName: parts[parts.length - 1]       
+    }
+}
 export const createCartAsync = createAsyncThunk<
     any,
     CartPayload,
@@ -291,6 +328,132 @@ export const removeCartItemAsync = createAsyncThunk<
         }catch(e) {
             return rejectWithValue(e?.response?.data?.message || e?.message || "Xoá sản phẩm khỏi giỏ hàng thất bại")
         } finally {
+            dispatch(setLoading(false))
+        }
+    }
+)
+
+export const applyDeliveryAsync = createAsyncThunk<
+    any,
+    DeliveryPayload,
+    { state: RootState, rejectValue: string }
+>(
+    "cart/applyDeliveryAsync",
+    async({ address, deliveryId }, thunkAPI) => {
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        dispatch(setLoading(true));
+        try {
+            const state = getState();
+            const basketId = state.cart.basketId;
+            if(!basketId)
+                return rejectWithValue("Không tìm thấy giỏ hàng")
+            const payload = {
+                basketId,
+                address,
+                deliveryMethodId: deliveryId
+            }
+            await basket.addDelivery(payload);
+            await dispatch(getBasketAsync(basketId))
+            return {
+                success: true
+            }
+        } catch (error) {
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
+        } finally{
+            dispatch(setLoading(false))
+        }
+    }
+)
+
+export const checkOutAsync = createAsyncThunk <
+    any,
+    CheckoutBasket,
+    { state: RootState, rejectValue: string }
+>(
+    "cart/checkOutAsync",
+    async({ paymentInfo, baseUrl }, thunkAPI) => {
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        dispatch(setLoading(true));
+        try {
+            const state = getState();
+            const { basketId, createdAt, delivery } = state.cart;
+            const user: User = state.auth.user;
+            const { firstName, lastName } = splitFullName(user?.fullName)
+            if(!basketId)
+                return rejectWithValue("Không tìm thấy giỏ hàng")
+            if(!user) 
+                return  rejectWithValue("Không tìm thấy thông tin người dùng")
+            const payload = {
+                customer: {
+                    phone: user?.phone,
+                    firstName,
+                    lastName,
+                    address: user?.defaultAddress?.fullAddress,
+                    email: user?.email
+                },
+                invoice: {
+                    companyName: null,
+                    address: null,
+                    email: null,
+                    taxCode: null
+                },
+                shippingInfo: {
+                    phone: user?.phone,
+                    firstName,
+                    lastName,
+                    address: user?.defaultAddress?.fullAddress,
+                    email: user?.email,
+                    createdTime: new Date().toISOString(),
+                    expectedDeliveredTime: '2026-03-24T01:56:32.527Z',
+                    amount: delivery.amount,
+                    deliveryMethodId: delivery.deliveryMethodId
+                },
+                payment: {
+                    paymentMethod: paymentInfo.id,
+                    paymentProvider: paymentInfo.code.toUpperCase(),
+                    redirectUrl: baseUrl
+                },
+                note: null,
+                orderType: 'Delivery',
+                getAccessories: false
+            }
+            await basket.checkout(payload, basketId);
+            return {
+                success: true
+            }
+        } catch (error) {
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
+        } finally{
+            dispatch(setLoading(false))
+        }
+    }
+)
+
+
+export const paymentAsync = createAsyncThunk<
+    any,
+    Payment,
+    { state: RootState, rejectValue: string }
+>(
+    "cart/paymentAsync",
+    async({ baseUrl, paymentMethod }, thunkAPI) => {
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        dispatch(setLoading(true));
+        try {
+            const state = getState();
+            const basketId = state.cart.basketId;
+            if(!basketId)
+                return rejectWithValue("Không tìm thấy giỏ hàng")
+            const payload = {
+                orderCode: basketId,
+                paymentMethod,
+                paymentProvider: '',
+                redirectUrl: baseUrl
+            }
+            await basket.payment(payload);
+        } catch (error) {
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
+        } finally{
             dispatch(setLoading(false))
         }
     }

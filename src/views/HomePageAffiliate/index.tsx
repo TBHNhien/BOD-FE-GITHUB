@@ -1,8 +1,7 @@
 "use client";
 import ProductAffiliateCard from '@/components/products/ProductAffiliateCard';
-import WhyChoosePinky from '@/components/whyChoose/WhyChoosePinky';
-import Banner from '../HomePage/components/Banner';
 import { ProductsCampaign } from '@/constants/data';
+import Banner from '../HomePage/components/Banner';
 
 const index = () => {
   return (
@@ -18,7 +17,7 @@ const index = () => {
             isDirectList
             data={ProductsCampaign}
           />
-        </section>
+        </section> 
 
         <section id='product'>
           <ProductAffiliateCard 

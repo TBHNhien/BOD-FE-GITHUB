@@ -31,9 +31,8 @@ const ProductItem = (props: Props) => {
         setLocalQuantity(value)
         onQuantityChange(item.id, value)
     }
-    console.log(item)
     return (
-        <div className={`grid ${showQuantity ? 'grid-cols-[1fr_130px_80px_65px]' : 'grid-cols-[1fr_130px_105px_65px]'} items-start gap-4 py-4 `}>
+        <div className={`grid ${showQuantity ? 'md:grid-cols-[1fr_130px_80px_65px]' : 'md:grid-cols-[1fr_130px_105px_65px]'} items-start gap-4 py-4 `}>
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
                     <img
@@ -45,14 +44,14 @@ const ProductItem = (props: Props) => {
                     />
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm text-black line-clamp-2">
+                    <h3 className="text-sm text-black line-clamp-2">
                         {item.name}
-                    </p>
+                    </h3>
                     <span className="text-[#EB5E25] text-base font-semibold">
                         {formatPrice(item.price)}
                     </span>
                     {item.discount > 0 && (
-                        <div className='flex items-center gap-2'>
+                        <div className='flex items-center gap-2 mb-2 md:mb-0'>
                             <span className="text-[#737373] line-through text-xs font-semibold">
                                 {formatPrice(item.price + item.discount)}
                             </span>
@@ -61,9 +60,30 @@ const ProductItem = (props: Props) => {
                             </span>
                         </div>
                     )}
+                    <div className='md:hidden flex gap-8'>
+                        {showQuantity ? (
+                            <QuantitySelector
+                                min={1}
+                                max={99}
+                                value={localQuantity}
+                                onChange={handleChange}
+                            />
+                        ) : <p>{localQuantity}</p>}
+                        {showDelete && (
+                            <button className="flex items-center justify-center" onClick={() => onDelete(item.id)}>
+                                <Image
+                                    src={appImages.iconTrashCart}
+                                    alt="delete"
+                                    width={16}
+                                    height={16}
+                                    className="cursor-pointer"
+                                />
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
-            <div className="flex justify-center">
+            <div className="hidden md:flex justify-center">
                 {showQuantity ? (
                     <QuantitySelector
                         min={1}
@@ -74,12 +94,12 @@ const ProductItem = (props: Props) => {
                 ) : <p>{localQuantity}</p>}
             </div>
 
-            <div className="text-right text-[#EB5E25] font-semibold">
-                 {formatPrice(item.totalPrice)}
+            <div className="hidden md:block text-right text-[#EB5E25] font-semibold">
+                {formatPrice(item.totalPrice)}
             </div>
 
             {showDelete && (
-                <button className="flex items-center justify-center" onClick={() => onDelete(item.id)}>
+                <button className="hidden md:flex items-center justify-center" onClick={() => onDelete(item.id)}>
                     <Image
                         src={appImages.iconTrashCart}
                         alt="delete"

@@ -86,6 +86,7 @@ export default function HomePage() {
               title="Egg Gallery"
               showTag
               showSeeMore
+              isDirect
               isLoading={loading}
               data={products}
               onChangeCategory={setCategoryId}
