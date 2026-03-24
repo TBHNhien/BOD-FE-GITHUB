@@ -16,6 +16,8 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.env.production ./.env.production
 
+RUN chown -R node:node /app
+
 RUN npm install --omit=dev
 
 EXPOSE 3000
