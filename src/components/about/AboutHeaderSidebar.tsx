@@ -88,7 +88,7 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
 
                                     <div className="my-2 border-t border-gray-100" />
                                     <div className="py-2 px-4 flex items-center justify-between">
-                                        <span className="text-base font-medium text-[#EB5E25]">Ngôn ngữ</span>
+                                        <span className="text-base font-medium text-[#EB5E25]">{t('language')}</span>
                                         <div className="relative w-[69px] h-[32px] border border-[#DEE4ED] rounded-[8px] flex items-center overflow-hidden">
                                             <div
                                                 className={`absolute top-0 left-0 h-full w-1/2 bg-[#EB5E25] transition-all duration-300 ${lang === "vi"

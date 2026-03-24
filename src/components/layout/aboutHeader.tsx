@@ -38,15 +38,11 @@ export default function AboutHeader() {
         const handleScroll = () => {
             const currentY = window.scrollY;
             const diff = currentY - lastScrollY.current;
-    
             if (diff > 5) {
-                // Cuộn xuống đủ mạnh → ẩn
                 setIsVisible(false);
             } else if (diff < -5) {
-                // Cuộn lên đủ mạnh → hiện
                 setIsVisible(true);
             }
-    
             lastScrollY.current = currentY;
         };
     
