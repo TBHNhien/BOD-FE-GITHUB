@@ -43,7 +43,7 @@ module.exports = {
         ipadProLarge: '1024px', // iPad Pro 12.9"
         lg: '992px',        // Laptop small
         xl: '1200px',       // Desktop
-        xl1226: '1226px',
+        xl1280: '1250px',
         xl1300: '1300px',
         xl1440: '1440px',   // Mac
         '2xl': '1600px',    // Big desktop

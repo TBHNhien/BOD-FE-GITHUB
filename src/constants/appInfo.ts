@@ -150,6 +150,9 @@ import codPayment from "@/public/images/icon-payment/cod.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
 import iconShopping from "@/public/images/icon/ShoppingBasket.png"
+import grab from "@/public/images/icon-transport/GrabExpress.png";
+import xanhSM from "@/public/images/icon-transport/XanhSm.png";
+import ahamove from "@/public/images/icon-transport/Ahamove.png";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -158,6 +161,9 @@ const eggPinkVideo = "/video/kiem-tra-trung.mp4";
 
 const appImages = {
     iconSearch,
+    grab,
+    xanhSM,
+    ahamove,
     momo,
     codPayment,
     zaloPay,
@@ -335,10 +341,17 @@ const PAYMENT_ICONS: Record<string, string> = {
     shopeepay: shoppepay.src,
 };
 
+const TRANSPORT: Record<string, string> = {
+    grabexpress: grab.src,
+    xanhsm: xanhSM.src,
+    ahamove: ahamove.src
+}
+
 export {
     color,
     appImages,
     TAGS,
     appVideo,
-    PAYMENT_ICONS
+    PAYMENT_ICONS,
+    TRANSPORT
 }

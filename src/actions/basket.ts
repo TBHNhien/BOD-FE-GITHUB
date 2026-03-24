@@ -17,6 +17,18 @@ class BasketAPI {
         const url = `${ApiRouters.BASKET}/${id}`;
         return await callApi(url)
     }
+    addDelivery = async(payload: any) => {
+        const url = `${ApiRouters.DELIVERY.METHOD}/apply`;
+        return await callApi(url, payload, 'post');
+    }
+    checkout = async(payload: any, basketId: string) => {
+        const url = `${ApiRouters.BASKET}/${basketId}/checkout`;
+        return await callApi(url, payload, 'post')
+    }
+    payment = async(payload: any) => {
+        const url = `${ApiRouters.PAYMENTS.CHECKOUT}`;
+        return await callApi(url, payload, "post");
+    }
 }
 
 const basket = new BasketAPI();

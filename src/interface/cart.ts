@@ -37,14 +37,41 @@ export interface CartState {
   basketId: string;
   totalDiscount: number;
   totalPrice: number;
+  finalPrice: number;
   createdAt: string;
   loading: boolean;
   error: string | null;
   message: string | null;
   data: CartData;
+  delivery: DeliveryInfo
+}
+
+export interface DeliveryInfo {
+  amount: number;
+  discount: number;
+  deliveryMethodId: number;
+  deliveryMethodName: string;
 }
 
 export interface CartStorage {
   basketId: string;
   createdAt: string;
+}
+
+export interface PaymentMethodItem {
+  id: number;
+  name: string;
+  code: string;
+  icon: string;
+  isDefault: boolean;
+  isActive: boolean;
+}
+
+export interface TransportItem {
+  id: number;
+  name: string;
+  code: string;
+  icon: string;
+  isDefault: boolean;
+  isActive: boolean;
 }

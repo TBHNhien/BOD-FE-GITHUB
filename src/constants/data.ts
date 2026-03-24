@@ -1,7 +1,4 @@
-import { PointVoucherItem } from "@/views/Voucher/components/PointVouchers"
 import { appImages } from "./appInfo"
-import { VoucherItem } from "@/views/Voucher/components/DiscountVouchers"
-import { VOUCHER_TYPES } from "@/views/Voucher/types"
 import { InfrastructureItem } from "@/interface/infrastructure";
 
 type Tag = {
@@ -40,73 +37,6 @@ export const deliveryAddresses = [
     phone: '(+84) 0909 876 543',
     address: '321 Võ Văn Tần, Phường 5, Quận 3, TP. Hồ Chí Minh',
     tags: [{ label: 'Công ty', variant: 'info' }],
-  },
-]
-
-export const mockVouchers: VoucherItem[] = [
-  {
-    id: '1',
-    type: VOUCHER_TYPES.DISCOUNT,
-    title: 'Giảm 30% tối đa 50K',
-    minOrder: 'Đơn từ 100.000đ',
-    expiry: '10/12/2026',
-    discountLabel: 'Giảm 20%',
-    isExpired: false,
-  },
-  {
-    id: '2',
-    type: VOUCHER_TYPES.FREESHIP,
-    title: 'Freeship 20K',
-    minOrder: 'Đơn từ 100.000đ',
-    expiry: '10/12/2026',
-    discountLabel: 'Freeship',
-    isExpired: false,
-  },
-  {
-    id: '3',
-    type: VOUCHER_TYPES.DISCOUNT,
-    title: 'Giảm 20K',
-    minOrder: 'Đơn từ 100.000đ',
-    expiry: '10/12/2026',
-    discountLabel: 'Giảm 20K',
-    isExpired: false,
-  },
-  {
-    id: '4',
-    type: VOUCHER_TYPES.DISCOUNT,
-    title: 'Giảm 20K',
-    minOrder: 'Đơn từ 100.000đ',
-    expiry: '10/12/2026',
-    discountLabel: 'Giảm 20K',
-    isExpired: true,
-  },
-]
-
-export const mockPointVouchers: PointVoucherItem[] = [
-  {
-    id: '1',
-    title: 'Giảm 5%',
-    minOrder: 'Đơn từ 100.000đ',
-    points: 30,
-    discountLabel: 'Giảm 20%',
-    isExpired: false,
-  },
-  {
-    id: '2',
-    title: 'Giảm 5%',
-    minOrder: 'Đơn từ 100.000đ',
-    points: 30,
-    discountLabel: 'Giảm 20%',
-    isExpired: false,
-
-  },
-  {
-    id: '3',
-    title: 'Giảm 5%',
-    minOrder: 'Đơn từ 100.000đ',
-    points: 30,
-    discountLabel: 'Giảm 20%',
-    isExpired: true,
   },
 ]
 
