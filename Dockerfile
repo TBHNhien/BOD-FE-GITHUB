@@ -16,13 +16,14 @@ ENV NODE_ENV=production
 
 RUN apk add --no-cache libc6-compat
 
+RUN chown node:node /app
+
 COPY --from=builder --chown=node:node /app/package*.json ./
 COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/.env.production ./.env.production 
 
 USER node
-
 RUN npm install --omit=dev && npm install sharp
 
 EXPOSE 3000
