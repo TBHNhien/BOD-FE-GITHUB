@@ -1,52 +1,69 @@
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
 import { useGetApiCategoryQuery } from "@/services/category";
-import { useState, useEffect } from "react";
+import { useMemo } from "react";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 
-export default function CategoryFilter() {
+interface CategoryItem {
+  id: number;
+  name: string;
+  slug: string;
+}
+interface Props {
+  selectedSlug?: string;
+  onChangeCategory?: (slug: string) => void;
+}
+
+const ALL_CATEGORY: CategoryItem = {
+  id: 0,
+  name: "Tất cả",
+  slug: "tat-ca",
+};
+
+export default function CategoryFilter(props: Props) {
+  const { 
+    selectedSlug = "tat-ca", 
+    onChangeCategory 
+  } = props;
   const { data: response } = useGetApiCategoryQuery();
-  const [selected, setSelected] = useState<number[]>([]);
 
-  const categories = response?.data?.items || [];
+  const dataCategories: CategoryItem[] = response?.data?.items ?? [];
 
-  useEffect(() => {
-    if (categories.length && selected.length === 0) {
-      setSelected([categories[0].id]);
-    }
-  }, [categories, selected]);
+  const categories = useMemo(() => {
+    return [ALL_CATEGORY, ...dataCategories];
+  }, [dataCategories]);
 
-  const handleSelect = (id: number) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    );
-  };
-
-  if (!categories.length) return null;
+  if (!categories.length) 
+    return null;
 
   return (
-    <div className="w-full flex flex-col gap-4 p-4 bg-white rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
-      
-      <h3 className="text-[16px] font-semibold text-[#0A0A0A]">Danh mục</h3>
+    <div className="w-full rounded-[8px] bg-white p-5 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
+      <h3 className="text-2xl font-semibold text-[#0A0A0A]">Danh mục</h3>
 
-      <div className="flex flex-col gap-4">
-        {categories.map((category: any) => {
+      <div className="mt-6 flex flex-col gap-6">
+        {categories.map((category) => {
+          const checked = selectedSlug === category.slug;
+
           return (
-            <label className="flex items-center gap-3 cursor-pointer">
+            <label
+              key={category.slug}
+              className="flex items-start gap-2 cursor-pointer"
+              onClick={() => onChangeCategory?.(category.slug)}
+            >
+              <div className="shrink-0">
                 <CustomCheckbox
-                    checked={selected.includes(category.id)}
-                    onCheckedChange={() => handleSelect(category.id)}
+                  checked={checked}
+                  onCheckedChange={() => onChangeCategory?.(category.slug)}
                 />
+              </div>
 
-                <span className="text-[15px] text-[#262626]">
-                    {category.name}
-                </span>
+              <span className="flex-1 text-[15px] leading-[16px] text-[#262626] break-words">
+                {category.name}
+              </span>
             </label>
           );
         })}
       </div>
-
     </div>
   );
 }

@@ -20,74 +20,104 @@ interface Props{
     data: ProductDetailInterface;
 }
 
+type ProductParams = {
+    pageParam?: number;
+    categoryParam?: number;
+    append?: boolean
+}
+
 const ProductDetail = (props: Props) => {
     const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const auth = useSelector((state: RootState) => state.auth.user);
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
-        
+
+    const PAGE_SIZE = 12;
+
+    const [products, setProducts] = useState<ProductInterface[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [hasFetched, setHasFetched] = useState(false);
+    const [categoryId, setCategoryId] = useState< number | null >(null);
+    const [total, setTotal] = useState(undefined);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
+
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const isFetchingRef = useRef(false);
+
+    const fetchProducts = useCallback( async ({ pageParam = 1, categoryParam = categoryId, append = false }: ProductParams) => {
+        if (isFetchingRef.current) 
+            return;
+
+        isFetchingRef.current = true;
+        setLoading(true);
+
+        try {
+            const res = await getProductList(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+            const items = res?.data?.items ?? [];
+            const totalItems = res?.data?.total ?? 0;
+            setTotal(totalItems);
+            setProducts((prev) => {
+                if (!append) 
+                    return items;
+                const merged = [...prev, ...items];
+                return merged.filter((item, index, self) => index === self.findIndex((p) => p.id === item.id));
+            });
+            setPage(pageParam);
+            setHasMore(pageParam * PAGE_SIZE < totalItems);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            isFetchingRef.current = false;
+            setLoading(false);
+        }
+        },[categoryId]
+    );
     useEffect(() => {
         setCrumb({
             name: `${data.basicInfo.name ?? ''}`,
             pathname: "#",
         })
     }, [setCrumb])
-    const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
-    const [loading, setLoading] = useState(false);
-    const [hasFetched, setHasFetched] = useState(false);
-    const [categoryId, setCategoryId] = useState< number | null >(null);
-    const [total, setTotal] = useState(undefined);
-    const sectionRef = useRef<HTMLElement | null>(null);
+
     useEffect(() => {
+        if (hasFetched) 
+            return;
+
+        const node = sectionRef.current;
+        if (!node) 
+            return;
+
         const observer = new IntersectionObserver(
-            async ([entry]) => {
-                if (entry.isIntersecting && !hasFetched) {
-                setHasFetched(true);
-                setLoading(true);
-
-                try {
-                    const res = await getProductList(1, 12);
-                    setProducts(res.data.items);
-                    setTotal(res.data.total)
-                } catch (error) {
-                    console.error(error);
-                } finally {
-                    setLoading(false);
-                }
-
-                observer.disconnect();
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setHasFetched(true);
+                    observer.disconnect();
                 }
             },
             {
                 root: null,
-                rootMargin: "200px", 
+                rootMargin: "200px",
                 threshold: 0.1,
             }
         );
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
+
+        observer.observe(node);
+
         return () => observer.disconnect();
     }, [hasFetched]);
 
     useEffect(() => {
-        if(!categoryId)
+        if (!hasFetched) 
             return;
 
-        const fetchProduct = async() => {
-            setLoading(true)
-            try {
-                const res = await getProductList(1, 12, categoryId);
-                setProducts(res.data.items);
-            } catch (error) {
-                console.log(error)
-            } finally{
-                setLoading(false)
-            }
-        }
-        fetchProduct();
-    }, [categoryId])
+        fetchProducts({
+            pageParam: 1,
+            categoryParam: categoryId,
+            append: false,
+        });
+    }, [hasFetched, categoryId, fetchProducts]);
 
    
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
@@ -110,6 +140,17 @@ const ProductDetail = (props: Props) => {
         auth, 
         dispatch
     ]);
+
+    const handleSeeMore = useCallback(async () => {
+        if (loading || !hasMore) 
+            return;
+        const nextPage = page + 1;
+        await fetchProducts({
+            pageParam: nextPage,
+            categoryParam: categoryId,
+            append: true,
+        });
+    }, [loading, hasMore, page, fetchProducts, categoryId]);
 
 
     if(!data)
@@ -142,6 +183,9 @@ const ProductDetail = (props: Props) => {
                             data={products}
                             onChangeCategory={setCategoryId}
                             totalProduct={total}
+                            onSeeMore={handleSeeMore}
+                            hasMore={hasMore}
+                            isLoading={loading}
                         />
                     </section>
                 </div>

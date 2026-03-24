@@ -8,7 +8,7 @@ import "swiper/css";
 import { useGetApiCategoryQuery } from "@/services/category";
 
 interface Props {
-  onChangeCategory?: (id: number) => void;
+  onChangeCategory?: (id: number, slug: string) => void;
 }
 
 export default function ProductTags(props: Props) {
@@ -24,6 +24,7 @@ export default function ProductTags(props: Props) {
     {
       id: 0,
       name: "Tất cả",
+      slug: "tat-ca"
     },
     ...dataCategories,
   ];
@@ -31,13 +32,13 @@ export default function ProductTags(props: Props) {
   useEffect(() => {
     if(response?.data?.items?.length && active === null) {
       setActive(0);
-      onChangeCategory?.(0)
+      onChangeCategory?.(0, 'tat-ca')
     }
   }, [response, active])
 
-  const handleClickTag = (id: number) => {
+  const handleClickTag = (id: number, slug: string) => {
     setActive(id);
-    onChangeCategory?.(id)
+    onChangeCategory?.(id, slug)
   }
 
   const renderTag = (category: any) => {
@@ -46,7 +47,7 @@ export default function ProductTags(props: Props) {
     return (
       <button
         key={category.id}
-        onClick={() => handleClickTag(category.id)}
+        onClick={() => handleClickTag(category.id, category.slug)}
         className={`relative flex items-center justify-center gap-2 px-4 h-[32px] rounded-[8px] border border-[#E5E5E5] font-medium whitespace-nowrap transition text-xs
         ${
           isActive

@@ -24,7 +24,22 @@ const getProductList = async(page: number, pageSize: number, cateId?: number) =>
     return await callApi(url)
 }
 
+const getProductListSlug = async(page: number, pageSize: number, slug?: string) => {
+    const params = new URLSearchParams({
+        Page: String(page),
+        PageSize: String(pageSize),
+        IsAdmin: "true"
+    });
+    if(slug) {
+        params.append("CategorySlug", String(slug))
+    }
+
+    const url = `${ApiRouters.PRODUCT}?${params.toString()}`
+    return await callApi(url)
+}
+
 export {
     getProductDetail,
-    getProductList
+    getProductList,
+    getProductListSlug
 }

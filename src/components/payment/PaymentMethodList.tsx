@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import clsx from "clsx";
 import { getPaymentIcon } from "@/lib/helper";
 
 export interface PaymentMethodItem {
