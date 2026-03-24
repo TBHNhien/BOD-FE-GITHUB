@@ -149,6 +149,7 @@ import momo from "@/public/images/icon-payment/momo.png";
 import codPayment from "@/public/images/icon-payment/cod.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
+import iconShopping from "@/public/images/icon/ShoppingBasket.png"
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -308,7 +309,8 @@ const appImages = {
     aboutScience,
     aboutLabor,
     bgSky,
-    cartEmpty
+    cartEmpty,
+    iconShopping
 }
 
 const appVideo = {
