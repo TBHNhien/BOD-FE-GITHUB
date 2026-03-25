@@ -11,8 +11,8 @@ const Content3 = () => {
     <NewsContainer
       bannerImage={appImages.bannr11.src}
       bannerTitle=""
-      // bannerTime='Tháng 8 27, 2025'
-      // bannerRole='Admin'
+      bannerTime=''
+      bannerRole=''
     >
       <div className="mx-auto w-full max-w-[921px] rounded-[8px] pb-[96px]">
         <div className="flex flex-col gap-4 p-4 px-0 pt-0 ">
@@ -59,7 +59,7 @@ const Content3 = () => {
               </p>
             </div>
 
-            <p className="text-[14px] text-[#0A0A0A] md:text-[16px]">
+            <p className="text-[16px] text-[#0A0A0A]">
               Song song đó, <span className="font-bold">Mebi Farm</span> ra mắt
               dòng trứng gà ăn chay Pinky Egg, thu hút sự quan tâm của thị
               trường.
@@ -70,7 +70,7 @@ const Content3 = () => {
                 <h3 className="text-[18px] font-bold text-[#0A0A0A] ">
                   Thị trường đón nhận trứng Pinky ra sao?
                 </h3>
-                <p className="text-[16px] font-normal leading-[22px] text-[#0A0A0A] ">
+                <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A] ">
                   Ông Nguyễn Văn Ngà: Một trong những quyền chính đáng của con
                   người là được ăn thực phẩm sạch và an toàn cho sức khỏe. Theo
                   đó, ở góc độ nhà sản xuất, việc tạo ra thực phẩm an toàn cho
@@ -82,7 +82,7 @@ const Content3 = () => {
                   góp phần định hình lại ngành chăn nuôi theo hướng sản xuất
                   xanh, minh bạch, tử tế và phát triển bền vững.
                 </p>
-                <p className="text-[16px] font-normal leading-[22px] text-[#0A0A0A] ">
+                <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A] ">
                   Mặt khác, chúng ta cần phối hợp với các Hiệp hội ngành hàng và
                   các đơn vị truyền thông để tuyên truyền giúp người tiêu dùng
                   nâng cao nhận thức và hưởng ứng xu hướng tiêu dùng xanh, có
@@ -99,20 +99,20 @@ const Content3 = () => {
                   alt="Ông Nguyễn Văn Ngà"
                   width={427}
                   height={461}
-                  className="h-auto rounded-[8px] w-full object-cover"
+                  className="rounded-[8px] object-cover"
                 />
               </div>
             </div>
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-6">
-            <div className="w-full overflow-hidden rounded-[5px] md:w-[850px]">
+            <div className="w-full overflow-hidden rounded-[8px] md:w-[850px]">
               <Image
                 src={appImages.newsBannerC32}
                 alt="Sản phẩm thực phẩm sạch"
                 width={850}
                 height={506}
-                className="h-auto w-full rounded-[5px] object-cover"
+                className="rounded-[8px] object-cover"
               />
             </div>
           </div>
@@ -178,13 +178,13 @@ const Content3 = () => {
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-4">
-            <div className="w-full  overflow-hidden rounded-[5px]">
+            <div className="w-full  overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.bannr14}
                 alt="Mebi Farm - Doanh nghiệp xanh"
                 width={850}
                 height={551}
-                className="h-auto w-full rounded-[8px] object-cover md:!max-w-[850px]"
+                className="rounded-[8px] object-cover md:!max-w-[850px]"
               />
             </div>
           </div>
@@ -202,17 +202,17 @@ const Content3 = () => {
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-6 md:pt-10">
-            <h3 className="text-[16px] font-bold text-[#0A0A0A] md:text-[18px]">
+            <h3 className="text-[18px] font-bold text-[#0A0A0A]">
               Định hướng phát triển của Mebi Farmpa
             </h3>
-            <p className="text-[14px] font-normal leading-[22px] text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
+            <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A]">
               Trong thời gian tới, <span className="font-bold">Mebi Farm</span>{' '}
               sẽ tiếp tục cải tiến quy trình công nghệ nhằm nâng cao hiệu quả
               sản xuất. Đồng thời, doanh nghiệp cũng nghiên cứu phát triển các
               dòng trứng giá trị gia tăng, hướng tới những phân khúc khách hàng
               cao cấp.
             </p>
-            <p className="text-[14px] font-normal leading-[22px] text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
+            <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A] ">
               Về thị trường, sản phẩm trứng của Mebi Farm hiện đã đạt các tiêu
               chuẩn ISO 9001:2015 và ISO 22000:2018, tạo nền tảng để doanh
               nghiệp sẵn sàng tiếp cận các thị trường xuất khẩu trong tương lai.
@@ -220,29 +220,29 @@ const Content3 = () => {
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-4">
-            <div className="w-full overflow-hidden rounded-[5px]">
+            <div className="w-full overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.newsBannerC34}
                 alt="Pinky Egg - Cam kết với cộng đồng"
                 width={850}
                 height={588}
-                className="h-auto w-full rounded-[8px] object-cover md:max-w-[850px]"
+                className="rounded-[8px] object-cover md:max-w-[850px]"
               />
             </div>
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-6 md:pt-10">
-            <h3 className="text-[16px] font-bold text-[#0A0A0A] md:text-[18px]">
+            <h3 className="text-[18px] font-bold text-[#0A0A0A]">
               Xu hướng thị trường trứng Việt Nam
             </h3>
-            <p className="text-[14px] font-normal leading-[22px] text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
+            <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A]">
               Theo ông Nguyễn Văn Ngà, thị trường trứng Việt Nam thời gian qua
               có nhiều biến động, tuy nhiên xu hướng tiêu dùng xanh và thực phẩm
               an toàn đang ngày càng rõ rệt. Người tiêu dùng, đặc biệt là thế hệ
               trẻ, ngày càng quan tâm đến nguồn gốc sản phẩm và tính minh bạch
               trong sản xuất.
             </p>
-            <p className="text-[14px] font-normal leading-[22px] text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
+            <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A] ">
               Trong bối cảnh đó, các doanh nghiệp cần xây dựng thương hiệu uy
               tín, đảm bảo chất lượng và minh bạch thông tin để tạo niềm tin với
               người tiêu dùng.
@@ -250,13 +250,13 @@ const Content3 = () => {
           </div>
 
           <div className="flex w-full flex-col gap-[12px] pt-4">
-            <div className="w-full overflow-hidden rounded-[5px]">
+            <div className="w-full overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.newsBannerC35}
                 alt="Mebi Farm tại sự kiện"
                 width={850}
                 height={485}
-                className="h-auto w-full rounded-[8px] object-cover md:max-w-[850px]"
+                className="rounded-[8px] object-cover md:max-w-[850px]"
               />
             </div>
           </div>

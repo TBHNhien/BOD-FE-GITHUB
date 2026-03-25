@@ -149,12 +149,18 @@ import momo from "@/public/images/icon-payment/momo.png";
 import codPayment from "@/public/images/icon-payment/cod.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
+import iconShopping from "@/public/images/icon/ShoppingBasket.png"
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
 import bannr11 from "@/public/images/content/news/content3/banner1-1.webp";
 import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
 
+import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
+import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
+import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
+import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
+import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -320,6 +326,15 @@ const appImages = {
     cartEmpty,
     bannr11,
     bannr14,
+    iconShopping,
+
+    blog1Container1,
+    blog1Container2,
+    blog1Container3,
+    
+    bannerBlog2,
+    talkShowBlog2,
+
 }
 
 const appVideo = {

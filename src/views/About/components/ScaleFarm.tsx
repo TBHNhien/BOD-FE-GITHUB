@@ -1,9 +1,11 @@
 'use client';
 import { useCountUp } from '@/hook/useCountUp';
 import { useInView } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import React, { useRef } from 'react'
 
 const ScaleFarm = () => {
+  const t = useTranslations('about.scale_farm')
     const ref = useRef(null)
     const isInView = useInView(ref, {
         once: true, 
@@ -18,7 +20,7 @@ const ScaleFarm = () => {
         <div ref={ref} className='w-full bg-white md:p-10'>
             <div className='container-page flex flex-col items-center py-5 justify-between'>
                 <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[32px] md:text-[38px]">
-                    Quy Mô Trang Trại
+                    {t('title')}
                 </h3>
                 <div className='w-full flex flex-col md:flex-row h-[693px] md:h-full items-center justify-between rounded-2xl py-10 px-10 md:px-20 border border-[#028037]'>
                     <div className='flex flex-col items-center'>
@@ -35,7 +37,7 @@ const ScaleFarm = () => {
                                 </p>
                             </div>
                         </div>
-                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Diện tích</p>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('area')}</p>
                     </div>
                     <div className='flex flex-col items-center'>
                         <div className='flex gap-1'>
@@ -44,11 +46,11 @@ const ScaleFarm = () => {
                             </h3>
                             <div className='flex flex-col justify-end'>
                                 <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
-                                    ngàn
+                                    {t('thousand')}
                                 </p>
                             </div>
                         </div>
-                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà hậu bị</p>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('chicken')}</p>
                     </div>
                     <div className='flex flex-col items-center'>
                         <div className='flex gap-1 items-center'>
@@ -60,24 +62,24 @@ const ScaleFarm = () => {
                                     +
                                 </p>
                                 <p className='text-base bg-gradient-to-b mb-1 font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
-                                    triệu
+                                    {t('million')}
                                 </p>
                             </div>
                         </div>
-                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Gà đẻ trứng</p>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('laying_hen')}</p>
                     </div>
                     <div className='flex flex-col items-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
-                                {(daily / 1000000).toFixed(0)} Triệu
+                                {(daily / 1000000).toFixed(0)} {t('million')}
                             </h3>
                             <div className='flex flex-col justify-end'>
                                 <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
-                                    trứng
+                                    {t('egg')}
                                 </p>
                             </div>
                         </div>
-                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Cung cấp / ngày</p>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('daily_supply')}</p>
                     </div>
                     <div className='flex flex-col items-center'>
                         <div className='flex gap-1'>
@@ -86,11 +88,11 @@ const ScaleFarm = () => {
                             </h3>
                             <div className='flex flex-col justify-end'>
                                 <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
-                                    tỷ
+                                    {t('billion')}
                                 </p>
                             </div>
                         </div>
-                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>Tổng mức đầu tư</p>
+                        <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('total_investment')}</p>
                     </div>
                 </div>
             </div>
