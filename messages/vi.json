@@ -106,6 +106,18 @@
             "description8": "Quy trình sản xuất được kiểm soát nghiêm ngặt, đảm bảo an toàn cho người lao động, vật nuôi và người tiêu dùng.",
             "span9": "Kiểm Soát Dinh Dưỡng",
             "description9": "Giám sát từ đầu vào đến sản phẩm cuối cùng, đảm bảo mỗi quả trứng chứa đựng giá trị dinh dưỡng cao."
+        },
+        "scale_farm": {
+            "title": "Quy Mô Trang Trại",
+            "area": "Diện tích",
+            "chicken": "Gà hậu bị",
+            "laying_hen": "Gà đẻ trứng",
+            "daily_supply": "Cung cấp / ngày",
+            "total_investment": "Tổng mức đầu tư",
+            "thousand" :"ngàn",
+            "million": "triệu",
+            "egg": "trứng",
+            "billion": "tỷ"
         }
   }
 }

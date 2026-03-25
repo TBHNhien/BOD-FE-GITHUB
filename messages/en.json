@@ -106,6 +106,18 @@
       "description8": "Strictly controlled production processes ensure safety for workers, livestock, and consumers.",
       "span9": "Nutritional Control",
       "description9": "Monitoring from input to the final product to ensure every egg contains high nutritional value."
+    },
+    "scale_farm": {
+      "title": "Farm Scale",
+      "area": "Area",
+      "chicken": "Broilers",
+      "laying_hen": "Laying Hens",
+      "daily_supply": "Daily Supply",
+      "total_investment": "Total Investment",
+      "thousand" :"thousands",
+      "million": "millions",
+      "egg": "eggs",
+      "billion": "billions"
     }
   }
 }
