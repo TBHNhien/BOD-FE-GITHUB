@@ -45,9 +45,12 @@ export default function Header() {
   };
 
   const handleLogOut = async() => {
-    await signOut({ callbackUrl: `/` });
-    dispatch(logOut(null)); 
-    window.location.reload();
+    dispatch(logOut(null));
+    const res = await signOut({
+      redirect: false,
+      callbackUrl: '/',
+    });
+    router.replace(res.url || '/');
   }
   useEffect(() => {
     (window as any).__cartRef = cartRef;
@@ -69,7 +72,7 @@ export default function Header() {
               <div className="flex items-center gap-4 shrink-0">
                 <Link
                     href="/about"
-                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-2 rounded-[8px] border border-[#EB5E25] overflow-hidden"
                   >
                     <span className="relative z-10 group-hover:text-white transition-colors duration-300">
                       Khám phá Mebi Farm

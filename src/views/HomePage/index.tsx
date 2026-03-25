@@ -3,18 +3,35 @@
 import { getProductList } from "@/actions/product";
 import ProductCard from "@/components/products/ProductCard";
 import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
-import { ProductsCampaign } from "@/constants/data";
 import { ProductInterface } from "@/interface/product";
 import { useEffect, useRef, useState } from "react";
 import Banner from "./components/Banner";
 
 export default function HomePage() {
   const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
+  const [productsCampaign, setProductCampaign] = useState<ProductInterface[] | undefined>([]);
   const [loading, setLoading] = useState(false);
+  const [loadingCampaign, setLoadingCampaign] = useState(false);
   const [hasFetched, setHasFetched] = useState(false);
-  const [categoryId, setCategoryId] = useState< number | null >(null)
+  const [categoryId, setCategoryId] = useState<number | null>(null);
 
   const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const fetchCampaignProducts = async () => {
+      setLoadingCampaign(true);
+      try {
+        const res = await getProductList(1, 8);
+        setProductCampaign(res.data.items);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoadingCampaign(false);
+      }
+    };
+    fetchCampaignProducts();
+  }, []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       async ([entry]) => {
@@ -36,24 +53,29 @@ export default function HomePage() {
       },
       {
         root: null,
-        rootMargin: "200px", 
+        rootMargin: "200px",
         threshold: 0.1,
       }
     );
+
     if (sectionRef.current) {
       observer.observe(sectionRef.current);
     }
+
     return () => observer.disconnect();
   }, [hasFetched]);
 
   useEffect(() => {
-    if (categoryId === null || categoryId === undefined)
-      return;
+    if (categoryId === null || categoryId === undefined) return;
 
     const fetchProduct = async () => {
       setLoading(true);
       try {
-        const res = categoryId === 0 ? await getProductList(1, 12) : await getProductList(1, 12, categoryId);
+        const res =
+          categoryId === 0
+            ? await getProductList(1, 12)
+            : await getProductList(1, 12, categoryId);
+
         setProducts(res.data.items);
       } catch (error) {
         console.log(error);
@@ -61,6 +83,7 @@ export default function HomePage() {
         setLoading(false);
       }
     };
+
     fetchProduct();
   }, [categoryId]);
 
@@ -73,11 +96,11 @@ export default function HomePage() {
 
         <div className="container-page flex flex-col gap-10 py-4">
           <section id="product-campaign">
-            <ProductCard 
-              title="Campaign" 
-              isDirectList 
-              data={ProductsCampaign}
-              isLoading={false}
+            <ProductCard
+              title="Campaign"
+              isDirectList
+              data={productsCampaign}
+              isLoading={loadingCampaign}
             />
           </section>
 

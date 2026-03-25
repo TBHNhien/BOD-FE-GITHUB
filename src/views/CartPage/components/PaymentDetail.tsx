@@ -55,6 +55,7 @@ const PaymentDetail = (props: Props) => {
                         <Button 
                             className='w-full py-2 btn-hover-glow px-4 flex items-center bg-[#EB5E25] hover:bg-[#EB5E25] justify-center rounded-[8px] text-[#FAFAFA] text-sm font-normal cursor-pointer'
                             disabled={loading}
+                            loading={loading}
                             onClick={onCheckout}
                         >
                             {paymentText}

@@ -22,5 +22,6 @@ export const ApiRouters = {
     PAYMENTS: {
         METHOD: `${BASE_URL}/payment-methods`,
         CHECKOUT: `${BASE_URL}/payments`
-    }
+    },
+    ORDERS: `${BASE_URL}/orders`
 }
