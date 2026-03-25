@@ -152,6 +152,8 @@ import shoppepay from "@/public/images/icon-payment/shopeepay.png";
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
+import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
+import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -314,7 +316,9 @@ const appImages = {
     aboutScience,
     aboutLabor,
     bgSky,
-    cartEmpty
+    cartEmpty,
+    bannerBlog2,
+    talkShowBlog2
 }
 
 const appVideo = {
