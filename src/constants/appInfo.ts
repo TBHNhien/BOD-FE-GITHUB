@@ -84,7 +84,7 @@ import codPayment from "@/public/images/icon-payment/cod.png";
 import masterCard from "@/public/images/icon-payment/master-card.png";
 import momo from "@/public/images/icon-payment/momo.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
-import iconShopping from "@/public/images/icon/ShoppingBasket.png"
+import iconShopping from "@/public/images/icon/shoppingBasket.png"
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
