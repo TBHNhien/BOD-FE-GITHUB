@@ -8,7 +8,8 @@
     "partner": "Partner",
     "news": "News",
     "recruitment": "Recruitment",
-    "cart": "Mebi Farm Shop"
+    "cart": "Mebi Farm Shop",
+    "language": "Language"
   },
   "about": {
     "banner_title": "From Green Farms to Healthy Food",
@@ -41,15 +42,13 @@
 
     "title_pipeline": "Livestock Production Process",
     "pipeline_label1": "Hens",
-    "pipeline_label2": "Feed",
-    "pipeline_label3": "Drinking Water",
+    "pipeline_label2": "Food & water",
     "pipeline_label4": "Equipment & Technology",
     "pipeline_label5": "Environment",
-    "pipeline_content1": "Sourced from 100% healthy, disease-free parent hatcheries and strictly vaccinated on schedule.",
-    "pipeline_content2": "Produced daily on-site using MebiPha's scientific nutritional formulas (specialists in veterinary and aquaculture nutrition), ensuring fresh rations tailored to each growth stage.",
-    "pipeline_content3": "Water is treated via UF (Ultrafiltration) technology, retaining essential minerals while providing a safe source for the flock.",
-    "pipeline_content4": "Automated cooling pads and ventilation systems; Compost manure treatment technology; High-tech Japanese egg sterilization and packaging system.",
-    "pipeline_content5": "Environmental parameters like lighting and water temperature are auto-adjusted for optimal comfort. All staff and vehicles must undergo disinfection spraying before entering the farm.",
+    "pipeline_content1": "Hens are sourced from parent stock farms, ensuring they are completely disease-free and healthy.\n\nThe flock receives regular vaccinations for disease prevention.",
+    "pipeline_content2": "Feed is produced daily on-site using Mebipha's scientific nutritional formulas, ensuring fresh rations tailored to each growth stage of the flock.\n\nThe water system is treated with Ultra Filtration technology, retaining essential minerals while providing a safe water source for the chickens.",
+    "pipeline_content4": "Advanced Japanese high-tech systems ensure sterilization and safe egg packaging.\n\nAutomated Cooling Pad and ventilation systems maintain an optimal environment for the farm.\n\nCompost technology effectively processes organic waste into fertilizer.",
+    "pipeline_content5": "Environmental factors such as lighting and water temperature are automatically adjusted to optimal levels, ensuring maximum comfort for the flock.\n\nAll staff and vehicles must undergo strict disinfection spraying before entering the farm area.",
     "label": {
       "title_partner": "Become a Partner of MebiFarm",
       "sub_title_partner": "Leave your information and we will contact you back"
@@ -67,17 +66,17 @@
       "infra_part_1": "",
       "infra_part_2": "Infrastructure",
       "title1": "Farm Housing",
-      "description1": "Designed and manufactured by prestigious corporations such as Hytem (Japan) and Big Herdsman (China), ensuring biosecurity standards and optimal breeding conditions.",
+      "description1": "Designed and manufactured by renowned corporations such as Hytem (Japan) and Big Herdsman (China), ensuring biosecurity standards and optimal farming conditions.",
       "title2": "Water Treatment System",
-      "description2": "Wastewater: Treated to Grade A standards to protect the environment. Drinking water: Utilizes UF technology to remove impurities while retaining essential minerals.",
+      "description2": "Wastewater is treated to meet Class A standards, helping to protect the environment.\nDrinking water is processed using UF (ultrafiltration) technology to remove impurities while retaining essential minerals.",
       "title3": "Waste & Air\nManagement System",
-      "description3": "Employs Compost technology for manure treatment to minimize odors and recycle waste into fertilizer. The air filtration system ensures a well-ventilated environment by eliminating odors.",
+      "description3": "Compost technology is applied in manure treatment to reduce odors and recycle waste into fertilizer.\nThe air treatment system ensures the barn environment remains well-ventilated, eliminating odors from chicken manure.",
       "title4": "Egg Collection\n& Packaging System",
-      "description4": "Integrated with Nabel (Japan) packaging technology featuring a one-way process from laying and processing to packaging and delivery, ensuring consistent quality and transparency.",
+      "description4": "Nabel (Japan) packaging technology is applied with a one-way processing flow, from the moment eggs are laid, processed, and packaged until they reach consumers; ensuring consistent quality and transparency for each egg.",
       "title5": "Feed Production\nPlant",
-      "description5": "Feed is produced on-site using scientific nutritional formulas: 100% vegetarian – no animal protein, ensuring fresh daily supply for the poultry.",
+      "description5": "Feed is produced on-site using scientifically formulated nutrition, 100% vegetarian with no animal protein, ensuring chickens are always provided with fresh feed.",
       "title6": "Renewable\nEnergy System",
-      "description6": "Investment in clean energy to reduce operational costs and contribute to environmental protection."
+      "description6": "Investment in clean energy helps reduce operating costs and contributes to environmental protection."
     },
     "mebi_egg": {
       "egg_part_1": "Mebi Egg 5.0 Products",
@@ -106,6 +105,18 @@
       "description8": "Strictly controlled production processes ensure safety for workers, livestock, and consumers.",
       "span9": "Nutritional Control",
       "description9": "Monitoring from input to the final product to ensure every egg contains high nutritional value."
+    },
+    "scale_farm": {
+      "title": "Farm Scale",
+      "area": "Area",
+      "chicken": "Broilers",
+      "laying_hen": "Laying Hens",
+      "daily_supply": "Daily Supply",
+      "total_investment": "Total Investment",
+      "thousand" :"thousands",
+      "million": "millions",
+      "egg": "eggs",
+      "billion": "billions"
     }
   }
 }

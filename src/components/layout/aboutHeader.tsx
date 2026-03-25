@@ -3,7 +3,7 @@
 import { appImages } from "@/constants/appInfo";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
 import { useLocale, useTranslations } from "next-intl";
@@ -15,6 +15,9 @@ export default function AboutHeader() {
     const t = useTranslations("header")
     const [lang, setLang] = useState<"vi" | "en">(locale as "vi" | "en");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
+    const lastScrollY = useRef(0);
+
     const onChangeLanguage = (newLang: "vi" | "en") => {
         if (newLang === lang)
             return;
@@ -30,9 +33,30 @@ export default function AboutHeader() {
         const newPath = "/" + segments.join("/");
         window.location.href = newPath;
     };
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentY = window.scrollY;
+            const diff = currentY - lastScrollY.current;
+            if (diff > 5) {
+                setIsVisible(false);
+            } else if (diff < -5) {
+                setIsVisible(true);
+            }
+            lastScrollY.current = currentY;
+        };
+    
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+    
     return (
         <>
-            <header className="w-full border-b border-[#E5E5E5] xl:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]">
+            <header className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#E5E5E5] 
+                xl:hidden flex items-center justify-between px-4 py-3 bg-white h-[64px]
+                transition-transform duration-700 ease-in-out 
+                ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
+            }>
                 <Link href="/" className="flex items-center gap-1">
                     <Image
                         src={appImages.logoMebiFarm}
@@ -49,7 +73,7 @@ export default function AboutHeader() {
                     >
                         <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
                         <Image
-                            src={appImages.iconCart}
+                            src={appImages.iconShopping}
                             alt="cart"
                             width={16}
                             height={16}
@@ -69,7 +93,12 @@ export default function AboutHeader() {
                 </div>
             </header>
 
-            <header className="hidden xl:flex w-full border-b border-[#E5E5E5] items-center justify-center py-4 px-8 overflow-x-hidden bg-white h-[100px]">
+            <header className={`fixed top-0 left-0 right-0 z-50 hidden xl:flex w-full 
+                border-b border-[#E5E5E5] items-center justify-center py-4 px-8 
+                overflow-x-hidden bg-white h-[100px]
+                transition-transform duration-700 ease-in-out 
+                ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
+            }>
                 <div className="w-full max-w-[1440px] max-h-[64px] relative flex items-center">
 
                     {/* == nav left == */}
@@ -133,7 +162,7 @@ export default function AboutHeader() {
                             >
                                 <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
                                 <Image
-                                    src={appImages.iconCart}
+                                    src={appImages.iconShopping}
                                     alt="cart"
                                     width={16}
                                     height={16}
