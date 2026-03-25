@@ -14,8 +14,8 @@ import LeadForm from './components/LeadForm';
 interface Props {
     bannerImage: string
     bannerTitle: string
-    bannerTime: string
-    bannerRole: string
+    // bannerTime: string
+    // bannerRole: string
     children: ReactNode
 }
 
@@ -23,8 +23,8 @@ const NewsContainer = (props: Props) => {
     const {
         bannerImage,
         bannerTitle,
-        bannerTime,
-        bannerRole, 
+        // bannerTime,
+        // bannerRole, 
         children
     } = props;
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -42,8 +42,8 @@ const NewsContainer = (props: Props) => {
             <BannerNews 
                 image={bannerImage}
                 title={bannerTitle}
-                time={bannerTime}
-                role={bannerRole}
+                // time={bannerTime}
+                // role={bannerRole}
             />
             <div className='min-h-[100vh] container-page my-3 flex gap-2'>
                 <div className='flex-1 flex flex-col min-h-[100vh] bg-white rounded-[8px] p-4 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
