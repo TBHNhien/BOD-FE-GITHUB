@@ -152,11 +152,8 @@ import shoppepay from "@/public/images/icon-payment/shopeepay.png";
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
-import bannr2 from "@/public/images/content/news/content1/banner2.webp";
-import bannr1 from "@/public/images/content/news/content1/banner1.webp";
-import bannr3 from "@/public/images/content/news/content1/banner3.webp";
-import bannr4 from "@/public/images/content/news/content1/banner4.webp";
-import bannr5 from "@/public/images/content/news/content1/banner5.webp";
+import bannr11 from "@/public/images/content/news/content3/banner1-1.webp";
+import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
 
 
 const color = "#FF8500"
@@ -321,11 +318,8 @@ const appImages = {
     aboutLabor,
     bgSky,
     cartEmpty,
-    bannr1,
-    bannr2,
-    bannr3,
-    bannr4,
-    bannr5,
+    bannr11,
+    bannr14,
 }
 
 const appVideo = {
