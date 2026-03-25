@@ -153,6 +153,9 @@ import iconShopping from "@/public/images/icon/ShoppingBasket.png"
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
+import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
+import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
+import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
 import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 
@@ -318,9 +321,15 @@ const appImages = {
     aboutLabor,
     bgSky,
     cartEmpty,
+    iconShopping,
+
+    blog1Container1,
+    blog1Container2,
+    blog1Container3,
+    
     bannerBlog2,
     talkShowBlog2,
-    iconShopping
+
 }
 
 const appVideo = {
