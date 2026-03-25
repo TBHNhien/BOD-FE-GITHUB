@@ -9,8 +9,9 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isCartPage = pathname.startsWith("/cart");
+  const isAccountPage = pathname.startsWith("/account");
 
-  if(isCartPage) {
+  if(isCartPage || isAccountPage) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();
