@@ -90,7 +90,6 @@ import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
 import bannr11 from "@/public/images/content/news/content3/banner1-1.webp";
 import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
-
 import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
 import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
@@ -99,7 +98,6 @@ import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
 import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
 import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
-
 import visa from "@/public/images/icon-payment/visa.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
@@ -171,7 +169,6 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
-
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";

@@ -3,14 +3,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { appImages, appVideo } from '@/constants/appInfo'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, Variants } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 
 interface Props {
   scrollToDiscover: () => void
 }
 
-const unionVariants = {
+const unionVariants:Variants = {
   hidden: { opacity: 0, y: 48 },
   visible: {
     opacity: 1,
@@ -19,7 +19,7 @@ const unionVariants = {
   },
 }
 
-const eggVariants = {
+const eggVariants:Variants = {
   hidden: { opacity: 0, scale: 0.9, y: 72 },
   visible: {
     opacity: 1,
