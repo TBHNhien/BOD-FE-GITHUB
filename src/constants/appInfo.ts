@@ -97,6 +97,79 @@ import blog1Container3 from "@/public/images/content/news/blog1/container3.webp"
 import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 
+import visa from "@/public/images/icon-payment/visa.png";
+import zaloPay from "@/public/images/icon-payment/zalopay.png";
+import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
+import externalLink from "@/public/images/icon/ExternalLink.png";
+import iconFileCheck from "@/public/images/icon/FileCheck.png";
+import iconMapPin from "@/public/images/icon/MapPin.png";
+import Bell from "@/public/images/icon/account/Bell.png";
+import CircleHelp from "@/public/images/icon/account/CircleHelp.png";
+import CircleUser from "@/public/images/icon/account/CircleUser.png";
+import CreditCard from "@/public/images/icon/account/CreditCard.png";
+import Crown from "@/public/images/icon/account/Crown.png";
+import History from "@/public/images/icon/account/History.png";
+import LogOut from "@/public/images/icon/account/LogOut.png";
+import iconMailSignIn from "@/public/images/icon/account/Mail.png";
+import Repeat from "@/public/images/icon/account/Repeat.png";
+import ShoppingCart from "@/public/images/icon/account/ShoppingCart.png";
+import TicketPercent from "@/public/images/icon/account/TicketPercent.png";
+import iconAddress from "@/public/images/icon/address.png";
+import iconBell from "@/public/images/icon/bell.png";
+import iconCalendar from "@/public/images/icon/calendar.png";
+import iconCart from "@/public/images/icon/cart.png";
+import chevronRight from "@/public/images/icon/chevron-right.png";
+import chevronRightOrange from "@/public/images/icon/chevronRight.png";
+import iconGlobe from "@/public/images/icon/globe.png";
+import iconClock from "@/public/images/icon/icon-clock.png";
+import iconDelivery from "@/public/images/icon/icon-delivery.png";
+import iconGift from "@/public/images/icon/icon-gift.png";
+import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
+import iconPhone from "@/public/images/icon/icon-phone.png";
+import iconPoint from "@/public/images/icon/icon-point.png";
+import iconSearch from "@/public/images/icon/icon-search.png";
+import iconShare from "@/public/images/icon/icon-share.png";
+import iconTrashCart from "@/public/images/icon/icon-trash-cart.png";
+import iconTruck from "@/public/images/icon/icon-truck.png";
+import iconUser from "@/public/images/icon/icon-user.png";
+import iconVoucher from "@/public/images/icon/icon-voucher.png";
+import iconX from "@/public/images/icon/icon-x.png";
+import iconCalendarDays from "@/public/images/icon/iconCalendarDays.png";
+import iconCheck from "@/public/images/icon/iconCheck.png";
+import iconWarning from "@/public/images/icon/iconCircleX.png";
+import iconFacebook from "@/public/images/icon/iconFacebook.png";
+import iconInfo from "@/public/images/icon/iconInfo.png";
+import iconInstagram from "@/public/images/icon/iconInstagram.png";
+import LinkIcon from "@/public/images/icon/iconLink2.png";
+import iconMenu from "@/public/images/icon/iconMenu.png";
+import iconPaymentCod from "@/public/images/icon/iconPaymentMethodCod.png";
+import iconPlay from "@/public/images/icon/iconPlay.png";
+import iconSuccess from "@/public/images/icon/iconSuccessMaill.png";
+import iconTiktok from "@/public/images/icon/iconTiktok.png";
+import iconTrash from "@/public/images/icon/iconTrash.png";
+import Usericon from "@/public/images/icon/iconUser.png";
+import iconVector from "@/public/images/icon/iconVector.png";
+import iconXsocial from "@/public/images/icon/iconX.png";
+import Mailicon from "@/public/images/icon/iconmail.png";
+import Shieldicon from "@/public/images/icon/iconshield.png";
+import iconYoutube from "@/public/images/icon/iconyoutube.png";
+import iconLock from "@/public/images/icon/lock.png";
+import iconMail from "@/public/images/icon/mail.png";
+import iconMinus from "@/public/images/icon/minus.png";
+import iconPlus from "@/public/images/icon/plus.png";
+import iconShield from "@/public/images/icon/shield.png";
+import iconUserWhite from "@/public/images/icon/user-white.png";
+import iconWebsite from "@/public/images/icon/website.png";
+import logoMebiFarm from "@/public/images/logo/logo-farm.png";
+import logoFooter from "@/public/images/logo/logo-footer.png";
+import backButton from "@/public/images/icon/back-button.png";
+import iconCopy from "@/public/images/icon/iconCopy.png";
+import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
+import userCart from "@/public/images/icon/cart/userCart.png";
+import mapCart from "@/public/images/icon/cart/mapCart.png";
+import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+
+
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -264,14 +337,15 @@ const appImages = {
     bannr11,
     bannr14,
     iconShopping,
-
     blog1Container1,
     blog1Container2,
     blog1Container3,
-    
     bannerBlog2,
     talkShowBlog2,
-
+    backButton,
+    userCart,
+    mapCart,
+    phoneCart
 }
 
 const appVideo = {
