@@ -17,7 +17,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -25,6 +25,7 @@ const Checkout = () => {
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
   const user = useSelector((state: RootState) => state.auth.user);
+  const router = useRouter();
   const {
     data,
     totalDiscount,
@@ -113,8 +114,10 @@ const Checkout = () => {
     try {
       const baseUrl = `${window.location.origin}/tracking-order`;
       const paymentMethod = paymentData.find((item) => item.code.toUpperCase() === selectedPayment.toUpperCase());
-      console.log(paymentMethod)
-      const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl}))
+      const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl})).unwrap();
+      if(res.success) {
+        router.push(`/account?tab=orders&orderCode=${res.orderCode}`)
+      }
     } catch (error) {
       console.log(error)
     }

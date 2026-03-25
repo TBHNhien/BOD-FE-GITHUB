@@ -61,21 +61,21 @@ export default function UserMenu(props: Props) {
                 <div className="py-2 text-sm">
                     <h3 className="px-4 font-bold text-[#737373]">Tài khoản</h3>
                     <div className="px-2">
-                        <MenuItem label="Thông tin cá nhân" href="#" icon={appImages.CircleUser}/>
-                        <MenuItem label="Địa chỉ nhận hàng" href="#" icon={appImages.iconMapPin}/>
-                        <MenuItem label="Đơn hàng của tôi" href="#" icon={appImages.ShoppingCart}/>
-                        <MenuItem label="Quản lý thanh toán" href="#" icon={appImages.CreditCard}/>
-                        <MenuItem label="Đăng ký định kỳ" href="#" icon={appImages.Repeat}/>
-                        <MenuItem label="Quy chế xếp hạng" href="#" icon={appImages.Crown}/>
-                        <MenuItem label="Lịch sử điểm thưởng" href="#" icon={appImages.History}/>
-                        <MenuItem label="Voucher" href="#" icon={appImages.TicketPercent}/>
+                        <MenuItem label="Thông tin cá nhân" href="/account?tab=information" icon={appImages.CircleUser}/>
+                        <MenuItem label="Địa chỉ nhận hàng" href="/account?tab=address" icon={appImages.iconMapPin}/>
+                        <MenuItem label="Đơn hàng của tôi" href="/account?tab=orders" icon={appImages.ShoppingCart}/>
+                        <MenuItem label="Quản lý thanh toán" href="/account?tab=payment" icon={appImages.CreditCard}/>
+                        <MenuItem label="Đăng ký định kỳ" href="/account?tab=subscription" icon={appImages.Repeat}/>
+                        <MenuItem label="Quy chế xếp hạng" href="/account?tab=ranking" icon={appImages.Crown}/>
+                        <MenuItem label="Lịch sử điểm thưởng" href="/account?tab=points" icon={appImages.History}/>
+                        <MenuItem label="Voucher" href="/account?tab=voucher" icon={appImages.TicketPercent}/>
                     </div>
 
                     <div className="border-t my-2" />
                     <h3 className="px-4 font-bold text-[#737373]">Thông tin chung</h3>
                     <div className="px-2">
-                        <MenuItem label="Câu hỏi thường gặp" href="#" icon={appImages.CircleHelp}/>
-                        <MenuItem label="Thông báo" href="#" icon={appImages.Bell}/>
+                        <MenuItem label="Câu hỏi thường gặp" href="/account?tab=faq" icon={appImages.CircleHelp}/>
+                        <MenuItem label="Thông báo" href="/account?tab=notification" icon={appImages.Bell}/>
                         <MenuItem 
                             icon={appImages.LogOut}
                             label="Đăng xuất" 

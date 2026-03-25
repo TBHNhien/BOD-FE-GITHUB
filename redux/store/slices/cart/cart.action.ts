@@ -115,6 +115,42 @@ export const splitFullName = (fullName?: string) => {
         lastName: parts[parts.length - 1]       
     }
 }
+
+export enum PaymentMethodEnumFE {
+    COD = 0,
+    ATM = 1,
+    MOMO = 2,
+    ZALOPAY = 3,
+    CREDIT_CARD = 4,
+    AIRPAY = 5,
+    MOCA = 6,
+    SHOPEEPAY = 7,
+}
+
+const mapPaymentMethod = (code: string): number => {
+    switch (code.toLowerCase()) {
+        case "cod":
+            return PaymentMethodEnumFE.COD;
+        case "atm":
+            return PaymentMethodEnumFE.ATM;
+        case "momo":
+            return PaymentMethodEnumFE.MOMO;
+        case "zalopay":
+            return PaymentMethodEnumFE.ZALOPAY;
+        case "credit_card":
+        case "creditcard":
+            return PaymentMethodEnumFE.CREDIT_CARD;
+        case "airpay":
+            return PaymentMethodEnumFE.AIRPAY;
+        case "moca":
+            return PaymentMethodEnumFE.MOCA;
+        case "shopeepay":
+            return PaymentMethodEnumFE.SHOPEEPAY;
+        default:
+            throw new Error("Unsupported payment method");
+    }
+};
+
 export const createCartAsync = createAsyncThunk<
     any,
     CartPayload,
@@ -386,21 +422,14 @@ export const checkOutAsync = createAsyncThunk <
             const payload = {
                 customer: {
                     phone: user?.phone,
-                    firstName,
-                    lastName,
+                    fullname: user?.fullName,
                     address: user?.defaultAddress?.fullAddress,
                     email: user?.email
                 },
-                invoice: {
-                    companyName: null,
-                    address: null,
-                    email: null,
-                    taxCode: null
-                },
+                invoice: null,
                 shippingInfo: {
                     phone: user?.phone,
-                    firstName,
-                    lastName,
+                    fullname: user?.fullName,
                     address: user?.defaultAddress?.fullAddress,
                     email: user?.email,
                     createdTime: new Date().toISOString(),
@@ -409,17 +438,20 @@ export const checkOutAsync = createAsyncThunk <
                     deliveryMethodId: delivery.deliveryMethodId
                 },
                 payment: {
-                    paymentMethod: paymentInfo.id,
+                    paymentMethod: mapPaymentMethod(paymentInfo.code),
                     paymentProvider: paymentInfo.code.toUpperCase(),
                     redirectUrl: baseUrl
                 },
-                note: null,
+                note: "",
                 orderType: 'Delivery',
                 getAccessories: false
             }
-            await basket.checkout(payload, basketId);
+            const res = await basket.checkout(payload, basketId);
+            await dispatch(clearCart());
+            RemoveCart()
             return {
-                success: true
+                success: true,
+                orderCode: res?.data?.orderCode
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
