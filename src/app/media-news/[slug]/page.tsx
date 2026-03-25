@@ -1,6 +1,8 @@
 import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
+import Content6 from '@/views/News/BlogPages/Content6';
+
 import { Metadata } from 'next';
 
 const routeConfig: Record<
@@ -17,7 +19,11 @@ const routeConfig: Record<
   },
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
-  }
+  },
+  'khi-pinky-egg-buoc-vao-nha-bep-dang-cap-quoc-te': {
+    component: Content6
+  },
+
 }
 
 export async function generateMetadata(): Promise<Metadata> {
