@@ -71,7 +71,7 @@ const Infrastructure = () => {
                         <motion.div
                             key={item.id}
                             variants={cardVariants}
-                            className="flex flex-col items-center text-center h-full p-6 gap-2 rounded-[16px] border border-[#FDB78C] bg-white/70 backdrop-blur-[40px]"
+                            className="flex flex-col items-center text-center h-full p-6 gap-2 rounded-[16px] border border-[#FDB78C] bg-white/75 backdrop-blur-[40px]"
                         >
                             <div className='flex flex-col gap-4 items-center'>
                                 <Image
@@ -86,7 +86,7 @@ const Infrastructure = () => {
                                 </h3>
                             </div>
 
-                            <p className="text-[#0F172A] font-normal leading-5 text-xs text-justify">
+                            <p className="text-[#0F172A] font-normal leading-5 text-xs text-justify whitespace-pre-line">
                                 {t(item.description)}
                             </p>
                         </motion.div>
