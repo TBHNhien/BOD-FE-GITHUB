@@ -149,6 +149,7 @@ import momo from "@/public/images/icon-payment/momo.png";
 import codPayment from "@/public/images/icon-payment/cod.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
+import iconShopping from "@/public/images/icon/ShoppingBasket.png"
 import grab from "@/public/images/icon-transport/GrabExpress.png";
 import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
@@ -314,7 +315,8 @@ const appImages = {
     aboutScience,
     aboutLabor,
     bgSky,
-    cartEmpty
+    cartEmpty,
+    iconShopping
 }
 
 const appVideo = {
