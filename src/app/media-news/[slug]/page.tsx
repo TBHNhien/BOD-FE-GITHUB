@@ -1,4 +1,5 @@
 import Content1 from '@/views/News/BlogPages/Content1';
+import Content10 from '@/views/News/BlogPages/Content10';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
 import { Metadata } from 'next';
@@ -17,6 +18,9 @@ const routeConfig: Record<
   },
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
+  },
+  'mebi-farm-khang-dinh-vi-the-tien-phong-trong-quan-ly-an-toan-thuc-pham-nganh-trung': {
+    component: Content10
   }
 }
 
