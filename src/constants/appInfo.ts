@@ -166,6 +166,11 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
+import blog9Container1 from "@/public/images/content/news/blog9/container1.webp";
+import blog9Container2 from "@/public/images/content/news/blog9/container2.webp";
+import blog9Container3 from "@/public/images/content/news/blog9/container3.webp";
+import blog9Container4 from "@/public/images/content/news/blog9/container4.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -342,7 +347,13 @@ const appImages = {
     backButton,
     userCart,
     mapCart,
-    phoneCart
+    phoneCart,
+
+    banenr9blog,
+    blog9Container1,
+    blog9Container2,
+    blog9Container3,
+    blog9Container4,
 }
 
 const appVideo = {

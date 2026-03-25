@@ -1,6 +1,8 @@
 import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
+import Content9 from '@/views/News/BlogPages/Content9';
+
 import { Metadata } from 'next';
 
 const routeConfig: Record<
@@ -17,6 +19,9 @@ const routeConfig: Record<
   },
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
+  },
+  'lan-toa-hop-tac-nang-tam-gia-tri-trung-viet': {
+    component: Content9
   }
 }
 
