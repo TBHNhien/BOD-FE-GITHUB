@@ -158,6 +158,9 @@ import blog1Container2 from "@/public/images/content/news/blog1/container2.webp"
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
 import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
+import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
+import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
+import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -329,6 +332,9 @@ const appImages = {
     
     bannerBlog2,
     talkShowBlog2,
+    bannerBlog5,
+    interviewBlog51,
+    interviewBlog52
 
 }
 
