@@ -49,12 +49,12 @@ const ProductInfo = (props: Props) => {
     
     return (
         <div className='flex flex-col gap-5'>
-            <div className='flex flex-col gap-1'>
-                <h3 className='font-nunito text-lg font-bold text-[#0A0A0A]'>{productDetail.basicInfo.name}</h3>
-                <p className='text-xs font-nunito text-[#737373] font-normal'>{productDetail.salesInfo.soldQuantity} đã bán</p>
+            <div className='flex flex-col'>
+                <h3 className='font-nunito text-lg font-bold text-[#0A0A0A] leading-7'>{productDetail.basicInfo.name}</h3>
+                <p className='text-xs font-nunito text-[#737373] font-normal leading-4'>{productDetail.salesInfo.soldQuantity} đã bán</p>
 
                 <div className='flex gap-3 items-center'>
-                    <p className='font-nunito font-bold text-lg text-[#EB5E25]'>
+                    <p className='font-nunito font-bold text-lg text-[#EB5E25] leading-7'>
                         {formatPrice(totalPrice)}
                     </p>
                     {productDetail.salesInfo.discountPrice !== 0 && (
@@ -70,8 +70,8 @@ const ProductInfo = (props: Props) => {
                 </div>  
 
                 {!outOfStock && (
-                    <div className="h-[40px] w-full gap-5 mt-3 flex">
-                        <div className="w-[22%]">
+                    <div className="h-[40px] w-full md:gap-5 gap-2 mt-4 flex">
+                        <div className="md:w-[22%]">
                             <QuantitySelector 
                                 min={1}
                                 max={99}
@@ -96,19 +96,19 @@ const ProductInfo = (props: Props) => {
                 <hr className='bg-[#E5E5E5] w-full h-[1px] my-4'/>
 
                 <div className='flex flex-col gap-1'>
-                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A] mb-2'>Mô tả sản phẩm</h4>
+                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A]'>Mô tả sản phẩm</h4>
 
-                    <div className='my-2'>
+                    <div className='mt-2 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Nhà sản xuất:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>{productDetail.basicInfo.manufacturer}</p>
                     </div>
 
-                    <div className='my-2'>
+                    <div className='mt-2 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Quy cách:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>{productDetail.basicInfo.unit}</p>
                     </div>
 
-                    <div>
+                    <div className='mt-2 leading-5'>
                         <p className='font-bold text-[#0A0A0A] font-nunito text-sm'>Mô tả:</p>
                         <p className='font-normal text-[#737373] font-nunito text-sm'>
                             {productDetail.basicInfo.description}
@@ -119,9 +119,9 @@ const ProductInfo = (props: Props) => {
                 <hr className='bg-[#E5E5E5] w-full h-[1px] my-4'/>
 
                 <div className='flex flex-col gap-1'>
-                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A] mb-2'>Chi tiết sản phẩm</h4>
+                    <h4 className='font-nunito text-base font-bold text-[#0A0A0A]'>Chi tiết sản phẩm</h4>
 
-                    <div className="my-2">
+                    <div className="mt-2  leading-5">
                         <p className="font-bold text-[#0A0A0A] font-nunito text-sm">Thành phần</p>
 
                         <ul className="list-disc pl-6 mt-2 text-[#737373] text-sm font-nunito space-y-1">
@@ -139,8 +139,8 @@ const ProductInfo = (props: Props) => {
                         />
                     </div>
                 </div>
-                <hr className='bg-[#E5E5E5] w-full h-[1px]'/>
-                <div className='m-2 flex gap-3 items-center'>
+                <hr className='bg-[#E5E5E5] w-full h-[1px] my-4'/>
+                <div className='flex gap-3 items-center'>
                     <div className='w-4 h-4'>
                         <Image 
                             src={appImages.iconFileCheck}
