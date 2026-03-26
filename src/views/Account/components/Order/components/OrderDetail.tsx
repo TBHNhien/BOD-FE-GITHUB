@@ -1,10 +1,16 @@
 'use client';
 import orderApi from '@/actions/order';
+import { Loader } from '@/components/loading/loading';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { appImages } from '@/constants/appInfo';
 import { OrderDetailInterface } from '@/interface/order';
+import {  formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react'
+import ProductOrder from './ProductOrder';
+import OrderTimeline from '@/components/order/OrderTimeline';
+import { mapOrderStatusToEnum } from '@/lib/order';
+import { useRouter } from 'next/navigation';
 
 interface Props{
     orderCode: string
@@ -12,6 +18,7 @@ interface Props{
 
 const OrderDetail = (props: Props) => {
     const { orderCode } = props;
+    const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined)
     const [loading, setLoading] = useState(false);
     const handleCopy = async () => {
@@ -52,20 +59,27 @@ const OrderDetail = (props: Props) => {
        getOrderDetail()
     }, [orderCode])
 
-    if(loading) 
-        return <p>Đang tải...</p>
-
+    if(loading || !order) 
+        return <Loader />
+    
+    const totalProductPrice = order.items.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+    const totalDiscount = order.items.reduce((sum, item) => {
+        return sum + item.discount * item.quantity;
+    }, 0);
+    const finalTotal = totalProductPrice - totalDiscount - (order.voucher?.amount || 0) + (order.shipping?.amount || 0);
     return (
-        <div className='w-full border flex flex-col border-blue-500 min-h-[100vh]'>
+        <div className='w-full flex flex-col min-h-[100vh]'>
 
             <div className='w-full p-4 flex justify-between border-b border-[#E5E5E5]'>
                 <div className='flex items-center gap-5'>
-                    <div className='w-6 h-6'>
+                    <button className='w-6 h-6' onClick={() => router.back()}>
                         <Image 
                             src={appImages.backButton}
                             alt='icon-back'
                         />
-                    </div>
+                    </button>
                     <p className='font-bold text-base text-[#0A0A0A]'>Chi tiết đơn hàng</p>
                 </div>
                 <div className='flex items-center gap-3'>
@@ -75,7 +89,7 @@ const OrderDetail = (props: Props) => {
                             alt='icon-calendar'
                         />
                     </div>
-                    <span className='text-lg font-normal text-[#737373]'>17/02/2025</span>
+                    <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping.createdTime)}</span>
                     <span className='text-[#D4D4D8]'>|</span>
                     <span className='text-lg font-normal text-[#EB5E25]'>{orderCode}</span>
                     <div className='w-5 h-5 cursor-pointer' onClick={handleCopy}>
@@ -87,12 +101,15 @@ const OrderDetail = (props: Props) => {
                 </div>
             </div>
 
-            <div className='w-full h-[140px] border border-blue-500'>
-
+            <div className='w-full p-4'>
+                <OrderTimeline
+                    status={mapOrderStatusToEnum(order.status)}
+                    createdTime={order.shipping.createdTime}
+                />
             </div>
 
-            <div className='w-full flex gap-4 p-4 justify-between h-[233px]'>
-                <div className='w-[50%] rounded-[12px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
+            <div className='w-full flex gap-4 p-4 justify-between'>
+                <div className='w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
                     <h3 className='font-bold text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-5 h-5'>
@@ -101,7 +118,7 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p>Nguyễn Hoàng Tâm</p>
+                        <p className='text-base font-normal text-[#737373]'>{order.shipping.fullName}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-5 h-5'>
@@ -110,7 +127,7 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p>(+84) 0123 456 789</p>
+                        <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-5 h-5'>
@@ -119,11 +136,72 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p>123 Nguyễn Thị Minh Khai, Phường Bàn Cờ, TP. Hồ Chí Minh</p>
+                        <p className='text-base font-normal text-[#737373]'>{order.shipping.address}</p>
                     </div>
                 </div>
-                <div className='w-[50%] h-full rounded-[12px] border border-[#E5E5E5]'>
+                <div className='w-[50%] rounded-[12px] p-5 min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
+                    <h3 className='font-bold text-lg text-[#0A0A0A]'>Thanh toán</h3>
+                    <div className='flex items-center gap-3'>
+                        <div className="relative w-6 h-6">
+                            <Image
+                                src={getPaymentIcon(order.payment.paymentMethod.toLowerCase())}
+                                alt="icon-payment"
+                                fill
+                                className="object-contain"
+                            />
+                        </div>
+                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Thanh toán khi nhận hàng</p>
+                    </div>
+                    {/* <div className='flex items-center gap-1 bg-[#EEFCF3] font-normal text-[#028037] w-[293px] text-base rounded-[12px] justify-center p-3'>
+                       Giới thiệu bởi: <span className='font-bold'>CTV Nguyễn Văn Tuấn</span>
+                    </div> */}
+                </div>
+            </div>
 
+            <div className='w-full p-4'>
+                <div className='w-full rounded-[8px] flex border border-[#E5E5E5] flex-col'>
+                    <ProductOrder items={order.items}/>
+                    <div className='w-full border-t flex flex-col gap-3 p-4 border-[#D4D4D8] mt-1'> 
+                        <h3 className='font-bold text-lg text-[#0A0A0A]'>Chi tiết thanh toán</h3>
+                        <div className='w-full my-2 flex flex-col gap-4'>
+                            <div className='w-full flex justify-between'>
+                                <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(totalProductPrice)}</span>
+                            </div>
+                            {totalDiscount !== 0 && (
+                                <div className='w-full flex justify-between'>
+                                    <p className='text-lg font-normal text-[#0A0A0A]'>Giảm giá sản phẩm</p>
+                                    <span className='text-lg font-normal text-[#028037]'>-{formatPrice(totalDiscount)}</span>
+                                </div>
+                            )}
+                            {order.voucher !== null && (
+                                <div className='w-full flex justify-between'>
+                                    <p className='text-lg font-normal text-[#0A0A0A]'>Voucher giảm giá</p>
+                                    {/* <span className='text-lg font-normal text-[#028037]'>-{formatPrice(300000)}</span> */}
+                                </div>
+                            )}
+                            <div className='w-full flex justify-between'>
+                                <p className='text-lg font-normal text-[#0A0A0A]'>Phí vận chuyển</p>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(order.shipping.amount)}</span>
+                            </div>
+                        </div>
+                        <div className='w-full flex items-end justify-between h-[48px]'>
+                            <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
+                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
+                        </div>
+                        <div className='w-full flex justify-between items-end'>
+                            <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
+                            <div className='flex gap-2'>
+                                <Image 
+                                    src={appImages.lllustrations}
+                                    alt='lllustrations'
+                                    width={24.37}
+                                    height={24.37}
+                                />
+                                <p className='text-base font-bold text-[#EB5E25]'>30 <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

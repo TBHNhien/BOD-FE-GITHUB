@@ -57,7 +57,7 @@ const AccountPage = () => {
             <div className="container-page flex flex-col gap-2 py-3">
                 <Breadcrumb />
 
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
                     <aside className="w-full shrink-0 lg:w-[256px]">
                         <div className="overflow-hidden rounded-[8px] border bg-white shadow-sm">
                             <div className="flex items-center gap-3 border-b p-4">
@@ -119,17 +119,17 @@ const AccountPage = () => {
                         </div>
                     </aside>
 
-                    <main className="min-w-0 flex-1 rounded-[8px] border bg-white shadow-sm">
-                        {currentTab === ACCOUNT_TABS.INFORMATION && <div>Thông tin cá nhân (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.ADDRESS && <div>Địa chỉ nhận hàng (Coming Soon)</div>}
+                    <main className="min-w-0 flex-1 rounded-[8px] bg-white shadow-sm">
+                        {currentTab === ACCOUNT_TABS.INFORMATION && <div className='p-4'>Thông tin cá nhân (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.ADDRESS && <div className='p-4'>Địa chỉ nhận hàng (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
-                        {currentTab === ACCOUNT_TABS.PAYMENT && <div>Quản lý thanh toán (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div>Đăng ký định kỳ (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.RANKING && <div>Quy chế xếp hạng (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.POINTS && <div>Lịch sử điểm thưởng (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.VOUCHER && <div>Voucher (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.NOTIFICATION && <div>Thông báo (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.FAQ && <div>Câu hỏi thường gặp (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.RANKING && <div className='p-4'>Quy chế xếp hạng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.POINTS && <div className='p-4'>Lịch sử điểm thưởng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.VOUCHER && <div className='p-4'>Voucher (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.NOTIFICATION && <div className='p-4'>Thông báo (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.FAQ && <div className='p-4'>Câu hỏi thường gặp (Coming Soon)</div>}
                     </main>
                 </div>
             </div>

@@ -1,3 +1,13 @@
+
+export interface OrderListInterface {
+  totalPage: number
+  total: number
+  pageSize: number
+  page: number
+  nextPage: null
+  previousPage: null
+  items: OrderDetailInterface[]
+}
 export interface OrderDetailInterface {
   items: Item[]
   events: any[]

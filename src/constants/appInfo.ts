@@ -229,7 +229,7 @@ import blog15Container1 from "@/public/images/content/news/blog15/container1.web
 import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
 
 
-const color = "#FF8500"
+const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
 const eggPinkVideo = "/video/kiem-tra-trung.mp4";
@@ -238,15 +238,19 @@ const appImages = {
     iconSearch,
     grab,
     xanhSM,
+    lllustrations,
     ahamove,
     momo,
     codPayment,
+    clock,
     zaloPay,
     shoppepay,
     logoMebiFarm,
     iconMapPin,
+    chevronRightCart,
     bgFooter,
     logoFooter,
+    checkedCart,
     logoIndustry,
     cod,
     masterCard,
@@ -490,6 +494,37 @@ const TAGS = [
     "Thùng 150",
     "Omega-3",
 ];
+
+const TAB_CONFIG = [
+    { 
+        key: "all", 
+        label: "Tất cả" 
+    },
+    { 
+        key: "pending", 
+        label: "Chờ xác nhận" 
+    },
+    { 
+        key: "preparing", 
+        label: "Đang soạn" 
+    },
+    { 
+        key: "shipping", 
+        label: "Đang giao" 
+    },
+    { 
+        key: "done", 
+        label: "Hoàn thành" 
+    },
+    { 
+        key: "cancelled", 
+        label: "Đã hủy" 
+    },
+    { 
+        key: "return", 
+        label: "Đổi/Trả" 
+    },
+] as const;
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,

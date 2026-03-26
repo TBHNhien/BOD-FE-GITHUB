@@ -127,6 +127,7 @@ export enum PaymentMethodEnumFE {
     SHOPEEPAY = 7,
 }
 
+
 const mapPaymentMethod = (code: string): number => {
     switch (code.toLowerCase()) {
         case "cod":
