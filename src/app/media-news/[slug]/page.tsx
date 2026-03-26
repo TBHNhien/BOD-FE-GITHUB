@@ -2,6 +2,7 @@ import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
 import Content9 from '@/views/News/BlogPages/Content9';
+import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
 import { Metadata } from 'next';
 
@@ -22,6 +23,9 @@ const routeConfig: Record<
   },
   'lan-toa-hop-tac-nang-tam-gia-tri-trung-viet': {
     component: Content9
+  },
+  'khi-pinky-egg-buoc-vao-nha-bep-dang-cap-quoc-te': {
+    component: Content6
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
