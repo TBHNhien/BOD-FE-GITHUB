@@ -169,6 +169,9 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
+import contractBlog8 from "@/public/images/content/contractBlog8.webp";
+import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
 import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
 import blog9Container1 from "@/public/images/content/news/blog9/container1.webp";
 import blog9Container2 from "@/public/images/content/news/blog9/container2.webp";
@@ -376,6 +379,9 @@ const appImages = {
     userCart,
     mapCart,
     phoneCart,
+    bannerBlog8,
+    contractBlog8,
+    workShopBlog8,
 
     banenr9blog,
     blog9Container1,
