@@ -215,7 +215,7 @@ import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
 import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
-
+import clock from "@/public/images/icon/cart/Clock.png";
 import iconCrown from "@/public/images/content/news/icon/crown.png";
 import iconDroplets from "@/public/images/content/news/icon/droplets.png";
 import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
@@ -227,7 +227,10 @@ import blog13Container from "@/public/images/content/news/blog13/container.webp"
 import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
 import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
 import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
-
+import lllustrations from "@/public/images/icon/cart/lllustrations.png";
+import chevronRightCart from "@/public/images/icon/cart/chevronRightCart.png";
+import checkedCart from "@/public/images/icon/cart/checkedCart.png";
+import iconCopyGrey from "@/public/images/icon/iconCopyGrey.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -269,6 +272,7 @@ const appImages = {
     discount,
     iconCheck,
     iconShield,
+    iconCopyGrey,
     iconTruck,
     iconGift,
     iconClock,
@@ -541,10 +545,12 @@ const TRANSPORT: Record<string, string> = {
 
 
 export {
-    appImages,
-    appVideo,
-    color,
-    PAYMENT_ICONS,
-    TAGS,
-    TRANSPORT
+    appImages, 
+    appVideo, 
+    color, 
+    PAYMENT_ICONS, 
+    TAGS, 
+    TRANSPORT,
+    TAB_CONFIG
 };
+
