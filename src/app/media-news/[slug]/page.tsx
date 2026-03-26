@@ -1,6 +1,7 @@
 import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
+import Content9 from '@/views/News/BlogPages/Content9';
 import Content7 from '@/views/News/BlogPages/Content7';
 import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
@@ -21,6 +22,9 @@ const routeConfig: Record<
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
   },
+  'lan-toa-hop-tac-nang-tam-gia-tri-trung-viet': {
+    component: Content9
+  },
   'noi-ga-duoc-nghe-nhac-o-may-dieu-hoa-va-an-thuc-an-thuan-chay': {
     component: Content7
   },
@@ -29,7 +33,8 @@ const routeConfig: Record<
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
-  }
+  },
+  
 }
 
 export async function generateMetadata(): Promise<Metadata> {
