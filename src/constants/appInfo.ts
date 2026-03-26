@@ -169,6 +169,21 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
+import contractBlog8 from "@/public/images/content/contractBlog8.webp";
+import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
+import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
+import blog9Container1 from "@/public/images/content/news/blog9/container1.webp";
+import blog9Container2 from "@/public/images/content/news/blog9/container2.webp";
+import blog9Container3 from "@/public/images/content/news/blog9/container3.webp";
+import blog9Container4 from "@/public/images/content/news/blog9/container4.webp";
+import bannr71 from "@/public/images/content/news/content7/banner1.webp";
+import bannr72 from "@/public/images/content/news/content7/banner2.webp";
+import bannr73 from "@/public/images/content/news/content7/banner3.webp";
+import bannr74 from "@/public/images/content/news/content7/banner4.webp";
+import bannr7i from "@/public/images/content/news/content7/bannerChinh.webp";
+import icontrichdantren from "@/public/images/content/news/icon/trichDanTren.png";
+import icontrichdanduoi from "@/public/images/content/news/icon/trichDanDuoi.png";
 import blog6Banner from "@/public/images/content/news/blog6/banner6.webp";
 import blog6Container1 from "@/public/images/content/news/blog6/container1.webp";
 import blog6Container2 from "@/public/images/content/news/blog6/container2.webp";
@@ -178,6 +193,14 @@ import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
 import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
 
+import iconCrown from "@/public/images/content/news/icon/crown.png";
+import iconDroplets from "@/public/images/content/news/icon/droplets.png";
+import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
+import iconLeaf from "@/public/images/content/news/icon/leaf.png";
+import iconPanFrying from "@/public/images/content/news/icon/panfrying.png";
+import iconThermometerSun from "@/public/images/content/news/icon/thermometersun.png";
+import blog13Banner from "@/public/images/content/news/blog13/banner13.webp";
+import blog13Container from "@/public/images/content/news/blog13/container.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -358,6 +381,22 @@ const appImages = {
     userCart,
     mapCart,
     phoneCart,
+    bannerBlog8,
+    contractBlog8,
+    workShopBlog8,
+
+    banenr9blog,
+    blog9Container1,
+    blog9Container2,
+    blog9Container3,
+    blog9Container4,
+    bannr71,
+    bannr72,
+    bannr73,
+    bannr74,
+    bannr7i,
+    icontrichdantren,
+    icontrichdanduoi,
     blog6Banner,
     blog6Container1,
     blog6Container2,
@@ -367,6 +406,17 @@ const appImages = {
     iconHourglassblog,
     bannerBlog14,
 
+
+    iconCrown,
+    iconDroplets,
+    iconEggFried,
+    iconLeaf,
+    iconPanFrying,
+    iconThermometerSun,
+    blog13Banner,
+    blog13Container,
+
+    
 }
 
 const appVideo = {
