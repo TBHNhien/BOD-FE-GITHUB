@@ -12,6 +12,7 @@ import Content12 from '@/views/News/BlogPages/Content12';
 import Content13 from '@/views/News/BlogPages/Content13';
 
 import { Metadata } from 'next';
+import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
   string,
@@ -45,6 +46,9 @@ const routeConfig: Record<
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
+  },
+  'mebi-farm-hanh-trinh-mang-trung-sach-den-moi-nha':{
+    component: Content14
   },
   'trung-ga-chan-nuoi-chat-luong-cao-khac-biet-va-an-toan':{
     component: Content11

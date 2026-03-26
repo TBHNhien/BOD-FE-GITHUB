@@ -214,6 +214,8 @@ import iconEggblog from "@/public/images/content/news/icon/egg.png";
 import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
+import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
+
 import iconCrown from "@/public/images/content/news/icon/crown.png";
 import iconDroplets from "@/public/images/content/news/icon/droplets.png";
 import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
@@ -452,6 +454,8 @@ const appImages = {
     iconChartblog,
     iconShieldblog,
     iconHourglassblog,
+    bannerBlog14,
+
 
     iconCrown,
     iconDroplets,
