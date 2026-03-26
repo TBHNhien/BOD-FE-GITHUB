@@ -176,6 +176,8 @@ import iconEggblog from "@/public/images/content/news/icon/egg.png";
 import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
+import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
+
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -363,6 +365,8 @@ const appImages = {
     iconChartblog,
     iconShieldblog,
     iconHourglassblog,
+    bannerBlog14,
+
 }
 
 const appVideo = {

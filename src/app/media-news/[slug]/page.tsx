@@ -4,6 +4,7 @@ import Content3 from '@/views/News/BlogPages/Content3';
 import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
 import { Metadata } from 'next';
+import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
   string,
@@ -25,6 +26,9 @@ const routeConfig: Record<
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
+  },
+  'mebi-farm-hanh-trinh-mang-trung-sach-den-moi-nha':{
+    component: Content14
   }
 }
 
