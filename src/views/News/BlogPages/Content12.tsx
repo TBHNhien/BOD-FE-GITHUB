@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content1 = () => {
+const Content12 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.banner12.src}
@@ -179,4 +179,4 @@ const Content1 = () => {
   )
 }
 
-export default Content1
+export default Content12
