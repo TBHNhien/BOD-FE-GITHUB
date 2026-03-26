@@ -10,6 +10,7 @@ import Content5 from '@/views/News/BlogPages/Content5';
 import Content13 from '@/views/News/BlogPages/Content13';
 
 import { Metadata } from 'next';
+import Content16 from '@/views/News/BlogPages/Content16';
 
 const routeConfig: Record<
   string,
@@ -47,6 +48,9 @@ const routeConfig: Record<
   '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
     component: Content13
   },
+  'dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong': {
+    component: Content16
+  }
 
   
 }
