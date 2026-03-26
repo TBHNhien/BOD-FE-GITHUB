@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Mousewheel } from "swiper/modules";
 import "swiper/css";
 import { useGetApiCategoryQuery } from "@/services/category";
 
@@ -77,9 +78,14 @@ export default function ProductTags(props: Props) {
     return null;
   return (
     <Swiper
+      modules={[Mousewheel]}
       spaceBetween={8}
       slidesPerView="auto"
       grabCursor
+      mousewheel={{
+        forceToAxis: true,
+        releaseOnEdges: true,
+      }}
       className="w-full"
       breakpoints={{
         768: {

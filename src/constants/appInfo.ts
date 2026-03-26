@@ -214,6 +214,8 @@ import iconEggblog from "@/public/images/content/news/icon/egg.png";
 import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
+import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
+
 import iconCrown from "@/public/images/content/news/icon/crown.png";
 import iconDroplets from "@/public/images/content/news/icon/droplets.png";
 import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
@@ -225,6 +227,10 @@ import blog13Container from "@/public/images/content/news/blog13/container.webp"
 import blog18Banner from "@/public/images/content/news/blog18/banner18.webp";
 import blog18Container1 from "@/public/images/content/news/blog18/container1.webp";
 import blog18Container2 from "@/public/images/content/news/blog18/container2.webp";
+import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
+import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
+import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
+
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -455,6 +461,8 @@ const appImages = {
     iconChartblog,
     iconShieldblog,
     iconHourglassblog,
+    bannerBlog14,
+
 
     iconCrown,
     iconDroplets,
@@ -467,8 +475,10 @@ const appImages = {
     blog18Banner,
     blog18Container1,
     blog18Container2,
+    blog15Banner,
+    blog15Container1,
+    blog15Container2,
 
-    
 }
 
 const appVideo = {
