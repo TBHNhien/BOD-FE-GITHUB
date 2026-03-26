@@ -1,3 +1,5 @@
+node_modules/
+.next/
 .vscode/
 .idea/
 .git
@@ -16,3 +18,4 @@ nginx-Dockerfile
 docker-compose.*.yml
 
 yarn.lock
+package-lock.json

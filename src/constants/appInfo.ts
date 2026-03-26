@@ -183,6 +183,15 @@ import image10Blog11 from "@/public/images/content/image10Blog11.webp";
 import iconQuote1Blog11 from "@/public/images/content/iconQuote1Blog11.webp";
 import iconQuote2Blog11 from "@/public/images/content/iconQuote2Blog11.webp";
 import iconQuote3Blog11 from "@/public/images/content/iconQuote3Blog11.webp";
+import banner12 from "@/public/images/content/news/blog12/banner12.webp";
+import blog12Container from "@/public/images/content/news/blog12/container.webp";
+import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
+import iconWarehouse from "@/public/images/content/news/icon/warehouse.png";
+import iconWheat from "@/public/images/content/news/icon/wheat.png";
+import iconIgf from "@/public/images/content/news/icon/iconigf.png";
+import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
+import bannr101 from "@/public/images/content/news/content10/banner101.webp";
+import bannr102 from "@/public/images/content/news/content10/banner102.webp";
 import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
 import contractBlog8 from "@/public/images/content/contractBlog8.webp";
 import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
@@ -408,6 +417,16 @@ const appImages = {
     iconQuote2Blog11,
     iconQuote3Blog11,
 
+    banner12,
+    blog12Container,
+    iconQrcode,
+    iconWarehouse,
+    iconWheat,
+    iconIgf,
+    
+    bannr10i,
+    bannr101,
+    bannr102,
     bannerBlog8,
     contractBlog8,
     workShopBlog8,
@@ -417,6 +436,7 @@ const appImages = {
     blog9Container2,
     blog9Container3,
     blog9Container4,
+
     bannr71,
     bannr72,
     bannr73,
