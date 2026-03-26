@@ -169,6 +169,20 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
+import image1Blog11 from "@/public/images/content/image1Blog11.webp";
+import image2Blog11 from "@/public/images/content/image2Blog11.webp";
+import image3Blog11 from "@/public/images/content/image3Blog11.webp";
+import image4Blog11 from "@/public/images/content/image4Blog11.webp";
+import image5Blog11 from "@/public/images/content/image5Blog11.webp";
+import image6Blog11 from "@/public/images/content/image6Blog11.webp";
+import image7Blog11 from "@/public/images/content/image7Blog11.webp";
+import image8Blog11 from "@/public/images/content/image8Blog11.webp";
+import image9Blog11 from "@/public/images/content/image9Blog11.webp";
+import image10Blog11 from "@/public/images/content/image10Blog11.webp";
+import iconQuote1Blog11 from "@/public/images/content/iconQuote1Blog11.webp";
+import iconQuote2Blog11 from "@/public/images/content/iconQuote2Blog11.webp";
+import iconQuote3Blog11 from "@/public/images/content/iconQuote3Blog11.webp";
 import banner12 from "@/public/images/content/news/blog12/banner12.webp";
 import blog12Container from "@/public/images/content/news/blog12/container.webp";
 import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
@@ -388,6 +402,21 @@ const appImages = {
     userCart,
     mapCart,
     phoneCart,
+    bannerBlog11,
+    image1Blog11,
+    image2Blog11,
+    image3Blog11,
+    image4Blog11,
+    image5Blog11,
+    image6Blog11,
+    image7Blog11,
+    image8Blog11,
+    image9Blog11,
+    image10Blog11,
+    iconQuote1Blog11,
+    iconQuote2Blog11,
+    iconQuote3Blog11,
+
     banner12,
     blog12Container,
     iconQrcode,
