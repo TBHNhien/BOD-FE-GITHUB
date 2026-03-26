@@ -87,7 +87,7 @@ const Content14 = () => {
           ></iframe>
         </div>
 
-        <div className="border-y-2 border-[#EB5E25] px-9 py-10 text-center text-3xl font-bold leading-9">
+        <div className="border-y-2 border-[#EB5E25] text-[#EB5E25] italic px-9 py-10 text-center text-2xl font-bold leading-9">
           <p>
             “Chọn ngành gà đẻ trứng vì trứng là 1 thực phẩm hoàn chỉnh nhất dành
             cho mọi đối tượng.

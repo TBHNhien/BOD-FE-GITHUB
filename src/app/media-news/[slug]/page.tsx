@@ -1,4 +1,5 @@
 import Content1 from '@/views/News/BlogPages/Content1';
+import Content11 from '@/views/News/BlogPages/Content11';
 import Content10 from '@/views/News/BlogPages/Content10';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
@@ -49,6 +50,9 @@ const routeConfig: Record<
   'mebi-farm-hanh-trinh-mang-trung-sach-den-moi-nha':{
     component: Content14
   },
+  'trung-ga-chan-nuoi-chat-luong-cao-khac-biet-va-an-toan':{
+    component: Content11
+  },
   'trung-pinky-minh-bach-tu-nong-trai-den-ban-an': {
     component: Content12
   },
@@ -56,7 +60,7 @@ const routeConfig: Record<
     component: Content13
   },
 
-  
+
 }
 
 export async function generateMetadata(): Promise<Metadata> {
