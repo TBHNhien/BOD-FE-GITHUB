@@ -172,6 +172,11 @@ import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
+import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
+import blog9Container1 from "@/public/images/content/news/blog9/container1.webp";
+import blog9Container2 from "@/public/images/content/news/blog9/container2.webp";
+import blog9Container3 from "@/public/images/content/news/blog9/container3.webp";
+import blog9Container4 from "@/public/images/content/news/blog9/container4.webp";
 import bannr71 from "@/public/images/content/news/content7/banner1.webp";
 import bannr72 from "@/public/images/content/news/content7/banner2.webp";
 import bannr73 from "@/public/images/content/news/content7/banner3.webp";
@@ -369,6 +374,13 @@ const appImages = {
     bannr10i,
     bannr101,
     bannr102,
+
+    banenr9blog,
+    blog9Container1,
+    blog9Container2,
+    blog9Container3,
+    blog9Container4,
+
     bannr71,
     bannr72,
     bannr73,
@@ -383,6 +395,7 @@ const appImages = {
     iconChartblog,
     iconShieldblog,
     iconHourglassblog,
+    
 }
 
 const appVideo = {
