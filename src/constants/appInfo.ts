@@ -90,13 +90,14 @@ import xanhSM from "@/public/images/icon-transport/XanhSm.png";
 import ahamove from "@/public/images/icon-transport/Ahamove.png";
 import bannr11 from "@/public/images/content/news/content3/banner1-1.webp";
 import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
-
 import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
 import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
 import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
-
+import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
+import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
+import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
 import visa from "@/public/images/icon-payment/visa.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
@@ -175,7 +176,6 @@ import iconEggblog from "@/public/images/content/news/icon/egg.png";
 import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
-
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -349,6 +349,9 @@ const appImages = {
     blog1Container3,
     bannerBlog2,
     talkShowBlog2,
+    bannerBlog5,
+    interviewBlog51,
+    interviewBlog52,
     backButton,
     userCart,
     mapCart,
