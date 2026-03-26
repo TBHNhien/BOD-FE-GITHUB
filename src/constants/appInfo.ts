@@ -169,6 +169,20 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
+import image1Blog11 from "@/public/images/content/image1Blog11.webp";
+import image2Blog11 from "@/public/images/content/image2Blog11.webp";
+import image3Blog11 from "@/public/images/content/image3Blog11.webp";
+import image4Blog11 from "@/public/images/content/image4Blog11.webp";
+import image5Blog11 from "@/public/images/content/image5Blog11.webp";
+import image6Blog11 from "@/public/images/content/image6Blog11.webp";
+import image7Blog11 from "@/public/images/content/image7Blog11.webp";
+import image8Blog11 from "@/public/images/content/image8Blog11.webp";
+import image9Blog11 from "@/public/images/content/image9Blog11.webp";
+import image10Blog11 from "@/public/images/content/image10Blog11.webp";
+import iconQuote1Blog11 from "@/public/images/content/iconQuote1Blog11.webp";
+import iconQuote2Blog11 from "@/public/images/content/iconQuote2Blog11.webp";
+import iconQuote3Blog11 from "@/public/images/content/iconQuote3Blog11.webp";
 import banner12 from "@/public/images/content/news/blog12/banner12.webp";
 import blog12Container from "@/public/images/content/news/blog12/container.webp";
 import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
@@ -200,6 +214,8 @@ import iconEggblog from "@/public/images/content/news/icon/egg.png";
 import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
+import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
+
 import iconCrown from "@/public/images/content/news/icon/crown.png";
 import iconDroplets from "@/public/images/content/news/icon/droplets.png";
 import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
@@ -214,6 +230,10 @@ import image2Blog16 from "@/public/images/content/news/blog16/image2Blog16.webp"
 import image3Blog16 from "@/public/images/content/news/blog16/image3Blog16.webp";
 import image4Blog16 from "@/public/images/content/news/blog16/image4Blog16.webp";
 import image5Blog16 from "@/public/images/content/news/blog16/image5Blog16.webp";
+import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
+import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
+import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
+
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -394,6 +414,21 @@ const appImages = {
     userCart,
     mapCart,
     phoneCart,
+    bannerBlog11,
+    image1Blog11,
+    image2Blog11,
+    image3Blog11,
+    image4Blog11,
+    image5Blog11,
+    image6Blog11,
+    image7Blog11,
+    image8Blog11,
+    image9Blog11,
+    image10Blog11,
+    iconQuote1Blog11,
+    iconQuote2Blog11,
+    iconQuote3Blog11,
+
     banner12,
     blog12Container,
     iconQrcode,
@@ -429,6 +464,8 @@ const appImages = {
     iconChartblog,
     iconShieldblog,
     iconHourglassblog,
+    bannerBlog14,
+
 
     iconCrown,
     iconDroplets,
@@ -445,6 +482,11 @@ const appImages = {
     image4Blog16,
     image5Blog16,
     
+    blog15Banner,
+    blog15Container1,
+    blog15Container2,
+
+
 }
 
 const appVideo = {
