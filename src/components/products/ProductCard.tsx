@@ -113,7 +113,7 @@ const ProductCard = (props: Props) => {
                                 key={item.id}
                                 className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] ${cardClassName}`}
                             >
-                                <div className="relative w-full">
+                                <div className="relative w-full aspect-square overflow-hidden">
                                     {item.discount !== 0 && (
                                         <div
                                             className={`absolute -top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
@@ -133,11 +133,11 @@ const ProductCard = (props: Props) => {
                                         </div>
                                         )
                                     }
-                                    <Link href={`/product/${item.slug}`} className="block w-full">
+                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <img
                                             src={item.defaultImageUrl || appImages.egg1.src}
                                             alt="img-product"
-                                            className="block w-full object-cover"
+                                            className="block w-full h-full object-cover"
                                             // style={{ height: `${imageHeight}px` }}
                                             loading="lazy"
                                         />
