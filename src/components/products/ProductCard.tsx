@@ -154,7 +154,7 @@ const ProductCard = (props: Props) => {
                                     </p>
                                     <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                         {formatPrice(item.sellingPrice - item.discount)}
-                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.discount)} </span>)}
+                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
                                     </p>
                                 </div>
                             </div>
