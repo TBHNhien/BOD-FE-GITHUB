@@ -2,8 +2,13 @@ import Content1 from '@/views/News/BlogPages/Content1';
 import Content11 from '@/views/News/BlogPages/Content11';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
+import Content8 from '@/views/News/BlogPages/Content8';
+import Content9 from '@/views/News/BlogPages/Content9';
+import Content7 from '@/views/News/BlogPages/Content7';
 import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
+import Content13 from '@/views/News/BlogPages/Content13';
+
 import { Metadata } from 'next';
 
 const routeConfig: Record<
@@ -21,6 +26,15 @@ const routeConfig: Record<
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
   },
+  'doanh-nghiep-bat-tay-dua-trung-ga-thuan-chay-vao-he-thong-ban-le':{
+    component: Content8
+  },
+  'lan-toa-hop-tac-nang-tam-gia-tri-trung-viet': {
+    component: Content9
+  },
+  'noi-ga-duoc-nghe-nhac-o-may-dieu-hoa-va-an-thuc-an-thuan-chay': {
+    component: Content7
+  },
   'khi-pinky-egg-buoc-vao-nha-bep-dang-cap-quoc-te': {
     component: Content6
   },
@@ -30,7 +44,11 @@ const routeConfig: Record<
   'trung-ga-chan-nuoi-chat-luong-cao-khac-biet-va-an-toan':{
     component: Content11
   },
-  
+  '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
+    component: Content13
+  },
+
+
 }
 
 export async function generateMetadata(): Promise<Metadata> {
