@@ -166,8 +166,13 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import lllustrations from "@/public/images/icon/cart/lllustrations.png";
+import iconCopyGrey from "@/public/images/icon/iconCopyGrey.png";
+import checkedCart from "@/public/images/icon/cart/checkedCart.png";
+import chevronRightCart from "@/public/images/icon/cart/chevronRightCart.png";
+import clock from "@/public/images/icon/cart/Clock.png";
 
-const color = "#FF8500"
+const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
 const eggPinkVideo = "/video/kiem-tra-trung.mp4";
@@ -176,15 +181,19 @@ const appImages = {
     iconSearch,
     grab,
     xanhSM,
+    lllustrations,
     ahamove,
     momo,
     codPayment,
+    clock,
     zaloPay,
     shoppepay,
     logoMebiFarm,
     iconMapPin,
+    chevronRightCart,
     bgFooter,
     logoFooter,
+    checkedCart,
     logoIndustry,
     cod,
     masterCard,
@@ -342,7 +351,8 @@ const appImages = {
     backButton,
     userCart,
     mapCart,
-    phoneCart
+    phoneCart,
+    iconCopyGrey
 }
 
 const appVideo = {
@@ -359,6 +369,37 @@ const TAGS = [
     "Thùng 150",
     "Omega-3",
 ];
+
+const TAB_CONFIG = [
+    { 
+        key: "all", 
+        label: "Tất cả" 
+    },
+    { 
+        key: "pending", 
+        label: "Chờ xác nhận" 
+    },
+    { 
+        key: "preparing", 
+        label: "Đang soạn" 
+    },
+    { 
+        key: "shipping", 
+        label: "Đang giao" 
+    },
+    { 
+        key: "done", 
+        label: "Hoàn thành" 
+    },
+    { 
+        key: "cancelled", 
+        label: "Đã hủy" 
+    },
+    { 
+        key: "return", 
+        label: "Đổi/Trả" 
+    },
+] as const;
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
@@ -380,5 +421,6 @@ export {
     color, 
     PAYMENT_ICONS, 
     TAGS, 
-    TRANSPORT
+    TRANSPORT,
+    TAB_CONFIG
 };
