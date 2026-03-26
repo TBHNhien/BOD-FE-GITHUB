@@ -2,6 +2,8 @@ import Content1 from '@/views/News/BlogPages/Content1';
 import Content2 from '@/views/News/BlogPages/Content2';
 import Content3 from '@/views/News/BlogPages/Content3';
 import Content5 from '@/views/News/BlogPages/Content5';
+import Content12 from '@/views/News/BlogPages/Content12';
+
 import { Metadata } from 'next';
 
 const routeConfig: Record<
@@ -21,7 +23,11 @@ const routeConfig: Record<
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
-  }
+  },
+  'trung-pinky-minh-bach-tu-nong-trai-den-ban-an': {
+    component: Content12
+  },
+
 }
 
 export async function generateMetadata(): Promise<Metadata> {

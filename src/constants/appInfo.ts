@@ -169,6 +169,12 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import banner12 from "@/public/images/content/news/blog12/banner12.webp";
+import blog12Container from "@/public/images/content/news/blog12/container.webp";
+import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
+import iconWarehouse from "@/public/images/content/news/icon/warehouse.png";
+import iconWheat from "@/public/images/content/news/icon/wheat.png";
+import iconIgf from "@/public/images/content/news/icon/iconigf.png";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -348,7 +354,14 @@ const appImages = {
     backButton,
     userCart,
     mapCart,
-    phoneCart
+    phoneCart,
+    banner12,
+    blog12Container,
+    iconQrcode,
+    iconWarehouse,
+    iconWheat,
+    iconIgf,
+    
 }
 
 const appVideo = {
@@ -381,10 +394,10 @@ const TRANSPORT: Record<string, string> = {
 
 
 export {
-    appImages, 
-    appVideo, 
-    color, 
-    PAYMENT_ICONS, 
-    TAGS, 
+    appImages,
+    appVideo,
+    color,
+    PAYMENT_ICONS,
+    TAGS,
     TRANSPORT
 };
