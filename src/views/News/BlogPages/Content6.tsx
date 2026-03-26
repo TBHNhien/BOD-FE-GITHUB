@@ -3,10 +3,10 @@
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content1 = () => {
-
+const Content6 = () => {
   const textPinky = [
     {
       id: 1,
@@ -118,7 +118,7 @@ const Content1 = () => {
                 </p>
                 <p>
                   Hãy cùng chờ đón những món ăn đặc biệt mà các Chef thế giới sẽ
-                  tạo ra cùng Pinky Egg trong tuần lễ sự kiện này! 
+                  tạo ra cùng Pinky Egg trong tuần lễ sự kiện này!
                 </p>
                 <p>
                   Pinky Egg không chỉ là một nguyên liệu, mà còn là đại diện cho
@@ -163,7 +163,9 @@ const Content1 = () => {
                         height={20}
                       />
                     </div>
-                    <h4 className="font-bold text-sm text-[#EB5E25]">{item.title}</h4>
+                    <h4 className="text-sm font-bold text-[#EB5E25]">
+                      {item.title}
+                    </h4>
                     <p className="text-sm text-[#0A0A0A]">{item.description}</p>
                   </div>
                 ))}
@@ -176,4 +178,4 @@ const Content1 = () => {
   )
 }
 
-export default Content1
+export default Content6
