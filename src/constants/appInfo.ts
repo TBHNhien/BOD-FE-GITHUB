@@ -224,6 +224,10 @@ import iconPanFrying from "@/public/images/content/news/icon/panfrying.png";
 import iconThermometerSun from "@/public/images/content/news/icon/thermometersun.png";
 import blog13Banner from "@/public/images/content/news/blog13/banner13.webp";
 import blog13Container from "@/public/images/content/news/blog13/container.webp";
+import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
+import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
+import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
+
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -465,8 +469,11 @@ const appImages = {
     iconThermometerSun,
     blog13Banner,
     blog13Container,
+    blog15Banner,
+    blog15Container1,
+    blog15Container2,
 
-    
+
 }
 
 const appVideo = {
