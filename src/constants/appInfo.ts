@@ -169,6 +169,12 @@ import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
+import banner12 from "@/public/images/content/news/blog12/banner12.webp";
+import blog12Container from "@/public/images/content/news/blog12/container.webp";
+import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
+import iconWarehouse from "@/public/images/content/news/icon/warehouse.png";
+import iconWheat from "@/public/images/content/news/icon/wheat.png";
+import iconIgf from "@/public/images/content/news/icon/iconigf.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
@@ -388,6 +394,13 @@ const appImages = {
     userCart,
     mapCart,
     phoneCart,
+    banner12,
+    blog12Container,
+    iconQrcode,
+    iconWarehouse,
+    iconWheat,
+    iconIgf,
+    
     bannr10i,
     bannr101,
     bannr102,
@@ -408,6 +421,7 @@ const appImages = {
     bannr7i,
     icontrichdantren,
     icontrichdanduoi,
+
     blog6Banner,
     blog6Container1,
     blog6Container2,

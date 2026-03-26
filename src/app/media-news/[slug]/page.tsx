@@ -7,6 +7,7 @@ import Content9 from '@/views/News/BlogPages/Content9';
 import Content7 from '@/views/News/BlogPages/Content7';
 import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
+import Content12 from '@/views/News/BlogPages/Content12';
 import Content13 from '@/views/News/BlogPages/Content13';
 
 import { Metadata } from 'next';
@@ -44,6 +45,9 @@ const routeConfig: Record<
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
+  },
+  'trung-pinky-minh-bach-tu-nong-trai-den-ban-an': {
+    component: Content12
   },
   '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
     component: Content13
