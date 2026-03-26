@@ -172,6 +172,13 @@ import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
+import bannr71 from "@/public/images/content/news/content7/banner1.webp";
+import bannr72 from "@/public/images/content/news/content7/banner2.webp";
+import bannr73 from "@/public/images/content/news/content7/banner3.webp";
+import bannr74 from "@/public/images/content/news/content7/banner4.webp";
+import bannr7i from "@/public/images/content/news/content7/bannerChinh.webp";
+import icontrichdantren from "@/public/images/content/news/icon/trichDanTren.png";
+import icontrichdanduoi from "@/public/images/content/news/icon/trichDanDuoi.png";
 import blog6Banner from "@/public/images/content/news/blog6/banner6.webp";
 import blog6Container1 from "@/public/images/content/news/blog6/container1.webp";
 import blog6Container2 from "@/public/images/content/news/blog6/container2.webp";
@@ -362,6 +369,13 @@ const appImages = {
     bannr10i,
     bannr101,
     bannr102,
+    bannr71,
+    bannr72,
+    bannr73,
+    bannr74,
+    bannr7i,
+    icontrichdantren,
+    icontrichdanduoi,
     blog6Banner,
     blog6Container1,
     blog6Container2,
