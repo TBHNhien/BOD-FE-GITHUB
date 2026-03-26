@@ -3,9 +3,10 @@
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content1 = () => {
+const Content9 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.banenr9blog.src}
@@ -242,4 +243,4 @@ const Content1 = () => {
   )
 }
 
-export default Content1
+export default Content9
