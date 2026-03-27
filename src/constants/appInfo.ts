@@ -222,6 +222,18 @@ import iconPanFrying from "@/public/images/content/news/icon/panfrying.png";
 import iconThermometerSun from "@/public/images/content/news/icon/thermometersun.png";
 import blog13Banner from "@/public/images/content/news/blog13/banner13.webp";
 import blog13Container from "@/public/images/content/news/blog13/container.webp";
+import bannerBlog17 from "@/public/images/content/news/blog17/bannerBlog17.webp";
+import image1Blog17 from "@/public/images/content/news/blog17/image1Blog17.webp";
+import image2Blog17 from "@/public/images/content/news/blog17/image2Blog17.webp";
+import image3Blog17 from "@/public/images/content/news/blog17/image3Blog17.webp";
+import image4Blog17 from "@/public/images/content/news/blog17/image4Blog17.webp";
+import image5Blog17 from "@/public/images/content/news/blog17/image5Blog17.webp";
+import image6Blog17 from "@/public/images/content/news/blog17/image6Blog17.webp";
+import image7Blog17 from "@/public/images/content/news/blog17/image7Blog17.webp";
+import image8Blog17 from "@/public/images/content/news/blog17/image8Blog17.webp";
+import image9Blog17 from "@/public/images/content/news/blog17/image9Blog17.webp";
+import image10Blog17 from "@/public/images/content/news/blog17/image10Blog17.webp";
+import image11Blog17 from "@/public/images/content/news/blog17/image11Blog17.webp";
 
 const color = "#FF8500"
 const SkyVideo = "/video/sky.mp4";
@@ -461,7 +473,19 @@ const appImages = {
     iconThermometerSun,
     blog13Banner,
     blog13Container,
-
+    bannerBlog17,
+    image1Blog17,
+    image2Blog17,
+    image3Blog17,
+    image4Blog17,
+    image5Blog17,
+    image6Blog17,
+    image7Blog17,
+    image8Blog17,
+    image9Blog17,
+    image10Blog17,
+    image11Blog17,
+    
     
 }
 
