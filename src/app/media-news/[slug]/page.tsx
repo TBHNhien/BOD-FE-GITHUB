@@ -14,6 +14,7 @@ import Content18 from '@/views/News/BlogPages/Content18';
 import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
+import Content17 from '@/views/News/BlogPages/Content17';
 import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 
@@ -61,6 +62,9 @@ const routeConfig: Record<
   },
   '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
     component: Content13
+  },
+  'can-canh-khu-chan-nuoi-hon-1-trieu-ga-de-cua-mebi-farm': {
+    component: Content17
   },
   'mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao': {
     component: Content18
