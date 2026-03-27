@@ -12,13 +12,15 @@ interface Props {
     productDetail: ProductDetailInterface;
     isLoading: boolean;
     onAddToCart: (id: number, quantity: number) => void;
+    onBuyNow: (id: number, quantity: number) => void;
 }
 
 const ProductInfo = (props: Props) => {
     const {
         productDetail,
         isLoading,
-        onAddToCart
+        onAddToCart,
+        onBuyNow
     } = props;
 
     const [outOfStock, setOutOfStock] = useState(false);
@@ -70,8 +72,8 @@ const ProductInfo = (props: Props) => {
                 </div>  
 
                 {!outOfStock && (
-                    <div className="h-[40px] w-full md:gap-5 gap-2 mt-4 flex">
-                        <div className="md:w-[22%]">
+                    <div className="w-full mt-4 space-y-4">
+                        <div className="w-[120px] h-[40px] md:w-[22%]">
                             <QuantitySelector 
                                 min={1}
                                 max={99}
@@ -80,14 +82,22 @@ const ProductInfo = (props: Props) => {
                             />
                         </div>
 
-                        <div className="flex-1">
+                        <div className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:gap-4">
                             <Button
                                 loading={isLoading}
                                 disabled={isLoading}
-                                className="w-full h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] font-nunito text-sm font-medium"
+                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
                                 onClick={() => onAddToCart(productDetail.id, quantity)}
                             >
                                 Thêm vào giỏ hàng
+                            </Button>
+                            <Button
+                                loading={isLoading}
+                                disabled={isLoading}
+                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                                onClick={() => onBuyNow(productDetail.id, quantity)}
+                            >
+                                Mua ngay
                             </Button>
                         </div>
                     </div>
