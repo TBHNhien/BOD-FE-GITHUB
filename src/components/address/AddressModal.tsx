@@ -27,6 +27,7 @@ import { updateAddress } from "@/actions/common";
 import { Button } from "../ui/button";
 import { saveAddressToStorage } from "@/lib/helper";
 import { showCustomToast } from "../toast/CustomToast";
+import { X } from "lucide-react";
 
 interface Props {
   isOpen: boolean;
@@ -125,201 +126,68 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                     />
 
                     <motion.div
-                        className="fixed inset-0 z-50 flex items-center justify-center"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
                     >
-                        <div
-                            className="relative bg-white w-[90%] md:w-[450px] h-auto overflow-y-auto 2xl:overflow-y-hidden p-6 rounded-[10px] shadow-[0px_4px_6px_-4px_rgba(0,0,0,0.1),0px_10px_15px_-3px_rgba(0,0,0,0.1)]"
-                        >
-                            <button
-                                className="absolute right-4 top-4 text-[#0A0A0A]"
-                                onClick={onClose}
-                            >
-                                ✕
-                            </button>
-
-                            <h3 className="font-bold text-lg mb-4">
-                                Thêm địa chỉ mới
-                            </h3>
-
-                            <Form {...form}>
-                                <form
-                                    onSubmit={form.handleSubmit(onSubmit)}
-                                    className="flex flex-col gap-2"
+                        <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
+                            <div className="px-6 pt-5">
+                                <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
+                                    Thêm địa chỉ mới
+                                </h3>
+                                <button
+                                    onClick={onClose}
+                                    className="absolute top-4 right-4"
                                 >
-                                    <FormField
-                                        control={form.control}
-                                        name="name"
-                                        render={({ field, fieldState }) => (
-                                            <FormItem>
-                                                <label className="text-sm font-medium">
-                                                    Họ và tên<span className="text-red-500">*</span>
-                                                </label>
-                                                <FormControl>
-                                                    <div className="relative">
-                                                        <div className="absolute left-3 top-3.5 z-20">
-                                                            <Image
-                                                                src={appImages.iconUser}
-                                                                alt="user"
-                                                                width={16}
-                                                                height={16}
-                                                            />
-                                                        </div>
-                                                        <Input
-                                                            {...field}
-                                                            placeholder="Tên khách hàng"
-                                                            className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
-                                                            ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
-                                                        />
-                                                    </div>
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="phone"
-                                        render={({ field, fieldState }) => (
-                                            <FormItem>
-                                                <label className="text-sm font-medium">
-                                                    Số điện thoại<span className="text-red-500">*</span>
-                                                </label>
-                                                <FormControl>
-                                                    <div className="relative">
-                                                        <div className="absolute left-3 top-3.5 z-20">
-                                                            <Image
-                                                                src={appImages.iconPhoneLogin}
-                                                                alt="phone"
-                                                                width={16}
-                                                                height={16}
-                                                            />
-                                                        </div>
-
-                                                        <Input
-                                                            {...field}
-                                                            placeholder="Nhập số điện thoại"
-                                                            className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
-                                                            ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
-                                                        />
-                                                    </div>
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <div className="flex flex-col gap-3">
+                                    <X size={24} />
+                                </button>
+                            </div>
+                            <div className="flex-1 overflow-y-auto px-6 pt-4">
+                                <Form {...form}>
+                                    <form
+                                        onSubmit={form.handleSubmit(onSubmit)}
+                                        className="flex flex-col gap-2"
+                                    >
                                         <FormField
                                             control={form.control}
-                                            name="city"
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <label className="text-sm font-medium">
-                                                        Địa chỉ<span className="text-red-500">*</span>
-                                                    </label>
-
-                                                    <Select
-                                                        value={field.value}
-                                                        onValueChange={(value) => {
-                                                            const selectedProvince = provinces.find((item) => item.name === value);
-                                                            field.onChange(value); 
-                                                            setSelectedCityId(selectedProvince?.id ?? null); 
-                                                            form.setValue("ward", ""); 
-                                                        }}
-                                                    >
-                                                        <FormControl>
-                                                            <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]">
-                                                                <SelectValue placeholder="Chọn tỉnh / thành" />
-                                                            </SelectTrigger>
-                                                        </FormControl>
-
-                                                        <SelectContent className="max-h-[260px]">
-                                                            <SelectViewport
-                                                                className="max-h-[260px] overflow-y-auto"
-                                                                onScroll={(e) => {
-                                                                    const target = e.currentTarget;
-                                                                    const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
-
-                                                                    if (isNearBottom) {
-                                                                        loadMore();
-                                                                    }
-                                                                }}
-                                                            >
-                                                                {provinces.map((city) => (
-                                                                    <SelectItem
-                                                                        key={city.id}
-                                                                        value={city.name}
-                                                                        className="cursor-pointer"
-                                                                    >
-                                                                        {city.name}
-                                                                    </SelectItem>
-                                                                ))}
-
-                                                                {loading && (
-                                                                    <div className="p-2 text-center text-sm text-gray-400">
-                                                                        Loading...
-                                                                    </div>
-                                                                )}
-                                                            </SelectViewport>
-                                                        </SelectContent>
-                                                    </Select>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        />
-                                        <FormField
-                                            control={form.control}
-                                            name="ward"
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <Select
-                                                        value={field.value}
-                                                        onValueChange={(value) => {
-                                                            field.onChange(value); 
-                                                        }}
-                                                        disabled={!selectedCityId}
-                                                    >
-                                                        <FormControl>
-                                                            <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
-                                                                <SelectValue placeholder="Chọn phường / xã" />
-                                                            </SelectTrigger>
-                                                        </FormControl>
-
-                                                        <SelectContent className="max-h-[240px]">
-                                                            <SelectViewport
-                                                                className="max-h-[240px] overflow-y-auto"
-                                                                onScroll={(e) => {
-                                                                    const target = e.currentTarget;
-                                                                    const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
-                                                                    if (isNearBottom) {
-                                                                        loadMoreWard();
-                                                                    }
-                                                                }}
-                                                            >
-                                                                {wards.map((w) => (
-                                                                    <SelectItem key={w.id} value={w.name}>
-                                                                        {w.name}
-                                                                    </SelectItem>
-                                                                ))}
-
-                                                                {loadingWard && (
-                                                                    <div className="p-2 text-center text-sm text-gray-400">
-                                                                        Loading...
-                                                                    </div>
-                                                                )}
-                                                            </SelectViewport>
-                                                        </SelectContent>
-                                                    </Select>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        />
-                                        <FormField
-                                            control={form.control}
-                                            name="address"
+                                            name="name"
                                             render={({ field, fieldState }) => (
                                                 <FormItem>
+                                                    <label className="text-sm font-medium">
+                                                        Họ và tên<span className="text-red-500">*</span>
+                                                    </label>
+                                                    <FormControl>
+                                                        <div className="relative">
+                                                            <div className="absolute left-3 top-3.5 z-20">
+                                                                <Image
+                                                                    src={appImages.iconUser}
+                                                                    alt="user"
+                                                                    width={16}
+                                                                    height={16}
+                                                                />
+                                                            </div>
+                                                            <Input
+                                                                {...field}
+                                                                placeholder="Tên khách hàng"
+                                                                className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                            />
+                                                        </div>
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="phone"
+                                            render={({ field, fieldState }) => (
+                                                <FormItem>
+                                                    <label className="text-sm font-medium">
+                                                        Số điện thoại<span className="text-red-500">*</span>
+                                                    </label>
                                                     <FormControl>
                                                         <div className="relative">
                                                             <div className="absolute left-3 top-3.5 z-20">
@@ -333,7 +201,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
 
                                                             <Input
                                                                 {...field}
-                                                                placeholder="Số nhà, tên đường..."
+                                                                placeholder="Nhập số điện thoại"
                                                                 className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                 ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                             />
@@ -343,80 +211,216 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                 </FormItem>
                                             )}
                                         />
-                                    </div>
-                                    {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
-                                        Google Map placeholder
-                                    </div> */}
-                                    <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
-                                        <iframe
-                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
-                                            width="100%"
-                                            height="100%"
-                                            style={{ border: 0 }}
-                                            allowFullScreen
-                                            loading="lazy"
-                                            referrerPolicy="no-referrer-when-downgrade"
-                                            title="Google Map"
-                                            className="w-full h-full"
-                                        />
-                                    </div>
-                                    {/* <AddressMap /> */}
-                                    <FormField
-                                        control={form.control}
-                                        name="type"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <p className="text-sm font-medium !m-0">Loại địa chỉ</p>
-                                                <CornerTagSelector
-                                                    tags={addressTypes}
-                                                    value={field.value}
-                                                    onChange={field.onChange}
-                                                    iconCheck={appImages.iconCheck.src}
-                                                />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="isDefault"
-                                        render={({ field }) => (
-                                            <FormItem className="flex items-center gap-2 mt-1">
-                                                <FormControl>
-                                                    <CustomCheckbox
-                                                        checked={field.value}
-                                                        onCheckedChange={field.onChange}
+                                        <div className="flex flex-col gap-3">
+                                            <FormField
+                                                control={form.control}
+                                                name="city"
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <label className="text-sm font-medium">
+                                                            Địa chỉ<span className="text-red-500">*</span>
+                                                        </label>
+
+                                                        <Select
+                                                            value={field.value}
+                                                            onValueChange={(value) => {
+                                                                const selectedProvince = provinces.find((item) => item.name === value);
+                                                                field.onChange(value); 
+                                                                setSelectedCityId(selectedProvince?.id ?? null); 
+                                                                form.setValue("ward", ""); 
+                                                            }}
+                                                        >
+                                                            <FormControl>
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]">
+                                                                    <SelectValue placeholder="Chọn tỉnh / thành" />
+                                                                </SelectTrigger>
+                                                            </FormControl>
+
+                                                            <SelectContent className="max-h-[260px]">
+                                                                <SelectViewport
+                                                                    className="max-h-[260px] overflow-y-auto"
+                                                                    onScroll={(e) => {
+                                                                        const target = e.currentTarget;
+                                                                        const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+                                                                        if (isNearBottom) {
+                                                                            loadMore();
+                                                                        }
+                                                                    }}
+                                                                >
+                                                                    {provinces.map((city) => (
+                                                                        <SelectItem
+                                                                            key={city.id}
+                                                                            value={city.name}
+                                                                            className="cursor-pointer"
+                                                                        >
+                                                                            {city.name}
+                                                                        </SelectItem>
+                                                                    ))}
+
+                                                                    {loading && (
+                                                                        <div className="p-2 text-center text-sm text-gray-400">
+                                                                            Loading...
+                                                                        </div>
+                                                                    )}
+                                                                </SelectViewport>
+                                                            </SelectContent>
+                                                        </Select>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name="ward"
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <Select
+                                                            value={field.value}
+                                                            onValueChange={(value) => {
+                                                                field.onChange(value); 
+                                                            }}
+                                                            disabled={!selectedCityId}
+                                                        >
+                                                            <FormControl>
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
+                                                                    <SelectValue placeholder="Chọn phường / xã" />
+                                                                </SelectTrigger>
+                                                            </FormControl>
+
+                                                            <SelectContent className="max-h-[240px]">
+                                                                <SelectViewport
+                                                                    className="max-h-[240px] overflow-y-auto"
+                                                                    onScroll={(e) => {
+                                                                        const target = e.currentTarget;
+                                                                        const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+                                                                        if (isNearBottom) {
+                                                                            loadMoreWard();
+                                                                        }
+                                                                    }}
+                                                                >
+                                                                    {wards.map((w) => (
+                                                                        <SelectItem key={w.id} value={w.name}>
+                                                                            {w.name}
+                                                                        </SelectItem>
+                                                                    ))}
+
+                                                                    {loadingWard && (
+                                                                        <div className="p-2 text-center text-sm text-gray-400">
+                                                                            Loading...
+                                                                        </div>
+                                                                    )}
+                                                                </SelectViewport>
+                                                            </SelectContent>
+                                                        </Select>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name="address"
+                                                render={({ field, fieldState }) => (
+                                                    <FormItem>
+                                                        <FormControl>
+                                                            <div className="relative">
+                                                                <div className="absolute left-3 top-3.5 z-20">
+                                                                    <Image
+                                                                        src={appImages.iconPhoneLogin}
+                                                                        alt="phone"
+                                                                        width={16}
+                                                                        height={16}
+                                                                    />
+                                                                </div>
+
+                                                                <Input
+                                                                    {...field}
+                                                                    placeholder="Số nhà, tên đường..."
+                                                                    className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                    ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                                />
+                                                            </div>
+                                                        </FormControl>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                        </div>
+                                        {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
+                                            Google Map placeholder
+                                        </div> */}
+                                        <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
+                                            <iframe
+                                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
+                                                width="100%"
+                                                height="100%"
+                                                style={{ border: 0 }}
+                                                allowFullScreen
+                                                loading="lazy"
+                                                referrerPolicy="no-referrer-when-downgrade"
+                                                title="Google Map"
+                                                className="w-full h-full"
+                                            />
+                                        </div>
+                                        {/* <AddressMap /> */}
+                                        <FormField
+                                            control={form.control}
+                                            name="type"
+                                            render={({ field }) => (
+                                                <FormItem>
+                                                    <p className="text-sm font-medium !m-0">Loại địa chỉ</p>
+                                                    <CornerTagSelector
+                                                        tags={addressTypes}
+                                                        value={field.value}
+                                                        onChange={field.onChange}
+                                                        iconCheck={appImages.iconCheck.src}
                                                     />
-                                                </FormControl>
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="isDefault"
+                                            render={({ field }) => (
+                                                <FormItem className="flex items-center gap-2 mt-1">
+                                                    <FormControl>
+                                                        <CustomCheckbox
+                                                            checked={field.value}
+                                                            onCheckedChange={field.onChange}
+                                                        />
+                                                    </FormControl>
 
-                                                <label
-                                                    className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
-                                                    onClick={() => field.onChange(!field.value)}
-                                                >
-                                                    Đặt làm địa chỉ mặc định
-                                                </label>
+                                                    <label
+                                                        className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
+                                                        onClick={() => field.onChange(!field.value)}
+                                                    >
+                                                        Đặt làm địa chỉ mặc định
+                                                    </label>
 
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <div className="flex gap-3 justify-end pt-2">
-                                        <button
-                                            type="button"
-                                            onClick={onClose}
-                                            className="px-4 py-2 border rounded-[8px]"
-                                        >
-                                            Hủy
-                                        </button>
-
-                                        <Button
-                                            type="submit"
-                                            loading={isSubmit}
-                                            className="px-4 py-2 bg-[#EB5E25] hover:bg-[#EB5E25] hover:opacity-85 text-white rounded-[8px]"
-                                        >
-                                            Lưu địa chỉ
-                                        </Button>
-                                    </div>
-                                </form>
-                            </Form>
+                                                </FormItem>
+                                            )}
+                                        />
+                                    </form>
+                                </Form>
+                            </div>
+                            <div className="shrink-0 px-6 py-4 bg-white">
+                                <div className="flex justify-end gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="h-10 px-5 rounded-[8px] border border-[#EB5E25] text-[#EB5E25]"
+                                    >
+                                        Hủy
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        onClick={form.handleSubmit(onSubmit)}
+                                        className="h-10 px-5 rounded-[8px] bg-[#EB5E25] text-white"
+                                    >
+                                        Lưu địa chỉ
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </motion.div>
                 </>

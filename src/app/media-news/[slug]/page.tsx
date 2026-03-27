@@ -14,6 +14,7 @@ import Content18 from '@/views/News/BlogPages/Content18';
 import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
+import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
@@ -64,9 +65,13 @@ const routeConfig: Record<
   'mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao': {
     component: Content18
   },
+  'dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong': {
+    component: Content16
+  },
   'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
     component: Content15,
   },
+
 
 
 }

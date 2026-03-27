@@ -1,6 +1,7 @@
 "use client";
 
 import { getProductList } from "@/actions/product";
+import SpinLoader from "@/components/loading/SpinLoader";
 import ProductCard from "@/components/products/ProductCard";
 import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
 import { ProductInterface } from "@/interface/product";
@@ -9,8 +10,9 @@ import Banner from "./components/Banner";
 
 export default function HomePage() {
   const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
-  const [productsCampaign, setProductCampaign] = useState<ProductInterface[] | undefined>([]);
+  const [productsCampaign, setProductCampaign] = useState<ProductInterface[] | undefined>(undefined);
   const [loading, setLoading] = useState(false);
+  const [isDelayDone, setIsDelayDone] = useState(false);
   const [loadingCampaign, setLoadingCampaign] = useState(false);
   const [hasFetched, setHasFetched] = useState(false);
   const [categoryId, setCategoryId] = useState<number | null>(null);
@@ -87,40 +89,52 @@ export default function HomePage() {
     fetchProduct();
   }, [categoryId]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsDelayDone(true);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+  const isDataReady = productsCampaign && productsCampaign.length > 0;
+  const showLoader = !isDelayDone || !isDataReady;
+
   return (
-    <main className="w-full bg-[#FFF8F5] min-h-screen">
-      <div className="flex flex-col gap-10 py-4">
-        <section id="banner">
-          <Banner />
-        </section>
-
-        <div className="container-page flex flex-col gap-10 py-4">
-          <section id="product-campaign">
-            <ProductCard
-              title="Campaign"
-              isDirectList
-              data={productsCampaign}
-              isLoading={loadingCampaign}
-            />
+    <>
+      <main className="w-full bg-[#FFF8F5] min-h-screen">
+        <div className="flex flex-col gap-10 py-4">
+          <section id="banner">
+            <Banner />
           </section>
 
-          <section id="product-egg" ref={sectionRef}>
-            <ProductCard
-              title="Egg Gallery"
-              showTag
-              showSeeMore
-              isDirect
-              isLoading={loading}
-              data={products}
-              onChangeCategory={setCategoryId}
-            />
-          </section>
+          <div className="container-page flex flex-col gap-10 py-4">
+            <section id="product-campaign">
+              <ProductCard
+                title="Campaign"
+                isDirectList
+                data={productsCampaign}
+                isLoading={loadingCampaign}
+              />
+            </section>
 
-          <section id="why-choose-pinky-egg">
-            <WhyChoosePinky />
-          </section>
+            <section id="product-egg" ref={sectionRef}>
+              <ProductCard
+                title="Egg Gallery"
+                showTag
+                showSeeMore
+                isDirect
+                isLoading={loading}
+                data={products}
+                onChangeCategory={setCategoryId}
+              />
+            </section>
+            <section id="why-choose-pinky-egg">
+              <WhyChoosePinky />
+            </section>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+      <SpinLoader visible={showLoader} text="Mebifarm" />
+    </>
   );
 }

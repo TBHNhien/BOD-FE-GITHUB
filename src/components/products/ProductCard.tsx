@@ -104,7 +104,7 @@ const ProductCard = (props: Props) => {
                 ) : (
                     <>
                         <div
-                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1280:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
+                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1440:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
                                 isRefetching ? "opacity-60" : "opacity-100"
                             }`}
                         >
@@ -125,7 +125,7 @@ const ProductCard = (props: Props) => {
                                             }}
                                         >
                                             <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">
-                                                {calculateDiscountPercent(item.sellingPrice, item.discount)} %
+                                                {calculateDiscountPercent(item.sellingPrice, item.discount)}%
                                             </span>
                                             <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">
                                                 GIẢM
