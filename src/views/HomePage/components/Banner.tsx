@@ -17,7 +17,7 @@ const banners = [
 
 export default function Banner() {
   return (
-    <div className="w-full max-w-full md:w-full md:max-w-[1280px] mx-auto px-0 md:px-4 2xl:px-0">
+      <div className="w-full max-w-full md:w-full md:max-w-[1280px] mx-auto pt-4 pb-4">
       <Swiper
         modules={[Pagination, Autoplay]}
         spaceBetween={24}
@@ -45,7 +45,7 @@ export default function Banner() {
           },
           1024: {
             slidesPerView: 3,
-            spaceBetween: 24,
+            spaceBetween: 16,
             centeredSlides: false,
           },
         }}

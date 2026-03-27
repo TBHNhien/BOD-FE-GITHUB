@@ -104,7 +104,7 @@ const ProductCard = (props: Props) => {
                 ) : (
                     <>
                         <div
-                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1280:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
+                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1440:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
                                 isRefetching ? "opacity-60" : "opacity-100"
                             }`}
                         >
@@ -113,7 +113,7 @@ const ProductCard = (props: Props) => {
                                 key={item.id}
                                 className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] ${cardClassName}`}
                             >
-                                <div className="relative w-full">
+                                <div className="relative w-full aspect-square overflow-hidden">
                                     {item.discount !== 0 && (
                                         <div
                                             className={`absolute -top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
@@ -125,7 +125,7 @@ const ProductCard = (props: Props) => {
                                             }}
                                         >
                                             <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">
-                                                {calculateDiscountPercent(item.sellingPrice, item.discount)} %
+                                                {calculateDiscountPercent(item.sellingPrice, item.discount)}%
                                             </span>
                                             <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">
                                                 GIẢM
@@ -133,11 +133,11 @@ const ProductCard = (props: Props) => {
                                         </div>
                                         )
                                     }
-                                    <Link href={`/product/${item.slug}`} className="block w-full">
+                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <img
                                             src={item.defaultImageUrl || appImages.egg1.src}
                                             alt="img-product"
-                                            className="block w-full object-cover"
+                                            className="block w-full h-full object-cover"
                                             // style={{ height: `${imageHeight}px` }}
                                             loading="lazy"
                                         />
@@ -154,7 +154,7 @@ const ProductCard = (props: Props) => {
                                     </p>
                                     <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                         {formatPrice(item.sellingPrice - item.discount)}
-                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.discount)} </span>)}
+                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
                                     </p>
                                 </div>
                             </div>

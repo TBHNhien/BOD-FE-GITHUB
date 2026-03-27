@@ -48,12 +48,13 @@ export default function ProductGallery(props: Props) {
                     >
                     {images.map((img, index) => (
                         <SwiperSlide key={index} className="flex h-full items-center justify-center">
-                        <img
-                            src={img.url}
-                            alt="product"
-                            loading="lazy"
-                            className="h-full w-full object-contain"
-                        />
+                            <img
+                                ref={index === activeIndex ? imgRef : null}
+                                src={img.url}
+                                alt="product"
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                            />
                         </SwiperSlide>
                     ))}
                 </Swiper>

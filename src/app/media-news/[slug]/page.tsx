@@ -10,9 +10,13 @@ import Content6 from '@/views/News/BlogPages/Content6';
 import Content5 from '@/views/News/BlogPages/Content5';
 import Content12 from '@/views/News/BlogPages/Content12';
 import Content13 from '@/views/News/BlogPages/Content13';
+import Content18 from '@/views/News/BlogPages/Content18';
+import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
 import Content17 from '@/views/News/BlogPages/Content17';
+import Content16 from '@/views/News/BlogPages/Content16';
+import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
   string,
@@ -47,6 +51,9 @@ const routeConfig: Record<
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5
   },
+  'mebi-farm-hanh-trinh-mang-trung-sach-den-moi-nha':{
+    component: Content14
+  },
   'trung-ga-chan-nuoi-chat-luong-cao-khac-biet-va-an-toan':{
     component: Content11
   },
@@ -58,7 +65,17 @@ const routeConfig: Record<
   },
   'can-canh-khu-chan-nuoi-hon-1-trieu-ga-de-cua-mebi-farm': {
     component: Content17
-  }
+  },
+  'mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao': {
+    component: Content18
+  },
+  'dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong': {
+    component: Content16
+  },
+  'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
+    component: Content15,
+  },
+
 
 
 }

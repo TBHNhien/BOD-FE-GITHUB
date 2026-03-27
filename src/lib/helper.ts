@@ -28,14 +28,21 @@ export function clearCookie(name: string) {
   document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
 }
 
-export const formatDate = (date: Date | string, formatStr = 'PPP') => {
-  // input: "2024-12-24T00:00:00.000000Z"
-  // output: "24/12/2024"
+export const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
 
-  if (!date) return ''
-  const d = new Date(date)
-  return format(d, formatStr)
-}
+  return date.toLocaleDateString('vi-VN');
+};
+
+export const formatTime = (dateString?: string) => {
+  if (!dateString) 
+    return '';
+  const date = new Date(dateString);
+  const hours = date.getHours().toString().padStart(2, '0');
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+  return `${hours}:${minutes}`;
+};
+
 export const getQueryParams = (params: any) =>
   params
     ? Object.entries(params)
@@ -374,7 +381,7 @@ export const calculateDiscountPercent = (sellingPrice: number, discount: number)
   if (!sellingPrice || !discount) 
     return 0;
   const percent = (discount / sellingPrice) * 100;
-  return Math.floor(percent * 100) / 100;
+  return Math.round(percent);
 };
 
 export const calculateOldPrice = (sellPrice: number, discount: number) => {

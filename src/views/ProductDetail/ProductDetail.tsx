@@ -1,7 +1,6 @@
 "use client";
 import { getProductList } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
-import { Loader } from '@/components/loading/loading';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
@@ -14,6 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
+import SpinLoader from '@/components/loading/SpinLoader';
 
 
 interface Props{
@@ -42,9 +42,18 @@ const ProductDetail = (props: Props) => {
     const [total, setTotal] = useState(undefined);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
+    const [showPageLoader, setShowPageLoader] = useState(true);
 
     const sectionRef = useRef<HTMLElement | null>(null);
     const isFetchingRef = useRef(false);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setShowPageLoader(false);
+        }, 1800);
+
+        return () => clearTimeout(timer);
+    }, []);
 
     const fetchProducts = useCallback( async ({ pageParam = 1, categoryParam = categoryId, append = false }: ProductParams) => {
         if (isFetchingRef.current) 
@@ -153,9 +162,6 @@ const ProductDetail = (props: Props) => {
     }, [loading, hasMore, page, fetchProducts, categoryId]);
 
 
-    if(!data)
-        return <Loader />
-
     return (
         <>
             <main className='bg-[#FFF8F5] w-full py-3'>
@@ -190,6 +196,7 @@ const ProductDetail = (props: Props) => {
                     </section>
                 </div>
             </main>
+            <SpinLoader visible={showPageLoader} text="Pinky Egg" />
         </>
     )
 }
