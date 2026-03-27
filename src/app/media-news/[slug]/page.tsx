@@ -18,6 +18,7 @@ import Content17 from '@/views/News/BlogPages/Content17';
 import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 import Content20 from '@/views/News/BlogPages/Content20';
+import Content4 from '@/views/News/BlogPages/Content4';
 
 const routeConfig: Record<
   string,
@@ -33,6 +34,9 @@ const routeConfig: Record<
   },
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
+  },
+  'mebi-group-hanh-trinh-tu-chuan-muc-den-he-sinh-thai-nong-nghiep-ben-vung': {
+    component: Content4
   },
   'mebi-farm-khang-dinh-vi-the-tien-phong-trong-quan-ly-an-toan-thuc-pham-nganh-trung': {
     component: Content10

@@ -7,10 +7,10 @@ import React from 'react'
 const Content4 = () => {
     return (
         <NewsContainer
-            bannerImage={appImages.newsBannerC34.src}
-            bannerTitle='Mebi Group: Hành Trình Từ Chuẩn Mực Đến Hệ Sinh Thái Nông Nghiệp Bền Vững'
-            bannerTime='Tháng 8 27, 2025'
-            bannerRole='Admin'
+            bannerImage={appImages.bannr4i.src}
+            bannerTitle=''
+            bannerTime=''
+            bannerRole=''
         >
 
             <div className='w-full max-w-[921px] rounded-[8px] mx-auto'>
@@ -50,8 +50,8 @@ const Content4 = () => {
 
                         <div className='flex flex-col gap-4 md:gap-[32px] w-full'>
 
-                            <div className='w-full !px-2 !pl-4 md:!pl-6 md:max-h-[196px] border-l-4 border-[#EB5E25] bg-[#FFF8F5]'>
-                                <p className='text-[20px] md:text-[20px] font-bold leading-[22px] md:leading-[28px] text-[#0A0A0A]'>
+                            <div className='w-full !px-2 !pl-4 md:!pl-6 md:max-h-[196px] border-l-4 border-[#EB5E25]'>
+                                <p className='text-[20px] md:text-[20px] font-bold leading-[22px] md:leading-[28px] text-[#737373]'>
                                     Năm 2025 đánh dấu cột mốc quan trọng trong hành trình phát triển của hệ sinh thái
                                     Mebi Group khi Mebi Farm lần thứ ba liên tiếp được vinh danh Doanh nghiệp Xanh
                                     TP.HCM. Thành tựu này cho thấy định hướng phát triển bền vững của doanh nghiệp
