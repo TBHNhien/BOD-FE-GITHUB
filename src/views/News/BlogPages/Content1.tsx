@@ -1,16 +1,9 @@
 'use client'
 
-import React, { useEffect } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
 import { appImages } from '@/constants/appInfo'
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
+import Image from 'next/image'
 
-import Breadcrumb from '@/components/layout/breadcrumb'
-import BannerNews from '@/components/news/components/BannerNews'
 import NewsContainer from '@/components/news/NewsContainer'
-
-import { News_Mocks } from '../data'
 
 const Content1 = () => {
   return (

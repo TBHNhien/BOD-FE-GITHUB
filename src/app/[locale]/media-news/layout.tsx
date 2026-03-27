@@ -1,6 +1,7 @@
 'use client'
 
-import HeaderNavigationWrapper from '@/components/HeaderNavigationWrapper'
+import AboutHeader from '@/components/layout/aboutHeader'
+import Footer from '@/components/layout/footer'
 import PageContainer from '@/components/layout/page-container'
 
 export default function MainLayout({
@@ -10,11 +11,13 @@ export default function MainLayout({
 }) {
   return (
     <div className="min-h-screen flex flex-col">
+      <AboutHeader />
       <main className="w-full flex-1">
-        <HeaderNavigationWrapper>
-          <PageContainer>{children}</PageContainer>
-        </HeaderNavigationWrapper>
+        <PageContainer>
+          {children}
+        </PageContainer>
       </main>
+      <Footer />
     </div>
   )
 }

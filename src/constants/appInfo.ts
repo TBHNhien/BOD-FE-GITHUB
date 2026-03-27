@@ -264,6 +264,19 @@ import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
 import iconHoac from '@/public/images/content/news/blog20/icon.png'
 import bannr4i from '@/public/images/content/news/blog4/banner4i.webp'
 
+import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
+import gallery1 from "@/public/images/content/news/index/gallery1.webp";
+import gallery2 from "@/public/images/content/news/index/gallery2.webp";
+import gallery3 from "@/public/images/content/news/index/gallery3.webp";
+import gallery4 from "@/public/images/content/news/index/gallery4.webp";
+import gallery5 from "@/public/images/content/news/index/gallery5.webp";
+import gallery6 from "@/public/images/content/news/index/gallery6.webp";
+import gallery7 from "@/public/images/content/news/index/gallery7.webp";
+import sayAbout1 from "@/public/images/content/news/index/sayAbout1.webp";
+import sayAbout2 from "@/public/images/content/news/index/sayAbout2.webp";
+import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
+
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -278,12 +291,23 @@ const appImages = {
     momo,
     codPayment,
     clock,
+    gallery1,
+    gallery2,
+    gallery3,
+    gallery4,
+    gallery5,
+    gallery6,
+    gallery7,
+    sayAbout1,
+    sayAbout2,
+    sayAbout3,
     zaloPay,
     shoppepay,
     logoMebiFarm,
     iconMapPin,
     chevronRightCart,
     bgFooter,
+    headerBanner,
     logoFooter,
     checkedCart,
     logoIndustry,
