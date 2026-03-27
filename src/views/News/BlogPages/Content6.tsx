@@ -11,28 +11,28 @@ const Content6 = () => {
     {
       id: 1,
       icons: appImages.iconEggblog,
-      title: 'Gà ăn chay – Không đạm động vật',
+      title: '1. Gà ăn chay – Không đạm động vật',
       description:
         'Gà đẻ trứng Pinky được nuôi bằng khẩu phần hoàn toàn thực vật, không sử dụng đạm động vật, giúp quả trứng sạch từ trong ra ngoài.',
     },
     {
       id: 2,
       icons: appImages.iconChartblog,
-      title: 'Đảm bảo chất lượng',
+      title: '2. Đảm bảo chất lượng',
       description:
         ' Xử lý công nghệ Nabel Nhật Bản – khử khuẩn tia UV, giữ nguyên lớp cuticle tự nhiên.',
     },
     {
       id: 3,
       icons: appImages.iconShieldblog,
-      title: 'Tiêu chuẩn quốc tế',
+      title: '3. Tiêu chuẩn quốc tế',
       description:
         'Độ tươi – độ đồng nhất – độ an toàn đạt tiêu chuẩn quốc tế.',
     },
     {
       id: 4,
       icons: appImages.iconHourglassblog,
-      title: 'Minh bạch về nguồn gốc',
+      title: '4. Minh bạch về nguồn gốc',
       description:
         'Hoàn toàn truy xuất nguồn gốc từ nông trại đô thị sinh thái 72ha Mebi Farm.',
     },
@@ -98,7 +98,7 @@ const Content6 = () => {
           {/* container 3 */}
           <div className="grid gap-10 py-4 md:grid-cols-[1.2fr_1fr]">
             {/* left */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               <div className="relative aspect-[456/506] w-full overflow-hidden rounded-[5px]">
                 <Image
                   src={appImages.blog6Container2}
@@ -107,10 +107,10 @@ const Content6 = () => {
                   className="object-cover"
                 />
               </div>
-              <h2 className="text-lg font-bold text-[#0A0A0A]">
+              <h2 className="text-lg font-bold leading-[28px] text-[#0A0A0A]">
                 Real Food – thực phẩm thật cho sức khỏe cộng đồng
               </h2>
-              <div className="space-y-4 text-base leading-relaxed text-gray-700">
+              <div className="space-y-3 text-base leading-[24px] text-[#0A0A0A]">
                 <p>
                   Đây không chỉ là sự đồng hành của một nguyên liệu, mà là bước
                   tiến quan trọng của nông nghiệp Việt Nam: Pinky Egg – từ nông
@@ -134,7 +134,7 @@ const Content6 = () => {
             </div>
 
             {/* right */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               <div className="relative aspect-[354/236] w-full overflow-hidden rounded-[5px]">
                 <Image
                   src={appImages.newsBannerC36}
@@ -144,7 +144,7 @@ const Content6 = () => {
                 />
               </div>
 
-              <h3 className="text-lg font-bold text-[#0A0A0A]">
+              <h3 className="text-lg font-bold leading-[28px] text-[#0A0A0A]">
                 Với tiêu chí ngon – sạch – chuẩn mực, Pinky Egg được các đầu bếp
                 Michelin đánh giá cao nhờ:
               </h3>
@@ -155,7 +155,7 @@ const Content6 = () => {
                     key={item.id}
                     className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-[#EB5E25] p-4"
                   >
-                    <div className="h-6 w-6 text-[#EB5E25]">
+                    <div className="text-[#EB5E25]">
                       <Image
                         src={item.icons}
                         alt="cart"
@@ -163,10 +163,12 @@ const Content6 = () => {
                         height={20}
                       />
                     </div>
-                    <h4 className="text-sm font-bold text-[#EB5E25]">
+                    <h4 className="text-sm font-bold leading-[20px] text-[#EB5E25]">
                       {item.title}
                     </h4>
-                    <p className="text-sm text-[#0A0A0A]">{item.description}</p>
+                    <p className="text-xs leading-[16px] text-[#0A0A0A]">
+                      {item.description}
+                    </p>
                   </div>
                 ))}
               </div>

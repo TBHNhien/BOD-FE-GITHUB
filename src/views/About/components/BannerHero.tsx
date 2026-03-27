@@ -10,7 +10,7 @@ interface Props {
   scrollToDiscover: () => void
 }
 
-const unionVariants:Variants = {
+const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
   visible: {
     opacity: 1,
@@ -19,7 +19,7 @@ const unionVariants:Variants = {
   },
 }
 
-const eggVariants:Variants = {
+const eggVariants: Variants = {
   hidden: { opacity: 0, scale: 0.9, y: 72 },
   visible: {
     opacity: 1,
@@ -56,9 +56,9 @@ const BannerHero = (props: Props) => {
   return (
     <div
       ref={ref}
-      className="relative flex min-h-[454px] w-full flex-col bg-white lg:h-[min(calc(100svh-64px),970px)] lg:min-h-0 lg:overflow-hidden xl:h-[min(calc(100svh-100px),970px)]"
+      className="relative flex min-h-[454px] w-full flex-col bg-white lg:h-screen xl:h-screen"
     >
-      <div className="relative z-10 h-[268px] overflow-hidden lg:h-[44%] lg:flex-none">
+      <div className="relative z-10 h-[332px] overflow-hidden lg:h-[44%] lg:flex-none">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"
@@ -137,7 +137,7 @@ const BannerHero = (props: Props) => {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[268px] z-20 h-[10px] w-full -translate-y-1/2 bg-gradient-to-b from-white/50 via-white/20 to-transparent backdrop-blur-[4px] lg:top-[44%] lg:h-[14px]"
+        className="pointer-events-none absolute left-0 top-[332px] z-20 h-[10px] w-full -translate-y-1/2 bg-gradient-to-b from-white/50 via-white/20 to-transparent backdrop-blur-[4px] lg:top-[44%] lg:h-[14px]"
       >
         <div className="absolute inset-x-0 top-1/2 h-[1px] -translate-y-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
       </div>
@@ -147,15 +147,17 @@ const BannerHero = (props: Props) => {
           backgroundImage: `url(${appImages.bgMark.src})`,
         }}
       >
-        <div className="absolute left-1/2 top-[60px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[152px] lg:top-[clamp(28px,8vh,130px)] lg:pt-6 lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)]">
-          <div className="inline-flex h-fit w-[270px] items-center justify-center gap-1 rounded-br-[40px] rounded-tl-[40px] bg-white/85 p-4 lg:h-auto lg:w-auto lg:gap-3 lg:bg-white/85
-           lg:px-[30px] lg:py-3">
+        <div className="absolute left-1/2 top-[120px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[170px] lg:top-[clamp(28px,8vh,130px)] lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)] lg:!pt-10">
+          <div
+            className="inline-flex h-fit w-[270px] items-center justify-center gap-1 rounded-br-[40px] rounded-tl-[40px] bg-white/85 p-4 lg:h-auto lg:w-auto lg:gap-3 lg:bg-white/85
+           lg:px-[30px] lg:py-3"
+          >
             <span className="flex h-[66px] w-[238px] animate-fade-up items-center justify-center text-center text-[24px] font-bold italic text-[#028037] lg:h-auto lg:w-auto lg:text-[30px] lg:font-bold lg:leading-[38px]">
               {t('banner_title')}
             </span>
           </div>
           <button
-            className="flex h-[48px] w-[283px] translate-y-2 items-center justify-center gap-2 rounded-[40px] border-[2px] border-white bg-gradient-to-b from-[#FF804D] to-[#FF4900] px-6 py-2 transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl hover:brightness-110 lg:!text-2xl lg:h-[clamp(60px,6.5vw,56px)] lg:w-[min(44vw,383px)] lg:translate-y-0 lg:border-4 lg:bg-gradient-to-r lg:px-[clamp(28px,3vw,40px)] lg:py-4"
+            className="flex h-[48px] w-[283px] translate-y-2 items-center justify-center gap-2 rounded-[40px] border-[2px] border-white bg-gradient-to-b from-[#FF804D] to-[#FF4900] px-6 transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl hover:brightness-110 lg:h-[clamp(60px,6.5vw,56px)] lg:w-[min(44vw,383px)] lg:translate-y-0 lg:border-4 lg:bg-gradient-to-r lg:px-[clamp(28px,3vw,40px)] lg:py-4 lg:!text-2xl"
             onClick={scrollToDiscover}
           >
             <h3 className="text-[16px] font-bold leading-none text-white lg:text-[clamp(24px,2.4vw,24px)]">

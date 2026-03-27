@@ -38,12 +38,12 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
     const navLinks = [
         { href: "/about", label: t('green_farm') },
         { href: "/food", label: t('healthy_food') },
-        { href: "/nutrition", label: t('nutrition') },
-        { href: "/contact", label: t('contact') },
-        { href: "/distributor", label: t('distributor') },
-        { href: "/partner", label: t('partner') },
         { href: "/news", label: t('news') },
-        { href: "/career", label: t('recruitment') },
+        { href: "/contact", label: t('contact') },
+        // { href: "/nutrition", label: t('nutrition') },
+        // { href: "/distributor", label: t('distributor') },
+        // { href: "/partner", label: t('partner') },
+        // { href: "/career", label: t('recruitment') },
     ];
 
     return (
@@ -80,7 +80,9 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
                                             key={link.href}
                                             href={link.href}
                                             onClick={() => onOpenChange(false)}
-                                            className="py-3 px-4 rounded-lg text-[#EB5E25] font-medium text-base hover:bg-[#EB5E25] hover:text-white transition-all duration-200"
+                                            className="py-3 px-4 rounded-lg text-[#EB5E25] font-medium text-sm transition-all duration-200 
+                                                        border border-transparent 
+                                                        hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                         >
                                             {link.label}
                                         </Link>

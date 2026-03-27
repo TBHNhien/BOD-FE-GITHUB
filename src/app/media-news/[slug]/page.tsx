@@ -15,8 +15,11 @@ import Content18 from '@/views/News/BlogPages/Content18';
 import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
+import Content17 from '@/views/News/BlogPages/Content17';
 import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
+import Content20 from '@/views/News/BlogPages/Content20';
+import Content4 from '@/views/News/BlogPages/Content4';
 
 const routeConfig: Record<
   string,
@@ -32,6 +35,9 @@ const routeConfig: Record<
   },
   'lam-ra-thuc-pham-sach-la-bon-phan-nha-san-xuat': {
     component: Content3
+  },
+  'mebi-group-hanh-trinh-tu-chuan-muc-den-he-sinh-thai-nong-nghiep-ben-vung': {
+    component: Content4
   },
   'mebi-farm-khang-dinh-vi-the-tien-phong-trong-quan-ly-an-toan-thuc-pham-nganh-trung': {
     component: Content10
@@ -63,9 +69,11 @@ const routeConfig: Record<
   '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
     component: Content13
   },
-  'trang-trai-nuoi-ga-mai-de-trung-mebi-farm-cong-nghe-nhat-ban-bat-dau-hoan-thien':
-  {
+  'trang-trai-nuoi-ga-mai-de-trung-mebi-farm-cong-nghe-nhat-ban-bat-dau-hoan-thien': {
     component: Content19,
+  },
+  'can-canh-khu-chan-nuoi-hon-1-trieu-ga-de-cua-mebi-farm': {
+    component: Content17
   },
   'mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao': {
     component: Content18
@@ -76,7 +84,10 @@ const routeConfig: Record<
   'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
     component: Content15,
   },
-
+   'khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm': {
+    component: Content20,
+  },
+  
 
 }
 
