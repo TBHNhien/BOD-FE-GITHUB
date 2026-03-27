@@ -171,8 +171,8 @@ export default function Header() {
             </div>
           </div>
         ) : (
-          <div className="w-full flex flex-col px-4">
-            <div className="w-full border-b border-[#E5E5E5]">
+          <div className="w-full flex flex-col">
+            <div className="w-full border-b border-[#E5E5E5] px-4">
 
               <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex items-center gap-4">
 
@@ -277,8 +277,8 @@ export default function Header() {
             </div>
 
             {!isAffiliatePage && (
-              <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3">
-                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0">
+              <div className="w-full max-w-[1280px]  mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2 lg:px-0">
+                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0 h-[44px]">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}

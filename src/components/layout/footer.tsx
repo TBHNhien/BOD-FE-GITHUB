@@ -56,7 +56,7 @@ const Footer = () => {
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Câu chuyện về Mebi Farm</h4>
             <Link
-              className="font-nunito text-sm font-normal text-white"
+              className="font-nunito text-sm font-normal text-white inline-block"
               href="/about"
             >
               Về chúng tôi
@@ -75,7 +75,7 @@ const Footer = () => {
           <div className="space-y-1 xl1440:!w-[236.8px] xl1440:!h-[140px]">
             <h4 className="text-[#ffffff] text-sm font-bold">Truyền thông</h4>
             <Link
-              className="font-nunito text-sm font-normal text-white"
+              className="font-nunito text-sm font-normal text-white inline-block"
               href="/media-news"
             >
               Truyền thông báo chí
