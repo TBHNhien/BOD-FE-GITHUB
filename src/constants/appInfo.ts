@@ -215,7 +215,7 @@ import iconChartblog from "@/public/images/content/news/icon/chart.png";
 import iconShieldblog from "@/public/images/content/news/icon/shield.png";
 import iconHourglassblog from "@/public/images/content/news/icon/hourglass.png";
 import bannerBlog14 from "@/public/images/content/news/blog14/bannerBlog14.webp";
-
+import clock from "@/public/images/icon/cart/Clock.png";
 import iconCrown from "@/public/images/content/news/icon/crown.png";
 import iconDroplets from "@/public/images/content/news/icon/droplets.png";
 import iconEggFried from "@/public/images/content/news/icon/eggfried.png";
@@ -230,8 +230,24 @@ import blog19Container2 from "@/public/images/content/news/blog19/container2.web
 import iconRobot from "@/public/images/content/news/icon/robot.png";
 import iconSettings from "@/public/images/content/news/icon/settings.png";
 import iconSoftware from "@/public/images/content/news/icon/software.png";
+import blog18Banner from "@/public/images/content/news/blog18/banner18.webp";
+import blog18Container1 from "@/public/images/content/news/blog18/container1.webp";
+import blog18Container2 from "@/public/images/content/news/blog18/container2.webp";
+import bannerBlog16 from "@/public/images/content/news/blog16/bannerBlog16.webp";
+import image1Blog16 from "@/public/images/content/news/blog16/image1Blog16.webp";
+import image2Blog16 from "@/public/images/content/news/blog16/image2Blog16.webp";
+import image3Blog16 from "@/public/images/content/news/blog16/image3Blog16.webp";
+import image4Blog16 from "@/public/images/content/news/blog16/image4Blog16.webp";
+import image5Blog16 from "@/public/images/content/news/blog16/image5Blog16.webp";
+import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
+import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
+import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
+import lllustrations from "@/public/images/icon/cart/lllustrations.png";
+import chevronRightCart from "@/public/images/icon/cart/chevronRightCart.png";
+import checkedCart from "@/public/images/icon/cart/checkedCart.png";
+import iconCopyGrey from "@/public/images/icon/iconCopyGrey.png";
 
-const color = "#FF8500"
+const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
 const eggPinkVideo = "/video/kiem-tra-trung.mp4";
@@ -240,15 +256,19 @@ const appImages = {
     iconSearch,
     grab,
     xanhSM,
+    lllustrations,
     ahamove,
     momo,
     codPayment,
+    clock,
     zaloPay,
     shoppepay,
     logoMebiFarm,
     iconMapPin,
+    chevronRightCart,
     bgFooter,
     logoFooter,
+    checkedCart,
     logoIndustry,
     cod,
     masterCard,
@@ -267,6 +287,7 @@ const appImages = {
     discount,
     iconCheck,
     iconShield,
+    iconCopyGrey,
     iconTruck,
     iconGift,
     iconClock,
@@ -478,6 +499,19 @@ const appImages = {
     iconSettings,
     iconSoftware,
 
+    blog18Banner,
+    blog18Container1,
+    blog18Container2,
+    bannerBlog16,
+    image1Blog16,
+    image2Blog16,
+    image3Blog16,
+    image4Blog16,
+    image5Blog16,
+    
+    blog15Banner,
+    blog15Container1,
+    blog15Container2,
 
 }
 
@@ -496,6 +530,37 @@ const TAGS = [
     "Omega-3",
 ];
 
+const TAB_CONFIG = [
+    { 
+        key: "all", 
+        label: "Tất cả" 
+    },
+    { 
+        key: "pending", 
+        label: "Chờ xác nhận" 
+    },
+    { 
+        key: "preparing", 
+        label: "Đang soạn" 
+    },
+    { 
+        key: "shipping", 
+        label: "Đang giao" 
+    },
+    { 
+        key: "done", 
+        label: "Hoàn thành" 
+    },
+    { 
+        key: "cancelled", 
+        label: "Đã hủy" 
+    },
+    { 
+        key: "return", 
+        label: "Đổi/Trả" 
+    },
+] as const;
+
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
     momo: momo.src,
@@ -511,10 +576,12 @@ const TRANSPORT: Record<string, string> = {
 
 
 export {
-    appImages,
-    appVideo,
-    color,
-    PAYMENT_ICONS,
-    TAGS,
-    TRANSPORT
+    appImages, 
+    appVideo, 
+    color, 
+    PAYMENT_ICONS, 
+    TAGS, 
+    TRANSPORT,
+    TAB_CONFIG
 };
+

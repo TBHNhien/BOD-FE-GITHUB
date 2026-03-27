@@ -15,6 +15,7 @@ import VoucherCart from './components/Voucher';
 import { removeCartItemAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
+import SpinLoader from '@/components/loading/SpinLoader';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -26,9 +27,9 @@ const Cart = () => {
   })
   }, [setCrumb])
 
-  const [cartItems, setCartItems] = useState(mockCartItems)
   const [openModal, setOpenModal] = useState(false)
   const [deleteId, setDeleteId] = useState(null)
+  const [showPageLoader, setShowPageLoader] = useState(true);
   const router = useRouter();
   const {
     data,
@@ -65,6 +66,20 @@ const Cart = () => {
       });
     }
   };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowPageLoader(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if(!data){
+      setShowPageLoader(true)
+    }
+  }, [data])
 
   return (
     <>
@@ -133,6 +148,7 @@ const Cart = () => {
           setOpenModal(false)
         }}
       />
+      <SpinLoader visible={showPageLoader} text='Pinky Egg'/>
     </>
   )   
 }

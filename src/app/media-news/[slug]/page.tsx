@@ -11,8 +11,11 @@ import Content5 from '@/views/News/BlogPages/Content5';
 import Content12 from '@/views/News/BlogPages/Content12';
 import Content13 from '@/views/News/BlogPages/Content13';
 import Content19 from '@/views/News/BlogPages/Content19';
+import Content18 from '@/views/News/BlogPages/Content18';
+import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
+import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
@@ -63,6 +66,15 @@ const routeConfig: Record<
   'trang-trai-nuoi-ga-mai-de-trung-mebi-farm-cong-nghe-nhat-ban-bat-dau-hoan-thien':
   {
     component: Content19,
+  },
+  'mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao': {
+    component: Content18
+  },
+  'dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong': {
+    component: Content16
+  },
+  'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
+    component: Content15,
   },
 
 
