@@ -63,7 +63,7 @@ function BreedingProcess() {
   return (
     <div className="w-full p-[12px] md:p-[40px]">
       <div className="container-page mx-auto flex w-full flex-col items-center gap-8 md:items-start">
-        <div className="mt-2 flex w-full max-w-[231px] flex-col items-center justify-center gap-1 border-b-8 border-[#028037] pb-2 md:max-w-[366px] md:pb-6">
+        <div className="mt-2 flex w-full max-w-[231px] flex-col items-center justify-center gap-1 border-b-8 border-[#028037] pb-2 md:max-w-[360px]">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -79,7 +79,7 @@ function BreedingProcess() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col md:flex-row justify-between gap-5"
+          className="flex flex-col justify-between gap-5 md:flex-row"
         >
           {steps.map((step) => (
             <motion.div
@@ -91,24 +91,24 @@ function BreedingProcess() {
                 transition: { duration: 0.25, ease: 'easeOut' },
               }}
               whileTap={{ scale: 0.99 }}
-              className={`group flex w-full flex-col justify-between gap-6 cursor-pointer rounded-[8px] border border-[#DEE4ED] bg-[#F7FAFD] p-3 xl:mx-auto`}
+              className={`group flex w-full cursor-pointer flex-col justify-between gap-6 rounded-[8px] border border-[#DEE4ED] bg-[#F7FAFD] p-3 xl:mx-auto`}
             >
               <div className="flex w-full flex-col gap-2">
                 <div className="inline-flex h-8 w-fit items-center gap-1 rounded-[4px] border-l-4 border-[#028037] bg-white px-3 py-1 lg:h-[32px] lg:px-3">
-                  <h3 
-                    className="whitespace-nowrap bg-gradient-to-t cursor-pointer from-[#028037] to-[#029741] bg-clip-text text-base font-bold leading-[20px] text-transparent md:text-sm"
-                  >
+                  <h3 className="cursor-pointer whitespace-nowrap bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-base font-bold leading-[20px] text-transparent md:text-sm">
                     {step.title}
                   </h3>
                 </div>
-      
-                <p className="w-full whitespace-pre-line text-sm font-normal cursor-pointer leading-[22px] text-[#0F172A] lg:group-hover:line-clamp-none lg:line-clamp-4">
+
+                <p className="w-full cursor-pointer whitespace-pre-line text-sm font-normal leading-[22px] text-[#0F172A] lg:line-clamp-4 lg:group-hover:line-clamp-none">
                   {step.desc}
                 </p>
               </div>
 
-              <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 
-                md:transition-all md:duration-1000 md:group-hover:opacity-0 md:group-hover:h-0">
+              <div
+                className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 
+                md:transition-all md:duration-1000 md:group-hover:h-0 md:group-hover:opacity-0"
+              >
                 <Image
                   src={step.img}
                   alt={step.title}

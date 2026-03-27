@@ -37,7 +37,7 @@ const ProductCard = (props: Props) => {
         title,
         data,
         cardClassName = "min-w-[167px] lg:min-w-[302px]",
-        discountClassName = "w-[40px] lg:w-[54px] h-[60px] lg:h-[80px]",
+        discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
         imageHeight = !isMobile ? 302 : 167.5,

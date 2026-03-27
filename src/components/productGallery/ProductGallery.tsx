@@ -82,7 +82,7 @@ export default function ProductGallery(props: Props) {
                 </button>
             </div>
 
-            <div className="flex gap-2 overflow-auto">
+            <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {images.map((img, index) => {
                     const active = index === activeIndex;
 
@@ -90,7 +90,7 @@ export default function ProductGallery(props: Props) {
                         <button
                             key={index}
                             onClick={() => swiperRef.current?.slideToLoop(index)}
-                            className={`relative md:w-[80px] md:h-[80px] w-[40px] h-[40px] rounded-[8px] overflow-hidden border ${
+                            className={`relative w-[80px] h-[80px] shrink-0 rounded-[8px] overflow-hidden border ${
                                 active ? "border-[#EB5E25]" : "border-[#E5E5E5] hover:border-[#EB5E25]"
                             }`}
                         >

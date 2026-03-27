@@ -78,13 +78,14 @@ const Content1 = () => {
           </div>
           <div className="flex flex-col">
             <p className="text-sm leading-[22px] text-[#0A0A0A] md:text-base md:leading-6">
-              Mặt khác, chúng ta cần phối hợp với các Hiệp hội ngành hàng và các
-              đơn vị truyền thông để tuyên truyền giúp người tiêu dùng nâng cao
-              nhận thức và hưởng ứng xu hướng tiêu dùng xanh, có trách nhiệm
-              bằng cách lựa chọn các sản phẩm chăn nuôi tử tế và thân thiện môi
-              trường. Khi mọi người cùng chung tay, thực hiện được những điều
-              đó, chúng ta sẽ góp phần đưa ngành chăn nuôi trở thành ngành sản
-              xuất xanh và phát triển bền vững.
+              Chuyến thăm và làm việc tại Mebi Farm thể hiện sự quan tâm của
+              VCCI ĐBSCL đối với các mô hình nông nghiệp công nghệ cao, sản xuất
+              minh bạch và phát triển theo định hướng kinh tế xanh – tuần hoàn.
+              Ông Nguyễn Phương Lam đánh giá cao tinh thần đầu tư bài bản, tư
+              duy quản trị hiện đại và định hướng phát triển bền vững của Mebi
+              Farm, đặc biệt trong bối cảnh nông nghiệp Việt Nam đang đứng trước
+              yêu cầu chuyển đổi xanh, nâng cao tiêu chuẩn và hội nhập sâu vào
+              chuỗi giá trị toàn cầu.
             </p>
           </div>
         </div>

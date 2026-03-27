@@ -8,6 +8,7 @@ import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 import { addOrUpdateCartAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductInfo from './Components/ProductInfo';
@@ -32,6 +33,7 @@ const ProductDetail = (props: Props) => {
     const auth = useSelector((state: RootState) => state.auth.user);
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
+    const router = useRouter();
 
     const PAGE_SIZE = 12;
 
@@ -150,6 +152,29 @@ const ProductDetail = (props: Props) => {
         dispatch
     ]);
 
+    const handleBuyNow = useCallback(async(id: number, quantity: number) => {
+        const imgRef = (window as any).__productImgRef;
+        const cartRef = (window as any).__cartRef;
+        if(!auth){
+            dispatch(openLogin());
+            return;
+        }
+        try {
+            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
+            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
+            if (imgRef.current && cartRef.current) {
+                animateFlyToCart(imgRef.current, cartRef.current);
+            }
+            router.push('/cart');
+        } catch (error) {
+            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
+        }
+    }, [
+        auth,
+        dispatch,
+        router
+    ]);
+
     const handleSeeMore = useCallback(async () => {
         if (loading || !hasMore) 
             return;
@@ -167,17 +192,18 @@ const ProductDetail = (props: Props) => {
             <main className='bg-[#FFF8F5] w-full py-3'>
                 <div className='container-page py-3 flex flex-col gap-5'>
                     <Breadcrumb />
-                    <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-8  flex flex-col md:flex-row md:gap-10 gap-4">
-                        <div className='w-full md:w-[50%] md:p-0 p-4 pb-0'>
+                    <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-8  flex flex-col md:flex-row md:justify-between md:gap-10 gap-4">
+                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pb-0'>
                             <ProductGallery 
                                 images={data.basicInfo.images} 
                             />
                         </div>
-                        <div className='w-full md:w-[50%] md:p-0 p-4 pt-0'>
+                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pt-0'>
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
                                 onAddToCart={handleAddToCart}
+                                onBuyNow={handleBuyNow}
                             />
                         </div>
                     </section>  
