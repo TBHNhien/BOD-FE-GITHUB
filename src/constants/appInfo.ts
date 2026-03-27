@@ -244,6 +244,7 @@ import bannr20i from '@/public/images/content/news/blog20/banner20i.webp'
 import bannr201 from '@/public/images/content/news/blog20/banner201.webp'
 import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
 import iconHoac from '@/public/images/content/news/blog20/icon.png'
+import bannr4i from '@/public/images/content/news/blog4/banner4i.webp'
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -508,6 +509,8 @@ const appImages = {
     bannr201,
     bannr202,
     iconHoac,
+
+    bannr4i,
 
 }
 
