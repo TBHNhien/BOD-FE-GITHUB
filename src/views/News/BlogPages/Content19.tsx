@@ -6,8 +6,6 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-import { News_Mocks } from '../data'
-
 const Content19 = () => {
   return (
     <NewsContainer
@@ -287,7 +285,7 @@ const Content19 = () => {
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-4 my-6">
+        <div className="my-6 flex w-full flex-col gap-4">
           <div className="flex items-start gap-3">
             <div className="shrink-0">
               <Image
