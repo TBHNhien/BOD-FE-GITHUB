@@ -224,6 +224,15 @@ import iconPanFrying from "@/public/images/content/news/icon/panfrying.png";
 import iconThermometerSun from "@/public/images/content/news/icon/thermometersun.png";
 import blog13Banner from "@/public/images/content/news/blog13/banner13.webp";
 import blog13Container from "@/public/images/content/news/blog13/container.webp";
+import blog18Banner from "@/public/images/content/news/blog18/banner18.webp";
+import blog18Container1 from "@/public/images/content/news/blog18/container1.webp";
+import blog18Container2 from "@/public/images/content/news/blog18/container2.webp";
+import bannerBlog16 from "@/public/images/content/news/blog16/bannerBlog16.webp";
+import image1Blog16 from "@/public/images/content/news/blog16/image1Blog16.webp";
+import image2Blog16 from "@/public/images/content/news/blog16/image2Blog16.webp";
+import image3Blog16 from "@/public/images/content/news/blog16/image3Blog16.webp";
+import image4Blog16 from "@/public/images/content/news/blog16/image4Blog16.webp";
+import image5Blog16 from "@/public/images/content/news/blog16/image5Blog16.webp";
 import blog15Banner from "@/public/images/content/news/blog15/banner15.webp";
 import blog15Container1 from "@/public/images/content/news/blog15/container1.webp";
 import blog15Container2 from "@/public/images/content/news/blog15/container2.webp";
@@ -231,6 +240,10 @@ import lllustrations from "@/public/images/icon/cart/lllustrations.png";
 import chevronRightCart from "@/public/images/icon/cart/chevronRightCart.png";
 import checkedCart from "@/public/images/icon/cart/checkedCart.png";
 import iconCopyGrey from "@/public/images/icon/iconCopyGrey.png";
+import bannr20i from '@/public/images/content/news/blog20/banner20i.webp'
+import bannr201 from '@/public/images/content/news/blog20/banner201.webp'
+import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
+import iconHoac from '@/public/images/content/news/blog20/icon.png'
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -477,10 +490,24 @@ const appImages = {
     iconThermometerSun,
     blog13Banner,
     blog13Container,
+    blog18Banner,
+    blog18Container1,
+    blog18Container2,
+    bannerBlog16,
+    image1Blog16,
+    image2Blog16,
+    image3Blog16,
+    image4Blog16,
+    image5Blog16,
+    
     blog15Banner,
     blog15Container1,
     blog15Container2,
 
+    bannr20i,
+    bannr201,
+    bannr202,
+    iconHoac,
 
 }
 
@@ -553,4 +580,3 @@ export {
     TRANSPORT,
     TAB_CONFIG
 };
-
