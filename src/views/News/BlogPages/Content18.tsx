@@ -1,0 +1,116 @@
+'use client'
+
+import React from 'react'
+import Image from 'next/image'
+import { appImages } from '@/constants/appInfo'
+
+import NewsContainer from '@/components/news/NewsContainer'
+
+const Content18 = () => {
+  return (
+    <NewsContainer
+      bannerImage={appImages.blog18Banner.src}
+      bannerTitle=""
+      bannerTime=""
+      bannerRole=""
+    >
+      <div>
+        <h1 className="text-[40px] font-black uppercase">
+          Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao
+        </h1>
+        <div className="flex items-center gap-4 border-b py-4">
+          <div className="flex items-center gap-2">
+            <Image
+              src={appImages.iconCalendarDays}
+              alt="time"
+              width={20}
+              height={20}
+            />
+            <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Image src={appImages.iconUser} alt="role" width={20} height={20} />
+            <span className="text-sm text-[#737373]">Admin</span>
+          </div>
+        </div>
+
+        <div className="my-6 w-full border-l-4 border-[#EB5E25] px-2 pl-4 md:max-h-[196px] md:pl-6">
+          <p className="text-[20px] font-bold leading-[22px] text-[#737373] md:text-[20px] md:leading-[28px]">
+            Ngày 17-1, Công ty cổ phần Mebi Farm khánh thành khu chăn nuôi gà đẻ
+            trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân,
+            tỉnh Bình Thuận.
+          </p>
+        </div>
+
+        {/* container 1 */}
+        <div className="relative w-full shrink-0 overflow-hidden rounded-[5px]">
+          <Image
+            src={appImages.blog18Container1.src}
+            alt="Công ty cổ phần Mebi Farm khánh thành khu chăn nuôi gà"
+            width={427}
+            height={461}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+
+        <p className="my-6 text-[18px] leading-[28px] text-[#0A0A0A]">
+          Khu chăn nuôi gà đẻ trứng công nghệ cao được khởi công từ năm 2021,
+          trên diện tích hơn 70 ha, được quy hoạch bài bản, đồng bộ từ hệ thống
+          giao thông, xử lý nước thải, xử lý môi trường, đến điện năng lượng tái
+          tạo, bảo đảm đáp ứng các tiêu chuẩn xanh và ESG (Môi trường – Xã hội –
+          Quản lý vận hành) mới nhất.
+        </p>
+
+        <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] px-8 py-6">
+          <p className="text-[24px] font-bold leading-[32px] text-[#0A0A0A]">
+            Mục tiêu của dự án là hướng tới việc cung cấp những quả trứng đạt
+            tiêu chuẩn cao nhất về dinh dưỡng, an toàn và truy xuất nguồn gốc. -
+            Ông Huỳnh Công Tuấn, Chủ tịch HĐQT Mebi Farm.
+          </p>
+        </div>
+
+        {/* container 2 */}
+        <div className="flex flex-col gap-4 md:flex-row md:items-center my-4">
+          <div className="relative w-full shrink-0 overflow-hidden rounded-[5px] md:w-[600px]">
+            <Image
+              src={appImages.blog18Container2}
+              alt="Ông Huỳnh Công Tuấn, Chủ tịch HĐQT Mebi Farm"
+              width={600}
+              height={888}
+              className="h-[888px] w-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-6 border-b-4 pb-8 border-[#EB5E25]">
+            <p className="text-[18px] font-normal leading-[28px] text-[#0A0A0A]">
+              Dự án được Mebi Farm đầu tư với quy mô 1,2 triệu gà đẻ trứng và
+              400.000 gà hậu bị, ứng dụng công nghệ cao. Hệ thống chuồng gà được
+              thiết kế và vận hành hoàn toàn tự động, kết nối đồng bộ với các hệ
+              thống công năng khác, tạo nên chuỗi sản xuất khép kín và sản phẩm
+              chất lượng cao. Toàn bộ quy trình được truy xuất nguồn gốc chặt
+              chẽ, từ nguyên liệu đầu vào đến khâu hoàn thiện sản phẩm.
+            </p>
+            <p className="text-[18px] font-normal leading-[28px] text-[#0A0A0A]">
+              Khu vực chăn nuôi gồm 2 khu riêng biệt: khu nuôi gà mái giai đoạn
+              hậu bị và khu nuôi gà giai đoạn đẻ trứng thương phẩm. Ngoài ra,
+              một khu sơ chế, phân loại và đóng gói trứng được trang bị hệ thống
+              máy móc tự động, kết nối liên hoàn với khu chuồng gà. Hệ thống thu
+              gom phân tự động chuyển phân gà tươi thành phân hữu cơ theo công
+              nghệ COMPO Nhật Bản.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex w-full mb-6">
+          <p className="text-[18px] font-normal leading-[28px] text-[#0A0A0A]">
+            Sau lễ khánh thành, khu chăn nuôi sẽ được khử trùng trước khi đón gà
+            hậu bị 1 ngày tuổi. “Trong hơn 4 tháng, những quả trứng đầu tiên sẽ
+            đến tay người tiêu dùng. Đây là khởi đầu cho hành trình thực phẩm
+            sạch, an toàn của Mebi Farm” – ông Tuấn giới thiệu.
+          </p>
+        </div>
+      </div>
+    </NewsContainer>
+  )
+}
+
+export default Content18
