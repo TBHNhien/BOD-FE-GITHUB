@@ -49,6 +49,34 @@ export default function AboutHeader() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    const scrollToId = (id: string, duration = 2500) => {
+        const element = document.getElementById(id);
+        if (!element) return;
+
+        const start = window.scrollY; 
+        const end = element.getBoundingClientRect().top + start;
+        const distance = end - start;
+        if (distance === 0) return;
+
+        let startTime: number | null = null;
+        const easeInOutCubic = (t: number) => 
+            t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        const animate = (currentTime: number) => {
+            if (startTime === null) startTime = currentTime;
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = easeInOutCubic(progress);
+            window.scrollTo(0, start + distance * ease);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
+        };
+    
+        requestAnimationFrame(animate);
+    };
     
     return (
         <>
@@ -126,20 +154,20 @@ export default function AboutHeader() {
                                     EN
                                 </button>
                             </div>
-                            <Link
-                                href="/about"
+                            <button
+                                onClick={() => scrollToId('quy-mo-trang-trai')}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('green_farm')}
-                            </Link>
-                            <Link
-                                href="/food"
+                            </button>
+                            <button
+                                onClick={() => scrollToId('san-pham-trung-mebi-egg-5')}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('healthy_food')}
-                            </Link>
+                            </button>
                             {/* <Link href="/about">{t('green_farm')}</Link>
                             <Link href="/food">{t('healthy_food')}</Link> */}
                             {/* <Link href="/nutrition">{t('nutrition')}</Link>
@@ -149,8 +177,8 @@ export default function AboutHeader() {
 
                     {/* == logo == */}
                     <div className="flex items-center justify-center px-20 xl:px-16">
-                        <Link
-                            href="/"
+                        <button
+                            onClick={() => scrollToId('banner-hero')}
                             className=""
                         >
                             <Image
@@ -160,7 +188,7 @@ export default function AboutHeader() {
                                 height={70}
                                 priority
                             />
-                        </Link>
+                        </button>
                     </div>
                     
                     {/* == nav right == */}
@@ -185,7 +213,7 @@ export default function AboutHeader() {
                             {/* <Link href="/partner">{t('partner')}</Link> */}
                             {/* <Link href="/career">{t('recruitment')}</Link> */}
                             <Link
-                                href="/product-list/tat-ca"
+                                href="/"
                                 className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                             >
                                 <span className="leading-[20px] text-[14px] font-medium">{t('cart')}</span>
