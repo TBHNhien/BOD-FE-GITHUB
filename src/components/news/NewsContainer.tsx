@@ -1,7 +1,6 @@
 'use client'
 import { appImages } from '@/constants/appInfo';
 import { CommentTags } from '@/constants/data';
-import { News_Mocks } from '@/views/News/data';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +9,7 @@ import Breadcrumb from '../layout/breadcrumb';
 import TagSelector from '../tag/TagSelector';
 import BannerNews from './components/BannerNews';
 import LeadForm from './components/LeadForm';
+import { News_Mocks } from '@/views/News/data/index';
 
 interface Props {
     bannerImage: string

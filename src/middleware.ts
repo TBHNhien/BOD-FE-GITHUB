@@ -20,12 +20,15 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  const isAboutPage =
+  const isLocalePage =
     pathname === "/about" ||
     pathname.startsWith("/vi/about") ||
-    pathname.startsWith("/en/about");
+    pathname.startsWith("/en/about") ||
+    pathname === "/media-news" ||
+    pathname.startsWith("/vi/media-news") ||
+    pathname.startsWith("/en/media-news");
 
-  if (!isAboutPage) {
+  if (!isLocalePage) {
     return NextResponse.next();
   }
 

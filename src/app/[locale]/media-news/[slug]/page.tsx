@@ -71,9 +71,6 @@ const routeConfig: Record<
   'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
     component: Content15,
   },
-
-
-
 }
 
 export async function generateMetadata(): Promise<Metadata> {

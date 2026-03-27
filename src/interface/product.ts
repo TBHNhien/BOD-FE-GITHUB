@@ -57,6 +57,16 @@ export interface SalesInfo {
   commissionRate: number
   stockQuantity: number
   stockThreshold: number
+  promotion: ProductPromotion
+}
+
+export interface ProductPromotion{
+  promotionId: number
+  promotionName: string
+  discountedPrice: number
+  discountPercent: number
+  isEnabled: boolean
+  isSelectable: boolean
 }
 
 export interface NutritionInfo {

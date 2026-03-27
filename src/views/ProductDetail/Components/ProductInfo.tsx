@@ -1,12 +1,12 @@
 "use client";
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent';
-import { calculateDiscountPercent, calculateOldPrice, formatPrice } from '@/lib/helper';
-import React, { useMemo, useState } from 'react'
-import ProductBenefits from './ProductBenefits';
-import { ProductDetailInterface } from '@/interface/product';
-import Image from 'next/image';
-import { appImages } from '@/constants/appInfo';
 import { Button } from '@/components/ui/button';
+import { appImages } from '@/constants/appInfo';
+import { ProductDetailInterface } from '@/interface/product';
+import { formatPrice } from '@/lib/helper';
+import Image from 'next/image';
+import React, { useMemo, useState } from 'react';
+import ProductBenefits from './ProductBenefits';
 
 interface Props {
     productDetail: ProductDetailInterface;
@@ -25,27 +25,31 @@ const ProductInfo = (props: Props) => {
 
     const [quantity, setQuantity] = useState(1);
 
-    const { sellingPrice, discountPrice } = productDetail.salesInfo;
+    const { sellingPrice, discountPrice, promotion } = productDetail.salesInfo;
 
-    const unitPrice = useMemo<number>(() => {
-        return discountPrice !== 0
-            ? discountPrice
-            : sellingPrice;
-    }, [sellingPrice, discountPrice]);
+    const finalPrice = useMemo(() => {
+        if (promotion?.isEnabled && promotion.discountedPrice) {
+            return promotion.discountedPrice;
+        }
+        if (discountPrice) {
+            return sellingPrice - discountPrice;
+        }
+        return sellingPrice;
+    }, [sellingPrice, discountPrice, promotion]);
 
     const totalPrice = useMemo(() => {
-        return unitPrice * quantity;
-    }, [unitPrice, quantity]);
+        return finalPrice * quantity;
+    }, [finalPrice, quantity]);
 
     const originalTotalPrice = useMemo(() => {
         return sellingPrice * quantity;
     }, [sellingPrice, quantity]);
 
     const discountPercent = useMemo(() => {
-        if (!discountPrice) 
+        if (!promotion?.discountPercent) 
             return 0;
-        return calculateDiscountPercent(sellingPrice, discountPrice);
-    }, [sellingPrice, discountPrice]);
+        return Math.round(promotion.discountPercent);
+    }, [promotion]);
     
     return (
         <div className='flex flex-col gap-5'>
