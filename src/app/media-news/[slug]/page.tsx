@@ -17,6 +17,7 @@ import { Metadata } from 'next';
 import Content17 from '@/views/News/BlogPages/Content17';
 import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
+import Content20 from '@/views/News/BlogPages/Content20';
 
 const routeConfig: Record<
   string,
@@ -75,7 +76,10 @@ const routeConfig: Record<
   'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
     component: Content15,
   },
-
+   'khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm': {
+    component: Content20,
+  },
+  
 
 
 }

@@ -252,6 +252,10 @@ import lllustrations from "@/public/images/icon/cart/lllustrations.png";
 import chevronRightCart from "@/public/images/icon/cart/chevronRightCart.png";
 import checkedCart from "@/public/images/icon/cart/checkedCart.png";
 import iconCopyGrey from "@/public/images/icon/iconCopyGrey.png";
+import bannr20i from '@/public/images/content/news/blog20/banner20i.webp'
+import bannr201 from '@/public/images/content/news/blog20/banner201.webp'
+import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
+import iconHoac from '@/public/images/content/news/blog20/icon.png'
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -525,6 +529,11 @@ const appImages = {
     blog15Container1,
     blog15Container2,
 
+    bannr20i,
+    bannr201,
+    bannr202,
+    iconHoac,
+
 }
 
 const appVideo = {
@@ -596,4 +605,3 @@ export {
     TRANSPORT,
     TAB_CONFIG
 };
-
