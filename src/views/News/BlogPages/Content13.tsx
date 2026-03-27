@@ -113,14 +113,14 @@ const Content13 = () => {
             <div className="flex items-start gap-3 md:max-w-[300px]">
               <div className="shrink-0 pt-1">
                 <Image
-                  src={appImages.iconBell}
+                  src={appImages.iconIgf}
                   alt="Icon Quote"
                   width={24}
                   height={24}
                 />
               </div>
 
-              <p className="text-[16px] leading-relaxed text-[#0A0A0A]">
+              <p className="pt-1 text-[16px] leading-relaxed text-[#0A0A0A]">
                 Không chỉ là trứng sạch, Pinky là dòng trứng được sản xuất theo
                 tiêu chuẩn cao cấp với quy trình nuôi, xử lý và truy xuất khác
                 biệt rõ ràng so với trứng thông thường.
