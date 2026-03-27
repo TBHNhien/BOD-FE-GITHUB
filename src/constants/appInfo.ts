@@ -224,6 +224,12 @@ import iconPanFrying from "@/public/images/content/news/icon/panfrying.png";
 import iconThermometerSun from "@/public/images/content/news/icon/thermometersun.png";
 import blog13Banner from "@/public/images/content/news/blog13/banner13.webp";
 import blog13Container from "@/public/images/content/news/blog13/container.webp";
+import blog19Banner from "@/public/images/content/news/blog19/banner19.webp";
+import blog19Container1 from "@/public/images/content/news/blog19/container1.webp";
+import blog19Container2 from "@/public/images/content/news/blog19/container2.webp";
+import iconRobot from "@/public/images/content/news/icon/robot.png";
+import iconSettings from "@/public/images/content/news/icon/settings.png";
+import iconSoftware from "@/public/images/content/news/icon/software.png";
 import bannerBlog17 from "@/public/images/content/news/blog17/bannerBlog17.webp";
 import image1Blog17 from "@/public/images/content/news/blog17/image1Blog17.webp";
 import image2Blog17 from "@/public/images/content/news/blog17/image2Blog17.webp";
@@ -463,7 +469,7 @@ const appImages = {
     iconWarehouse,
     iconWheat,
     iconIgf,
-    
+
     bannr10i,
     bannr101,
     bannr102,
@@ -503,6 +509,13 @@ const appImages = {
     iconThermometerSun,
     blog13Banner,
     blog13Container,
+    blog19Banner,
+    blog19Container1,
+    blog19Container2,
+    iconRobot,
+    iconSettings,
+    iconSoftware,
+
     bannerBlog17,
     image1Blog17,
     image2Blog17,
