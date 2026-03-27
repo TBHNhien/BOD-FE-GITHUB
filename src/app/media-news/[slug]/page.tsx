@@ -13,6 +13,7 @@ import Content13 from '@/views/News/BlogPages/Content13';
 import Content15 from '@/views/News/BlogPages/Content15';
 
 import { Metadata } from 'next';
+import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 
 const routeConfig: Record<
@@ -60,9 +61,13 @@ const routeConfig: Record<
   '10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong': {
     component: Content13
   },
+  'dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong': {
+    component: Content16
+  },
   'mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam': {
     component: Content15,
   },
+
 
 
 }
