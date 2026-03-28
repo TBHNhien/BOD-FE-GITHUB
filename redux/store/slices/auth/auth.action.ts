@@ -1,6 +1,6 @@
 import { UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
 import { AppDispatch } from "../../store";
-import { logOut, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
+import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import authenticationapi from "@/actions/auth";
 import Cookies from "js-cookie";
 import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
@@ -52,6 +52,79 @@ export const sendOtp = (phone: string, purpose: string = "Register") => {
     }
 }
 
+export const registerMailCollaborators = (email: string) => {
+    return async() => {
+        try {
+            const payload = {
+                email
+            }
+            const res = await authenticationapi.sendOtpEmail(payload);
+            return res.success;
+        } catch (error) {
+            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+            return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const registerCollaborators = (data: any) => {
+    return async() => {
+        try {
+            const payload = {
+                fullName: data.fullName,
+                contactEmail: data.email,
+                otpCode: data.otp,
+                agreedToTerms: data.agreeTerms
+            }
+            const res = await authenticationapi.registerCollaborators(payload);
+            return res.success;
+        } catch (error) {
+            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+            return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const addLink = (platform: string, url: string) => {
+    return async() => {
+        try{
+            const payload = {
+                platform,
+                url
+            }
+            const res = await authenticationapi.addLinkCollaborators(payload);
+            return res.data;
+        }catch(error){
+            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+            return Promise.reject(errorMsg)
+        }
+    }
+} 
+
+export const deleteLink = (id: number) => {
+    return async() => {
+        try {
+            const res = await authenticationapi.deleteLinkCollaborators(id);
+            return res.success;
+        } catch (error) {
+            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+            return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const getProfileCollaborators = () => {
+    return async (dispatch: AppDispatch) => {
+        try {
+            const res = await authenticationapi.collaboratorsProfile();
+            dispatch(setAffiliateUser(res.data.status));
+            return res.data;
+        } catch (error: any) {
+            dispatch(setAffiliateUser(''));
+            return null;
+        }
+    };
+};
 export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpose: string}) => {
     return async (dispatch: AppDispatch) => {
         dispatch(setLoading())
@@ -122,27 +195,31 @@ export const forgotPassword = (payload: UserForgotPassword) => {
 
 export const getProfile = () => {
     return async (dispatch: AppDispatch) => {
-        dispatch(setLoading())
+        dispatch(setLoading());
         try {
             const res = await authenticationapi.profile();
             const dataResponse: UserInterface = res.data;
             const { id, ...restUser } = dataResponse;
-            const user = {...restUser};
+            const user = { ...restUser };
+
             const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
             const refresh_token = Cookies.get(MEBI_REFRESH_TOKEN);
+
             const token = {
                 access: access_token,
-                refresh: refresh_token
-            }
+                refresh: refresh_token,
+            };
+
             const isRemember = false;
-            dispatch(setAuth({user, token, isRemember}))
+
+            dispatch(setAuth({ user, token, isRemember }));
+            await dispatch(getProfileCollaborators());
         } catch (error) {
             dispatch(logOut(null));
-            console.log("chay vao error")
             return Promise.reject(error);
         }
-    }
-}
+    };
+};
 
 // {
 //   "phoneNumber": "0914705078",

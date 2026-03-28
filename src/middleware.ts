@@ -10,12 +10,23 @@ export function middleware(request: NextRequest) {
 
   const isCartPage = pathname.startsWith("/cart");
   const isAccountPage = pathname.startsWith("/account");
-
-  if(isCartPage || isAccountPage) {
+  const isAffiliate = pathname.startsWith("/affiliate")
+  const isCongratulationAffiliate = pathname.includes("/affiliate-program/congratulations");
+  const isRegisterAffiliate = pathname.includes("/affiliate-program/register");
+  if(isCartPage || isAccountPage || isAffiliate) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();
       url.pathname = "/";
+      return NextResponse.redirect(url)
+    }
+  }
+
+  if(isCongratulationAffiliate || isRegisterAffiliate){
+    const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
+    if(!token){
+      const url = request.nextUrl.clone();
+      url.pathname = "/affiliate-program";
       return NextResponse.redirect(url)
     }
   }

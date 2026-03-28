@@ -23,6 +23,7 @@ import { Alert, AlertDescription } from "../ui/alert";
 import Image from "next/image";
 import { appImages } from "@/constants/appInfo";
 import { Button } from "../ui/button";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const loginSchema = z.object({
   phone: z
@@ -45,6 +46,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const { loading } = useSelector((state: RootState) => state.auth);
   const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -55,17 +58,25 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const phone = form.watch("phone");
   const password = form.watch("password");
 
-  const onSubmit = (data: LoginFormData) => {
-    dispatch(loginUser(data))
-      .then(() => {
-        dispatch(getProfile())
-        dispatch(closeAuthModal())
-      })
-      .catch((e) => {
-        setMsgError(e)
-        console.log(e)
-      })
-  }
+  const onSubmit = async (data: LoginFormData) => {
+    try {
+      await dispatch(loginUser(data));
+      await dispatch(getProfile());
+
+      const redirect = searchParams.get("redirect");
+
+      dispatch(closeAuthModal());
+
+      if (redirect) {
+        router.push(redirect);
+        return;
+      }
+
+      router.refresh();
+    } catch (e) {
+      setMsgError(e);
+    }
+  };
 
   useEffect(() => {
       if (!isOpen) {

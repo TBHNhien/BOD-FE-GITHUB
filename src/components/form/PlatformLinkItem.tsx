@@ -5,10 +5,16 @@ import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import AddLinkModal from './AddLinkModal'
 
+type LinkItem = {
+    linkId: number
+    platform: string
+    url: string
+}
+
 interface PlatformLinkItemProps {
     icon: React.ReactNode
     name: string
-    onAdd: (url: string) => void
+    onAdd: (links: LinkItem[]) => void
     validate?: (url: string) => string | null
     children?: React.ReactNode
     isMaxLinks?: boolean
@@ -34,8 +40,8 @@ export default function PlatformLinkItem({
         setModalOpen(true)
     }
 
-    const handleConfirm = (url: string) => {
-        onAdd(url)
+    const handleConfirm = (links: LinkItem[]) => {
+        onAdd(links)
         setModalOpen(false)
     }
 
@@ -46,7 +52,9 @@ export default function PlatformLinkItem({
                     <div className="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center">
                         {icon}
                     </div>
-                    <span className="font-medium text-xs sm:text-sm text-[#0A0A0A] sm:block shrink-0">{name}</span>
+                    <span className="font-medium text-xs sm:text-sm text-[#0A0A0A] sm:block shrink-0">
+                        {name}
+                    </span>
                 </div>
 
                 <button
@@ -60,8 +68,12 @@ export default function PlatformLinkItem({
                         width={16}
                         height={16}
                         className="!w-4 !h-4"
-                        style={{ filter: 'brightness(0) saturate(100%) invert(39%) sepia(74%) saturate(2264%) hue-rotate(8deg) brightness(98%) contrast(88%)' }}
-                    /> Thêm liên kết
+                        style={{
+                            filter:
+                                'brightness(0) saturate(100%) invert(39%) sepia(74%) saturate(2264%) hue-rotate(8deg) brightness(98%) contrast(88%)',
+                        }}
+                    />
+                    Thêm liên kết
                 </button>
             </div>
 

@@ -23,6 +23,7 @@ export default function Header() {
   const dispatch = useDispatch<AppDispatch>();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
+  const isAffiliateProgram = pathName.includes("/affiliate-program");
   const router = useRouter();
   const cartRef = useRef<HTMLDivElement | null>(null);
 
@@ -174,7 +175,7 @@ export default function Header() {
           <div className="w-full flex flex-col">
             <div className="w-full border-b border-[#E5E5E5] px-4">
 
-              <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex items-center gap-4">
+              <div className={`w-full max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-0 py-2 sm:py-3 flex ${isAffiliatePage && 'justify-between'} items-center gap-4`}>
 
                 <div className="flex items-center gap-10 shrink-0">
                   <Link href="/" className="cursor-pointer">
@@ -185,49 +186,55 @@ export default function Header() {
                       height={64}
                     />
                   </Link>
-                  <Link
-                    href="/about"
-                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden group transition-all duration-300 ease-out"
-                  >
-                    <span className="absolute inset-0 bg-[#EB5E25] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
-                      Khám phá Mebi Farm
-                    </span>
-                  </Link>
+                  {!isAffiliatePage && (
+                    <Link
+                      href="/about"
+                      className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden group transition-all duration-300 ease-out"
+                    >
+                      <span className="absolute inset-0 bg-[#EB5E25] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                      <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                        Khám phá Mebi Farm
+                      </span>
+                    </Link>
+                  )}
                 </div>
 
-                <div className="flex-1 min-w-0 flex justify-center">
-                  <div className="w-full max-w-[600px]">
-                    <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                      <Image
-                        src={appImages.iconSearch}
-                        alt="search"
-                        className="w-4 h-4 opacity-60"
-                      />
-                      <input
-                        type="text"
-                        value={value}
-                        onChange={(e) => setValue(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Nhập sản phẩm bạn muốn tìm..."
-                        className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
-                      />
+                {!isAffiliateProgram && (
+                  <div className="flex-1 min-w-0 flex justify-center">
+                    <div className="w-full max-w-[600px]">
+                      <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
+                        <Image
+                          src={appImages.iconSearch}
+                          alt="search"
+                          className="w-4 h-4 opacity-60"
+                        />
+                        <input
+                          type="text"
+                          value={value}
+                          onChange={(e) => setValue(e.target.value)}
+                          onKeyDown={handleKeyDown}
+                          placeholder="Nhập sản phẩm bạn muốn tìm..."
+                          className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <div className="relative w-10 h-10">
-                    <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                      <Image
-                        src={appImages.iconBell}
-                        alt="icon-bell"
-                        width={16}
-                        height={16}
-                      />
+                  {!isAffiliateProgram && (
+                    <div className="relative w-10 h-10">
+                      <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                        <Image
+                          src={appImages.iconBell}
+                          alt="icon-bell"
+                          width={16}
+                          height={16}
+                        />
+                      </div>
+                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">3</span>
                     </div>
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">3</span>
-                  </div>
+                  )}
                   {!isAffiliatePage && (
                     auth ? (
                       <div ref={cartRef} className="relative w-10 h-10">
@@ -252,7 +259,24 @@ export default function Header() {
                       </div>
                     )
                   )}
-                  {!auth ? (
+                  {isAffiliateProgram ? (
+                    <div className="w-40 h-10 rounded-[8px] bg-white btn-hover-glow shadow-xs border border-[#EB5E25]">
+                      <div className="w-full h-full flex items-center gap-2 justify-center cursor-pointer">
+                        <Image 
+                          src={appImages.circleHelpOrange}
+                          alt="icon-help"
+                          width={16}
+                          height={16}
+                        />
+                        <button
+                          className="flex items-center text-[#EB5E25] cursor-pointer text-sm font-medium hover:opacity-95"
+                          onClick={handleShowModalLogin}
+                        >
+                          Trung tâm hỗ trợ
+                        </button>
+                      </div>
+                    </div>
+                  ): !auth ? (
                     <div className="w-40 h-10 rounded-[8px] bg-[#EB5E25] btn-hover-glow shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
                       <div className="w-full h-full flex items-center justify-center cursor-pointer">
                         <button

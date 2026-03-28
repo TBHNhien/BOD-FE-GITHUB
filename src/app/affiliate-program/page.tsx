@@ -1,4 +1,4 @@
-import AffiliateLanding from '@/views/LandingPageAffiliate';
+import Affiliate from '@/views/LandingPageAffiliate/Affiliate';
 import { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AffiliatePage() {
-  return <AffiliateLanding />;
+  return <Affiliate />;
 }

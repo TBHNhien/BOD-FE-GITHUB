@@ -2,13 +2,19 @@
 
 import { appImages } from '@/constants/appInfo';
 import Image from 'next/image';
-import React, { useState, useEffect } from 'react';
-import { useFormContext } from 'react-hook-form';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { AffiliateFormValues } from '../types/types';
+import authenticationapi from '@/actions/auth';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/redux/store/store';
+import { registerMailCollaborators } from '@/redux/store/slices/auth/auth.action';
+import { showCustomToast } from '@/components/toast/CustomToast';
 
 export default function PersonalInfoSection() {
     const { register, watch, formState: { errors }, trigger } = useFormContext<AffiliateFormValues>();
+    const dispatch = useDispatch<AppDispatch>();
     const fullName = watch('fullName') || '';
     const [countdown, setCountdown] = useState(0);
     const [isVerifying, setIsVerifying] = useState(false);
@@ -18,22 +24,36 @@ export default function PersonalInfoSection() {
     const emailValue = watch('email');
     const otpValue = watch('otp');
 
-    // useEffect(() => {
-    //     let timer: NodeJS.Timeout;
-    //     if (countdown > 0) {
-    //         timer = setInterval(() => setCountdown(c => c - 1), 1000);
-    //     }
-    //     return () => clearInterval(timer);
-    // }, [countdown]);
-
     const handleSendOTP = async () => {
-        const isEmailValid = await trigger('email');
-        if (!isEmailValid) return;
-        setIsVerifying(true);
-        setOtpVerified(false);
-        setOtpExpired(false);
-        setCountdown(60);
+        try {
+            const isEmailValid = await trigger('email');
+            if (!isEmailValid) 
+                return;
+            if(!emailValue)
+                return;
+            setIsVerifying(true);
+            setOtpVerified(false);
+            setOtpExpired(false);
+            setCountdown(60);
+            const res = await dispatch(registerMailCollaborators(emailValue));
+            if(res) {
+                showCustomToast({ message: "Gửi mã otp thành công", type: 'success'})
+            }
+        } catch (error) {
+            showCustomToast({ message: error, type: 'error'})
+        }
     };
+
+    useEffect(() => {
+        if (countdown <= 0) 
+            return;
+
+        const timer = setInterval(() => {
+            setCountdown((prev) => prev - 1);
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [countdown]);
 
     const formatCountdown = (s: number) => {
         const min = Math.floor(s / 60);
@@ -103,7 +123,7 @@ export default function PersonalInfoSection() {
                 )}
                 <div className="flex items-start gap-1.5 mt-2">
                     <Image src={appImages.iconInfo.src} alt="shield" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-500 leading-none">
                         Khuyến nghị sử dụng email Google (Gmail) để đảm bảo nhận thu đầy đủ và ổn định. Nếu sử dụng các dịch vụ email khác, hãy vui lòng liên hệ tới bộ phận chăm sóc khách hàng trong trường hợp không nhận được thư hoặc thư bị chặn.
                     </p>
                 </div>

@@ -10,9 +10,9 @@ import { appImages } from "@/constants/appInfo";
 
 const banners = [
   appImages.banner1,
-  appImages.thumbEgg,
-  appImages.banner,
   appImages.banner2,
+  appImages.banner3,
+  appImages.thumbEgg,
 ];
 
 export default function Banner() {

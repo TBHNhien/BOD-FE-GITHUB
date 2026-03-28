@@ -153,8 +153,6 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
-        const imgRef = (window as any).__productImgRef;
-        const cartRef = (window as any).__cartRef;
         if(!auth){
             dispatch(openLogin());
             return;
@@ -162,10 +160,7 @@ const ProductDetail = (props: Props) => {
         try {
             await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
             showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
-            if (imgRef.current && cartRef.current) {
-                animateFlyToCart(imgRef.current, cartRef.current);
-            }
-            router.push('/cart');
+            router.push('/checkout');
         } catch (error) {
             showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
         }

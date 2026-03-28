@@ -93,3 +93,27 @@ export interface AddressInfo {
   lat: string
   long: string
 }
+
+
+export interface CollaboratorsInterface {
+  id: number
+  fullName: string
+  email: string
+  status: string
+  agreedToTerms: boolean
+  socialChannels: SocialChannels
+}
+
+export interface SocialChannels {
+  facebook: any[]
+  youtube: Youtube[]
+  instagram: any[]
+  x: any[]
+  tiktok: any[]
+  other: any[]
+}
+
+export interface Youtube {
+  id: number
+  url: string
+}
