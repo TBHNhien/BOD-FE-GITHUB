@@ -27,6 +27,7 @@ interface Props {
   onSeeMore?: () => void;
   hasMore?: boolean;
   codeCollaborator: string;
+  promotionId?: number;
 }
 
 const ProductAffiliateCard = (props: Props) => {
@@ -42,6 +43,7 @@ const ProductAffiliateCard = (props: Props) => {
     totalProduct,
     hasMore,
     codeCollaborator,
+    promotionId,
     onSeeMore,
   } = props;
 
@@ -94,7 +96,7 @@ const ProductAffiliateCard = (props: Props) => {
 
                 {isDirectList ? (
                 <Link
-                    href="#"
+                    href={`/product-collection/${promotionId}`}
                     className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
                 >
                     Xem tất cả

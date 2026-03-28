@@ -8,6 +8,7 @@ import { getProductList } from '@/actions/product'
 import { ProductInterface } from '@/interface/product'
 import ProductDetail from './components/ProductDetail'
 import SpinLoader from '@/components/loading/SpinLoader'
+import { PromotionDetail } from '@/interface/promotion'
 
 type ProductParams = {
   pageParam?: number
@@ -15,7 +16,12 @@ type ProductParams = {
   append?: boolean
 }
 
-const Index = () => {
+interface Props {
+  data: PromotionDetail;
+}
+
+const Index = (props: Props) => {
+  const { data } = props;
   const PAGE_SIZE = 12
   const [products, setProducts] = useState<ProductInterface[]>([])
   const [loading, setLoading] = useState(false)
@@ -118,7 +124,7 @@ const Index = () => {
 
   useEffect(() => {
     setCrumb({
-      name: 'Campaign',
+      name: `${data.name}`,
       pathname: '#',
     })
   }, [setCrumb])
@@ -130,7 +136,7 @@ const Index = () => {
           <Breadcrumb />
 
           <section id="product-collection">
-            <ProductDetail />
+            <ProductDetail data={data}/>
           </section>
 
           <section id="product" ref={sectionRef} className="py-4 pt-2 lg:py-6">

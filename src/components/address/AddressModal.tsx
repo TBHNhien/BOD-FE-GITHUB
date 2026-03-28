@@ -9,14 +9,14 @@ import {
 import { appImages } from "@/constants/appInfo";
 import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
-import { RootState } from "@/redux/store/store";
+import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 import CornerTagSelector from "../tag/CornerTagSelector";
 import { Input } from "../ui/input";
@@ -28,12 +28,15 @@ import { Button } from "../ui/button";
 import { saveAddressToStorage } from "@/lib/helper";
 import { showCustomToast } from "../toast/CustomToast";
 import { X } from "lucide-react";
+import { getProfile } from "@/redux/store/slices/auth/auth.action";
+import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 export default function AddressModal({ isOpen, onClose }: Props) {
+    const dispatch = useDispatch<AppDispatch>();
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const { provinces, loadMore, loading } = useProvinces();
     const user = useSelector((state: RootState) => state.auth.user);
@@ -62,7 +65,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                 ward: "",
                 address: "",
                 type: "home",
-                isDefault: false,
+                isDefault: true,
             });
             return;
         }
@@ -102,6 +105,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
             const res = await updateAddress(payload);
             if(res.success){
                 saveAddressToStorage(data.address);
+                dispatch(getProfile());
                 onClose();
                 showCustomToast({ message: "Thêm địa chỉ thành công", type: 'success' })
             }

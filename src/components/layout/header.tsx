@@ -56,6 +56,14 @@ export default function Header() {
   useEffect(() => {
     (window as any).__cartRef = cartRef;
   }, []);
+
+  const handleShowAddressModal = () => {
+    if(!auth){
+      dispatch(openLogin())
+    } else {
+      setOpenAddressModal(true)
+    }
+  }
   return (
     <>
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -138,7 +146,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={() => setOpenAddressModal(true)}
+                        onClick={handleShowAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -146,7 +154,7 @@ export default function Header() {
                     </>
                   ) : (
                     <Button
-                      onClick={() => setOpenAddressModal(true)}
+                      onClick={handleShowAddressModal}
                       className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                     >
                       Thêm địa chỉ
@@ -316,7 +324,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={() => setOpenAddressModal(true)}
+                        onClick={handleShowAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -324,7 +332,7 @@ export default function Header() {
                     </>
                   ) : (
                     <Button
-                      onClick={() => setOpenAddressModal(true)}
+                      onClick={handleShowAddressModal}
                       className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                     >
                       Thêm địa chỉ

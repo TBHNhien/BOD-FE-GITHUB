@@ -1,58 +1,74 @@
 "use client";
-
+import { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import { getProductList } from "@/actions/product";
+import { getListPromotions } from "@/actions/promotion";
 import SpinLoader from "@/components/loading/SpinLoader";
 import ProductAffiliateCard from "@/components/products/ProductAffiliateCard";
 import { ProductInterface } from "@/interface/product";
-import { useEffect, useRef, useState } from "react";
-import Banner from "../HomePage/components/Banner";
+import { PromotionInterface } from "@/interface/promotion";
 import { User } from "@/interface/auth";
-import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store/store";
+import Banner from "../HomePage/components/Banner";
+import PromotionSection from "@/components/promotion/PromotionSection";
 
 export default function HomePageAffiliate() {
   const user: User = useSelector((state: RootState) => state.auth.user);
-  const [products, setProducts] = useState<ProductInterface[] | undefined>([]);
-  const [productsCampaign, setProductCampaign] = useState<ProductInterface[] | undefined>(undefined);
+  const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
+  const [products, setProducts] = useState<ProductInterface[]>([]);
+  const [loadingPromotions, setLoadingPromotions] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [isDelayDone, setIsDelayDone] = useState(false);
-  const [loadingCampaign, setLoadingCampaign] = useState(false);
-  const [hasFetched, setHasFetched] = useState(false);
+  const [hasFetchedEgg, setHasFetchedEgg] = useState(false);
   const [categoryId, setCategoryId] = useState<number | null>(null);
-
+  const [isDelayDone, setIsDelayDone] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const fetchCampaignProducts = async () => {
-      setLoadingCampaign(true);
+    const fetchPromotions = async () => {
+      setLoadingPromotions(true);
       try {
-        const res = await getProductList(1, 8);
-        setProductCampaign(res.data.items);
+        const res = await getListPromotions(1, 3);
+        setPromotions(res?.data?.items ?? []);
       } catch (error) {
-        console.error(error);
+        console.error("Fetch promotions failed:", error);
       } finally {
-        setLoadingCampaign(false);
+        setLoadingPromotions(false);
       }
     };
-    fetchCampaignProducts();
+
+    fetchPromotions();
   }, []);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsDelayDone(true);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element || hasFetchedEgg) 
+      return;
+
+    const fetchEggProducts = async () => {
+      setLoading(true);
+      try {
+        const res = await getProductList(1, 12);
+        setProducts(res?.data?.items ?? []);
+      } catch (error) {
+        console.error("Fetch egg products failed:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     const observer = new IntersectionObserver(
-      async ([entry]) => {
-        if (entry.isIntersecting && !hasFetched) {
-          setHasFetched(true);
-          setLoading(true);
-
-          try {
-            const res = await getProductList(1, 12);
-            setProducts(res.data.items);
-          } catch (error) {
-            console.error(error);
-          } finally {
-            setLoading(false);
-          }
-
+      ([entry]) => {
+        if (entry.isIntersecting && !hasFetchedEgg) {
+          setHasFetchedEgg(true);
+          fetchEggProducts();
           observer.disconnect();
         }
       },
@@ -63,17 +79,16 @@ export default function HomePageAffiliate() {
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(element);
 
     return () => observer.disconnect();
-  }, [hasFetched]);
+  }, [hasFetchedEgg]);
 
   useEffect(() => {
-    if (categoryId === null || categoryId === undefined) return;
+    if (categoryId == null) 
+      return;
 
-    const fetchProduct = async () => {
+    const fetchProductByCategory = async () => {
       setLoading(true);
       try {
         const res =
@@ -81,58 +96,46 @@ export default function HomePageAffiliate() {
             ? await getProductList(1, 12)
             : await getProductList(1, 12, categoryId);
 
-        setProducts(res.data.items);
+        setProducts(res?.data?.items ?? []);
       } catch (error) {
-        console.log(error);
+        console.error("Fetch by category failed:", error);
       } finally {
         setLoading(false);
       }
     };
-
-    fetchProduct();
+    fetchProductByCategory();
   }, [categoryId]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsDelayDone(true);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, []);
-  const isDataReady = productsCampaign && productsCampaign.length > 0;
-  const showLoader = !isDelayDone || !isDataReady;
+  const showLoader = !isDelayDone || loadingPromotions;
 
   return (
     <>
-      <main className="w-full bg-[#FFF8F5] min-h-screen">
+      <main className="w-full min-h-screen bg-[#FFF8F5]">
         <div className="flex flex-col gap-10 py-4">
           <section id="banner">
             <Banner />
           </section>
-
           <div className="container-page flex flex-col gap-10 py-4">
-            <section id="product-campaign">
-              <ProductAffiliateCard
-                title="Campaign"
-                isDirectList
-                data={productsCampaign}
-                isLoading={loadingCampaign}
-                codeCollaborator={user?.code}
+            {promotions.map((promotion) => (
+              <PromotionSection
+                key={promotion.id}
+                promotion={promotion}
+                isAffiliate
+                collaboratorCode={user?.code}
               />
-            </section>
-
+            ))}
             <section id="product-egg" ref={sectionRef}>
               <ProductAffiliateCard
                 title="Egg Gallery"
                 showTag
-                codeCollaborator={user?.code}
                 showSeeMore
                 isDirect
                 isLoading={loading}
                 data={products}
                 onChangeCategory={setCategoryId}
+                codeCollaborator={user?.code}
               />
             </section>
+
           </div>
         </div>
       </main>
