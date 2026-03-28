@@ -9,7 +9,7 @@ const getProductDetail = async(slug: string) => {
     return res
 }
 
-const getProductList = async(page: number, pageSize: number, cateId?: number) => {
+const getProductList = async(page: number, pageSize: number, cateId?: number, promotion?: string) => {
     const params = new URLSearchParams({
         Page: String(page),
         PageSize: String(pageSize),
@@ -20,23 +20,37 @@ const getProductList = async(page: number, pageSize: number, cateId?: number) =>
         params.append("CategoryId", String(cateId))
     }
 
-    const url = `${ApiRouters.PRODUCT}?${params.toString()}`
-    return await callApi(url)
-}
-
-const getProductListSlug = async(page: number, pageSize: number, slug?: string) => {
-    const params = new URLSearchParams({
-        Page: String(page),
-        PageSize: String(pageSize),
-        IsAdmin: "true"
-    });
-    if(slug) {
-        params.append("CategorySlug", String(slug))
+    if(promotion){
+        params.append("PromotionSlug", String(promotion))
     }
 
     const url = `${ApiRouters.PRODUCT}?${params.toString()}`
     return await callApi(url)
 }
+
+const getProductListSlug = async (
+    page: number,
+    pageSize: number,
+    categorySlug?: string,
+    promotionSlug?: string
+) => {
+    const params = new URLSearchParams({
+        Page: String(page),
+        PageSize: String(pageSize),
+        IsAdmin: "true",
+    });
+
+    if (categorySlug?.trim()) {
+        params.append("CategorySlug", categorySlug.trim());
+    }
+
+    if (promotionSlug?.trim()) {
+        params.append("PromotionSlug", promotionSlug.trim());
+    }
+
+    const url = `${ApiRouters.PRODUCT}?${params.toString()}`;
+    return callApi(url);
+};
 
 export {
     getProductDetail,

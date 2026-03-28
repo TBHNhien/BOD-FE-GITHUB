@@ -20,10 +20,12 @@ interface Props {
     isLoading?: boolean;
     isDirect?: boolean;
     onChangeCategory?: (id: number) => void;
+    slugCollection?: string;
     totalProduct?: number;
     imageHeight?: number;
     onSeeMore?: () => void;
     hasMore?: boolean;
+    promotionId?: number;
 }
 
 const ProductCard = (props: Props) => {
@@ -42,6 +44,8 @@ const ProductCard = (props: Props) => {
         totalProduct,
         imageHeight = !isMobile ? 302 : 167.5,
         hasMore,
+        slugCollection,
+        promotionId,
         onChangeCategory,
         onSeeMore,
     } = props;
@@ -79,7 +83,8 @@ const ProductCard = (props: Props) => {
 
                 {isDirectList ? (
                     <Link
-                        href="/product-collection/campaign"
+                        // href={`/product-collection/${slugCollection}`}
+                        href={`/product-collection/${promotionId}`}
                         className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
                     >
                         Xem tất cả
