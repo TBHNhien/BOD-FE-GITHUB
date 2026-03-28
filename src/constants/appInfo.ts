@@ -30,7 +30,6 @@ import sun from "@/public/images/content/about/sun.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
 import address from "@/public/images/content/address.png";
-import affiliateBanner from "@/public/images/content/affiliate-bg.png";
 import appleStore from "@/public/images/content/apple-store.png";
 import banner from "@/public/images/content/banner.png";
 import bgFooter from "@/public/images/content/bg-footer.png";
@@ -61,8 +60,9 @@ import pinkyEgg from "@/public/images/content/pinkyEgg.jpg";
 import cartItem from "@/public/images/content/singleChickenEgg.webp";
 import thumbEgg from "@/public/images/content/thumb-egg.png";
 import userDefault from "@/public/images/content/user-default.png";
-import banner1 from "@/public/images/demo/banner1.webp";
-import banner2 from "@/public/images/demo/banner2.webp";
+import banner1 from "@/public/images/demo/banner1.png";
+import banner2 from "@/public/images/demo/banner2.png";
+import banner3 from "@/public/images/demo/banner3.png";
 import egg1 from "@/public/images/demo/egg1.webp";
 import egg2 from "@/public/images/demo/egg2.webp";
 import egg3 from "@/public/images/demo/egg3.webp";
@@ -263,6 +263,12 @@ import bannr201 from '@/public/images/content/news/blog20/banner201.webp'
 import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
 import iconHoac from '@/public/images/content/news/blog20/icon.png'
 import bannr4i from '@/public/images/content/news/blog4/banner4i.webp'
+import bannerAffiliate from "@/public/images/content/affiliate/bannerAffiliate.png";
+import becomeAffiliate from "@/public/images/content/affiliate/becomeAffiliate.png";
+import arrowRight from "@/public/images/content/affiliate/ArrowRight.png";
+import checked from "@/public/images/icon/checked.png";
+import circleHelpOrange from "@/public/images/icon/CircleHelpOrange.png";
+import letterSuccess from "@/public/images/icon/letterSuccess.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -287,10 +293,16 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    arrowRight,
+    bannerAffiliate,
+    becomeAffiliate,
     ahamove,
+    letterSuccess,
     momo,
     codPayment,
+    circleHelpOrange,
     clock,
+    checked,
     gallery1,
     gallery2,
     gallery3,
@@ -336,7 +348,6 @@ const appImages = {
     iconMinus,
     iconPlus,
     iconX,
-    affiliateBanner,
     chevronRight,
     iconGlobe,
     iconXsocial,
@@ -363,6 +374,7 @@ const appImages = {
     // demmo
     banner1,
     banner2,
+    banner3,
     egg1,
     egg2,
     egg3,

@@ -13,7 +13,17 @@ export interface ProductInterface {
     productType: string
     kind: string
     defaultImageUrl: any
+    promotion: Promotion
     documentIds: any[]
+}
+
+export interface Promotion {
+  promotionId: number
+  promotionName: string
+  discountedPrice: number
+  discountPercent: number
+  isEnabled: boolean
+  isSelectable: boolean
 }
 
 export interface ProductDetailInterface {

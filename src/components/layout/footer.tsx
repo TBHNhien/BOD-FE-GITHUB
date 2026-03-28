@@ -1,18 +1,18 @@
 import { appImages } from '@/constants/appInfo'
+import { RootState } from '@/redux/store/store'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import { useSelector } from 'react-redux'
 
 const Footer = () => {
+  const auth = useSelector((state: RootState) => state.auth.user);
+  const isCollaborator = useSelector((state: RootState) => state.auth.affiliate.status);
   return (
     <footer
-      className="w-full 2xl:!h-[349.88px] bg-cover bg-center bg-no-repeat text-white"
-      style={{
-        backgroundImage: `url(${appImages.bgFooter.src})`
-      }}
+      className="w-full 2xl:!h-[349.88px] bg-[#EB5E25] text-white"
     >
       <div className="container-page px-3 sm:px-0 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
-
         <div className="flex justify-center items-center">
           <Image
             src={appImages.logoFooter}
@@ -46,7 +46,7 @@ const Footer = () => {
             <p className='!px-0 !m-0 !py-1'>
               <Link
                 className=" text-sm font-normal text-white"
-                href="/affiliate-program"
+                href={!auth ? '/affiliate-program' : isCollaborator === 'Pending' ? '/affiliate-program/congratulations' : '/affiliate-program/register'} 
               >
                 Tiếp thị liên kết
               </Link>

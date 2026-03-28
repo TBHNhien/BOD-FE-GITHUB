@@ -1,35 +1,124 @@
 "use client";
-import ProductAffiliateCard from '@/components/products/ProductAffiliateCard';
-import { ProductsCampaign } from '@/constants/data';
-import Banner from '../HomePage/components/Banner';
+import Breadcrumb from '@/components/layout/breadcrumb';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import { User } from '@/interface/auth';
+import { AppDispatch, RootState } from '@/redux/store/store';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useDispatch, useSelector } from 'react-redux';
+import PersonalInfoSection from './components/PersonalInfoSection';
+import SocialLinksField from './components/SocialLinksField';
+import { affiliateFormSchema } from './schemas';
+import { AffiliateFormValues } from './types/types';
+import { registerCollaborators } from '@/redux/store/slices/auth/auth.action';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
-const index = () => {
+export default function AffiliateMain() {
+  const user: User = useSelector((state: RootState) => state.auth.user);
+  const router = useRouter();
+  const dispatch = useDispatch<AppDispatch>();
+  const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+  useEffect(() => {
+    setCrumb({
+      name: "Chính sách bảo mật",
+      pathname: '#',
+    })
+  }, [setCrumb])
+  const methods = useForm<AffiliateFormValues>({
+    resolver: zodResolver(affiliateFormSchema),
+    defaultValues: {
+      links: [],
+      fullName: '',
+      email: '',
+      otp: '',
+      agreeTerms: false,
+    },
+    mode: 'onBlur',
+  });
+
+  useEffect(() => {
+    if (user) {
+      methods.reset({
+        links: methods.getValues('links') ?? [],
+        fullName: user.fullName ?? '',
+        email: user.email ?? '',
+        otp: methods.getValues('otp') ?? '',
+        agreeTerms: methods.getValues('agreeTerms') ?? false,
+      });
+    }
+  }, [user, methods]);
+
+  const onSubmit = async(data: AffiliateFormValues) => {
+    try {
+      const res = await dispatch(registerCollaborators(data));
+      if(res){
+        router.push('/affiliate-program/congratulations')
+      }
+    } catch (error) {
+      console.log(error)
+    }    
+  };
+
+  const onError = () => {
+    const links = methods.getValues('links');
+    if (!links || links.length === 0) {
+      showCustomToast({ message: 'Thêm ít nhất một liên kết', type: 'error' });
+    }
+  };
+
+  const watchedFullName = methods.watch('fullName') ?? '';
+  const watchedEmail = methods.watch('email') ?? '';
+  const watchedOtp = methods.watch('otp') ?? '';
+  const watchedAgree = methods.watch('agreeTerms') ?? false;
+
+  const isFormComplete = (watchedFullName ?? '').trim().length > 0 && (watchedEmail ?? '').trim().length > 0 && (watchedOtp ?? '').trim().length > 0 && watchedAgree === true;
   return (
-    <div className='bg-[#FFF8F5] w-full'>
-      <div className='container-page flex flex-col gap-10 py-4 min-h-[100vh]'>
-        <section id='banner'>
-          <Banner />
-        </section>
+    <div className='w-full bg-[#FFF8F5] py-3'>
+      <div className='container-page py-3 flex flex-col gap-3'>
+        <Breadcrumb />
+        <div className='bg-[#FFFFFF] rounded-[8px] shadow-sm'>
+          <h2 className="text-sm sm:text-[16px] font-bold border-b text-gray-800 !p-4 sm:!p-4">Đăng ký tiếp thị liên kết</h2>
+          <div className='!p-4 sm:!p-4 xs:!pt-0'>
+            <FormProvider {...methods}>
+              <form onSubmit={methods.handleSubmit(onSubmit, onError)} className="space-y-4">
+                <section className="gap-4">
+                  <h3 className="text-sm sm:text-base font-bold text-gray-800 !pb-2">
+                    Chọn nền tảng quảng bá của bạn<span className="text-red-500">*</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-500 !mb-4">
+                    Vui lòng liên kết
+                    <span className="text-[#DC2626]"> ít nhất một nền tảng</span> mà bạn dự định sử dụng để quảng bá sản phẩm nhằm hoàn tất trước xét duyệt đăng ký Affiliate. Càng liên kết nhiều nền tảng phù hợp, cơ hội được phê duyệt của bạn càng cao.{' '}
+                    <Link 
+                      href="#" 
+                      className="text-[#EB5E25] underline hover:opacity-80"
+                    >
+                      Tìm hiểu thêm.
+                    </Link>
+                  </p>
 
-        <section id='product-eggs'>
-          <ProductAffiliateCard 
-            title='Discount'
-            isDirectList
-            data={ProductsCampaign}
-          />
-        </section> 
-
-        <section id='product'>
-          <ProductAffiliateCard 
-            title='Egg Gallery'
-            showTag
-            showSeeMore
-            data={ProductsCampaign}
-          />
-        </section>
-      </div>  
+                  <div className="border border-gray-200 shadow-sm rounded-[8px] !p-3 sm:!p-4 !py-0 sm:!py-0">
+                    <SocialLinksField />
+                  </div>
+                </section>
+                <PersonalInfoSection />
+                <div className="flex justify-center sm:!p-0">
+                  <Button
+                    type="submit"
+                    disabled={!isFormComplete}
+                    className="bg-[#EB5E25] text-white font-bold py-3 w-full sm:w-auto px-4 rounded-lg hover:bg-[#EB5E25] btn-hover-glow transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Đăng ký
+                  </Button>
+                </div>
+              </form>
+            </FormProvider>
+          </div>
+        </div>
+      </div>        
     </div>
-  )
+  );
 }
-
-export default index

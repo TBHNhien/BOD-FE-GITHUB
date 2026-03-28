@@ -1,4 +1,4 @@
-import HomePageAffiliate from '@/views/HomePageAffiliate';
+import HomePageAffiliate from '@/views/HomePageAffiliate/HomePageAffiliate';
 import { Metadata } from 'next';
 
 

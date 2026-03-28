@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
@@ -9,13 +9,32 @@ import { showCustomToast } from '@/components/toast/CustomToast';
 import { PLATFORMS } from '../contants/platforms';
 import PlatformLinkItem from '@/components/form/PlatformLinkItem';
 import { addLinkUrlSchema } from '@/views/HomePageAffiliate/schemas';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/redux/store/store';
+import { deleteLink, getProfileCollaborators } from '@/redux/store/slices/auth/auth.action';
+import { CollaboratorsInterface } from '@/interface/auth';
+import { mapSocialChannelsToLinks } from '@/lib/mapSocialChannelsToLinks';
 
 export default function SocialLinksField() {
+    const dispatch = useDispatch<AppDispatch>();
     const { control, register, formState: { errors } } = useFormContext<AffiliateFormValues>();
-    const { fields, append, remove } = useFieldArray({
+    const { fields, append, remove, replace } = useFieldArray({
         control,
         name: 'links',
     });
+
+    useEffect(() => {
+        const fetchProfileCollaborator = async() => {
+            try {
+                const res = await dispatch(getProfileCollaborators());
+                const mappedLinks = mapSocialChannelsToLinks(res.socialChannels);
+                replace(mappedLinks);
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        fetchProfileCollaborator();
+    }, [])
 
     const isMaxLinks = fields.length >= 10;
 
@@ -28,6 +47,24 @@ export default function SocialLinksField() {
             return 'Đường dẫn này đã tồn tại trong danh sách.';
         }
         return null;
+    };
+
+    const handleRemove = async (index: number, id?: number) => {
+        try {
+            if (id) {
+                await dispatch(deleteLink(id)); 
+            }
+            remove(index);
+            showCustomToast({
+                message: 'Đã xoá liên kết',
+                type: 'success',
+            });
+        } catch (error) {
+            showCustomToast({
+                message: 'Xoá thất bại',
+                type: 'error',
+            });
+        }
     };
 
     return (
@@ -43,7 +80,7 @@ export default function SocialLinksField() {
                             name={platform.name}
                             isMaxLinks={isMaxLinks}
                             onMaxLinksReached={() => showCustomToast({ message: 'Chỉ được thêm đối đa 10 liên kết', type: 'error' })}
-                            onAdd={(url) => append({ platform: platform.id, url })}
+                            onAdd={(mappedLinks) => replace(mappedLinks)}
                             validate={validateLink}
                         >
 
@@ -53,23 +90,24 @@ export default function SocialLinksField() {
                                         const index = field.originalIndex;
                                         const error = (errors?.links as any)?.[index]?.url?.message;
                                         const linkUrl = (field as any).url;
+                                        const linkId = (field as any).linkId;
 
                                         return (
-                                            <div key={field.id} className="flex items-center gap-2 bg-gray-50 p-3 rounded-lg">
-                                                <Image src={appImages.iconCheck.src} alt="check" width={20} height={20} className="w-5 h-5 flex-shrink-0" style={{ filter: 'brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%)' }} />
+                                            <div key={field.id} className="flex items-center gap-3 bg-gray-50 p-3 rounded-lg">
+                                                <Image src={appImages.checked.src} alt="check" width={20} height={20} className="w-5 h-5 flex-shrink-0" />
                                                 <a
                                                     href={linkUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex-1 text-sm text-[#3B82F6] hover:underline truncate"
+                                                    className="flex-1 text-sm font-medium underline hover:opacity-85 text-[#3B82F6] hover:underline truncate"
                                                 >
                                                     {linkUrl}
                                                 </a>
                                                 <input type="hidden" {...register(`links.${index}.url` as const)} />
                                                 <button
                                                     type="button"
-                                                    onClick={() => remove(index)}
-                                                    className="flex-shrink-0 p-1 hover:bg-gray-200 rounded-md transition-colors"
+                                                    onClick={() => handleRemove(index, linkId)}
+                                                    className="flex-shrink-0 p-1 rounded-md transition-colors"
                                                 >
                                                     <Image
                                                         src={appImages.iconTrash.src}

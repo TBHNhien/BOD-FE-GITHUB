@@ -4,6 +4,9 @@ import { createSlice } from "@reduxjs/toolkit";
 
 interface AuthState {
     user: any;
+    affiliate: {
+        status: string;
+    };
     status: boolean;
     errors: any;
     loading: boolean;
@@ -11,6 +14,9 @@ interface AuthState {
 
 const initialState: AuthState = {
     user: null,
+    affiliate: {
+        status: '',
+    },
     errors: null,
     loading: false,
     status: false,
@@ -28,8 +34,12 @@ export const authSlice = createSlice({
             state.user = action.payload.user;
             state.loading = false;
             state.status = true;
+            state.affiliate.status = '';
             state.errors = '';
             setTokenAuth(action.payload.token);
+        },
+        setAffiliateUser: (state, action) => {
+            state.affiliate.status = action.payload;
         },
         updateInformation: (state, action) => {
             state.user = action.payload;
@@ -65,5 +75,6 @@ export const {
     logOut,
     setLoading,
     setOtpSuccess,
+    setAffiliateUser,
 } = actions;
 export default reducer;
