@@ -66,7 +66,7 @@ export default function PromotionSection({
           title={promotion.name}
           isDirectList
           data={products}
-          promotionId={promotion.id}
+          promotionSlug={promotion.slug}
           isLoading={loading}
           codeCollaborator={collaboratorCode}
         />
@@ -74,7 +74,7 @@ export default function PromotionSection({
         <ProductCard
           title={promotion.name}
           isDirectList
-          promotionId={promotion.id}
+          promotionSlug={promotion.slug}
           data={products}
           isLoading={loading}
         />

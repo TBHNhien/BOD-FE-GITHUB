@@ -13,8 +13,7 @@ export async function generateMetadata({params}): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: { params: {slug: string} }) {
-  const slug = Number(params.slug);
-  const res = await getPromotionsDetail(slug)
+  const res = await getPromotionsDetail(params.slug)
   const data = res.data;
   return (
     <ProductCollection data={data}/>
