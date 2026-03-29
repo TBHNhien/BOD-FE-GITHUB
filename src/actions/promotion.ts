@@ -12,9 +12,9 @@ const getListPromotions = async (page: number, size: number) => {
     const url = `${ApiRouters.PROMOTION}?${params.toString()}`;
     return callApi(url);
 };
-const getPromotionsDetail = async (id: number) => {
+const getPromotionsDetail = async (slug: string) => {
 
-    const url = `${ApiRouters.PROMOTION}/${id}`;
+    const url = `${ApiRouters.PROMOTION}/${slug}`;
     const axiosServer = createAxiosServerSide();
     const res: any = await axiosServer.get(url)
     return res;

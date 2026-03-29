@@ -25,7 +25,7 @@ interface Props {
     imageHeight?: number;
     onSeeMore?: () => void;
     hasMore?: boolean;
-    promotionId?: number;
+    promotionSlug?: string;
 }
 
 const ProductCard = (props: Props) => {
@@ -45,7 +45,7 @@ const ProductCard = (props: Props) => {
         imageHeight = !isMobile ? 302 : 167.5,
         hasMore,
         slugCollection,
-        promotionId,
+        promotionSlug,
         onChangeCategory,
         onSeeMore,
     } = props;
@@ -84,7 +84,7 @@ const ProductCard = (props: Props) => {
                 {isDirectList ? (
                     <Link
                         // href={`/product-collection/${slugCollection}`}
-                        href={`/product-collection/${promotionId}`}
+                        href={`/product-collection/${promotionSlug}`}
                         className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
                     >
                         Xem tất cả
