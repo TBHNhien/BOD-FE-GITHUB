@@ -27,25 +27,23 @@ const PaymentDetail = (props: Props) => {
             </div>
             <div className='px-4 py-3 flex flex-col gap-3'>
                 <div className='flex justify-between'>
-                    <h3 className='text-base font-normal text-[#737373]'>Tổng tiền hàng</h3>
+                    <h3 className='text-base font-normal text-[#737373]'>Tạm tính</h3>
                     <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.subtotal)}</span>
                 </div>
-                {summary.productDiscount !== 0 && (
-                    <div className='flex justify-between'>
-                        <h3 className='text-base font-normal text-[#737373]'>Giảm giá sản phẩm</h3>
-                        <span className='text-base font-normal text-[#16A34A]'>-{formatPrice(summary.productDiscount)}</span>
+                {summary.deliveryFee !== 0 && (
+                    <div className='flex justify-between border-b pb-3'>
+                        <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
+                        <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.deliveryFee)}</span>
                     </div>
                 )}
-                {summary.voucherDiscount !== 0 && (
+                {summary.voucherDiscount ? (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Voucher giảm giá</h3>
-                        <span className='text-base font-normal text-[#16A34A]'>-{formatPrice(summary.voucherDiscount)}</span>
+                        <span className='text-base font-normal text-[#16A34A]'>
+                            -{formatPrice(summary.voucherDiscount)}
+                        </span>
                     </div>
-                )}
-                <div className='flex justify-between border-b pb-3'>
-                    <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
-                    <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.deliveryFee)}</span>
-                </div>
+                ) : null}
                 <div className='flex justify-between'>
                     <h3 className='text-base font-normal text-[#0A0A0A]'>Tổng tiền</h3>
                     <span className='text-base font-bold text-[#EB5E25]'>{formatPrice(summary.total)}</span>

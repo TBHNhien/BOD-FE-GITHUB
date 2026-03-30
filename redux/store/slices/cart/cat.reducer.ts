@@ -17,7 +17,8 @@ const initialState: CartState = {
   },
   loading: false,
   error: null,
-  message: null
+  message: null,
+  
 };
 
 const cartSlice = createSlice({

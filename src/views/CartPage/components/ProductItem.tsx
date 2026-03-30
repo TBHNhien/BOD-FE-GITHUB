@@ -31,6 +31,9 @@ const ProductItem = (props: Props) => {
         setLocalQuantity(value)
         onQuantityChange(item.id, value)
     }
+    const originalPrice = Number(item.price || 0);
+    const discountAmount = Number(item.discount || 0);
+    const finalPrice = Number(item.promotion?.discountedPrice || originalPrice - discountAmount || 0);
     return (
         <div className={`grid ${showQuantity ? 'md:grid-cols-[1fr_130px_80px_65px]' : 'md:grid-cols-[1fr_130px_105px_65px]'} items-start gap-4 py-4 `}>
             <div className="flex gap-4">
@@ -48,15 +51,15 @@ const ProductItem = (props: Props) => {
                         {item.name}
                     </h3>
                     <span className="text-[#EB5E25] text-base font-semibold">
-                        {formatPrice(item.price)}
+                        {formatPrice(finalPrice)}
                     </span>
-                    {item.discount > 0 && (
+                    {discountAmount > 0 && (
                         <div className='flex items-center gap-2 mb-2 md:mb-0'>
                             <span className="text-[#737373] line-through text-xs font-semibold">
-                                {formatPrice(item.price + item.discount)}
+                                {formatPrice(originalPrice)}
                             </span>
                             <span className='w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center'>
-                                -{calculateDiscountPercent(item.price + item.discount, item.price)}%
+                                -{Math.round(((originalPrice - finalPrice) / originalPrice) * 100)}%
                             </span>
                         </div>
                     )}
@@ -96,7 +99,7 @@ const ProductItem = (props: Props) => {
             </div>
 
             <div className="hidden md:block text-right text-[#EB5E25] font-semibold">
-                {formatPrice(item.totalPrice)}
+                {formatPrice(finalPrice)}
             </div>
 
             {showDelete && (
