@@ -542,7 +542,6 @@ export const cartByBuyNowAsync = createAsyncThunk<
     "cart/cartByBuyNowAsync",
     async({productId,  quantity, data  }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
-        dispatch(setLoading(true));
         try {
             const state = getState();
             let res;
@@ -560,9 +559,7 @@ export const cartByBuyNowAsync = createAsyncThunk<
             dispatch(setBuyNowItem(cartData))
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Mua nhanh thất bại")
-        } finally {
-            dispatch(setLoading(false))
-        }
+        } 
     }
 )
 
