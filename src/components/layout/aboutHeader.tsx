@@ -119,8 +119,8 @@ export default function AboutHeader() {
                     />
                 </Link>
                 <div className="flex items-center gap-4">
-                    <Link
-                        href="/product-list/tat-ca"
+                    <Button
+                        onClick={handleClickDirect}
                         className="inline-flex h-[36px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                     >
                         <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
@@ -130,7 +130,7 @@ export default function AboutHeader() {
                             width={16}
                             height={16}
                         />
-                    </Link>
+                    </Button>
                     <button
                         onClick={() => setMobileMenuOpen(true)}
                         className="w-[36px] h-[36px] flex items-center justify-center rounded-[8px] border border-[#EB5E25]"
