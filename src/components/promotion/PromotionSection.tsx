@@ -30,7 +30,7 @@ export default function PromotionSection({
     const fetchProducts = async () => {
       setLoading(true);
       try {
-        const res = await getProductListSlug(1, 8, undefined, promotion.slug);
+        const res = await getProductListSlug(1, 4, undefined, promotion.slug);
         setProducts(res?.data?.items ?? []);
       } catch (error) {
         console.error(`Fetch products failed for promotion: ${promotion.slug}`, error);

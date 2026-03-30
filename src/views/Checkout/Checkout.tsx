@@ -157,22 +157,24 @@ const Checkout = () => {
             <div className='flex-1 flex flex-col gap-5 mt-3'>
               <div className='w-full p-4 bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                 {user ? (
-                  <div className='flex flex-col gap-5 justify-between h-full'>
-                    <div className='flex items-center justify-between'>
-                      <div className='flex gap-2'>
-                        <Image 
-                          src={appImages.iconMapPin}
-                          alt='icon-map-pin'
-                          width={24}
-                          height={20}
-                        />
-                        <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
-                        <p className='text-[#E5E5E5]'>|</p>
+                  <div className='flex flex-col gap-2 md:gap-5 justify-between h-full'>
+                    <div className='flex items-start md:items-center justify-between'>
+                      <div className='flex flex-col md:flex-row gap-2'>
+                        <div className='flex gap-2 items-center'>
+                          <Image 
+                            src={appImages.iconMapPin}
+                            alt='icon-map-pin'
+                            width={24}
+                            height={20}
+                          />
+                          <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
+                        </div>
+                        <p className='text-[#E5E5E5] hidden md:block'>|</p>
                         <p className='text-sm font-normal text-[#737373]'>(+84) {user.phone || ''}</p>
                       </div>
                       <ChevronRight width={20} height={20}/>
                     </div>
-                    <h3 className='text-sm font-normal text-[#737373]'>{user.defaultAddress.fullAddress || ''}</h3>
+                    <h3 className='text-sm font-normal text-[#737373] '>{user.defaultAddress.fullAddress || ''}</h3>
                   </div>
                 ): (
                   <div>
@@ -181,10 +183,10 @@ const Checkout = () => {
                 )}
               </div>
               <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                <div className="grid grid-cols-[1fr_180px_100px_75px] items-center border-b px-4 py-[15.5px]">
-                  <h3 className="font-bold text-base text-black"> Sản phẩm ({currentData?.products?.length || 0}) </h3>
-                  <h3 className="text-base text-[#737373] text-center">Số lượng</h3>
-                  <h3 className="text-base text-[#737373] text-right">Thành tiền</h3>
+                <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+                  <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
                 <div className="px-4">
                   {currentData?.products?.map((item: any) => (
@@ -194,9 +196,13 @@ const Checkout = () => {
                       showDelete={false}
                       showQuantity={false}
                       onQuantityChange={handleQuantityChange}
+                      isCheckoutPage
                     />
                   ))}
                 </div>
+              </div>
+              <div className='md:hidden'>
+                <VoucherCart />
               </div>
               <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                 <div className='w-full h-[60%] flex justify-between items-center border-b p-4'>
@@ -264,8 +270,17 @@ const Checkout = () => {
                   ) : <Loader />}
                 </div>
               </div>
+              <div className='md:hidden'>
+                <PaymentDetail 
+                  paymentText='Hoàn Tất Thanh Toán'
+                  loading={loading}
+                  isCheckout={true}
+                  summary={summary}
+                  onCheckout={handleCheckOut}
+                />
+              </div>
             </div>
-            <div className='w-[31.3%] mt-3 flex flex-col gap-8'>
+            <div className='hidden md:flex w-[31.3%] mt-3 flex-col gap-8'>
               <VoucherCart />
               <PaymentDetail 
                 paymentText='Hoàn Tất Thanh Toán'

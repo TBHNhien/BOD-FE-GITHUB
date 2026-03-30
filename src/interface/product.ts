@@ -1,20 +1,30 @@
 export interface ProductInterface {
+  id: number
+  name: string
+  sku: string
+  slug: string
+  description: string
+  sellingPrice: number
+  discount: number
+  stockQuantity: number
+  stockThreshold: number
+  soldQuantity: number
+  isActive: boolean
+  productType: string
+  kind: string
+  defaultImageUrl: string | null
+  promotion: Promotion | null
+  documentIds: any[]
+}
+
+export interface ProductDocument {
+  url: string
+  isDefault: boolean
+  createdAt?: string
+  createdBy?: {
     id: number
-    name: string
-    sku: string
-    slug: string
-    description: string
-    sellingPrice: number
-    discount: number
-    stockQuantity: number
-    stockThreshold: number
-    soldQuantity: number
-    isActive: boolean
-    productType: string
-    kind: string
-    defaultImageUrl: any
-    promotion: Promotion
-    documentIds: any[]
+    fullName: string | null
+  }
 }
 
 export interface Promotion {
@@ -32,6 +42,7 @@ export interface ProductDetailInterface {
   basicInfo: BasicInfo
   salesInfo: SalesInfo
   nutritionInfo: NutritionInfo
+  shipInfo: ShipInfo
 }
 
 export interface BasicInfo {
@@ -41,6 +52,8 @@ export interface BasicInfo {
   manufacturer: string
   unit: string
   description: string
+  createdAt: string
+  updatedAt: string
   category: Category
   images: ImageProductDetail[]
 }
@@ -49,9 +62,11 @@ export interface Category {
   id: number
   name: string
   description: string
+  isActive: boolean
   code: string
-  image: any
+  image: string | null
   priority: number
+  slug: string
 }
 
 export interface ImageProductDetail {
@@ -67,10 +82,10 @@ export interface SalesInfo {
   commissionRate: number
   stockQuantity: number
   stockThreshold: number
-  promotion: ProductPromotion
+  promotion: ProductPromotion | null
 }
 
-export interface ProductPromotion{
+export interface ProductPromotion {
   promotionId: number
   promotionName: string
   discountedPrice: number
@@ -86,5 +101,12 @@ export interface NutritionInfo {
   notes: string
   storageInstructions: string
   manufacturerInfo: string
-  documentUrl: any
+  documents: ProductDocument[]
+}
+
+export interface ShipInfo {
+  length: number
+  width: number
+  height: number
+  weight: number
 }

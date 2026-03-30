@@ -75,7 +75,7 @@ const ProductCard = (props: Props) => {
         )
     ),[]);
     return (
-        <div className="w-full min-h-[50vh] flex flex-col gap-2 md:gap-4">
+        <div className="w-full flex flex-col gap-2 md:gap-4">
             <div className="flex justify-between">
                 <h3 className="text-xl font-bold font-nunito text-[#030712] leading-7">
                     {title}
