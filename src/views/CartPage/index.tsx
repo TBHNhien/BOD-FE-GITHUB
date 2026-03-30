@@ -37,15 +37,26 @@ const Cart = () => {
     totalPrice
   } = useSelector((state: RootState) => state.cart);
 
+
   const handleQuantityChange = (productId: number, quantity: number) => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
 
+  const originalTotal = Number(totalPrice || 0);
+  const productDiscount = Number(totalDiscount || 0);
+  const voucherDiscount = Number(data?.voucher?.discountAmount || 0);
+  const deliveryFee = Number(data?.delivery?.amount || 0);
+
+  const subtotal = originalTotal - productDiscount;
+  const total = subtotal - voucherDiscount + deliveryFee;
+
   const summary = {
-    subtotal: totalPrice + totalDiscount,
-    discount: totalDiscount,
-    total: totalPrice
-  }
+    subtotal,
+    productDiscount,
+    voucherDiscount,
+    deliveryFee,
+    total,
+  };
 
   const handleDeleteItem = async () => {
     if (deleteId == null) 

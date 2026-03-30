@@ -1,8 +1,10 @@
 'use client'
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import BannerHero from './components/BannerHero'
 import LazySection from '@/components/ui/lazysection'
+import { useSearchParams } from 'next/navigation'
+import { scrollToId } from '@/lib/utils'
 
 const Discover = dynamic(() => import('./components/Discover'), { ssr: false })
 const OriginOfDream = dynamic(() => import('./components/OriginOfDream'), { ssr: false })
@@ -14,6 +16,8 @@ const PartnerMebiFarm = dynamic(() => import('./components/Partner'), { ssr: fal
 const ScaleFarm = dynamic(() => import('./components/ScaleFarm'), { ssr: false })
 
 const About = () => {
+    const searchParams = useSearchParams();
+    const section = searchParams.get('section');
     const discoverRef = useRef<HTMLDivElement | null>(null)
     const smoothScroll = (target: HTMLElement, duration = 1200) => {
         const start = window.scrollY
@@ -41,6 +45,16 @@ const About = () => {
             smoothScroll(discoverRef.current, 1600)
         }
     }
+
+    useEffect(() => {
+        if (section) {
+            const timer = setTimeout(() => {
+                scrollToId(section);
+            }, 300); 
+            
+            return () => clearTimeout(timer);
+        }
+    }, [section]);
 
     return (
         <main className='w-full flex flex-col'>

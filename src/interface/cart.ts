@@ -40,6 +40,7 @@ export interface BuyNowData {
   voucher: any | null;
   delivery: any | null;
   totalPrice: number;
+  totalDiscount: number;
   orderType: "Delivery" | "Pickup"; 
 }
 

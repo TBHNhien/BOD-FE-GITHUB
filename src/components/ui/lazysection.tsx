@@ -20,6 +20,12 @@ const LazySection = (props: LazySectionProps) => {
         if(!el)
             return;
 
+        const handleForceRender = () => {
+            setIsVisible(true);
+        };
+
+        window.addEventListener('render-sections', handleForceRender);
+
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if(entry.isIntersecting){

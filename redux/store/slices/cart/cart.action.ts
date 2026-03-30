@@ -411,15 +411,17 @@ export const applyDeliveryAsync = createAsyncThunk<
             const state = getState();
             const basketId = state.cart.basketId;
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
+            const checkoutSource = state.cart.checkoutSource;
+            const isBuyCart = checkoutSource === 'cart';
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
             const payload = {
-                basketId: basketId || basketIdBuyNow,
+                basketId: isBuyCart ? basketId : basketIdBuyNow,
                 address,
                 deliveryMethodId: deliveryId
             }
             await basket.addDelivery(payload);
-            await dispatch(basketIdBuyNow ? getBuyNowBasketAsync(basketIdBuyNow) : getBasketAsync(basketId));
+            await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
             return {
                 success: true
             }
@@ -445,6 +447,8 @@ export const checkOutAsync = createAsyncThunk <
             const { basketId, createdAt, delivery } = state.cart;
             const deliveryBuyNow = state.cart.cartBuyNow?.delivery;
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
+            const checkoutSource = state.cart.checkoutSource;
+            const isBuyCart = checkoutSource === 'cart';
             const user: User = state.auth.user;
             const { firstName, lastName } = splitFullName(user?.fullName)
             if(!basketId && !basketIdBuyNow)
@@ -478,11 +482,16 @@ export const checkOutAsync = createAsyncThunk <
                 orderType: 'Delivery',
                 getAccessories: false
             }
-            const res = await basket.checkout(payload, basketId || basketIdBuyNow);
-            await dispatch(clearCart());
-            await dispatch(clearBuyNowItem())
-            RemoveCart()
-            RemoveCartByNow()
+            const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
+            if (isBuyCart) {
+                await dispatch(clearCart());
+                await dispatch(clearBuyNowItem());
+                RemoveCart();
+                RemoveCartByNow();
+            } else {
+                await dispatch(clearBuyNowItem());
+                RemoveCartByNow();
+            }
             return {
                 success: true,
                 orderCode: res?.data?.orderCode

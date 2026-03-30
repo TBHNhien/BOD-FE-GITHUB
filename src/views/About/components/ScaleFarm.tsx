@@ -19,11 +19,11 @@ const ScaleFarm = () => {
     return (
         <div ref={ref} className='w-full bg-white md:p-10'>
             <div className='container-page flex flex-col items-center py-5 justify-between'>
-                <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[32px] md:text-[38px]">
+                <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[24px] leading-8 md:text-[38px] md:leading-[46px]">
                     {t('title')}
                 </h3>
                 <div className='w-full flex flex-col md:flex-row h-[693px] md:h-full items-center justify-between rounded-2xl py-10 px-10 md:px-20 border border-[#028037]'>
-                    <div className='flex flex-col items-center'>
+                    <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1 items-center'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {area}
@@ -39,7 +39,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('area')}</p>
                     </div>
-                    <div className='flex flex-col items-center'>
+                    <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {chickens}
@@ -52,7 +52,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('chicken')}</p>
                     </div>
-                    <div className='flex flex-col items-center'>
+                    <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1 items-center'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {(eggs / 1000000).toFixed(1)}
@@ -68,9 +68,9 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('laying_hen')}</p>
                     </div>
-                    <div className='flex flex-col items-center'>
+                    <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1'>
-                            <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
+                            <h3 className='capitalize bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {(daily / 1000000).toFixed(0)} {t('million')}
                             </h3>
                             <div className='flex flex-col justify-end'>
@@ -81,7 +81,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('daily_supply')}</p>
                     </div>
-                    <div className='flex flex-col items-center'>
+                    <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {invest.toLocaleString('vi-VN')}

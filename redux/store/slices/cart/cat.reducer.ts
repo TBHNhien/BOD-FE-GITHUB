@@ -22,12 +22,14 @@ const initialState: CartState = {
     voucher: null,
     delivery: null,
     totalPrice: 0,
+    totalDiscount: 0,
     orderType: "Delivery",
   },
   checkoutSource: 'cart',    
   loading: false,
   error: null,
-  message: null
+  message: null,
+  
 };
 
 const cartSlice = createSlice({
@@ -92,6 +94,7 @@ const cartSlice = createSlice({
             state.cartBuyNow.voucher = payload.voucher || null;
             state.cartBuyNow.delivery = payload.delivery || null;
             state.cartBuyNow.totalPrice = payload.totalPrice || 0;
+            state.cartBuyNow.totalDiscount = payload.totalDiscount || 0;
             state.cartBuyNow.orderType = payload.orderType || "Delivery";
             state.checkoutSource = 'buy_now';
         },
@@ -103,6 +106,7 @@ const cartSlice = createSlice({
                 voucher: null,
                 delivery: null,
                 totalPrice: 0,
+                totalDiscount: 0,
                 orderType: "Delivery",
             },
             state.checkoutSource = 'cart';

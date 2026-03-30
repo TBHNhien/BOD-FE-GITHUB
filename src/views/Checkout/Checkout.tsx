@@ -7,17 +7,17 @@ import Transport from '@/components/transport/Transport';
 import { appImages } from '@/constants/appInfo';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { formatPrice, getTransportIcon } from '@/lib/helper';
-import { applyDeliveryAsync, checkOutAsync, paymentAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyDeliveryAsync, checkOutAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -45,11 +45,13 @@ const Checkout = () => {
     totalPrice,
     loading
   } = useSelector((state: RootState) => state.cart);
+
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const currentData = typePurchase === "buy_now" ? cartBuyNow : data;
   const totalProductPrice = typePurchase === "buy_now" ? cartBuyNow?.totalPrice || 0 : totalPrice;
+  const totalProductDiscount = typePurchase === "buy_now" ? cartBuyNow?.totalDiscount || 0 : totalDiscount;
 
 
   useEffect(() => {
@@ -100,15 +102,20 @@ const Checkout = () => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
   
-  const productDiscount = 0;
-  const voucherDiscount = 0;
-  const deliveryFee = currentData?.delivery?.amount || 0;
+  const originalTotal = Number(totalProductPrice || 0);
+  const productDiscount = Number(totalProductDiscount || 0);
+  const voucherDiscount = Number(currentData?.voucher?.discountAmount || 0);
+  const deliveryFee = Number(currentData?.delivery?.amount || 0);
+
+  const subtotal = originalTotal - productDiscount;
+  const total = subtotal - voucherDiscount + deliveryFee;
+
   const summary = {
-    subtotal: totalProductPrice,
+    subtotal,
     productDiscount,
     voucherDiscount,
     deliveryFee,
-    total: totalProductPrice - productDiscount - voucherDiscount + deliveryFee,
+    total,
   };
 
   const handleOpenTransport = () => {

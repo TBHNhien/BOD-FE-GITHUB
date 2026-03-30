@@ -42,7 +42,7 @@ const ProductionProcess = () => {
     >
       <motion.h2
         variants={itemVariants}
-        className="mb-4 lg:mb-8 inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-3 lg:pb-6 text-[40px] leading-[40px] font-bold text-transparent lg:text-[38px] lg:leading-[38px]"
+        className="whitespace-pre-line md:whitespace-normal mb-4 lg:mb-8 inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-3 lg:pb-6 text-[24px] leading-[32px] font-bold text-transparent lg:text-[38px] lg:leading-[46px]"
       >
         {t('title_production1')}
       </motion.h2>

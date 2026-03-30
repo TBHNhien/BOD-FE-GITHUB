@@ -8,6 +8,9 @@ import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
 import { useLocale, useTranslations } from "next-intl";
 import AboutHeaderSidebar from "../about/AboutHeaderSidebar";
+import { usePathname, useRouter } from "next/navigation";
+import { Button } from "../ui/button";
+import { scrollToId } from "@/lib/utils";
 
 export default function AboutHeader() {
     const cookie = useCookies()
@@ -17,6 +20,8 @@ export default function AboutHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
     const lastScrollY = useRef(0);
+    const router = useRouter();
+    const pathname = usePathname();
 
     const onChangeLanguage = (newLang: "vi" | "en") => {
         if (newLang === lang)
@@ -50,34 +55,37 @@ export default function AboutHeader() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const scrollToId = (id: string, duration = 2500) => {
-        const element = document.getElementById(id);
-        if (!element) return;
-
-        const start = window.scrollY; 
-        const end = element.getBoundingClientRect().top + start;
-        const distance = end - start;
-        if (distance === 0) return;
-
-        let startTime: number | null = null;
-        const easeInOutCubic = (t: number) => 
-            t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-        const animate = (currentTime: number) => {
-            if (startTime === null) startTime = currentTime;
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const ease = easeInOutCubic(progress);
-            window.scrollTo(0, start + distance * ease);
-
-            if (progress < 1) {
-                requestAnimationFrame(animate);
-            }
+    const handleClickDirect = () => {
+        const nativeMessage = {
+            type: "NAVIGATE_NATIVE",
+            target: "home",
+            source: "about_header_shop_cta",
         };
-    
-        requestAnimationFrame(animate);
+        try {
+            const payload = JSON.stringify(nativeMessage);
+            if ((window as any).FlutterChannel?.postMessage) {
+                (window as any).FlutterChannel.postMessage(payload);
+                return;
+            }
+            if ((window as any).webkit?.messageHandlers?.mebiApp?.postMessage) {
+                (window as any).webkit.messageHandlers.mebiApp.postMessage(nativeMessage);
+                return;
+            }
+        } catch (error) {
+            console.error("Native bridge error:", error);
+        }
+        router.push("/product-list/tat-ca");
     };
+
+    const handleNavClick = (id: string) => {
+        const isAboutPage = pathname.includes('/about');
     
+        if (isAboutPage) {
+            scrollToId(id);
+        } else {
+            router.push(`/about?section=${id}`); 
+        }
+    };
     return (
         <>
             <header className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#E5E5E5] 
@@ -85,7 +93,7 @@ export default function AboutHeader() {
                 transition-transform duration-700 ease-in-out 
                 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
             }>
-                <Link href="/" className="flex items-center gap-1">
+                <button onClick={() => handleNavClick('banner-hero')} className="flex items-center gap-1">
                     <Image
                         src={appImages.logoMebiFarm}
                         alt="Mebi Farm"
@@ -93,10 +101,10 @@ export default function AboutHeader() {
                         height={45}
                         priority
                     />
-                </Link>
+                </button>
                 <div className="flex items-center gap-4">
-                    <Link
-                        href="/product-list/tat-ca"
+                    <Button
+                        onClick={handleClickDirect}
                         className="inline-flex h-[36px] items-center justify-center gap-2 rounded-md border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                     >
                         <span className="leading-none w-26 text-[13px] font-medium">{t('cart')}</span>
@@ -106,7 +114,7 @@ export default function AboutHeader() {
                             width={16}
                             height={16}
                         />
-                    </Link>
+                    </Button>
                     <button
                         onClick={() => setMobileMenuOpen(true)}
                         className="w-[36px] h-[36px] flex items-center justify-center rounded-[8px] border border-[#EB5E25]"
@@ -155,14 +163,14 @@ export default function AboutHeader() {
                                 </button>
                             </div>
                             <button
-                                onClick={() => scrollToId('quy-mo-trang-trai')}
+                                onClick={() => handleNavClick('quy-mo-trang-trai')}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('green_farm')}
                             </button>
                             <button
-                                onClick={() => scrollToId('san-pham-trung-mebi-egg-5')}
+                                onClick={() => handleNavClick('san-pham-trung-mebi-egg-5')}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
@@ -178,7 +186,7 @@ export default function AboutHeader() {
                     {/* == logo == */}
                     <div className="flex items-center justify-center px-20 xl:px-16">
                         <button
-                            onClick={() => scrollToId('banner-hero')}
+                            onClick={() => handleNavClick('banner-hero')}
                             className=""
                         >
                             <Image
@@ -195,19 +203,19 @@ export default function AboutHeader() {
                     <div className="w-[45%]">
                         <nav className="flex items-center justify-between gap-2">
                             <Link
-                                href="/news"
+                                href="/media-news"
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('news')}
                             </Link>
-                            <Link
-                                href="/contact"
+                            <button
+                                onClick={() => handleNavClick('partner-mebifarm')}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('contact')}
-                            </Link>
+                            </button>
 
                             {/* <Link href="/distributor">{t('distributor')}</Link> */}
                             {/* <Link href="/partner">{t('partner')}</Link> */}
