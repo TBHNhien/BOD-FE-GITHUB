@@ -5,7 +5,7 @@ import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
-import { addOrUpdateCartAsync } from '@/redux/store/slices/cart/cart.action';
+import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
@@ -158,16 +158,16 @@ const ProductDetail = (props: Props) => {
             return;
         }
         try {
-            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
-            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
-            router.push('/checkout');
+            await dispatch(cartByBuyNowAsync({productId: id, quantity, data})).unwrap();
+            router.push('/checkout?type=buy_now');
         } catch (error) {
-            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
+            showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
         }
     }, [
         auth,
         dispatch,
-        router
+        router,
+        data
     ]);
 
     const handleSeeMore = useCallback(async () => {

@@ -12,7 +12,7 @@ import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
@@ -24,10 +24,23 @@ const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
+  const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isBuyNow = searchParams.get("type") === "buy_now";
+
+  useEffect(() => {
+    if(isBuyNow) {
+      setTypePurchase("buy_now");
+    } else {
+      setTypePurchase("cart");
+    }
+  }, [isBuyNow])
+
   const {
     data,
+    cartBuyNow,
     totalDiscount,
     totalPrice,
     loading
@@ -36,14 +49,18 @@ const Checkout = () => {
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
+  const currentData = typePurchase === "buy_now" ? cartBuyNow : data;
+  const totalProductPrice = typePurchase === "buy_now" ? cartBuyNow?.totalPrice || 0 : totalPrice;
+  const totalProductDiscount = typePurchase === "buy_now" ? cartBuyNow?.totalDiscount || 0 : totalDiscount;
+
 
   useEffect(() => {
-    if(!data.delivery || transportData.length === 0)
+    if(!currentData?.delivery || transportData.length === 0)
       return;
-    const matchedTransport = transportData.find((item) => item.id === data.delivery.deliveryMethodId);
+    const matchedTransport = transportData.find((item) => item.id === currentData.delivery.deliveryMethodId);
     if(matchedTransport)
       setSelectedTransport(matchedTransport)
-  }, [data?.delivery, transportData])
+  }, [currentData?.delivery, transportData])
 
   useEffect(() => {
     const fetchPaymentData = async () => {
@@ -85,10 +102,10 @@ const Checkout = () => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
   
-  const originalTotal = Number(totalPrice || 0);
-  const productDiscount = Number(totalDiscount || 0);
-  const voucherDiscount = Number(data?.voucher?.discountAmount || 0);
-  const deliveryFee = Number(data?.delivery?.amount || 0);
+  const originalTotal = Number(totalProductPrice || 0);
+  const productDiscount = Number(totalProductDiscount || 0);
+  const voucherDiscount = Number(currentData?.voucher?.discountAmount || 0);
+  const deliveryFee = Number(currentData?.delivery?.amount || 0);
 
   const subtotal = originalTotal - productDiscount;
   const total = subtotal - voucherDiscount + deliveryFee;
@@ -129,7 +146,7 @@ const Checkout = () => {
     }
   }
 
-  if(!data)
+  if(!currentData)
     return <Loader />
   return (
     <>
@@ -172,7 +189,7 @@ const Checkout = () => {
                   <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
                 <div className="px-4">
-                  {data?.products?.map((item) => (
+                  {currentData?.products?.map((item: any) => (
                     <ProductItem 
                       key={item.id}
                       item={item}
@@ -218,14 +235,14 @@ const Checkout = () => {
                           />
                           <div className="flex flex-col">
                             <h3 className="text-sm font-normal text-[#0A0A0A]">
-                              {data?.delivery?.deliveryMethodName || `${selectedTransport.name} (Tiêu chuẩn)`}
+                              {currentData?.delivery?.deliveryMethodName || `${selectedTransport.name} (Tiêu chuẩn)`}
                             </h3>
                             <p className="text-xs font-normal text-[#737373]">
                               Thời gian: <span>Dự kiến giao 1 ngày</span>
                             </p>
                           </div>
                         </div>
-                        <p className="text-xs text-[#0A0A0A]">{formatPrice(data?.delivery?.amount || 0)}</p>
+                        <p className="text-xs text-[#0A0A0A]">{formatPrice(currentData?.delivery?.amount || 0)}</p>
                       </div>
                     ) : (
                       <button
