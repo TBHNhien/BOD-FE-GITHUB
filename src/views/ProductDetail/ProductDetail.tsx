@@ -39,6 +39,7 @@ const ProductDetail = (props: Props) => {
 
     const [products, setProducts] = useState<ProductInterface[]>([]);
     const [loading, setLoading] = useState(false);
+    const [isBuyNow, setIsBuyNow] = useState(false);
     const [hasFetched, setHasFetched] = useState(false);
     const [categoryId, setCategoryId] = useState< number | null >(null);
     const [total, setTotal] = useState(undefined);
@@ -153,6 +154,7 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
+        setIsBuyNow(true);
         if(!auth){
             dispatch(openLogin());
             return;
@@ -162,6 +164,8 @@ const ProductDetail = (props: Props) => {
             router.push('/checkout?type=buy_now');
         } catch (error) {
             showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
+        } finally {
+            setIsBuyNow(false)
         }
     }, [
         auth,
@@ -197,6 +201,7 @@ const ProductDetail = (props: Props) => {
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
+                                isBuyNow={isBuyNow}
                                 onAddToCart={handleAddToCart}
                                 onBuyNow={handleBuyNow}
                             />

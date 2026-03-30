@@ -13,6 +13,7 @@ import { motion } from "framer-motion";
 interface Props {
     productDetail: ProductDetailInterface;
     isLoading: boolean;
+    isBuyNow: boolean;
     onAddToCart: (id: number, quantity: number) => void;
     onBuyNow: (id: number, quantity: number) => void;
 }
@@ -21,6 +22,7 @@ const ProductInfo = (props: Props) => {
     const {
         productDetail,
         isLoading,
+        isBuyNow,
         onAddToCart,
         onBuyNow
     } = props;
@@ -123,8 +125,8 @@ const ProductInfo = (props: Props) => {
                                 Thêm vào giỏ hàng
                             </Button>
                             <Button
-                                loading={isLoading}
-                                disabled={isLoading}
+                                loading={isBuyNow}
+                                disabled={isBuyNow}
                                 className="flex-[1_1_0%] min-w-[311px] md:min-w-0 h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
                                 onClick={() => onBuyNow(productDetail.id, quantity)}
                             >
