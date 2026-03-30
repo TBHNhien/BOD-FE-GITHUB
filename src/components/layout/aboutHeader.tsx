@@ -236,8 +236,8 @@ export default function AboutHeader() {
                             {/* <Link href="/distributor">{t('distributor')}</Link> */}
                             {/* <Link href="/partner">{t('partner')}</Link> */}
                             {/* <Link href="/career">{t('recruitment')}</Link> */}
-                            <Button
-                                onClick={handleClickDirect}
+                            <Link
+                                href="/"
                                 className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                             >
                                 <span className="leading-[20px] text-[14px] font-medium">{t('cart')}</span>
@@ -247,7 +247,7 @@ export default function AboutHeader() {
                                     width={16}
                                     height={16}
                                 />
-                            </Button>
+                            </Link>
                         </nav>
                     </div>
                 </div>
