@@ -98,3 +98,44 @@ export const formatVnPhoneToE164 = (raw: string) => {
   if (digits.startsWith('0')) return `+84${digits.slice(1)}`
   return `+${digits}`
 }
+
+export const scrollToId = (id: string, duration = 2500) => {
+  window.dispatchEvent(new CustomEvent('render-sections'));
+
+  setTimeout(() => {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    const headerHeight = window.innerWidth < 1024 ? 64 : 100;
+
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elementRect = element.getBoundingClientRect().top;
+    const elementPosition = elementRect - bodyRect;
+    const offsetPosition = elementPosition - headerHeight;
+
+    const start = window.scrollY;
+    const distance = offsetPosition - start;
+
+    if (Math.abs(distance) < 5) return;
+
+    let startTime: number | null = null;
+
+    const easeInOutCubic = (t: number) => 
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const animate = (currentTime: number) => {
+        if (startTime === null) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        const nextScroll = start + distance * easeInOutCubic(progress);
+        window.scrollTo(0, nextScroll);
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+        }
+    };
+
+    requestAnimationFrame(animate);
+  }, 100);
+};
