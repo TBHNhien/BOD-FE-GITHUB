@@ -20,7 +20,6 @@ ENV HOSTNAME="0.0.0.0"
 RUN apk add --no-cache libc6-compat
 
 RUN chown node:node /app
-
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
