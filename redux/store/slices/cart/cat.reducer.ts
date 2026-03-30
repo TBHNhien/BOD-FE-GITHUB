@@ -3,13 +3,13 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialBuyNowState: BuyNowData = {
   basketId: "",
-  products: null,
+  products: [],
   bonusProducts: [],
   voucher: null,
   delivery: null,
   totalPrice: 0,
   totalDiscount: 0,
-  orderType: "Delivery" as const,
+  orderType: "Delivery",
 };
 
 const initialState: CartState = {
