@@ -137,7 +137,7 @@ const OriginOfDream = () => {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative border-b-8 pb-5 pr-12 text-[38px] font-bold leading-[46px] transition-colors duration-300 ${
+                className={`relative border-b-8 pb-3 pr-12 text-[38px] font-bold leading-[46px] transition-colors duration-300 ${
                   activeTab === tab
                     ? 'border-[#03853B] text-[#03853B]'
                     : 'border-[#B3BDCC] text-[#B3BDCC]'
