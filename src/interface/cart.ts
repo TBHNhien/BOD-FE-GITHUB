@@ -33,6 +33,16 @@ export interface CartData {
   orderType: "Delivery" | "Pickup"; 
 }
 
+export interface BuyNowData {
+  basketId: string;
+  products: CartProduct[];
+  bonusProducts: any[];
+  voucher: any | null;
+  delivery: any | null;
+  totalPrice: number;
+  orderType: "Delivery" | "Pickup"; 
+}
+
 export interface CartState {
   basketId: string;
   totalDiscount: number;
@@ -43,7 +53,9 @@ export interface CartState {
   error: string | null;
   message: string | null;
   data: CartData;
-  delivery: DeliveryInfo
+  delivery: DeliveryInfo;
+  cartBuyNow?: BuyNowData | null;
+  checkoutSource: 'cart'|'buy_now'|null;
 }
 
 export interface DeliveryInfo {

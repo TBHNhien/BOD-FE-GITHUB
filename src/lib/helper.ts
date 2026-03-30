@@ -164,10 +164,23 @@ export const saveCartToStorage = (data: CartStorage) => {
   }
 };
 
+export const saveCartToSessionStorage = (data: CartStorage) => {
+  if (typeof window === "undefined") 
+    return;
+  try {
+    window.sessionStorage.setItem("cartBuyNow", JSON.stringify(data));
+  } catch (error) {
+    console.error("Save cart failed:", error);
+  }
+};
+
 export const RemoveCart = () => {
   localStorage.removeItem("cart");
 }
 
+export const RemoveCartByNow = () => {
+  sessionStorage.removeItem("cartBuyNow");
+}
 
 export const getBasketId = (): string | null => {
   if (typeof window === "undefined") 
@@ -184,6 +197,23 @@ export const getBasketId = (): string | null => {
     return null;
   }
 };
+
+export const getBuyNowBasketId = (): string | null => {
+  if (typeof window === "undefined") 
+    return null;
+
+  try {
+    const cart = window.sessionStorage.getItem("cartBuyNow");
+    if (!cart) 
+      return null;
+    const parsed = JSON.parse(cart);
+    return parsed?.basketId || null;
+  } catch (error) {
+    console.error("Get basketId failed:", error);
+    return null;
+  }
+}
+
 
 export const saveAuthToStorage = (data: any) => {
   if (typeof window !== "undefined") {
