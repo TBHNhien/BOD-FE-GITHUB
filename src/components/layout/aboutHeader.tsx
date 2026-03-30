@@ -8,6 +8,8 @@ import { useCookies } from 'next-client-cookies';
 import { LOCALE_COOKIE } from "@/constants/cookies";
 import { useLocale, useTranslations } from "next-intl";
 import AboutHeaderSidebar from "../about/AboutHeaderSidebar";
+import { useRouter } from "next/navigation";
+import { Button } from "../ui/button";
 
 export default function AboutHeader() {
     const cookie = useCookies()
@@ -17,6 +19,7 @@ export default function AboutHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
     const lastScrollY = useRef(0);
+    const router = useRouter();
 
     const onChangeLanguage = (newLang: "vi" | "en") => {
         if (newLang === lang)
@@ -77,7 +80,28 @@ export default function AboutHeader() {
     
         requestAnimationFrame(animate);
     };
-    
+
+    const handleClickDirect = () => {
+        const nativeMessage = {
+            type: "NAVIGATE_NATIVE",
+            target: "home",
+            source: "about_header_shop_cta",
+        };
+        try {
+            const payload = JSON.stringify(nativeMessage);
+            if ((window as any).FlutterChannel?.postMessage) {
+                (window as any).FlutterChannel.postMessage(payload);
+                return;
+            }
+            if ((window as any).webkit?.messageHandlers?.mebiApp?.postMessage) {
+                (window as any).webkit.messageHandlers.mebiApp.postMessage(nativeMessage);
+                return;
+            }
+        } catch (error) {
+            console.error("Native bridge error:", error);
+        }
+        router.push("/product-list/tat-ca");
+    };
     return (
         <>
             <header className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-[#E5E5E5] 
@@ -212,8 +236,8 @@ export default function AboutHeader() {
                             {/* <Link href="/distributor">{t('distributor')}</Link> */}
                             {/* <Link href="/partner">{t('partner')}</Link> */}
                             {/* <Link href="/career">{t('recruitment')}</Link> */}
-                            <Link
-                                href="/"
+                            <Button
+                                onClick={handleClickDirect}
                                 className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
                             >
                                 <span className="leading-[20px] text-[14px] font-medium">{t('cart')}</span>
@@ -223,7 +247,7 @@ export default function AboutHeader() {
                                     width={16}
                                     height={16}
                                 />
-                            </Link>
+                            </Button>
                         </nav>
                     </div>
                 </div>
