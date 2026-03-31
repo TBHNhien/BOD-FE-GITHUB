@@ -351,7 +351,7 @@ export default function Header() {
       </header>
       <AddressModal 
         isOpen={openAddressModal}
-        onClose={() => setOpenAddressModal(prev => !prev)}
+        onClose={() => setOpenAddressModal(false)}
       />
     </>
   )
