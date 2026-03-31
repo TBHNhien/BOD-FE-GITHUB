@@ -473,3 +473,57 @@ export const getTransportIcon = (code?: string) => {
 
   return TRANSPORT[code.toLocaleLowerCase()] || appImages.grab.src;
 }
+
+export const maskPhoneNumber = (phone: string) => {
+  if (!phone) return ''
+  const lastThree = phone.slice(-3)
+  const masked = '*'.repeat(phone.length - 3) + lastThree
+  return masked
+}
+
+export const convertSexToGender = (sex: boolean | null | undefined): string => {
+  if (sex === true) return 'male'
+  if (sex === false) return 'female'
+  return ''
+}
+
+export const convertGenderToSex = (gender: string): boolean | null => {
+  if (gender === 'male') return true
+  if (gender === 'female') return false
+  return null
+}
+
+export const convertDateTimeToDate = (
+  dateString: string | null | undefined
+): string => {
+  if (!dateString) return ''
+  try {
+    const date = new Date(dateString)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  } catch (e) {
+    return ''
+  }
+}
+
+export const convertDateToDateTime = (
+  dateString: string | null | undefined
+): string | null => {
+  if (!dateString) return null
+  try {
+    const date = new Date(dateString + 'T00:00:00Z')
+    return date.toISOString()
+  } catch (e) {
+    return null
+  }
+}
+
+export const maskEmail = (email: string): string => {
+  if (!email || !email.includes('@')) return ''
+  const [localPart, domain] = email.split('@')
+  if (localPart.length <= 1) return email
+  const masked = localPart[0] + '***@' + domain
+  return masked
+}
