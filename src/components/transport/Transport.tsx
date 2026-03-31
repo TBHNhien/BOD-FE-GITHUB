@@ -73,7 +73,7 @@ export default function Transport(props: Props) {
                                                 </div>
                                             </div>
                                             <p className="text-xs text-[#0A0A0A]">
-                                                {formatPrice(20000)}
+                                                {formatPrice(30000)}
                                             </p>
                                         </div>
                                     );

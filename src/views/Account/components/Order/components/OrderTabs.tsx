@@ -123,10 +123,10 @@ export default function OrderTabs(props: Props) {
         );
     };
 
-  if (!mounted) 
-    return null;
+    if (!mounted) 
+        return null;
 
-  const shouldUseSwiper = !isLargeScreen;
+    const shouldUseSwiper = !isLargeScreen;
 
     return (
         <div className="w-full min-w-0 overflow-hidden rounded-[12px] bg-[#F5F5F5] p-1">
@@ -138,9 +138,9 @@ export default function OrderTabs(props: Props) {
                         className="w-full !overflow-visible"
                     >
                         {TAB_CONFIG.map((tab) => (
-                        <SwiperSlide key={tab.key} className="!w-auto">
-                            {renderSwipeTab(tab)}
-                        </SwiperSlide>
+                            <SwiperSlide key={tab.key} className="!w-auto">
+                                {renderSwipeTab(tab)}
+                            </SwiperSlide>
                         ))}
                     </Swiper>
                 </div>

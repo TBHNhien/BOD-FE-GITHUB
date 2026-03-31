@@ -18,6 +18,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
+import { Button } from '@/components/ui/button';
+import AddressModal from '@/components/address/AddressModal';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -25,6 +27,7 @@ const Checkout = () => {
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
   const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
+  const [openModal, setOpenModal] = useState(false);
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -146,6 +149,10 @@ const Checkout = () => {
     }
   }
 
+  const openModalAddress = () => {
+    setOpenModal(true)
+  }
+
   if(!currentData)
     return <Loader />
   return (
@@ -177,8 +184,23 @@ const Checkout = () => {
                     <h3 className='text-sm font-normal text-[#737373] '>{user.defaultAddress.fullAddress || ''}</h3>
                   </div>
                 ): (
-                  <div>
-
+                  <div className='h-[128px] p-4 flex flex-col items-center justify-between'>
+                    <div className='flex flex-col items-center'>
+                      <h3 className='text-base font-normal text-[#0A0A0A]'>Chưa có địa chỉ</h3>
+                      <p className='text-sm font-normal text-[#737373]'>Hãy thêm địa chỉ để mua hàng bạn nhé!</p>
+                    </div>
+                    <Button
+                      onClick={openModalAddress}
+                      className='py-2 px-4 rounded-[8px] w-[164px] bg-[#EB5E25] hover:bg-[#EB5E25] btn-hover-glow flex items-center gap-2'
+                    >
+                      <Image 
+                        src={appImages.iconPlusAddress}
+                        alt='icon-address'
+                        width={16}
+                        height={16}
+                      />
+                      <p className='text-sm font-medium text-[#FAFAFA]'>Thêm địa chỉ mới</p>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -299,6 +321,10 @@ const Checkout = () => {
         onClose={() => setOpenTransport(prev => !prev)}
         selectedMethod={selectedTransport}
         onSelect={handleSelectTransport}
+      />
+      <AddressModal 
+        isOpen={openModal}
+        onClose={() => setOpenModal(prev => !prev)}
       />
     </>
   )

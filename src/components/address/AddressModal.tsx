@@ -1,4 +1,5 @@
 "use client";
+import { updateAddress } from "@/actions/common";
 import {
     Form,
     FormControl,
@@ -9,27 +10,24 @@ import {
 import { appImages } from "@/constants/appInfo";
 import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
+import { saveAddressToStorage } from "@/lib/helper";
+import { getProfile } from "@/redux/store/slices/auth/auth.action";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 import CornerTagSelector from "../tag/CornerTagSelector";
+import { showCustomToast } from "../toast/CustomToast";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
-import { updateAddress } from "@/actions/common";
-import { Button } from "../ui/button";
-import { saveAddressToStorage } from "@/lib/helper";
-import { showCustomToast } from "../toast/CustomToast";
-import { X } from "lucide-react";
-import { getProfile } from "@/redux/store/slices/auth/auth.action";
-import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 
 interface Props {
   isOpen: boolean;
@@ -137,7 +135,8 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                     >
-                        <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
+                        {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     Thêm địa chỉ mới
@@ -355,7 +354,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                         {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
                                             Google Map placeholder
                                         </div> */}
-                                        <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
+                                        {/* <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
                                             <iframe
                                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
                                                 width="100%"
@@ -367,7 +366,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                 title="Google Map"
                                                 className="w-full h-full"
                                             />
-                                        </div>
+                                        </div> */}
                                         {/* <AddressMap /> */}
                                         <FormField
                                             control={form.control}

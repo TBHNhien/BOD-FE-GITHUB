@@ -9,13 +9,12 @@ import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/ca
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import SpinLoader from '@/components/loading/SpinLoader';
-
 
 interface Props{
     data: ProductDetailInterface;
@@ -185,7 +184,11 @@ const ProductDetail = (props: Props) => {
         });
     }, [loading, hasMore, page, fetchProducts, categoryId]);
 
+    const defaultDocument = useMemo(() => {
+        return data.nutritionInfo?.documents?.find((item) => item.isDefault) || data.nutritionInfo?.documents?.[0] || null;
+    }, [data.nutritionInfo]);
 
+    console.log(defaultDocument)
     return (
         <>
             <main className='bg-[#FFF8F5] w-full py-3'>
@@ -195,6 +198,7 @@ const ProductDetail = (props: Props) => {
                         <div className='w-full md:flex-1 md:max-w-[350px] ipadProLarge:max-w-[588px] md:p-0 p-4 pb-0'>
                             <ProductGallery 
                                 images={data.basicInfo.images} 
+                                outOfStock={data.salesInfo.stockQuantity <= 0}
                             />
                         </div>
                         <div className='w-full md:flex-1 md:p-0 p-4 pt-0'>
@@ -204,6 +208,7 @@ const ProductDetail = (props: Props) => {
                                 isBuyNow={isBuyNow}
                                 onAddToCart={handleAddToCart}
                                 onBuyNow={handleBuyNow}
+                                urlDeclaration={defaultDocument.url}
                             />
                         </div>
                     </section>  

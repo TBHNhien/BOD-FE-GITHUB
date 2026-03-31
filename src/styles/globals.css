@@ -384,3 +384,11 @@ a.btn-white-link:hover svg path {
     opacity: 1;
   }
 }
+
+.Toastify__toast {
+  width: fit-content !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

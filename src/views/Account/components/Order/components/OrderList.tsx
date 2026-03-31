@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import OrderTabs, { TabKey } from './OrderTabs';
+import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS } from '@/constants/order';
 
 const OrderList = () => {
     const router = useRouter();
@@ -30,6 +31,15 @@ const OrderList = () => {
     const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
     const debouncedValue = useDebounce(value, 300);
     const lastRequestedCodeRef = useRef<string>("");
+    const [counts, setCounts] = useState<Record<TabKey, number>>({
+        all: 0,
+        pending: 0,
+        preparing: 0,
+        shipping: 0,
+        done: 0,
+        cancelled: 0,
+        return: 0,
+    });
     useEffect(() => {
         let timer: ReturnType<typeof setTimeout>;
         if (loadingFilter) {
@@ -41,15 +51,6 @@ const OrderList = () => {
         }
         return () => clearTimeout(timer);
     }, [loadingFilter]);
-    const counts = {
-        all: 5,
-        pending: 2,
-        preparing: 1,
-        shipping: 1,
-        done: 8,
-        cancelled: 0,
-        return: 0,
-    };
 
     const handleCopy = async (orderCode: string) => {
         try {
@@ -74,7 +75,7 @@ const OrderList = () => {
         }));
     };
 
-    const fetchOrder = async (searchCode?: string, isFilter = false) => {
+    const fetchOrder = async (searchCode?: string, isFilter = false, status?: string) => {
         const start = Date.now();
         try {
             if (isFilter) {
@@ -82,14 +83,19 @@ const OrderList = () => {
             } else {
                 setLoadingInitial(true);
             }
-
             const res = await orderApi.getOrderList(
                 pagination.page,
                 pagination.size,
-                searchCode?.trim() || undefined
+                searchCode?.trim() || undefined,
+                status?.trim() || undefined
             );
-
             setOrdersData(res.data);
+            if (!status) {
+                setCounts((prev) => ({
+                    ...prev,
+                    all: res.data.total ?? 0,
+                }));
+            }
         } catch (error) {
             console.log(error);
         } finally {
@@ -98,8 +104,7 @@ const OrderList = () => {
             setTimeout(() => {
                 if (isFilter) {
                     setLoadingFilter(false);
-                }
-                else {
+                } else {
                     setLoadingInitial(false);
                 }
             }, remain);
@@ -149,8 +154,25 @@ const OrderList = () => {
         }
     };
 
-    if (!ordersData) return <Loader />;
+    const handleTabChange = (tab: TabKey) => {
+        setActiveTab(tab);
 
+        setPagination((prev) => ({
+            ...prev,
+            page: 1,
+        }));
+
+        const status = TAB_TO_API_STATUS[tab];
+
+        fetchOrder(
+            undefined, 
+            true,     
+            status    
+        );
+    };
+
+    if (!ordersData) return <Loader />;
+    
     return (
         <div className="h-full flex flex-col">
             <div className="h-[52px] flex justify-between items-center border-b border-[#E5E5E5] p-4">
@@ -172,31 +194,32 @@ const OrderList = () => {
                     />
                 </div>
             </div>
-
-            {ordersData.items.length > 0 ? (
-                <>
-                    <div className="w-full flex flex-col px-4 pt-4">
-                        <div className="w-full mt-auto">
-                            <OrderTabs
-                                activeTab={activeTab}
-                                onChange={setActiveTab}
-                                counts={counts}
-                            />
-                        </div>
+            <>
+                <div className="w-full flex flex-col px-4 pt-4">
+                    <div className="w-full mt-auto">
+                        <OrderTabs
+                            activeTab={activeTab}
+                            onChange={handleTabChange}
+                            counts={counts}
+                        />
                     </div>
+                </div>
 
+                {ordersData.items.length > 0 ? (
                     <div className='relative w-full p-4'>
                         {showFilterLoader && (
                             <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
                                 <Loader />
                             </div>
                         )}
-                        <div className="w-full py-4 flex flex-col gap-3 min-h-[520px]">
+                        <div className="w-full py-4 flex flex-col gap-3">
                             {ordersData.items.map((order: OrderDetailInterface) => {
                                 const isExpanded = !!expandedOrders[order.id];
                                 const firstItem = order.items?.[0];
                                 const remainingItems = order.items?.slice(1) || [];
                                 const hasMoreThanOneItem = order.items?.length > 1;
+                                const statusEnum = mapOrderStatus(order.status);
+                                const statusUI = ORDER_STATUS_UI[statusEnum];
                                 if (!firstItem) return null;
 
                                 return (
@@ -218,26 +241,19 @@ const OrderList = () => {
                                                         alt="icon-copy"
                                                     />
                                                 </div>
-                                                <span className='w-[97px] gap-1 rounded-[8px] border border-[#0CA74D] bg-[#EEFCF3] h-[20px] flex justify-center items-center'>
+                                                <span
+                                                    className={`py-[2px] px-2 gap-1 rounded-[8px] border ${statusUI.border} ${statusUI.bg} h-[20px] flex justify-center items-center`}
+                                                >
                                                     <Image 
-                                                        src={appImages.checkedCart}
-                                                        width={10}
-                                                        height={5.75}
-                                                        alt='icon-checked'
+                                                        src={statusUI.icon} 
+                                                        width={12} 
+                                                        height={12} 
+                                                        alt="icon-status" 
                                                     />
-                                                    <p className='text-xs font-semibold text-[#0CA74D]'>Hoàn Thành</p>
-                                                </span>
-                                                {/* <span className="w-[97px] gap-1 rounded-[8px] border border-[#EAB308] bg-[#FEFCE8] h-[20px] flex justify-center items-center">
-                                                    <Image
-                                                        src={appImages.clock}
-                                                        width={10}
-                                                        height={6}
-                                                        alt="icon-status"
-                                                    />
-                                                    <p className="text-xs font-semibold text-[#EAB308]">
-                                                        Chờ xác nhận
+                                                    <p className={`text-xs font-semibold ${statusUI.color}`}>
+                                                        {statusUI.label}
                                                     </p>
-                                                </span> */}
+                                                </span>
                                             </div>
                                             <button
                                                 className="flex items-center gap-2"
@@ -381,10 +397,8 @@ const OrderList = () => {
                             })}
                         </div>
                     </div>
-                </>
-            ): <>
-                <h3 className='text-xs font-medium flex items-center justify-center mt-5 text-[#737373]'>Không tìm thấy đơn hàng!!!</h3>
-            </>}
+                ): <h3 className='text-xs font-medium flex items-center justify-center mt-5 text-[#737373]'>Không tìm thấy đơn hàng!!!</h3>}
+             </>
         </div>
     );
 };
