@@ -34,7 +34,7 @@ export default function Banner() {
         }}
         breakpoints={{
           0: {
-            slidesPerView: 1.1,
+            slidesPerView: 1.12,
             spaceBetween: 16,
             centeredSlides: true,
           },
@@ -52,7 +52,7 @@ export default function Banner() {
       >
         {banners.map((banner, index) => (
           <SwiperSlide key={index}>
-            <div className="relative w-full h-[180px] md:h-[232px] rounded-[16px] overflow-hidden">
+            <div className="relative w-full h-[185px] md:h-[234px] rounded-[8px] overflow-hidden">
               <Image
                 src={banner}
                 alt="banner"
