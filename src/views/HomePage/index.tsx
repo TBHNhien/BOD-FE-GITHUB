@@ -111,12 +111,11 @@ export default function HomePage() {
   return (
     <>
       <main className="w-full bg-[#FFF8F5] min-h-screen">
-        <div className="flex flex-col gap-10 py-4">
-          <section id="banner">
-            <Banner />
-          </section>
-
-          <div className="container-page flex flex-col gap-10 py-4">
+        <section id="banner">
+          <Banner />
+        </section>
+        <div className="flex flex-col gap-10 pt-2 md:pt-6">
+          <div className="container-page flex flex-col gap-10">
             {promotions.map((promotion) => (
               <PromotionSection
                 key={promotion.id}
