@@ -165,7 +165,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     </label>
                                                     <FormControl>
                                                         <div className="relative">
-                                                            <div className="absolute left-3 top-3.5 z-20">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                 <Image
                                                                     src={appImages.iconUser}
                                                                     alt="user"
@@ -195,7 +195,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     </label>
                                                     <FormControl>
                                                         <div className="relative">
-                                                            <div className="absolute left-3 top-3.5 z-20">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                 <Image
                                                                     src={appImages.iconPhoneLogin}
                                                                     alt="phone"
@@ -329,10 +329,10 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     <FormItem>
                                                         <FormControl>
                                                             <div className="relative">
-                                                                <div className="absolute left-3 top-3.5 z-20">
+                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                     <Image
-                                                                        src={appImages.iconPhoneLogin}
-                                                                        alt="phone"
+                                                                        src={appImages.iconMapPinBlur}
+                                                                        alt="map-pin"
                                                                         width={16}
                                                                         height={16}
                                                                     />
@@ -340,8 +340,9 @@ export default function AddressModal({ isOpen, onClose }: Props) {
 
                                                                 <Input
                                                                     {...field}
-                                                                    placeholder="Số nhà, tên đường..."
+                                                                    maxLength={255}
                                                                     disabled={!selectedCityId || !selectedWard}
+                                                                    placeholder="Số nhà, tên đường..."
                                                                     className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                     ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                 />

@@ -104,6 +104,7 @@ import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
 import externalLink from "@/public/images/icon/ExternalLink.png";
 import iconFileCheck from "@/public/images/icon/FileCheck.png";
 import iconMapPin from "@/public/images/icon/MapPin.png";
+import iconMapPinBlur from "@/public/images/icon/MapPinBlur.png";
 import Bell from "@/public/images/icon/account/Bell.png";
 import CircleHelp from "@/public/images/icon/account/CircleHelp.png";
 import CircleUser from "@/public/images/icon/account/CircleUser.png";
@@ -320,6 +321,7 @@ const appImages = {
     shoppepay,
     logoMebiFarm,
     iconMapPin,
+    iconMapPinBlur,
     chevronRightCart,
     bgFooter,
     headerBanner,
