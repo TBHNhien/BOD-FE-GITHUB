@@ -68,7 +68,7 @@ const Cart = () => {
         type: "success",
       });
       if (res?.deletedBasket) {
-        router.push("/");
+        // router.push("/");
       }
     } catch (error: any) {
       showCustomToast({
