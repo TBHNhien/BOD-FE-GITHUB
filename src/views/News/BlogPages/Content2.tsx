@@ -12,7 +12,7 @@ const Content2 = () => {
             bannerTime=''
             bannerRole=''
         >
-            <div className='flex flex-col gap-6'>
+            <div className='flex flex-col gap-6 p-4 md:p-8'>
                 <h1
                     className='text-[20px] font-black uppercase leading-[28px] text-[#0A0A0A] md:text-[36px] md:leading-[40px]'
                 >
@@ -42,7 +42,7 @@ const Content2 = () => {
 
             <div className="border-t border-[#EB5E25]"></div>
 
-            <div className='mt-4 flex flex-col gap-[48px]'>
+            <div className='mt-4 flex flex-col gap-[48px] p-4 md:p-8'>
                 <div className='w-full pl-6  border-l-4 border-[#EB5E25]'>
                     <p className='text-[20px] font-bold leading-7 text-[#737373]'>
                         “Trong Bối Cảnh Các Tiêu Chuẩn Môi Trường, Phát Thải Và Phát Triển Bền Vững Ngày Càng Trở Thành “Giấy Thông Hành” Của Hàng Hóa Trên Thị Trường Quốc Tế, Câu Chuyện Xanh Hóa Sản Xuất Đã Vượt Ra Khỏi Phạm Vi Lựa Chọn Tự Nguyện Để Trở Thành Yêu Cầu Bắt Buộc.”
