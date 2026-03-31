@@ -14,12 +14,12 @@ const Content5 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-6">
-        <h1 className="text-[40px] font-black uppercase leading-[55px] text-[#0A0A0A]">
+      <div className="flex flex-col gap-6 p-4 md:p-8">
+        <h1 className="font-black uppercase ltext-[20px] leading-[28px] md:text-[36px] md:leading-[40px] text-[#0A0A0A]">
           MEBI FARM ĐƯỢC VINH DANH DOANH NGHIỆP XANH TP. HCM 2025 – KHẲNG ĐỊNH
           GIÁ TRỊ “REAL FARM – REAL FOOD” VÌ CỘNG ĐỒNG BỀN VỮNG
         </h1>
-        <div className="flex items-center gap-4 mb-[16px]">
+        <div className="flex items-center gap-4">
           <div className="flex items-center gap-1">
             <Image
               src={appImages.iconCalendarDays}
@@ -38,7 +38,9 @@ const Content5 = () => {
         </div>
       </div>
 
-       <div className="flex flex-col gap-[48px] p-4 mb-[32px]">
+      <div className="border-t border-[#EB5E25]"></div>
+
+       <div className="flex flex-col p-4 md:p-8 gap-8">
             <div className='flex flex-col gap-2'>
                 <div className="w-full border-l-4  border-[#EB5E25] pl-6">
                     <p className="text-[20px] font-bold leading-7 text-[#737373]">
