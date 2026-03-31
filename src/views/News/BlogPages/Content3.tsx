@@ -14,10 +14,10 @@ const Content3 = () => {
       bannerTime=''
       bannerRole=''
     >
-      <div className="mx-auto w-full max-w-[921px] rounded-[8px] pb-[96px]">
-        <div className="flex flex-col gap-4 p-4 px-0 pt-0 ">
+      <div>
+        <div className="flex flex-col gap-4 p-4 md:p-8">
           <div className="flex flex-col gap-6">
-            <h1 className="text-[40px] font-black uppercase leading-[55px] text-[#0A0A0A]">
+            <h1 className="font-black uppercase text-[#0A0A0A] text-[20px] leading-[28px] md:text-[36px] md:leading-[40px]">
               LÀM RA THỰC PHẨM SẠCH LÀ BỔN PHẬN NHÀ SẢN XUẤT
             </h1>
             <div className="flex items-center gap-4">
@@ -43,14 +43,16 @@ const Content3 = () => {
           </div>
         </div>
 
-        <div className="px-2 md:px-4">
-          <div className="flex w-full flex-col gap-4 md:gap-[32px]">
-            <div className="w-full border-l-4 border-[#EB5E25] bg-[#FFF8F5] !px-2 !pl-4 md:max-h-[196px] md:!pl-6">
-              <p className="text-[20px] font-bold leading-[22px] text-[#0A0A0A] md:text-[20px] md:leading-[28px]">
+        <div className="border-t border-[#EB5E25]"></div>
+
+        <div className="p-4 md:p-8">
+          <div className="flex w-full flex-col ">
+            <div className="w-full border-l-4 border-[#EB5E25] !px-2 !pl-4 md:max-h-[196px] md:!pl-6 mb-4 md:mb-8">
+              <p className="text-[20px] font-bold leading-[28px] text-[#737373]">
                 [Nguồn: Báo Chăn Nuôi Việt Nam] – Trong bối cảnh ngành chăn nuôi
                 gia cầm Việt Nam chuyển dịch theo hướng hiện đại và bền vững,
                 Mebi Farm đang nổi lên với những bước đi đột phá, khi đầu tư khu
-                chăn nuôi gà đẻ trứng công nghệ cao hơn 1.000 tỷ đồng tại thôn
+                chăn nuôi gà đẻ trứng công nghệ cao hơn <span className="font-black">{" "}1.000 tỷ đồng{" "}</span> tại thôn
                 Hiệp Hòa, xã Sơn Mỹ, tỉnh Lâm Đồng, được quy hoạch đồng bộ, ứng
                 dụng năng lượng tái tạo và đáp ứng các tiêu chuẩn xanh, ESG (Môi
                 trường – Xã hội – Quản trị); đồng thời doanh nghiệp cũng ra mắt
@@ -59,26 +61,26 @@ const Content3 = () => {
               </p>
             </div>
 
-            <p className="text-[16px] text-[#0A0A0A]">
+            <p className="text-[16px] leading-[24px] text-[#0A0A0A]">
               Song song đó, <span className="font-bold">Mebi Farm</span> ra mắt
               dòng trứng gà ăn chay Pinky Egg, thu hút sự quan tâm của thị
               trường.
             </p>
 
-            <div className="flex w-full h-[508px] flex-col gap-[12px] md:flex-row">
+            <div className="flex w-full h-[508px] flex-col gap-[12px] md:flex-row my-4 md:my-8">
               <div className="flex flex-1 flex-col gap-[12px]">
-                <h3 className="text-[18px] font-bold text-[#0A0A0A] ">
+                <h3 className="text-[18px] leading-[28px] font-bold text-[#0A0A0A] ">
                   Thị trường đón nhận trứng Pinky ra sao?
                 </h3>
                 <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A] ">
-                  Ông Nguyễn Văn Ngà: Một trong những quyền chính đáng của con
+                  <span className="font-bold">Ông Nguyễn Văn Ngà:{" "}</span> Một trong những quyền chính đáng của con
                   người là được ăn thực phẩm sạch và an toàn cho sức khỏe. Theo
                   đó, ở góc độ nhà sản xuất, việc tạo ra thực phẩm an toàn cho
                   khách hàng được Mebi Farm xem là bổn phận. Với dòng trứng gà
                   ăn chay Pinky Egg, Mebi Farm muốn gửi thông điệp mạnh mẽ tới
-                  ngành chăn nuôi nói riêng và người tiêu dùng nói chung rằng:
+                  ngành chăn nuôi nói riêng và người tiêu dùng nói chung rằng:{" "}<span className="font-bold">
                   &quot;Được ăn thực phẩm sạch là quyền của con người, làm ra
-                  thực phẩm sạch là bổn phận của nhà sản xuất&quot;. Điều này
+                  thực phẩm sạch là bổn phận của nhà sản xuất&quot;.{" "}</span> Điều này
                   góp phần định hình lại ngành chăn nuôi theo hướng sản xuất
                   xanh, minh bạch, tử tế và phát triển bền vững.
                 </p>
@@ -105,19 +107,7 @@ const Content3 = () => {
             </div>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-6">
-            <div className="w-full overflow-hidden rounded-[8px] md:w-[850px]">
-              <Image
-                src={appImages.newsBannerC32}
-                alt="Sản phẩm thực phẩm sạch"
-                width={850}
-                height={506}
-                className="rounded-[8px] object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="flex w-full flex-col gap-[12px] pb-6 pt-4 md:pb-10 md:pt-6">
+          <div className="flex w-full flex-col gap-[12px] ">
             <h3 className="text-[16px] font-bold text-[#0A0A0A] md:text-[18px]">
               PV: Thưa Ông, dòng trứng gia cầm này đã được cộng đồng đón nhận ra
               sao?
@@ -136,7 +126,7 @@ const Content3 = () => {
           </div>
 
           <div
-            className="flex w-full flex-col items-center gap-[12px]"
+            className="flex w-full flex-col items-center gap-[12px] my-4 md:my-8"
             style={{
               borderTop: '2px solid #EB5E25',
               borderBottom: '2px solid #EB5E25',
@@ -151,7 +141,19 @@ const Content3 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-3 pt-6 md:gap-[16px] md:pt-10">
+          <div className="flex w-full flex-col gap-[12px]">
+            <div className="w-full overflow-hidden rounded-[8px] md:w-[850px]">
+              <Image
+                src={appImages.newsBannerC32}
+                alt="Sản phẩm thực phẩm sạch"
+                width={850}
+                height={506}
+                className="rounded-[8px] object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="flex w-full flex-col gap-3 mt-4 md:mt-8">
             <h3 className="text-[16px] font-bold text-[#0A0A0A] md:text-[18px]">
               PV: Ông có thể chia sẻ những quy chuẩn kỹ thuật đặc thù trong các
               khâu chuồng trại, con giống, thức ăn, chăm sóc và xử lý sau thu
@@ -177,7 +179,7 @@ const Content3 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-4">
+          <div className="flex w-full flex-col gap-3 my-4">
             <div className="w-full  overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.bannr14}
@@ -189,7 +191,7 @@ const Content3 = () => {
             </div>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-4">
+          <div className="flex w-full flex-col gap-3 mb-4 md:mb-8">
             <p className="text-[14px] leading-[22px] text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
               Một thách thức khác là xây dựng niềm tin với người tiêu dùng trong
               bối cảnh thị trường thực phẩm còn nhiều sản phẩm kém chất lượng.
@@ -201,12 +203,12 @@ const Content3 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-6 md:pt-10">
+          <div className="flex w-full flex-col gap-[12px] ">
             <h3 className="text-[18px] font-bold text-[#0A0A0A]">
-              Định hướng phát triển của Mebi Farmpa
+              Định hướng phát triển của Mebi Farm
             </h3>
             <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0A]">
-              Trong thời gian tới, <span className="font-bold">Mebi Farm</span>{' '}
+              Trong thời gian tới, Mebi Farm 
               sẽ tiếp tục cải tiến quy trình công nghệ nhằm nâng cao hiệu quả
               sản xuất. Đồng thời, doanh nghiệp cũng nghiên cứu phát triển các
               dòng trứng giá trị gia tăng, hướng tới những phân khúc khách hàng
@@ -219,7 +221,7 @@ const Content3 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-4">
+          <div className="flex w-full flex-col gap-[12px] my-4 md:my-8">
             <div className="w-full overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.newsBannerC34}
@@ -231,7 +233,7 @@ const Content3 = () => {
             </div>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-6 md:pt-10">
+          <div className="flex w-full flex-col gap-[12px] mb-4">
             <h3 className="text-[18px] font-bold text-[#0A0A0A]">
               Xu hướng thị trường trứng Việt Nam
             </h3>
@@ -249,7 +251,7 @@ const Content3 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-[12px] pt-4">
+          <div className="flex w-full flex-col">
             <div className="w-full overflow-hidden rounded-[8px]">
               <Image
                 src={appImages.newsBannerC35}
