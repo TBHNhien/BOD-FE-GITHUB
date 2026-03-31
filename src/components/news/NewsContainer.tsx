@@ -46,7 +46,7 @@ const NewsContainer = (props: Props) => {
                 role={bannerRole}
             />
             <div className='min-h-[100vh] container-page my-3 flex gap-2'>
-                <div className='flex-1 flex flex-col min-h-[100vh] bg-white rounded-[8px] p-4 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
+                <div className='flex-1 flex flex-col min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
                     <div>
                         {children}
                     </div>

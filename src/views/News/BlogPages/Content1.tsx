@@ -14,29 +14,37 @@ const Content1 = () => {
       bannerRole=""
     >
       <div>
-        <h1 className="mb-8 text-[20px] font-black leading-[28px] text-[#0A0A0A] md:text-[36px] md:leading-[40px]">
-          VCCI ĐỒNG BẰNG SÔNG CỬU LONG THĂM VÀ LÀM VIỆC TẠI MEBI FARM
-        </h1>
-        <div className="mb-4 flex items-center gap-4 md:mb-8">
-          <div className="flex items-center gap-2">
-            <Image
-              src={appImages.iconCalendarDays}
-              alt="time"
-              width={20}
-              height={20}
-            />
-            <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Image src={appImages.iconUser} alt="role" width={20} height={20} />
-            <span className="text-sm text-[#737373]">Admin</span>
+        <div className="p-4 md:p-8">
+          <h1 className="mb-8 text-[20px] font-black leading-[28px] text-[#0A0A0A] md:text-[36px] md:leading-[40px]">
+            VCCI ĐỒNG BẰNG SÔNG CỬU LONG THĂM VÀ LÀM VIỆC TẠI MEBI FARM
+          </h1>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Image
+                src={appImages.iconCalendarDays}
+                alt="time"
+                width={20}
+                height={20}
+              />
+              <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Image
+                src={appImages.iconUser}
+                alt="role"
+                width={20}
+                height={20}
+              />
+              <span className="text-sm text-[#737373]">Admin</span>
+            </div>
           </div>
         </div>
 
         <div className="border-t border-[#EB5E25]"></div>
 
+        <div className="p-4 md:p-8">
         {/* container 1 */}
-        <p className="my-4 text-[14px] leading-[20px] text-[#0A0A0A] md:my-8 md:text-[16px] md:leading-[24px]">
+        <p className="mb-4 text-[14px] leading-[20px] text-[#0A0A0A] md:mb-8 md:text-[16px] md:leading-[24px]">
           Ngày 26/02, ông Nguyễn Phương Lam – Giám đốc Liên đoàn Thương mại và
           Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng Sông Cửu Long – đã dẫn
           đầu đoàn công tác đến tham quan và làm việc tại Công ty Cổ phần Mebi
@@ -207,7 +215,7 @@ const Content1 = () => {
           </p>
         </div>
 
-        <p className="my-4 text-[16px] leading-[24px] text-[#0A0A0A] md:my-8">
+        <p className="mt-4 text-[16px] leading-[24px] text-[#0A0A0A] md:mt-8">
           Sự hiện diện và đánh giá tích cực từ lãnh đạo VCCI ĐBSCL là sự ghi
           nhận đối với những nỗ lực đầu tư nghiêm túc, tầm nhìn dài hạn và cam
           kết phát triển bền vững của Mebi Farm. Buổi làm việc kết thúc trong
@@ -215,6 +223,7 @@ const Content1 = () => {
           cộng đồng doanh nghiệp năng động, minh bạch và có trách nhiệm với xã
           hội.
         </p>
+        </div>
       </div>
     </NewsContainer>
   )
