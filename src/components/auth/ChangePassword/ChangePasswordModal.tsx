@@ -3,7 +3,6 @@
 import { appImages } from '@/constants/appInfo'
 import { closeAuthModal } from '@/redux/store/slices/auth/authModal.reducer'
 import { AppDispatch } from '@/redux/store/store'
-import { changePassword } from '@/views/Account/components/PersonalInfo/service/infomation.service'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Eye, EyeOff } from 'lucide-react'
@@ -23,6 +22,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { ChangePasswordFormData, changePasswordSchema } from './schema'
+import authenticationapi from '@/actions/auth'
 
 interface Props {
   isOpen: boolean
@@ -68,7 +68,7 @@ export default function ChangePasswordModal({
       newPassword: data.newPassword,
     }
     try {
-      await changePassword(payload)
+      await authenticationapi.changePassword(payload)
       showCustomToast({
         message: 'Đổi mật khẩu thành công',
         type: 'success',

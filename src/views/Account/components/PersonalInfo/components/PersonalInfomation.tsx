@@ -46,8 +46,8 @@ import {
 } from '@/components/ui/select'
 import { showCustomToast } from '@/components/toast/CustomToast'
 
-import { updateProfile, uploadAvatar } from '../service/infomation.service'
 import { PersonalInfoForm, personalInfoSchema } from './personalInfoSchema'
+import authenticationapi from '@/actions/auth'
 
 const PersonalInformation = () => {
   const dispatch = useDispatch()
@@ -96,7 +96,7 @@ const PersonalInformation = () => {
         phone: data.phone,
       }
 
-      const result = await updateProfile(payload)
+      const result = await authenticationapi.updateProfile(payload)
 
       const updatedUser = {
         code: result.userCode,
@@ -134,7 +134,7 @@ const PersonalInformation = () => {
 
   const handleUploadAvatar = async (file: File) => {
     try {
-      const response = await uploadAvatar(file)
+      const response = await authenticationapi.uploadAvatar(file)
       if (response && response.length > 0) {
         const avatarUrl = `${process.env.NEXT_PUBLIC_FILE_URL}/${response[0]}`
         setPreviewAvatar(avatarUrl)
