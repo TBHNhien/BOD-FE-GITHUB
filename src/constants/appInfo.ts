@@ -282,6 +282,9 @@ import sayAbout1 from "@/public/images/content/news/index/sayAbout1.webp";
 import sayAbout2 from "@/public/images/content/news/index/sayAbout2.webp";
 import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 
+import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
+import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
+
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -585,6 +588,8 @@ const appImages = {
     iconHoac,
 
     bannr4i,
+    blog1Container4,
+    blog1Container5,
 
 }
 
