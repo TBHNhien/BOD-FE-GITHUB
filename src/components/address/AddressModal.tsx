@@ -54,6 +54,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
         },
     });
     const selectedCity = form.watch("city");
+    const selectedWard = form.watch("ward");
     const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCityId);
 
     useEffect(() => {
@@ -340,10 +341,11 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                 <Input
                                                                     {...field}
                                                                     placeholder="Số nhà, tên đường..."
+                                                                    disabled={!selectedCityId || !selectedWard}
                                                                     className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                     ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                 />
-                                                            </div>
+                                                             </div>
                                                         </FormControl>
                                                         <FormMessage />
                                                     </FormItem>
