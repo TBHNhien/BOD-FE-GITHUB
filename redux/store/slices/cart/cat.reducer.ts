@@ -1,5 +1,16 @@
-import { CartState } from "@/interface/cart";
+import { BuyNowData, CartState } from "@/interface/cart";
 import { createSlice } from "@reduxjs/toolkit";
+
+const initialBuyNowState: BuyNowData = {
+  basketId: "",
+  products: [],
+  bonusProducts: [],
+  voucher: null,
+  delivery: null,
+  totalPrice: 0,
+  totalDiscount: 0,
+  orderType: "Delivery",
+};
 
 const initialState: CartState = {
   basketId: "",
@@ -15,16 +26,7 @@ const initialState: CartState = {
     delivery: null,
     orderType: "Delivery",
   },
-  cartBuyNow: {
-    basketId: "",
-    products: null,
-    bonusProducts: [],
-    voucher: null,
-    delivery: null,
-    totalPrice: 0,
-    totalDiscount: 0,
-    orderType: "Delivery",
-  },
+  cartBuyNow: { ...initialBuyNowState },
   checkoutSource: 'cart',    
   loading: false,
   error: null,
@@ -83,11 +85,13 @@ const cartSlice = createSlice({
             state.message = null;
             state.delivery = null;
             state.finalPrice = 0;
-            state.cartBuyNow = null;
             state.checkoutSource = 'cart';
         },
         setBuyNowItem: (state, action) => {
             const payload = action.payload;
+            if (!state.cartBuyNow) {
+                state.cartBuyNow = { ...initialBuyNowState };
+            }
             state.cartBuyNow.basketId = payload.basketId;
             state.cartBuyNow.products = payload.products;
             state.cartBuyNow.bonusProducts = payload.bonusProducts || [];
@@ -99,16 +103,7 @@ const cartSlice = createSlice({
             state.checkoutSource = 'buy_now';
         },
         clearBuyNowItem: (state) => {
-            state.cartBuyNow = {
-                basketId: "",
-                products: null,
-                bonusProducts: [],
-                voucher: null,
-                delivery: null,
-                totalPrice: 0,
-                totalDiscount: 0,
-                orderType: "Delivery",
-            },
+            state.cartBuyNow = { ...initialBuyNowState },
             state.checkoutSource = 'cart';
         },
         setLoading: (state, action) => {
