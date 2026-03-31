@@ -56,8 +56,6 @@ const Cart = () => {
     deliveryFee,
     total,
   };
-  console.log({summary, data})
-
   const handleDeleteItem = async () => {
     if (deleteId == null) 
       return;

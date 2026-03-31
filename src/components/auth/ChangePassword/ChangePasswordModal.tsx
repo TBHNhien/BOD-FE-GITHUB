@@ -1,15 +1,6 @@
 'use client'
 
-import { appImages } from '@/constants/appInfo'
-import { closeAuthModal } from '@/redux/store/slices/auth/authModal.reducer'
-import { AppDispatch } from '@/redux/store/store'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Eye, EyeOff } from 'lucide-react'
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useDispatch } from 'react-redux'
+import authenticationapi from '@/actions/auth'
 import PasswordRules from '@/components/input/PasswordRules'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { Button } from '@/components/ui/button'
@@ -21,8 +12,17 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { appImages } from '@/constants/appInfo'
+import { closeAuthModal } from '@/redux/store/slices/auth/authModal.reducer'
+import { AppDispatch } from '@/redux/store/store'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Eye, EyeOff } from 'lucide-react'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useDispatch } from 'react-redux'
 import { ChangePasswordFormData, changePasswordSchema } from './schema'
-import authenticationapi from '@/actions/auth'
 
 interface Props {
   isOpen: boolean

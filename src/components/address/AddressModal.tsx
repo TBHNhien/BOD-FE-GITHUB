@@ -256,7 +256,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                         <SelectItem
                                                                             key={city.id}
                                                                             value={city.name}
-                                                                            className="cursor-pointer"
+                                                                            className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]"
                                                                         >
                                                                             {city.name}
                                                                         </SelectItem>
@@ -304,7 +304,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                     }}
                                                                 >
                                                                     {wards.map((w) => (
-                                                                        <SelectItem key={w.id} value={w.name}>
+                                                                        <SelectItem key={w.id} value={w.name} className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]">
                                                                             {w.name}
                                                                         </SelectItem>
                                                                     ))}

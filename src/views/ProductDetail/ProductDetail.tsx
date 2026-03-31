@@ -132,6 +132,7 @@ const ProductDetail = (props: Props) => {
 
    
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
+        
         const imgRef = (window as any).__productImgRef;
         const cartRef = (window as any).__cartRef;
         if(!auth){
@@ -153,6 +154,7 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
+        setShowPageLoader(true);
         setIsBuyNow(true);
         if(!auth){
             dispatch(openLogin());
@@ -165,6 +167,7 @@ const ProductDetail = (props: Props) => {
             showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
         } finally {
             setIsBuyNow(false)
+            setShowPageLoader(false)
         }
     }, [
         auth,
@@ -188,7 +191,6 @@ const ProductDetail = (props: Props) => {
         return data.nutritionInfo?.documents?.find((item) => item.isDefault) || data.nutritionInfo?.documents?.[0] || null;
     }, [data.nutritionInfo]);
 
-    console.log(defaultDocument)
     return (
         <>
             <main className='bg-[#FFF8F5] w-full py-3'>
