@@ -29,7 +29,7 @@ export default function ProductGallery(props: Props) {
 
     return (
         <div className="w-full flex flex-col md:gap-4 gap-2">
-            <div className="group relative w-full md:h-[588px] h-[311px] rounded-[8px] overflow-hidden border">
+            <div className="group relative w-full aspect-square max-w-[588px] rounded-[8px] overflow-hidden border">
                 <Swiper
                     className="h-full"
                     modules={[Navigation]}
@@ -53,7 +53,7 @@ export default function ProductGallery(props: Props) {
                                 src={img.url}
                                 alt="product"
                                 loading="lazy"
-                                className="h-full w-full object-cover"
+                                className="w-full object-cover"
                             />
                         </SwiperSlide>
                     ))}
@@ -90,7 +90,7 @@ export default function ProductGallery(props: Props) {
                         <button
                             key={index}
                             onClick={() => swiperRef.current?.slideToLoop(index)}
-                            className={`relative w-[80px] h-[80px] shrink-0 rounded-[8px] overflow-hidden border ${
+                            className={`relative w-12 h-12 md:w-20 md:h-20 shrink-0 rounded-[8px] overflow-hidden border ${
                                 active ? "border-[#EB5E25]" : "border-[#E5E5E5] hover:border-[#EB5E25]"
                             }`}
                         >
@@ -98,7 +98,7 @@ export default function ProductGallery(props: Props) {
                                 src={img.url}
                                 alt="thumb"
                                 loading="lazy"
-                                className="object-contain"
+                                className="object-cover"
                             />
                         </button>
                     )

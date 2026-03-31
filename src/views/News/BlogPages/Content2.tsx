@@ -14,11 +14,11 @@ const Content2 = () => {
         >
             <div className='flex flex-col gap-6'>
                 <h1
-                    className='text-[40px] font-black uppercase leading-[55px] text-[#0A0A0A]'
+                    className='text-[20px] font-black uppercase leading-[28px] text-[#0A0A0A] md:text-[36px] md:leading-[40px]'
                 >
                     DOANH NGHIỆP TRƯỚC BÀI TOÁN CHUYỂN ĐỔI XANH TRONG KỶ NGUYÊN MỚI
                 </h1>
-                <div className='flex items-center gap-4'>
+                <div className='flex items-center gap-4 mb-4 md:mb-8'>
                     <div className='flex items-center gap-1'>
                         <Image
                             src={appImages.iconCalendarDays}
@@ -40,9 +40,11 @@ const Content2 = () => {
                 </div>
             </div>
 
+            <div className="border-t border-[#EB5E25]"></div>
+
             <div className='mt-4 flex flex-col gap-[48px]'>
                 <div className='w-full pl-6  border-l-4 border-[#EB5E25]'>
-                    <p className='text-[20px] font-bold leading-7'>
+                    <p className='text-[20px] font-bold leading-7 text-[#737373]'>
                         “Trong Bối Cảnh Các Tiêu Chuẩn Môi Trường, Phát Thải Và Phát Triển Bền Vững Ngày Càng Trở Thành “Giấy Thông Hành” Của Hàng Hóa Trên Thị Trường Quốc Tế, Câu Chuyện Xanh Hóa Sản Xuất Đã Vượt Ra Khỏi Phạm Vi Lựa Chọn Tự Nguyện Để Trở Thành Yêu Cầu Bắt Buộc.”
                     </p>
                 </div>
@@ -67,7 +69,7 @@ const Content2 = () => {
                     </div>
                 </div>
 
-                <div className='px-[36px] py-[40px] text-[#EB5E25] border-y-2 border-[#EB5E25] text-[24px] leading-8 font-bold text-center'>
+                <div className='px-[36px] py-[40px] text-[#EB5E25] border-y-2 border-[#EB5E25] text-[16px] leading-6 md:text-[24px] md:leading-8 font-bold text-center'>
                     <p>‘’Thực tế này được minh chứng rõ qua câu chuyện của Mebi Farm. Bà Lâm Thúy Ái cho biết, mô hình trang trại chăn nuôi và sản xuất trứng gia cầm công nghệ cao tại Lâm Đồng của DN xây dựng trên nền tảng kinh tế tuần hoàn, nhưng đòi hỏi chi phí đầu tư ban đầu rất lớn.’’</p>
                 </div>
 

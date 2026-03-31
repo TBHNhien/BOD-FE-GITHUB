@@ -192,12 +192,12 @@ const ProductDetail = (props: Props) => {
                 <div className='container-page py-3 flex flex-col gap-5'>
                     <Breadcrumb />
                     <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-8  flex flex-col md:flex-row md:justify-between md:gap-10 gap-4">
-                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pb-0'>
+                        <div className='w-full md:flex-1 md:max-w-[350px] ipadProLarge:max-w-[588px] md:p-0 p-4 pb-0'>
                             <ProductGallery 
                                 images={data.basicInfo.images} 
                             />
                         </div>
-                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pt-0'>
+                        <div className='w-full md:flex-1 md:p-0 p-4 pt-0'>
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
