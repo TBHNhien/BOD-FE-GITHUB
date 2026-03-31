@@ -36,13 +36,13 @@ export default function UserMenu(props: Props) {
         <>
         <HoverCard openDelay={100} closeDelay={200} open={open} onOpenChange={setOpen}>
             <HoverCardTrigger asChild>
-                <div className="w-10 h-10 rounded-[8px] cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
+                <div className="w-10 h-10 rounded-[8px] overflow-hidden cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
                     <Image
                         src={avatar || appImages.userDefault}
                         width={40}
                         height={40}
                         alt="user"
-                        className="object-contain border rounded-[8px]"
+                        className="object-cover border rounded-[8px]"
                     />
                 </div>
             </HoverCardTrigger>
@@ -51,13 +51,15 @@ export default function UserMenu(props: Props) {
                 className="relative w-[240px] p-0 rounded-[8px] -bottom-[10px] -right-[2.4px] md:-right-5 shadow-lg before:absolute before:-top-2 before:right-[30px] before:w-4 before:h-4 before:bg-white before:rotate-45 before:border-t before:border-l"
             >
                 <div className="p-3 border-b flex items-center gap-3">
-                    <Image
-                        src={appImages.userDefault}
-                        width={32}
-                        height={32}
-                        alt="avatar"
-                        className="rounded-[6px]"
-                    />
+                    <div className="w-8 h-8 rounded-[6px] overflow-hidden">
+                        <Image
+                            src={avatar || appImages.userDefault}
+                            width={32}
+                            height={32}
+                            alt="avatar"
+                            className="object-cover rounded-[6px]"
+                        />
+                    </div>
                     <span className="font-semibold">{name}</span>
                 </div>
 

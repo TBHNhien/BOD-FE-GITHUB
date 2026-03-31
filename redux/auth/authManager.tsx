@@ -3,10 +3,11 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../store/store';
 import LoginModal from '@/components/auth/LoginModal';
-import { FORGOT_PASSWORD, LOGIN, REGISTER } from '../store/slices/auth/type';
+import { CHANGE_PASSWORD, FORGOT_PASSWORD, LOGIN, REGISTER } from '../store/slices/auth/type';
 import { closeAuthModal, openForgotPassword, openLogin, openRegister } from '../store/slices/auth/authModal.reducer';
 import RegisterModal from '@/components/auth/RegistrerModal';
 import ForgotPasswordModal from '@/components/auth/ForgotPasswordModal';
+import ChangePasswordModal from '@/components/auth/ChangePassword/ChangePasswordModal';
 
 const authManager = () => {
     const { isOpen, authType } = useSelector((state:RootState) => state.authModal);
@@ -27,6 +28,11 @@ const authManager = () => {
             <ForgotPasswordModal 
                 isOpen={isOpen && authType === FORGOT_PASSWORD}
                 onSwitchLogin={() => dispatch(openLogin())}
+                onClose={() => dispatch(closeAuthModal())}
+            />
+            <ChangePasswordModal
+                isOpen={isOpen && authType === CHANGE_PASSWORD}
+                onSwitchForgotPassword={() => dispatch(openForgotPassword())}
                 onClose={() => dispatch(closeAuthModal())}
             />
         </>
