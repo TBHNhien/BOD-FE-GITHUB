@@ -77,7 +77,7 @@ const ProductCard = (props: Props) => {
     return (
         <div className="w-full min-h-[50vh] flex flex-col gap-2 md:gap-4">
             <div className="flex justify-between">
-                <h3 className="text-xl font-bold font-nunito text-[#030712] leading-7">
+                <h3 className="text-sm md:text-xl  font-bold font-nunito text-[#030712] leading-7">
                     {title}
                 </h3>
 
@@ -150,7 +150,7 @@ const ProductCard = (props: Props) => {
                                 </div>
                                 <div className="p-[16px] h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
                                     <Link href={`/product/${item.slug}`}>
-                                        <p className="truncate text-[#0A0A0A] font-nunito font-bold text-base hover:text-[#EB5E25] cursor-pointer">
+                                        <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
                                             {item.name}
                                         </p>
                                     </Link>
