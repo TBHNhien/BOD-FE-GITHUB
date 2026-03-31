@@ -9,11 +9,12 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isCartPage = pathname.startsWith("/cart");
+  const isCheckOutPage = pathname.startsWith("/checkout");
   const isAccountPage = pathname.startsWith("/account");
   // const isAffiliate = pathname.startsWith("/affiliate")
   const isCongratulationAffiliate = pathname.includes("/affiliate-program/congratulations");
   const isRegisterAffiliate = pathname.includes("/affiliate-program/register");
-  if(isCartPage || isAccountPage || isCongratulationAffiliate || isRegisterAffiliate) {
+  if(isCartPage || isAccountPage || isCongratulationAffiliate || isRegisterAffiliate || isCheckOutPage) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();

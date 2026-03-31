@@ -70,14 +70,12 @@ export default function ProductGallery(props: Props) {
                     {activeIndex + 1}/{images.length}
                 </div>
                 <button className="product-gallery-prev hidden md:flex w-10 h-10 absolute left-3 top-1/2 -translate-y-1/2 bg-[#F5F5F5] rounded-md items-center justify-center z-10
-                                    opacity-0 pointer-events-none transition-opacity duration-200
-                                    group-hover:opacity-100 group-hover:pointer-events-auto">
+                    opacity-0 pointer-events-none transition-opacity duration-200 group-hover:opacity-100 group-hover:pointer-events-auto">
                     <ChevronLeft size={24} color="#737373" />
                 </button>
 
                 <button className="product-gallery-next hidden md:flex w-10 h-10 absolute right-3 top-1/2 -translate-y-1/2 bg-[#F5F5F5] rounded-md items-center justify-center z-10
-                                    opacity-0 pointer-events-none transition-opacity duration-200
-                                    group-hover:opacity-100 group-hover:pointer-events-auto">
+                    opacity-0 pointer-events-none transition-opacity duration-200 group-hover:opacity-100 group-hover:pointer-events-auto">
                     <ChevronRight size={24} color="#737373" />
                 </button>
             </div>

@@ -31,7 +31,7 @@ const PaymentDetail = (props: Props) => {
                     <h3 className='text-base font-normal text-[#737373]'>Tạm tính</h3>
                     <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.subtotal)}</span>
                 </div>
-                {!!summary.productDiscount && summary.productDiscount > 0 && (
+                {!!summary.productDiscount && summary.productDiscount > 0 && !isCheckout && (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Giảm giá sản phẩm</h3>
                         <span className='text-base font-normal text-[#16A34A]'>

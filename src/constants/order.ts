@@ -1,15 +1,16 @@
 import { Clock, Package, Truck, CheckCircle } from "lucide-react";
+import { appImages } from "./appInfo";
+import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
 export enum OrderEnum {
   PENDING = 0,
   PROCESSING = 1,
   SHIPPING = 2,
   DELAYED = 3,
-  SHIPPED = 4,
-  COMPLETED = 5,
-  CANCELLED = 6,
-  UPDATINGDELIVERYSTATUS = 7,
-  UPDATEDDELIVERYSTATUS = 8,
-  RETURNED = 9
+  COMPLETED = 4,
+  CANCELLED = 5,
+  UPDATINGDELIVERYSTATUS = 6,
+  UPDATEDDELIVERYSTATUS = 7,
+  RETURNED = 8
 }
 
 export const ORDER_CODE_LENGTH = 15;
@@ -38,5 +39,103 @@ export const ORDER_META = {
   [OrderEnum.COMPLETED]: {
     label: "Hoàn thành",
     icon: CheckCircle,
+  },
+};
+
+export const mapOrderStatus = (status: string): OrderEnum => {
+  switch (status) {
+    case 'Pending':
+      return OrderEnum.PENDING;
+
+    case 'Processing':
+      return OrderEnum.PROCESSING;
+
+    case 'Shipping':
+      return OrderEnum.SHIPPING;
+
+    case 'Delayed':
+      return OrderEnum.DELAYED;
+
+    case 'Completed':
+      return OrderEnum.COMPLETED;
+
+    case 'Cancelled':
+      return OrderEnum.CANCELLED;
+
+    case 'UpdatingDeliveryStatus':
+      return OrderEnum.UPDATINGDELIVERYSTATUS;
+
+    case 'UpdatedDeliveryStatus':
+      return OrderEnum.UPDATEDDELIVERYSTATUS;
+
+    case 'Returned':
+      return OrderEnum.RETURNED;
+
+    default:
+      return OrderEnum.PENDING;
+  }
+};
+
+export const TAB_TO_API_STATUS: Record<
+  TabKey,
+  string | null
+> = {
+  all: null, // không filter
+
+  pending: "Pending",
+
+  preparing: "Processing",
+
+  shipping: "Shipping",
+
+  done: "Completed",
+
+  cancelled: "Cancelled",
+
+  return: "Returned",
+};
+
+export const ORDER_STATUS_UI = {
+  [OrderEnum.PENDING]: {
+    label: 'Chờ xác nhận',
+    color: 'text-[#EAB308]',
+    bg: 'bg-[#FEFCE8]',
+    border: 'border-[#EAB308]',
+    icon: appImages.clock,
+  },
+  [OrderEnum.PROCESSING]: {
+    label: 'Đang xử lý',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.rotateCw,
+  },
+  [OrderEnum.SHIPPING]: {
+    label: 'Đang giao',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.truck,
+  },
+  [OrderEnum.COMPLETED]: {
+    label: 'Hoàn thành',
+    color: 'text-[#0CA74D]',
+    bg: 'bg-[#EEFCF3]',
+    border: 'border-[#0CA74D]',
+    icon: appImages.checkedCart,
+  },
+  [OrderEnum.CANCELLED]: {
+    label: 'Đã hủy',
+    color: 'text-[#EF4444]',
+    bg: 'bg-[#FEF2F2]',
+    border: 'border-[#EF4444]',
+    icon: appImages.cancelOrder,
+  },
+  [OrderEnum.RETURNED]: {
+    label: 'Đã trả hàng',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.rotateCw,
   },
 };
