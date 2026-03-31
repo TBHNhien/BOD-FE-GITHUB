@@ -12,7 +12,7 @@ import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
@@ -24,10 +24,23 @@ const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
+  const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isBuyNow = searchParams.get("type") === "buy_now";
+
+  useEffect(() => {
+    if(isBuyNow) {
+      setTypePurchase("buy_now");
+    } else {
+      setTypePurchase("cart");
+    }
+  }, [isBuyNow])
+
   const {
     data,
+    cartBuyNow,
     totalDiscount,
     totalPrice,
     loading
@@ -36,14 +49,18 @@ const Checkout = () => {
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
+  const currentData = typePurchase === "buy_now" ? cartBuyNow : data;
+  const totalProductPrice = typePurchase === "buy_now" ? cartBuyNow?.totalPrice || 0 : totalPrice;
+  const totalProductDiscount = typePurchase === "buy_now" ? cartBuyNow?.totalDiscount || 0 : totalDiscount;
+
 
   useEffect(() => {
-    if(!data.delivery || transportData.length === 0)
+    if(!currentData?.delivery || transportData.length === 0)
       return;
-    const matchedTransport = transportData.find((item) => item.id === data.delivery.deliveryMethodId);
+    const matchedTransport = transportData.find((item) => item.id === currentData.delivery.deliveryMethodId);
     if(matchedTransport)
       setSelectedTransport(matchedTransport)
-  }, [data?.delivery, transportData])
+  }, [currentData?.delivery, transportData])
 
   useEffect(() => {
     const fetchPaymentData = async () => {
@@ -85,10 +102,10 @@ const Checkout = () => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
   
-  const originalTotal = Number(totalPrice || 0);
-  const productDiscount = Number(totalDiscount || 0);
-  const voucherDiscount = Number(data?.voucher?.discountAmount || 0);
-  const deliveryFee = Number(data?.delivery?.amount || 0);
+  const originalTotal = Number(totalProductPrice || 0);
+  const productDiscount = Number(totalProductDiscount || 0);
+  const voucherDiscount = Number(currentData?.voucher?.discountAmount || 0);
+  const deliveryFee = Number(currentData?.delivery?.amount || 0);
 
   const subtotal = originalTotal - productDiscount;
   const total = subtotal - voucherDiscount + deliveryFee;
@@ -129,7 +146,7 @@ const Checkout = () => {
     }
   }
 
-  if(!data)
+  if(!currentData)
     return <Loader />
   return (
     <>
@@ -140,22 +157,24 @@ const Checkout = () => {
             <div className='flex-1 flex flex-col gap-5 mt-3'>
               <div className='w-full p-4 bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                 {user ? (
-                  <div className='flex flex-col gap-5 justify-between h-full'>
-                    <div className='flex items-center justify-between'>
-                      <div className='flex gap-2'>
-                        <Image 
-                          src={appImages.iconMapPin}
-                          alt='icon-map-pin'
-                          width={24}
-                          height={20}
-                        />
-                        <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
-                        <p className='text-[#E5E5E5]'>|</p>
+                  <div className='flex flex-col gap-2 md:gap-5 justify-between h-full'>
+                    <div className='flex items-start md:items-center justify-between'>
+                      <div className='flex flex-col md:flex-row gap-2'>
+                        <div className='flex gap-2 items-center'>
+                          <Image 
+                            src={appImages.iconMapPin}
+                            alt='icon-map-pin'
+                            width={24}
+                            height={20}
+                          />
+                          <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
+                        </div>
+                        <p className='text-[#E5E5E5] hidden md:block'>|</p>
                         <p className='text-sm font-normal text-[#737373]'>(+84) {user.phone || ''}</p>
                       </div>
                       <ChevronRight width={20} height={20}/>
                     </div>
-                    <h3 className='text-sm font-normal text-[#737373]'>{user.defaultAddress.fullAddress || ''}</h3>
+                    <h3 className='text-sm font-normal text-[#737373] '>{user.defaultAddress.fullAddress || ''}</h3>
                   </div>
                 ): (
                   <div>
@@ -164,22 +183,26 @@ const Checkout = () => {
                 )}
               </div>
               <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                <div className="grid grid-cols-[1fr_180px_100px_75px] items-center border-b px-4 py-[15.5px]">
+                <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
                   <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
-                  <h3 className="text-base text-[#737373] text-center">Số lượng</h3>
-                  <h3 className="text-base text-[#737373] text-right">Thành tiền</h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
                 <div className="px-4">
-                  {data?.products?.map((item) => (
+                  {currentData?.products?.map((item: any) => (
                     <ProductItem 
                       key={item.id}
                       item={item}
                       showDelete={false}
                       showQuantity={false}
                       onQuantityChange={handleQuantityChange}
+                      isCheckoutPage
                     />
                   ))}
                 </div>
+              </div>
+              <div className='md:hidden'>
+                <VoucherCart />
               </div>
               <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                 <div className='w-full h-[60%] flex justify-between items-center border-b p-4'>
@@ -212,14 +235,14 @@ const Checkout = () => {
                           />
                           <div className="flex flex-col">
                             <h3 className="text-sm font-normal text-[#0A0A0A]">
-                              {data?.delivery?.deliveryMethodName || `${selectedTransport.name} (Tiêu chuẩn)`}
+                              {currentData?.delivery?.deliveryMethodName || `${selectedTransport.name} (Tiêu chuẩn)`}
                             </h3>
                             <p className="text-xs font-normal text-[#737373]">
                               Thời gian: <span>Dự kiến giao 1 ngày</span>
                             </p>
                           </div>
                         </div>
-                        <p className="text-xs text-[#0A0A0A]">{formatPrice(data?.delivery?.amount || 0)}</p>
+                        <p className="text-xs text-[#0A0A0A]">{formatPrice(currentData?.delivery?.amount || 0)}</p>
                       </div>
                     ) : (
                       <button
@@ -247,8 +270,17 @@ const Checkout = () => {
                   ) : <Loader />}
                 </div>
               </div>
+              <div className='md:hidden'>
+                <PaymentDetail 
+                  paymentText='Hoàn Tất Thanh Toán'
+                  loading={loading}
+                  isCheckout={true}
+                  summary={summary}
+                  onCheckout={handleCheckOut}
+                />
+              </div>
             </div>
-            <div className='w-[31.3%] mt-3 flex flex-col gap-8'>
+            <div className='hidden md:flex w-[31.3%] mt-3 flex-col gap-8'>
               <VoucherCart />
               <PaymentDetail 
                 paymentText='Hoàn Tất Thanh Toán'

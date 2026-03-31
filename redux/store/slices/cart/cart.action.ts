@@ -1,15 +1,22 @@
 import basket from "@/actions/basket";
 import { User } from "@/interface/auth";
 import { PaymentMethodItem } from "@/interface/cart";
-import { RemoveCart, saveCartToStorage } from "@/lib/helper";
+import { RemoveCart, RemoveCartByNow, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
-import { clearCart, setCart, setLoading } from "./cat.reducer";
+import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading } from "./cat.reducer";
 
 interface CartPayload {
     productId: number;
     quantity: number;
 }
+
+interface CartByBuyNowPayload {
+    productId,
+    quantity: number;
+    data: any;
+}
+
 interface RemoveCartItemPayload {
     productId: number
 }
@@ -297,6 +304,27 @@ export const getBasketAsync = createAsyncThunk<
     }
 );
 
+export const getBuyNowBasketAsync = createAsyncThunk<
+    any,
+    string,
+    { rejectValue: string }
+>(
+    "cart/getBuyNowBasketAsync",
+    async (basketId, thunkAPI) => {
+        thunkAPI.dispatch(setLoading(true));
+        try {
+            const res = await basket.getBasket(basketId);
+            const cartData = res.data;
+            thunkAPI.dispatch(setBuyNowItem(cartData));
+            return cartData;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
+        } finally {
+            thunkAPI.dispatch(setLoading(false));
+        }
+    }
+);
+
 export const updateCartItemQuantityAsync = createAsyncThunk<
     any,
     CartPayload,
@@ -382,15 +410,18 @@ export const applyDeliveryAsync = createAsyncThunk<
         try {
             const state = getState();
             const basketId = state.cart.basketId;
-            if(!basketId)
+            const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
+            const checkoutSource = state.cart.checkoutSource;
+            const isBuyCart = checkoutSource === 'cart';
+            if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
             const payload = {
-                basketId,
+                basketId: isBuyCart ? basketId : basketIdBuyNow,
                 address,
                 deliveryMethodId: deliveryId
             }
             await basket.addDelivery(payload);
-            await dispatch(getBasketAsync(basketId))
+            await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
             return {
                 success: true
             }
@@ -414,9 +445,13 @@ export const checkOutAsync = createAsyncThunk <
         try {
             const state = getState();
             const { basketId, createdAt, delivery } = state.cart;
+            const deliveryBuyNow = state.cart.cartBuyNow?.delivery;
+            const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
+            const checkoutSource = state.cart.checkoutSource;
+            const isBuyCart = checkoutSource === 'cart';
             const user: User = state.auth.user;
             const { firstName, lastName } = splitFullName(user?.fullName)
-            if(!basketId)
+            if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
             if(!user) 
                 return  rejectWithValue("Không tìm thấy thông tin người dùng")
@@ -435,8 +470,8 @@ export const checkOutAsync = createAsyncThunk <
                     email: user?.email,
                     createdTime: new Date().toISOString(),
                     expectedDeliveredTime: '2026-03-24T01:56:32.527Z',
-                    amount: delivery.amount,
-                    deliveryMethodId: delivery.deliveryMethodId
+                    amount: delivery?.amount ?? deliveryBuyNow?.amount,
+                    deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId
                 },
                 payment: {
                     paymentMethod: mapPaymentMethod(paymentInfo.code),
@@ -447,9 +482,16 @@ export const checkOutAsync = createAsyncThunk <
                 orderType: 'Delivery',
                 getAccessories: false
             }
-            const res = await basket.checkout(payload, basketId);
-            await dispatch(clearCart());
-            RemoveCart()
+            const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
+            if (isBuyCart) {
+                await dispatch(clearCart());
+                await dispatch(clearBuyNowItem());
+                RemoveCart();
+                RemoveCartByNow();
+            } else {
+                await dispatch(clearBuyNowItem());
+                RemoveCartByNow();
+            }
             return {
                 success: true,
                 orderCode: res?.data?.orderCode
@@ -491,3 +533,35 @@ export const paymentAsync = createAsyncThunk<
         }
     }
 )
+
+export const cartByBuyNowAsync = createAsyncThunk<
+    any, 
+    CartByBuyNowPayload, 
+    { state: RootState, rejectValue: string }
+>(
+    "cart/cartByBuyNowAsync",
+    async({productId,  quantity, data  }, thunkAPI) => {
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        try {
+            const state = getState();
+            let res;
+            res = await basket.createBasket({
+                products: [{ id: productId, quantity }],
+            });
+            const cartData = res.data;
+            
+            saveCartToSessionStorage({
+                basketId: cartData.basketId,
+                createdAt: new Date().toISOString(),
+            });
+            console.log("cartData", cartData);
+            
+            dispatch(setBuyNowItem(cartData))
+        } catch (error) {
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Mua nhanh thất bại")
+        } 
+    }
+)
+
+
+

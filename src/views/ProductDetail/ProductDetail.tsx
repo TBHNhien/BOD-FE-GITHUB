@@ -5,7 +5,7 @@ import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
-import { addOrUpdateCartAsync } from '@/redux/store/slices/cart/cart.action';
+import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
@@ -39,6 +39,7 @@ const ProductDetail = (props: Props) => {
 
     const [products, setProducts] = useState<ProductInterface[]>([]);
     const [loading, setLoading] = useState(false);
+    const [isBuyNow, setIsBuyNow] = useState(false);
     const [hasFetched, setHasFetched] = useState(false);
     const [categoryId, setCategoryId] = useState< number | null >(null);
     const [total, setTotal] = useState(undefined);
@@ -153,21 +154,24 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
+        setIsBuyNow(true);
         if(!auth){
             dispatch(openLogin());
             return;
         }
         try {
-            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
-            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
-            router.push('/checkout');
+            await dispatch(cartByBuyNowAsync({productId: id, quantity, data})).unwrap();
+            router.push('/checkout?type=buy_now');
         } catch (error) {
-            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
+            showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
+        } finally {
+            setIsBuyNow(false)
         }
     }, [
         auth,
         dispatch,
-        router
+        router,
+        data
     ]);
 
     const handleSeeMore = useCallback(async () => {
@@ -197,6 +201,7 @@ const ProductDetail = (props: Props) => {
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
+                                isBuyNow={isBuyNow}
                                 onAddToCart={handleAddToCart}
                                 onBuyNow={handleBuyNow}
                             />
