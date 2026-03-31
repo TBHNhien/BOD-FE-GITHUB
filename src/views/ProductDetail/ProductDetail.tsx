@@ -88,7 +88,7 @@ const ProductDetail = (props: Props) => {
     );
     useEffect(() => {
         setCrumb({
-            name: `${data.basicInfo.name ?? ''}`,
+            name: `${data.basicInfo.category.name ?? ''}`,
             pathname: "#",
         })
     }, [setCrumb])
