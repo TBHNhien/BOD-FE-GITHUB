@@ -56,7 +56,6 @@ export default function AddLinkModal(props: AddLinkModalProps) {
             const res = await dispatch(addLink(platformName, trimmed));
             if(res?.socialChannels){
                 const mappedLinks = mapSocialChannelsToLinks(res.socialChannels);
-                console.log(mappedLinks)
                 onClose();
                 onConfirm(mappedLinks);
                 showCustomToast({ message: "Thêm liên kết thành công", type: "success"})

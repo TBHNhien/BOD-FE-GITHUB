@@ -1,33 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Image from 'next/image'
-import { appImages } from '@/constants/appInfo'
-import { User } from '@/interface/auth'
-import { openChangePassword } from '@/redux/store/slices/auth/authModal.reducer'
-import { updateInformation } from '@/redux/store/slices/auth/authSlice.reducer'
-import { RootState } from '@/redux/store/store'
-import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  Calendar,
-  Camera,
-  KeyRound,
-  Mail,
-  Phone,
-  User as UserIcon,
-} from 'lucide-react'
-import { useForm } from 'react-hook-form'
-import { useDispatch, useSelector } from 'react-redux'
-
-import {
-  convertDateTimeToDate,
-  convertDateToDateTime,
-  convertGenderToSex,
-  convertSexToGender,
-  maskEmail,
-  maskPhoneNumber,
-} from '@/lib/helper'
+import { showCustomToast } from '@/components/toast/CustomToast'
 import { Button } from '@/components/ui/button'
+import { Calendar as ShadcnCalendar } from '@/components/ui/calendar'
 import {
   Form,
   FormControl,
@@ -38,128 +13,204 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { showCustomToast } from '@/components/toast/CustomToast'
+import { appImages } from '@/constants/appInfo'
+import { User } from '@/interface/auth'
+import {
+  convertDateTimeToDate,
+  convertDateToDateTime,
+  convertGenderToSex,
+  convertSexToGender,
+  maskEmail,
+  maskPhoneNumber,
+} from '@/lib/helper'
+import { cn } from '@/lib/utils'
+import { openChangePassword } from '@/redux/store/slices/auth/authModal.reducer'
+import { updateInformation } from '@/redux/store/slices/auth/authSlice.reducer'
+import { RootState } from '@/redux/store/store'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { format, isValid, parse } from 'date-fns'
+import { vi } from 'date-fns/locale'
+import {
+  CalendarIcon,
+  Camera,
+  KeyRound,
+  Mail,
+  Phone,
+  User as UserIcon,
+} from 'lucide-react'
+import Image from 'next/image'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useDispatch, useSelector } from 'react-redux'
 
-import { PersonalInfoForm, personalInfoSchema } from './personalInfoSchema'
 import authenticationapi from '@/actions/auth'
+import { PersonalInfoForm, personalInfoSchema } from './personalInfoSchema'
+
+const ALLOWED_IMAGE_TYPES = [
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
+]
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024 
+const MIN_BIRTH_DATE = new Date('1900-01-01')
 
 const PersonalInformation = () => {
   const dispatch = useDispatch()
-  const [isLoading, setIsLoading] = useState(false)
-  const [previewAvatar, setPreviewAvatar] = useState<string>('')
   const auth: User = useSelector((state: RootState) => state.auth.user)
 
-  const form = useForm<PersonalInfoForm>({
-    resolver: zodResolver(personalInfoSchema),
-    defaultValues: {
+  const [previewAvatar, setPreviewAvatar] = useState('')
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
+
+  const defaultValues = useMemo<PersonalInfoForm>(
+    () => ({
       avatarUrl: auth?.avatar || '',
       fullName: auth?.fullName || '',
       gender: convertSexToGender(auth?.sex),
       birthDate: convertDateTimeToDate(auth?.dateOfBirth),
+      phone: auth?.phone || '',
       email: auth?.email || '',
       password: '************',
-    },
+    }),
+    [auth]
+  )
+
+  const form = useForm<PersonalInfoForm>({
+    resolver: zodResolver(personalInfoSchema),
+    defaultValues,
   })
 
   useEffect(() => {
-    if (auth) {
-      const genderValue = convertSexToGender(auth.sex)
-      const birthDateValue = convertDateTimeToDate(auth.dateOfBirth)
+    form.reset(defaultValues)
+  }, [defaultValues, form])
 
-      form.reset({
-        avatarUrl: auth.avatar || '',
-        fullName: auth.fullName || '',
-        gender: genderValue,
-        birthDate: birthDateValue,
-        phone: auth.phone || '',
-        email: auth.email || '',
-        password: '************',
-      })
-    }
-  }, [auth])
+  const getParsedBirthDate = useCallback((value?: string) => {
+    if (!value) return undefined
+    const parsedDate = parse(value, 'yyyy-MM-dd', new Date())
+    return isValid(parsedDate) ? parsedDate : undefined
+  }, [])
 
-  const onSubmit = async (data: PersonalInfoForm) => {
-    try {
-      setIsLoading(true)
-      const payload = {
-        avatar: data.avatarUrl,
-        fullName: data.fullName,
-        sex: convertGenderToSex(data.gender),
-        dateOfBirth: convertDateToDateTime(data.birthDate),
-        email: data.email,
-        phone: data.phone,
+  const getErrorMessage = useCallback((error: unknown, fallback: string) => {
+    return error instanceof Error ? error.message : fallback
+  }, [])
+
+  const handleUploadAvatar = useCallback(
+    async (file: File) => {
+      try {
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+          showCustomToast({
+            message: 'Chỉ chấp nhận file PNG, JPG, JPEG, WEBP',
+            type: 'error',
+          })
+          return
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+          showCustomToast({
+            message: 'Kích thước ảnh tối đa là 5MB',
+            type: 'error',
+          })
+          return
+        }
+
+        setIsUploadingAvatar(true)
+
+        const response = await authenticationapi.uploadAvatar(file)
+
+        if (response?.length) {
+          const avatarUrl = `${process.env.NEXT_PUBLIC_FILE_URL}/${response[0]}`
+          setPreviewAvatar(avatarUrl)
+          form.setValue('avatarUrl', avatarUrl, {
+            shouldDirty: true,
+            shouldValidate: true,
+          })
+        }
+      } catch (error) {
+        showCustomToast({
+          message: getErrorMessage(error, 'Có lỗi xảy ra khi chọn ảnh đại diện'),
+          type: 'error',
+        })
+      } finally {
+        setIsUploadingAvatar(false)
       }
+    },
+    [form, getErrorMessage]
+  )
 
-      const result = await authenticationapi.updateProfile(payload)
-
-      const updatedUser = {
-        code: result.userCode,
-        avatar: result.avatar,
-        fullName: result.fullName,
-        sex: result.sex,
-        phone: result.phone,
-        email: result.email,
-        userName: result.userName,
-        dateOfBirth: result.dateOfBirth,
-        isActivated: result.isActivated,
-        defaultAddress: auth?.defaultAddress,
-        defaultPaymentMethod: auth?.defaultPaymentMethod,
-        rank: result.rank,
-      }
-
-      dispatch(updateInformation(updatedUser))
-
-      form.reset(data)
-      setPreviewAvatar('')
-      showCustomToast({
-        message: 'Cập nhật thông tin cá nhân thành công',
-        type: 'success',
-      })
-    } catch (error) {
-      showCustomToast({
-        message:
-          error.message || 'Có lỗi xảy ra khi cập nhật thông tin cá nhân',
-        type: 'error',
-      })
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const handleUploadAvatar = async (file: File) => {
-    try {
-      const response = await authenticationapi.uploadAvatar(file)
-      if (response && response.length > 0) {
-        const avatarUrl = `${process.env.NEXT_PUBLIC_FILE_URL}/${response[0]}`
-        setPreviewAvatar(avatarUrl)
-        form.setValue('avatarUrl', avatarUrl, { shouldDirty: true })
-      }
-    } catch (error) {
-      showCustomToast({
-        message: error.message || 'Có lỗi xảy ra khi chọn ảnh đại diện',
-        type: 'error',
-      })
-    }
-  }
-
-  const handleVerifyEmail = () => {
-    console.log('Verify email clicked')
-  }
-
-  const handleShowModalChangePassWord = () => {
+  const handleShowModalChangePassword = useCallback(() => {
     dispatch(openChangePassword())
-  }
+  }, [dispatch])
+
+  const onSubmit = useCallback(
+    async (data: PersonalInfoForm) => {
+      try {
+        const payload = {
+          avatar: data.avatarUrl,
+          fullName: data.fullName,
+          sex: convertGenderToSex(data.gender),
+          dateOfBirth: convertDateToDateTime(data.birthDate),
+          email: data.email,
+          phone: data.phone,
+        }
+
+        const result = await authenticationapi.updateProfile(payload)
+
+        const updatedUser = {
+          code: result.userCode,
+          avatar: result.avatar,
+          fullName: result.fullName,
+          sex: result.sex,
+          phone: result.phone,
+          email: result.email,
+          userName: result.userName,
+          dateOfBirth: result.dateOfBirth,
+          isActivated: result.isActivated,
+          defaultAddress: auth?.defaultAddress,
+          defaultPaymentMethod: auth?.defaultPaymentMethod,
+          rank: result.rank,
+        }
+
+        dispatch(updateInformation(updatedUser))
+        form.reset(data)
+        setPreviewAvatar('')
+
+        showCustomToast({
+          message: 'Cập nhật thông tin cá nhân thành công',
+          type: 'success',
+        })
+      } catch (error) {
+        showCustomToast({
+          message: getErrorMessage(
+            error,
+            'Có lỗi xảy ra khi cập nhật thông tin cá nhân'
+          ),
+          type: 'error',
+        })
+      }
+    },
+    [auth?.defaultAddress, auth?.defaultPaymentMethod, dispatch, form, getErrorMessage]
+  )
+
+  const avatarSrc = previewAvatar || auth?.avatar || appImages.userDefault.src
+  const isSubmitting = form.formState.isSubmitting
+  const isDisabled = !form.formState.isDirty || isSubmitting || isUploadingAvatar
 
   return (
     <div className="flex flex-col items-center rounded-md bg-white">
       <div className="flex w-full p-4">
-        <h2 className="font-nunito text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6 ">
+        <h2 className="font-nunito text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6">
           Thông tin cá nhân
         </h2>
       </div>
@@ -171,12 +222,13 @@ const PersonalInformation = () => {
           <div className="relative">
             <div className="relative h-[80px] w-[80px] overflow-hidden rounded-full border border-[#FDDDC9] shadow-sm">
               <Image
-                src={previewAvatar || auth?.avatar || appImages.userDefault.src}
+                src={avatarSrc}
                 alt="Avatar"
                 fill
                 className="object-cover"
               />
             </div>
+
             <label
               htmlFor="avatar-upload"
               className="absolute bottom-0 right-0 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-white"
@@ -185,13 +237,15 @@ const PersonalInformation = () => {
               <input
                 id="avatar-upload"
                 type="file"
-                accept="image/*"
+                accept="image/png, image/jpeg, image/jpg, image/webp"
                 className="hidden"
+                disabled={isUploadingAvatar}
                 onChange={(e) => {
                   const file = e.target.files?.[0]
                   if (file) {
                     handleUploadAvatar(file)
                   }
+                  e.currentTarget.value = ''
                 }}
               />
             </label>
@@ -208,18 +262,18 @@ const PersonalInformation = () => {
               name="fullName"
               render={({ field }) => (
                 <FormItem className="flex flex-col gap-2 space-y-0">
-                  <FormLabel className=" text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                  <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                     Họ và tên
                   </FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2">
-                        <UserIcon className="h-4 w-4 text-[#737373]" />
+                      <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                        <UserIcon className="h-4 w-4" />
                       </div>
                       <Input
                         {...field}
                         placeholder="Tên khách hàng"
-                        className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 pl-10 font-nunito text-sm placeholder:text-[#A3A3A3] focus-visible:border-[#EB5E25] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB5E25]"
+                        className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 pl-10 text-sm placeholder:text-[#A3A3A3] focus-visible:border-[#EB5E25] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB5E25]"
                       />
                     </div>
                   </FormControl>
@@ -234,23 +288,34 @@ const PersonalInformation = () => {
                 name="gender"
                 render={({ field }) => (
                   <FormItem className="flex flex-col gap-2 space-y-0">
-                    <FormLabel className=" text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                    <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                       Giới tính
                     </FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      value={field.value}
-                      defaultValue={field.value}
-                    >
+                    <Select value={field.value} onValueChange={field.onChange}>
                       <FormControl>
-                        <SelectTrigger className="h-9 rounded-lg border-[#E5E5E5] font-nunito text-sm text-[#737373] focus:border-[#EB5E25] focus:ring-1 focus:ring-[#EB5E25]">
+                        <SelectTrigger className="h-10 rounded-lg border-[#E5E5E5] text-sm text-[#737373] focus:border-[#EB5E25] focus:ring-1 focus:ring-[#EB5E25]">
                           <SelectValue placeholder="Giới tính" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="male">Nam</SelectItem>
-                        <SelectItem value="female">Nữ</SelectItem>
-                        <SelectItem value="other">Khác</SelectItem>
+                        <SelectItem
+                          value="male"
+                          className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                        >
+                          Nam
+                        </SelectItem>
+                        <SelectItem
+                          value="female"
+                          className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                        >
+                          Nữ
+                        </SelectItem>
+                        <SelectItem
+                          value="other"
+                          className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                        >
+                          Khác
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -261,28 +326,61 @@ const PersonalInformation = () => {
               <FormField
                 control={form.control}
                 name="birthDate"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col gap-2 space-y-0">
-                    <FormLabel className=" text-sm font-medium leading-[100%] text-[#0A0A0A]">
-                      Ngày sinh
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2">
-                          <Calendar className="h-4 w-4 text-[#737373]" />
-                        </div>
-                        <Input
-                          {...field}
-                          type="date"
-                          max={new Date().toISOString().split('T')[0]}
-                          placeholder="Ngày/Tháng/Năm"
-                          className="flex h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 pl-10 font-nunito text-sm placeholder:text-[#A3A3A3] focus-visible:border-[#EB5E25] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB5E25]"
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                render={({ field }) => {
+                  const selectedDate = getParsedBirthDate(field.value)
+
+                  return (
+                    <FormItem className="flex flex-col gap-2 space-y-0">
+                      <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                        Ngày sinh
+                      </FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <button
+                              type="button"
+                              className={cn(
+                                'flex h-10 w-full items-center justify-between rounded-lg border border-[#E5E5E5] bg-white px-4 text-left text-sm shadow-none outline-none transition-colors',
+                                'focus-visible:border-[#EB5E25] focus-visible:ring-1 focus-visible:ring-[#EB5E25]',
+                                !field.value && 'text-[#A3A3A3]'
+                              )}
+                            >
+                              <div className="flex items-center gap-3">
+                                <CalendarIcon className="h-5 w-5 text-[#737373]" />
+                                <span>
+                                  {selectedDate
+                                    ? format(selectedDate, 'dd/MM/yyyy')
+                                    : 'Ngày/Tháng/Năm'}
+                                </span>
+                              </div>
+                            </button>
+                          </FormControl>
+                        </PopoverTrigger>
+
+                        <PopoverContent
+                          className="w-auto rounded-lg border border-[#E5E5E5] p-0"
+                          align="start"
+                        >
+                          <ShadcnCalendar
+                            mode="single"
+                            locale={vi}
+                            selected={selectedDate}
+                            onSelect={(date) =>
+                              field.onChange(
+                                date ? format(date, 'yyyy-MM-dd') : ''
+                              )
+                            }
+                            disabled={(date) =>
+                              date > new Date() || date < MIN_BIRTH_DATE
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )
+                }}
               />
             </div>
 
@@ -291,19 +389,18 @@ const PersonalInformation = () => {
               name="phone"
               render={({ field }) => (
                 <FormItem className="flex flex-col gap-2 space-y-0">
-                  <FormLabel className=" text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                  <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                     Số điện thoại
                   </FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2">
-                        <Phone className="h-4 w-4 text-[#737373]" />
+                      <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                        <Phone className="h-4 w-4" />
                       </div>
                       <Input
-                        {...field}
-                        disabled
                         value={maskPhoneNumber(field.value)}
-                        className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 font-nunito text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
+                        disabled
+                        className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
                       />
                     </div>
                   </FormControl>
@@ -320,29 +417,21 @@ const PersonalInformation = () => {
                   <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                     Email
                   </FormLabel>
-                  <div className="flex items-center gap-3 ">
+                  <div className="flex items-center gap-3">
                     <FormControl>
                       <div className="relative flex-1">
-                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2">
-                          <Mail className="h-4 w-4 text-[#737373]" />
+                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                          <Mail className="h-4 w-4" />
                         </div>
                         <Input
-                          {...field}
                           type="email"
                           value={maskEmail(field.value)}
                           disabled
                           placeholder="khachhang@gmail.com"
-                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm placeholder:text-[#A3A3A3] focus-visible:border-[#EB5E25] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB5E25]"
+                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
                         />
                       </div>
                     </FormControl>
-                    {/* <button
-                      type="button"
-                      onClick={handleVerifyEmail}
-                      className="whitespace-nowrap font-nunito text-sm font-normal text-[#EB5E25] hover:underline"
-                    >
-                      Xác minh ngay
-                    </button> */}
                   </div>
                   <FormMessage />
                 </FormItem>
@@ -354,28 +443,29 @@ const PersonalInformation = () => {
               name="password"
               render={({ field }) => (
                 <FormItem className="flex flex-col gap-2 space-y-0">
-                  <FormLabel className=" text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                  <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                     Mật khẩu
                   </FormLabel>
                   <div className="flex items-center gap-3">
                     <FormControl>
                       <div className="relative flex-1">
-                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2">
-                          <KeyRound className="h-4 w-4 text-[#737373]" />
+                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                          <KeyRound className="h-4 w-4" />
                         </div>
                         <Input
                           {...field}
                           disabled
                           type="password"
                           placeholder="***********"
-                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 font-nunito text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
+                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
                         />
                       </div>
                     </FormControl>
+
                     <button
                       type="button"
-                      onClick={handleShowModalChangePassWord}
-                      className="whitespace-nowrap font-nunito text-sm font-normal text-[#EB5E25] hover:underline"
+                      onClick={handleShowModalChangePassword}
+                      className="whitespace-nowrap text-sm font-normal text-[#EB5E25] hover:underline"
                     >
                       Đổi mật khẩu
                     </button>
@@ -388,10 +478,10 @@ const PersonalInformation = () => {
             <div className="flex justify-center">
               <Button
                 type="submit"
-                className="h-10 w-full cursor-pointer rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white hover:bg-[#d44c1a] md:w-fit"
-                disabled={!form.formState.isDirty || isLoading}
+                className="h-10 w-full rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white hover:bg-[#d44c1a] disabled:cursor-not-allowed disabled:opacity-60 md:w-fit"
+                disabled={isDisabled}
               >
-                {isLoading ? 'Đang lưu...' : 'Lưu thay đổi'}
+                {isSubmitting ? 'Đang lưu...' : 'Lưu thay đổi'}
               </Button>
             </div>
           </form>

@@ -554,8 +554,6 @@ export const cartByBuyNowAsync = createAsyncThunk<
                 basketId: cartData.basketId,
                 createdAt: new Date().toISOString(),
             });
-            console.log("cartData", cartData);
-            
             dispatch(setBuyNowItem(cartData))
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Mua nhanh thất bại")

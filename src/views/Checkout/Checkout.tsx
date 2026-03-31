@@ -20,6 +20,7 @@ import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
 import { Button } from '@/components/ui/button';
 import AddressModal from '@/components/address/AddressModal';
+import { showCustomToast } from '@/components/toast/CustomToast';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -138,12 +139,17 @@ const Checkout = () => {
 
   const handleCheckOut = async() => {
     try {
-      const baseUrl = `${window.location.origin}/tracking-order`;
-      const paymentMethod = paymentData.find((item) => item.code.toUpperCase() === selectedPayment.toUpperCase());
-      const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl})).unwrap();
-      if(res.success) {
-        router.push(`/account?tab=orders&orderCode=${res.orderCode}`)
+      if(selectedTransport){
+        const baseUrl = `${window.location.origin}/tracking-order`;
+        const paymentMethod = paymentData.find((item) => item.code.toUpperCase() === selectedPayment.toUpperCase());
+        const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl})).unwrap();
+        if(res.success) {
+          router.push(`/account?tab=orders&orderCode=${res.orderCode}`)
+        }
+      }else {
+        showCustomToast({message: "Vui lòng chọn đơn vị vận chuyển", type: "error"});
       }
+      
     } catch (error) {
       console.log(error)
     }
