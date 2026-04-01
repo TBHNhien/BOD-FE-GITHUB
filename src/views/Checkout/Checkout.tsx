@@ -21,6 +21,7 @@ import VoucherCart from '../CartPage/components/Voucher';
 import { Button } from '@/components/ui/button';
 import AddressModal from '@/components/address/AddressModal';
 import { showCustomToast } from '@/components/toast/CustomToast';
+import { OrderType } from '@/constants/order';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -32,11 +33,11 @@ const Checkout = () => {
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isBuyNow = searchParams.get("type") === "buy_now";
+  const isBuyNow = searchParams.get("type") === OrderType;
 
   useEffect(() => {
     if(isBuyNow) {
-      setTypePurchase("buy_now");
+      setTypePurchase(OrderType);
     } else {
       setTypePurchase("cart");
     }
@@ -53,10 +54,9 @@ const Checkout = () => {
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
-  const currentData = typePurchase === "buy_now" ? cartBuyNow : data;
-  const totalProductPrice = typePurchase === "buy_now" ? cartBuyNow?.totalPrice || 0 : totalPrice;
-  const totalProductDiscount = typePurchase === "buy_now" ? cartBuyNow?.totalDiscount || 0 : totalDiscount;
-
+  const currentData = typePurchase === OrderType ? cartBuyNow : data;
+  const totalProductPrice = typePurchase === OrderType ? cartBuyNow?.totalPrice || 0 : totalPrice;
+  const totalProductDiscount = typePurchase === OrderType ? cartBuyNow?.totalDiscount || 0 : totalDiscount;
 
   useEffect(() => {
     if(!currentData?.delivery || transportData.length === 0)
@@ -159,6 +159,10 @@ const Checkout = () => {
     setOpenModal(true)
   }
 
+  const handleAddVoucher = async(voucher: string) => {
+    console.log({voucher});
+  }
+
   if(!currentData)
     return <Loader />
   return (
@@ -230,7 +234,9 @@ const Checkout = () => {
                 </div>
               </div>
               <div className='md:hidden'>
-                <VoucherCart />
+                <VoucherCart 
+                  onAddVoucher={handleAddVoucher}
+                />
               </div>
               <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
                 <div className='w-full h-[60%] flex justify-between items-center border-b p-4'>
@@ -309,7 +315,9 @@ const Checkout = () => {
               </div>
             </div>
             <div className='hidden md:flex w-[31.3%] mt-3 flex-col gap-8'>
-              <VoucherCart />
+              <VoucherCart 
+                onAddVoucher={handleAddVoucher}
+              />
               <PaymentDetail 
                 paymentText='Hoàn Tất Thanh Toán'
                 loading={loading}
