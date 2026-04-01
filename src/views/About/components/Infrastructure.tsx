@@ -86,7 +86,7 @@ const Infrastructure = () => {
                                 </h3>
                             </div>
 
-                            <p className="text-[#0F172A] font-normal leading-5 text-xs text-justify whitespace-pre-line">
+                            <p className="text-[#0F172A] text-left font-normal leading-5 text-xs whitespace-pre-line">
                                 {t(item.description)}
                             </p>
                         </motion.div>
@@ -94,14 +94,14 @@ const Infrastructure = () => {
                 </motion.div>
 
                 <div className='w-full md:w-[30%] relative'>
-                    <div className="absolute hidden md:block -top-[135px] -right-[100px]">
+                    <div className="z-0 absolute -top-[70px] -right-[20px] md:-top-[135px] md:-right-[100px]">
                         <img
                             src={appImages.sun.src}
                             alt="sun"
-                            className="w-[408px] h-[408px] animate-spin-slow"
+                            className="w-[208px] h-[208px] lg:w-[408px] lg:h-[408px] animate-spin-slow "
                         />
                     </div>
-                    <div className='md:absolute md:top-0 md:right-0 flex flex-col my-3 items-end container-page'>
+                    <div className='relative z-10 md:absolute md:top-0 md:right-0 flex flex-col my-3 items-end container-page'>
                         <div className='w-full md:w-[186px] flex flex-row md:flex-col md:items-start md:justify-start justify-end
                             gap-1 md:gap-0 border-b-[4px] md:border-b-[8px] border-[#FF4A00] pb-3 md:pb-4 text-right
                             bg-gradient-to-t from-[#FF4A00] to-[#FF804D] bg-clip-text text-transparent'
