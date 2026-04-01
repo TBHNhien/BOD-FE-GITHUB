@@ -1,7 +1,8 @@
 'use client';
 import { appVideo } from '@/constants/appInfo';
 import { AnimatePresence, motion } from 'framer-motion';
-import React from 'react'
+import { X } from 'lucide-react';
+import React, { useEffect } from 'react'
 
 interface Props {
     openVideo: boolean
@@ -11,6 +12,25 @@ interface Props {
 
 const PlayVideo = (props: Props) => {
     const { openVideo, videoSrc, onClose } = props; 
+    useEffect(() => {
+        const html = document.documentElement;
+    
+        if (openVideo) {
+            html.style.overflow = 'hidden';
+        }
+        return () => {
+            html.style.overflow = '';
+        };
+    }, [openVideo]);
+    useEffect(() => {
+        const handleEsc = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose();
+            }
+        };
+        window.addEventListener('keydown', handleEsc);
+        return () => window.removeEventListener('keydown', handleEsc);
+    }, [onClose]);
     return (
         <AnimatePresence>
             {openVideo && (
@@ -22,6 +42,12 @@ const PlayVideo = (props: Props) => {
                     transition={{ duration: 0.35 }}
                     onClick={onClose}
                 >
+                    <button 
+                        className="absolute top-6 right-6 z-[1000] text-white hover:scale-110 transition-transform"
+                        onClick={onClose}
+                    >
+                        <X size={32} strokeWidth={2.5} />
+                    </button>
                     <motion.div
                         className="relative w-[900px] max-w-[90vw]"
                         initial={{ scale: 0.8, y: 40, opacity: 0 }}
