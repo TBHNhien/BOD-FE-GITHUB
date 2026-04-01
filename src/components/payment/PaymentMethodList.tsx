@@ -26,20 +26,24 @@ const PaymentMethodList = ({
   onChange,
 }: PaymentMethodListProps) => {
   const activeMethods = methods.filter((item) => item.isActive);
-
+  console.log({activeMethods})
   return (
     <RadioGroup value={value} onValueChange={onChange}>
       {activeMethods.map((item) => {
         const radioValue = item.code.toLowerCase();
+        const isDisabled = item.code !== "COD";
         return (
           <Label
             key={item.id}
             htmlFor={`payment-${item.id}`}
-            className="flex items-center gap-2 rounded-[12px] py-[8px] cursor-pointer transition-all duration-200"
+            className={`flex items-center gap-2 rounded-[12px] py-[8px] cursor-pointer transition-all duration-200 
+              ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
+            `}
           >
             <RadioGroupItem
               value={radioValue}
               id={`payment-${item.id}`}
+              disabled={isDisabled}
               className="border-[#D9D9D9] text-[#EB5E25] w-4 h-4"
             />
 

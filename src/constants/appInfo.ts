@@ -104,6 +104,7 @@ import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
 import externalLink from "@/public/images/icon/ExternalLink.png";
 import iconFileCheck from "@/public/images/icon/FileCheck.png";
 import iconMapPin from "@/public/images/icon/MapPin.png";
+import iconMapPinBlur from "@/public/images/icon/MapPinBlur.png";
 import Bell from "@/public/images/icon/account/Bell.png";
 import CircleHelp from "@/public/images/icon/account/CircleHelp.png";
 import CircleUser from "@/public/images/icon/account/CircleUser.png";
@@ -269,6 +270,11 @@ import arrowRight from "@/public/images/content/affiliate/ArrowRight.png";
 import checked from "@/public/images/icon/checked.png";
 import circleHelpOrange from "@/public/images/icon/CircleHelpOrange.png";
 import letterSuccess from "@/public/images/icon/letterSuccess.png";
+import iconPlusAddress from "@/public/images/icon/cart/iconPlus.png";
+import rotateCw from "@/public/images/icon/cart/rotateCw.png";
+import circleX from "@/public/images/icon/cart/circleX.png";
+import truck from "@/public/images/icon/cart/truck.png";
+import cancelOrder from "@/public/images/icon/cart/cancelOrder.png"
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -281,6 +287,10 @@ import gallery7 from "@/public/images/content/news/index/gallery7.webp";
 import sayAbout1 from "@/public/images/content/news/index/sayAbout1.webp";
 import sayAbout2 from "@/public/images/content/news/index/sayAbout2.webp";
 import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
+
+import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
+import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
+import meGauThuy from"@/public/images/content/news/megauthuy.png"
 
 
 const color = "#FF8500";
@@ -297,10 +307,15 @@ const appImages = {
     bannerAffiliate,
     becomeAffiliate,
     ahamove,
+    cancelOrder,
+    truck,
     letterSuccess,
     momo,
     codPayment,
     circleHelpOrange,
+    iconPlusAddress,
+    rotateCw,
+    circleX,
     clock,
     checked,
     gallery1,
@@ -317,6 +332,7 @@ const appImages = {
     shoppepay,
     logoMebiFarm,
     iconMapPin,
+    iconMapPinBlur,
     chevronRightCart,
     bgFooter,
     headerBanner,
@@ -585,6 +601,9 @@ const appImages = {
     iconHoac,
 
     bannr4i,
+    blog1Container4,
+    blog1Container5,
+    meGauThuy,
 
 }
 

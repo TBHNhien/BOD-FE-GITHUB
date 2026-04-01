@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit"
 import { FORGOT_PASSWORD, LOGIN, LOGIN_SUCCESS, REGISTER } from "./type";
 
-type AuthModalType = 'login' | 'register' | 'forgot-password' | 'login-success' | null;
+type AuthModalType = 'login' | 'register' | 'forgot-password' | 'login-success' | 'change-password' | null;
 
 interface AuthModalState {
   isOpen: boolean;
@@ -27,6 +27,10 @@ const authModalSlice = createSlice({
             state.isOpen = true;
             state.authType = FORGOT_PASSWORD
         },
+        openChangePassword: (state) => {
+            state.isOpen = true;
+            state.authType = 'change-password'
+        },
         openLoginSuccess: (state) => {
             state.isOpen = true;
             state.authType = LOGIN_SUCCESS
@@ -45,6 +49,7 @@ export const {
     openLogin, 
     openRegister, 
     openForgotPassword,
+    openChangePassword,
     closeAuthModal, 
     switchAuthType,
     openLoginSuccess

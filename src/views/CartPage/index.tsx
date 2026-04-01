@@ -42,13 +42,12 @@ const Cart = () => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
 
-  const originalTotal = Number(totalPrice || 0);
-  const productDiscount = Number(totalDiscount || 0);
-  const voucherDiscount = Number(data?.voucher?.discountAmount || 0);
-  const deliveryFee = Number(data?.delivery?.amount || 0);
+  const subtotal = Number(totalPrice ?? 0); 
+  const productDiscount = Number(totalDiscount ?? 0);
+  const voucherDiscount = 0;
+  const deliveryFee = 0;
 
-  const subtotal = originalTotal - productDiscount;
-  const total = subtotal - voucherDiscount + deliveryFee;
+  const total = Math.max(subtotal - productDiscount - voucherDiscount, 0);
 
   const summary = {
     subtotal,
@@ -57,7 +56,6 @@ const Cart = () => {
     deliveryFee,
     total,
   };
-
   const handleDeleteItem = async () => {
     if (deleteId == null) 
       return;
@@ -68,7 +66,7 @@ const Cart = () => {
         type: "success",
       });
       if (res?.deletedBasket) {
-        router.push("/");
+        // router.push("/");
       }
     } catch (error: any) {
       showCustomToast({
@@ -91,6 +89,10 @@ const Cart = () => {
       setShowPageLoader(true)
     }
   }, [data])
+
+  const handleAddVoucher = (value: string) => {
+    console.log(value)
+  }
 
   return (
     <>
@@ -121,9 +123,12 @@ const Cart = () => {
               </div>
 
               <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
-                <VoucherCart />
+                <VoucherCart 
+                  onAddVoucher={handleAddVoucher}
+                />
                 <PaymentDetail 
-                  paymentText='Thanh Toán'
+                  showDeliveryFee={false}
+                  paymentText='Mua hàng'
                   summary={summary}
                   isCheckout={false}
                 />

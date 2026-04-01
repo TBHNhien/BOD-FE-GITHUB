@@ -1,56 +1,93 @@
-"use client"
-import { Minus, Plus } from "lucide-react"
-import "./style.css"
+"use client";
+
+import React from "react";
+import { Minus, Plus } from "lucide-react";
+import "./style.css";
+import { showCustomToast } from "../toast/CustomToast";
 
 interface Props {
-  value: number
-  onChange: (value: number) => void
-  min?: number
-  max?: number
-  onDecreaseAtMin?: () => void
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  onDecreaseAtMin?: () => void;
 }
 
-export default function QuantitySelector({ value, min, max, onChange, onDecreaseAtMin }: Props) {
+export default function QuantitySelector({
+  value,
+  min = 1,
+  max = 50,
+  onChange,
+  onDecreaseAtMin,
+}: Props) {
+    const clampValue = (num: number) => {
+        if (Number.isNaN(num)) 
+            return min;
+        return Math.min(Math.max(num, min), max);
+    };
 
     const decrease = () => {
-        if (value > 1) 
-            onChange(value - 1)
-        else if (value === 1) {
-            onDecreaseAtMin && onDecreaseAtMin()
+        if (value > min) {
+        onChange(value - 1);
+            return;
         }
-    }
+
+        onDecreaseAtMin?.();
+    };
+    
 
     const increase = () => {
-        onChange(value + 1)
-    }
+        if (value < max) {
+            onChange(value + 1);
+        } else {
+            showCustomToast({
+                message: `Số lượng tối đa là ${max}`,
+                type: "error",
+            });
+        }
+    };
 
     const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const val = e.target.value
-        if (val === "") {
-            onChange(0)
-            return
+        const rawValue = e.target.value;
+
+        if (rawValue === "") {
+            onChange(0);
+            return;
         }
-        const num = Number(val)
-        if (!Number.isNaN(num)) {
-            onChange(num)
+
+        const numericValue = Number(rawValue);
+
+        if (Number.isNaN(numericValue)) 
+            return;
+        if (numericValue > max) {
+            showCustomToast({
+                message: `Bạn chỉ có thể mua tối đa ${max} sản phẩm`,
+                type: "error",
+            });
+
+            onChange(max);
+            return;
         }
-    }
+        onChange(clampValue(numericValue));
+    };
 
     const handleBlur = () => {
-        if (!value || value < (min ?? 1)) {
-            onChange(min ?? 1)
+        if (!value || value < min) {
+            onChange(min);
+            return;
         }
 
-        if (max && value > max) {
-            onChange(max)
+        if (value > max) {
+            onChange(max);
         }
-    }
+    };
 
     return (
         <div className="flex items-center h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
             <button
+                type="button"
                 onClick={decrease}
-                // disabled={value <= (min ?? 1)}
+                disabled={value <= min}
                 className="w-[40px] h-full flex items-center justify-center text-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Minus size={16} />
@@ -68,12 +105,13 @@ export default function QuantitySelector({ value, min, max, onChange, onDecrease
             />
 
             <button
+                type="button"
                 onClick={increase}
-                disabled={value >= (max ?? 99)}
+                disabled={value >= max}
                 className="w-[40px] h-full flex items-center justify-center text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Plus size={16} />
             </button>
         </div>
-    )
+    );
 }

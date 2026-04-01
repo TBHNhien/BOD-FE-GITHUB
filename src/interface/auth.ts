@@ -16,7 +16,7 @@ export interface User {
   email?: string
   userName?: string
   avatar?: string
-  sex?: string | null
+  sex?: boolean | null
   dateOfBirth?: string | null
   province?: string | null
   district?: string | null

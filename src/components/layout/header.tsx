@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { getSelectedAddress } from "@/lib/helper";
 import AddressModal from "../address/AddressModal";
 import { Button } from "../ui/button";
+import UpdateAddressModal from "../address/UpdateAddressModal";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -29,6 +30,7 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
@@ -64,6 +66,15 @@ export default function Header() {
       setOpenAddressModal(true)
     }
   }
+
+  const handleShowUpdateAddressModal = () => {
+    if(!auth){
+      dispatch(openLogin())
+    } else {
+      setOpenUpdateAddressModal(true)
+    }
+  }
+
   return (
     <>
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -92,9 +103,14 @@ export default function Header() {
                 </button>
                 {!isAffiliatePage && (
                   auth ? (
-                    <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                    </Link>
+                    <div ref={cartRef} className="relative w-10 h-10">
+                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                      </Link>
+                      {cartItem.length > 0 && (
+                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                      )}
+                    </div>
                   ) : (
                     <div className="relative w-10 h-10">
                       <button
@@ -146,7 +162,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -324,7 +340,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -344,9 +360,14 @@ export default function Header() {
           </div>
         )}
       </header>
+
       <AddressModal 
         isOpen={openAddressModal}
-        onClose={() => setOpenAddressModal(prev => !prev)}
+        onClose={() => setOpenAddressModal(false)}
+      />
+      <UpdateAddressModal 
+        isOpen={openUpdateAddressModal}
+        onClose={() => setOpenUpdateAddressModal(false)}
       />
     </>
   )

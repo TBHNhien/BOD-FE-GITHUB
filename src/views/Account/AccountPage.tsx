@@ -16,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Order from './components/Order/Order';
+import PersonalInfomation from './components/PersonalInfo/components/PersonalInfomation';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -60,12 +61,13 @@ const AccountPage = () => {
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
                     <aside className="w-full shrink-0 lg:w-[256px]">
                         <div className="overflow-hidden rounded-[8px] border bg-white shadow-sm">
-                            <div className="flex items-center gap-3 border-b p-4">
+                            <div className="flex items-center gap-3 border-b py-2 px-4">
                                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[8px]">
                                     <Image
                                         src={user?.avatar || appImages.userDefault}
                                         alt={user?.fullName || 'user'}
-                                        fill
+                                        width={40}
+                                        height={40}
                                         className="object-cover"
                                     />
                                 </div>
@@ -120,7 +122,7 @@ const AccountPage = () => {
                     </aside>
 
                     <main className="min-w-0 flex-1 rounded-[8px] bg-white shadow-sm">
-                        {currentTab === ACCOUNT_TABS.INFORMATION && <div className='p-4'>Thông tin cá nhân (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.INFORMATION && <PersonalInfomation />}
                         {currentTab === ACCOUNT_TABS.ADDRESS && <div className='p-4'>Địa chỉ nhận hàng (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
                         {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>}

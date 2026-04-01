@@ -1,5 +1,6 @@
 import callApi from "@/apis/handleApi"
 import { ApiRouters } from "@/constants/api-routes"
+import { ChangePasswordPayload, UpdateProfilePayload } from "@/views/Account/components/PersonalInfo/types/profile";
 
 class AuthenticationApi {
     login = async(data: any) => {
@@ -45,6 +46,29 @@ class AuthenticationApi {
     collaboratorsProfile = async() => {
         const url = `${ApiRouters.COLLABORATORS}/profile`;
         return await callApi(url)
+    }
+    updateProfile = async (data: UpdateProfilePayload) => {
+      const url = ApiRouters.USER
+      const response = await callApi(url, data, 'put')
+      return response.data
+    }
+    uploadAvatar = async (file: File) => {
+      const url = ApiRouters.FILE
+      const formData = new FormData()
+      formData.append('files', file)
+    
+      const response = await callApi(url, formData, 'post')
+      return response.data
+    }
+    getUrlAvatar = async ({filePath}: { filePath: string }) => {
+      const url = `${ApiRouters.FILE}/${filePath}`
+      const response = await callApi(url)
+      return response.data
+    }
+    changePassword = async (data: ChangePasswordPayload) => {
+        const url = `${ApiRouters.USER}/${'password'}`
+        const response = await callApi(url, data, 'put')
+        return response.data
     }
 }
 const authenticationapi = new AuthenticationApi();

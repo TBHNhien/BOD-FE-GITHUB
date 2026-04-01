@@ -42,7 +42,7 @@ const ProductionProcess = () => {
     >
       <motion.h2
         variants={itemVariants}
-        className="whitespace-pre-line md:whitespace-normal mb-4 lg:mb-8 inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-3 lg:pb-6 text-[24px] leading-[32px] font-bold text-transparent lg:text-[38px] lg:leading-[46px]"
+        className="whitespace-pre-line md:whitespace-normal mb-4 lg:mb-8 inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-3 lg:pb-4 text-[24px] leading-[32px] font-bold text-transparent lg:text-[38px] lg:leading-[46px]"
       >
         {t('title_production1')}
       </motion.h2>
@@ -72,7 +72,7 @@ const ProductionProcess = () => {
     <div className="relative w-full">
 
       <div className="flex flex-col lg:hidden">
-        <div className="container-page py-4">
+        <div className="py-4 blog-container">
           <ContentBox isMobile={true} />
         </div>
 
@@ -155,7 +155,7 @@ const ProductionProcess = () => {
           </motion.div>
         </div>
 
-        <div className="container relative z-30 mx-auto pt-[10%] px-10">
+        <div className="container blog-container relative z-30 mx-auto pt-[10%] px-10">
           <div className="grid h-full grid-cols-2 items-center">
             <div />
             <div className="flex justify-end">

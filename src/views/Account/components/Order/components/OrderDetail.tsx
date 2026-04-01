@@ -63,18 +63,26 @@ const OrderDetail = (props: Props) => {
         return <Loader />
     
     const totalProductPrice = order.items.reduce((sum, item) => {
-        return sum + item.price * item.quantity;
+        return sum + Number(item.total || 0);
     }, 0);
+
     const totalDiscount = order.items.reduce((sum, item) => {
-        return sum + item.discount * item.quantity;
+        return sum + Number(item.discount || 0) * Number(item.quantity || 0);
     }, 0);
-    const finalTotal = totalProductPrice - totalDiscount - (order.voucher?.amount || 0) + (order.shipping?.amount || 0);
+
+    const voucherDiscount = Number(order.voucher?.amount || 0);
+    const shippingFee = Number(order.shipping?.amount || 0);
+
+    const subtotalAfterProductDiscount = totalProductPrice - totalDiscount;
+    const finalTotal = subtotalAfterProductDiscount - voucherDiscount + shippingFee;
+    const paidAmount = Number(order.payment?.amount || finalTotal);
+
     return (
-        <div className='w-full flex flex-col min-h-[100vh]'>
+        <div className='w-full flex flex-col'>
 
             <div className='w-full p-4 flex justify-between border-b border-[#E5E5E5]'>
                 <div className='flex items-center gap-5'>
-                    <button className='w-6 h-6' onClick={() => router.back()}>
+                    <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}>
                         <Image 
                             src={appImages.backButton}
                             alt='icon-back'
@@ -160,7 +168,9 @@ const OrderDetail = (props: Props) => {
 
             <div className='w-full p-4'>
                 <div className='w-full rounded-[8px] flex border border-[#E5E5E5] flex-col'>
-                    <ProductOrder items={order.items}/>
+                    <ProductOrder 
+                        items={order.items}
+                    />
                     <div className='w-full border-t flex flex-col gap-3 p-4 border-[#D4D4D8] mt-1'> 
                         <h3 className='font-bold text-lg text-[#0A0A0A]'>Chi tiết thanh toán</h3>
                         <div className='w-full my-2 flex flex-col gap-4'>
@@ -168,28 +178,30 @@ const OrderDetail = (props: Props) => {
                                 <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
                                 <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(totalProductPrice)}</span>
                             </div>
-                            {totalDiscount !== 0 && (
+                            {/* {totalDiscount !== 0 && (
                                 <div className='w-full flex justify-between'>
                                     <p className='text-lg font-normal text-[#0A0A0A]'>Giảm giá sản phẩm</p>
                                     <span className='text-lg font-normal text-[#028037]'>-{formatPrice(totalDiscount)}</span>
                                 </div>
-                            )}
+                            )} */}
                             {order.voucher !== null && (
                                 <div className='w-full flex justify-between'>
                                     <p className='text-lg font-normal text-[#0A0A0A]'>Voucher giảm giá</p>
-                                    {/* <span className='text-lg font-normal text-[#028037]'>-{formatPrice(300000)}</span> */}
+                                    <span className='text-lg font-normal text-[#028037]'>
+                                        -{formatPrice(voucherDiscount)}
+                                    </span>
                                 </div>
                             )}
                             <div className='w-full flex justify-between'>
                                 <p className='text-lg font-normal text-[#0A0A0A]'>Phí vận chuyển</p>
-                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(order.shipping.amount)}</span>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(shippingFee)}</span>
                             </div>
                         </div>
                         <div className='w-full flex items-end justify-between h-[48px]'>
                             <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
-                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
+                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(paidAmount)}</span>
                         </div>
-                        <div className='w-full flex justify-between items-end'>
+                        {/* <div className='w-full flex justify-between items-end'>
                             <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
                             <div className='flex gap-2'>
                                 <Image 
@@ -200,7 +212,7 @@ const OrderDetail = (props: Props) => {
                                 />
                                 <p className='text-base font-bold text-[#EB5E25]'>30 <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </div>

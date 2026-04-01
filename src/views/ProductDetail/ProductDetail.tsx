@@ -5,17 +5,16 @@ import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
-import { addOrUpdateCartAsync } from '@/redux/store/slices/cart/cart.action';
+import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import SpinLoader from '@/components/loading/SpinLoader';
-
 
 interface Props{
     data: ProductDetailInterface;
@@ -39,6 +38,7 @@ const ProductDetail = (props: Props) => {
 
     const [products, setProducts] = useState<ProductInterface[]>([]);
     const [loading, setLoading] = useState(false);
+    const [isBuyNow, setIsBuyNow] = useState(false);
     const [hasFetched, setHasFetched] = useState(false);
     const [categoryId, setCategoryId] = useState< number | null >(null);
     const [total, setTotal] = useState(undefined);
@@ -87,7 +87,7 @@ const ProductDetail = (props: Props) => {
     );
     useEffect(() => {
         setCrumb({
-            name: `${data.basicInfo.name ?? ''}`,
+            name: `${data.basicInfo.category.name ?? ''}`,
             pathname: "#",
         })
     }, [setCrumb])
@@ -132,6 +132,7 @@ const ProductDetail = (props: Props) => {
 
    
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
+        
         const imgRef = (window as any).__productImgRef;
         const cartRef = (window as any).__cartRef;
         if(!auth){
@@ -153,21 +154,26 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
+        setShowPageLoader(true);
+        setIsBuyNow(true);
         if(!auth){
             dispatch(openLogin());
             return;
         }
         try {
-            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
-            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
-            router.push('/checkout');
+            await dispatch(cartByBuyNowAsync({productId: id, quantity, data})).unwrap();
+            router.push('/checkout?type=buy_now');
         } catch (error) {
-            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
+            showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
+        } finally {
+            setIsBuyNow(false)
+            setShowPageLoader(false)
         }
     }, [
         auth,
         dispatch,
-        router
+        router,
+        data
     ]);
 
     const handleSeeMore = useCallback(async () => {
@@ -181,6 +187,9 @@ const ProductDetail = (props: Props) => {
         });
     }, [loading, hasMore, page, fetchProducts, categoryId]);
 
+    const defaultDocument = useMemo(() => {
+        return data.nutritionInfo?.documents?.find((item) => item.isDefault) || data.nutritionInfo?.documents?.[0] || null;
+    }, [data.nutritionInfo]);
 
     return (
         <>
@@ -188,17 +197,20 @@ const ProductDetail = (props: Props) => {
                 <div className='container-page py-3 flex flex-col gap-5'>
                     <Breadcrumb />
                     <section id='product-detail' className="w-full bg-white rounded-[8px] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-8  flex flex-col md:flex-row md:justify-between md:gap-10 gap-4">
-                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pb-0'>
+                        <div className='w-full md:flex-1 md:max-w-[350px] ipadProLarge:max-w-[588px] md:p-0 p-4 pb-0'>
                             <ProductGallery 
                                 images={data.basicInfo.images} 
+                                outOfStock={data.salesInfo.stockQuantity <= 0}
                             />
                         </div>
-                        <div className='w-full md:flex-1 md:max-w-[588px] md:p-0 p-4 pt-0'>
+                        <div className='w-full md:flex-1 md:p-0 p-4 pt-0'>
                             <ProductInfo 
                                 productDetail={data}
                                 isLoading={isAddToCart}
+                                isBuyNow={isBuyNow}
                                 onAddToCart={handleAddToCart}
                                 onBuyNow={handleBuyNow}
+                                urlDeclaration={defaultDocument.url}
                             />
                         </div>
                     </section>  

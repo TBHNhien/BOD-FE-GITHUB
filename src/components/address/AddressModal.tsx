@@ -1,4 +1,5 @@
 "use client";
+import { getAddress, updateAddress } from "@/actions/common";
 import {
     Form,
     FormControl,
@@ -9,27 +10,24 @@ import {
 import { appImages } from "@/constants/appInfo";
 import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
+import { saveAddressToStorage } from "@/lib/helper";
+import { getProfile } from "@/redux/store/slices/auth/auth.action";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 import CornerTagSelector from "../tag/CornerTagSelector";
+import { showCustomToast } from "../toast/CustomToast";
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
-import { updateAddress } from "@/actions/common";
-import { Button } from "../ui/button";
-import { saveAddressToStorage } from "@/lib/helper";
-import { showCustomToast } from "../toast/CustomToast";
-import { X } from "lucide-react";
-import { getProfile } from "@/redux/store/slices/auth/auth.action";
-import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 
 interface Props {
   isOpen: boolean;
@@ -39,7 +37,11 @@ export default function AddressModal({ isOpen, onClose }: Props) {
     const dispatch = useDispatch<AppDispatch>();
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const { provinces, loadMore, loading } = useProvinces();
+    const [addressList, setAddressList] = useState([])
     const user = useSelector((state: RootState) => state.auth.user);
+    console.log("=====>user", user);
+    console.log("=====>addressList", addressList);
+    
     const [isSubmit, setIsSubmit] = useState(false);
     const form = useForm<AddressFormValues>({
         resolver: zodResolver(addressSchema),
@@ -54,7 +56,20 @@ export default function AddressModal({ isOpen, onClose }: Props) {
         },
     });
     const selectedCity = form.watch("city");
+    const selectedWard = form.watch("ward");
     const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCityId);
+
+
+    useEffect(() => {
+        if (!user) return
+        getAddress()
+            .then((res) => {
+                setAddressList(res.data)
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+    }, [user])
 
     useEffect(() => {
         if (!isOpen) {
@@ -65,7 +80,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                 ward: "",
                 address: "",
                 type: "home",
-                isDefault: true,
+                isDefault: user?.defaultAddress ? false : true,
             });
             return;
         }
@@ -77,7 +92,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
             ward: "",
             address: "",
             type: "home",
-            isDefault: false,
+            isDefault: user?.defaultAddress ? false : true,
         });
     }, [isOpen, user, form]);
 
@@ -88,7 +103,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
     const onSubmit = async(data: AddressFormValues) => {
         setIsSubmit(true)
         try {
-            const payload = [
+            const newAddress = 
                 {
                     fullAddress: data.address,
                     address: data.address,
@@ -101,7 +116,17 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                     lat: '10.801527660573356',
                     long: '106.64133429618474'
                 }
-            ]
+
+            let updatedAddressList = addressList.map(address => ({
+                ...address,
+                isDefault: data.isDefault ? false : address.isDefault
+            }))
+
+            const payload = [...updatedAddressList, newAddress]
+
+            console.log("====>payload", payload);
+            
+
             const res = await updateAddress(payload);
             if(res.success){
                 saveAddressToStorage(data.address);
@@ -136,7 +161,8 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                     >
-                        <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
+                        {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     Thêm địa chỉ mới
@@ -164,7 +190,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     </label>
                                                     <FormControl>
                                                         <div className="relative">
-                                                            <div className="absolute left-3 top-3.5 z-20">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                 <Image
                                                                     src={appImages.iconUser}
                                                                     alt="user"
@@ -194,7 +220,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     </label>
                                                     <FormControl>
                                                         <div className="relative">
-                                                            <div className="absolute left-3 top-3.5 z-20">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                 <Image
                                                                     src={appImages.iconPhoneLogin}
                                                                     alt="phone"
@@ -256,7 +282,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                         <SelectItem
                                                                             key={city.id}
                                                                             value={city.name}
-                                                                            className="cursor-pointer"
+                                                                            className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]"
                                                                         >
                                                                             {city.name}
                                                                         </SelectItem>
@@ -304,7 +330,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                                     }}
                                                                 >
                                                                     {wards.map((w) => (
-                                                                        <SelectItem key={w.id} value={w.name}>
+                                                                        <SelectItem key={w.id} value={w.name} className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]">
                                                                             {w.name}
                                                                         </SelectItem>
                                                                     ))}
@@ -328,10 +354,10 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                     <FormItem>
                                                         <FormControl>
                                                             <div className="relative">
-                                                                <div className="absolute left-3 top-3.5 z-20">
+                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
                                                                     <Image
-                                                                        src={appImages.iconPhoneLogin}
-                                                                        alt="phone"
+                                                                        src={appImages.iconMapPinBlur}
+                                                                        alt="map-pin"
                                                                         width={16}
                                                                         height={16}
                                                                     />
@@ -339,11 +365,13 @@ export default function AddressModal({ isOpen, onClose }: Props) {
 
                                                                 <Input
                                                                     {...field}
+                                                                    maxLength={255}
+                                                                    disabled={!selectedCityId || !selectedWard}
                                                                     placeholder="Số nhà, tên đường..."
                                                                     className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                     ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                 />
-                                                            </div>
+                                                             </div>
                                                         </FormControl>
                                                         <FormMessage />
                                                     </FormItem>
@@ -353,7 +381,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                         {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
                                             Google Map placeholder
                                         </div> */}
-                                        <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
+                                        {/* <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
                                             <iframe
                                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
                                                 width="100%"
@@ -365,7 +393,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                 title="Google Map"
                                                 className="w-full h-full"
                                             />
-                                        </div>
+                                        </div> */}
                                         {/* <AddressMap /> */}
                                         <FormField
                                             control={form.control}

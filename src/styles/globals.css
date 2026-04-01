@@ -327,8 +327,8 @@ a.btn-white-link:hover svg path {
 
 @media (min-width: 1280px) {
   .container-page {
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }
 
@@ -383,4 +383,12 @@ a.btn-white-link:hover svg path {
     transform: translateY(-6px) scale(1);
     opacity: 1;
   }
+}
+
+.Toastify__toast {
+  width: fit-content !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
