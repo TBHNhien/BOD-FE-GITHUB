@@ -100,25 +100,23 @@ const Cart = () => {
     }
   }, [data])
 
-  const handleAddVoucher = async(value: string) => {
-    if(!value)
-      return
+  const handleAddVoucher = async (voucherCode: string) => {
     try {
-      setIsLoadingVoucher(true)
-      const res = await dispatch(applyVoucherAsync({voucher: value}));
+      await dispatch(
+        applyVoucherAsync({ voucher: voucherCode })
+      ).unwrap();
+
       showCustomToast({
-        message: "Thêm voucher thành công",
+        message: "Áp dụng voucher thành công",
         type: "success",
       });
-    } catch (error) {
+    } catch (error: any) {
       showCustomToast({
-        message: error || "Thêm voucher thất bại",
+        message: error || "Áp dụng voucher thất bại",
         type: "error",
       });
-    } finally {
-      setIsLoadingVoucher(false)
     }
-  }
+  };
 
   const handleDeleteVoucher = async() => {
     setIsLoadingVoucher(true)

@@ -61,22 +61,34 @@ const OrderDetail = (props: Props) => {
 
     if(loading || !order) 
         return <Loader />
-    
-    const totalProductPrice = order.items.reduce((sum, item) => {
-        return sum + Number(item.total || 0);
-    }, 0);
 
-    const totalDiscount = order.items.reduce((sum, item) => {
-        return sum + Number(item.discount || 0) * Number(item.quantity || 0);
+    const getOriginalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.price || 0);
+    };
+
+    const getUnitDiscount = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.discount || 0);
+    };
+
+    const getFinalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Math.max(getOriginalUnitPrice(item) - getUnitDiscount(item), 0);
+    };
+
+    const getFinalLinePrice = (item: OrderDetailInterface['items'][number]) => {
+        return getFinalUnitPrice(item) * Number(item.quantity || 0);
+    };
+
+    const getLineDiscount = (item: OrderDetailInterface['items'][number]) => {
+        return getUnitDiscount(item) * Number(item.quantity || 0);
+    };
+
+    const subtotal = order.items.reduce((sum, item) => {
+        return sum + getFinalLinePrice(item);
     }, 0);
 
     const voucherDiscount = Number(order.voucher?.amount || 0);
     const shippingFee = Number(order.shipping?.amount || 0);
-
-    const subtotalAfterProductDiscount = totalProductPrice - totalDiscount;
-    const finalTotal = subtotalAfterProductDiscount - voucherDiscount + shippingFee;
-    const paidAmount = Number(order.payment?.amount || finalTotal);
-
+    const finalTotal = subtotal - voucherDiscount + shippingFee;
     return (
         <div className='w-full flex flex-col'>
 
@@ -176,7 +188,7 @@ const OrderDetail = (props: Props) => {
                         <div className='w-full my-2 flex flex-col gap-4'>
                             <div className='w-full flex justify-between'>
                                 <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
-                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(totalProductPrice)}</span>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(subtotal)}</span>
                             </div>
                             {/* {totalDiscount !== 0 && (
                                 <div className='w-full flex justify-between'>
@@ -199,7 +211,7 @@ const OrderDetail = (props: Props) => {
                         </div>
                         <div className='w-full flex items-end justify-between h-[48px]'>
                             <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
-                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(paidAmount)}</span>
+                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
                         </div>
                         {/* <div className='w-full flex justify-between items-end'>
                             <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
