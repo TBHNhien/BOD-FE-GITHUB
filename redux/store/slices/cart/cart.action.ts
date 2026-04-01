@@ -508,6 +508,7 @@ export const applyVoucherAsync = createAsyncThunk<
             replacedVoucher:
             Boolean(prevVoucherCode) &&
             prevVoucherCode.toLowerCase() !== nextVoucherCode.toLowerCase(),
+            success: true
         };
         } catch (error: any) {
             return rejectWithValue(
