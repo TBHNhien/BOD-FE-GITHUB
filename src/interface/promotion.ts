@@ -21,3 +21,9 @@ export interface PromotionDetail{
     to: string;
     status: string;
 }
+
+export interface PromotionPayload {
+    code: string
+    basketId: string
+    phoneNumber: string
+}

@@ -28,10 +28,20 @@ export interface CartProduct {
 export interface CartData {
   products: CartProduct[];
   bonusProducts: any[];
-  voucher: any | null;
+  voucher: Voucher | null;
   delivery: any | null;
   orderType: "Delivery" | "Pickup"; 
 }
+
+export interface Voucher {
+  code: string
+  name: string
+  discount: number
+  note: string
+  gifts: any[]
+  bonusItems: any[]
+}
+
 
 export interface BuyNowData {
   basketId: string;

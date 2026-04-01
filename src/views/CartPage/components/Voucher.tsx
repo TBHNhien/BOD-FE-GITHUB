@@ -14,10 +14,15 @@ import { Button } from "@/components/ui/button";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
-import { ChevronRight, Ticket } from 'lucide-react';
+import { ChevronRight, Ticket, X } from 'lucide-react';
+import { Voucher } from '@/interface/cart';
 
 interface Props {
     onAddVoucher: (val: string) => void;
+    onDeleteVoucher?:() => void;
+    onOpenModal?: () => void;
+    isLoading?: boolean;
+    voucher?: Voucher;
 }
 
 const voucherSchema = z.object({
@@ -31,7 +36,7 @@ type VoucherFormValues = z.infer<typeof voucherSchema>;
 
 
 const VoucherCart = (props: Props) => {
-    const { onAddVoucher } = props;
+    const { isLoading, voucher, onAddVoucher, onOpenModal, onDeleteVoucher } = props;
     const form = useForm<VoucherFormValues>({
         resolver: zodResolver(voucherSchema),
             defaultValues: {
@@ -41,6 +46,7 @@ const VoucherCart = (props: Props) => {
 
     const onSubmit = (data: VoucherFormValues) => {
         onAddVoucher?.(data.voucher)
+        form.reset(); 
     };
 
     return (
@@ -81,6 +87,8 @@ const VoucherCart = (props: Props) => {
                     />
 
                     <Button
+                        disabled={isLoading}
+                        loading={isLoading}
                         type="submit"
                         variant="outline"
                         className="h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
@@ -89,12 +97,27 @@ const VoucherCart = (props: Props) => {
                     </Button>
                 </form>
             </Form>
+            {voucher !== null && (
+                <div className='py-2 px-4'>
+                    <div className='h-[40px] w-full rounded-[8px] flex gap-3 border border-[#BBF7D0] items-center bg-[#F0FDF4] py-2 px-4 cursor-pointer hover:opacity-85 transition-colors'>
+                        <div className='flex-1'>
+                            <h3 className='text-sm font-bold text-[#16A34A]'>{voucher?.code}</h3>
+                        </div>
+                        <div className='w-[5%]' onClick={onDeleteVoucher}>
+                            <X
+                                stroke='#0A0A0A'
+                                className={'w-4 h-4 shrink-0 transition-transform'}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
             <div className='py-2 px-4'>
                 <div className='h-[40px] w-full rounded-[8px] flex gap-3 items-center bg-[#FFF8F5] py-2 px-4 cursor-pointer hover:bg-[#EB5E25]/15 transition-colors'>
                     <div className='w-[5%]'>
                         <Ticket className="w-4 h-4 shrink-0 text-[#EB5E25]" />
                     </div>
-                    <div className='flex-1'>
+                    <div className='flex-1' onClick={onOpenModal}>
                         <h3 className='text-sm font-medium text-[#EB5E25]'>Chọn mã khuyến mãi</h3>
                     </div>
                     <div className='w-[5%]'>

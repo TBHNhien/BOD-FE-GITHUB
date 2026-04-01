@@ -38,6 +38,7 @@ const getProductListSlug = async (
         Page: String(page),
         PageSize: String(pageSize),
         IsAdmin: "true",
+        IsActive: "true",
     });
 
     if (categorySlug?.trim()) {

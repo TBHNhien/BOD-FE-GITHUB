@@ -68,12 +68,12 @@ const PaymentDetail = (props: Props) => {
                             {paymentText}
                         </Button>
                     ) : (
-                        <Link 
-                            href={'/checkout'}
-                            className='w-full py-2 px-4 flex items-center bg-[#EB5E25] justify-center rounded-[8px] text-[#FAFAFA] text-sm font-normal cursor-pointer hover:opacity-85'
+                        <Button 
+                            className='w-full py-2 btn-hover-glow flex items-center bg-[#EB5E25] hover:bg-[#EB5E25] justify-center rounded-[8px] text-[#FAFAFA] text-sm font-normal cursor-pointer'
+                            disabled={loading}
                         >
-                            {paymentText}
-                        </Link>
+                            <Link href={'/checkout'} className='w-full'>{paymentText}</Link>
+                        </Button>
                     )
                 }
             </div>
