@@ -65,7 +65,7 @@ const Infrastructure = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="container-page h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar md:overflow-visible"
+                    className="h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar md:overflow-visible"
                 >
                     {InfrastructureData.map((item) => (
                         <motion.div
