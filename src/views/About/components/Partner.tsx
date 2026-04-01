@@ -45,7 +45,7 @@ const PartnerMebiFarm = () => {
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: "center bottom" }}
         >
           <source src={appVideo.SkyVideo} type="video/mp4" />
@@ -196,7 +196,7 @@ const PartnerMebiFarm = () => {
           </Form>
         </div>
       <div
-        className="border w-full h-[541px] bg-cover bg-center flex justify-center z-20"
+        className="w-full h-[541px] bg-cover bg-center flex justify-center z-20"
         style={{
           backgroundImage: `url(${appImages.bgMark.src})`,
         }}

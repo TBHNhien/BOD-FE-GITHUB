@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 
 const OriginOfDream = () => {
   const t = useTranslations('about')
-  const [activeTab, setActiveTab] = useState<'dream' | 'vision'>('vision')
+  const [activeTab, setActiveTab] = useState<'dream' | 'vision'>('dream')
 
   const tabVariants: Variants = {
     hidden: { opacity: 0, x: 15, filter: 'blur(4px)' },

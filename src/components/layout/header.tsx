@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { getSelectedAddress } from "@/lib/helper";
 import AddressModal from "../address/AddressModal";
 import { Button } from "../ui/button";
+import UpdateAddressModal from "../address/UpdateAddressModal";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -29,6 +30,7 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
@@ -39,9 +41,14 @@ export default function Header() {
     dispatch(openLogin());
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && value.trim()) {
-      router.push(`/product-list/${encodeURIComponent(value.trim())}`);
+  const handleSearch = () => {
+    const keyword = value.trim();
+    if (!keyword) return;
+    router.push(`/product-list/${encodeURIComponent(keyword)}`);
+  };
+  const handleSearchOnEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSearch();
     }
   };
 
@@ -64,6 +71,15 @@ export default function Header() {
       setOpenAddressModal(true)
     }
   }
+
+  const handleShowUpdateAddressModal = () => {
+    if(!auth){
+      dispatch(openLogin())
+    } else {
+      setOpenUpdateAddressModal(true)
+    }
+  }
+
   return (
     <>
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -151,7 +167,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -171,13 +187,22 @@ export default function Header() {
 
             <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
               <div className="w-full h-[40px] rounded-[10px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                <Image
-                  src={appImages.iconSearch}
-                  alt="search"
-                  className="w-4 h-4 opacity-60"
-                />
+                <button
+                  type="button"
+                  onClick={handleSearch}
+                  className="shrink-0 cursor-pointer"
+                >
+                  <Image
+                    src={appImages.iconSearch}
+                    alt="search"
+                    className="w-4 h-4 opacity-60"
+                  />
+                </button>
                 <input
                   type="text"
+                  value={value}
+                  onChange={(e) => setValue(e.target.value)}
+                  onKeyDown={handleSearchOnEnter}
                   placeholder="Nhập sản phẩm bạn muốn tìm..."
                   className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
                 />
@@ -216,16 +241,22 @@ export default function Header() {
                   <div className="flex-1 min-w-0 flex justify-center">
                     <div className="w-full max-w-[600px]">
                       <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                        <Image
-                          src={appImages.iconSearch}
-                          alt="search"
-                          className="w-4 h-4 opacity-60"
-                        />
+                        <button
+                          type="button"
+                          onClick={handleSearch}
+                          className="shrink-0 cursor-pointer"
+                        >
+                          <Image
+                            src={appImages.iconSearch}
+                            alt="search"
+                            className="w-4 h-4 opacity-60"
+                          />
+                        </button>
                         <input
                           type="text"
                           value={value}
                           onChange={(e) => setValue(e.target.value)}
-                          onKeyDown={handleKeyDown}
+                          onKeyDown={handleSearchOnEnter}
                           placeholder="Nhập sản phẩm bạn muốn tìm..."
                           className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
                         />
@@ -329,7 +360,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -349,9 +380,14 @@ export default function Header() {
           </div>
         )}
       </header>
+
       <AddressModal 
         isOpen={openAddressModal}
         onClose={() => setOpenAddressModal(false)}
+      />
+      <UpdateAddressModal 
+        isOpen={openUpdateAddressModal}
+        onClose={() => setOpenUpdateAddressModal(false)}
       />
     </>
   )

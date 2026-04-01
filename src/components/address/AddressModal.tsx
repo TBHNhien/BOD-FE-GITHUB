@@ -1,5 +1,5 @@
 "use client";
-import { updateAddress } from "@/actions/common";
+import { getAddress, updateAddress } from "@/actions/common";
 import {
     Form,
     FormControl,
@@ -31,13 +31,16 @@ import { AddressFormValues, addressSchema } from "./schema";
 
 interface Props {
   isOpen: boolean;
+  editingAddress?: any;
   onClose: () => void;
 }
-export default function AddressModal({ isOpen, onClose }: Props) {
+export default function AddressModal({ isOpen, editingAddress, onClose }: Props) {
     const dispatch = useDispatch<AppDispatch>();
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const { provinces, loadMore, loading } = useProvinces();
+    const [addressList, setAddressList] = useState([])
     const user = useSelector((state: RootState) => state.auth.user);
+    
     const [isSubmit, setIsSubmit] = useState(false);
     const form = useForm<AddressFormValues>({
         resolver: zodResolver(addressSchema),
@@ -55,6 +58,18 @@ export default function AddressModal({ isOpen, onClose }: Props) {
     const selectedWard = form.watch("ward");
     const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCityId);
 
+
+    useEffect(() => {
+        if (!user) return
+        getAddress()
+            .then((res) => {
+                setAddressList(res.data)
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+    }, [user])
+
     useEffect(() => {
         if (!isOpen) {
             form.reset({
@@ -64,21 +79,37 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                 ward: "",
                 address: "",
                 type: "home",
-                isDefault: true,
+                isDefault: user?.defaultAddress ? false : true,
             });
+            setSelectedCityId(null);
             return;
         }
 
-        form.reset({
-            name: user?.fullName || "",
-            phone: user?.phone || "",
-            city: "",
-            ward: "",
-            address: "",
-            type: "home",
-            isDefault: false,
-        });
-    }, [isOpen, user, form]);
+
+        if (editingAddress) {
+            form.reset({
+                name: editingAddress.customerName || "",
+                phone: editingAddress.phone || "",
+                city: editingAddress.province || "",
+                ward: editingAddress.ward || "",
+                address: editingAddress.address || "",
+                type: editingAddress.addressType?.toLowerCase() || "home",
+                isDefault: !!editingAddress.isDefault,
+            });
+            return;
+        }else {
+            form.reset({
+                name: user?.fullName || "",
+                phone: user?.phone || "",
+                city: "",
+                ward: "",
+                address: "",
+                type: "home",
+                isDefault: user?.defaultAddress ? false : true,
+            })
+        };
+        setSelectedCityId(null);
+    }, [isOpen, editingAddress, user, form]);
 
     useEffect(() => {
         form.setValue("ward", "");
@@ -87,7 +118,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
     const onSubmit = async(data: AddressFormValues) => {
         setIsSubmit(true)
         try {
-            const payload = [
+            const newAddress = 
                 {
                     fullAddress: data.address,
                     address: data.address,
@@ -100,7 +131,17 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                     lat: '10.801527660573356',
                     long: '106.64133429618474'
                 }
-            ]
+
+            let updatedAddressList = addressList.map(address => ({
+                ...address,
+                isDefault: data.isDefault ? false : address.isDefault
+            }))
+
+            const payload = [...updatedAddressList, newAddress]
+
+            console.log("====>payload", payload);
+            
+
             const res = await updateAddress(payload);
             if(res.success){
                 saveAddressToStorage(data.address);
@@ -139,7 +180,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
-                                    Thêm địa chỉ mới
+                                    {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
                                 </h3>
                                 <button
                                     onClick={onClose}
