@@ -1,81 +1,138 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { formatPrice } from '@/lib/helper'
+import { appImages } from '@/constants/appInfo'
+import { calculateOrderPoint, formatPrice } from '@/lib/helper'
+import { RootState } from '@/redux/store/store'
+import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useMemo } from 'react'
+import { useSelector } from 'react-redux'
 
 interface Props {
-    paymentText: string,
-    isCheckout?: boolean,
-    loading?: boolean,
-    onCheckout?: () => void;
-    showDeliveryFee?: boolean;
-    summary: {
-        subtotal: number
-        productDiscount?: number
-        voucherDiscount?: number
-        deliveryFee?: number
-        total: number
-    }
+  paymentText: string
+  isCheckout?: boolean
+  loading?: boolean
+  onCheckout?: () => void
+  showDeliveryFee?: boolean
+  summary: {
+    subtotal: number
+    productDiscount?: number
+    voucherDiscount?: number
+    deliveryFee?: number
+    total: number
+  }
 }
-
 const PaymentDetail = (props: Props) => {
-    const { summary, paymentText, isCheckout, loading, showDeliveryFee = true, onCheckout } = props;
+  const {
+    summary,
+    paymentText,
+    isCheckout,
+    loading,
+    showDeliveryFee = true,
+    onCheckout,
+  } = props
+
+  const user = useSelector((state: RootState) => state.auth.user)
+
+  const currentRank = user?.rank?.currentRank
+  const bonusPointPercentage = Number(currentRank?.bonusPointPercentage ?? 1)
+  const ratio = Number(currentRank?.ratio ?? 1000)
+
+  const earnedPoint = useMemo(() => {
+    return calculateOrderPoint({
+      total: Number(summary.total || 0),
+      shippingFee: Number(summary.deliveryFee || 0),
+      bonusPointPercentage,
+      ratio,
+    })
+  }, [summary.total, summary.deliveryFee, bonusPointPercentage, ratio])
+
     return (
         <div className='w-full rounded-[8px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
-            <div className='p-4 border-b'>
-                <h3 className='text-base text-[#0A0A0A] font-bold'>Chi tiết thanh toán </h3>
+            <div className='border-b p-4'>
+                <h3 className='text-base font-bold text-[#0A0A0A]'>Chi tiết thanh toán</h3>
             </div>
-            <div className='px-4 py-3 flex flex-col gap-3'>
+
+            <div className='flex flex-col gap-3 px-4 py-3'>
                 <div className='flex justify-between'>
                     <h3 className='text-base font-normal text-[#737373]'>Tạm tính</h3>
-                    <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.subtotal)}</span>
+                    <span className='text-base font-normal text-[#0A0A0A]'>
+                        {formatPrice(summary.subtotal)}
+                    </span>
                 </div>
+
                 {!!summary.productDiscount && summary.productDiscount > 0 && !isCheckout && (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Giảm giá sản phẩm</h3>
                         <span className='text-base font-normal text-[#16A34A]'>
-                            -{formatPrice(summary.productDiscount)}
+                        -{formatPrice(summary.productDiscount)}
                         </span>
                     </div>
                 )}
+
                 {summary.deliveryFee !== 0 && showDeliveryFee && (
                     <div className='flex justify-between border-b pb-3'>
                         <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
-                        <span className='text-base font-normal text-[#0A0A0A]'>{formatPrice(summary.deliveryFee)}</span>
+                        <span className='text-base font-normal text-[#0A0A0A]'>
+                        {formatPrice(summary.deliveryFee || 0)}
+                        </span>
                     </div>
                 )}
+
                 {summary.voucherDiscount ? (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Voucher giảm giá</h3>
                         <span className='text-base font-normal text-[#16A34A]'>
-                            -{formatPrice(summary.voucherDiscount)}
+                        -{formatPrice(summary.voucherDiscount)}
                         </span>
                     </div>
                 ) : null}
+
                 <div className='flex justify-between'>
                     <h3 className='text-base font-normal text-[#0A0A0A]'>Tổng tiền</h3>
-                    <span className='text-base font-bold text-[#EB5E25]'>{formatPrice(summary.total)}</span>
+                    <span className='text-base font-bold text-[#EB5E25]'>
+                        {formatPrice(summary.total)}
+                    </span>
                 </div>
-                {
-                    isCheckout ? (
-                        <Button 
-                            className='w-full py-2 btn-hover-glow px-4 flex items-center bg-[#EB5E25] hover:bg-[#EB5E25] justify-center rounded-[8px] text-[#FAFAFA] text-sm font-normal cursor-pointer'
-                            disabled={loading}
-                            loading={loading}
-                            onClick={onCheckout}
-                        >
-                            {paymentText}
-                        </Button>
-                    ) : (
-                        <Button 
-                            className='w-full py-2 btn-hover-glow flex items-center bg-[#EB5E25] hover:bg-[#EB5E25] justify-center rounded-[8px] text-[#FAFAFA] text-sm font-normal cursor-pointer'
-                            disabled={loading}
-                        >
-                            <Link href={'/checkout'} className='w-full'>{paymentText}</Link>
-                        </Button>
-                    )
-                }
+
+                {isCheckout ? (
+                    <Button
+                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] px-4 py-2 text-sm font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
+                        disabled={loading}
+                        loading={loading}
+                        onClick={onCheckout}
+                    >
+                        {paymentText}
+                    </Button>
+                ) : (
+                    <Button
+                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] py-2 text-sm font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
+                        disabled={loading}
+                    >
+                        <Link href='/checkout' className='w-full'>
+                        {paymentText}
+                        </Link>
+                    </Button>
+                )}
+
+                <div className='flex justify-between'>
+                    <h3 className='text-base font-normal text-[#0A0A0A]'>
+                        Điểm nhận được từ đơn hàng
+                    </h3>
+
+                    <div className='flex'>
+                        <Image
+                            src={appImages.lllustrations}
+                            alt='lllustrations'
+                            width={24.37}
+                            height={24.37}
+                        />
+                        <p className='text-base font-bold text-[#EB5E25]'>
+                            {earnedPoint}{' '}
+                            <span className='text-sm font-normal text-[#737373]'>điểm</span>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     )

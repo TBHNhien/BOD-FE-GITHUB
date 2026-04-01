@@ -693,7 +693,7 @@ export const cartByBuyNowAsync = createAsyncThunk<
                 products: [{ id: productId, quantity }],
             });
             const cartData = res.data;
-            
+                
             saveCartToSessionStorage({
                 basketId: cartData.basketId,
                 createdAt: new Date().toISOString(),
