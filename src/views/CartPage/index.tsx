@@ -90,6 +90,10 @@ const Cart = () => {
     }
   }, [data])
 
+  const handleAddVoucher = (value: string) => {
+    console.log(value)
+  }
+
   return (
     <>
       <div className='bg-[#FFF8F5] w-full py-3'>
@@ -119,7 +123,9 @@ const Cart = () => {
               </div>
 
               <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
-                <VoucherCart />
+                <VoucherCart 
+                  onAddVoucher={handleAddVoucher}
+                />
                 <PaymentDetail 
                   showDeliveryFee={false}
                   paymentText='Mua hàng'
