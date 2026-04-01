@@ -21,6 +21,11 @@ const getAddress = async() => {
     return await callApi(url)
 }
 
+const deleteAddress = async(payload: any) => {
+    const url = `${ApiRouters.ADDRESS}`;
+    return await callApi(url, payload, 'delete')
+}
+
 const getPayments = async() => {
     const url = `${ApiRouters.PAYMENTS.METHOD}`;
     return await callApi(url)
@@ -36,6 +41,7 @@ export {
     getWards,
     updateAddress,
     getAddress,
+    deleteAddress,
     getPayments,
     getDeliveryMethods
 }

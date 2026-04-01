@@ -21,7 +21,7 @@ export const useProvinces = () => {
 
     try {
       setLoading(true);
-      const res = await getProvinces(pageNumber, 10);
+      const res = await getProvinces(pageNumber, 34);
       const items = res?.data?.items || [];
       const total = res?.data?.totalPage || 1;
 

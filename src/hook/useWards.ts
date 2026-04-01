@@ -12,7 +12,7 @@ export const useWards = (provinceId?: number | null) => {
             return;
         try {
             setLoading(true);
-            const res = await getWards(pageNumber, 10, provinceId);
+            const res = await getWards(pageNumber, 34, provinceId);
             setData((prev) => {
                 if (reset) 
                     return res.data.items;
