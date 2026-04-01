@@ -81,6 +81,9 @@ export default function UserMenu(props: Props) {
                     <div className="px-2">
                         <MenuItem label="Câu hỏi thường gặp" href="/account?tab=faq" icon={appImages.CircleHelp}/>
                         <MenuItem label="Thông báo" href="/account?tab=notification" icon={appImages.Bell}/>
+                    </div>
+                    <div className="my-2 border-t" />
+                    <div className="px-2">                        
                         <MenuItem 
                             icon={appImages.LogOut}
                             label="Đăng xuất" 

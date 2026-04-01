@@ -120,7 +120,7 @@ const ProductList = (props: Props) => {
             <div className='container-page py-3 flex flex-col gap-4 min-h-[100vh]'>
                 <Breadcrumb />
                 <div className='w-full gap-5 flex'>
-                    <div className='w-[21.5%]'>
+                    <div className='w-[280px]'>
                         <CategoryFilter 
                             selectedSlug={slug}
                             onChangeCategory={handleChangeCategory}
