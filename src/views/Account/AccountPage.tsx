@@ -17,6 +17,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Order from './components/Order/Order';
 import PersonalInfomation from './components/PersonalInfo/components/PersonalInfomation';
+import DeliveryAddress from './components/DeliveryAddress/DeliveryAddress';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -123,7 +124,7 @@ const AccountPage = () => {
 
                     <main className="min-w-0 flex-1 rounded-[8px] bg-white shadow-sm">
                         {currentTab === ACCOUNT_TABS.INFORMATION && <PersonalInfomation />}
-                        {currentTab === ACCOUNT_TABS.ADDRESS && <div className='p-4'>Địa chỉ nhận hàng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.ADDRESS && <DeliveryAddress />}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
                         {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}

@@ -31,16 +31,15 @@ import { AddressFormValues, addressSchema } from "./schema";
 
 interface Props {
   isOpen: boolean;
+  editingAddress?: any;
   onClose: () => void;
 }
-export default function AddressModal({ isOpen, onClose }: Props) {
+export default function AddressModal({ isOpen, editingAddress, onClose }: Props) {
     const dispatch = useDispatch<AppDispatch>();
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const { provinces, loadMore, loading } = useProvinces();
     const [addressList, setAddressList] = useState([])
     const user = useSelector((state: RootState) => state.auth.user);
-    console.log("=====>user", user);
-    console.log("=====>addressList", addressList);
     
     const [isSubmit, setIsSubmit] = useState(false);
     const form = useForm<AddressFormValues>({
@@ -82,19 +81,35 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                 type: "home",
                 isDefault: user?.defaultAddress ? false : true,
             });
+            setSelectedCityId(null);
             return;
         }
 
-        form.reset({
-            name: user?.fullName || "",
-            phone: user?.phone || "",
-            city: "",
-            ward: "",
-            address: "",
-            type: "home",
-            isDefault: user?.defaultAddress ? false : true,
-        });
-    }, [isOpen, user, form]);
+
+        if (editingAddress) {
+            form.reset({
+                name: editingAddress.customerName || "",
+                phone: editingAddress.phone || "",
+                city: editingAddress.province || "",
+                ward: editingAddress.ward || "",
+                address: editingAddress.address || "",
+                type: editingAddress.addressType?.toLowerCase() || "home",
+                isDefault: !!editingAddress.isDefault,
+            });
+            return;
+        }else {
+            form.reset({
+                name: user?.fullName || "",
+                phone: user?.phone || "",
+                city: "",
+                ward: "",
+                address: "",
+                type: "home",
+                isDefault: user?.defaultAddress ? false : true,
+            })
+        };
+        setSelectedCityId(null);
+    }, [isOpen, editingAddress, user, form]);
 
     useEffect(() => {
         form.setValue("ward", "");
@@ -165,7 +180,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
-                                    Thêm địa chỉ mới
+                                    {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
                                 </h3>
                                 <button
                                     onClick={onClose}
