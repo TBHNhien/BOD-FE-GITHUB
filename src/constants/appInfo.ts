@@ -284,6 +284,7 @@ import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 
 import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
 import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
+import meGauThuy from"@/public/images/content/news/megauthuy.png"
 
 
 const color = "#FF8500";
@@ -590,6 +591,7 @@ const appImages = {
     bannr4i,
     blog1Container4,
     blog1Container5,
+    meGauThuy,
 
 }
 
