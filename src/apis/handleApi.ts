@@ -12,7 +12,7 @@ interface ApiResponse<T = any> {
   message?: T;
 }
 
-const callApi = async <T = any> (
+const callApi = async <T = any>(
   url: string,
   payload?: any,
   method: 'post' | 'put' | 'get' | 'delete' = 'get',
@@ -21,10 +21,15 @@ const callApi = async <T = any> (
     method,
     url,
   };
-
-  if (method === 'get' || method === 'delete') {
+  if (method === 'get') {
     config.params = payload;
-  } else {
+  } 
+  else if (method === 'delete') {
+    if (payload) {
+      config.data = payload;
+    }
+  } 
+  else {
     config.data = payload;
   }
 
