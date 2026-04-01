@@ -1,6 +1,9 @@
 import { Clock, Package, Truck, CheckCircle } from "lucide-react";
 import { appImages } from "./appInfo";
 import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
+
+export const OrderType = "buy_now"
+
 export enum OrderEnum {
   PENDING = 0,
   PROCESSING = 1,

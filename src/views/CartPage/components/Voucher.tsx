@@ -16,6 +16,9 @@ import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { ChevronRight, Ticket } from 'lucide-react';
 
+interface Props {
+    onAddVoucher: (val: string) => void;
+}
 
 const voucherSchema = z.object({
   voucher: z
@@ -27,7 +30,8 @@ const voucherSchema = z.object({
 type VoucherFormValues = z.infer<typeof voucherSchema>;
 
 
-const VoucherCart = () => {
+const VoucherCart = (props: Props) => {
+    const { onAddVoucher } = props;
     const form = useForm<VoucherFormValues>({
         resolver: zodResolver(voucherSchema),
             defaultValues: {
@@ -36,7 +40,7 @@ const VoucherCart = () => {
     });
 
     const onSubmit = (data: VoucherFormValues) => {
-        console.log("voucher:", data.voucher);
+        onAddVoucher?.(data.voucher)
     };
 
     return (

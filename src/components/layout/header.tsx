@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { getSelectedAddress } from "@/lib/helper";
 import AddressModal from "../address/AddressModal";
 import { Button } from "../ui/button";
+import UpdateAddressModal from "../address/UpdateAddressModal";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -29,6 +30,7 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
@@ -69,6 +71,15 @@ export default function Header() {
       setOpenAddressModal(true)
     }
   }
+
+  const handleShowUpdateAddressModal = () => {
+    if(!auth){
+      dispatch(openLogin())
+    } else {
+      setOpenUpdateAddressModal(true)
+    }
+  }
+
   return (
     <>
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -156,7 +167,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -349,7 +360,7 @@ export default function Header() {
                         {auth?.defaultAddress.fullAddress || ''}
                       </h4>
                       <Button
-                        onClick={handleShowAddressModal}
+                        onClick={handleShowUpdateAddressModal}
                         className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
@@ -369,9 +380,14 @@ export default function Header() {
           </div>
         )}
       </header>
+
       <AddressModal 
         isOpen={openAddressModal}
         onClose={() => setOpenAddressModal(false)}
+      />
+      <UpdateAddressModal 
+        isOpen={openUpdateAddressModal}
+        onClose={() => setOpenUpdateAddressModal(false)}
       />
     </>
   )

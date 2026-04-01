@@ -26,16 +26,12 @@ const VideoCard = (props: Props) => {
         <div
             className={`rounded-[8px] overflow-hidden shadow-md border-2 border-[#FF4900] lg:border-0 ${
                 isCenter
-                    ? "lg:w-[450px] xl:w-[500px]"
-                    : "w-full lg:w-[280px] xl:w-[375px]"
+                    ? "lg:w-[450px] xl:w-[600px]"
+                    : "w-full lg:w-[280px] xl:w-[400px]"
             }`}
         >
             <div
-                className="bg-gradient-to-r from-[#FF804D] to-[#FF4900] text-white font-bold flex items-center justify-center"
-                style={{
-                    height: isCenter ? "65px" : "50px",
-                    fontSize: isCenter ? "28px" : "18px"
-                }}
+                className="bg-gradient-to-r text-[20px] leading-7 p-4 from-[#FF804D] to-[#FF4900] text-white font-bold flex items-center justify-center uppercase"
             >
                 {title}
             </div>
@@ -60,16 +56,15 @@ const VideoCard = (props: Props) => {
                             className="object-cover"
                         />
 
-                        <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="absolute inset-0 flex items-center justify-center" onClick={() => onPlay?.(video)}>
                             <div
-                                className="rounded-full hover:opacity-85 w-[80px] h-[80px] bg-[#FF804D]/70 cursor-pointer backdrop-blur-sm flex items-center justify-center"
-                                onClick={() => onPlay?.(video)}
+                                className="w-[80px] h-[80px] cursor-pointer flex items-center justify-center"
                             >
                                 <Image
                                     src={appImages.iconPlay}
                                     alt="icon-play"
-                                    width={25}
-                                    height={28.87}
+                                    width={80}
+                                    height={80}
                                 />
                             </div>
                         </div>
