@@ -36,8 +36,16 @@ const ProductList = (props: Props) => {
     const [total, setTotal] = useState(undefined);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
+    const [categoryName, setCategoryName] = useState(slug === "tat-ca" ? "Tất cả" : slug);
 
     const isFetchingRef = useRef(false);
+    const decodeSlugLabel = useCallback((value: string) => {
+        try {
+            return decodeURIComponent(value);
+        } catch {
+            return value;
+        }
+    }, []);
 
     const fetchProducts = useCallback(async ({pageParam = 1, append = false}: ProductParams) => {
         if (isFetchingRef.current) 
@@ -74,11 +82,15 @@ const ProductList = (props: Props) => {
 
 
     useEffect(() => {
+        setCategoryName(slug === "tat-ca" ? "Tất cả" : decodeSlugLabel(slug));
+    }, [slug, decodeSlugLabel]);
+
+    useEffect(() => {
         setCrumb({
-            name: `${slug}`,
+            name: categoryName,
             pathname: "",
         })
-    }, [setCrumb])
+    }, [categoryName, setCrumb])
 
     useEffect(() => {
         setPage(1);
@@ -97,9 +109,11 @@ const ProductList = (props: Props) => {
         });
     }, [loading, hasMore, page, fetchProducts]);
 
-    const handleChangeCategory = useCallback((nextSlug: string) => {
+    const handleChangeCategory = useCallback((nextSlug: string, nextName: string) => {
         if (!nextSlug || nextSlug === slug) 
             return;
+
+        setCategoryName(nextName);
 
         const params = new URLSearchParams(searchParams.toString());
         const queryString = params.toString();

@@ -11,7 +11,7 @@ interface CategoryItem {
 }
 interface Props {
   selectedSlug?: string;
-  onChangeCategory?: (slug: string) => void;
+  onChangeCategory?: (slug: string, name: string) => void;
 }
 
 const ALL_CATEGORY: CategoryItem = {
@@ -27,11 +27,10 @@ export default function CategoryFilter(props: Props) {
   } = props;
   const { data: response } = useGetApiCategoryQuery();
 
-  const dataCategories: CategoryItem[] = response?.data?.items ?? [];
-
   const categories = useMemo(() => {
+    const dataCategories: CategoryItem[] = response?.data?.items ?? [];
     return [ALL_CATEGORY, ...dataCategories];
-  }, [dataCategories]);
+  }, [response]);
 
   if (!categories.length) 
     return null;
@@ -48,12 +47,12 @@ export default function CategoryFilter(props: Props) {
             <label
               key={category.slug}
               className="flex items-start gap-2 cursor-pointer"
-              onClick={() => onChangeCategory?.(category.slug)}
+              onClick={() => onChangeCategory?.(category.slug, category.name)}
             >
               <div className="shrink-0">
                 <CustomCheckbox
                   checked={checked}
-                  onCheckedChange={() => onChangeCategory?.(category.slug)}
+                  onCheckedChange={() => onChangeCategory?.(category.slug, category.name)}
                 />
               </div>
 
