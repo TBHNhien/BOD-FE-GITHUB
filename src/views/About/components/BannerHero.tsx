@@ -133,11 +133,11 @@ const BannerHero = (props: Props) => {
             </div>
           </div>
         </div>
-        <div className="via-white/3 pointer-events-none absolute bottom-0 z-30 h-[40px] w-full bg-gradient-to-t from-white to-white/0" />
+        <div className="via-white/5 pointer-events-none absolute bottom-0 z-30 h-[30px] w-full bg-gradient-to-t from-white to-white/0" />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[332px] z-20 h-[10px] w-full -translate-y-1/2 bg-gradient-to-b from-white/50 via-white/20 to-transparent backdrop-blur-[4px] lg:top-[44%] lg:h-[14px]"
+        className="pointer-events-none absolute left-0 top-[332px] z-20 h-[10px] w-full -translate-y-1/2 bg-gradient-to-t from-white/20 via-white/5 to-transparent lg:top-[44%] lg:h-[14px]"
       >
         <div className="absolute inset-x-0 top-1/2 h-[1px] -translate-y-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
       </div>
@@ -147,24 +147,27 @@ const BannerHero = (props: Props) => {
           backgroundImage: `url(${appImages.bgMark.src})`,
         }}
       >
-        <div className="absolute left-1/2 top-[120px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[170px] lg:top-[clamp(28px,8vh,130px)] lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)] lg:!pt-10">
+        <div className="absolute left-1/2 top-[120px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[170px] lg:top-[clamp(28px,8vh,130px)] lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)] lg:!pt-8">
           <div
             className="inline-flex h-fit w-[270px] items-center justify-center gap-1 rounded-br-[40px] rounded-tl-[40px] bg-white/85 p-4 lg:h-auto lg:w-auto lg:gap-3 lg:bg-white/85
            lg:px-[30px] lg:py-3"
           >
-            <span className="flex h-[66px] w-[238px] animate-fade-up items-center justify-center text-center text-[24px] font-bold italic text-[#028037] lg:h-auto lg:w-auto lg:text-[30px] lg:font-bold lg:leading-[38px]">
+            <span className="flex h-[66px] w-[238px] animate-fade-up items-center justify-center text-center text-[24px] font-bold text-[#028037] lg:h-auto lg:w-auto lg:text-[30px] lg:font-bold lg:leading-[38px]">
               {t('banner_title')}
             </span>
           </div>
           <button
-            className="flex h-[48px] w-[283px] translate-y-2 items-center justify-center gap-2 rounded-[40px] border-[2px] border-white bg-gradient-to-b from-[#FF804D] to-[#FF4900] px-6 transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl hover:brightness-110 lg:h-[clamp(60px,6.5vw,56px)] lg:w-[min(44vw,383px)] lg:translate-y-0 lg:border-4 lg:bg-gradient-to-r lg:px-[clamp(28px,3vw,40px)] lg:py-4 lg:!text-2xl"
+            className="flex translate-y-2 items-center justify-center gap-2 rounded-[40px] border-[2px] border-white 
+              bg-gradient-to-b from-[#FF804D] to-[#FF4900] transition-all duration-300 ease-out hover:scale-105 
+              hover:shadow-xl hover:brightness-110 lg:translate-y-0 lg:border-4 lg:bg-gradient-to-r
+              px-6 py-2 xl:px-[30px] xl:py-3 2xl:px-10 2xl:py-4"
             onClick={scrollToDiscover}
           >
-            <h3 className="text-[16px] font-bold leading-none text-white lg:text-[clamp(24px,2.4vw,24px)]">
+            <h3 className="text-base leading-5 xl:text-2xl xl:leading-7 2xl:text-[32px] 2xl:leading-9 font-bold text-white uppercase">
               {t('explore')}
             </h3>
 
-            <div className="h-8 w-8 flex-none lg:h-[40px] lg:w-[40px]">
+            <div className="h-6 w-6 xl:h-8 xl:w-8 flex-none">
               <Image src={appImages.scroll} alt="scroll" />
             </div>
           </button>
