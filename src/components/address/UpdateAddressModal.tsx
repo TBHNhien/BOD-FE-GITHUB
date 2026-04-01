@@ -38,8 +38,6 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
       })
   }, [user])
 
-  console.log('===>addressList', addressList)
-
   const handleDeleteClick = (id: number) => {
     const addressToDelete = addressList.find((address) => address.id === id)
     if (addressToDelete?.isDefault) {

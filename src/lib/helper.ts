@@ -419,6 +419,22 @@ export const formatPriceShort = (value: number) => {
   return `${value}`
 }
 
+export const calculateOrderPoint = ({total, shippingFee = 0, bonusPointPercentage = 1, ratio = 1000}: {
+  total: number;
+  shippingFee?: number;
+  bonusPointPercentage?: number;
+  ratio?: number;
+}) => {
+  const amountEligible = total - shippingFee;
+
+  if (amountEligible <= 0) 
+    return 0;
+
+  const rawPoint = (amountEligible / ratio) * bonusPointPercentage;
+
+  return Math.floor(rawPoint);
+};
+
 export const calculateDiscountPercent = (sellingPrice: number, discount: number) => {
   if (!sellingPrice || !discount) 
     return 0;

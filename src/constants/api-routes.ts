@@ -10,6 +10,7 @@ export const ApiRouters = {
     REGISTER : `${BASE_URL}/auth/register`,
     AUTHENTICATION: `${BASE_URL}/auth`,
     USER: `${BASE_URL}/profile`,
+    RANK: `${BASE_URL}/ranks`,
     CATEGORIES: `${BASE_URL}/categories`,
     PRODUCT: `${BASE_URL}/products`,
     BASKET: `${BASE_URL}/baskets`,

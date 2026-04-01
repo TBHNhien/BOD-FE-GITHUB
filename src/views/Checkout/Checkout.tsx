@@ -30,7 +30,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   const dispatch = useDispatch<AppDispatch>();
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
-   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
+  const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
   const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
   const [openModal, setOpenModal] = useState(false);
@@ -55,6 +55,8 @@ const Checkout = () => {
     cartBuyNow,
     loading
   } = useSelector((state: RootState) => state.cart);
+  
+  const { products: ProductsBuyNow } = useSelector((state: RootState) => state.cart.cartBuyNow);
 
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
@@ -108,17 +110,32 @@ const Checkout = () => {
   const handleQuantityChange = (productId: number, quantity: number) => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
-  const products = data?.products ?? [];
+  const products = currentData?.products ?? [];
+
   const subtotal = products.reduce((sum, item) => {
-    const unitFinalPrice = item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null ? Number(item.promotion.discountedPrice) : Number(item.price || 0) - Number(item.discount || 0);
-    return sum + unitFinalPrice * Number(item.quantity || 0);
-  }, 0);
-  const productDiscount = products.reduce((sum, item) => {
-    return sum + Number(item.totalDiscount || 0);
+    const quantity = Number(item?.quantity || 0);
+    const unitFinalPrice = item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null ? Number(item.promotion.discountedPrice || 0) : Number(item.price || 0) - Number(item.discount || 0);
+    return sum + unitFinalPrice * quantity;
   }, 0);
 
-  const voucherDiscount = Number(data?.voucher?.discount || 0);
-  const deliveryFee = Number(data?.delivery?.amount || 0);
+  const productDiscount = products.reduce((sum, item) => {
+    if (typeof item?.totalDiscount === "number") {
+      return sum + Number(item.totalDiscount || 0);
+    }
+
+    const quantity = Number(item?.quantity || 0);
+
+    if (item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null) {
+      const originalPrice = Number(item?.price || 0);
+      const discountedPrice = Number(item?.promotion?.discountedPrice || 0);
+      return sum + Math.max(originalPrice - discountedPrice, 0) * quantity;
+    }
+
+    return sum + Number(item?.discount || 0) * quantity;
+  }, 0);
+
+  const voucherDiscount = Number(currentData?.voucher?.discount || 0);
+  const deliveryFee = Number(currentData?.delivery?.amount || 0);
 
   const total = subtotal - voucherDiscount + deliveryFee;
 
