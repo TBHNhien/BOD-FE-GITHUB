@@ -7,7 +7,7 @@ import Transport from '@/components/transport/Transport';
 import { appImages } from '@/constants/appInfo';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { formatPrice, getTransportIcon } from '@/lib/helper';
-import { applyDeliveryAsync, checkOutAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyDeliveryAsync, applyVoucherAsync, checkOutAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
@@ -22,14 +22,21 @@ import { Button } from '@/components/ui/button';
 import AddressModal from '@/components/address/AddressModal';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { OrderType } from '@/constants/order';
+import VoucherModal from '@/components/voucher/VoucherModal';
+import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
+import { Coupon } from '@/interface/coupon';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   const dispatch = useDispatch<AppDispatch>();
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
+   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [selectedPayment, setSelectedPayment] = useState<string>("");
   const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
   const [openModal, setOpenModal] = useState(false);
+  const [isVoucherOpen, setIsVoucherOpen] = useState(false)
+  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false)
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -105,14 +112,12 @@ const Checkout = () => {
   const handleQuantityChange = (productId: number, quantity: number) => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }))
   }
-  
-  const originalTotal = Number(totalProductPrice || 0);
+  const subtotal = Number(totalProductPrice || 0); 
   const productDiscount = Number(totalProductDiscount || 0);
-  const voucherDiscount = Number(currentData?.voucher?.discountAmount || 0);
+  const voucherDiscount = Number(currentData?.voucher?.discount || 0);
   const deliveryFee = Number(currentData?.delivery?.amount || 0);
 
-  const subtotal = originalTotal - productDiscount;
-  const total = subtotal - voucherDiscount + deliveryFee;
+  const total = Math.max(subtotal - productDiscount - voucherDiscount + deliveryFee, 0);
 
   const summary = {
     subtotal,
@@ -159,9 +164,62 @@ const Checkout = () => {
     setOpenModal(true)
   }
 
-  const handleAddVoucher = async(voucher: string) => {
-    console.log({voucher});
+  const closeVoucherModal = () => {
+    setIsVoucherOpen(false)
   }
+
+  const closeVoucherDetailModal = () => {
+    setIsVoucherDetailOpen(false)
+  }
+
+  const handleOpenCondition = (coupon: Coupon) => {
+    setSelectedCoupon(coupon)
+    setIsVoucherOpen(false)
+    setIsVoucherDetailOpen(true)
+  }
+
+  const handleBackToVoucherList = () => {
+    setIsVoucherDetailOpen(false)
+    setIsVoucherOpen(true)
+  }
+
+  const handleAddVoucher = async(value: string) => {
+      if(!value)
+        return
+      try {
+        setIsLoadingVoucher(true)
+        await dispatch(applyVoucherAsync({voucher: value}));
+        showCustomToast({
+          message: "Thêm voucher thành công",
+          type: "success",
+        });
+      } catch (error) {
+        showCustomToast({
+          message: error || "Thêm voucher thất bại",
+          type: "error",
+        });
+      } finally {
+        setIsLoadingVoucher(false)
+      }
+    }
+
+  const handleDeleteVoucher = async() => {
+    setIsLoadingVoucher(true)
+      try {
+        await dispatch(removeVoucherAsync());
+        showCustomToast({
+          message: "Xoá voucher thành công",
+          type: "success",
+        });
+      } catch (error) {
+        showCustomToast({
+          message: error || "Xoá voucher thất bại",
+          type: "error",
+        });
+      } finally{
+        setIsLoadingVoucher(false)
+      }
+    }
 
   if(!currentData)
     return <Loader />
@@ -234,7 +292,11 @@ const Checkout = () => {
                 </div>
               </div>
               <div className='md:hidden'>
-                <VoucherCart 
+                <VoucherCart
+                  onDeleteVoucher={handleDeleteVoucher}
+                  voucher={data.voucher} 
+                  isLoading={isLoadingVoucher}
+                  onOpenModal={() => setIsVoucherOpen(true)}
                   onAddVoucher={handleAddVoucher}
                 />
               </div>
@@ -316,7 +378,11 @@ const Checkout = () => {
             </div>
             <div className='hidden md:flex w-[31.3%] mt-3 flex-col gap-8'>
               <VoucherCart 
+                onDeleteVoucher={handleDeleteVoucher}
+                voucher={data.voucher} 
+                isLoading={isLoadingVoucher}
                 onAddVoucher={handleAddVoucher}
+                onOpenModal={() => setIsVoucherOpen(true)}
               />
               <PaymentDetail 
                 paymentText='Hoàn Tất Thanh Toán'
@@ -339,6 +405,20 @@ const Checkout = () => {
       <AddressModal 
         isOpen={openModal}
         onClose={() => setOpenModal(prev => !prev)}
+      />
+      <VoucherModal 
+        isOpen={isVoucherOpen}
+        onClickCoupon={(val) => {
+          handleAddVoucher(val);
+          setIsVoucherOpen(prev => !prev)
+        }}
+        onClose={() => closeVoucherModal()}
+        onOpenCondition={handleOpenCondition}
+      />
+      <VoucherDetailModal
+        isOpen={isVoucherDetailOpen}
+        onClose={closeVoucherDetailModal}
+        onBack={handleBackToVoucherList}
       />
     </>
   )

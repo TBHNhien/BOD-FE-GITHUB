@@ -407,6 +407,18 @@ export const formatPrice = (value: number | string) => {
   return new Intl.NumberFormat("vi-VN").format(number) + "đ";
 }
 
+export const formatPriceShort = (value: number) => {
+  if (value >= 1000) {
+    const k = value / 1000
+    if (Number.isInteger(k)) {
+      return `${k}k`
+    }
+    return `${k.toFixed(1)}k`
+  }
+
+  return `${value}`
+}
+
 export const calculateDiscountPercent = (sellingPrice: number, discount: number) => {
   if (!sellingPrice || !discount) 
     return 0;

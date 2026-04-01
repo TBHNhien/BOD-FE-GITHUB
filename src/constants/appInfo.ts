@@ -274,7 +274,8 @@ import iconPlusAddress from "@/public/images/icon/cart/iconPlus.png";
 import rotateCw from "@/public/images/icon/cart/rotateCw.png";
 import circleX from "@/public/images/icon/cart/circleX.png";
 import truck from "@/public/images/icon/cart/truck.png";
-import cancelOrder from "@/public/images/icon/cart/cancelOrder.png"
+import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
+import iconTicketPercent from "@/public/images/icon/iconTicketPercent.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -305,6 +306,7 @@ const appImages = {
     arrowRight,
     bannerAffiliate,
     becomeAffiliate,
+    iconTicketPercent,
     ahamove,
     cancelOrder,
     truck,

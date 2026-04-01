@@ -1,9 +1,10 @@
+import { User } from "@/interface/auth";
 import { removeTokenAuth, setTokenAuth } from "@/lib/helper";
 import { createSlice } from "@reduxjs/toolkit";
 
 
 interface AuthState {
-    user: any;
+    user: User;
     affiliate: {
         status: string;
     };

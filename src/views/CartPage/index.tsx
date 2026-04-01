@@ -12,10 +12,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
 import VoucherCart from './components/Voucher';
-import { removeCartItemAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
 import SpinLoader from '@/components/loading/SpinLoader';
+import VoucherModal from '@/components/voucher/VoucherModal';
+import { Coupon } from '@/interface/coupon';
+import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -29,25 +32,32 @@ const Cart = () => {
 
   const [openModal, setOpenModal] = useState(false)
   const [deleteId, setDeleteId] = useState(null)
+  const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [showPageLoader, setShowPageLoader] = useState(true);
+
+  const [isVoucherOpen, setIsVoucherOpen] = useState(false)
+  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false)
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
   const router = useRouter();
   const {
     data,
     totalDiscount,
-    totalPrice
+    totalPrice, 
   } = useSelector((state: RootState) => state.cart);
 
 
   const handleQuantityChange = (productId: number, quantity: number) => {
-    dispatch(updateCartItemQuantityAsync({ productId, quantity }))
-  }
+    dispatch(updateCartItemQuantityAsync({ productId, quantity }));
+  };
 
   const subtotal = Number(totalPrice ?? 0); 
   const productDiscount = Number(totalDiscount ?? 0);
-  const voucherDiscount = 0;
-  const deliveryFee = 0;
 
-  const total = Math.max(subtotal - productDiscount - voucherDiscount, 0);
+  const voucherDiscount = Number(data?.voucher?.discount ?? 0);
+
+  const deliveryFee = Number(data?.delivery?.fee ?? 0);
+
+  const total = Math.max(subtotal - productDiscount - voucherDiscount + deliveryFee,0);
 
   const summary = {
     subtotal,
@@ -90,10 +100,67 @@ const Cart = () => {
     }
   }, [data])
 
-  const handleAddVoucher = (value: string) => {
-    console.log(value)
+  const handleAddVoucher = async(value: string) => {
+    if(!value)
+      return
+    try {
+      setIsLoadingVoucher(true)
+      const res = await dispatch(applyVoucherAsync({voucher: value}));
+      showCustomToast({
+        message: "Thêm voucher thành công",
+        type: "success",
+      });
+    } catch (error) {
+      showCustomToast({
+        message: error || "Thêm voucher thất bại",
+        type: "error",
+      });
+    } finally {
+      setIsLoadingVoucher(false)
+    }
   }
 
+  const handleDeleteVoucher = async() => {
+    setIsLoadingVoucher(true)
+    try {
+      await dispatch(removeVoucherAsync());
+      showCustomToast({
+        message: "Xoá voucher thành công",
+        type: "success",
+      });
+    } catch (error) {
+      showCustomToast({
+        message: error || "Xoá voucher thất bại",
+        type: "error",
+      });
+    } finally{
+      setIsLoadingVoucher(false)
+    }
+  }
+
+  const openVoucherModal = () => {
+    setIsVoucherOpen(true)
+  }
+
+  const closeVoucherModal = () => {
+    setIsVoucherOpen(false)
+  }
+
+  const closeVoucherDetailModal = () => {
+    setIsVoucherDetailOpen(false)
+  }
+
+  const handleOpenCondition = (coupon: Coupon) => {
+    setSelectedCoupon(coupon)
+    setIsVoucherOpen(false)
+    setIsVoucherDetailOpen(true)
+  }
+
+  const handleBackToVoucherList = () => {
+    setIsVoucherDetailOpen(false)
+    setIsVoucherOpen(true)
+  }
+  console.log({data})
   return (
     <>
       <div className='bg-[#FFF8F5] w-full py-3'>
@@ -124,12 +191,17 @@ const Cart = () => {
 
               <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
                 <VoucherCart 
+                  onOpenModal={() => setIsVoucherOpen(true)}
                   onAddVoucher={handleAddVoucher}
+                  onDeleteVoucher={handleDeleteVoucher}
+                  isLoading={isLoadingVoucher}
+                  voucher={data.voucher}
                 />
                 <PaymentDetail 
                   showDeliveryFee={false}
                   paymentText='Mua hàng'
                   summary={summary}
+                  loading={isLoadingVoucher}
                   isCheckout={false}
                 />
               </div>
@@ -163,6 +235,20 @@ const Cart = () => {
           handleDeleteItem();
           setOpenModal(false)
         }}
+      />
+      <VoucherModal 
+        isOpen={isVoucherOpen}
+        onClickCoupon={(val) => {
+          handleAddVoucher(val);
+          setIsVoucherOpen(prev => !prev)
+        }}
+        onClose={() => closeVoucherModal()}
+        onOpenCondition={handleOpenCondition}
+      />
+      <VoucherDetailModal
+        isOpen={isVoucherDetailOpen}
+        onClose={closeVoucherDetailModal}
+        onBack={handleBackToVoucherList}
       />
       <SpinLoader visible={showPageLoader} text='Pinky Egg'/>
     </>
