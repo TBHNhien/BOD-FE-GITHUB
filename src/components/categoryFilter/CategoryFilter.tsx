@@ -37,7 +37,7 @@ export default function CategoryFilter(props: Props) {
 
   return (
     <div className="w-full rounded-[8px] bg-white p-5 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
-      <h3 className="text-2xl font-semibold text-[#0A0A0A]">Danh mục</h3>
+      <h3 className="text-base font-bold text-[#0A0A0A]">Danh mục</h3>
 
       <div className="mt-6 flex flex-col gap-6">
         {categories.map((category) => {
@@ -56,7 +56,7 @@ export default function CategoryFilter(props: Props) {
                 />
               </div>
 
-              <span className="flex-1 text-[15px] leading-[16px] text-[#262626] break-words">
+              <span className="flex-1 text-sm leading-[16px] text-[#262626] break-words font-medium">
                 {category.name}
               </span>
             </label>
