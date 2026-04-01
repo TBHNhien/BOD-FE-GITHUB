@@ -1,5 +1,4 @@
 import axiosClient from './axiosClient';
-
 interface ApiResponse<T = any> {
   meta?: T;
   items?: T;
@@ -21,15 +20,16 @@ const callApi = async <T = any>(
     method,
     url,
   };
+
   if (method === 'get') {
     config.params = payload;
-  } 
-  else if (method === 'delete') {
-    if (payload) {
+  } else if (method === 'delete') {
+    if (payload === undefined) {
+      config.params = payload;
+    } else {
       config.data = payload;
     }
-  } 
-  else {
+  } else {
     config.data = payload;
   }
 
