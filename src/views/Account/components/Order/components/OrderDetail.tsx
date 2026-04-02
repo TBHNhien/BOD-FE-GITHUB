@@ -1,18 +1,18 @@
 'use client';
 import orderApi from '@/actions/order';
 import { Loader } from '@/components/loading/loading';
+import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { appImages } from '@/constants/appInfo';
+import { mapOrderStatus } from '@/constants/order';
 import { OrderDetailInterface } from '@/interface/order';
-import {  calculateOrderPoint, formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
-import Image from 'next/image';
-import React, { useEffect, useState } from 'react'
-import ProductOrder from './ProductOrder';
-import OrderTimeline from '@/components/order/OrderTimeline';
-import { mapOrderStatusToEnum } from '@/lib/order';
-import { useRouter } from 'next/navigation';
-import { useSelector } from 'react-redux';
+import { calculateOrderPoint, formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
 import { RootState } from '@/redux/store/store';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import ProductOrder from './ProductOrder';
 
 interface Props{
     orderCode: string
@@ -133,7 +133,7 @@ const OrderDetail = (props: Props) => {
 
             <div className='w-full p-4'>
                 <OrderTimeline
-                    status={mapOrderStatusToEnum(order.status)}
+                    status={mapOrderStatus(order.status)}
                     createdTime={order.shipping.createdTime}
                 />
             </div>

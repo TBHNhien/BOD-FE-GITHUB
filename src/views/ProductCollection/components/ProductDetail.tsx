@@ -35,7 +35,7 @@ const ProductDetail = (props: Props) => {
             <h3 className="font-nunito text-md font-bold leading-6 text-[#0A0A0A]">
               Chi tiết chương trình
             </h3>
-            <div className="flex flex-col gap-1">
+            {/* <div className="flex flex-col gap-1">
               <p className="text-sm text-[#737373] leading-5">
                 Chào Tết Nguyên Đán 2026 <br/> 
                 Nhân dịp Tết đến Xuân về, Pinky Egg gửi đến quý khách hàng chương trình ưu đãi đặc biệt với giá cực hời
@@ -59,7 +59,8 @@ const ProductDetail = (props: Props) => {
                   <li>Không áp dụng cùng các chương trình khuyến mãi khác</li>
                 </ul>
               </div>
-            </div>
+            </div> */}
+            <p className='text-sm text-[#737373] leading-5'>{data.description}</p>
           </div>
         </div>
       </div>

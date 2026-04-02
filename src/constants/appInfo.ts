@@ -265,6 +265,7 @@ import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
 import iconHoac from '@/public/images/content/news/blog20/icon.png'
 import bannr4i from '@/public/images/content/news/blog4/banner4i.webp'
 import bannerAffiliate from "@/public/images/content/affiliate/bannerAffiliate.png";
+import bannerAffiliateMobile from "@/public/images/content/affiliate/bannerAffiliateMobile.png";
 import becomeAffiliate from "@/public/images/content/affiliate/becomeAffiliate.png";
 import arrowRight from "@/public/images/content/affiliate/ArrowRight.png";
 import checked from "@/public/images/icon/checked.png";
@@ -324,6 +325,7 @@ const appImages = {
     iconListFilter,
     arrowRight,
     bannerAffiliate,
+    bannerAffiliateMobile,
     becomeAffiliate,
     iconTicketPercent,
     ahamove,
