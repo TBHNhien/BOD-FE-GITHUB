@@ -276,6 +276,7 @@ import circleX from "@/public/images/icon/cart/circleX.png";
 import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
 import iconTicketPercent from "@/public/images/icon/iconTicketPercent.png";
+import iconListFilter from "@/public/images/icon/iconListFilter.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -304,6 +305,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconListFilter,
     arrowRight,
     bannerAffiliate,
     becomeAffiliate,
