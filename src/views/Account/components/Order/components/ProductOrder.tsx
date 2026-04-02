@@ -5,7 +5,7 @@ import { calculateDiscountPercent, formatPrice } from '@/lib/helper';
 import React from 'react';
 
 interface Props {
-    items: Item[];
+  items: Item[];
 }
 
 const ProductOrder = ({ items }: Props) => {
@@ -16,20 +16,10 @@ const ProductOrder = ({ items }: Props) => {
                 const discountAmount = Number(item.discount || 0);
                 const quantity = Number(item.quantity || 0);
 
-                const finalPrice =
-                    discountAmount > 0
-                        ? originalPrice - discountAmount
-                        : originalPrice;
+                const finalUnitPrice = Math.max(originalPrice - discountAmount, 0);
+                const lineTotal = finalUnitPrice * quantity;
 
-                const lineTotal =
-                    Number(item.total || 0) > 0
-                        ? Number(item.total)
-                        : finalPrice * quantity;
-
-                const discountPercent = calculateDiscountPercent(
-                    originalPrice,
-                    discountAmount
-                );
+                const discountPercent = discountAmount > 0 ? calculateDiscountPercent(originalPrice, discountAmount) : 0;
 
                 return (
                     <div
@@ -51,7 +41,7 @@ const ProductOrder = ({ items }: Props) => {
                                 </h3>
 
                                 <span className="text-base font-normal text-[#737373]">
-                                    {formatPrice(finalPrice)} x {quantity}
+                                    {formatPrice(finalUnitPrice)} x {quantity}
                                 </span>
 
                                 {discountAmount > 0 && (

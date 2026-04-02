@@ -8,20 +8,23 @@ type Province = {
   code: string;
 };
 
-export const useProvinces = () => {
+export const useProvinces = (enabled = true) => {
   const [data, setData] = useState<Province[]>([]);
   const [page, setPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  const didInit = useRef(false);
+  const loadingRef = useRef(false);
+  const initializedRef = useRef(false);
 
   const fetchData = async (pageNumber: number) => {
-    if (loading) return;
+    if (!enabled || loadingRef.current) return;
 
     try {
+      loadingRef.current = true;
       setLoading(true);
-      const res = await getProvinces(pageNumber, 10);
+
+      const res = await getProvinces(pageNumber, 34);
       const items = res?.data?.items || [];
       const total = res?.data?.totalPage || 1;
 
@@ -37,18 +40,23 @@ export const useProvinces = () => {
       setTotalPage(total);
       setPage(pageNumber);
     } finally {
+      loadingRef.current = false;
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (didInit.current) return;
-    didInit.current = true;
+    if (!enabled) return;
+    if (initializedRef.current) return;
+    if (data.length > 0) return;
+
+    initializedRef.current = true;
     fetchData(1);
-  }, []);
+  }, [enabled]);
 
   const loadMore = () => {
-    if (loading) return;
+    if (!enabled) return;
+    if (loadingRef.current) return;
     if (page >= totalPage) return;
 
     fetchData(page + 1);

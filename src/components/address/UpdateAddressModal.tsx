@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { getAddress, updateAddress } from '@/actions/common'
+import { deleteAddress, getAddress, updateAddress } from '@/actions/common'
 import { getProfile } from '@/redux/store/slices/auth/auth.action'
 import { AppDispatch, RootState } from '@/redux/store/store'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -12,6 +12,7 @@ import { saveAddressToStorage } from '@/lib/helper'
 import { showCustomToast } from '../toast/CustomToast'
 import AddressCard from './AddressCard'
 import AddressModal from './AddressModal'
+import DeleteModal from '../modal/deleteModal'
 
 interface Props {
   isOpen: boolean
@@ -24,6 +25,7 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
   const [addressList, setAddressList] = useState([])
   const user = useSelector((state: RootState) => state.auth.user)
   const [openAddressModal, setOpenAddressModal] = useState(false)
+  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
 
   useEffect(() => {
     if (!user) return
@@ -36,14 +38,32 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
       })
   }, [user])
 
-  console.log('===>addressList', addressList)
-
   const handleDeleteClick = (id: number) => {
+    const addressToDelete = addressList.find((address) => address.id === id)
+    if (addressToDelete?.isDefault) {
+      showCustomToast({
+        message: 'Không thể xoá địa chỉ mặc định',
+        type: 'error',
+      })
+      return
+    }
+    setSelectedAddressId(id)
     setDeleteModalOpen(true)
   }
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
+    console.log('payload', [selectedAddressId])
+
+    const res = await deleteAddress([selectedAddressId])
+    if (res.success) {
+      setAddressList((prev) =>
+        prev.filter((address) => address.id !== selectedAddressId)
+      )
+      showCustomToast({ message: 'Xoá địa chỉ thành công', type: 'success' })
+    }
+
     setDeleteModalOpen(false)
+    setSelectedAddressId(null)
   }
 
   const handleCancelDelete = () => {
@@ -145,6 +165,16 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
       <AddressModal
         isOpen={openAddressModal}
         onClose={() => setOpenAddressModal(false)}
+      />
+
+      <DeleteModal
+        isOpen={deleteModalOpen}
+        title="Xác nhận xoá địa chỉ?"
+        description="Bạn có chắc chắn muốn xoá địa chỉ này không?"
+        textConfirm="Đồng ý"
+        textCancel="Huỷ"
+        onClose={handleCancelDelete}
+        onConfirm={handleConfirmDelete}
       />
     </>
   )

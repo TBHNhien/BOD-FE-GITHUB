@@ -52,7 +52,7 @@ const MebiEgg = () => {
     const t = useTranslations('about.mebi_egg')
     return (
         <div 
-            className='w-full p-4 md:p-10 bg-cover bg-center bg-white'
+            className='w-full py-4 md:p-10 bg-cover bg-center bg-white'
             style={{
                 backgroundImage: `url(${appImages.backGround5.src})`
             }}

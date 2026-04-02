@@ -87,7 +87,7 @@ const ProductDetail = (props: Props) => {
     );
     useEffect(() => {
         setCrumb({
-            name: `${data.basicInfo.category.name ?? ''}`,
+            name: ``,
             pathname: "#",
         })
     }, [setCrumb])
@@ -154,13 +154,13 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async(id: number, quantity: number) => {
-        setShowPageLoader(true);
-        setIsBuyNow(true);
         if(!auth){
             dispatch(openLogin());
             return;
         }
         try {
+            setIsBuyNow(true);
+            setShowPageLoader(true);
             await dispatch(cartByBuyNowAsync({productId: id, quantity, data})).unwrap();
             router.push('/checkout?type=buy_now');
         } catch (error) {

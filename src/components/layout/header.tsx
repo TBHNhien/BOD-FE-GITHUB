@@ -41,9 +41,14 @@ export default function Header() {
     dispatch(openLogin());
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && value.trim()) {
-      router.push(`/product-list/${encodeURIComponent(value.trim())}`);
+  const handleSearch = () => {
+    const keyword = value.trim();
+    if (!keyword) return;
+    router.push(`/product-list/${encodeURIComponent(keyword)}`);
+  };
+  const handleSearchOnEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSearch();
     }
   };
 
@@ -182,13 +187,22 @@ export default function Header() {
 
             <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
               <div className="w-full h-[40px] rounded-[10px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                <Image
-                  src={appImages.iconSearch}
-                  alt="search"
-                  className="w-4 h-4 opacity-60"
-                />
+                <button
+                  type="button"
+                  onClick={handleSearch}
+                  className="shrink-0 cursor-pointer"
+                >
+                  <Image
+                    src={appImages.iconSearch}
+                    alt="search"
+                    className="w-4 h-4 opacity-60"
+                  />
+                </button>
                 <input
                   type="text"
+                  value={value}
+                  onChange={(e) => setValue(e.target.value)}
+                  onKeyDown={handleSearchOnEnter}
                   placeholder="Nhập sản phẩm bạn muốn tìm..."
                   className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
                 />
@@ -227,16 +241,22 @@ export default function Header() {
                   <div className="flex-1 min-w-0 flex justify-center">
                     <div className="w-full max-w-[600px]">
                       <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                        <Image
-                          src={appImages.iconSearch}
-                          alt="search"
-                          className="w-4 h-4 opacity-60"
-                        />
+                        <button
+                          type="button"
+                          onClick={handleSearch}
+                          className="shrink-0 cursor-pointer"
+                        >
+                          <Image
+                            src={appImages.iconSearch}
+                            alt="search"
+                            className="w-4 h-4 opacity-60"
+                          />
+                        </button>
                         <input
                           type="text"
                           value={value}
                           onChange={(e) => setValue(e.target.value)}
-                          onKeyDown={handleKeyDown}
+                          onKeyDown={handleSearchOnEnter}
                           placeholder="Nhập sản phẩm bạn muốn tìm..."
                           className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
                         />

@@ -1,10 +1,27 @@
-import { UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
+import authenticationapi from "@/actions/auth";
+import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
+import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
+import Cookies from "js-cookie";
 import { AppDispatch } from "../../store";
 import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
-import authenticationapi from "@/actions/auth";
-import Cookies from "js-cookie";
-import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 
+const attachRankToUser = (user: User, rankData?: Rank | null): User => {
+  if (!rankData) return user;
+
+  return {
+    ...user,
+    rank: {
+      nextRank: rankData.nextRank ?? null,
+      currentRank: rankData.currentRank ?? null,
+      pointToLevelup: rankData.pointToLevelup ?? 0,
+      downRankDate: rankData.downRankDate ?? null,
+      freePoint: rankData.freePoint ?? 0,
+      userId: rankData.userId ?? null,
+      userPhone: rankData.userPhone ?? "",
+      point: rankData.point ?? 0,
+    },
+  };
+};
 
 export const loginUser = (data) => {
     return async (dispatch: AppDispatch) => {
@@ -194,33 +211,44 @@ export const forgotPassword = (payload: UserForgotPassword) => {
 }
 
 export const getProfile = () => {
-    return async (dispatch: AppDispatch) => {
-        dispatch(setLoading());
-        try {
-            const res = await authenticationapi.profile();
-            const dataResponse: UserInterface = res.data;
-            const { id, ...restUser } = dataResponse;
-            const user = { ...restUser };
+  return async (dispatch: AppDispatch) => {
+    dispatch(setLoading());
+    try {
+      const res = await authenticationapi.profile();
+      const profileData = res.data;
+      const rawUser: User = profileData?.user ?? profileData;
+      let enrichedUser: User = rawUser;
+      try {
+        const rankRes = await authenticationapi.getRanks();
+        enrichedUser = attachRankToUser(rawUser, rankRes?.data);
+      } catch (rankError) {
+        enrichedUser = rawUser;
+      }
+      const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
+      const refresh_token = Cookies.get(MEBI_REFRESH_TOKEN);
 
-            const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
-            const refresh_token = Cookies.get(MEBI_REFRESH_TOKEN);
-
-            const token = {
-                access: access_token,
-                refresh: refresh_token,
-            };
-
-            const isRemember = false;
-
-            dispatch(setAuth({ user, token, isRemember }));
-            await dispatch(getProfileCollaborators());
-        } catch (error) {
-            dispatch(logOut(null));
-            return Promise.reject(error);
-        }
-    };
+      const token = {
+        access: access_token,
+        refresh: refresh_token,
+      };
+      dispatch(
+        setAuth({
+          user: enrichedUser,
+          token,
+          isRemember: false,
+        })
+      );
+      await dispatch(getProfileCollaborators());
+      return enrichedUser;
+    } catch (error) {
+      dispatch(logOut(null));
+      return Promise.reject(error);
+    }
+  };
 };
-
+function getRanks() {
+    throw new Error("Function not implemented.");
+}
 // {
 //   "phoneNumber": "0914705078",
 //   "otpCode": "1111",

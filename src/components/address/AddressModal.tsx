@@ -1,11 +1,12 @@
-"use client";
-import { getAddress, updateAddress } from "@/actions/common";
+'use client'
+
+import { updateAddress } from "@/actions/common";
 import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormMessage,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
 } from "@/components/ui/form";
 import { appImages } from "@/constants/appInfo";
 import { useProvinces } from "@/hook/useProvinces";
@@ -18,129 +19,194 @@ import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import CustomCheckbox from "../checkbox/CustomCheckbox";
 import CornerTagSelector from "../tag/CornerTagSelector";
 import { showCustomToast } from "../toast/CustomToast";
 import { Input } from "../ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
 
 interface Props {
   isOpen: boolean;
+  editingAddress?: any;
   onClose: () => void;
+  onSuccess?: () => void;
+  addressList?: any[];
 }
-export default function AddressModal({ isOpen, onClose }: Props) {
-    const dispatch = useDispatch<AppDispatch>();
-    const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
-    const { provinces, loadMore, loading } = useProvinces();
-    const [addressList, setAddressList] = useState([])
-    const user = useSelector((state: RootState) => state.auth.user);
-    console.log("=====>user", user);
-    console.log("=====>addressList", addressList);
-    
-    const [isSubmit, setIsSubmit] = useState(false);
-    const form = useForm<AddressFormValues>({
-        resolver: zodResolver(addressSchema),
-        defaultValues: {
-            name: "",
-            phone: "",
-            city: "",
-            ward: "",
-            address: "",
-            type: "home",
-            isDefault: false,
-        },
+
+export default function AddressModal({
+  isOpen,
+  editingAddress,
+  onClose,
+  onSuccess,
+  addressList = [],
+}: Props) {
+  const dispatch = useDispatch<AppDispatch>();
+  const user = useSelector((state: RootState) => state.auth.user);
+
+  const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
+  const [isSubmit, setIsSubmit] = useState(false);
+
+  const { provinces, loadMore, loading } = useProvinces(isOpen);
+  const isPrefillingEditRef = useRef(false);
+
+  const form = useForm<AddressFormValues>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      city: "",
+      ward: "",
+      address: "",
+      type: "home",
+      isDefault: false,
+    },
+  });
+
+  const selectedWard = form.watch("ward");
+
+  const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
+    selectedCityId,
+    editingAddress?.ward || null
+  );
+
+  const normalizedProvince = useMemo(() => {
+    return String(editingAddress?.province || "").trim().toLowerCase();
+  }, [editingAddress?.province]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      isPrefillingEditRef.current = false;
+      form.reset({
+        name: "",
+        phone: "",
+        city: "",
+        ward: "",
+        address: "",
+        type: "home",
+        isDefault: user?.defaultAddress ? false : true,
+      });
+      setSelectedCityId(null);
+      return;
+    }
+
+    if (editingAddress) {
+      isPrefillingEditRef.current = true;
+
+      const matchedProvince = provinces.find(
+        (item) => item.name.trim().toLowerCase() === normalizedProvince
+      );
+
+      setSelectedCityId(matchedProvince?.id ?? null);
+
+      form.reset({
+        name: editingAddress.customerName || "",
+        phone: editingAddress.phone || "",
+        city: matchedProvince?.name || editingAddress.province || "",
+        ward: "",
+        address: editingAddress.address || "",
+        type: editingAddress.addressType?.toLowerCase() || "home",
+        isDefault: !!editingAddress.isDefault,
+      });
+
+      return;
+    }
+
+    isPrefillingEditRef.current = false;
+
+    form.reset({
+      name: user?.fullName || "",
+      phone: user?.phone || "",
+      city: "",
+      ward: "",
+      address: "",
+      type: "home",
+      isDefault: user?.defaultAddress ? false : true,
     });
-    const selectedCity = form.watch("city");
-    const selectedWard = form.watch("ward");
-    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(selectedCityId);
+    setSelectedCityId(null);
+  }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
 
+  useEffect(() => {
+    if (!isOpen || !editingAddress || !isPrefillingEditRef.current) return;
+    if (!wards.length) return;
 
-    useEffect(() => {
-        if (!user) return
-        getAddress()
-            .then((res) => {
-                setAddressList(res.data)
-            })
-            .catch((err) => {
-                console.log(err)
-            })
-    }, [user])
+    const matchedWard = wards.find(
+      (item) =>
+        item.name.trim().toLowerCase() ===
+        String(editingAddress.ward || "").trim().toLowerCase()
+    );
 
-    useEffect(() => {
-        if (!isOpen) {
-            form.reset({
-                name: "",
-                phone: "",
-                city: "",
-                ward: "",
-                address: "",
-                type: "home",
-                isDefault: user?.defaultAddress ? false : true,
-            });
-            return;
-        }
+    form.setValue("ward", matchedWard?.name || editingAddress.ward || "");
+    isPrefillingEditRef.current = false;
+  }, [isOpen, editingAddress, wards, form]);
 
-        form.reset({
-            name: user?.fullName || "",
-            phone: user?.phone || "",
-            city: "",
-            ward: "",
-            address: "",
-            type: "home",
-            isDefault: user?.defaultAddress ? false : true,
+  const onSubmit = async (data: AddressFormValues) => {
+    setIsSubmit(true);
+
+    try {
+      const newAddress = {
+        ...(editingAddress || {}),
+        fullAddress: data.address,
+        address: data.address,
+        ward: data.ward,
+        province: data.city,
+        phone: data.phone,
+        isDefault: data.isDefault,
+        customerName: data.name,
+        addressType: data.type,
+        lat: editingAddress?.lat || "10.801527660573356",
+        long: editingAddress?.long || "106.64133429618474",
+      };
+
+      let updatedAddressList = [...addressList];
+
+      if (data.isDefault) {
+        updatedAddressList = updatedAddressList.map((address) => ({
+          ...address,
+          isDefault: false,
+        }));
+      }
+
+      if (editingAddress?.id) {
+        updatedAddressList = updatedAddressList.map((address) =>
+          address.id === editingAddress.id ? newAddress : address
+        );
+      } else {
+        updatedAddressList = [...updatedAddressList, newAddress];
+      }
+
+      const res = await updateAddress(updatedAddressList);
+
+      if (res?.success) {
+        saveAddressToStorage(data.address);
+        dispatch(getProfile());
+        showCustomToast({
+          message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+          type: "success",
         });
-    }, [isOpen, user, form]);
-
-    useEffect(() => {
-        form.setValue("ward", "");
-    }, [selectedCity]);
-
-    const onSubmit = async(data: AddressFormValues) => {
-        setIsSubmit(true)
-        try {
-            const newAddress = 
-                {
-                    fullAddress: data.address,
-                    address: data.address,
-                    ward: data.ward,
-                    province: data.city,
-                    phone: data.phone,
-                    isDefault: data.isDefault,
-                    customerName: data.name,
-                    addressType: data.type,
-                    lat: '10.801527660573356',
-                    long: '106.64133429618474'
-                }
-
-            let updatedAddressList = addressList.map(address => ({
-                ...address,
-                isDefault: data.isDefault ? false : address.isDefault
-            }))
-
-            const payload = [...updatedAddressList, newAddress]
-
-            console.log("====>payload", payload);
-            
-
-            const res = await updateAddress(payload);
-            if(res.success){
-                saveAddressToStorage(data.address);
-                dispatch(getProfile());
-                onClose();
-                showCustomToast({ message: "Thêm địa chỉ thành công", type: 'success' })
-            }
-        } catch (error) {
-            console.log(error)
-        } finally {
-            setIsSubmit(false)
-        }
-    };
-
+        onSuccess?.();
+        onClose();
+      }
+    } catch (error) {
+      console.log(error);
+      showCustomToast({
+        message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+        type: "error",
+      });
+    } finally {
+      setIsSubmit(false);
+    }
+  };
 
     return (
         <AnimatePresence>
@@ -165,7 +231,7 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                         <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
-                                    Thêm địa chỉ mới
+                                    {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
                                 </h3>
                                 <button
                                     onClick={onClose}
@@ -255,9 +321,10 @@ export default function AddressModal({ isOpen, onClose }: Props) {
                                                             value={field.value}
                                                             onValueChange={(value) => {
                                                                 const selectedProvince = provinces.find((item) => item.name === value);
-                                                                field.onChange(value); 
-                                                                setSelectedCityId(selectedProvince?.id ?? null); 
-                                                                form.setValue("ward", ""); 
+                                                                field.onChange(value);
+                                                                setSelectedCityId(selectedProvince?.id ?? null);
+                                                                form.setValue("ward", "");
+                                                                form.setValue("address", "");
                                                             }}
                                                         >
                                                             <FormControl>

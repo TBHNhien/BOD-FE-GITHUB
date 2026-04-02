@@ -6,6 +6,14 @@ export interface UserInterface {
   id?: number
 }
 
+export interface GetRanksResponse {
+  data: Rank
+  message: string | null
+  success: boolean
+  errors: any[]
+  errorCode: string | null
+}
+
 export interface User {
   id: number
   code?: string
@@ -22,7 +30,7 @@ export interface User {
   district?: string | null
   ward?: string | null
   address?: string | null
-  rank?: string | null
+  rank?: Rank | null
   createdSource?: string
   createdTime?: string
   lastOrder?: string
@@ -36,6 +44,36 @@ export interface User {
   defaultAddress?: DefaultAddress
   defaultPaymentMethod?: DefaultPaymentMethod
 }
+
+export interface Rank {
+  nextRank?: RankDetail | null
+  currentRank?: RankDetail | null
+  pointToLevelup?: number
+  downRankDate?: string | null
+  freePoint?: number
+  userId?: number | null
+  userPhone?: string
+  point?: number
+}
+
+export interface RankDetail {
+  id: number
+  ratio: number
+  name: string
+  medalIcon: string
+  requiredPoint: number
+  bonusPointPercentage: number
+  discountBillPercentage: number
+  privileges: string
+  upgradeConditions: string
+}
+
+export interface NextRank {
+  name: string
+  medalIcon: string
+  requiredPoint: number
+}
+
 
 export interface DefaultAddress {
   id: number

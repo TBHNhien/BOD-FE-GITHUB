@@ -1,10 +1,5 @@
-import { is } from 'date-fns/locale'
 import { SquarePen, Trash2 } from 'lucide-react'
 
-export interface Tag {
-  label: string
-  variant: 'success' | 'danger' | 'info'
-}
 
 interface AddressCardProps {
   id: number
@@ -21,6 +16,11 @@ interface AddressCardProps {
   onSetDefault?: (id: number) => void
 }
 
+const addressTypeMap = {
+  home: { class: 'border border-[#0CA74D] bg-[#EEFCF3] text-[#0CA74D]', label: 'Nhà riêng' },
+  company: { class: 'border border-[#60A5FA] bg-[#EFF6FF] text-[#3B82F6]', label: 'Công ty' }
+}
+
 const AddressCard = ({
   id,
   name,
@@ -28,7 +28,7 @@ const AddressCard = ({
   address,
   addressType,
   isDefault = false,
-  variant,
+  variant = 'default',
   onSelect,
   onEdit,
   onDelete,
@@ -45,9 +45,9 @@ const AddressCard = ({
         className={`mt-1 cursor-pointer ${isCompact ? '' : 'hidden'}`}
         style={{ accentColor: '#EB5E25' }}
       />
-      <div className="flex cursor-pointer flex-col gap-2  transition-colors hover:bg-[#FFF8F5] md:gap-4">
+      <div className="flex-1 flex cursor-pointer flex-col gap-2  transition-colors hover:bg-[#FFF8F5] md:gap-4">
         <div className="flex h-fit justify-between">
-          <div className="flex flex-col gap-2 md:flex-row">
+          <div className="flex flex-col gap-2 md:flex-row items-center">
             <span className="font-nunito text-base font-bold leading-6 text-[#0A0A0A] md:text-base">
               {name}
             </span>
@@ -80,17 +80,13 @@ const AddressCard = ({
         </div>
 
         <div className="flex h-7 items-center gap-2">
-          {addressType && (
-            <span className="inline-block rounded-full bg-[#F3F4F6] px-2 py-1 text-xs font-medium text-[#6B7280]">
-              {addressType === 'Home'
-                ? 'Nhà riêng'
-                : addressType === 'Work'
-                  ? 'Công ty'
-                  : addressType}
-            </span>
-          )}
+            {addressType && (
+                <span className={`inline-block rounded-md px-2 py-[2px] text-xs font-medium ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
+                {addressTypeMap[addressType.toLowerCase()]?.label}
+                </span>
+            )}
           {isDefault && (
-            <span className="inline-block rounded-full bg-[#EB5E25] px-2 py-1 text-xs font-medium text-white">
+            <span className="inline-block rounded-md bg-[#EB5E25] px-2 py-1 text-xs font-medium text-white">
               Mặc định
             </span>
           )}

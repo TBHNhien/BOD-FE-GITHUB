@@ -4,13 +4,15 @@ import { Loader } from '@/components/loading/loading';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { appImages } from '@/constants/appInfo';
 import { OrderDetailInterface } from '@/interface/order';
-import {  formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
+import {  calculateOrderPoint, formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react'
 import ProductOrder from './ProductOrder';
 import OrderTimeline from '@/components/order/OrderTimeline';
 import { mapOrderStatusToEnum } from '@/lib/order';
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux/store/store';
 
 interface Props{
     orderCode: string
@@ -19,7 +21,8 @@ interface Props{
 const OrderDetail = (props: Props) => {
     const { orderCode } = props;
     const router = useRouter();
-    const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined)
+    const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
+    const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
     const handleCopy = async () => {
         try {
@@ -61,22 +64,40 @@ const OrderDetail = (props: Props) => {
 
     if(loading || !order) 
         return <Loader />
-    
-    const totalProductPrice = order.items.reduce((sum, item) => {
-        return sum + Number(item.total || 0);
-    }, 0);
 
-    const totalDiscount = order.items.reduce((sum, item) => {
-        return sum + Number(item.discount || 0) * Number(item.quantity || 0);
+    const getOriginalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.price || 0);
+    };
+
+    const getUnitDiscount = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.discount || 0);
+    };
+
+    const getFinalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Math.max(getOriginalUnitPrice(item) - getUnitDiscount(item), 0);
+    };
+
+    const getFinalLinePrice = (item: OrderDetailInterface['items'][number]) => {
+        return getFinalUnitPrice(item) * Number(item.quantity || 0);
+    };
+
+    const getLineDiscount = (item: OrderDetailInterface['items'][number]) => {
+        return getUnitDiscount(item) * Number(item.quantity || 0);
+    };
+
+    const subtotal = order.items.reduce((sum, item) => {
+        return sum + getFinalLinePrice(item);
     }, 0);
 
     const voucherDiscount = Number(order.voucher?.amount || 0);
     const shippingFee = Number(order.shipping?.amount || 0);
-
-    const subtotalAfterProductDiscount = totalProductPrice - totalDiscount;
-    const finalTotal = subtotalAfterProductDiscount - voucherDiscount + shippingFee;
-    const paidAmount = Number(order.payment?.amount || finalTotal);
-
+    const finalTotal = subtotal - voucherDiscount + shippingFee;
+    const earnedPoint = calculateOrderPoint({
+        total: order.total,
+        shippingFee: order.shipping?.amount || 0,
+        bonusPointPercentage:
+        user?.rank?.currentRank?.bonusPointPercentage ?? 1,
+    });
     return (
         <div className='w-full flex flex-col'>
 
@@ -176,7 +197,7 @@ const OrderDetail = (props: Props) => {
                         <div className='w-full my-2 flex flex-col gap-4'>
                             <div className='w-full flex justify-between'>
                                 <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
-                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(totalProductPrice)}</span>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(subtotal)}</span>
                             </div>
                             {/* {totalDiscount !== 0 && (
                                 <div className='w-full flex justify-between'>
@@ -199,9 +220,9 @@ const OrderDetail = (props: Props) => {
                         </div>
                         <div className='w-full flex items-end justify-between h-[48px]'>
                             <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
-                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(paidAmount)}</span>
+                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
                         </div>
-                        {/* <div className='w-full flex justify-between items-end'>
+                        <div className='w-full flex justify-between items-end'>
                             <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
                             <div className='flex gap-2'>
                                 <Image 
@@ -210,9 +231,9 @@ const OrderDetail = (props: Props) => {
                                     width={24.37}
                                     height={24.37}
                                 />
-                                <p className='text-base font-bold text-[#EB5E25]'>30 <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                                <p className='text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
                             </div>
-                        </div> */}
+                        </div>
                     </div>
                 </div>
             </div>
