@@ -12,12 +12,12 @@ interface Props{
 const ProductDetail = (props: Props) => {
   const { data } = props;
   return (
-    <div className="rounded-md bg-[#FFFFFF] p-4 md:p-6 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]">
+    <div className="bg-[#FFFFFF] p-4 md:p-6 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]">
       <div className="flex flex-col lg:flex-row gap-8">
         <img
           src={data.image}
           alt="img-product"
-          className="rounded-md w-full lg:w-[600px] aspect-[4/3] object-cover"  
+          className="w-full lg:w-[500px] lg:h-[500px] object-cover"  
         />
         <div className="flex flex-col gap-3 md:gap-4 rounded-lg flex-1">
           <h3 className="text-lg leading-7 font-bold text-[#030712]">
@@ -35,7 +35,7 @@ const ProductDetail = (props: Props) => {
             <h3 className="font-nunito text-md font-bold leading-6 text-[#0A0A0A]">
               Chi tiết chương trình
             </h3>
-            <div className="flex flex-col gap-1">
+            {/* <div className="flex flex-col gap-1">
               <p className="text-sm text-[#737373] leading-5">
                 Chào Tết Nguyên Đán 2026 <br/> 
                 Nhân dịp Tết đến Xuân về, Pinky Egg gửi đến quý khách hàng chương trình ưu đãi đặc biệt với giá cực hời
@@ -59,7 +59,8 @@ const ProductDetail = (props: Props) => {
                   <li>Không áp dụng cùng các chương trình khuyến mãi khác</li>
                 </ul>
               </div>
-            </div>
+            </div> */}
+            <p className='text-sm text-[#737373] leading-5'>{data.description}</p>
           </div>
         </div>
       </div>

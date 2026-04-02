@@ -47,35 +47,28 @@ export const ORDER_META = {
 
 export const mapOrderStatus = (status: string): OrderEnum => {
   switch (status) {
-    case 'Pending':
+    case "Pending":
       return OrderEnum.PENDING;
 
-    case 'Processing':
+    case "Processing":
       return OrderEnum.PROCESSING;
 
-    case 'Shipping':
+    case "Shipping":
       return OrderEnum.SHIPPING;
 
-    case 'Delayed':
-      return OrderEnum.DELAYED;
-
-    case 'Completed':
+    case "Completed":
       return OrderEnum.COMPLETED;
 
-    case 'Cancelled':
-      return OrderEnum.CANCELLED;
-
-    case 'UpdatingDeliveryStatus':
-      return OrderEnum.UPDATINGDELIVERYSTATUS;
-
-    case 'UpdatedDeliveryStatus':
-      return OrderEnum.UPDATEDDELIVERYSTATUS;
-
-    case 'Returned':
-      return OrderEnum.RETURNED;
+    case "Delayed":
+    case "Cancelled":
+    case "Returned":
+    case "UpdatingDeliveryStatus":
+    case "UpdatedDeliveryStatus":
+    case "ReadyForPickup":
+      return OrderEnum.PROCESSING;
 
     default:
-      return OrderEnum.PENDING;
+      return OrderEnum.PROCESSING;
   }
 };
 

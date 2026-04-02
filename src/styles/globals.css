@@ -82,6 +82,18 @@
     src: url('../../public/fonts/Kanit-Bold.ttf') format('truetype');
   }
   @font-face {
+    font-family: 'Bebas';
+    font-style: normal;
+    font-weight: 200 900;
+    src: url('../../public/fonts/UTM-Bebas-a5i0s7.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Calistoga';
+    font-style: normal;
+    font-weight: 200 900;
+    src: url('../../public/fonts/Calistoga-Regular.ttf') format('truetype');
+  }
+  @font-face {
     font-family: "Nunito Sans";
     src: url("../../public/fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype");
     font-weight: 200 900;
@@ -402,4 +414,15 @@ a.btn-white-link:hover svg path {
     transform: translate3d(0, 0, 0);
     opacity: 1;
   }
+}
+
+.hover-card {
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }

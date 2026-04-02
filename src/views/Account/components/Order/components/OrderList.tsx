@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import OrderTabs, { TabKey } from './OrderTabs';
 import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS } from '@/constants/order';
+import { useIsMobile } from '@/hook/useIsMobile';
 
 const OrderList = () => {
   const router = useRouter();
@@ -32,6 +33,7 @@ const OrderList = () => {
   const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
   const debouncedValue = useDebounce(value, 300);
   const lastRequestedCodeRef = useRef<string>('');
+  const isMobile = useIsMobile();
 
   const [counts, setCounts] = useState<Record<TabKey, number>>({
     all: 0,
@@ -179,10 +181,9 @@ const OrderList = () => {
   };
 
   const renderItemPrice = (item: any) => {
-    const originalPrice = Number(item?.preDiscountPrice || 0);
-    const finalPrice = Number(item?.price || 0);
+    const originalPrice = Number(item?.price || 0);
+    const finalPrice = Number(item?.discountedPrice ?? (originalPrice - Number(item?.discount || 0)));
     const discountAmount = Number(item?.discount || 0);
-
     return (
       <div className="flex items-end flex-col shrink-0">
         {discountAmount > 0 && originalPrice > finalPrice && (
@@ -190,7 +191,9 @@ const OrderList = () => {
             {formatPrice(originalPrice)}
           </span>
         )}
-        <span className="text-sm font-bold text-[#EB5E25]">{formatPrice(finalPrice)}</span>
+        <span className="text-sm font-bold text-[#EB5E25]">
+          {formatPrice(finalPrice)}
+        </span>
       </div>
     );
   };
@@ -199,10 +202,9 @@ const OrderList = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="h-[52px] flex justify-between items-center border-b border-[#E5E5E5] p-4">
-        <h3 className="text-base font-bold text-[#0A0A0A]">Đơn hàng của tôi</h3>
-
-        <div className="h-[40px] w-[298px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
+      <div className="md:h-[52px] flex flex-col md:flex-row md:justify-between md:items-center border-b border-[#E5E5E5] p-4">
+        <h3 className="text-base font-bold mb-2 text-[#0A0A0A]">Đơn hàng của tôi</h3>
+        <div className="h-[40px] w-full md:w-[298px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
           <Image src={appImages.iconSearch} alt="search" className="w-4 h-4 opacity-60" />
           <input
             type="text"
@@ -249,15 +251,19 @@ const OrderList = () => {
                       isExpanded ? 'bg-[#F5F5F5]' : 'bg-white'
                     }`}
                   >
-                    <div className="w-full flex justify-between items-center min-h-[20px]">
-                      <div className="flex gap-2 items-center">
-                        <p className="text-sm font-normal text-[#737373]">#{order.code}</p>
+                    <div 
+                      className="w-full flex justify-between items-center min-h-[20px]" 
+                    >
+                      <div className="flex gap-2 items-center justify-between md:justify-start w-full md:w-[80%]">
+                        <div className='flex items-center gap-2'>
+                          <p className="text-sm font-normal text-[#737373]">#{order.code}</p>
 
-                        <div
-                          className="w-3 h-3 cursor-pointer"
-                          onClick={() => handleCopy(order.code)}
-                        >
-                          <Image src={appImages.iconCopyGrey} alt="icon-copy" />
+                          <div
+                            className="w-3 h-3 cursor-pointer"
+                            onClick={() => handleCopy(order.code)}
+                          >
+                            <Image src={appImages.iconCopyGrey} alt="icon-copy" />
+                          </div>
                         </div>
 
                         <span
@@ -276,7 +282,7 @@ const OrderList = () => {
                       </div>
 
                       <button
-                        className="flex items-center gap-2"
+                        className="items-center gap-2 hidden md:flex"
                         onClick={() =>
                           router.push(`/account?tab=orders&orderCode=${order.code}`)
                         }
@@ -291,7 +297,12 @@ const OrderList = () => {
                       </button>
                     </div>
 
-                    <div className="w-full flex items-center gap-3 p-2 mt-2">
+                    <div className="w-full flex items-center gap-3 p-2 mt-2"
+                      onClick={() => {
+                        if(isMobile)
+                          router.push(`/account?tab=orders&orderCode=${order.code}`)
+                      }}
+                    >
                       <div className="w-[80px] h-[80px] shrink-0">
                         <img
                           src={`${process.env.NEXT_PUBLIC_FILE_URL}/${firstItem.imageUrl}`}
@@ -302,7 +313,7 @@ const OrderList = () => {
 
                       <div className="flex-1 min-w-0 flex flex-col">
                         <h3 className="text-sm text-black line-clamp-2">{firstItem.name}</h3>
-                        <p className="text-xs font-normal text-[#737373]">
+                        <p className="text-xs font-normal text-[#737373] truncate">
                           Quy cách: {firstItem.name}
                         </p>
                         <p className="text-xs font-normal text-[#737373]">

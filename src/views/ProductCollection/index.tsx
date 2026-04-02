@@ -4,7 +4,7 @@ import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Breadcrumb from '@/components/layout/breadcrumb'
 import ProductCard from '@/components/products/ProductCard'
-import { getProductList } from '@/actions/product'
+import { getProductList, getProductListSlug } from '@/actions/product'
 import { ProductInterface } from '@/interface/product'
 import ProductDetail from './components/ProductDetail'
 import SpinLoader from '@/components/loading/SpinLoader'
@@ -22,6 +22,7 @@ interface Props {
 
 const Index = (props: Props) => {
   const { data } = props
+  console.log(data)
   const PAGE_SIZE = 12
 
   const [products, setProducts] = useState<ProductInterface[]>([])
@@ -43,7 +44,7 @@ const Index = (props: Props) => {
       setLoading(true)
 
       try {
-        const res = await getProductList(pageParam, PAGE_SIZE, categoryParam)
+        const res = await getProductListSlug(pageParam, PAGE_SIZE, data.slug)
         const items = res?.data?.items ?? []
         const totalItems = res?.data?.total ?? 0
 
@@ -109,12 +110,10 @@ const Index = (props: Props) => {
 
           <section id="product" className="py-4 pt-2 lg:py-6">
             <ProductCard
-              title="Egg Gallery"
+              // title={data.name}
               showSeeMore
-              showTag
               data={products}
               onChangeCategory={setCategoryId}
-              totalProduct={total}
               onSeeMore={handleSeeMore}
               hasMore={hasMore}
               isLoading={loading}

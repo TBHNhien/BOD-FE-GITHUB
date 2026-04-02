@@ -26,7 +26,7 @@ export default function LogoutModal({ isOpen, onClose, onConfirm }: Props) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="bg-white rounded-[12px] w-[512px] shadow-lg p-6 flex flex-col gap-6">
+            <div className="bg-white rounded-[12px] w-[90%] md:w-[512px] shadow-lg p-6 flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
                     <h2 className="text-lg font-semibold text-[#0A0A0A]">Xác nhận đăng xuất?</h2>
                     <p className="text-sm font-normal text-[#737373]">Bạn có chắc chắn muốn đăng xuất không?</p>

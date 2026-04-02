@@ -265,6 +265,7 @@ import bannr202 from '@/public/images/content/news/blog20/banner202.webp'
 import iconHoac from '@/public/images/content/news/blog20/icon.png'
 import bannr4i from '@/public/images/content/news/blog4/banner4i.webp'
 import bannerAffiliate from "@/public/images/content/affiliate/bannerAffiliate.png";
+import bannerAffiliateMobile from "@/public/images/content/affiliate/bannerAffiliateMobile.png";
 import becomeAffiliate from "@/public/images/content/affiliate/becomeAffiliate.png";
 import arrowRight from "@/public/images/content/affiliate/ArrowRight.png";
 import checked from "@/public/images/icon/checked.png";
@@ -277,6 +278,7 @@ import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
 import iconTicketPercent from "@/public/images/icon/iconTicketPercent.png";
 import iconListFilter from "@/public/images/icon/iconListFilter.png";
+import titleNews from "@/public/images/content/news/title-news.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -293,7 +295,22 @@ import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
 import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
 import meGauThuy from"@/public/images/content/news/megauthuy.png"
+import bannerBlog1 from "@/public/images/content/news/blog1/bannerBlog1.webp";
+import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
+import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
+import image3Blog1 from "@/public/images/content/news/blog1/image3Blog1.webp";
+import image4Blog1 from "@/public/images/content/news/blog1/image4Blog1.webp";
+import data1 from "@/public/images/content/news/blog/data1.webp";
+import data2 from "@/public/images/content/news/blog/data2.webp";
+import data3 from "@/public/images/content/news/blog/data3.webp";
+import data4 from "@/public/images/content/news/blog/data4.webp";
+import data5 from "@/public/images/content/news/blog/data5.webp";
 
+import blog21Banner from"@/public/images/content/news/blog21/banner.webp";
+import blog21Container1 from"@/public/images/content/news/blog21/container1.webp";
+import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
+import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
+import blog21line from"@/public/images/content/news/blog21/line.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -308,6 +325,7 @@ const appImages = {
     iconListFilter,
     arrowRight,
     bannerAffiliate,
+    bannerAffiliateMobile,
     becomeAffiliate,
     iconTicketPercent,
     ahamove,
@@ -317,6 +335,11 @@ const appImages = {
     momo,
     codPayment,
     circleHelpOrange,
+    data1,
+    data2,
+    data3,
+    data4,
+    data5,
     iconPlusAddress,
     rotateCw,
     circleX,
@@ -339,6 +362,7 @@ const appImages = {
     iconMapPinBlur,
     chevronRightCart,
     bgFooter,
+    titleNews,
     headerBanner,
     logoFooter,
     checkedCart,
@@ -608,6 +632,16 @@ const appImages = {
     blog1Container4,
     blog1Container5,
     meGauThuy,
+    bannerBlog1,
+    image1Blog1,
+    image2Blog1,
+    image3Blog1,
+    image4Blog1,
+    blog21Banner,
+    blog21Container1,
+    blog21Container2,
+    blog21Container3,
+    blog21line,
 
 }
 

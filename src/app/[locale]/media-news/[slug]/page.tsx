@@ -20,6 +20,7 @@ import Content16 from '@/views/News/BlogPages/Content16';
 import Content14 from '@/views/News/BlogPages/Content14';
 import Content20 from '@/views/News/BlogPages/Content20';
 import Content4 from '@/views/News/BlogPages/Content4';
+import Content21 from '@/views/News/BlogPages/Content21';
 
 const routeConfig: Record<
   string,
@@ -86,6 +87,9 @@ const routeConfig: Record<
   },
   'khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm': {
     component: Content20,
+  },
+  'qua-trung-cua-su-tu-te': {
+    component: Content21,
   },
 }
 

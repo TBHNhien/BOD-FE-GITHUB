@@ -11,15 +11,7 @@ import { Plus } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-
-interface AddressItem {
-  id: number
-  customerName: string
-  phone: string
-  fullAddress: string
-  addressType: string
-  isDefault: boolean
-}
+import { AddressItem } from './types'
 
 const DeliveryAddress = () => {
   const dispatch = useDispatch<AppDispatch>()
