@@ -181,10 +181,9 @@ const OrderList = () => {
   };
 
   const renderItemPrice = (item: any) => {
-    const originalPrice = Number(item?.preDiscountPrice || 0);
-    const finalPrice = Number(item?.price || 0);
+    const originalPrice = Number(item?.price || 0);
+    const finalPrice = Number(item?.discountedPrice ?? (originalPrice - Number(item?.discount || 0)));
     const discountAmount = Number(item?.discount || 0);
-
     return (
       <div className="flex items-end flex-col shrink-0">
         {discountAmount > 0 && originalPrice > finalPrice && (
@@ -192,7 +191,9 @@ const OrderList = () => {
             {formatPrice(originalPrice)}
           </span>
         )}
-        <span className="text-sm font-bold text-[#EB5E25]">{formatPrice(finalPrice)}</span>
+        <span className="text-sm font-bold text-[#EB5E25]">
+          {formatPrice(finalPrice)}
+        </span>
       </div>
     );
   };
