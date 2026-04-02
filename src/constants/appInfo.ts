@@ -277,6 +277,7 @@ import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
 import iconTicketPercent from "@/public/images/icon/iconTicketPercent.png";
 import iconListFilter from "@/public/images/icon/iconListFilter.png";
+import titleNews from "@/public/images/content/news/title-news.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -298,6 +299,11 @@ import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
 import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
 import image3Blog1 from "@/public/images/content/news/blog1/image3Blog1.webp";
 import image4Blog1 from "@/public/images/content/news/blog1/image4Blog1.webp";
+import data1 from "@/public/images/content/news/blog/data1.webp";
+import data2 from "@/public/images/content/news/blog/data2.webp";
+import data3 from "@/public/images/content/news/blog/data3.webp";
+import data4 from "@/public/images/content/news/blog/data4.webp";
+import data5 from "@/public/images/content/news/blog/data5.webp";
 
 import blog21Banner from"@/public/images/content/news/blog21/banner.webp";
 import blog21Container1 from"@/public/images/content/news/blog21/container1.webp";
@@ -327,6 +333,11 @@ const appImages = {
     momo,
     codPayment,
     circleHelpOrange,
+    data1,
+    data2,
+    data3,
+    data4,
+    data5,
     iconPlusAddress,
     rotateCw,
     circleX,
@@ -349,6 +360,7 @@ const appImages = {
     iconMapPinBlur,
     chevronRightCart,
     bgFooter,
+    titleNews,
     headerBanner,
     logoFooter,
     checkedCart,
