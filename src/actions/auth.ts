@@ -74,6 +74,14 @@ class AuthenticationApi {
         const url = `${ApiRouters.RANK}`;
         return await callApi(url);
     }
+    setCookie = async() => {
+        const url = `${ApiRouters.COOKIE}`;
+        return await callApi(url, undefined, 'post')
+    }
+    logout = async() => {
+        const url = `${ApiRouters.COOKIE}`;
+        return await callApi(url, undefined, 'delete');
+    }
 }
 const authenticationapi = new AuthenticationApi();
 export default authenticationapi;

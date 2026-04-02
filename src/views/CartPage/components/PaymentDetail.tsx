@@ -40,8 +40,7 @@ const PaymentDetail = (props: Props) => {
 
   const earnedPoint = useMemo(() => {
     return calculateOrderPoint({
-      total: Number(summary.total || 0),
-      shippingFee: Number(summary.deliveryFee || 0),
+      total: Number(summary.subtotal || 0),
       bonusPointPercentage,
       ratio,
     })

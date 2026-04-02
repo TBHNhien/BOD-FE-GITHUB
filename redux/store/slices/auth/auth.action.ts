@@ -50,6 +50,17 @@ export const loginUser = (data) => {
     }
 }
 
+export const updateCookie = () => {
+    return async () => {
+        try {
+            await authenticationapi.setCookie();
+            return true;
+        } catch (error) {
+            return Promise.reject(error);
+        }
+    }    
+}
+
 export const sendOtp = (phone: string, purpose: string = "Register") => {
     return async(dispatch: AppDispatch) => {
         dispatch(setLoading())
@@ -246,9 +257,17 @@ export const getProfile = () => {
     }
   };
 };
-function getRanks() {
-    throw new Error("Function not implemented.");
-}
+
+export const logoutUser = () => {
+  return async (dispatch: AppDispatch) => {
+    try {
+      await authenticationapi.logout();
+    } catch (e) {
+      console.error("Logout API error:", e);
+    }
+    dispatch(logOut(null));
+  };
+};
 // {
 //   "phoneNumber": "0914705078",
 //   "otpCode": "1111",

@@ -93,10 +93,8 @@ const OrderDetail = (props: Props) => {
     const shippingFee = Number(order.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
     const earnedPoint = calculateOrderPoint({
-        total: order.total,
-        shippingFee: order.shipping?.amount || 0,
-        bonusPointPercentage:
-        user?.rank?.currentRank?.bonusPointPercentage ?? 1,
+        total: subtotal,
+        bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
     return (
         <div className='w-full flex flex-col'>
