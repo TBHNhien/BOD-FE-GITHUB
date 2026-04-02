@@ -13,13 +13,13 @@ export const getProductPrice = (product: ProductInterface) => {
         return {
         finalPrice: promotion.discountedPrice,
         originalPrice: sellingPrice,
-        discountPercent: Math.round(promotion.discountPercent),
+        discountPercent: Math.floor(promotion.discountPercent),
         };
     }
 
     const finalPrice = sellingPrice - (discount || 0);
     const discountPercent = sellingPrice
-        ? Math.round(((discount || 0) / sellingPrice) * 100)
+        ? Math.floor(((discount || 0) / sellingPrice) * 100)
         : 0;
 
     return {

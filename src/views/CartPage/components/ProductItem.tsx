@@ -56,7 +56,7 @@ const ProductItem = (props: Props) => {
         <div
             className={`grid ${
                 showQuantity ? 'md:grid-cols-[1fr_130px_80px_65px]' : 'md:grid-cols-[1fr_130px_105px_65px]'
-            } items-start gap-4 py-4`}
+            } items-center gap-4 py-4`}
         >
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
@@ -143,7 +143,7 @@ const ProductItem = (props: Props) => {
                 )}
             </div>
 
-            <div className="hidden md:block text-right text-[#EB5E25] font-semibold">
+            <div className="hidden md:flex items-center justify-center text-[#EB5E25] font-semibold">
                 {formatPrice(lineTotal)}
             </div>
 
