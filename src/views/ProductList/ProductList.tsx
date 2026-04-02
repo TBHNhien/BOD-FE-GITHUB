@@ -185,7 +185,7 @@ const ProductList = (props: Props) => {
                                 isLoading={loading}
                                 totalProduct={total}
                                 cardClassName={!isMobile && "min-w-[224px] min-h-[328px]"}
-                                discountClassName={"w-[40px] lg:w-[50px] h-[80px] lg:h-[76px] -top-[2px]"}
+                                discountClassName={"w-[40px] lg:w-[50px] h-[80px] lg:h-[76px]"}
                                 imageHeight={224}
                                 showTotal={false}
                             />
