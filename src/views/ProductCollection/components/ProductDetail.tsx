@@ -12,12 +12,12 @@ interface Props{
 const ProductDetail = (props: Props) => {
   const { data } = props;
   return (
-    <div className="bg-[#FFFFFF] p-4 md:p-6 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]">
+    <div className="bg-[#FFFFFF] rounded-[8px] p-4 md:p-6 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]">
       <div className="flex flex-col lg:flex-row gap-8">
         <img
           src={data.image}
           alt="img-product"
-          className="w-full lg:w-[500px] lg:h-[500px] object-cover"  
+          className="w-full lg:w-[500px] lg:h-[500px] rounded-[8px] object-cover"  
         />
         <div className="flex flex-col gap-3 md:gap-4 rounded-lg flex-1">
           <h3 className="text-lg leading-7 font-bold text-[#030712]">
