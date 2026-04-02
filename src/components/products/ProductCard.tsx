@@ -39,7 +39,7 @@ const ProductCard = (props: Props) => {
         title,
         data,
         cardClassName = "min-w-[167px] lg:min-w-[302px]",
-        discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
+        discountClassName = "w-[40px] lg:w-[50px] h-[80px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
         imageHeight = !isMobile ? 302 : 167.5,
@@ -121,7 +121,7 @@ const ProductCard = (props: Props) => {
                                 <div className="relative w-full aspect-square overflow-hidden">
                                     {item.discount !== 0 && (
                                         <div
-                                            className={`absolute -top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                            className={`absolute -top-[11px] md:-top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-[12px] lg:pt-3 text-center text-black font-bold ${discountClassName}`}
                                             style={{
                                                 backgroundImage: `url(${appImages.discount.src})`,
                                                 backgroundSize: "contain",
