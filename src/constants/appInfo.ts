@@ -276,6 +276,7 @@ import circleX from "@/public/images/icon/cart/circleX.png";
 import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
 import iconTicketPercent from "@/public/images/icon/iconTicketPercent.png";
+import iconListFilter from "@/public/images/icon/iconListFilter.png";
 
 import headerBanner from "@/public/images/content/news/index/headerBanner.webp";
 import gallery1 from "@/public/images/content/news/index/gallery1.webp";
@@ -298,6 +299,11 @@ import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
 import image3Blog1 from "@/public/images/content/news/blog1/image3Blog1.webp";
 import image4Blog1 from "@/public/images/content/news/blog1/image4Blog1.webp";
 
+import blog21Banner from"@/public/images/content/news/blog21/banner.webp";
+import blog21Container1 from"@/public/images/content/news/blog21/container1.webp";
+import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
+import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
+import blog21line from"@/public/images/content/news/blog21/line.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -309,6 +315,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconListFilter,
     arrowRight,
     bannerAffiliate,
     becomeAffiliate,
@@ -616,6 +623,11 @@ const appImages = {
     image2Blog1,
     image3Blog1,
     image4Blog1,
+    blog21Banner,
+    blog21Container1,
+    blog21Container2,
+    blog21Container3,
+    blog21line,
 
 }
 

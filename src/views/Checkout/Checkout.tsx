@@ -14,7 +14,13 @@ import { OrderType } from '@/constants/order';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { Coupon } from '@/interface/coupon';
 import { formatPrice, getTransportIcon } from '@/lib/helper';
-import { applyDeliveryAsync, applyVoucherAsync, checkOutAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import {
+  applyDeliveryAsync,
+  applyVoucherAsync,
+  checkOutAsync,
+  removeVoucherAsync,
+  updateCartItemQuantityAsync,
+} from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
@@ -31,45 +37,47 @@ const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
-  const [selectedPayment, setSelectedPayment] = useState<string>("");
-  const [typePurchase, setTypePurchase] = useState<"cart" | "buy_now">("cart");
+  const [selectedPayment, setSelectedPayment] = useState<string>('');
+  const [typePurchase, setTypePurchase] = useState<'cart' | 'buy_now'>('cart');
   const [openModal, setOpenModal] = useState(false);
-  const [isVoucherOpen, setIsVoucherOpen] = useState(false)
-  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false)
-  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
+  const [isVoucherOpen, setIsVoucherOpen] = useState(false);
+  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
+
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isBuyNow = searchParams.get("type") === OrderType;
+  const isBuyNow = searchParams.get('type') === OrderType;
 
   useEffect(() => {
-    if(isBuyNow) {
+    if (isBuyNow) {
       setTypePurchase(OrderType);
     } else {
-      setTypePurchase("cart");
+      setTypePurchase('cart');
     }
-  }, [isBuyNow])
+  }, [isBuyNow]);
 
-  const {
-    data,
-    cartBuyNow,
-    loading
-  } = useSelector((state: RootState) => state.cart);
-  
-  const { products: ProductsBuyNow } = useSelector((state: RootState) => state.cart.cartBuyNow);
+  const { data, cartBuyNow, loading } = useSelector((state: RootState) => state.cart);
 
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const currentData = typePurchase === OrderType ? cartBuyNow : data;
+  const currentProducts = currentData?.products ?? [];
+  const currentVoucher = currentData?.voucher ?? null;
 
   useEffect(() => {
-    if(!currentData?.delivery || transportData.length === 0)
+    if(!currentData?.delivery || transportData.length === 0) 
       return;
-    const matchedTransport = transportData.find((item) => item.id === currentData.delivery.deliveryMethodId);
-    if(matchedTransport)
-      setSelectedTransport(matchedTransport)
-  }, [currentData?.delivery, transportData])
+
+    const matchedTransport = transportData.find(
+      (item) => item.id === currentData.delivery.deliveryMethodId
+    );
+
+    if (matchedTransport) {
+      setSelectedTransport(matchedTransport);
+    }
+  }, [currentData?.delivery, transportData]);
 
   useEffect(() => {
     const fetchPaymentData = async () => {
@@ -77,49 +85,59 @@ const Checkout = () => {
         const res = await getPayments();
         const methods: PaymentMethodItem[] = res.data || [];
         setPaymentData(methods);
+
         const activeMethods = methods.filter((item) => item.isActive);
-        const defaultMethod = activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() || activeMethods[0]?.code?.toLowerCase() || "";
+        const defaultMethod =
+          activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
+          activeMethods[0]?.code?.toLowerCase() ||
+          '';
+
         setSelectedPayment(defaultMethod);
       } catch (error) {
         console.log(error);
         setPaymentData([]);
-        setSelectedPayment("");
+        setSelectedPayment('');
       }
     };
-    const fetchTransportData = async() => {
+
+    const fetchTransportData = async () => {
       try {
         const res = await getDeliveryMethods();
         const methods: TransportItem[] = res.data || [];
         setTransportData(methods);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    }
+    };
+
     fetchPaymentData();
     fetchTransportData();
   }, []);
 
   useEffect(() => {
     setCrumb({
-      name: "Giỏ hàng",
+      name: 'Giỏ hàng',
       pathname: '/cart',
-      childName: 'Thanh toán'
-    })
-  }, [setCrumb])
-  
-  const handleQuantityChange = (productId: number, quantity: number) => {
-    dispatch(updateCartItemQuantityAsync({ productId, quantity }))
-  }
-  const products = currentData?.products ?? [];
+      childName: 'Thanh toán',
+    });
+  }, [setCrumb]);
 
-  const subtotal = products.reduce((sum, item) => {
+  const handleQuantityChange = (productId: number, quantity: number) => {
+    dispatch(updateCartItemQuantityAsync({ productId, quantity }));
+  };
+
+  const subtotal = currentProducts.reduce((sum, item) => {
     const quantity = Number(item?.quantity || 0);
-    const unitFinalPrice = item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null ? Number(item.promotion.discountedPrice || 0) : Number(item.price || 0) - Number(item.discount || 0);
+    const unitFinalPrice =
+      item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null
+        ? Number(item.promotion.discountedPrice || 0)
+        : Number(item.price || 0) - Number(item.discount || 0);
+
     return sum + unitFinalPrice * quantity;
   }, 0);
 
-  const productDiscount = products.reduce((sum, item) => {
-    if (typeof item?.totalDiscount === "number") {
+  const productDiscount = currentProducts.reduce((sum, item) => {
+    if (typeof item?.totalDiscount === 'number') {
       return sum + Number(item.totalDiscount || 0);
     }
 
@@ -134,9 +152,8 @@ const Checkout = () => {
     return sum + Number(item?.discount || 0) * quantity;
   }, 0);
 
-  const voucherDiscount = Number(currentData?.voucher?.discount || 0);
+  const voucherDiscount = Number(currentVoucher?.discount || 0);
   const deliveryFee = Number(currentData?.delivery?.amount || 0);
-
   const total = subtotal - voucherDiscount + deliveryFee;
 
   const summary = {
@@ -149,165 +166,202 @@ const Checkout = () => {
 
   const handleOpenTransport = () => {
     setOpenTransport(true);
-  }
-  const handleSelectTransport = async(item: TransportItem) => {
+  };
+
+  const handleSelectTransport = async (item: TransportItem) => {
     try {
-      const res = await dispatch(applyDeliveryAsync({address: user.defaultAddress.fullAddress, deliveryId: item.id})).unwrap();
-      if(res?.success) {
+      const res = await dispatch(
+        applyDeliveryAsync({
+          address: user.defaultAddress.fullAddress,
+          deliveryId: item.id,
+        })
+      ).unwrap();
+
+      if (res?.success) {
         setSelectedTransport(item);
         setOpenTransport(false);
       }
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   };
 
-  const handleCheckOut = async() => {
+  const handleCheckOut = async () => {
     try {
-      if(user.defaultAddress){
-        if(selectedTransport){
+      if (user.defaultAddress) {
+        if (selectedTransport) {
           const baseUrl = `${window.location.origin}/tracking-order`;
-          const paymentMethod = paymentData.find((item) => item.code.toUpperCase() === selectedPayment.toUpperCase());
-          const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl})).unwrap();
-          if(res.success) {
-            router.push(`/account?tab=orders&orderCode=${res.orderCode}`)
+          const paymentMethod = paymentData.find(
+            (item) => item.code.toUpperCase() === selectedPayment.toUpperCase()
+          );
+
+          const res = await dispatch(
+            checkOutAsync({ paymentInfo: paymentMethod, baseUrl })
+          ).unwrap();
+
+          if (res.success) {
+            router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
           }
-        }else {
-          showCustomToast({message: "Vui lòng chọn đơn vị vận chuyển", type: "error"});
+        } else {
+          showCustomToast({
+            message: 'Vui lòng chọn đơn vị vận chuyển',
+            type: 'error',
+          });
         }
       } else {
         showCustomToast({
-          message: "Vui lòng thêm địa chỉ",
-          type: "error"
-        })
+          message: 'Vui lòng thêm địa chỉ',
+          type: 'error',
+        });
       }
-      
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
 
   const openModalAddress = () => {
-    setOpenModal(true)
-  }
+    setOpenModal(true);
+  };
 
   const closeVoucherModal = () => {
-    setIsVoucherOpen(false)
-  }
+    setIsVoucherOpen(false);
+  };
 
   const closeVoucherDetailModal = () => {
-    setIsVoucherDetailOpen(false)
-  }
+    setIsVoucherDetailOpen(false);
+  };
 
   const handleOpenCondition = (coupon: Coupon) => {
-    setSelectedCoupon(coupon)
-    setIsVoucherOpen(false)
-    setIsVoucherDetailOpen(true)
-  }
+    setSelectedCoupon(coupon);
+    setIsVoucherOpen(false);
+    setIsVoucherDetailOpen(true);
+  };
 
   const handleBackToVoucherList = () => {
-    setIsVoucherDetailOpen(false)
-    setIsVoucherOpen(true)
-  }
+    setIsVoucherDetailOpen(false);
+    setIsVoucherOpen(true);
+  };
 
-  const handleAddVoucher = async(value: string) => {
-      if(!value)
-        return
-      try {
-        setIsLoadingVoucher(true)
-        await dispatch(applyVoucherAsync({voucher: value}));
-        showCustomToast({
-          message: "Thêm voucher thành công",
-          type: "success",
-        });
-      } catch (error) {
-        showCustomToast({
-          message: error || "Thêm voucher thất bại",
-          type: "error",
-        });
-      } finally {
-        setIsLoadingVoucher(false)
-      }
+  const handleAddVoucher = async (value: string) => {
+    if (!value) return;
+
+    try {
+      setIsLoadingVoucher(true);
+      await dispatch(applyVoucherAsync({ voucher: value }));
+      showCustomToast({
+        message: 'Thêm voucher thành công',
+        type: 'success',
+      });
+    } catch (error) {
+      showCustomToast({
+        message: error || 'Thêm voucher thất bại',
+        type: 'error',
+      });
+    } finally {
+      setIsLoadingVoucher(false);
     }
+  };
 
-  const handleDeleteVoucher = async() => {
-    setIsLoadingVoucher(true)
-      try {
-        await dispatch(removeVoucherAsync());
-        showCustomToast({
-          message: "Xoá voucher thành công",
-          type: "success",
-        });
-      } catch (error) {
-        showCustomToast({
-          message: error || "Xoá voucher thất bại",
-          type: "error",
-        });
-      } finally{
-        setIsLoadingVoucher(false)
-      }
+  const handleDeleteVoucher = async () => {
+    setIsLoadingVoucher(true);
+    try {
+      await dispatch(removeVoucherAsync());
+      showCustomToast({
+        message: 'Xoá voucher thành công',
+        type: 'success',
+      });
+    } catch (error) {
+      showCustomToast({
+        message: error || 'Xoá voucher thất bại',
+        type: 'error',
+      });
+    } finally {
+      setIsLoadingVoucher(false);
     }
+  };
 
-  if(!currentData)
-    return <Loader />
+  if (!currentData) 
+    return <Loader />;
+
   return (
     <>
-      <div className='bg-[#FFF8F5] w-full py-3'>
-        <div className='container-page py-3 flex flex-col gap-2 min-h-[100vh]'>
+      <div className="bg-[#FFF8F5] w-full py-3">
+        <div className="container-page py-3 flex flex-col gap-2 min-h-[100vh]">
           <Breadcrumb />
-          <div className='w-full flex gap-3 items-start'>
-            <div className='flex-1 flex flex-col gap-5 mt-3'>
-              <div className='w-full p-4 bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
+
+          <div className="w-full flex gap-3 items-start">
+            <div className="flex-1 flex flex-col gap-5 mt-3">
+              <div className="w-full p-4 bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                 {user?.defaultAddress ? (
-                  <div className='flex flex-col gap-2 md:gap-5 justify-between h-full'>
-                    <div className='flex items-start md:items-center justify-between'>
-                      <div className='flex flex-col md:flex-row gap-2'>
-                        <div className='flex gap-2 items-center'>
-                          <Image 
+                  <div className="flex flex-col gap-2 md:gap-5 justify-between h-full">
+                    <div className="flex items-start md:items-center justify-between">
+                      <div className="flex flex-col md:flex-row gap-2">
+                        <div className="flex gap-2 items-center">
+                          <Image
                             src={appImages.iconMapPin}
-                            alt='icon-map-pin'
+                            alt="icon-map-pin"
                             width={24}
                             height={20}
                           />
-                          <p className='text-base font-bold text-[#0A0A0A]'>{user.fullName || ''}</p>
+                          <p className="text-base font-bold text-[#0A0A0A]">
+                            {user.fullName || ''}
+                          </p>
                         </div>
-                        <p className='text-[#E5E5E5] hidden md:block'>|</p>
-                        <p className='text-sm font-normal text-[#737373]'>(+84) {user.phone || ''}</p>
+                        <p className="text-[#E5E5E5] hidden md:block">|</p>
+                        <p className="text-sm font-normal text-[#737373]">
+                          (+84) {user.phone || ''}
+                        </p>
                       </div>
-                      <ChevronRight width={20} height={20}/>
+                      <ChevronRight width={20} height={20} />
                     </div>
-                    <h3 className='text-sm font-normal text-[#737373] '>{user?.defaultAddress?.fullAddress || ''}</h3>
+                    <h3 className="text-sm font-normal text-[#737373]">
+                      {user?.defaultAddress?.fullAddress || ''}
+                    </h3>
                   </div>
-                ): (
-                  <div className='h-[128px] p-4 flex flex-col items-center justify-between'>
-                    <div className='flex flex-col items-center'>
-                      <h3 className='text-base font-normal text-[#0A0A0A]'>Chưa có địa chỉ</h3>
-                      <p className='text-sm font-normal text-[#737373]'>Hãy thêm địa chỉ để mua hàng bạn nhé!</p>
+                ) : (
+                  <div className="h-[128px] p-4 flex flex-col items-center justify-between">
+                    <div className="flex flex-col items-center">
+                      <h3 className="text-base font-normal text-[#0A0A0A]">
+                        Chưa có địa chỉ
+                      </h3>
+                      <p className="text-sm font-normal text-[#737373]">
+                        Hãy thêm địa chỉ để mua hàng bạn nhé!
+                      </p>
                     </div>
                     <Button
                       onClick={openModalAddress}
-                      className='py-2 px-4 rounded-[8px] w-[164px] bg-[#EB5E25] hover:bg-[#EB5E25] btn-hover-glow flex items-center gap-2'
+                      className="py-2 px-4 rounded-[8px] w-[164px] bg-[#EB5E25] hover:bg-[#EB5E25] btn-hover-glow flex items-center gap-2"
                     >
-                      <Image 
+                      <Image
                         src={appImages.iconPlusAddress}
-                        alt='icon-address'
+                        alt="icon-address"
                         width={16}
                         height={16}
                       />
-                      <p className='text-sm font-medium text-[#FAFAFA]'>Thêm địa chỉ mới</p>
+                      <p className="text-sm font-medium text-[#FAFAFA]">
+                        Thêm địa chỉ mới
+                      </p>
                     </Button>
                   </div>
                 )}
               </div>
+
               <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
                 <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
-                  <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
-                  <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
-                  <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
+                  <h3 className="font-bold text-base text-black">
+                    Sản phẩm ({currentProducts.length || 0})
+                  </h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-center">
+                    Số lượng
+                  </h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-right">
+                    Thành tiền
+                  </h3>
                 </div>
+
                 <div className="px-4">
-                  {currentData?.products?.map((item: any) => (
-                    <ProductItem 
+                  {currentProducts.map((item: any) => (
+                    <ProductItem
                       key={item.id}
                       item={item}
                       showDelete={false}
@@ -318,103 +372,118 @@ const Checkout = () => {
                   ))}
                 </div>
               </div>
-              <div className='md:hidden'>
+
+              <div className="md:hidden">
                 <VoucherCart
                   onDeleteVoucher={handleDeleteVoucher}
-                  voucher={data.voucher} 
+                  voucher={currentVoucher}
                   isLoading={isLoadingVoucher}
                   onOpenModal={() => setIsVoucherOpen(true)}
                   onAddVoucher={handleAddVoucher}
                 />
               </div>
-              <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
-                <div className='w-full h-[60%] flex justify-between items-center border-b p-4'>
-                  <h3 className='text-base font-bold text-[#0A0A0A]'>Đơn vị vận chuyển</h3>
-                  <button 
+
+              <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full h-[60%] flex justify-between items-center border-b p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Đơn vị vận chuyển
+                  </h3>
+                  <button
                     onClick={handleOpenTransport}
-                    className='font-medium text-sm text-[#EB5E25] hover:opacity-85'
+                    className="font-medium text-sm text-[#EB5E25] hover:opacity-85"
                   >
                     Thay đổi
                   </button>
                 </div>
-                <div className='flex-1 py-3 px-4'>
-                  {
-                    loading ? (
-                      <div className="w-full h-[56px] border rounded-[8px] border-[#E5E5E5] px-4 flex items-center justify-center bg-white">
-                        <div className="flex items-center gap-2">
-                          <span className="transport-dot" />
-                          <span className="transport-dot" />
-                          <span className="transport-dot" />
+
+                <div className="flex-1 py-3 px-4">
+                  {loading ? (
+                    <div className="w-full h-[56px] border rounded-[8px] border-[#E5E5E5] px-4 flex items-center justify-center bg-white">
+                      <div className="flex items-center gap-2">
+                        <span className="transport-dot" />
+                        <span className="transport-dot" />
+                        <span className="transport-dot" />
+                      </div>
+                    </div>
+                  ) : selectedTransport ? (
+                    <div className="w-full flex justify-between h-[56px] border rounded-[8px] border-[#E5E5E5] py-2 px-4">
+                      <div className="flex gap-3">
+                        <Image
+                          src={getTransportIcon(selectedTransport.code)}
+                          alt="icon-transport"
+                          width={40}
+                          height={40}
+                        />
+                        <div className="flex flex-col">
+                          <h3 className="text-sm font-normal text-[#0A0A0A]">
+                            {currentData?.delivery?.deliveryMethodName ||
+                              `${selectedTransport.name} (Tiêu chuẩn)`}
+                          </h3>
+                          <p className="text-xs font-normal text-[#737373]">
+                            Thời gian: <span>Dự kiến giao 1 ngày</span>
+                          </p>
                         </div>
                       </div>
-                    ) : selectedTransport ? (
-                      <div className="w-full flex justify-between h-[56px] border rounded-[8px] border-[#E5E5E5] py-2 px-4">
-                        <div className="flex gap-3">
-                          <Image
-                            src={getTransportIcon(selectedTransport.code)}
-                            alt="icon-transport"
-                            width={40}
-                            height={40}
-                          />
-                          <div className="flex flex-col">
-                            <h3 className="text-sm font-normal text-[#0A0A0A]">
-                              {currentData?.delivery?.deliveryMethodName || `${selectedTransport.name} (Tiêu chuẩn)`}
-                            </h3>
-                            <p className="text-xs font-normal text-[#737373]">
-                              Thời gian: <span>Dự kiến giao 1 ngày</span>
-                            </p>
-                          </div>
-                        </div>
-                        <p className="text-xs text-[#0A0A0A]">{formatPrice(currentData?.delivery?.amount || 0)}</p>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        className="w-full py-2 btn-hover-glow text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white"
-                        onClick={handleOpenTransport}
-                      >
-                        Vui lòng chọn đơn vị vận chuyển
-                      </button>
-                    )
-                  }
+                      <p className="text-xs text-[#0A0A0A]">
+                        {formatPrice(currentData?.delivery?.amount || 0)}
+                      </p>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="w-full py-2 btn-hover-glow text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white"
+                      onClick={handleOpenTransport}
+                    >
+                      Vui lòng chọn đơn vị vận chuyển
+                    </button>
+                  )}
                 </div>
               </div>
-              <div className='w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]'>
-                <div className='w-full h-[15%] border-b flex items-center p-4'>
-                  <h3 className='text-base font-bold text-[#0A0A0A]'>Chọn hình thức thanh toán</h3>
+
+              <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full h-[15%] border-b flex items-center p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Chọn hình thức thanh toán
+                  </h3>
                 </div>
-                <div className='flex-1 p-4'>
+
+                <div className="flex-1 p-4">
                   {paymentData ? (
                     <PaymentMethodList
                       methods={paymentData}
                       value={selectedPayment}
                       onChange={setSelectedPayment}
                     />
-                  ) : <Loader />}
+                  ) : (
+                    <Loader />
+                  )}
                 </div>
               </div>
-              <div className='md:hidden'>
-                <PaymentDetail 
-                  paymentText='Hoàn Tất Thanh Toán'
+
+              <div className="md:hidden">
+                <PaymentDetail
+                  paymentText="Hoàn Tất Thanh Toán"
                   loading={loading}
-                  isCheckout={true}
+                  isCheckout
                   summary={summary}
                   onCheckout={handleCheckOut}
                 />
               </div>
             </div>
-            <div className='hidden md:flex w-[31.3%] mt-3 flex-col gap-8'>
-              <VoucherCart 
+
+            <div className="hidden md:flex w-[31.3%] mt-3 flex-col gap-8">
+              <VoucherCart
                 onDeleteVoucher={handleDeleteVoucher}
-                voucher={data.voucher} 
+                voucher={currentVoucher}
                 isLoading={isLoadingVoucher}
                 onAddVoucher={handleAddVoucher}
                 onOpenModal={() => setIsVoucherOpen(true)}
               />
-              <PaymentDetail 
-                paymentText='Hoàn Tất Thanh Toán'
+
+              <PaymentDetail
+                paymentText="Hoàn Tất Thanh Toán"
                 loading={loading}
-                isCheckout={true}
+                isCheckout
                 summary={summary}
                 onCheckout={handleCheckOut}
               />
@@ -422,33 +491,37 @@ const Checkout = () => {
           </div>
         </div>
       </div>
-      <Transport 
+
+      <Transport
         isOpen={openTransport}
         methods={transportData}
-        onClose={() => setOpenTransport(prev => !prev)}
+        onClose={() => setOpenTransport((prev) => !prev)}
         selectedMethod={selectedTransport}
         onSelect={handleSelectTransport}
       />
-      <AddressModal 
+
+      <AddressModal
         isOpen={openModal}
-        onClose={() => setOpenModal(prev => !prev)}
+        onClose={() => setOpenModal((prev) => !prev)}
       />
-      <VoucherModal 
+
+      <VoucherModal
         isOpen={isVoucherOpen}
         onClickCoupon={(val) => {
           handleAddVoucher(val);
-          setIsVoucherOpen(prev => !prev)
+          setIsVoucherOpen((prev) => !prev);
         }}
-        onClose={() => closeVoucherModal()}
+        onClose={closeVoucherModal}
         onOpenCondition={handleOpenCondition}
       />
+
       <VoucherDetailModal
         isOpen={isVoucherDetailOpen}
         onClose={closeVoucherDetailModal}
         onBack={handleBackToVoucherList}
       />
     </>
-  )
-}
+  );
+};
 
-export default Checkout
+export default Checkout;

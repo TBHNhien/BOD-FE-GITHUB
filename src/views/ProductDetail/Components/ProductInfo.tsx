@@ -65,11 +65,11 @@ const ProductInfo = (props: Props) => {
 
     const discountPercent = useMemo(() => {
         if (promotion?.isEnabled && promotion.discountPercent) {
-            return Math.round(promotion.discountPercent);
+            return Math.floor(promotion.discountPercent);
         }
 
         if (discountPrice > 0 && sellingPrice > 0) {
-            return Math.round((discountPrice / sellingPrice) * 100);
+            return Math.floor((discountPrice / sellingPrice) * 100);
         }
 
         return 0;

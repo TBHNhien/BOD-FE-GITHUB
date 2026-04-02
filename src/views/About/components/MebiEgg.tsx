@@ -57,7 +57,7 @@ const MebiEgg = () => {
                 backgroundImage: `url(${appImages.backGround5.src})`
             }}
         >   
-            <div className='w-full container-page flex flex-col'>
+            <div className='w-full blog-container flex flex-col'>
                 <motion.div
                     variants={titleVariants}
                     initial="hidden"

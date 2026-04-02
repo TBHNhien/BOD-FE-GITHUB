@@ -439,7 +439,7 @@ export const calculateDiscountPercent = (sellingPrice: number, discount: number)
   if (!sellingPrice || !discount) 
     return 0;
   const percent = (discount / sellingPrice) * 100;
-  return Math.round(percent);
+  return Math.floor(percent);
 };
 
 export const calculateOldPrice = (sellPrice: number, discount: number) => {
