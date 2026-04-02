@@ -24,7 +24,6 @@ interface AddressItem {
 const DeliveryAddress = () => {
   const dispatch = useDispatch<AppDispatch>()
   const user = useSelector((state: RootState) => state.auth.user)
-  console.log({user})
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [openAddressModal, setOpenAddressModal] = useState(false)
   const [addressList, setAddressList] = useState<AddressItem[]>([])
@@ -124,7 +123,6 @@ const DeliveryAddress = () => {
     setDeleteModalOpen(false)
     setSelectedAddressId(null)
   }
-  console.log({addressList})
   return (
     <>
       <div className="flex flex-col items-center rounded-md bg-white shadow-sm">
