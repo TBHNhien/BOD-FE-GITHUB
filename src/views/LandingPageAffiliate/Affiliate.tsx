@@ -1,5 +1,6 @@
 'use client';
 import { appImages } from '@/constants/appInfo'
+import { useIsMobile } from '@/hook/useIsMobile';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image'
@@ -9,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 const Affiliate = () => {
     const dispatch = useDispatch<AppDispatch>();
+    const isMobile = useIsMobile();
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -24,8 +26,8 @@ const Affiliate = () => {
     return (
        <div className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-2'>
-                <div className='w-full h-full bg-white flex justify-between gap-4 rounded-2xl shadow-sm'>
-                    <div className='w-[43%] py-10 flex items-center justify-center'>
+                <div className='w-full h-full bg-white flex flex-col md:flex-row justify-between md:gap-4 rounded-2xl shadow-sm'>
+                    <div className={`relative ${isMobile && 'top-[30px]'} w-full md:w-[43%] flex items-center justify-center`}>
                         <div className='px-8 flex flex-col items-center justify-between gap-8'>
                             <div className='flex flex-col items-center gap-3'>
                                 <Image 
@@ -49,11 +51,11 @@ const Affiliate = () => {
                             </button>
                         </div>
                     </div>
-                    <div className='w-[57%] h-full'>
+                    <div className='w-full md:w-[57%] h-full rounded-br-[8px]'>
                         <Image 
-                            src={appImages.bannerAffiliate}
+                            src={!isMobile ? appImages.bannerAffiliate : appImages.bannerAffiliateMobile}
                             alt='banner-aff'
-                            className='w-full h-full'
+                            className='w-full h-full rounded-br-[8px]' 
                         />
                     </div>
                 </div>
