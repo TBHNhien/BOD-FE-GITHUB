@@ -293,6 +293,11 @@ import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
 import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
 import meGauThuy from"@/public/images/content/news/megauthuy.png"
+import bannerBlog1 from "@/public/images/content/news/blog1/bannerBlog1.webp";
+import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
+import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
+import image3Blog1 from "@/public/images/content/news/blog1/image3Blog1.webp";
+import image4Blog1 from "@/public/images/content/news/blog1/image4Blog1.webp";
 
 import blog21Banner from"@/public/images/content/news/blog21/banner.webp";
 import blog21Container1 from"@/public/images/content/news/blog21/container1.webp";
@@ -613,6 +618,11 @@ const appImages = {
     blog1Container4,
     blog1Container5,
     meGauThuy,
+    bannerBlog1,
+    image1Blog1,
+    image2Blog1,
+    image3Blog1,
+    image4Blog1,
     blog21Banner,
     blog21Container1,
     blog21Container2,
