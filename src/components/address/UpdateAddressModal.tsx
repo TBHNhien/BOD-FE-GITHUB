@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { deleteAddress, getAddress, updateAddress } from '@/actions/common'
 import { getProfile } from '@/redux/store/slices/auth/auth.action'
 import { AppDispatch, RootState } from '@/redux/store/store'
@@ -13,6 +13,7 @@ import { showCustomToast } from '../toast/CustomToast'
 import AddressCard from './AddressCard'
 import AddressModal from './AddressModal'
 import DeleteModal from '../modal/deleteModal'
+import { AddressItem } from '@/views/Account/components/DeliveryAddress/types'
 
 interface Props {
   isOpen: boolean
@@ -22,10 +23,42 @@ interface Props {
 const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
   const dispatch = useDispatch<AppDispatch>()
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
-  const [addressList, setAddressList] = useState([])
+  const [addressList, setAddressList] = useState<AddressItem[]>([])
   const user = useSelector((state: RootState) => state.auth.user)
   const [openAddressModal, setOpenAddressModal] = useState(false)
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
+  const [editingAddress, setEditingAddress] = useState<AddressItem | null>(null)
+  const [loading, setLoading] = useState(false)
+  const fetchedUserIdRef = useRef<number | string | null>(null)
+  const userCode = user?.code ?? null
+
+  const fetchAddressList = useCallback(async () => {
+    if (!userCode) return
+
+    try {
+      setLoading(true)
+      const res = await getAddress()
+      console.log("vao")
+      setAddressList(res?.data ?? [])
+    } catch (error) {
+      console.error('Get address failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }, [userCode])
+
+  useEffect(() => {
+    if (!userCode) {
+      setAddressList([])
+      fetchedUserIdRef.current = null
+      return
+    }
+    if (fetchedUserIdRef.current === userCode) return
+
+    fetchedUserIdRef.current = userCode
+    fetchAddressList()
+  }, [userCode, fetchAddressList])
+
 
   useEffect(() => {
     if (!user) return
@@ -75,6 +108,12 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
     onClose()
   }
 
+  const handleOpenEditModal = (address: AddressItem) => {
+    setEditingAddress(address)
+    setOpenAddressModal(true)
+    onClose()
+  }
+
   const handleSetDefaultAddress = async (id: number) => {
     try {
       const updatedAddresses = addressList.map((address) => ({
@@ -85,9 +124,8 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
 
       const res = await updateAddress(updatedAddresses)
       if (res.success) {
-        saveAddressToStorage(
-          updatedAddresses.find((address) => address.id === id)
-        )
+        const selectedAddress =  updatedAddresses.find((address) => address.id === id);
+        saveAddressToStorage(selectedAddress.fullAddress)
         dispatch(getProfile())
         showCustomToast({
           message: 'Cập nhật địa chỉ mặc định thành công',
@@ -139,7 +177,7 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
                         addressType={address.addressType}
                         isDefault={address.isDefault}
                         variant="compact"
-                        onEdit={(id) => console.log('Edit', id)}
+                        onEdit={() => handleOpenEditModal(address)}
                         onDelete={handleDeleteClick}
                         onSetDefault={handleSetDefaultAddress}
                       />
@@ -162,10 +200,18 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
         )}
       </AnimatePresence>
 
-      <AddressModal
-        isOpen={openAddressModal}
-        onClose={() => setOpenAddressModal(false)}
-      />
+      {openAddressModal && (
+        <AddressModal
+          isOpen={openAddressModal}
+          onClose={() => {
+            setOpenAddressModal(false)
+            setEditingAddress(null)
+          }}
+          editingAddress={editingAddress}
+          addressList={addressList}
+          onSuccess={fetchAddressList}
+        />
+      )}
 
       <DeleteModal
         isOpen={deleteModalOpen}

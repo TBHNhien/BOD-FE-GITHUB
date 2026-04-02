@@ -15,8 +15,8 @@ interface Props {
 }
 
 const PointVouchers = ({ data, loading }: Props) => {
-  const user = useSelector((state: RootState) => state.auth.user);
-  console.log({user})
+  const user = useSelector((state: RootState) => state.auth.user)
+  
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <div className="flex items-center justify-between rounded-md border border-[#E5E5E5] bg-white px-4 py-2 shadow-sm md:p-4">
@@ -32,7 +32,7 @@ const PointVouchers = ({ data, loading }: Props) => {
             height={20}
           />
           <span className="text:base text-sm  font-bold leading-6 text-[#E85D33] md:text-lg">
-            0
+            {user?.rank?.freePoint || 0}
           </span>
           <span className="block text-xs font-normal leading-4 text-[#737373]">
             điểm
