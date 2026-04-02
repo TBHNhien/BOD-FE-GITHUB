@@ -93,15 +93,12 @@ const OrderDetail = (props: Props) => {
     const shippingFee = Number(order.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
     const earnedPoint = calculateOrderPoint({
-        total: order.total,
-        shippingFee: order.shipping?.amount || 0,
-        bonusPointPercentage:
-        user?.rank?.currentRank?.bonusPointPercentage ?? 1,
+        total: subtotal,
+        bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
     return (
         <div className='w-full flex flex-col'>
-
-            <div className='w-full p-4 flex justify-between border-b border-[#E5E5E5]'>
+            <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
                 <div className='flex items-center gap-5'>
                     <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}>
                         <Image 
@@ -111,21 +108,25 @@ const OrderDetail = (props: Props) => {
                     </button>
                     <p className='font-bold text-base text-[#0A0A0A]'>Chi tiết đơn hàng</p>
                 </div>
-                <div className='flex items-center gap-3'>
-                    <div className='w-5 h-5'>
-                        <Image 
-                            src={appImages.iconCalendarCart}
-                            alt='icon-calendar'
-                        />
+                <div className='flex flex-col md:flex-row items-start md:items-center gap-3'>
+                    <div className='flex items-start md:items-center gap-3 order-2 md:order-1'>
+                        <div className='w-5 h-5'>
+                            <Image 
+                                src={appImages.iconCalendarCart}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                        <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping.createdTime)}</span>
                     </div>
-                    <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping.createdTime)}</span>
-                    <span className='text-[#D4D4D8]'>|</span>
-                    <span className='text-lg font-normal text-[#EB5E25]'>{orderCode}</span>
-                    <div className='w-5 h-5 cursor-pointer' onClick={handleCopy}>
-                        <Image 
-                            src={appImages.iconCopy}
-                            alt='icon-calendar'
-                        />
+                    <span className='text-[#D4D4D8] hidden md:block md:order-2'>|</span>
+                    <div className='flex items-center gap-2 order-1 md:order-3 mt-3 md:mt-0'>
+                        <span className='text-lg font-normal text-[#EB5E25]'>{orderCode}</span>
+                        <div className='w-5 h-5 cursor-pointer' onClick={handleCopy}>
+                            <Image 
+                                src={appImages.iconCopy}
+                                alt='icon-calendar'
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
@@ -137,8 +138,8 @@ const OrderDetail = (props: Props) => {
                 />
             </div>
 
-            <div className='w-full flex gap-4 p-4 justify-between'>
-                <div className='w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
+            <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
+                <div className='w-full md:w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
                     <h3 className='font-bold text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-5 h-5'>
@@ -159,7 +160,7 @@ const OrderDetail = (props: Props) => {
                         <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-5 h-5'>
+                        <div className='w-8 h-8'>
                             <Image 
                                 src={appImages.mapCart}
                                 alt='icon-calendar'
@@ -168,7 +169,7 @@ const OrderDetail = (props: Props) => {
                         <p className='text-base font-normal text-[#737373]'>{order.shipping.address}</p>
                     </div>
                 </div>
-                <div className='w-[50%] rounded-[12px] p-5 min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
+                <div className='w-full md:w-[50%] rounded-[12px] p-5 md:min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
                     <h3 className='font-bold text-lg text-[#0A0A0A]'>Thanh toán</h3>
                     <div className='flex items-center gap-3'>
                         <div className="relative w-6 h-6">

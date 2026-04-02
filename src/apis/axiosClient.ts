@@ -7,6 +7,7 @@ const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 const axiosClient = axios.create({
   baseURL,
+  withCredentials: true,
   paramsSerializer: (params) => queryString.stringify(params),
 })
 

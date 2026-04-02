@@ -32,7 +32,7 @@ const PointVouchers = ({ data, loading }: Props) => {
             height={20}
           />
           <span className="text:base text-sm  font-bold leading-6 text-[#E85D33] md:text-lg">
-            {user?.rank?.point || 0}
+            {user?.rank?.freePoint || 0}
           </span>
           <span className="block text-xs font-normal leading-4 text-[#737373]">
             điểm

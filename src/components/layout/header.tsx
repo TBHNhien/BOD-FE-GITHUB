@@ -18,6 +18,7 @@ import { getSelectedAddress } from "@/lib/helper";
 import AddressModal from "../address/AddressModal";
 import { Button } from "../ui/button";
 import UpdateAddressModal from "../address/UpdateAddressModal";
+import { logoutUser } from "@/redux/store/slices/auth/auth.action";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -53,7 +54,7 @@ export default function Header() {
   };
 
   const handleLogOut = async() => {
-    dispatch(logOut(null));
+    dispatch(logoutUser());
     const res = await signOut({
       redirect: false,
       callbackUrl: '/',

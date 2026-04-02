@@ -2,7 +2,7 @@ import { addMonths, format, isAfter, isBefore, parseISO, startOfDay } from 'date
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
-import { CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
@@ -419,19 +419,14 @@ export const formatPriceShort = (value: number) => {
   return `${value}`
 }
 
-export const calculateOrderPoint = ({total, shippingFee = 0, bonusPointPercentage = 1, ratio = 1000}: {
+export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000}: {
   total: number;
-  shippingFee?: number;
   bonusPointPercentage?: number;
   ratio?: number;
 }) => {
-  const amountEligible = total - shippingFee;
-
-  if (amountEligible <= 0) 
+  if (!total || total <= 0 || ratio <= 0) 
     return 0;
-
-  const rawPoint = (amountEligible / ratio) * bonusPointPercentage;
-
+  const rawPoint = (total / ratio) * bonusPointPercentage;
   return Math.floor(rawPoint);
 };
 
