@@ -61,7 +61,7 @@ const AccountPage = () => {
                 <Breadcrumb />
 
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-                    <aside className="w-full shrink-0 lg:w-[256px]">
+                    <aside className="w-full shrink-0 lg:w-[256px] hidden md:block">
                         <div className="overflow-hidden rounded-[8px] border bg-white shadow-sm">
                             <div className="flex items-center gap-3 border-b py-2 px-4">
                                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[8px]">
