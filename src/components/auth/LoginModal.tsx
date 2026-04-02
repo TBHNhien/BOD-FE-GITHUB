@@ -17,7 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store/store";
-import { getProfile, loginUser } from "@/redux/store/slices/auth/auth.action";
+import { getProfile, loginUser, updateCookie } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 import { Alert, AlertDescription } from "../ui/alert";
 import Image from "next/image";
@@ -61,6 +61,11 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const onSubmit = async (data: LoginFormData) => {
     try {
       await dispatch(loginUser(data));
+      try {
+        await dispatch(updateCookie());
+      } catch (cookieError) {
+        console.error(cookieError);
+      }
       await dispatch(getProfile());
 
       const redirect = searchParams.get("redirect");

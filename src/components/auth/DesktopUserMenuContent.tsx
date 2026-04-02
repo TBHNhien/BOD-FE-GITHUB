@@ -142,7 +142,7 @@ export default function DesktopUserMenuContent({
 
         <div className="my-2 border-t" />
 
-        <div className="px-2">
+        <div className="px-2 pb-2">
           <DesktopMenuItem
             icon={appImages.LogOut}
             label="Đăng xuất"
@@ -163,15 +163,9 @@ function DesktopMenuItem({
   icon,
   isActive,
 }: MenuItemProps) {
-  const wrapperClass = isActive
-    ? "flex items-center gap-2 rounded-[6px] bg-[#FFF8F5] px-4 hover:bg-[#FFF8F5]"
-    : "flex items-center gap-2 rounded-[6px] px-4 hover:bg-gray-100";
+  const wrapperClass = isActive ? "flex items-center gap-2 rounded-[6px] bg-[#FFF8F5] px-4 hover:bg-[#FFF8F5]" : "flex items-center gap-2 rounded-[6px] px-4 hover:bg-gray-100";
 
-  const textClass = danger
-    ? "text-red-500"
-    : isActive
-    ? "text-[#EB5E25]"
-    : "text-gray-700";
+  const textClass = danger ? "text-red-500" : isActive ? "text-[#EB5E25]" : "text-gray-700";
 
   const content = (
     <>
