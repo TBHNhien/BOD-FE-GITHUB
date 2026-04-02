@@ -16,22 +16,20 @@ const Content21 = () => {
         />
       </div>
 
-      <div className="relative aspect-[1440/300] hidden w-full justify-center overflow-hidden md:block">
-        <Image
-          src={appImages.blog21content1}
-          alt="VCCI đồng bằng sông Cửu Long"
-          fill
-          priority
-        />
-      </div>
-
-      <div className="relative block w-full justify-center overflow-hidden md:hidden">
-        <Image
-          src={appImages.blog21content2}
-          alt="VCCI đồng bằng sông Cửu Long"
-          priority
-          className="object-contain md:h-auto"
-        />
+      <div
+        style={{
+          background:
+            'linear-gradient(180deg, #FFDBEF -44.84%, #FFFFFF 47.51%, #FECACA 144.29%)',
+        }}
+        className="px-4 py-6 md:px-10 md:py-16"
+      >
+        <p className="font-bebas text-center text-sm leading-[100%] tracking-normal text-[#EE0F72] md:text-[40px]">
+          “Tôi nghĩ phụ nữ có lợi thế tự nhiên là luôn đặt yếu tố an toàn và sự
+          tử tế lên trước khi nghĩ đến quy mô. Với Pinky Egg, chúng tôi không
+          chạy theo sản lượng đơn thuần. Sự thấu cảm với người tiêu dùng giúp
+          chúng tôi hiểu rằng: Thực phẩm sạch phải là chuẩn mực, không phải là
+          đặc quyền”
+        </p>
       </div>
 
       <div className="relative w-full">
@@ -76,14 +74,16 @@ const Content21 = () => {
           </p>
         </div>
 
-        <div className="relative flex w-full justify-center overflow-hidden">
-          <Image
-            src={appImages.blog21text1}
-            alt="VCCI đồng bằng sông Cửu Long"
-            priority
-            className="object-contain md:h-auto"
-            height={120}
-          />
+        <div className="elative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
+          <div className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F9A8D4]">
+            <span className="font-calistoga text-2xl font-bold text-[#EE0F72] md:text-3xl">
+              01
+            </span>
+          </div>
+          <p className="font-calistoga text-center text-2xl leading-[100%] tracking-normal text-[#EE0F72] md:text-[28px]">
+            Khi “khung xương” kỷ luật
+            <br /> được vận hành bởi “trái tim”
+          </p>
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-8">
@@ -138,14 +138,17 @@ const Content21 = () => {
           </p>
         </div>
 
-        <div className="relative flex w-full justify-center overflow-hidden">
-          <Image
-            src={appImages.blog21text2}
-            alt="VCCI đồng bằng sông Cửu Long"
-            priority
-            className="h-auto object-contain"
-            height={120}
-          />
+        <div className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
+          <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F9A8D4] shadow-sm">
+            <span className="font-calistoga text-xl md:text-3xl font-bold text-[#EE0F72]">
+              02
+            </span>
+          </div>
+          <p className="font-calistoga text-center text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
+            “Cân bằng” là biết
+            <br />
+            ưu tiên từng giai đoạn
+          </p>
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-8">

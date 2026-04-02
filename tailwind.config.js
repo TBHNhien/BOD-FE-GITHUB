@@ -54,6 +54,8 @@ module.exports = {
         poppins: ["Poppins", ...fontFamily.sans],
         kanit: ['Kanit', ...fontFamily.sans],
         acumin: ['"Acumin Pro Bold"', 'sans-serif'],
+        bebas: ['Bebas', ...fontFamily.sans],
+        calistoga: ['Calistoga', ...fontFamily.sans],
       },
       fontWeight: {
         bold: 700,
