@@ -38,7 +38,6 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
     try {
       setLoading(true)
       const res = await getAddress()
-      console.log("vao")
       setAddressList(res?.data ?? [])
     } catch (error) {
       console.error('Get address failed:', error)
