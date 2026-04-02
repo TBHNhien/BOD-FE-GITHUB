@@ -110,11 +110,10 @@ const Index = (props: Props) => {
 
           <section id="product" className="py-4 pt-2 lg:py-6">
             <ProductCard
-              title={data.name}
+              // title={data.name}
               showSeeMore
               data={products}
               onChangeCategory={setCategoryId}
-              totalProduct={total}
               onSeeMore={handleSeeMore}
               hasMore={hasMore}
               isLoading={loading}
