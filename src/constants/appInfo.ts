@@ -93,7 +93,7 @@ import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
 import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
 import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
-import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
+// import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
 import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
 import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
@@ -304,6 +304,14 @@ import blog21Container1 from"@/public/images/content/news/blog21/container1.webp
 import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
 import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
 import blog21line from"@/public/images/content/news/blog21/line.png";
+import bannerBlog2 from '@/public/images/content/news/blog2/bannerBlog2.webp'
+import iconSparkle from '@/public/images/content/news/blog2/iconSparkle.webp'
+import quotaLeft from '@/public/images/content/news/blog2/quotaLeft.webp'
+import quotaRight from '@/public/images/content/news/blog2/quotaRight.webp'
+import image1Blog2 from '@/public/images/content/news/blog2/image1Blog2.webp'
+import image2Blog2 from '@/public/images/content/news/blog2/image2Blog2.webp'
+import image3Blog2 from '@/public/images/content/news/blog2/image3Blog2.webp'
+import image4Blog2 from '@/public/images/content/news/blog2/image4Blog2.webp'
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -628,6 +636,13 @@ const appImages = {
     blog21Container2,
     blog21Container3,
     blog21line,
+    iconSparkle,
+    quotaLeft,
+    quotaRight,
+    image1Blog2,
+    image2Blog2,
+    image3Blog2,
+    image4Blog2
 
 }
 
