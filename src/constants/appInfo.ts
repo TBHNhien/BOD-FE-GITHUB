@@ -95,7 +95,7 @@ import blog1Container2 from "@/public/images/content/news/blog1/container2.webp"
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
 import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
-import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
+// import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
 import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
 import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
 import visa from "@/public/images/icon-payment/visa.png";
@@ -311,12 +311,12 @@ import blog21Container1 from"@/public/images/content/news/blog21/container1.webp
 import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
 import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
 import blog21line from"@/public/images/content/news/blog21/line.png";
-import bannerBlog4 from "@/public/images/content/news/blog4/bannerBlog4.webp";
-import image1Blog4 from "@/public/images/content/news/blog4/image1Blog4.webp";
-import image2Blog4 from "@/public/images/content/news/blog4/image2Blog4.webp";
-import image3Blog4 from "@/public/images/content/news/blog4/image3Blog4.webp";
-import image4Blog4 from "@/public/images/content/news/blog4/image4Blog4.webp";
-import bg1Blog4 from "@/public/images/content/news/blog4/bg1Blog4.webp";
+import bannerBlog5 from "@/public/images/content/news/blog5/bannerBlog5.webp";
+import image1Blog5 from "@/public/images/content/news/blog5/image1Blog5.webp";
+import image2Blog5 from "@/public/images/content/news/blog5/image2Blog5.webp";
+import image3Blog5 from "@/public/images/content/news/blog5/image3Blog5.webp";
+import image4Blog5 from "@/public/images/content/news/blog5/image4Blog5.webp";
+import bg1Blog5 from "@/public/images/content/news/blog5/bg1Blog5.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -648,12 +648,11 @@ const appImages = {
     blog21Container2,
     blog21Container3,
     blog21line,
-    bannerBlog4,
-    image1Blog4,
-    image2Blog4,
-    image3Blog4,
-    image4Blog4,
-    bg1Blog4
+    image1Blog5,
+    image2Blog5,
+    image3Blog5,
+    image4Blog5,
+    bg1Blog5
 
 }
 
