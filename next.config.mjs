@@ -35,6 +35,10 @@ const nextConfig = {
         hostname: 'dev-be-farm.mebisoft.vn',
         pathname: '/api/v1/files/images/**',
       },
+      {
+        protocol: "https",
+        hostname: "demo-api.mebifarm.vn",
+      },
     ]
   }
 }

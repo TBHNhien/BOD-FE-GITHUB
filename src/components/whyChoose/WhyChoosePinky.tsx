@@ -1,60 +1,67 @@
 'use client';
-import React from 'react'
+
+import React from 'react';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 
+const whyChooseItems = [
+  {
+    icon: appImages.iconShield,
+    alt: 'icon-shield',
+    title: '100% Tự nhiên',
+    desc: 'Không hormone, kháng sinh',
+  },
+  {
+    icon: appImages.iconClock,
+    alt: 'icon-clock',
+    title: 'Giao nhanh',
+    desc: 'Trong nội thành HCM',
+  },
+  {
+    icon: appImages.iconGift,
+    alt: 'icon-gift',
+    title: 'Ưu đãi thường xuyên',
+    desc: 'Voucher giảm giá',
+  },
+  {
+    icon: appImages.iconTruck,
+    alt: 'icon-truck',
+    title: 'Freeship',
+    desc: 'Đơn từ 200.000đ',
+  },
+];
 
 const WhyChoosePinky = () => {
     return (
-        <div className="max-w-[852px] flex-col gap-3 rounded-[8px] mb-6 md:p-4 p-3 min-h-[168px] bg-gradient-to-r from-[#EB5E25] to-[#FDB78C] flex justify-center mx-auto">
-
-            <h3 className="text-center text-white md:text-base text-sm md:leading-6 leading-5 font-bold font-nunito">
+        <div className="mx-auto mb-6 p-3 md:p-4 flex max-w-[852px] flex-col justify-center rounded-[8px] bg-gradient-to-r from-[#EB5E25] to-[#FDB78C] md:min-h-[200px]">
+            <h3 className="text-center font-nunito text-sm font-bold leading-5 text-white md:text-base md:leading-6">
                 Tại sao chọn Pinky Egg?
             </h3>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 lg:gap-4 gap-2">
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconShield} alt="icon-shield" className='w-[24px] h-[24px]'/>
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold text-base">
-                        100% Tự nhiên
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Không hormone, kháng sinh
-                    </p>
-                </div>
-
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconClock} alt="icon-clock" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold text-base">
-                        Giao nhanh
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Trong nội thành HCM
-                    </p>
-                </div>
-
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconGift} alt="icon-gift" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold text-base">
-                        Ưu đãi thường xuyên
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Voucher giảm giá
-                    </p>
-                </div>
-
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconTruck} alt="icon-truck" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold text-base">
-                        Freeship
-                    </h4>
-                    <p className="text-[#737373] text-xs md:text-sm leading-5">
-                        Đơn từ 200.000đ
-                    </p>
-                </div>
-            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+                {whyChooseItems.map((item) => (
+                    <div
+                        key={item.alt}
+                        className="flex min-w-0 flex-col gap-1 rounded-[8px] bg-white p-3"
+                    >
+                        <Image
+                            src={item.icon}
+                            alt={item.alt}
+                            width={24}
+                            height={24}
+                            className="h-6 w-6 shrink-0"
+                        />
+                        <h4 className="text-base font-bold text-[#0A0A0A] font-nunito leading-6">
+                            {item.title}
+                        </h4>
+                        <p className="text-xs leading-5 text-[#737373] md:text-sm">
+                            {item.desc}
+                        </p>
+                    </div>
+                ))}
+            </div>        
         </div>
     );
 };
 
-export default WhyChoosePinky
+export default WhyChoosePinky;
