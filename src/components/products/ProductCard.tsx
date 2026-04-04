@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ProductTags from "./ProductTags";
 import { useIsMobile } from "@/hook/useIsMobile";
+import Image from "next/image";
 interface Props {
     showTag?: boolean;
     showSeeMore?: boolean;
@@ -23,6 +24,7 @@ interface Props {
     slugCollection?: string;
     totalProduct?: number;
     imageHeight?: number;
+    skeleton?: number;
     onSeeMore?: () => void;
     hasMore?: boolean;
     promotionSlug?: string;
@@ -36,6 +38,7 @@ const ProductCard = (props: Props) => {
         isDirectList = false,
         isDirect = false,
         showTotal = true,
+        skeleton = 8,
         title,
         data,
         cardClassName = "min-w-[167px] lg:min-w-[302px]",
@@ -60,10 +63,10 @@ const ProductCard = (props: Props) => {
     const shouldShowSeeMore = showSeeMore && products.length > 0 && (!hasMorePropProvided || hasMore);
 
     const renderSkeleton = useMemo(() =>
-        Array.from({ length: 8 }).map((_, index) => (
+        Array.from({ length: skeleton }).map((_, index) => (
             <Skeleton
                 key={index}
-                className="bg-white rounded-[8px] h-[251px] lg:h-[406px] border animate-pulse"
+                className="bg-white rounded-[8px] w-[195px] md:w-[302px] h-[251px] lg:h-[406px] border animate-pulse"
             >
                 <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
                 <div className="p-4 flex flex-col gap-2">
@@ -138,12 +141,22 @@ const ProductCard = (props: Props) => {
                                         </div>
                                         )
                                     }
-                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                    {/* <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <img
                                             src={item.defaultImageUrl || appImages.egg1.src}
                                             alt="img-product"
                                             className="block w-full h-full object-cover"
                                             // style={{ height: `${imageHeight}px` }}
+                                            loading="lazy"
+                                        />
+                                    </Link> */}
+                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                        <Image
+                                            src={item.defaultImageUrl || appImages.egg1.src}
+                                            alt={item.name}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
                                             loading="lazy"
                                         />
                                     </Link>

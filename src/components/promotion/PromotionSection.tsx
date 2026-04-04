@@ -18,7 +18,7 @@ export default function PromotionSection({
   isAffiliate = false,
   collaboratorCode,
 }: Props) {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [loading, setLoading] = useState(false);
   const [hasFetched, setHasFetched] = useState(false);
@@ -28,7 +28,6 @@ export default function PromotionSection({
     if (!element || hasFetched) return;
 
     const fetchProducts = async () => {
-      setLoading(true);
       try {
         const res = await getProductListSlug(1, 4, undefined, promotion.slug);
         setProducts(res?.data?.items ?? []);
@@ -43,13 +42,14 @@ export default function PromotionSection({
       ([entry]) => {
         if (entry.isIntersecting && !hasFetched) {
           setHasFetched(true);
+          setLoading(true);
           fetchProducts();
           observer.disconnect();
         }
       },
       {
         root: null,
-        rootMargin: "200px",
+        rootMargin: "200px 0px",
         threshold: 0.1,
       }
     );
@@ -59,26 +59,29 @@ export default function PromotionSection({
     return () => observer.disconnect();
   }, [hasFetched, promotion.slug]);
 
+  const isSectionLoading = loading || !hasFetched;
+
   return (
-    <section id={`promotion-${promotion.slug}`} ref={sectionRef}>
+    <div ref={sectionRef}>
       {isAffiliate ? (
-        <ProductAffiliateCard
+        <ProductAffiliateCard 
           title={promotion.name}
           isDirectList
           data={products}
           promotionSlug={promotion.slug}
-          isLoading={loading}
+          isLoading={isSectionLoading}
           codeCollaborator={collaboratorCode}
         />
       ) : (
         <ProductCard
           title={promotion.name}
+          skeleton={4}
           isDirectList
           promotionSlug={promotion.slug}
           data={products}
-          isLoading={loading}
+          isLoading={isSectionLoading}
         />
       )}
-    </section>
+    </div>
   );
 }
