@@ -106,7 +106,7 @@ function BreedingProcess() {
               </div>
 
               <div
-                className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-gray-200 
+                className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-white 
                 md:transition-all md:duration-1000 md:group-hover:h-0 md:group-hover:opacity-0"
               >
                 <Image
