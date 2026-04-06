@@ -1,12 +1,9 @@
-'use client';
 import { Button } from '@/components/ui/button';
 import { appImages, appVideo } from '@/constants/appInfo';
-import { motion } from 'framer-motion';
+import { useLocale } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react'
 import { blogMockData } from './data';
-import { useLocale } from 'next-intl';
 
 const News = () => {
     const locale = useLocale();
@@ -87,7 +84,7 @@ const News = () => {
                                 </div>
                             </Link>
                         ))}
-                        <Button className='w-full hidden bg-transparent shadow-xs text-sm font-medium text-[#EB5E25] rounded-[8px] btn-hover-glow py-2 px-4 hover:bg-transparent border border-[#EB5E25]'>
+                        <Button className='w-full bg-transparent shadow-xs text-sm font-medium text-[#EB5E25] rounded-[8px] btn-hover-glow py-2 px-4 hover:bg-transparent border border-[#EB5E25]'>
                             Xem thêm
                         </Button>
                     </div>
