@@ -56,6 +56,8 @@ module.exports = {
         acumin: ['"Acumin Pro Bold"', 'sans-serif'],
         bebas: ['Bebas', ...fontFamily.sans],
         calistoga: ['Calistoga', ...fontFamily.sans],
+        oleoScript: ['OleoScript', ...fontFamily.sans],
+        phudu: ['Phudu', ...fontFamily.sans],
       },
       fontWeight: {
         bold: 700,

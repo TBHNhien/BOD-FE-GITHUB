@@ -225,7 +225,7 @@ const Content4 = () => {
             alt="Mebi Farm"
             className="rounded-[16px] object-cover mt-[-100px]"
           />
-          <div className="flex flex-col gap-4">
+          <div className="mt-4 flex flex-col gap-4">
             <p>
               Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
               tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
