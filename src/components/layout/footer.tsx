@@ -7,7 +7,6 @@ import { useSelector } from 'react-redux'
 
 const Footer = () => {
   const auth = useSelector((state: RootState) => state.auth.user);
-  console.log(auth)
   const isCollaborator = useSelector((state: RootState) => state.auth.affiliate.status);
   return (
     <footer
