@@ -1,136 +1,273 @@
-'use client';
-import NewsContainer from '@/components/news/NewsContainer';
-import { appImages } from '@/constants/appInfo';
-import Image from 'next/image';
-import React from 'react'
+'use client'
+
+import Image from 'next/image'
+import { appImages } from '@/constants/appInfo'
 
 const Content4 = () => {
-    return (
-        <NewsContainer
-            bannerImage={appImages.bannr4i.src}
-            bannerTitle=''
-            bannerTime=''
-            bannerRole=''
-        >
+  return (
+    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
+      <div className="relative aspect-[16/9] w-full ">
+        <Image src={appImages.bannerBlog4} alt={'Mebi Farm '} fill priority />
+      </div>
 
-            <div className='w-full rounded-[8px] mx-auto'>
+      <div className="hidden w-full md:block">
+        <Image
+          src={appImages.image1Blog4}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
+      <div className="block w-full md:hidden">
+        <Image
+          src={appImages.image2Blog4}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
 
-                <div className='flex flex-col'>
-                    <div className='w-full p-4 md:p-8'>
-                        <h1
-                            className='font-black uppercase text-[20px] leading-[28px] md:text-[36px] md:leading-[40px] tracking-normal text-[#0A0A0A]'
-                        >
-                            Mebi Group: Hành Trình Từ Chuẩn Mực Đến Hệ Sinh Thái Nông Nghiệp Bền Vững
-                        </h1>
-                        <div className='flex items-center gap-4 mt-4 md:mt-8'>
-                            <div className='flex items-center gap-2'>
-                                <Image
-                                    src={appImages.iconCalendarDays}
-                                    alt='time'
-                                    width={20}
-                                    height={20}
-                                />
-                                <span className='text-sm text-[#737373]'>Tháng 8 27, 2025</span>
-                            </div>
-                            <div className='flex items-center gap-2'>
-                                <Image
-                                    src={appImages.iconUser}
-                                    alt='role'
-                                    width={20}
-                                    height={20}
-                                />
-                                <span className='text-sm text-[#737373]'>Admin</span>
-                            </div>
-                        </div>
-                    </div>
+      <div className="relative flex items-center justify-center pb-[16px] pt-[36px] md:pb-[24px]">
+        <Image
+          src={appImages.image3Blog4}
+          alt="Mebi Farm"
+          className="h-[68px] w-[64px] object-cover md:h-[262px] md:w-[244px]"
+        />
+        <h3 className="absolute text-center font-calistoga text-[16px] leading-7 text-[#028037] md:text-[50px] md:leading-[105px]">
+          3 Năm Giữ Vững Vị Thế “Doanh Nghiệp Xanh”
+        </h3>
+      </div>
 
-                    <div className="border-t border-[#EB5E25]"></div>
+      <div className="flex items-center justify-center p-4 md:py-6">
+        <div className="flex max-w-[640px] flex-col gap-4">
+          <p>
+            Việc Mebipha 3 năm liên tiếp được vinh danh &quot;Doanh nghiệp
+            Xanh&quot; là minh chứng đanh thép cho thấy đây không phải là một
+            thành tích nhất thời hay phong trào bề nổi. Đó là kết quả của một
+            hành trình bền bỉ, khẳng định vị thế và cam kết dài hạn của doanh
+            nghiệp trên con đường phát triển bền vững.
+          </p>
+          <p>
+            Trong bối cảnh ngành nông nghiệp, chăn nuôi và thú y đang đối mặt
+            với những thách thức bủa vây về môi trường, an toàn thực phẩm và các
+            rào cản khắt khe từ tiến trình hội nhập, Mebipha đã chọn cho mình
+            một lối đi riêng: khó khăn hơn nhưng vững chãi hơn. Doanh nghiệp xác
+            định lấy thượng tôn pháp luật làm nền tảng, khoa học công nghệ làm
+            công cụ hỗ trợ và lợi ích cộng đồng là mục tiêu xuyên suốt.
+          </p>
+          <p>
+            Từ một đơn vị chuyên trách sản xuất thuốc thú y và thủy sản, Mebipha
+            đã thực hiện bước chuyển mình mạnh mẽ, chuẩn hóa toàn diện từ khâu
+            nghiên cứu, sản xuất đến quản trị hiện đại. Việc đầu tư bài bản vào
+            công nghệ cao cùng hệ thống kiểm soát môi trường minh bạch đã chứng
+            minh rằng: &quot;Xanh&quot; tại Mebipha không còn là một khẩu hiệu
+            truyền thông, mà đã trở thành chuẩn mực hành động bắt buộc, thấm sâu
+            vào mọi quyết định điều hành của doanh nghiệp.
+          </p>
+        </div>
+      </div>
 
-                    <div className='p-4 md:p-8'>
+      <div className="hidden w-full md:block">
+        <Image
+          src={appImages.image4Blog4}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
 
-                        <div className='flex flex-col w-full gap-8'>
+      <div className="block w-full md:hidden">
+        <Image
+          src={appImages.image13Blog4}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
 
-                            <div className='w-full !px-2 !pl-4 md:!pl-6 border-l-4 border-[#EB5E25]'>
-                                <p className='text-[20px] font-bold md:leading-[28px] text-[#737373]'>
-                                    Năm 2025 đánh dấu cột mốc quan trọng trong hành trình phát triển của hệ sinh thái
-                                    Mebi Group khi Mebi Farm lần thứ ba liên tiếp được vinh danh Doanh nghiệp Xanh
-                                    TP.HCM. Thành tựu này cho thấy định hướng phát triển bền vững của doanh nghiệp
-                                    đang dần được khẳng định.
-                                </p>
-                            </div>
+      <div
+        style={{ backgroundImage: `url(${appImages.bg1Blog4.src})` }}
+        className="bg-cover  bg-no-repeat"
+      >
+        <div className="relative flex items-center justify-center py-4 md:pb-[24px] md:pt-[36px] ">
+          <Image
+            src={appImages.image5Blog4}
+            alt="Mebi Farm"
+            className="h-[68px] w-[70px] object-cover md:h-[262px] md:w-[269px]"
+          />
+          <h3 className="absolute text-center font-calistoga text-[16px] leading-[27px] text-[#028037] md:text-[50px] md:leading-[105px]">
+            Triết Lý “Real Farm - Real Food&quot;
+          </h3>
+        </div>
 
-                            <div className='grid grid-cols-1 md:grid-cols-12 gap-4 w-full'>
-                                <div className='md:col-span-5 flex flex-col gap-[12px] w-full'>
-                                    <h3 className='text-[18px] md:text-[18px] leading-7 font-bold text-[#0A0A0A]'>
-                                        Giữ vững danh hiệu suốt  3 năm
-                                    </h3>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Việc Mebi Farm ba năm liên tiếp nhận danh hiệu Doanh nghiệp Xanh không chỉ là sự ghi nhận, mà còn thể hiện cam kết lâu dài của doanh nghiệp với sản xuất bền vững.
-                                    </p>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Từ những ngày đầu hoạt động, Mebi Farm đã lựa chọn con đường phát triển gắn với công nghệ, môi trường và sự minh bạch trong sản xuất, hướng đến mục tiêu tạo ra thực phẩm an toàn cho cộng đồng.
-                                    </p>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Từ một doanh nghiệp hoạt động trong lĩnh vực nông nghiệp, Mebi Group từng bước mở rộng và định hình chiến lược phát triển dài hạn. Định hướng này không chỉ dừng ở sản xuất mà còn hướng tới xây dựng hệ sinh thái nông nghiệp bền vững.
-                                    </p>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Doanh nghiệp theo đuổi mô hình Real Farm – Real Food, tập trung vào sản xuất thực phẩm sạch, minh bạch nguồn gốc và áp dụng công nghệ hiện đại trong toàn bộ quy trình.
-                                    </p>
-                                </div>
+        <div className="flex items-center justify-center p-4 md:py-6">
+          <div className="flex max-w-[640px] flex-col gap-4">
+            <p>
+              Được đầu tư bài bản như một biểu mẫu trang trại chăn nuôi công
+              nghệ cao, Mebi Farm chính là sự hiện thực hóa sống động cho chiến
+              lược dài hạn của hệ sinh thái Mebi Group. Vận hành nhất quán theo
+              triết lý “Real Farm - Real Food”, trang trại ngay từ những ngày
+              đầu đã khước từ việc chạy theo sản lượng ngắn hạn để dồn lực ưu
+              tiên xây dựng một nền tảng giá trị vững chắc.
+            </p>
+            <p>
+              Tại đây, mọi mắt xích trong chuỗi vận hành đều được đặt dưới sự
+              kiểm soát nghiêm ngặt: từ tối ưu hóa môi trường nuôi, thắt chặt an
+              toàn sinh học, thiết lập chế độ dinh dưỡng chuyên biệt cho đến
+              việc đảm bảo phúc lợi vật nuôi và minh bạch hóa khả năng truy xuất
+              nguồn gốc. Tất cả tạo nên một quy trình khép kín, chuẩn mực và đầy
+              trách nhiệm.
+            </p>
+          </div>
+        </div>
+      </div>
 
-                                <div className='md:col-span-7 flex flex-col gap-[12px] w-full shrink-0'>
-                                    <div className='relative rounded-[5px] overflow-hidden'>
-                                        <Image
-                                            src={appImages.newsBannerC36}
-                                            alt='Mebi Farm doanh nghiệp xanh'
-                                            width={459}
-                                            height={538}
-                                            className='w-full h-auto object-cover'
-                                        />
-                                    </div>
-                                    <h3 className='text-[18px] leading-7 md:text-[18px] font-bold text-[#0A0A0A]'>
-                                        Mebifarm gia nhập cộng đồng xanh
-                                    </h3>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Việc Mebi Farm lần đầu tham gia và liên tiếp đạt danh hiệu Doanh nghiệp Xanh đã tạo thêm động lực cho doanh nghiệp tiếp tục phát triển mô hình sản xuất bền vững.
-                                    </p>
-                                    <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                        Theo đại diện doanh nghiệp, danh hiệu này không chỉ là sự ghi nhận mà còn là cam kết lâu dài trong việc phát triển nông nghiệp theo hướng &quot;từ trang trại đến bàn ăn&quot;, đảm bảo chất lượng sản phẩm và minh bạch nguồn gốc.
-                                    </p>
-                                </div>
-                            </div>
+      <div className="w-full ">
+        <div className="block md:hidden">
+          <p className="p-4 text-center text-sm font-extrabold leading-[41px] text-[#04622B]">
+            “Trong bối cảnh người tiêu dùng đặc biệt quan tâm đến nguồn gốc,
+            Mebi Farm kiên định theo đuổi các giá trị “thật”: Trang trại thật,
+            quy trình thật và thực phẩm thật. Các sản phẩm tiêu biểu như trứng
+            Pinky là ví dụ điển hình cho sự ổn định về chất lượng và minh bạch
+            thông tin, giúp củng cố niềm tin của người tiêu dùng vào nông sản
+            nội địa.”
+          </p>
+          <Image
+            src={appImages.image6Blog4}
+            alt="Mebi Farm"
+            className="w-full object-cover "
+          />
+        </div>
 
-                        </div>
+        <Image
+          src={appImages.image7Blog4}
+          alt="Mebi Farm"
+          className="hidden w-full object-cover md:block"
+        />
+      </div>
 
-                        <div className='flex flex-col pt-6 gap-[12px] w-full'>
-                            <div className='w-full md:w-[850px] rounded-[5px] overflow-hidden'>
-                                <Image
-                                    src={appImages.newsBannerC34}
-                                    alt='Sản phẩm thực phẩm sạch'
-                                    width={850}
-                                    height={506}
-                                    className='w-full h-auto object-cover rounded-[5px]'
-                                />
-                            </div>
-                        </div>
+      <div
+        style={{
+          backgroundImage: `url(${appImages.bg2Blog4.src}), linear-gradient(to bottom, #ffffff, #E5FFEC)`,
+        }}
+        className="bg-cover bg-no-repeat pb-[100px] pt-4 xl:pb-[700px] xl:pt-[232px]"
+      >
+        <div className="relative flex items-center justify-center md:py-[36px]">
+          <Image
+            src={appImages.image8Blog4}
+            alt="Mebi Farm"
+            className="h-[70px] w-[70px] object-cover md:h-[262px] md:w-[267px]"
+          />
+          <h3 className="absolute text-center font-calistoga text-[16px] leading-[27px] text-[#028037] md:text-[50px] md:leading-[105px]">
+            Kiến tạo hệ sinh thái nông nghiệp <br /> Tuần hoàn và trách nhiệm
+          </h3>
+        </div>
+      </div>
 
-                        <div className='flex flex-col gap-[12px] mt-4 w-full'>
-                            <h3 className='text-[18px] md:text-[18px] leading-7 font-bold text-[#0A0A0A]'>
-                                Điểm chung
-                            </h3>
-                            <p className='text-[16px] md:text-[16px] font-normal leading-6 md:leading-[24px] text-[#0A0A0A]'>
-                                Điểm chung xuyên suốt giữa Mebipha và Mebi Farm là cách tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội, bảo vệ môi trường và mang lại giá trị lâu dài cho cộng đồng chăn nuôi. Đây cũng là cách doanh nghiệp từng bước lan tỏa tư duy “làm nông nghiệp có trách nhiệm” trong bối cảnh ngành đang đứng trước yêu cầu chuyển đổi mạnh mẽ.
-                            </p>
-                            <p className='text-[16px] md:text-[16px] font-normal leading-4 md:leading-[24px] text-[#0A0A0A]'>
-                                Trong chiến lược phát triển giai đoạn tới, Mebipha xác định tiếp tục đầu tư chiều sâu vào khoa học – công nghệ, quản trị và con người, lấy ESG làm khung tham chiếu cho mọi hoạt động. Với Mebi Farm, mục tiêu không chỉ là mở rộng quy mô, mà là hoàn thiện mô hình nông nghiệp xanh, tuần hoàn và bền vững, đủ sức trở thành hình mẫu tham chiếu cho ngành.
-                            </p>
-                        </div>
-                    </div>
+      <div
+        style={{ backgroundImage: `url(${appImages.bg3Blog4.src})` }}
+        className="hidden bg-cover bg-no-repeat xl:block"
+      >
+        <div className="mx-auto mt-[-700px] flex w-fit flex-wrap justify-center gap-8">
+          <Image
+            src={appImages.image10Blog4}
+            alt="Mebi Farm"
+            className="w-[634px] rounded-br-[60px] rounded-tl-[60px] object-cover"
+          />
+          <Image
+            src={appImages.image9Blog4}
+            alt="Mebi Farm"
+            className="w-[634px] object-cover rounded-tr-[60px] rounded-bl-[60px]"
+          />
+          <Image
+            src={appImages.image12Blog4}
+            alt="Mebi Farm"
+            className="w-[634px] object-cover rounded-tr-[60px] rounded-bl-[60px]"
+          />
+          <Image
+            src={appImages.image11Blog4}
+            alt="Mebi Farm"
+            className="w-[634px] object-cover rounded-br-[60px] rounded-tl-[60px]"
+          />
+        </div>
 
-                </div>
-            </div>
-        </NewsContainer>
-    )
+        <div className="flex items-center justify-center pb-[36px] pt-6 text-white md:py-6">
+          <div className="flex max-w-[640px] flex-col gap-4">
+            <p>
+              Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
+              tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
+              bảo vệ môi trường. Đây là lộ trình để doanh nghiệp từng bước lan
+              tỏa tư duy “làm nông nghiệp có trách nhiệm”, kiến tạo giá trị lâu
+              dài cho cộng đồng chăn nuôi trong bối cảnh toàn ngành đang đứng
+              trước yêu cầu chuyển đổi mạnh mẽ.
+            </p>
+            <p>
+              Trong giai đoạn phát triển tới, Mebipha xác định tiếp tục đầu tư
+              chiều sâu vào khoa học – công nghệ, tối ưu hóa quản trị và phát
+              triển nguồn nhân lực chất lượng cao. Đặc biệt, doanh nghiệp lấy
+              khung tham chiếu ESG (Môi trường - Xã hội - Quản trị) làm kim chỉ
+              nam xuyên suốt cho mọi hoạt động vận hành và chiến lược.
+            </p>
+            <p>
+              Song song đó, mục tiêu của Mebi Farm không dừng lại ở việc mở rộng
+              quy mô, mà hướng tới hoàn thiện mô hình nông nghiệp xanh, tuần
+              hoàn toàn diện. Hệ sinh thái này được kỳ vọng sẽ trở thành hình
+              mẫu tham chiếu tiêu biểu, góp phần dẫn dắt và thúc đẩy sự phát
+              triển bền vững cho bức tranh chung của nông nghiệp Việt Nam.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{ backgroundImage: `url(${appImages.bg3Blog4.src})` }}
+        className="block bg-cover bg-no-repeat p-4 xl:hidden"
+      >
+        <div className="text-white">
+          <Image
+            src={appImages.image10Blog4}
+            alt="Mebi Farm"
+            className="rounded-[16px] object-cover mt-[-100px]"
+          />
+          <div className="mt-4 flex flex-col gap-4">
+            <p>
+              Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
+              tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
+              bảo vệ môi trường. Đây là lộ trình để doanh nghiệp từng bước lan
+              tỏa tư duy “làm nông nghiệp có trách nhiệm”, kiến tạo giá trị lâu
+              dài cho cộng đồng chăn nuôi trong bối cảnh toàn ngành đang đứng
+              trước yêu cầu chuyển đổi mạnh mẽ.
+            </p>
+            <Image
+              src={appImages.image9Blog4}
+              alt="Mebi Farm"
+              className="rounded-[16px] object-cover"
+            />
+            <p>
+              Trong giai đoạn phát triển tới, Mebipha xác định tiếp tục đầu tư
+              chiều sâu vào khoa học – công nghệ, tối ưu hóa quản trị và phát
+              triển nguồn nhân lực chất lượng cao. Đặc biệt, doanh nghiệp lấy
+              khung tham chiếu ESG (Môi trường - Xã hội - Quản trị) làm kim chỉ
+              nam xuyên suốt cho mọi hoạt động vận hành và chiến lược.
+            </p>
+            <Image
+              src={appImages.image12Blog4}
+              alt="Mebi Farm"
+              className="rounded-[16px] object-cover"
+            />
+            <p>
+              Song song đó, mục tiêu của Mebi Farm không dừng lại ở việc mở rộng
+              quy mô, mà hướng tới hoàn thiện mô hình nông nghiệp xanh, tuần
+              hoàn toàn diện. Hệ sinh thái này được kỳ vọng sẽ trở thành hình
+              mẫu tham chiếu tiêu biểu, góp phần dẫn dắt và thúc đẩy sự phát
+              triển bền vững cho bức tranh chung của nông nghiệp Việt Nam.
+            </p>
+            <Image
+              src={appImages.image11Blog4}
+              alt="Mebi Farm"
+              className="rounded-[16px] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default Content4
