@@ -111,6 +111,10 @@
       format('truetype');
   }
   @font-face {
+    font-family: 'PollerOne';
+    src: url('../../public/fonts/PollerOne.ttf')
+  }
+  @font-face {
     font-family: "Nunito Sans";
     src: url("../../public/fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype");
     font-weight: 200 900;
