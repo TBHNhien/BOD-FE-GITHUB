@@ -86,11 +86,12 @@ const ProductDetail = (props: Props) => {
         },[categoryId]
     );
     useEffect(() => {
+        const category = data?.basicInfo?.category;
         setCrumb({
-            name: data.basicInfo.category.name,
+            name: category?.name || "Tất cả",
             pathname: "",
         })
-    }, [setCrumb, data.basicInfo.category.name])
+    }, [setCrumb, data])
 
     useEffect(() => {
         if (hasFetched) 
