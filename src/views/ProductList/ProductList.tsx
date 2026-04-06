@@ -150,7 +150,7 @@ const ProductList = (props: Props) => {
                         </div>
                         <div className='flex-1 flex flex-col gap-3'>
                             <div className="w-full flex items-center justify-between gap-2 md:gap-3">
-                                <p className="text-sm font-nunito hidden md:block text-[#737373] shrink-0">
+                                <p className="text-sm font-nunito hidden md:block text-[#0A0A0A] shrink-0">
                                     Sắp xếp theo
                                 </p>
 
