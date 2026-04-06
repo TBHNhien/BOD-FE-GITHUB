@@ -351,6 +351,8 @@ import blog3Container3 from"@/public/images/content/news/content3/container3.web
 import blog3backgoud from"@/public/images/content/news/content3/backgroud.webp";
 import blog3bgcontent from"@/public/images/content/news/content3/bgcontent.webp";
 import blog3paper from"@/public/images/content/news/content3/iconpaper.png";
+import blog6Container3 from "@/public/images/content/news/blog6/container3.webp";
+import blog6Container4 from "@/public/images/content/news/blog6/container4.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -720,6 +722,8 @@ const appImages = {
     blog3bgcontent,
     blog3paper,
     blog3BannerMobi,
+    blog6Container3,
+    blog6Container4,
 
 }
 
