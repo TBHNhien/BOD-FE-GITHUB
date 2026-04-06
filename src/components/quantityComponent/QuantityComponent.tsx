@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Minus, Plus } from "lucide-react";
-import "./style.css";
+// import "./style.css";
 import { showCustomToast } from "../toast/CustomToast";
 
 interface Props {
@@ -87,7 +87,7 @@ export default function QuantitySelector({
             <button
                 type="button"
                 onClick={decrease}
-                disabled={value <= min}
+                // disabled={value <= min}
                 className="w-[40px] h-full flex items-center justify-center text-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Minus size={16} />

@@ -42,11 +42,11 @@ export const accountMenu: AccountMenuItem[] = [
         tab: ACCOUNT_TABS.ORDERS,
         icon: appImages.ShoppingCart,
     },
-    {
-        label: 'Quản lý thanh toán',
-        tab: ACCOUNT_TABS.PAYMENT,
-        icon: appImages.CreditCard,
-    },
+    // {
+    //     label: 'Quản lý thanh toán',
+    //     tab: ACCOUNT_TABS.PAYMENT,
+    //     icon: appImages.CreditCard,
+    // },
     {
         label: 'Đăng ký định kỳ',
         tab: ACCOUNT_TABS.SUBSCRIPTION,

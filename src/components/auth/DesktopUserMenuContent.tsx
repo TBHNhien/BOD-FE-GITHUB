@@ -39,12 +39,12 @@ const accountItems = [
     icon: appImages.ShoppingCart,
     tabKey: "orders",
   },
-  {
-    label: "Quản lý thanh toán",
-    href: "/account?tab=payment",
-    icon: appImages.CreditCard,
-    tabKey: "payment",
-  },
+  // {
+  //   label: "Quản lý thanh toán",
+  //   href: "/account?tab=payment",
+  //   icon: appImages.CreditCard,
+  //   tabKey: "payment",
+  // },
   {
     label: "Đăng ký định kỳ",
     href: "/account?tab=subscription",
