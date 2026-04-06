@@ -94,6 +94,10 @@
     src: url('../../public/fonts/Calistoga-Regular.ttf') format('truetype');
   }
   @font-face {
+    font-family: 'Avo';
+    src: url('../../public/fonts/UTM-AvoBold.ttf') format('truetype');
+  }
+  @font-face {
     font-family: "Nunito Sans";
     src: url("../../public/fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype");
     font-weight: 200 900;
