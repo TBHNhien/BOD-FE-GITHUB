@@ -311,6 +311,23 @@ import blog21Container1 from"@/public/images/content/news/blog21/container1.webp
 import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
 import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
 import blog21line from"@/public/images/content/news/blog21/line.png";
+import bannerBlog4 from "@/public/images/content/news/blog4/bannerBlog4.webp";
+import image1Blog4 from "@/public/images/content/news/blog4/image1Blog4.webp";
+import image2Blog4 from "@/public/images/content/news/blog4/image2Blog4.webp";
+import image3Blog4 from "@/public/images/content/news/blog4/image3Blog4.webp";
+import image4Blog4 from "@/public/images/content/news/blog4/image4Blog4.webp";
+import image5Blog4 from "@/public/images/content/news/blog4/image5Blog4.webp";
+import image6Blog4 from "@/public/images/content/news/blog4/image6Blog4.webp";
+import image7Blog4 from "@/public/images/content/news/blog4/image7Blog4.webp";
+import image8Blog4 from "@/public/images/content/news/blog4/image8Blog4.webp";
+import image9Blog4 from "@/public/images/content/news/blog4/image9Blog4.webp";
+import image10Blog4 from "@/public/images/content/news/blog4/image10Blog4.webp";
+import image11Blog4 from "@/public/images/content/news/blog4/image11Blog4.webp";
+import image12Blog4 from "@/public/images/content/news/blog4/image12Blog4.webp";
+import image13Blog4 from "@/public/images/content/news/blog4/image13Blog4.webp";
+import bg1Blog4 from "@/public/images/content/news/blog4/bg1Blog4.webp";
+import bg2Blog4 from "@/public/images/content/news/blog4/bg2Blog4.webp";
+import bg3Blog4 from "@/public/images/content/news/blog4/bg3Blog4.webp";
 import bannerBlog5 from "@/public/images/content/news/blog5/bannerBlog5.webp";
 import image1Blog5 from "@/public/images/content/news/blog5/image1Blog5.webp";
 import image2Blog5 from "@/public/images/content/news/blog5/image2Blog5.webp";
@@ -665,6 +682,23 @@ const appImages = {
     blog21Container2,
     blog21Container3,
     blog21line,
+    bannerBlog4,
+    image1Blog4,
+    image2Blog4,
+    image3Blog4,
+    image4Blog4,
+    image5Blog4,
+    image6Blog4,
+    image7Blog4,
+    image8Blog4,
+    image9Blog4,
+    image10Blog4,
+    image11Blog4,
+    image12Blog4,
+    bg1Blog4,
+    bg2Blog4,
+    bg3Blog4,
+    image13Blog4,
     image1Blog5,
     image2Blog5,
     image3Blog5,
