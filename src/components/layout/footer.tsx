@@ -9,7 +9,6 @@ const Footer = () => {
   const auth = useSelector((state: RootState) => state.auth.user);
   console.log(auth)
   const isCollaborator = useSelector((state: RootState) => state.auth.affiliate.status);
-  console.log({isCollaborator})
   return (
     <footer
       className="w-full 2xl:!h-[349.88px] bg-[#EB5E25] text-white"

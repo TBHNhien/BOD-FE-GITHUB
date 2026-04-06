@@ -1,4 +1,3 @@
-'use client';
 import NewsContainer from '@/components/news/NewsContainer';
 import { Separator } from '@/components/ui/separator';
 import { appImages } from '@/constants/appInfo';
