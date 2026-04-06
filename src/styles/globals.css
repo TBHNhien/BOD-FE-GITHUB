@@ -94,6 +94,10 @@
     src: url('../../public/fonts/Calistoga-Regular.ttf') format('truetype');
   }
   @font-face {
+    font-family: 'Avo';
+    src: url('../../public/fonts/UTM-AvoBold.ttf') format('truetype');
+  }
+  @font-face {
     font-family: 'OleoScript';
     font-style: normal;
     font-weight: 700;
