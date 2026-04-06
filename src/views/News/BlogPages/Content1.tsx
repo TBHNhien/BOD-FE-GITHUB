@@ -18,19 +18,17 @@ const Content1 = () => {
 
       <div className="flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0">
         <p className="max-w-[640px] p-4 text-base  font-bold italic leading-6 md:p-0">
-          Ngày 26/02, ông Nguyễn Phương Lam – Giám đốc Liên đoàn Thương mại và
-          Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng Sông Cửu Long – đã dẫn
-          đầu đoàn công tác đến tham quan và làm việc tại Công ty Cổ phần Mebi
-          Farm.
+          Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên
+          đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng
+          sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ
+          phần Mebi Farm. Farm.
         </p>
         <p className="max-w-[640px] p-4 pt-0 text-base font-normal leading-6 md:p-0">
-          Tiếp và làm việc với đoàn có ông Huỳnh Công Tuấn - CT HĐQT Công ty Cổ
-          phần Mebi Farm, bà Lâm Thúy Ái - Tổng Giám đốc Công ty cùng Ban điều
-          hành. Khẳng định vai trò doanh nghiệp trong hệ sinh thái kinh tế vùng
-          VCCI ĐBSCL là tổ chức đại diện cộng đồng doanh nghiệp khu vực, đóng
-          vai trò cầu nối giữa doanh nghiệp - chính quyền - thị trường, thúc đẩy
-          cải thiện môi trường kinh doanh và nâng cao năng lực cạnh tranh vùng
-          Đồng bằng sông Cửu Long.
+          Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái –
+          Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban
+          điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp
+          trong hệ sinh thái kinh tế vùng, đồng thời nhấn mạnh vị thế của VCCI
+          ĐBSCL với tư cách là tổ chức đại diện cộng đồng doanh nghiệp khu vực.
         </p>
 
         <div className="relative flex w-full flex-col justify-center md:flex-row">
@@ -40,23 +38,20 @@ const Content1 = () => {
             </h3>
             <div>
               <p className="text-base font-normal leading-6">
-                Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu với
-                đoàn công tác về:
+                Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:
               </p>
               <ul className="ml-6 list-disc text-left text-base leading-6">
                 <li>
-                  Mô hình trang trại công nghệ cao vận hành theo chuỗi khép kín
+                  <span className='font-bold'>Mô hình trang trại công nghệ cao:</span> Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm.
                 </li>
                 <li>
-                  Hệ thống quản lý chất lượng và an toàn sinh học nghiêm ngặt
+                  <span className='font-bold'>Hệ thống quản trị chất lượng:</span> Thiết lập các tiêu chuẩn an toàn sinh học nghiêm ngặt, đảm bảo tính bền vững và an toàn tuyệt đối cho hệ sinh thái chăn nuôi.
                 </li>
                 <li>
-                  Ứng dụng chuyển đổi số trong kiểm soát dữ liệu sản xuất theo
-                  thời gian thực
+                  <span className='font-bold'>Tiên phong chuyển đổi số:</span> Ứng dụng công nghệ số để kiểm soát dữ liệu sản xuất theo thời gian thực, giúp nâng cao độ chính xác và hiệu quả điều hành.
                 </li>
                 <li>
-                  Định hướng phát triển thương hiệu trứng gà hồng Pinky theo
-                  tiêu chuẩn minh bạch và truy xuất nguồn gốc
+                  <span className='font-bold'>Chiến lược thương hiệu minh bạch:</span> Định hướng phát triển dòng trứng gà hồng Pinky Egg dựa trên nền tảng truy xuất nguồn gốc rõ ràng, khẳng định cam kết về sự minh bạch với người tiêu dùng.
                 </li>
               </ul>
             </div>
@@ -82,22 +77,12 @@ const Content1 = () => {
         <div className="flex max-w-[640px] flex-col gap-[10px] p-4 pt-6 md:gap-8 md:px-0 md:py-0">
           <div className="border-l-4 border-[#EB5E25] pl-6 text-lg font-bold text-[#EB5E25] md:text-xl">
             <p className="leading-7">
-              Bà Lâm Thúy Ái nhấn mạnh: “Mebi Farm phát triển dựa trên nền tảng
-              quản trị chuẩn mực, lấy chất lượng và tính minh bạch làm trung
-              tâm, xem đây là điều kiện tiên quyết để xây dựng niềm tin thị
-              trường và nâng cao giá trị nông sản Việt.”
+              Bà Lâm Thúy Ái khẳng định đầy tâm huyết: “Mebi Farm phát triển dựa trên nền tảng quản trị chuẩn mực, lấy chất lượng và tính minh bạch làm trung tâm. Chúng tôi xem đây là điều kiện tiên quyết để xây dựng niềm tin vững chắc trên thị trường và nâng cao giá trị vị thế cho nông sản Việt.”
             </p>
           </div>
 
           <p className="text-base leading-6">
-            Chuyến thăm và làm việc tại Mebi Farm thể hiện sự quan tâm của VCCI
-            ĐBSCL đối với các mô hình nông nghiệp công nghệ cao, sản xuất minh
-            bạch và phát triển theo định hướng kinh tế xanh – tuần hoàn. Ông
-            Nguyễn Phương Lam đánh giá cao tinh thần đầu tư bài bản, tư duy quản
-            trị hiện đại và định hướng phát triển bền vững của Mebi Farm, đặc
-            biệt trong bối cảnh nông nghiệp Việt Nam đang đứng trước yêu cầu
-            chuyển đổi xanh, nâng cao tiêu chuẩn và hội nhập sâu vào chuỗi giá
-            trị toàn cầu.
+            Chuyến thăm và làm việc của VCCI ĐBSCL là minh chứng cho sự quan tâm sát sao đối với các mô hình nông nghiệp công nghệ cao, vận hành minh bạch và đi theo định hướng kinh tế xanh – tuần hoàn. Đây là những mô hình tiêu biểu cần được khích lệ để lan tỏa tư duy sản xuất bền vững trong khu vực.
           </p>
         </div>
 
@@ -119,21 +104,20 @@ const Content1 = () => {
                 </h3>
                 <div>
                   <p className="text-start text-base font-normal leading-6">
-                    Hai bên đã trao đổi sâu về vai trò của doanh nghiệp trong
-                    việc:
+                    Tại buổi làm việc, hai bên đã đi sâu thảo luận về vai trò then chốt của doanh nghiệp trong việc hiện thực hóa các mục tiêu phát triển kinh tế khu vực:
                   </p>
                   <ul className="ml-6 list-disc text-left text-base leading-6">
                     <li>
-                      Tham gia xây dựng tiêu chuẩn sản xuất nông nghiệp mới
-                    </li>
-                    <li>Thúc đẩy liên kết chuỗi giá trị bền vững</li>
-                    <li>
-                      Gia tăng giá trị sản phẩm thông qua chuẩn hóa và minh bạch
-                      hóa quy trình
+                      <span className='font-bold'>Xây dựng chuẩn mực nông nghiệp mới:</span> Tiên phong tham gia thiết lập các tiêu chuẩn sản xuất hiện đại, đáp ứng yêu cầu khắt khe của thị trường.
                     </li>
                     <li>
-                      Đóng góp vào chiến lược phát triển kinh tế xanh của vùng
-                      ĐBSCL
+                      <span className='font-bold'>Thúc đẩy liên kết chuỗi giá trị:</span> Tạo dựng sự kết nối bền vững giữa các thành tố trong chuỗi cung ứng, đảm bảo lợi ích hài hòa và sự phát triển ổn định.
+                    </li>
+                    <li>
+                      <span className='font-bold'>Nâng tầm giá trị sản phẩm:</span> Gia tăng sức cạnh tranh thông qua việc chuẩn hóa quy trình và minh bạch hóa mọi công đoạn sản xuất.
+                    </li>
+                    <li>
+                      <span className='font-bold'>Đóng góp vào kinh tế xanh:</span> Hiện thực hóa các cam kết về bảo vệ môi trường, góp phần tích cực vào chiến lược phát triển kinh tế xanh và bền vững của vùng Đồng bằng sông Cửu Long.
                     </li>
                   </ul>
                 </div>
@@ -149,18 +133,13 @@ const Content1 = () => {
 
         <div className="flex max-w-[640px] flex-col gap-4 p-4 md:gap-8 md:p-0">
           <p>
-            Chuyến làm việc không chỉ là hoạt động tham quan doanh nghiệp, mà
-            còn mở ra cơ hội hợp tác, kết nối và lan tỏa các mô hình sản xuất
-            nông nghiệp tiên tiến, góp phần nâng cao hình ảnh doanh nghiệp Việt
-            Nam trong tiến trình hội nhập.
+            Vượt qua khuôn khổ của một hoạt động tham quan thông thường, chuyến làm việc đã mở ra những cơ hội hợp tác và kết nối sâu rộng. Đây là tiền đề để lan tỏa các mô hình sản xuất nông nghiệp tiên tiến, góp phần định vị và nâng cao hình ảnh của doanh nghiệp Việt Nam trên lộ trình hội nhập quốc tế.
           </p>
           <p>
-            Sự hiện diện và đánh giá tích cực từ lãnh đạo VCCI ĐBSCL là sự ghi
-            nhận đối với những nỗ lực đầu tư nghiêm túc, tầm nhìn dài hạn và cam
-            kết phát triển bền vững của Mebi Farm. Buổi làm việc kết thúc trong
-            tinh thần hợp tác và đồng hành, hướng đến mục tiêu chung: xây dựng
-            cộng đồng doanh nghiệp năng động, minh bạch và có trách nhiệm với xã
-            hội.
+            Sự hiện diện cùng những đánh giá tích cực từ lãnh đạo VCCI ĐBSCL chính là sự ghi nhận xứng đáng cho những nỗ lực đầu tư bài bản, tầm nhìn dài hạn và cam kết phát triển bền vững của Mebi Farm. Những giá trị này không chỉ khẳng định vị thế doanh nghiệp mà còn tạo động lực cho các đơn vị cùng ngành.
+          </p>
+          <p>
+            Buổi làm việc khép lại trong tinh thần hợp tác và đồng hành chặt chẽ, cùng hướng tới một mục tiêu chung: xây dựng cộng đồng doanh nghiệp năng động, vận hành minh bạch và luôn đặt trách nhiệm với xã hội lên hàng đầu.
           </p>
         </div>
       </div>

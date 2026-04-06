@@ -57,6 +57,8 @@ module.exports = {
         bebas: ['Bebas', ...fontFamily.sans],
         calistoga: ['Calistoga', ...fontFamily.sans],
         avo: ['Avo', ...fontFamily.sans],
+        oleoScript: ['OleoScript', ...fontFamily.sans],
+        phudu: ['Phudu', ...fontFamily.sans],
       },
       fontWeight: {
         bold: 700,
