@@ -58,6 +58,7 @@ module.exports = {
         calistoga: ['Calistoga', ...fontFamily.sans],
         oleoScript: ['OleoScript', ...fontFamily.sans],
         phudu: ['Phudu', ...fontFamily.sans],
+        pollerOne: ['PollerOne', ...fontFamily.sans],
       },
       fontWeight: {
         bold: 700,

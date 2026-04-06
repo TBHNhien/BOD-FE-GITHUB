@@ -193,7 +193,7 @@ import iconIgf from "@/public/images/content/news/icon/iconigf.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
-import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
+// import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
 import contractBlog8 from "@/public/images/content/contractBlog8.webp";
 import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
 import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
@@ -351,6 +351,14 @@ import blog3Container3 from"@/public/images/content/news/content3/container3.web
 import blog3backgoud from"@/public/images/content/news/content3/backgroud.webp";
 import blog3bgcontent from"@/public/images/content/news/content3/bgcontent.webp";
 import blog3paper from"@/public/images/content/news/content3/iconpaper.png";
+
+import bannerBlog8 from "@/public/images/content/news/blog8/bannerBlog8.webp";
+import bg1Blog8 from "@/public/images/content/news/blog8/bg1Blog8.webp";
+import bg2Blog8 from "@/public/images/content/news/blog8/bg2Blog8.webp";
+import image1Blog8 from "@/public/images/content/news/blog8/image1Blog8.webp";
+import image2Blog8 from "@/public/images/content/news/blog8/image2Blog8.webp";
+import image3Blog8 from "@/public/images/content/news/blog8/image3Blog8.webp";
+import image4Blog8 from "@/public/images/content/news/blog8/image4Blog8.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -720,6 +728,12 @@ const appImages = {
     blog3bgcontent,
     blog3paper,
     blog3BannerMobi,
+    bg1Blog8,
+    bg2Blog8,
+    image1Blog8,
+    image2Blog8,
+    image3Blog8,
+    image4Blog8,
 
 }
 
