@@ -9,7 +9,7 @@ const getProductDetail = async(slug: string) => {
     return res
 }
 
-const getProductList = async(page: number, pageSize: number, cateId?: number, promotion?: string) => {
+const getProductList = async(page: number, pageSize: number, cateId?: number, promotion?: string, kw?: string) => {
     const params = new URLSearchParams({
         Page: String(page),
         PageSize: String(pageSize),
@@ -22,6 +22,10 @@ const getProductList = async(page: number, pageSize: number, cateId?: number, pr
 
     if(promotion){
         params.append("PromotionSlug", String(promotion))
+    }
+
+    if(kw){
+        params.append("Keyword", String(kw))
     }
 
     const url = `${ApiRouters.PRODUCT}?${params.toString()}`
