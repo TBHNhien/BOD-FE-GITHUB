@@ -186,7 +186,6 @@ const Cart = () => {
                   ))}
                 </div>
               </div>
-
               <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
                 <VoucherCart 
                   onOpenModal={() => setIsVoucherOpen(true)}

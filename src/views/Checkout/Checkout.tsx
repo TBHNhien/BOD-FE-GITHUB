@@ -87,11 +87,7 @@ const Checkout = () => {
         setPaymentData(methods);
 
         const activeMethods = methods.filter((item) => item.isActive);
-        const defaultMethod =
-          activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
-          activeMethods[0]?.code?.toLowerCase() ||
-          '';
-
+        const defaultMethod = activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() || activeMethods[0]?.code?.toLowerCase() || '';
         setSelectedPayment(defaultMethod);
       } catch (error) {
         console.log(error);
@@ -286,7 +282,7 @@ const Checkout = () => {
   return (
     <>
       <div className="bg-[#FFF8F5] w-full py-3">
-        <div className="container-page py-3 flex flex-col gap-2 min-h-[100vh]">
+        <div className="container-page py-3 flex flex-col gap-2">
           <Breadcrumb />
 
           <div className="w-full flex gap-3 items-start">

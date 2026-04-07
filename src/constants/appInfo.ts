@@ -81,6 +81,7 @@ import pac7 from "@/public/images/demo/pac7.webp";
 import pac8 from "@/public/images/demo/pac8.webp";
 import cod from "@/public/images/icon-payment/cod-vnd.png";
 import codPayment from "@/public/images/icon-payment/cod.png";
+import bankTransfer from "@/public/images/icon-payment/bank-transfer.png";
 import masterCard from "@/public/images/icon-payment/master-card.png";
 import momo from "@/public/images/icon-payment/momo.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
@@ -392,6 +393,7 @@ const appImages = {
     letterSuccess,
     momo,
     codPayment,
+    bankTransfer,
     circleHelpOrange,
     data1,
     data2,
@@ -806,6 +808,7 @@ const TAB_CONFIG = [
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
+    banktransfer: bankTransfer.src,
     momo: momo.src,
     zalopay: zaloPay.src,
     shopeepay: shoppepay.src,
