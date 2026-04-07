@@ -12,8 +12,8 @@ const Content11 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-6">
-        <h1 className="text-[36px] font-black uppercase leading-[49px] text-[#0A0A0A]">
+      <div className="flex flex-col gap-4 md:gap-6 p-8 border-b border-[#EB5E25]">
+        <h1 className="md:text-[36px] text-[20px] leading-7 font-extrabold uppercase md:leading-10 text-[#0A0A0A]">
           trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
         </h1>
         <div className="flex items-center gap-4">
@@ -35,12 +35,12 @@ const Content11 = () => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 py-4 shadow-sm ">
+      <div className="flex flex-col gap-6 p-4 shadow-sm text-justify ">
         <div className="flex items-center gap-6">
           <div className="flex w-[364px] flex-col gap-4">
             <Image
               src={appImages.image1Blog11}
-              alt="Mebi Farm tại sự kiện"
+              alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 1"
               height={340}
             />
             <p className="whitespace-pre-line text-center text-sm italic leading-5">
@@ -79,7 +79,7 @@ const Content11 = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <Image src={appImages.image2Blog11} alt="Mebi Farm tại sự kiện" height={500} />
+          <Image src={appImages.image2Blog11} alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 2" height={500} />
           <p className="text-center text-sm italic leading-5">
             Hình 2. Trò chuyện cùng bà Lâm Thuý Ái
           </p>
@@ -107,7 +107,7 @@ const Content11 = () => {
           <div className="flex flex-1 flex-col gap-4">
             <Image
               src={appImages.image3Blog11}
-              alt="Mebi Farm tại sự kiện"
+              alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 3"
               height={516}
             />
             <p className="text-center text-sm italic leading-5">
@@ -157,7 +157,7 @@ const Content11 = () => {
           <div className="flex flex-col gap-4">
             <Image
               src={appImages.image4Blog11}
-              alt="Mebi Farm tại sự kiện"
+              alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 4"
               height={461}
             />
             <p className="text-center text-sm italic leading-5">
@@ -255,14 +255,14 @@ const Content11 = () => {
               <div className="flex flex-1 flex-col gap-4">
                 <Image
                   src={appImages.image5Blog11}
-                  alt="Mebi Farm tại sự kiện"
+                  alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 5"
                 />
                 <p className="text-center text-sm italic">
                   Hình 5. Bà Lâm Thuý Ái tìm hiểu về thiết bị hiện đại
                 </p>
                 <Image
                   src={appImages.image6Blog11}
-                  alt="Mebi Farm tại sự kiện"
+                  alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 6"
                 />
                 <p className="text-center text-sm italic">
                   Hình 6. Đích thân bà đứng ra giới thiệu về sản phẩm cho khách
@@ -295,7 +295,7 @@ const Content11 = () => {
               <div className="flex flex-1 flex-col gap-4">
                 <Image
                   src={appImages.image7Blog11}
-                  alt="Mebi Farm tại sự kiện"
+                  alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 7"
                   height={258}
                 />
                 <p className="text-center text-sm italic leading-5">
@@ -460,7 +460,7 @@ const Content11 = () => {
                 <Image
                   src={appImages.image8Blog11}
                   height={500}
-                  alt="Mebi Farm tại sự kiện"
+                  alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 8"
                 />
                 <p className="text-center text-sm italic leading-5">
                   Hình 8. Khách hàng hào hứng với dòng sản phẩm Pinky Egg
@@ -510,7 +510,7 @@ const Content11 = () => {
               đầy tâm huyết của mình?
             </h3>
             <div className="flex flex-col gap-4">
-              <Image src={appImages.image9Blog11} alt="Mebi Farm tại sự kiện" height={593} />
+              <Image src={appImages.image9Blog11} alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 9" height={593} />
               <p className="text-center text-sm italic leading-5">
                 Hình 9. Khách hàng hào hứng với dòng sản phẩm Pinky Egg
               </p>
@@ -568,7 +568,7 @@ const Content11 = () => {
                 <Image
                   src={appImages.image10Blog11}
                   height={467}
-                  alt="Mebi Farm tại sự kiện"
+                  alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 10"
                   className="w-full object-cover"
                 />
               </div>
@@ -577,7 +577,7 @@ const Content11 = () => {
                 <div className="flex flex-col gap-6 text-xl leading-7 font-bold italic text-[#EB5E25]">
                   <Image
                     src={appImages.iconQuote3Blog11}
-                    alt="Mebi Farm tại sự kiện"
+                    alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 11"
                     width={82}
                     height={55}
                     className="object-cover"
