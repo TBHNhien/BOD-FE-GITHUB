@@ -88,20 +88,6 @@ export default function Header() {
     }
   };
 
-  const handleResultClick = (slug: string) => {
-    if (!slug) return;
-    setIsOpenSearch(false);
-    router.push(`/product/${encodeURIComponent(slug)}`);
-  }
-
-  const handleViewAllClick = () => {
-    const keyword = value.trim();
-    setIsOpenSearch(false);
-
-    if (!keyword) return;
-    router.push(`/product-list/${encodeURIComponent(keyword)}`);
-  }
-
   const handleLogOut = async() => {
     dispatch(logoutUser());
     const res = await signOut({
@@ -257,8 +243,6 @@ export default function Header() {
                 onSearch={handleSearch}
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
-                onResultClick={handleResultClick}
-                onViewAllClick={handleViewAllClick}
               />
             </div>
           </div>
@@ -302,8 +286,6 @@ export default function Header() {
                         onSearch={handleSearch}
                         onSearchValueChange={handleSearchValueChange}
                         onSearchOnEnter={handleSearchOnEnter}
-                        onResultClick={handleResultClick}
-                        onViewAllClick={handleViewAllClick}
                       />
                     </div>
                   </div>

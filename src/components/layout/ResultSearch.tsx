@@ -6,18 +6,17 @@ import { formatPrice } from '@/lib/helper'
 
 import { Loader } from '../loading/loading'
 import { Popover, PopoverAnchor, PopoverContent } from '../ui/popover'
+import Link from 'next/link'
 
 interface Props {
   data?: ProductInterface[]
   isLoading?: boolean
-  kw?: string
+  kw: string
   open: boolean
   onOpenChange: (open: boolean) => void
   onSearch: () => void
   onSearchValueChange: (value: string) => void
   onSearchOnEnter: (e: React.KeyboardEvent<HTMLInputElement>) => void
-  onResultClick?: (slug: string) => void
-  onViewAllClick?: () => void
 }
 
 const ResultSearch = ({
@@ -29,13 +28,11 @@ const ResultSearch = ({
   onSearch,
   onSearchValueChange,
   onSearchOnEnter,
-  onResultClick,
-  onViewAllClick,
 }: Props) => {
   const hasResult = Boolean(data?.length)
 
-  const getFinalPrice = (item: any) => {
-    if (item?.promotion?.isEnabled && item?.promotion?.discountedPrice) {
+  const getFinalPrice = (item: ProductInterface) => {
+    if (item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null) {
       return item.promotion.discountedPrice
     }
 
@@ -46,8 +43,8 @@ const ResultSearch = ({
     return item?.sellingPrice
   }
 
-  const getDiscountPercent = (item: any) => {
-    if (item?.promotion?.isEnabled && item?.promotion?.discountPercent) {
+  const getDiscountPercent = (item: ProductInterface) => {
+    if (item?.promotion?.isEnabled && item?.promotion?.discountPercent != null) {
       return Math.floor(item.promotion.discountPercent)
     }
 
@@ -58,10 +55,10 @@ const ResultSearch = ({
     return 0
   }
 
-  const shouldShowDiscount = (item: any, discountPercent: number) => {
+  const shouldShowDiscount = (item: ProductInterface, discountPercent: number) => {
     return (
       (item?.promotion?.isEnabled &&
-        !!item?.promotion?.discountedPrice &&
+        item?.promotion?.discountedPrice != null &&
         discountPercent > 0) ||
       (!!item?.discount && item.discount > 0 && discountPercent > 0)
     )
@@ -117,20 +114,20 @@ const ResultSearch = ({
                 <Loader />
               </div>
             ) : hasResult ? (
-              data?.map((item: any) => {
+              data?.map((item: ProductInterface) => {
                 const finalPrice = getFinalPrice(item)
                 const discountPercent = getDiscountPercent(item)
                 const isDiscounted = shouldShowDiscount(item, discountPercent)
 
                 return (
-                  <div
+                  <Link
                     key={item.id}
+                    href={`/product/${encodeURIComponent(item.slug)}`}
                     className="flex cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-[#F5F5F5]"
-                    onClick={() => onResultClick?.(item?.slug)}
                   >
                     <div className="shrink-0">
                       <Image
-                        src={item?.image?.desktopUrl || item?.image?.mobileUrl}
+                        src={item?.image?.desktopUrl || appImages.egg1.src }
                         alt={item?.name || 'product-image'}
                         width={64}
                         height={64}
@@ -158,7 +155,7 @@ const ResultSearch = ({
                         )}
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 )
               })
             ) : (
@@ -170,15 +167,15 @@ const ResultSearch = ({
           </div>
 
           {data?.length > 0 && (
-            <div
+            <Link
+              href={`/product-list/${encodeURIComponent(kw)}`}
               className="md:text-sm text-xs flex items-center justify-center gap-2 border-t border-[#F1F1F1] px-4 py-3"
-              onClick={onViewAllClick}
             >
               <p className="cursor-pointer font-medium text-[#EB5E25]">
                 Xem tất cả sản phẩm có chứa
               </p>
               <span className="font-bold text-[#0A0A0A]">“{kw}”</span>
-            </div>
+            </Link> 
           )}
         </div>
       </PopoverContent>
