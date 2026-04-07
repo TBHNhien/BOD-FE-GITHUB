@@ -7,17 +7,27 @@ export interface ProductInterface {
   sellingPrice: number
   originalPrice: number
   discount: number
+  promotion: any
   stockQuantity: number
   stockThreshold: number
   soldQuantity: number
   isActive: boolean
   productType: string
   kind: string
-  defaultImageUrl: string | null
-  promotion: Promotion | null
-  documentIds: any[]
   image: Image
+  createdAt: string
+  updatedAt: string
+  documentIds: any[]
   categories: Category[]
+}
+
+export interface Image {
+  id: number
+  desktopUrl: string
+  desktopUrlEn: string
+  mobileUrl: string
+  mobileUrlEn: string
+  isDefault: boolean
 }
 
 export interface ProductDocument {
@@ -112,13 +122,4 @@ export interface ShipInfo {
   width: number
   height: number
   weight: number
-}
-
-export interface Image {
-  id: number,
-  desktopUrl: string,
-  desktopUrlEn: string,
-  mobileUrl: string,
-  mobileUrlEn: string,
-  isDefault: boolean
 }
