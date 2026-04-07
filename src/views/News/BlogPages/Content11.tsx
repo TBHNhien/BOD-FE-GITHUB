@@ -12,7 +12,7 @@ const Content11 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-4 md:gap-6 p-8 border-b border-[#EB5E25]">
+      <div className="flex flex-col gap-4 md:gap-6 p-4 md:p-8 border-b border-[#EB5E25]">
         <h1 className="md:text-[36px] text-[20px] leading-7 font-extrabold uppercase md:leading-10 text-[#0A0A0A]">
           trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
         </h1>
@@ -36,7 +36,7 @@ const Content11 = () => {
       </div>
 
       <div className="flex flex-col gap-6 p-4 shadow-sm text-justify ">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-6 flex-col md:flex-row">
           <div className="flex w-[364px] flex-col gap-4">
             <Image
               src={appImages.image1Blog11}
@@ -103,7 +103,7 @@ const Content11 = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-6 flex-col md:flex-row">
           <div className="flex flex-1 flex-col gap-4">
             <Image
               src={appImages.image3Blog11}
@@ -200,7 +200,7 @@ const Content11 = () => {
             <h3 className="text-xl font-bold leading-7">
               Mọi kế hoạch thực hiện suôn sẻ chứ?
             </h3>
-            <div className="flex flex-1 items-center gap-6">
+            <div className="flex flex-1 items-center gap-6 flex-col md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <p>
                   Về nước, tôi muốn xây dựng  một quy trình chăn nuôi tuần hoàn
@@ -291,7 +291,7 @@ const Content11 = () => {
               Bà vừa nói về phúc lợi sống hạnh phúc cho vật nuôi, nghe cũng lạ
               nhỉ. Đây là một khái niệm mới trong chăn nuôi có phải không?
             </h3>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-6 flex-col md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <Image
                   src={appImages.image7Blog11}
@@ -419,7 +419,7 @@ const Content11 = () => {
               Nghe tin vui là trứng gà Mebi Farm đã có đơn hàng xuất khẩu nhưng
               nghe nói bà vẫn muốn ưu tiên cho người dùng trong nước, vì sao?
             </h3>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-6 flex-col md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <p>
                   Đúng là hiện tại, tôi đã có hai đơn hàng xuất khẩu trứng sang
@@ -573,7 +573,7 @@ const Content11 = () => {
                 />
               </div>
 
-              <div className="relative -mt-14  max-w-[546px] min-h-[520px] overflow-y-auto rounded-[10px] rounded-tr-[100px] bg-white/90 p-6 shadow-2xs z-10 mx-auto">
+              <div className="relative -mt-14  max-w-[546px] min-h-[520px] overflow-y-auto rounded-[10px] rounded-tr-[100px] bg-white/90 p-6 mx-4 shadow-2xs z-10 mx-auto">
                 <div className="flex flex-col gap-6 text-xl leading-7 font-bold italic text-[#EB5E25]">
                   <Image
                     src={appImages.iconQuote3Blog11}
