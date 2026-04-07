@@ -44,7 +44,7 @@ const Index = (props: Props) => {
       setLoading(true)
 
       try {
-        const res = await getProductListSlug(pageParam, PAGE_SIZE, data.slug)
+        const res = await getProductListSlug(pageParam, PAGE_SIZE, undefined, data.slug)
         const items = res?.data?.items ?? []
         const totalItems = res?.data?.total ?? 0
 
@@ -110,7 +110,7 @@ const Index = (props: Props) => {
 
           <section id="product" className="py-4 pt-2 lg:py-6">
             <ProductCard
-              // title={data.name}
+              title={data.name}
               showSeeMore
               data={products}
               onChangeCategory={setCategoryId}

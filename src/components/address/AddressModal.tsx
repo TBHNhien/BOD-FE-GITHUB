@@ -328,7 +328,7 @@ export default function AddressModal({
                                                             }}
                                                         >
                                                             <FormControl>
-                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]">
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
                                                                     <SelectValue placeholder="Chọn tỉnh / thành" />
                                                                 </SelectTrigger>
                                                             </FormControl>
@@ -380,7 +380,7 @@ export default function AddressModal({
                                                             disabled={!selectedCityId}
                                                         >
                                                             <FormControl>
-                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5]">
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
                                                                     <SelectValue placeholder="Chọn phường / xã" />
                                                                 </SelectTrigger>
                                                             </FormControl>
