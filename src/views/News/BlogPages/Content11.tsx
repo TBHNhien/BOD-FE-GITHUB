@@ -12,8 +12,8 @@ const Content11 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-4 md:gap-6 p-8 border-b border-[#EB5E25]">
-        <h1 className="md:text-[36px] text-[20px] leading-7 font-extrabold uppercase md:leading-10 text-[#0A0A0A]">
+      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
+        <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
           trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
         </h1>
         <div className="flex items-center gap-4">
@@ -35,8 +35,8 @@ const Content11 = () => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 p-4 shadow-sm text-justify ">
-        <div className="flex items-center gap-6">
+      <div className="flex flex-col gap-4 p-4 text-justify shadow-sm md:gap-8 md:p-8 ">
+        <div className="flex flex-col items-center gap-6 md:flex-row">
           <div className="flex w-[364px] flex-col gap-4">
             <Image
               src={appImages.image1Blog11}
@@ -50,15 +50,26 @@ const Content11 = () => {
           <div className="flex flex-1 flex-col gap-4">
             <div className="relative rounded-lg border-2 border-dashed border-[#EB5E25] p-6">
               <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 bg-white text-[#EB5E25]">
-                <Image src={appImages.iconQuote1Blog11} alt="Quote" width={34} height={23} />
+                <Image
+                  src={appImages.iconQuote1Blog11}
+                  alt="Quote"
+                  width={34}
+                  height={23}
+                />
               </div>
 
               <p className="text-xl font-bold italic leading-7 text-[#EB5E25]">
-                Quy trình chăn nuôi công nghệ cao sẽ tạo ra một quả trứng khác biệt và an toàn
+                Quy trình chăn nuôi công nghệ cao sẽ tạo ra một quả trứng khác
+                biệt và an toàn
               </p>
 
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-white text-[#EB5E25] rotate-180">
-                <Image src={appImages.iconQuote2Blog11} alt="Quote" width={34} height={23} />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rotate-180 bg-white text-[#EB5E25]">
+                <Image
+                  src={appImages.iconQuote2Blog11}
+                  alt="Quote"
+                  width={34}
+                  height={23}
+                />
               </div>
             </div>
             <p>
@@ -79,7 +90,11 @@ const Content11 = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <Image src={appImages.image2Blog11} alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 2" height={500} />
+          <Image
+            src={appImages.image2Blog11}
+            alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 2"
+            height={500}
+          />
           <p className="text-center text-sm italic leading-5">
             Hình 2. Trò chuyện cùng bà Lâm Thuý Ái
           </p>
@@ -103,7 +118,7 @@ const Content11 = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-col items-center gap-6 md:flex-row">
           <div className="flex flex-1 flex-col gap-4">
             <Image
               src={appImages.image3Blog11}
@@ -200,7 +215,7 @@ const Content11 = () => {
             <h3 className="text-xl font-bold leading-7">
               Mọi kế hoạch thực hiện suôn sẻ chứ?
             </h3>
-            <div className="flex flex-1 items-center gap-6">
+            <div className="flex flex-1 flex-col items-center gap-6 md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <p>
                   Về nước, tôi muốn xây dựng  một quy trình chăn nuôi tuần hoàn
@@ -287,11 +302,11 @@ const Content11 = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className='text-xl leading-7 font-bold'>
+            <h3 className="text-xl font-bold leading-7">
               Bà vừa nói về phúc lợi sống hạnh phúc cho vật nuôi, nghe cũng lạ
               nhỉ. Đây là một khái niệm mới trong chăn nuôi có phải không?
             </h3>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-col items-center gap-6 md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <Image
                   src={appImages.image7Blog11}
@@ -356,7 +371,7 @@ const Content11 = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className='text-xl leading-7 font-bold'>
+            <h3 className="text-xl font-bold leading-7">
               Tôi nghĩ tâm lý người dùng hiện nay ít quan tâm đến việc chăn nuôi
               theo quy trình nào và cũng như không thể hiểu được giá trị của một
               quả trứng mà chỉ so sánh về giá thành, điều đó có nghĩa đầu ra cho
@@ -389,7 +404,7 @@ const Content11 = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className='text-xl leading-7 font-bold'>
+            <h3 className="text-xl font-bold leading-7">
               Nói một cách ngắn gọn về ưu điểm và khác biệt giữa trứng gà của
               Mebi Farm với trứng gà sản xuất theo quy trình sạch của nhiều công
               ty trong nước hiện nay như thế nào, thưa bà?
@@ -415,11 +430,11 @@ const Content11 = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className='text-xl leading-7 font-bold'>
+            <h3 className="text-xl font-bold leading-7">
               Nghe tin vui là trứng gà Mebi Farm đã có đơn hàng xuất khẩu nhưng
               nghe nói bà vẫn muốn ưu tiên cho người dùng trong nước, vì sao?
             </h3>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-col items-center gap-6 md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 <p>
                   Đúng là hiện tại, tôi đã có hai đơn hàng xuất khẩu trứng sang
@@ -505,12 +520,16 @@ const Content11 = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className='text-xl leading-7 font-bold'>
+            <h3 className="text-xl font-bold leading-7">
               Bà muốn gửi thông điệp gì đến người tiêu dùng thông qua sản phẩm
               đầy tâm huyết của mình?
             </h3>
             <div className="flex flex-col gap-4">
-              <Image src={appImages.image9Blog11} alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 9" height={593} />
+              <Image
+                src={appImages.image9Blog11}
+                alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 9"
+                height={593}
+              />
               <p className="text-center text-sm italic leading-5">
                 Hình 9. Khách hàng hào hứng với dòng sản phẩm Pinky Egg
               </p>
@@ -559,11 +578,11 @@ const Content11 = () => {
 
           <div className="flex flex-col gap-4">
             <h3 className="text-xl font-bold leading-7">
-              Hỏi thật, bà có cảm thấy vất vả khi lấn sân sang làm nông nghiệp - lĩnh vực
-              mà ai làm cũng nói “rất khổ”?
+              Hỏi thật, bà có cảm thấy vất vả khi lấn sân sang làm nông nghiệp -
+              lĩnh vực mà ai làm cũng nói “rất khổ”?
             </h3>
-            
-            <div className="bg-[#FEFCE8] flex flex-col items-center pb-10">
+
+            <div className="flex flex-col items-center bg-[#FEFCE8] pb-10">
               <div className="w-full">
                 <Image
                   src={appImages.image10Blog11}
@@ -573,8 +592,8 @@ const Content11 = () => {
                 />
               </div>
 
-              <div className="relative -mt-14  max-w-[546px] min-h-[520px] overflow-y-auto rounded-[10px] rounded-tr-[100px] bg-white/90 p-6 shadow-2xs z-10 mx-auto">
-                <div className="flex flex-col gap-6 text-xl leading-7 font-bold italic text-[#EB5E25]">
+              <div className="shadow-2xs relative  z-10 mx-4 mx-auto -mt-14 min-h-[520px] max-w-[546px] overflow-y-auto rounded-[10px] rounded-tr-[100px] bg-white/90 p-6">
+                <div className="flex flex-col gap-6 text-xl font-bold italic leading-7 text-[#EB5E25]">
                   <Image
                     src={appImages.iconQuote3Blog11}
                     alt="Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn - Hình 11"
@@ -583,18 +602,19 @@ const Content11 = () => {
                     className="object-cover"
                   />
                   <p>
-                    Làm nông nghiệp rất vất vả nhưng nếu tìm ra được mô hình và giá trị
-                    mang lại cho cộng đồng, tôi cảm thấy rất vui và cuộc sống rất trọn vẹn,
-                    ý nghĩa. Sắp tới, tôi còn mong muốn phát triển trang trại thành điểm
-                    tham quan du lịch.
+                    Làm nông nghiệp rất vất vả nhưng nếu tìm ra được mô hình và
+                    giá trị mang lại cho cộng đồng, tôi cảm thấy rất vui và cuộc
+                    sống rất trọn vẹn, ý nghĩa. Sắp tới, tôi còn mong muốn phát
+                    triển trang trại thành điểm tham quan du lịch.
                   </p>
                   <p>
-                    Ở đó, du khách được tham quan trang trại, dạo thăm các vườn cây và rau
-                    sạch theo quy trình trang trại khép kín, được xem gà đẻ trứng, được
-                    làm bánh và các món ăn từ trứng, rau sạch và thưởng thức sản phẩm tại
-                    chỗ. Qua đó, du khách không chỉ được trải nghiệm mà còn hiểu hơn về mô
-                    hình làm nông nghiệp trang trại, hiểu hơn về giá trị sản phẩm mình làm
-                    ra và mang lại cho cộng đồng.
+                    Ở đó, du khách được tham quan trang trại, dạo thăm các vườn
+                    cây và rau sạch theo quy trình trang trại khép kín, được xem
+                    gà đẻ trứng, được làm bánh và các món ăn từ trứng, rau sạch
+                    và thưởng thức sản phẩm tại chỗ. Qua đó, du khách không chỉ
+                    được trải nghiệm mà còn hiểu hơn về mô hình làm nông nghiệp
+                    trang trại, hiểu hơn về giá trị sản phẩm mình làm ra và mang
+                    lại cho cộng đồng.
                   </p>
                 </div>
               </div>
@@ -604,7 +624,6 @@ const Content11 = () => {
               Xin cảm ơn bà và chúc dự án phát triển và nhân rộng!
             </p>
           </div>
-
         </div>
       </div>
     </NewsContainer>
