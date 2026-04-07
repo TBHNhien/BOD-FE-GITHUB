@@ -33,7 +33,7 @@ const ProductDetail = (props: Props) => {
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
-
+    console.log(data)
     const PAGE_SIZE = 12;
 
     const [products, setProducts] = useState<ProductInterface[]>([]);
