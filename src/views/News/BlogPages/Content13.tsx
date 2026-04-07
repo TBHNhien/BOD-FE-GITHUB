@@ -139,6 +139,7 @@ const Content13 = () => {
                 alt="10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM"
                 width={560}
                 height={350}
+                priority
               />
             </div>
           </div>
@@ -146,7 +147,7 @@ const Content13 = () => {
 
         <div className="mx-4 mb-4 rounded-[8px] bg-[#FFF8F5] p-4 md:p-6">
           <div className="mx-auto">
-            <h2 className="p4-6 pb-6 text-center text-[18px] font-bold text-[#EB5E25] md:text-4xl">
+            <h2 className="px-4 pb-6 text-center text-[18px] font-bold text-[#EB5E25] md:text-4xl">
               10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM
             </h2>
 
