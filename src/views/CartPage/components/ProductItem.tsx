@@ -103,6 +103,7 @@ const ProductItem = (props: Props) => {
                                     value={quantity}
                                     onChange={handleChange}
                                     onDecreaseAtMin={() => onDelete?.(item.id)}
+                                    disableDecreaseAtMin={false}
                                 />
                             ) : (
                                 <p>{quantity}</p>
@@ -137,6 +138,7 @@ const ProductItem = (props: Props) => {
                         value={quantity}
                         onChange={handleChange}
                         onDecreaseAtMin={() => onDelete?.(item.id)}
+                        disableDecreaseAtMin={false}
                     />
                 ) : (
                     <p>{quantity}</p>
