@@ -14,7 +14,7 @@ interface Props {
 }
 export default function Transport(props: Props) {
     const {isOpen, methods, selectedMethod, onSelect, onClose} = props;
-    const activeMethods = methods.filter((item) => item.isActive);
+    const activeMethods = methods.filter((item) => item.isActive && item.code === "XanhSM");
     return (
         <AnimatePresence>
             {isOpen && (
