@@ -19,6 +19,10 @@ import AddressModal from "../address/AddressModal";
 import { Button } from "../ui/button";
 import UpdateAddressModal from "../address/UpdateAddressModal";
 import { logoutUser } from "@/redux/store/slices/auth/auth.action";
+import { getProductList } from "@/actions/product";
+import ResultSearch from "./ResultSearch";
+import { useDebounce } from "@/hook/useDebounce";
+import { ProductInterface } from "@/interface/product";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -32,6 +36,10 @@ export default function Header() {
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
   const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
+  const [valueSearch, setValueSearch] = useState<ProductInterface[]>([]);
+  const [isOpenSearch, setIsOpenSearch] = useState(false);
+  const [isLoadingSearch, setIsLoadingSearch] = useState(false);
+  const debounce = useDebounce(value, 300);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
@@ -42,16 +50,57 @@ export default function Header() {
     dispatch(openLogin());
   }
 
-  const handleSearch = () => {
-    const keyword = value.trim();
-    if (!keyword) return;
-    router.push(`/product-list/${encodeURIComponent(keyword)}`);
+  const searchProducts = async (kw: string) => {
+    const keyword = kw.trim();
+    if (!keyword) {
+      setIsLoadingSearch(false);
+      return;
+    }
+
+    try {
+      setIsLoadingSearch(true);
+      const res = await getProductList(1, 5, undefined, undefined, keyword);
+      if (res) {
+        setValueSearch(res?.data?.items || []);
+        setIsOpenSearch(true);
+      }
+    } finally {
+      setIsLoadingSearch(false);
+    }
   };
+
+  const handleSearch = () => {
+    searchProducts(value);
+  };
+
   const handleSearchOnEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleSearch();
     }
   };
+
+  const handleSearchValueChange = (nextValue: string) => {
+    setValue(nextValue);
+    if (!nextValue.trim()) {
+      setIsOpenSearch(false);
+      setValueSearch([]);
+      setIsLoadingSearch(false);
+    }
+  };
+
+  const handleResultClick = (slug: string) => {
+    if (!slug) return;
+    setIsOpenSearch(false);
+    router.push(`/product/${encodeURIComponent(slug)}`);
+  }
+
+  const handleViewAllClick = () => {
+    const keyword = value.trim();
+    setIsOpenSearch(false);
+
+    if (!keyword) return;
+    router.push(`/product-list/${encodeURIComponent(keyword)}`);
+  }
 
   const handleLogOut = async() => {
     dispatch(logoutUser());
@@ -64,6 +113,18 @@ export default function Header() {
   useEffect(() => {
     (window as any).__cartRef = cartRef;
   }, []);
+
+  useEffect(() => {
+    const keyword = debounce.trim();
+
+    if (!keyword) {
+      setValueSearch([]);
+      setIsOpenSearch(false);
+      return;
+    }
+
+    searchProducts(keyword);
+  }, [debounce]);
 
   const handleShowAddressModal = () => {
     if(!auth){
@@ -187,27 +248,18 @@ export default function Header() {
             )}
 
             <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-              <div className="w-full h-[40px] rounded-[10px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                <button
-                  type="button"
-                  onClick={handleSearch}
-                  className="shrink-0 cursor-pointer"
-                >
-                  <Image
-                    src={appImages.iconSearch}
-                    alt="search"
-                    className="w-4 h-4 opacity-60"
-                  />
-                </button>
-                <input
-                  type="text"
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  onKeyDown={handleSearchOnEnter}
-                  placeholder="Nhập sản phẩm bạn muốn tìm..."
-                  className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
-                />
-              </div>
+              <ResultSearch
+                open={isOpenSearch}
+                onOpenChange={setIsOpenSearch}
+                data={valueSearch}
+                isLoading={isLoadingSearch}
+                kw={value}
+                onSearch={handleSearch}
+                onSearchValueChange={handleSearchValueChange}
+                onSearchOnEnter={handleSearchOnEnter}
+                onResultClick={handleResultClick}
+                onViewAllClick={handleViewAllClick}
+              />
             </div>
           </div>
         ) : (
@@ -240,28 +292,19 @@ export default function Header() {
 
                 {!isAffiliateProgram && (
                   <div className="flex-1 min-w-0 flex justify-center">
-                    <div className="w-full max-w-[600px]">
-                      <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                        <button
-                          type="button"
-                          onClick={handleSearch}
-                          className="shrink-0 cursor-pointer"
-                        >
-                          <Image
-                            src={appImages.iconSearch}
-                            alt="search"
-                            className="w-4 h-4 opacity-60"
-                          />
-                        </button>
-                        <input
-                          type="text"
-                          value={value}
-                          onChange={(e) => setValue(e.target.value)}
-                          onKeyDown={handleSearchOnEnter}
-                          placeholder="Nhập sản phẩm bạn muốn tìm..."
-                          className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
-                        />
-                      </div>
+                    <div className="w-full max-w-[600px] relative">
+                      <ResultSearch
+                        open={isOpenSearch}
+                        onOpenChange={setIsOpenSearch}
+                        data={valueSearch}
+                        isLoading={isLoadingSearch}
+                        kw={value}
+                        onSearch={handleSearch}
+                        onSearchValueChange={handleSearchValueChange}
+                        onSearchOnEnter={handleSearchOnEnter}
+                        onResultClick={handleResultClick}
+                        onViewAllClick={handleViewAllClick}
+                      />
                     </div>
                   </div>
                 )}

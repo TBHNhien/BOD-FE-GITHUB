@@ -5,6 +5,7 @@ export interface ProductInterface {
   slug: string
   description: string
   sellingPrice: number
+  originalPrice: number
   discount: number
   stockQuantity: number
   stockThreshold: number
@@ -15,6 +16,8 @@ export interface ProductInterface {
   defaultImageUrl: string | null
   promotion: Promotion | null
   documentIds: any[]
+  image: Image
+  categories: Category[]
 }
 
 export interface ProductDocument {
@@ -109,4 +112,13 @@ export interface ShipInfo {
   width: number
   height: number
   weight: number
+}
+
+export interface Image {
+  id: number,
+  desktopUrl: string,
+  desktopUrlEn: string,
+  mobileUrl: string,
+  mobileUrlEn: string,
+  isDefault: boolean
 }
