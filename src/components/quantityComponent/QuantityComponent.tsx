@@ -11,6 +11,7 @@ interface Props {
   min?: number;
   max?: number;
   onDecreaseAtMin?: () => void;
+  disableDecreaseAtMin?: boolean;
 }
 
 export default function QuantitySelector({
@@ -19,6 +20,7 @@ export default function QuantitySelector({
   max = 50,
   onChange,
   onDecreaseAtMin,
+  disableDecreaseAtMin = true,
 }: Props) {
     const clampValue = (num: number) => {
         if (Number.isNaN(num)) 
@@ -87,7 +89,7 @@ export default function QuantitySelector({
             <button
                 type="button"
                 onClick={decrease}
-                // disabled={value <= min}
+                disabled={value <= min && disableDecreaseAtMin }
                 className="w-[40px] h-full flex items-center justify-center text-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <Minus size={16} />
@@ -101,7 +103,7 @@ export default function QuantitySelector({
                 onChange={handleInput}
                 onBlur={handleBlur}
                 onFocus={(e) => e.target.select()}
-                className="w-[40px] text-center outline-none border-none appearance-none text-sm font-medium leading-5"
+                className="w-[40px] text-center outline-none border-none text-sm font-medium leading-5 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
 
             <button
