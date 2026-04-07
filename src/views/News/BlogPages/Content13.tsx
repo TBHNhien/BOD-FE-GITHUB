@@ -72,7 +72,8 @@ const Content13 = () => {
     {
       id: 10,
       icon: appImages.iconCrown,
-      title: 'Không cạnh tranh với người nuôi trứng truyền thống – Mà tạo phân khúc cao cấp riêng biệt',
+      title:
+        'Không cạnh tranh với người nuôi trứng truyền thống – Mà tạo phân khúc cao cấp riêng biệt',
       description:
         'Pinky không sản xuất để đua giá rẻ mà tạo ra một phân khúc trứng cao cấp phục vụ người tiêu dùng muốn thực phẩm sạch, truy xuất được, và cam kết không phá giá thị trường trứng phổ thông',
     },
@@ -84,9 +85,9 @@ const Content13 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className=' text-justify'>
-        <div className="flex flex-col gap-3 md:gap-6 p-4 md:p-8 border-b border-[#EB5E25]">
-          <h1 className="md:text-[36px] text-[20px] leading-7 font-extrabold uppercase md:leading-10 text-[#0A0A0A]">
+      <div className=" text-justify">
+        <div className="flex flex-col gap-3 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
+          <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
             10 điểm khác biệt nổi bật giữa quả trứng Pinky của Mebi Farm so với
             các loại trứng thông thường trên thị trường
           </h1>
@@ -114,7 +115,7 @@ const Content13 = () => {
         </div>
 
         <div className="p-4">
-          <div className="mx-auto flex flex-col gap-4 md:flex-row md:justify-between">
+          <div className="mx-auto flex flex-col gap-4 lg:flex-row lg:justify-between">
             <div className="flex items-start gap-3 md:max-w-[300px]">
               <div className="shrink-0 pt-1">
                 <Image
@@ -125,14 +126,14 @@ const Content13 = () => {
                 />
               </div>
 
-              <p className="pt-1 text-[16px] leading-relaxed text-[#0A0A0A]">
+              <p className="pt-1 text-[16px] leading-relaxed text-[#0A0A0A] lg:max-w-[260px]">
                 Không chỉ là trứng sạch, Pinky là dòng trứng được sản xuất theo
                 tiêu chuẩn cao cấp với quy trình nuôi, xử lý và truy xuất khác
                 biệt rõ ràng so với trứng thông thường.
               </p>
             </div>
 
-            <div className="relative w-full shrink-0 overflow-hidden rounded-[5px] md:w-[560px]">
+            <div className="relative flex w-full flex-1 shrink-0 overflow-hidden rounded-[5px]">
               <Image
                 src={appImages.blog13Container}
                 alt="10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM"
@@ -143,7 +144,7 @@ const Content13 = () => {
           </div>
         </div>
 
-        <div className="mb-4 rounded-[8px] bg-[#FFF8F5] p-4 md:p-6 mx-4">
+        <div className="mx-4 mb-4 rounded-[8px] bg-[#FFF8F5] p-4 md:p-6">
           <div className="mx-auto">
             <h2 className="p4-6 pb-6 text-center text-[18px] font-bold text-[#EB5E25] md:text-4xl">
               10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM
