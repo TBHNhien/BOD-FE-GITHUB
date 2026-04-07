@@ -381,6 +381,8 @@ import blog9Container12 from "@/public/images/content/news/blog9/container12.web
 import bannerBlog10 from "@/public/images/content/news/blog10/bannerBlog10.webp";
 import image1Blog10 from "@/public/images/content/news/blog10/image1Blog10.webp";
 import image2Blog10 from "@/public/images/content/news/blog10/image2Blog10.webp";
+import bannerBlog12 from "@/public/images/content/news/blog12/bannerBlog12.webp";
+import image1Blog12 from "@/public/images/content/news/blog12/image1Blog12.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -779,6 +781,8 @@ const appImages = {
     bannerBlog10,
     image1Blog10,
     image2Blog10,
+    bannerBlog12,
+    image1Blog12,
     
 
 }
