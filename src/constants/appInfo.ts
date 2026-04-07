@@ -378,6 +378,9 @@ import blog9Container9 from "@/public/images/content/news/blog9/container9.webp"
 import blog9Container10 from "@/public/images/content/news/blog9/container10.webp";
 import blog9Container11 from "@/public/images/content/news/blog9/container11.webp";
 import blog9Container12 from "@/public/images/content/news/blog9/container12.webp";
+import bannerBlog10 from "@/public/images/content/news/blog10/bannerBlog10.webp";
+import image1Blog10 from "@/public/images/content/news/blog10/image1Blog10.webp";
+import image2Blog10 from "@/public/images/content/news/blog10/image2Blog10.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -773,6 +776,10 @@ const appImages = {
     blog9Container10,
     blog9Container11,
     blog9Container12,
+    bannerBlog10,
+    image1Blog10,
+    image2Blog10,
+    
 
 }
 
