@@ -8,9 +8,7 @@ const Content7 = () => {
       <div className="relative aspect-[16/9] w-full overflow-hidden">
         <Image
           src={appImages.blog7Banner}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 1'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 1"
           fill
           priority
         />
@@ -18,9 +16,7 @@ const Content7 = () => {
       <div className="relative aspect-[180/136] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container1}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 2'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 2"
           fill
           priority
         />
@@ -65,9 +61,7 @@ const Content7 = () => {
       <div className="relative aspect-[36/25] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container2}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 3'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 3"
           fill
           priority
         />
@@ -103,9 +97,7 @@ const Content7 = () => {
       <div className="relative aspect-[36/17] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container3}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 4'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 4"
           fill
           priority
         />
@@ -165,9 +157,7 @@ const Content7 = () => {
       <div className="relative aspect-[120/67] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container4}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 5'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 5"
           fill
           priority
         />
@@ -188,9 +178,7 @@ const Content7 = () => {
       <div className="relative aspect-[2/1] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container5}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 6'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 6"
           fill
           priority
         />
@@ -223,9 +211,7 @@ const Content7 = () => {
       <div className="relative aspect-[180/133] w-full overflow-hidden bg-gradient-to-t from-white to-red-600">
         <Image
           src={appImages.blog7Container6}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 7'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 7"
           fill
           priority
         />
@@ -275,9 +261,7 @@ const Content7 = () => {
       <div className="relative aspect-[16/7] w-full overflow-hidden">
         <Image
           src={appImages.blog7Container7}
-          alt={
-            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 8'
-          }
+          alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 8"
           fill
           priority
         />
