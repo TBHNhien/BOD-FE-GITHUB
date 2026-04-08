@@ -5,15 +5,7 @@ import Image from "next/image";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { getPaymentIcon } from "@/lib/helper";
-
-export interface PaymentMethodItem {
-  id: number;
-  name: string;
-  code: string;
-  icon: string;
-  isDefault: boolean;
-  isActive: boolean;
-}
+import { PaymentMethodItem } from "@/interface/cart";
 
 interface PaymentMethodListProps {
   methods: PaymentMethodItem[];

@@ -186,17 +186,18 @@ const Checkout = () => {
     try {
       if (user.defaultAddress) {
         if (selectedTransport) {
-          const baseUrl = `${window.location.origin}/tracking-order`;
+          const baseUrl = `${window.location.origin}/account?tab=orders`;
           const paymentMethod = paymentData.find(
             (item) => item.code.toUpperCase() === selectedPayment.toUpperCase()
           );
 
-          const res = await dispatch(
-            checkOutAsync({ paymentInfo: paymentMethod, baseUrl })
-          ).unwrap();
-
+          const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl })).unwrap();
           if (res.success) {
-            router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+            if (res.paymentLink) {
+              window.location.href = res.paymentLink;
+            } else {
+              router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+            }
           }
         } else {
           showCustomToast({

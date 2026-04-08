@@ -388,6 +388,13 @@ import blog18Container4 from "@/public/images/content/news/blog18/container4.web
 import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
 import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
 
+import posterRank from "@/public/images/content/posterRank.png";
+import gold from "@/public/images/content/rank/gold.png";
+import silver from "@/public/images/content/rank/sliver.png";
+import platinum from "@/public/images/content/rank/platinum.png";
+import diamond from "@/public/images/content/rank/diamond.png";
+import logoSilver from "@/public/images/content/rank/logo-silver.png";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -400,6 +407,12 @@ const appImages = {
     lllustrations,
     iconListFilter,
     arrowRight,
+    posterRank,
+    logoSilver,
+    gold,
+    silver,
+    platinum,
+    diamond,
     bannerAffiliate,
     bannerAffiliateMobile,
     becomeAffiliate,
@@ -841,6 +854,25 @@ const TAB_CONFIG = [
     },
 ] as const;
 
+const TAB_RATING = [
+    {
+        key: "sliver",
+        label: "Hạng Bạc"
+    },
+    {
+        key: "gold",
+        label: "Hạng Vàng"
+    },
+    {
+        key: "platium",
+        label: "Hạng Bạch Kim"
+    },
+    {
+        key: "diamond",
+        label: "Hạng Kim Cương"
+    },
+] as const;
+
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
     banktransfer: bankTransfer.src,
@@ -863,5 +895,6 @@ export {
     PAYMENT_ICONS,
     TAGS,
     TRANSPORT,
-    TAB_CONFIG
+    TAB_CONFIG,
+    TAB_RATING
 };
