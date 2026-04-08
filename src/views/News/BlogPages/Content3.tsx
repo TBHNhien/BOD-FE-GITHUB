@@ -118,7 +118,7 @@ const Content3 = () => {
         </div>
 
         {/* content 2 */}
-        <div className="elative flex w-full flex-col items-center justify-center gap-3 overflow-hidden">
+        <div className="relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden">
           <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
             <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
               02
@@ -306,7 +306,7 @@ const Content3 = () => {
                 </p>
               </div>
 
-              <p className="w-fullitalic relative z-20 ml-10 mt-4 text-[16px] leading-6 text-[#0A0A0A] lg:text-right">
+              <p className="relative z-20 ml-10 mt-4 w-full text-[16px] leading-6 text-[#0A0A0A] lg:text-right">
                 Trân trọng cảm ơn Ông.
               </p>
             </div>
