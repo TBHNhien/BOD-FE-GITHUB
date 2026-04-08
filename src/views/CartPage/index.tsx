@@ -158,7 +158,6 @@ const Cart = () => {
     setIsVoucherDetailOpen(false)
     setIsVoucherOpen(true)
   }
-  console.log({data})
   return (
     <>
       <div className='bg-[#FFF8F5] w-full py-3'>

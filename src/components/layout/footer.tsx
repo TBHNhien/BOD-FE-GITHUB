@@ -69,7 +69,7 @@ const Footer = () => {
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} />
                 <Image src={appImages.cod} alt="COD" width={45} height={25} />
               </div>
-            </div> */}
+            </div>  */}
 
             <div className="hidden lg:flex flex-col gap-2">
               <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>

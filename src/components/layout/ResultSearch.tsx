@@ -68,7 +68,7 @@ const ResultSearch = ({
     <Popover open={open} onOpenChange={onOpenChange} modal={false}>
       <PopoverAnchor asChild>
         <div
-          className="relative flex h-[40px] w-full items-center rounded-[10px] border border-[#E5E5E5] bg-white px-3 
+          className="relative flex h-[32px] md:h-[40px] w-full items-center rounded-[10px] border border-[#E5E5E5] bg-white px-3 
           transition-colors focus-within:border-[#EB5E25] md:rounded-[8px]"
         >
           <button
