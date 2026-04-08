@@ -81,7 +81,7 @@ const Content21 = () => {
               01
             </span>
           </div>
-          <p className="text-center font-calistoga text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
+          <p className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
             Khi “khung xương” kỷ luật
             <br /> được vận hành bởi “trái tim”
           </p>
@@ -148,7 +148,7 @@ const Content21 = () => {
               02
             </span>
           </div>
-          <p className="text-center font-calistoga text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
+          <p className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
             “Cân bằng” là biết
             <br />
             ưu tiên từng giai đoạn
