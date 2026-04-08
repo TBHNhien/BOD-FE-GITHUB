@@ -8,7 +8,7 @@ const Content21 = () => {
       <div className="relative aspect-[16/9] w-full overflow-hidden">
         <Image
           src={appImages.blog21Banner}
-          alt={'Quả trứng của sự tử tế'}
+          alt={'Quả trứng của sự tử tế - Hình 1'}
           fill
           priority
         />
@@ -19,9 +19,9 @@ const Content21 = () => {
           background:
             'linear-gradient(180deg, #FFDBEF -44.84%, #FFFFFF 47.51%, #FECACA 144.29%)',
         }}
-        className="px-4 py-6 md:px-10 md:py-16"
+        className="flex flex-col items-center justify-center px-4 py-6 md:px-10 md:py-16"
       >
-        <p className="font-bebas text-center text-sm tracking-normal text-[#EE0F72] md:text-[40px] md:leading-[50px]">
+        <p className="max-w-[1268px] text-center font-bebas text-sm tracking-normal text-[#EE0F72] md:text-[40px] md:leading-[50px]">
           “Tôi nghĩ phụ nữ có lợi thế tự nhiên là luôn đặt yếu tố an toàn và sự
           tử tế lên trước khi nghĩ đến quy mô. Với Pinky Egg, chúng tôi không
           chạy theo sản lượng đơn thuần. Sự thấu cảm với người tiêu dùng giúp
@@ -34,7 +34,7 @@ const Content21 = () => {
         <div className="relative aspect-[16/9] w-full overflow-hidden">
           <Image
             src={appImages.blog21Container1}
-            alt="Doanh nhân Lâm Thuý Ái"
+            alt="Quả trứng của sự tử tế - Hình 2"
             fill
             priority
             className="object-cover"
@@ -44,7 +44,7 @@ const Content21 = () => {
         <div className="absolute left-1/2 top-0 z-20 aspect-[16/2] w-full -translate-x-1/2 -translate-y-1/2">
           <Image
             src={appImages.blog21line}
-            alt="Line"
+            alt="Quả trứng của sự tử tế - Hình 3"
             fill
             className="object-contain"
           />
@@ -56,8 +56,8 @@ const Content21 = () => {
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Thương trường vốn dĩ là nơi của những quyết định lạnh lùng và đầy lý
             trí, nhưng với bà Lâm Thúy Ái, quản trị doanh nghiệp lại là sự giao
-            thoa tinh tế giữa một "khung xương" nguyên tắc và một "trái tim"
-            thấu cảm.
+            thoa tinh tế giữa một &quot;khung xương&quot; nguyên tắc và một
+            &quot;trái tim&quot; thấu cảm.
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Tại Mebi Farm, các tiêu chuẩn vận hành luôn được đẩy lên mức khắt
@@ -68,10 +68,10 @@ const Content21 = () => {
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Thế nhưng, đằng sau lớp quy trình nghiêm ngặt ấy lại là những trăn
-            trở rất đỗi "con người": Liệu người tiêu dùng có thể đặt trọn niềm
-            tin vào quả trứng này hay không? Và làm thế nào để tạo ra một sản
-            phẩm chất lượng mà chính gia đình mình cũng muốn thưởng thức mỗi
-            ngày?
+            trở rất đỗi &quot;con người&quot;: Liệu người tiêu dùng có thể đặt
+            trọn niềm tin vào quả trứng này hay không? Và làm thế nào để tạo ra
+            một sản phẩm chất lượng mà chính gia đình mình cũng muốn thưởng thức
+            mỗi ngày?
           </p>
         </div>
 
@@ -81,7 +81,7 @@ const Content21 = () => {
               01
             </span>
           </div>
-          <p className="font-calistoga text-center text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
+          <p className="text-center font-calistoga text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
             Khi “khung xương” kỷ luật
             <br /> được vận hành bởi “trái tim”
           </p>
@@ -103,12 +103,12 @@ const Content21 = () => {
             trọn vẹn các tiêu chuẩn an toàn thực phẩm quốc tế.
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
-            Giữa "cơn lốc" của nền kinh tế thị trường, khi nhiều doanh nghiệp
-            trẻ bị cuốn vào áp lực tăng trưởng nhanh mà bỏ quên giá trị cốt lõi,
-            bà Ái vẫn kiên định với một hướng đi riêng. Đứng trước sự lựa chọn
-            giữa việc hạ chuẩn để giảm giá thành hay mở rộng quy mô bằng mọi
-            giá, bà quyết chọn con đường khó: Ưu tiên giữ vững chuẩn mực trước
-            khi nghĩ đến chuyện lớn mạnh.
+            Giữa &quot;cơn lốc&quot; của nền kinh tế thị trường, khi nhiều doanh
+            nghiệp trẻ bị cuốn vào áp lực tăng trưởng nhanh mà bỏ quên giá trị
+            cốt lõi, bà Ái vẫn kiên định với một hướng đi riêng. Đứng trước sự
+            lựa chọn giữa việc hạ chuẩn để giảm giá thành hay mở rộng quy mô
+            bằng mọi giá, bà quyết chọn con đường khó: Ưu tiên giữ vững chuẩn
+            mực trước khi nghĩ đến chuyện lớn mạnh.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ const Content21 = () => {
           <div className="relative isolate overflow-hidden lg:rounded-3xl">
             <Image
               src={appImages.blog21Container2}
-              alt="Doanh nhân Lâm Thuý Ái"
+              alt="Quả trứng của sự tử tế - Hình 4"
               priority
               className="h-auto"
               width={900}
@@ -129,8 +129,8 @@ const Content21 = () => {
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Đó cũng chính là lý do nữ doanh nhân luôn dành lời khuyên chân thành
-            cho các bạn trẻ khởi nghiệp: "Các bạn hãy xác định rõ những điều
-            mình không bao giờ đánh đổi. Đó chính là bản sắc".
+            cho các bạn trẻ khởi nghiệp: &quot;Các bạn hãy xác định rõ những
+            điều mình không bao giờ đánh đổi. Đó chính là bản sắc&quot;.
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Sự kiên định ấy bắt nguồn từ sự ngưỡng mộ sâu sắc của bà dành cho
@@ -148,7 +148,7 @@ const Content21 = () => {
               02
             </span>
           </div>
-          <p className="font-calistoga text-center text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
+          <p className="text-center font-calistoga text-2xl font-normal leading-[120%] tracking-normal text-[#EE0F72] md:text-[28px]">
             “Cân bằng” là biết
             <br />
             ưu tiên từng giai đoạn
@@ -158,11 +158,11 @@ const Content21 = () => {
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             Cũng như nhiều nữ lãnh đạo khác, bà Lâm Thúy Ái không tin vào một
-            trạng thái "cân bằng tuyệt đối" giữa công việc và gia đình. Thay vì
-            cố gắng gồng gánh để mọi thứ trở nên hoàn hảo một cách khiên cưỡng,
-            bà chọn cách bình tĩnh chấp nhận sự ưu tiên theo từng giai đoạn: có
-            những lúc doanh nghiệp cần bà hơn, và cũng có lúc gia đình chính là
-            ưu tiên số một.
+            trạng thái &quot;cân bằng tuyệt đối&quot; giữa công việc và gia
+            đình. Thay vì cố gắng gồng gánh để mọi thứ trở nên hoàn hảo một cách
+            khiên cưỡng, bà chọn cách bình tĩnh chấp nhận sự ưu tiên theo từng
+            giai đoạn: có những lúc doanh nghiệp cần bà hơn, và cũng có lúc gia
+            đình chính là ưu tiên số một.
           </p>
         </div>
 
@@ -170,7 +170,7 @@ const Content21 = () => {
         <div className="relative flex w-full justify-center overflow-hidden">
           <Image
             src={appImages.blog21Container3}
-            alt="Doanh nhân Lâm Thuý Ái"
+            alt="Quả trứng của sự tử tế - Hình 5"
             priority
             className="h-auto"
             width={420}
@@ -183,7 +183,7 @@ const Content21 = () => {
             Mỗi khi thị trường biến động, bà lại tìm về với trang trại. Nhìn
             những quả trứng được tạo ra từ quy trình minh bạch, bà tìm lại được
             sự tỉnh táo trong chiến lược. Bởi với bà, nông nghiệp đã dạy rằng
-            những giá trị bền vững luôn cần thời gian để "chín".
+            những giá trị bền vững luôn cần thời gian để &quot;chín&quot;.
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
             “Chúng ta cần trí tuệ để quản trị, bản lĩnh để đối diện cạnh tranh
@@ -196,10 +196,10 @@ const Content21 = () => {
             chính là tài sản lớn nhất của doanh nghiệp.
           </p>
           <p className="text-base font-normal leading-6 text-[#0A0A0A]">
-            Bà đúc kết: "Hãy tin rằng những lựa chọn tử tế rồi sẽ tạo ra giá
-            trị. Với tôi, niềm tin rằng mỗi sản phẩm làm ra đang góp phần làm
-            cuộc sống tốt đẹp hơn vẫn luôn là kim chỉ nam không bao giờ thay
-            đổi".
+            Bà đúc kết: &quot;Hãy tin rằng những lựa chọn tử tế rồi sẽ tạo ra
+            giá trị. Với tôi, niềm tin rằng mỗi sản phẩm làm ra đang góp phần
+            làm cuộc sống tốt đẹp hơn vẫn luôn là kim chỉ nam không bao giờ thay
+            đổi&quot;.
           </p>
           <p className="flex justify-end text-base font-bold leading-6 text-[#0A0A0A]">
             Xin cảm ơn bà!
