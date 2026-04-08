@@ -3,22 +3,26 @@
 import orderApi from '@/actions/order';
 import { Loader } from '@/components/loading/loading';
 import { showCustomToast } from '@/components/toast/CustomToast';
+import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
+import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
 import { useDebounce } from '@/hook/useDebounce';
-import { OrderDetailInterface, OrderListInterface } from '@/interface/order';
-import { formatPrice } from '@/lib/helper';
+import { useIsMobile } from '@/hook/useIsMobile';
+import { OrderDetailInterface, OrderListInterface, Payment } from '@/interface/order';
+import { formatPrice, getPaymentDeadline } from '@/lib/helper';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import OrderTabs, { TabKey } from './OrderTabs';
-import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS } from '@/constants/order';
-import { useIsMobile } from '@/hook/useIsMobile';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/redux/store/store';
+import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 
 const OrderList = () => {
   const router = useRouter();
-
+  const dispatch = useDispatch<AppDispatch>();
   const [pagination, setPagination] = useState({
     page: 1,
     size: 5,
@@ -27,6 +31,7 @@ const OrderList = () => {
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [loadingFilter, setLoadingFilter] = useState(false);
   const [showFilterLoader, setShowFilterLoader] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [value, setValue] = useState('');
   const [activeTab, setActiveTab] = useState<TabKey>('all');
   const [ordersData, setOrdersData] = useState<OrderListInterface | undefined>(undefined);
@@ -198,8 +203,22 @@ const OrderList = () => {
     );
   };
 
-  if (!ordersData) return <Loader />;
+  const handleRePayment = async(orderCode: string, payment: Payment) => {
+    setLoading(true)
+    try {
+      const baseUrl = `${window.location.origin}/account?tab=orders`;
+      const paymentMethod = payment.paymentMethod;
+      const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
+      console.log(res)
+    } catch (error) {
+      console.log(error)
+    } finally{
+      setLoading(false)
+    }
+  }
 
+  if (!ordersData) return <Loader />;
+  console.log({ordersData})
   return (
     <div className="h-full flex flex-col">
       <div className="md:h-[52px] flex flex-col md:flex-row md:justify-between md:items-center border-b border-[#E5E5E5] p-4">
@@ -389,11 +408,30 @@ const OrderList = () => {
 
                     <div className="w-full h-[1px] bg-[#E5E5E5]" />
 
-                    <div className="w-full flex gap-2 items-center justify-end pt-4">
-                      <p className="text-sm font-normal text-[#0A0A0A]">Thành tiền:</p>
-                      <span className="text-base font-bold text-[#EB5E25]">
-                        {formatPrice(Number(order.total || 0))}
-                      </span>
+                    <div className={`flex justify-between items-center`}>
+                      {order.payment.status.toLowerCase() === UNPAID && (
+                        <p className="w-[50%] text-xs font-normal mt-4 text-[#737373]">
+                          Thanh toán trước ngày {getPaymentDeadline(order.createdTime)}
+                        </p>
+                      )}
+                      <div className='flex items-center gap-3 ml-auto'>
+                        {order.payment.status.toLowerCase() === UNPAID && (
+                          <Button 
+                            loading={loading}
+                            disabled={loading}
+                            onClick={() => handleRePayment(order.code, order.payment)}
+                            className='mt-4 bg-[#EB5E25] text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-8px cursor-pointer'
+                          >
+                            Thanh toán ngay
+                          </Button>
+                        )}
+                        <div className="w-full flex gap-2 items-center justify-end pt-4">
+                          <p className="text-sm font-normal text-[#0A0A0A]">Thành tiền:</p>
+                          <span className="text-base font-bold text-[#EB5E25]">
+                            {formatPrice(Number(order.total || 0))}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 );
