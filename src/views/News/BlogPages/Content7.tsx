@@ -53,7 +53,7 @@ const Content7 = () => {
               Nỗi niềm
             </p>
             <p className="font-avo text-base font-normal uppercase leading-8 text-[#EF4444] md:text-[50px] md:leading-[80px]">
-              Và sự cản trở
+              Và sự trăn trở
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ const Content7 = () => {
         />
       </div>
 
-      <div className="p-4 md:px-0 md:pb-8">
+      <div className="flex flex-col gap-4 p-4 md:gap-8 md:px-0 md:pb-8">
         <div className="mx-auto flex w-full flex-col gap-2 text-center">
           <div className="flex flex-col">
             <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[95px]">
@@ -245,7 +245,7 @@ const Content7 = () => {
 
       <div className="mx-auto flex w-full flex-col gap-4 px-4 py-4 text-center md:w-[1220px] md:px-0 md:py-8">
         <p
-          className="bg-clip-text font-avo text-base font-normal leading-6 text-transparent md:text-[30px] md:leading-[45px]"
+          className="bg-clip-text font-avo text-base font-normal uppercase leading-6 text-transparent md:text-[30px] md:leading-[45px]"
           style={{
             backgroundImage:
               'linear-gradient(180deg, #EF4444 26.33%, #FE7B2A 98.87%)',
