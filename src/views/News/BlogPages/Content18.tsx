@@ -43,7 +43,7 @@ const Content18 = () => {
         </div>
 
         {/* container 1 */}
-        <div className="relative w-full shrink-0 overflow-hidden rounded-[8px]">
+        <div className="rounded-5px] relative w-full shrink-0 overflow-hidden">
           <Image
             src={appImages.blog18Container1.src}
             alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 1"
@@ -69,7 +69,7 @@ const Content18 = () => {
           </p>
         </div>
 
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
           <Image
             src={appImages.blog18Container2}
             alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 2"
@@ -105,7 +105,7 @@ const Content18 = () => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 md:flex-row">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
               <Image
                 src={appImages.blog18Container3}
                 alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 3"
@@ -113,7 +113,7 @@ const Content18 = () => {
                 priority
               />
             </div>
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
               <Image
                 src={appImages.blog18Container4}
                 alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 4"
@@ -123,7 +123,7 @@ const Content18 = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4 md:flex-row">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
               <Image
                 src={appImages.blog18Container5}
                 alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 5"
@@ -131,7 +131,7 @@ const Content18 = () => {
                 priority
               />
             </div>
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
               <Image
                 src={appImages.blog18Container6}
                 alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 6"
