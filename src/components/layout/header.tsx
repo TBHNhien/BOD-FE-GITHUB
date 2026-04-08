@@ -130,7 +130,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
+      <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
         {isMobile ? (
           <div className="w-full">
             <div className="w-full px-3 py-2 flex items-center justify-between gap-2 border-b border-[#E5E5E5]">
