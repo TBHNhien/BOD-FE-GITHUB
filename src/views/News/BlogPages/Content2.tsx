@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 const Content2 = () => {
   return (
-    <div className="mt-[64px] flex flex-col ">
+    <div className="mt-[64px] lg:mt-[100px] flex flex-col text-justify">
       <div className="relative aspect-[16/9] w-full ">
         <Image src={appImages.bannerBlog2} alt={'Mebifarm'} fill priority />
       </div>
@@ -27,9 +27,9 @@ const Content2 = () => {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
-           text-[30px] font-bold leading-[31px] md:leading-[39px]  md:py-6">
+           md:text-[36px] font-bold md:leading-[47px] text-lg leading-[23px] md:py-6">
         <p className="text-[#1E3A8A]">01.</p>
-        <p className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent">
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent">
           “Giấy thông hành”, nhưng không dễ có
         </p>
       </div>
@@ -123,7 +123,7 @@ const Content2 = () => {
         />
       </div>
 
-      <div className="hidden items-center justify-center pt-[24px] md:mt-[-100px] md:flex">
+      <div className="hidden items-center justify-center pt-[24px]  md:flex">
         <Image
           src={appImages.iconSparkle}
           alt="Mebi Farm"
@@ -132,11 +132,11 @@ const Content2 = () => {
       </div>
 
       <div
-        className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga text-2xl 
-        font-bold leading-[31px] md:py-6 md:text-[30px] md:leading-[39px]"
+        className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga 
+        font-bold md:py-6 md:text-[36px] md:leading-[47px] text-lg leading-[23px]"
       >
         <p className="text-[#1E3A8A]">02.</p>
-        <p className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent">
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent">
           Doanh nghiệp chủ động tìm lối “Xanh”
         </p>
       </div>
@@ -163,7 +163,7 @@ const Content2 = () => {
       <div className="flex items-center justify-center">
         <div className="relative hidden h-[692px] w-full max-w-[1050px] lg:block xl:p-0 p-4">
           <div className="absolute xl:right-0 right-[16px] top-0 z-20 flex items-start justify-end gap-3">
-            <p className="w-full max-w-[315px]  pl-4">
+            <p className="w-full max-w-[315px]">
               Theo bà Lâm Thúy Ái, thay vì xem phụ phẩm là một gánh nặng chi phí
               xử lý, doanh nghiệp cần nhìn nhận chúng như những nguồn tài nguyên
               thứ cấp giá trị. Việc biến đầu ra của công đoạn này thành đầu vào
@@ -186,7 +186,7 @@ const Content2 = () => {
           </div>
         </div>
 
-        <div className='flex flex-col gap-4 lg:hidden'>
+        <div className='flex flex-col gap-4 lg:hidden px-4'>
           <Image
             src={appImages.image3Blog2}
             alt="Mebi Farm"

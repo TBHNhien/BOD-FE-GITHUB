@@ -42,7 +42,7 @@ const AddressCard = ({
         name="address-select"
         checked={isDefault}
         onChange={() => onSetDefault?.(id)}
-        className={`mt-1 cursor-pointer ${isCompact ? '' : 'hidden'}`}
+        className={`w-4 h-4 mt-1 cursor-pointer ${isCompact ? '' : 'hidden'}`}
         style={{ accentColor: '#EB5E25' }}
       />
       <div className="flex-1 flex cursor-pointer flex-col gap-2  transition-colors hover:bg-[#FFF8F5] md:gap-4">

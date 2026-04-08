@@ -31,7 +31,7 @@ const OrderList = () => {
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [loadingFilter, setLoadingFilter] = useState(false);
   const [showFilterLoader, setShowFilterLoader] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loadingOrderCode, setLoadingOrderCode] = useState<string | null>(null);
   const [value, setValue] = useState('');
   const [activeTab, setActiveTab] = useState<TabKey>('all');
   const [ordersData, setOrdersData] = useState<OrderListInterface | undefined>(undefined);
@@ -204,21 +204,20 @@ const OrderList = () => {
   };
 
   const handleRePayment = async(orderCode: string, payment: Payment) => {
-    setLoading(true)
+    setLoadingOrderCode(orderCode);
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
       const paymentMethod = payment.paymentMethod;
       const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
-      console.log(res)
+      // console.log(res)
     } catch (error) {
       console.log(error)
     } finally{
-      setLoading(false)
+      setLoadingOrderCode(null);
     }
   }
 
   if (!ordersData) return <Loader />;
-  console.log({ordersData})
   return (
     <div className="h-full flex flex-col">
       <div className="md:h-[52px] flex flex-col md:flex-row md:justify-between md:items-center border-b border-[#E5E5E5] p-4">
@@ -416,8 +415,8 @@ const OrderList = () => {
                       <div className="w-full md:w-auto flex flex-col md:flex-row items-stretch md:items-center gap-3 md:ml-auto mt-3 md:mt-0">
                         {order.payment.status.toLowerCase() === UNPAID && (
                           <Button
-                            loading={loading}
-                            disabled={loading}
+                            loading={loadingOrderCode === order.code}
+                            disabled={loadingOrderCode === order.code}
                             onClick={() => handleRePayment(order.code, order.payment)}
                             className="w-full md:w-auto bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px] cursor-pointer"
                           >

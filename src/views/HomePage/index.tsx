@@ -14,7 +14,7 @@ import PromotionSection from "@/components/promotion/PromotionSection";
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
   const [products, setProducts] = useState<ProductInterface[]>([]);
-
+  const [hasMore, setHasMore] = useState(false);
   const [loadingPromotions, setLoadingPromotions] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -56,7 +56,10 @@ export default function HomePage() {
       setLoading(true);
       try {
         const res = await getProductList(1, 12);
-        setProducts(res?.data?.items ?? []);
+        const items = res?.data?.items ?? [];
+        const totalItems = res?.data?.total ?? 0;
+        setProducts(items);
+        setHasMore(totalItems >= 12);
       } catch (error) {
         console.error("Fetch egg products failed:", error);
       } finally {
@@ -95,7 +98,10 @@ export default function HomePage() {
             ? await getProductList(1, 12)
             : await getProductList(1, 12, categoryId);
 
-        setProducts(res?.data?.items ?? []);
+        const items = res?.data?.items ?? [];
+        const totalItems = res?.data?.total ?? 0;
+        setProducts(items);
+        setHasMore(totalItems >= 12);
       } catch (error) {
         console.error("Fetch egg products by category failed:", error);
       } finally {
@@ -132,6 +138,7 @@ export default function HomePage() {
                 isLoading={loading}
                 data={products}
                 onChangeCategory={setCategoryId}
+                hasMore={hasMore}
               />
             </section>
 
