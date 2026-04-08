@@ -62,14 +62,14 @@ const Footer = () => {
           </div>
 
           <div className="w-full lg:max-w-[260px] flex flex-col gap-6">
-            <div className="flex flex-col">
+            {/* <div className="flex flex-col">
               <h4 className="font-bold">Hỗ trợ thanh toán</h4>
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} />
                 <Image src={appImages.cod} alt="COD" width={45} height={25} />
               </div>
-            </div>
+            </div> */}
 
             <div className="hidden lg:flex flex-col gap-2">
               <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
