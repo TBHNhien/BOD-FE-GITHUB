@@ -4,15 +4,17 @@ import { Loader } from '@/components/loading/loading';
 import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { appImages } from '@/constants/appInfo';
-import { mapOrderStatus } from '@/constants/order';
-import { OrderDetailInterface } from '@/interface/order';
-import { calculateOrderPoint, formatDate, formatPrice, getPaymentIcon } from '@/lib/helper';
-import { RootState } from '@/redux/store/store';
+import { mapOrderStatus, UNPAID } from '@/constants/order';
+import { OrderDetailInterface, Payment } from '@/interface/order';
+import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
+import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import ProductOrder from './ProductOrder';
+import { Button } from '@/components/ui/button';
+import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 
 interface Props{
     orderCode: string
@@ -24,6 +26,7 @@ const OrderDetail = (props: Props) => {
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
+    const dispatch = useDispatch<AppDispatch>();
     const handleCopy = async (code) => {
         try {
             await navigator.clipboard.writeText(code);
@@ -81,10 +84,6 @@ const OrderDetail = (props: Props) => {
         return getFinalUnitPrice(item) * Number(item.quantity || 0);
     };
 
-    const getLineDiscount = (item: OrderDetailInterface['items'][number]) => {
-        return getUnitDiscount(item) * Number(item.quantity || 0);
-    };
-
     const subtotal = order.items.reduce((sum, item) => {
         return sum + getFinalLinePrice(item);
     }, 0);
@@ -96,6 +95,20 @@ const OrderDetail = (props: Props) => {
         total: subtotal,
         bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
+
+    const handleRePayment = async(orderCode: string, payment: Payment) => {
+        setLoading(true)
+        try {
+            const baseUrl = `${window.location.origin}/account?tab=orders`;
+            const paymentMethod = payment.paymentMethod;
+            const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
+            // console.log(res)
+        } catch (error) {
+            console.log(error)
+        } finally{
+            setLoading(false)
+        }
+    }
     return (
         <div className='w-full flex flex-col'>
             <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
@@ -130,7 +143,23 @@ const OrderDetail = (props: Props) => {
                     </div>
                 </div>
             </div>
-
+            {order.payment.status.toLowerCase() === UNPAID && (
+                <div className='p-4'>
+                    <div className='w-full border border-[#FACC15] bg-[#FEFCE8] py-3 px-4 flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between rounded-[8px]'>
+                        <p className="w-full md:w-[50%] text-sm font-medium text-[#0A0A0A]">
+                            Thanh toán trước ngày <span className='text-[#EB5E25]'>{getPaymentDeadline(order.createdTime)}</span>
+                        </p>
+                        <Button
+                            loading={loading}
+                            disabled={loading}
+                            onClick={() => handleRePayment(order.code, order.payment)}
+                            className="w-full md:w-auto bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px] cursor-pointer"
+                        >
+                            Thanh toán ngay
+                        </Button>
+                    </div>
+                </div>
+            )}
             <div className='w-full p-4'>
                 <OrderTimeline
                     status={mapOrderStatus(order.status)}

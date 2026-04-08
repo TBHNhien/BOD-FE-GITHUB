@@ -616,7 +616,7 @@ export const checkOutAsync = createAsyncThunk <
                     address: user?.defaultAddress?.fullAddress,
                     email: user?.email,
                     createdTime: new Date().toISOString(),
-                    expectedDeliveredTime: '',
+                    expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId
                 },
@@ -671,9 +671,8 @@ export const paymentAsync = createAsyncThunk<
                 redirectUrl: baseUrl,
                 cancelUrl: baseUrl
             }
-            console.log(payload)
             const res = await basket.payment(payload);
-            console.log(res);
+            // console.log(res);
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Lỗi Payment")
         } 

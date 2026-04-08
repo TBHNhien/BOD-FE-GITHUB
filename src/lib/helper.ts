@@ -564,3 +564,14 @@ export const maskEmail = (email: string): string => {
   const masked = localPart[0] + '***@' + domain
   return masked
 }
+
+export const getRankLabel = (rankName?: string) => {
+  const map: Record<string, string> = {
+    Silver: "Hạng Bạc",
+    Gold: "Hạng Vàng",
+    Platinum: "Hạng Bạch Kim",
+    Diamond: "Hạng Kim Cương",
+  };
+
+  return map[rankName || ""] || rankName || "Chưa có hạng";
+};
