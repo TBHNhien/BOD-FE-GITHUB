@@ -24,6 +24,13 @@ const OrderDetail = (props: Props) => {
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
+    const formatVnPhoneForDisplay = (phone?: string) => {
+        if (!phone) return '';
+        const raw = phone.trim().replace(/\s+/g, '');
+        if (raw.startsWith('+84')) return raw.slice(3);
+        if (raw.startsWith('0')) return raw.slice(1);
+        return raw;
+    };
     const handleCopy = async (code) => {
         try {
             await navigator.clipboard.writeText(code);
@@ -157,7 +164,7 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
+                        <p className='text-base font-normal text-[#737373]'>(+84) {formatVnPhoneForDisplay(order.shipping.phone)}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-8 h-8'>
