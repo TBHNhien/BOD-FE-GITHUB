@@ -83,11 +83,11 @@ export interface CartStorage {
 
 export interface PaymentMethodItem {
   id: number;
-  name: string;
+  name?: string;
   code: string;
-  icon: string;
-  isDefault: boolean;
-  isActive: boolean;
+  icon?: string;
+  isDefault?: boolean;
+  isActive?: boolean;
 }
 
 export interface TransportItem {

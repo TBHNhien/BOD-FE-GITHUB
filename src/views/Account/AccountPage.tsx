@@ -19,6 +19,7 @@ import Order from './components/Order/Order';
 import PersonalInfomation from './components/PersonalInfo/components/PersonalInfomation';
 import DeliveryAddress from './components/DeliveryAddress/DeliveryAddress';
 import Voucher from './components/Voucher/Voucher';
+import RatingRegulations from './components/Rating/RatingRegulations';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -129,7 +130,7 @@ const AccountPage = () => {
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
                         {/* {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>} */}
                         {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.RANKING && <div className='p-4'>Quy chế xếp hạng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.RANKING && <RatingRegulations />}
                         {currentTab === ACCOUNT_TABS.POINTS && <div className='p-4'>Lịch sử điểm thưởng (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.VOUCHER && <Voucher />}
                         {currentTab === ACCOUNT_TABS.NOTIFICATION && <div className='p-4'>Thông báo (Coming Soon)</div>}

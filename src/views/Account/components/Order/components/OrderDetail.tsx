@@ -24,9 +24,9 @@ const OrderDetail = (props: Props) => {
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
-    const handleCopy = async () => {
+    const handleCopy = async (code) => {
         try {
-            await navigator.clipboard.writeText(orderCode);
+            await navigator.clipboard.writeText(code);
 
             showCustomToast({
                 message: 'Đã copy mã đơn hàng',
@@ -120,8 +120,8 @@ const OrderDetail = (props: Props) => {
                     </div>
                     <span className='text-[#D4D4D8] hidden md:block md:order-2'>|</span>
                     <div className='flex items-center gap-2 order-1 md:order-3 mt-3 md:mt-0'>
-                        <span className='text-lg font-normal text-[#EB5E25]'>{orderCode}</span>
-                        <div className='w-5 h-5 cursor-pointer' onClick={handleCopy}>
+                        <span className='text-lg font-normal text-[#EB5E25]'>{order.code}</span>
+                        <div className='w-5 h-5 cursor-pointer' onClick={() => handleCopy(order.code)}>
                             <Image 
                                 src={appImages.iconCopy}
                                 alt='icon-calendar'
