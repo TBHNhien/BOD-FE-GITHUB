@@ -8,7 +8,9 @@ const Content3 = () => {
       <div className="relative hidden aspect-[16/9] w-full overflow-hidden lg:block">
         <Image
           src={appImages.blog3Banner}
-          alt={'Quả trứng của sự tử tế'}
+          alt={
+            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 1'
+          }
           fill
           priority
         />
@@ -16,7 +18,9 @@ const Content3 = () => {
       <div className="relative block aspect-[375/250] w-full overflow-hidden lg:hidden">
         <Image
           src={appImages.blog3BannerMobi}
-          alt={'Quả trứng của sự tử tế'}
+          alt={
+            'Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 2'
+          }
           fill
           priority
         />
@@ -91,7 +95,7 @@ const Content3 = () => {
                   <div className="absolute bottom-0 left-0 h-[118%] w-full">
                     <Image
                       src={appImages.blog3Container1}
-                      alt="Ông Nguyễn Văn Ngà"
+                      alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 3"
                       fill
                       priority
                       className="object-contain object-bottom"
@@ -150,7 +154,7 @@ const Content3 = () => {
             <div className="absolute -top-[23px] left-1/2 z-20 h-[47px] w-[64px] -translate-x-1/2">
               <Image
                 src={appImages.blog3paper}
-                alt="Pin Icon"
+                alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 4"
                 width={64}
                 height={47}
               />
@@ -158,14 +162,14 @@ const Content3 = () => {
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src={appImages.blog3bgcontent}
-                alt="Background Frame"
+                alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 5"
                 fill
                 priority
                 className="hidden sm:block"
               />
               <Image
                 src={appImages.blog3bgcontent1}
-                alt="Background Frame"
+                alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 6"
                 fill
                 priority
                 className="block sm:hidden"
@@ -188,7 +192,7 @@ const Content3 = () => {
           <div className="relative isolate overflow-hidden rounded-[5px]">
             <Image
               src={appImages.blog3Container2}
-              alt="VCCI đồng bằng sông Cửu Long"
+              alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 7"
               priority
               className="h-auto"
               width={1024}
@@ -252,7 +256,7 @@ const Content3 = () => {
           <div className="relative isolate overflow-hidden rounded-[5px]">
             <Image
               src={appImages.newsBannerC33}
-              alt="VCCI đồng bằng sông Cửu Long"
+              alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 8"
               priority
               className="h-auto"
               width={715}
@@ -318,7 +322,7 @@ const Content3 = () => {
               <div className="absolute bottom-0 left-0 h-[100%] w-full lg:h-[200%]">
                 <Image
                   src={appImages.blog3Container3}
-                  alt="Phạm Thị Huân - Mebi Farm"
+                  alt="Nơi gà được nghe nhạc, ở máy lạnh ăn thức ăn thuần chay - Hình 9"
                   fill
                   priority
                   className="object-contain object-bottom"
