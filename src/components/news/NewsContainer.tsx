@@ -45,12 +45,12 @@ const NewsContainer = (props: Props) => {
                 time={bannerTime}
                 role={bannerRole}
             />
-            <div className='min-h-[100vh] container-page my-3 flex gap-2'>
-                <div className='flex-1 flex flex-col min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
+            <div className='min-h-[100vh] container-page my-3 flex flex-col md:flex-row gap-2'>
+                <div className='flex-1 min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
                     <div>
                         {children}
                     </div>
-                    <div className='min-h-[456px] flex flex-col gap-3 w-full p-4'>
+                    {/* <div className='min-h-[456px] flex flex-col gap-3 w-full p-4'>
                         <div className='flex gap-3'>
                             <h3 className='font-bold text-base text-[#737373]'>Chia sẻ: </h3>
                             <div className='flex gap-2'>
@@ -96,9 +96,9 @@ const NewsContainer = (props: Props) => {
                         <div className='mt-3'>
                             <LeadForm />
                         </div>
-                    </div>
+                    </div> */}
                 </div>
-                <div className='w-[28%]'>
+                <div className='w-full md:w-[28%]'>
                     <div className='bg-white w-full rounded-[8px] flex flex-col'>
                         <div className='h-[56px] w-full border-b p-4'>
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
