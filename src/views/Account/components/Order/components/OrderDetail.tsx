@@ -7,6 +7,7 @@ import { appImages } from '@/constants/appInfo';
 import { mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
+import { formatVnPhoneForDisplay } from '@/lib/utils';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -26,13 +27,6 @@ const OrderDetail = (props: Props) => {
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
-    const formatVnPhoneForDisplay = (phone?: string) => {
-        if (!phone) return '';
-        const raw = phone.trim().replace(/\s+/g, '');
-        if (raw.startsWith('+84')) return raw.slice(3);
-        if (raw.startsWith('0')) return raw.slice(1);
-        return raw;
-    };
     const dispatch = useDispatch<AppDispatch>();
     const handleCopy = async (code) => {
         try {

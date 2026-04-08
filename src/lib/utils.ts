@@ -56,6 +56,14 @@ export const formatPhoneNumber = (phone: string) => {
   return `+${countryCode} ${restNumber}`;
 };
 
+export const formatVnPhoneForDisplay = (phone?: string) => {
+  if (!phone) return ''
+  const raw = phone.trim().replace(/\s+/g, '')
+  if (raw.startsWith('+84')) return raw.slice(3)
+  if (raw.startsWith('0')) return raw.slice(1)
+  return raw
+}
+
 export const capitalizeFirstLetter = (str: string): string => {
   if (!str) return ''
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase()
