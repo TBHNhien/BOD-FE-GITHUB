@@ -36,17 +36,6 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
         window.location.href = newPath;
     };
 
-    const navLinks = [
-        { href: "/about", label: t('green_farm') },
-        { href: "/food", label: t('healthy_food') },
-        { href: "/news", label: t('news') },
-        { href: "/contact", label: t('contact') },
-        // { href: "/nutrition", label: t('nutrition') },
-        // { href: "/distributor", label: t('distributor') },
-        // { href: "/partner", label: t('partner') },
-        // { href: "/career", label: t('recruitment') },
-    ];
-
     return (
         <AnimatePresence>
             {open && (
@@ -76,34 +65,38 @@ export default function AboutHeaderSidebar({ open, onOpenChange }: AboutHeaderSi
 
                             <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
                                 <nav className="flex flex-col gap-1">
-                                    <button
+                                    <Link
+                                        href={`/${locale}/about?section=quy-mo-trang-trai`}
                                         onClick={() => {scrollToId('quy-mo-trang-trai'); onOpenChange(false); }}
                                         className="text-left items-start py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                         border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                     >
                                         {t('green_farm')}
-                                    </button>
-                                    <button
+                                    </Link>
+                                    <Link
+                                        href={`/${locale}/about?section=san-pham-trung-mebi-egg-5`}
                                         onClick={() => {scrollToId('san-pham-trung-mebi-egg-5'); onOpenChange(false); }}
                                         className="text-left py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                         border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                     >
                                         {t('healthy_food')}
-                                    </button>
+                                    </Link>
                                     <Link
                                         href="/media-news"
+                                        onClick={() => onOpenChange(false)}
                                         className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                             border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                         >
                                         {t('news')}
                                     </Link>
-                                    <button
+                                    <Link
+                                        href="#"
                                         onClick={() => {scrollToId('partner-mebifarm'); onOpenChange(false); }}
                                         className="text-left py-2 px-4 rounded-[8px] text-[#EB5E25] font-medium text-[14px] transition-all duration-200 
                                             border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                         >
                                         {t('contact')}
-                                    </button>
+                                    </Link>
 
                                     <div className="my-2 border-t border-gray-100" />
                                     <div className="py-2 px-4 flex items-center justify-between">

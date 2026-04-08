@@ -1,20 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Button } from '@/components/ui/button';
 import { appImages, appVideo } from '@/constants/appInfo';
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRef, useState } from "react";
 import { blogMockData } from './data';
-import { useSearchParams } from 'next/navigation'
 
 const News = () => {
     const locale = useLocale();
     const [showMore, setShowMore] = useState(false);
-    const searchParams = useSearchParams()
-    const isFromApp = searchParams.get('from_app') === '1'
 
     const previewBlogs = blogMockData.slice(0, 5);
     const moreBlogs = blogMockData.slice(5);
@@ -63,9 +60,7 @@ const News = () => {
     };
     return (
         <div className='w-full'>
-            <div className={`w-full relative z-10 h-[260px] md:h-[400px] flex flex-col ${
-                !isFromApp ? 'mt-[64px] md:mt-[100px]' : ''
-            }`}>
+            <div className={`w-full relative z-10 h-[260px] md:h-[400px] flex flex-col mt-[64px] md:mt-[100px]`}>
                 <div className='w-full h-[45%] relative overflow-hidden'>
                     <video
                         className='w-full h-full object-cover'

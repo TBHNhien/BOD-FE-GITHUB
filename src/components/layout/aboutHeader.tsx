@@ -176,10 +176,6 @@ export default function AboutHeader() {
                                 >
                                 {t('healthy_food')}
                             </button>
-                            {/* <Link href="/about">{t('green_farm')}</Link>
-                            <Link href="/food">{t('healthy_food')}</Link> */}
-                            {/* <Link href="/nutrition">{t('nutrition')}</Link>
-                            <Link href="/contact">{t('contact')}</Link> */}
                         </nav>
                     </div>
 
@@ -217,9 +213,6 @@ export default function AboutHeader() {
                                 {t('contact')}
                             </button>
 
-                            {/* <Link href="/distributor">{t('distributor')}</Link> */}
-                            {/* <Link href="/partner">{t('partner')}</Link> */}
-                            {/* <Link href="/career">{t('recruitment')}</Link> */}
                             <Link
                                 href="/"
                                 className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#EB5E25] bg-white px-4 py-2 text-[#EB5E25] shadow-sm transition hover:bg-[#EB5E25]/10"
