@@ -156,7 +156,13 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="relative flex max-h-[90vh] w-full max-w-[572px] flex-col gap-4 overflow-hidden rounded-[10px] bg-white p-6 shadow-lg">
+               <div className="relative flex max-h-[90vh] w-full max-w-[450px] flex-col gap-4 overflow-hidden rounded-[10px] bg-white p-4 shadow-lg">
+                {deleteModalOpen && (
+                    <div
+                      className="absolute inset-0 rounded-[8px] bg-[rgba(0,0,0,0.5)]"
+                      aria-hidden
+                    />
+                  )}
                 <div className="">
                   <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                     Chọn địa chỉ nhận hàng của bạn
