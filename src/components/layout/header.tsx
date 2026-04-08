@@ -133,7 +133,7 @@ export default function Header() {
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
         {isMobile ? (
           <div className="w-full">
-            <div className="w-full px-4 py-2 flex items-center justify-between gap-3 border-b border-[#E5E5E5]">
+            <div className="w-full px-4 py-2 flex items-center justify-between gap-3 border-b border-[#E5E5E5] shrink-0">
               <Link href="/" className="cursor-pointer">
                 <Image
                   alt="logo"
@@ -147,7 +147,7 @@ export default function Header() {
                     href="/about"
                     className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25]  py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
                   >
-                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                    <span className="text-[12px] relative z-10 group-hover:text-white transition-colors duration-300">
                       Khám phá Mebi Farm
                     </span>
                   </Link>
