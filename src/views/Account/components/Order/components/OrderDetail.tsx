@@ -209,7 +209,7 @@ const OrderDetail = (props: Props) => {
                                 className="object-contain"
                             />
                         </div>
-                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Thanh toán khi nhận hàng</p>
+                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Chuyển khoản ngân hàng</p>
                     </div>
                     {/* <div className='flex items-center gap-1 bg-[#EEFCF3] font-normal text-[#028037] w-[293px] text-base rounded-[12px] justify-center p-3'>
                        Giới thiệu bởi: <span className='font-bold'>CTV Nguyễn Văn Tuấn</span>
