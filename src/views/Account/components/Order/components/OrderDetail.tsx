@@ -189,7 +189,7 @@ const OrderDetail = (props: Props) => {
                         <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-8 h-8'>
+                        <div className='w-6 h-6'>
                             <Image 
                                 src={appImages.mapCart}
                                 alt='icon-calendar'
