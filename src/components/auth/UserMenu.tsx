@@ -39,7 +39,7 @@ export default function UserMenu(props: Props) {
 
     const trigger = (
         <div
-            className="h-10 w-10 cursor-pointer overflow-hidden rounded-[8px]"
+            className="h-8 w-8 md:h-10 md:w-10 cursor-pointer overflow-hidden rounded-[8px]"
             onClick={() => setOpen((prev) => !prev)}
         >
             <Image

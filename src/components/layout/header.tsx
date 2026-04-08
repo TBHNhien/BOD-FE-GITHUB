@@ -133,8 +133,8 @@ export default function Header() {
       <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
         {isMobile ? (
           <div className="w-full">
-            <div className="w-full px-3 py-2 flex items-center justify-between gap-2 border-b border-[#E5E5E5]">
-              <Link href="/" className="cursor-pointer shrink-0">
+            <div className="w-full px-4 py-2 flex items-center justify-between gap-3 border-b border-[#E5E5E5] shrink-0">
+              <Link href="/" className="cursor-pointer">
                 <Image
                   alt="logo"
                   src={appImages.logoMebiFarm}
@@ -142,22 +142,22 @@ export default function Header() {
                   height={40}
                 />
               </Link>
-              <div className="flex items-center gap-4 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <Link
                     href="/about"
-                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-2 rounded-[8px] border border-[#EB5E25] overflow-hidden"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25]  py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
                   >
                     <span className="text-[12px] relative z-10 group-hover:text-white transition-colors duration-300">
                       Khám phá Mebi Farm
                     </span>
                   </Link>
-                <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button>
                 {!isAffiliatePage && (
                   auth ? (
-                    <div ref={cartRef} className="relative w-10 h-10">
-                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    <div ref={cartRef} className="relative w-8 h-8">
+                      <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                         <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                       </Link>
                       {cartItem.length > 0 && (
@@ -208,7 +208,7 @@ export default function Header() {
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                   </div>
-                  <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                  <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
                    {auth?.defaultAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
@@ -216,7 +216,7 @@ export default function Header() {
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                        className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
                       </Button>
@@ -224,7 +224,7 @@ export default function Header() {
                   ) : (
                     <Button
                       onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                     >
                       Thêm địa chỉ
                     </Button>
