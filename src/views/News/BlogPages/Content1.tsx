@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 const Content1 = () => {
   return (
-    <div className="mt-[64px] flex flex-col gap-0 md:gap-8 md:pb-[80px] lg:mt-[100px]">
+    <div className="mt-[64px] flex flex-col gap-0 md:gap-8 md:pb-[80px] lg:mt-[100px] text-justify">
       <div className="relative aspect-[16/9] w-full ">
         <Image
           src={appImages.bannerBlog1}
@@ -16,10 +16,7 @@ const Content1 = () => {
 
       <div className="flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0">
         <p className="max-w-[640px] p-4 text-base  font-bold italic leading-6 md:p-0">
-          Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên
-          đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng
-          sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ
-          phần Mebi Farm. Farm.
+          Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.
         </p>
         <p className="max-w-[640px] p-4 pt-0 text-base font-normal leading-6 md:p-0">
           Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái –
@@ -30,7 +27,7 @@ const Content1 = () => {
         </p>
 
         <div className="relative flex w-full flex-col justify-center md:flex-row">
-          <div className="flex  max-w-[640px] flex-col gap-4 p-4 md:p-0">
+          <div className="flex max-w-[640px] flex-col gap-4 p-4 2xl:p-0">
             <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-lg font-bold leading-7 text-transparent md:whitespace-pre-line md:text-[36px] md:leading-10">
               {`Giới Thiệu Mô Hình\nNông Nghiệp Công Nghệ Cao\n- Quản Trị Minh Bạch`}
             </h3>
@@ -38,7 +35,7 @@ const Content1 = () => {
               <p className="text-base font-normal leading-6">
                 Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:
               </p>
-              <ul className="ml-6 list-disc text-left text-base leading-6">
+              <ul className="ml-6 list-disc text-base leading-6 text-justify">
                 <li>
                   <span className='font-bold'>Mô hình trang trại công nghệ cao:</span> Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm.
                 </li>
@@ -55,11 +52,11 @@ const Content1 = () => {
             </div>
           </div>
 
-          <div className="overflow-hidden md:absolute md:bottom-0 md:right-0 md:h-[380px] md:w-[400px]">
+          <div className="overflow-hidden 2xl:absolute 2xl:bottom-0 2xl:right-0 md:h-[380px] md:w-[400px]">
             <Image
               src={appImages.image1Blog1}
               alt="Mebi Farm"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
         </div>
@@ -104,7 +101,7 @@ const Content1 = () => {
                   <p className="text-start text-base font-normal leading-6">
                     Tại buổi làm việc, hai bên đã đi sâu thảo luận về vai trò then chốt của doanh nghiệp trong việc hiện thực hóa các mục tiêu phát triển kinh tế khu vực:
                   </p>
-                  <ul className="ml-6 list-disc text-left text-base leading-6">
+                  <ul className="ml-6 list-disc text-left text-base leading-6 text-justify">
                     <li>
                       <span className='font-bold'>Xây dựng chuẩn mực nông nghiệp mới:</span> Tiên phong tham gia thiết lập các tiêu chuẩn sản xuất hiện đại, đáp ứng yêu cầu khắt khe của thị trường.
                     </li>
