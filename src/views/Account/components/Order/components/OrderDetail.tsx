@@ -7,6 +7,7 @@ import { appImages } from '@/constants/appInfo';
 import { mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
+import { formatVnPhoneForDisplay } from '@/lib/utils';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -186,7 +187,7 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
+                        <p className='text-base font-normal text-[#737373]'>(+84) {formatVnPhoneForDisplay(order.shipping.phone)}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
                         <div className='w-6 h-6'>
