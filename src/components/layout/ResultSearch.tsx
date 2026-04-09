@@ -108,7 +108,7 @@ const ResultSearch = ({
             </p>
           </div>
 
-          <div className="max-h-[360px] overflow-y-auto">
+          <div className="max-h-[450px] overflow-y-auto">
             {isLoading ? (
               <div className="flex flex-1 items-center justify-center">
                 <Loader />
