@@ -33,12 +33,12 @@ const OriginOfDream = () => {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover opacity-20"
+        className="absolute inset-0 h-full w-full object-cover"
       >
         <source src={appVideo.SkyVideo} type="video/mp4" />
       </video>
 
-      <div className="blog-container relative flex h-fit flex-col gap-8 !p-4  md:p-8">
+      <div className="blog-container relative flex h-fit flex-col gap-8 p-4">
         <div className="flex justify-between gap-4 rounded-[16px] bg-[#FFFFFF] p-4 lg:hidden">
           <div className="text-md flex flex-col gap-6 leading-6 text-[#0F172A]">
             <AnimatePresence mode="wait">
@@ -130,7 +130,7 @@ const OriginOfDream = () => {
           </div>
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:block z-10 bg-white p-8 rounded-[16px]">
           <div className="flex md:mb-8">
             {(['dream', 'vision'] as const).map((tab) => (
               <button
@@ -219,7 +219,7 @@ const OriginOfDream = () => {
         </div>
       </div>
       <div
-        className="h-[67px] w-full bg-cover bg-center md:aspect-[1920/344] md:h-auto"
+        className="h-[67px] z-10 w-full bg-cover bg-center md:aspect-[1920/344] md:h-auto"
         style={{
           backgroundImage: `url(${appImages.homeMebifarm.src})`,
         }}
