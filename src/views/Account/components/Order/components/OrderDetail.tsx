@@ -7,6 +7,7 @@ import { appImages } from '@/constants/appInfo';
 import { mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
+import { formatVnPhoneForDisplay } from '@/lib/utils';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -186,10 +187,10 @@ const OrderDetail = (props: Props) => {
                                 alt='icon-calendar'
                             />
                         </div>
-                        <p className='text-base font-normal text-[#737373]'>(+84) {order.shipping.phone}</p>
+                        <p className='text-base font-normal text-[#737373]'>(+84) {formatVnPhoneForDisplay(order.shipping.phone)}</p>
                     </div>
                     <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-8 h-8'>
+                        <div className='w-6 h-6'>
                             <Image 
                                 src={appImages.mapCart}
                                 alt='icon-calendar'
@@ -209,7 +210,7 @@ const OrderDetail = (props: Props) => {
                                 className="object-contain"
                             />
                         </div>
-                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Thanh toán khi nhận hàng</p>
+                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Chuyển khoản ngân hàng</p>
                     </div>
                     {/* <div className='flex items-center gap-1 bg-[#EEFCF3] font-normal text-[#028037] w-[293px] text-base rounded-[12px] justify-center p-3'>
                        Giới thiệu bởi: <span className='font-bold'>CTV Nguyễn Văn Tuấn</span>

@@ -3,7 +3,7 @@ import { appImages } from '@/constants/appInfo'
 
 const Content4 = () => {
   return (
-    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
+    <div className="mt-[64px] flex flex-col lg:mt-[100px] text-justify">
       <div className="relative aspect-[16/9] w-full ">
         <Image src={appImages.bannerBlog4} alt={'Mebi Farm '} fill priority />
       </div>
@@ -27,15 +27,15 @@ const Content4 = () => {
         <Image
           src={appImages.image3Blog4}
           alt="Mebi Farm"
-          className="h-[68px] w-[64px] object-cover md:h-[262px] md:w-[244px]"
+          className="h-[102px] w-[95px] object-cover md:h-[178px] md:w-[166px]"
         />
-        <h3 className="absolute text-center font-calistoga text-[16px] leading-7 text-[#028037] md:text-[50px] md:leading-[105px]">
+        <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
           3 Năm Giữ Vững Vị Thế “Doanh Nghiệp Xanh”
         </h3>
       </div>
 
       <div className="flex items-center justify-center p-4 md:py-6">
-        <div className="flex max-w-[640px] flex-col gap-4">
+        <div className="flex max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
           <p>
             Việc Mebipha 3 năm liên tiếp được vinh danh &quot;Doanh nghiệp
             Xanh&quot; là minh chứng đanh thép cho thấy đây không phải là một
@@ -45,7 +45,7 @@ const Content4 = () => {
           </p>
           <p>
             Trong bối cảnh ngành nông nghiệp, chăn nuôi và thú y đang đối mặt
-            với những thách thức bủa vây về môi trường, an toàn thực phẩm và các
+            với những thách thức bủa vây về môi trường, an toàn thực phẩm và các  
             rào cản khắt khe từ tiến trình hội nhập, Mebipha đã chọn cho mình
             một lối đi riêng: khó khăn hơn nhưng vững chãi hơn. Doanh nghiệp xác
             định lấy thượng tôn pháp luật làm nền tảng, khoa học công nghệ làm
@@ -87,15 +87,15 @@ const Content4 = () => {
           <Image
             src={appImages.image5Blog4}
             alt="Mebi Farm"
-            className="h-[68px] w-[70px] object-cover md:h-[262px] md:w-[269px]"
+            className="h-[102px] w-[105px] object-cover md:h-[178px] md:w-[182px]"
           />
-          <h3 className="absolute text-center font-calistoga text-[16px] leading-[27px] text-[#028037] md:text-[50px] md:leading-[105px]">
+          <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
             Triết Lý “Real Farm - Real Food&quot;
           </h3>
         </div>
 
         <div className="flex items-center justify-center p-4 md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4">
+          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
             <p>
               Được đầu tư bài bản như một biểu mẫu trang trại chăn nuôi công
               nghệ cao, Mebi Farm chính là sự hiện thực hóa sống động cho chiến
@@ -144,15 +144,26 @@ const Content4 = () => {
         style={{
           backgroundImage: `url(${appImages.bg2Blog4.src}), linear-gradient(to bottom, #ffffff, #E5FFEC)`,
         }}
-        className="bg-cover bg-no-repeat pb-[100px] pt-4 xl:pb-[700px] xl:pt-[232px]"
+        className="bg-cover bg-no-repeat pb-[100px] xl:pb-[700px]"
       >
+        <div className="flex items-center justify-center p-4 md:py-6">
+          <div className="flex max-w-[640px] flex-col md:gap-4 gap-2">
+            <p>
+              Hệ thống vận hành được thiết kế đồng bộ để đảm bảo mỗi sản phẩm đầu ra không chỉ chạm đến các tiêu chuẩn khắt khe của thị trường, mà còn đáp ứng trọn vẹn kỳ vọng ngày càng cao của xã hội về một nền thực phẩm an toàn, minh bạch và đầy trách nhiệm.
+            </p>
+            <p>
+              Việc Mebi Farm lần đầu tham dự và ngay lập tức được vinh danh là Doanh nghiệp Xanh chính là minh chứng đanh thép cho một tư duy làm nông nghiệp nghiêm túc và bài bản. Thành quả này không chỉ ghi nhận nỗ lực của doanh nghiệp, mà còn khẳng định hướng đi đúng đắn trong việc kiến tạo những giá trị thực chất cho cộng đồng.
+            </p>
+          </div>
+        </div>
+
         <div className="relative flex items-center justify-center md:py-[36px]">
           <Image
             src={appImages.image8Blog4}
             alt="Mebi Farm"
-            className="h-[70px] w-[70px] object-cover md:h-[262px] md:w-[267px]"
+            className="h-[102px] w-[103px] object-cover md:h-[178px] md:w-[181px]"
           />
-          <h3 className="absolute text-center font-calistoga text-[16px] leading-[27px] text-[#028037] md:text-[50px] md:leading-[105px]">
+          <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
             Kiến tạo hệ sinh thái nông nghiệp <br /> Tuần hoàn và trách nhiệm
           </h3>
         </div>
@@ -186,7 +197,7 @@ const Content4 = () => {
         </div>
 
         <div className="flex items-center justify-center pb-[36px] pt-6 text-white md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4">
+          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
             <p>
               Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
               tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
@@ -223,7 +234,7 @@ const Content4 = () => {
             alt="Mebi Farm"
             className="rounded-[16px] object-cover mt-[-100px]"
           />
-          <div className="mt-4 flex flex-col gap-4">
+          <div className="mt-4 flex flex-col gap-4 md:leading-6 text-sm leading-5">
             <p>
               Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
               tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và

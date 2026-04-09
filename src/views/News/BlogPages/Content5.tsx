@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 const Content5 = () => {
   return (
-    <div className="mt-[64px] flex flex-col ">
+    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
           <div className="relative aspect-[16/9] w-full ">
             <Image src={appImages.bannerBlog5} alt={'Mebifarm'} fill priority />
           </div>
