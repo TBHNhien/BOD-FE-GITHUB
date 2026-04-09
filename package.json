@@ -1,6 +1,6 @@
 {
-  "name": "trip-mego",
-  "version": "0.1.8",
+  "name": "mebifarm",
+  "version": "1.0.2",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3008",
