@@ -1,4 +1,5 @@
 import { appImages } from "@/constants/appInfo";
+import { TabKeyRating } from "../compoents/RatingTab";
 
 export const getRankBackground = (rankName?: string) => {
     const normalizedRank = rankName?.trim().toLowerCase();
@@ -14,5 +15,15 @@ export const getRankBackground = (rankName?: string) => {
             return appImages.diamond;
         default:
             return appImages.silver;
+    }
+};
+
+export const getTabRankName = (tab: TabKeyRating) => {
+    switch (tab) {
+        case 'sliver': return 'Silver';
+        case 'gold': return 'Gold';
+        case 'platium': return 'Platinum'; 
+        case 'diamond': return 'Diamond';
+        default: return '';
     }
 };
