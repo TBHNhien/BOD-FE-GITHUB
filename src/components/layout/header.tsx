@@ -1,28 +1,28 @@
 'use client';
 
+import { getProductList } from "@/actions/product";
 import { appImages } from "@/constants/appInfo";
+import { useDebounce } from "@/hook/useDebounce";
 import { useIsMobile } from "@/hook/useIsMobile";
+import { User } from "@/interface/auth";
+import { ProductInterface } from "@/interface/product";
+import { getSelectedAddress } from "@/lib/helper";
+import { logoutUser } from "@/redux/store/slices/auth/auth.action";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { Bell, ShoppingCart } from "lucide-react";
+import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import UserMenu from "../auth/UserMenu";
-import { signOut } from "next-auth/react";
-import { logOut } from "@/redux/store/slices/auth/authSlice.reducer";
-import { User } from "@/interface/auth";
 import { useEffect, useRef, useState } from "react";
-import { getSelectedAddress } from "@/lib/helper";
+import { useDispatch, useSelector } from "react-redux";
 import AddressModal from "../address/AddressModal";
-import { Button } from "../ui/button";
 import UpdateAddressModal from "../address/UpdateAddressModal";
-import { logoutUser } from "@/redux/store/slices/auth/auth.action";
-import { getProductList } from "@/actions/product";
+import UserMenu from "../auth/UserMenu";
+import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
-import { useDebounce } from "@/hook/useDebounce";
-import { ProductInterface } from "@/interface/product";
+import { useSearchParams } from "next/navigation";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -43,6 +43,12 @@ export default function Header() {
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
+
+  const searchParams = useSearchParams();
+  const fromApp = searchParams.get("from_app") === "1";
+  const platform = searchParams.get("platform"); 
+
+  const isAppView = fromApp && !!platform;
   const total = cartItem.length;
   const address = getSelectedAddress();
 
@@ -128,7 +134,7 @@ export default function Header() {
     }
   }
 
-  return (
+  return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
         {isMobile ? (
@@ -416,5 +422,25 @@ export default function Header() {
         onClose={() => setOpenUpdateAddressModal(false)}
       />
     </>
+  ) : (
+    <header className="w-full bg-white border-b border-[#E5E5E5]">
+      <div className="w-full px-4 py-2 flex items-center justify-between">
+        <Link href="/">
+          <Image
+            src={appImages.logoMebiFarm}
+            alt="logo"
+            width={40}
+            height={40}
+          />
+        </Link>
+
+        <Link
+          href="/about"
+          className="text-[#EB5E25] border border-[#EB5E25] px-3 py-1 rounded-[8px] text-sm font-medium"
+        >
+          Khám phá Mebi Farm
+        </Link>
+      </div>
+    </header>
   )
 }
