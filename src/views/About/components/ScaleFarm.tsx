@@ -17,12 +17,13 @@ const ScaleFarm = () => {
     const daily = useCountUp(1000000, 1500, 0, isInView)
     const invest = useCountUp(1500, 1500, 0, isInView)
     return (
-        <div ref={ref} className='w-full bg-white md:p-10 blog-container'>
-            <div className='flex flex-col items-center py-5 justify-between'>
+        <div ref={ref} className='w-full bg-white blog-container'>
+            <div className='flex flex-col items-center py-4 md:py-10 justify-between'>
                 <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[24px] leading-8 md:text-[38px] md:leading-[46px]">
                     {t('title')}
                 </h3>
-                <div className='w-full flex flex-col lg:flex-row h-[693px] lg:h-full items-center justify-between rounded-2xl py-10 px-10 lg:px-20 border border-[#028037]'>
+                <div className='w-full flex flex-col xl:flex-row lg:h-full items-center justify-center gap-10 xl:gap-8 rounded-2xl py-10 px-10 border border-[#028037] bg-[#FBFEFC]'>
+                  <div className="gap-10 md:gap-20 xl:gap-8 flex flex-col md:flex-row">
                     <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1 items-center'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
@@ -68,6 +69,8 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('laying_hen')}</p>
                     </div>
+                  </div>
+                  <div className="gap-10 md:justify-between xl:gap-8 flex flex-col md:flex-row">
                     <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1'>
                             <h3 className='capitalize bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
@@ -94,6 +97,7 @@ const ScaleFarm = () => {
                         </div>
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('total_investment')}</p>
                     </div>
+                  </div>
                 </div>
             </div>
         </div>

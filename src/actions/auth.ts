@@ -70,6 +70,10 @@ class AuthenticationApi {
         const response = await callApi(url, data, 'put')
         return response.data
     }
+    getMyRank = async() => {
+        const url = `${ApiRouters.MY_RANK}`;
+        return await callApi(url);
+    }
     getRanks = async() => {
         const url = `${ApiRouters.RANK}`;
         return await callApi(url);

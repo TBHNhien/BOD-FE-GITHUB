@@ -2,25 +2,31 @@
 import { appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import RatingTabs, { TabKeyRating } from './compoents/RatingTab'
 import { AnimatePresence, motion } from 'framer-motion'
-import { getRankBackground } from './helper/rating'
+import { getRankBackground, getTabRankName } from './helper/rating'
 import { Button } from '@/components/ui/button'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Gift } from 'lucide-react'
 import ScoreRange from '@/components/ui/score-range'
 import { User } from '@/interface/auth'
 import { formatDate, getRankLabel } from '@/lib/helper'
+import RankTabContent from './compoents/RankTabContent'
+import authenticationapi from '@/actions/auth'
+import { Rank } from './types'
+import { showCustomToast } from '@/components/toast/CustomToast'
 
 const RatingRegulations = () => {
-    const user:User = useSelector((state: RootState) => state.auth.user);
+    const [rankData, setRankData] = useState<Rank[] | null>(null);
+    const user:User = useSelector((state: RootState) => state.auth.user);    
     const currentRank = user?.rank?.currentRank;
     const nextRank = user?.rank?.nextRank;
     const currentPoint = user?.rank?.point ?? 0;
     const nextRankRequiredPoint = nextRank?.requiredPoint ?? currentPoint;
     const pointToLevelup = user?.rank?.pointToLevelup ?? 0;
-    // const freePoint = user?.rank?.freePoint ?? 0;
+    const freePoint = user?.rank?.freePoint ?? 0;
+    const point = user?.rank?.point ?? 0;
     const downRankDate = user?.rank?.downRankDate;
 
     const progressMax = nextRank ? nextRankRequiredPoint : Math.max(currentPoint, 1);
@@ -33,6 +39,24 @@ const RatingRegulations = () => {
         setActiveTab(tab);
     
     };
+
+    useEffect(() => {
+        const fetchRankData = async () => {
+            try {
+                const rankRes = await authenticationapi.getRanks();
+                setRankData(rankRes.data);
+            } catch (error) {
+                showCustomToast({
+                    message: error.message || 'Có lỗi xảy ra khi lấy dữ liệu xếp hạng',
+                    type: 'error',
+                })
+            }
+        };
+        fetchRankData();
+    }, [])
+
+    const activeRankData = rankData?.find((rank) => rank.name === getTabRankName(activeTab));
+
     const currentRankName = user?.rank?.currentRank?.name;
     const rankBackground = getRankBackground(currentRankName);
     return (
@@ -44,7 +68,7 @@ const RatingRegulations = () => {
             </div>
             <div className='pt-4 px-4'>
                 <div className='rounded-full w-fit flex gap-1 items-center justify-center py-2 px-4 border border-[#FBBF24] bg-[#FEF3C7]'>
-                    <span className='text-base font-bold text-[#D97706]'>500</span>
+                    <span className='text-base font-bold text-[#D97706]'>{freePoint}</span>
                     <Image 
                         src={appImages.lllustrations}
                         alt='lllustrations'
@@ -93,20 +117,20 @@ const RatingRegulations = () => {
                         <div className='px-4 my-2'>
                             <ScoreRange value={progressValue} max={progressMax} />
                         </div>
-                        <p className='text-[#737373] text-xs px-4 font-normal'>80 điểm sẽ hết hạn vào ngày 15/03/2026</p>
-                        <Button
+                        <p className='text-[#737373] text-xs px-4 font-normal'>{point} điểm sẽ hết hạn vào ngày {formatDate(downRankDate)}</p>
+                        {/* <Button
                             className='flex bg-transparent hover:bg-transparent !py-0 justify-end'
                         >
-                            <p>Xem ưu đãi</p>
-                            <ChevronRight stroke='#EB5E25' className='ml-3'/>
-                        </Button>
+                            <p className='text-[#EB5E25]'>Xem ưu đãi</p>
+                            <ChevronRight stroke='#EB5E25' className='ml-2'/>
+                        </Button> */}
                     </div>
                 </div>
                 <p className='text-sm font-normal mt-3 text-[#737373]'>Thứ hạng sẽ được cập nhật lại sau: <span className='font-bold'>{formatDate(downRankDate)}</span></p>
                 <div className='pt-6 border-b border-b-[#E5E5E5]'/>
             </div>
             <div className='flex flex-col gap-3 px-4 pb-4'>
-                <h3 className='text-base font-bold text-[#0A0A0A]'>Ưư đãi theo quyền hạng</h3>
+                <h3 className='text-base font-bold text-[#0A0A0A]'>Ưu đãi theo quyền hạng</h3>
                 <Image 
                     src={appImages.posterRank}
                     alt='poster'
@@ -115,59 +139,21 @@ const RatingRegulations = () => {
             <div className='px-4'>
                 <div className='w-full'>
                     <RatingTabs activeTab={activeTab} onChange={handleTabChange}/>
-                    <div className="w-full my-3 overflow-hidden">
+                    <div className="w-full my-4 overflow-hidden">
                         <AnimatePresence mode="wait">
-                            {activeTab === "sliver" && (
-                                <motion.div
-                                    key="sliver"
-                                    initial={{ opacity: 0, y: 16 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -16 }}
-                                    transition={{ duration: 0.25, ease: "easeOut" }}
-                                    className="w-full min-h-[500px] rounded-[8px] border p-4"
-                                >
-                                    Content hạng Bạc
-                                </motion.div>
-                            )}
-
-                            {activeTab === "gold" && (
-                                <motion.div
-                                    key="gold"
-                                    initial={{ opacity: 0, y: 16 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -16 }}
-                                    transition={{ duration: 0.25, ease: "easeOut" }}
-                                    className="w-full min-h-[500px] rounded-[8px] border p-4"
-                                >
-                                    Content hạng Vàng
-                                </motion.div>
-                            )}
-
-                            {activeTab === "platium" && (
-                                <motion.div
-                                    key="platium"
-                                    initial={{ opacity: 0, y: 16 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -16 }}
-                                    transition={{ duration: 0.25, ease: "easeOut" }}
-                                    className="w-full min-h-[500px] rounded-[8px] border p-4"
-                                >
-                                    Content hạng Bạch Kim
-                                </motion.div>
-                            )}
-
-                            {activeTab === "diamond" && (
-                                <motion.div
-                                    key="diamond"
-                                    initial={{ opacity: 0, y: 16 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -16 }}
-                                    transition={{ duration: 0.25, ease: "easeOut" }}
-                                    className="w-full min-h-[500px] rounded-[8px] border p-4"
-                                >
-                                    
-                                </motion.div>
-                            )}
+                            <motion.div
+                                key={activeTab}
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -16 }}
+                                transition={{ duration: 0.25, ease: "easeOut" }}
+                                className="w-full min-h-[500px] rounded-[8px]"
+                            >
+                                <RankTabContent 
+                                    privileges={activeRankData?.privileges || ""}
+                                    upgradeConditions={activeRankData?.upgradeConditions || ""}
+                                />
+                            </motion.div>
                         </AnimatePresence>
                     </div>
                 </div>

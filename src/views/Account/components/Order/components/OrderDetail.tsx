@@ -3,19 +3,19 @@ import orderApi from '@/actions/order';
 import { Loader } from '@/components/loading/loading';
 import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
+import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
 import { mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
 import { formatVnPhoneForDisplay } from '@/lib/utils';
+import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductOrder from './ProductOrder';
-import { Button } from '@/components/ui/button';
-import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 
 interface Props{
     orderCode: string
@@ -25,9 +25,21 @@ const OrderDetail = (props: Props) => {
     const { orderCode } = props;
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
+    
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
     const dispatch = useDispatch<AppDispatch>();
+    const searchParams = useSearchParams();
+    const finalOrderCode = useMemo(() => {
+        const rawOrderCode = searchParams.get('orderCode') || '';
+        if (!rawOrderCode) 
+            return '';
+        if (!/^\d+$/.test(rawOrderCode)) {
+            return rawOrderCode;
+        }
+
+        return String(Math.floor(Number(rawOrderCode) / 1000));
+    }, [searchParams]);
     const handleCopy = async (code) => {
         try {
             await navigator.clipboard.writeText(code);
@@ -52,7 +64,7 @@ const OrderDetail = (props: Props) => {
 
                 try {
                     setLoading(true)
-                    const res = await orderApi.orderDetail(orderCode);
+                    const res = await orderApi.orderDetail(finalOrderCode);
                     setOrder(res.data);
                 } catch (error) {
                     console.log(error)

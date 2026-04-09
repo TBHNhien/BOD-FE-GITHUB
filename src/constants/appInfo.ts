@@ -384,6 +384,10 @@ import image2Blog10 from "@/public/images/content/news/blog10/image2Blog10.webp"
 import bannerBlog12 from "@/public/images/content/news/blog12/bannerBlog12.webp";
 import image1Blog12 from "@/public/images/content/news/blog12/image1Blog12.webp";
 import blog3bgcontent1 from"@/public/images/content/news/content3/bgcontent1.webp";
+import blog18Container3 from "@/public/images/content/news/blog18/container3.webp";
+import blog18Container4 from "@/public/images/content/news/blog18/container4.webp";
+import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
+import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
 import gift from "@/public/images/icon/gift.png";
 
 import posterRank from "@/public/images/content/posterRank.png";
@@ -800,6 +804,10 @@ const appImages = {
     bannerBlog12,
     image1Blog12,
     blog3bgcontent1,
+    blog18Container3,
+    blog18Container4,
+    blog18Container5,
+    blog18Container6,
     
 
 }

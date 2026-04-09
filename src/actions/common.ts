@@ -2,7 +2,7 @@ import callApi from "@/apis/handleApi";
 import { ApiRouters } from "@/constants/api-routes"
 
 const getProvinces = async(page: number, size: number) => {
-    const url = `${ApiRouters.PROVINCE}?page=${page}&page_size=${size}`;
+    const url = `${ApiRouters.PROVINCE}?page=${page}&page_size=${size}&code=12`;
     return await callApi(url)
 }
 
