@@ -52,7 +52,7 @@ const PartnerMebiFarm = () => {
         </video>
         <div className="absolute bottom-0 left-0 h-[40px] w-full bg-gradient-to-t from-white via-white/10 to-transparent z-30 pointer-events-none" />
       </div>
-        <div className="absolute left-1/2 -translate-x-1/2 top-[16px] md:top-[80px] z-30 flex h-fit w-full max-w-[300px] md:max-w-[600px] transform flex-col gap-4 rounded-[24px] bg-white p-8">
+        <div className="absolute left-1/2 -translate-x-1/2 top-[16px] md:top-[80px] z-30 flex h-fit w-[calc(100%-32px)] max-w-[400px] md:max-w-[600px] transform flex-col gap-4 rounded-[24px] bg-white p-8">
           <div>
             <h2 className="style-bold text-center text-[30px] font-bold leading-[38px] text-[#FF5F00]">
               {t('label.title_partner')}
