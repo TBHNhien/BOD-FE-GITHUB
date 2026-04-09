@@ -22,7 +22,6 @@ interface Props {
 
 const Index = (props: Props) => {
   const { data } = props
-  console.log(data)
   const PAGE_SIZE = 12
 
   const [products, setProducts] = useState<ProductInterface[]>([])
@@ -110,10 +109,10 @@ const Index = (props: Props) => {
 
           <section id="product" className="py-4 pt-2 lg:py-6">
             <ProductCard
-              title={data.name}
+              // title={data.name}
               showSeeMore
               data={products}
-              onChangeCategory={setCategoryId}
+              // onChangeCategory={setCategoryId}
               onSeeMore={handleSeeMore}
               hasMore={hasMore}
               isLoading={loading}

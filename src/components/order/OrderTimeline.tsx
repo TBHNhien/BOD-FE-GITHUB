@@ -129,12 +129,6 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
                   >
                     {ORDER_META[step].label}
                   </p>
-
-                  {index === 0 && createdTime && (
-                    <span className="text-center text-base text-[#737373] 2xl:text-lg">
-                      {formatTime(createdTime)} {formatDate(createdTime)}
-                    </span>
-                  )}
                 </div>
               );
             })}

@@ -387,6 +387,7 @@ import blog18Container3 from "@/public/images/content/news/blog18/container3.web
 import blog18Container4 from "@/public/images/content/news/blog18/container4.webp";
 import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
 import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
+import gift from "@/public/images/icon/gift.png";
 
 import posterRank from "@/public/images/content/posterRank.png";
 import gold from "@/public/images/content/rank/gold.png";
@@ -411,6 +412,7 @@ const appImages = {
     logoSilver,
     gold,
     silver,
+    gift,
     platinum,
     diamond,
     bannerAffiliate,
