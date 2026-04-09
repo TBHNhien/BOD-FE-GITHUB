@@ -14,8 +14,7 @@ export default function MainLayout({
   const fromApp = searchParams.get('from_app') === '1'
   const platform = searchParams.get('platform')
 
-  const isAppWebView =
-    fromApp && (platform === 'android' || platform === 'ios')
+  const isAppWebView = fromApp && (platform === 'android' || platform === 'ios')
 
   return (
     <div className="min-h-screen flex flex-col">

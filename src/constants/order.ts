@@ -4,6 +4,7 @@ import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
 
 export const OrderType = "buy_now"
 export const UNPAID = "unpaid"
+export const isNumericOrderCode = (code: string) => /^\d+$/.test(code);
 
 export enum OrderEnum {
   PENDING = 0,
