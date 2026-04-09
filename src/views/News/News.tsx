@@ -7,15 +7,23 @@ import { useLocale } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { blogMockData } from './data';
 
 const News = () => {
     const locale = useLocale();
+    const searchParams = useSearchParams();
     const [showMore, setShowMore] = useState(false);
 
     const previewBlogs = blogMockData.slice(0, 5);
     const moreBlogs = blogMockData.slice(5);
     const moreRef = useRef<HTMLDivElement | null>(null);
+
+    const currentQuery = searchParams.toString();
+    const buildHref = (slug: string) => {
+        const pathname = `/${locale}/media-news/${slug}`;
+        return currentQuery ? `${pathname}?${currentQuery}` : pathname;
+    };
 
     const smoothScrollTo = (targetY: number, duration = 1200) => {
         const startY = window.scrollY;
@@ -27,8 +35,7 @@ const News = () => {
         };
 
         const step = (timestamp: number) => {
-            if (!startTime) 
-                startTime = timestamp;
+            if (!startTime) startTime = timestamp;
 
             const progress = Math.min((timestamp - startTime) / duration, 1);
             const easedProgress = easeInOutCubic(progress);
@@ -42,6 +49,7 @@ const News = () => {
                 window.requestAnimationFrame(step);
             }
         };
+
         window.requestAnimationFrame(step);
     };
 
@@ -49,15 +57,18 @@ const News = () => {
         setShowMore(true);
 
         setTimeout(() => {
-            if (!moreRef.current) 
-                return;
+            if (!moreRef.current) return;
 
-            const yOffset = -60; 
-            const targetY = moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset;
+            const yOffset = -60;
+            const targetY =
+                moreRef.current.getBoundingClientRect().top +
+                window.scrollY +
+                yOffset;
 
-            smoothScrollTo(targetY, 1400); 
+            smoothScrollTo(targetY, 1400);
         }, 120);
     };
+
     return (
         <div className='w-full'>
             <div className={`w-full relative z-10 h-[260px] md:h-[400px] flex flex-col mt-[64px] md:mt-[100px]`}>
@@ -73,19 +84,21 @@ const News = () => {
                     </video>
                     <div className="via-white/5 pointer-events-none absolute bottom-0 z-30 h-[30px] w-full bg-gradient-to-t from-white to-white/0" />
                 </div>
+
                 <div className='absolute top-1/2 left-1/2 w-[310px] md:w-[1048px] z-10 h-[32px] md:h-[109px] -translate-x-1/2 -translate-y-[150%] md:-translate-y-[118%]'>
-                    <Image 
+                    <Image
                         src={appImages.titleNews}
                         alt="union"
                         fill
                         sizes="100vw"
                     />
                 </div>
-                <div 
+
+                <div
                     className='w-full relative z-20 h-[55%] bg-cover bg-center md:bg-top'
                     style={{
                         backgroundImage: `url(${appImages.bgMark.src})`,
-                    }}    
+                    }}
                 />
             </div>
 
@@ -94,10 +107,10 @@ const News = () => {
                     <div className='w-full md:w-[56.5%]'>
                         <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col md:h-[736px] shadow-md'>
                             <Link
-                                href={`/${locale}/media-news/qua-trung-cua-su-tu-te`} 
+                                href={buildHref("qua-trung-cua-su-tu-te")}
                                 className='md:h-[80%] cursor-pointer'
                             >
-                                <Image 
+                                <Image
                                     src={appImages.meGauThuy}
                                     alt='img-news-main'
                                     className="object-cover rounded-[8px]"
@@ -106,7 +119,7 @@ const News = () => {
 
                             <div className='flex-1 bg-white p-4 rounded-[8px]'>
                                 <Link
-                                    href={`/${locale}/media-news/qua-trung-cua-su-tu-te`}
+                                    href={buildHref("qua-trung-cua-su-tu-te")}
                                     className='text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
                                 >
                                     Quả Trứng Của Sự Tử Tế
@@ -123,14 +136,14 @@ const News = () => {
 
                     <div className='w-full md:w-[43.5%] flex flex-col gap-5 md:gap-0 justify-between'>
                         {previewBlogs.map((blog) => (
-                            <Link 
+                            <Link
                                 key={blog.id}
-                                href={`/${locale}/media-news/${blog.slug}`}
+                                href={buildHref(blog.slug)}
                                 className="block w-full"
                             >
                                 <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
                                     <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
-                                        <Image 
+                                        <Image
                                             src={blog.image}
                                             alt={blog.title}
                                             fill
@@ -186,7 +199,7 @@ const News = () => {
                                     }}
                                 >
                                     <Link
-                                        href={`/${locale}/media-news/${blog.slug}`}
+                                        href={buildHref(blog.slug)}
                                         className="block w-full"
                                     >
                                         <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
