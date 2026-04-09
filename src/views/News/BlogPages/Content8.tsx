@@ -50,11 +50,11 @@ const Content8 = () => {
         </div>
       </div>
 
-      <div className="w-full">
+      <div className="w-full md:h-[835px]">
         <Image
           src={appImages.image1Blog8}
           alt="Mebi Farm"
-          className="w-full object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
 
@@ -131,7 +131,7 @@ const Content8 = () => {
         </div>
       </div>
 
-      <div className="w-full hidden md:block">
+      <div className="w-full">
         <Image
           src={appImages.image3Blog8}
           alt="Mebi Farm"
