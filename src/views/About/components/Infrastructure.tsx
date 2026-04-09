@@ -45,13 +45,13 @@ const Infrastructure = () => {
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-20"
+                className="absolute inset-0 w-full h-full object-cover"
                 style={{ objectPosition: "center bottom" }}
             >
                 <source src={appVideo.SkyVideo} type="video/mp4" />
             </video>
 
-            <div className="absolute bottom-0 right-0 w-[33.333vw] opacity-40 lg:opacity-100">
+            <div className="absolute bottom-0 right-0 w-[33.333vw] lg:opacity-100">
                 <Image
                     src={appImages.infrastructure}
                     alt="infrastructure"
@@ -65,7 +65,7 @@ const Infrastructure = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="h-full grid grid-cols-1 lg:grid-cols-2 gap-4 overflow-y-auto no-scrollbar lg:overflow-visible lg:w-[70%]"
+                    className="h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar lg:overflow-visible lg:w-[70%]"
                 >
                     {InfrastructureData.map((item) => (
                         <motion.div
