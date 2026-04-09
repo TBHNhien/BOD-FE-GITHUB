@@ -19,7 +19,7 @@ export const blogMockData: BlogItem[] = [
     },
     {
         id: 2,
-        title: "Doanh Nghiệp Tước Bài Toán Chuyển Đổi Xanh Trong Kỷ Nguyên Mới",
+        title: "Doanh Nghiệp Trước Bài Toán Chuyển Đổi Xanh Trong Kỷ Nguyên Mới",
         description: "Trong bối cảnh các tiêu chuẩn môi trường ngày càng khắt khe, chuyển đổi xanh trở thành yếu tố sống còn của doanh nghiệp.",
         image: appImages.bannerBlog2,
         slug: "doanh-nghiep-truoc-bai-toan-chuyen-doi-xanh-ky-nguyen-moi",
@@ -77,7 +77,7 @@ export const blogMockData: BlogItem[] = [
         id: 10,
         title: "Mebi Farm Khẳng Định Vị Thế Tiên Phong Trong Quản Lý An Toàn Thực Phẩm Ngành Trứng",
         description: "Khám phá chiến lược quản lý ATTP tại Mebi Farm – nơi vận hành hệ thống 1,2 triệu gà đẻ, cung ứng hơn 1 triệu quả trứng sạch chuẩn Nhật Bản mỗi ngày thông qua quy trình khép kín và tự động hóa hoàn toàn.",
-        image: appImages.bannr10i,
+        image: appImages.bannerBlog10,
         slug: "mebi-farm-khang-dinh-vi-the-tien-phong-trong-quan-ly-an-toan-thuc-pham-nganh-trung",
     },
     {
@@ -91,7 +91,7 @@ export const blogMockData: BlogItem[] = [
         id: 12,
         title: "Trứng Pinky Minh Bạch Từ Nông Trại Đến Bàn Ăn",
         description: "Xây dựng niềm tin từ sự minh bạch tuyệt đối, trứng Pinky cho phép người dùng truy xuất nguồn gốc 100% qua mã QR, đảm bảo quy trình sản xuất chuẩn Nhật Bản từ chuồng trại công nghệ cao đến bàn ăn.",
-        image: appImages.banner12,
+        image: appImages.bannerBlog12,
         slug: "trung-pinky-minh-bach-tu-nong-trai-den-ban-an",
     },
     {
