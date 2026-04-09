@@ -79,7 +79,7 @@ function BreedingProcess() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col justify-between gap-5 md:flex-row"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full"
         >
           {steps.map((step) => (
             <motion.div
