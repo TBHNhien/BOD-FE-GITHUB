@@ -38,28 +38,47 @@ const WhyChoosePinky = () => {
                 Tại sao chọn Pinky Egg?
             </h3>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
-                {whyChooseItems.map((item) => (
-                    <div
-                        key={item.alt}
-                        className="flex min-w-0 flex-col gap-1 rounded-[8px] bg-white p-3"
-                    >
-                        <Image
-                            src={item.icon}
-                            alt={item.alt}
-                            width={24}
-                            height={24}
-                            className="h-6 w-6 shrink-0"
-                        />
-                        <h4 className="text-base font-bold text-[#0A0A0A] font-nunito leading-6">
-                            {item.title}
-                        </h4>
-                        <p className="text-xs leading-5 text-[#737373] md:text-sm">
-                            {item.desc}
-                        </p>
-                    </div>
-                ))}
-            </div>        
+            <div className="grid grid-cols-2 lg:grid-cols-4 lg:gap-4 gap-2">
+                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
+                    <Image src={appImages.iconShield} alt="icon-shield" className='w-[24px] h-[24px]'/>
+                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
+                        100% Tự nhiên
+                    </h4>
+                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
+                        Không hormone, kháng sinh
+                    </p>
+                </div>
+
+                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
+                    <Image src={appImages.iconClock} alt="icon-clock" className='w-[24px] h-[24px]' />
+                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
+                        Giao nhanh
+                    </h4>
+                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
+                        Trong nội thành HCM
+                    </p>
+                </div>
+
+                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
+                    <Image src={appImages.iconGift} alt="icon-gift" className='w-[24px] h-[24px]' />
+                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
+                        Ưu đãi thường xuyên
+                    </h4>
+                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
+                        Voucher giảm giá
+                    </p>
+                </div>
+
+                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
+                    <Image src={appImages.iconTruck} alt="icon-truck" className='w-[24px] h-[24px]' />
+                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
+                        Freeship
+                    </h4>
+                    <p className="text-[#737373] text-xs md:text-sm leading-5">
+                        Đơn từ 200.000đ
+                    </p>
+                </div>
+            </div>
         </div>
     );
 };

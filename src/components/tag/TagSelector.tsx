@@ -21,7 +21,7 @@ export default function TagSelector(props: Props) {
   const { tags, value, onChange, textDefault = "text-[#737373]" } = props;
 
   return (
-    <div className="w-full min-w-0 overflow-hidden">
+    <div className="w-full min-w-0 overflow-visible">
       <Swiper
         modules={[FreeMode]}
         slidesPerView="auto"
@@ -30,7 +30,7 @@ export default function TagSelector(props: Props) {
         grabCursor
         allowTouchMove
         touchStartPreventDefault={false}
-        className="w-full"
+        className="w-full !overflow-visible"
       >
         {tags.map((tag) => {
           const isActive = value === tag.value;
@@ -40,7 +40,7 @@ export default function TagSelector(props: Props) {
               <button
                 type="button"
                 onClick={() => onChange?.(tag.value)}
-                className={`h-[32px] px-4 rounded-[8px] border text-sm font-medium whitespace-nowrap transition ${
+                className={`h-[32px] px-4 rounded-[8px] border text-sm font-medium whitespace-nowrap transition shadow-xs ${
                   isActive
                     ? "border-[#EB5E25] text-[#EB5E25] bg-white"
                     : `border-[#E5E5E5] ${textDefault} bg-white hover:border-[#EB5E25]`

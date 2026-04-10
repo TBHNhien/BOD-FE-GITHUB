@@ -14,7 +14,11 @@ export default function AppWatcher () {
     const basketId = getBasketId()
     const buyNowBasketId = getBuyNowBasketId()
     const dispatch = useDispatch<AppDispatch>();
-    console.log("version: " + APP_VERSION);
+
+    useEffect(() => {
+        console.log("version: " + APP_VERSION);
+    },[])
+    
     useEffect(() => {
         if(access_token){
             dispatch(getProfile())

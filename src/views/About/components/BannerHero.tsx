@@ -84,13 +84,13 @@ const BannerHero = (props: Props) => {
         </motion.video>
         <div className="absolute -bottom-[18px] left-0 z-10 flex w-full justify-center lg:-bottom-[clamp(24px,2.5vw,35px)]">
           <div className="relative h-[270px] w-[375px] overflow-visible lg:aspect-[1338/272] lg:h-auto lg:w-[min(78vw,1338px)]">
-            <div className="absolute left-[45%] top-[35%] z-0 -translate-x-1/2 lg:left-[48%] lg:top-[-78%]">
+            {/* <div className="absolute left-[45%] top-[35%] z-0 -translate-x-1/2 lg:left-[48%] lg:top-[-78%]">
               <img
                 src={appImages.sun.src}
                 alt="sun"
                 className="h-[240px] w-[240px] animate-spin-slow lg:h-[clamp(340px,34vw,608px)] lg:w-[clamp(340px,34vw,608px)]"
               />
-            </div>
+            </div> */}
             <div className="absolute inset-0 z-10">
               <motion.div
                 variants={unionVariants}
@@ -106,8 +106,15 @@ const BannerHero = (props: Props) => {
                     src={appImages.union}
                     alt="union"
                     fill
+                    priority
                     sizes="100vw"
-                    className="object-contain object-bottom"
+                    className="object-contain object-bottom z-10"
+                  />
+                  <div 
+                    className="absolute left-1/2 w-[100vw] -translate-x-1/2 inset-y-0 pointer-events-none"
+                    style={{
+                      background: 'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%)'
+                    }}
                   />
                 </motion.div>
               </motion.div>
@@ -115,17 +122,28 @@ const BannerHero = (props: Props) => {
                 variants={eggVariants}
                 initial="hidden"
                 animate={hasMounted ? 'visible' : 'hidden'}
-                className="absolute bottom-[5px] left-[39%] z-20 h-[61px] w-[61px] -translate-x-1/2 lg:bottom-0 lg:h-[clamp(108px,12.5vw,228px)] lg:w-[clamp(108px,12.5vw,228px)] lg:translate-y-[clamp(8px,1.2vw,20px)]"
+                className="absolute bottom-[-1px] left-[40%] z-20 h-[61px] w-[61px] -translate-x-1/2 lg:bottom-[-20px] lg:h-[clamp(108px,12.5vw,228px)] lg:w-[clamp(108px,12.5vw,228px)] lg:translate-y-[clamp(8px,1.2vw,20px)]"
               >
                 <motion.div
                   style={{ y: eggY, opacity: eggOpacity }}
                   className="absolute inset-0"
                 >
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[48%] z-20 h-[150px] w-[150px] lg:h-[clamp(340px,34vw,608px)] lg:w-[clamp(340px,34vw,608px)]">
+                    <Image
+                      src={appImages.sun}
+                      alt="sun"
+                      fill
+                      priority
+                      quality={100}
+                      sizes="(max-width: 1024px) 150px, 608px"
+                      className="animate-spin-slow object-contain"
+                    />
+                  </div>
                   <Image
                     src={appImages.EggBanner}
                     alt="egg"
                     fill
-                    sizes="100vw"
+                    priority
                     className="animate-egg-tilt object-contain"
                   />
                 </motion.div>
@@ -150,9 +168,9 @@ const BannerHero = (props: Props) => {
         <div className="absolute left-1/2 top-[120px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[170px] lg:top-[clamp(28px,8vh,130px)] lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)] lg:!pt-8">
           <div
             className="inline-flex h-fit w-[270px] items-center justify-center gap-1 rounded-br-[40px] rounded-tl-[40px] bg-white/85 p-4 lg:h-auto lg:w-auto lg:gap-3 lg:bg-white/85
-           lg:px-[30px] lg:py-3"
+           lg:px-10 lg:py-4"
           >
-            <span className="flex h-[66px] w-[238px] animate-fade-up items-center justify-center text-center text-[24px] font-bold text-[#028037] lg:h-auto lg:w-auto lg:text-[30px] lg:font-bold lg:leading-[38px]">
+            <span className="flex w-[238px] animate-fade-up items-center justify-center text-center text-[24px] font-bold text-[#028037] lg:h-auto lg:w-auto lg:text-[30px] lg:font-bold lg:leading-[38px]">
               {t('banner_title')}
             </span>
           </div>
@@ -160,15 +178,15 @@ const BannerHero = (props: Props) => {
             className="flex translate-y-2 items-center justify-center gap-2 rounded-[40px] border-[2px] border-white 
               bg-gradient-to-b from-[#FF804D] to-[#FF4900] transition-all duration-300 ease-out hover:scale-105 
               hover:shadow-xl hover:brightness-110 lg:translate-y-0 lg:border-4 lg:bg-gradient-to-r
-              px-6 py-2 xl:px-[30px] xl:py-3 2xl:px-10 2xl:py-4"
+              px-6 py-2 lg:px-[30px] lg:py-3 xl:px-10 xl:py-4"
             onClick={scrollToDiscover}
           >
-            <h3 className="text-base leading-5 xl:text-2xl xl:leading-7 2xl:text-[32px] 2xl:leading-9 font-bold text-white uppercase">
+            <span className="text-base leading-5 lg:text-2xl lg:leading-7 xl:text-[32px] xl:leading-9 font-bold text-white uppercase">
               {t('explore')}
-            </h3>
+            </span>
 
-            <div className="h-6 w-6 xl:h-8 xl:w-8 flex-none">
-              <Image src={appImages.scroll} alt="scroll" />
+            <div className="h-6 w-6 xl:h-8 xl:w-8 flex-none relative">
+              <Image src={appImages.scroll} alt="scroll" width={32} height={32} unoptimized/>
             </div>
           </button>
         </div>

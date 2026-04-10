@@ -33,6 +33,7 @@ interface DeliveryPayload {
 }
 
 interface Payment { 
+    orderCode: string
     baseUrl: string;
     paymentMethod: string;
 }
@@ -137,6 +138,7 @@ export enum PaymentMethodEnumFE {
     AIRPAY = 5,
     MOCA = 6,
     SHOPEEPAY = 7,
+    BANKTRANSFER = 8,
 }
 
 
@@ -159,6 +161,8 @@ const mapPaymentMethod = (code: string): number => {
             return PaymentMethodEnumFE.MOCA;
         case "shopeepay":
             return PaymentMethodEnumFE.SHOPEEPAY;
+        case "banktransfer":
+            return PaymentMethodEnumFE.BANKTRANSFER
         default:
             throw new Error("Unsupported payment method");
     }
@@ -594,7 +598,6 @@ export const checkOutAsync = createAsyncThunk <
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
             const user: User = state.auth.user;
-            const { firstName, lastName } = splitFullName(user?.fullName)
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
             if(!user) 
@@ -613,14 +616,16 @@ export const checkOutAsync = createAsyncThunk <
                     address: user?.defaultAddress?.fullAddress,
                     email: user?.email,
                     createdTime: new Date().toISOString(),
-                    expectedDeliveredTime: '2026-03-24T01:56:32.527Z',
+                    expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId
                 },
                 payment: {
                     paymentMethod: mapPaymentMethod(paymentInfo.code),
                     paymentProvider: paymentInfo.code.toUpperCase(),
-                    redirectUrl: baseUrl
+                    redirectUrl: baseUrl,
+                    cancelUrl: baseUrl
+
                 },
                 note: "",
                 orderType: 'Delivery',
@@ -638,7 +643,8 @@ export const checkOutAsync = createAsyncThunk <
             }
             return {
                 success: true,
-                orderCode: res?.data?.orderCode
+                orderCode: res?.data?.orderCode,
+                paymentLink: res?.data?.payment.payUrl
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
@@ -655,26 +661,21 @@ export const paymentAsync = createAsyncThunk<
     { state: RootState, rejectValue: string }
 >(
     "cart/paymentAsync",
-    async({ baseUrl, paymentMethod }, thunkAPI) => {
-        const { dispatch, getState, rejectWithValue } = thunkAPI;
-        dispatch(setLoading(true));
+    async({ baseUrl, paymentMethod, orderCode }, thunkAPI) => {
+        const { rejectWithValue } = thunkAPI;
         try {
-            const state = getState();
-            const basketId = state.cart.basketId;
-            if(!basketId)
-                return rejectWithValue("Không tìm thấy giỏ hàng")
             const payload = {
-                orderCode: basketId,
-                paymentMethod,
-                paymentProvider: '',
-                redirectUrl: baseUrl
+                orderCode,
+                paymentMethod: paymentMethod.toUpperCase(),
+                paymentProvider: paymentMethod.toUpperCase(),
+                redirectUrl: baseUrl,
+                cancelUrl: baseUrl
             }
-            await basket.payment(payload);
+            const res = await basket.payment(payload);
+            // console.log(res);
         } catch (error) {
-            return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
-        } finally{
-            dispatch(setLoading(false))
-        }
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Lỗi Payment")
+        } 
     }
 )
 
@@ -685,10 +686,9 @@ export const cartByBuyNowAsync = createAsyncThunk<
 >(
     "cart/cartByBuyNowAsync",
     async({productId,  quantity, data  }, thunkAPI) => {
-        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        const { dispatch, rejectWithValue } = thunkAPI;
         try {
-            const state = getState();
-            let res;
+            let res: any;
             res = await basket.createBasket({
                 products: [{ id: productId, quantity }],
             });

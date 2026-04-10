@@ -38,7 +38,7 @@ const PartnerMebiFarm = () => {
 
   return (
     <div className="w-full min-h-[714px] md:min-h-[800px] flex flex-col relative">
-      <div className="flex-1  z-20">
+      <div className="relative h-[200px] md:h-[260px] w-full z-20">
         <video
           autoPlay
           loop
@@ -50,9 +50,9 @@ const PartnerMebiFarm = () => {
         >
           <source src={appVideo.SkyVideo} type="video/mp4" />
         </video>
-        <div className="absolute bottom-0 h-[40px] w-full bg-gradient-to-t from-white via-white/3 to-white/0 z-30 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 h-[40px] w-full bg-gradient-to-t from-white via-white/10 to-transparent z-30 pointer-events-none" />
       </div>
-        <div className="absolute left-1/2 -translate-x-1/2 top-[16px] md:top-[80px] z-30 flex h-fit w-full max-w-[300px] md:max-w-[600px] transform flex-col gap-4 rounded-[24px] bg-white p-8">
+        <div className="absolute left-1/2 -translate-x-1/2 top-[16px] md:top-[80px] z-30 flex h-fit w-[calc(100%-32px)] max-w-[400px] md:max-w-[600px] transform flex-col gap-4 rounded-[24px] bg-white p-8">
           <div>
             <h2 className="style-bold text-center text-[30px] font-bold leading-[38px] text-[#FF5F00]">
               {t('label.title_partner')}
@@ -196,11 +196,12 @@ const PartnerMebiFarm = () => {
           </Form>
         </div>
       <div
-        className="w-full h-[541px] bg-cover bg-center flex justify-center z-20"
+        className="w-full h-[540px] bg-cover bg-top flex justify-center z-20 relative"
         style={{
           backgroundImage: `url(${appImages.bgMark.src})`,
         }}
       >
+        <div className="absolute top-0 left-0 h-[50px] w-full bg-gradient-to-b from-white to-transparent z-10" />
       </div>
     </div>
   )

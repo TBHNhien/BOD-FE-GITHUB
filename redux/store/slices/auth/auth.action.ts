@@ -230,7 +230,7 @@ export const getProfile = () => {
       const rawUser: User = profileData?.user ?? profileData;
       let enrichedUser: User = rawUser;
       try {
-        const rankRes = await authenticationapi.getRanks();
+        const rankRes = await authenticationapi.getMyRank();
         enrichedUser = attachRankToUser(rawUser, rankRes?.data);
       } catch (rankError) {
         enrichedUser = rawUser;

@@ -155,7 +155,7 @@ const ProductAffiliateCard = (props: Props) => {
                                             className="cursor-pointer transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-[1.02]"
                                         >
                                             <Image
-                                                src={item.defaultImageUrl || appImages.egg1}
+                                                src={item.image.desktopUrl || appImages.egg1}
                                                 alt={item.name || "img-product"}
                                                 fill
                                                 className="object-cover"

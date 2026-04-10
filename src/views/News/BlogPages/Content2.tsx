@@ -1,86 +1,221 @@
-'use client';
-import NewsContainer from '@/components/news/NewsContainer';
-import { appImages } from '@/constants/appInfo';
-import Image from 'next/image';
-import React from 'react'
+import { appImages } from '@/constants/appInfo'
+import Image from 'next/image'
+
 
 const Content2 = () => {
-    return (
-        <NewsContainer
-            bannerImage={appImages.bannerBlog2.src}
-            bannerTitle=''
-            bannerTime=''
-            bannerRole=''
+  return (
+    <div className="mt-[64px] lg:mt-[100px] flex flex-col text-justify">
+      <div className="relative aspect-[16/9] w-full ">
+        <Image src={appImages.bannerBlog2} alt={'Mebifarm'} fill priority />
+      </div>
+
+      <div className="bg-gradient-to-b from-[#FFFFFF] to-[#EEFCF3] p-4 md:px-[100px] md:py-[80px]">
+        <p className="text-center font-bebas text-sm uppercase leading-[18px] text-[#1E3A8A] md:text-[40px] md:leading-[50px]">
+          “Trong bối cảnh các tiêu chuẩn môi trường, phát thải và phát triển bền
+          vững ngày càng trở thành “giấy thông hành” của hàng hóa trên thị
+          trường quốc tế, câu chuyện xanh hóa sản xuất đã vượt ra khỏi phạm vi
+          lựa chọn tự nguyện để trở thành yêu cầu bắt buộc.”
+        </p>
+      </div>
+
+      <div className="flex items-center justify-center md:pt-[24px]">
+        <Image
+          src={appImages.iconSparkle}
+          alt="Mebi Farm"
+          className="h-[38px] w-[32px] object-cover md:h-[62px] md:w-[52px]"
+        />
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
+           md:text-[36px] font-bold md:leading-[47px] text-lg leading-[23px] md:py-6">
+        <p className="text-[#1E3A8A]">01.</p>
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent">
+          “Giấy thông hành”, nhưng không dễ có
+        </p>
+      </div>
+
+      <div className="flex items-center justify-center p-4 md:pb-12 md:pt-6">
+        <div className="flex w-full max-w-[640px] flex-col gap-4">
+          <p>
+            Theo bà Lâm Thúy Ái - Giám đốc Công ty CP Mebi Farm, thị trường và
+            người tiêu dùng đang có những bước chuyển mình nhanh chóng. Thay vì
+            chọn lựa cảm tính, người mua ngày càng khắt khe hơn khi soi xét kỹ
+            lưỡng mọi thông tin, từ nguồn gốc, tiêu chuẩn chất lượng cho đến các
+            phản hồi thực tế trên thị trường trước khi đưa ra quyết định cuối
+            cùng.
+          </p>
+          <p>
+            Khi “sống xanh” đã trở thành một giá trị cốt lõi trong nhận thức xã
+            hội, hành vi tiêu dùng tất yếu sẽ ưu tiên những sản phẩm minh bạch
+            và bền vững. Chính sự thay đổi này đang tạo ra một áp lực tích cực,
+            buộc các doanh nghiệp phải tự làm mới mình để thích nghi với đòi hỏi
+            ngày càng cao của cộng đồng.
+          </p>
+          <p>
+            Thực tế này được minh chứng rõ nét qua câu chuyện của Mebi Farm. Bà
+            Lâm Thúy Ái chia sẻ, mô hình trang trại chăn nuôi và sản xuất trứng
+            gia cầm công nghệ cao tại Lâm Đồng của doanh nghiệp được xây dựng
+            vững chắc trên nền tảng kinh tế tuần hoàn. Tuy nhiên, để hiện thực
+            hóa tầm nhìn bền vững đó, doanh nghiệp đã phải chấp nhận bài toán
+            chi phí đầu tư ban đầu vô cùng lớn.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-center px-4 py-6 md:px-[100px]">
+        <Image
+          src={appImages.quotaRight}
+          alt="Mebi Farm"
+          className="h-[20px] w-[30px] object-contain"
+        />
+        <p
+          className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-xl font-bold 
+                    leading-[26px] text-transparent md:text-[35px] md:leading-[46px] "
         >
-            <div className='flex flex-col gap-6 p-4 md:p-8'>
-                <h1
-                    className='text-[20px] font-black uppercase leading-[28px] text-[#0A0A0A] md:text-[36px] md:leading-[40px]'
-                >
-                    DOANH NGHIỆP TRƯỚC BÀI TOÁN CHUYỂN ĐỔI XANH TRONG KỶ NGUYÊN MỚI
-                </h1>
-                <div className='flex items-center gap-4 mb-4 md:mb-8'>
-                    <div className='flex items-center gap-1'>
-                        <Image
-                            src={appImages.iconCalendarDays}
-                            alt='time'
-                            width={24}
-                            height={24}
-                        />
-                        <span className='text-sm text-[#737373] leading-5'>Tháng 8 27, 2025</span>
-                    </div>
-                    <div className='flex items-center gap-1'>
-                        <Image
-                            src={appImages.iconUser}
-                            alt='role'
-                            width={24}
-                            height={24}
-                        />
-                        <span className='text-sm text-[#737373] leading-5'>Admin</span>
-                    </div>
-                </div>
-            </div>
+          Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính
+          toán sao cho giá thành sản phẩm đủ hợp lý để tiếp cận số đông người
+          tiêu dùng
+        </p>
+        <Image
+          src={appImages.quotaLeft}
+          alt="Mebi Farm"
+          className="mt-2 h-[20px] w-[30px] object-contain"
+        />
+      </div>
 
-            <div className="border-t border-[#EB5E25]"></div>
+      <div className="w-full">
+        <Image
+          src={appImages.image1Blog2}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
 
-            <div className='mt-4 flex flex-col gap-[48px] p-4 md:p-8'>
-                <div className='w-full pl-6  border-l-4 border-[#EB5E25]'>
-                    <p className='text-[20px] font-bold leading-7 text-[#737373]'>
-                        “Trong Bối Cảnh Các Tiêu Chuẩn Môi Trường, Phát Thải Và Phát Triển Bền Vững Ngày Càng Trở Thành “Giấy Thông Hành” Của Hàng Hóa Trên Thị Trường Quốc Tế, Câu Chuyện Xanh Hóa Sản Xuất Đã Vượt Ra Khỏi Phạm Vi Lựa Chọn Tự Nguyện Để Trở Thành Yêu Cầu Bắt Buộc.”
-                    </p>
-                </div>
+      <div className="flex items-center justify-center p-4 md:py-12">
+        <div className="flex w-full max-w-[640px] flex-col gap-4">
+          <p>
+            Để hiện thực hóa mô hình đó, nhiều doanh nghiệp buộc phải tối ưu hóa
+            từng mắt xích trong chuỗi sản xuất, từ khâu logistics, nguồn nguyên
+            liệu đến việc đầu tư nhà máy sản xuất thức ăn tại chỗ nhằm giảm
+            thiểu chi phí vận chuyển. Việc tận dụng các phụ phẩm để tạo thêm
+            nguồn thu cũng là một giải pháp then chốt giúp &quot;kéo&quot; giá
+            thành xuống mức thị trường có thể chấp nhận. Tuy nhiên, không phải
+            doanh nghiệp nào cũng có đủ tiềm lực tài chính và sự kiên nhẫn để
+            theo đuổi lộ trình khắc nghiệt này.
+          </p>
+          <p>
+            Trong bối cảnh đó, bà Ái đã chỉ ra một nghịch lý: tín dụng xanh hiện
+            vẫn chưa thực sự đồng hành đúng lúc cùng doanh nghiệp. Thay vì được
+            hỗ trợ từ giai đoạn khởi đầu, phần lớn doanh nghiệp phải tự xoay xở
+            vốn đầu tư và hoàn thiện mọi tiêu chuẩn, chứng nhận khắt khe trước,
+            rồi mới có cơ hội chạm tay vào nguồn vốn ưu đãi. Sự chậm trễ này vô
+            tình tạo ra một rào cản lớn cho những đơn vị đang nỗ lực chuyển đổi
+            bền vững.
+          </p>
+        </div>
+      </div>
 
-                <p className='leading-6 font-normal'>Đây là nhận định của các diễn giả tại toạ đàm “Chuyển đổi xanh trong kỷ nguyên mới” trong khuôn khổ chương trình tọa đàm nghệ thuật với chủ đề “Vì một tương lai xanh” do Đài Phát thanh và Truyền hình TP.HCM (HTV) tổ chức sáng ngày 29/1.</p>
+      <div className="md:mt-[-50px]">
+        <Image
+          src={appImages.image2Blog2}
+          alt="Mebi Farm"
+          className="w-full object-cover"
+        />
+      </div>
 
-                <div className='flex flex-col gap-8'>
-                    <div className='flex flex-col gap-3'>
-                        <h3 className='text-lg font-bold leading-7'>“Giấy thông hành”, nhưng không dễ có</h3>
-                        <p className='font-normal leading-6'>Theo bà Lâm Thúy Ái – Giám đốc Công ty CP Mebi Farm cho rằng thị trường và người tiêu dùng cũng đang thay đổi nhanh chóng. Người mua ngày càng kiểm tra kỹ thông tin sản phẩm, từ nguồn gốc, tiêu chuẩn, đến phản hồi thị trường trước khi đưa ra quyết định. Khi “màu xanh” đã trở thành một giá trị trong nhận thức xã hội, hành vi tiêu dùng tất yếu sẽ ưu tiên những sản phẩm minh bạch, bền vững, qua đó tạo áp lực buộc DN phải thay đổi.</p>
-                    </div>
-                    <div>
-                        <Image
-                            src={appImages.talkShowBlog2}
-                            alt='Mebi Farm tại sự kiện'
-                            className='w-full h-[506px] object-cover rounded-[8px]'
-                        />
-                    </div>
-                    <div className='flex flex-col gap-3 font-normal leading-6'>
-                        <p>Không chỉ dừng ở yêu cầu sản xuất sạch, DN còn phải tính toán sao cho giá thành sản phẩm đủ hợp lý để tiếp cận số đông người tiêu dùng. Để làm được điều đó, nhiều DN buộc phải tối ưu từng khâu trong chuỗi sản xuất, từ logistics, nguồn nguyên liệu đến việc đầu tư nhà máy sản xuất thức ăn tại chỗ nhằm giảm chi phí vận chuyển. Việc tận dụng phụ phẩm để tạo thêm nguồn thu cũng là cách giúp “kéo” giá thành xuống mức chấp nhận được, nhưng không phải DN nào cũng đủ nguồn lực và kiên nhẫn để theo đuổi</p>
-                        <p>Trong khi đó, nghịch lý được bà Ái chỉ ra là tín dụng xanh hiện vẫn chưa đến đúng thời điểm với DN. Phần lớn phải tự đầu tư, tự hoàn tất các tiêu chuẩn, chứng nhận trước, rồi mới có cơ hội tiếp cận nguồn vốn “xanh” ưu đãi.</p>
-                    </div>
-                </div>
+      <div className="hidden items-center justify-center pt-[24px]  md:flex">
+        <Image
+          src={appImages.iconSparkle}
+          alt="Mebi Farm"
+          className="h-[62px] w-[52px] object-cover"
+        />
+      </div>
 
-                <div className='px-[36px] py-[40px] text-[#EB5E25] border-y-2 border-[#EB5E25] text-[16px] leading-6 md:text-[24px] md:leading-8 font-bold text-center'>
-                    <p>‘’Thực tế này được minh chứng rõ qua câu chuyện của Mebi Farm. Bà Lâm Thúy Ái cho biết, mô hình trang trại chăn nuôi và sản xuất trứng gia cầm công nghệ cao tại Lâm Đồng của DN xây dựng trên nền tảng kinh tế tuần hoàn, nhưng đòi hỏi chi phí đầu tư ban đầu rất lớn.’’</p>
-                </div>
+      <div
+        className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga 
+        font-bold md:py-6 md:text-[36px] md:leading-[47px] text-lg leading-[23px]"
+      >
+        <p className="text-[#1E3A8A]">02.</p>
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent">
+          Doanh nghiệp chủ động tìm lối “Xanh”
+        </p>
+      </div>
 
-                <div className='flex flex-col gap-3 mb-[48px]'>
-                    <h3 className='text-[18px] font-bold leading-7'>DN chủ động tìm lối “xanh”</h3>
-                    <p className='leading-6 font-normal'>Trong bối cảnh đó, các diễn giả cho rằng DN không thể chờ đợi đủ điều kiện lý tưởng mới bắt đầu chuyển đổi xanh. Trước hết, chuyển đổi cần bắt đầu từ tư duy quản trị. Một hướng đi được nhiều DN lựa chọn là áp dụng kinh tế tuần hoàn ngay trong nội bộ. Theo bà Lâm Thúy Ái, thay vì coi phụ phẩm là chi phí xử lý, DN cần nhìn chúng như một nguồn tài nguyên thứ cấp. Việc biến đầu ra của công đoạn này thành đầu vào cho công đoạn khác không chỉ giúp giảm chất thải ra môi trường, mà còn tạo thêm nguồn thu, góp phần hạ giá thành sản phẩm.</p>
-                    <p className='leading-6 font-normal'>Chương trình tọa đàm nghệ thuật với chủ đề “Vì một tương lai xanh” nằm trong chiến dịch cộng đồng “Cùng HTV hành động xanh”, đóng vai trò là nhịp cầu kết nối cộng đồng, doanh nghiệp và các chuyên gia trong hành trình bảo vệ môi trường và phát triển bền vững. Tại sự kiện, HTV cũng đã chính thức công bố và giới thiệu Hoa hậu Ngọc Châu trong vai trò “Đại sứ xanh HTV 2026”.</p>
-                </div>
-            </div>
-        </NewsContainer>
-    )
+      <div className="flex items-center justify-center p-4 md:py-6">
+        <div className="flex w-full max-w-[640px] flex-col gap-4">
+          <p>
+            Trong bối cảnh đó, các diễn giả khẳng định doanh nghiệp không thể
+            chờ đợi một điều kiện lý tưởng mới bắt đầu chuyển đổi xanh. Thay vào
+            đó, hành trình này cần khởi phát ngay từ trong tư duy quản trị. Một
+            hướng đi chiến lược được nhiều đơn vị lựa chọn là chủ động áp dụng
+            mô hình kinh tế tuần hoàn ngay trong nội bộ hệ thống vận hành.
+          </p>
+          <p className="block md:hidden">
+            Theo bà Lâm Thúy Ái, thay vì xem phụ phẩm là một gánh nặng chi phí
+            xử lý, doanh nghiệp cần nhìn nhận chúng như những nguồn tài nguyên
+            thứ cấp giá trị. Việc biến đầu ra của công đoạn này thành đầu vào
+            cho công đoạn khác không chỉ giúp giảm thiểu tối đa chất thải ra môi
+            trường, mà còn tạo thêm nguồn thu mới, góp phần quan trọng trong
+            việc tối ưu hóa giá thành sản phẩm.
+          </p>
+        </div>
+      </div>
+      <div className="flex items-center justify-center">
+        <div className="relative hidden h-[692px] w-full max-w-[1050px] lg:block xl:p-0 p-4">
+          <div className="absolute xl:right-0 right-[16px] top-0 z-20 flex items-start justify-end gap-3">
+            <p className="w-full max-w-[315px]">
+              Theo bà Lâm Thúy Ái, thay vì xem phụ phẩm là một gánh nặng chi phí
+              xử lý, doanh nghiệp cần nhìn nhận chúng như những nguồn tài nguyên
+              thứ cấp giá trị. Việc biến đầu ra của công đoạn này thành đầu vào
+              cho công đoạn khác không chỉ giúp giảm thiểu tối đa chất thải ra
+              môi trường, mà còn tạo thêm nguồn thu mới, góp phần quan trọng
+              trong việc tối ưu hóa giá thành sản phẩm.
+            </p>
+            <Image
+              src={appImages.image3Blog2}
+              alt="Mebi Farm"
+              className="w-[515px] h-auto object-cover"
+            />
+          </div>
+          <div className="absolute bottom-0 xl:left-0 left-[16px] z-10 h-[436px] w-full max-w-[665px]">
+            <Image
+              src={appImages.image4Blog2}
+              alt="Mebi Farm"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div className='flex flex-col gap-4 lg:hidden px-4'>
+          <Image
+            src={appImages.image3Blog2}
+            alt="Mebi Farm"
+            className="h-full w-full object-cover"
+          />
+
+          <Image
+            src={appImages.image4Blog2}
+            alt="Mebi Farm"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center md:py-6 p-4">
+        <div className="flex w-full max-w-[640px] flex-col gap-4 ">
+          <p>
+            Tọa đàm nghệ thuật với chủ đề “Vì một tương lai xanh” - một dấu ấn
+            trong chiến dịch cộng đồng “Cùng HTV hành động xanh” - đã đóng vai
+            trò là nhịp cầu kết nối mạnh mẽ giữa cộng đồng, doanh nghiệp và các
+            chuyên gia trên hành trình bảo vệ môi trường. Tại sự kiện, HTV cũng
+            đã chính thức công bố và giới thiệu Hoa hậu Ngọc Châu trong vai trò
+            “Đại sứ xanh HTV 2026”, lan tỏa mạnh mẽ thông điệp phát triển bền
+            vững đến xã hội.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default Content2

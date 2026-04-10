@@ -22,7 +22,6 @@ interface Props {
 
 const Index = (props: Props) => {
   const { data } = props
-  console.log(data)
   const PAGE_SIZE = 12
 
   const [products, setProducts] = useState<ProductInterface[]>([])
@@ -44,7 +43,7 @@ const Index = (props: Props) => {
       setLoading(true)
 
       try {
-        const res = await getProductListSlug(pageParam, PAGE_SIZE, data.slug)
+        const res = await getProductListSlug(pageParam, PAGE_SIZE, undefined, data.slug)
         const items = res?.data?.items ?? []
         const totalItems = res?.data?.total ?? 0
 
@@ -113,7 +112,7 @@ const Index = (props: Props) => {
               // title={data.name}
               showSeeMore
               data={products}
-              onChangeCategory={setCategoryId}
+              // onChangeCategory={setCategoryId}
               onSeeMore={handleSeeMore}
               hasMore={hasMore}
               isLoading={loading}

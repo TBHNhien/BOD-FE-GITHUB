@@ -293,7 +293,8 @@ const PersonalInformation = () => {
                     </FormLabel>
                     <Select value={field.value} onValueChange={field.onChange}>
                       <FormControl>
-                        <SelectTrigger className="h-10 rounded-lg border-[#E5E5E5] text-sm text-[#737373] focus:border-[#EB5E25] focus:ring-1 focus:ring-[#EB5E25]">
+                        <SelectTrigger className="h-10 rounded-lg border-[#E5E5E5] text-sm text-[#737373] focus:border-[#EB5E25] focus:ring-1 focus:ring-[#EB5E25]
+                        focus:ring-offset-0 focus:outline-none">
                           <SelectValue placeholder="Giới tính" />
                         </SelectTrigger>
                       </FormControl>

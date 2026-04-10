@@ -45,6 +45,7 @@ const routeConfig: Record<
   },
   'doanh-nghiep-bat-tay-dua-trung-ga-thuan-chay-vao-he-thong-ban-le':{
     component: Content8
+    // oke
   },
   'lan-toa-hop-tac-nang-tam-gia-tri-trung-viet': {
     component: Content9
@@ -54,6 +55,7 @@ const routeConfig: Record<
   },
   'khi-pinky-egg-buoc-vao-nha-bep-dang-cap-quoc-te': {
     component: Content6
+    // oke
   },
   'mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung': {
     component: Content5

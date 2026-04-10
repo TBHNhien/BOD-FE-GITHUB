@@ -1,24 +1,28 @@
 'use client';
 
+import { getProductList } from "@/actions/product";
 import { appImages } from "@/constants/appInfo";
+import { useDebounce } from "@/hook/useDebounce";
 import { useIsMobile } from "@/hook/useIsMobile";
+import { User } from "@/interface/auth";
+import { ProductInterface } from "@/interface/product";
+import { getSelectedAddress } from "@/lib/helper";
+import { logoutUser } from "@/redux/store/slices/auth/auth.action";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { Bell, ShoppingCart } from "lucide-react";
+import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import UserMenu from "../auth/UserMenu";
-import { signOut } from "next-auth/react";
-import { logOut } from "@/redux/store/slices/auth/authSlice.reducer";
-import { User } from "@/interface/auth";
 import { useEffect, useRef, useState } from "react";
-import { getSelectedAddress } from "@/lib/helper";
+import { useDispatch, useSelector } from "react-redux";
 import AddressModal from "../address/AddressModal";
-import { Button } from "../ui/button";
 import UpdateAddressModal from "../address/UpdateAddressModal";
-import { logoutUser } from "@/redux/store/slices/auth/auth.action";
+import UserMenu from "../auth/UserMenu";
+import { Button } from "../ui/button";
+import ResultSearch from "./ResultSearch";
+import { useSearchParams } from "next/navigation";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -32,9 +36,19 @@ export default function Header() {
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
   const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
+  const [valueSearch, setValueSearch] = useState<ProductInterface[]>([]);
+  const [isOpenSearch, setIsOpenSearch] = useState(false);
+  const [isLoadingSearch, setIsLoadingSearch] = useState(false);
+  const debounce = useDebounce(value, 300);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
+
+  const searchParams = useSearchParams();
+  const fromApp = searchParams.get("from_app") === "1";
+  const platform = searchParams.get("platform"); 
+
+  const isAppView = fromApp && !!platform;
   const total = cartItem.length;
   const address = getSelectedAddress();
 
@@ -42,14 +56,41 @@ export default function Header() {
     dispatch(openLogin());
   }
 
-  const handleSearch = () => {
-    const keyword = value.trim();
-    if (!keyword) return;
-    router.push(`/product-list/${encodeURIComponent(keyword)}`);
+  const searchProducts = async (kw: string) => {
+    const keyword = kw.trim();
+    if (!keyword) {
+      setIsLoadingSearch(false);
+      return;
+    }
+
+    try {
+      setIsLoadingSearch(true);
+      const res = await getProductList(1, 5, undefined, undefined, keyword);
+      if (res) {
+        setValueSearch(res?.data?.items || []);
+        setIsOpenSearch(true);
+      }
+    } finally {
+      setIsLoadingSearch(false);
+    }
   };
+
+  const handleSearch = () => {
+    searchProducts(value);
+  };
+
   const handleSearchOnEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleSearch();
+    }
+  };
+
+  const handleSearchValueChange = (nextValue: string) => {
+    setValue(nextValue);
+    if (!nextValue.trim()) {
+      setIsOpenSearch(false);
+      setValueSearch([]);
+      setIsLoadingSearch(false);
     }
   };
 
@@ -64,6 +105,18 @@ export default function Header() {
   useEffect(() => {
     (window as any).__cartRef = cartRef;
   }, []);
+
+  useEffect(() => {
+    const keyword = debounce.trim();
+
+    if (!keyword) {
+      setValueSearch([]);
+      setIsOpenSearch(false);
+      return;
+    }
+
+    searchProducts(keyword);
+  }, [debounce]);
 
   const handleShowAddressModal = () => {
     if(!auth){
@@ -81,12 +134,12 @@ export default function Header() {
     }
   }
 
-  return (
+  return !isAppView ? (
     <>
-      <header className="w-full border-b border-[#E5E5E5] overflow-x-hidden bg-white">
+      <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
         {isMobile ? (
           <div className="w-full">
-            <div className="w-full px-3 py-2 flex items-center justify-between gap-2 border-b border-[#E5E5E5]">
+            <div className="w-full px-4 py-2 flex items-center justify-between gap-3 border-b border-[#E5E5E5] shrink-0">
               <Link href="/" className="cursor-pointer">
                 <Image
                   alt="logo"
@@ -95,22 +148,22 @@ export default function Header() {
                   height={40}
                 />
               </Link>
-              <div className="flex items-center gap-4 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 <Link
                     href="/about"
-                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-2 rounded-[8px] border border-[#EB5E25] overflow-hidden"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25]  py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
                   >
-                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                    <span className="text-[12px] relative z-10 group-hover:text-white transition-colors duration-300">
                       Khám phá Mebi Farm
                     </span>
                   </Link>
-                <button className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button>
                 {!isAffiliatePage && (
                   auth ? (
-                    <div ref={cartRef} className="relative w-10 h-10">
-                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    <div ref={cartRef} className="relative w-8 h-8">
+                      <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                         <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                       </Link>
                       {cartItem.length > 0 && (
@@ -161,7 +214,7 @@ export default function Header() {
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                   </div>
-                  <p className="text-[#0A0A0A] font-normal shrink-0">Giao đến:</p>
+                  <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
                    {auth?.defaultAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
@@ -169,7 +222,7 @@ export default function Header() {
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                        className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                       >
                         Thay đổi
                       </Button>
@@ -177,7 +230,7 @@ export default function Header() {
                   ) : (
                     <Button
                       onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
                     >
                       Thêm địa chỉ
                     </Button>
@@ -187,27 +240,16 @@ export default function Header() {
             )}
 
             <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-              <div className="w-full h-[40px] rounded-[10px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                <button
-                  type="button"
-                  onClick={handleSearch}
-                  className="shrink-0 cursor-pointer"
-                >
-                  <Image
-                    src={appImages.iconSearch}
-                    alt="search"
-                    className="w-4 h-4 opacity-60"
-                  />
-                </button>
-                <input
-                  type="text"
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  onKeyDown={handleSearchOnEnter}
-                  placeholder="Nhập sản phẩm bạn muốn tìm..."
-                  className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-gray-400"
-                />
-              </div>
+              <ResultSearch
+                open={isOpenSearch}
+                onOpenChange={setIsOpenSearch}
+                data={valueSearch}
+                isLoading={isLoadingSearch}
+                kw={value}
+                onSearch={handleSearch}
+                onSearchValueChange={handleSearchValueChange}
+                onSearchOnEnter={handleSearchOnEnter}
+              />
             </div>
           </div>
         ) : (
@@ -240,28 +282,17 @@ export default function Header() {
 
                 {!isAffiliateProgram && (
                   <div className="flex-1 min-w-0 flex justify-center">
-                    <div className="w-full max-w-[600px]">
-                      <div className="h-[40px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
-                        <button
-                          type="button"
-                          onClick={handleSearch}
-                          className="shrink-0 cursor-pointer"
-                        >
-                          <Image
-                            src={appImages.iconSearch}
-                            alt="search"
-                            className="w-4 h-4 opacity-60"
-                          />
-                        </button>
-                        <input
-                          type="text"
-                          value={value}
-                          onChange={(e) => setValue(e.target.value)}
-                          onKeyDown={handleSearchOnEnter}
-                          placeholder="Nhập sản phẩm bạn muốn tìm..."
-                          className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
-                        />
-                      </div>
+                    <div className="w-full max-w-[600px] relative">
+                      <ResultSearch
+                        open={isOpenSearch}
+                        onOpenChange={setIsOpenSearch}
+                        data={valueSearch}
+                        isLoading={isLoadingSearch}
+                        kw={value}
+                        onSearch={handleSearch}
+                        onSearchValueChange={handleSearchValueChange}
+                        onSearchOnEnter={handleSearchOnEnter}
+                      />
                     </div>
                   </div>
                 )}
@@ -391,5 +422,25 @@ export default function Header() {
         onClose={() => setOpenUpdateAddressModal(false)}
       />
     </>
+  ) : (
+    <header className="w-full bg-white border-b border-[#E5E5E5]">
+      <div className="w-full px-4 py-2 flex items-center justify-between">
+        <Link href="/">
+          <Image
+            src={appImages.logoMebiFarm}
+            alt="logo"
+            width={40}
+            height={40}
+          />
+        </Link>
+
+        <Link
+          href="/about"
+          className="text-[#EB5E25] border border-[#EB5E25] px-3 py-1 rounded-[8px] text-sm font-medium"
+        >
+          Khám phá Mebi Farm
+        </Link>
+      </div>
+    </header>
   )
 }

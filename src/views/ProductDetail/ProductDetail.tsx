@@ -33,7 +33,6 @@ const ProductDetail = (props: Props) => {
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
-
     const PAGE_SIZE = 12;
 
     const [products, setProducts] = useState<ProductInterface[]>([]);
@@ -86,11 +85,12 @@ const ProductDetail = (props: Props) => {
         },[categoryId]
     );
     useEffect(() => {
+        const category = data?.basicInfo?.category;
         setCrumb({
-            name: ``,
-            pathname: "#",
+            name: category?.name || "Tất cả",
+            pathname: "",
         })
-    }, [setCrumb])
+    }, [setCrumb, data])
 
     useEffect(() => {
         if (hasFetched) 
@@ -153,28 +153,27 @@ const ProductDetail = (props: Props) => {
         dispatch
     ]);
 
-    const handleBuyNow = useCallback(async(id: number, quantity: number) => {
-        if(!auth){
+    const handleBuyNow = useCallback(async (id: number, quantity: number) => {
+        if (!auth) {
             dispatch(openLogin());
             return;
         }
         try {
             setIsBuyNow(true);
             setShowPageLoader(true);
-            await dispatch(cartByBuyNowAsync({productId: id, quantity, data})).unwrap();
-            router.push('/checkout?type=buy_now');
-        } catch (error) {
-            showCustomToast({message: error || "Mua ngay thất bại", type: "error"});
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            await dispatch(cartByBuyNowAsync({ productId: id, quantity, data })).unwrap();
+            router.push("/checkout?type=buy_now");
+        } catch (error: any) {
+            showCustomToast({
+                message: error || "Mua ngay thất bại",
+                type: "error",
+            });
         } finally {
-            setIsBuyNow(false)
-            setShowPageLoader(false)
+            setIsBuyNow(false);
+            setShowPageLoader(false);
         }
-    }, [
-        auth,
-        dispatch,
-        router,
-        data
-    ]);
+    }, [auth, dispatch, router, data]);
 
     const handleSeeMore = useCallback(async () => {
         if (loading || !hasMore) 

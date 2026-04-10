@@ -81,6 +81,7 @@ import pac7 from "@/public/images/demo/pac7.webp";
 import pac8 from "@/public/images/demo/pac8.webp";
 import cod from "@/public/images/icon-payment/cod-vnd.png";
 import codPayment from "@/public/images/icon-payment/cod.png";
+import bankTransfer from "@/public/images/icon-payment/bank-transfer.png";
 import masterCard from "@/public/images/icon-payment/master-card.png";
 import momo from "@/public/images/icon-payment/momo.png";
 import shoppepay from "@/public/images/icon-payment/shopeepay.png";
@@ -93,9 +94,9 @@ import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
 import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
 import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
-import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
+// import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
 import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
-import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
+// import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
 import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
 import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
 import visa from "@/public/images/icon-payment/visa.png";
@@ -193,7 +194,7 @@ import iconIgf from "@/public/images/content/news/icon/iconigf.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
-import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
+// import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
 import contractBlog8 from "@/public/images/content/contractBlog8.webp";
 import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
 import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
@@ -292,9 +293,9 @@ import sayAbout1 from "@/public/images/content/news/index/sayAbout1.webp";
 import sayAbout2 from "@/public/images/content/news/index/sayAbout2.webp";
 import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 
-import blog1Container4 from"@/public/images/content/news/blog1/container4.webp";
-import blog1Container5 from"@/public/images/content/news/blog1/container5.webp";
-import meGauThuy from"@/public/images/content/news/megauthuy.png"
+import blog1Container4 from "@/public/images/content/news/blog1/container4.webp";
+import blog1Container5 from "@/public/images/content/news/blog1/container5.webp";
+import meGauThuy from "@/public/images/content/news/megauthuy.png"
 import bannerBlog1 from "@/public/images/content/news/blog1/bannerBlog1.webp";
 import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
 import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
@@ -306,11 +307,95 @@ import data3 from "@/public/images/content/news/blog/data3.webp";
 import data4 from "@/public/images/content/news/blog/data4.webp";
 import data5 from "@/public/images/content/news/blog/data5.webp";
 
-import blog21Banner from"@/public/images/content/news/blog21/banner.webp";
-import blog21Container1 from"@/public/images/content/news/blog21/container1.webp";
-import blog21Container2 from"@/public/images/content/news/blog21/container2.webp";
-import blog21Container3 from"@/public/images/content/news/blog21/container3.webp";
-import blog21line from"@/public/images/content/news/blog21/line.png";
+import blog21Banner from "@/public/images/content/news/blog21/banner.webp";
+import blog21Container1 from "@/public/images/content/news/blog21/container1.webp";
+import blog21Container2 from "@/public/images/content/news/blog21/container2.webp";
+import blog21Container3 from "@/public/images/content/news/blog21/container3.webp";
+import blog21line from "@/public/images/content/news/blog21/line.png";
+import blog7Banner from "@/public/images/content/news/content7/banner.webp";
+import blog7Container1 from "@/public/images/content/news/content7/container1.webp";
+import blog7Container2 from "@/public/images/content/news/content7/container2.webp";
+import blog7Container3 from "@/public/images/content/news/content7/container3.webp";
+import blog7Container4 from "@/public/images/content/news/content7/container4.webp";
+import blog7Container5 from "@/public/images/content/news/content7/container5.webp";
+import blog7Container6 from "@/public/images/content/news/content7/container6.webp";
+import blog7Container7 from "@/public/images/content/news/content7/container7.webp";
+import bannerBlog4 from "@/public/images/content/news/blog4/bannerBlog4.webp";
+import image1Blog4 from "@/public/images/content/news/blog4/image1Blog4.webp";
+import image2Blog4 from "@/public/images/content/news/blog4/image2Blog4.webp";
+import image3Blog4 from "@/public/images/content/news/blog4/image3Blog4.webp";
+import image4Blog4 from "@/public/images/content/news/blog4/image4Blog4.webp";
+import image5Blog4 from "@/public/images/content/news/blog4/image5Blog4.webp";
+import image6Blog4 from "@/public/images/content/news/blog4/image6Blog4.webp";
+import image7Blog4 from "@/public/images/content/news/blog4/image7Blog4.webp";
+import image8Blog4 from "@/public/images/content/news/blog4/image8Blog4.webp";
+import image9Blog4 from "@/public/images/content/news/blog4/image9Blog4.webp";
+import image10Blog4 from "@/public/images/content/news/blog4/image10Blog4.webp";
+import image11Blog4 from "@/public/images/content/news/blog4/image11Blog4.webp";
+import image12Blog4 from "@/public/images/content/news/blog4/image12Blog4.webp";
+import image13Blog4 from "@/public/images/content/news/blog4/image13Blog4.webp";
+import bg1Blog4 from "@/public/images/content/news/blog4/bg1Blog4.webp";
+import bg2Blog4 from "@/public/images/content/news/blog4/bg2Blog4.webp";
+import bg3Blog4 from "@/public/images/content/news/blog4/bg3Blog4.webp";
+import bannerBlog5 from "@/public/images/content/news/blog5/bannerBlog5.webp";
+import image1Blog5 from "@/public/images/content/news/blog5/image1Blog5.webp";
+import image2Blog5 from "@/public/images/content/news/blog5/image2Blog5.webp";
+import image3Blog5 from "@/public/images/content/news/blog5/image3Blog5.webp";
+import image4Blog5 from "@/public/images/content/news/blog5/image4Blog5.webp";
+import bg1Blog5 from "@/public/images/content/news/blog5/bg1Blog5.webp";
+import bannerBlog2 from '@/public/images/content/news/blog2/bannerBlog2.webp'
+import iconSparkle from '@/public/images/content/news/blog2/iconSparkle.webp'
+import quotaLeft from '@/public/images/content/news/blog2/quotaLeft.webp'
+import quotaRight from '@/public/images/content/news/blog2/quotaRight.webp'
+import image1Blog2 from '@/public/images/content/news/blog2/image1Blog2.webp'
+import image2Blog2 from '@/public/images/content/news/blog2/image2Blog2.webp'
+import image3Blog2 from '@/public/images/content/news/blog2/image3Blog2.webp'
+import image4Blog2 from '@/public/images/content/news/blog2/image4Blog2.webp'
+
+import blog3Banner from"@/public/images/content/news/content3/banner.webp";
+import blog3BannerMobi from"@/public/images/content/news/content3/banner1.webp";
+import blog3Container1 from"@/public/images/content/news/content3/container1.webp";
+import blog3Container2 from"@/public/images/content/news/content3/container2.webp";
+import blog3Container3 from"@/public/images/content/news/content3/container3.webp";
+import blog3backgoud from"@/public/images/content/news/content3/backgroud.webp";
+import blog3bgcontent from"@/public/images/content/news/content3/bgcontent.webp";
+import blog3paper from"@/public/images/content/news/content3/iconpaper.png";
+import blog6Container3 from "@/public/images/content/news/blog6/container3.webp";
+import blog6Container4 from "@/public/images/content/news/blog6/container4.webp";
+
+import bannerBlog8 from "@/public/images/content/news/blog8/bannerBlog8.webp";
+import bg1Blog8 from "@/public/images/content/news/blog8/bg1Blog8.webp";
+import bg2Blog8 from "@/public/images/content/news/blog8/bg2Blog8.webp";
+import image1Blog8 from "@/public/images/content/news/blog8/image1Blog8.webp";
+import image2Blog8 from "@/public/images/content/news/blog8/image2Blog8.webp";
+import image3Blog8 from "@/public/images/content/news/blog8/image3Blog8.webp";
+import image4Blog8 from "@/public/images/content/news/blog8/image4Blog8.webp";
+import blog9Container5 from "@/public/images/content/news/blog9/container5.webp";
+import blog9Container6 from "@/public/images/content/news/blog9/container6.webp";
+import blog9Container7 from "@/public/images/content/news/blog9/container7.webp";
+import blog9Container8 from "@/public/images/content/news/blog9/container8.webp";
+import blog9Container9 from "@/public/images/content/news/blog9/container9.webp";
+import blog9Container10 from "@/public/images/content/news/blog9/container10.webp";
+import blog9Container11 from "@/public/images/content/news/blog9/container11.webp";
+import blog9Container12 from "@/public/images/content/news/blog9/container12.webp";
+import bannerBlog10 from "@/public/images/content/news/blog10/bannerBlog10.webp";
+import image1Blog10 from "@/public/images/content/news/blog10/image1Blog10.webp";
+import image2Blog10 from "@/public/images/content/news/blog10/image2Blog10.webp";
+import bannerBlog12 from "@/public/images/content/news/blog12/bannerBlog12.webp";
+import image1Blog12 from "@/public/images/content/news/blog12/image1Blog12.webp";
+import blog3bgcontent1 from"@/public/images/content/news/content3/bgcontent1.webp";
+import blog18Container3 from "@/public/images/content/news/blog18/container3.webp";
+import blog18Container4 from "@/public/images/content/news/blog18/container4.webp";
+import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
+import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
+import gift from "@/public/images/icon/gift.png";
+
+import posterRank from "@/public/images/content/posterRank.png";
+import gold from "@/public/images/content/rank/gold.png";
+import silver from "@/public/images/content/rank/sliver.png";
+import platinum from "@/public/images/content/rank/platinum.png";
+import diamond from "@/public/images/content/rank/diamond.png";
+import logoSilver from "@/public/images/content/rank/logo-silver.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -324,6 +409,13 @@ const appImages = {
     lllustrations,
     iconListFilter,
     arrowRight,
+    posterRank,
+    logoSilver,
+    gold,
+    silver,
+    gift,
+    platinum,
+    diamond,
     bannerAffiliate,
     bannerAffiliateMobile,
     becomeAffiliate,
@@ -334,6 +426,7 @@ const appImages = {
     letterSuccess,
     momo,
     codPayment,
+    bankTransfer,
     circleHelpOrange,
     data1,
     data2,
@@ -608,7 +701,7 @@ const appImages = {
     image9Blog17,
     image10Blog17,
     image11Blog17,
-    
+
     blog18Banner,
     blog18Container1,
     blog18Container2,
@@ -618,7 +711,7 @@ const appImages = {
     image3Blog16,
     image4Blog16,
     image5Blog16,
-    
+
     blog15Banner,
     blog15Container1,
     blog15Container2,
@@ -642,6 +735,80 @@ const appImages = {
     blog21Container2,
     blog21Container3,
     blog21line,
+    blog7Banner,
+    blog7Container1,
+    blog7Container2,
+    blog7Container3,
+    blog7Container4,
+    blog7Container5,
+    blog7Container6,
+    blog7Container7,
+
+    bannerBlog4,
+    image1Blog4,
+    image2Blog4,
+    image3Blog4,
+    image4Blog4,
+    image5Blog4,
+    image6Blog4,
+    image7Blog4,
+    image8Blog4,
+    image9Blog4,
+    image10Blog4,
+    image11Blog4,
+    image12Blog4,
+    bg1Blog4,
+    bg2Blog4,
+    bg3Blog4,
+    image13Blog4,
+    image1Blog5,
+    image2Blog5,
+    image3Blog5,
+    image4Blog5,
+    bg1Blog5,
+    iconSparkle,
+    quotaLeft,
+    quotaRight,
+    image1Blog2,
+    image2Blog2,
+    image3Blog2,
+    image4Blog2,
+
+    blog3Banner,
+    blog3Container1,
+    blog3Container2,
+    blog3Container3,
+    blog3backgoud,
+    blog3bgcontent,
+    blog3paper,
+    blog3BannerMobi,
+    bg1Blog8,
+    bg2Blog8,
+    image1Blog8,
+    image2Blog8,
+    image3Blog8,
+    image4Blog8,
+    blog6Container3,
+    blog6Container4,
+    blog9Container5,
+    blog9Container6,
+    blog9Container7,
+    blog9Container8,
+    blog9Container9,
+    blog9Container10,
+    blog9Container11,
+    blog9Container12,
+    bannerBlog10,
+    image1Blog10,
+    image2Blog10,
+    bannerBlog12,
+    image1Blog12,
+    blog3bgcontent1,
+    blog18Container3,
+    blog18Container4,
+    blog18Container5,
+    blog18Container6,
+    
 
 }
 
@@ -661,38 +828,58 @@ const TAGS = [
 ];
 
 const TAB_CONFIG = [
-    { 
-        key: "all", 
-        label: "Tất cả" 
+    {
+        key: "all",
+        label: "Tất cả"
     },
-    { 
-        key: "pending", 
-        label: "Chờ xác nhận" 
+    {
+        key: "pending",
+        label: "Chờ xác nhận"
     },
-    { 
-        key: "preparing", 
-        label: "Đang soạn" 
+    {
+        key: "preparing",
+        label: "Đang soạn"
     },
-    { 
-        key: "shipping", 
-        label: "Đang giao" 
+    {
+        key: "shipping",
+        label: "Đang giao"
     },
-    { 
-        key: "done", 
-        label: "Hoàn thành" 
+    {
+        key: "done",
+        label: "Hoàn thành"
     },
-    { 
-        key: "cancelled", 
-        label: "Đã hủy" 
+    {
+        key: "cancelled",
+        label: "Đã hủy"
     },
-    { 
-        key: "return", 
-        label: "Đổi/Trả" 
+    {
+        key: "return",
+        label: "Đổi/Trả"
+    },
+] as const;
+
+const TAB_RATING = [
+    {
+        key: "sliver",
+        label: "Hạng Bạc"
+    },
+    {
+        key: "gold",
+        label: "Hạng Vàng"
+    },
+    {
+        key: "platium",
+        label: "Hạng Bạch Kim"
+    },
+    {
+        key: "diamond",
+        label: "Hạng Kim Cương"
     },
 ] as const;
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
+    banktransfer: bankTransfer.src,
     momo: momo.src,
     zalopay: zaloPay.src,
     shopeepay: shoppepay.src,
@@ -706,11 +893,12 @@ const TRANSPORT: Record<string, string> = {
 
 
 export {
-    appImages, 
-    appVideo, 
-    color, 
-    PAYMENT_ICONS, 
-    TAGS, 
+    appImages,
+    appVideo,
+    color,
+    PAYMENT_ICONS,
+    TAGS,
     TRANSPORT,
-    TAB_CONFIG
+    TAB_CONFIG,
+    TAB_RATING
 };

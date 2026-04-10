@@ -87,11 +87,7 @@ const Checkout = () => {
         setPaymentData(methods);
 
         const activeMethods = methods.filter((item) => item.isActive);
-        const defaultMethod =
-          activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
-          activeMethods[0]?.code?.toLowerCase() ||
-          '';
-
+        const defaultMethod = activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() || activeMethods[0]?.code?.toLowerCase() || '';
         setSelectedPayment(defaultMethod);
       } catch (error) {
         console.log(error);
@@ -190,17 +186,18 @@ const Checkout = () => {
     try {
       if (user.defaultAddress) {
         if (selectedTransport) {
-          const baseUrl = `${window.location.origin}/tracking-order`;
+          const baseUrl = `${window.location.origin}/account?tab=orders`;
           const paymentMethod = paymentData.find(
             (item) => item.code.toUpperCase() === selectedPayment.toUpperCase()
           );
 
-          const res = await dispatch(
-            checkOutAsync({ paymentInfo: paymentMethod, baseUrl })
-          ).unwrap();
-
+          const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl })).unwrap();
           if (res.success) {
-            router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+            if (res.paymentLink) {
+              window.location.href = res.paymentLink;
+            } else {
+              router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+            }
           }
         } else {
           showCustomToast({
@@ -286,7 +283,7 @@ const Checkout = () => {
   return (
     <>
       <div className="bg-[#FFF8F5] w-full py-3">
-        <div className="container-page py-3 flex flex-col gap-2 min-h-[100vh]">
+        <div className="container-page py-3 flex flex-col gap-2">
           <Breadcrumb />
 
           <div className="w-full flex gap-3 items-start">

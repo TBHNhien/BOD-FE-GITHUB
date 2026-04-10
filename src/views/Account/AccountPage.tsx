@@ -19,6 +19,7 @@ import Order from './components/Order/Order';
 import PersonalInfomation from './components/PersonalInfo/components/PersonalInfomation';
 import DeliveryAddress from './components/DeliveryAddress/DeliveryAddress';
 import Voucher from './components/Voucher/Voucher';
+import RatingRegulations from './components/Rating/RatingRegulations';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -41,7 +42,7 @@ const AccountPage = () => {
             [ACCOUNT_TABS.INFORMATION]: 'Thông tin cá nhân',
             [ACCOUNT_TABS.ADDRESS]: 'Địa chỉ nhận hàng',
             [ACCOUNT_TABS.ORDERS]: 'Đơn hàng của tôi',
-            [ACCOUNT_TABS.PAYMENT]: 'Quản lý thanh toán',
+            // [ACCOUNT_TABS.PAYMENT]: 'Quản lý thanh toán',
             [ACCOUNT_TABS.SUBSCRIPTION]: 'Đăng ký định kỳ',
             [ACCOUNT_TABS.RANKING]: 'Quy chế xếp hạng',
             [ACCOUNT_TABS.POINTS]: 'Lịch sử điểm thưởng',
@@ -127,9 +128,9 @@ const AccountPage = () => {
                         {currentTab === ACCOUNT_TABS.INFORMATION && <PersonalInfomation />}
                         {currentTab === ACCOUNT_TABS.ADDRESS && <DeliveryAddress />}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
-                        {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>}
+                        {/* {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>} */}
                         {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.RANKING && <div className='p-4'>Quy chế xếp hạng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.RANKING && <RatingRegulations />}
                         {currentTab === ACCOUNT_TABS.POINTS && <div className='p-4'>Lịch sử điểm thưởng (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.VOUCHER && <Voucher />}
                         {currentTab === ACCOUNT_TABS.NOTIFICATION && <div className='p-4'>Thông báo (Coming Soon)</div>}

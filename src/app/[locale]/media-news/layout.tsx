@@ -1,5 +1,5 @@
 'use client'
-
+import { useSearchParams } from 'next/navigation'
 import AboutHeader from '@/components/layout/aboutHeader'
 import Footer from '@/components/layout/footer'
 import PageContainer from '@/components/layout/page-container'
@@ -9,15 +9,21 @@ export default function MainLayout({
 }: {
   children: React.ReactNode
 }) {
+  const searchParams = useSearchParams()
+
+  const fromApp = searchParams.get('from_app') === '1'
+  const platform = searchParams.get('platform')
+
+  const isAppWebView = fromApp && (platform === 'android' || platform === 'ios')
+
   return (
     <div className="min-h-screen flex flex-col">
       <AboutHeader />
       <main className="w-full flex-1">
-        <PageContainer>
-          {children}
-        </PageContainer>
+        <PageContainer>{children}</PageContainer>
       </main>
-      <Footer />
+
+      {!isAppWebView && <Footer />}
     </div>
   )
 }

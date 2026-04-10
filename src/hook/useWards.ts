@@ -8,7 +8,7 @@ type Ward = {
   code: string;
 };
 
-const normalizeText = (value: string) => value.trim().toLowerCase();
+const normalizeText = (value?: string | null) => (value ?? "").trim().toLowerCase();
 
 export const useWards = (
     provinceId?: number | null,

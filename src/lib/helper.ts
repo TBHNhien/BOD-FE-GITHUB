@@ -1,4 +1,4 @@
-import { addMonths, format, isAfter, isBefore, parseISO, startOfDay } from 'date-fns';
+import { addMonths, format, isAfter, isBefore, min, parseISO, startOfDay } from 'date-fns';
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
@@ -531,6 +531,20 @@ export const convertDateTimeToDate = (
   }
 }
 
+export const getPaymentDeadline = (time: string) => {
+  const date = new Date(time);
+  date.setDate(date.getDate() + 1);
+  const hours = date.getHours().toString().padStart(2, "0");
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  const day = date.getDate().toString().padStart(2, "0");
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `${hours}:${minutes} ${day}-${month}-${year}`
+}
+
+
 export const convertDateToDateTime = (
   dateString: string | null | undefined
 ): string | null => {
@@ -550,3 +564,14 @@ export const maskEmail = (email: string): string => {
   const masked = localPart[0] + '***@' + domain
   return masked
 }
+
+export const getRankLabel = (rankName?: string) => {
+  const map: Record<string, string> = {
+    Silver: "Hạng Bạc",
+    Gold: "Hạng Vàng",
+    Platinum: "Hạng Bạch Kim",
+    Diamond: "Hạng Kim Cương",
+  };
+
+  return map[rankName || ""] || rankName || "Chưa có hạng";
+};

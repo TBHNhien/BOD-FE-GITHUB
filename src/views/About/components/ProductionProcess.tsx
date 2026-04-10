@@ -36,7 +36,7 @@ const ProductionProcess = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      className={`w-full lg:min-w-[650px] rounded-2xl border-[1px] border-[#FD3F00] bg-white/95 p-4 shadow-xl backdrop-blur-sm ${
+      className={`w-full lg:min-w-[650px] rounded-2xl border-[1px] border-[#FD3F00] bg-white/95 p-4 backdrop-blur-sm ${
         isMobile ? '' : 'lg:border-none lg:p-8'
       }`}
     >
@@ -93,7 +93,7 @@ const ProductionProcess = () => {
             className="absolute inset-0 z-10"
             style={{
               background:
-                'linear-gradient(to top, rgba(255, 77, 79, 0.8) 0%, rgba(255, 128, 129, 0.4) 50%, transparent 100%)',
+                'linear-gradient(to top, rgba(255, 77, 79, 0.95) 0%, rgba(255, 128, 129, 0.9) 55%, transparent 80%)',
             }}
           />
 
@@ -134,7 +134,7 @@ const ProductionProcess = () => {
             className="absolute inset-0 z-10"
             style={{
               background:
-                'linear-gradient(to top, rgba(255, 77, 79, 0.8) 0%, rgba(255, 128, 129, 0.4) 50%, transparent 100%)',
+                'linear-gradient(to top, rgba(255, 77, 79, 0.95) 0%, rgba(255, 128, 129, 0.9) 55%, transparent 80%)',
             }}
           />
 

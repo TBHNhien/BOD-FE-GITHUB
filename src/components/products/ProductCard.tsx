@@ -42,7 +42,7 @@ const ProductCard = (props: Props) => {
         title,
         data,
         cardClassName = "min-w-[167px] lg:min-w-[302px]",
-        discountClassName = "w-[40px] lg:w-[50px] h-[80px] lg:h-[76px]",
+        discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
         imageHeight = !isMobile ? 302 : 167.5,
@@ -124,10 +124,10 @@ const ProductCard = (props: Props) => {
                                 <div className="relative w-full aspect-square overflow-hidden">
                                     {item.discount !== 0 && (
                                         <div
-                                            className={`absolute -top-[11px] md:-top-[1px] -right-[1px] z-10 rounded-tr-[8px] flex flex-col pt-[12px] lg:pt-3 text-center text-black font-bold ${discountClassName}`}
+                                            className={`absolute -top-[0] -right-[0] z-10 rounded-tr-[8px] flex flex-col pt-[5px] lg:pt-[10px] text-center text-black font-bold ${discountClassName}`}
                                             style={{
                                                 backgroundImage: `url(${appImages.discount.src})`,
-                                                backgroundSize: "contain",
+                                                backgroundSize: "cover",
                                                 backgroundRepeat: "no-repeat",
                                                 backgroundPosition: "center",
                                             }}
@@ -143,7 +143,7 @@ const ProductCard = (props: Props) => {
                                     }
                                     {/* <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <img
-                                            src={item.defaultImageUrl || appImages.egg1.src}
+                                            src={item.image.desktopUrl || appImages.egg1.src}
                                             alt="img-product"
                                             className="block w-full h-full object-cover"
                                             // style={{ height: `${imageHeight}px` }}
@@ -152,7 +152,7 @@ const ProductCard = (props: Props) => {
                                     </Link> */}
                                     <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <Image
-                                            src={item.defaultImageUrl || appImages.egg1.src}
+                                            src={item.image.desktopUrl || appImages.egg1.src}
                                             alt={item.name}
                                             fill
                                             className="object-cover"
@@ -161,7 +161,7 @@ const ProductCard = (props: Props) => {
                                         />
                                     </Link>
                                 </div>
-                                <div className="p-[16px] h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
+                                <div className="p-2 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
                                     <Link href={`/product/${item.slug}`}>
                                         <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
                                             {item.name}
