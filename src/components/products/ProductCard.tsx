@@ -152,7 +152,7 @@ const ProductCard = (props: Props) => {
                                     </Link> */}
                                     <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <Image
-                                            src={item.defaultImageUrl || appImages.egg1.src}
+                                            src={item.image.desktopUrl || appImages.egg1.src}
                                             alt={item.name}
                                             fill
                                             className="object-cover"

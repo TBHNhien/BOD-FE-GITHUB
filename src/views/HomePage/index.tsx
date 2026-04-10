@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getListPromotions } from "@/actions/promotion";
 import { getProductList } from "@/actions/product";
 import SpinLoader from "@/components/loading/SpinLoader";
@@ -14,31 +14,15 @@ import PromotionSection from "@/components/promotion/PromotionSection";
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
   const [products, setProducts] = useState<ProductInterface[]>([]);
-  const [hasMore, setHasMore] = useState(false);
-  const [loadingPromotions, setLoadingPromotions] = useState(false);
-  const [loadingProducts, setLoadingProducts] = useState(false);
-  const [showLoader, setShowLoader] = useState(false);
 
-  const [hasTriggeredEgg, setHasTriggeredEgg] = useState(false);
-  const [categoryId, setCategoryId] = useState<number>(0);
+  const [loadingPromotions, setLoadingPromotions] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const [isDelayDone, setIsDelayDone] = useState(false);
+  const [hasFetchedEgg, setHasFetchedEgg] = useState(false);
+  const [categoryId, setCategoryId] = useState<number | null>(null);
 
   const sectionRef = useRef<HTMLElement | null>(null);
-
-  const fetchProducts = useCallback(async (category: number) => {
-    setLoadingProducts(true);
-    try {
-      const res =
-        category === 0
-          ? await getProductList(1, 12)
-          : await getProductList(1, 12, category);
-
-      setProducts(res?.data?.items ?? []);
-    } catch (error) {
-      console.error("Fetch egg products failed:", error);
-    } finally {
-      setLoadingProducts(false);
-    }
-  }, []);
 
   useEffect(() => {
     const fetchPromotions = async () => {
@@ -57,6 +41,14 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsDelayDone(true);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     const element = sectionRef.current;
     if (!element || hasFetchedEgg) return;
 
@@ -64,10 +56,7 @@ export default function HomePage() {
       setLoading(true);
       try {
         const res = await getProductList(1, 12);
-        const items = res?.data?.items ?? [];
-        const totalItems = res?.data?.total ?? 0;
-        setProducts(items);
-        setHasMore(totalItems >= 12);
+        setProducts(res?.data?.items ?? []);
       } catch (error) {
         console.error("Fetch egg products failed:", error);
       } finally {
@@ -77,42 +66,47 @@ export default function HomePage() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasTriggeredEgg(true);
+        if (entry.isIntersecting && !hasFetchedEgg) {
+          setHasFetchedEgg(true);
+          fetchEggProducts();
           observer.disconnect();
         }
       },
       {
         root: null,
-        rootMargin: "300px 0px",
-        threshold: 0.01,
+        rootMargin: "200px",
+        threshold: 0.1,
       }
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [hasTriggeredEgg]);
+  }, [hasFetchedEgg]);
 
   useEffect(() => {
-    if (!hasTriggeredEgg) return;
-    fetchProducts(categoryId);
-  }, [hasTriggeredEgg, categoryId, fetchProducts]);
+    if (categoryId == null) return;
 
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | null = null;
+    const fetchProductByCategory = async () => {
+      setLoading(true);
+      try {
+        const res =
+          categoryId === 0
+            ? await getProductList(1, 12)
+            : await getProductList(1, 12, categoryId);
 
-        const items = res?.data?.items ?? [];
-        const totalItems = res?.data?.total ?? 0;
-        setProducts(items);
-        setHasMore(totalItems >= 12);
+        setProducts(res?.data?.items ?? []);
       } catch (error) {
         console.error("Fetch egg products by category failed:", error);
       } finally {
         setLoading(false);
       }
     };
-  }, [loadingPromotions]);
+
+    fetchProductByCategory();
+  }, [categoryId]);
+
+  const showLoader = !isDelayDone || loadingPromotions;
 
   return (
     <>
@@ -121,36 +115,27 @@ export default function HomePage() {
           <Banner />
         </section>
         <div className="flex flex-col gap-10 pt-2 md:pt-6">
-          <div className="container-page flex flex-col gap-6">
-            <section className="min-h-[600px] md:min-h-[400px]" id={`promotion-campaign`}>
-              {promotions.length > 0 &&
-                promotions.map((promotion) => (
-                  <PromotionSection
-                    key={promotion.id}
-                    promotion={promotion}
-                  />
-              ))}
-            </section>
-            <section
-              id="product-egg"
-              ref={sectionRef}
-            >
+          <div className="container-page flex flex-col gap-10">
+            {promotions.map((promotion) => (
+              <PromotionSection
+                key={promotion.id}
+                promotion={promotion}
+              />
+            ))}
+
+            <section id="product-egg" ref={sectionRef}>
               <ProductCard
                 title="Egg Gallery"
                 showTag
-                skeleton={12}
                 showSeeMore
                 isDirect
-                isLoading={loadingProducts || !hasTriggeredEgg}
+                isLoading={loading}
                 data={products}
                 onChangeCategory={setCategoryId}
-                hasMore={hasMore}
               />
             </section>
 
-            <section
-              id="why-choose-pinky-egg"
-            >
+            <section id="why-choose-pinky-egg">
               <WhyChoosePinky />
             </section>
           </div>
