@@ -8,6 +8,7 @@ import { formatPrice } from '@/lib/helper'
 import { Loader } from '@/components/loading/loading'
 import { useSelector } from 'react-redux'
 import { RootState } from '@/redux/store/store'
+import VoucherCard from './VoucherCard'
 
 interface Props {
   data: Coupon[]
@@ -47,47 +48,11 @@ const PointVouchers = ({ data, loading }: Props) => {
           </div>
         ) : data.length > 0 ? (
           data.map((voucher) => (
-            <div
-              key={voucher.couponId}
-              className={`relative flex overflow-hidden rounded-md border border-[#E5E5E5] bg-white shadow-sm transition-shadow hover:shadow-md 
-              ${voucher.currentStatus === 'Active' ? '' : 'opacity-60'}`}
-            >
-              <div className="flex h-[96px] w-[90px] flex-col items-center justify-center bg-[#EB5E25] p-4 text-white md:h-[140px] md:w-[116px]">
-                <Image
-                  src={appImages.iconVoucher}
-                  alt="voucher icon"
-                  className="h-8 w-8 object-contain md:h-10 md:w-10"
-                  width={40}
-                  height={40}
-                />
-                <span className="text-center text-xs font-bold leading-4 md:text-sm md:leading-5">
-                  {voucher.pointRequired || '--'} điểm
-                </span>
-              </div>
-
-              <div className="relative flex h-[96px] flex-1 flex-col justify-between p-2 md:h-[140px] md:p-4">
-                <div className="flex flex-col gap-1 md:gap-2">
-                  <h3 className="text-sm font-bold leading-5 text-[#0A0A0A] md:text-lg md:leading-7">
-                    {voucher.name || '--'}
-                  </h3>
-                  <p className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                    Đơn từ: {formatPrice(voucher.minimumOrderAmount)}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1">
-                  <Image
-                    src={appImages.iconPoint}
-                    alt="point icon"
-                    className="object-contain"
-                    width={20}
-                    height={20}
-                  />
-                  <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                    Đổi bằng {voucher.pointRequired || '--'} điểm
-                  </span>
-                </div>
-              </div>
+            <div key={voucher.couponId}>
+              <VoucherCard
+                data={voucher}
+                type='point'
+              />
             </div>
           ))
         ) : (

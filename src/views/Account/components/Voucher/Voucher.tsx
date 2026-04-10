@@ -7,11 +7,14 @@ import { AnimatePresence, motion } from 'framer-motion'
 import DiscountVouchers from './components/DiscountVouchers'
 import PointVouchers from './components/PointVouchers'
 import { VOUCHER_TABS, VoucherTab } from './types'
+import VoucherDetailModal from '@/components/voucher/VoucherDetailModal'
 
 const Voucher = () => {
   const [activeTab, setActiveTab] = useState<VoucherTab>(VOUCHER_TABS.DISCOUNT)
   const [discountVouchers, setDiscountVouchers] = useState<Coupon[]>([])
   const [loading, setLoading] = useState(false)
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
+  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
 
   useEffect(() => {
     const fetchListCoupon = async () => {
@@ -32,7 +35,21 @@ const Voucher = () => {
     fetchListCoupon()
   }, [activeTab])
 
+  const handleOpenCondition = (coupon: Coupon) => {
+    setSelectedCoupon(coupon);
+    setIsVoucherDetailOpen(true);
+  };
+
+  const closeVoucherDetailModal = () => {
+    setIsVoucherDetailOpen(false);
+  };
+
+  const handleBackToVoucherList = () => {
+    setIsVoucherDetailOpen(false);
+  };
+
   return (
+    <>
     <div className="flex flex-col items-center rounded-md bg-white">
       <div className="flex w-full p-4">
         <h2 className="font-nunito text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6">
@@ -122,7 +139,10 @@ const Voucher = () => {
             transition={{ duration: 0.22 }}
           >
             {activeTab === VOUCHER_TABS.DISCOUNT ? (
-              <DiscountVouchers data={discountVouchers} loading={loading} />
+              <DiscountVouchers 
+                data={discountVouchers} 
+                loading={loading} 
+                onOpenCondition={handleOpenCondition} />
             ) : (
               <PointVouchers data={discountVouchers} loading={loading} />
             )}
@@ -130,6 +150,13 @@ const Voucher = () => {
         </AnimatePresence>
       </div>
     </div>
+    <VoucherDetailModal
+      data={selectedCoupon}
+      isOpen={isVoucherDetailOpen}
+      onClose={closeVoucherDetailModal}
+      onBack={handleBackToVoucherList}
+    />
+    </>
   )
 }
 
