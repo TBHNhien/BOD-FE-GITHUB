@@ -1,10 +1,13 @@
+"use client";
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useAppWebView } from '@/hook/useAppWebView';
 
 const Content3 = () => {
+  const { isAppWebView } = useAppWebView();
   return (
-    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
+    <div className={`flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
       <div className="relative hidden aspect-[16/9] w-full overflow-hidden lg:block">
         <Image
           src={appImages.blog3Banner}
