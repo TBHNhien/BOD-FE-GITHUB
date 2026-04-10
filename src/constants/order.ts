@@ -1,6 +1,12 @@
 import { Clock, Package, Truck, CheckCircle } from "lucide-react";
 import { appImages } from "./appInfo";
 import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
+import { getOrderFromStorage } from "@/lib/helper";
+
+type StoredOrder = {
+  code: number
+  count: number
+}
 
 export const OrderType = "buy_now"
 export const UNPAID = "unpaid"
@@ -73,6 +79,36 @@ export const mapOrderStatus = (status: string): OrderEnum => {
       return OrderEnum.PROCESSING;
   }
 };
+
+export const getBaseOrderCode = (rawOrderCode: string): string => {
+  if (!rawOrderCode) 
+    return ''
+
+  if (!/^\d+$/.test(rawOrderCode)) {
+    return rawOrderCode
+  }
+
+  return String(Math.floor(Number(rawOrderCode) / 1000))
+}
+export const getFinalOrderCode = (rawOrderCode: string): string => {
+  if (!rawOrderCode) 
+    return ''
+
+  if (!/^\d+$/.test(rawOrderCode)) {
+    return rawOrderCode
+  }
+
+  const baseCode = Math.floor(Number(rawOrderCode) / 1000)
+  const storedOrder = getOrderFromStorage<StoredOrder>()
+
+  const isValidStoredOrder = storedOrder && typeof storedOrder.code === 'number' && typeof storedOrder.count === 'number'
+
+  if (!isValidStoredOrder || storedOrder.code !== baseCode) {
+    return String(baseCode)
+  }
+
+  return String(storedOrder.code)
+}
 
 export const TAB_TO_API_STATUS: Record<
   TabKey,

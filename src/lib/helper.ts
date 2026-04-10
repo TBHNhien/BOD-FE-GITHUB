@@ -180,6 +180,30 @@ export const saveCartToStorage = (data: CartStorage) => {
   }
 };
 
+export const saveOrderToStorage = (data: any) => {
+  if(typeof window === "undefined")
+    return;
+  try {
+    window.localStorage.setItem("order", JSON.stringify(data));
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export const getOrderFromStorage = <T = any>(): T | null => {
+  if (typeof window === "undefined") return null
+
+  try {
+    const raw = window.localStorage.getItem("order")
+    if (!raw) return null
+
+    return JSON.parse(raw) as T
+  } catch (error) {
+    console.log(error)
+    return null
+  }
+}
+
 export const saveCartToSessionStorage = (data: CartStorage) => {
   if (typeof window === "undefined") 
     return;
@@ -196,6 +220,10 @@ export const RemoveCart = () => {
 
 export const RemoveCartByNow = () => {
   sessionStorage.removeItem("cartBuyNow");
+}
+
+export const RemoveOrder = () => {
+  localStorage.removeItem("order")
 }
 
 export const getBasketId = (): string | null => {
