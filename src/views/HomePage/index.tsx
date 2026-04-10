@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { getProductListSlug } from "@/actions/product";
 import { getListPromotions } from "@/actions/promotion";
-import { getProductList } from "@/actions/product";
 import SpinLoader from "@/components/loading/SpinLoader";
 import ProductCard from "@/components/products/ProductCard";
+import PromotionSection from "@/components/promotion/PromotionSection";
 import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
 import { ProductInterface } from "@/interface/product";
 import { PromotionInterface } from "@/interface/promotion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Banner from "./components/Banner";
-import PromotionSection from "@/components/promotion/PromotionSection";
 
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
@@ -20,17 +20,17 @@ export default function HomePage() {
   const [showLoader, setShowLoader] = useState(false);
 
   const [hasTriggeredEgg, setHasTriggeredEgg] = useState(false);
-  const [categoryId, setCategoryId] = useState<number>(0);
+  const [categorySlug, setCategorySlug] = useState<string>('');
 
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const fetchProducts = useCallback(async (category: number) => {
+  const fetchProducts = useCallback(async (category: string) => {
     setLoadingProducts(true);
     try {
       const res =
-        category === 0
-          ? await getProductList(1, 12)
-          : await getProductList(1, 12, category);
+        category === 'tat-ca'
+          ? await getProductListSlug(1, 12)
+          : await getProductListSlug(1, 12, category);
 
       setProducts(res?.data?.items ?? []);
     } catch (error) {
@@ -81,8 +81,8 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!hasTriggeredEgg) return;
-    fetchProducts(categoryId);
-  }, [hasTriggeredEgg, categoryId, fetchProducts]);
+    fetchProducts(categorySlug);
+  }, [hasTriggeredEgg, categorySlug, fetchProducts]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -127,7 +127,7 @@ export default function HomePage() {
                 isDirect
                 isLoading={loadingProducts || !hasTriggeredEgg}
                 data={products}
-                onChangeCategory={setCategoryId}
+                onChangeCategory={setCategorySlug}
               />
             </section>
 

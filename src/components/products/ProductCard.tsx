@@ -20,7 +20,7 @@ interface Props {
     showTotal?: boolean;
     isLoading?: boolean;
     isDirect?: boolean;
-    onChangeCategory?: (id: number) => void;
+    onChangeCategory?: (slug: string) => void;
     slugCollection?: string;
     totalProduct?: number;
     imageHeight?: number;
@@ -101,7 +101,7 @@ const ProductCard = (props: Props) => {
                 )}
             </div>
             {showTag && <ProductTags onChangeCategory={(id, slug) => {
-                onChangeCategory(id);
+                onChangeCategory(slug);
                 setCateSlug(slug)
             }} />}
             <div className="relative">
@@ -152,7 +152,7 @@ const ProductCard = (props: Props) => {
                                     </Link> */}
                                     <Link href={`/product/${item.slug}`} className="block w-full h-full">
                                         <Image
-                                            src={item.image.desktopUrl || appImages.egg1.src}
+                                            src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
                                             alt={item.name}
                                             fill
                                             className="object-cover"
