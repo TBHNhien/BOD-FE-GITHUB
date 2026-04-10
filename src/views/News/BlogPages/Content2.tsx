@@ -30,7 +30,7 @@ const Content2 = () => {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
-           md:text-[36px] font-bold md:leading-[47px] text-lg leading-[23px] md:py-6">
+           md:text-[36px] font-bold md:leading-[47px] text-2xl leading-8 md:py-6">
         <p className="text-[#1E3A8A]">01.</p>
         <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent">
           “Giấy thông hành”, nhưng không dễ có
@@ -72,8 +72,8 @@ const Content2 = () => {
           className="h-[20px] w-[30px] object-contain"
         />
         <p
-          className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-xl font-bold 
-                    leading-[26px] text-transparent md:text-[35px] md:leading-[46px] "
+          className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center font-bold 
+                    text-lg leading-6 text-transparent md:text-[35px] md:leading-[46px] "
         >
           Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính
           toán sao cho giá thành sản phẩm đủ hợp lý để tiếp cận số đông người
@@ -136,7 +136,7 @@ const Content2 = () => {
 
       <div
         className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga 
-        font-bold md:py-6 md:text-[36px] md:leading-[47px] text-lg leading-[23px]"
+        font-bold md:py-6 md:text-[36px] md:leading-[47px] text-2xl leading-8"
       >
         <p className="text-[#1E3A8A]">02.</p>
         <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent">
