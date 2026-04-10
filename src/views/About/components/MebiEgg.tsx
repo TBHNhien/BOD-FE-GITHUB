@@ -68,7 +68,7 @@ const MebiEgg = () => {
                     <h3 className="bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent font-bold md:font-[900] text-[30px] md:w-full md:text-[56px] uppercase text-center">
                         {t('egg_part_1')}
                     </h3>
-                    <p className="text-[#028D3E] text-[16px] md:text-[40px] mb-3 font-bold text-center">
+                    <p className="text-[#028D3E] text-xl leading-6 md:text-[38px] md:leading-10 mb-3 font-bold text-center">
                         {t('egg_part_2')}
                     </p>
                 </motion.div>
@@ -88,14 +88,14 @@ const MebiEgg = () => {
                                 <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-center md:text-left text-transparent font-bold text-[30px] uppercase'>
                                     {t('title1')}
                                 </h3>
-                                <div className='flex flex-col gap-5 text-justify'>
+                                <div className='flex flex-col gap-5'>
                                     <div className='flex flex-col mt-2'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span1')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description1')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span1')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description1')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span2')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description2')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span2')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description2')}</p>
                                     </div>
                                 </div>
                             </div>
@@ -131,22 +131,22 @@ const MebiEgg = () => {
                                 <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-center md:text-left text-transparent font-bold text-[30px] uppercase'>
                                     {t('title2')}
                                 </h3>
-                                <div className='flex flex-col gap-5 text-justify'>
+                                <div className='flex flex-col gap-5'>
                                     <div className='flex flex-col mt-2'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span3')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description3')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span3')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description3')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span4')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description4')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span4')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description4')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span5')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description5')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span5')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description5')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span6')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description6')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span6')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description6')}</p>
                                     </div>
                                 </div>
                             </div>
@@ -163,16 +163,16 @@ const MebiEgg = () => {
                                 </h3>
                                 <div className='flex flex-col gap-5'>
                                     <div className='flex flex-col mt-2'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span7')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description7')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span7')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description7')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span8')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description8')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span8')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description8')}</p>
                                     </div>
                                     <div className='flex flex-col'>
-                                        <h3 className='text-[#028D3E] text-2xl font-bold'>{t('span9')}</h3>
-                                        <p className='text-base font-normal text-[#0F172A]'>{t('description9')}</p>
+                                        <h3 className='text-[#028D3E] text-xl md:text-2xl leading-7 lg:leading-10 font-bold'>{t('span9')}</h3>
+                                        <p className='text-sm leading-5 lg:text-base lg:leading-6 font-normal text-[#0F172A]'>{t('description9')}</p>
                                     </div>
                                 </div>
                             </div>
