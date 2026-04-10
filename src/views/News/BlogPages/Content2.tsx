@@ -30,15 +30,15 @@ const Content2 = () => {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
-           md:text-[36px] font-bold md:leading-[47px] text-2xl leading-8 md:py-6">
+            font-bold md:text-4xl md:leading-12 text-2xl leading-8 md:py-6">
         <p className="text-[#1E3A8A]">01.</p>
         <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent">
           “Giấy thông hành”, nhưng không dễ có
         </p>
       </div>
 
-      <div className="flex items-center justify-center p-4 md:pb-12 md:pt-6">
-        <div className="flex w-full max-w-[640px] flex-col gap-4">
+      <div className="flex items-center justify-center p-4 md:pb-12 md:pt-6 md:text-base md:leading-6 text-sm leading-5">
+        <div className="flex w-full max-w-[640px] flex-col md:gap-4 gap-2">
           <p>
             Theo bà Lâm Thúy Ái - Giám đốc Công ty CP Mebi Farm, thị trường và
             người tiêu dùng đang có những bước chuyển mình nhanh chóng. Thay vì
@@ -72,8 +72,8 @@ const Content2 = () => {
           className="h-[20px] w-[30px] object-contain"
         />
         <p
-          className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center font-bold 
-                    text-lg leading-6 text-transparent md:text-[35px] md:leading-[46px] "
+          className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-lg font-bold 
+                    leading-8 text-transparent md:text-4xl md:leading-[48px]"
         >
           Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính
           toán sao cho giá thành sản phẩm đủ hợp lý để tiếp cận số đông người
@@ -95,7 +95,7 @@ const Content2 = () => {
       </div>
 
       <div className="flex items-center justify-center p-4 md:py-12">
-        <div className="flex w-full max-w-[640px] flex-col gap-4">
+        <div className="flex w-full max-w-[640px] flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5">
           <p>
             Để hiện thực hóa mô hình đó, nhiều doanh nghiệp buộc phải tối ưu hóa
             từng mắt xích trong chuỗi sản xuất, từ khâu logistics, nguồn nguyên
@@ -136,16 +136,17 @@ const Content2 = () => {
 
       <div
         className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga 
-        font-bold md:py-6 md:text-[36px] md:leading-[47px] text-2xl leading-8"
+        font-bold md:py-6 text-2xl leading-8 md:text-4xl md:leading-[48px]"
       >
         <p className="text-[#1E3A8A]">02.</p>
-        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent">
-          Doanh nghiệp chủ động tìm lối “Xanh”
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-transparent
+        ">
+          Doanh nghiệp chủ động <br className='block md:hidden'/> tìm lối “Xanh”
         </p>
       </div>
 
-      <div className="flex items-center justify-center p-4 md:py-6">
-        <div className="flex w-full max-w-[640px] flex-col gap-4">
+      <div className="flex items-center justify-center p-4 md:py-6 ">
+        <div className="flex w-full max-w-[640px] flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5">
           <p>
             Trong bối cảnh đó, các diễn giả khẳng định doanh nghiệp không thể
             chờ đợi một điều kiện lý tưởng mới bắt đầu chuyển đổi xanh. Thay vào
@@ -205,7 +206,7 @@ const Content2 = () => {
       </div>
 
       <div className="flex items-center justify-center md:py-6 p-4">
-        <div className="flex w-full max-w-[640px] flex-col gap-4 ">
+        <div className="flex w-full max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
           <p>
             Tọa đàm nghệ thuật với chủ đề “Vì một tương lai xanh” - một dấu ấn
             trong chiến dịch cộng đồng “Cùng HTV hành động xanh” - đã đóng vai

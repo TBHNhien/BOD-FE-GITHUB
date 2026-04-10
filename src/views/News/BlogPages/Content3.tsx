@@ -25,8 +25,8 @@ const Content3 = () => {
         />
       </div>
 
-      <div className="flex flex-col gap-4 pt-4 lg:gap-6 lg:pt-8">
-        <div className="mx-auto flex w-full flex-col gap-2 px-4 text-justify lg:w-[640px] lg:gap-4 lg:px-0">
+      <div className="flex flex-col gap-4 lg:gap-6">
+        <div className="mx-auto flex w-full flex-col gap-2 px-4 text-justify lg:w-[640px] lg:gap-4 lg:px-0 py-4">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] lg:text-base lg:leading-6">
             Thời gian gần đây, doanh nghiệp đã mạnh dạn đầu tư khu chăn nuôi gà
             đẻ trứng công nghệ cao với tổng vốn hơn 1.000 tỷ đồng tại thôn Hiệp
@@ -47,13 +47,13 @@ const Content3 = () => {
 
           <div className="relative z-10">
             {/* content 1.1 */}
-            <div className="relative mb-4 flex w-full flex-col items-center justify-center gap-3 overflow-hidden lg:mb-6">
+            <div className="relative mb-4 flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden lg:mb-6">
               <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
                 <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
                   01
                 </span>
               </div>
-              <p className="w-[230px] text-center font-phudu text-2xl font-bold leading-8 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+              <p className="w-[230px] text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
                 Thị trường đón nhận trứng Pinky ra sao?
               </p>
             </div>
@@ -103,8 +103,8 @@ const Content3 = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-center gap-2 pr-4 lg:pr-10">
-                  <h3 className="text-[12px] font-bold leading-tight text-[#0A0A0A] lg:mb-2 lg:text-[36px] lg:leading-[48px]">
+                <div className="flex flex-col justify-center md:gap-2 gap-[6px] pr-4 lg:pr-10">
+                  <h3 className="text-[10px] font-bold leading-tight text-[#0A0A0A] lg:mb-2 lg:text-[36px] lg:leading-[48px]">
                     Ông Nguyễn Văn Ngà
                   </h3>
                   <p className="text-justify text-[9px] leading-[13px] text-[#0A0A0A] lg:text-[20px] lg:leading-7">
@@ -121,13 +121,13 @@ const Content3 = () => {
         </div>
 
         {/* content 2 */}
-        <div className="relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden">
+        <div className="relative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
           <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
             <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
               02
             </span>
           </div>
-          <p className="w-[300px] px-1 text-center font-phudu text-2xl font-bold leading-8 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+          <p className="w-[300px] px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
             PV: Thưa Ông, dòng trứng gia cầm này đã được cộng đồng đón nhận ra
             sao?
           </p>
@@ -201,13 +201,13 @@ const Content3 = () => {
         </div>
 
         {/* content 3 */}
-        <div className="elative flex w-full flex-col items-center justify-center gap-3 overflow-hidden">
+        <div className="elative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
           <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
             <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
               03
             </span>
           </div>
-          <p className="px-1 text-center font-phudu text-2xl font-bold leading-8 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+          <p className="px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
             PV: Ông có thể chia sẻ các quy chuẩn kỹ thuật trong chăn nuôi, con
             giống, thức ăn và quy trình xử lý sau thu hoạch tạo nên sự khác biệt
             của trứng Pinky, hướng đến tiêu chuẩn “xanh”?
