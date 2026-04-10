@@ -50,7 +50,7 @@ export default function ProductGallery(props: Props) {
                         <SwiperSlide key={index} className="flex h-full items-center justify-center">
                             <img
                                 ref={index === activeIndex ? imgRef : null}
-                                src={img.desktopUrl}
+                                src={img?.desktopUrl || img.url}
                                 alt="product"
                                 loading="lazy"
                                 className="w-full object-cover"
