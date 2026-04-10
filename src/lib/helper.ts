@@ -7,6 +7,7 @@ import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
+import { Coupon } from '@/interface/coupon';
 
 export function infoTotalTable(
   page: number,
@@ -41,6 +42,21 @@ export const formatTime = (dateString?: string) => {
   const hours = date.getHours().toString().padStart(2, '0');
   const minutes = date.getMinutes().toString().padStart(2, '0');
   return `${hours}:${minutes}`;
+};
+
+export const formatDateTime = (dateString?: string | null) => {
+  if (!dateString) return '';
+  try {
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${day}/${month}/${year}, ${hours}:${minutes}`;
+  } catch {
+    return '';
+  }
 };
 
 export const getQueryParams = (params: any) =>
@@ -417,6 +433,21 @@ export const formatPriceShort = (value: number) => {
   }
 
   return `${value}`
+}
+
+export const getDiscountLabel = (voucher: Coupon) => {
+  const voucherName = voucher?.name || ''
+  const percentMatch = voucherName.match(/(\d+(?:[.,]\d+)?)\s*%/)
+
+  if (percentMatch?.[1]) {
+    const percentValue = percentMatch[1].replace(',', '.')
+    return `GIẢM ${percentValue}%`
+  }
+
+  if (voucher?.discountAmount) {
+    return `GIẢM ${formatPriceShort(voucher.discountAmount)}`
+  }
+  return '--'
 }
 
 export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000}: {

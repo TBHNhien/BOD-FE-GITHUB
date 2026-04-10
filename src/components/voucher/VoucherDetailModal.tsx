@@ -1,15 +1,49 @@
 'use client'
 
+import { Coupon } from '@/interface/coupon'
+import { formatDate, formatDateTime, formatPrice, formatTime, getDiscountLabel } from '@/lib/helper'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Button } from '../ui/button'
+import Image from 'next/image'
+import { appImages } from '@/constants/appInfo'
+import { Check, ChevronLeft, Copy } from 'lucide-react'
+import { useState } from 'react'
+import { showCustomToast } from '../toast/CustomToast'
+import VoucherCard from '@/views/Account/components/Voucher/components/VoucherCard'
 
 interface Props {
+  data: Coupon | null | undefined
   isOpen: boolean
   onClose: () => void
   onBack: () => void
 }
 
 export default function VoucherDetailModal(props: Props) {
-    const { isOpen, onClose, onBack } = props
+    const { isOpen, onClose, onBack, data } = props
+    const [isCopied, setIsCopied] = useState(false) 
+
+    const handleCopyCode = async () => {
+        if (!data?.code) return;
+        try {
+            await navigator.clipboard.writeText(data?.code);
+            setIsCopied(true); 
+            
+            showCustomToast({
+                message: "Sao chép thẻ thành công",
+                type: "success",
+            });
+
+            setTimeout(() => {
+                setIsCopied(false);
+            }, 2000);
+        } catch (err) {
+            showCustomToast({
+                message: "Sao chép thất bại",
+                type: "error",
+            });
+        }
+    }
+
 
     return (
         <AnimatePresence>
@@ -30,35 +64,71 @@ export default function VoucherDetailModal(props: Props) {
                         exit={{ opacity: 0 }}
                     >
                         <motion.div
-                            className="relative flex h-[90vh] w-full max-w-[527px] flex-col overflow-hidden rounded-[8px] bg-white"
+                            className="relative flex h-fit w-full max-w-[527px] flex-col overflow-hidden rounded-[8px] bg-white"
                             initial={{ opacity: 0, scale: 0.95, y: 16 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 12 }}
                             transition={{ duration: 0.25, ease: 'easeOut' }}
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <button
-                                className="absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center text-gray-600"
-                                onClick={onClose}
-                            >
-                                ✕
-                            </button>
-                            <div className="flex items-center gap-3 px-4 pt-6 pb-4 md:px-6">
-                                <button
-                                    type="button"
-                                    onClick={onBack}
-                                    className="flex h-8 w-8 items-center justify-center"
-                                >
-                                <span className="text-[28px] leading-none text-[#0A0A0A]">‹</span>
-                                </button>
-                                    <h3 className="text-xl font-bold text-[#0A0A0A]">
+                            <div className="flex items-center gap-3 px-4 pt-4 pb-0">
+                                <ChevronLeft 
+                                    size={20}
+                                    onClick={onBack}                               
+                                />
+                                <h3 className="md:text-base md:leading-6 font-bold text-[#0A0A0A]">
                                     Chi tiết khuyến mãi
                                 </h3>
+
                             </div>
-                            <div className="h-[16px] w-full bg-[#FFF8F5]" />
-                            <div className="flex-1 overflow-y-auto px-4 py-4 md:px-6">
-                                <div className="text-base text-[#0A0A0A]">
-                                    Coming soon
+                            <div className="flex-1 overflow-y-auto p-4">
+                                <div className="flex flex-col md:gap-6 gap-4">
+                                    <VoucherCard
+                                        data={data}
+                                    />
+                                    <div className='flex flex-col gap-4 md:p-0 p-4'>
+                                        <div className='flex flex-col gap-4'>
+                                            <div className='flex flex-col gap-1 md:gap-2 md:text-base md:leading-6 text-sm leading-5'>
+                                                <h3 className='font-bold'>Mã giảm giá</h3>
+                                                <div className='flex gap-2 items-center md:text-sm md:leading-6 text-xs leading-5'>
+                                                    <p>{data?.code}</p>
+                                                    {isCopied ? (
+                                                        <Check 
+                                                            size={16} 
+                                                            className='text-green-500'
+                                                        />
+                                                    ) : (
+                                                        <Copy 
+                                                            size={16} 
+                                                            className='text-[#737373] cursor-pointer hover:text-black'
+                                                            onClick={handleCopyCode}
+                                                        />
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className='flex flex-col gap-4'>
+                                            <div className='flex flex-col gap-1 md:gap-2 md:text-base md:leading-6 text-sm leading-5'>
+                                                <h3 className='font-bold'>Hạn sử dụng mã giảm giá</h3>
+                                                <div className='flex gap-1 md:text-sm md:leading-6 text-xs leading-5'>
+                                                    <span>{formatDateTime(data?.from)}</span>
+                                                    <span>-</span>
+                                                    <span>{formatDateTime(data?.to)}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className='flex flex-col gap-4'>
+                                            <div className='flex flex-col gap-1 md:gap-2 md:text-base md:leading-6 text-sm leading-5'>
+                                                <h3 className='font-bold'>Điều kiện</h3>
+                                                <ul className='list-disc pl-6'>  
+                                                    {data?.description && (
+                                                        <li className='mt-1'>{data?.description}</li>
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
