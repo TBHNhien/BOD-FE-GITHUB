@@ -63,7 +63,7 @@ export default function QuantitySelector({
             return;
         if (numericValue > max) {
             showCustomToast({
-                message: `Bạn chỉ có thể mua tối đa ${max} sản phẩm`,
+                message: `Số lượng còn lại của sản phẩm này là ${max}`,
                 type: "error",
             });
 

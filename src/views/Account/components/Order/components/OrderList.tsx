@@ -9,7 +9,7 @@ import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS, UNPAID } from '@/co
 import { useDebounce } from '@/hook/useDebounce';
 import { useIsMobile } from '@/hook/useIsMobile';
 import { OrderDetailInterface, OrderListInterface, Payment } from '@/interface/order';
-import { formatPrice, getPaymentDeadline } from '@/lib/helper';
+import { formatPrice, getPaymentDeadline, saveOrderToStorage } from '@/lib/helper';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -203,13 +203,18 @@ const OrderList = () => {
     );
   };
 
-  const handleRePayment = async(orderCode: string, payment: Payment) => {
+  const handleRePayment = async(orderCode: string, orderId: number, transCount: number, payment: Payment) => {
     setLoadingOrderCode(orderCode);
     try {
+      const payload = {
+        code: orderId,
+        count: transCount
+      }
+      saveOrderToStorage(payload)
       const baseUrl = `${window.location.origin}/account?tab=orders`;
       const paymentMethod = payment.paymentMethod;
       const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
-      // console.log(res)
+      window.location.href = res?.payload.payUrl
     } catch (error) {
       console.log(error)
     } finally{
@@ -417,7 +422,7 @@ const OrderList = () => {
                           <Button
                             loading={loadingOrderCode === order.code}
                             disabled={loadingOrderCode === order.code}
-                            onClick={() => handleRePayment(order.code, order.payment)}
+                            onClick={() => handleRePayment(order.code, order.id, order.payment.transCount, order.payment)}
                             className="w-full md:w-auto bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px] cursor-pointer"
                           >
                             Thanh toán ngay

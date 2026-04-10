@@ -86,7 +86,7 @@ const Infrastructure = () => {
                                 </h3>
                             </div>
 
-                            <p className="text-[#0F172A] text-left font-normal leading-5 text-xs whitespace-pre-line">
+                            <p className="text-[#0F172A] text-left font-normal leading-5 text-sm lg:text-xs whitespace-pre-line">
                                 {t(item.description)}
                             </p>
                         </motion.div>

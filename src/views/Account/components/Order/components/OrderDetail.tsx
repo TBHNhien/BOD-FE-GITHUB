@@ -5,9 +5,9 @@ import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
-import { mapOrderStatus, UNPAID } from '@/constants/order';
+import { getFinalOrderCode, mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
-import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon } from '@/lib/helper';
+import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { formatVnPhoneForDisplay } from '@/lib/utils';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
@@ -21,6 +21,7 @@ interface Props{
     orderCode: string
 }
 
+
 const OrderDetail = (props: Props) => {
     const { orderCode } = props;
     const router = useRouter();
@@ -28,18 +29,12 @@ const OrderDetail = (props: Props) => {
     
     const user = useSelector((state: RootState) => state.auth.user);
     const [loading, setLoading] = useState(false);
+    const [loadingRePay, setLoadingRePay] = useState(false);
     const dispatch = useDispatch<AppDispatch>();
     const searchParams = useSearchParams();
     const finalOrderCode = useMemo(() => {
-        const rawOrderCode = searchParams.get('orderCode') || '';
-        if (!rawOrderCode) 
-            return '';
-        if (!/^\d+$/.test(rawOrderCode)) {
-            return rawOrderCode;
-        }
-
-        return String(Math.floor(Number(rawOrderCode) / 1000));
-    }, [searchParams]);
+        return getFinalOrderCode(searchParams.get('orderCode') || '')
+    }, [searchParams])
     const handleCopy = async (code) => {
         try {
             await navigator.clipboard.writeText(code);
@@ -55,11 +50,10 @@ const OrderDetail = (props: Props) => {
             });
         }
     };
-
     useEffect(() => {
        const getOrderDetail = async() => {
             try {
-                if(!orderCode)
+                if(!finalOrderCode)
                     return;
 
                 try {
@@ -76,7 +70,7 @@ const OrderDetail = (props: Props) => {
             }
        }
        getOrderDetail()
-    }, [orderCode])
+    }, [finalOrderCode])
 
     if(loading || !order) 
         return <Loader />
@@ -109,17 +103,22 @@ const OrderDetail = (props: Props) => {
         bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
 
-    const handleRePayment = async(orderCode: string, payment: Payment) => {
-        setLoading(true)
+    const handleRePayment = async(orderCode: string, orderId: number, payment: Payment) => {
+        setLoadingRePay(true)
         try {
+            const payload = {
+                code: orderId,
+                count: payment.transCount
+            }
+            saveOrderToStorage(payload)
             const baseUrl = `${window.location.origin}/account?tab=orders`;
             const paymentMethod = payment.paymentMethod;
             const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
-            // console.log(res)
+            window.location.href = res?.payload.payUrl
         } catch (error) {
             console.log(error)
         } finally{
-            setLoading(false)
+            setLoadingRePay(false)
         }
     }
     return (
@@ -163,9 +162,9 @@ const OrderDetail = (props: Props) => {
                             Thanh toán trước ngày <span className='text-[#EB5E25]'>{getPaymentDeadline(order.createdTime)}</span>
                         </p>
                         <Button
-                            loading={loading}
-                            disabled={loading}
-                            onClick={() => handleRePayment(order.code, order.payment)}
+                            loading={loadingRePay}
+                            disabled={loadingRePay}
+                            onClick={() => handleRePayment(order.code, order.id, order.payment)}
                             className="w-full md:w-auto bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px] cursor-pointer"
                         >
                             Thanh toán ngay

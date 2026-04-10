@@ -16,6 +16,7 @@ export interface ProductInterface {
   kind: string
   image: Image
   createdAt: string
+  defaultImageUrl?: string
   updatedAt: string
   documentIds: any[]
   categories: Category[]
@@ -83,6 +84,7 @@ export interface Category {
 }
 
 export interface ImageProductDetail {
+  url?: string
   id: number
   desktopUrl: string
   desktopUrlEn: string

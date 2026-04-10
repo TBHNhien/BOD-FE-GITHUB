@@ -3,26 +3,28 @@
 import { getListCoupon } from '@/actions/promotion'
 import { appImages } from '@/constants/appInfo'
 import { Coupon } from '@/interface/coupon'
-import { formatDate, formatPrice, formatPriceShort } from '@/lib/helper'
+import { formatPriceShort } from '@/lib/helper'
+import VoucherCard from '@/views/Account/components/Voucher/components/VoucherCard'
 import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import { Loader } from '../loading/loading'
-import { Button } from '../ui/button'
 
 interface Props {
   isOpen: boolean
   onClose: () => void
   onClickCoupon: (val: string) => void
   onOpenCondition: (coupon: Coupon) => void
+  appliedCouponCode?: string | null
 }
 
 type TabType = 'voucher' | 'point'
 
 export default function VoucherModal(props: Props) {
-    const { isOpen, onClose, onClickCoupon, onOpenCondition } = props
+    const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } = props
 
     const [activeTab, setActiveTab] = useState<TabType>('voucher')
+    const [selectedCode, setSelectedCode] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
     const [couponList, setCouponList] = useState<Coupon[]>([])
     const [pagination] = useState({
@@ -67,10 +69,10 @@ export default function VoucherModal(props: Props) {
     const displayList = activeTab === 'voucher' ? voucherList : pointList
 
     useEffect(() => {
-        if (!isOpen) 
-            return
+        if (!isOpen) return
+        setSelectedCode(appliedCouponCode || null)
         fetchListCoupon()
-    }, [isOpen])
+    }, [isOpen, appliedCouponCode])
 
     return (
         <>
@@ -106,14 +108,14 @@ export default function VoucherModal(props: Props) {
                                     ✕
                                 </button>
 
-                                <div className="shrink-0 px-6 pt-6 pb-3">
+                                <div className="shrink-0 px-6 pt-4 pb-0">
                                     <h3 className="text-lg font-bold text-[#0A0A0A]">
                                         Chọn mã giảm giá
                                     </h3>
                                 </div>
 
-                                <div className="shrink-0 border-b border-[#E5E5E5]">
-                                    <div className="relative grid h-[48px] grid-cols-2">
+                                <div className="mt-2 shrink-0 border-b border-[#E5E5E5]">
+                                    <div className="relative grid h-[36px] grid-cols-2">
                                         {tabs.map((tab) => {
                                             const isActive = activeTab === tab.key
 
@@ -151,9 +153,7 @@ export default function VoucherModal(props: Props) {
                                     </div>
                                 </div>
 
-                                <div className="h-[20px] w-full shrink-0 bg-[#FFF8F5]" />
-
-                                <div className="flex min-h-0 flex-1 flex-col px-6 py-4">
+                                <div className="flex min-h-0 flex-1 flex-col md:p-6 p-4">
                                     {loading ? (
                                         <div className="flex flex-1 items-center justify-center">
                                             <Loader />
@@ -172,53 +172,18 @@ export default function VoucherModal(props: Props) {
                                                 <div className="h-full overflow-y-auto pr-1">
                                                     <div className="space-y-3">
                                                         {displayList.map((coupon) => (
-                                                            <div
-                                                                key={coupon.couponId}
-                                                                className="my-3 flex min-h-[108px] overflow-hidden rounded-[8px] border border-[#E5E5E5] md:min-h-[140px]"
-                                                            >
-                                                                <div className="flex w-[98px] shrink-0 flex-col items-center justify-center bg-[#EB5E25] px-2 py-3 md:w-[120px] md:px-3 md:py-4">
-                                                                    <Image
-                                                                        src={appImages.iconTicketPercent}
-                                                                        alt="icon-ticket"
-                                                                        width={40}
-                                                                        height={40}
-                                                                        className="h-7 w-7 md:h-10 md:w-10"
-                                                                    />
-                                                                    <p className="mt-2 text-center text-sm font-bold text-white md:mt-3 md:text-base">
-                                                                        {getCouponLabel(coupon)}
-                                                                    </p>
-                                                                </div>
-                                                                <div className="flex min-w-0 flex-1 flex-col justify-between p-3 md:p-4">
-                                                                    <div className="flex items-center md:items-start justify-between gap-2 md:gap-3">
-                                                                        <div className="min-w-0 flex-1">
-                                                                            <h3 className="line-clamp-1 text-[15px] font-bold text-[#0A0A0A] md:line-clamp-2 md:text-lg">
-                                                                                {coupon.name}
-                                                                            </h3>
-                                                                            <p className="mt-1 text-sm font-normal text-[#737373] md:text-base">
-                                                                                Đơn từ {formatPrice(coupon.minimumOrderAmount)}
-                                                                            </p>
-                                                                        </div>
-
-                                                                        <Button
-                                                                            className="h-[36px] min-w-[84px] shrink-0 rounded-[8px] border border-[#EB5E25] bg-transparent px-3 text-sm font-medium text-[#EB5E25] hover:bg-[#FFF8F5] md:h-[40px] md:min-w-[87px]"
-                                                                            onClick={() => onClickCoupon(coupon.code)}
-                                                                        >
-                                                                            {coupon.type === 'RewardPointExchange' ? 'Đổi' : 'Áp dụng'}
-                                                                        </Button>
-                                                                    </div>
-
-                                                                    <div className="mt-3 flex flex-wrap items-center text-sm font-medium md:mt-4">
-                                                                        <p className="text-[#737373]">HSD:</p>
-                                                                        <span className="ml-1 text-[#737373]">{formatDate(coupon.to)}</span>
-                                                                        <button
-                                                                            type="button"
-                                                                            className="ml-3 text-sm font-medium text-[#EB5E25]"
-                                                                            onClick={() => onOpenCondition(coupon)}
-                                                                        >
-                                                                            Điều kiện
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
+                                                            <div key={coupon.couponId}>
+                                                                <VoucherCard
+                                                                    data={coupon}
+                                                                    onOpenCondition={onOpenCondition}
+                                                                    hasCheckbox={true}
+                                                                    hasConditionButton={true}
+                                                                    isSelected={selectedCode === coupon.code}
+                                                                    onClickCoupon={(c) => {
+                                                                        setSelectedCode(c.code)
+                                                                        onClickCoupon(c.code)
+                                                                    }}
+                                                                />
                                                             </div>
                                                         ))}
                                                     </div>

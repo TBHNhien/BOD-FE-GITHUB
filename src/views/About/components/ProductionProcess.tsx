@@ -49,7 +49,7 @@ const ProductionProcess = () => {
 
       <motion.div
         variants={itemVariants}
-        className="space-y-0 text-[#0F172A] text-[16px] lg:text-[20px]"
+        className="space-y-0 text-[#0F172A] text-[14px] lg:text-[20px]"
       >
         <p className='leading-[22px] lg:leading-[27px]'>{t('production_desc')}</p>
         <ul className="space-y-0">

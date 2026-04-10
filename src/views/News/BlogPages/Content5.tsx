@@ -1,10 +1,13 @@
+"use client";
 import { appImages } from '@/constants/appInfo'
+import { useAppWebView } from '@/hook/useAppWebView';
 import Image from 'next/image'
 
 
 const Content5 = () => {
+  const { isAppWebView } = useAppWebView();
   return (
-    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
+    <div className={`flex flex-col ${isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
           <div className="relative aspect-[16/9] w-full ">
             <Image src={appImages.bannerBlog5} alt={'Mebifarm'} fill priority />
           </div>
