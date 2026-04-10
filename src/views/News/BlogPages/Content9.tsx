@@ -4,7 +4,7 @@ import { appImages } from '@/constants/appInfo'
 
 const Content9 = () => {
   return (
-    <div className="mt-16 flex flex-col gap-4 md:mt-[100px] md:gap-8">
+    <div className="mt-16 flex flex-col md:mt-[100px] ">
       <div className="relative aspect-[16/9] w-full overflow-hidden">
         <Image
           src={appImages.banenr9blog}
@@ -14,25 +14,25 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:p-12 py-4 px-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Sáng ngày 9/10, trong khuôn khổ Triển lãm Vietstock 2025, ông Nguyễn
           Thanh Sơn – Chủ tịch Hiệp hội Gia cầm Việt Nam (VPA) cùng đoàn lãnh
           đạo Hiệp hội đã tham quan các gian hàng tiêu biểu của ngành chăn nuôi,
           nhân dịp kỷ niệm Ngày Trứng thế giới (World Egg Day).{' '}
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Tại đây, Chủ tịch VPA đặc biệt dành thời gian ghé thăm gian trưng bày
           trứng Pinky của Mebi Farm – đơn vị tiên phong trong lĩnh vực chăn nuôi
           gà đẻ trứng công nghệ cao theo mô hình xanh, tuần hoàn và khép kín.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Nhân dịp Ngày Trứng thế giới, ông Nguyễn Thanh Sơn - Chủ tịch Hiệp hội
           Gia cầm Việt Nam (VPA) cùng đoàn lãnh đạo Hiệp hội đã có chuyến tham
           quan các gian hàng trọng điểm tại Triển lãm Vietstock 2025 vào sáng
           ngày 9/10.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Trong hành trình khảo sát các doanh nghiệp đầu ngành, đoàn đã dừng
           chân tại gian hàng trứng Pinky của Mebi Farm - thương hiệu dẫn đầu xu
           hướng chăn nuôi gà đẻ trứng công nghệ cao với mô hình xanh tuần hoàn
@@ -40,7 +40,7 @@ const Content9 = () => {
         </p>
       </div>
 
-      <div className="relative aspect-[48/25] w-full overflow-hidden">
+      <div className="relative aspect-[48/25] w-full overflow-hidden md:py-4 p-4">
         <Image
           src={appImages.blog9Container1}
           alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 2'}
@@ -49,8 +49,8 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center">
-        <div className="flex flex-col text-[16px] leading-6 md:text-[80px] md:leading-[120px]">
+      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
+        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px]">
           <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             01
           </p>
@@ -62,27 +62,27 @@ const Content9 = () => {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:pt-6 md:pb-12 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Phát biểu tại Vietstock 2025, Chủ tịch Nguyễn Thanh Sơn nhận định:
           “Chìa khóa cốt lõi để thúc đẩy ngành trứng Việt Nam chính là nâng cao
           mức tiêu thụ trên đầu người. Trứng không chỉ là nguồn dinh dưỡng tuyệt
           vời mà còn là thực phẩm an toàn, tiện lợi, phù hợp với mọi lứa tuổi và
           tầng lớp trong xã hội.”
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Theo ông Sơn, mỗi quả trứng thực sự là một “kỳ quan dinh dưỡng tự
           nhiên” khi hội tụ đầy đủ protein chất lượng cao, các axit amin thiết
           yếu, vitamin (A, D, E, B12) cùng các khoáng chất như sắt, kẽm và
           choline – những dưỡng chất vàng cho sự phát triển thể chất lẫn trí
           tuệ.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Với giá thành hợp lý, trứng sở hữu giá trị dinh dưỡng trên chi phí cao
           nhất trong nhóm protein động vật, đóng vai trò đặc biệt quan trọng
           trong khẩu phần ăn của học sinh, người lao động và người cao tuổi.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Chủ tịch VPA cũng nhấn mạnh, khi người tiêu dùng ngày càng khắt khe về
           sức khỏe, ngành trứng cần chuyển dịch trọng tâm từ sản lượng sang chất
           lượng – minh bạch – bền vững.
@@ -98,8 +98,8 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center">
-        <div className="flex flex-col text-[16px] leading-6 md:text-[80px] md:leading-[120px]">
+      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
+        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px]">
           <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             02
           </p>
@@ -111,13 +111,13 @@ const Content9 = () => {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Ghé thăm không gian trưng bày của Mebi Farm, ông Nguyễn Thanh Sơn cùng
           đoàn lãnh đạo và khách tham quan đã hoàn toàn bị thuyết phục bởi dòng
           trứng gà hồng thuần chay Pinky Egg.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Là biểu tượng của lối sống “ăn sạch – sống xanh”, Pinky Egg được kết
           tinh từ quy trình chăn nuôi nhân văn: đàn gà ăn khẩu phần chay hoàn
           toàn, uống nước lọc siêu sạch và thư giãn trong không gian chuồng lạnh
@@ -127,7 +127,7 @@ const Content9 = () => {
         </p>
       </div>
 
-      <div className="mx-auto flex flex-col items-center gap-3 md:relative lg:flex-row lg:items-stretch lg:justify-between">
+      <div className="mx-auto flex flex-col items-center  md:relative lg:flex-row lg:items-stretch lg:justify-between">
         <div className="md:pointer-events-none md:absolute md:left-0 md:top-0 md:z-20 md:h-[80px] md:w-full md:bg-gradient-to-b md:from-white md:to-transparent" />
         <div className="relative w-full max-w-[536px] overflow-hidden lg:flex-1">
           <Image
@@ -141,13 +141,13 @@ const Content9 = () => {
 
         <div
           className="relative max-w-[330px] overflow-hidden rounded-t-[32px] bg-[linear-gradient(180deg,#5ECC51_0%,#D2FFDE_100%)] 
-             p-[0.5px] pt-[3px] lg:flex-1"
+             m-4 lg:flex-1"
         >
           <div
             className="flex h-full w-full flex-col justify-center rounded-[inherit] bg-[linear-gradient(179.98deg,#75E579_0%,rgba(225,249,255,0.2)_50%)] p-6
                text-center"
           >
-            <p className="bg-gradient-to-t from-[#295D17] to-[#0E761E] bg-clip-text text-sm font-semibold italic leading-relaxed text-transparent lg:text-lg">
+            <p className="bg-gradient-to-t from-[#295D17] to-[#0E761E] bg-clip-text text-base font-semibold italic leading-relaxed text-transparent lg:text-lg">
               “Trứng Pinky không chỉ là một sản phẩm, mà là{' '}
               <span className="font-extrabold">
                 đại diện cho xu hướng sản xuất hiện đại và minh bạch.
@@ -155,7 +155,7 @@ const Content9 = () => {
               Mebi Farm đã chứng minh được rằng nông nghiệp xanh chính là hướng
               đi tất yếu và chuẩn mực cho ngành gia cầm nước nhà.”
             </p>
-            <p className="mt-4 bg-gradient-to-t from-[#295D17] to-[#15992A] bg-clip-text font-bold tracking-wider text-transparent">
+            <p className="mt-4 bg-gradient-to-t from-[#295D17] to-[#15992A] bg-clip-text tracking-wider text-transparent text-lg font-bold">
               Chủ tịch Nguyễn Thanh Sơn
             </p>
           </div>
@@ -173,15 +173,15 @@ const Content9 = () => {
         <div className="md:pointer-events-none md:absolute md:bottom-0 md:left-0 md:z-20 md:h-[80px] md:w-full md:bg-gradient-to-t md:from-white md:to-transparent" />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Sức mạnh của Mebi Farm nằm ở hệ sinh thái nông trại công nghệ cao rộng
           hơn 70 ha tại Bình Thuận (Lâm Đồng), quy tụ 1,2 triệu gà đẻ và 400.000
           gà hậu bị. Sự kết hợp giữa công nghệ quản lý Nhật Bản, dây chuyền
           Nabel và hệ thống truy xuất nguồn gốc trực tuyến đã tạo nên một quy
           trình vận hành hoàn hảo.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Đúng như lời khẳng định của ông Long: “Chúng tôi khát vọng xây dựng
           Mebi Farm thành một biểu tượng của nông nghiệp tuần hoàn và bền vững.
           Ở đó, mỗi quả trứng trao đi là một câu chuyện về sự tử tế, đưa công
@@ -189,8 +189,8 @@ const Content9 = () => {
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center">
-        <div className="flex flex-col text-[16px] leading-6 md:text-[80px] md:leading-[120px]">
+      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
+        <div className="flex flex-col  text-2xl leading-8 md:text-[60px] md:leading-[80px]">
           <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             03
           </p>
@@ -287,19 +287,19 @@ const Content9 = () => {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Sự xuất hiện của Chủ tịch Nguyễn Thanh Sơn tại gian hàng Mebi Farm
           chính là lời khẳng định cho tinh thần đổi mới và khát vọng tiên phong
           của các doanh nghiệp Việt trong việc chuẩn hóa nguồn trứng sạch và
           minh bạch.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Tại đây, Chủ tịch VPA đã đưa ra lời mời Mebi Farm đồng hành cùng
           chương trình “Trứng học đường” – một sáng kiến đầy nhân văn nhằm mang
           nguồn dinh dưỡng vàng từ trứng sạch đến học đường.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Những buổi gặp gỡ và kết nối giữa VPA cùng các doanh nghiệp như Mebi
           Farm đang trở thành nhịp cầu quan trọng để đẩy mạnh sự phát triển của
           ngành. Đây là biểu tượng rõ nét cho tinh thần hợp tác, cùng nhau đưa
@@ -316,12 +316,12 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-justify md:w-[640px] md:px-0">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Vừa qua, Mebi Farm và San Hà đã chính thức ký kết hợp tác chiến lược
           trong việc phân phối dòng trứng gà hồng Pinky Egg
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Sự bắt tay giữa hai đơn vị uy tín này không chỉ mở rộng kênh tiêu thụ
           mà còn khẳng định cam kết mang đến nguồn thực phẩm an toàn, có khả
           năng truy xuất nguồn gốc minh bạch cho người tiêu dùng.
@@ -329,7 +329,7 @@ const Content9 = () => {
       </div>
 
       <div className="mx-auto flex w-full flex-col gap-3 px-4 text-center md:w-[1160px] md:px-0">
-        <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga text-sm font-normal leading-6 text-transparent md:text-[40px] md:leading-[56px]">
+        <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga text-base font-normal leading-6 text-transparent md:text-[40px] md:leading-[56px]">
           Sản phẩm Pinky Egg sẽ hiện diện trên toàn hệ thống San Hà Foodstore,
           mở rộng kênh tiếp cận cho dòng trứng gà thuần chay không kháng sinh,
           không hormone tăng trưởng. Sản phẩm được sản xuất theo chuỗi khép kín

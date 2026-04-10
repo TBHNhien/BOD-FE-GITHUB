@@ -15,7 +15,7 @@ const Content5 = () => {
                       md:[background-position:center_-150px] 2xl:[background-position:center_-400px]"
           >
             <div className="p-4 xl:px-[266px]">
-              <p className="text-md text-justify font-bold leading-7 md:text-center md:text-[32px] md:leading-[41px] ">
+              <p className="text-center font-bold text-base leading-6 md:text-center md:text-[30px] md:leading-[36px] ">
                 Lần đầu tiên tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM, Mebi Farm
                 đã vinh dự được xướng tên trong danh sách các doanh nghiệp tiêu biểu
                 năm 2025. Sự ghi nhận này đánh dấu một cột mốc quan trọng, đồng thời
@@ -38,13 +38,13 @@ const Content5 = () => {
           </div>
     
           <div className="p-4 md:py-6">
-            <p className="text-justify text-[30px] font-bold leading-[36px] md:text-center">
+            <p className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold  md:text-center">
               Real Farm – làm nông nghiệp thật, từ gốc rễ
             </p>
           </div>
     
-          <div className="flex items-center justify-center p-4 md:py-6">
-            <div className="flex max-w-[640px] flex-col gap-4 text-justify">
+          <div className="flex items-center justify-center px-4 md:py-6 md:text-base md:leading-6 text-sm leading-5">
+            <div className="flex max-w-[640px] flex-col md:gap-4 gap-2 text-justify">
               <p>
                 Ngay từ khi hình thành, Mebi Farm xác định xây dựng một mô hình
                 trang trại “thật” theo đúng nghĩa: đầu tư bài bản, kiểm soát chặt
@@ -62,13 +62,13 @@ const Content5 = () => {
           </div>
     
           <div className="p-4 xl:py-6">
-            <p className="text-justify text-[30px] font-bold leading-[36px] md:text-center">
+            <p className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold md:text-center">
               Real Food – thực phẩm thật cho sức khỏe cộng đồng
             </p>
           </div>
     
           <div className="flex flex-col items-center justify-center md:py-6">
-            <div className="hidden flex-col items-start gap-4 xl:flex">
+            <div className="hidden flex-col items-start gap-4 xl:flex md:text-base md:leading-6 text-sm leading-5">
               <div className="flex max-w-[640px] flex-col gap-4 text-justify">
                 <p>
                   Từ nền tảng trang trại thật, Mebi Farm hướng tới tạo ra “Real
@@ -86,7 +86,7 @@ const Content5 = () => {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="flex flex-col items-start gap-4">
+                  <div className="flex flex-col items-start md:gap-4 gap-2">
                     <p>
                       Việc được vinh danh ngay trong lần đầu tham dự Giải thưởng
                       Doanh nghiệp Xanh TP.HCM không phải là đích đến, mà là điểm
@@ -114,8 +114,8 @@ const Content5 = () => {
               </div>
             </div>
     
-            <div className="block xl:hidden">
-              <div className="p-4">
+            <div className="block xl:hidden md:text-base md:leading-6 text-sm leading-5">
+              <div className="px-4">
                 <p>
                   Từ nền tảng trang trại thật, Mebi Farm hướng tới tạo ra “Real
                   Food” – thực phẩm có nguồn gốc rõ ràng, chất lượng được kiểm soát
@@ -143,7 +143,7 @@ const Content5 = () => {
                 </p>
               </div>
     
-              <div className="p-4">
+              <div className="px-4 pb-4">
                 <p>
                   Từ một trang trại được xây dựng bằng niềm tin và chuẩn mực, Mebi
                   Farm đang từng bước chứng minh rằng nông nghiệp xanh không chỉ là

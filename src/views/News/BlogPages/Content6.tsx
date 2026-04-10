@@ -47,23 +47,23 @@ const Content6 = () => {
 
       <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="elative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
-          <p className="max-w-[860px] text-center text-4xl font-extrabold leading-[55px]">
+          <p className="max-w-[860px] text-center md:text-4xl md:leading-10 text-2xl leading-8 font-extrabold ">
             KHI PINKY EGG BƯỚC VÀO NHÀ BẾP ĐẲNG CẤP QUỐC TẾ
           </p>
         </div>
 
-        <div className="mx-auto flex w-full flex-col gap-2 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:px-0">
+          <p className="font-normal md:text-base md:leading-6 text-sm leading-5 text-[#0A0A0A]">
             Tuần lễ sự kiện 100 FLAVORS – Michelin-Starred Chefs đã chính thức
             khởi động tại Sài Gòn, quy tụ 13 đầu bếp hàng đầu thế giới – sở hữu
             tổng cộng 27 sao Michelin.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal md:text-base md:leading-6 text-sm leading-5 text-[#0A0A0A]">
             <span className="font-bold">Mebi Farm tự hào thông báo:</span> Pinky
             Egg sẽ đồng hành cùng các Michelin Chefs trong suốt tuần lễ, góp
             phần tạo nên những món ăn sáng tạo và đẳng cấp quốc tế
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal md:text-base md:leading-6 text-sm leading-5 text-[#0A0A0A]">
             Pinky Egg sẽ đồng hành cùng các Michelin Chefs trong suốt tuần lễ để
             tạo ra những món ăn sáng tạo và đẳng cấp nhất!
           </p>
@@ -81,7 +81,7 @@ const Content6 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-2 text-justify md:w-[600px] md:px-0">
-          <p className="text-center text-lg font-bold leading-7 text-[#0A0A0A]">
+          <p className="text-center md:text-[30px] md:leading-9 text-2xl leading-8 font-bold  text-[#0A0A0A]">
             Với tiêu chí ngon – sạch – chuẩn mực, Pinky Egg được các đầu bếp
             Michelin đánh giá cao nhờ:
           </p>
@@ -135,7 +135,7 @@ const Content6 = () => {
             className="block sm:hidden"
           />
           <div className="from-black/80 absolute bottom-0 left-0 right-0 flex max-w-full items-end justify-center bg-gradient-to-t to-transparent p-2 sm:p-4 md:p-6 lg:p-12">
-            <p className="max-w-[720px] text-xs font-medium leading-relaxed text-[#0A0A0A] md:text-[20px] md:font-bold md:leading-7">
+            <p className="max-w-[720px] text-xs font-medium leading-relaxed text-[#0A0A0A] md:text-2xl md:font-bold md:leading-8">
               Trong bàn tay tài hoa của các đầu bếp Michelin, từng quả trứng
               Pinky sẽ trở thành nguyên liệu để sáng tạo ra những món ăn tinh
               tế, màu sắc và đầy cảm hứng – kết nối giá trị ẩm thực Việt Nam với
@@ -144,22 +144,22 @@ const Content6 = () => {
           </div>
         </div>
 
-        <div className="mx-auto flex w-full flex-col gap-2 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+          <p className="font-normal text-[#0A0A0A]">
             Đây không chỉ là sự đồng hành của một nguyên liệu, mà là bước tiến
             quan trọng của nông nghiệp Việt Nam:
             <br />
             Pinky Egg – từ nông trại Việt bước vào gian bếp Michelin.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Hãy cùng chờ đón những món ăn đặc biệt mà các Chef thế giới sẽ tạo
             ra cùng Pinky Egg trong tuần lễ sự kiện này! 
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Pinky Egg không chỉ là một nguyên liệu, mà còn là đại diện cho chất
             lượng và khát vọng vươn ra thế giới của nông nghiệp Việt Nam.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Dưới bàn tay các đầu bếp Michelin, trứng Pinky trở thành nguyên liệu
             sáng tạo nên những món ăn tinh tế, kết nối ẩm thực Việt với chuẩn
             mực quốc tế.

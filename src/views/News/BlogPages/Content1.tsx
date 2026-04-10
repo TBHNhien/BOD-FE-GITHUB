@@ -15,10 +15,10 @@ const Content1 = () => {
       </div>
 
       <div className="flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0">
-        <p className="max-w-[640px] p-4 text-base  font-bold italic leading-6 md:p-0">
+        <p className="max-w-[640px] p-4 md:text-base md:leading-6 text-sm leading-5  font-bold italic  md:p-0">
           Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.
         </p>
-        <p className="max-w-[640px] p-4 pt-0 text-base font-normal leading-6 md:p-0">
+        <p className="max-w-[640px] p-4 pt-0 md:text-base md:leading-6 text-sm leading-5 font-normal md:p-0">
           Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái –
           Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban
           điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp
@@ -28,14 +28,14 @@ const Content1 = () => {
 
         <div className="relative flex w-full flex-col justify-center md:flex-row">
           <div className="flex max-w-[640px] flex-col gap-4 p-4 2xl:p-0">
-            <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text text-lg font-bold leading-7 text-transparent md:whitespace-pre-line md:text-[36px] md:leading-10">
+            <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] text-start bg-clip-text text-2xl leading-8 font-bold  text-transparent md:whitespace-pre-line md:text-[36px] md:leading-10">
               {`Giới Thiệu Mô Hình\nNông Nghiệp Công Nghệ Cao\n- Quản Trị Minh Bạch`}
             </h3>
             <div>
-              <p className="text-base font-normal leading-6">
+              <p className="font-normal md:text-base md:leading-6 text-sm leading-5">
                 Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:
               </p>
-              <ul className="ml-6 list-disc text-base leading-6 text-justify">
+              <ul className="ml-6 list-disc md:text-base md:leading-6 text-sm leading-5 text-justify">
                 <li>
                   <span className='font-bold'>Mô hình trang trại công nghệ cao:</span> Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm.
                 </li>
@@ -76,7 +76,7 @@ const Content1 = () => {
             </p>
           </div>
 
-          <p className="text-base leading-6">
+          <p className="md:text-base md:leading-6 text-sm leading-5">
             Chuyến thăm và làm việc của VCCI ĐBSCL là minh chứng cho sự quan tâm sát sao đối với các mô hình nông nghiệp công nghệ cao, vận hành minh bạch và đi theo định hướng kinh tế xanh – tuần hoàn. Đây là những mô hình tiêu biểu cần được khích lệ để lan tỏa tư duy sản xuất bền vững trong khu vực.
           </p>
         </div>
@@ -93,15 +93,15 @@ const Content1 = () => {
           <div className="relative">
             <div className="inset-0 z-40 flex flex-col items-center justify-start gap-4 p-4 md:absolute md:p-0">
               <div className="flex w-full max-w-[640px] flex-col gap-4 pt-4">
-                <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] bg-clip-text pt-4 text-lg font-bold leading-7 text-transparent md:pt-0 md:text-[36px] md:leading-10">
-                  Đối Thoại Về Chuyển Đổi Xanh <br /> Và Nâng Cao Năng Lực Cạnh
+                <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] text-start bg-clip-text pt-4 text-2xl leading-8 font-bold text-transparent md:pt-0 md:text-[36px] md:leading-10">
+                  Đối Thoại Về Chuyển Đổi Xanh <br className='hidden md:block'/> Và Nâng Cao Năng Lực Cạnh
                   Tranh
                 </h3>
                 <div>
-                  <p className="text-start text-base font-normal leading-6">
+                  <p className="text-start md:text-base md:leading-6 text-sm leading-5 font-normal ">
                     Tại buổi làm việc, hai bên đã đi sâu thảo luận về vai trò then chốt của doanh nghiệp trong việc hiện thực hóa các mục tiêu phát triển kinh tế khu vực:
                   </p>
-                  <ul className="ml-6 list-disc text-left text-base leading-6 text-justify">
+                  <ul className="ml-6 list-disc md:text-base md:leading-6 text-sm leading-5 text-justify">
                     <li>
                       <span className='font-bold'>Xây dựng chuẩn mực nông nghiệp mới:</span> Tiên phong tham gia thiết lập các tiêu chuẩn sản xuất hiện đại, đáp ứng yêu cầu khắt khe của thị trường.
                     </li>
@@ -126,7 +126,7 @@ const Content1 = () => {
           </div>
         </div>
 
-        <div className="flex max-w-[640px] flex-col gap-4 p-4 md:gap-8 md:p-0">
+        <div className="flex max-w-[640px] flex-col gap-2 p-4 md:gap-4 md:p-0 md:text-base md:leading-6 text-sm leading-5">
           <p>
             Vượt qua khuôn khổ của một hoạt động tham quan thông thường, chuyến làm việc đã mở ra những cơ hội hợp tác và kết nối sâu rộng. Đây là tiền đề để lan tỏa các mô hình sản xuất nông nghiệp tiên tiến, góp phần định vị và nâng cao hình ảnh của doanh nghiệp Việt Nam trên lộ trình hội nhập quốc tế.
           </p>

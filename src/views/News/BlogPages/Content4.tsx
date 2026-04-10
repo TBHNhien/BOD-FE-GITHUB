@@ -90,7 +90,7 @@ const Content4 = () => {
             className="h-[102px] w-[105px] object-cover md:h-[178px] md:w-[182px]"
           />
           <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
-            Triết Lý “Real Farm - Real Food&quot;
+            Triết Lý <br className='md:hidden'/> “Real Farm - Real Food&quot;
           </h3>
         </div>
 
@@ -147,7 +147,7 @@ const Content4 = () => {
         className="bg-cover bg-no-repeat pb-[100px] xl:pb-[700px]"
       >
         <div className="flex items-center justify-center p-4 md:py-6">
-          <div className="flex max-w-[640px] flex-col md:gap-4 gap-2">
+          <div className="flex max-w-[640px] flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5">
             <p>
               Hệ thống vận hành được thiết kế đồng bộ để đảm bảo mỗi sản phẩm đầu ra không chỉ chạm đến các tiêu chuẩn khắt khe của thị trường, mà còn đáp ứng trọn vẹn kỳ vọng ngày càng cao của xã hội về một nền thực phẩm an toàn, minh bạch và đầy trách nhiệm.
             </p>
@@ -164,7 +164,7 @@ const Content4 = () => {
             className="h-[102px] w-[103px] object-cover md:h-[178px] md:w-[181px]"
           />
           <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
-            Kiến tạo hệ sinh thái nông nghiệp <br /> Tuần hoàn và trách nhiệm
+            Kiến tạo hệ sinh thái <br className='md:hidden'/> nông nghiệp <br className='hidden md:block'/> Tuần hoàn <br className='md:hidden'/> và trách nhiệm
           </h3>
         </div>
       </div>
