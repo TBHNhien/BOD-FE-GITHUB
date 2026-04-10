@@ -21,6 +21,7 @@ import Content14 from '@/views/News/BlogPages/Content14';
 import Content20 from '@/views/News/BlogPages/Content20';
 import Content4 from '@/views/News/BlogPages/Content4';
 import Content21 from '@/views/News/BlogPages/Content21';
+import ArticleGestureBack from '@/components/ArticleGestureBack/ArticleGestureBack';
 
 const routeConfig: Record<
   string,
@@ -112,5 +113,5 @@ export default async function MediaNews({
   const config = routeConfig[slug];
   const Component = config.component;
 
-  return <Component />;
+  return <ArticleGestureBack> <Component /> </ArticleGestureBack>;
 }
