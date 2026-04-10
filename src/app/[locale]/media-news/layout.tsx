@@ -18,7 +18,7 @@ export default function MainLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <AboutHeader />
+      {!isAppWebView && <AboutHeader />}
       <main className="w-full flex-1">
         <PageContainer>{children}</PageContainer>
       </main>

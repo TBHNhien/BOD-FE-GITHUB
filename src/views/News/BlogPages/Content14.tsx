@@ -1,3 +1,4 @@
+"use client";
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
 

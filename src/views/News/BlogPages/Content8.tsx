@@ -1,9 +1,10 @@
+"use client";
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
 const Content8 = () => {
   return (
-    <div className="mt-[64px] flex flex-col lg:mt-[100px]">
+    <div className="flex flex-col lg:mt-[100px] mt-[64px]">
       <div className="relative aspect-[16/9] w-full ">
         <Image src={appImages.bannerBlog8} alt={'Mebi Farm '} fill priority />
       </div>
