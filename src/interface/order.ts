@@ -73,6 +73,7 @@ export interface Payment {
   paymentMethod: string
   paymentProvider: string
   status: string
+  transCount: number
 }
 
 export interface PosOrder {

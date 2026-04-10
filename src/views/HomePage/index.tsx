@@ -106,7 +106,7 @@ export default function HomePage() {
         </section>
         <div className="flex flex-col gap-10 pt-2 md:pt-6">
           <div className="container-page flex flex-col gap-6">
-            <section className="min-h-[600px] md:min-h-[400px]" id={`promotion-campaign`}>
+            <section className="min-h-[600px] md:min-h-[400px] flex flex-col gap-8" id={`promotion-campaign`}>
               {promotions.length > 0 &&
                 promotions.map((promotion) => (
                   <PromotionSection
