@@ -234,6 +234,7 @@ const Cart = () => {
       />
       <VoucherModal 
         isOpen={isVoucherOpen}
+        appliedCouponCode={data?.voucher?.code}
         onClickCoupon={(val) => {
           handleAddVoucher(val);
           setIsVoucherOpen(prev => !prev)
@@ -242,6 +243,7 @@ const Cart = () => {
         onOpenCondition={handleOpenCondition}
       />
       <VoucherDetailModal
+        data={selectedCoupon}
         isOpen={isVoucherDetailOpen}
         onClose={closeVoucherDetailModal}
         onBack={handleBackToVoucherList}

@@ -6,6 +6,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
 import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading } from "./cat.reducer";
 import { checkPromotion } from "@/actions/promotion";
+import { showCustomToast } from "@/components/toast/CustomToast";
 
 interface CartPayload {
     productId: number;
@@ -359,6 +360,10 @@ export const updateCartItemQuantityAsync = createAsyncThunk<
             dispatch(setCart(cartData));
             return cartData;
         } catch (error) {
+            showCustomToast({
+                message: error?.response?.data?.message || error?.message || "Cập nhật số lượng thất bại",
+                type: "error",
+            })
             return rejectWithValue(error?.response?.data?.message || error?.message ||  "Cập nhật số lượng thất bại")
         } finally {
             dispatch(setLoading(false));
@@ -672,7 +677,7 @@ export const paymentAsync = createAsyncThunk<
                 cancelUrl: baseUrl
             }
             const res = await basket.payment(payload);
-            // console.log(res);
+            return res.data;
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Lỗi Payment")
         } 

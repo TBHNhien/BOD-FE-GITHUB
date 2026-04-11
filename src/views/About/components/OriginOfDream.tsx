@@ -40,7 +40,7 @@ const OriginOfDream = () => {
 
       <div className="blog-container relative flex h-fit flex-col gap-8 p-4">
         <div className="flex justify-between gap-4 rounded-[16px] bg-[#FFFFFF] p-4 lg:hidden">
-          <div className="text-md flex flex-col gap-6 leading-6 text-[#0F172A]">
+          <div className="text-sm lg:text-base flex flex-col gap-6 leading-5 lg:leading-6 text-[#0F172A]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -58,19 +58,19 @@ const OriginOfDream = () => {
                   <div className="flex flex-col gap-10">
                     <div className="flex flex-col gap-6">
                       <div className="flex flex-col gap-1 md:gap-2">
-                        <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                        <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                           {t('vision_label')}
                         </h4>
-                        <p className="text-md leading-6">
+                        <p className="text-sm lg:text-base leading-5 lg:leading-6">
                           {t('vision_content')}
                         </p>
                       </div>
 
                       <div className="flex flex-col gap-1 md:gap-2">
-                        <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                        <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                           {t('mission_label')}
                         </h4>
-                        <ul className="text-md list-disc space-y-2 pl-6 leading-6">
+                        <ul className="text-sm lg:text-base list-disc space-y-2 pl-6 leading-5 lg:leading-6">
                           <li>{t('mission_content1')}</li>
                           <li>{t('mission_content2')}</li>
                         </ul>
@@ -79,19 +79,19 @@ const OriginOfDream = () => {
 
                     <div className="flex flex-col gap-6 rounded-[16px] border border-[#028037] bg-[#EEFCF3] p-8 text-[#0F172A]">
                       <div>
-                        <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                        <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                           {t('core_values_label')}
                         </h4>
-                        <p className="text-md leading-6">
+                        <p className="text-sm lg:text-base leading-5 lg:leading-6">
                           {t('core_values_content')}
                         </p>
                       </div>
 
                       <div>
-                        <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                        <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                           {t('target_label')}
                         </h4>
-                        <p className="text-md leading-6">
+                        <p className="text-sm lg:text-base leading-5 lg:leading-6">
                           {t('target_content1')}{' '}
                           <strong>{t('target_content2')}</strong>
                         </p>
@@ -167,7 +167,7 @@ const OriginOfDream = () => {
               exit="exit"
             >
               {activeTab === 'dream' ? (
-                <div className="text-md flex flex-col gap-6 leading-6 text-[#0F172A]">
+                <div className="text-sm lg:text-base flex flex-col gap-6 leading-5 lg:leading-6 text-[#0F172A]">
                   <p>{t('dream_content1')}</p>
                   <p>{t('dream_content2')}</p>
                 </div>
@@ -175,17 +175,17 @@ const OriginOfDream = () => {
                 <div className="flex gap-10">
                   <div className="flex max-w-[632px] flex-col gap-6 text-[#334155]">
                     <div className="flex flex-col gap-2">
-                      <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                      <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                         {t('vision_label')}
                       </h4>
-                      <p className="text-md leading-6">{t('vision_content')}</p>
+                      <p className="text-sm lg:text-base leading-5 lg:leading-6">{t('vision_content')}</p>
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                      <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                         {t('mission_label')}
                       </h4>
-                      <ul className="text-md list-disc space-y-2 pl-6 leading-6">
+                      <ul className="text-sm lg:text-base list-disc space-y-2 pl-6 leading-5 lg:leading-6">
                         <li>{t('mission_content1')}</li>
                         <li>{t('mission_content2')}</li>
                       </ul>
@@ -194,19 +194,19 @@ const OriginOfDream = () => {
 
                   <div className="flex flex-1 flex-col gap-6 rounded-[16px] border border-[#028037] bg-[#EEFCF3] p-8 text-[#0F172A]">
                     <div>
-                      <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                      <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                         {t('core_values_label')}
                       </h4>
-                      <p className="text-md leading-6">
+                      <p className="text-sm lg:text-base leading-5 lg:leading-6">
                         {t('core_values_content')}
                       </p>
                     </div>
 
                     <div>
-                      <h4 className="text-md font-bold uppercase leading-6 text-[#0F172A]">
+                      <h4 className="text-sm lg:text-base font-bold uppercase leading-5 lg:leading-6 text-[#0F172A]">
                         {t('target_label')}
                       </h4>
-                      <p className="text-md leading-6">
+                      <p className="text-sm lg:text-base leading-5 lg:leading-6">
                         {t('target_content1')}{' '}
                         <strong>{t('target_content2')}</strong>
                       </p>

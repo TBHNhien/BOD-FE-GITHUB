@@ -7,6 +7,7 @@ import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
+import { Coupon } from '@/interface/coupon';
 
 export function infoTotalTable(
   page: number,
@@ -41,6 +42,21 @@ export const formatTime = (dateString?: string) => {
   const hours = date.getHours().toString().padStart(2, '0');
   const minutes = date.getMinutes().toString().padStart(2, '0');
   return `${hours}:${minutes}`;
+};
+
+export const formatDateTime = (dateString?: string | null) => {
+  if (!dateString) return '';
+  try {
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${day}/${month}/${year}, ${hours}:${minutes}`;
+  } catch {
+    return '';
+  }
 };
 
 export const getQueryParams = (params: any) =>
@@ -164,6 +180,30 @@ export const saveCartToStorage = (data: CartStorage) => {
   }
 };
 
+export const saveOrderToStorage = (data: any) => {
+  if(typeof window === "undefined")
+    return;
+  try {
+    window.localStorage.setItem("order", JSON.stringify(data));
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export const getOrderFromStorage = <T = any>(): T | null => {
+  if (typeof window === "undefined") return null
+
+  try {
+    const raw = window.localStorage.getItem("order")
+    if (!raw) return null
+
+    return JSON.parse(raw) as T
+  } catch (error) {
+    console.log(error)
+    return null
+  }
+}
+
 export const saveCartToSessionStorage = (data: CartStorage) => {
   if (typeof window === "undefined") 
     return;
@@ -180,6 +220,10 @@ export const RemoveCart = () => {
 
 export const RemoveCartByNow = () => {
   sessionStorage.removeItem("cartBuyNow");
+}
+
+export const RemoveOrder = () => {
+  localStorage.removeItem("order")
 }
 
 export const getBasketId = (): string | null => {
@@ -417,6 +461,21 @@ export const formatPriceShort = (value: number) => {
   }
 
   return `${value}`
+}
+
+export const getDiscountLabel = (voucher: Coupon) => {
+  const voucherName = voucher?.name || ''
+  const percentMatch = voucherName.match(/(\d+(?:[.,]\d+)?)\s*%/)
+
+  if (percentMatch?.[1]) {
+    const percentValue = percentMatch[1].replace(',', '.')
+    return `GIẢM ${percentValue}%`
+  }
+
+  if (voucher?.discountAmount) {
+    return `GIẢM ${formatPriceShort(voucher.discountAmount)}`
+  }
+  return '--'
 }
 
 export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000}: {
