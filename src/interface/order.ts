@@ -1,0 +1,88 @@
+
+export interface OrderListInterface {
+  totalPage: number
+  total: number
+  pageSize: number
+  page: number
+  nextPage: null
+  previousPage: null
+  items: OrderDetailInterface[]
+}
+export interface OrderDetailInterface {
+  items: Item[]
+  events: any[]
+  orderCount: number
+  id: number
+  userId: number
+  storeId: any
+  code: string
+  createdTime: string
+  note: string
+  deliveryStatus: string
+  voucher: any
+  status: string
+  type: string
+  total: number
+  customer: Customer
+  invoice: any
+  shipping: Shipping
+  store: any
+  payment: Payment
+  getAccessories: boolean
+  createdSource: string
+  cancellationReason: any
+  posOrder: PosOrder
+}
+
+export interface Item {
+  productId: number
+  imageUrl: string
+  name: string
+  price: number
+  discount: number
+  quantity: number
+  total: number
+  type: string
+  source: string
+  options: any[]
+  sku: string
+  promotionCode: any
+}
+
+export interface Customer {
+  phone: string
+  fullName: string
+  address: string
+  email: string
+}
+
+export interface Shipping {
+  phone: string
+  fullName: string
+  address: string
+  email: string
+  createdTime: string
+  expectedDeliveredTime: string
+  amount: number
+  deliveryMethodId: number
+}
+
+export interface Payment {
+  id: number
+  amount: number
+  paymentMethod: string
+  paymentProvider: string
+  status: string
+  transCount: number
+}
+
+export interface PosOrder {
+  lastSynced: string
+  status: string
+  posId: string
+  posGuidId: string
+  callCenterId: number
+  printCheck: any
+  seqNumber: any
+  errorMessage: string
+}

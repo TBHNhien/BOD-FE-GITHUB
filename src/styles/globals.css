@@ -82,8 +82,41 @@
     src: url('../../public/fonts/Kanit-Bold.ttf') format('truetype');
   }
   @font-face {
+    font-family: 'Bebas';
+    font-style: normal;
+    font-weight: 200 900;
+    src: url('../../public/fonts/UTM-Bebas-a5i0s7.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Calistoga';
+    font-style: normal;
+    font-weight: 200 900;
+    src: url('../../public/fonts/Calistoga-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Avo';
+    src: url('../../public/fonts/UTM-AvoBold.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'OleoScript';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../../public/fonts/OleoScript-Bold.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Phudu';
+    font-style: normal;
+    font-weight: 200 900;
+    src: url('../../public/fonts/Phudu-VariableFont_wght.ttf')
+      format('truetype');
+  }
+  @font-face {
+    font-family: 'PollerOne';
+    src: url('../../public/fonts/PollerOne.ttf')
+  }
+  @font-face {
     font-family: "Nunito Sans";
-    src: url("/fonts/NunitoSans/NunitoSans-VariableFont_wght.ttf") format("truetype");
+    src: url("../../public/fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype");
     font-weight: 200 900;
     font-style: normal;
     font-display: swap;
@@ -91,7 +124,7 @@
 
   @font-face {
     font-family: "Nunito Sans";
-    src: url("/fonts/NunitoSans/NunitoSans-Italic-VariableFont_wght.ttf") format("truetype");
+    src: url("../../public/fonts/NunitoSans-Italic-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype");
     font-weight: 200 900;
     font-style: italic;
     font-display: swap;
@@ -112,7 +145,9 @@
     font-family: "Nunito Sans", sans-serif;
     @apply bg-background text-foreground;
   }
-
+  * {
+    font-family: "Nunito Sans", sans-serif;
+  }
 }
 
 svg.active {
@@ -283,26 +318,132 @@ a.btn-white-link:hover svg path {
   background: #fff;
 }
 
-.container-page{
+.container-page,
+.blog-container {
   width: 100%;
-  max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.container-page {
+  max-width: 1280px;
+}
+
+.blog-container {
+  max-width: 1100px;
 }
 
 @media (min-width: 640px) {
-  .container-page {
+  .container-page,
+  .blog-container {
     padding-left: 16px;
     padding-right: 16px;
   }
 }
 
+@media (min-width: 641px) and (max-width: 1279px) {
+  .container-page {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1099px) {
+  .blog-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
 @media (min-width: 1280px) {
   .container-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .blog-container {
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+.clip-vi {
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 0% 100%);
+}
+
+.clip-en {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%);
+}
+
+@layer utilities {
+  .btn-hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .btn-hover-glow:hover {
+    box-shadow: 0 0 0 3px rgba(235, 94, 37, 0.2);
+  }
+}
+
+.transport-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #EB5E25;
+  display: inline-block;
+  animation: transportFloat 0.9s infinite ease-in-out;
+}
+
+.transport-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.transport-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes transportFloat {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(0.95);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+  }
+}
+
+.Toastify__toast {
+  width: fit-content !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.hover-card {
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }

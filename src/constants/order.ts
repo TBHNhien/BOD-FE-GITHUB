@@ -1,0 +1,175 @@
+import { Clock, Package, Truck, CheckCircle } from "lucide-react";
+import { appImages } from "./appInfo";
+import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
+import { getOrderFromStorage } from "@/lib/helper";
+
+type StoredOrder = {
+  code: number
+  count: number
+}
+
+export const OrderType = "buy_now"
+export const UNPAID = "unpaid"
+export const isNumericOrderCode = (code: string) => /^\d+$/.test(code);
+
+export enum OrderEnum {
+  PENDING = 0,
+  PROCESSING = 1,
+  SHIPPING = 2,
+  DELAYED = 3,
+  COMPLETED = 4,
+  CANCELLED = 5,
+  UPDATINGDELIVERYSTATUS = 6,
+  UPDATEDDELIVERYSTATUS = 7,
+  RETURNED = 8
+}
+
+export const ORDER_CODE_LENGTH = 15;
+
+export const ORDER_STEPS = [
+  OrderEnum.PENDING,
+  OrderEnum.PROCESSING,
+  OrderEnum.SHIPPING,
+  OrderEnum.COMPLETED,
+];
+
+
+export const ORDER_META = {
+  [OrderEnum.PENDING]: {
+    label: "Chờ xác nhận",
+    icon: Clock,
+  },
+  [OrderEnum.PROCESSING]: {
+    label: "Đang soạn",
+    icon: Package,
+  },
+  [OrderEnum.SHIPPING]: {
+    label: "Đang giao",
+    icon: Truck,
+  },
+  [OrderEnum.COMPLETED]: {
+    label: "Hoàn thành",
+    icon: CheckCircle,
+  },
+};
+
+export const mapOrderStatus = (status: string): OrderEnum => {
+  switch (status) {
+    case "Pending":
+      return OrderEnum.PENDING;
+
+    case "Processing":
+      return OrderEnum.PROCESSING;
+
+    case "Shipping":
+      return OrderEnum.SHIPPING;
+
+    case "Completed":
+      return OrderEnum.COMPLETED;
+
+    case "Delayed":
+    case "Cancelled":
+    case "Returned":
+    case "UpdatingDeliveryStatus":
+    case "UpdatedDeliveryStatus":
+    case "ReadyForPickup":
+      return OrderEnum.PROCESSING;
+
+    default:
+      return OrderEnum.PROCESSING;
+  }
+};
+
+export const getBaseOrderCode = (rawOrderCode: string): string => {
+  if (!rawOrderCode) 
+    return ''
+
+  if (!/^\d+$/.test(rawOrderCode)) {
+    return rawOrderCode
+  }
+
+  return String(Math.floor(Number(rawOrderCode) / 1000))
+}
+export const getFinalOrderCode = (rawOrderCode: string): string => {
+  if (!rawOrderCode) 
+    return ''
+
+  if (!/^\d+$/.test(rawOrderCode)) {
+    return rawOrderCode
+  }
+
+  const baseCode = Math.floor(Number(rawOrderCode) / 1000)
+  const storedOrder = getOrderFromStorage<StoredOrder>()
+
+  const isValidStoredOrder = storedOrder && typeof storedOrder.code === 'number' && typeof storedOrder.count === 'number'
+
+  if (!isValidStoredOrder || storedOrder.code !== baseCode) {
+    return String(baseCode)
+  }
+
+  return String(storedOrder.code)
+}
+
+export const TAB_TO_API_STATUS: Record<
+  TabKey,
+  string | null
+> = {
+  all: null, // không filter
+
+  pending: "Pending",
+
+  preparing: "Processing",
+
+  shipping: "Shipping",
+
+  done: "Completed",
+
+  cancelled: "Cancelled",
+
+  return: "Returned",
+};
+
+export const ORDER_STATUS_UI = {
+  [OrderEnum.PENDING]: {
+    label: 'Chờ xác nhận',
+    color: 'text-[#EAB308]',
+    bg: 'bg-[#FEFCE8]',
+    border: 'border-[#EAB308]',
+    icon: appImages.clock,
+  },
+  [OrderEnum.PROCESSING]: {
+    label: 'Đang xử lý',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.rotateCw,
+  },
+  [OrderEnum.SHIPPING]: {
+    label: 'Đang giao',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.truck,
+  },
+  [OrderEnum.COMPLETED]: {
+    label: 'Hoàn thành',
+    color: 'text-[#0CA74D]',
+    bg: 'bg-[#EEFCF3]',
+    border: 'border-[#0CA74D]',
+    icon: appImages.checkedCart,
+  },
+  [OrderEnum.CANCELLED]: {
+    label: 'Đã hủy',
+    color: 'text-[#EF4444]',
+    bg: 'bg-[#FEF2F2]',
+    border: 'border-[#EF4444]',
+    icon: appImages.cancelOrder,
+  },
+  [OrderEnum.RETURNED]: {
+    label: 'Đã trả hàng',
+    color: 'text-[#FE7B2A]',
+    bg: 'bg-[#FFF8F5]',
+    border: 'border-[#FE7B2A]',
+    icon: appImages.rotateCw,
+  },
+};

@@ -1,8 +1,13 @@
-import { addMonths, format, isAfter, isBefore, parseISO, startOfDay } from 'date-fns';
+import { addMonths, format, isAfter, isBefore, min, parseISO, startOfDay } from 'date-fns';
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
-import { CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { CustomerComment } from '@/interface/customer';
+import { COMMENT_STORAGE_KEY } from '@/constants/type';
+import { CartStorage } from '@/interface/cart';
+import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
+import { Coupon } from '@/interface/coupon';
 
 export function infoTotalTable(
   page: number,
@@ -24,14 +29,36 @@ export function clearCookie(name: string) {
   document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
 }
 
-export const formatDate = (date: Date | string, formatStr = 'PPP') => {
-  // input: "2024-12-24T00:00:00.000000Z"
-  // output: "24/12/2024"
+export const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
 
-  if (!date) return ''
-  const d = new Date(date)
-  return format(d, formatStr)
-}
+  return date.toLocaleDateString('vi-VN');
+};
+
+export const formatTime = (dateString?: string) => {
+  if (!dateString) 
+    return '';
+  const date = new Date(dateString);
+  const hours = date.getHours().toString().padStart(2, '0');
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+  return `${hours}:${minutes}`;
+};
+
+export const formatDateTime = (dateString?: string | null) => {
+  if (!dateString) return '';
+  try {
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${day}/${month}/${year}, ${hours}:${minutes}`;
+  } catch {
+    return '';
+  }
+};
+
 export const getQueryParams = (params: any) =>
   params
     ? Object.entries(params)
@@ -143,28 +170,149 @@ export const isValidUrl = (url: string) => {
   }
 }
 
-export const saveCartToStorage = (data)  => {
-  if(window != null) {
-    window.localStorage.setItem('cart', JSON.stringify(data))
+export const saveCartToStorage = (data: CartStorage) => {
+  if (typeof window === "undefined") 
+    return;
+  try {
+    window.localStorage.setItem("cart", JSON.stringify(data));
+  } catch (error) {
+    console.error("Save cart failed:", error);
+  }
+};
+
+export const saveOrderToStorage = (data: any) => {
+  if(typeof window === "undefined")
+    return;
+  try {
+    window.localStorage.setItem("order", JSON.stringify(data));
+  } catch (error) {
+    console.log(error)
   }
 }
 
-export const saveAuthToStorage = (data)  => {
-  if(window != null) {
-      window.localStorage.setItem('auth', JSON.stringify(data))
+export const getOrderFromStorage = <T = any>(): T | null => {
+  if (typeof window === "undefined") return null
+
+  try {
+    const raw = window.localStorage.getItem("order")
+    if (!raw) return null
+
+    return JSON.parse(raw) as T
+  } catch (error) {
+    console.log(error)
+    return null
   }
 }
+
+export const saveCartToSessionStorage = (data: CartStorage) => {
+  if (typeof window === "undefined") 
+    return;
+  try {
+    window.sessionStorage.setItem("cartBuyNow", JSON.stringify(data));
+  } catch (error) {
+    console.error("Save cart failed:", error);
+  }
+};
+
+export const RemoveCart = () => {
+  localStorage.removeItem("cart");
+}
+
+export const RemoveCartByNow = () => {
+  sessionStorage.removeItem("cartBuyNow");
+}
+
+export const RemoveOrder = () => {
+  localStorage.removeItem("order")
+}
+
+export const getBasketId = (): string | null => {
+  if (typeof window === "undefined") 
+    return null;
+
+  try {
+    const cart = window.localStorage.getItem("cart");
+    if (!cart) 
+      return null;
+    const parsed = JSON.parse(cart);
+    return parsed?.basketId || null;
+  } catch (error) {
+    console.error("Get basketId failed:", error);
+    return null;
+  }
+};
+
+export const getBuyNowBasketId = (): string | null => {
+  if (typeof window === "undefined") 
+    return null;
+
+  try {
+    const cart = window.sessionStorage.getItem("cartBuyNow");
+    if (!cart) 
+      return null;
+    const parsed = JSON.parse(cart);
+    return parsed?.basketId || null;
+  } catch (error) {
+    console.error("Get basketId failed:", error);
+    return null;
+  }
+}
+
+
+export const saveAuthToStorage = (data: any) => {
+  if (typeof window !== "undefined") {
+    const now = new Date();
+
+    const item = {
+      value: data,
+      expiry: now.getTime() + 24 * 60 * 60 * 1000,
+    };
+
+    localStorage.setItem("auth", JSON.stringify(item));
+  }
+};
+
+export const saveAddressToStorage = (address: string) => {
+  if(typeof window !== "undefined"){
+    const now = new Date();
+    const item = {
+      value: address,
+      expiry: now.getTime() + 24 * 60 * 60 * 1000,
+    }
+    localStorage.setItem("selectedAddress", JSON.stringify(item));
+  }
+}
+
+export const getSelectedAddress = (): string | null => {
+  if (typeof window === "undefined") 
+    return null;
+  const itemStr = localStorage.getItem("selectedAddress");
+  if (!itemStr) 
+    return null;
+  try {
+    const item = JSON.parse(itemStr);
+
+    const now = new Date();
+    if (now.getTime() > item.expiry) {
+      localStorage.removeItem("selectedAddress");
+      return null;
+    }
+    return item.value;
+  } catch {
+    return null;
+  }
+};
 
 export const setTokenAuth = (payload: { access: string, refresh: string }) => {
   Cookies.set(MEBI_ACCESS_TOKEN, payload.access, {
-    expires: 7, 
+    expires: 3, 
     path: "/",
     secure: true,
     sameSite: "Lax",
   });
 
   Cookies.set(MEBI_REFRESH_TOKEN, payload.refresh, {
-    expires: 7,
+    expires: 3,
     path: "/",
     secure: true,
     sameSite: "Lax",
@@ -190,24 +338,71 @@ export const setCurrencyCookie = (code: string) => {
   });
 }
 
+export const saveCommentUserInfo = (data: CustomerComment, remember: boolean) => {
+  if (typeof window === "undefined") 
+    return;
+
+  if (remember) {
+    localStorage.setItem(
+      COMMENT_STORAGE_KEY,
+      JSON.stringify(data)
+    );
+  } else {
+    localStorage.removeItem(COMMENT_STORAGE_KEY);
+  }
+}
+
+export const getCommentUserInfo = (): CustomerComment | null => {
+  if (typeof window === "undefined") 
+    return null;
+
+  const data = localStorage.getItem(COMMENT_STORAGE_KEY);
+
+  if (!data) 
+    return null;
+
+  try {
+    return JSON.parse(data);
+  } catch {
+    return null;
+  }
+};
+
+export const clearCommentUserInfo = () => {
+  if (typeof window === "undefined") 
+    return;
+  localStorage.removeItem(COMMENT_STORAGE_KEY);
+};
+
 export const getCurrencyFromCookie = () => {
   return Cookies.get(CURRENCY) || 'USD';
 };
 
 export const loadStateFromLocalStorage = () => {
-  if (typeof window === 'undefined') return undefined;
+  if (typeof window === "undefined") return undefined;
+
   try {
-    const cart = localStorage.getItem('cart')
-    const auth = localStorage.getItem('auth')
-    return {
-      ...(cart ? { cart: JSON.parse(cart) } : {}),
-      ...(auth ? { auth: JSON.parse(auth) } : {}),
+    const authRaw = localStorage.getItem("auth");
+
+    if (!authRaw) return undefined;
+
+    const auth = JSON.parse(authRaw);
+
+    if (auth.expiry && Date.now() > auth.expiry) {
+      localStorage.removeItem("auth");
+      return undefined;
     }
+
+    return {
+      auth: {
+        ...auth.value,
+      },
+    };
   } catch (e) {
-    console.warn('Failed to load state from localStorage', e)
-    return undefined
+    console.warn("Failed to load state from localStorage", e);
+    return undefined;
   }
-}
+};
 
 /**
  *
@@ -246,3 +441,196 @@ export const getFirstDayOfMonths = ( data: {date: string}[] ) => {
   })
   return ticks;
 }
+
+export const formatPrice = (value: number | string) => {
+  if(!value)
+    return "0đ";
+
+  const number = typeof value === "string" ? Number(value) : value;
+  
+  return new Intl.NumberFormat("vi-VN").format(number) + "đ";
+}
+
+export const formatPriceShort = (value: number) => {
+  if (value >= 1000) {
+    const k = value / 1000
+    if (Number.isInteger(k)) {
+      return `${k}k`
+    }
+    return `${k.toFixed(1)}k`
+  }
+
+  return `${value}`
+}
+
+export const getDiscountLabel = (voucher: Coupon) => {
+  const voucherName = voucher?.name || ''
+  const percentMatch = voucherName.match(/(\d+(?:[.,]\d+)?)\s*%/)
+
+  if (percentMatch?.[1]) {
+    const percentValue = percentMatch[1].replace(',', '.')
+    return `GIẢM ${percentValue}%`
+  }
+
+  if (voucher?.discountAmount) {
+    return `GIẢM ${formatPriceShort(voucher.discountAmount)}`
+  }
+  return '--'
+}
+
+export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000}: {
+  total: number;
+  bonusPointPercentage?: number;
+  ratio?: number;
+}) => {
+  if (!total || total <= 0 || ratio <= 0) 
+    return 0;
+  const rawPoint = (total / ratio) * bonusPointPercentage;
+  return Math.floor(rawPoint);
+};
+
+export const calculateDiscountPercent = (sellingPrice: number, discount: number) => {
+  if (!sellingPrice || !discount) 
+    return 0;
+  const percent = (discount / sellingPrice) * 100;
+  return Math.floor(percent);
+};
+
+export const calculateOldPrice = (sellPrice: number, discount: number) => {
+  const price = Number(sellPrice);
+  const percent = Number(discount);
+
+  if (!percent || percent <= 0) return price + "đ";
+
+  if (percent >= 100) return price + "đ";
+
+  const oldPrice = price / (1 - percent / 100);
+
+  return Math.round(oldPrice) + "đ";
+};
+
+export const animateFlyToCart = (
+  img: HTMLImageElement,
+  cart: HTMLElement
+) => {
+  const imgRect = img.getBoundingClientRect();
+  const cartRect = cart.getBoundingClientRect();
+
+  const clone = img.cloneNode(true) as HTMLImageElement;
+
+  clone.style.position = "fixed";
+  clone.style.left = `${imgRect.left}px`;
+  clone.style.top = `${imgRect.top}px`;
+  clone.style.width = `${imgRect.width}px`;
+  clone.style.height = `${imgRect.height}px`;
+  clone.style.zIndex = "9999";
+  clone.style.pointerEvents = "none";
+  clone.style.transition = "all 0.8s cubic-bezier(0.65, -0.2, 0.25, 1.2)";
+
+  document.body.appendChild(clone);
+
+  requestAnimationFrame(() => {
+    clone.style.left = `${cartRect.left}px`;
+    clone.style.top = `${cartRect.top}px`;
+    clone.style.width = "20px";
+    clone.style.height = "20px";
+    clone.style.opacity = "0.5";
+    clone.style.transform = "scale(0.2)";
+  });
+
+  setTimeout(() => {
+    clone.remove();
+  }, 800);
+};
+
+export const getPaymentIcon = (code?: string) => {
+  if (!code) 
+    return appImages.codPayment.src;
+  return PAYMENT_ICONS[code.toLowerCase()] || appImages.codPayment.src;
+};
+
+export const getTransportIcon = (code?: string) => {
+  if(!code) 
+    return appImages.grab.src;
+
+  return TRANSPORT[code.toLocaleLowerCase()] || appImages.grab.src;
+}
+
+export const maskPhoneNumber = (phone: string) => {
+  if (!phone) return ''
+  const lastThree = phone.slice(-3)
+  const masked = '*'.repeat(phone.length - 3) + lastThree
+  return masked
+}
+
+export const convertSexToGender = (sex: boolean | null | undefined): string => {
+  if (sex === true) return 'male'
+  if (sex === false) return 'female'
+  return ''
+}
+
+export const convertGenderToSex = (gender: string): boolean | null => {
+  if (gender === 'male') return true
+  if (gender === 'female') return false
+  return null
+}
+
+export const convertDateTimeToDate = (
+  dateString: string | null | undefined
+): string => {
+  if (!dateString) return ''
+  try {
+    const date = new Date(dateString)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  } catch (e) {
+    return ''
+  }
+}
+
+export const getPaymentDeadline = (time: string) => {
+  const date = new Date(time);
+  date.setDate(date.getDate() + 1);
+  const hours = date.getHours().toString().padStart(2, "0");
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  const day = date.getDate().toString().padStart(2, "0");
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `${hours}:${minutes} ${day}-${month}-${year}`
+}
+
+
+export const convertDateToDateTime = (
+  dateString: string | null | undefined
+): string | null => {
+  if (!dateString) return null
+  try {
+    const date = new Date(dateString + 'T00:00:00Z')
+    return date.toISOString()
+  } catch (e) {
+    return null
+  }
+}
+
+export const maskEmail = (email: string): string => {
+  if (!email || !email.includes('@')) return ''
+  const [localPart, domain] = email.split('@')
+  if (localPart.length <= 1) return email
+  const masked = localPart[0] + '***@' + domain
+  return masked
+}
+
+export const getRankLabel = (rankName?: string) => {
+  const map: Record<string, string> = {
+    Silver: "Hạng Bạc",
+    Gold: "Hạng Vàng",
+    Platinum: "Hạng Bạch Kim",
+    Diamond: "Hạng Kim Cương",
+  };
+
+  return map[rankName || ""] || rankName || "Chưa có hạng";
+};

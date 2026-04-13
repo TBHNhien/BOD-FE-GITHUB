@@ -1,9 +1,34 @@
 import { GET } from "@/app/api/auth/[...nextauth]/route"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL
-const API = '/api'
+const API = '/api/v1'
 const BASE_URL = `${API_URL + API}`
 
 export const ApiRouters = {
-    LOGIN: `${BASE_URL}/auth/login`
+    SEND_OTP : `${BASE_URL}/auth/send-otp`,
+    VERIFY_OTP : `${BASE_URL}/auth/verify-otp`,
+    REGISTER : `${BASE_URL}/auth/register`,
+    AUTHENTICATION: `${BASE_URL}/auth`,
+    USER: `${BASE_URL}/profile`,
+    RANK: `${BASE_URL}/ranks`,
+    MY_RANK: `${BASE_URL}/user-ranks/me`,
+    CATEGORIES: `${BASE_URL}/categories`,
+    PRODUCT: `${BASE_URL}/products`,
+    BASKET: `${BASE_URL}/baskets`,
+    PROVINCE: `${BASE_URL}/provinces`,
+    WARDS: `${BASE_URL}/wards`,
+    ADDRESS: `${BASE_URL}/addresses`,
+    DELIVERY: {
+        METHOD: `${BASE_URL}/delivery-methods`,
+    },
+    PAYMENTS: {
+        METHOD: `${BASE_URL}/payment-methods`,
+        CHECKOUT: `${BASE_URL}/payments`
+    },
+    ORDERS: `${BASE_URL}/orders`,
+    COLLABORATORS: `${BASE_URL}/collaborators`,
+    PROMOTION: `${BASE_URL}/promotions`,
+    FILE: `${BASE_URL}/files`,
+    COUPON: `${BASE_URL}/coupons`,
+    COOKIE: BASE_URL + '/cookies'
 }

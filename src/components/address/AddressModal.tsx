@@ -1,0 +1,529 @@
+'use client'
+
+import { updateAddress } from "@/actions/common";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
+import { appImages } from "@/constants/appInfo";
+import { useProvinces } from "@/hook/useProvinces";
+import { useWards } from "@/hook/useWards";
+import { saveAddressToStorage } from "@/lib/helper";
+import { getProfile } from "@/redux/store/slices/auth/auth.action";
+import { AppDispatch, RootState } from "@/redux/store/store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { SelectViewport } from "@radix-ui/react-select";
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import CustomCheckbox from "../checkbox/CustomCheckbox";
+import CornerTagSelector from "../tag/CornerTagSelector";
+import { showCustomToast } from "../toast/CustomToast";
+import { Input } from "../ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { addressTypes } from "./data";
+import { AddressFormValues, addressSchema } from "./schema";
+
+interface Props {
+  isOpen: boolean;
+  editingAddress?: any;
+  onClose: () => void;
+  onSuccess?: () => void;
+  addressList?: any[];
+}
+
+export default function AddressModal({
+  isOpen,
+  editingAddress,
+  onClose,
+  onSuccess,
+  addressList = [],
+}: Props) {
+  const dispatch = useDispatch<AppDispatch>();
+  const user = useSelector((state: RootState) => state.auth.user);
+
+  const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
+  const [isSubmit, setIsSubmit] = useState(false);
+
+  const { provinces, loadMore, loading } = useProvinces(isOpen);
+  const isPrefillingEditRef = useRef(false);
+
+  const form = useForm<AddressFormValues>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      city: "",
+      ward: "",
+      address: "",
+      type: "home",
+      isDefault: false,
+    },
+  });
+
+  const selectedWard = form.watch("ward");
+
+  const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
+    selectedCityId,
+    editingAddress?.ward || null
+  );
+
+  const normalizedProvince = useMemo(() => {
+    return String(editingAddress?.province || "").trim().toLowerCase();
+  }, [editingAddress?.province]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      isPrefillingEditRef.current = false;
+      form.reset({
+        name: "",
+        phone: "",
+        city: "",
+        ward: "",
+        address: "",
+        type: "home",
+        isDefault: user?.defaultAddress ? false : true,
+      });
+      setSelectedCityId(null);
+      return;
+    }
+
+    if (editingAddress) {
+      isPrefillingEditRef.current = true;
+
+      const matchedProvince = provinces.find(
+        (item) => item.name.trim().toLowerCase() === normalizedProvince
+      );
+
+      setSelectedCityId(matchedProvince?.id ?? null);
+
+      form.reset({
+        name: editingAddress.customerName || "",
+        phone: editingAddress.phone || "",
+        city: matchedProvince?.name || editingAddress.province || "",
+        ward: "",
+        address: editingAddress.address || "",
+        type: editingAddress.addressType?.toLowerCase() || "home",
+        isDefault: !!editingAddress.isDefault,
+      });
+
+      return;
+    }
+
+    isPrefillingEditRef.current = false;
+
+    form.reset({
+      name: user?.fullName || "",
+      phone: user?.phone || "",
+      city: "",
+      ward: "",
+      address: "",
+      type: "home",
+      isDefault: user?.defaultAddress ? false : true,
+    });
+    setSelectedCityId(null);
+  }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
+
+  useEffect(() => {
+    if (!isOpen || !editingAddress || !isPrefillingEditRef.current) return;
+    if (!wards.length) return;
+
+    const matchedWard = wards.find(
+      (item) =>
+        item.name.trim().toLowerCase() ===
+        String(editingAddress.ward || "").trim().toLowerCase()
+    );
+
+    form.setValue("ward", matchedWard?.name || editingAddress.ward || "");
+    isPrefillingEditRef.current = false;
+  }, [isOpen, editingAddress, wards, form]);
+
+  const onSubmit = async (data: AddressFormValues) => {
+    setIsSubmit(true);
+
+    try {
+      const newAddress = {
+        ...(editingAddress || {}),
+        fullAddress: data.address,
+        address: data.address,
+        ward: data.ward,
+        province: data.city,
+        phone: data.phone,
+        isDefault: data.isDefault,
+        customerName: data.name,
+        addressType: data.type,
+        lat: editingAddress?.lat || "10.801527660573356",
+        long: editingAddress?.long || "106.64133429618474",
+      };
+
+      let updatedAddressList = [...addressList];
+
+      if (data.isDefault) {
+        updatedAddressList = updatedAddressList.map((address) => ({
+          ...address,
+          isDefault: false,
+        }));
+      }
+
+      if (editingAddress?.id) {
+        updatedAddressList = updatedAddressList.map((address) =>
+          address.id === editingAddress.id ? newAddress : address
+        );
+      } else {
+        updatedAddressList = [...updatedAddressList, newAddress];
+      }
+
+      const res = await updateAddress(updatedAddressList);
+
+      if (res?.success) {
+        saveAddressToStorage(data.address);
+        dispatch(getProfile());
+        showCustomToast({
+          message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+          type: "success",
+        });
+        onSuccess?.();
+        onClose();
+      }
+    } catch (error) {
+      console.log(error);
+      showCustomToast({
+        message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+        type: "error",
+      });
+    } finally {
+      setIsSubmit(false);
+    }
+  };
+
+    return (
+        <AnimatePresence>
+            {isOpen && (
+                <>
+                    <motion.div
+                        className="fixed inset-0 z-40 bg-black/50 bg-[rgba(0,0,0,0.5)]"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={onClose}
+                    />
+
+                    <motion.div
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                    >
+                        {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
+                            <div className="px-6 pt-5">
+                                <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
+                                    {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
+                                </h3>
+                                <button
+                                    onClick={onClose}
+                                    className="absolute top-4 right-4"
+                                >
+                                    <X size={24} />
+                                </button>
+                            </div>
+                            <div className="flex-1 overflow-y-auto px-6 pt-4">
+                                <Form {...form}>
+                                    <form
+                                        onSubmit={form.handleSubmit(onSubmit)}
+                                        className="flex flex-col gap-2"
+                                    >
+                                        <FormField
+                                            control={form.control}
+                                            name="name"
+                                            render={({ field, fieldState }) => (
+                                                <FormItem>
+                                                    <label className="text-sm font-medium">
+                                                        Họ và tên<span className="text-red-500">*</span>
+                                                    </label>
+                                                    <FormControl>
+                                                        <div className="relative">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
+                                                                <Image
+                                                                    src={appImages.iconUser}
+                                                                    alt="user"
+                                                                    width={16}
+                                                                    height={16}
+                                                                />
+                                                            </div>
+                                                            <Input
+                                                                {...field}
+                                                                placeholder="Tên khách hàng"
+                                                                className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                            />
+                                                        </div>
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="phone"
+                                            render={({ field, fieldState }) => (
+                                                <FormItem>
+                                                    <label className="text-sm font-medium">
+                                                        Số điện thoại<span className="text-red-500">*</span>
+                                                    </label>
+                                                    <FormControl>
+                                                        <div className="relative">
+                                                            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
+                                                                <Image
+                                                                    src={appImages.iconPhoneLogin}
+                                                                    alt="phone"
+                                                                    width={16}
+                                                                    height={16}
+                                                                />
+                                                            </div>
+
+                                                            <Input
+                                                                {...field}
+                                                                placeholder="Nhập số điện thoại"
+                                                                className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                            />
+                                                        </div>
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <div className="flex flex-col gap-3">
+                                            <FormField
+                                                control={form.control}
+                                                name="city"
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <label className="text-sm font-medium">
+                                                            Địa chỉ<span className="text-red-500">*</span>
+                                                        </label>
+
+                                                        <Select
+                                                            value={field.value}
+                                                            onValueChange={(value) => {
+                                                                const selectedProvince = provinces.find((item) => item.name === value);
+                                                                field.onChange(value);
+                                                                setSelectedCityId(selectedProvince?.id ?? null);
+                                                                form.setValue("ward", "");
+                                                                form.setValue("address", "");
+                                                            }}
+                                                        >
+                                                            <FormControl>
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
+                                                                    <SelectValue placeholder="Chọn tỉnh / thành" />
+                                                                </SelectTrigger>
+                                                            </FormControl>
+
+                                                            <SelectContent className="max-h-[260px]">
+                                                                <SelectViewport
+                                                                    className="max-h-[260px] overflow-y-auto"
+                                                                    onScroll={(e) => {
+                                                                        const target = e.currentTarget;
+                                                                        const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+                                                                        if (isNearBottom) {
+                                                                            loadMore();
+                                                                        }
+                                                                    }}
+                                                                >
+                                                                    {provinces.map((city) => (
+                                                                        <SelectItem
+                                                                            key={city.id}
+                                                                            value={city.name}
+                                                                            className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]"
+                                                                        >
+                                                                            {city.name}
+                                                                        </SelectItem>
+                                                                    ))}
+
+                                                                    {loading && (
+                                                                        <div className="p-2 text-center text-sm text-gray-400">
+                                                                            Loading...
+                                                                        </div>
+                                                                    )}
+                                                                </SelectViewport>
+                                                            </SelectContent>
+                                                        </Select>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name="ward"
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <Select
+                                                            value={field.value}
+                                                            onValueChange={(value) => {
+                                                                field.onChange(value); 
+                                                            }}
+                                                            disabled={!selectedCityId}
+                                                        >
+                                                            <FormControl>
+                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
+                                                                    <SelectValue placeholder="Chọn phường / xã" />
+                                                                </SelectTrigger>
+                                                            </FormControl>
+
+                                                            <SelectContent className="max-h-[240px]">
+                                                                <SelectViewport
+                                                                    className="max-h-[240px] overflow-y-auto"
+                                                                    onScroll={(e) => {
+                                                                        const target = e.currentTarget;
+                                                                        const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+                                                                        if (isNearBottom) {
+                                                                            loadMoreWard();
+                                                                        }
+                                                                    }}
+                                                                >
+                                                                    {wards.map((w) => (
+                                                                        <SelectItem key={w.id} value={w.name} className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]">
+                                                                            {w.name}
+                                                                        </SelectItem>
+                                                                    ))}
+
+                                                                    {loadingWard && (
+                                                                        <div className="p-2 text-center text-sm text-gray-400">
+                                                                            Loading...
+                                                                        </div>
+                                                                    )}
+                                                                </SelectViewport>
+                                                            </SelectContent>
+                                                        </Select>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name="address"
+                                                render={({ field, fieldState }) => (
+                                                    <FormItem>
+                                                        <FormControl>
+                                                            <div className="relative">
+                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
+                                                                    <Image
+                                                                        src={appImages.iconMapPinBlur}
+                                                                        alt="map-pin"
+                                                                        width={16}
+                                                                        height={16}
+                                                                    />
+                                                                </div>
+
+                                                                <Input
+                                                                    {...field}
+                                                                    maxLength={255}
+                                                                    disabled={!selectedCityId || !selectedWard}
+                                                                    placeholder="Số nhà, tên đường..."
+                                                                    className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                    ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                                />
+                                                             </div>
+                                                        </FormControl>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                        </div>
+                                        {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
+                                            Google Map placeholder
+                                        </div> */}
+                                        {/* <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
+                                            <iframe
+                                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
+                                                width="100%"
+                                                height="100%"
+                                                style={{ border: 0 }}
+                                                allowFullScreen
+                                                loading="lazy"
+                                                referrerPolicy="no-referrer-when-downgrade"
+                                                title="Google Map"
+                                                className="w-full h-full"
+                                            />
+                                        </div> */}
+                                        {/* <AddressMap /> */}
+                                        <FormField
+                                            control={form.control}
+                                            name="type"
+                                            render={({ field }) => (
+                                                <FormItem>
+                                                    <p className="text-sm font-medium !m-0">Loại địa chỉ</p>
+                                                    <CornerTagSelector
+                                                        tags={addressTypes}
+                                                        value={field.value}
+                                                        onChange={field.onChange}
+                                                        iconCheck={appImages.iconCheck.src}
+                                                    />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="isDefault"
+                                            render={({ field }) => (
+                                                <FormItem className="flex items-center gap-2 mt-1">
+                                                    <FormControl>
+                                                        <CustomCheckbox
+                                                            checked={field.value}
+                                                            onCheckedChange={field.onChange}
+                                                        />
+                                                    </FormControl>
+
+                                                    <label
+                                                        className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
+                                                        onClick={() => field.onChange(!field.value)}
+                                                    >
+                                                        Đặt làm địa chỉ mặc định
+                                                    </label>
+
+                                                </FormItem>
+                                            )}
+                                        />
+                                    </form>
+                                </Form>
+                            </div>
+                            <div className="shrink-0 px-6 py-4 bg-white">
+                                <div className="flex justify-end gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="h-10 px-5 rounded-[8px] border border-[#EB5E25] text-[#EB5E25]"
+                                    >
+                                        Hủy
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        onClick={form.handleSubmit(onSubmit)}
+                                        className="h-10 px-5 rounded-[8px] bg-[#EB5E25] text-white"
+                                    >
+                                        Lưu địa chỉ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                </>
+            )}
+        </AnimatePresence>
+    );
+}

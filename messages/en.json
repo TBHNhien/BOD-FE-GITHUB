@@ -1,1 +1,122 @@
-{}
+{
+  "header": {
+    "green_farm": "Green Farm",
+    "healthy_food": "Headlthy Food",
+    "nutrition": "Nutrition",
+    "contact": "Contact",
+    "distributor": "Distributor",
+    "partner": "Partner",
+    "news": "News",
+    "recruitment": "Recruitment",
+    "cart": "Mebi Farm Shop",
+    "language": "Language"
+  },
+  "about": {
+    "banner_title": "From Green Farms to Healthy Food",
+    "explore": "Explore Journey",
+    "intro_mbf": "Introducing Mebi Farm",
+    "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
+    "pinky_egg": "PINKY EGGS",
+
+    "title_dream": "The Origin of a Dream",
+    "dream_content1": "Mebi Farm was born from a dream to provide clean, high-quality food for the Vietnamese people. We chose to start with laying hens—a complete, nutritious food source suitable for everyone. Born from a concern: Why is the best produce always reserved for export, while Vietnamese people—especially those with low incomes—have limited access? Mebi Farm was established to change that, with the aspiration to build an ethical agriculture for community health.",
+    "dream_content2": "Building on over 21 years of experience in the veterinary and aquaculture industry, Mebipha Production and Trading Co., Ltd. officially launched the Mebi Farm project on March 8, 2017. The farm is built as a modern ecological urban farm model, applying Japanese standards and a closed-loop farming process, creating a complete value chain for Pinky Egg products—5.0 standard: clean, safe, and full of dedication.",
+    "title_dream2": "Vision & Mission",
+    "vision_label": "Vision",
+    "vision_content": "To develop Mebifarm into a leading producer of nutritious and safe food through high-tech applied agriculture.",
+    "mission_label": "Mission",
+    "mission_content1": "Utilizing advanced technology and automated production systems managed by specialized farm management software, Mebifarm's professional team is committed to producing high-quality food for Vietnamese consumers and international export, all under strict control of every detail.",
+    "mission_content2": "The enterprise establishes and continuously improves environmentally friendly production processes as a foundation for sustainable development. Our priority is to provide nutritious and safe food for a healthy and happy community.",
+    "core_values_label": "Core Values",
+    "core_values_content": "Mebifarm pursues sustainable development strategies, such as legal compliance, environmental conservation, social responsibility, transparent management, and balancing the interests of all stakeholders.",
+    "target_label": "Our Goal",
+    "target_content1": "Mebi Farm aims to reach an output of",
+    "target_content2": "375,000,000 high-quality eggs per year by December 31, 2030.",
+
+    "title_production1": "Closed-Loop\nProduction Process",
+    "title_production2": "Production Process",
+    "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
+    "step_1": "Control of feed and water sources",
+    "step_2": "Control of the farming process",
+    "step_3": "Control of the packaging process",
+
+    "title_pipeline": "Breeding Process",
+    "pipeline_label1": "Hens",
+    "pipeline_label2": "Food & water",
+    "pipeline_label4": "Equipment & Technology",
+    "pipeline_label5": "Environment",
+    "pipeline_content1": "Hens are sourced from parent stock farms, ensuring they are completely disease-free and healthy.\n\nThe flock receives regular vaccinations for disease prevention.",
+    "pipeline_content2": "Feed is produced daily on-site using Mebipha's scientific nutritional formulas, ensuring fresh rations tailored to each growth stage of the flock.\n\nThe water system is treated with Ultra Filtration technology, retaining essential minerals while providing a safe water source for the chickens.",
+    "pipeline_content4": "Advanced Japanese high-tech systems ensure sterilization and safe egg packaging.\n\nAutomated Cooling Pad and ventilation systems maintain an optimal environment for the farm.\n\nCompost technology effectively processes organic waste into fertilizer.",
+    "pipeline_content5": "Environmental factors such as lighting and water temperature are automatically adjusted to optimal levels, ensuring maximum comfort for the flock.\n\nAll staff and vehicles must undergo strict disinfection spraying before entering the farm area.",
+    "label": {
+      "title_partner": "Become a Partner of MebiFarm",
+      "sub_title_partner": "Leave your information and we will contact you back"
+    },
+    "placeholder": {
+      "full_name": "Full Name...",
+      "phone": "Phone Number...",
+      "email": "Email...",
+      "message": "Message..."
+    },
+    "button": {
+      "register_partner": "Register Now"
+    },
+    "infrastructure": {
+      "infra_part_1": "",
+      "infra_part_2": "Infrastructure",
+      "title1": "Farm Housing",
+      "description1": "Designed and manufactured by renowned corporations such as Hytem (Japan) and Big Herdsman (China), ensuring biosecurity standards and optimal farming conditions.",
+      "title2": "Water Treatment System",
+      "description2": "Wastewater is treated to meet Class A standards, helping to protect the environment.\nDrinking water is processed using UF (ultrafiltration) technology to remove impurities while retaining essential minerals.",
+      "title3": "Waste & Air\nManagement System",
+      "description3": "Compost technology is applied in manure treatment to reduce odors and recycle waste into fertilizer.\nThe air treatment system ensures the barn environment remains well-ventilated, eliminating odors from chicken manure.",
+      "title4": "Egg Collection\n& Packaging System",
+      "description4": "Nabel (Japan) packaging technology is applied with a one-way processing flow, from the moment eggs are laid, processed, and packaged until they reach consumers; ensuring consistent quality and transparency for each egg.",
+      "title5": "Feed Production\nPlant",
+      "description5": "Feed is produced on-site using scientifically formulated nutrition, 100% vegetarian with no animal protein, ensuring chickens are always provided with fresh feed.",
+      "title6": "Renewable\nEnergy System",
+      "description6": "Investment in clean energy helps reduce operating costs and contributes to environmental protection."
+    },
+    "mebi_egg": {
+      "egg_part_1": "Mebi Egg 5.0 Products",
+      "egg_part_2": "Mebi Egg 5.0 standards are defined by three core aspects",
+
+      "title1": "Food Quality",
+      "span1": "Freshest Eggs",
+      "description1": "Processing and packaging occur on the same day the eggs are laid to ensure maximum freshness.",
+      "span2": "Safety and Transparency",
+      "description2": "GAP traceability - Every egg is strictly monitored from its origin to the consumer; no antibiotic residues, no prohibited substances, and no growth hormones.",
+
+      "title2": "Social Responsibility",
+      "span3": "For the Environment",
+      "description3": "We build eco-friendly farming models using clean technology to minimize impact and protect the surrounding ecosystem.",
+      "span4": "For Laborers",
+      "description4": "Mebi Farm prioritizes local recruitment, providing stable jobs, ensuring legal rights and policies, and contributing to regional economic development.",
+      "span5": "For Consumers",
+      "description5": "We provide clean, nutrient-rich eggs that meet export standards at reasonable prices, making high-quality food accessible to Vietnamese people.",
+      "span6": "For Shareholders",
+      "description6": "Mebi Farm focuses on sustainable growth, financial transparency, and operational efficiency to deliver stable, long-term value and enhance brand equity.",
+
+      "title3": "Science & Technology",
+      "span7": "Advanced Technology Application",
+      "description7": "Integrating IT into livestock management, production monitoring, and automated, high-precision quality control.",
+      "span8": "Epidemiological Safety and Biosecurity",
+      "description8": "Strictly controlled production processes ensure safety for workers, livestock, and consumers.",
+      "span9": "Nutritional Control",
+      "description9": "Monitoring from input to the final product to ensure every egg contains high nutritional value."
+    },
+    "scale_farm": {
+      "title": "Farm Scale",
+      "area": "Area",
+      "chicken": "Broilers",
+      "laying_hen": "Laying Hens",
+      "daily_supply": "Daily Supply",
+      "total_investment": "Total Investment",
+      "thousand" :"thousands",
+      "million": "millions",
+      "egg": "eggs",
+      "billion": "billions"
+    }
+  }
+}

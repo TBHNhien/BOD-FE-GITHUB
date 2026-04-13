@@ -8,15 +8,12 @@ const baseURL = process.env.NEXT_PUBLIC_API_URL;
  * @param lang 
  * @returns 
 */
-export const createAxiosServerSide = (currency?: string, lang?: string) => {
-  const language = lang ? lang : "en";
+export const createAxiosServerSide = () => {
   const instance = axios.create({
     baseURL,
     paramsSerializer: (params) => queryString.stringify(params),
     headers: {
       Accept: "application/json",
-      "Accept-Language": language,
-      "x-currency": currency,
       "Content-Type": "application/json"
     }
   });

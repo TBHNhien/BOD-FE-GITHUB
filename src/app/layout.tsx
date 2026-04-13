@@ -3,8 +3,7 @@ import { LoadingProvider } from '@/context/LoadingContext'
 import { cn } from '@/lib/utils'
 import '@/styles/globals.css'
 import '@cyntler/react-doc-viewer/dist/index.css'
-import 'leaflet/dist/leaflet.css'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { CookiesProvider } from 'next-client-cookies/server'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
@@ -19,11 +18,21 @@ const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScri
 import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import _document from '@/components/document/document'
 import { ToastProvider } from '@/components/toast/ToastProvider'
+import AuthManager from '@/redux/auth/authManager'
+import AppWatcher from '@/redux/auth/authWatcher'
+import IOSInputZoom from '@/components/common/IOSInputZoom'
 
 
 interface RootLayoutProps {
   children: React.ReactNode
   params: { locale: string }
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export const metadata: Metadata = {
@@ -81,13 +90,15 @@ export default async function RootLayout({
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
         <ToastContainer />
+        <IOSInputZoom />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
           <LoadingProvider>
-            <NextTopLoader color="#9CEE69" height={4} />
+            <NextTopLoader color="#EB5E25" height={2} />
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
-                {/* <AuthManager /> */}
+                <AppWatcher />
+                <AuthManager />
                 <ToastProvider />
                 <CookieScript />
                 <CookieConsent />

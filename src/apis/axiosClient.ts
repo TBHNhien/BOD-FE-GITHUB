@@ -7,6 +7,7 @@ const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 const axiosClient = axios.create({
   baseURL,
+  withCredentials: true,
   paramsSerializer: (params) => queryString.stringify(params),
 })
 
@@ -92,35 +93,35 @@ axiosClient.interceptors.response.use(
         return Promise.reject(error);
       }
 
-      try {
-        const { data } = await axios.post(`${baseURL}/api/auth/token/refresh/`, {
-          refresh: refreshToken,
-        }, {
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          }
-        });
+      // try {
+      //   const { data } = await axios.post(`${baseURL}/api/auth/token/refresh/`, {
+      //     refresh: refreshToken,
+      //   }, {
+      //     headers: {
+      //       "Content-Type": "application/json",
+      //       Accept: "application/json",
+      //     }
+      //   });
 
-        const newAccessToken = data.access;
-        Cookies.set(MEBI_ACCESS_TOKEN, newAccessToken, {
-          expires: 7,
-          path: "/",
-          secure: true,
-          sameSite: "Lax",
-        });
+      //   const newAccessToken = data.access;
+      //   Cookies.set(MEBI_ACCESS_TOKEN, newAccessToken, {
+      //     expires: 7,
+      //     path: "/",
+      //     secure: true,
+      //     sameSite: "Lax",
+      //   });
 
-        processQueue(null, newAccessToken);
-        originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-        return axiosClient(originalRequest);
-      } catch (err) {
-        processQueue(err, null);
-        Cookies.remove(MEBI_ACCESS_TOKEN);
-        Cookies.remove(MEBI_REFRESH_TOKEN);
-        return Promise.reject(err);
-      } finally {
-        isRefreshing = false;
-      }
+      //   processQueue(null, newAccessToken);
+      //   originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+      //   return axiosClient(originalRequest);
+      // } catch (err) {
+      //   processQueue(err, null);
+      //   Cookies.remove(MEBI_ACCESS_TOKEN);
+      //   Cookies.remove(MEBI_REFRESH_TOKEN);
+      //   return Promise.reject(err);
+      // } finally {
+      //   isRefreshing = false;
+      // }
     }
 
     return Promise.reject(response ? response.data : "No response");

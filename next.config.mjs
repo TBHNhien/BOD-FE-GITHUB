@@ -4,6 +4,7 @@ const withNextIntl = createNextIntlPlugin()
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   cleanDistDir: true,
   reactStrictMode: true,
   swcMinify: true,
@@ -17,6 +18,26 @@ const nextConfig = {
         hostname: 'lh3.googleusercontent.com',
         port: '', 
         pathname: '/**', 
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.pexels.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: "https",
+        hostname: "mebifarmdcontent.blob.core.windows.net",
+        pathname: "/**",
+      },
+      {
+        protocol: 'https',
+        hostname: 'dev-be-farm.mebisoft.vn',
+        pathname: '/api/v1/files/**',
+      },
+      {
+        protocol: "https",
+        hostname: "demo-api.mebifarm.vn",
       },
     ]
   }

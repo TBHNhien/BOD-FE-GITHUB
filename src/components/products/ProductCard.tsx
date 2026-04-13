@@ -1,118 +1,222 @@
 "use client";
 
-import { appImages } from '@/constants/appInfo';
-import Image from 'next/image';
-import Link from 'next/link';
-import React, { useEffect, useState } from 'react'
-import ProductTags from './ProductTags';
-
-interface Props{
-    showTag?: boolean
-    showSeeMore?: boolean
-    title: string
-    isDirectList?: boolean
+import { appImages } from "@/constants/appInfo";
+import { ProductInterface } from "@/interface/product";
+import { calculateDiscountPercent, formatPrice } from "@/lib/helper";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { Skeleton } from "../ui/skeleton";
+import ProductTags from "./ProductTags";
+import { useIsMobile } from "@/hook/useIsMobile";
+import Image from "next/image";
+interface Props {
+    showTag?: boolean;
+    showSeeMore?: boolean;
+    title?: string;
+    isDirectList?: boolean;
+    data: ProductInterface[];
+    cardClassName?: string;
+    discountClassName?: string;
+    showTotal?: boolean;
+    isLoading?: boolean;
+    isDirect?: boolean;
+    onChangeCategory?: (slug: string) => void;
+    slugCollection?: string;
+    totalProduct?: number;
+    imageHeight?: number;
+    skeleton?: number;
+    onSeeMore?: () => void;
+    hasMore?: boolean;
+    promotionSlug?: string;
 }
 
 const ProductCard = (props: Props) => {
-    const [loading, setLoading] = useState(true);
-    const [products, setProducts] = useState<any[]>([]);
-    const { 
+    const isMobile = useIsMobile();
+    const {
         showTag = false,
         showSeeMore = false,
         isDirectList = false,
+        isDirect = false,
+        showTotal = true,
+        skeleton = 8,
         title,
+        data,
+        cardClassName = "min-w-[167px] lg:min-w-[302px]",
+        discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
+        isLoading = false,
+        totalProduct,
+        imageHeight = !isMobile ? 302 : 167.5,
+        hasMore,
+        slugCollection,
+        promotionSlug,
+        onChangeCategory,
+        onSeeMore,
     } = props;
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            const mockData = Array.from({ length: 8 }).map((_, i) => ({
-                id: i,
-                title: "Titleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-                sold: "341.7K đã bán",
-                price: "50.000đ",
-                oldPrice: "100.000đ",
-                image: appImages.eggs
-            }));
-            setProducts(mockData);
-            setLoading(false);
-        }, 300); 
 
-        return () => clearTimeout(timer);
-    }, []);
+    const [cateSlug, setCateSlug] = useState("");
+
+
+    const products = data ?? [];
+    const isInitialLoading = isLoading && products.length === 0;
+    const isRefetching = isLoading && products.length > 0;
+    const hasMorePropProvided = typeof hasMore !== "undefined";
+    const shouldShowSeeMore = showSeeMore && products.length > 0 && (!hasMorePropProvided || hasMore);
+
+    const renderSkeleton = useMemo(() =>
+        Array.from({ length: skeleton }).map((_, index) => (
+            <Skeleton
+                key={index}
+                className="bg-white rounded-[8px] w-[195px] md:w-[302px] h-[251px] lg:h-[406px] border animate-pulse"
+            >
+                <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
+                <div className="p-4 flex flex-col gap-2">
+                    <div className="h-4 bg-gray-200 rounded w-3/4" />
+                    <div className="h-3 bg-gray-200 rounded w-1/2" />
+                    <div className="h-4 bg-gray-200 rounded w-1/3" />
+                </div>
+            </Skeleton>
+        )
+    ),[]);
     return (
-        <div className='w-full min-h-[50vh] flex flex-col gap-4'>
-            <div className='flex justify-between'>
-                <h3 className='text-xl font-bold font-nunito text-[#030712]'>{title}</h3>
+        <div className="w-full flex flex-col gap-2 md:gap-4">
+            <div className="flex justify-between">
+                <h3 className="text-sm md:text-xl  font-bold font-nunito text-[#030712] leading-7">
+                    {title}
+                </h3>
+
                 {isDirectList ? (
                     <Link
-                        href="#"
-                        className='font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85'
+                        // href={`/product-collection/${slugCollection}`}
+                        href={`/product-collection/${promotionSlug}`}
+                        className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
                     >
                         Xem tất cả
                     </Link>
-                ): <p className='text-[#737373] text-sm font-nunito font-medium'>23 sản phẩm</p>}
+                ) : (
+                    showTotal && (totalProduct ?? 0) > 0 && (
+                        <p className="text-[#737373] text-sm font-nunito font-medium">
+                            {totalProduct} sản phẩm
+                        </p>
+                    )
+                )}
             </div>
-
-            {showTag && <ProductTags />}
-
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {loading ? Array.from({ length: 6 }).map((_, index) => (
-                    <div
-                        key={index}
-                        className="bg-white rounded-[8px] min-h-[251px] lg:min-h-[406px] border animate-pulse"
-                    >
-                        <div className="lg:min-h-[302px] bg-gray-200 rounded-t-[8px]" />
-                        <div className="p-4 flex flex-col gap-2">
-                            <div className="h-4 bg-gray-200 rounded w-3/4" />
-                            <div className="h-3 bg-gray-200 rounded w-1/2" />
-                            <div className="h-4 bg-gray-200 rounded w-1/3" />
-                        </div>
+            {showTag && <ProductTags onChangeCategory={(id, slug) => {
+                onChangeCategory(slug);
+                setCateSlug(slug)
+            }} />}
+            <div className="relative">
+                {isInitialLoading ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-2 lg:gap-6">
+                        {renderSkeleton}
                     </div>
-                )): products.map((_, index) => (
-                    <div
-                        key={index}
-                        className="bg-white rounded-[8px] cursor-pointer min-w-[167px] lg:min-w-[302px] transition-transform duration-200 hover:scale-[1.02] min-h-[251px] lg:min-h-[406px] flex flex-col border shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]"
-                    >
-                        <div className='lg:min-h-[302px] border-b flex items-center justify-center relative'>
+                ) : (
+                    <>
+                        <div
+                            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl1440:grid-cols-4 gap-2 lg:gap-6 transition-opacity duration-200 ${
+                                isRefetching ? "opacity-60" : "opacity-100"
+                            }`}
+                        >
+                        {products.map((item) => (
                             <div
-                                className="absolute top-0 right-0 w-[40px] lg:w-[54px] rounded-[5px] h-[60px] lg:h-[80px] flex flex-col pt-1 lg:pt-3 text-center text-black font-bold"
-                                style={{
-                                    backgroundImage: `url(${appImages.discount.src})`,
-                                    backgroundSize: "contain",
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundPosition: "center",
-                                }}
+                                key={item.id}
+                                className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] ${cardClassName}`}
                             >
-                                <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">-50%</span>
-                                <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">GIẢM</span>
+                                <div className="relative w-full aspect-square overflow-hidden">
+                                    {item.discount !== 0 && (
+                                        <div
+                                            className={`absolute -top-[0] -right-[0] z-10 rounded-tr-[8px] flex flex-col pt-[5px] lg:pt-[10px] text-center text-black font-bold ${discountClassName}`}
+                                            style={{
+                                                backgroundImage: `url(${appImages.discount.src})`,
+                                                backgroundSize: "cover",
+                                                backgroundRepeat: "no-repeat",
+                                                backgroundPosition: "center",
+                                            }}
+                                        >
+                                            <span className="text-[#EF4444] text-xs lg:text-sm font-bold font-nunito">
+                                                {calculateDiscountPercent(item.sellingPrice, item.discount)}%
+                                            </span>
+                                            <span className="text-xs lg:text-sm font-bold text-[#0A0A0A] font-nunito">
+                                                GIẢM
+                                            </span>
+                                        </div>
+                                        )
+                                    }
+                                    {/* <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                        <img
+                                            src={item.image.desktopUrl || appImages.egg1.src}
+                                            alt="img-product"
+                                            className="block w-full h-full object-cover"
+                                            // style={{ height: `${imageHeight}px` }}
+                                            loading="lazy"
+                                        />
+                                    </Link> */}
+                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                        <Image
+                                            src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
+                                            alt={item.name}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                            loading="lazy"
+                                        />
+                                    </Link>
+                                </div>
+                                <div className="p-2 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
+                                    <Link href={`/product/${item.slug}`}>
+                                        <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
+                                            {item.name}
+                                        </p>
+                                    </Link>
+                                    <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
+                                        {item.soldQuantity} đã bán
+                                    </p>
+                                    <p className="font-nunito font-bold text-base text-[#EB5E25]">
+                                        {formatPrice(item.sellingPrice - item.discount)}
+                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
+                                    </p>
+                                </div>
                             </div>
-                            <Image 
-                                src={appImages.eggs}
-                                alt='img-product'
-                                className='rounded-[12px]'
-                            />
-                        </div>  
-                        <div className='p-4 flex flex-col gap-1'>
-                            <p className='truncate text-[#0A0A0A] font-nunito font-bold text-base'>Titleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</p>
-                            <p className='text-xs font-nunito text-[#737373] font-normal'>341.7K đã bán</p>
-                            <p className='font-nunito font-bold text-base text-[#EB5E25]'>
-                                50.000đ 
-                                <span className='text-[#737373] text-xs line-through font-normal ml-1'>100.000đ</span>
-                            </p>
+                        ))}
                         </div>
-                    </div>
-
-                ))}
+                        {isRefetching && (
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div className="px-3 py-1.5 rounded-md bg-white/90 shadow text-sm text-[#737373]">
+                                    Đang tải...
+                                </div>
+                            </div>
+                        )}
+                    </>
+                )}
             </div>
 
-            {showSeeMore && (
-                <div className='flex items-center justify-center'>
-                    <button className='w-[97px] h-[36px] rounded-[8px] border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-3 font-medium text-[#EB5E25] hover:opacity-85'>
-                        Xem thêm
-                    </button>
+            {!isLoading && shouldShowSeeMore && (
+                <div className="flex items-center justify-center">
+                    {isDirect ? (
+                        <Link
+                            href={`/product-list/${cateSlug}`}
+                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Xem thêm
+                        </Link>
+                    ) : (
+                        <button
+                            onClick={onSeeMore}
+                            disabled={isLoading}
+                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {isLoading ? "Đang tải..." : "Xem thêm"}
+                        </button>
+                    )}
+                </div>
+            )}
+
+            {!isLoading && products.length === 0 && (
+                <div className="flex items-center justify-center">
+                    <p>Không tìm thấy sản phẩm!!!</p>
                 </div>
             )}
         </div>
-    )
-}
+    );
+};
 
-export default ProductCard
+export default ProductCard;

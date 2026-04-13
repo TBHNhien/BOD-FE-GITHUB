@@ -1,39 +1,148 @@
 "use client";
-import React from 'react'
-import Banner from './components/Banner';
-import ProductCard from '@/components/products/ProductCard';
-import { appImages } from '@/constants/appInfo';
-import WhyChoosePinky from '@/components/whyChoose/WhyChoosePinky';
 
-const index = () => {
+import { getProductListSlug } from "@/actions/product";
+import { getListPromotions } from "@/actions/promotion";
+import SpinLoader from "@/components/loading/SpinLoader";
+import ProductCard from "@/components/products/ProductCard";
+import PromotionSection from "@/components/promotion/PromotionSection";
+import WhyChoosePinky from "@/components/whyChoose/WhyChoosePinky";
+import { ProductInterface } from "@/interface/product";
+import { PromotionInterface } from "@/interface/promotion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Banner from "./components/Banner";
+
+export default function HomePage() {
+  const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
+  const [products, setProducts] = useState<ProductInterface[]>([]);
+
+  const [loadingPromotions, setLoadingPromotions] = useState(false);
+  const [loadingProducts, setLoadingProducts] = useState(false);
+  const [showLoader, setShowLoader] = useState(false);
+
+  const [hasTriggeredEgg, setHasTriggeredEgg] = useState(false);
+  const [categorySlug, setCategorySlug] = useState<string>('');
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  const fetchProducts = useCallback(async (category: string) => {
+    setLoadingProducts(true);
+    try {
+      const res =
+        category === 'tat-ca'
+          ? await getProductListSlug(1, 12)
+          : await getProductListSlug(1, 12, category);
+
+      setProducts(res?.data?.items ?? []);
+    } catch (error) {
+      console.error("Fetch egg products failed:", error);
+    } finally {
+      setLoadingProducts(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const fetchPromotions = async () => {
+      setLoadingPromotions(true);
+      try {
+        const res = await getListPromotions(1, 3);
+        setPromotions(res?.data?.items ?? []);
+      } catch (error) {
+        console.error("Fetch promotions failed:", error);
+      } finally {
+        setLoadingPromotions(false);
+      }
+    };
+
+    fetchPromotions();
+  }, []);
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element || hasTriggeredEgg) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasTriggeredEgg(true);
+          observer.disconnect();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "300px 0px",
+        threshold: 0.01,
+      }
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [hasTriggeredEgg]);
+
+  useEffect(() => {
+    if (!hasTriggeredEgg) return;
+    fetchProducts(categorySlug);
+  }, [hasTriggeredEgg, categorySlug, fetchProducts]);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    if (loadingPromotions) {
+      timer = setTimeout(() => setShowLoader(true), 250);
+    } else {
+      setShowLoader(false);
+    }
+
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [loadingPromotions]);
+
   return (
-    <div className='bg-[#FFF8F5] w-full'>
-      <div className='container-page flex flex-col gap-10 py-4 min-h-[100vh]'>
-        <section id='banner'>
+    <>
+      <main className="w-full bg-[#FFF8F5] min-h-screen">
+        <section id="banner">
           <Banner />
         </section>
+        <div className="flex flex-col gap-10 pt-2 md:pt-6">
+          <div className="container-page flex flex-col gap-6">
+            {promotions.length > 0 && (
+              <section className="min-h-[600px] md:min-h-[400px] flex flex-col gap-8" id={`promotion-campaign`}>
+                {promotions.length > 0 &&
+                  promotions.map((promotion) => (
+                    <PromotionSection
+                      key={promotion.id}
+                      promotion={promotion}
+                    />
+                ))}
+              </section>
+            )}
+            <section
+              id="product-egg"
+              ref={sectionRef}
+            >
+              <ProductCard
+                title="Egg Gallery"
+                showTag
+                skeleton={12}
+                showSeeMore
+                isDirect
+                isLoading={loadingProducts || !hasTriggeredEgg}
+                data={products}
+                onChangeCategory={setCategorySlug}
+              />
+            </section>
 
-        <section id='product-eggs'>
-          <ProductCard 
-            title='Discount'
-            isDirectList
-          />
-        </section>
+            <section
+              id="why-choose-pinky-egg"
+            >
+              <WhyChoosePinky />
+            </section>
+          </div>
+        </div>
+      </main>
 
-        <section id='product'>
-          <ProductCard 
-            title='Egg Gallery'
-            showTag
-            showSeeMore
-          />
-        </section>
-
-        <section id='why-choose-pinky-egg'>
-          <WhyChoosePinky />
-        </section>
-      </div>  
-    </div>
-  )
+      <SpinLoader visible={showLoader} text="Mebifarm" />
+    </>
+  );
 }
-
-export default index

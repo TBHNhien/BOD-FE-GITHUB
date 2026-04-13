@@ -1,0 +1,286 @@
+'use client';
+import orderApi from '@/actions/order';
+import { Loader } from '@/components/loading/loading';
+import OrderTimeline from '@/components/order/OrderTimeline';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import { Button } from '@/components/ui/button';
+import { appImages } from '@/constants/appInfo';
+import { getFinalOrderCode, mapOrderStatus, UNPAID } from '@/constants/order';
+import { OrderDetailInterface, Payment } from '@/interface/order';
+import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
+import { formatVnPhoneForDisplay } from '@/lib/utils';
+import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
+import { AppDispatch, RootState } from '@/redux/store/store';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import ProductOrder from './ProductOrder';
+
+interface Props{
+    orderCode: string
+}
+
+
+const OrderDetail = (props: Props) => {
+    const { orderCode } = props;
+    const router = useRouter();
+    const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
+    
+    const user = useSelector((state: RootState) => state.auth.user);
+    const [loading, setLoading] = useState(false);
+    const [loadingRePay, setLoadingRePay] = useState(false);
+    const dispatch = useDispatch<AppDispatch>();
+    const searchParams = useSearchParams();
+    const finalOrderCode = useMemo(() => {
+        return getFinalOrderCode(searchParams.get('orderCode') || '')
+    }, [searchParams])
+    const handleCopy = async (code) => {
+        try {
+            await navigator.clipboard.writeText(code);
+
+            showCustomToast({
+                message: 'Đã copy mã đơn hàng',
+                type: 'success',
+            });
+        } catch (error) {
+            showCustomToast({
+                message: 'Copy thất bại',
+                type: 'error',
+            });
+        }
+    };
+    useEffect(() => {
+       const getOrderDetail = async() => {
+            try {
+                if(!finalOrderCode)
+                    return;
+
+                try {
+                    setLoading(true)
+                    const res = await orderApi.orderDetail(finalOrderCode);
+                    setOrder(res.data);
+                } catch (error) {
+                    console.log(error)
+                } finally {
+                    setLoading(false)
+                }
+            } catch (error) {
+                console.log(error)
+            }
+       }
+       getOrderDetail()
+    }, [finalOrderCode])
+
+    if(loading || !order) 
+        return <Loader />
+
+    const getOriginalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.price || 0);
+    };
+
+    const getUnitDiscount = (item: OrderDetailInterface['items'][number]) => {
+        return Number(item.discount || 0);
+    };
+
+    const getFinalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
+        return Math.max(getOriginalUnitPrice(item) - getUnitDiscount(item), 0);
+    };
+
+    const getFinalLinePrice = (item: OrderDetailInterface['items'][number]) => {
+        return getFinalUnitPrice(item) * Number(item.quantity || 0);
+    };
+
+    const subtotal = order.items.reduce((sum, item) => {
+        return sum + getFinalLinePrice(item);
+    }, 0);
+
+    const voucherDiscount = Number(order.voucher?.amount || 0);
+    const shippingFee = Number(order.shipping?.amount || 0);
+    const finalTotal = subtotal - voucherDiscount + shippingFee;
+    const earnedPoint = calculateOrderPoint({
+        total: subtotal,
+        bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
+    });
+
+    const handleRePayment = async(orderCode: string, orderId: number, payment: Payment) => {
+        setLoadingRePay(true)
+        try {
+            const payload = {
+                code: orderId,
+                count: payment.transCount
+            }
+            saveOrderToStorage(payload)
+            const baseUrl = `${window.location.origin}/account?tab=orders`;
+            const paymentMethod = payment.paymentMethod;
+            const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
+            window.location.href = res?.payload.payUrl
+        } catch (error) {
+            console.log(error)
+        } finally{
+            setLoadingRePay(false)
+        }
+    }
+    return (
+        <div className='w-full flex flex-col'>
+            <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
+                <div className='flex items-center gap-5'>
+                    <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}>
+                        <Image 
+                            src={appImages.backButton}
+                            alt='icon-back'
+                        />
+                    </button>
+                    <p className='font-bold text-base text-[#0A0A0A]'>Chi tiết đơn hàng</p>
+                </div>
+                <div className='flex flex-col md:flex-row items-start md:items-center gap-3'>
+                    <div className='flex items-start md:items-center gap-3 order-2 md:order-1'>
+                        <div className='w-5 h-5'>
+                            <Image 
+                                src={appImages.iconCalendarCart}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                        <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping.createdTime)}</span>
+                    </div>
+                    <span className='text-[#D4D4D8] hidden md:block md:order-2'>|</span>
+                    <div className='flex items-center gap-2 order-1 md:order-3 mt-3 md:mt-0'>
+                        <span className='text-lg font-normal text-[#EB5E25]'>{order.code}</span>
+                        <div className='w-5 h-5 cursor-pointer' onClick={() => handleCopy(order.code)}>
+                            <Image 
+                                src={appImages.iconCopy}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {order.payment.status.toLowerCase() === UNPAID && (
+                <div className='p-4'>
+                    <div className='w-full border border-[#FACC15] bg-[#FEFCE8] py-3 px-4 flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between rounded-[8px]'>
+                        <p className="w-full md:w-[50%] text-sm font-medium text-[#0A0A0A]">
+                            Thanh toán trước ngày <span className='text-[#EB5E25]'>{getPaymentDeadline(order.createdTime)}</span>
+                        </p>
+                        <Button
+                            loading={loadingRePay}
+                            disabled={loadingRePay}
+                            onClick={() => handleRePayment(order.code, order.id, order.payment)}
+                            className="w-full md:w-auto bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px] cursor-pointer"
+                        >
+                            Thanh toán ngay
+                        </Button>
+                    </div>
+                </div>
+            )}
+            <div className='w-full p-4'>
+                <OrderTimeline
+                    status={mapOrderStatus(order.status)}
+                    createdTime={order.shipping.createdTime}
+                />
+            </div>
+
+            <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
+                <div className='w-full md:w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
+                    <h3 className='font-bold text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
+                    <div className='flex ml-1 items-center gap-3'>
+                        <div className='w-5 h-5'>
+                            <Image 
+                                src={appImages.userCart}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                        <p className='text-base font-normal text-[#737373]'>{order.shipping.fullName}</p>
+                    </div>
+                    <div className='flex ml-1 items-center gap-3'>
+                        <div className='w-5 h-5'>
+                            <Image 
+                                src={appImages.phoneCart}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                        <p className='text-base font-normal text-[#737373]'>(+84) {formatVnPhoneForDisplay(order.shipping.phone)}</p>
+                    </div>
+                    <div className='flex ml-1 items-center gap-3'>
+                        <div className='w-6 h-6'>
+                            <Image 
+                                src={appImages.mapCart}
+                                alt='icon-calendar'
+                            />
+                        </div>
+                        <p className='text-base font-normal text-[#737373]'>{order.shipping.address}</p>
+                    </div>
+                </div>
+                <div className='w-full md:w-[50%] rounded-[12px] p-5 md:min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
+                    <h3 className='font-bold text-lg text-[#0A0A0A]'>Thanh toán</h3>
+                    <div className='flex items-center gap-3'>
+                        <div className="relative w-6 h-6">
+                            <Image
+                                src={getPaymentIcon(order.payment.paymentMethod.toLowerCase())}
+                                alt="icon-payment"
+                                fill
+                                className="object-contain"
+                            />
+                        </div>
+                        <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Chuyển khoản ngân hàng</p>
+                    </div>
+                    {/* <div className='flex items-center gap-1 bg-[#EEFCF3] font-normal text-[#028037] w-[293px] text-base rounded-[12px] justify-center p-3'>
+                       Giới thiệu bởi: <span className='font-bold'>CTV Nguyễn Văn Tuấn</span>
+                    </div> */}
+                </div>
+            </div>
+
+            <div className='w-full p-4'>
+                <div className='w-full rounded-[8px] flex border border-[#E5E5E5] flex-col'>
+                    <ProductOrder 
+                        items={order.items}
+                    />
+                    <div className='w-full border-t flex flex-col gap-3 p-4 border-[#D4D4D8] mt-1'> 
+                        <h3 className='font-bold text-lg text-[#0A0A0A]'>Chi tiết thanh toán</h3>
+                        <div className='w-full my-2 flex flex-col gap-4'>
+                            <div className='w-full flex justify-between'>
+                                <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(subtotal)}</span>
+                            </div>
+                            {/* {totalDiscount !== 0 && (
+                                <div className='w-full flex justify-between'>
+                                    <p className='text-lg font-normal text-[#0A0A0A]'>Giảm giá sản phẩm</p>
+                                    <span className='text-lg font-normal text-[#028037]'>-{formatPrice(totalDiscount)}</span>
+                                </div>
+                            )} */}
+                            {order.voucher !== null && (
+                                <div className='w-full flex justify-between'>
+                                    <p className='text-lg font-normal text-[#0A0A0A]'>Voucher giảm giá</p>
+                                    <span className='text-lg font-normal text-[#028037]'>
+                                        -{formatPrice(voucherDiscount)}
+                                    </span>
+                                </div>
+                            )}
+                            <div className='w-full flex justify-between'>
+                                <p className='text-lg font-normal text-[#0A0A0A]'>Phí vận chuyển</p>
+                                <span className='text-lg font-normal text-[#0A0A0A]'>{formatPrice(shippingFee)}</span>
+                            </div>
+                        </div>
+                        <div className='w-full flex items-end justify-between h-[48px]'>
+                            <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
+                            <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
+                        </div>
+                        <div className='w-full flex justify-between items-end'>
+                            <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
+                            <div className='flex gap-2'>
+                                <Image 
+                                    src={appImages.lllustrations}
+                                    alt='lllustrations'
+                                    width={24.37}
+                                    height={24.37}
+                                />
+                                <p className='text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default OrderDetail

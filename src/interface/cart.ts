@@ -1,0 +1,100 @@
+export interface CartItem {
+  id: number
+  name: string
+  imageSrc: string
+  unitPrice: number
+  originalPrice: number
+  quantity: number
+  isAvailable: boolean
+}
+
+export interface CartProduct {
+  id: number;
+  options: any[];
+  name: string;
+  imageUrl: string;
+  quantity: number;
+  discount: number;
+  price: number;
+  totalDiscount: number;
+  totalPrice: number;
+  productType: string;
+  promotion: any | null;
+  comboId: number;
+  comboName: string;
+  comboImage: string;
+}
+
+export interface CartData {
+  products: CartProduct[];
+  bonusProducts: any[];
+  voucher: Voucher | null;
+  delivery: any | null;
+  orderType: "Delivery" | "Pickup"; 
+}
+
+export interface Voucher {
+  code: string
+  name: string
+  discount: number
+  note: string
+  gifts: any[]
+  bonusItems: any[]
+}
+
+
+export interface BuyNowData {
+  basketId: string;
+  products: CartProduct[];
+  bonusProducts: any[];
+  voucher: any | null;
+  delivery: any | null;
+  totalPrice: number;
+  totalDiscount: number;
+  orderType: "Delivery" | "Pickup"; 
+}
+
+export interface CartState {
+  basketId: string;
+  totalDiscount: number;
+  totalPrice: number;
+  finalPrice: number;
+  createdAt: string;
+  loading: boolean;
+  error: string | null;
+  message: string | null;
+  data: CartData;
+  delivery: DeliveryInfo;
+  cartBuyNow?: BuyNowData | null;
+  checkoutSource: 'cart'|'buy_now'|null;
+}
+
+export interface DeliveryInfo {
+  amount: number;
+  discount: number;
+  deliveryMethodId: number;
+  deliveryMethodName: string;
+}
+
+export interface CartStorage {
+  basketId: string;
+  createdAt: string;
+}
+
+export interface PaymentMethodItem {
+  id: number;
+  name?: string;
+  code: string;
+  icon?: string;
+  isDefault?: boolean;
+  isActive?: boolean;
+}
+
+export interface TransportItem {
+  id: number;
+  name: string;
+  code: string;
+  icon: string;
+  isDefault: boolean;
+  isActive: boolean;
+}
