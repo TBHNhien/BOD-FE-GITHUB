@@ -10,7 +10,7 @@ const Order = () => {
     const orderCode = searchParams.get('orderCode');
 
     if (orderCode) {
-        return <OrderDetail orderCode={orderCode} />;
+        return <OrderDetail />;
     }
 
     return <OrderList />;

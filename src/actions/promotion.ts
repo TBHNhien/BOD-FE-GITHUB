@@ -27,12 +27,15 @@ const checkPromotion = async(payload: PromotionPayload) => {
     return await callApi(url, payload, 'post')
 }
 
-const getListCoupon = async (page: number, size: number, type: string) => {
+const getListCoupon = async (page: number, size: number, type: string, basketId?: string) => {
     const params = new URLSearchParams({
         page: String(page),
         page_size: String(size),
         type: String(type)
     });
+    if(basketId?.trim()){
+        params.append("basket_id", basketId.trim())
+    }
     const url = `${ApiRouters.COUPON}?${params.toString()}`;
     return callApi(url);
 };

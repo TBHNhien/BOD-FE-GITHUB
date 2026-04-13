@@ -23,7 +23,6 @@ interface Props {
 const Index = (props: Props) => {
   const { data } = props
   const PAGE_SIZE = 12
-
   const [products, setProducts] = useState<ProductInterface[]>([])
   const [loading, setLoading] = useState(false)
   const [categoryId, setCategoryId] = useState<number | null>(null)

@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/redux/store/store";
+import { AppDispatch, RootState, store } from "@/redux/store/store";
 import { getProfile, loginUser, updateCookie } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 import { Alert, AlertDescription } from "../ui/alert";
@@ -24,6 +24,8 @@ import Image from "next/image";
 import { appImages } from "@/constants/appInfo";
 import { Button } from "../ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
+import { getCustomerRefFromUser } from "@/lib/analytics/customer-ref";
+import { trackLogin } from "@/lib/analytics/ecommerce";
 
 const loginSchema = z.object({
   phone: z
@@ -67,6 +69,9 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
         console.error(cookieError);
       }
       await dispatch(getProfile());
+      const currentUser = store.getState().auth.user;
+      const customerRef = getCustomerRefFromUser(currentUser);
+      trackLogin({method: 'phone', }, customerRef);
 
       const redirect = searchParams.get("redirect");
 

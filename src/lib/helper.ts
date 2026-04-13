@@ -634,3 +634,9 @@ export const getRankLabel = (rankName?: string) => {
 
   return map[rankName || ""] || rankName || "Chưa có hạng";
 };
+
+export const cleanObject = (obj: Record<string, any>) => {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null)
+  )
+}

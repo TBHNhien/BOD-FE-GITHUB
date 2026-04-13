@@ -3,11 +3,13 @@
 import { getListCoupon } from '@/actions/promotion'
 import { appImages } from '@/constants/appInfo'
 import { Coupon } from '@/interface/coupon'
-import { formatPriceShort } from '@/lib/helper'
+import { RootState } from '@/redux/store/store'
 import VoucherCard from '@/views/Account/components/Voucher/components/VoucherCard'
 import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
+import { useSelector } from 'react-redux'
 import { useEffect, useMemo, useState } from 'react'
+import { formatPriceShort } from '@/lib/helper'
 import { Loader } from '../loading/loading'
 
 interface Props {
@@ -22,7 +24,15 @@ type TabType = 'voucher' | 'point'
 
 export default function VoucherModal(props: Props) {
     const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } = props
+    const basketId: string =  useSelector((state: RootState) => state.cart.basketId);
+    const finalPrice: number =  useSelector((state: RootState) => state.cart.finalPrice);
+    const appliedVoucherDiscount = useSelector((state: RootState) => {
+      return Number(state.cart.data?.voucher?.discount ?? 0)
+    })
 
+    const orderAmountBeforeVoucher = useMemo(() => {
+      return finalPrice + appliedVoucherDiscount
+    }, [finalPrice, appliedVoucherDiscount])
     const [activeTab, setActiveTab] = useState<TabType>('voucher')
     const [selectedCode, setSelectedCode] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
@@ -40,7 +50,7 @@ export default function VoucherModal(props: Props) {
     const fetchListCoupon = async () => {
         setLoading(true)
         try {
-            const res = await getListCoupon(pagination.page, pagination.size, 'Discount')
+            const res = await getListCoupon(pagination.page, pagination.size, 'Discount', basketId)
             setCouponList(res?.data?.items || [])
         } catch (error) {
             console.log(error)
@@ -171,7 +181,10 @@ export default function VoucherModal(props: Props) {
                                             {displayList.length > 0 ? (
                                                 <div className="h-full overflow-y-auto pr-1">
                                                     <div className="space-y-3">
-                                                        {displayList.map((coupon) => (
+                                                        {displayList.map((coupon) => {
+                                                            const isMinimumOrderNotMet =
+                                                                orderAmountBeforeVoucher < (coupon.minimumOrderAmount || 0)
+                                                            return (
                                                             <div key={coupon.couponId}>
                                                                 <VoucherCard
                                                                     data={coupon}
@@ -179,13 +192,16 @@ export default function VoucherModal(props: Props) {
                                                                     hasCheckbox={true}
                                                                     hasConditionButton={true}
                                                                     isSelected={selectedCode === coupon.code}
+                                                                    isMinimumOrderNotMet={isMinimumOrderNotMet}
                                                                     onClickCoupon={(c) => {
+                                                                        if (isMinimumOrderNotMet) return;
                                                                         setSelectedCode(c.code)
                                                                         onClickCoupon(c.code)
                                                                     }}
                                                                 />
                                                             </div>
-                                                        ))}
+                                                        )
+                                                        })}
                                                     </div>
                                                 </div>
                                             ) : (
