@@ -19,6 +19,7 @@ import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import OrderTabs, { TabKey } from './OrderTabs';
+import PaginationCustom from '@/components/pagination/PaginationCustom';
 
 const OrderList = () => {
   const router = useRouter();
@@ -163,15 +164,29 @@ const OrderList = () => {
     if (e.key === 'Enter') {
       e.preventDefault();
 
-      setPagination((prev) => ({
-        ...prev,
-        page: 1,
-      }));
-
       const normalizedCode = value.trim();
-      await fetchOrder(normalizedCode || undefined, true);
+
+      if (pagination.page > 1) {
+        setPagination((prev) => ({
+          ...prev,
+          page: 1,
+        }));
+      } else {
+        await fetchOrder(normalizedCode || undefined, true);
+      }
     }
   };
+  const handlePageChange = (nextPage: number) => {
+    setPagination(prev => ({ ...prev, page: nextPage }));
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [pagination.page]);
 
   const handleTabChange = (tab: TabKey) => {
     setActiveTab(tab);
@@ -181,34 +196,6 @@ const OrderList = () => {
       ...prev,
       page: 1,
     }));
-  };
-
-  const handlePageChange = (nextPage: number) => {
-    if (!ordersData?.totalPage) return;
-    if (nextPage < 1 || nextPage > ordersData.totalPage || nextPage === pagination.page) {
-      return;
-    }
-
-    setPagination((prev) => ({
-      ...prev,
-      page: nextPage,
-    }));
-  };
-
-  const buildVisiblePages = (currentPage: number, totalPages: number): Array<number | 'ellipsis'> => {
-    if (totalPages <= 5) {
-      return Array.from({ length: totalPages }, (_, index) => index + 1);
-    }
-
-    if (currentPage <= 3) {
-      return [1, 2, 3, 'ellipsis', totalPages];
-    }
-
-    if (currentPage >= totalPages - 2) {
-      return [1, 'ellipsis', totalPages - 2, totalPages - 1, totalPages];
-    }
-
-    return [1, 'ellipsis', currentPage, 'ellipsis', totalPages];
   };
 
   const renderItemPrice = (item: any) => {
@@ -468,60 +455,11 @@ const OrderList = () => {
               })}
             </div>
             {ordersData.totalPage > 1 && (
-              <div className="mt-1 w-full">
-                <div className="flex w-full items-center justify-end gap-2 md:gap-3">
-                  <button
-                    type="button"
-                    aria-label="Previous Page"
-                    onClick={() => handlePageChange(pagination.page - 1)}
-                    disabled={pagination.page === 1}
-                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0A0A0A] transition-colors duration-200 enabled:hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:text-[#D4D4D4]"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-
-                  {buildVisiblePages(pagination.page, ordersData.totalPage).map((page, index) => {
-                    if (page === 'ellipsis') {
-                      return (
-                        <span
-                          key={`ellipsis-${index}`}
-                          className="flex h-9 min-w-9 items-center justify-center px-1 text-lg leading-none text-[#0A0A0A]"
-                        >
-                          ...
-                        </span>
-                      );
-                    }
-
-                    const isActive = page === pagination.page;
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        onClick={() => handlePageChange(page)}
-                        aria-label={`Trang ${page}`}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex h-9 min-w-9 items-center justify-center rounded-[8px] border px-3 text-sm text-[#0A0A0A] font-medium leading-none transition-colors duration-200 ${
-                          isActive
-                            ? 'border-[#EB5E25]'
-                            : 'border-transparent hover:bg-[#F5F5F5]'
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    type="button"
-                    aria-label="Next Page"
-                    onClick={() => handlePageChange(pagination.page + 1)}
-                    disabled={pagination.page === ordersData.totalPage}
-                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#262626] transition-colors duration-200 enabled:hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:text-[#D4D4D4]"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
-                </div>
-              </div>
+              <PaginationCustom 
+                currentPage={pagination.page}
+                totalPages={ordersData.totalPage}
+                onPageChange={handlePageChange}
+            />
             )}
           </div>
         ) : (
