@@ -23,37 +23,37 @@ const Content7 = () => {
         />
       </div>
 
-      <div className="p-4 md:px-0 md:py-8">
-        <div className="mx-auto flex w-full flex-col gap-4 text-justify md:w-[640px]">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="p-4 md:px-0 md:py-6">
+        <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:text-base md:leading-6 text-sm leading-5">
+          <p className="font-normal text-[#0A0A0A]">
             Với hơn hai thập kỷ gắn bó cùng ngành thuốc thú y và thủy sản, bà
             Lâm Thúy Ái - Tổng Giám đốc Công ty Cổ phần Mebi Farm - thấu hiểu
             sâu sắc những giá trị cốt lõi nhất cho sức khỏe vật nuôi, cộng đồng
             và sự bền vững của môi trường.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             “Vì sao người Việt vẫn chưa có nhiều cơ hội tiếp cận những sản phẩm
             đạt chuẩn quốc tế với mức giá hợp lý ngay trên sân nhà?”, câu hỏi
             đầy trăn trở ấy chính là động lực thôi thúc bà cùng các cộng sự dấn
             thân vào hành trình kiến tạo Mebi Farm.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Từ những trăn trở đó, một hệ sinh thái chăn nuôi khép kín, ứng dụng
             công nghệ hiện đại từ Nhật Bản đã ra đời. Đây là lời giải cho bài
-            toán tạo ra những sản phẩm an toàn tuyệt đối và minh bạch hoàn toàn,
+            toán tạo ra những sản phẩm an toàn tuyệt đối và minh bạch hoàn toàn,  
             bắt đầu từ chính gốc rễ nơi trang trại.
           </p>
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-2 text-center">
           <div className="flex flex-col">
-            <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[95px]">
+            <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[60px]">
               01
             </p>
-            <p className="font-avo text-base font-normal uppercase leading-6 text-[#028037] md:text-[50px] md:leading-[80px]">
+            <p className="font-avo text-2xl leading-7 font-normal uppercase  text-[#028037] md:text-[36px] md:leading-[60px]">
               Nỗi niềm
             </p>
-            <p className="font-avo text-base font-normal uppercase leading-8 text-[#EF4444] md:text-[50px] md:leading-[80px]">
+            <p className="font-avo text-2xl leading-7 font-normal uppercase text-[#EF4444] md:text-[36px] md:leading-[60px]">
               Và sự trăn trở
             </p>
           </div>
@@ -68,8 +68,8 @@ const Content7 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-4 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Tọa lạc tại xã Sơn Mỹ, tỉnh Lâm Đồng, nông trại rộng 72ha của Mebi
           Farm được đầu tư bài bản và biệt lập với khu dân cư. Vị trí chiến lược
           này không chỉ giúp bảo vệ hệ sinh thái tự nhiên mà còn thiết lập một
@@ -79,14 +79,14 @@ const Content7 = () => {
           kiểm soát không khí, khu thu gom và đóng gói trứng tự động, trạm trộn
           thức ăn chăn nuôi cùng hệ thống điện năng lượng tái tạo tối ưu.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Mọi hoạt động tại nông trại đều xoay quanh hệ giá trị cốt lõi với 6
           trụ cột xanh vững chắc: Nguồn nước sạch – Không khí trong lành – Thức
           ăn thuần chay – Năng lượng tái tạo – Xử lý phân triệt để – Tuần hoàn
           chất thải hiệu quả. Đây chính là công thức giúp Mebi Farm duy trì sự
           cân bằng giữa sản xuất thực phẩm và bảo vệ môi trường.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Bà Lâm Thúy Ái chia sẻ đầy tâm huyết: “Công nghệ hay thiết bị đều có
           thể mua, nhưng một mô hình nông nghiệp xanh chỉ đứng vững nhờ kỷ luật
           và sự minh bạch tuyệt đối. Từ con giống, quy trình vận hành đến các
@@ -107,20 +107,20 @@ const Content7 = () => {
       <div className="flex flex-col gap-4 p-4 md:gap-8 md:px-0 md:pb-8">
         <div className="mx-auto flex w-full flex-col gap-2 text-center">
           <div className="flex flex-col">
-            <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[95px]">
+            <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[60px]">
               02
             </p>
-            <p className="font-avo text-base font-normal uppercase leading-6 text-[#028037] md:text-[50px] md:leading-[80px]">
+            <p className="font-avo text-2xl leading-7 font-normal uppercase  text-[#028037] md:text-[36px] md:leading-[60px]">
               TẠO NIỀM TIN
             </p>
-            <p className="font-avo text-base font-normal uppercase leading-8 text-[#EF4444] md:text-[50px] md:leading-[80px]">
+            <p className="font-avo text-2xl leading-7 font-normal uppercase  text-[#EF4444] md:text-[36px] md:leading-[60px]">
               TỪ QUẢ TRỨNG PINKY EGG
             </p>
           </div>
         </div>
 
-        <div className="mx-auto flex w-full flex-col gap-4 text-justify md:w-[640px]">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:text-base md:leading-6 text-sm leading-5">
+          <p className="font-normal text-[#0A0A0A]">
             Trở lại trang trại sau gần một năm, chúng tôi không khỏi ngỡ ngàng
             trước khung cảnh thơ mộng hiện ra giữa rừng tràm. Với vườn rau xanh
             mướt, những giàn bầu, giàn mướp trĩu quả bên hồ nước trong veo, nơi
@@ -129,7 +129,7 @@ const Content7 = () => {
             đối và hoàn toàn không có mùi hôi hay rác thải; thay vào đó là hình
             ảnh một trang trại hiện đại, vận hành tự động đầy ấn tượng.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             “Trong khi chăn nuôi truyền thống vẫn dựa nhiều vào kinh nghiệm,
             chúng tôi chọn lấy dữ liệu làm nền tảng, công nghệ làm công cụ và
             chuẩn hóa làm kỷ luật vận hành”, bà Ái chia sẻ. Bà vẫn nhớ như in
@@ -137,13 +137,13 @@ const Content7 = () => {
             phải thức trắng đêm vì hiểu rằng chỉ cần nhiệt độ lệch đi một độ,
             đàn gà sẽ bị stress và chất lượng trứng sẽ giảm sút ngay lập tức.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Chính những nỗ lực không ngừng nghỉ đó đã kết tinh thành niềm hạnh
             phúc khó tả. Bà Ái mỉm cười nhớ lại: “Chúng tôi đã vô cùng xúc động
             khi cầm trên tay quả trứng Pinky đầu tiên với sắc hồng tự nhiên và
             phần lòng đỏ sánh đặc, giàu dinh dưỡng.”
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="font-normal text-[#0A0A0A]">
             Hệ sinh thái chăn nuôi tại Mebi Farm được tự động hóa hoàn toàn, từ
             khâu cho ăn, thu hoạch trứng, đóng gói cho đến việc kiểm soát môi
             trường lý tưởng. Nhờ hệ thống cảm biến IoT theo dõi sát sao từng
@@ -165,13 +165,13 @@ const Content7 = () => {
       </div>
       <div className="mx-auto flex w-full flex-col gap-2 p-4 text-center md:px-0 md:pb-8">
         <div className="flex flex-col">
-          <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[95px]">
+          <p className="inline-block bg-[linear-gradient(to_top,#FFFFFF_0%,#FE7B2A_40%,#EF4444_60%)] bg-clip-text font-avo text-[30px] font-bold  uppercase text-transparent md:text-[60px]">
             03
           </p>
-          <p className="font-avo text-base font-normal uppercase leading-6 text-[#028037] md:text-[50px] md:leading-[80px]">
+          <p className="font-avo text-2xl leading-7 font-normal uppercase text-[#028037] md:text-[36px] md:leading-[60px]">
             HỆ SINH THÁI THÔNG MINH
           </p>
-          <p className="font-avo text-base font-normal uppercase leading-8 text-[#EF4444] md:text-[50px] md:leading-[80px]">
+          <p className="font-avo text-2xl leading-7 font-normal uppercase text-[#EF4444] md:text-[36px] md:leading-[60px]">
             VÀ PHÁT TRIỂN BỀN VỮNG
           </p>
         </div>
@@ -185,22 +185,22 @@ const Content7 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-4 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Mebi Farm thiết lập hệ thống kiểm soát an ninh sinh học khắt khe qua 4
           cấp độ, từ khu hành chính đến tận chuồng nuôi. Sức khỏe đàn gà được
           truy xuất nguồn gốc chặt chẽ ngay từ đời bố mẹ, trạm ấp cho đến quá
           trình vận chuyển. Gà được kiểm soát dịch bệnh nghiêm ngặt từ 1 ngày
           tuổi để đảm bảo sự đồng đều về thể chất.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Song song đó, nguồn thức ăn được lưu trữ hồ sơ truy xuất theo từng lô,
           còn nguồn nước uống được lọc qua hệ thống UF 100% và kiểm định định
           kỳ. Trong khâu chăm sóc, đơn vị áp dụng nguyên tắc một chiều, ghi chép
           nhật ký đầy đủ bởi đội ngũ nhân sự được đào tạo chuyên sâu về an toàn
           thực phẩm.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Đàn gà đẻ tại đây được chăm sóc trong không gian lý tưởng với nhiệt độ
           duy trì ổn định từ 26 – 28°C. Chúng được thưởng thức nguồn cám tươi
           sản xuất ngay trong ngày và uống nước lọc UF tinh khiết nhưng vẫn giữ
@@ -218,8 +218,8 @@ const Content7 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-4 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8">
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 px-4 py-4 text-justify md:w-[640px] md:px-0 md:py-8 md:text-base md:leading-6 text-sm leading-5">
+        <p className="font-normal text-[#0A0A0A]">
           Ngay sau khi gà đẻ, trứng sẽ được hệ thống tự động thu gom và chuyển
           thẳng về trung tâm xử lý, đóng gói. Toàn bộ trang trại được vận hành
           bởi các kỹ sư tự động hóa tài năng. Nhờ sự đầu tư này, hành trình của
@@ -227,7 +227,7 @@ const Content7 = () => {
           thiệp trực tiếp từ bàn tay con người, đảm bảo độ tinh khôi và an toàn
           cao nhất.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           Tại nhà máy, trứng được vận chuyển bằng băng tải, soi chiếu và phân
           loại chính xác qua thiết bị hiện đại từ Nhật Bản, sau đó đi qua hệ
           thống tia UV diệt khuẩn trước khi đóng gói. Toàn bộ quy trình vận hành
@@ -235,7 +235,7 @@ const Content7 = () => {
           cho tất cả các khâu: từ nuôi gà hậu bị, gà đẻ đến quản lý thức ăn,
           nước sạch và vật tư đầu vào.
         </p>
-        <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+        <p className="font-normal text-[#0A0A0A]">
           “Một quả trứng an toàn phải an toàn ngay từ bên trong, bắt nguồn từ
           một đàn gà khỏe mạnh được nuôi dưỡng trong môi trường kiểm soát chặt
           chẽ về cả thức ăn và nguồn nước. Với chúng tôi, sự minh bạch trong

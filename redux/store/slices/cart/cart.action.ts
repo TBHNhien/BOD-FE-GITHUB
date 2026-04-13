@@ -677,7 +677,7 @@ export const paymentAsync = createAsyncThunk<
                 cancelUrl: baseUrl
             }
             const res = await basket.payment(payload);
-            // console.log(res);
+            return res.data;
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Lỗi Payment")
         } 

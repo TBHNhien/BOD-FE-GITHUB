@@ -33,7 +33,7 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'dev-be-farm.mebisoft.vn',
-        pathname: '/api/v1/files/images/**',
+        pathname: '/api/v1/files/**',
       },
       {
         protocol: "https",

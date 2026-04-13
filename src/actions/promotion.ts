@@ -8,6 +8,7 @@ const getListPromotions = async (page: number, size: number) => {
         Page: String(page),
         PageSize: String(size),
         is_active: "true",
+        status: "Active"
     });
 
     const url = `${ApiRouters.PROMOTION}?${params.toString()}`;
