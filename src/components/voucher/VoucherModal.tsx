@@ -78,6 +78,28 @@ export default function VoucherModal(props: Props) {
 
     const displayList = activeTab === 'voucher' ? voucherList : pointList
 
+    const sortedDisplayList = useMemo(() => {
+        const activeNormalized = (appliedCouponCode ?? '').trim().toLowerCase()
+
+        const isAppliedActive = (coupon: Coupon) =>
+            activeNormalized !== '' && coupon.code.trim().toLowerCase() === activeNormalized
+
+        const isUsable = (coupon: Coupon) =>
+            orderAmountBeforeVoucher >= (coupon.minimumOrderAmount || 0)
+
+        const sortRank = (coupon: Coupon) => {
+            if (isAppliedActive(coupon)) return 0
+            if (isUsable(coupon)) return 1
+            return 2
+        }
+
+        return [...displayList].sort((a, b) => {
+            const diff = sortRank(a) - sortRank(b)
+            if (diff !== 0) return diff
+            return a.couponId - b.couponId
+        })
+    }, [displayList, orderAmountBeforeVoucher, appliedCouponCode])
+
     useEffect(() => {
         if (!isOpen) return
         setSelectedCode(appliedCouponCode || null)
@@ -178,10 +200,10 @@ export default function VoucherModal(props: Props) {
                                                 transition={{ duration: 0.22 }}
                                                 className="min-h-0 flex-1"
                                             >
-                                            {displayList.length > 0 ? (
+                                            {sortedDisplayList.length > 0 ? (
                                                 <div className="h-full overflow-y-auto pr-1">
                                                     <div className="space-y-3">
-                                                        {displayList.map((coupon) => {
+                                                        {sortedDisplayList.map((coupon) => {
                                                             const isMinimumOrderNotMet =
                                                                 orderAmountBeforeVoucher < (coupon.minimumOrderAmount || 0)
                                                             return (
