@@ -13,10 +13,10 @@ import { formatPrice, getPaymentDeadline, saveOrderToStorage } from '@/lib/helpe
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import OrderTabs, { TabKey } from './OrderTabs';
 
@@ -37,7 +37,6 @@ const OrderList = () => {
   const [ordersData, setOrdersData] = useState<OrderListInterface | undefined>(undefined);
   const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
   const debouncedValue = useDebounce(value, 300);
-  const lastRequestedCodeRef = useRef<string>('');
   const isMobile = useIsMobile();
 
   const [counts, setCounts] = useState<Record<TabKey, number>>({
@@ -87,8 +86,15 @@ const OrderList = () => {
     }));
   };
 
-  const fetchOrder = async (searchCode?: string, isFilter = false, status?: string) => {
+  const getStatusByTab = (tab: TabKey) => {
+    const status = TAB_TO_API_STATUS[tab];
+    if (!status) return undefined;
+    return status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status;
+  };
+
+  const fetchOrder = async (searchCode?: string, isFilter = false, tab?: TabKey) => {
     const start = Date.now();
+    const status = getStatusByTab(tab ?? activeTab);
 
     try {
       if (isFilter) {
@@ -122,13 +128,6 @@ const OrderList = () => {
       }
 
       setOrdersData(res.data);
-
-      if (!status) {
-        setCounts((prev) => ({
-          ...prev,
-          all: res.data.total ?? 0,
-        }));
-      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -147,23 +146,8 @@ const OrderList = () => {
 
   useEffect(() => {
     const normalizedCode = debouncedValue.trim();
-    fetchOrder(normalizedCode || undefined, true);
-  }, [debouncedValue, pagination.page, pagination.size]);
-
-  useEffect(() => {
-    const normalizedCode = debouncedValue.trim();
-
-    if (!normalizedCode) {
-      lastRequestedCodeRef.current = '';
-      fetchOrder(undefined, true);
-      return;
-    }
-
-    if (normalizedCode === lastRequestedCodeRef.current) return;
-
-    lastRequestedCodeRef.current = normalizedCode;
-    fetchOrder(normalizedCode, true);
-  }, [debouncedValue]);
+    fetchOrder(normalizedCode || undefined, true, activeTab);
+  }, [debouncedValue, pagination.page, pagination.size, activeTab]);
 
   const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value.toUpperCase();
@@ -191,15 +175,40 @@ const OrderList = () => {
 
   const handleTabChange = (tab: TabKey) => {
     setActiveTab(tab);
+    setExpandedOrders({});
 
     setPagination((prev) => ({
       ...prev,
       page: 1,
     }));
+  };
 
-    const status = TAB_TO_API_STATUS[tab];
-    const formatStatus = `${status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status}`
-    fetchOrder(undefined, true, formatStatus);
+  const handlePageChange = (nextPage: number) => {
+    if (!ordersData?.totalPage) return;
+    if (nextPage < 1 || nextPage > ordersData.totalPage || nextPage === pagination.page) {
+      return;
+    }
+
+    setPagination((prev) => ({
+      ...prev,
+      page: nextPage,
+    }));
+  };
+
+  const buildVisiblePages = (currentPage: number, totalPages: number): Array<number | 'ellipsis'> => {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
+    }
+
+    if (currentPage <= 3) {
+      return [1, 2, 3, 'ellipsis', totalPages];
+    }
+
+    if (currentPage >= totalPages - 2) {
+      return [1, 'ellipsis', totalPages - 2, totalPages - 1, totalPages];
+    }
+
+    return [1, 'ellipsis', currentPage, 'ellipsis', totalPages];
   };
 
   const renderItemPrice = (item: any) => {
@@ -458,6 +467,62 @@ const OrderList = () => {
                 );
               })}
             </div>
+            {ordersData.totalPage > 1 && (
+              <div className="mt-1 w-full">
+                <div className="flex w-full items-center justify-end gap-2 md:gap-3">
+                  <button
+                    type="button"
+                    aria-label="Previous Page"
+                    onClick={() => handlePageChange(pagination.page - 1)}
+                    disabled={pagination.page === 1}
+                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0A0A0A] transition-colors duration-200 enabled:hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:text-[#D4D4D4]"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+
+                  {buildVisiblePages(pagination.page, ordersData.totalPage).map((page, index) => {
+                    if (page === 'ellipsis') {
+                      return (
+                        <span
+                          key={`ellipsis-${index}`}
+                          className="flex h-9 min-w-9 items-center justify-center px-1 text-lg leading-none text-[#0A0A0A]"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+
+                    const isActive = page === pagination.page;
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => handlePageChange(page)}
+                        aria-label={`Trang ${page}`}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex h-9 min-w-9 items-center justify-center rounded-[8px] border px-3 text-sm text-[#0A0A0A] font-medium leading-none transition-colors duration-200 ${
+                          isActive
+                            ? 'border-[#EB5E25]'
+                            : 'border-transparent hover:bg-[#F5F5F5]'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    aria-label="Next Page"
+                    onClick={() => handlePageChange(pagination.page + 1)}
+                    disabled={pagination.page === ordersData.totalPage}
+                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#262626] transition-colors duration-200 enabled:hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:text-[#D4D4D4]"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <h3 className="text-xs font-medium flex items-center justify-center mt-5 text-[#737373]">
