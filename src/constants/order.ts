@@ -61,14 +61,17 @@ export const mapOrderStatus = (status: string): OrderEnum => {
     case "Processing":
       return OrderEnum.PROCESSING;
 
+    case "PickedUp":
     case "Shipping":
       return OrderEnum.SHIPPING;
 
     case "Completed":
       return OrderEnum.COMPLETED;
+    
+    case "Cancelled":
+      return OrderEnum.CANCELLED
 
     case "Delayed":
-    case "Cancelled":
     case "Returned":
     case "UpdatingDeliveryStatus":
     case "UpdatedDeliveryStatus":
