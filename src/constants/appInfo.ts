@@ -172,16 +172,16 @@ import userCart from "@/public/images/icon/cart/userCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
-import image1Blog11 from "@/public/images/content/image1Blog11.webp";
-import image2Blog11 from "@/public/images/content/image2Blog11.webp";
-import image3Blog11 from "@/public/images/content/image3Blog11.webp";
-import image4Blog11 from "@/public/images/content/image4Blog11.webp";
-import image5Blog11 from "@/public/images/content/image5Blog11.webp";
-import image6Blog11 from "@/public/images/content/image6Blog11.webp";
-import image7Blog11 from "@/public/images/content/image7Blog11.webp";
-import image8Blog11 from "@/public/images/content/image8Blog11.webp";
-import image9Blog11 from "@/public/images/content/image9Blog11.webp";
-import image10Blog11 from "@/public/images/content/image10Blog11.webp";
+import image1Blog11 from "@/public/images/content/news/blog11/image1Blog11.webp";
+import image2Blog11 from "@/public/images/content/news/blog11/image2Blog11.webp";
+import image3Blog11 from "@/public/images/content/news/blog11/image3Blog11.webp";
+import image4Blog11 from "@/public/images/content/news/blog11/image4Blog11.webp";
+import image5Blog11 from "@/public/images/content/news/blog11/image5Blog11.webp";
+import image6Blog11 from "@/public/images/content/news/blog11/image6Blog11.webp";
+import image7Blog11 from "@/public/images/content/news/blog11/image7Blog11.webp";
+import image8Blog11 from "@/public/images/content/news/blog11/image8Blog11.webp";
+import image9Blog11 from "@/public/images/content/news/blog11/image9Blog11.webp";
+import image10Blog11 from "@/public/images/content/news/blog11/image10Blog11.webp";
 import iconQuote1Blog11 from "@/public/images/content/iconQuote1Blog11.webp";
 import iconQuote2Blog11 from "@/public/images/content/iconQuote2Blog11.webp";
 import iconQuote3Blog11 from "@/public/images/content/iconQuote3Blog11.webp";
@@ -396,6 +396,11 @@ import silver from "@/public/images/content/rank/sliver.png";
 import platinum from "@/public/images/content/rank/platinum.png";
 import diamond from "@/public/images/content/rank/diamond.png";
 import logoSilver from "@/public/images/content/rank/logo-silver.png";
+
+import image11Blog11 from "@/public/images/content/news/blog11/image11Blog11.webp";
+import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.webp";
+import image13Blog11 from "@/public/images/content/news/blog11/image13Blog11.webp";
+import image14Blog11 from "@/public/images/content/news/blog11/image14Blog11.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -808,6 +813,10 @@ const appImages = {
     blog18Container4,
     blog18Container5,
     blog18Container6,
+    image11Blog11,
+    image12Blog11,
+    image13Blog11,
+    image14Blog11,
     
 
 }
