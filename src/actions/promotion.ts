@@ -26,8 +26,9 @@ const checkPromotion = async(payload: PromotionPayload) => {
     return await callApi(url, payload, 'post')
 }
 
-const getListCoupon = async (page: number, size: number, type: string) => {
+const getListCoupon = async (page: number, size: number, type: string, basketId: string) => {
     const params = new URLSearchParams({
+        basket_id: String(basketId),
         page: String(page),
         page_size: String(size),
         type: String(type)

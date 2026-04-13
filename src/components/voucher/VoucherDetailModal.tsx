@@ -29,7 +29,7 @@ export default function VoucherDetailModal(props: Props) {
             setIsCopied(true); 
             
             showCustomToast({
-                message: "Sao chép thẻ thành công",
+                message: "Đã sao chép mã thành công",
                 type: "success",
             });
 
