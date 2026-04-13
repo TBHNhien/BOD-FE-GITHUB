@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
@@ -54,20 +55,20 @@ const Content21 = () => {
 
       <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-8">
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Thương trường vốn dĩ là nơi của những quyết định lạnh lùng và đầy lý
             trí, nhưng với bà Lâm Thúy Ái, quản trị doanh nghiệp lại là sự giao
             thoa tinh tế giữa một &quot;khung xương&quot; nguyên tắc và một
             &quot;trái tim&quot; thấu cảm.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Tại Mebi Farm, các tiêu chuẩn vận hành luôn được đẩy lên mức khắt
             khe nhất: từ khẩu phần dinh dưỡng của đàn gà, môi trường chăn nuôi
             cho đến hệ thống xử lý trứng và truy xuất nguồn gốc minh bạch. Đó
             chính là phần kỷ luật thép và những nguyên tắc bất biến mà doanh
             nghiệp luôn kiên trì theo đuổi.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Thế nhưng, đằng sau lớp quy trình nghiêm ngặt ấy lại là những trăn
             trở rất đỗi &quot;con người&quot;: Liệu người tiêu dùng có thể đặt
             trọn niềm tin vào quả trứng này hay không? Và làm thế nào để tạo ra
@@ -89,7 +90,7 @@ const Content21 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Mebi Farm khẳng định vị thế với thương hiệu Pinky Egg - dòng trứng
             gà thuần chay, giải pháp thực phẩm thân thiện với sức khỏe và môi
             trường. Tại đây, đàn gà mẹ được nuôi dưỡng bằng chế độ ăn hoàn toàn
@@ -97,13 +98,13 @@ const Content21 = () => {
             trưởng, trong hệ thống chuồng kín hiện đại nhập khẩu trực tiếp từ
             Nhật Bản và Trung Quốc.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Trứng sau khi thu hoạch sẽ trải qua quy trình khử khuẩn bằng tia UV,
             phân loại tự động và kiểm nghiệm định kỳ nghiêm ngặt. Sự đầu tư bài
             bản này nhằm đảm bảo mỗi sản phẩm khi đến tay khách hàng đều đáp ứng
             trọn vẹn các tiêu chuẩn an toàn thực phẩm quốc tế.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Giữa &quot;cơn lốc&quot; của nền kinh tế thị trường, khi nhiều doanh
             nghiệp trẻ bị cuốn vào áp lực tăng trưởng nhanh mà bỏ quên giá trị
             cốt lõi, bà Ái vẫn kiên định với một hướng đi riêng. Đứng trước sự
@@ -128,12 +129,12 @@ const Content21 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Đó cũng chính là lý do nữ doanh nhân luôn dành lời khuyên chân thành
             cho các bạn trẻ khởi nghiệp: &quot;Các bạn hãy xác định rõ những
             điều mình không bao giờ đánh đổi. Đó chính là bản sắc&quot;.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Sự kiên định ấy bắt nguồn từ sự ngưỡng mộ sâu sắc của bà dành cho
             những người phụ nữ Việt Nam - những người luôn âm thầm, tỉ mỉ chăm
             lo cho từng bữa ăn gia đình. Với bà, thành công không chỉ được đo
@@ -157,7 +158,7 @@ const Content21 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Cũng như nhiều nữ lãnh đạo khác, bà Lâm Thúy Ái không tin vào một
             trạng thái &quot;cân bằng tuyệt đối&quot; giữa công việc và gia
             đình. Thay vì cố gắng gồng gánh để mọi thứ trở nên hoàn hảo một cách
@@ -180,29 +181,29 @@ const Content21 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Mỗi khi thị trường biến động, bà lại tìm về với trang trại. Nhìn
             những quả trứng được tạo ra từ quy trình minh bạch, bà tìm lại được
             sự tỉnh táo trong chiến lược. Bởi với bà, nông nghiệp đã dạy rằng
             những giá trị bền vững luôn cần thời gian để &quot;chín&quot;.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             “Chúng ta cần trí tuệ để quản trị, bản lĩnh để đối diện cạnh tranh
             và sự tử tế để không đánh mất lý do vì sao mình bắt đầu”, bà chia
             sẻ.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Với kinh nghiệm nhiều năm trong quản trị, đặc biệt là lĩnh vực nông
             nghiệp thực phẩm, bà Ái khẳng định niềm tin của người tiêu dùng
             chính là tài sản lớn nhất của doanh nghiệp.
           </p>
-          <p className="text-base font-normal leading-6 text-[#0A0A0A]">
+          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Bà đúc kết: &quot;Hãy tin rằng những lựa chọn tử tế rồi sẽ tạo ra
             giá trị. Với tôi, niềm tin rằng mỗi sản phẩm làm ra đang góp phần
             làm cuộc sống tốt đẹp hơn vẫn luôn là kim chỉ nam không bao giờ thay
             đổi&quot;.
           </p>
-          <p className="flex justify-end text-base font-bold leading-6 text-[#0A0A0A]">
+          <p className="flex justify-end text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Xin cảm ơn bà!
           </p>
         </div>
