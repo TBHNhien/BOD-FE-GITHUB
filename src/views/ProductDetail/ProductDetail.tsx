@@ -15,6 +15,9 @@ import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import SpinLoader from '@/components/loading/SpinLoader';
+import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
+import { trackViewProduct, trackAddToCart } from '@/lib/analytics/ecommerce';
+import { buildProductTrackingPayload } from '@/lib/analytics/builders/product';
 
 interface Props{
     data: ProductDetailInterface;
@@ -46,6 +49,7 @@ const ProductDetail = (props: Props) => {
     const [showPageLoader, setShowPageLoader] = useState(true);
 
     const sectionRef = useRef<HTMLElement | null>(null);
+    const customerRef = useMemo(() => getCustomerRefFromUser(auth), [auth])
     const isFetchingRef = useRef(false);
 
     useEffect(() => {
@@ -56,6 +60,22 @@ const ProductDetail = (props: Props) => {
         return () => clearTimeout(timer);
     }, []);
 
+    const productPayload = useMemo(() => {
+        return buildProductTrackingPayload(data)
+    }, [data])
+
+    const trackedProductRef = useRef<string | null>(null)
+    useEffect(() => {
+        if (!productPayload) return
+
+        const trackKey = `${productPayload.id}-${productPayload.slug}`
+
+        if (trackedProductRef.current === trackKey) return
+        trackedProductRef.current = trackKey
+
+        trackViewProduct(productPayload, customerRef)
+    }, [productPayload])
+
     const fetchProducts = useCallback( async ({ pageParam = 1, categoryParam = categorySlug, append = false }: ProductParams) => {
         if (isFetchingRef.current) 
             return;
@@ -64,7 +84,11 @@ const ProductDetail = (props: Props) => {
         setLoading(true);
 
         try {
-            const res = await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+            // const res = await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+            const res = categoryParam === 'tat-ca'
+                ? await getProductListSlug(pageParam, PAGE_SIZE) 
+                : await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;
             setTotal(totalItems);
@@ -132,25 +156,43 @@ const ProductDetail = (props: Props) => {
 
    
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
-        
         const imgRef = (window as any).__productImgRef;
         const cartRef = (window as any).__cartRef;
-        if(!auth){
+
+        if (!auth) {
             dispatch(openLogin());
             return;
         }
+
         try {
-            await dispatch(addOrUpdateCartAsync({productId: id, quantity})).unwrap();
-            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' })
+            await dispatch(addOrUpdateCartAsync({ productId: id, quantity })).unwrap();
+
+            showCustomToast({ message: "Thêm giỏ hàng thành công", type: 'success' });
+
+            if (productPayload) {
+                trackAddToCart(
+                    {
+                        ...productPayload,
+                        quantity,
+                    },
+                    customerRef
+                )
+            }
+
             if (imgRef.current && cartRef.current) {
                 animateFlyToCart(imgRef.current, cartRef.current);
             }
         } catch (error) {
-            showCustomToast({message: error || "Thêm giỏ hàng thất bại", type: "error"});
+            showCustomToast({
+                message: error || "Thêm giỏ hàng thất bại",
+                type: "error"
+            });
         }
     }, [
-        auth, 
-        dispatch
+        auth,
+        dispatch,
+        productPayload,
+        customerRef
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {

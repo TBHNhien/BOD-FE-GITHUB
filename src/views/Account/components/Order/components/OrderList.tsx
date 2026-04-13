@@ -27,7 +27,6 @@ const OrderList = () => {
     page: 1,
     size: 5,
   });
-
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [loadingFilter, setLoadingFilter] = useState(false);
   const [showFilterLoader, setShowFilterLoader] = useState(false);
@@ -428,14 +427,14 @@ const OrderList = () => {
                     )}
                     <div className="w-full h-[1px] bg-[#E5E5E5]" />
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center my-2">
-                      {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
+                      {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                         <p className="w-full md:w-[50%] text-xs font-normal text-[#737373]">
                           Thanh toán trước ngày {getPaymentDeadline(order.createdTime)}
                         </p>
                       )}
 
                       <div className="w-full md:w-auto flex flex-col md:flex-row items-stretch md:items-center gap-3 md:ml-auto mt-3 md:mt-0">
-                        {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
+                        {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                           <Button
                             loading={loadingOrderCode === order.code}
                             disabled={loadingOrderCode === order.code}
