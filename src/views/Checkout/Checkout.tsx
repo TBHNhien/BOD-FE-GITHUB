@@ -301,12 +301,12 @@ const Checkout = () => {
                             height={20}
                           />
                           <p className="text-base font-bold text-[#0A0A0A]">
-                            {user.fullName || ''}
+                            {user.defaultAddress.receiverName || ''}
                           </p>
                         </div>
                         <p className="text-[#E5E5E5] hidden md:block">|</p>
                         <p className="text-sm font-normal text-[#737373]">
-                          (+84) {user.phone || ''}
+                          (+84) {user.defaultAddress.phone || ''}
                         </p>
                       </div>
                       <ChevronRight width={20} height={20} />

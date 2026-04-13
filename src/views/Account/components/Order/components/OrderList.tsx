@@ -15,13 +15,14 @@ import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import OrderTabs, { TabKey } from './OrderTabs';
 
 const OrderList = () => {
   const router = useRouter();
+  const searchParam = useSearchParams();
   const dispatch = useDispatch<AppDispatch>();
   const [pagination, setPagination] = useState({
     page: 1,
@@ -144,26 +145,32 @@ const OrderList = () => {
       }, remain);
     }
   };
+  useEffect(() => {
+    const tab = searchParam.get("orderTab") as TabKey | null;
+
+    const nextTab: TabKey =
+      tab && TAB_TO_API_STATUS[tab] !== undefined ? tab : 'all';
+
+    setActiveTab(nextTab);
+  }, [searchParam]);
 
   useEffect(() => {
     const normalizedCode = debouncedValue.trim();
-    fetchOrder(normalizedCode || undefined, true);
-  }, [debouncedValue, pagination.page, pagination.size]);
 
-  useEffect(() => {
-    const normalizedCode = debouncedValue.trim();
+    const status = TAB_TO_API_STATUS[activeTab];
+    const formatStatus =
+      status === TAB_TO_API_STATUS.shipping
+        ? `${status},PickedUp`
+        : status;
 
-    if (!normalizedCode) {
-      lastRequestedCodeRef.current = '';
-      fetchOrder(undefined, true);
-      return;
-    }
+    fetchOrder(
+      normalizedCode || undefined,
+      true,
+      activeTab === 'all' ? undefined : formatStatus
+    );
+  }, [activeTab, debouncedValue, pagination.page, pagination.size]);
 
-    if (normalizedCode === lastRequestedCodeRef.current) return;
 
-    lastRequestedCodeRef.current = normalizedCode;
-    fetchOrder(normalizedCode, true);
-  }, [debouncedValue]);
 
   const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value.toUpperCase();
@@ -190,16 +197,15 @@ const OrderList = () => {
   };
 
   const handleTabChange = (tab: TabKey) => {
-    setActiveTab(tab);
+    const params = new URLSearchParams(searchParam.toString());
+    params.set('tab', 'orders');
+    params.set('orderTab', tab);
 
     setPagination((prev) => ({
       ...prev,
       page: 1,
     }));
-
-    const status = TAB_TO_API_STATUS[tab];
-    const formatStatus = `${status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status}`
-    fetchOrder(undefined, true, formatStatus);
+    router.push(`/account?${params.toString()}`);
   };
 
   const renderItemPrice = (item: any) => {
