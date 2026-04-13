@@ -104,6 +104,23 @@ const OrderList = () => {
         status?.trim() || undefined
       );
 
+      const summaryRes = await orderApi.getOrderSummary();
+      const summaryData = summaryRes?.data;
+      if(summaryData){
+        setCounts({
+          all: summaryData.all ?? 0,
+          pending: summaryData.pending ?? 0,
+          preparing:
+            (summaryData.processing ?? 0) +
+            (summaryData.readyForPickup ?? 0),
+          shipping:
+            (summaryData.delivering ?? 0) + (summaryData.pickedUp),
+          done: summaryData.completed ?? 0,
+          cancelled: summaryData.cancelled ?? 0,
+          return: summaryData.returned ?? 0,
+        })
+      }
+
       setOrdersData(res.data);
 
       if (!status) {
@@ -181,8 +198,8 @@ const OrderList = () => {
     }));
 
     const status = TAB_TO_API_STATUS[tab];
-
-    fetchOrder(undefined, true, status);
+    const formatStatus = `${status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status}`
+    fetchOrder(undefined, true, formatStatus);
   };
 
   const renderItemPrice = (item: any) => {
@@ -411,14 +428,14 @@ const OrderList = () => {
                     )}
                     <div className="w-full h-[1px] bg-[#E5E5E5]" />
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center my-2">
-                      {order.payment.status.toLowerCase() === UNPAID && (
+                      {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
                         <p className="w-full md:w-[50%] text-xs font-normal text-[#737373]">
                           Thanh toán trước ngày {getPaymentDeadline(order.createdTime)}
                         </p>
                       )}
 
                       <div className="w-full md:w-auto flex flex-col md:flex-row items-stretch md:items-center gap-3 md:ml-auto mt-3 md:mt-0">
-                        {order.payment.status.toLowerCase() === UNPAID && (
+                        {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
                           <Button
                             loading={loadingOrderCode === order.code}
                             disabled={loadingOrderCode === order.code}
