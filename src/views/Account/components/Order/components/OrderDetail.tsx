@@ -5,7 +5,7 @@ import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
-import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, UNPAID } from '@/constants/order';
+import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { formatVnPhoneForDisplay } from '@/lib/utils';
@@ -213,7 +213,7 @@ const OrderDetail = () => {
                     </div>
                 </div>
             </div>
-            {order.payment.status.toLowerCase() === UNPAID && (
+            {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                 <div className='p-4'>
                     <div className='w-full border border-[#FACC15] bg-[#FEFCE8] py-3 px-4 flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between rounded-[8px]'>
                         <p className="w-full md:w-[50%] text-sm font-medium text-[#0A0A0A]">
