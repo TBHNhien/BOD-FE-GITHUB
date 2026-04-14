@@ -11,6 +11,8 @@ import { useSelector } from 'react-redux'
 import { useEffect, useMemo, useState } from 'react'
 import { formatPriceShort } from '@/lib/helper'
 import { Loader } from '../loading/loading'
+import { useSearchParams } from 'next/navigation'
+import { OrderType } from '@/constants/order'
 
 interface Props {
   isOpen: boolean
@@ -23,16 +25,27 @@ interface Props {
 type TabType = 'voucher' | 'point'
 
 export default function VoucherModal(props: Props) {
+    const searchParams = useSearchParams();
+    const isBuyNow = searchParams.get('type') === OrderType;
     const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } = props
+    const { data, cartBuyNow  } = useSelector((state: RootState) => state.cart);
+    const cartFinalPrice = useSelector((state: RootState) => state.cart.finalPrice);
     const basketId: string =  useSelector((state: RootState) => state.cart.basketId);
-    const finalPrice: number =  useSelector((state: RootState) => state.cart.finalPrice);
-    const appliedVoucherDiscount = useSelector((state: RootState) => {
-      return Number(state.cart.data?.voucher?.discount ?? 0)
-    })
 
-    const orderAmountBeforeVoucher = useMemo(() => {
-      return finalPrice + appliedVoucherDiscount
-    }, [finalPrice, appliedVoucherDiscount])
+    const { finalPrice, appliedVoucherDiscount } = useMemo(() => {
+        if (isBuyNow) {
+            return {
+                finalPrice: cartBuyNow?.finalPrice ?? 0,
+                appliedVoucherDiscount: Number(cartBuyNow?.voucher?.discount ?? 0),
+            };
+        }
+
+        return {
+            finalPrice: cartFinalPrice, 
+            appliedVoucherDiscount: Number(data?.voucher?.discount ?? 0),
+        };
+    }, [isBuyNow, cartFinalPrice, data?.voucher?.discount, cartBuyNow?.finalPrice, cartBuyNow?.voucher?.discount]);
+    
     const [activeTab, setActiveTab] = useState<TabType>('voucher')
     const [selectedCode, setSelectedCode] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
@@ -41,6 +54,11 @@ export default function VoucherModal(props: Props) {
         page: 1,
         size: 10,
     })
+
+
+    const orderAmountBeforeVoucher = useMemo(() => {
+      return finalPrice + appliedVoucherDiscount
+    }, [finalPrice, appliedVoucherDiscount])
 
     const tabs: { key: TabType; label: string }[] = [
         { key: 'voucher', label: 'Mã giảm giá' },

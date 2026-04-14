@@ -16,6 +16,7 @@ export interface CartProduct {
   quantity: number;
   discount: number;
   price: number;
+  stockQuantity: number;
   totalDiscount: number;
   totalPrice: number;
   productType: string;
@@ -51,6 +52,7 @@ export interface BuyNowData {
   delivery: any | null;
   totalPrice: number;
   totalDiscount: number;
+  finalPrice: number;
   orderType: "Delivery" | "Pickup"; 
 }
 
