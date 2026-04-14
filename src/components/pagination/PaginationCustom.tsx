@@ -1,7 +1,11 @@
-'use client'
+'use client';
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+
+
+
 
 interface PaginationCustomProps {
   currentPage: number;
@@ -9,15 +13,38 @@ interface PaginationCustomProps {
   onPageChange: (page: number) => void;
 }
 
-const PaginationCustom = ({ currentPage, totalPages, onPageChange }: PaginationCustomProps) => {
-
+const PaginationCustom = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationCustomProps) => {
   const visiblePages = useMemo(() => {
     const current = currentPage;
     const total = totalPages;
     if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1);
-    if (current <= 3) return [1, 2, 3, 'ellipsis', total];
-    if (current >= total - 2) return [1, 'ellipsis', total - 2, total - 1, total];
-    return [1, 'ellipsis', current, 'ellipsis', total];
+
+    const pages: (number | string)[] = [];
+    pages.push(1);
+
+    if (current - 2 > 2) {
+      pages.push('ellipsis');
+    }
+
+    const start = Math.max(2, current - 2);
+    const end = Math.min(total - 1, current + 2);
+
+    for (let i = start; i <= end; i++) {
+      if (i > 1 && i < total) {
+        pages.push(i);
+      }
+    }
+
+    if (current + 2 < total - 1) {
+      pages.push('ellipsis');
+    }
+
+    pages.push(total);
+    return pages;
   }, [currentPage, totalPages]);
 
   if (totalPages <= 1) return null;
@@ -37,25 +64,30 @@ const PaginationCustom = ({ currentPage, totalPages, onPageChange }: PaginationC
         {visiblePages.map((page, index) => {
           if (page === 'ellipsis') {
             return (
-              <span key={`ellipsis-${index}`} className="flex h-9 min-w-9 items-center justify-center px-1 text-lg leading-none text-[#0A0A0A]">
+              <span
+                key={`ellipsis-${index}`}
+                className="flex h-9 min-w-9 items-center justify-center px-1 text-lg leading-none text-[#0A0A0A]"
+              >
                 ...
               </span>
-            );
+            )
           }
 
-          const isActive = page === currentPage;
+          const isActive = page === currentPage
           return (
             <button
               key={page}
               type="button"
               onClick={() => onPageChange(page as number)}
-              className={`flex h-9 min-w-9 items-center justify-center rounded-[8px] border px-3 text-sm text-[#0A0A0A] font-medium leading-none transition-colors duration-200 ${
-                isActive ? 'border-[#EB5E25]' : 'border-transparent hover:bg-[#F5F5F5]'
+              className={`flex h-9 min-w-9 items-center justify-center rounded-[8px] border px-3 text-sm font-medium leading-none text-[#0A0A0A] transition-colors duration-200 ${
+                isActive
+                  ? 'border-[#EB5E25]'
+                  : 'border-transparent hover:bg-[#F5F5F5]'
               }`}
             >
               {page}
             </button>
-          );
+          )
         })}
 
         <button
@@ -68,7 +100,7 @@ const PaginationCustom = ({ currentPage, totalPages, onPageChange }: PaginationC
         </button>
       </div>
     </div>
-  );
-};
+  )
+}
 
 export default PaginationCustom;
