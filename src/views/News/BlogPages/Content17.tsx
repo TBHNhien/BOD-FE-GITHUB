@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
@@ -14,10 +15,10 @@ const Content17 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col">
+      <div className="flex flex-col text-justify">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
-            Mebi Farm - Hành trình mang trứng sạch đến mọi nhà
+            Cận cảnh khu chăn nuôi hơn 1 triệu gà đẻ của Mebi Farm
           </h1>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1">
@@ -44,8 +45,8 @@ const Content17 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
-          <div className="w-full border-l-4  border-[#EB5E25] pl-6">
-            <p className="text-sm font-bold leading-5 text-[#737373] md:text-xl md:leading-7">
+          <div className="w-full border-l-4  border-[#EB5E25] pl-4 md:pl-6">
+            <p className="text-lg font-bold leading-7 text-[#EB5E25] md:text-2xl md:leading-8">
               Khu chăn nuôi gà đẻ trứng Mebi Farm của Công ty Cổ phần Mebi Farm
               có tổng diện tích hơn 70 hecta, với diện tích xây dựng khoảng 45
               hecta, còn lại là đất trồng cây xanh làm vùng đệm an toàn sinh
@@ -53,59 +54,46 @@ const Content17 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-8 text-justify text-sm leading-5 md:flex-row md:text-base md:leading-6">
-            <div className="flex flex-1 flex-col gap-4">
-              <div className="border-b-4 border-[#EB5E25] pb-4 md:pb-5">
-                <p>
-                  Quy mô thiết kế của khu chăn nuôi là 1.200.000 gà đẻ và
-                  400.000 gà hậu bị, được chia làm 2 giai đoạn; giai đoạn 1:
-                  600.000 gà đẻ, 200.000 gà hậu bị; giai đoạn 2 với 600.000 gà
-                  đẻ, 200.000 gà hậu bị. Khu chăn nuôi có khả năng sản xuất hơn
-                  375 triệu trứng/năm. Tổng mức đầu tư dự án trong 2 giai đoạn
-                  là hơn 1.000 tỷ đồng.
-                </p>
-              </div>
+          <div className="flex flex-col gap-2 md:gap-4">
+            <p className="text-justify text-sm leading-5 md:flex-row md:text-base md:leading-6">
+              Quy mô thiết kế của khu chăn nuôi là 1.200.000 gà đẻ và 400.000 gà
+              hậu bị, được chia làm 2 giai đoạn; giai đoạn 1: 600.000 gà đẻ,
+              200.000 gà hậu bị; giai đoạn 2 với 600.000 gà đẻ, 200.000 gà hậu
+              bị. Khu chăn nuôi có khả năng sản xuất hơn 375 triệu trứng/năm.
+              Tổng mức đầu tư dự án trong 2 giai đoạn là hơn 1.000 tỷ đồng.
+            </p>
 
-              <div className="mt-4 flex flex-col gap-2 md:mt-0 md:gap-4">
-                <h3 className="hidden text-center text-sm leading-5 md:block">
-                  Khu chăn nuôi gà đẻ trứng Mebi Farm được đầu tư đồng bộ, hiện
-                  đại
-                </h3>
-                <Image
-                  src={appImages.image1Blog17}
-                  alt="Image 1"
-                  className="md:h-[628px] "
-                />
-                <h3 className="block text-center text-sm leading-5 md:hidden">
-                  Khu chăn nuôi gà đẻ trứng Mebi Farm được đầu tư đồng bộ, hiện
-                  đại
-                </h3>
-              </div>
+            <div className="flex flex-col items-center gap-2 md:gap-4">
+              <Image src={appImages.image2Blog17} alt="Image 1" />
+              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
+                Bên ngoài khu chăn nuôi gà hậu bị của Mebi Farm
+              </p>
             </div>
 
-            <div className="flex-1 gap-2 md:gap-4">
+            <p className="text-justify text-sm leading-5 md:flex-row md:text-base md:leading-6">
+              Quy hoạch tổng thể của khu chăn nuôi gà đẻ Mebi Farm gồm các khu
+              chức năng như sau: Khu văn phòng và nhà ở nhân viên; khu chăn nuôi
+              gà hậu bị; khu chăn nuôi gà đẻ; nhà máy thức ăn; nhà máy đóng gói
+              trứng; khu sản xuất phân bón hữu cơ; dự án điện mặt trời, panell
+              sẽ được lắp đặt trên mái tất cả các nhà xưởng. Tất cả đều được
+              thiết kế đường đi một chiều đảm bảo an toàn sinh học.
+            </p>
+
+            <div className="flex flex-col items-center gap-2 md:gap-4">
               <Image
-                src={appImages.image2Blog17}
+                src={appImages.image1Blog17}
                 alt="Image 1"
-                className="md:h-[852px]"
+                className="rounded-lg"
               />
-              <h3 className="text-center text-sm leading-5">
-                Bên ngoài khu chăn nuôi gà hậu bị của Mebi Farm
-              </h3>
+              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
+                Khu chăn nuôi gà đẻ trứng Mebi Farm được đầu tư đồng bộ, hiện
+                đại
+              </p>
             </div>
           </div>
 
-          <p className="hidden text-base leading-6 md:block">
-            Quy hoạch tổng thể của khu chăn nuôi gà đẻ Mebi Farm gồm các khu
-            chức năng như sau: Khu văn phòng và nhà ở nhân viên; khu chăn nuôi
-            gà hậu bị; khu chăn nuôi gà đẻ; nhà máy thức ăn; nhà máy đóng gói
-            trứng; khu sản xuất phân bón hữu cơ; dự án điện mặt trời, panell sẽ
-            được lắp đặt trên mái tất cả các nhà xưởng. Tất cả đều được thiết kế
-            đường đi một chiều đảm bảo an toàn sinh học.
-          </p>
-
-          <div className="flex flex-col gap-4">
-            <h3 className="text-lg leading-7 md:text-2xl md:leading-8 ">
+          <div className="flex flex-col gap-2 md:gap-4">
+            <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8 ">
               Khu chăn nuôi gà hậu bị
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -136,36 +124,32 @@ const Content17 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 md:flex-row md:gap-8">
-            <div className="md:max-w-[300px]">
-              <div className="flex flex-col gap-2 md:gap-4">
-                <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-                  Khu chăn nuôi gà hậu bị áp dụng công nghệ mới:
-                </h3>
-                <div className="flex flex-col gap-4 text-justify text-sm leading-5 md:border-b-4 md:border-[#EB5E25] md:pb-10 md:text-base md:leading-6">
-                  <p>
-                    Hệ thống bơm chủ động cấp oxy tươi đến từng ô chuồng; hệ
-                    thống phòng ngừa rủi ro 2 cấp: khi điện cúp đột ngột, trong
-                    vòng 60 giây hệ thống cửa sổ sẽ tự động vật mở (giúp gà
-                    không bị ngạt do thiếu oxy) và tự động đóng khi có điện trở
-                    lại.
-                  </p>
-                  <p>
-                    Hệ thống cảm biến đo đếm, ghi nhận và báo cáo tình trạng
-                    lượng thức ăn và nước uống mà gà tiêu thụ hàng ngày và báo
-                    cáo các chỉ số môi trường như tốc độ gió, nhiệt độ, ẩm độ và
-                    tự động hiệu chỉnh bằng hệ thống quạt thông gió và cooling
-                    pad.
-                  </p>
-                </div>
+          <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+            <div className="flex flex-1 flex-col gap-2 md:gap-4">
+              <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
+                Khu chăn nuôi gà hậu bị áp dụng công nghệ mới:
+              </h3>
+              <div className="flex flex-col gap-2 text-justify text-sm leading-5 md:gap-4 md:border-b-4 md:border-[#EB5E25] md:pb-10 md:text-base md:leading-6">
+                <p>
+                  Hệ thống bơm chủ động cấp oxy tươi đến từng ô chuồng; hệ thống
+                  phòng ngừa rủi ro 2 cấp: khi điện cúp đột ngột, trong vòng 60
+                  giây hệ thống cửa sổ sẽ tự động vật mở (giúp gà không bị ngạt
+                  do thiếu oxy) và tự động đóng khi có điện trở lại.
+                </p>
+                <p>
+                  Hệ thống cảm biến đo đếm, ghi nhận và báo cáo tình trạng lượng
+                  thức ăn và nước uống mà gà tiêu thụ hàng ngày và báo cáo các
+                  chỉ số môi trường như tốc độ gió, nhiệt độ, ẩm độ và tự động
+                  hiệu chỉnh bằng hệ thống quạt thông gió và cooling pad.
+                </p>
               </div>
             </div>
 
             <div className="flex flex-1 flex-col items-center justify-center gap-2 md:gap-4">
               <Image
-                src={appImages.image5Blog17}
+                src={appImages.image3Blog17}
                 alt="Image 1"
-                className="md:h-[412px] md:w-[524px]"
+                className="h-[100%] rounded-lg object-cover"
               />
               <p className="text-center text-sm leading-5">
                 Hệ thống chuồng trại hiện đại, tự động
@@ -177,92 +161,86 @@ const Content17 = () => {
             <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Khu chăn nuôi gà đẻ
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="text-justify text-sm leading-5 md:text-base md:leading-6">
               Thiết kế mối nhà gà đẻ có diện tích 19.54m *112m, 02 phòng mỗi
               phòng có 06 dãy Í06 tầng. Khu nhà thiết kế đủ sức tải để lắp đặt
               hệ thống pannel cho dự án điện mặt trời. Công suất mỗi nhà nuôi là
               100.000 con.
             </p>
-            <p className="text-sm leading-5 md:hidden md:text-base md:leading-6">
-              Sử dụng hệ thống làm mát và thông gió bằng hệ thống cooling pad
-              đầu nhà và quạt hút, nhiệt độ tù 26-28 độ C. Vỏ silo thức ăn được
-              mạ hợp kim chống nắng nóng. Hệ thống cấp thức ăn và nước uống bán
-              tự động. Hệ thống băng tải cào phân bán tự động.
-            </p>
-            <p className="text-sm leading-5 md:hidden md:text-base md:leading-6">
-              Hệ thống quạt phẩy trong từng dãy lồng giúp tăng cường thông gió;
-              hệ thống phòng rủi ro 2 cấp: khi cúp điện đột ngột, trong vòng 60
-              giây hệ thống cửa sổ sẽ tự động bật mở (giúp gà không bị ngạt do
-              thiếu oxy) và tự động khi có điện trở lại.
-            </p>
-          </div>
 
-          <div className="flex flex-col gap-2 md:flex-row md:gap-8">
-            <div className="flex flex-1 flex-col items-center justify-center gap-2 md:gap-4">
-              <Image src={appImages.image6Blog17} alt="Image 1" className="" />
-              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
+            <div className="flex flex-col items-center gap-2 md:gap-4">
+              <Image
+                src={appImages.image6Blog17}
+                alt="Image 1"
+                className="rounded-lg"
+              />
+              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
                 Bà Lâm Thúy Ái ( mặc áo dài) giới thiệu cho khách tham quan về
                 hệ thống máy móc bên trong trang trại
               </p>
             </div>
 
-            <div className="flex flex-1 flex-col gap-2 md:gap-4 md:border-b-4 md:border-[#EB5E25] md:pb-10">
-              <p className="hidden md:block">
-                Sử dụng hệ thống làm mát và thông gió bằng hệ thống cooling pad
-                đầu nhà và quạt hút, nhiệt độ tù 26-28 độ C. Vỏ silo thức ăn
-                được mạ hợp kim chống nắng nóng. Hệ thống cấp thức ăn và nước
-                uống bán tự động. Hệ thống băng tải cào phân bán tự động.
-              </p>
-              <p className="hidden md:block">
-                Hệ thống quạt phẩy trong từng dãy lồng giúp tăng cường thông
-                gió; hệ thống phòng rủi ro 2 cấp: khi cúp điện đột ngột, trong
-                vòng 60 giây hệ thống cửa sổ sẽ tự động bật mở (giúp gà không bị
-                ngạt do thiếu oxy) và tự động khi có điện trở lại.
-              </p>
-              <p className="text-sm leading-5 md:text-base md:leading-6">
-                Hệ thống cảm biến đo đếm, ghi nhận và báo cáo tình trạng lượng
-                thức ăn và lượng  nước uống mà gà tiêu thụ hàng ngày.
-              </p>
-              <p className="text-sm leading-5 md:text-base md:leading-6">
-                Hệ thống cảm biến đo đếm, ghi nhận và báo cáo các chỉ số môi
-                trường như tốc độ gió, nhiệt độ, ẩm độ và tự động hiệu chỉnh
-                bằng hệ thống quạt thông gió và coolingpad.
-              </p>
+            <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+                <p>
+                  Trang trại sử dụng hệ thống làm mát bằng tấm cooling pad và
+                  quạt hút công suất lớn, duy trì nhiệt độ ổn định từ 26 đến 28
+                  độ C. Vỏ silo chứa thức ăn cũng được mạ hợp kim cao cấp để
+                  chống nắng nóng tối ưu.
+                </p>
+                <p>
+                  Hệ thống phòng ngừa rủi ro hai cấp đảm bảo an toàn tuyệt đối;
+                  khi cúp điện, cửa sổ sẽ tự động mở trong 60 giây để cung cấp
+                  oxy và tự đóng lại khi có điện. Mọi chỉ số về tiêu thụ thức
+                  ăn, nước uống đều được cảm biến ghi lại.
+                </p>
+                <p>
+                  Quy trình chăm sóc được hỗ trợ bởi hệ thống cấp thức ăn, nước
+                  uống và băng tải cào phân bán tự động. Các dãy lồng còn trang
+                  bị thêm quạt phẩy giúp tăng cường thông gió, tạo môi trường
+                  sống thông thoáng nhất cho đàn gà.
+                </p>
+                <p>
+                  Các cảm biến hiện đại liên tục đo đếm và báo cáo chính xác tốc
+                  độ gió, nhiệt độ cùng độ ẩm môi trường. Hệ thống sẽ tự động
+                  hiệu chỉnh các thiết bị thông gió để duy trì điều kiện chăn
+                  nuôi lý tưởng nhất một cách hoàn toàn tự động.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 md:gap-8">
-            <div className="flex flex-col gap-2 md:gap-4">
-              <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-                Hệ thống băng tải trứng
-              </h3>
-              <p className="text-sm leading-5 md:text-base md:leading-6">
-                Tích hợp hệ thống cảm biến đo đếm, ghi nhận và báo cáo sản lượng
-                trứng từng dãy chuồng. Hệ thống băng tải chuyền trứng về nhà máy
-                02 lần/1 ngày.
-              </p>
-            </div>
+          <div className="flex flex-col gap-2 md:gap-4">
+            <h3 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
+              Hệ thống băng tải trứng
+            </h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Tích hợp hệ thống cảm biến đo đếm, ghi nhận và báo cáo sản lượng
+              trứng từng dãy chuồng. Hệ thống băng tải chuyền trứng về nhà máy
+              02 lần/1 ngày.
+            </p>
 
-            <div className="flex flex-col gap-2 md:flex-row md:gap-8">
+            <div className="flex flex-col gap-2 md:flex-row md:gap-4">
               <div className="flex flex-1 flex-col gap-2 md:gap-4">
                 <Image
                   src={appImages.image8Blog17}
                   alt="Image 1"
-                  className="w-full h-auto"
+                  className="h-auto w-full"
                 />
                 <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                   Hệ thống băng tải trứng
                 </p>
               </div>
-              <div className="flex flex-1 flex-col-reverse gap-1 md:flex-col md:gap-4">
-                <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
-                  Bảng điều khiển điều chỉnh độ sáng thông minh tại chuồng gà đẻ
-                </p>
+
+              <div className="flex flex-1 flex-col gap-1  md:gap-4">
                 <Image
                   src={appImages.image7Blog17}
                   alt="Image 1"
-                  className="w-full h-auto"
+                  className="h-auto w-full"
                 />
+                <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
+                  Bảng điều khiển điều chỉnh độ sáng thông minh tại chuồng gà đẻ
+                </p>
               </div>
             </div>
           </div>
@@ -293,7 +271,7 @@ const Content17 = () => {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-2 text-justify md:flex-row md:gap-8">
+              <div className="flex flex-col gap-2 text-justify md:gap-4">
                 <div className="flex flex-1 flex-col gap-2 md:gap-4">
                   <Image
                     src={appImages.image9Blog17}
@@ -305,19 +283,8 @@ const Content17 = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-2 md:hidden md:gap-4">
-                  <Image
-                    src={appImages.image10Blog17}
-                    alt="Image 1"
-                    className=""
-                  />
-                  <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
-                    Khu chăn nuôi gà đẻ được lắp đặt điện mặt trời áp mái
-                  </p>
-                </div>
-
                 <div className="md:flex-1">
-                  <div className="flex flex-col gap-2 text-sm leading-5 md:gap-4 md:border-b-4 md:border-[#EB5E25] md:pb-10 md:text-base md:leading-6">
+                  <div className="flex flex-col gap-2 text-sm leading-5 md:gap-4 md:text-base md:leading-6">
                     <p>
                       Quá trình lên men: Nhiệt độ bên trong lên tới 64-70 độ C,
                       sau 7-10 ngày lên men, kể từ khi nhập liệu, phân gà tươi
@@ -337,18 +304,14 @@ const Content17 = () => {
                   </div>
                 </div>
               </div>
-
-              <div className="hidden flex-col gap-2 md:flex md:gap-4">
-                <Image
-                  src={appImages.image10Blog17}
-                  alt="Image 1"
-                  className=""
-                />
-                <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
-                  Khu chăn nuôi gà đẻ được lắp đặt điện mặt trời áp mái
-                </p>
-              </div>
             </div>
+          </div>
+
+          <div className="hidden flex-col gap-2 md:flex md:gap-4">
+            <Image src={appImages.image10Blog17} alt="Image 1" className="" />
+            <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
+              Khu chăn nuôi gà đẻ được lắp đặt điện mặt trời áp mái
+            </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">

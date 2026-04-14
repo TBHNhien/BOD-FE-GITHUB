@@ -36,6 +36,11 @@ const getDeliveryMethods = async() => {
     return await callApi(url)
 }
 
+const getBanners = async() => {
+    const url = `${ApiRouters.BANNER}`;
+    return await callApi(url)
+}
+
 export {
     getProvinces,
     getWards,
@@ -43,5 +48,6 @@ export {
     getAddress,
     deleteAddress,
     getPayments,
-    getDeliveryMethods
+    getDeliveryMethods,
+    getBanners
 }

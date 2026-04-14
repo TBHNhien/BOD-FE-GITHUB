@@ -1,10 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Form,
   FormControl,
@@ -14,18 +9,22 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { Eye, EyeOff, Phone, Lock, XCircle } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState, store } from "@/redux/store/store";
-import { getProfile, loginUser, updateCookie } from "@/redux/store/slices/auth/auth.action";
-import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
-import { Alert, AlertDescription } from "../ui/alert";
-import Image from "next/image";
 import { appImages } from "@/constants/appInfo";
-import { Button } from "../ui/button";
-import { useRouter, useSearchParams } from "next/navigation";
 import { getCustomerRefFromUser } from "@/lib/analytics/customer-ref";
 import { trackLogin } from "@/lib/analytics/ecommerce";
+import { getProfile, loginUser, updateCookie } from "@/redux/store/slices/auth/auth.action";
+import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
+import { AppDispatch, store } from "@/redux/store/store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
+import { Eye, EyeOff, XCircle } from "lucide-react";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
+import { z } from "zod";
+import { Button } from "../ui/button";
 
 const loginSchema = z.object({
   phone: z
@@ -45,7 +44,7 @@ interface Props {
 
 export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitchForgotPassword }: Props) {
   const [showPassword, setShowPassword] = useState(false);
-  const { loading } = useSelector((state: RootState) => state.auth);
+  const [isLoading, setIsLoading] = useState(false)
   const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
@@ -61,6 +60,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const password = form.watch("password");
 
   const onSubmit = async (data: LoginFormData) => {
+    setIsLoading(true)
     try {
       await dispatch(loginUser(data));
       try {
@@ -85,6 +85,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
       router.refresh();
     } catch (e) {
       setMsgError(e);
+    } finally{
+      setIsLoading(false)
     }
   };
 
@@ -253,7 +255,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   {/* {msgError && <p className="text-red-500 text-sm">{msgError}</p>} */}
                   <Button
                     type="submit"
-                    loading={loading}
+                    loading={isLoading}
                     disabled={!phone || phone.length !== 10 || !password}
                     className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-nunito font-medium text-xs md:text-sm"
                   >
