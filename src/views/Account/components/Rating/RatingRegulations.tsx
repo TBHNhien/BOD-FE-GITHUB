@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import RatingTabs, { TabKeyRating } from './compoents/RatingTab'
 import { AnimatePresence, motion } from 'framer-motion'
-import { getRankBackground, getTabRankName } from './helper/rating'
+import { getRankBackground, getTabByRankName, getTabRankName } from './helper/rating'
 import { Button } from '@/components/ui/button'
 import { ChevronRight, Gift } from 'lucide-react'
 import ScoreRange from '@/components/ui/score-range'
@@ -35,6 +35,12 @@ const RatingRegulations = () => {
     const isHighestRank = !nextRank;
     const [activeTab, setActiveTab] = useState<TabKeyRating>('sliver');
 
+    const currentRankName = user?.rank?.currentRank?.name;
+
+    useEffect(() => {
+        setActiveTab(getTabByRankName(currentRankName));
+    }, [currentRankName]);
+
     const handleTabChange = (tab: TabKeyRating) => {
         setActiveTab(tab);
     
@@ -56,8 +62,6 @@ const RatingRegulations = () => {
     }, [])
 
     const activeRankData = rankData?.find((rank) => rank.name === getTabRankName(activeTab));
-
-    const currentRankName = user?.rank?.currentRank?.name;
     const rankBackground = getRankBackground(currentRankName);
     return (
         <div className='flex flex-col'>
@@ -143,11 +147,11 @@ const RatingRegulations = () => {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeTab}
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -16 }}
-                                transition={{ duration: 0.25, ease: "easeOut" }}
-                                className="w-full min-h-[500px] rounded-[8px]"
+                                initial={{ opacity: 0, y: 16, height: 0 }}
+                                animate={{ opacity: 1, y: 0, height: "auto" }}
+                                exit={{ opacity: 0, y: -16, height: 0 }}
+                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                                className="w-full rounded-[8px] overflow-hidden"
                             >
                                 <RankTabContent 
                                     privileges={activeRankData?.privileges || ""}
