@@ -168,7 +168,7 @@ const ResultSearch = ({
 
           {data?.length > 0 && (
             <Link
-              href={`/product-list/${encodeURIComponent(kw)}`}
+              href={`/product-list?kw=${encodeURIComponent(kw)}`}
               className="md:text-sm text-xs flex items-center justify-center gap-2 border-t border-[#F1F1F1] px-4 py-3"
             >
               <p className="cursor-pointer font-medium text-[#EB5E25]">

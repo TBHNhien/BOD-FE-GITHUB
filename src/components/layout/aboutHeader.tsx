@@ -74,7 +74,7 @@ export default function AboutHeader() {
         } catch (error) {
             console.error("Native bridge error:", error);
         }
-        router.push("/product-list/tat-ca");
+        router.push("/product-list?category=tat-ca");
     };
 
     const handleNavClick = (id: string) => {

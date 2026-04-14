@@ -10,8 +10,8 @@ interface CategoryItem {
   slug: string;
 }
 interface Props {
-  selectedSlug?: string;
-  onChangeCategory?: (slug: string, name: string) => void;
+  selectedSlugs?: string[];
+  onChangeCategory?: (slugs: string[], names: string[]) => void;
 }
 
 const ALL_CATEGORY: CategoryItem = {
@@ -22,7 +22,7 @@ const ALL_CATEGORY: CategoryItem = {
 
 export default function CategoryFilter(props: Props) {
   const { 
-    selectedSlug = "tat-ca", 
+    selectedSlugs = ["tat-ca"], 
     onChangeCategory 
   } = props;
   const { data: response } = useGetApiCategoryQuery();
@@ -35,31 +35,70 @@ export default function CategoryFilter(props: Props) {
   if (!categories.length) 
     return null;
 
+  const selectedSet = new Set(selectedSlugs);
+
+  const handleToggleCategory = (category: CategoryItem) => {
+    if (category.slug === "tat-ca") {
+      onChangeCategory?.(["tat-ca"], [ALL_CATEGORY.name]);
+      return;
+    }
+
+    const nextSet = new Set(selectedSlugs.filter((item) => item !== "tat-ca"));
+    if (nextSet.has(category.slug)) {
+      nextSet.delete(category.slug);
+    } else {
+      nextSet.add(category.slug);
+    }
+
+    const nextSlugs = Array.from(nextSet);
+    if (nextSlugs.length === 0) {
+      onChangeCategory?.(["tat-ca"], [ALL_CATEGORY.name]);
+      return;
+    }
+
+    const nameLookup = new Map(categories.map((item) => [item.slug, item.name]));
+    const nextNames = nextSlugs.map((slug) => nameLookup.get(slug) ?? slug);
+    onChangeCategory?.(nextSlugs, nextNames);
+  };
+
   return (
     <div className="w-full rounded-[8px] bg-white p-5 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
       <h3 className="text-base font-bold text-[#0A0A0A]">Danh mục</h3>
 
       <div className="mt-6 flex flex-col gap-6">
         {categories.map((category) => {
-          const checked = selectedSlug === category.slug;
+          const checked =
+            category.slug === "tat-ca"
+              ? selectedSet.has("tat-ca") || selectedSet.size === 0
+              : selectedSet.has(category.slug);
 
           return (
-            <label
+            <div
               key={category.slug}
               className="flex items-start gap-2 cursor-pointer"
-              onClick={() => onChangeCategory?.(category.slug, category.name)}
             >
               <div className="shrink-0">
                 <CustomCheckbox
                   checked={checked}
-                  onCheckedChange={() => onChangeCategory?.(category.slug, category.name)}
+                  onCheckedChange={() => handleToggleCategory(category)}
                 />
               </div>
 
-              <span className="flex-1 text-sm leading-[16px] text-[#262626] break-words font-medium">
+              <span
+                className="flex-1 text-sm leading-[16px] text-[#262626] break-words font-medium"
+                role="button"
+                tabIndex={0}
+                onClick={() => handleToggleCategory(category)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handleToggleCategory(category);
+                  }
+                }}
+              >
                 {category.name}
               </span>
-            </label>
+            </div>
           );
         })}
       </div>

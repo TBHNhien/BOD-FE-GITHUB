@@ -1,22 +1,31 @@
 "use client";
-import { getProductList, getProductListSlug } from '@/actions/product';
+
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { getProductListSlug } from '@/actions/product';
+import { appImages } from '@/constants/appInfo';
+import { SORT_TAGS } from '@/constants/data';
+import { useIsMobile } from '@/hook/useIsMobile';
+import { ProductInterface } from '@/interface/product';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+
+
+
+import { Button } from '@/components/ui/button';
 import CategoryFilter from '@/components/categoryFilter/CategoryFilter';
 import MobileCategoryFilterSheet from '@/components/categoryFilter/MobileCategoryFilterSheet';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
 import TagSelector from '@/components/tag/TagSelector';
-import { Button } from '@/components/ui/button';
-import { appImages } from '@/constants/appInfo';
-import { ProductsCampaign, SORT_TAGS } from '@/constants/data';
-import { useIsMobile } from '@/hook/useIsMobile';
-import { ProductInterface } from '@/interface/product';
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+
+
+
+
 
 interface Props {
-    slug: string
+    categoryParam?: string
+    keywordParam?: string
 }
 
 type ProductParams = {
@@ -25,27 +34,59 @@ type ProductParams = {
 }
 
 const ProductList = (props: Props) => {
-    const { slug } = props;
+    const { categoryParam, keywordParam } = props;
     const router = useRouter();
-    const [isPending, startTransition] = useTransition();
+    const [, startTransition] = useTransition();
     const searchParams = useSearchParams();
     const currentSort = searchParams.get("sort");
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const isMobile = useIsMobile();
 
+    const normalizedCategorySlugs = useMemo(() => {
+      if (!categoryParam) return ['tat-ca']
+
+      const arr = categoryParam
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean)
+
+      return arr.length > 0 ? arr : ['tat-ca']
+    }, [categoryParam])
+    const activeCategorySlug = normalizedCategorySlugs[0];
+    const keyword = useMemo(() => (keywordParam ?? "").trim(), [keywordParam]);
+    const productTag = useMemo(() => {
+        switch (currentSort) {
+            case "best_seller":
+                return "BestSeller";
+            case "newest":
+                return "Newest";
+            case "price_desc":
+                return "DecreasePrices";
+            case "price_asc":
+                return "IncreasePrices";
+            default:
+                return undefined;
+        }
+    }, [currentSort]);
+    const categoryApiParam = useMemo(() => {
+        if (normalizedCategorySlugs.includes("tat-ca")) {
+            return undefined;
+        }
+
+        return normalizedCategorySlugs.join(",");
+    }, [normalizedCategorySlugs]);
 
     const PAGE_SIZE = 8;
     const [products, setProducts] = useState<ProductInterface[]>([]);
     const [loading, setLoading] = useState(false);
-    const [hasFetched, setHasFetched] = useState(false);
-    const [categoryId, setCategoryId] = useState< number | null >(null);
     const [total, setTotal] = useState(undefined);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
-    const [categoryName, setCategoryName] = useState(slug === "tat-ca" ? "Tất cả" : slug);
+    const [categoryName, setCategoryName] = useState(activeCategorySlug === "tat-ca" ? "Tất cả" : activeCategorySlug);
     const [openMobileFilter, setOpenMobileFilter] = useState(false);
 
     const isFetchingRef = useRef(false);
+
     const decodeSlugLabel = useCallback((value: string) => {
         try {
             return decodeURIComponent(value);
@@ -60,7 +101,14 @@ const ProductList = (props: Props) => {
         isFetchingRef.current = true;
         setLoading(true);
         try {
-            const res = await getProductListSlug(pageParam, PAGE_SIZE, slug);
+            const res = await getProductListSlug(
+                pageParam,
+                PAGE_SIZE,
+                categoryApiParam,
+                undefined,
+                keyword,
+                productTag
+            );
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;
 
@@ -69,13 +117,14 @@ const ProductList = (props: Props) => {
             setHasMore(pageParam * PAGE_SIZE < totalItems);
 
             setProducts((prev) => {
-            if (!append) 
+            if (!append) {
                 return items;
-            const merged = [...prev, ...items];
-                return merged.filter(
+            }
+            const merged = [...prev, ...items].filter(
                     (item, index, self) =>
                     index === self.findIndex((p) => p.id === item.id)
                 );
+                return merged;
             });
         } catch (error) {
             console.error("Fetch products failed:", error);
@@ -84,13 +133,26 @@ const ProductList = (props: Props) => {
             setLoading(false);
         }
     },
-    [slug]
+    [categoryApiParam, keyword, productTag]
   );
 
 
     useEffect(() => {
-        setCategoryName(slug === "tat-ca" ? "Tất cả" : decodeSlugLabel(slug));
-    }, [slug, decodeSlugLabel]);
+        if (keyword) {
+            setCategoryName(`${decodeSlugLabel(keyword)}`);
+            return;
+        }
+
+        if (normalizedCategorySlugs.includes("tat-ca")) {
+            setCategoryName("Tất cả");
+            return;
+        }
+
+        const formattedLabel = normalizedCategorySlugs
+            .map((item) => decodeSlugLabel(item))
+            .join(", ");
+        setCategoryName(formattedLabel);
+    }, [normalizedCategorySlugs, keyword, decodeSlugLabel]);
 
     useEffect(() => {
         setCrumb({
@@ -104,7 +166,7 @@ const ProductList = (props: Props) => {
         setHasMore(true);
 
         fetchProducts({ pageParam: 1, append: false });
-    }, [slug, fetchProducts]);
+    }, [categoryApiParam, fetchProducts]);
 
     const handleSeeMore = useCallback(() => {
         if (loading || !hasMore) 
@@ -116,25 +178,30 @@ const ProductList = (props: Props) => {
         });
     }, [loading, hasMore, page, fetchProducts]);
 
-    const handleChangeCategory = useCallback((nextSlug: string, nextName: string) => {
-        if (!nextSlug || nextSlug === slug) 
+    const handleChangeCategory = useCallback((nextSlugs: string[]) => {
+        if (nextSlugs.length === 0)
             return;
 
-        setCategoryName(nextName);
+        const normalizedNextSlugs = nextSlugs.includes("tat-ca") ? ["tat-ca"] : nextSlugs;
+        const currentCategoryParam = normalizedCategorySlugs.join(",");
+        const nextCategoryParam = normalizedNextSlugs.join(",");
+        if (currentCategoryParam === nextCategoryParam) {
+            return;
+        }
 
         const params = new URLSearchParams(searchParams.toString());
-        const queryString = params.toString();
+        params.set("category", nextCategoryParam);
 
         startTransition(() => {
-            router.replace(queryString ? `/product-list/${nextSlug}?${queryString}` : `/product-list/${nextSlug}`);
+            router.replace(`/product-list?${params.toString()}`);
         });
-    }, [router, slug, searchParams]);
+    }, [router, normalizedCategorySlugs, searchParams]);
 
     const handleSortChange = useCallback((value: string) => {
         const params = new URLSearchParams(searchParams.toString());
         params.set("sort", value);
-        router.replace(`/product-list/${slug}?${params.toString()}`);
-    }, [router, slug, searchParams]);
+        router.replace(`/product-list?${params.toString()}`);
+    }, [router, searchParams]);
 
     return (
         <>
@@ -144,7 +211,7 @@ const ProductList = (props: Props) => {
                     <div className='w-full gap-5 md:flex'>
                         <div className='w-[280px] hidden md:block'>
                             <CategoryFilter 
-                                selectedSlug={slug}
+                                selectedSlugs={normalizedCategorySlugs}
                                 onChangeCategory={handleChangeCategory}
                             />
                         </div>
@@ -174,6 +241,8 @@ const ProductList = (props: Props) => {
                                         tags={SORT_TAGS}
                                         value={currentSort}
                                         onChange={handleSortChange}
+                                        showCornerActive
+                                        iconCheck={appImages.iconCheck.src}
                                     />
                                 </div>
                             </div>
@@ -195,7 +264,7 @@ const ProductList = (props: Props) => {
             </div>
             <MobileCategoryFilterSheet
                 open={openMobileFilter}
-                selectedSlug={slug}
+                selectedSlugs={normalizedCategorySlugs}
                 onClose={() => setOpenMobileFilter(false)}
                 onApply={handleChangeCategory}
             />

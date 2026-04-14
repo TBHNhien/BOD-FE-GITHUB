@@ -13,9 +13,9 @@ interface CategoryItem {
 
 interface Props {
   open: boolean;
-  selectedSlug?: string;
+  selectedSlugs?: string[];
   onClose: () => void;
-  onApply: (slug: string, name: string) => void;
+  onApply: (slugs: string[], names: string[]) => void;
 }
 
 const ALL_CATEGORY: CategoryItem = {
@@ -25,7 +25,7 @@ const ALL_CATEGORY: CategoryItem = {
 };
 
 export default function MobileCategoryFilterSheet(props: Props) {
-  const { open, selectedSlug = "tat-ca", onClose, onApply } = props;
+  const { open, selectedSlugs = ["tat-ca"], onClose, onApply } = props;
   const { data: response } = useGetApiCategoryQuery();
 
   const categories = useMemo(() => {
@@ -33,11 +33,11 @@ export default function MobileCategoryFilterSheet(props: Props) {
     return [ALL_CATEGORY, ...dataCategories];
   }, [response]);
 
-  const [tempSlug, setTempSlug] = useState(selectedSlug);
+  const [tempSlugs, setTempSlugs] = useState<string[]>(selectedSlugs);
 
   useEffect(() => {
     if (open) {
-      setTempSlug(selectedSlug);
+      setTempSlugs(selectedSlugs);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -46,18 +46,36 @@ export default function MobileCategoryFilterSheet(props: Props) {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open, selectedSlug]);
-
-  const selectedCategory = useMemo(() => {
-    return categories.find((item) => item.slug === tempSlug) || ALL_CATEGORY;
-  }, [categories, tempSlug]);
+  }, [open, selectedSlugs]);
 
   const handleReset = () => {
-    setTempSlug("tat-ca");
+    setTempSlugs(["tat-ca"]);
+  };
+
+  const handleToggleCategory = (category: CategoryItem) => {
+    if (category.slug === "tat-ca") {
+      setTempSlugs(["tat-ca"]);
+      return;
+    }
+
+    const nextSet = new Set(tempSlugs.filter((item) => item !== "tat-ca"));
+    if (nextSet.has(category.slug)) {
+      nextSet.delete(category.slug);
+    } else {
+      nextSet.add(category.slug);
+    }
+
+    const nextSlugs = Array.from(nextSet);
+    setTempSlugs(nextSlugs.length > 0 ? nextSlugs : ["tat-ca"]);
   };
 
   const handleApply = () => {
-    onApply(selectedCategory.slug, selectedCategory.name);
+    const normalizedSlugs =
+      tempSlugs.length === 0 || tempSlugs.includes("tat-ca") ? ["tat-ca"] : tempSlugs;
+    const nameLookup = new Map(categories.map((item) => [item.slug, item.name]));
+    const normalizedNames = normalizedSlugs.map((slug) => nameLookup.get(slug) ?? slug);
+
+    onApply(normalizedSlugs, normalizedNames);
     onClose();
   };
 
@@ -96,25 +114,38 @@ export default function MobileCategoryFilterSheet(props: Props) {
 
             <div className="flex flex-col gap-4">
               {categories.map((category) => {
-                const checked = tempSlug === category.slug;
+                const checked =
+                  category.slug === "tat-ca"
+                    ? tempSlugs.includes("tat-ca") || tempSlugs.length === 0
+                    : tempSlugs.includes(category.slug);
 
                 return (
-                  <label
+                  <div
                     key={category.slug}
                     className="flex cursor-pointer items-start gap-3"
-                    onClick={() => setTempSlug(category.slug)}
                   >
                     <div className="shrink-0 pt-[1px]">
                       <CustomCheckbox
                         checked={checked}
-                        onCheckedChange={() => setTempSlug(category.slug)}
+                        onCheckedChange={() => handleToggleCategory(category)}
                       />
                     </div>
 
-                    <span className="flex-1 break-words text-[16px] font-medium leading-[24px] text-[#262626]">
+                    <span
+                      className="flex-1 break-words text-[16px] font-medium leading-[24px] text-[#262626]"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => handleToggleCategory(category)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          handleToggleCategory(category);
+                        }
+                      }}
+                    >
                       {category.name}
                     </span>
-                  </label>
+                  </div>
                 );
               })}
             </div>
