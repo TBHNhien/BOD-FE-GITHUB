@@ -15,14 +15,15 @@ import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import OrderTabs, { TabKey } from './OrderTabs';
 import PaginationCustom from '@/components/pagination/PaginationCustom';
 
 const OrderList = () => {
   const router = useRouter();
+  const searchParam = useSearchParams();
   const dispatch = useDispatch<AppDispatch>();
   const [pagination, setPagination] = useState({
     page: 1,
@@ -143,11 +144,32 @@ const OrderList = () => {
       }, remain);
     }
   };
+  useEffect(() => {
+    const tab = searchParam.get("orderTab") as TabKey | null;
+
+    const nextTab: TabKey =
+      tab && TAB_TO_API_STATUS[tab] !== undefined ? tab : 'all';
+
+    setActiveTab(nextTab);
+  }, [searchParam]);
 
   useEffect(() => {
     const normalizedCode = debouncedValue.trim();
-    fetchOrder(normalizedCode || undefined, true, activeTab);
-  }, [debouncedValue, pagination.page, pagination.size, activeTab]);
+
+    const status = TAB_TO_API_STATUS[activeTab];
+    const formatStatus =
+      status === TAB_TO_API_STATUS.shipping
+        ? `${status},PickedUp`
+        : status;
+
+    fetchOrder(
+      normalizedCode || undefined,
+      true,
+      activeTab === 'all' ? undefined : formatStatus
+    );
+  }, [activeTab, debouncedValue, pagination.page, pagination.size]);
+
+
 
   const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value.toUpperCase();
@@ -188,13 +210,15 @@ const OrderList = () => {
   }, [pagination.page]);
 
   const handleTabChange = (tab: TabKey) => {
-    setActiveTab(tab);
-    setExpandedOrders({});
+    const params = new URLSearchParams(searchParam.toString());
+    params.set('tab', 'orders');
+    params.set('orderTab', tab);
 
     setPagination((prev) => ({
       ...prev,
       page: 1,
     }));
+    router.push(`/account?${params.toString()}`);
   };
 
   const renderItemPrice = (item: any) => {
