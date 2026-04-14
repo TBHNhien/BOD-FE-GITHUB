@@ -110,7 +110,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container2}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 2"
-              priority
               height={324}
               width={576}
             />
@@ -139,7 +138,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container3}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 3"
-              priority
               height={324}
               width={576}
             />
@@ -155,7 +153,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container4}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 4"
-              priority
               height={383}
               width={576}
             />
@@ -170,7 +167,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container5}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 5"
-              priority
               height={383}
               width={576}
             />
@@ -187,7 +183,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container6}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 6"
-              priority
               height={383}
               width={576}
             />
@@ -202,7 +197,6 @@ const Content22 = () => {
             <Image
               src={appImages.blog22Container7}
               alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 7"
-              priority
               height={324}
               width={576}
             />
@@ -263,7 +257,6 @@ const Content22 = () => {
           <Image
             src={appImages.image9Blog11}
             alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 10"
-            priority
             height={345}
             width={576}
           />
