@@ -313,7 +313,7 @@ const Checkout = () => {
 
     try {
       setIsLoadingVoucher(true);
-      await dispatch(applyVoucherAsync({ voucher: value }));
+      await dispatch(applyVoucherAsync({ voucher: value })).unwrap();
       showCustomToast({
         message: 'Thêm voucher thành công',
         type: 'success',
