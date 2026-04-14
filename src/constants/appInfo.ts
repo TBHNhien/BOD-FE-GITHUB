@@ -405,6 +405,9 @@ import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.web
 import image13Blog11 from "@/public/images/content/news/blog11/image13Blog11.webp";
 import image14Blog11 from "@/public/images/content/news/blog11/image14Blog11.webp";
 
+import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
+import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -823,6 +826,8 @@ const appImages = {
     image12Blog11,
     image13Blog11,
     image14Blog11,
+    blog24Banner,
+    blog24Container1,
     
 
 }
