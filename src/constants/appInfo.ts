@@ -405,6 +405,15 @@ import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.web
 import image13Blog11 from "@/public/images/content/news/blog11/image13Blog11.webp";
 import image14Blog11 from "@/public/images/content/news/blog11/image14Blog11.webp";
 
+import blog22Banner from "@/public/images/content/news/blog22/banner.webp";
+import blog22Container1 from "@/public/images/content/news/blog22/container1.webp";
+import blog22Container2 from "@/public/images/content/news/blog22/container2.webp";
+import blog22Container3 from "@/public/images/content/news/blog22/container3.webp";
+import blog22Container4 from "@/public/images/content/news/blog22/container4.webp";
+import blog22Container5 from "@/public/images/content/news/blog22/container5.webp";
+import blog22Container6 from "@/public/images/content/news/blog22/container6.webp";
+import blog22Container7 from "@/public/images/content/news/blog22/container7.webp";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -823,6 +832,14 @@ const appImages = {
     image12Blog11,
     image13Blog11,
     image14Blog11,
+    blog22Banner,
+    blog22Container1,
+    blog22Container2,
+    blog22Container3,
+    blog22Container4,
+    blog22Container5,
+    blog22Container6,
+    blog22Container7,
     
 
 }
