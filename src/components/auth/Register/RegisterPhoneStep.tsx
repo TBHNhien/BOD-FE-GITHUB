@@ -135,7 +135,8 @@ export default function RegisterPhoneStep(props:Props) {
                         font-medium text-sm"
                     disabled={!form.formState.isValid}
                 >
-                    {loading ? "Đang gửi..." : "Gửi mã xác thực"}
+                    {/* {loading ? "Đang gửi..." : "Gửi mã xác thực"} */}
+                    {loading ? "Tiếp tục..." : "Tiếp tục"}
                 </Button>
                 </form>
             </Form>
