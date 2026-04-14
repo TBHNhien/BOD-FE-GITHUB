@@ -2,6 +2,15 @@ import { createAxiosServerSide } from "@/apis/axiosServer"
 import callApi from "@/apis/handleApi";
 import { ApiRouters } from "@/constants/api-routes";
 
+type ProductTag =
+    | "Unknown"
+    | "BestSeller"
+    | "Promote"
+    | "Suggestion"
+    | "Newest"
+    | "DecreasePrices"
+    | "IncreasePrices";
+
 const getProductDetail = async(slug: string) => {
     const url = `${ApiRouters.PRODUCT}/${slug}`
     const axiosServer = createAxiosServerSide();
@@ -36,7 +45,9 @@ const getProductListSlug = async (
     page: number,
     pageSize: number,
     categorySlug?: string,
-    promotionSlug?: string
+    promotionSlug?: string,
+    keyword?: string,
+    productTag?: ProductTag
 ) => {
     const params = new URLSearchParams({
         Page: String(page),
@@ -51,6 +62,14 @@ const getProductListSlug = async (
 
     if (promotionSlug?.trim()) {
         params.append("PromotionSlug", promotionSlug.trim());
+    }
+
+    if (keyword?.trim()) {
+        params.append("Keyword", keyword.trim());
+    }
+
+    if (productTag) {
+        params.append("ProductTag", productTag);
     }
 
     const url = `${ApiRouters.PRODUCT}?${params.toString()}`;

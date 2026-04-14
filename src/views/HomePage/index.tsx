@@ -10,10 +10,14 @@ import { ProductInterface } from "@/interface/product";
 import { PromotionInterface } from "@/interface/promotion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Banner from "./components/Banner";
+import { getBanners } from "@/actions/common";
+import { BannerInterface } from "@/interface/banner";
 
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
   const [products, setProducts] = useState<ProductInterface[]>([]);
+  const [banners, setBanners] = useState<BannerInterface[]>([]);
+  const [bannerLoading, setBannerLoading] = useState(true);
 
   const [loadingPromotions, setLoadingPromotions] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState(false);
@@ -52,8 +56,22 @@ export default function HomePage() {
         setLoadingPromotions(false);
       }
     };
-
     fetchPromotions();
+  }, []);
+
+  useEffect(() => {
+    const fetchBanners = async () => {
+      try {
+        const res = await getBanners();
+        setBanners(res?.data?.items ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setBannerLoading(false);
+      }
+    };
+
+    fetchBanners();
   }, []);
 
   useEffect(() => {
@@ -102,7 +120,7 @@ export default function HomePage() {
     <>
       <main className="w-full bg-[#FFF8F5] min-h-screen">
         <section id="banner">
-          <Banner />
+          <Banner data={banners} loading={bannerLoading}/>
         </section>
         <div className="flex flex-col gap-10 pt-2 md:pt-6">
           <div className="container-page flex flex-col gap-6">

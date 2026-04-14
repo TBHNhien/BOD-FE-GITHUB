@@ -45,8 +45,8 @@ const NewsContainer = (props: Props) => {
                 time={bannerTime}
                 role={bannerRole}
             />
-            <div className='min-h-[100vh] container-page my-3 flex flex-col md:flex-row gap-2'>
-                <div className='flex-1 min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
+            <div className='min-h-[100vh] container-page my-3 flex flex-col lg:flex-row gap-2 justify-center'>
+                <div className='lg:max-w-[640px] min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
                     <div>
                         {children}
                     </div>
@@ -98,21 +98,23 @@ const NewsContainer = (props: Props) => {
                         </div>
                     </div> */}
                 </div>
-                <div className='w-full md:w-[28%]'>
+                <div className='lg:max-w-[400px]'>
                     <div className='bg-white w-full rounded-[8px] flex flex-col'>
                         <div className='h-[56px] w-full border-b p-4'>
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
-                        <div className='w-full p-4 flex flex-col gap-3'>
+                        <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
                             {News_Mocks.map((item) => (
                                 <div 
-                                    className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] h-[112px] transition-transform duration-200 hover:scale-[1.02]'
+                                    className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
                                     key={item.id}
                                 >
-                                    <div className='w-[40%]'>
+                                    <div>
                                         <Image 
                                             src={item.images}
                                             alt='img-related'
+                                            width={110}
+                                            height={73}
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>

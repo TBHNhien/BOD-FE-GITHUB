@@ -94,11 +94,16 @@ const Infrastructure = () => {
                 </motion.div>
 
                 <div className='w-full lg:w-[30%] relative'>
-                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[135px] lg:-right-[100px]">
-                        <img
-                            src={appImages.sun.src}
+                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[135px] lg:-right-[100px] 
+                        w-[208px] h-[208px] lg:w-[408px] lg:h-[408px]"> 
+                        <Image
+                            src={appImages.sun}
                             alt="sun"
-                            className="w-[208px] h-[208px] lg:w-[408px] lg:h-[408px] animate-spin-slow "
+                            fill
+                            priority
+                            quality={90}
+                            sizes="(max-width: 1024px) 208px, 408px"
+                            className="animate-spin-slow object-contain"
                         />
                     </div>
                     <div className='relative z-10 lg:absolute lg:top-0 lg:right-0 flex flex-col my-3 items-end container-page'>

@@ -282,6 +282,10 @@ const Checkout = () => {
       }
     } catch (error) {
       console.log(error);
+      showCustomToast({
+        message: error || "Mua hàng thất bại",
+        type: 'error',
+      });
     }
   };
 
@@ -313,7 +317,7 @@ const Checkout = () => {
 
     try {
       setIsLoadingVoucher(true);
-      await dispatch(applyVoucherAsync({ voucher: value }));
+      await dispatch(applyVoucherAsync({ voucher: value })).unwrap();
       showCustomToast({
         message: 'Thêm voucher thành công',
         type: 'success',
@@ -370,12 +374,12 @@ const Checkout = () => {
                             height={20}
                           />
                           <p className="text-base font-bold text-[#0A0A0A]">
-                            {user.fullName || ''}
+                            {user.defaultAddress.receiverName || ''}
                           </p>
                         </div>
                         <p className="text-[#E5E5E5] hidden md:block">|</p>
                         <p className="text-sm font-normal text-[#737373]">
-                          (+84) {user.phone || ''}
+                          (+84) {user.defaultAddress.phone || ''}
                         </p>
                       </div>
                       <ChevronRight width={20} height={20} />
@@ -573,7 +577,7 @@ const Checkout = () => {
 
       <VoucherModal
         isOpen={isVoucherOpen}
-        appliedCouponCode={data?.voucher?.code}
+        appliedCouponCode={currentData?.voucher?.code}
         onClickCoupon={(val) => {
           handleAddVoucher(val);
           setIsVoucherOpen((prev) => !prev);

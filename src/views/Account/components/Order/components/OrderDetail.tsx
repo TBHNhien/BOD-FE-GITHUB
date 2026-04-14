@@ -5,7 +5,7 @@ import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
-import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, UNPAID } from '@/constants/order';
+import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { formatVnPhoneForDisplay } from '@/lib/utils';
@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import ProductOrder from './ProductOrder';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackEvent } from '@/lib/analytics/tracker';
+import CustomerInfoItem from './CustomerInfoItem';
 
 const OrderDetail = () => {
     const router = useRouter();
@@ -213,7 +214,7 @@ const OrderDetail = () => {
                     </div>
                 </div>
             </div>
-            {order.payment.status.toLowerCase() === UNPAID && (
+            {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                 <div className='p-4'>
                     <div className='w-full border border-[#FACC15] bg-[#FEFCE8] py-3 px-4 flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between rounded-[8px]'>
                         <p className="w-full md:w-[50%] text-sm font-medium text-[#0A0A0A]">
@@ -240,33 +241,9 @@ const OrderDetail = () => {
             <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
                 <div className='w-full md:w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
                     <h3 className='font-bold text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
-                    <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-5 h-5'>
-                            <Image 
-                                src={appImages.userCart}
-                                alt='icon-calendar'
-                            />
-                        </div>
-                        <p className='text-base font-normal text-[#737373]'>{order.shipping.fullName}</p>
-                    </div>
-                    <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-5 h-5'>
-                            <Image 
-                                src={appImages.phoneCart}
-                                alt='icon-calendar'
-                            />
-                        </div>
-                        <p className='text-base font-normal text-[#737373]'>(+84) {formatVnPhoneForDisplay(order.shipping.phone)}</p>
-                    </div>
-                    <div className='flex ml-1 items-center gap-3'>
-                        <div className='w-6 h-6'>
-                            <Image 
-                                src={appImages.mapCart}
-                                alt='icon-calendar'
-                            />
-                        </div>
-                        <p className='text-base font-normal text-[#737373]'>{order.shipping.address}</p>
-                    </div>
+                    <CustomerInfoItem icon={appImages.userCart} text={order.shipping.fullName} />
+                    <CustomerInfoItem icon={appImages.phoneCart} text={order.shipping.phone} />
+                    <CustomerInfoItem icon={appImages.mapCart} text={order.shipping.address} />
                 </div>
                 <div className='w-full md:w-[50%] rounded-[12px] p-5 md:min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
                     <h3 className='font-bold text-lg text-[#0A0A0A]'>Thanh toán</h3>
