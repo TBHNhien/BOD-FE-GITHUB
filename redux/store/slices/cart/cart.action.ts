@@ -7,6 +7,7 @@ import { RootState } from "../../store";
 import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading } from "./cat.reducer";
 import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
+import { ERROR_CODE } from "@/constants/error";
 
 interface CartPayload {
     productId: number;
@@ -520,7 +521,13 @@ export const applyVoucherAsync = createAsyncThunk<
             success: true
         };
         } catch (error: any) {
+            const firstError = error?.errors?.[0];
+            if (firstError?.code === ERROR_CODE.CODE_UNAVAILABLE) {
+                return rejectWithValue("Voucher hết lượt sử dụng");
+            }
+            
             return rejectWithValue(
+                firstError?.message ||
                 error?.response?.data?.message ||
                 error?.message ||
                 "Áp dụng voucher thất bại"
