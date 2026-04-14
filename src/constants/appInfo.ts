@@ -381,6 +381,8 @@ import blog9Container12 from "@/public/images/content/news/blog9/container12.web
 import bannerBlog10 from "@/public/images/content/news/blog10/bannerBlog10.webp";
 import image1Blog10 from "@/public/images/content/news/blog10/image1Blog10.webp";
 import image2Blog10 from "@/public/images/content/news/blog10/image2Blog10.webp";
+import image3Blog10 from "@/public/images/content/news/blog10/image3Blog10.webp";
+import image4Blog10 from "@/public/images/content/news/blog10/image4Blog10.webp";
 import bannerBlog12 from "@/public/images/content/news/blog12/bannerBlog12.webp";
 import image1Blog12 from "@/public/images/content/news/blog12/image1Blog12.webp";
 import blog3bgcontent1 from"@/public/images/content/news/content3/bgcontent1.webp";
@@ -801,6 +803,8 @@ const appImages = {
     bannerBlog10,
     image1Blog10,
     image2Blog10,
+    image3Blog10,
+    image4Blog10,
     bannerBlog12,
     image1Blog12,
     blog3bgcontent1,

@@ -14,8 +14,8 @@ const Content10 = () => {
       bannerRole=""
     >
       <div className="flex flex-col">
-        <div className="flex flex-col md:gap-4 gap-2 border-b border-[#EB5E25] md:p-8 px-3 py-4">
-          <h1 className="md:text-[36px] text-xl md:font-extrabold font-[700] uppercase md:leading-10 leading-7 text-[#0A0A0A]">
+        <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
+          <h1 className="text-xl font-[700] uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:font-extrabold md:leading-10">
             MEBI FARM KHẲNG ĐỊNH VỊ THẾ TIÊN PHONG TRONG QUẢN LÝ AN TOÀN THỰC
             PHẨM NGÀNH TRỨNG
           </h1>
@@ -42,41 +42,50 @@ const Content10 = () => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:gap-6 gap-4 p-4">
+        <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-8">
+          <div className="flex flex-col gap-4">
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
+              TP.HCM, ngày 08/10/2025 - Trong khuôn khổ Triển lãm quốc tế
+              Vietstock 2025, ông Nguyễn Văn Ngà - Phó Tổng Giám đốc Mebi Farm -
+              sẽ có buổi chia sẻ chuyên đề về chủ đề “Quản lý an toàn thực phẩm
+              trong sản xuất trứng” vào lúc 14h00 đến 14h30.
+            </p>
+            <Image
+              src={appImages.image3Blog10}
+              alt="Mebi Farm tại sự kiện"
+              className="rounded-[8px] object-cover"
+            />
 
-          <div className="flex w-full flex-col-reverse gap-[16px] md:flex-row ">
-            <div className="flex flex-1 flex-col gap-[16px] text-justify">
-              <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5 text-[#0A0A0A] ">
-                TP.HCM, ngày 08/10/2025 - Trong khuôn khổ Triển lãm quốc tế
-                Vietstock 2025, ông Nguyễn Văn Ngà - Phó Tổng Giám đốc Mebi Farm
-                - sẽ có buổi chia sẻ chuyên đề về chủ đề “Quản lý an toàn thực
-                phẩm trong sản xuất trứng” vào lúc 14h00 đến 14h30. Sự kiện hứa
-                hẹn thu hút sự quan tâm đặc biệt từ giới chuyên môn, các doanh
-                nghiệp và cơ quan quản lý trong ngành chăn nuôi - thực phẩm.
-              </p>
-              <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5 text-[#0A0A0A] ">
-                Hiện nay, ông Nguyễn Văn Ngà đang trực tiếp điều hành hệ thống
-                trang trại gà đẻ công nghệ cao Mebi Farm với quy mô lên tới 1,2
-                triệu con gà đẻ và 400.000 con gà hậu bị. Mỗi ngày, hệ thống
-                cung ứng ra thị trường trung bình hơn 1 triệu quả trứng sạch,
-                đạt tiêu chuẩn Nhật Bản. Đây là một trong những mô hình chăn
-                nuôi khép kín, tự động hóa toàn diện và có khả năng truy xuất
-                nguồn gốc cùng quy trình kiểm soát chất lượng nghiêm ngặt hàng
-                đầu Việt Nam.
-              </p>
-            </div>
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
+              Sự kiện hứa hẹn thu hút sự quan tâm đặc biệt từ giới chuyên môn,
+              các doanh nghiệp và cơ quan quản lý trong ngành chăn nuôi - thực
+              phẩm.
+            </p>
 
-            <div className="flex flex-1 flex-col items-center md:gap-4 gap-2 justify-center">
-              <Image
-                src={appImages.image1Blog10}
-                alt="Mebi Farm tại sự kiện"
-                className="rounded-[8px] object-cover"
-              />
+            <Image
+              src={appImages.image1Blog10}
+              alt="Mebi Farm tại sự kiện"
+              className="rounded-[8px] object-cover"
+            />
 
-              <p className="flex justify-center text-center md:text-[14px] text-xs font-normal italic md:leading-5 leading-4">
-                Trứng gà hồng Pinky Egg của Mebi Farm được giới thiệu tại triển lãm Vietstock 2025. Ảnh: Nguyễn Thủy.
-              </p>
-            </div>
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
+              Văn Ngà đang trực tiếp điều hành hệ thống trang trại gà đẻ công
+              nghệ cao Mebi Farm với quy mô lên tới 1,2 triệu con gà đẻ và
+              400.000 con gà hậu bị. Mỗi ngày, hệ thống cung ứng ra thị trường
+              trung bình hơn 1 triệu quả trứng sạch, đạt tiêu chuẩn Nhật Bản.{' '}
+            </p>
+
+            <Image
+              src={appImages.image4Blog10}
+              alt="Mebi Farm tại sự kiện"
+              className="rounded-[8px] object-cover"
+            />
+
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
+              Đây là một trong những mô hình chăn nuôi khép kín, tự động hóa
+              toàn diện và có khả năng truy xuất nguồn gốc cùng quy trình kiểm
+              soát chất lượng nghiêm ngặt hàng đầu Việt Nam.{' '}
+            </p>
           </div>
 
           <div>
@@ -87,8 +96,8 @@ const Content10 = () => {
             />
           </div>
 
-          <div className="flex flex-1 flex-col md:gap-4 gap-2">
-            <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5 text-[#0A0A0A]">
+          <div className="flex flex-1 flex-col gap-2 md:gap-4">
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
               Trong 30 phút chia sẻ, ông Ngà sẽ tập trung vào 4 nội dung cốt lõi
               về chuỗi quản lý an toàn thực phẩm (ATTP) tại Mebi Farm:
             </p>
@@ -96,7 +105,7 @@ const Content10 = () => {
             <ul className="flex flex-col">
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <div className='md:text-base md:leading-6 text-sm leading-5'>
+                <div className="text-sm leading-5 md:text-base md:leading-6">
                   <p className="font-bold text-[#EB5E25]">
                     Thế nào là thực phẩm an toàn?
                   </p>
@@ -109,7 +118,7 @@ const Content10 = () => {
 
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <div className='md:text-base md:leading-6 text-sm leading-5'>
+                <div className="text-sm leading-5 md:text-base md:leading-6">
                   <p className="font-bold text-[#EB5E25]">
                     Quản lý ATTP tại nông trại Mebi Farm
                   </p>
@@ -122,7 +131,7 @@ const Content10 = () => {
 
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <div className='md:text-base md:leading-6 text-sm leading-5'>
+                <div className="text-sm leading-5 md:text-base md:leading-6">
                   <p className="font-bold text-[#EB5E25]">
                     Quản lý ATTP tại nhà máy xử lý và đóng gói trứng
                   </p>
@@ -135,7 +144,7 @@ const Content10 = () => {
 
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <div className='md:text-base md:leading-6 text-sm leading-5'>
+                <div className="text-sm leading-5 md:text-base md:leading-6">
                   <p className="font-bold text-[#EB5E25]">
                     Khuyến nghị bảo quản, vận chuyển và sử dụng
                   </p>
@@ -147,22 +156,22 @@ const Content10 = () => {
               </li>
             </ul>
 
-            <p className="md:text-base md:leading-6 text-sm leading-5">
+            <p className="text-sm leading-5 md:text-base md:leading-6">
               Sự kiện là minh chứng cho cam kết của Mebi Farm trong việc bảo vệ
               sức khỏe cộng đồng, đồng thời khẳng định vị thế tiên phong thúc
               đẩy nền nông nghiệp sạch, trách nhiệm và bền vững tại Việt Nam.
             </p>
           </div>
 
-          <div className="flex flex-col md:gap-4 gap-2">
-            <h3 className="md:text-xl text-sm font-bold uppercase md:leading-7 leading-5 text-[#EB5E25]">
+          <div className="flex flex-col gap-2 md:gap-4">
+            <h3 className="text-sm font-bold uppercase leading-5 text-[#EB5E25] md:text-xl md:leading-7">
               THÔNG TIN VỀ BUỔI CHIA SẺ
             </h3>
 
             <ul className="flex flex-col gap-2">
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5">
+                <p className="text-sm font-normal leading-5 md:text-[16px] md:leading-[24px]">
                   <span className="font-bold text-[#EB5E25]">Thời gian:</span>{' '}
                   <span className="font-bold">
                     14h00 – 14h30, ngày 08/10/2025
@@ -172,17 +181,18 @@ const Content10 = () => {
 
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5">
+                <p className="text-sm font-normal leading-5 md:text-[16px] md:leading-[24px]">
                   <span className="font-bold text-[#EB5E25]">Địa điểm: </span>
                   <span className="font-bold">
-                    Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC) - 799 Nguyễn Văn Linh, P. Tân Phú, Q.7, TP. Hồ Chí Minh
+                    Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC) - 799 Nguyễn
+                    Văn Linh, P. Tân Phú, Q.7, TP. Hồ Chí Minh
                   </span>
                 </p>
               </li>
 
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-2 w-2 min-w-[8px] rounded-full bg-[#EB5E25]" />
-                <p className="md:text-[16px] text-sm font-normal md:leading-[24px] leading-5">
+                <p className="text-sm font-normal leading-5 md:text-[16px] md:leading-[24px]">
                   <span className="font-bold text-[#EB5E25]">Khu vực: </span>
                   <span className="font-bold">
                     Nhà A – EGGCELLENT THEATRE, gian hàng A.M14
@@ -191,7 +201,7 @@ const Content10 = () => {
               </li>
             </ul>
 
-            <p className="md:text-base md:leading-6 text-sm leading-5">
+            <p className="text-sm leading-5 md:text-base md:leading-6">
               Đặc biệt, tại gian hàng trưng bày, khách tham quan sẽ có cơ hội
               trải nghiệm miễn phí trứng gà thuần chay Pinky Egg. Đây là sản
               phẩm lần đầu tiên ra mắt tại Vietstock, đánh dấu bước tiến mới
@@ -199,7 +209,7 @@ const Content10 = () => {
             </p>
 
             <div>
-              <p className="flex justify-center text-center font-bold md:text-base md:leading-6 text-sm leading-5 text-[#EB5E25]">
+              <p className="flex justify-center text-center text-sm font-bold leading-5 text-[#EB5E25] md:text-base md:leading-6">
                 MEBI FARM HÂN HẠNH ĐÓN TIẾP QUÝ KHÁCH HÀNG, QUÝ ĐỐI TÁC ĐẾN THAM
                 QUAN VÀ CÙNG ĐỒNG HÀNH VÌ MỘT NGÀNH CHĂN NUÔI AN TOÀN – BỀN
                 VỮNG!
