@@ -33,7 +33,7 @@ const whyChooseItems = [
 
 const WhyChoosePinky = () => {
     return (
-        <div className="mx-auto mb-6 p-3 md:p-4 flex max-w-[852px] flex-col justify-center rounded-[8px] bg-gradient-to-r from-[#EB5E25] to-[#FDB78C] md:min-h-[200px]">
+        <div className="mx-auto mb-6 p-3 md:p-4 flex max-w-[852px] flex-col gap-3 justify-center rounded-[8px] bg-gradient-to-r from-[#EB5E25] to-[#FDB78C] md:min-h-[200px]">
             <h3 className="text-center font-nunito text-sm font-bold leading-5 text-white md:text-base md:leading-6">
                 Tại sao chọn Pinky Egg?
             </h3>

@@ -39,6 +39,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "demo-api.mebifarm.vn",
       },
+      {
+        protocol: "https",
+        hostname: "api-mebifarm.mebisoft.vn",
+      },
     ]
   }
 }

@@ -13,7 +13,7 @@ import { appImages } from '@/constants/appInfo';
 import { OrderType } from '@/constants/order';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { Coupon } from '@/interface/coupon';
-import { formatPrice, getTransportIcon } from '@/lib/helper';
+import { cleanObject, formatPrice, getTransportIcon } from '@/lib/helper';
 import {
   applyDeliveryAsync,
   applyVoucherAsync,
@@ -26,11 +26,13 @@ import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
+import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
+import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -58,13 +60,14 @@ const Checkout = () => {
   }, [isBuyNow]);
 
   const { data, cartBuyNow, loading } = useSelector((state: RootState) => state.cart);
-
+  const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const currentData = typePurchase === OrderType ? cartBuyNow : data;
   const currentProducts = currentData?.products ?? [];
   const currentVoucher = currentData?.voucher ?? null;
+
 
   useEffect(() => {
     if(!currentData?.delivery || transportData.length === 0) 
@@ -159,6 +162,72 @@ const Checkout = () => {
     deliveryFee,
     total,
   };
+
+  const beginCheckoutPayload = useMemo(() => {
+    if (!currentData || !currentProducts.length) 
+      return null;
+
+    return {
+      checkoutType: typePurchase,
+      totalAmount: summary.total,
+      subtotal: summary.subtotal,
+      productDiscount: summary.productDiscount,
+      voucherDiscount: summary.voucherDiscount,
+      deliveryFee: summary.deliveryFee,
+      currency: 'VND',
+      itemCount: currentProducts.length,
+      voucherCode: currentVoucher?.code,
+      deliveryMethodName: selectedTransport?.name,
+      items: currentProducts.map((item) =>
+        cleanObject({
+          name: item.name,
+          price: item.promotion?.isEnabled
+            ? item.promotion.discountedPrice
+            : item.price,
+          originalPrice: item.price,
+          quantity: item.quantity,
+          discount: item.totalDiscount,
+          productType: item.productType,
+          promotionName: item.promotion?.promotionName,
+          discountPercent: item.promotion?.discountPercent,
+        })
+      )
+    };
+  }, [
+    currentData,
+    currentProducts,
+    currentVoucher,
+    selectedTransport,
+    summary,
+    typePurchase,
+  ]);
+  const trackedCheckoutRef = useRef<string | null>(null);
+  
+  useEffect(() => {
+    if (!beginCheckoutPayload) 
+      return;
+    const trackKey = JSON.stringify({
+      typePurchase,
+      items: currentProducts.map((item) => ({
+        name: item.name,
+        quantity: item.quantity,
+        price: item.price,
+      })),
+      voucherCode: currentVoucher?.code ?? '',
+      total: summary.total,
+    });
+
+    if (trackedCheckoutRef.current === trackKey) 
+      return;
+    trackedCheckoutRef.current = trackKey;
+    trackBeginCheckout(beginCheckoutPayload, customerRef);
+  }, [
+    beginCheckoutPayload,
+    currentProducts,
+    currentVoucher,
+    summary.total,
+    typePurchase,
+  ]);
 
   const handleOpenTransport = () => {
     setOpenTransport(true);

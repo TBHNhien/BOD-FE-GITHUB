@@ -21,6 +21,7 @@ import { ToastProvider } from '@/components/toast/ToastProvider'
 import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
 import IOSInputZoom from '@/components/common/IOSInputZoom'
+import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
 
 
 interface RootLayoutProps {
@@ -97,6 +98,7 @@ export default async function RootLayout({
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
+                <AnalyticsProvider />
                 <AppWatcher />
                 <AuthManager />
                 <ToastProvider />

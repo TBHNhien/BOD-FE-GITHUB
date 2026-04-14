@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const urlRegex = /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i
-const otpSchema = z.string().trim().regex(/^\d{6}$/, 'Mã xác minh phải gồm 6 chữ số')
+const otpSchema = z.string().trim().regex(/^\d{4}$/, 'Mã xác minh phải gồm 4 chữ số')
 
 export const socialLinkSchema = z.object({
   platform: z.string(),

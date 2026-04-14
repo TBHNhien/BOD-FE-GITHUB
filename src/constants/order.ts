@@ -176,3 +176,16 @@ export const ORDER_STATUS_UI = {
     icon: appImages.rotateCw,
   },
 };
+
+export const getPurchaseEventName = (status: string) => {
+  switch (status) {
+    case 'PAID':
+      return 'purchase';
+    case 'UNPAID':
+      return 'purchase_pending';
+    case 'CANCELLED':
+      return 'purchase_cancelled';
+    default:
+      return null;
+    }
+};

@@ -13,12 +13,13 @@ import { formatPrice, getPaymentDeadline, saveOrderToStorage } from '@/lib/helpe
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import OrderTabs, { TabKey } from './OrderTabs';
+import PaginationCustom from '@/components/pagination/PaginationCustom';
 
 const OrderList = () => {
   const router = useRouter();
@@ -28,7 +29,6 @@ const OrderList = () => {
     page: 1,
     size: 5,
   });
-
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [loadingFilter, setLoadingFilter] = useState(false);
   const [showFilterLoader, setShowFilterLoader] = useState(false);
@@ -38,7 +38,6 @@ const OrderList = () => {
   const [ordersData, setOrdersData] = useState<OrderListInterface | undefined>(undefined);
   const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
   const debouncedValue = useDebounce(value, 300);
-  const lastRequestedCodeRef = useRef<string>('');
   const isMobile = useIsMobile();
 
   const [counts, setCounts] = useState<Record<TabKey, number>>({
@@ -88,8 +87,15 @@ const OrderList = () => {
     }));
   };
 
-  const fetchOrder = async (searchCode?: string, isFilter = false, status?: string) => {
+  const getStatusByTab = (tab: TabKey) => {
+    const status = TAB_TO_API_STATUS[tab];
+    if (!status) return undefined;
+    return status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status;
+  };
+
+  const fetchOrder = async (searchCode?: string, isFilter = false, tab?: TabKey) => {
     const start = Date.now();
+    const status = getStatusByTab(tab ?? activeTab);
 
     try {
       if (isFilter) {
@@ -123,13 +129,6 @@ const OrderList = () => {
       }
 
       setOrdersData(res.data);
-
-      if (!status) {
-        setCounts((prev) => ({
-          ...prev,
-          all: res.data.total ?? 0,
-        }));
-      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -186,15 +185,29 @@ const OrderList = () => {
     if (e.key === 'Enter') {
       e.preventDefault();
 
-      setPagination((prev) => ({
-        ...prev,
-        page: 1,
-      }));
-
       const normalizedCode = value.trim();
-      await fetchOrder(normalizedCode || undefined, true);
+
+      if (pagination.page > 1) {
+        setPagination((prev) => ({
+          ...prev,
+          page: 1,
+        }));
+      } else {
+        await fetchOrder(normalizedCode || undefined, true);
+      }
     }
   };
+  const handlePageChange = (nextPage: number) => {
+    setPagination(prev => ({ ...prev, page: nextPage }));
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [pagination.page]);
 
   const handleTabChange = (tab: TabKey) => {
     const params = new URLSearchParams(searchParam.toString());
@@ -434,14 +447,14 @@ const OrderList = () => {
                     )}
                     <div className="w-full h-[1px] bg-[#E5E5E5]" />
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center my-2">
-                      {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
+                      {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                         <p className="w-full md:w-[50%] text-xs font-normal text-[#737373]">
                           Thanh toán trước ngày {getPaymentDeadline(order.createdTime)}
                         </p>
                       )}
 
                       <div className="w-full md:w-auto flex flex-col md:flex-row items-stretch md:items-center gap-3 md:ml-auto mt-3 md:mt-0">
-                        {order.payment !== null && order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() && order?.payment.status.toLowerCase() === UNPAID && (
+                        {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                           <Button
                             loading={loadingOrderCode === order.code}
                             disabled={loadingOrderCode === order.code}
@@ -464,6 +477,13 @@ const OrderList = () => {
                 );
               })}
             </div>
+            {ordersData.totalPage > 1 && (
+              <PaginationCustom 
+                currentPage={pagination.page}
+                totalPages={ordersData.totalPage}
+                onPageChange={handlePageChange}
+            />
+            )}
           </div>
         ) : (
           <h3 className="text-xs font-medium flex items-center justify-center mt-5 text-[#737373]">
