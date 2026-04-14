@@ -15,7 +15,7 @@ const Content15 = () => {
     >
       <div>
         <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
-          <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+          <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
             Mebi Farm - Nông trại gà đẻ trứng công nghệ cao, xanh và sạch hàng
             đầu Việt Nam
           </h1>
@@ -44,59 +44,29 @@ const Content15 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           {/* container 1 */}
           <div className="w-full border-l-4 border-[#EB5E25] px-4 pl-4 md:max-h-[196px] md:pl-6">
-            <p className="text-[20px] font-bold leading-[22px] text-[#737373] md:text-[20px] md:leading-[28px]">
-              “Chúng tôi muốn tạo ra một mô hình nông nghiệp sinh thái, tuần
-              hoàn khép kín, không chỉ giúp bảo vệ môi trường cho mình, mà cho
-              cả thế hệ tương lai con cháu về sau.”
+            <p className="text-lg font-bold leading-7 text-[#EB5E25] ">
+              “Chúng tôi muốn tạo ra một mô hình nông nghiệp sinh thái, tuần hoàn khép kín, không chỉ giúp bảo vệ môi trường cho mình, mà cho cả thế hệ tương lai con cháu về sau.”
             </p>
           </div>
 
-          {/* container 2 */}
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
-            <div className="relative block w-full flex-1 shrink-0 overflow-hidden rounded-[5px] md:hidden">
-              <Image
+          <div className='flex md:flex-row flex-col md:gap-4 gap-2'>
+            <div className='flex flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5'>
+              <p>Bình Thuận - một vùng đất nắng gió tưởng chừng chỉ phù hợp với cây thanh long và hồ tiêu, nay lại đang chuyển mình từng ngày với mô hình chăn nuôi gà đẻ công nghệ cao, tuần hoàn, không chất thải do Công ty Cổ phần Mebi Farm triển khai.</p>
+              <p>Toạ lạc trên diện tích hơn 70 hecta tại xã Tân Thắng, tỉnh Bình Thuận, khu chăn nuôi gà đẻ trứng của Mebi Farm không chỉ ấn tượng bởi quy mô, mà còn bởi cách bài trí quy hoạch chuẩn mực, hiện đại và an toàn sinh học tối ưu.</p>
+            </div>
+            <div>
+                <Image
                 src={appImages.blog15Container1}
                 alt="Mebi Farm - Nông trại gà đẻ trứng công nghệ cao, xanh và sạch hàng đầu Việt Nam"
-                width={425}
-                height={568}
+                
               />
             </div>
-            <div className="flex flex-1 flex-col gap-4 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
-              <p>
-                Bình Thuận – một vùng đất nắng gió tưởng chừng chỉ phù hợp với
-                cây thanh long và hồ tiêu, nay lại đang chuyển mình từng ngày
-                với mô hình chăn nuôi gà đẻ công nghệ cao, tuần hoàn, không chất
-                thải do Công ty Cổ phần Mebi Farm triển khai.
-              </p>
-              <p>
-                Toạ lạc trên diện tích hơn 70 hecta tại xã Tân Thắng, tỉnh Bình
-                Thuận, khu chăn nuôi gà đẻ trứng của Mebi Farm không chỉ ấn
-                tượng bởi quy mô, mà còn bởi cách bài trí quy hoạch chuẩn mực,
-                hiện đại và an toàn sinh học tối ưu. Trong đó, 45 hecta là diện
-                tích xây dựng, phần còn lại được phủ xanh bởi cây cối làm vùng
-                đệm sinh học tạo nên lá phổi xanh điều hòa khí hậu cho cả khu
-                trang trại.
-              </p>
-              <p>
-                Với sự đầu tư bài bản ngay từ đầu, trang trại được thiết kế với
-                tổng công suất lên đến 1,2 triệu gà đẻ và 400.000 gà hậu bị,
-                được chia thành hai giai đoạn đầu tư, với hơn 1.000 tỷ đồng cho
-                cả hệ sinh thái chăn nuôi khép kín. Khi vận hành toàn phần, Mebi
-                Farm sẽ cung cấp ra thị trường khoảng hơn 375 triệu quả
-                trứng/năm. Hệ thống chuồng trại được tự động hóa hoàn toàn: từ
-                cho ăn, uống nước, thu gom trứng, xử lý phân – giúp giảm thiểu
-                lao động thủ công và nâng cao hiệu quả kiểm soát chất lượng.
-              </p>
-            </div>
+          </div>
 
-            <div className="relative hidden w-full flex-1 shrink-0 overflow-hidden rounded-[5px] md:block">
-              <Image
-                src={appImages.blog15Container1}
-                alt="Mebi Farm - Nông trại gà đẻ trứng công nghệ cao, xanh và sạch hàng đầu Việt Nam"
-                width={425}
-                height={568}
-              />
-            </div>
+          <div className='flex flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5'>
+            <p>Trong đó, 45 hecta là diện tích xây dựng, phần còn lại được phủ xanh bởi cây cối làm vùng đệm sinh học tạo nên lá phổi xanh điều hòa khí hậu cho cả khu trang trại.</p>            
+            <p>Với sự đầu tư bài bản ngay từ đầu, trang trại được thiết kế với tổng công suất lên đến 1,2 triệu gà đẻ và 400.000 gà hậu bị, được chia thành hai giai đoạn đầu tư, với hơn 1.000 tỷ đồng cho cả hệ sinh thái chăn nuôi khép kín.</p>            
+            <p>Khi vận hành toàn phần, Mebi Farm sẽ cung cấp ra thị trường khoảng hơn 375 triệu quả trứng/năm. Hệ thống chuồng trại được tự động hóa hoàn toàn: từ cho ăn, uống nước, thu gom trứng, xử lý phân - giúp giảm thiểu lao động thủ công và nâng cao hiệu quả kiểm soát chất lượng. </p>            
           </div>
 
           {/* container 3 */}
@@ -111,46 +81,36 @@ const Content15 = () => {
           </div>
 
           {/* container 4 */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4 gap-2">
             {/* cột 1 */}
-            <div className="flex flex-col gap-4 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+            <div className="flex flex-col md:gap-4 gap-2 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
               <p>
-                Toàn bộ quy trình được tuân thủ nghiêm ngặt theo tiêu chuẩn
-                Global GAP, hướng đến mô hình sản xuất tuần hoàn, không phát
-                thải và đạt chuẩn ESG. Từ đó, không chỉ hướng tới chinh phục
-                người tiêu dùng trong nước mà còn đáp ứng được những yêu cầu
-                khắt khe nhất từ các thị trường khó tính.
+                Toàn bộ quy trình vận hành được tuân thủ nghiêm ngặt theo tiêu chuẩn Global GAP, hướng đến mô hình sản xuất tuần hoàn, không phát thải và đáp ứng trọn vẹn các tiêu chí ESG.
               </p>
               <p>
-                Tại đây, thức ăn được sản xuất riêng mỗi ngày, đảm bảo khẩu phần
-                dinh dưỡng cho gà theo công thức riêng có tên Mig Egg 3%, không
-                sử dụng đạm động vật giúp trứng sạch và giàu dinh dưỡng.
+                Từ nền tảng đó, dự án không chỉ đặt mục tiêu chinh phục người tiêu dùng nội địa mà còn tự tin đáp ứng những yêu cầu khắt khe nhất từ các thị trường xuất khẩu khó tính.
               </p>
+              <p>
+                Hằng ngày, gà được cung cấp nguồn thức ăn sản xuất riêng theo công thức Mig Egg 3%. Việc không sử dụng đạm động vật giúp quả trứng luôn tinh khiết và dồi dào dinh dưỡng.
+              </p>
+
             </div>
 
             {/* cột 2 */}
-            <div className="flex flex-col gap-4 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+            <div className="flex flex-col md:gap-4 gap-2 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
               <p>
-                Gà mẹ được nuôi trong điều kiện lý tưởng, nhiệt độ luôn ổn định
-                ở mức 26 – 28°C, uống nước UF, sống trong môi trường sạch sẽ và
-                được kiểm soát dịch bệnh chặt chẽ.
-                <br /> Điểm đặc biệt, trứng được xử lý bằng công nghệ Nhật Bản
-                của hãng Nabel, đảm bảo loại bỏ vi khuẩn cả bên trong và bên
-                ngoài trứng, giúp bảo quản lâu hơn và an toàn cho người tiêu
-                dùng.
+                Gà mẹ được chăm sóc trong điều kiện lý tưởng với nhiệt độ luôn duy trì ở mức 26 đến 28 độ C, uống nước siêu lọc UF và được kiểm soát dịch bệnh chặt chẽ trong môi trường sạch.
               </p>
               <p>
-                “Trong suốt quá trình gà đẻ trứng, trứng được vận chuyển xử lý,
-                đóng gói đều do một tay robot xử lý, mà không có bàn tay con
-                người chạm vào”, bà Lâm Thúy Ái, Tổng giám đốc Mebi Farm chia
-                sẻ.
+                Điểm khác biệt nằm ở công nghệ xử lý Nabel từ Nhật Bản, giúp loại bỏ hoàn toàn vi khuẩn cả bên trong lẫn bên ngoài, đảm bảo độ tươi ngon lâu dài và an toàn cho người sử dụng.
               </p>
+              <p>Bà Lâm Thúy Ái, Tổng giám đốc Mebi Farm, khẳng định: &quot;Trong suốt quá trình gà đẻ, vận chuyển và đóng gói, toàn bộ đều do robot thực hiện mà không có bàn tay con người chạm vào."</p>
             </div>
           </div>
 
           {/* container 5 */}
-          <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] px-4 py-4 pl-4 md:py-6 md:pl-8">
-            <p className="text-base font-bold leading-6 text-[#0A0A0A] md:text-[24px] md:leading-8">
+          <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] px-4 py-4 pl-6 md:py-4 md:pl-8">
+            <p className="text-lg font-bold leading-7 text-[#EB5E25] md:text-[24px] md:leading-8">
               Mebi Farm nâng tầm sản phẩm với công nghệ xử lý trứng của hãng
               Nabel – Nhật Bản, giúp đảm bảo trứng được tiệt trùng cả bên ngoài
               lẫn bên trong, bảo quản lâu hơn, an toàn hơn cho người tiêu dùng.
@@ -200,11 +160,12 @@ const Content15 = () => {
             />
           </div>
 
-          <p className="text-[20px] font-bold leading-7 text-[#0A0A0A] md:text-[24px] md:leading-8">
-            PINKY EGG – TRỨNG SẠCH CÔNG NGHỆ NHẬT CHO BÀN ĂN VIỆT
-          </p>
 
-          <div className="flex w-full flex-col gap-4 text-sm font-normal leading-5 text-[#0A0A0A] md:gap-6 md:text-base md:leading-6">
+
+          <div className="flex w-full flex-col gap-2 text-sm font-normal leading-5 text-[#0A0A0A] md:gap-4 md:text-base md:leading-6">
+            <h3 className="text-[20px] font-bold leading-7 text-[#0A0A0A] md:text-[24px] md:leading-8">
+              PINKY EGG – TRỨNG SẠCH CÔNG NGHỆ NHẬT CHO BÀN ĂN VIỆT
+            </h3>
             <p>
               Mebi Farm không chỉ tạo ra sản phẩm trứng Pinky Egg cao cấp, mà
               còn hướng tới việc trở thành một mắt xích quan trọng trong chuỗi
@@ -228,7 +189,7 @@ const Content15 = () => {
               vùng nông thôn Việt Nam, góp phần thay đổi diện mạo đất nước từ
               những điều thiết thực nhất.
             </p>
-            <p>Nguồn báo Khuyến nông</p>
+            <p className='italic'>Nguồn báo Khuyến nông</p>
           </div>
         </div>
       </div>
