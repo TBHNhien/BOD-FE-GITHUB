@@ -193,7 +193,7 @@ const ProductCard = (props: Props) => {
                 <div className="flex items-center justify-center">
                     {isDirect ? (
                         <Link
-                            href={`/product-list/${cateSlug}`}
+                            href="/product-list?category=tat-ca"
                             className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             Xem thêm
