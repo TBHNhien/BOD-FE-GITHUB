@@ -15,6 +15,10 @@ class OrderAPI {
         const url = `${ApiRouters.ORDERS}?${params.toString()}`;
         return await callApi(url);
     }
+    getOrderSummary = async() => {
+        const url = `${ApiRouters.ORDERS}/summary`;
+        return await callApi(url)
+    }
     orderDetail = async(orderCode: string) => {
         const url = `${ApiRouters.ORDERS}/${orderCode}`;
         return await callApi(url)

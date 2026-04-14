@@ -61,14 +61,17 @@ export const mapOrderStatus = (status: string): OrderEnum => {
     case "Processing":
       return OrderEnum.PROCESSING;
 
+    case "PickedUp":
     case "Shipping":
       return OrderEnum.SHIPPING;
 
     case "Completed":
       return OrderEnum.COMPLETED;
+    
+    case "Cancelled":
+      return OrderEnum.CANCELLED
 
     case "Delayed":
-    case "Cancelled":
     case "Returned":
     case "UpdatingDeliveryStatus":
     case "UpdatedDeliveryStatus":
@@ -172,4 +175,17 @@ export const ORDER_STATUS_UI = {
     border: 'border-[#FE7B2A]',
     icon: appImages.rotateCw,
   },
+};
+
+export const getPurchaseEventName = (status: string) => {
+  switch (status) {
+    case 'PAID':
+      return 'purchase';
+    case 'UNPAID':
+      return 'purchase_pending';
+    case 'CANCELLED':
+      return 'purchase_cancelled';
+    default:
+      return null;
+    }
 };

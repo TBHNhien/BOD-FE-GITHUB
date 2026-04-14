@@ -33,8 +33,8 @@ const getListCoupon = async (page: number, size: number, type: string, basketId?
         page_size: String(size),
         type: String(type)
     });
-    if (basketId) {
-        params.append('basket_id', basketId);
+    if(basketId?.trim()){
+        params.append("basket_id", basketId.trim())
     }
     const url = `${ApiRouters.COUPON}?${params.toString()}`;
     return callApi(url);

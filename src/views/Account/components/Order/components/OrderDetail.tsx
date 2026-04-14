@@ -5,7 +5,7 @@ import OrderTimeline from '@/components/order/OrderTimeline';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo';
-import { getFinalOrderCode, mapOrderStatus, UNPAID } from '@/constants/order';
+import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { formatVnPhoneForDisplay } from '@/lib/utils';
@@ -13,17 +13,13 @@ import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductOrder from './ProductOrder';
+import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
+import { trackEvent } from '@/lib/analytics/tracker';
 
-interface Props{
-    orderCode: string
-}
-
-
-const OrderDetail = (props: Props) => {
-    const { orderCode } = props;
+const OrderDetail = () => {
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     
@@ -35,6 +31,11 @@ const OrderDetail = (props: Props) => {
     const finalOrderCode = useMemo(() => {
         return getFinalOrderCode(searchParams.get('orderCode') || '')
     }, [searchParams])
+    const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
+    const paymentStatusFromUrl = useMemo(() => {
+        return (searchParams.get('status') || '').toUpperCase();
+    }, [searchParams]);
+    const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
         try {
             await navigator.clipboard.writeText(code);
@@ -72,9 +73,6 @@ const OrderDetail = (props: Props) => {
        getOrderDetail()
     }, [finalOrderCode])
 
-    if(loading || !order) 
-        return <Loader />
-
     const getOriginalUnitPrice = (item: OrderDetailInterface['items'][number]) => {
         return Number(item.price || 0);
     };
@@ -91,17 +89,75 @@ const OrderDetail = (props: Props) => {
         return getFinalUnitPrice(item) * Number(item.quantity || 0);
     };
 
-    const subtotal = order.items.reduce((sum, item) => {
+    const subtotal = order?.items?.reduce((sum, item) => {
         return sum + getFinalLinePrice(item);
-    }, 0);
+    }, 0) ?? 0;
 
-    const voucherDiscount = Number(order.voucher?.amount || 0);
-    const shippingFee = Number(order.shipping?.amount || 0);
+    const voucherDiscount = Number(order?.voucher?.amount || 0);
+    const shippingFee = Number(order?.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
+
     const earnedPoint = calculateOrderPoint({
         total: subtotal,
         bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
+    useEffect(() => {
+        if (!order) 
+            return;
+        if (!finalOrderCode) 
+            return;
+
+        const status = paymentStatusFromUrl;
+        if (!['PAID', 'UNPAID', 'CANCELLED'].includes(status)) 
+            return;
+
+        const eventType = getPurchaseEventName(status);
+        if (!eventType) 
+            return;
+
+        const trackKey = `${eventType}-${finalOrderCode}-${status}`;
+        if (trackedPurchaseRef.current === trackKey) 
+            return;
+        trackedPurchaseRef.current = trackKey;
+
+        trackEvent({
+            eventType,
+            customerRef,
+            properties: {
+                orderCode: order.code,
+                paymentStatus: status,
+                paymentMethod: order.payment?.paymentMethod,
+                paymentProvider: order.payment?.paymentProvider,
+                orderStatus: order.status,
+                orderType: order.type,
+                currency: 'VND',
+                subtotal,
+                voucherDiscount,
+                shippingFee,
+                totalAmount: finalTotal,
+                itemCount: order.items?.length ?? 0,
+                items: order.items.map((item) => ({
+                    name: item.name,
+                    sku: item.sku,
+                    price: item.price,
+                    discount: item.discount,
+                    quantity: item.quantity,
+                    totalAmount: item.total,
+                    productType: item.type,
+                    source: item.source,
+                })),
+            },
+        });
+    }, [
+        order,
+        finalOrderCode,
+        paymentStatusFromUrl,
+        customerRef,
+        subtotal,
+        voucherDiscount,
+        shippingFee,
+        finalTotal,
+    ]);
 
     const handleRePayment = async(orderCode: string, orderId: number, payment: Payment) => {
         setLoadingRePay(true)
@@ -121,6 +177,8 @@ const OrderDetail = (props: Props) => {
             setLoadingRePay(false)
         }
     }
+    if(loading || !order) 
+        return <Loader />
     return (
         <div className='w-full flex flex-col'>
             <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
