@@ -27,3 +27,20 @@ export const getTabRankName = (tab: TabKeyRating) => {
         default: return '';
     }
 };
+
+export const getTabByRankName = (rankName?: string): TabKeyRating => {
+    const normalizedRank = rankName?.trim().toLowerCase();
+
+    switch (normalizedRank) {
+        case 'silver':
+            return 'sliver';
+        case 'gold':
+            return 'gold';
+        case 'platinum':
+            return 'platium';
+        case 'diamond':
+            return 'diamond';
+        default:
+            return 'sliver';
+    }
+};

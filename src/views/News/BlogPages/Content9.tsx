@@ -100,14 +100,14 @@ const Content9 = () => {
       </div>
 
       <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
-        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px]">
+        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px] items-center">
           <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             02
           </p>
 
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
-            KHI CÔNG NGHỆ VÀ SỰ TỬ TẾ
-            <br /> KIẾN TẠO NÔNG NGHIỆP XANH
+          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent max-w-[1160px]">
+            KHI CÔNG NGHỆ VÀ SỰ TỬ TẾ KIẾN TẠO
+            NÊN NỀN NÔNG NGHIỆP XANH
           </p>
         </div>
       </div>
@@ -220,7 +220,7 @@ const Content9 = () => {
               <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-[40px] font-bold leading-none text-transparent md:text-[100px]">
                 &ldquo;
               </p>
-              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-base leading-6 text-transparent md:text-[22px] md:leading-7">
+              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-base leading-6 text-transparent md:text-[22px] md:leading-7 uppercase">
                 Sự kết hợp giữa công nghệ tiên tiến và tâm huyết của Mebi Farm
                 sẽ tạo nên một đối tác kiểu mẫu, cùng Hiệp hội chăm sóc sức khỏe
                 và tầm vóc cho thế hệ trẻ Việt Nam”.

@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
@@ -37,7 +38,7 @@ const Content19 = () => {
 
       <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
         <div className="w-full border-l-4 border-[#EB5E25] px-2 pl-4 md:pl-6">
-          <p className="text-sm font-bold leading-5 text-[#737373] md:text-xl md:leading-7">
+          <p className="text-lg font-bold leading-7 text-[#EB5E25] md:text-2xl md:leading-8">
             Vào ngày 17-1, Công ty Cổ phần Mebi Farm đã long trọng tổ chức lễ
             khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao tại thôn Hiệp
             Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận. Đây là một cột
@@ -46,216 +47,188 @@ const Content19 = () => {
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-4">
-          <p className="text-[18px] font-bold leading-[28px] text-[#0A0A0A] md:text-2xl md:leading-8">
-            Công nghệ Nhật Bản và quy trình tự động hóa toàn diện
-          </p>
-          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-7">
-            Dự án gây ấn tượng mạnh mẽ khi sở hữu dây chuyền công nghệ Nhật Bản
-            hoàn toàn tự động. Trước đó, từ cuối tháng 5-2023, Công ty Cổ phần
-            Mebi Farm đã bắt đầu triển khai lắp dựng và từng bước hoàn thiện
-            trang trại gà đẻ trực thuộc Khu Chăn nuôi công nghệ cao Mebi Farm
-            Bình Thuận để kịp đi vào vận hành đúng tiến độ.
-          </p>
-        </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex w-full flex-col gap-4">
+            <p className="text-[18px] font-bold leading-[28px] text-[#0A0A0A] md:text-2xl md:leading-8">
+              Công nghệ Nhật Bản và quy trình tự động hóa toàn diện
+            </p>
+            <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+              Dự án gây ấn tượng mạnh mẽ khi sở hữu dây chuyền công nghệ Nhật
+              Bản hoàn toàn tự động. Trước đó, từ cuối tháng 5-2023, Công ty Cổ
+              phần Mebi Farm đã bắt đầu triển khai lắp dựng và từng bước hoàn
+              thiện trang trại gà đẻ trực thuộc Khu Chăn nuôi công nghệ cao Mebi
+              Farm Bình Thuận để kịp đi vào vận hành đúng tiến độ.
+            </p>
+          </div>
 
-        {/* container Tổng quan dự án */}
-        <div className="mx-auto rounded-[8px] bg-[#FFF8F5] p-4">
-          <h2 className="mb-4 text-center text-base font-bold leading-6 text-[#EB5E25] md:text-lg md:leading-7">
-            TỔNG QUAN DỰ ÁN
-          </h2>
+          {/* container Tổng quan dự án */}
+          <div className="mx-auto rounded-[8px] bg-[#FFF8F5] p-4">
+            <h2 className="mb-4 text-center text-base font-bold leading-6 text-[#EB5E25] md:text-lg md:leading-7">
+              TỔNG QUAN DỰ ÁN
+            </h2>
 
-          <div className="flex flex-col justify-center gap-4 md:flex-row">
-            {/* cột trên mobi*/}
-            <div className="block md:hidden">
-              <div className="flex w-full flex-row items-stretch gap-2 text-center">
-                <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    1,2 <br /> Triệu+
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Gà đẻ trứng
-                  </p>
-                </div>
+            <div className="flex flex-col justify-center gap-4 md:flex-row">
+              {/* cột trái*/}
+              <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-6 ">
+                <h3 className="mb-4 text-center text-sm font-bold leading-5 text-[#EB5E25] md:text-base md:leading-6">
+                  Trang thiết bị máy móc công nghệ Nhật Bản
+                </h3>
 
-                <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    400 <br /> Ngàn+
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Gà hậu bị
-                  </p>
-                </div>
-
-                <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    70 Hecta
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Tổng diện tích
-                  </p>
-                </div>
+                <ul className="list-inside space-y-2 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+                  <li className="flex gap-2">
+                    <span className="shrink-0 text-[#0A0A0A]">•</span>
+                    <p>
+                      <span className="font-bold text-[#0A0A0A]">Hytem:</span>{' '}
+                      Hệ thống chuồng trại và thiết bị quản lý thông minh
+                    </p>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="shrink-0 text-[#0A0A0A]">•</span>
+                    <p>
+                      <span className="font-bold text-[#0A0A0A]">
+                        Chubu Ecotec:
+                      </span>{' '}
+                      Hệ thống xử lý, chuyển hóa chất thải, kiểm soát môi trường
+                      và tuần hoàn kinh tế.
+                    </p>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="shrink-0 text-[#0A0A0A]">•</span>
+                    <p>
+                      <span className="font-bold text-[#0A0A0A]">NABEL:</span>{' '}
+                      Xử lý vệ sinh, kiểm định chất lượng, phân loại và đóng gói
+                    </p>
+                  </li>
+                </ul>
               </div>
-            </div>
 
-            {/* cột trái*/}
-            <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-6 ">
-              <h3 className="mb-4 text-center text-[16px] font-bold leading-[20px] text-[#EB5E25]">
-                Trang thiết bị máy móc công nghệ Nhật Bản
-              </h3>
+              {/* cột phải*/}
+              <div className="hidden md:block">
+                <div className="flex h-full w-full flex-col gap-2 md:w-[200px] md:justify-between md:gap-4">
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      1,2 Triệu+
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Gà đẻ trứng
+                    </p>
+                  </div>
 
-              <ul className="list-inside space-y-2 text-[16px] leading-[20px] text-[#0A0A0A]">
-                <li className="flex gap-2">
-                  <span className="shrink-0 text-[#0A0A0A]">•</span>
-                  <p>
-                    <span className="font-bold text-[#0A0A0A]">Hytem:</span> Hệ
-                    thống chuồng trại và thiết bị quản lý thông minh
-                  </p>
-                </li>
-                <li className="flex gap-2">
-                  <span className="shrink-0 text-[#0A0A0A]">•</span>
-                  <p>
-                    <span className="font-bold text-[#0A0A0A]">
-                      Chubu Ecotec:
-                    </span>{' '}
-                    Hệ thống xử lý, chuyển hóa chất thải, kiểm soát môi trường
-                    và tuần hoàn kinh tế.
-                  </p>
-                </li>
-                <li className="flex gap-2">
-                  <span className="shrink-0 text-[#0A0A0A]">•</span>
-                  <p>
-                    <span className="font-bold text-[#0A0A0A]">NABEL:</span> Xử
-                    lý vệ sinh, kiểm định chất lượng, phân loại và đóng gói
-                  </p>
-                </li>
-              </ul>
-            </div>
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      400 Ngàn+
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Gà hậu bị
+                    </p>
+                  </div>
 
-            {/* cột phải*/}
-            <div className="hidden md:block">
-              <div className="flex w-full flex-col gap-2 md:w-[220px] md:justify-between md:gap-4">
-                <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    1,2 Triệu+
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Gà đẻ trứng
-                  </p>
-                </div>
-
-                <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    400 Ngàn+
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Gà hậu bị
-                  </p>
-                </div>
-
-                <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
-                  <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
-                    70 Hecta
-                  </p>
-                  <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
-                    Tổng diện tích
-                  </p>
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      70 Hecta
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Tổng diện tích
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="relative w-full shrink-0 overflow-hidden rounded-[5px] text-center">
-          <Image
-            src={appImages.blog19Container1.src}
-            alt="Trang trại nuôi gà đẻ trứng Mebi Farm công nghệ Nhật Bản bắt đầu hoàn thiện - Hình 1"
-            width={427}
-            height={461}
-            className="h-auto w-full object-cover"
-          />
-          <p className="pt-4 text-[14px] font-normal leading-[20px] text-[#737373]">
-            Dự án có tổng diện tích 70 hecta, nằm tại xã Tân Thắng, huyện Hàm
-            Tân, tỉnh Bình Thuận
-          </p>
-        </div>
+          <div className="relative w-full shrink-0 overflow-hidden rounded-[5px] text-center">
+            <Image
+              src={appImages.blog19Container1.src}
+              alt="Trang trại nuôi gà đẻ trứng Mebi Farm công nghệ Nhật Bản bắt đầu hoàn thiện - Hình 1"
+              width={427}
+              height={461}
+              className="h-auto w-full object-cover"
+            />
+            <p className="pt-4 text-xs font-normal leading-4 text-[#737373] md:text-sm md:leading-5">
+              Dự án có tổng diện tích 70 hecta, nằm tại xã Tân Thắng, huyện Hàm
+              Tân, tỉnh Bình Thuận
+            </p>
+          </div>
 
-        <div className="w-full border-l-4 border-[#EB5E25] px-2 pl-4">
-          <p className="text-[16px] font-bold leading-[24px] text-[#EB5E25] md:text-2xl md:leading-8">
-            Trang trại được đầu tư bài bản theo mô hình công nghệ cao với hệ
-            thống chuồng trại thiết kế tự động hóa hoàn toàn. Sự kết nối đồng bộ
-            giữa các hệ thống công năng đã tạo nên một chuỗi chăn nuôi và sản
-            xuất theo quy trình khép kín, đảm bảo cung ứng ra thị trường những
-            sản phẩm chất lượng vượt trội. Mọi công đoạn, từ kiểm soát nguồn
-            nguyên liệu đầu vào cho đến khâu hoàn thiện sản phẩm đầu ra, đều
-            được giám sát một cách nghiêm ngặt.
-          </p>
-        </div>
+          <div className="w-full border-l-4 border-[#EB5E25] px-2 pl-4">
+            <p className="text-base font-bold leading-6 text-[#EB5E25] md:text-lg md:leading-7">
+              Trang trại được đầu tư bài bản theo mô hình công nghệ cao với hệ
+              thống chuồng trại thiết kế tự động hóa hoàn toàn. Sự kết nối đồng
+              bộ giữa các hệ thống công năng đã tạo nên một chuỗi chăn nuôi và
+              sản xuất theo quy trình khép kín, đảm bảo cung ứng ra thị trường
+              những sản phẩm chất lượng vượt trội. Mọi công đoạn, từ kiểm soát
+              nguồn nguyên liệu đầu vào cho đến khâu hoàn thiện sản phẩm đầu ra,
+              đều được giám sát một cách nghiêm ngặt.
+            </p>
+          </div>
 
-        {/* container Công nghệ Nhật Bản tự động hóa toàn bộ */}
-        <div className="rounded-[8px] bg-[#FFF8F5] p-4">
-          <h2 className="mb-6 text-center text-base font-bold uppercase leading-6 text-[#EB5E25] md:text-lg md:leading-7">
-            Công nghệ Nhật Bản tự động hóa toàn bộ
-          </h2>
+          {/* container Công nghệ Nhật Bản tự động hóa toàn bộ */}
+          <div className="rounded-[8px] bg-[#FFF8F5] p-4">
+            <h2 className="mb-6 text-center text-base font-bold uppercase leading-6 text-[#EB5E25] md:text-lg md:leading-7">
+              Công nghệ Nhật Bản tự động hóa toàn bộ
+            </h2>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {/* cột 1 */}
-            <div className="flex flex-col gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={appImages.iconRobot}
-                  alt="Robot"
-                  width={24}
-                  height={24}
-                />
-                <h3 className="text-sm font-bold leading-[20px] text-[#EB5E25]">
-                  Cho gà ăn và uống tự động
-                </h3>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {/* cột 1 */}
+              <div className="flex flex-col items-center gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex items-center gap-2 md:flex-col">
+                  <Image
+                    src={appImages.iconRobot}
+                    alt="Robot"
+                    width={24}
+                    height={24}
+                  />
+                  <h3 className="text-center text-sm font-bold leading-[20px] text-[#EB5E25]">
+                    Chăm sóc gà theo hệ thống tự động
+                  </h3>
+                </div>
+                <p className="text-center text-sm leading-relaxed text-[#0A0A0A]">
+                  Hệ thống chuồng gà được vận hành hoàn toàn tự động, kết nối
+                  đồng bộ với các công năng khác nhằm tạo nên chuỗi chăn nuôi và
+                  sản xuất theo một quy trình khép kín hiện đại.
+                </p>
               </div>
-              <p className="text-sm leading-relaxed text-[#0A0A0A]">
-                Hệ thống chuồng gà được thiết kế vận hành hoàn toàn tự động, có
-                kết nối đồng bộ với hệ thống công năng khác tạo nên chuỗi chăn
-                nuôi và sản xuất theo quy trình khép kín.
-              </p>
-            </div>
 
-            {/* cột 2 */}
-            <div className="flex flex-col gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={appImages.iconSettings}
-                  alt="Settings"
-                  width={24}
-                  height={24}
-                />
-                <h3 className="text-sm font-bold leading-[20px] text-[#EB5E25]">
-                  Thu gom phân tự động
-                </h3>
+              {/* cột 2 */}
+              <div className="flex flex-col items-center gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex items-center gap-2 md:flex-col">
+                  <Image
+                    src={appImages.iconSettings}
+                    alt="Settings"
+                    width={24}
+                    height={24}
+                  />
+                  <h3 className="text-center text-sm font-bold leading-[20px] text-[#EB5E25]">
+                    Thu gom và xử lý phân tự động
+                  </h3>
+                </div>
+                <p className="text-center text-sm leading-relaxed text-[#0A0A0A]">
+                  Trang bị hệ thống thu gom và xử lý phân gà tươi thành phân hữu
+                  cơ thành phẩm, đảm bảo tuân thủ nghiêm ngặt các quy trình và
+                  tiêu chuẩn công nghệ COMPO tiên tiến từ Nhật Bản.
+                </p>
               </div>
-              <p className="text-sm leading-relaxed text-[#0A0A0A]">
-                Trang bị hệ thống thu gom phân gà tự động và xử lý từ phân gà
-                tươi thành phân gà hữu cơ thành phẩm theo quy trình và tiêu
-                chuẩn công nghệ COMPO của Nhật Bản.
-              </p>
-            </div>
 
-            {/* cột 3 */}
-            <div className="flex flex-col gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={appImages.iconSoftware}
-                  alt="Software"
-                  width={24}
-                  height={24}
-                />
-                <h3 className="text-sm font-bold leading-[20px] text-[#EB5E25]">
-                  Quản lý qua phần mềm
-                </h3>
+              {/* cột 3 */}
+              <div className="flex flex-col items-center gap-2 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex items-center gap-2 md:flex-col">
+                  <Image
+                    src={appImages.iconSoftware}
+                    alt="Software"
+                    width={24}
+                    height={24}
+                  />
+                  <h3 className="text-center text-sm font-bold leading-[20px] text-[#EB5E25]">
+                    Quản lý dễ dàng qua phần mềm
+                  </h3>
+                </div>
+
+                <p className="text-center text-sm leading-relaxed text-[#0A0A0A]">
+                  Khu vực sơ chế và phân loại được trang bị hệ thống máy xử lý
+                  trứng kết nối liên hoàn trực tiếp với cụm nhà gà đẻ thương
+                  phẩm, giúp tối ưu hóa năng suất và chất lượng đầu ra.
+                </p>
               </div>
-              <p className="text-sm leading-relaxed text-[#0A0A0A]">
-                Khu sơ chế, phân loại và đóng gói trứng với hệ thống máy xử lý
-                được kết nối liên hoàn với cụm nhà gà đẻ thương phẩm.
-              </p>
             </div>
           </div>
         </div>
@@ -288,26 +261,28 @@ const Content19 = () => {
               sức khỏe đàn gia cầm.
             </p>
           </div>
-        </div>
 
-        {/* container Chăn nuôi công nghệ cao Mebi Farm */}
-        <div className="flex flex-col items-center justify-between gap-6 rounded-[12px] bg-[#FFF8F5] p-4 md:flex-row">
-          <h2 className="text-center text-base font-bold leading-6 text-[#EB5E25] md:max-w-[400px] md:text-lg md:leading-7">
-            Chăn nuôi công nghệ cao Mebi Farm Bình Thuận gồm hai khu tổ chức
-            riêng biệt
-          </h2>
-
-          <div className="flex w-full flex-row gap-4 md:w-auto">
-            <div className="flex items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4 text-center md:w-[195px]">
-              <p className="text-[16px] font-normal leading-[24px] text-[#EB5E25]">
-                Khu nuôi gà mái giai đoạn hậu bị
-              </p>
+          {/* container Chăn nuôi công nghệ cao Mebi Farm */}
+          <div className="flex flex-col items-center justify-between gap-6 rounded-[12px] bg-[#FFF8F5] p-4 md:flex-row">
+            <div className="max-w-[230px]">
+              <h2 className="text-center text-base font-bold leading-6 text-[#EB5E25] md:max-w-[400px]">
+                Chăn nuôi công nghệ cao Mebi Farm Bình Thuận gồm hai khu tổ chức
+                riêng biệt
+              </h2>
             </div>
 
-            <div className="flex items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4 text-center md:w-[195px]">
-              <p className="text-[16px] font-normal leading-[24px] text-[#EB5E25]">
-                Gà trong giai đoạn đẻ trứng
-              </p>
+            <div className="flex w-full flex-row gap-4 md:w-auto">
+              <div className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4 text-center md:max-w-[124px]">
+                <p className="text-sm font-bold leading-5 text-[#EB5E25]">
+                  Khu nuôi gà mái giai đoạn hậu bị
+                </p>
+              </div>
+
+              <div className="flex w-full items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4 text-center md:max-w-[124px]">
+                <p className="text-sm font-bold leading-5 text-[#EB5E25]">
+                  Gà trong giai đoạn đẻ trứng
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -320,7 +295,7 @@ const Content19 = () => {
             height={461}
             className="h-auto w-full object-cover"
           />
-          <p className="pt-4 text-[14px] font-normal leading-[20px] text-[#737373]">
+          <p className="pt-4 text-xs font-normal leading-4 text-[#737373] md:text-sm md:leading-5">
             Trang trại theo tiêu chí nông nghiệp tuần hoàn
           </p>
         </div>
@@ -336,7 +311,7 @@ const Content19 = () => {
               />
             </div>
             <div className="flex flex-col gap-3 px-2">
-              <p className="text-sm font-normal leading-5 text-[#737373] md:text-[16px] md:leading-[24px]">
+              <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
                 Đây là dự án nông nghiệp tuần hoàn tiêu biểu, đáp ứng đầy đủ các
                 tiêu chuẩn quốc tế về nông nghiệp sạch và xanh. Sau khi hoàn
                 thành, dự án không chỉ trở thành một trong những mô hình ứng

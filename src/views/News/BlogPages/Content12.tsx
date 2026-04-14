@@ -40,17 +40,11 @@ const Content12 = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-6">
+        <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-8">
           <div className="flex flex-col gap-4 md:gap-6">
             <div className="w-full border-l-2 border-[#EB5E25] px-3 md:border-l-4 md:pl-6">
-              <p className="md:text-[14px] text-xs italic md:leading-7 leading-4 text-[#737373]">
-                Trong bối cảnh thị trường thực phẩm đang đối mặt với nhiều vấn
-                đề về an toàn và nguồn gốc, trứng Pinky của Mebi Farm ra đời với
-                sứ mệnh mang đến cho người tiêu dùng sự yên tâm tuyệt đối. Điểm
-                khác biệt lớn nhất của Pinky nằm ở sự minh bạch – mỗi quả trứng
-                không chỉ chứa dinh dưỡng thuần khiết mà còn là minh chứng rõ
-                ràng cho quy trình sản xuất chuẩn mực, có thể truy xuất đến từng
-                lô gà đẻ.
+              <p className="md:text-base text-[#EB5E25] text-lg italic md:leading-6 leading-7 font-bold">
+                Trong bối cảnh thị trường thực phẩm đang đối mặt với nhiều vấn đề về an toàn và nguồn gốc, trứng Pinky của Mebi Farm ra đời với sứ mệnh mang đến cho người tiêu dùng sự yên tâm tuyệt đối. Điểm khác biệt lớn nhất của Pinky nằm ở sự minh bạch - mỗi quả trứng không chỉ chứa dinh dưỡng thuần khiết mà còn là minh chứng rõ ràng cho quy trình sản xuất chuẩn mực, có thể truy xuất đến từng lô gà đẻ.
               </p>
             </div>
           </div>
@@ -65,13 +59,13 @@ const Content12 = () => {
 
           <div className="rounded-[8px] bg-[#FFF8F5] p-4 md:px-4 md:py-6">
             <div className="mx-auto">
-              <h2 className="mb-6 text-center text-2xl font-bold leading-8 text-[#EB5E25] md:mb-10 md:text-4xl md:leading-10">
+              <h2 className="text-center text-lg font-bold leading-7 text-[#EB5E25] mb-4 md:text-2xl md:leading-8">
                 Hệ thống chăn nuôi chuẩn mực tại Mebi Farm
               </h2>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-1 md:gap-6 text-center">
                 {/* card 1 */}
-                <div className="flex flex-col gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
                   <div className="flex items-center gap-2">
                     <div className="h-6 w-6">
                       <Image
@@ -93,7 +87,7 @@ const Content12 = () => {
                 </div>
 
                 {/* card 2 */}
-                <div className="flex flex-col gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
                   <div className="flex items-center gap-2">
                     <div className="h-6 w-6">
                       <Image
@@ -114,7 +108,7 @@ const Content12 = () => {
                 </div>
 
                 {/* card 3 */}
-                <div className="flex flex-col gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
+                <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
                   <div className="flex items-center gap-2">
                     <div className="h-6 w-6">
                       <Image
@@ -128,7 +122,7 @@ const Content12 = () => {
                       Quy trình giám sát chặt chẽ
                     </h3>
                   </div>
-                  <p className="md:text-base text-sm md:leading-6 leading-5">
+                  <p className="md:text-base text-sm md:leading-6 leading-5 text-justify">
                     Toàn bộ quy trình từ chọn giống, chăm sóc, thu hoạch đến
                     đóng gói đều được giám sát và lưu hồ sơ chi tiết, cho phép
                     người mua tra cứu thông tin sản phẩm qua mã QR in trên bao
@@ -139,9 +133,9 @@ const Content12 = () => {
             </div>
           </div>
 
-          <div className="md:mx-auto py-4">
+          <div className="md:mx-auto md:py-4">
             <div className="flex flex-col justify-center md:items-start items-center gap-4 md:flex-row">
-              <div className="flex md:max-w-[266px] items-start gap-3">
+              <div className="flex-1 flex items-start gap-3">
                 <div className="shrink-0 pt-1">
                   <Image
                     src={appImages.iconIgf}
@@ -150,7 +144,7 @@ const Content12 = () => {
                   />
                 </div>
 
-                <p className="md:text-sm text-xs font-bold italic md:leading-5 leading-4">
+                <p className="md:text-base text-sm font-bold italic md:leading-6 leading-5">
                   Minh bạch không chỉ nằm ở khâu sản xuất, mà còn ở cam kết công
                   khai dữ liệu: Mebi Farm thường xuyên công bố kết quả kiểm
                   nghiệm chất lượng, thành phần dinh dưỡng và tình trạng đàn gà
@@ -160,19 +154,17 @@ const Content12 = () => {
                 </p>
               </div>
 
-              <div className="relative w-full max-w-[290px] shrink-0 overflow-hidden rounded-[5px]">
+              <div className="flex-1 w-full  shrink-0 overflow-hidden rounded-[5px]">
                 <Image
                   src={appImages.blog12Container}
                   alt="Kết quả kiểm nghiệm"
-                  width={290}
-                  height={290}
-                  className="h-[290px] w-full object-cover"
+                  className="object-cover"
                 />
               </div>
             </div>
           </div>
 
-            <p className="md:text-[16px] text-xs font-normal md:leading-6 leading-4 text-[#333333CC]">
+            <p className="md:text-base text-sm font-normal md:leading-6 leading-5">
               Nhờ sự minh bạch này, trứng Pinky không chỉ là thực phẩm, mà còn
               là biểu tượng cho lối sống sạch, trách nhiệm và tôn trọng sức khỏe
               cộng đồng. Mỗi quả trứng là một câu chuyện rõ ràng từ trang trại
