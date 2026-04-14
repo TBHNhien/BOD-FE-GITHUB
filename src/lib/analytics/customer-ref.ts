@@ -1,21 +1,24 @@
 import type { User } from '@/interface/auth'
-import type { CustomerRef } from './types'
 
-export const getCustomerRefFromUser = (user?: User | null ): CustomerRef | undefined => {
+export const getCustomerRefFromUser = (user?: User | null) => {
   if (!user) 
     return undefined
 
-  if (user.email) {
-    return {
-      email: user.email,
-    }
+  const customerRef: Record<string, any> = {
+    sourceSystem: 'mebifarm',
+  }
+
+  if (user.id) {
+    customerRef.externalId = String(user.id)
   }
 
   if (user.phone) {
-    return {
-      phone: user.phone,
-    }
+    customerRef.phone = user.phone
   }
 
-  return undefined
+  if (user.email) {
+    customerRef.email = user.email
+  }
+
+  return Object.keys(customerRef).length > 1 ? customerRef : undefined
 }
