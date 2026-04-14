@@ -573,7 +573,7 @@ const Checkout = () => {
 
       <VoucherModal
         isOpen={isVoucherOpen}
-        appliedCouponCode={data?.voucher?.code}
+        appliedCouponCode={currentData?.voucher?.code}
         onClickCoupon={(val) => {
           handleAddVoucher(val);
           setIsVoucherOpen((prev) => !prev);

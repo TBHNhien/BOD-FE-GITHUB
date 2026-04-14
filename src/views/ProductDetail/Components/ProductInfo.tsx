@@ -42,9 +42,10 @@ const ProductInfo = (props: Props) => {
         soldQuantity
     } = productDetail.salesInfo;
 
-    const maxQuantity = useMemo(() => {
-        return Math.min(stockQuantity, 50);
-    }, [stockQuantity]);
+    // const maxQuantity = useMemo(() => {
+    //     return Math.min(stockQuantity, 50);
+    // }, [stockQuantity]);
+    const maxQuantity = stockQuantity;
 
     const finalPrice = useMemo(() => {
         if (promotion?.isEnabled && promotion.discountedPrice) {
@@ -193,7 +194,7 @@ const ProductInfo = (props: Props) => {
                         <div className="w-[120px] h-[40px] md:w-[22%]">
                             <QuantitySelector
                                 min={1}
-                                max={maxQuantity}
+                                max={stockQuantity}
                                 value={quantity}
                                 onChange={handleChangeQuantity}
                             />

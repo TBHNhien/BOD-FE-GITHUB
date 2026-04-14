@@ -26,7 +26,8 @@ const getItemPricing = (item: CartProduct) => {
   const hasDiscount = unitFinalPrice < basePrice
   const discountPercent = hasDiscount && basePrice > 0 ? Math.round(((basePrice - unitFinalPrice) / basePrice) * 100) : 0
   const lineTotal = unitFinalPrice * quantity
-
+  const stockQuantity = Number(item.stockQuantity ?? 0)
+      
   return {
     quantity,
     basePrice,
@@ -34,6 +35,7 @@ const getItemPricing = (item: CartProduct) => {
     hasDiscount,
     discountPercent,
     lineTotal,
+    stockQuantity,
   }
 }
 
@@ -46,7 +48,7 @@ const ProductItem = (props: Props) => {
         onQuantityChange,
         onDelete,
     } = props;
-    const { quantity, basePrice, unitFinalPrice, hasDiscount, discountPercent, lineTotal } = getItemPricing(item)
+    const { quantity, basePrice, unitFinalPrice, hasDiscount, discountPercent, lineTotal, stockQuantity } = getItemPricing(item)
 
     const handleChange = (value: number) => {
         onQuantityChange(item.id, value)
@@ -134,7 +136,7 @@ const ProductItem = (props: Props) => {
                 {showQuantity ? (
                     <QuantitySelector
                         min={1}
-                        max={99}
+                        max={stockQuantity}
                         value={quantity}
                         onChange={handleChange}
                         onDecreaseAtMin={() => onDelete?.(item.id)}
