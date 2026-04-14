@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { AnimatePresence, motion, Variants } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 const OriginOfDream = () => {
   const t = useTranslations('about')
@@ -218,12 +219,27 @@ const OriginOfDream = () => {
           </AnimatePresence>
         </div>
       </div>
-      <div
-        className="h-[67px] z-10 w-full bg-cover bg-center md:aspect-[1920/344] md:h-auto"
-        style={{
-          backgroundImage: `url(${appImages.homeMebifarm.src})`,
-        }}
-      />
+      <div className="relative min-h-[68px] z-10 w-full md:h-auto overflow-hidden">
+        <Image
+          src={appImages.homeMebifarm}
+          alt="Home Mebifarm Background"
+          priority
+          quality={2}
+          className="object-cover object-center md:hidden block"
+          sizes="100vw"
+          height={344}
+          width={1920}
+        />
+        <Image
+          src={appImages.homeMebifarm}
+          alt="Home Mebifarm Background"
+          priority
+          className="object-cover object-center md:block hidden"
+          sizes="100vw"
+          height={344}
+          width={1920}
+        />
+      </div>
     </div>
   )
 }

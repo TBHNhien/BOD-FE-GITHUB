@@ -59,14 +59,24 @@ const BannerHero = (props: Props) => {
       className="relative flex min-h-[454px] w-full flex-col bg-white lg:h-screen xl:h-screen"
     >
       <div className="relative z-10 h-[332px] overflow-hidden lg:h-[44%] lg:flex-none">
-        <div
+        {/* <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"
           style={{
             backgroundImage: `url(${appImages.bgSky.src})`,
             opacity: videoLoaded ? 0 : 1,
           }}
-        />
+        /> */}
+        <div className={`absolute inset-0 transition-opacity duration-700 ${videoLoaded ? 'opacity-0' : 'opacity-1'}`}>
+          <Image
+            src={appImages.bgSky}
+            alt="Sky Background"
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
         <motion.video
           autoPlay
           loop
@@ -160,11 +170,30 @@ const BannerHero = (props: Props) => {
         <div className="absolute inset-x-0 top-1/2 h-[1px] -translate-y-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
       </div>
       <div
-        className="static z-10 flex h-[186px] w-full justify-center bg-cover bg-center lg:relative lg:h-[56%] lg:flex-none"
-        style={{
-          backgroundImage: `url(${appImages.bgMark.src})`,
-        }}
+        className="static z-10 flex min-h-[186px] w-full justify-center lg:relative lg:h-[56%] lg:flex-none overflow-hidden"
+        // style={{
+        //   backgroundImage: `url(${appImages.bgMark.src})`,
+        // }}
       >
+        <Image
+          src={appImages.bgMark}
+          alt="Background Mark"
+          priority
+          className="object-cover z-0 block lg:hidden"
+          quality={50}
+          width={2880}
+          height={826}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1300px"
+        />
+        <Image
+          src={appImages.bgMark}
+          alt="Background Mark"
+          priority
+          className="object-cover z-0 hidden lg:block"
+          width={2880}
+          height={826}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1300px"
+        />
         <div className="absolute left-1/2 top-[120px] z-20 flex w-full -translate-x-1/2 flex-col items-center gap-[170px] lg:top-[clamp(28px,8vh,130px)] lg:w-[min(64vw,817px)] lg:gap-[clamp(48px,8vh,116px)] lg:!pt-8">
           <div
             className="inline-flex h-fit w-[270px] items-center justify-center gap-1 rounded-br-[40px] rounded-tl-[40px] bg-white/85 p-4 lg:h-auto lg:w-auto lg:gap-3 lg:bg-white/85
