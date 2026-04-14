@@ -282,6 +282,10 @@ const Checkout = () => {
       }
     } catch (error) {
       console.log(error);
+      showCustomToast({
+        message: error || "Mua hàng thất bại",
+        type: 'error',
+      });
     }
   };
 
