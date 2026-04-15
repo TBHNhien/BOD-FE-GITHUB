@@ -644,19 +644,21 @@ export const checkOutAsync = createAsyncThunk <
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
-            if (isBuyCart) {
-                await dispatch(clearCart());
-                await dispatch(clearBuyNowItem());
-                RemoveCart();
-                RemoveCartByNow();
-            } else {
-                await dispatch(clearBuyNowItem());
-                RemoveCartByNow();
-            }
+            console.log(res)
+            // if (isBuyCart) {
+            //     await dispatch(clearCart());
+            //     await dispatch(clearBuyNowItem());
+            //     RemoveCart();
+            //     RemoveCartByNow();
+            // } else {
+            //     await dispatch(clearBuyNowItem());
+            //     RemoveCartByNow();
+            // }
             return {
                 success: true,
                 orderCode: res?.data?.orderCode,
-                paymentLink: res?.data?.payment.payUrl
+                paymentLink: res?.data?.payment.payUrl,
+                urlCode: res?.data.payment.qrCodeUrl
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")

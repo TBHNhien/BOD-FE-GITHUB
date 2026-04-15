@@ -10,10 +10,10 @@ import { Button } from '@/components/ui/button';
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
 import VoucherModal from '@/components/voucher/VoucherModal';
 import { appImages } from '@/constants/appInfo';
-import { OrderType } from '@/constants/order';
+import { getDefaultTransport, OrderType } from '@/constants/order';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { Coupon } from '@/interface/coupon';
-import { cleanObject, formatPrice, getTransportIcon } from '@/lib/helper';
+import { cleanObject, formatPrice, getTransportIcon, RemoveCart, RemoveCartByNow } from '@/lib/helper';
 import {
   applyDeliveryAsync,
   applyVoucherAsync,
@@ -33,6 +33,8 @@ import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
+import PaymentModal from '@/components/modal/paymentModal';
+import { clearBuyNowItem, clearCart } from '@/redux/store/slices/cart/cat.reducer';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -45,6 +47,7 @@ const Checkout = () => {
   const [isVoucherOpen, setIsVoucherOpen] = useState(false);
   const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const user = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
@@ -64,10 +67,13 @@ const Checkout = () => {
   const [openTransport, setOpenTransport] = useState(false);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
+  const [loadingPayment, setLoadingPayment] = useState(false);
+  const [urlLink, setUrlLink] = useState<string>('');
+  const [orderCode, setOrderCode] = useState('');
   const currentData = typePurchase === OrderType ? cartBuyNow : data;
   const currentProducts = currentData?.products ?? [];
   const currentVoucher = currentData?.voucher ?? null;
-
+  const autoAppliedTransportRef = useRef(false);
 
   useEffect(() => {
     if(!currentData?.delivery || transportData.length === 0) 
@@ -81,6 +87,33 @@ const Checkout = () => {
       setSelectedTransport(matchedTransport);
     }
   }, [currentData?.delivery, transportData]);
+
+  useEffect(() => {
+    if (autoAppliedTransportRef.current) 
+      return;
+    if (!user?.defaultAddress?.fullAddress) 
+      return;
+    if (!currentProducts.length) 
+      return;
+    if (!transportData.length) 
+      return;
+
+    if (currentData?.delivery?.deliveryMethodId) 
+      return;
+
+    const defaultTransport = getDefaultTransport(transportData);
+    if (!defaultTransport) 
+      return;
+
+    autoAppliedTransportRef.current = true;
+
+    handleSelectTransport(defaultTransport);
+  }, [
+    user?.defaultAddress?.fullAddress,
+    currentProducts.length,
+    transportData,
+    currentData?.delivery?.deliveryMethodId,
+  ]);
 
   useEffect(() => {
     const fetchPaymentData = async () => {
@@ -251,7 +284,8 @@ const Checkout = () => {
     }
   };
 
-  const handleCheckOut = async () => {
+  const handleCheckOut = async() => {
+    setLoadingPayment(true)
     try {
       if (user.defaultAddress) {
         if (selectedTransport) {
@@ -262,11 +296,10 @@ const Checkout = () => {
 
           const res = await dispatch(checkOutAsync({ paymentInfo: paymentMethod, baseUrl })).unwrap();
           if (res.success) {
-            if (res.paymentLink) {
-              window.location.href = res.paymentLink;
-            } else {
-              router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
-            }
+            setShowPaymentModal(true)
+            setUrlLink(res.urlCode)
+            setOrderCode(res.orderCode)
+            // router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
           }
         } else {
           showCustomToast({
@@ -286,8 +319,22 @@ const Checkout = () => {
         message: error || "Mua hàng thất bại",
         type: 'error',
       });
+    } finally{
+      setLoadingPayment(false)
     }
   };
+
+  const handlePaymentAsync = async() => {
+    try {
+      router.push(`/account?tab=orders&orderCode=${orderCode}`);
+      await dispatch(clearCart());
+      await dispatch(clearBuyNowItem());
+      RemoveCart();
+      RemoveCartByNow();
+    } catch (error) {
+      console.log(error)
+    }
+  }
 
   const openModalAddress = () => {
     setOpenModal(true);
@@ -552,7 +599,7 @@ const Checkout = () => {
 
               <PaymentDetail
                 paymentText="Hoàn Tất Thanh Toán"
-                loading={loading}
+                loading={loadingPayment}
                 isCheckout
                 summary={summary}
                 onCheckout={handleCheckOut}
@@ -591,6 +638,14 @@ const Checkout = () => {
         isOpen={isVoucherDetailOpen}
         onClose={closeVoucherDetailModal}
         onBack={handleBackToVoucherList}
+      />
+
+      <PaymentModal 
+        isOpen={showPaymentModal}
+        loading={loadingPayment}
+        urlLink={urlLink}
+        onPayment={handlePaymentAsync}
+        onClose={() => setShowPaymentModal(prev => !prev)}
       />
     </>
   );
