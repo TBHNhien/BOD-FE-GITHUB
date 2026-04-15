@@ -45,7 +45,7 @@ const Content22 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Có những ngày bận đến mức chỉ muốn làm nhanh một món{' '}
               <span className="font-bold">dễ nấu – dễ ăn – đủ chất</span> cho cả
@@ -76,7 +76,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao món này “hợp” Pinky Egg?
             </h2>
@@ -95,7 +95,7 @@ const Content22 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu (2-3 người)
             </h2>
@@ -125,7 +125,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm trứng sốt cà chua Pinky Egg
             </h2>
@@ -223,7 +223,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Thưởng thức
             </h2>
