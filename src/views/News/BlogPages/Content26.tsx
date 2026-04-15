@@ -61,7 +61,7 @@ const Content26 = () => {
             </p>
           </div>
 
-          <div className="flex w-full items-center">
+          <div className="flex w-full justify-center">
             <Image
               src={appImages.blog26Container1}
               alt="Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình - Hình 1"
@@ -128,7 +128,7 @@ const Content26 = () => {
               cắt nhỏ, tỏi băm nhuyễn. Hành lá rửa sạch rồi cắt nhỏ để rắc lên
               trên sau khi hoàn thành món ăn.
             </p>
-            <div className="flex w-full items-center">
+            <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog26Container5}
                 alt="Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình - Hình 2"
@@ -145,7 +145,7 @@ const Content26 = () => {
               đến khi trứng hòa quyện. Không cần đánh quá mạnh, chỉ cần để lòng
               đỏ và lòng trắng tan đều là được.
             </p>
-            <div className="flex w-full items-center">
+            <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog26Container2}
                 alt="Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình - Hình 3"
@@ -163,7 +163,7 @@ const Content26 = () => {
               vừa mềm. Bước này giúp rau củ chín đều, thơm hơn và dễ hòa quyện
               với trứng khi chiên.
             </p>
-            <div className="flex w-full items-center">
+            <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog26Container3}
                 alt="Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình - Hình 4"
@@ -189,7 +189,7 @@ const Content26 = () => {
               trứng gà chiên rau củ ngon nhất khi dùng nóng, ăn kèm cơm trắng
               hoặc chấm cùng tương ớt đều rất hợp.
             </p>
-            <div className="flex w-full items-center">
+            <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog26Container4}
                 alt="Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình - Hình 5"
