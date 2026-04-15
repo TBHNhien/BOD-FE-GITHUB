@@ -16,7 +16,7 @@ export interface PromotionDetail{
     code: string;
     slug: string;
     description: string;
-    image: string;
+    images: any;
     from: string;
     to: string;
     status: string;
