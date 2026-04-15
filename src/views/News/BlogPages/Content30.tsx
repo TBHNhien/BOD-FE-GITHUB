@@ -44,7 +44,7 @@ const Content22 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Cách làm trứng chiên lòng đào sốt chua ngọt mềm béo, đậm vị, cực
               hao cơm. Bí quyết chiên trứng đẹp, lòng đào chuẩn và chan sốt ngon
@@ -61,7 +61,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Trứng chiên lòng đào sốt chua ngọt – Món ăn quen mà lạ, ai ăn cũng
               mê
@@ -81,7 +81,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm trứng chiên lòng đào sốt chua ngọt
             </h2>
@@ -103,7 +103,7 @@ const Content22 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm trứng chiên lòng đào sốt chua ngọt
             </h2>
@@ -207,7 +207,7 @@ const Content22 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Bí quyết để món trứng chiên lòng đào sốt chua ngọt ngon hơn
             </h2>
@@ -229,7 +229,7 @@ const Content22 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao món này dễ “hao cơm”?
             </h2>
@@ -244,7 +244,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
