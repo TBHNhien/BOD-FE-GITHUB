@@ -18,10 +18,11 @@ const News = () => {
 
     const { isAppWebView } = useAppWebView();
 
-
     const previewBlogs = blogMockData.slice(0, 5);
     const moreBlogs = blogMockData.slice(5);
     const moreRef = useRef<HTMLDivElement | null>(null);
+
+    const shouldShowAllBlogs = isAppWebView || showMore;
 
     const currentQuery = searchParams.toString();
     const buildHref = (slug: string) => {
@@ -168,7 +169,7 @@ const News = () => {
                             </Link>
                         ))}
 
-                        {!showMore && moreBlogs.length > 0 && (
+                        {!isAppWebView && !showMore && moreBlogs.length > 0 && (
                             <Button
                                 onClick={handleShowMore}
                                 className='w-full bg-transparent shadow-xs text-sm font-medium text-[#EB5E25] rounded-[8px] btn-hover-glow py-2 px-4 hover:bg-transparent border border-[#EB5E25]'
@@ -180,13 +181,13 @@ const News = () => {
                 </div>
             </div>
 
-            <AnimatePresence>
-                {showMore && (
+            <AnimatePresence mode="wait">
+                {shouldShowAllBlogs && moreBlogs.length > 0 && (
                     <motion.div
                         ref={moreRef}
-                        initial={{ opacity: 0, y: 24 }}
+                        initial={isAppWebView ? false : { opacity: 0, y: 24 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 24 }}
+                        exit={isAppWebView ? undefined : { opacity: 0, y: 24 }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                         className="blog-container mb-5"
                     >
@@ -194,11 +195,11 @@ const News = () => {
                             {moreBlogs.map((blog, index) => (
                                 <motion.div
                                     key={blog.id}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={isAppWebView ? false : { opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.35,
-                                        delay: index * 0.08,
+                                        delay: isAppWebView ? 0 : index * 0.08,
                                         ease: "easeOut",
                                     }}
                                 >
