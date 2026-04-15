@@ -424,6 +424,7 @@ import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp"
 import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import QrCodeApp from "@/public/images/content/qrcode-app-store.png";
 
 import blog25Banner from "@/public/images/content/news/blog25/banner.webp";
 import blog25Container1 from "@/public/images/content/news/blog25/container1.webp";
@@ -445,6 +446,7 @@ const appImages = {
     xanhSM,
     lllustrations,
     iconListFilter,
+    QrCodeApp,
     arrowRight,
     posterRank,
     logoSilver,
