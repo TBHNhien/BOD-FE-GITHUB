@@ -33,50 +33,61 @@ const whyChooseItems = [
 
 const WhyChoosePinky = () => {
     return (
-        <div className="mx-auto mb-6 p-3 md:p-4 flex max-w-[852px] flex-col gap-3 justify-center rounded-[8px] bg-gradient-to-r from-[#EB5E25] to-[#FDB78C] md:min-h-[200px]">
-            <h3 className="text-center font-nunito text-sm font-bold leading-5 text-white md:text-base md:leading-6">
-                Tại sao chọn Pinky Egg?
+        <div className="mx-auto py-8 px-4 md:p-20 flex flex-col gap-3 justify-center md:min-h-[200px]" style={{
+            backgroundImage: `url(${appImages.backGround5.src})`
+        }}>
+            <h3 className="text-center font-nunito text-3xl font-bold leading-8 text-[#15803D] md:text-4xl md:leading-10">
+                Tại sao chọn <span className='text-[#EB5E25]'>Pinky Egg</span>
             </h3>
+            <p className='text-base text-center font-normal text-[#737373]'>Không chỉ là sản phẩm, Pinky Egg mang đến trải nghiệm tiện lợi, an toàn và tiết kiệm cho bạn.</p>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 lg:gap-4 gap-2">
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconShield} alt="icon-shield" className='w-[24px] h-[24px]'/>
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
-                        100% Tự nhiên
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Không hormone, kháng sinh
-                    </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:gap-6 gap-4 self-center">
+                <div className="max-w-[388px] border border-[#0CA74D] rounded-[16px] bg-[#F0FDF4] flex flex-row justify-between p-6 gap-2">
+                    <Image src={appImages.iconShield} alt="icon-shield" className='w-[100px] h-[100px]'/>
+                    <div className='flex flex-col gap-2 items-end justify-center min-w-0'>
+                        <h4 className="text-[#15803D] font-nunito font-bold text-xl truncate">
+                            100% Tự nhiên
+                        </h4>
+                        <p className=" text-[#15803D] text-end font-normal text-sm leading-5 truncate">
+                            Không hormone, không kháng sinh <br />Nguồn gốc minh bạch
+                        </p>
+                    </div>
                 </div>
 
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconClock} alt="icon-clock" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
-                        Giao nhanh
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Trong nội thành HCM
-                    </p>
+                <div className="max-w-[388px] border border-[#EB5E25] rounded-[16px] bg-[#FFF8F5] flex flex-row-reverse justify-between p-6 gap-2">
+                    <Image src={appImages.iconTruck} alt="icon-clock" className='w-[100px] h-[100px]' />
+                    <div className='flex flex-col gap-1 items-start justify-center min-w-0'>
+                        <h4 className="text-[#EB5E25] font-nunito font-bold text-xl truncate">
+                            Miễn Phí Giao Hàng
+                        </h4>
+                        <p className=" text-[#EB5E25] text-sm leading-5 truncate">
+                            Không lo phí ship <br />Đơn nhỏ vẫn freeship
+                        </p>
+                    </div>
                 </div>
 
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconGift} alt="icon-gift" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
-                        Ưu đãi thường xuyên
-                    </h4>
-                    <p className=" text-[#737373] text-xs md:text-sm leading-5">
-                        Voucher giảm giá
-                    </p>
+                <div className="max-w-[388px] border border-[#3B82F6] rounded-[16px] bg-[#EFF6FF] flex flex-row justify-between p-6 gap-2">
+                    <Image src={appImages.iconGift} alt="icon-gift" className='w-[100px] h-[100px]' />
+                    <div className='flex flex-col gap-1 items-end justify-center min-w-0'>
+                        <h4 className="text-[#2563EB] font-nunito font-bold text-xl truncate">
+                            Ưu Đãi Mỗi Ngày
+                        </h4>
+                        <p className=" text-[#1D4ED8] text-end text-sm leading-5">
+                            Voucher liên tục <br />Mua càng nhiều, tiết kiệm càng lớn
+                        </p>
+                    </div>
                 </div>
 
-                <div className="min-w-0 lg:w-[199px] rounded-[8px] bg-white flex flex-col p-3 gap-1">
-                    <Image src={appImages.iconTruck} alt="icon-truck" className='w-[24px] h-[24px]' />
-                    <h4 className="text-[#0A0A0A] font-nunito font-bold md:text-base text-sm">
-                        Freeship
-                    </h4>
-                    <p className="text-[#737373] text-xs md:text-sm leading-5">
-                        Đơn từ 200.000đ
-                    </p>
+                <div className="max-w-[388px] border border-[#DB2777] rounded-[16px] bg-[#FDF2F8] flex flex-row-reverse justify-between p-6 gap-2">
+                    <Image src={appImages.iconClock} alt="icon-truck" className='w-[100px] h-[100px]' />
+                    <div className='flex flex-col gap-1 items-start justify-center min-w-0'>
+                        <h4 className="text-[#EC4899] font-nunito font-bold text-xl truncate">
+                            Giao Nhanh Trong Ngày
+                        </h4>
+                        <p className="text-[#DB2777] text-sm leading-5 truncate">
+                        Nhận hàng chỉ sau vài giờ<br />Luôn tươi mới khi đến tay bạn
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

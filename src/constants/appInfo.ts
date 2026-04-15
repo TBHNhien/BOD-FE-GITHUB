@@ -160,7 +160,7 @@ import iconLock from "@/public/images/icon/lock.png";
 import iconMail from "@/public/images/icon/mail.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
-import iconShield from "@/public/images/icon/shield.png";
+import iconShield from "@/public/images/icon/icon-shield.png";
 import iconUserWhite from "@/public/images/icon/user-white.png";
 import iconWebsite from "@/public/images/icon/website.png";
 import logoMebiFarm from "@/public/images/logo/logo-farm.png";
