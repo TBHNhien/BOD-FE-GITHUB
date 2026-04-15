@@ -44,7 +44,7 @@ const Content25 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Sushi trứng cuộn rong biển là món ăn đơn giản nhưng rất thu hút
               nhờ hình thức nhỏ gọn, xinh mắt và hương vị dễ ăn. Sự kết hợp giữa
@@ -69,7 +69,7 @@ const Content25 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm sushi trứng cuộn rong biển
             </h2>
@@ -94,7 +94,7 @@ const Content25 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm sushi trứng cuộn rong biển đơn giản tại nhà
             </h2>
@@ -174,7 +174,7 @@ const Content25 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo để sushi trứng cuộn rong biển ngon hơn
             </h2>
@@ -186,7 +186,7 @@ const Content25 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
