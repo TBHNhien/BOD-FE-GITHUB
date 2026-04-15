@@ -9,7 +9,7 @@ import NewsContainer from '@/components/news/NewsContainer'
 const Content29 = () => {
   return (
     <NewsContainer
-      bannerImage={appImages.blog22Banner.src}
+      bannerImage={appImages.image1Blog29.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
@@ -68,6 +68,7 @@ const Content29 = () => {
             priority
             height={324}
             width={576}
+            className='rounded-lg'
           />
 
           {/* <div className="flex flex-col gap-4">
@@ -189,6 +190,7 @@ const Content29 = () => {
               priority
               height={324}
               width={576}
+              className='rounded-lg'
             />
           </div>
 

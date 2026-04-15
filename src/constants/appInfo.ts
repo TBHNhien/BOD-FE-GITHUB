@@ -405,6 +405,12 @@ import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.web
 import image13Blog11 from "@/public/images/content/news/blog11/image13Blog11.webp";
 import image14Blog11 from "@/public/images/content/news/blog11/image14Blog11.webp";
 
+import blog23Banner from "@/public/images/content/news/blog23/banner.webp";
+import blog23Container1 from "@/public/images/content/news/blog23/container1.webp";
+import blog23Container2 from "@/public/images/content/news/blog23/container2.webp";
+import blog23Container3 from "@/public/images/content/news/blog23/container3.webp";
+import blog23Container4 from "@/public/images/content/news/blog23/container4.webp";
+import blog23Container5 from "@/public/images/content/news/blog23/container5.webp";
 import blog22Banner from "@/public/images/content/news/blog22/banner.webp";
 import blog22Container1 from "@/public/images/content/news/blog22/container1.webp";
 import blog22Container2 from "@/public/images/content/news/blog22/container2.webp";
@@ -415,6 +421,8 @@ import blog22Container6 from "@/public/images/content/news/blog22/container6.web
 import blog22Container7 from "@/public/images/content/news/blog22/container7.webp";
 import image1Blog29 from "@/public/images/content/news/blog29/image1Blog29.webp";
 import image2Blog29 from "@/public/images/content/news/blog29/image2Blog29.webp";
+import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
+import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -834,6 +842,12 @@ const appImages = {
     image12Blog11,
     image13Blog11,
     image14Blog11,
+    blog23Banner,
+    blog23Container1,
+    blog23Container2,
+    blog23Container3,
+    blog23Container4,
+    blog23Container5,
     blog22Banner,
     blog22Container1,
     blog22Container2,
@@ -843,7 +857,10 @@ const appImages = {
     blog22Container6,
     blog22Container7,
     image1Blog29,
-    image2Blog29
+    image2Blog29,
+    blog24Banner,
+    blog24Container1,
+    
 
 }
 
