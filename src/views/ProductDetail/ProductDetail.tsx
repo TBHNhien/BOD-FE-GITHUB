@@ -1,5 +1,5 @@
 "use client";
-import { getProductList, getProductListSlug } from '@/actions/product';
+import { getProductListSlug } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
@@ -84,10 +84,10 @@ const ProductDetail = (props: Props) => {
         setLoading(true);
 
         try {
-            // const res = await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
-            const res = categoryParam === 'tat-ca'
-                ? await getProductListSlug(pageParam, PAGE_SIZE) 
-                : await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+            const normalizedCategory = categoryParam?.trim();
+            const res = normalizedCategory
+                ? await getProductListSlug(pageParam, PAGE_SIZE, normalizedCategory)
+                : await getProductListSlug(pageParam, PAGE_SIZE);
 
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;

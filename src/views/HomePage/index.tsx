@@ -28,13 +28,13 @@ export default function HomePage() {
 
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const fetchProducts = useCallback(async (category: string) => {
+  const fetchProducts = useCallback(async (category?: string) => {
     setLoadingProducts(true);
     try {
-      const res =
-        category === 'tat-ca'
-          ? await getProductListSlug(1, 12)
-          : await getProductListSlug(1, 12, category);
+      const normalizedCategory = category?.trim();
+      const res = normalizedCategory
+        ? await getProductListSlug(1, 12, normalizedCategory)
+        : await getProductListSlug(1, 12);
 
       setProducts(res?.data?.items ?? []);
     } catch (error) {
