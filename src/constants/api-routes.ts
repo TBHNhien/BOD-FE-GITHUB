@@ -30,5 +30,6 @@ export const ApiRouters = {
     PROMOTION: `${BASE_URL}/promotions`,
     FILE: `${BASE_URL}/files`,
     COUPON: `${BASE_URL}/coupons`,
-    COOKIE: BASE_URL + '/cookies'
+    COOKIE: BASE_URL + '/cookies',
+    BANNER: BASE_URL + '/banners'
 }

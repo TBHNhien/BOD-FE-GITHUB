@@ -19,6 +19,8 @@ import SpinLoader from '@/components/loading/SpinLoader';
 import VoucherModal from '@/components/voucher/VoucherModal';
 import { Coupon } from '@/interface/coupon';
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
+import { removeBuyNowBasketId } from '@/lib/helper';
+import { clearBuyNowItem } from '@/redux/store/slices/cart/cat.reducer';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -99,6 +101,12 @@ const Cart = () => {
       setShowPageLoader(true)
     }
   }, [data])
+
+
+  useEffect(() => {
+    removeBuyNowBasketId();
+    dispatch(clearBuyNowItem());
+  }, [dispatch]);
 
   const handleAddVoucher = async (voucherCode: string) => {
     try {

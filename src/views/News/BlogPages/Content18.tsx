@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
@@ -14,7 +15,7 @@ const Content18 = () => {
       bannerRole=""
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
-        <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
           Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao
         </h1>
         <div className="flex items-center gap-4">
@@ -36,7 +37,7 @@ const Content18 = () => {
 
       <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
         <div className="w-full border-l-4 border-[#EB5E25] px-2 pl-4 md:max-h-[196px] md:pl-6">
-          <p className="text-sm font-bold leading-5 text-[#737373] md:text-[20px] md:leading-7">
+          <p className="text-lg font-bold leading-7 text-[#EB5E25] md:text-[20px] md:leading-7">
             Ngày 17-1, Công ty cổ phần Mebi Farm khánh thành khu chăn nuôi gà đẻ
             trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân,
             tỉnh Bình Thuận.
@@ -44,23 +45,25 @@ const Content18 = () => {
         </div>
 
         {/* container 1 */}
-        <div className="rounded-5px] relative w-full shrink-0 overflow-hidden">
-          <Image
-            src={appImages.blog18Container1.src}
-            alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 1"
-            width={427}
-            height={461}
-            className="h-auto w-full object-cover"
-          />
-        </div>
+        <div className='flex flex-col gap-4'>
+          <div className="rounded-5px] relative w-full shrink-0 overflow-hidden">
+            <Image
+              src={appImages.blog18Container1.src}
+              alt="Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao - Hình 1"
+              width={427}
+              height={461}
+              className="h-auto w-full object-cover"
+            />
+          </div>
 
-        <p className="text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
-          Khu chăn nuôi gà đẻ trứng công nghệ cao được khởi công từ năm 2021,
-          trên diện tích hơn 70 ha, được quy hoạch bài bản, đồng bộ từ hệ thống
-          giao thông, xử lý nước thải, xử lý môi trường, đến điện năng lượng tái
-          tạo, bảo đảm đáp ứng các tiêu chuẩn xanh và ESG (Môi trường – Xã hội –
-          Quản lý vận hành) mới nhất.
-        </p>
+          <p className="text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+            Khu chăn nuôi gà đẻ trứng công nghệ cao được khởi công từ năm 2021,
+            trên diện tích hơn 70 ha, được quy hoạch bài bản, đồng bộ từ hệ
+            thống giao thông, xử lý nước thải, xử lý môi trường, đến điện năng
+            lượng tái tạo, bảo đảm đáp ứng các tiêu chuẩn xanh và ESG (Môi
+            trường – Xã hội – Quản lý vận hành) mới nhất.
+          </p>
+        </div>
 
         <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] p-4 md:px-8">
           <p className="text-base font-bold leading-6 text-[#EB5E25] md:text-2xl md:leading-8">
@@ -78,7 +81,7 @@ const Content18 = () => {
             priority
           />
         </div>
-        <div className="flex flex-col gap-4 border-b-4 border-[#EB5E25] pb-4 md:pb-8">
+        <div className="flex flex-col gap-2 md:gap-4 md:border-b-4 md:border-[#EB5E25] md:pb-8">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Dự án được Mebi Farm đầu tư với quy mô 1,2 triệu gà đẻ trứng và
             400.000 gà hậu bị, ứng dụng công nghệ cao. Hệ thống chuồng gà được
@@ -96,14 +99,7 @@ const Content18 = () => {
             COMPO Nhật Bản.
           </p>
         </div>
-        <div className="block md:hidden">
-          <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
-            Sau lễ khánh thành, khu chăn nuôi sẽ được khử trùng trước khi đón gà
-            hậu bị 1 ngày tuổi. “Trong hơn 4 tháng, những quả trứng đầu tiên sẽ
-            đến tay người tiêu dùng. Đây là khởi đầu cho hành trình thực phẩm
-            sạch, an toàn của Mebi Farm” – ông Tuấn giới thiệu.
-          </p>
-        </div>
+
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 md:flex-row">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[5px]">
@@ -142,7 +138,7 @@ const Content18 = () => {
             </div>
           </div>
         </div>
-        <div className="hidden md:block">
+        <div className="">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
             Sau lễ khánh thành, khu chăn nuôi sẽ được khử trùng trước khi đón gà
             hậu bị 1 ngày tuổi. “Trong hơn 4 tháng, những quả trứng đầu tiên sẽ

@@ -52,6 +52,8 @@ const VideoCard = (props: Props) => {
                         <Image
                             src={image}
                             alt={title}
+                            priority
+                            quality={isCenter ? 65 : 40}
                             fill
                             className="object-cover"
                         />

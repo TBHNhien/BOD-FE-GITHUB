@@ -64,7 +64,8 @@ const VoucherCard = ({
                 <Checkbox
                   checked={isSelected}
                   onCheckedChange={() => onClickCoupon?.(data)}
-                  className="h-5 w-5 rounded-full border-[#E5E5E5] data-[state=checked]:border-[#EB5E25] data-[state=checked]:bg-[#EB5E25] data-[state=checked]:text-white"
+                  className={`h-5 w-5 rounded-full border-[#E5E5E5] data-[state=checked]:border-[#EB5E25] data-[state=checked]:bg-[#EB5E25] data-[state=checked]:text-white
+                   ${hasCheckbox ? '' : 'hidden'}`}
                 />
               )}
             </div>

@@ -9,6 +9,7 @@ const initialBuyNowState: BuyNowData = {
   delivery: null,
   totalPrice: 0,
   totalDiscount: 0,
+  finalPrice: 0,
   orderType: "Delivery",
 };
 
@@ -99,6 +100,7 @@ const cartSlice = createSlice({
             state.cartBuyNow.delivery = payload.delivery || null;
             state.cartBuyNow.totalPrice = payload.totalPrice || 0;
             state.cartBuyNow.totalDiscount = payload.totalDiscount || 0;
+            state.cartBuyNow.finalPrice = payload.finalPrice || 0;
             state.cartBuyNow.orderType = payload.orderType || "Delivery";
             state.checkoutSource = 'buy_now';
         },

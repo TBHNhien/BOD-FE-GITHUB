@@ -258,6 +258,16 @@ export const getBuyNowBasketId = (): string | null => {
   }
 }
 
+export const removeBuyNowBasketId = () => {
+  if (typeof window === "undefined") return;
+  
+  try {
+    sessionStorage.removeItem("cartBuyNow");
+  } catch (error) {
+    console.error("Remove buyNowBasketId failed:", error);
+  }
+}
+
 
 export const saveAuthToStorage = (data: any) => {
   if (typeof window !== "undefined") {

@@ -11,6 +11,8 @@ import { User } from "@/interface/auth";
 import { RootState } from "@/redux/store/store";
 import Banner from "../HomePage/components/Banner";
 import PromotionSection from "@/components/promotion/PromotionSection";
+import { BannerInterface } from "@/interface/banner";
+import { getBanners } from "@/actions/common";
 
 export default function HomePageAffiliate() {
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -18,6 +20,8 @@ export default function HomePageAffiliate() {
   const [products, setProducts] = useState<ProductInterface[]>([]);
   const [loadingPromotions, setLoadingPromotions] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [banners, setBanners] = useState<BannerInterface[]>([]);
+  const [bannerLoading, setBannerLoading] = useState(true);
   const [hasFetchedEgg, setHasFetchedEgg] = useState(false);
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [isDelayDone, setIsDelayDone] = useState(false);
@@ -47,6 +51,21 @@ export default function HomePageAffiliate() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const fetchBanners = async () => {
+      try {
+        const res = await getBanners();
+        setBanners(res?.data?.items ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setBannerLoading(false);
+      }
+    };
+
+    fetchBanners();
+  }, []);
+  
   useEffect(() => {
     const element = sectionRef.current;
     if (!element || hasFetchedEgg) 
@@ -112,7 +131,7 @@ export default function HomePageAffiliate() {
       <main className="w-full min-h-screen bg-[#FFF8F5]">
         <div className="flex flex-col gap-10 py-4">
           <section id="banner">
-            <Banner />
+            <Banner data={banners} loading={bannerLoading}/>
           </section>
           <div className="container-page flex flex-col gap-10 py-4">
             {promotions.map((promotion) => (

@@ -74,7 +74,8 @@ export default function VoucherDetailModal(props: Props) {
                             <div className="flex items-center gap-3 px-4 pt-4 pb-0">
                                 <ChevronLeft 
                                     size={20}
-                                    onClick={onBack}                               
+                                    onClick={onBack} 
+                                    className='cursor-pointer'                              
                                 />
                                 <h3 className="md:text-base md:leading-6 font-bold text-[#0A0A0A]">
                                     Chi tiết khuyến mãi
