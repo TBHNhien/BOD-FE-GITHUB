@@ -45,7 +45,7 @@ const Content22 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nếu đã quen với trứng chiên hay trứng luộc, bạn có thể thử đổi vị
               với trứng cuộn rong biển – một món ăn kiểu Hàn – Nhật vừa lạ
@@ -69,7 +69,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm trứng cuộn rong biển
             </h2>
@@ -94,7 +94,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm trứng cuộn rong biển
             </h2>
@@ -179,7 +179,7 @@ const Content22 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo nhỏ để món trứng ngon hơn
             </h2>
@@ -191,7 +191,7 @@ const Content22 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
