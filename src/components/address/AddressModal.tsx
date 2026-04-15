@@ -507,14 +507,14 @@ export default function AddressModal({
                                     <button
                                         type="button"
                                         onClick={onClose}
-                                        className="h-10 px-5 rounded-[8px] border border-[#EB5E25] text-[#EB5E25]"
+                                        className="h-10 px-5 rounded-[8px] border border-[#EB5E25] text-sm text-[#EB5E25]"
                                     >
                                         Hủy
                                     </button>
                                     <button
                                         type="submit"
                                         onClick={form.handleSubmit(onSubmit)}
-                                        className="h-10 px-5 rounded-[8px] bg-[#EB5E25] text-white"
+                                        className="h-10 px-5 rounded-[8px] bg-[#EB5E25] text-sm text-white"
                                     >
                                         Lưu địa chỉ
                                     </button>
