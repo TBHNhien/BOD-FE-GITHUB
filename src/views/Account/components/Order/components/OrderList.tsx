@@ -155,17 +155,10 @@ const OrderList = () => {
 
   useEffect(() => {
     const normalizedCode = debouncedValue.trim();
-
-    const status = TAB_TO_API_STATUS[activeTab];
-    const formatStatus =
-      status === TAB_TO_API_STATUS.shipping
-        ? `${status},PickedUp`
-        : status;
-
     fetchOrder(
       normalizedCode || undefined,
       true,
-      activeTab === 'all' ? undefined : formatStatus
+      activeTab
     );
   }, [activeTab, debouncedValue, pagination.page, pagination.size]);
 
