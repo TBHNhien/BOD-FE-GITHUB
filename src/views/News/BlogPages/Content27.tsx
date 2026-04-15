@@ -64,10 +64,11 @@ const Content27 = () => {
 
           <Image
             src={appImages.image1blog27}
-            alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 1"
+            alt="Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình - Hình 1"
             priority
             height={324}
             width={576}
+            className='rounded-lg'
           />
 
           <div className="flex flex-col gap-4">
@@ -112,9 +113,10 @@ const Content27 = () => {
             </p>
             <Image
               src={appImages.image2blog27}
-              alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 2"
+              alt="Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình - Hình 2"
               height={324}
               width={576}
+              className='rounded-lg'
             />
           </div>
 
@@ -170,9 +172,10 @@ const Content27 = () => {
             </p>
             <Image
               src={appImages.image3blog27}
-              alt="Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng - Hình 6"
+              alt="Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình - Hình 3"
               height={383}
               width={576}
+              className='rounded-lg'
             />
           </div>
 
