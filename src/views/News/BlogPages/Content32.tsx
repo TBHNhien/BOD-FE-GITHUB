@@ -44,7 +44,7 @@ const Content22 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Khổ qua xào trứng là món ăn dân dã quen thuộc trong bữa cơm gia
               đình Việt. Vị đăng đắng nhẹ của khổ qua kết hợp với độ béo mềm của
@@ -71,7 +71,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao khổ qua xào trứng dễ bị đắng?
             </h2>
@@ -86,7 +86,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao nên dùng trứng Pinky Egg?
             </h2>
@@ -107,7 +107,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Chuẩn bị nguyên liệu (Cho 2–3 phần)
             </h2>
@@ -133,7 +133,7 @@ const Content22 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm khổ qua xào trứng ngon, không đắng
             </h2>
@@ -224,7 +224,7 @@ const Content22 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo giúp món ăn ngon hơn
             </h2>
@@ -245,7 +245,7 @@ const Content22 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Giá trị dinh dưỡng
             </h2>
@@ -262,7 +262,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
