@@ -421,6 +421,11 @@ import blog22Container6 from "@/public/images/content/news/blog22/container6.web
 import blog22Container7 from "@/public/images/content/news/blog22/container7.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import blog36Banner from "@/public/images/content/news/blog36/blog36Banner.webp";
+import blog36Image1 from "@/public/images/content/news/blog36/blog36Image1.webp";
+import blog36Image2 from "@/public/images/content/news/blog36/blog36Image2.webp";
+import blog36Image3 from "@/public/images/content/news/blog36/blog36Image3.webp";
+
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -856,6 +861,10 @@ const appImages = {
     blog22Container7,
     blog24Banner,
     blog24Container1,
+    blog36Banner,
+    blog36Image1,
+    blog36Image2,
+    blog36Image3,
     
 
 }
