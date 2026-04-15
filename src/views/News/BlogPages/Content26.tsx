@@ -44,7 +44,7 @@ const Content26 = () => {
         </div>
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Trứng gà chiên rau củ là món ăn quen thuộc trong nhiều gia đình
               nhờ cách làm đơn giản, nguyên liệu dễ tìm và hương vị dễ ăn. Sự
@@ -71,7 +71,7 @@ const Content26 = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Trứng gà chiên rau củ là gì?
             </h2>
@@ -89,7 +89,7 @@ const Content26 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm trứng gà chiên rau củ
             </h2>
@@ -116,7 +116,7 @@ const Content26 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm trứng gà chiên rau củ đơn giản tại nhà
             </h2>
@@ -199,7 +199,7 @@ const Content26 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao món trứng gà chiên rau củ được nhiều người yêu thích?
             </h2>
@@ -217,7 +217,7 @@ const Content26 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo giúp trứng gà chiên rau củ ngon hơn
             </h2>
@@ -237,7 +237,7 @@ const Content26 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
