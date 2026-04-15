@@ -147,6 +147,7 @@ export default function HomePage() {
                 isDirect
                 isLoading={loadingProducts || !hasTriggeredEgg}
                 data={products}
+                selectedCategorySlug={categorySlug}
                 onChangeCategory={setCategorySlug}
               />
             </section>

@@ -261,6 +261,7 @@ const ProductDetail = (props: Props) => {
                             showSeeMore
                             showTag
                             data={products}
+                            selectedCategorySlug={categorySlug ?? ""}
                             onChangeCategory={setCategorySlug}
                             totalProduct={total}
                             onSeeMore={handleSeeMore}
