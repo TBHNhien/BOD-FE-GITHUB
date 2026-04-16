@@ -4,7 +4,7 @@ import { appImages } from "@/constants/appInfo";
 import { ProductInterface } from "@/interface/product";
 import { calculateDiscountPercent, formatPrice } from "@/lib/helper";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ProductTags from "./ProductTags";
 import { useIsMobile } from "@/hook/useIsMobile";
@@ -28,6 +28,7 @@ interface Props {
     onSeeMore?: () => void;
     hasMore?: boolean;
     promotionSlug?: string;
+    selectedCategorySlug?: string;
 }
 
 const ProductCard = (props: Props) => {
@@ -49,13 +50,15 @@ const ProductCard = (props: Props) => {
         hasMore,
         slugCollection,
         promotionSlug,
+        selectedCategorySlug,
         onChangeCategory,
         onSeeMore,
     } = props;
 
-    const [cateSlug, setCateSlug] = useState("");
-
-
+    const category = selectedCategorySlug?.trim();
+    const seeMoreHref = category
+        ? `/product-list?category=${encodeURIComponent(category)}`
+        : "/product-list";
     const products = data ?? [];
     const isInitialLoading = isLoading && products.length === 0;
     const isRefetching = isLoading && products.length > 0;
@@ -100,9 +103,8 @@ const ProductCard = (props: Props) => {
                     )
                 )}
             </div>
-            {showTag && <ProductTags onChangeCategory={(id, slug) => {
-                onChangeCategory(slug);
-                setCateSlug(slug)
+            {showTag && <ProductTags onChangeCategory={(_, slug) => {
+                onChangeCategory?.(slug);
             }} />}
             <div className="relative">
                 {isInitialLoading ? (
@@ -193,7 +195,7 @@ const ProductCard = (props: Props) => {
                 <div className="flex items-center justify-center">
                     {isDirect ? (
                         <Link
-                            href="/product-list?category=tat-ca"
+                            href={seeMoreHref}
                             className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             Xem thêm
