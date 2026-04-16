@@ -151,12 +151,12 @@ export default function HomePage() {
               />
             </section>
 
-            <section
-              id="why-choose-pinky-egg"
-            >
-              <WhyChoosePinky />
-            </section>
           </div>
+          <section
+            id="why-choose-pinky-egg"
+          >
+            <WhyChoosePinky />
+          </section>
         </div>
       </main>
 

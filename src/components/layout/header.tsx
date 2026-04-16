@@ -157,9 +157,9 @@ export default function Header() {
                       Khám phá Mebi Farm
                     </span>
                   </Link>
-                <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                {/* <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
-                </button>
+                </button> */}
                 {!isAffiliatePage && (
                   auth ? (
                     <div ref={cartRef} className="relative w-8 h-8">
@@ -298,7 +298,7 @@ export default function Header() {
                 )}
 
                 <div className="flex items-center gap-3 shrink-0">
-                  {!isAffiliateProgram && (
+                  {/* {!isAffiliateProgram && (
                     <div className="relative w-10 h-10">
                       <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                         <Image
@@ -310,7 +310,7 @@ export default function Header() {
                       </div>
                       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">3</span>
                     </div>
-                  )}
+                  )} */}
                   {!isAffiliatePage && (
                     auth ? (
                       <div ref={cartRef} className="relative w-10 h-10">
