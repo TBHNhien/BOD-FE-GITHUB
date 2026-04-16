@@ -15,7 +15,6 @@ import MobileCategoryFilterSheet from '@/components/categoryFilter/MobileCategor
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
 import TagSelector from '@/components/tag/TagSelector';
-
 interface Props {
     categoryParam?: string
     keywordParam?: string
