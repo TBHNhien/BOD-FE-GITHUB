@@ -8,10 +8,12 @@ type Props = {
   title?: string;
   subTitle?: string;
   textButton?: string;
+  widthIcon?: number;
+  heightIcon?: number;
 };
 
 export default function SuccessModal(props: Props) {
-    const { open, onClose, title, subTitle, textButton } = props;
+  const { open, onClose, title, subTitle, textButton, widthIcon=150, heightIcon=150 } = props;
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -28,7 +30,7 @@ export default function SuccessModal(props: Props) {
                     animationData={successAnimation}
                     loop={false}
                     autoPlay
-                    style={{ height: 150, width: 150, margin: "0 auto" }}
+                    style={{ height: heightIcon, width: widthIcon, margin: "0 auto" }}
                 />
                 <h2 className="text-xl font-bold mt-4">
                     {title ?? "Thank You!"}

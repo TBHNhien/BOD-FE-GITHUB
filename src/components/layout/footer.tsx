@@ -40,7 +40,7 @@ const Footer = () => {
               <p className="text-sm font-normal text-white">
                 Website:{' '}
                 <a href="https://mebifarm.vn" className="underline">
-                  www.mebifarm.vn
+                  mebifarm.vn
                 </a>
               </p>
             </div>
