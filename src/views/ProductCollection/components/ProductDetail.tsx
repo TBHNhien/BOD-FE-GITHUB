@@ -15,7 +15,7 @@ const ProductDetail = (props: Props) => {
     <div className="bg-[#FFFFFF] rounded-[8px] p-4 md:p-6 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)]">
       <div className="flex flex-col lg:flex-row gap-8">
         <img
-          src={data.image}
+          src={data.images.destopUrl[0]}
           alt="img-product"
           className="w-full lg:w-[500px] lg:h-[500px] rounded-[8px] object-cover"  
         />
