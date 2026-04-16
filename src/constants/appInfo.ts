@@ -979,6 +979,11 @@ const TRANSPORT: Record<string, string> = {
     ahamove: ahamove.src
 }
 
+const APP_LINKS = {
+  android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
+  ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
+};
+
 
 export {
     appImages,
@@ -988,5 +993,6 @@ export {
     TAGS,
     TRANSPORT,
     TAB_CONFIG,
-    TAB_RATING
+    TAB_RATING,
+    APP_LINKS
 };
