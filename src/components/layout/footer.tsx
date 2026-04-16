@@ -10,9 +10,9 @@ const Footer = () => {
   const isCollaborator = useSelector((state: RootState) => state.auth.affiliate.status);
   return (
     <footer
-      className="w-full 2xl:!h-[349.88px] bg-[#EB5E25] text-white"
+      className="w-full bg-[#EB5E25] text-white"
     >
-      <div className="w-full max-w-[1100px] mx-auto px-3 sm:px-0 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
+      <div className="w-full max-w-[1250px] mx-auto px-3 sm:px-0 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
         <div className="flex justify-center items-center">
           <Image
             src={appImages.logoFooter}
@@ -23,7 +23,7 @@ const Footer = () => {
           />
         </div>
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between lg:items-start w-full">
+        <div className="flex flex-col gap-6 ml-3 lg:flex-row lg:items-start w-full">
           <div className="w-full lg:max-w-[290px] space-y-1">
             <h4 className="text-white text-base font-bold">CÔNG TY CỔ PHẦN MEBI FARM</h4>
             <p className="font-normal text-sm text-white">Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng</p>
@@ -35,24 +35,6 @@ const Footer = () => {
           </div>
 
           <div className="w-full lg:max-w-[200px] space-y-1">
-            <h4 className="text-white text-base font-bold">CHÍNH SÁCH</h4>
-            <p className="font-normal text-sm text-white">Điều khoản dịch vụ</p>
-            {/* <p className="font-normal text-sm text-white">Đổi trả & Hoàn tiền</p>
-            <p className="font-normal text-sm text-white">Bảo mật thông tin</p> */}
-            <Link className="text-sm font-normal text-white inline-block" href="/privacy">
-              Chính sách bảo mật
-            </Link>
-            <p className="!px-0 !m-0 !py-1">
-              <Link
-                className="text-sm font-normal text-white"
-                href={!auth ? '/affiliate-program' : isCollaborator === 'Pending' ? '/affiliate-program/congratulations' : isCollaborator === 'Inactive' ? '/affiliate' : '/affiliate-program/register'}
-              >
-                Tiếp thị liên kết
-              </Link>
-            </p>
-          </div>
-
-          <div className="w-full lg:max-w-[200px] space-y-1">
             <h4 className="text-white text-base font-bold">TRUYỀN THÔNG</h4>
             <Link className="text-sm font-normal text-white inline-block" href="/media-news">
               Truyền thông báo chí
@@ -60,39 +42,46 @@ const Footer = () => {
             <p className="font-normal text-sm text-white">Nhà phân phối</p>
             <p className="font-normal text-sm text-white">Tuyển dụng</p>
           </div>
-
-          <div className="w-full lg:max-w-[260px] flex flex-col gap-6">
-            {/* <div className="flex flex-col">
+          <div className="flex flex-col w-full max-w-[200px]">
               <h4 className="font-bold">Hỗ trợ thanh toán</h4>
               <div className="flex gap-2">
                 <Image src={appImages.visa} alt="visa" width={45} height={25} />
                 <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} />
                 <Image src={appImages.cod} alt="COD" width={45} height={25} />
               </div>
-            </div>  */}
+            </div> 
 
-            <div className="hidden lg:flex flex-col gap-2">
-              <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
-              <div className="flex gap-2">
-                <Image
-                  src={appImages.googlePlay}
-                  alt="google-play"
-                  width={195.5}
-                  height={50.8148}
-                  className="w-full max-w-[108px] rounded-[8px]"
-                />
-                <Image
-                  src={appImages.appleStore}
-                  alt="app-store"
-                  width={195.5}
-                  height={50.8148}
-                  className="w-full max-w-[108px] rounded-[8px]"
-                />
+          <div className="w-full flex flex-col gap-6">
+            <div className='flex gap-5'>
+              <div className="hidden lg:flex flex-col gap-2 order-1">
+                <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
+                <div className="flex flex-col gap-2">
+                    <Image
+                      src={appImages.googlePlay}
+                      alt="google-play"
+                      width={220}
+                      height={65}
+                      className="w-full max-w-[220px] rounded-[8px]"
+                    />
+                    <Image
+                      src={appImages.appleStore}
+                      alt="app-store"
+                      width={220}
+                      height={65}
+                      className="w-full max-w-[220px] rounded-[8px]"
+                    />
+                  </div>
               </div>
+              <Image
+                src={appImages.QrCodeApp}
+                alt="qr-code-app"
+                width={200}
+                height={200}
+                className="w-[200px] hidden lg:block h-[200px] object-contain order-2"
+              />
             </div>
           </div>
         </div>
-
         <div className="lg:hidden flex flex-col gap-2 w-full">
           <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
           <div className="flex gap-3">
@@ -110,6 +99,15 @@ const Footer = () => {
               height={50.814815521240234}
               className="flex-1 w-0 min-w-0"
             />
+          </div>
+          <div className='flex items-center justify-center'>
+             <Image
+                src={appImages.QrCodeApp}
+                alt="qr-code-app"
+                width={200}
+                height={200}
+                className="w-[200px] h-[200px] object-contain order-2"
+              />  
           </div>
         </div>
 
