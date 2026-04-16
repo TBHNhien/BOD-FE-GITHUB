@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const PHONE_DIGITS_MIN = 8
-const PHONE_DIGITS_MAX = 15
+const PHONE_DIGITS_MAX = 12
 
 export type PartnerFormMessages = {
   nameMin: string
@@ -45,12 +45,9 @@ export function createPartnerSchema(m: PartnerFormMessages) {
           .string()
           .min(1, m.phoneRequired)
           .regex(/^\d+$/, m.phoneDigitsOnly)
-          .refine(
-            (val) =>
-              val.length >= PHONE_DIGITS_MIN && val.length <= PHONE_DIGITS_MAX,
-            m.phoneInvalid,
-          ),
-      ),
+          .min(PHONE_DIGITS_MIN, m.phoneInvalid)
+          .max(PHONE_DIGITS_MAX, m.phoneInvalid),
+    ),
     email: z
       .string()
       .transform((s) => s.trim().toLowerCase())
