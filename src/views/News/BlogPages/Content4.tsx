@@ -98,7 +98,7 @@ const Content4 = () => {
         </div>
 
         <div className="flex items-center justify-center p-4 md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
+          <div className="flex max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
             <p>
               Được đầu tư bài bản như một biểu mẫu trang trại chăn nuôi công
               nghệ cao, Mebi Farm chính là sự hiện thực hóa sống động cho chiến
@@ -200,7 +200,7 @@ const Content4 = () => {
         </div>
 
         <div className="flex items-center justify-center pb-[36px] pt-6 text-white md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
+          <div className="flex max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
             <p>
               Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
               tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
