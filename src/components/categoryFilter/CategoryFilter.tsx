@@ -17,12 +17,12 @@ interface Props {
 const ALL_CATEGORY: CategoryItem = {
   id: 0,
   name: "Tất cả",
-  slug: "tat-ca",
+  slug: "",
 };
 
 export default function CategoryFilter(props: Props) {
   const { 
-    selectedSlugs = ["tat-ca"], 
+    selectedSlugs = [], 
     onChangeCategory 
   } = props;
   const { data: response } = useGetApiCategoryQuery();
@@ -38,12 +38,12 @@ export default function CategoryFilter(props: Props) {
   const selectedSet = new Set(selectedSlugs);
 
   const handleToggleCategory = (category: CategoryItem) => {
-    if (category.slug === "tat-ca") {
-      onChangeCategory?.(["tat-ca"], [ALL_CATEGORY.name]);
+    if (!category.slug) {
+      onChangeCategory?.([], [ALL_CATEGORY.name]);
       return;
     }
 
-    const nextSet = new Set(selectedSlugs.filter((item) => item !== "tat-ca"));
+    const nextSet = new Set(selectedSlugs);
     if (nextSet.has(category.slug)) {
       nextSet.delete(category.slug);
     } else {
@@ -52,7 +52,7 @@ export default function CategoryFilter(props: Props) {
 
     const nextSlugs = Array.from(nextSet);
     if (nextSlugs.length === 0) {
-      onChangeCategory?.(["tat-ca"], [ALL_CATEGORY.name]);
+      onChangeCategory?.([], [ALL_CATEGORY.name]);
       return;
     }
 
@@ -68,8 +68,8 @@ export default function CategoryFilter(props: Props) {
       <div className="mt-6 flex flex-col gap-6">
         {categories.map((category) => {
           const checked =
-            category.slug === "tat-ca"
-              ? selectedSet.has("tat-ca") || selectedSet.size === 0
+            !category.slug
+              ? selectedSet.size === 0
               : selectedSet.has(category.slug);
 
           return (

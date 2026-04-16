@@ -1,5 +1,5 @@
 "use client";
-import { appImages, TAGS } from "@/constants/appInfo";
+import { appImages } from "@/constants/appInfo";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -25,7 +25,7 @@ export default function ProductTags(props: Props) {
     {
       id: 0,
       name: "Tất cả",
-      slug: "tat-ca"
+      slug: ""
     },
     ...dataCategories,
   ];
@@ -33,9 +33,9 @@ export default function ProductTags(props: Props) {
   useEffect(() => {
     if(response?.data?.items?.length && active === null) {
       setActive(0);
-      onChangeCategory?.(0, 'tat-ca')
+      onChangeCategory?.(0, '')
     }
-  }, [response, active])
+  }, [response, active, onChangeCategory])
 
   const handleClickTag = (id: number, slug: string) => {
     setActive(id);
