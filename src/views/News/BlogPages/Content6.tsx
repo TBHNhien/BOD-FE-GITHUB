@@ -89,7 +89,7 @@ const Content6 = () => {
         </div>
 
         <div className="flex w-full flex-col items-center justify-center">
-          <div className="mx-auto grid max-w-[800px] grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mx-auto grid max-w-[810px] grid-cols-1 gap-3 md:grid-cols-2">
             {textPinky.map((item) => (
               <div
                 key={item.id}
