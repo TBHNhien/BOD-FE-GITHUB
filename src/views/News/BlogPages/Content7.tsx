@@ -246,7 +246,7 @@ const Content7 = () => {
 
       <div className="mx-auto flex w-full flex-col gap-4 px-4 py-4 text-center md:w-[1220px] md:px-0 md:py-8">
         <p
-          className="bg-clip-text font-avo text-base font-normal uppercase leading-6 text-transparent md:text-[30px] md:leading-[45px]"
+          className="bg-clip-text font-avo text-base font-normal uppercase leading-6 text-transparent md:text-[36px] md:leading-[45px]"
           style={{
             backgroundImage:
               'linear-gradient(180deg, #EF4444 26.33%, #FE7B2A 98.87%)',

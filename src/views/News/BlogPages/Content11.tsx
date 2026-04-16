@@ -15,8 +15,8 @@ const Content11 = () => {
       bannerRole=""
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-4 md:p-8">
-        <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
-          trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
+        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+          Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
         </h1>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1">
