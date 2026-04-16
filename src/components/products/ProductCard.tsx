@@ -42,7 +42,7 @@ const ProductCard = (props: Props) => {
         skeleton = 8,
         title,
         data,
-        cardClassName = "min-w-[167px] lg:min-w-[302px]",
+        cardClassName = "min-w-[195px] lg:min-w-[302px]",
         discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
@@ -69,7 +69,7 @@ const ProductCard = (props: Props) => {
         Array.from({ length: skeleton }).map((_, index) => (
             <Skeleton
                 key={index}
-                className="bg-white rounded-[8px] w-[195px] md:w-[302px] h-[251px] lg:h-[406px] border animate-pulse"
+                className={`bg-white rounded-[8px] ${cardClassName} h-[251px] lg:h-[406px] border animate-pulse`}
             >
                 <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
                 <div className="p-4 flex flex-col gap-2">

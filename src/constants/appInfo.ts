@@ -443,7 +443,9 @@ import blog25Container3 from "@/public/images/content/news/blog25/container3.web
 import blog25Container4 from "@/public/images/content/news/blog25/container4.webp";
 import blog25Container5 from "@/public/images/content/news/blog25/container5.webp";
 
-
+import blog28Banner from "@/public/images/content/news/blog28/banner.webp";
+import blog28Container1 from "@/public/images/content/news/blog28/container1.webp";
+import blog28Container2 from "@/public/images/content/news/blog28/container2.webp";
 
 import blog26Banner from "@/public/images/content/news/blog26/banner.webp";
 import blog26Container1 from "@/public/images/content/news/blog26/container1.webp";
@@ -900,6 +902,9 @@ const appImages = {
     image6Blog33,
     image7Blog33,
     image8Blog33,
+    blog28Banner,
+    blog28Container1,
+    blog28Container2,
     blog26Banner,
     blog26Container1,
     blog26Container2,
@@ -995,6 +1000,11 @@ const TRANSPORT: Record<string, string> = {
     ahamove: ahamove.src
 }
 
+const APP_LINKS = {
+  android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
+  ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
+};
+
 
 export {
     appImages,
@@ -1004,5 +1014,6 @@ export {
     TAGS,
     TRANSPORT,
     TAB_CONFIG,
-    TAB_RATING
+    TAB_RATING,
+    APP_LINKS
 };

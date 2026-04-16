@@ -1,9 +1,8 @@
-import { appImages } from '@/constants/appInfo'
-import { RootState } from '@/redux/store/store'
+import { APP_LINKS, appImages } from '@/constants/appInfo'
+import { RootState } from '@/redux/store/store';
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
-import { useSelector } from 'react-redux'
+import { useSelector } from 'react-redux';
 
 const Footer = () => {
   const auth = useSelector((state: RootState) => state.auth.user);
@@ -35,12 +34,21 @@ const Footer = () => {
           </div>
 
           <div className="w-full lg:max-w-[200px] space-y-1">
-            <h4 className="text-white text-base font-bold">TRUYỀN THÔNG</h4>
+            <h4 className="text-white text-base font-bold">Thông tin chung</h4>
             <Link className="text-sm font-normal text-white inline-block" href="/media-news">
               Truyền thông báo chí
             </Link>
-            <p className="font-normal text-sm text-white">Nhà phân phối</p>
-            <p className="font-normal text-sm text-white">Tuyển dụng</p>
+            <Link className="text-sm font-normal text-white inline-block" href="/privacy">
+              Chính sách bảo mật
+            </Link>
+            <p className="!px-0 !m-0 !py-1">
+              <Link
+                className="text-sm font-normal text-white"
+                href={!auth ? '/affiliate-program' : isCollaborator === 'Pending' ? '/affiliate-program/congratulations' : isCollaborator === 'Inactive' ? '/affiliate' : '/affiliate-program/register'}
+              >
+                Tiếp thị liên kết
+              </Link>
+            </p>
           </div>
           <div className="flex flex-col w-full max-w-[200px]">
               <h4 className="font-bold">Hỗ trợ thanh toán</h4>
@@ -56,6 +64,11 @@ const Footer = () => {
               <div className="hidden lg:flex flex-col gap-2 order-1">
                 <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
                 <div className="flex flex-col gap-2">
+                  <a
+                    href={APP_LINKS.android}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Image
                       src={appImages.googlePlay}
                       alt="google-play"
@@ -63,6 +76,13 @@ const Footer = () => {
                       height={65}
                       className="w-full max-w-[220px] rounded-[8px]"
                     />
+                  </a>
+
+                  <a
+                    href={APP_LINKS.ios}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Image
                       src={appImages.appleStore}
                       alt="app-store"
@@ -70,7 +90,8 @@ const Footer = () => {
                       height={65}
                       className="w-full max-w-[220px] rounded-[8px]"
                     />
-                  </div>
+                  </a>
+                </div>
               </div>
               <Image
                 src={appImages.QrCodeApp}
@@ -84,21 +105,36 @@ const Footer = () => {
         </div>
         <div className="lg:hidden flex flex-col gap-2 w-full">
           <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
-          <div className="flex gap-3">
-            <Image
-              src={appImages.googlePlay}
-              alt="google-play"
-              width={195.5}
-              height={50.814815521240234}
-              className="flex-1 w-0 min-w-0"
-            />
-            <Image
-              src={appImages.appleStore}
-              alt="app-store"
-              width={195.5}
-              height={50.814815521240234}
-              className="flex-1 w-0 min-w-0"
-            />
+         <div className="flex gap-3">
+            <a
+              href={APP_LINKS.android}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1"
+            >
+              <Image
+                src={appImages.googlePlay}
+                alt="google-play"
+                width={195.5}
+                height={50.8}
+                className="w-full"
+              />
+            </a>
+
+            <a
+              href={APP_LINKS.ios}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1"
+            >
+              <Image
+                src={appImages.appleStore}
+                alt="app-store"
+                width={195.5}
+                height={50.8}
+                className="w-full"
+              />
+            </a>
           </div>
           <div className='flex items-center justify-center'>
              <Image
