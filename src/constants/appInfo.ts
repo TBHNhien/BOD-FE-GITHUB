@@ -160,7 +160,7 @@ import iconLock from "@/public/images/icon/lock.png";
 import iconMail from "@/public/images/icon/mail.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
-import iconShield from "@/public/images/icon/shield.png";
+import iconShield from "@/public/images/icon/icon-shield.png";
 import iconUserWhite from "@/public/images/icon/user-white.png";
 import iconWebsite from "@/public/images/icon/website.png";
 import logoMebiFarm from "@/public/images/logo/logo-farm.png";
@@ -419,6 +419,9 @@ import blog22Container4 from "@/public/images/content/news/blog22/container4.web
 import blog22Container5 from "@/public/images/content/news/blog22/container5.webp";
 import blog22Container6 from "@/public/images/content/news/blog22/container6.webp";
 import blog22Container7 from "@/public/images/content/news/blog22/container7.webp";
+import image1blog27 from "@/public/images/content/news/blog27/image1blog27.webp";
+import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp";
+import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
 import blog30Banner from "@/public/images/content/news/blog30/banner.webp";
@@ -427,6 +430,15 @@ import blog30Container2 from "@/public/images/content/news/blog30/container2.web
 import blog30Container3 from "@/public/images/content/news/blog30/container3.webp";
 import blog30Container4 from "@/public/images/content/news/blog30/container4.webp";
 import blog30Container5 from "@/public/images/content/news/blog30/container5.webp";
+import QrCodeApp from "@/public/images/content/qrcode-app-store.png";
+
+import blog25Banner from "@/public/images/content/news/blog25/banner.webp";
+import blog25Container1 from "@/public/images/content/news/blog25/container1.webp";
+import blog25Container2 from "@/public/images/content/news/blog25/container2.webp";
+import blog25Container3 from "@/public/images/content/news/blog25/container3.webp";
+import blog25Container4 from "@/public/images/content/news/blog25/container4.webp";
+import blog25Container5 from "@/public/images/content/news/blog25/container5.webp";
+
 
 
 const color = "#FF8500";
@@ -440,6 +452,7 @@ const appImages = {
     xanhSM,
     lllustrations,
     iconListFilter,
+    QrCodeApp,
     arrowRight,
     posterRank,
     logoSilver,
@@ -861,6 +874,9 @@ const appImages = {
     blog22Container5,
     blog22Container6,
     blog22Container7,
+    image1blog27,
+    image2blog27,
+    image3blog27,
     blog24Banner,
     blog24Container1,
     blog30Banner,
@@ -869,6 +885,12 @@ const appImages = {
     blog30Container3,
     blog30Container4,
     blog30Container5,
+    blog25Banner,
+    blog25Container1,
+    blog25Container2,
+    blog25Container3,
+    blog25Container4,
+    blog25Container5,
     
 
 }
