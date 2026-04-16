@@ -60,7 +60,28 @@
             "message": "Nội dung lời nhắn..."
         },
         "button": {
-            "register_partner": "Đăng ký ngay"
+            "register_partner": "Đăng ký ngay",
+            "partner_submitting": "Đang gửi...",
+            "partner_close": "Đóng"
+        },
+        "partner_success": {
+            "title": "Cảm ơn",
+            "subtitle": "Chúng tôi sẽ liên hệ lại trong thời gian sớm nhất!"
+        },
+        "partner_errors": {
+            "full_name_min": "Vui lòng nhập họ và tên (ít nhất 2 ký tự)",
+            "full_name_max": "Họ và tên không quá 100 ký tự",
+            "country_code": "Vui lòng chọn quốc gia",
+            "country_code_invalid": "Mã quốc gia không hợp lệ",
+            "phone_required": "Vui lòng nhập số điện thoại",
+            "phone_digits_only": "Số điện thoại chỉ được chứa chữ số",
+            "phone_invalid": "Số điện thoại không hợp lệ",
+            "email_required": "Vui lòng nhập email",
+            "email_invalid": "Vui lòng nhập email hợp lệ",
+            "email_max": "Email quá dài",
+            "message_max": "Nội dung không quá 2000 ký tự",
+            "toast_config": "Không thể gửi form. Vui lòng thử lại sau.",
+            "toast_submit_failed": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
         },
         "infrastructure": {
             "infra_part_1": "Cơ Sở",
