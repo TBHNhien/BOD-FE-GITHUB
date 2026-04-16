@@ -160,7 +160,7 @@ import iconLock from "@/public/images/icon/lock.png";
 import iconMail from "@/public/images/icon/mail.png";
 import iconMinus from "@/public/images/icon/minus.png";
 import iconPlus from "@/public/images/icon/plus.png";
-import iconShield from "@/public/images/icon/shield.png";
+import iconShield from "@/public/images/icon/icon-shield.png";
 import iconUserWhite from "@/public/images/icon/user-white.png";
 import iconWebsite from "@/public/images/icon/website.png";
 import logoMebiFarm from "@/public/images/logo/logo-farm.png";
@@ -419,8 +419,21 @@ import blog22Container4 from "@/public/images/content/news/blog22/container4.web
 import blog22Container5 from "@/public/images/content/news/blog22/container5.webp";
 import blog22Container6 from "@/public/images/content/news/blog22/container6.webp";
 import blog22Container7 from "@/public/images/content/news/blog22/container7.webp";
+import image1blog27 from "@/public/images/content/news/blog27/image1blog27.webp";
+import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp";
+import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import QrCodeApp from "@/public/images/content/qrcode-app-store.png";
+
+import blog25Banner from "@/public/images/content/news/blog25/banner.webp";
+import blog25Container1 from "@/public/images/content/news/blog25/container1.webp";
+import blog25Container2 from "@/public/images/content/news/blog25/container2.webp";
+import blog25Container3 from "@/public/images/content/news/blog25/container3.webp";
+import blog25Container4 from "@/public/images/content/news/blog25/container4.webp";
+import blog25Container5 from "@/public/images/content/news/blog25/container5.webp";
+
+
 
 import blog28Banner from "@/public/images/content/news/blog28/banner.webp";
 import blog28Container1 from "@/public/images/content/news/blog28/container1.webp";
@@ -437,6 +450,7 @@ const appImages = {
     xanhSM,
     lllustrations,
     iconListFilter,
+    QrCodeApp,
     arrowRight,
     posterRank,
     logoSilver,
@@ -858,11 +872,20 @@ const appImages = {
     blog22Container5,
     blog22Container6,
     blog22Container7,
+    image1blog27,
+    image2blog27,
+    image3blog27,
     blog24Banner,
     blog24Container1,
     blog28Banner,
     blog28Container1,
     blog28Container2,
+    blog25Banner,
+    blog25Container1,
+    blog25Container2,
+    blog25Container3,
+    blog25Container4,
+    blog25Container5,
     
 
 }
