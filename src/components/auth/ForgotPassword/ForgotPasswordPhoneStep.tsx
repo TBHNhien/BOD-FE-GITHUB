@@ -96,7 +96,7 @@ export default function ForgotPasswordPhoneStep(props: Props) {
                   </FormControl>
                   {
                     error ? (
-                      <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
+                      <p className="text-sm text-[#DC2626] leading-5 font-normal">Có lỗi vui lòng thử lại sau!</p>
                     ) : (
                       <FormMessage className="font-normal leading-5 text-[#DC2626]" />
                     )
@@ -108,9 +108,10 @@ export default function ForgotPasswordPhoneStep(props: Props) {
               <Button
                 type="submit"
                 disabled={!form.formState.isValid}
+                loading={loading}
                 className="h-8 w-full cursor-pointer bg-[#EB5E25] font-nunito text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] hover:opacity-85 md:h-10"
               >
-                Gửi mã xác thực
+                Tiếp tục
               </Button>
               <p
                 className="cursor-pointer text-center font-nunito text-sm font-medium leading-5 text-[#EB5E25] hover:opacity-85"
