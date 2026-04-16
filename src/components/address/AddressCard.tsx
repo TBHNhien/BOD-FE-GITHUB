@@ -81,7 +81,7 @@ const AddressCard = ({
 
         <div className="flex h-7 items-center gap-2">
             {addressType && (
-                <span className={`inline-block rounded-md px-2 py-[2px] text-xs font-medium ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
+                <span className={`inline-block rounded-md px-2 py-[2px] text-xs font-semibold ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
                 {addressTypeMap[addressType.toLowerCase()]?.label}
                 </span>
             )}
