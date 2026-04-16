@@ -37,7 +37,7 @@ export default function CornerTagSelector({
                         <button
                             type="button"
                             onClick={() => onChange?.(tagValue)}
-                            className={`relative flex items-center justify-center gap-2 px-5 h-[32px] rounded-[8px] border font-medium whitespace-nowrap transition
+                            className={`text-sm relative flex items-center justify-center gap-2 px-5 h-[32px] rounded-[8px] border font-medium whitespace-nowrap transition
                             ${
                                 isActive
                                 ? "border-[#EB5E25] text-[#EB5E25] bg-white"
