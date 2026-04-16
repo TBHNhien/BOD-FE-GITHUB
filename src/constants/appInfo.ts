@@ -435,6 +435,13 @@ import blog25Container5 from "@/public/images/content/news/blog25/container5.web
 
 
 
+import blog26Banner from "@/public/images/content/news/blog26/banner.webp";
+import blog26Container1 from "@/public/images/content/news/blog26/container1.webp";
+import blog26Container2 from "@/public/images/content/news/blog26/container2.webp";
+import blog26Container3 from "@/public/images/content/news/blog26/container3.webp";
+import blog26Container4 from "@/public/images/content/news/blog26/container4.webp";
+import blog26Container5 from "@/public/images/content/news/blog26/container5.webp";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -872,7 +879,13 @@ const appImages = {
     image2blog27,
     image3blog27,
     blog24Banner,
-    blog24Container1,
+    blog24Container1,    
+    blog26Banner,
+    blog26Container1,
+    blog26Container2,
+    blog26Container3,
+    blog26Container4,
+    blog26Container5,
     blog25Banner,
     blog25Container1,
     blog25Container2,
