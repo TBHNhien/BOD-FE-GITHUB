@@ -60,7 +60,28 @@
       "message": "Message..."
     },
     "button": {
-      "register_partner": "Register Now"
+      "register_partner": "Register Now",
+      "partner_submitting": "Sending...",
+      "partner_close": "Close"
+    },
+    "partner_success": {
+      "title": "Thank you",
+      "subtitle": "We will get back to you as soon as possible!"
+    },
+    "partner_errors": {
+      "full_name_min": "Please enter your full name (at least 2 characters)",
+      "full_name_max": "Full name must not exceed 100 characters",
+      "country_code": "Please select a country",
+      "country_code_invalid": "Invalid country code",
+      "phone_required": "Please enter a phone number",
+      "phone_digits_only": "Phone number must contain digits only",
+      "phone_invalid": "Invalid phone number",
+      "email_required": "Please enter your email",
+      "email_invalid": "Please enter a valid email address",
+      "email_max": "Email is too long",
+      "message_max": "Message must not exceed 2000 characters",
+      "toast_config": "Unable to submit the form. Please try again later.",
+      "toast_submit_failed": "Something went wrong. Please try again later."
     },
     "infrastructure": {
       "infra_part_1": "",
