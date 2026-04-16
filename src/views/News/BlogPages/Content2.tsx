@@ -72,7 +72,7 @@ const Content2 = () => {
           className="h-[20px] w-[30px] object-contain"
         />
         <p
-          className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-lg font-bold 
+          className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-lg font-bold 
                     leading-8 text-transparent md:text-4xl md:leading-[48px]"
         >
           Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính
