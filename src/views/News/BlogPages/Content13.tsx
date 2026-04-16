@@ -121,7 +121,8 @@ const Content13 = () => {
             <div>
                 <Image
                   src={appImages.blog13Container}
-                  alt="10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM"
+                  alt="10 điểm khác biệt nổi bật giữa quả trứng Pinky của Mebi Farm so với
+                  các loại trứng thông thường trên thị trường - Hình 1"
                   className='object-cover'
                 />
             </div>
@@ -144,7 +145,7 @@ const Content13 = () => {
 
           <div className="rounded-[8px] bg-[#FFF8F5] p-4">
             <div className="mx-auto">
-              <h2 className="px-4 pb-4 text-center text-[18px] font-bold text-[#EB5E25] md:text-[30px]">
+              <h2 className="px-4 pb-4 text-center text-lg font-bold text-[#EB5E25] md:text-[30px]">
                 10 điểm khác biệt nổi bật trứng gà Pinky Egg của MEBIFARM
               </h2>
 
