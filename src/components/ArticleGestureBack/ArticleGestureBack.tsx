@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ReactNode, useRef } from 'react';
 
@@ -10,6 +11,7 @@ type Props = {
 export default function ArticleGestureBack({ children }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const locale = useLocale();
 
   const startXRef = useRef(0);
   const startYRef = useRef(0);
@@ -31,11 +33,16 @@ export default function ArticleGestureBack({ children }: Props) {
     const touch = e.changedTouches[0];
     const deltaX = touch.clientX - startXRef.current;
     const deltaY = Math.abs(touch.clientY - startYRef.current);
+
     if (deltaX > 80 && deltaY < 80) {
+      sessionStorage.setItem('news_list_back_loading', '1');
+
+      const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+
       if (window.history.length > 1) {
-        router.back();
+        router.push(listUrl);
       } else {
-        router.push(`/media-news${currentQuery ? `?${currentQuery}` : ''}`);
+        router.push(listUrl);
       }
     }
   };
