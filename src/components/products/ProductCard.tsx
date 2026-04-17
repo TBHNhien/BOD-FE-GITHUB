@@ -42,7 +42,7 @@ const ProductCard = (props: Props) => {
         skeleton = 8,
         title,
         data,
-        cardClassName = "min-w-[195px] lg:min-w-[302px]",
+        cardClassName = "min-w-[170px] md:min-w-[195px] lg:min-w-[302px]",
         discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
@@ -82,8 +82,8 @@ const ProductCard = (props: Props) => {
     ),[]);
     return (
         <div className="w-full flex flex-col gap-2 md:gap-4">
-            <div className="flex justify-between">
-                <h3 className="text-sm md:text-xl  font-bold font-nunito text-[#030712] leading-7">
+            <div className="flex justify-between items-center">
+                <h3 className="text-sm md:text-xl  font-bold truncate w-[80%] md:w-fit font-nunito text-[#030712] leading-7">
                     {title}
                 </h3>
 
@@ -91,7 +91,7 @@ const ProductCard = (props: Props) => {
                     <Link
                         // href={`/product-collection/${slugCollection}`}
                         href={`/product-collection/${promotionSlug}`}
-                        className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
+                        className="font-nunito font-medium text-xs md:text-sm text-[#EB5E25] hover:opacity-85"
                     >
                         Xem tất cả
                     </Link>
