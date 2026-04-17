@@ -68,7 +68,7 @@ const Content14 = () => {
             ></iframe>
           </div>
 
-          <div className="border-y-2 border-[#EB5E25] p-[30px] text-center text-lg font-bold leading-7 text-[#EB5E25]  md:px-9 md:py-10 md:text-3xl md:leading-9">
+          <div className="border-y-2 border-[#EB5E25] p-[30px] text-center text-lg font-bold leading-7 text-[#EB5E25]  md:px-9 md:py-10 md:text-[30px] md:leading-9">
             <p>
               “Chọn ngành gà đẻ trứng vì trứng là 1 thực phẩm hoàn chỉnh nhất dành cho mọi đối tượng. Một sản phẩm như vậy làm sao để sản xuất an toàn, áp dụng công nghệ cao, mang màu xanh của môi trường. “
             </p>
