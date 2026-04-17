@@ -1,23 +1,50 @@
 "use client";
+import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView';
+import { useLocale } from 'next-intl';
 import Image from 'next/image'
+import { useRouter, useSearchParams } from 'next/navigation';
 
 
 const Content1 = () => {
   const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+
   return (
     <div className={`flex flex-col gap-0 md:gap-8 md:pb-[80px] ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'} text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
+        <Button 
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-transparent hover:bg-transparent'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
         <Image
           src={appImages.bannerBlog1}
           alt={'VCCI đồng bằnd sông Cửu Long'}
           fill
+          className='absolute z-10'
           priority
         />
       </div>
 
-      <div className="flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0">
+      <div className={`flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0`}>
         <p className="max-w-[640px] p-4 md:text-base md:leading-6 text-sm leading-5  font-bold italic  md:p-0">
           Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.
         </p>
@@ -141,6 +168,19 @@ const Content1 = () => {
           </p>
         </div>
       </div>
+
+      <Button 
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-3 mb-3 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        onClick={handleBackToList}
+      >
+        <Image 
+          src={appImages.iconBack}
+          alt='icon-back'
+          width={16}
+          height={16}
+        />
+        <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+      </Button>
     </div>
   )
 }
