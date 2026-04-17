@@ -399,6 +399,7 @@ import silver from "@/public/images/content/rank/sliver.png";
 import platinum from "@/public/images/content/rank/platinum.png";
 import diamond from "@/public/images/content/rank/diamond.png";
 import logoSilver from "@/public/images/content/rank/logo-silver.png";
+import iconBack from "@/public/images/icon/icon-back.png";
 
 import image11Blog11 from "@/public/images/content/news/blog11/image11Blog11.webp";
 import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.webp";
@@ -553,6 +554,7 @@ const appImages = {
     Shieldicon,
     Mailicon,
     Usericon,
+    iconBack,
     iconCalendarCart,
     iconCopy,
     LinkIcon,
