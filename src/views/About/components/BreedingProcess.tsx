@@ -61,7 +61,7 @@ function BreedingProcess() {
   }
 
   return (
-    <div className="w-full md:p-[40px]">
+    <div className="w-full md:p-[40px] py-4">
       <div className="blog-container mx-auto flex w-full flex-col items-center gap-8 md:items-start">
         <div className="mt-2 flex w-full max-w-[231px] flex-col items-center justify-center gap-1 border-b-4 md:border-b-8 border-[#028037] pb-2 md:max-w-[370px]">
           <motion.h2

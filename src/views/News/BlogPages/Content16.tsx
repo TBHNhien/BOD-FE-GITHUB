@@ -47,7 +47,7 @@ const Content16 = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-4">
           <div className="flex flex-1 flex-col md:gap-4 gap-2 text-center">
             <Image src={appImages.image6Blog16} alt="image1" />
             <p className="md:text-sm font-normal md:leading-5 text-xs leading-4">
@@ -95,7 +95,7 @@ const Content16 = () => {
           </p>
         </div>
 
-        <div className="border-l-2 border-[#EB5E25] p-4 text-base font-bold italic leading-6 text-[#EB5E25] md:px-8 md:text-2xl md:leading-8">
+        <div className="border-l-2 border-[#EB5E25] p-4 text-base font-bold leading-6 text-[#EB5E25] md:px-8 md:text-2xl md:leading-8">
           <p>
             Giải pháp năng lượng không chỉ là công nghệ mà còn là công cụ để
             doanh nghiệp nông nghiệp chuyển mình xanh hóa, tiết kiệm chi phí và

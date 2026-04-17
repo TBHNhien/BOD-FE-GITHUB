@@ -1,68 +1,106 @@
-import { APP_LINKS, appImages } from '@/constants/appInfo'
-import { RootState } from '@/redux/store/store';
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSelector } from 'react-redux';
+import { APP_LINKS, appImages } from '@/constants/appInfo'
+import { RootState } from '@/redux/store/store'
+import { useSelector } from 'react-redux'
 
 const Footer = () => {
-  const auth = useSelector((state: RootState) => state.auth.user);
-  const isCollaborator = useSelector((state: RootState) => state.auth.affiliate.status);
+  const auth = useSelector((state: RootState) => state.auth.user)
+  const isCollaborator = useSelector(
+    (state: RootState) => state.auth.affiliate.status
+  )
   return (
-    <footer
-      className="w-full bg-[#EB5E25] text-white"
-    >
-      <div className="w-full max-w-[1250px] mx-auto px-3 sm:px-0 h-full flex flex-col gap-3 lg:!gap-4 lg:!py-4 py-3 sm:py-3">
-        <div className="flex justify-center items-center">
+    <footer className="w-full bg-[#EB5E25] text-white">
+      <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col gap-3 px-4 py-4 sm:px-0 sm:py-3 lg:items-center lg:!gap-4 lg:!py-4">
+        <div className="flex items-center justify-center">
           <Image
             src={appImages.logoFooter}
             alt="logo-footer"
-            width={64}
-            height={64}
+            width={100}
+            height={92}
             priority
           />
         </div>
 
-        <div className="flex flex-col gap-6 ml-3 lg:flex-row lg:items-start w-full">
-          <div className="w-full lg:max-w-[290px] space-y-1">
-            <h4 className="text-white text-base font-bold">CÔNG TY CỔ PHẦN MEBI FARM</h4>
-            <p className="font-normal text-sm text-white">Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng</p>
-            <p className="font-normal text-sm text-white">Hotline: <a href="tel:1900588874">1900 588 874</a></p>
-            <p className="font-normal text-sm text-white">Email: <a href="mailto:info@mebifarm.vn">info@mebifarm.vn</a></p>
-            <p className="font-normal text-sm text-white">
-              Website: <a href="https://mebifarm.vn" className="underline">www.mebifarm.vn</a>
-            </p>
+        <div className="flex w-full justify-between sm:px-4 flex-col gap-6 lg:flex-row lg:items-start lg:gap-3 xl1300:gap-6 items-start ">
+          <div className="flex w-full flex-col gap-2 leading-[22px] lg:max-w-[221px]">
+            <h4 className="text-sm font-bold text-white">
+              CÔNG TY CỔ PHẦN MEBI FARM
+            </h4>
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-normal text-white">
+                Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng
+              </p>
+              <p className="text-sm font-normal text-white">
+                Hotline: <a href="tel:1900588874">1900 588 874</a>
+              </p>
+              <p className="text-sm font-normal text-white">
+                Email: <a href="mailto:info@mebifarm.vn">info@mebifarm.vn</a>
+              </p>
+              <p className="text-sm font-normal text-white">
+                Website:{' '}
+                <a href="https://mebifarm.vn" className="underline">
+                  mebifarm.vn
+                </a>
+              </p>
+            </div>
           </div>
 
-          <div className="w-full lg:max-w-[200px] space-y-1">
-            <h4 className="text-white text-base font-bold">Thông tin chung</h4>
-            <Link className="text-sm font-normal text-white inline-block" href="/media-news">
-              Truyền thông báo chí
-            </Link>
-            <Link className="text-sm font-normal text-white inline-block" href="/privacy">
-              Chính sách bảo mật
-            </Link>
-            <p className="!px-0 !m-0 !py-1">
+          <div className="flex min-w-[134px] max-w-max flex-col gap-2 leading-[22px] lg:items-center">
+            <h4 className="text-sm font-bold uppercase text-white">
+              Thông tin chung
+            </h4>
+            <div className="flex flex-col gap-1">
+              <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/media-news"
+              >
+                Truyền thông báo chí
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/privacy"
+              >
+                Chính sách bảo mật
+              </Link>
               <Link
                 className="text-sm font-normal text-white"
-                href={!auth ? '/affiliate-program' : isCollaborator === 'Pending' ? '/affiliate-program/congratulations' : isCollaborator === 'Inactive' ? '/affiliate' : '/affiliate-program/register'}
+                href={
+                  !auth
+                    ? '/affiliate-program'
+                    : isCollaborator === 'Pending'
+                      ? '/affiliate-program/congratulations'
+                      : isCollaborator === 'Inactive'
+                        ? '/affiliate'
+                        : '/affiliate-program/register'
+                }
               >
                 Tiếp thị liên kết
               </Link>
-            </p>
+            </div>
           </div>
-          <div className="flex flex-col w-full max-w-[200px]">
-              <h4 className="font-bold">Hỗ trợ thanh toán</h4>
-              <div className="flex gap-2">
-                <Image src={appImages.visa} alt="visa" width={45} height={25} />
-                <Image src={appImages.masterCard} alt="mastercard" width={45} height={25} />
-                <Image src={appImages.cod} alt="COD" width={45} height={25} />
-              </div>
-            </div> 
+          <div className="flex min-w-[160px] max-w-max flex-col gap-2">
+            <h4 className="text-sm font-bold uppercase leading-[22px]">
+              Hỗ trợ thanh toán
+            </h4>
+            <div className="flex gap-2">
+              <Image src={appImages.visa} alt="visa" width={48} height={33} />
+              <Image
+                src={appImages.masterCard}
+                alt="mastercard"
+                width={48}
+                height={33}
+              />
+              <Image src={appImages.cod} alt="COD" width={48} height={33} />
+            </div>
+          </div>
 
-          <div className="w-full flex flex-col gap-6">
-            <div className='flex gap-5'>
-              <div className="hidden lg:flex flex-col gap-2 order-1">
-                <h4 className="font-bold">Tải ứng dụng của Mebifarm tại</h4>
+          <div className="flex w-fit flex-col gap-6">
+            <div className="flex gap-4">
+              <div className="order-1 hidden flex-col gap-2 lg:flex">
+                <h4 className="text-sm font-bold uppercase leading-[22px]">
+                  Tải ứng dụng của Mebifarm
+                </h4>
                 <div className="flex flex-col gap-2">
                   <a
                     href={APP_LINKS.android}
@@ -96,16 +134,18 @@ const Footer = () => {
               <Image
                 src={appImages.QrCodeApp}
                 alt="qr-code-app"
-                width={200}
-                height={200}
-                className="w-[200px] hidden lg:block h-[200px] object-contain order-2"
+                width={168}
+                height={168}
+                className="order-2 hidden h-[168px] w-[168px] rounded-[4px] object-contain lg:block"
               />
             </div>
           </div>
         </div>
-        <div className="lg:hidden flex flex-col gap-2 w-full">
-          <h4 className="font-semibold">Tải ứng dụng của Mebifarm tại</h4>
-         <div className="flex gap-3">
+        <div className="flex w-full flex-col gap-2 px-0 sm:px-3 lg:hidden">
+          <h4 className="text-sm font-bold uppercase">
+            Tải ứng dụng của Mebifarm
+          </h4>
+          <div className="flex gap-3">
             <a
               href={APP_LINKS.android}
               target="_blank"
@@ -136,28 +176,27 @@ const Footer = () => {
               />
             </a>
           </div>
-          <div className='flex items-center justify-center'>
-             <Image
-                src={appImages.QrCodeApp}
-                alt="qr-code-app"
-                width={200}
-                height={200}
-                className="w-[200px] h-[200px] object-contain order-2"
-              />  
+          <div className="flex items-center justify-center">
+            <Image
+              src={appImages.QrCodeApp}
+              alt="qr-code-app"
+              width={150}
+              height={150}
+              className="order-2 h-[150px] w-[150px] object-contain"
+            />
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center text-sm ">
+        <div className="flex flex-col items-center justify-center gap-4 text-sm ">
           <Image
             src={appImages.logoIndustry}
             alt="bo-cong-thuong"
-            width={149}
+            width={158}
             height={45.88}
-            className="!py-2"
+            className="order-2 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
           />
-          <p className='text-xs'>© 2025 Allrights reserved www.mebifarm.vn</p>
+          <p className="text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
         </div>
-
       </div>
     </footer>
   )

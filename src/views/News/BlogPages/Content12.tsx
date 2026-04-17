@@ -15,8 +15,8 @@ const Content12 = () => {
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
-          <h1 className="text-xl font-[700] uppercase leading-7 md:text-[36px] md:font-extrabold md:leading-10">
-            TRỨNG PINKY – MINH BẠCH TỪ NÔNG TRẠI ĐẾN BÀN ĂN
+          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
+            Trứng Pinky - Minh bạch từ nông trại đến bàn ăn
           </h1>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1">
@@ -43,7 +43,7 @@ const Content12 = () => {
         <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-8">
           <div className="flex flex-col gap-4 md:gap-6">
             <div className="w-full border-l-2 border-[#EB5E25] px-3 md:border-l-4 md:pl-6">
-              <p className="md:text-base text-[#EB5E25] text-lg italic md:leading-6 leading-7 font-bold">
+              <p className="md:text-base text-[#EB5E25] text-sm italic md:leading-6 leading-5 font-bold">
                 Trong bối cảnh thị trường thực phẩm đang đối mặt với nhiều vấn đề về an toàn và nguồn gốc, trứng Pinky của Mebi Farm ra đời với sứ mệnh mang đến cho người tiêu dùng sự yên tâm tuyệt đối. Điểm khác biệt lớn nhất của Pinky nằm ở sự minh bạch - mỗi quả trứng không chỉ chứa dinh dưỡng thuần khiết mà còn là minh chứng rõ ràng cho quy trình sản xuất chuẩn mực, có thể truy xuất đến từng lô gà đẻ.
               </p>
             </div>
