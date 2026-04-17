@@ -29,7 +29,7 @@ const Footer = () => {
             <p className="font-normal text-sm text-white">Hotline: <a href="tel:1900588874">1900 588 874</a></p>
             <p className="font-normal text-sm text-white">Email: <a href="mailto:info@mebifarm.vn">info@mebifarm.vn</a></p>
             <p className="font-normal text-sm text-white">
-              Website: <a href="https://mebifarm.vn" className="underline">www.mebifarm.vn</a>
+              Website: <a href="https://mebifarm.vn" className="underline">mebifarm.vn</a>
             </p>
           </div>
 
