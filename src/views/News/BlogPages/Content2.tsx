@@ -21,7 +21,7 @@ const Content2 = () => {
   };
   
   return (
-    <div className={`${isAppWebView ? 'mb-[80px]' : 'mt-[64px] lg:mt-[100px]'} flex flex-col text-justify`}>
+    <div className={`${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} flex flex-col text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
         <Button
           onClick={handleBackToList}

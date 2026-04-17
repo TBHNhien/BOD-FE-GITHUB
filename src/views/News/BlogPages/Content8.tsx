@@ -20,7 +20,7 @@ const Content8 = () => {
   };
 
   return (
-    <div className={`flex flex-col ${isAppWebView ? 'mb-[80px]' : 'mt-[64px] lg:mt-[100px]'}`}>
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
       <div className="relative aspect-[16/9] w-full ">
         <Button
           onClick={handleBackToList}

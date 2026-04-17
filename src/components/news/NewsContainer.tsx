@@ -50,7 +50,7 @@ const NewsContainer = (props: Props) => {
         router.push(listUrl);
     };        
     return (
-        <div className={`bg-[#FFF8F5] w-full pb-3 flex flex-col ${isAppWebView ? 'mb-[80px]' : 'mt-[64px] lg:mt-[100px]'}`}>
+        <div className={`bg-[#FFF8F5] w-full pb-3 flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
             {/* <div className='container-page py-3'>
                 <Breadcrumb />
             </div> */}
