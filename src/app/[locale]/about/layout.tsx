@@ -3,12 +3,14 @@
 import AboutHeader from '@/components/layout/aboutHeader'
 import Footer from '@/components/layout/footer'
 import PageContainer from '@/components/layout/page-container'
+import { useAppWebView } from '@/hook/useAppWebView'
 
 export default function MainLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { isAppWebView } = useAppWebView()
   return (
     <div className="min-h-screen flex flex-col">
       <AboutHeader />
@@ -17,7 +19,7 @@ export default function MainLayout({
           {children}
           </PageContainer>
       </main>
-      <Footer />
+      {!isAppWebView && <Footer />}
     </div>
   )
 }
