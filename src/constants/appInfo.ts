@@ -399,6 +399,7 @@ import silver from "@/public/images/content/rank/sliver.png";
 import platinum from "@/public/images/content/rank/platinum.png";
 import diamond from "@/public/images/content/rank/diamond.png";
 import logoSilver from "@/public/images/content/rank/logo-silver.png";
+import iconBack from "@/public/images/icon/icon-back.png";
 
 import image11Blog11 from "@/public/images/content/news/blog11/image11Blog11.webp";
 import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.webp";
@@ -429,6 +430,8 @@ import blog24Container1 from "@/public/images/content/news/blog24/container1.web
 import blog37Banner from "@/public/images/content/news/blog37/banner.webp";
 import blog37Container1 from "@/public/images/content/news/blog37/container1.webp";
 import blog37Container2 from "@/public/images/content/news/blog37/container2.webp";
+import image1Blog31 from "@/public/images/content/news/blog31/image1Blog31.webp";
+import image2Blog31 from "@/public/images/content/news/blog31/image2Blog31.webp";
 import blog30Banner from "@/public/images/content/news/blog30/banner.webp";
 import blog30Container1 from "@/public/images/content/news/blog30/container1.webp";
 import blog30Container2 from "@/public/images/content/news/blog30/container2.webp";
@@ -554,6 +557,7 @@ const appImages = {
     Shieldicon,
     Mailicon,
     Usericon,
+    iconBack,
     iconCalendarCart,
     iconCopy,
     LinkIcon,
@@ -898,6 +902,8 @@ const appImages = {
     blog37Banner,
     blog37Container1,
     blog37Container2,
+    image1Blog31,
+    image2Blog31,
     blog30Banner,
     blog30Container1,
     blog30Container2,
