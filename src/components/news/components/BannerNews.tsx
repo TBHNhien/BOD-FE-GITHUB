@@ -2,6 +2,9 @@
 
 import Image from "next/image"
 import { appImages } from "@/constants/appInfo"
+import { Button } from "@/components/ui/button"
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 interface BannerNewsProps {
   image: string
@@ -11,8 +14,30 @@ interface BannerNewsProps {
 }
 
 const BannerNews = ({ image, title, time, role }: BannerNewsProps) => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const locale = useLocale();
+    const currentQuery = searchParams.toString();
+
+    const handleBackToList = () => {
+        sessionStorage.setItem('news_list_back_loading', '1');
+        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        router.push(listUrl);
+    };    
     return (
         <div className="relative w-full aspect-[16/9] overflow-hidden">
+            <Button
+                onClick={handleBackToList}
+                className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+            >
+                <Image 
+                    src={appImages.iconBack}
+                    alt='icon-back'
+                    width={20}
+                    height={20}
+                    // className="object-cover"         
+                />
+            </Button>        
             <Image
                 src={image}
                 alt={title}

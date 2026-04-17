@@ -21,11 +21,11 @@ const Content1 = () => {
   };
 
   return (
-    <div className={`flex flex-col gap-0 md:gap-8 md:pb-[80px] ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'} text-justify`}>
+    <div className={`flex flex-col gap-0 md:gap-8 md:pb-[80px] ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
         <Button 
           onClick={handleBackToList}
-          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-transparent hover:bg-transparent'
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
         >
           <Image 
             src={appImages.iconBack}
@@ -170,7 +170,7 @@ const Content1 = () => {
       </div>
 
       <Button 
-        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-3 mb-3 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
         onClick={handleBackToList}
       >
         <Image 
