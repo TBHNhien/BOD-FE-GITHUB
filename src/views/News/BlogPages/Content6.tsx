@@ -2,6 +2,10 @@
 import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useAppWebView } from '@/hook/useAppWebView';
+import { Button } from '@/components/ui/button';
 
 const Content6 = () => {
   const textPinky = [
@@ -34,10 +38,33 @@ const Content6 = () => {
         'Hoàn toàn truy xuất nguồn gốc từ nông trại đô thị sinh thái 72ha Mebi Farm.',
     },
   ]
+  const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
 
   return (
-    <div className="mt-16 flex flex-col md:mt-[100px]">
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
       <div className="relative aspect-[16/9] w-full overflow-hidden">
+        <Button
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
         <Image
           src={appImages.blog6Banner}
           alt={'Khi pinky egg bước vào nhà bếp đẳng cấp quốc tế'}
@@ -89,7 +116,7 @@ const Content6 = () => {
         </div>
 
         <div className="flex w-full flex-col items-center justify-center">
-          <div className="mx-auto grid max-w-[800px] grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mx-auto grid max-w-[810px] grid-cols-1 gap-3 md:grid-cols-2">
             {textPinky.map((item) => (
               <div
                 key={item.id}
@@ -167,6 +194,19 @@ const Content6 = () => {
           </p>
         </div>
       </div>
+
+      <Button 
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        onClick={handleBackToList}
+      >
+        <Image 
+          src={appImages.iconBack}
+          alt='icon-back'
+          width={16}
+          height={16}
+        />
+        <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+      </Button>
     </div>
   )
 }

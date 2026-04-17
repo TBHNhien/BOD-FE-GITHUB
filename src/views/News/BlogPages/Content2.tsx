@@ -2,13 +2,39 @@
 import { appImages } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView';
 import Image from 'next/image'
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 
 const Content2 = () => {
   const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+  
   return (
-    <div className={`${isAppWebView && 'mt-[64px] lg:mt-[100px]'} flex flex-col text-justify`}>
+    <div className={`${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} flex flex-col text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
+        <Button
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
         <Image src={appImages.bannerBlog2} alt={'Mebifarm'} fill priority />
       </div>
 
@@ -72,7 +98,7 @@ const Content2 = () => {
           className="h-[20px] w-[30px] object-contain"
         />
         <p
-          className="bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-lg font-bold 
+          className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-center text-lg font-bold 
                     leading-8 text-transparent md:text-4xl md:leading-[48px]"
         >
           Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính
@@ -218,6 +244,19 @@ const Content2 = () => {
           </p>
         </div>
       </div>
+
+      <Button 
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        onClick={handleBackToList}
+      >
+        <Image 
+          src={appImages.iconBack}
+          alt='icon-back'
+          width={16}
+          height={16}
+        />
+        <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+      </Button>      
     </div>
   )
 }
