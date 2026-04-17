@@ -51,7 +51,7 @@ const PaginationCustom = ({
 
   return (
     <div className="mt-1 w-full">
-      <div className="flex w-full items-center justify-end gap-2 md:gap-3">
+      <div className="flex w-full items-center md:justify-end justify-center gap-2 md:gap-3">
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
