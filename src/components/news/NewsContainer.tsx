@@ -10,6 +10,10 @@ import TagSelector from '../tag/TagSelector';
 import BannerNews from './components/BannerNews';
 import LeadForm from './components/LeadForm';
 import { News_Mocks } from '@/views/News/data/index';
+import { useAppWebView } from '@/hook/useAppWebView';
+import { Button } from '../ui/button';
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 interface Props {
     bannerImage: string
@@ -34,11 +38,22 @@ const NewsContainer = (props: Props) => {
             pathname: '#',
         })
     }, [setCrumb])
+    const { isAppWebView } = useAppWebView();
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const locale = useLocale();
+    const currentQuery = searchParams.toString();
+
+    const handleBackToList = () => {
+        sessionStorage.setItem('news_list_back_loading', '1');
+        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        router.push(listUrl);
+    };        
     return (
-        <div className='bg-[#FFF8F5] w-full py-3 flex flex-col'>
-            <div className='container-page py-3'>
+        <div className={`bg-[#FFF8F5] w-full pb-3 flex flex-col ${isAppWebView ? 'mb-[80px]' : 'mt-[64px] lg:mt-[100px]'}`}>
+            {/* <div className='container-page py-3'>
                 <Breadcrumb />
-            </div>
+            </div> */}
             <BannerNews 
                 image={bannerImage}
                 title={bannerTitle}
@@ -143,6 +158,18 @@ const NewsContainer = (props: Props) => {
                     </div>
                 </div>
             </div>
+            <Button
+                className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs ml-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+                onClick={handleBackToList}
+            >
+                <Image 
+                src={appImages.iconBack}
+                alt='icon-back'
+                width={16}
+                height={16}
+                />
+                <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+            </Button>            
         </div>
     )
 }

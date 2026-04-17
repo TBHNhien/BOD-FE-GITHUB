@@ -3,11 +3,25 @@ import React from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView';
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 const Content3 = () => {
   const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+
   return (
-    <div className={`flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[80px]' : 'mt-[64px] lg:mt-[100px]'}`}>
       <div className="relative hidden aspect-[16/9] w-full overflow-hidden lg:block">
         <Image
           src={appImages.blog3Banner}
@@ -17,6 +31,18 @@ const Content3 = () => {
         />
       </div>
       <div className="relative block aspect-[375/250] w-full overflow-hidden lg:hidden">
+        <Button
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
         <Image
           src={appImages.blog3BannerMobi}
           alt={'Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 2'}
@@ -332,6 +358,18 @@ const Content3 = () => {
           </div>
         </div>
       </div>
+      <Button 
+          className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs m-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+          onClick={handleBackToList}
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={16}
+            height={16}
+          />
+          <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+        </Button>
     </div>
   )
 }
