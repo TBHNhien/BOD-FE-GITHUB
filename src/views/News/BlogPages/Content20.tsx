@@ -165,7 +165,7 @@ const Content20 = () => {
               className="h-[16px] w-[16px] flex-shrink-0"
             />
             <div className="gap-2 md:gap-4">
-              <p className="text-sm font-normal leading-5 text-[#737373] md:text-base md:leading-6">
+              <p className="text-sm font-normal leading-5 md:text-base md:leading-6">
                 Đặc biệt, việc đưa trạm trộn vào vận hành sẽ giúp Mebi Farm chủ
                 động xây dựng các công thức dinh dưỡng chuyên biệt, từ đó tạo ra
                 danh mục sản phẩm đa dạng như: trứng gà Omega-3, DHA, trứng thảo
