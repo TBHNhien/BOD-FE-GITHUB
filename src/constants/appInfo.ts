@@ -454,6 +454,7 @@ import blog26Container2 from "@/public/images/content/news/blog26/container2.web
 import blog26Container3 from "@/public/images/content/news/blog26/container3.webp";
 import blog26Container4 from "@/public/images/content/news/blog26/container4.webp";
 import blog26Container5 from "@/public/images/content/news/blog26/container5.webp";
+import bgMarkMobile from "@/public/images/content/about/bg-mask-mobile.webp"
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -919,6 +920,7 @@ const appImages = {
     blog25Container3,
     blog25Container4,
     blog25Container5,
+    bgMarkMobile
     
 
 }
