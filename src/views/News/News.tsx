@@ -123,7 +123,7 @@ const News = () => {
     return (
         <>
             <div className='w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]'>
-                <div className={`w-full relative z-10 lg:h-[350px] flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
+                <div className={`w-full relative z-10 lg:h-[400px] flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
                     <div className='w-full h-[50%] relative overflow-hidden justify-center flex'
                         style={{
                             aspectRatio: '1440 / 200', 
@@ -146,7 +146,7 @@ const News = () => {
                             variants={unionVariants}
                             initial="hidden"
                             animate={hasMounted ? 'visible' : 'hidden'}
-                            className='absolute bottom-0 z-0 translate-y-0 w-[85%] max-w-[1048px]'>
+                            className='absolute bottom-0 z-0 translate-y-0 w-[70%] max-w-[800px]'>
                             <Image
                                 src={appImages.titleNews}
                                 alt="union"
