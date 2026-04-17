@@ -92,7 +92,7 @@ const Content8 = () => {
           <div className="flex flex-col items-center gap-6">
             <div className="flex max-w-[900px] flex-col items-center md:gap-[30px] text-center">
               <p
-                className="font-pollerOne bg-clip-text md:text-[96px] text-[40px] leading-[100%] text-transparent"
+                className="font-pollerOne bg-clip-text md:text-[80px] text-[40px] leading-[100%] text-transparent"
                 style={{
                   backgroundImage:
                     'linear-gradient(180deg, #FF0A0A 0%, #FFA9A9 73.33%, #FFFFFF 109.72%)',
@@ -141,7 +141,7 @@ const Content8 = () => {
             style={{ backgroundImage: `url(${appImages.bg2Blog8.src})` }}
             className="flex-1 w-full bg-cover bg-no-repeat md:px-[46px] md:py-[30px] p-4 rounded-3xl"
           >
-            <p className="text-center md:text-3xl text-md font-extrabold md:leading-[36px] leading-6">
+            <p className="text-center md:text-[30px] text-md font-extrabold md:leading-[36px] leading-6">
               “Chúng tôi trân quý cơ hội hợp tác cùng San Hà, khi hai doanh
               nghiệp cùng chung khát vọng xây dựng một nền thực phẩm sạch, tử tế
               cho người Việt. Đây không chỉ là việc đưa Pinky Egg vào hệ thống
