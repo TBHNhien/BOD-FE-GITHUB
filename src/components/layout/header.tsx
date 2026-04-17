@@ -161,8 +161,29 @@ export default function Header() {
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button> */}
                 {!isAffiliatePage && (
-                  auth ? (
-                    <div ref={cartRef} className="relative w-8 h-8">
+                  // auth ? (
+                  //   <div ref={cartRef} className="relative w-8 h-8">
+                  //     <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                  //     </Link>
+                  //     {cartItem.length > 0 && (
+                  //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                  //     )}
+                  //   </div>
+                  // ) : (
+                  //   <div className="relative w-10 h-10">
+                  //     <button
+                  //       onClick={() => dispatch(openLogin())}
+                  //       className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                  //     >
+                  //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                  //     </button>
+                  //     {cartItem.length > 0 && (
+                  //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                  //     )}
+                  //   </div>
+                  // )
+                  <div ref={cartRef} className="relative w-8 h-8">
                       <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                         <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                       </Link>
@@ -170,19 +191,6 @@ export default function Header() {
                         <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
                       )}
                     </div>
-                  ) : (
-                    <div className="relative w-10 h-10">
-                      <button
-                        onClick={() => dispatch(openLogin())}
-                        className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                      >
-                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                      </button>
-                      {cartItem.length > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                      )}
-                    </div>
-                  )
                 )}
                 {
                   !auth ? (
@@ -312,8 +320,29 @@ export default function Header() {
                     </div>
                   )} */}
                   {!isAffiliatePage && (
-                    auth ? (
-                      <div ref={cartRef} className="relative w-10 h-10">
+                    // auth ? (
+                    //   <div ref={cartRef} className="relative w-10 h-10">
+                    //     <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    //     </Link>
+                    //     {cartItem.length > 0 && (
+                    //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    //     )}
+                    //   </div>
+                    // ) : (
+                    //   <div className="relative w-10 h-10">
+                    //     <button
+                    //       onClick={() => dispatch(openLogin())}
+                    //       className="w-10 h-10 btn-hover-glow rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                    //     >
+                    //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    //     </button>
+                    //     {cartItem.length > 0 && (
+                    //       <span className="absolute -top-1 btn-hover-glow -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    //     )}
+                    //   </div>
+                    // )
+                    <div ref={cartRef} className="relative w-10 h-10">
                         <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                           <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                         </Link>
@@ -321,19 +350,6 @@ export default function Header() {
                           <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
                         )}
                       </div>
-                    ) : (
-                      <div className="relative w-10 h-10">
-                        <button
-                          onClick={() => dispatch(openLogin())}
-                          className="w-10 h-10 btn-hover-glow rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                        >
-                          <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                        </button>
-                        {cartItem.length > 0 && (
-                          <span className="absolute -top-1 btn-hover-glow -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                        )}
-                      </div>
-                    )
                   )}
                   {isAffiliateProgram ? (
                     <div className="w-40 h-10 rounded-[8px] bg-white btn-hover-glow shadow-xs border border-[#EB5E25]">

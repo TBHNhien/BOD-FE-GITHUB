@@ -190,10 +190,6 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {
-        if (!auth) {
-            dispatch(openLogin());
-            return;
-        }
         try {
             setIsBuyNow(true);
             setShowPageLoader(true);

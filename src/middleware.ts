@@ -14,7 +14,7 @@ export function middleware(request: NextRequest) {
   // const isAffiliate = pathname.startsWith("/affiliate")
   const isCongratulationAffiliate = pathname.includes("/affiliate-program/congratulations");
   const isRegisterAffiliate = pathname.includes("/affiliate-program/register");
-  if(isCartPage || isAccountPage || isCongratulationAffiliate || isRegisterAffiliate || isCheckOutPage) {
+  if(isAccountPage || isCongratulationAffiliate || isRegisterAffiliate) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();
