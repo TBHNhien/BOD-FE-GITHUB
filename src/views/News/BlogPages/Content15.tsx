@@ -43,7 +43,7 @@ const Content15 = () => {
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           {/* container 1 */}
-          <div className="w-full border-l-4 border-[#EB5E25] px-4 pl-4 md:max-h-[196px] md:pl-6">
+          <div className="w-full border-l-4 border-[#EB5E25] pl-4 md:max-h-[196px] md:pl-6">
             <p className="text-lg font-bold leading-7 text-[#EB5E25] ">
               “Chúng tôi muốn tạo ra một mô hình nông nghiệp sinh thái, tuần hoàn khép kín, không chỉ giúp bảo vệ môi trường cho mình, mà cho cả thế hệ tương lai con cháu về sau.”
             </p>
@@ -104,7 +104,7 @@ const Content15 = () => {
               <p>
                 Điểm khác biệt nằm ở công nghệ xử lý Nabel từ Nhật Bản, giúp loại bỏ hoàn toàn vi khuẩn cả bên trong lẫn bên ngoài, đảm bảo độ tươi ngon lâu dài và an toàn cho người sử dụng.
               </p>
-              <p>Bà Lâm Thúy Ái, Tổng giám đốc Mebi Farm, khẳng định: &quot;Trong suốt quá trình gà đẻ, vận chuyển và đóng gói, toàn bộ đều do robot thực hiện mà không có bàn tay con người chạm vào."</p>
+              <p>Bà Lâm Thúy Ái, Tổng giám đốc Mebi Farm, khẳng định: &quot;Trong suốt quá trình gà đẻ, vận chuyển và đóng gói, toàn bộ đều do robot thực hiện mà không có bàn tay con người chạm vào.&quot;</p>
             </div>
           </div>
 
@@ -184,6 +184,8 @@ const Content15 = () => {
             <p>
               Mô hình của Mebi Farm tại Bình Thuận là minh chứng cho sự kết hợp
               giữa khoa học – công nghệ – trách nhiệm xã hội trong nông nghiệp.
+            </p>
+            <p>
               Đây cũng là một ví dụ điển hình cho cách mà doanh nghiệp TPHCM có
               thể tiên phong lan tỏa giá trị kinh tế xanh, bền vùng ra khắp các
               vùng nông thôn Việt Nam, góp phần thay đổi diện mạo đất nước từ

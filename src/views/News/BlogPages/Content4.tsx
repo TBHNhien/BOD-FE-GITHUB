@@ -2,12 +2,38 @@
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView';
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 const Content4 = () => {
   const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+
   return (
-    <div className={`flex flex-col ${isAppWebView && 'mt-[64px] lg:mt-[100px]'} text-justify`}>
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
+        <Button
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
         <Image src={appImages.bannerBlog4} alt={'Mebi Farm '} fill priority />
       </div>
 
@@ -98,7 +124,7 @@ const Content4 = () => {
         </div>
 
         <div className="flex items-center justify-center p-4 md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
+          <div className="flex max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
             <p>
               Được đầu tư bài bản như một biểu mẫu trang trại chăn nuôi công
               nghệ cao, Mebi Farm chính là sự hiện thực hóa sống động cho chiến
@@ -200,7 +226,7 @@ const Content4 = () => {
         </div>
 
         <div className="flex items-center justify-center pb-[36px] pt-6 text-white md:py-6">
-          <div className="flex max-w-[640px] flex-col gap-4 md:leading-6 text-sm leading-5">
+          <div className="flex max-w-[640px] flex-col gap-4 md:text-base md:leading-6 text-sm leading-5">
             <p>
               Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách
               tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và
@@ -278,6 +304,19 @@ const Content4 = () => {
           </div>
         </div>
       </div>
+
+      <Button 
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs m-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        onClick={handleBackToList}
+      >
+        <Image 
+          src={appImages.iconBack}
+          alt='icon-back'
+          width={16}
+          height={16}
+        />
+        <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+      </Button>                  
     </div>
   )
 }

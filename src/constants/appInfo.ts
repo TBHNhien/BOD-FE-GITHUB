@@ -447,6 +447,14 @@ import blog25Container3 from "@/public/images/content/news/blog25/container3.web
 import blog25Container4 from "@/public/images/content/news/blog25/container4.webp";
 import blog25Container5 from "@/public/images/content/news/blog25/container5.webp";
 
+import blog32Banner from "@/public/images/content/news/blog32/banner.webp";
+import blog32Container1 from "@/public/images/content/news/blog32/container1.webp";
+import blog32Container2 from "@/public/images/content/news/blog32/container2.webp";
+import blog32Container3 from "@/public/images/content/news/blog32/container3.webp";
+import blog32Container4 from "@/public/images/content/news/blog32/container4.webp";
+import blog32Container5 from "@/public/images/content/news/blog32/container5.webp";
+import blog32Container6 from "@/public/images/content/news/blog32/container6.webp";
+import blog32Container7 from "@/public/images/content/news/blog32/container7.webp";
 import blog28Banner from "@/public/images/content/news/blog28/banner.webp";
 import blog28Container1 from "@/public/images/content/news/blog28/container1.webp";
 import blog28Container2 from "@/public/images/content/news/blog28/container2.webp";
@@ -457,6 +465,7 @@ import blog26Container2 from "@/public/images/content/news/blog26/container2.web
 import blog26Container3 from "@/public/images/content/news/blog26/container3.webp";
 import blog26Container4 from "@/public/images/content/news/blog26/container4.webp";
 import blog26Container5 from "@/public/images/content/news/blog26/container5.webp";
+import bgMarkMobile from "@/public/images/content/about/bg-mask-mobile.webp"
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -902,6 +911,15 @@ const appImages = {
     blog37Banner,
     blog37Container1,
     blog37Container2,
+
+    blog32Banner,
+    blog32Container1,
+    blog32Container2,
+    blog32Container3,
+    blog32Container4,
+    blog32Container5,
+    blog32Container6,
+    blog32Container7,
     image1Blog31,
     image2Blog31,
     blog30Banner,
@@ -925,6 +943,7 @@ const appImages = {
     blog25Container3,
     blog25Container4,
     blog25Container5,
+    bgMarkMobile
     
 
 }
