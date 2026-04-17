@@ -15,7 +15,7 @@ const Content19 = () => {
       bannerRole=""
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
-        <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
           Trang trại nuôi gà đẻ trứng Mebi Farm công nghệ Nhật Bản bắt đầu hoàn
           thiện
         </h1>
