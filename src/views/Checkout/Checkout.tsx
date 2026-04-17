@@ -35,6 +35,7 @@ import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
 import PaymentModal from '@/components/modal/paymentModal';
 import { clearBuyNowItem, clearCart } from '@/redux/store/slices/cart/cat.reducer';
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 
 const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -74,7 +75,7 @@ const Checkout = () => {
   const currentProducts = currentData?.products ?? [];
   const currentVoucher = currentData?.voucher ?? null;
   const autoAppliedTransportRef = useRef(false);
-
+  
   useEffect(() => {
     if(!currentData?.delivery || transportData.length === 0) 
       return;
@@ -287,6 +288,10 @@ const Checkout = () => {
   const handleCheckOut = async() => {
     setLoadingPayment(true)
     try {
+      if(!user) {
+        dispatch(openLogin());
+        return;
+      }
       if (user.defaultAddress) {
         if (selectedTransport) {
           const baseUrl = `${window.location.origin}/account?tab=orders`;
