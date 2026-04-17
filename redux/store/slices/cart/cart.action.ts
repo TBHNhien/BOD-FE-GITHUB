@@ -525,11 +525,14 @@ export const applyVoucherAsync = createAsyncThunk<
             if (firstError?.code === ERROR_CODE.CODE_UNAVAILABLE) {
                 return rejectWithValue("Voucher hết lượt sử dụng");
             }
+            if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
+                return rejectWithValue("Voucher đã hết hạn");
+            }
             
             return rejectWithValue(
                 firstError?.message ||
-                error?.response?.data?.message ||
-                error?.message ||
+                // error?.response?.data?.message ||
+                // error?.message ||
                 "Áp dụng voucher thất bại"
             );
         } finally {
