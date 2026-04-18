@@ -342,6 +342,10 @@ const Checkout = () => {
   }
 
   const openModalAddress = () => {
+    if(!user){
+      dispatch(openLogin());
+      return;
+    }
     setOpenModal(true);
   };
 
