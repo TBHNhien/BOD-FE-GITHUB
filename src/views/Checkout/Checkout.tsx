@@ -264,6 +264,10 @@ const Checkout = () => {
   ]);
 
   const handleOpenTransport = () => {
+    if(!user?.defaultAddress?.fullAddress){
+      showCustomToast({message: "Vui lòng nhập địa chỉ nhận hàng trước khi chọn đơn vị vận chuyển.", type: "error"})
+      return;
+    }
     setOpenTransport(true);
   };
 
