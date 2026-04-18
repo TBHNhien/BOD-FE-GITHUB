@@ -104,7 +104,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
       {isOpen && (
         <>
           <motion.div
-            className="absolute inset-0 z-40 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
