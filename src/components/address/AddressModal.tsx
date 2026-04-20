@@ -1,14 +1,14 @@
 'use client'
-
 import { updateAddress } from "@/actions/common";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormMessage,
 } from "@/components/ui/form";
 import { appImages } from "@/constants/appInfo";
+import { useDebounce } from "@/hook/useDebounce";
 import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
 import { saveAddressToStorage } from "@/lib/helper";
@@ -27,11 +27,11 @@ import CornerTagSelector from "../tag/CornerTagSelector";
 import { showCustomToast } from "../toast/CustomToast";
 import { Input } from "../ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
@@ -44,115 +44,130 @@ interface Props {
   addressList?: any[];
 }
 
-export default function AddressModal({
-  isOpen,
-  editingAddress,
-  onClose,
-  onSuccess,
-  addressList = [],
-}: Props) {
-  const dispatch = useDispatch<AppDispatch>();
-  const user = useSelector((state: RootState) => state.auth.user);
-
-  const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
-  const [isSubmit, setIsSubmit] = useState(false);
-
-  const { provinces, loadMore, loading } = useProvinces(isOpen);
-  const isPrefillingEditRef = useRef(false);
-
-  const form = useForm<AddressFormValues>({
-    resolver: zodResolver(addressSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      city: "",
-      ward: "",
-      address: "",
-      type: "home",
-      isDefault: false,
-    },
-  });
-
-  const selectedWard = form.watch("ward");
-
-  const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
-    selectedCityId,
-    editingAddress?.ward || null
-  );
-
-  const normalizedProvince = useMemo(() => {
-    return String(editingAddress?.province || "").trim().toLowerCase();
-  }, [editingAddress?.province]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      isPrefillingEditRef.current = false;
-      form.reset({
-        name: "",
-        phone: "",
-        city: "",
-        ward: "",
-        address: "",
-        type: "home",
-        isDefault: user?.defaultAddress ? false : true,
-      });
-      setSelectedCityId(null);
-      return;
-    }
-
-    if (editingAddress) {
-      isPrefillingEditRef.current = true;
-
-      const matchedProvince = provinces.find(
-        (item) => item.name.trim().toLowerCase() === normalizedProvince
-      );
-
-      setSelectedCityId(matchedProvince?.id ?? null);
-
-      form.reset({
-        name: editingAddress.customerName || "",
-        phone: editingAddress.phone || "",
-        city: matchedProvince?.name || editingAddress.province || "",
-        ward: "",
-        address: editingAddress.address || "",
-        type: editingAddress.addressType?.toLowerCase() || "home",
-        isDefault: !!editingAddress.isDefault,
-      });
-
-      return;
-    }
-
-    isPrefillingEditRef.current = false;
-
-    form.reset({
-      name: user?.fullName || "",
-      phone: user?.phone || "",
-      city: "",
-      ward: "",
-      address: "",
-      type: "home",
-      isDefault: user?.defaultAddress ? false : true,
+export default function AddressModal(props: Props) {
+    const {
+        isOpen,
+        editingAddress,
+        onClose,
+        onSuccess,
+        addressList = [],
+    } = props
+    const dispatch = useDispatch<AppDispatch>();
+    const user = useSelector((state: RootState) => state.auth.user);
+    const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
+    const [isSubmit, setIsSubmit] = useState(false);
+    const [wardKeyword, setWardKeyword] = useState("");
+    const [isWardOpen, setIsWardOpen] = useState(false);
+    const { provinces, loadMore, loading } = useProvinces(isOpen);
+    const isPrefillingEditRef = useRef(false);
+    const wardDropdownRef = useRef<HTMLDivElement | null>(null);
+    const form = useForm<AddressFormValues>({
+        resolver: zodResolver(addressSchema),
+            defaultValues: {
+            name: "",
+            phone: "",
+            city: "",
+            ward: "",
+            address: "",
+            type: "home",
+            isDefault: false,
+        },
     });
-    setSelectedCityId(null);
-  }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
 
-  useEffect(() => {
-    if (!isOpen || !editingAddress || !isPrefillingEditRef.current) return;
-    if (!wards.length) return;
-
-    const matchedWard = wards.find(
-      (item) =>
-        item.name.trim().toLowerCase() ===
-        String(editingAddress.ward || "").trim().toLowerCase()
+    const selectedWard = form.watch("ward");
+    const debouncedWardKeyword = useDebounce(wardKeyword, 300);
+    const effectiveTargetWard = debouncedWardKeyword.trim() ? null : editingAddress?.ward || null;
+    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
+        selectedCityId,
+        debouncedWardKeyword,
+        editingAddress?.ward || null
     );
 
-    form.setValue("ward", matchedWard?.name || editingAddress.ward || "");
-    isPrefillingEditRef.current = false;
-  }, [isOpen, editingAddress, wards, form]);
+
+    const normalizedProvince = useMemo(() => {
+        return String(editingAddress?.province || "").trim().toLowerCase();
+    }, [editingAddress?.province]);
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+            wardDropdownRef.current &&
+            !wardDropdownRef.current.contains(event.target as Node)
+            ) {
+            setIsWardOpen(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+    useEffect(() => {
+        if (!isOpen) {
+            isPrefillingEditRef.current = false;
+            form.reset({
+                name: "",
+                phone: "",
+                city: "",
+                ward: "",
+                address: "",
+                type: "home",
+                isDefault: user?.defaultAddress ? false : true,
+            });
+            setSelectedCityId(null);
+            return;
+        }
+
+        if (editingAddress) {
+            isPrefillingEditRef.current = true;
+
+            const matchedProvince = provinces.find(
+                (item) => item.name.trim().toLowerCase() === normalizedProvince
+            );
+
+            setSelectedCityId(matchedProvince?.id ?? null);
+
+            form.reset({
+                name: editingAddress.customerName || "",
+                phone: editingAddress.phone || "",
+                city: matchedProvince?.name || editingAddress.province || "",
+                ward: "",
+                address: editingAddress.address || "",
+                type: editingAddress.addressType?.toLowerCase() || "home",
+                isDefault: !!editingAddress.isDefault,
+            });
+
+            return;
+        }
+
+        isPrefillingEditRef.current = false;
+
+        form.reset({
+            name: user?.fullName || "",
+            phone: user?.phone || "",
+            city: "",
+            ward: "",
+            address: "",
+            type: "home",
+            isDefault: user?.defaultAddress ? false : true,
+        });
+        setSelectedCityId(null);
+    }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
+
+    useEffect(() => {
+        if (!isOpen || !editingAddress || !isPrefillingEditRef.current) 
+            return;
+        if (!wards.length) 
+            return;
+
+        const matchedWard = wards.find((item) => item.name.trim().toLowerCase() === String(editingAddress.ward || "").trim().toLowerCase());
+        form.setValue("ward", matchedWard?.name || editingAddress.ward || "");
+        isPrefillingEditRef.current = false;
+    }, [isOpen, editingAddress, wards, form]);
 
   const onSubmit = async (data: AddressFormValues) => {
     setIsSubmit(true);
-
     try {
       const newAddress = {
         ...(editingAddress || {}),
@@ -325,6 +340,8 @@ export default function AddressModal({
                                                                 setSelectedCityId(selectedProvince?.id ?? null);
                                                                 form.setValue("ward", "");
                                                                 form.setValue("address", "");
+                                                                setWardKeyword("");
+                                                                setIsWardOpen(false);
                                                             }}
                                                         >
                                                             <FormControl>
@@ -367,50 +384,89 @@ export default function AddressModal({
                                                     </FormItem>
                                                 )}
                                             />
-                                            <FormField
+                                           
+                                           <FormField
                                                 control={form.control}
                                                 name="ward"
-                                                render={({ field }) => (
+                                                render={({ field, fieldState }) => (
                                                     <FormItem>
-                                                        <Select
-                                                            value={field.value}
-                                                            onValueChange={(value) => {
-                                                                field.onChange(value); 
-                                                            }}
-                                                            disabled={!selectedCityId}
-                                                        >
-                                                            <FormControl>
-                                                                <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
-                                                                    <SelectValue placeholder="Chọn phường / xã" />
-                                                                </SelectTrigger>
-                                                            </FormControl>
+                                                        <div className="relative" ref={wardDropdownRef}>
+                                                            <button
+                                                                type="button"
+                                                                disabled={!selectedCityId}
+                                                                onClick={() => {
+                                                                    if (!selectedCityId) return;
+                                                                    setIsWardOpen((prev) => !prev);
+                                                                }}
+                                                                className={`w-full h-10 rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
+                                                                    fieldState.error ? "border-red-500" : "border-[#E5E5E5]"
+                                                                } ${!selectedCityId ? "bg-gray-100 text-gray-400" : "bg-white text-[#0A0A0A]"}`}
+                                                            >
+                                                                {field.value || "Chọn phường / xã"}
+                                                            </button>
 
-                                                            <SelectContent className="max-h-[240px]">
-                                                                <SelectViewport
-                                                                    className="max-h-[240px] overflow-y-auto"
-                                                                    onScroll={(e) => {
-                                                                        const target = e.currentTarget;
-                                                                        const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
-                                                                        if (isNearBottom) {
-                                                                            loadMoreWard();
-                                                                        }
-                                                                    }}
-                                                                >
-                                                                    {wards.map((w) => (
-                                                                        <SelectItem key={w.id} value={w.name} className="focus:bg-[#FFF8F5] cursor-pointer focus:text-[#0A0A0A]">
-                                                                            {w.name}
-                                                                        </SelectItem>
-                                                                    ))}
+                                                            {selectedCityId && isWardOpen && (
+                                                                <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-[8px] border border-[#E5E5E5] bg-white shadow-lg">
+                                                                    <div className="p-2 border-b border-[#E5E5E5]">
+                                                                        <Input
+                                                                            value={wardKeyword}
+                                                                            onChange={(e) => setWardKeyword(e.target.value)}
+                                                                            placeholder="Tìm phường / xã"
+                                                                            autoFocus
+                                                                            className="h-9 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25]"
+                                                                        />
+                                                                    </div>
 
-                                                                    {loadingWard && (
-                                                                        <div className="p-2 text-center text-sm text-gray-400">
-                                                                            Loading...
-                                                                        </div>
-                                                                    )}
-                                                                </SelectViewport>
-                                                            </SelectContent>
-                                                        </Select>
-                                                        <FormMessage />
+                                                                    <div
+                                                                        className="max-h-[240px] overflow-y-auto"
+                                                                        onScroll={(e) => {
+                                                                            const target = e.currentTarget;
+                                                                            const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
+
+                                                                            if (isNearBottom) {
+                                                                                loadMoreWard();
+                                                                            }
+                                                                        }}
+                                                                    >
+                                                                        {wards.length === 0 && !loadingWard ? (
+                                                                            <div className="p-3 text-sm text-gray-400">
+                                                                                Không tìm thấy phường / xã
+                                                                            </div>
+                                                                        ) : (
+                                                                            wards.map((w) => {
+                                                                                const isSelected = field.value === w.name;
+
+                                                                                return (
+                                                                                    <button
+                                                                                        key={w.id}
+                                                                                        type="button"
+                                                                                        onClick={() => {
+                                                                                            field.onChange(w.name);
+                                                                                            setIsWardOpen(false);
+                                                                                        }}
+                                                                                        className={`w-full px-3 py-2 text-left text-sm transition-colors ${
+                                                                                            isSelected
+                                                                                            ? "bg-[#FFF8F5] text-[#EB5E25]"
+                                                                                            : "hover:bg-[#FFF8F5] text-[#0A0A0A]"
+                                                                                        }`}
+                                                                                    >
+                                                                                        {w.name}
+                                                                                    </button>
+                                                                                );
+                                                                            })
+                                                                        )}
+
+                                                                        {loadingWard && (
+                                                                            <div className="p-3 text-center text-sm text-gray-400">
+                                                                            Đang tải phường / xã...
+                                                                            </div>
+                                                                        )}
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
+
+                                                        <FormMessage>{fieldState.error?.message}</FormMessage>
                                                     </FormItem>
                                                 )}
                                             />
