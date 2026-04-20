@@ -268,7 +268,6 @@ export const removeBuyNowBasketId = () => {
   }
 }
 
-
 export const saveAuthToStorage = (data: any) => {
   if (typeof window !== "undefined") {
     const now = new Date();
