@@ -21,7 +21,7 @@ const Content1 = () => {
   };
 
   return (
-    <div className={`flex flex-col gap-0 md:gap-8 md:pb-[80px] ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} text-justify`}>
+    <div className={`flex flex-col gap-0 md:gap-8 md:pb-8 ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'} text-justify`}>
       <div className="relative aspect-[16/9] w-full ">
         <Button 
           onClick={handleBackToList}
@@ -45,70 +45,83 @@ const Content1 = () => {
       </div>
 
       <div className={`flex min-h-[100vh] flex-col items-center gap-0 md:gap-8 md:p-0`}>
-        <p className="max-w-[640px] p-4 md:text-base md:leading-6 text-sm leading-5  font-bold italic  md:p-0">
-          Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.
-        </p>
-        <p className="max-w-[640px] p-4 pt-0 md:text-base md:leading-6 text-sm leading-5 font-normal md:p-0">
-          Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái –
-          Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban
-          điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp
-          trong hệ sinh thái kinh tế vùng, đồng thời nhấn mạnh vị thế của VCCI
-          ĐBSCL với tư cách là tổ chức đại diện cộng đồng doanh nghiệp khu vực.
-        </p>
+        <div className="flex flex-col gap-4">
+          <p className="max-w-[640px] p-4 md:text-base md:leading-6 text-sm leading-5  font-bold italic  md:p-0">
+            Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.
+          </p>
+          <p className="max-w-[640px] p-4 pt-0 md:text-base md:leading-6 text-sm leading-5 font-normal md:p-0">
+            Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái –
+            Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban
+            điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp
+            trong hệ sinh thái kinh tế vùng, đồng thời nhấn mạnh vị thế của VCCI
+            ĐBSCL với tư cách là tổ chức đại diện cộng đồng doanh nghiệp khu vực.
+          </p>
+        </div>
 
-        <div className="relative flex w-full flex-col justify-center md:flex-row">
-          <div className="flex max-w-[640px] flex-col gap-4 p-4 2xl:p-0">
-            <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] text-start bg-clip-text text-2xl leading-8 font-bold  text-transparent md:whitespace-pre-line md:text-[36px] md:leading-10">
-              {`Giới Thiệu Mô Hình\nNông Nghiệp Công Nghệ Cao\n- Quản Trị Minh Bạch`}
-            </h3>
-            <div>
-              <p className="font-normal md:text-base md:leading-6 text-sm leading-5">
-                Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:
-              </p>
-              <ul className="ml-6 list-disc md:text-base md:leading-6 text-sm leading-5 text-justify">
-                <li>
-                  <span className='font-bold'>Mô hình trang trại công nghệ cao:</span> Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm.
-                </li>
-                <li>
-                  <span className='font-bold'>Hệ thống quản trị chất lượng:</span> Thiết lập các tiêu chuẩn an toàn sinh học nghiêm ngặt, đảm bảo tính bền vững và an toàn tuyệt đối cho hệ sinh thái chăn nuôi.
-                </li>
-                <li>
-                  <span className='font-bold'>Tiên phong chuyển đổi số:</span> Ứng dụng công nghệ số để kiểm soát dữ liệu sản xuất theo thời gian thực, giúp nâng cao độ chính xác và hiệu quả điều hành.
-                </li>
-                <li>
-                  <span className='font-bold'>Chiến lược thương hiệu minh bạch:</span> Định hướng phát triển dòng trứng gà hồng Pinky Egg dựa trên nền tảng truy xuất nguồn gốc rõ ràng, khẳng định cam kết về sự minh bạch với người tiêu dùng.
-                </li>
-              </ul>
+        <div className="flex flex-col gap-8 md:gap-0 items-center">
+          <div className="relative flex w-full flex-col justify-center items-center lg:flex-row">
+            <div className="flex max-w-[640px] flex-col gap-4 p-4 xl:p-0">
+              <h3 className="bg-gradient-to-t from-[#028037] to-[#029741] text-start bg-clip-text text-2xl leading-8 font-bold  text-transparent md:whitespace-pre-line md:text-[36px] md:leading-10">
+                {`Giới Thiệu Mô Hình\nNông Nghiệp Công Nghệ Cao\n- Quản Trị Minh Bạch`}
+              </h3>
+              <div>
+                <p className="font-normal md:text-base md:leading-6 text-sm leading-5">
+                  Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:
+                </p>
+                <ul className="ml-6 list-disc md:text-base md:leading-6 text-sm leading-5 text-justify">
+                  <li>
+                    <span className='font-bold'>Mô hình trang trại công nghệ cao:</span> Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm.
+                  </li>
+                  <li>
+                    <span className='font-bold'>Hệ thống quản trị chất lượng:</span> Thiết lập các tiêu chuẩn an toàn sinh học nghiêm ngặt, đảm bảo tính bền vững và an toàn tuyệt đối cho hệ sinh thái chăn nuôi.
+                  </li>
+                  <li>
+                    <span className='font-bold'>Tiên phong chuyển đổi số:</span> Ứng dụng công nghệ số để kiểm soát dữ liệu sản xuất theo thời gian thực, giúp nâng cao độ chính xác và hiệu quả điều hành.
+                  </li>
+                  <li>
+                    <span className='font-bold'>Chiến lược thương hiệu minh bạch:</span> Định hướng phát triển dòng trứng gà hồng Pinky Egg dựa trên nền tảng truy xuất nguồn gốc rõ ràng, khẳng định cam kết về sự minh bạch với người tiêu dùng.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="overflow-hidden block lg:hidden">
+              <Image
+                src={appImages.image1Blog1}
+                alt="Mebi Farm"
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <div className="lg:block hidden absolute w-full lg:max-w-[400px] lg:w-[20%] xl:w-[27%] lg:-top-14 xl:-top-28 right-0 aspect-[400/380] overflow-hidden">
+              <Image
+                src={appImages.image1Blog1}
+                alt="Mebi Farm"
+                fill
+                className="object-contain"
+              />
             </div>
           </div>
 
-          <div className="overflow-hidden 2xl:absolute 2xl:bottom-0 2xl:right-0 md:h-[380px] md:w-[400px]">
+          <div className="w-full">
             <Image
-              src={appImages.image1Blog1}
+              src={appImages.image2Blog1}
               alt="Mebi Farm"
-              className="h-full w-full object-contain"
+              className="w-full object-cover"
             />
           </div>
-        </div>
 
-        <div className="mt-10 w-full md:mt-0">
-          <Image
-            src={appImages.image2Blog1}
-            alt="Mebi Farm"
-            className="w-full object-cover"
-          />
-        </div>
+          <div className="flex max-w-[640px] flex-col gap-4 md:mt-8 p-4 md:px-0 md:py-0">
+            <div className="border-l-4 border-[#EB5E25] pl-6 text-lg font-bold text-[#EB5E25] md:text-xl">
+              <p className="leading-7">
+                Bà Lâm Thúy Ái khẳng định đầy tâm huyết: “Mebi Farm phát triển dựa trên nền tảng quản trị chuẩn mực, lấy chất lượng và tính minh bạch làm trung tâm. Chúng tôi xem đây là điều kiện tiên quyết để xây dựng niềm tin vững chắc trên thị trường và nâng cao giá trị vị thế cho nông sản Việt.”
+              </p>
+            </div>
 
-        <div className="flex max-w-[640px] flex-col gap-[10px] p-4 pt-6 md:gap-8 md:px-0 md:py-0">
-          <div className="border-l-4 border-[#EB5E25] pl-6 text-lg font-bold text-[#EB5E25] md:text-xl">
-            <p className="leading-7">
-              Bà Lâm Thúy Ái khẳng định đầy tâm huyết: “Mebi Farm phát triển dựa trên nền tảng quản trị chuẩn mực, lấy chất lượng và tính minh bạch làm trung tâm. Chúng tôi xem đây là điều kiện tiên quyết để xây dựng niềm tin vững chắc trên thị trường và nâng cao giá trị vị thế cho nông sản Việt.”
+            <p className="md:text-base md:leading-6 text-sm leading-5">
+              Chuyến thăm và làm việc của VCCI ĐBSCL là minh chứng cho sự quan tâm sát sao đối với các mô hình nông nghiệp công nghệ cao, vận hành minh bạch và đi theo định hướng kinh tế xanh – tuần hoàn. Đây là những mô hình tiêu biểu cần được khích lệ để lan tỏa tư duy sản xuất bền vững trong khu vực.
             </p>
           </div>
-
-          <p className="md:text-base md:leading-6 text-sm leading-5">
-            Chuyến thăm và làm việc của VCCI ĐBSCL là minh chứng cho sự quan tâm sát sao đối với các mô hình nông nghiệp công nghệ cao, vận hành minh bạch và đi theo định hướng kinh tế xanh – tuần hoàn. Đây là những mô hình tiêu biểu cần được khích lệ để lan tỏa tư duy sản xuất bền vững trong khu vực.
-          </p>
         </div>
 
         <div className="w-full">
