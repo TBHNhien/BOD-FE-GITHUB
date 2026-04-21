@@ -4,7 +4,7 @@ import Cookies from "js-cookie";
 import { OptionType } from '@/components/ui/react-select/select';
 import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 import { CustomerComment } from '@/interface/customer';
-import { COMMENT_STORAGE_KEY } from '@/constants/type';
+import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
@@ -291,6 +291,28 @@ export const saveAddressToStorage = (address: string) => {
     localStorage.setItem("selectedAddress", JSON.stringify(item));
   }
 }
+
+export const saveGuestAddressesToStorage = (addresses: any) => {
+  localStorage.setItem(GUEST_ADDRESS_STORAGE_KEY, JSON.stringify(addresses));
+};
+
+export const getGuestAddressFromStorage = () => {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = localStorage.getItem(GUEST_ADDRESS_STORAGE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+
+    if (!parsed || typeof parsed !== "object") return null;
+
+    return parsed;
+  } catch (error) {
+    console.log("read guest address storage error", error);
+    return null;
+  }
+};
 
 export const getSelectedAddress = (): string | null => {
   if (typeof window === "undefined") 

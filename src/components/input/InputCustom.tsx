@@ -1,0 +1,59 @@
+import Image, { StaticImageData } from "next/image";
+import { FormControl, FormItem, FormMessage } from "../ui/form";
+import { Input } from "../ui/input";
+import { appImages } from "@/constants/appInfo";
+
+interface Props {
+  value?: string;
+  onChange?: (...event: any[]) => void;
+  onBlur?: () => void;
+  name: string;
+  placeholder: string;
+  label: string;
+  iconAlt: string;
+  required?: boolean;
+  iconSrc?: string | StaticImageData;
+};
+
+
+export const InputCustom = (props: Props) => {
+    const {
+        value,
+        onChange,
+        onBlur,
+        name,
+        placeholder,
+        label,
+        iconAlt,
+        required = false,
+        iconSrc,
+    } = props;
+    return (
+        <FormItem>
+            <label className="text-sm font-medium text-[#0A0A0A]">
+                {label}
+                {required && <span className="text-[#EF4444]">*</span>}
+            </label>
+            <FormControl>
+                <div className="relative">
+                    <Input
+                        name={name}
+                        value={value || ''}
+                        onChange={onChange}
+                        onBlur={onBlur}
+                        placeholder={placeholder}
+                        className="pl-10 h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                    />
+                    <Image
+                        src={iconSrc}
+                        alt={iconAlt}
+                        width={16}
+                        height={16}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 opacity-60"
+                    />
+                </div>
+            </FormControl>
+            <FormMessage />
+        </FormItem>
+    );
+};

@@ -1,4 +1,3 @@
-import { GET } from "@/app/api/auth/[...nextauth]/route"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL
 const API = '/api/v1'
