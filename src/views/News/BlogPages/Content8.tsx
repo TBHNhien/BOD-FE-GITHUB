@@ -122,7 +122,7 @@ const Content8 = () => {
         </div>
       </div>
 
-      <div className="mx-auto md:w-[90%]">
+      <div className="max-w-[1245px] mx-auto w-full">
         <div className='flex items-center md:justify-start justify-center md:mb-0 md:pt-0'>
           <Image
             src={appImages.image2Blog8}
@@ -136,10 +136,10 @@ const Content8 = () => {
           />
         </div>
         <div className="flex items-center justify-end md:px-0 px-4">
-          <div className="w-[20%] hidden md:block"></div>
+          <div className="w-[10%] hidden md:block"></div>
           <div
             style={{ backgroundImage: `url(${appImages.bg2Blog8.src})` }}
-            className="flex-1 w-full bg-cover bg-no-repeat md:px-[46px] md:py-[30px] p-4 rounded-3xl"
+            className="flex-1 w-full bg-cover bg-no-repeat md:px-[46px] md:py-[30px] p-4 rounded-3xl max-w-[1120px]"
           >
             <p className="text-center md:text-[30px] text-md font-extrabold md:leading-[36px] leading-6">
               “Chúng tôi trân quý cơ hội hợp tác cùng San Hà, khi hai doanh

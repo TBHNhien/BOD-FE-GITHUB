@@ -43,7 +43,7 @@ const Content5 = () => {
             className="flex flex-col justify-start bg-cover bg-no-repeat [background-position:center_-50px] md:h-[776px] md:justify-between md:pt-[63px] 
                       md:[background-position:center_-150px] 2xl:[background-position:center_-400px]"
           >
-            <div className="p-4 xl:px-[266px]">
+            <div className="p-4 xl:max-w-[1026px] mx-auto">
               <p className="text-center font-bold text-base leading-6 md:text-center md:text-[30px] md:leading-[36px] ">
                 Lần đầu tiên tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM, Mebi Farm
                 đã vinh dự được xướng tên trong danh sách các doanh nghiệp tiêu biểu
