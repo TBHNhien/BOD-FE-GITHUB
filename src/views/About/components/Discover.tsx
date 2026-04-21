@@ -1,12 +1,16 @@
 'use client'
 
 import PlayVideo from '@/components/video/PlayVideo'
-import VideoCard from '@/components/video/VideoCard'
+import VideoCard, { VideoCardRef } from '@/components/video/VideoCard'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { motion, useInView, useScroll, useTransform, Variants } from "framer-motion"
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
+
+const ID_CENTER = "center"
+const ID_LEFT   = "left"
+const ID_RIGHT  = "right"
 
 const containerVariants: Variants = {
     hidden: {},
@@ -17,7 +21,6 @@ const containerVariants: Variants = {
         }
     }
 }
-
 const cardVariants: Variants = {
     hidden: {
         opacity: 0,
@@ -36,21 +39,44 @@ const cardVariants: Variants = {
 }
 
 const Discover = () => {
-    const [openVideo, setOpenVideo] = useState(false)
-    const [videoSrc, setVideoSrc] = useState<string | null>(null)
+    const [activePopupId, setActivePopupId] = useState<string | null>(null)
+    const [activeMobileId, setActiveMobileId] = useState<string | null>(null)
+
     const ref = useRef(null)
     const inView = useInView(ref, { once: true, margin: "-100px" })
     const t = useTranslations("about")
+    const centerVideoRef = useRef<VideoCardRef>(null)
+
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end start"]
     });
     const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 1.5]);
     const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+
+    const handleDesktopPlay = (ytId: string) => {
+        centerVideoRef.current?.pause()
+        setActivePopupId(ytId)
+    }
+    const handlePopupClose = () => {
+        setActivePopupId(null)
+        centerVideoRef.current?.play()
+    }
+
+    const handleMobilePlay = (cardId: string) => {
+        if (cardId === ID_CENTER) {
+            setActiveMobileId(ID_CENTER)
+        } else {
+            centerVideoRef.current?.pause()
+            setActiveMobileId(cardId)
+        }
+    }
+
+    const centerAutoPlay = inView && !activePopupId && activeMobileId !== ID_LEFT && activeMobileId !== ID_RIGHT
+
     return (
         <>
             <div ref={ref} className="w-full p-4 lg:p-20 relative overflow-hidden flex justify-center items-center ">
-
                 <motion.div
                     style={{ scale, opacity }}
                     className="absolute"
@@ -71,13 +97,13 @@ const Discover = () => {
                     viewport={{ once: true }}
                     className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 lg:flex-row lg:gap-2 xl:gap-4"
                 >
-                    <motion.div variants={cardVariants} className="relative z-20 block lg:hidden">
+                    <motion.div variants={cardVariants} className="relative z-20 block lg:hidden w-full">
                         <VideoCard
+                            ref={centerVideoRef}
                             title={t("intro_mbf")}
                             isCenter
-                            autoPlay={inView && !videoSrc}
-                            video={appVideo.tvcVideo}
-                            onPlay={(src) => setVideoSrc(src)}
+                            autoPlay={centerAutoPlay}
+                            videoSrc={appVideo.tvcVideo}
                         />
                     </motion.div>
 
@@ -85,18 +111,21 @@ const Discover = () => {
                         <VideoCard
                             title={t("construction_journey")}
                             image={appImages.TvcLeft.src}
-                            video={appVideo.tvcVideo}
-                            onPlay={(src) => setVideoSrc(src)}
+                            videoId="nCenyHEF6ZY"
+                            isPlayingMobile={activeMobileId === ID_LEFT}
+                            onMobilePlay={() => handleMobilePlay(ID_LEFT)}
+                            onPlay={handleDesktopPlay}
                         />
                     </motion.div>
 
                     <motion.div variants={cardVariants} className="relative z-20 hidden lg:block">
                         <VideoCard
+                            ref={centerVideoRef}
                             title={t("intro_mbf")}
                             isCenter
-                            autoPlay={inView && !videoSrc}
-                            video={appVideo.tvcVideo}
-                            onPlay={(src) => setVideoSrc(src)}
+                            autoPlay={centerAutoPlay}
+                            videoSrc={appVideo.tvcVideo}
+                            onPlay={handleDesktopPlay}
                         />
                     </motion.div>
 
@@ -104,16 +133,18 @@ const Discover = () => {
                         <VideoCard
                             title={t("pinky_egg")}
                             image={appImages.TvcRight.src}
-                            video={appVideo.tvcVideo}
-                            onPlay={(src) => setVideoSrc(src)}
+                            videoId="PyxncrlXHm8"
+                            isPlayingMobile={activeMobileId === ID_RIGHT}
+                            onMobilePlay={() => handleMobilePlay(ID_RIGHT)}
+                            onPlay={handleDesktopPlay}
                         />
                     </motion.div>
                 </motion.div>
             </div>
             <PlayVideo
-                openVideo={!!videoSrc}
-                videoSrc={videoSrc}
-                onClose={() => setVideoSrc(null)}
+                openVideo={!!activePopupId}
+                videoSrc={activePopupId}
+                onClose={handlePopupClose}
             />
         </>
     )
