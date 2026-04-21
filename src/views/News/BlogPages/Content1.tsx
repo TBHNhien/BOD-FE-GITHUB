@@ -88,7 +88,7 @@ const Content1 = () => {
             <div className="overflow-hidden block lg:hidden">
               <Image
                 src={appImages.image1Blog1}
-                alt="Mebi Farm"
+                alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 1"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -96,7 +96,7 @@ const Content1 = () => {
             <div className="lg:block hidden absolute w-full lg:max-w-[400px] lg:w-[20%] xl:w-[27%] lg:-top-14 xl:-top-28 right-0 aspect-[400/380] overflow-hidden">
               <Image
                 src={appImages.image1Blog1}
-                alt="Mebi Farm"
+                alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 1.1"
                 fill
                 className="object-contain"
               />
@@ -106,7 +106,7 @@ const Content1 = () => {
           <div className="w-full">
             <Image
               src={appImages.image2Blog1}
-              alt="Mebi Farm"
+              alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 2"
               className="w-full object-cover"
             />
           </div>
@@ -127,7 +127,7 @@ const Content1 = () => {
         <div className="w-full">
           <Image
             src={appImages.image3Blog1}
-            alt="Mebi Farm"
+            alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 3"
             className="w-full object-cover"
           />
         </div>
@@ -163,7 +163,7 @@ const Content1 = () => {
             </div>
             <Image
               src={appImages.image4Blog1}
-              alt="Mebi Farm"
+              alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 4"
               className="h-full w-full object-cover"
             />
           </div>
