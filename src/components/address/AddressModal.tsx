@@ -11,7 +11,7 @@ import { appImages } from "@/constants/appInfo";
 import { useDebounce } from "@/hook/useDebounce";
 import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
-import { saveAddressToStorage } from "@/lib/helper";
+import { saveAddressToStorage, saveGuestAddressesToStorage } from "@/lib/helper";
 import { getProfile } from "@/redux/store/slices/auth/auth.action";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,6 +41,7 @@ interface Props {
   editingAddress?: any;
   onClose: () => void;
   onSuccess?: () => void;
+  isAuth?: boolean;
   addressList?: any[];
 }
 
@@ -49,6 +50,7 @@ export default function AddressModal(props: Props) {
         isOpen,
         editingAddress,
         onClose,
+        isAuth = true,
         onSuccess,
         addressList = [],
     } = props
@@ -70,10 +72,9 @@ export default function AddressModal(props: Props) {
             ward: "",
             address: "",
             type: "home",
-            isDefault: false,
+            isDefault: !isAuth ? true : user?.defaultAddress ? false : true,
         },
     });
-
     const selectedWard = form.watch("ward");
     const debouncedWardKeyword = useDebounce(wardKeyword, 300);
     const effectiveTargetWard = debouncedWardKeyword.trim() ? null : editingAddress?.ward || null;
@@ -199,7 +200,22 @@ export default function AddressModal(props: Props) {
       } else {
         updatedAddressList = [...updatedAddressList, newAddress];
       }
-
+      if(!isAuth){
+        const payload = {
+            fullAddress: data.address,
+            address: data.address,
+            province: data.city,
+            ward: data.ward,
+        }
+        saveGuestAddressesToStorage(payload);
+        showCustomToast({
+            message: "Thêm địa chỉ thành công",
+            type: "success",
+        });
+        onSuccess?.();
+        onClose();
+        return;
+      }
       const res = await updateAddress(updatedAddressList);
 
       if (res?.success) {
@@ -255,7 +271,7 @@ export default function AddressModal(props: Props) {
                                     <X size={24} />
                                 </button>
                             </div>
-                            <div className="flex-1 overflow-y-auto px-6 pt-4">
+                            <div className="flex-1 overflow-y-auto px-6 pt-4 pb-2">
                                 <Form {...form}>
                                     <form
                                         onSubmit={form.handleSubmit(onSubmit)}
@@ -477,7 +493,7 @@ export default function AddressModal(props: Props) {
                                                     <FormItem>
                                                         <FormControl>
                                                             <div className="relative">
-                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 ">
+                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2">
                                                                     <Image
                                                                         src={appImages.iconMapPinBlur}
                                                                         alt="map-pin"
@@ -518,43 +534,47 @@ export default function AddressModal(props: Props) {
                                             />
                                         </div> */}
                                         {/* <AddressMap /> */}
-                                        <FormField
-                                            control={form.control}
-                                            name="type"
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <p className="text-sm font-medium !m-0">Loại địa chỉ</p>
-                                                    <CornerTagSelector
-                                                        tags={addressTypes}
-                                                        value={field.value}
-                                                        onChange={field.onChange}
-                                                        iconCheck={appImages.iconCheck.src}
-                                                    />
-                                                </FormItem>
-                                            )}
-                                        />
-                                        <FormField
-                                            control={form.control}
-                                            name="isDefault"
-                                            render={({ field }) => (
-                                                <FormItem className="flex items-center gap-2 mt-1">
-                                                    <FormControl>
-                                                        <CustomCheckbox
-                                                            checked={field.value}
-                                                            onCheckedChange={field.onChange}
+                                        {isAuth && (
+                                            <FormField
+                                                control={form.control}
+                                                name="type"
+                                                render={({ field }) => (
+                                                    <FormItem>
+                                                        <p className="text-sm font-medium !m-0">Loại địa chỉ</p>
+                                                        <CornerTagSelector
+                                                            tags={addressTypes}
+                                                            value={field.value}
+                                                            onChange={field.onChange}
+                                                            iconCheck={appImages.iconCheck.src}
                                                         />
-                                                    </FormControl>
+                                                    </FormItem>
+                                                )}
+                                            />
+                                        )}
+                                        {isAuth && (
+                                            <FormField
+                                                control={form.control}
+                                                name="isDefault"
+                                                render={({ field }) => (
+                                                    <FormItem className="flex items-center gap-2 mt-1">
+                                                        <FormControl>
+                                                            <CustomCheckbox
+                                                                checked={field.value}
+                                                                onCheckedChange={field.onChange}
+                                                            />
+                                                        </FormControl>
 
-                                                    <label
-                                                        className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
-                                                        onClick={() => field.onChange(!field.value)}
-                                                    >
-                                                        Đặt làm địa chỉ mặc định
-                                                    </label>
+                                                        <label
+                                                            className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
+                                                            onClick={() => field.onChange(!field.value)}
+                                                        >
+                                                            Đặt làm địa chỉ mặc định
+                                                        </label>
 
-                                                </FormItem>
-                                            )}
-                                        />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                        )}
                                     </form>
                                 </Form>
                             </div>
