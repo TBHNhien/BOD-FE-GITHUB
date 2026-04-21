@@ -93,7 +93,7 @@ export default function AboutHeader() {
                 transition-transform duration-700 ease-in-out 
                 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`
             }>
-                <button onClick={() => handleNavClick('banner-hero')} className="flex items-center gap-1">
+                <Link href="#banner-hero" onClick={(e) => {e.preventDefault(); handleNavClick('banner-hero');}} className="flex items-center gap-1">
                     <Image
                         src={appImages.logoMebiFarm}
                         alt="Mebi Farm"
@@ -101,7 +101,7 @@ export default function AboutHeader() {
                         height={45}
                         priority
                     />
-                </button>
+                </Link>
                 <div className="flex items-center gap-4">
                     <Button
                         onClick={handleClickDirect}
@@ -162,28 +162,39 @@ export default function AboutHeader() {
                                     EN
                                 </button>
                             </div>
-                            <button
-                                onClick={() => handleNavClick('quy-mo-trang-trai')}
+                            <Link
+                                href="#quy-mo-trang-trai"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavClick('quy-mo-trang-trai');
+                                }}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-bold text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('green_farm')}
-                            </button>
-                            <button
-                                onClick={() => handleNavClick('san-pham-trung-mebi-egg-5')}
+                            </Link>
+                            <Link
+                                href="#san-pham-trung-mebi-egg-5"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavClick('san-pham-trung-mebi-egg-5');
+                                }}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-bold text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('healthy_food')}
-                            </button>
+                            </Link>
                         </nav>
                     </div>
 
                     {/* == logo == */}
                     <div className="flex items-center justify-center px-10 xl:px-16">
-                        <button
-                            onClick={() => handleNavClick('banner-hero')}
-                            className=""
+                        <Link
+                            href="#banner-hero"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                handleNavClick('banner-hero');
+                            }}
                         >
                             <Image
                                 src={appImages.logoMebiFarm}
@@ -192,7 +203,7 @@ export default function AboutHeader() {
                                 height={70}
                                 priority
                             />
-                        </button>
+                        </Link>
                     </div>
                     
                     {/* == nav right == */}
@@ -205,13 +216,17 @@ export default function AboutHeader() {
                                 >
                                 {t('news')}
                             </Link>
-                            <button
-                                onClick={() => handleNavClick('partner-mebifarm')}
+                            <Link
+                                href="#partner-mebifarm"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavClick('partner-mebifarm');
+                                }}
                                 className="py-2 px-4 rounded-[8px] text-[#EB5E25] font-bold text-[14px] transition-all duration-200 
                                     border border-transparent hover:bg-[#FFF8F5] hover:text-[#FE7B2A] hover:border-[#FE7B2A]"
                                 >
                                 {t('contact')}
-                            </button>
+                            </Link>
 
                             <Link
                                 href="/"
