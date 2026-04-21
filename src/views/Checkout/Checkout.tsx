@@ -23,7 +23,7 @@ import {
 } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Plus, PlusIcon } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -460,15 +460,16 @@ const Checkout = () => {
                     </div>
                     <Button
                       onClick={openModalAddress}
-                      className="py-2 px-4 rounded-[8px] w-[164px] bg-[#EB5E25] hover:bg-[#EB5E25] btn-hover-glow flex items-center gap-2"
+                      className="py-2 px-4 rounded-[8px] w-[164px] h-9 bg-[#EB5E25] hover:bg-[#EB5E25] btn-hover-glow flex items-center gap-2"
                     >
-                      <Image
+                      {/* <Image
                         src={appImages.iconPlusAddress}
                         alt="icon-address"
                         width={16}
                         height={16}
-                      />
-                      <p className="text-sm font-medium text-[#FAFAFA]">
+                      /> */}
+                      <Plus className="w-4 h-4 text-white" />
+                      <p className="text-sm leading-5 font-medium text-[#FAFAFA]">
                         Thêm địa chỉ mới
                       </p>
                     </Button>

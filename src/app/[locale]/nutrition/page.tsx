@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site'
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/privacy-policy`
-  const title = 'Dinh Dưỡng | MebiFarm'
+  const title = 'Dinh Dưỡng'
   const description = 'Dinh dường từ Mebifarm'
   return {
     title,

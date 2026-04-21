@@ -5,7 +5,7 @@ import { siteConfig } from '@/config/site'
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/checkout`
 
-  const title = 'Thanh toán | MebiFarm'
+  const title = 'Thanh toán'
   const description = 'Hoàn tất đơn hàng tại MebiFarm với quy trình thanh toán nhanh chóng, an toàn và thuận tiện.'
 
   return {
