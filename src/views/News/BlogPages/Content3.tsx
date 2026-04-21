@@ -133,7 +133,7 @@ const Content3 = () => {
                   <h3 className="text-[10px] font-bold leading-tight text-[#0A0A0A] lg:mb-2 lg:text-[36px] lg:leading-[48px]">
                     Ông Nguyễn Văn Ngà
                   </h3>
-                  <p className="text-justify text-[9px] leading-[13px] text-[#0A0A0A] lg:text-[20px] lg:leading-7">
+                  <p className="text-justify text-[9px] leading-[13px] text-[#0A0A0A] lg:text-[20px] lg:leading-8">
                     “Không ngừng đổi mới sáng tạo để nâng cao hiệu quả sản xuất
                     kinh doanh. Ứng dụng công nghệ số và tự động hóa vào hệ
                     thống vận hành, nhằm đưa doanh nghiệp trở nên hiệu suất hơn,
@@ -174,7 +174,7 @@ const Content3 = () => {
         </div>
 
         {/* ------------------ */}
-        <div className="mx-auto mt-16 max-w-[1100px] px-2 lg:px-0">
+        <div className="mx-auto mt-14 max-w-[1100px] px-2 lg:px-0">
           <div className="relative z-10 -mt-10 p-6 shadow-xl lg:-mt-8 lg:p-10">
             <div className="absolute -top-[23px] left-1/2 z-20 h-[47px] w-[64px] -translate-x-1/2">
               <Image
@@ -276,86 +276,90 @@ const Content3 = () => {
           </p>
         </div>
 
-        {/* image 3 */}
-        <div className="flex w-full justify-center">
-          <div className="relative isolate overflow-hidden rounded-[5px]">
-            <Image
-              src={appImages.newsBannerC33}
-              alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 8"
-              priority
-              className="h-auto"
-              width={715}
-              height={555}
-            />
-          </div>
-        </div>
-
-        {/* ====================== */}
-
-        <div className="mx-auto flex w-full ">
-          <div
-            className="relative w-full items-end justify-center lg:flex lg:flex-row lg:rounded-t-[80px]"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(255, 251, 251, 0.88) 0%, #F2E284 100%)',
-              overflow: 'visible',
-            }}
-          >
-            <div className="relative z-10 flex max-w-[780px] flex-col justify-center p-4 pb-28 lg:flex-1 lg:py-10 lg:pl-24 lg:pr-0">
-              {/* 1: Xu hướng */}
-              <div className="mb-4 flex flex-col items-center">
-                <h3 className="mb-2 w-[300px] text-center text-2xl font-bold leading-8 text-[#0A0A0A] lg:w-[700px] lg:text-4xl lg:leading-10">
-                  <span className="text-[#DC2626]">Xu hướng</span> thị trường
-                  trứng Việt Nam
-                </h3>
-                <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
-                  Theo ông Nguyễn Văn Ngà, thị trường trứng Việt Nam thời gian
-                  qua có nhiều biến động, tuy nhiên xu hướng tiêu dùng xanh và
-                  thực phẩm an toàn đang ngày càng rõ rệt. Người tiêu dùng, đặc
-                  biệt là thế hệ trẻ, ngày càng quan tâm đến nguồn gốc sản phẩm
-                  và tính minh bạch trong sản xuất.
-                </p>
-                <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
-                  Trong bối cảnh đó, các doanh nghiệp cần xây dựng thương hiệu
-                  uy tín, đảm bảo chất lượng và minh bạch thông tin để tạo niềm
-                  tin với người tiêu dùng.
-                </p>
-              </div>
-
-              <div className="mb-4 flex flex-col items-center lg:mb-0">
-                <h3 className="mb-2 w-[300px] text-center text-2xl font-bold leading-8 text-[#0A0A0A] md:w-[700px] lg:text-4xl lg:leading-10">
-                  <span className="text-[#DC2626]">Định hướng</span> phát triển
-                  của Mebi Farm
-                </h3>
-                <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
-                  Trong thời gian tới, Mebi Farm sẽ tiếp tục cải tiến quy trình
-                  công nghệ nhằm nâng cao hiệu quả sản xuất. Đồng thời, doanh
-                  nghiệp cũng nghiên cứu phát triển các dòng trứng giá trị gia
-                  tăng, hướng tới những phân khúc khách hàng cao cấp.
-                </p>
-              </div>
-
-              <p className="relative z-20 ml-10 mt-4 w-full text-[16px] leading-6 text-[#0A0A0A] lg:text-right">
-                Trân trọng cảm ơn Ông.
-              </p>
+        <div className="flex flex-col gap-4 lg:gap-0">
+          {/* image 3 */}
+          <div className="flex w-full justify-center">
+            <div className="relative isolate overflow-hidden rounded-[5px]">
+              <Image
+                src={appImages.bannr14}
+                alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 8"
+                priority
+                className="h-auto"
+                width={715}
+                height={555}
+              />
             </div>
+          </div>
 
+          {/* ====================== */}
+
+          <div className="mx-auto flex w-full ">
             <div
-              className="absolute bottom-0 right-0 z-0 h-[150px] w-[40%] max-w-[560px] flex-none
-             overflow-visible lg:relative lg:h-[290px] lg:shrink-0"
+              className="relative w-full items-end justify-center lg:flex lg:flex-row lg:rounded-t-[80px]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(255, 251, 251, 0.88) 0%, #F2E284 100%)',
+                overflow: 'visible',
+              }}
             >
-              <div className="absolute bottom-0 left-0 h-[100%] w-full lg:h-[200%]">
-                <Image
-                  src={appImages.blog3Container3}
-                  alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 9"
-                  fill
-                  priority
-                  className="object-contain object-bottom"
-                  sizes="(max-width: 768px) 40vw, 559px"
-                />
+              <div className="relative z-10 flex max-w-[780px] flex-col justify-center p-4 pb-28 lg:flex-1 lg:py-10 lg:pl-24 lg:pr-0">
+                {/* 1: Xu hướng */}
+                <div className="mb-4 flex flex-col items-center">
+                  <h3 className="mb-2 w-[300px] text-center text-2xl font-bold leading-8 text-[#0A0A0A] lg:w-[700px] lg:text-4xl lg:leading-10">
+                    <span className="text-[#DC2626]">Xu hướng</span> thị trường
+                    trứng Việt Nam
+                  </h3>
+                  <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
+                    Theo ông Nguyễn Văn Ngà, thị trường trứng Việt Nam thời gian
+                    qua có nhiều biến động, tuy nhiên xu hướng tiêu dùng xanh và
+                    thực phẩm an toàn đang ngày càng rõ rệt. Người tiêu dùng,
+                    đặc biệt là thế hệ trẻ, ngày càng quan tâm đến nguồn gốc sản
+                    phẩm và tính minh bạch trong sản xuất.
+                  </p>
+                  <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
+                    Trong bối cảnh đó, các doanh nghiệp cần xây dựng thương hiệu
+                    uy tín, đảm bảo chất lượng và minh bạch thông tin để tạo
+                    niềm tin với người tiêu dùng.
+                  </p>
+                </div>
+
+                <div className="mb-4 flex flex-col items-center lg:mb-0">
+                  <h3 className="mb-2 w-[300px] text-center text-2xl font-bold leading-8 text-[#0A0A0A] md:w-[700px] lg:text-4xl lg:leading-10">
+                    <span className="text-[#DC2626]">Định hướng</span> phát
+                    triển của Mebi Farm
+                  </h3>
+                  <p className="mt-1 text-justify text-sm leading-5 text-[#0A0A0A] lg:mt-2 lg:text-base lg:leading-6">
+                    Trong thời gian tới, Mebi Farm sẽ tiếp tục cải tiến quy
+                    trình công nghệ nhằm nâng cao hiệu quả sản xuất. Đồng thời,
+                    doanh nghiệp cũng nghiên cứu phát triển các dòng trứng giá
+                    trị gia tăng, hướng tới những phân khúc khách hàng cao cấp.
+                  </p>
+                </div>
+
+                <p className="relative z-20 ml-10 mt-4 w-full text-[16px] leading-6 text-[#0A0A0A] lg:text-right">
+                  Trân trọng cảm ơn Ông.
+                </p>
+              </div>
+
+              <div
+                className="absolute bottom-0 right-0 z-0 h-[150px] w-[40%] max-w-[560px] flex-none
+              overflow-visible lg:relative lg:h-[290px] lg:shrink-0"
+              >
+                <div className="absolute bottom-0 left-0 h-[100%] w-full lg:h-[200%]">
+                  <Image
+                    src={appImages.blog3Container3}
+                    alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 9"
+                    fill
+                    priority
+                    className="object-contain object-bottom"
+                    sizes="(max-width: 768px) 40vw, 559px"
+                  />
+                </div>
               </div>
             </div>
           </div>
+
+          {/* ====================== */}
         </div>
       </div>
       <Button 
