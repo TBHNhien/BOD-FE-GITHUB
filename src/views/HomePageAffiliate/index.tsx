@@ -24,7 +24,7 @@ export default function AffiliateMain() {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   useEffect(() => {
     setCrumb({
-      name: "Chính sách bảo mật",
+      name: "Tiếp thị liên kết",
       pathname: '#',
     })
   }, [setCrumb])
