@@ -71,7 +71,7 @@ const Content11 = () => {
               biệt và an toàn
             </p>
 
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rotate-180 bg-white text-[#EB5E25]">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-white text-[#EB5E25]">
               <Image
                 src={appImages.iconQuote2Blog11}
                 alt="Quote"
