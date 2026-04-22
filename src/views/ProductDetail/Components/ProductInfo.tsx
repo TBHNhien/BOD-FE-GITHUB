@@ -7,7 +7,7 @@ import QuantitySelector from "@/components/quantityComponent/QuantityComponent";
 import { Button } from "@/components/ui/button";
 import { appImages } from "@/constants/appInfo";
 import { ProductDetailInterface } from "@/interface/product";
-import { formatPrice } from "@/lib/helper";
+import { formatPrice, formatSoldQuantity } from "@/lib/helper";
 import ProductBenefits from "./ProductBenefits";
 import { showCustomToast } from "@/components/toast/CustomToast";
 
@@ -168,7 +168,7 @@ const ProductInfo = (props: Props) => {
                 </h3>
 
                 <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
-                    {soldQuantity} đã bán
+                    {formatSoldQuantity(soldQuantity)} đã bán
                 </p>
 
                 <div className="flex gap-3 items-center">

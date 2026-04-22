@@ -22,7 +22,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomerInfoItem from './CustomerInfoItem';
 import ProductOrder from './ProductOrder';
 
-const OrderDetail = () => {
+interface Props {
+    showBackIcon?: boolean
+}
+
+const OrderDetail = (props: Props) => {
+    const { showBackIcon = true } = props;
+
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
     
@@ -190,15 +196,17 @@ const OrderDetail = () => {
         <>
             <div className='w-full flex flex-col'>
                 <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
-                    <div className='flex items-center gap-5'>
-                        <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}>
-                            <Image 
-                                src={appImages.backButton}
-                                alt='icon-back'
-                            />
-                        </button>
-                        <p className='font-bold text-base text-[#0A0A0A]'>Chi tiết đơn hàng</p>
-                    </div>
+                    {showBackIcon && (
+                        <div className='flex items-center gap-5'>
+                            <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}>
+                                <Image 
+                                    src={appImages.backButton}
+                                    alt='icon-back'
+                                />
+                            </button>
+                            <p className='font-bold text-base text-[#0A0A0A]'>Chi tiết đơn hàng</p>
+                        </div>
+                    )}
                     <div className='flex flex-col md:flex-row items-start md:items-center gap-3'>
                         <div className='flex items-start md:items-center gap-3 order-2 md:order-1'>
                             <div className='w-5 h-5'>

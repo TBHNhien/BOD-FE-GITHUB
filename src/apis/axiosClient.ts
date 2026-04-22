@@ -18,7 +18,7 @@ axiosClient.interceptors.request.use(async (config: any) => {
   config.headers = {
     Accept: "application/json",
     "Accept-Language": lang,
-    "X-Client": "WebApp",
+    // "X-Client": "WebApp",WebAp
     "x-currency": currency,
     "Content-Type": "application/json",
     ...config.headers,

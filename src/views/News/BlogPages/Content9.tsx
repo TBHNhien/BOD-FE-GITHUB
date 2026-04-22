@@ -22,6 +22,7 @@ const Content9 = () => {
 
   return (
     <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
+      <h1 className="sr-only">Lan toả hợp tác nâng tầm giá trị trứng Việt</h1>
       <div className="relative aspect-[16/9] w-full overflow-hidden">
         <Button
           onClick={handleBackToList}
@@ -43,7 +44,7 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:p-12 py-4 px-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:p-8 py-4 px-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
         <p className="font-normal text-[#0A0A0A]">
           Sáng ngày 9/10, trong khuôn khổ Triển lãm Vietstock 2025, ông Nguyễn
           Thanh Sơn – Chủ tịch Hiệp hội Gia cầm Việt Nam (VPA) cùng đoàn lãnh
@@ -78,20 +79,20 @@ const Content9 = () => {
         />
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
-        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px]">
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
+      <div className="flex w-full flex-col gap-2 text-center px-4 pt-4 md:pt-8">
+        <h2 className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px]">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             01
-          </p>
+          </span>
 
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             TRỨNG LÀ “SIÊU THỰC PHẨM” <br />
             CẦN ĐƯỢC ĐÁNH GIÁ ĐÚNG VỊ THẾ
-          </p>
-        </div>
+          </span>
+        </h2>
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:pt-6 md:pb-12 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 md:py-8 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
         <p className="font-normal text-[#0A0A0A]">
           Phát biểu tại Vietstock 2025, Chủ tịch Nguyễn Thanh Sơn nhận định:
           “Chìa khóa cốt lõi để thúc đẩy ngành trứng Việt Nam chính là nâng cao
@@ -123,24 +124,23 @@ const Content9 = () => {
           src={appImages.blog9Container2}
           alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 3'}
           fill
-          priority
         />
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
-        <div className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px] items-center">
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
+      <div className="flex w-full flex-col gap-2 text-center px-4 pt-4 md:pt-8">
+        <h2 className="flex flex-col text-2xl leading-8 md:text-[60px] md:leading-[80px] items-center">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             02
-          </p>
+          </span>
 
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent max-w-[1160px]">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent max-w-[1160px]">
             KHI CÔNG NGHỆ VÀ SỰ TỬ TẾ KIẾN TẠO
             NÊN NỀN NÔNG NGHIỆP XANH
-          </p>
-        </div>
+          </span>
+        </h2>
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 md:py-8 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
         <p className="font-normal text-[#0A0A0A]">
           Ghé thăm không gian trưng bày của Mebi Farm, ông Nguyễn Thanh Sơn cùng
           đoàn lãnh đạo và khách tham quan đã hoàn toàn bị thuyết phục bởi dòng
@@ -162,9 +162,9 @@ const Content9 = () => {
           <Image
             src={appImages.blog9Container3}
             alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 4'}
-            priority
             width={536}
             height={400}
+            sizes="(max-width: 536px) 100vw, 536px"
           />
         </div>
 
@@ -184,7 +184,7 @@ const Content9 = () => {
               Mebi Farm đã chứng minh được rằng nông nghiệp xanh chính là hướng
               đi tất yếu và chuẩn mực cho ngành gia cầm nước nhà.”
             </p>
-            <p className="mt-4 bg-gradient-to-t from-[#295D17] to-[#15992A] bg-clip-text tracking-wider text-transparent text-lg font-bold">
+            <p className="mt-4 bg-gradient-to-t from-[#295D17] to-[#15992A] bg-clip-text tracking-wider text-transparent text-base md:text-lg font-bold">
               Chủ tịch Nguyễn Thanh Sơn
             </p>
           </div>
@@ -194,15 +194,15 @@ const Content9 = () => {
           <Image
             src={appImages.blog9Container4}
             alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 5'}
-            priority
             width={536}
             height={400}
+           sizes="(max-width: 536px) 100vw, 536px"
           />
         </div>
         <div className="md:pointer-events-none md:absolute md:bottom-0 md:left-0 md:z-20 md:h-[80px] md:w-full md:bg-gradient-to-t md:from-white md:to-transparent" />
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:py-8 md:px-0 md:text-base md:leading-6 text-sm leading-5">
         <p className="font-normal text-[#0A0A0A]">
           Sức mạnh của Mebi Farm nằm ở hệ sinh thái nông trại công nghệ cao rộng
           hơn 70 ha tại Bình Thuận (Lâm Đồng), quy tụ 1,2 triệu gà đẻ và 400.000
@@ -218,16 +218,16 @@ const Content9 = () => {
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-2 text-center md:py-4 p-4">
-        <div className="flex flex-col  text-2xl leading-8 md:text-[60px] md:leading-[80px]">
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
+      <div className="flex w-full flex-col gap-2 text-center p-4 md:pb-8">
+        <h2 className="flex flex-col  text-2xl leading-8 md:text-[60px] md:leading-[80px]">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             03
-          </p>
+          </span>
 
-          <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
+          <span className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga uppercase text-transparent">
             CÙNG NHAU NÂNG TẦM <br /> GIÁ TRỊ TRỨNG VIỆT
-          </p>
-        </div>
+          </span>
+        </h2>
       </div>
 
       <div className="flex w-full flex-col gap-4">
@@ -236,7 +236,6 @@ const Content9 = () => {
             <Image
               src={appImages.blog9Container5}
               alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 6'}
-              priority
               width={675}
               height={520}
               className="h-full w-full object-cover"
@@ -244,11 +243,11 @@ const Content9 = () => {
           </div>
 
           <div className="flex w-full flex-col gap-4 lg:flex-1">
-            <div className="flex flex-col justify-center px-4 text-justify lg:flex-1">
+            <div className="flex flex-col justify-center p-6 text-justify lg:flex-1">
               <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-[40px] font-bold leading-none text-transparent md:text-[100px]">
                 &ldquo;
               </p>
-              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-base leading-6 text-transparent md:text-[22px] md:leading-7 uppercase">
+              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-base leading-6 text-transparent md:text-[23px] md:leading-9 uppercase">
                 Sự kết hợp giữa công nghệ tiên tiến và tâm huyết của Mebi Farm
                 sẽ tạo nên một đối tác kiểu mẫu, cùng Hiệp hội chăm sóc sức khỏe
                 và tầm vóc cho thế hệ trẻ Việt Nam”.
@@ -260,7 +259,6 @@ const Content9 = () => {
                 <Image
                   src={appImages.blog9Container6}
                   alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 7'}
-                  priority
                   width={370}
                   height={277}
                   className="h-full w-full object-cover"
@@ -270,7 +268,6 @@ const Content9 = () => {
                 <Image
                   src={appImages.blog9Container7}
                   alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 8'}
-                  priority
                   width={370}
                   height={277}
                   className="h-full w-full object-cover"
@@ -285,7 +282,6 @@ const Content9 = () => {
             <Image
               src={appImages.blog9Container8}
               alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 9'}
-              priority
               width={472}
               height={354}
             />
@@ -295,7 +291,6 @@ const Content9 = () => {
             <Image
               src={appImages.blog9Container9}
               alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 10'}
-              priority
               width={472}
               height={354}
             />
@@ -306,7 +301,6 @@ const Content9 = () => {
               <Image
                 src={appImages.blog9Container10}
                 alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 11'}
-                priority
                 width={472}
                 height={462}
                 className="w-full object-contain"
@@ -316,7 +310,7 @@ const Content9 = () => {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:py-8 md:text-base md:leading-6 text-sm leading-5">
         <p className="font-normal text-[#0A0A0A]">
           Sự xuất hiện của Chủ tịch Nguyễn Thanh Sơn tại gian hàng Mebi Farm
           chính là lời khẳng định cho tinh thần đổi mới và khát vọng tiên phong
@@ -341,15 +335,14 @@ const Content9 = () => {
           src={appImages.blog9Container11}
           alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 12'}
           fill
-          priority
         />
       </div>
 
-      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:text-base md:leading-6 text-sm leading-5">
-        <p className="font-normal text-[#0A0A0A]">
+      <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 p-4 text-justify md:w-[640px] md:px-0 md:py-8 md:text-base md:leading-6 text-sm leading-5">
+        <h3 className="font-normal text-[#0A0A0A]">
           Vừa qua, Mebi Farm và San Hà đã chính thức ký kết hợp tác chiến lược
           trong việc phân phối dòng trứng gà hồng Pinky Egg
-        </p>
+        </h3>
         <p className="font-normal text-[#0A0A0A]">
           Sự bắt tay giữa hai đơn vị uy tín này không chỉ mở rộng kênh tiêu thụ
           mà còn khẳng định cam kết mang đến nguồn thực phẩm an toàn, có khả
@@ -357,7 +350,7 @@ const Content9 = () => {
         </p>
       </div>
 
-      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-center md:w-[1160px] md:px-0">
+      <div className="mx-auto flex w-full flex-col gap-3 px-4 text-center md:w-[1160px] md:px-0 pb-4 md:pb-8">
         <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-calistoga text-base font-normal leading-6 text-transparent md:text-[40px] md:leading-[56px]">
           Sản phẩm Pinky Egg sẽ hiện diện trên toàn hệ thống San Hà Foodstore,
           mở rộng kênh tiếp cận cho dòng trứng gà thuần chay không kháng sinh,
@@ -371,7 +364,6 @@ const Content9 = () => {
           src={appImages.blog9Container12}
           alt={'Lan toả hợp tác nâng tầm giá trị trứng Việt - ảnh 13'}
           fill
-          priority
         />
       </div>
 

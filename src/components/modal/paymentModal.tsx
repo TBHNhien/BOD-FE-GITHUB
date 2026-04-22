@@ -94,7 +94,7 @@ export default function PaymentModal(props: Props) {
                                 onClick={onPayment}
                                 className="btn-hover-glow mt-4 flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] py-2 text-sm font-normal text-[#FAFAFA] hover:bg-[#EB5E25]"
                             >
-                                Đã thanh toán
+                                Hoàn Tất Thanh Toán
                             </Button>
                         </div>
                     </motion.div>

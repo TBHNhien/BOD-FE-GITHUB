@@ -2,7 +2,7 @@
 
 import { appImages } from "@/constants/appInfo";
 import { ProductInterface } from "@/interface/product";
-import { calculateDiscountPercent, formatPrice } from "@/lib/helper";
+import { calculateDiscountPercent, formatPrice, formatSoldQuantity } from "@/lib/helper";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Skeleton } from "../ui/skeleton";
@@ -83,7 +83,7 @@ const ProductCard = (props: Props) => {
     return (
         <div className="w-full flex flex-col gap-2 md:gap-4">
             <div className="flex justify-between items-center">
-                <h3 className="text-sm md:text-xl  font-bold truncate w-[80%] md:w-fit font-nunito text-[#030712] leading-7">
+                <h3 className="text-sm md:text-xl  font-bold truncate w-fit font-nunito text-[#030712] leading-7">
                     {title}
                 </h3>
 
@@ -170,7 +170,7 @@ const ProductCard = (props: Props) => {
                                         </p>
                                     </Link>
                                     <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
-                                        {item.soldQuantity} đã bán
+                                        {formatSoldQuantity(item.soldQuantity)} đã bán
                                     </p>
                                     <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                         {formatPrice(item.sellingPrice - item.discount)}

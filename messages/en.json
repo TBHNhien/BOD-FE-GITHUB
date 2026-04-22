@@ -6,7 +6,7 @@
     "contact": "Contact",
     "distributor": "Distributor",
     "partner": "Partner",
-    "news": "News",
+    "news": "Communication",
     "recruitment": "Recruitment",
     "cart": "Mebi Farm Shop",
     "language": "Language"
@@ -25,7 +25,7 @@
     "vision_label": "Vision",
     "vision_content": "To develop Mebifarm into a leading producer of nutritious and safe food through high-tech applied agriculture.",
     "mission_label": "Mission",
-    "mission_content1": "Utilizing advanced technology and automated production systems managed by specialized farm management software, Mebifarm's professional team is committed to producing high-quality food for Vietnamese consumers and international export, all under strict control of every detail.",
+    "mission_content1": "By leveraging cutting-edge technology and automated production systems managed through specialized farm management software, our professional team at Mebifarm is committed to producing high-quality food. We are dedicated to serving Vietnamese consumers while setting our sights on export markets, ensuring that every detail is under strict, rigorous quality control.",
     "mission_content2": "The enterprise establishes and continuously improves environmentally friendly production processes as a foundation for sustainable development. Our priority is to provide nutritious and safe food for a healthy and happy community.",
     "core_values_label": "Core Values",
     "core_values_content": "Mebifarm pursues sustainable development strategies, such as legal compliance, environmental conservation, social responsibility, transparent management, and balancing the interests of all stakeholders.",
@@ -45,10 +45,10 @@
     "pipeline_label2": "Food & water",
     "pipeline_label4": "Equipment & Technology",
     "pipeline_label5": "Environment",
-    "pipeline_content1": "Hens are sourced from parent stock farms, ensuring they are completely disease-free and healthy.\n\nThe flock receives regular vaccinations for disease prevention.",
-    "pipeline_content2": "Feed is produced daily on-site using Mebipha's scientific nutritional formulas, ensuring fresh rations tailored to each growth stage of the flock.\n\nThe water system is treated with Ultra Filtration technology, retaining essential minerals while providing a safe water source for the chickens.",
-    "pipeline_content4": "Advanced Japanese high-tech systems ensure sterilization and safe egg packaging.\n\nAutomated Cooling Pad and ventilation systems maintain an optimal environment for the farm.\n\nCompost technology effectively processes organic waste into fertilizer.",
-    "pipeline_content5": "Environmental factors such as lighting and water temperature are automatically adjusted to optimal levels, ensuring maximum comfort for the flock.\n\nAll staff and vehicles must undergo strict disinfection spraying before entering the farm area.",
+    "pipeline_content1": "Our laying hens are sourced from parent stock farms, ensuring they are entirely disease-free and healthy.\n\nFurthermore, the flock is regularly vaccinated to maintain optimal health and disease prevention.",
+    "pipeline_content2": "Our feed is produced daily on-site using Mebipha’s scientifically formulated nutrition. This ensures a fresh diet tailored to each developmental stage of the flock.\n\nAdditionally, our water system utilizes Ultra Filtration (UF) technology, which removes impurities while retaining essential minerals, providing a safe and healthy water source for our hens.",
+    "pipeline_content4": "Our high-tech system from Japan ensures comprehensive sterilization and safe egg packaging.\n\nThe farm environment is maintained at an optimal level through an automated Cooling Pad and ventilation system.\n\nFurthermore, we utilize Compost technology to process organic waste into high-quality fertilizer.",
+    "pipeline_content5": "Environmental indicators, such as lighting and water temperature, are automatically adjusted to optimal levels to ensure maximum comfort for the flock.\n\nAdditionally, all personnel and vehicles must undergo a thorough disinfection spray before entering the farm premises.",
     "label": {
       "title_partner": "Become a Partner of MebiFarm",
       "sub_title_partner": "Leave your information and we will contact you back"
@@ -97,7 +97,7 @@
       "title5": "Feed Production\nPlant",
       "description5": "Feed is produced on-site using scientifically formulated nutrition, 100% vegetarian with no animal protein, ensuring chickens are always provided with fresh feed.",
       "title6": "Renewable\nEnergy System",
-      "description6": "Investment in clean energy helps reduce operating costs and contributes to environmental protection."
+      "description6": "Investing in clean energy helps reduce operating costs, enhance economic efficiency, and contribute to environmental protection."
     },
     "mebi_egg": {
       "egg_part_1": "Mebi Egg 5.0 Products",

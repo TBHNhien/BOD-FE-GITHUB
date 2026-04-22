@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Banner from "./components/Banner";
 import { getBanners } from "@/actions/common";
 import { BannerInterface } from "@/interface/banner";
+import { getApprovedBanners } from "@/lib/banner";
 
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
@@ -63,7 +64,8 @@ export default function HomePage() {
     const fetchBanners = async () => {
       try {
         const res = await getBanners();
-        setBanners(res?.data?.items ?? []);
+        const approvedBanners = getApprovedBanners(res?.data?.items ?? []);
+        setBanners(approvedBanners);
       } catch (error) {
         console.log(error);
       } finally {

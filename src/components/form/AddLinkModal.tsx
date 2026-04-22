@@ -1,8 +1,10 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { appImages } from '@/constants/appInfo'
 import { useDispatch } from 'react-redux'
@@ -10,6 +12,8 @@ import { AppDispatch } from '@/redux/store/store'
 import { addLink } from '@/redux/store/slices/auth/auth.action'
 import { showCustomToast } from '../toast/CustomToast'
 import { mapSocialChannelsToLinks } from '@/lib/mapSocialChannelsToLinks'
+import { createLinkSchema, getPlatformValidator } from '@/views/HomePageAffiliate/schemas'
+import { X } from 'lucide-react'
 
 interface LinkItem {
   linkId: number;
@@ -34,50 +38,61 @@ export default function AddLinkModal(props: AddLinkModalProps) {
         validate
     } = props;
     const dispatch = useDispatch<AppDispatch>();
-    const [url, setUrl] = useState('')
-    const [error, setError] = useState('')
-    const [loading, setLoading] = useState(false);
 
-    const handleConfirm = async() => {
-        setLoading(true)
+    const platformValidator = getPlatformValidator(platformName);
+    
+    const combinedValidator = (url: string) => {
+      if (platformValidator) {
+        const platformError = platformValidator(url);
+        if (platformError) return platformError;
+      }
+      if (validate) {
+        return validate(url);
+      }
+      return null;
+    };
+    
+    const linkSchema = createLinkSchema(combinedValidator)
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors, isSubmitting },
+        reset,
+        watch
+    } = useForm({
+        resolver: zodResolver(linkSchema),
+        defaultValues: {
+            url: ''
+        }
+    })
+
+    const urlValue = watch('url')
+
+    const onSubmit = async (data: any) => {
         try {
-            const trimmed = url.trim()
-            if (!trimmed) {
-                setError('Vui lòng nhập đường dẫn.')
-                return
-            }
-            if (validate) {
-                const err = validate(trimmed)
-                if (err) {
-                    setError(err)
-                    return
-                }
-            }
-            const res = await dispatch(addLink(platformName, trimmed));
+            const res = await dispatch(addLink(platformName, data.url));
             if(res?.socialChannels){
                 const mappedLinks = mapSocialChannelsToLinks(res.socialChannels);
-                onClose();
+                handleClose();
                 onConfirm(mappedLinks);
                 showCustomToast({ message: "Thêm liên kết thành công", type: "success"})
             }
         } catch (error) {
             console.log(error)
-        } finally {
-            setUrl('')
-            setError('')
-            setLoading(false)
+            showCustomToast({ message: "Có lỗi xảy ra. Vui lòng thử lại.", type: "error"})
         }
     }
 
     const handleClose = () => {
-        setUrl('')
-        setError('')
+        reset()
         onClose()
     }
 
     useEffect(() => {
-        if (!open) 
+        if (!open) {
             return
+        }
 
         const handleEsc = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
@@ -92,6 +107,12 @@ export default function AddLinkModal(props: AddLinkModalProps) {
             document.body.style.overflow = ''
         }
     }, [open])
+
+    useEffect(() => {
+        if (!open) {
+            reset()
+        }
+    }, [open, reset])
 
     return (
         <AnimatePresence>
@@ -114,15 +135,16 @@ export default function AddLinkModal(props: AddLinkModalProps) {
                         transition={{ duration: 0.22, ease: 'easeOut' }}
                     >
                         <div
-                            className="w-full max-w-[425px] rounded-[16px] bg-white px-4 py-4 sm:px-6 sm:py-6 shadow-lg"
+                            className="relative w-full max-w-[425px] rounded-[10px] bg-white px-4 py-4 sm:px-6 sm:py-6 shadow-lg"
                             onClick={(e) => e.stopPropagation()}
                         >
+                            <X size={16} className='absolute right-4 top-4 text-[#0A0A0A]' onClick={onClose}/>
                             <div className="space-y-4">
-                                <h2 className="text-left text-lg font-semibold text-[#0A0A0A]">
+                                <h2 className="text-left text-lg font-bold text-[#0A0A0A]">
                                     Thêm {platformName}
                                 </h2>
 
-                                <p className="text-sm text-[#737373]">
+                                <p className="text-sm text-[#0A0A0A]">
                                     Vui lòng nhập đường dẫn {platformName} mà bạn dùng để tham gia
                                     chương trình tiếp thị liên kết
                                 </p>
@@ -130,9 +152,9 @@ export default function AddLinkModal(props: AddLinkModalProps) {
                                 <div>
                                     <div
                                         className={`flex items-center h-10 border rounded-lg px-3 transition-colors ${
-                                        error
-                                            ? 'border-red-500 bg-red-50'
-                                            : 'border-gray-300 focus-within:border-[#EB5E25]'
+                                        errors.url
+                                            ? 'border-[#DC2626]'
+                                            : 'border-[#E5E5E5] focus-within:border-[#EB5E25]'
                                         }`}
                                     >
                                         <Image
@@ -144,42 +166,42 @@ export default function AddLinkModal(props: AddLinkModalProps) {
                                         />
                                         <input
                                             type="text"
-                                            value={url}
-                                            onChange={(e) => {
-                                                setUrl(e.target.value)
-                                                if (error) setError('')
-                                            }}
+                                            {...register('url')}
                                             placeholder={`Ví dụ https://www.${platformName.toLowerCase()}.com/mebifarm123`}
                                             className="flex-1 min-w-0 bg-transparent text-sm text-[#0A0A0A] outline-none"
                                             onKeyDown={(e) => {
-                                                if (e.key === 'Enter') handleConfirm()
+                                                if (e.key === 'Enter' && !errors.url && urlValue) {
+                                                    handleSubmit(onSubmit)()
+                                                }
                                             }}
                                             autoFocus
                                         />
                                     </div>
 
-                                    {error && (
-                                        <span className="mt-1 block px-1 text-xs text-[#EB5E25]">
-                                            {error}
+                                    {errors.url && (
+                                        <span className="text-[#DC2626] leading-5 font-normal text-sm">
+                                            {errors.url.message}
                                         </span>
                                     )}
                                 </div>
 
-                                <div className="mt-2 flex justify-end gap-2 pt-2">
+                                <div className="mt-2 flex justify-end gap-2">
                                     <Button
                                         type="button"
                                         variant="outline"
                                         onClick={handleClose}
-                                        className="h-9 w-[58px] rounded-[8px] border-[#EB5E25] bg-transparent text-[#EB5E25] hover:text-[#EB5E25] transition-colors hover:bg-transparent btn-hover-glow"
+                                        disabled={isSubmitting}
+                                        className="h-9 w-[58px] rounded-[8px] border-[#EB5E25] bg-transparent text-[#EB5E25] hover:text-[#EB5E25] transition-colors hover:bg-transparent btn-hover-glow disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Hủy
                                     </Button>
 
                                     <Button
                                         type="button"
-                                        onClick={handleConfirm}
-                                        loading={loading}
-                                        className="h-9 rounded-[8px] bg-[#EB5E25] text-white hover:bg-[#EB5E25] btn-hover-glow"
+                                        onClick={handleSubmit(onSubmit)}
+                                        loading={isSubmitting}
+                                        disabled={isSubmitting}
+                                        className="h-9 rounded-[8px] bg-[#EB5E25] text-white hover:bg-[#EB5E25] btn-hover-glow disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Xác nhận
                                     </Button>

@@ -8,7 +8,7 @@ import ProductTags from "./ProductTags";
 import { ProductInterface } from "@/interface/product";
 import { Skeleton } from "../ui/skeleton";
 import { getProductPrice } from "@/lib/productPrice";
-import { formatPrice } from "@/lib/helper";
+import { formatPrice, formatSoldQuantity } from "@/lib/helper";
 import { showCustomToast } from "../toast/CustomToast";
 
 interface Props {
@@ -173,7 +173,7 @@ const ProductAffiliateCard = (props: Props) => {
                                         </Link>
 
                                         <p className="text-xs text-[#737373] font-normal leading-4">
-                                            {item.soldQuantity} đã bán
+                                            {formatSoldQuantity(item.soldQuantity)} đã bán
                                         </p>
 
                                         <div className="flex items-center justify-between gap-2">
