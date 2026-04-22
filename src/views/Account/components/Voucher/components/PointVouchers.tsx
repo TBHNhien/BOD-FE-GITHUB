@@ -65,10 +65,11 @@ const PointVouchers = ({ data, loading }: Props) => {
             />
             <div className="mt-3 flex flex-col items-center">
               <p className="text-base font-normal text-[#0A0A0A]">
-                Không có điểm để đổi
+                {/* Không có điểm để đổi */}
+                Tính năng này sắp được ra mắt
               </p>
               <span className="text-sm font-normal text-[#737373]">
-                Hiện tại bạn chưa có ưu đãi đổi điểm nào
+                {/* Hiện tại bạn chưa có ưu đãi đổi điểm nào */}
               </span>
             </div>
           </div>

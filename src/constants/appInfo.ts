@@ -996,7 +996,7 @@ const TAB_CONFIG = [
     },
     {
         key: "preparing",
-        label: "Đang soạn"
+        label: "Đang soạn hàng"
     },
     {
         key: "shipping",
