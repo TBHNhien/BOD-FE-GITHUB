@@ -64,6 +64,12 @@ const Footer = () => {
                 Chính sách bảo mật
               </Link>
               <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
+              >
+                Tiêu chuẩn cơ sở
+              </Link>
+              <Link
                 className="text-sm font-normal text-white"
                 href={
                   !auth
@@ -99,7 +105,7 @@ const Footer = () => {
             <div className="flex gap-4">
               <div className="order-1 hidden flex-col gap-2 lg:flex">
                 <h4 className="text-sm font-bold uppercase leading-[22px]">
-                  Tải ứng dụng của Mebifarm
+                  Tải ứng dụng của Mebi farm
                 </h4>
                 <div className="flex flex-col gap-2">
                   <a
@@ -143,7 +149,7 @@ const Footer = () => {
         </div>
         <div className="flex w-full flex-col gap-2 px-0 sm:px-3 lg:hidden">
           <h4 className="text-sm font-bold uppercase">
-            Tải ứng dụng của Mebifarm
+            Tải ứng dụng của Mebi farm
           </h4>
           <div className="flex gap-3">
             <a
@@ -187,15 +193,15 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-4 text-sm ">
+        <div className="flex flex-col items-center justify-center gap-4 text-sm">
           <Image
             src={appImages.logoIndustry}
             alt="bo-cong-thuong"
             width={158}
             height={45.88}
-            className="order-2 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
+            className="order-1 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
           />
-          <p className="text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
+          <p className="order-2 text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
         </div>
       </div>
     </footer>

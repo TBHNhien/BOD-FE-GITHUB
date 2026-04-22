@@ -13,6 +13,7 @@ import Banner from "../HomePage/components/Banner";
 import PromotionSection from "@/components/promotion/PromotionSection";
 import { BannerInterface } from "@/interface/banner";
 import { getBanners } from "@/actions/common";
+import { getApprovedBanners } from "@/lib/banner";
 
 export default function HomePageAffiliate() {
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -55,7 +56,8 @@ export default function HomePageAffiliate() {
     const fetchBanners = async () => {
       try {
         const res = await getBanners();
-        setBanners(res?.data?.items ?? []);
+        const approvedBanners = getApprovedBanners(res?.data?.items ?? []);
+        setBanners(approvedBanners);
       } catch (error) {
         console.log(error);
       } finally {

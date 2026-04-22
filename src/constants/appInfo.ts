@@ -392,6 +392,10 @@ import blog18Container4 from "@/public/images/content/news/blog18/container4.web
 import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
 import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
 import gift from "@/public/images/icon/gift.png";
+import NotebookPen from "@/public/images/icon/cart/NotebookPen.png";
+import iconMapPinCart from "@/public/images/icon/cart/MapPinCart.png";
+import iconBuilding from "@/public/images/icon/cart/Building.png";
+import iconHash from "@/public/images/icon/cart/Hash.png";
 
 import posterRank from "@/public/images/content/posterRank.png";
 import gold from "@/public/images/content/rank/gold.png";
@@ -400,6 +404,8 @@ import platinum from "@/public/images/content/rank/platinum.png";
 import diamond from "@/public/images/content/rank/diamond.png";
 import logoSilver from "@/public/images/content/rank/logo-silver.png";
 import iconBack from "@/public/images/icon/icon-back.png";
+import iconFileSearch from "@/public/images/icon/cart/FileSearch.png";
+import iconTrackingOrder from "@/public/images/icon/cart/tracking-order.png";
 
 import image11Blog11 from "@/public/images/content/news/blog11/image11Blog11.webp";
 import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.webp";
@@ -427,6 +433,14 @@ import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp"
 import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import image1Blog33 from "@/public/images/content/news/blog33/image1Blog33.webp";
+import image2Blog33 from "@/public/images/content/news/blog33/image2Blog33.webp";
+import image3Blog33 from "@/public/images/content/news/blog33/image3Blog33.webp";
+import image4Blog33 from "@/public/images/content/news/blog33/image4Blog33.webp";
+import image5Blog33 from "@/public/images/content/news/blog33/image5Blog33.webp";
+import image6Blog33 from "@/public/images/content/news/blog33/image6Blog33.webp";
+import image7Blog33 from "@/public/images/content/news/blog33/image7Blog33.webp";
+import image8Blog33 from "@/public/images/content/news/blog33/image8Blog33.webp";
 import image1Blog31 from "@/public/images/content/news/blog31/image1Blog31.webp";
 import image2Blog31 from "@/public/images/content/news/blog31/image2Blog31.webp";
 import blog30Banner from "@/public/images/content/news/blog30/banner.webp";
@@ -464,6 +478,31 @@ import blog26Container4 from "@/public/images/content/news/blog26/container4.web
 import blog26Container5 from "@/public/images/content/news/blog26/container5.webp";
 import bgMarkMobile from "@/public/images/content/about/bg-mask-mobile.webp"
 
+import bannerTCCS from "@/public/images/content/tccs/banner-tccs.webp";
+import tccs1 from "@/public/images/content/tccs/tccs-1.webp";
+import tccs2 from "@/public/images/content/tccs/tccs-2.webp";
+import tccs3 from "@/public/images/content/tccs/tccs-3.webp";
+import tccs4 from "@/public/images/content/tccs/tccs-4.webp";
+import tccs5 from "@/public/images/content/tccs/tccs-5.webp";
+import tccs6 from "@/public/images/content/tccs/tccs-6.webp";
+import tccs7 from "@/public/images/content/tccs/tccs-7.webp";
+import tccs8 from "@/public/images/content/tccs/tccs-8.webp";
+import tccs9 from "@/public/images/content/tccs/tccs-9.webp";
+import tccs10 from "@/public/images/content/tccs/tccs-10.webp";
+import tccs11 from "@/public/images/content/tccs/tccs-11.webp";
+import tccs12 from "@/public/images/content/tccs/tccs-12.webp";
+import tccs13 from "@/public/images/content/tccs/tccs-13.webp";
+import tccs14 from "@/public/images/content/tccs/tccs-14.webp";
+import tccs15 from "@/public/images/content/tccs/tccs-15.webp";
+import tccs16 from "@/public/images/content/tccs/tccs-16.webp";
+import tccs17 from "@/public/images/content/tccs/tccs-17.webp";
+import tccs18 from "@/public/images/content/tccs/tccs-18.webp";
+import tccs19 from "@/public/images/content/tccs/tccs-19.webp";
+import tccs20 from "@/public/images/content/tccs/tccs-20.webp";
+import tccs21 from "@/public/images/content/tccs/tccs-21.webp";
+import tccs22 from "@/public/images/content/tccs/tccs-22.webp";
+import tccs23 from "@/public/images/content/tccs/tccs-23.webp";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -474,14 +513,41 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    bannerTCCS,
     iconListFilter,
     QrCodeApp,
     arrowRight,
     posterRank,
     logoSilver,
+    iconMapPinCart,
+    tccs1,
+    tccs2,
+    tccs3,
+    tccs4,
+    tccs5,
+    tccs6,
+    tccs7,
+    tccs8,
+    tccs9,
+    tccs10,
+    tccs11,
+    tccs12,
+    tccs13,
+    tccs14,
+    tccs15,
+    tccs16,
+    tccs17,
+    tccs18,
+    tccs19,
+    tccs20,
+    tccs21,
+    tccs22,
+    tccs23,
     gold,
     silver,
     gift,
+    iconBuilding,
+    iconHash,
     platinum,
     diamond,
     bannerAffiliate,
@@ -495,10 +561,13 @@ const appImages = {
     momo,
     codPayment,
     bankTransfer,
+    iconFileSearch,
     circleHelpOrange,
+    NotebookPen,
     data1,
     data2,
     data3,
+    iconTrackingOrder,
     data4,
     data5,
     iconPlusAddress,
@@ -905,6 +974,14 @@ const appImages = {
     image3blog27,
     blog24Banner,
     blog24Container1,
+    image1Blog33,
+    image2Blog33,
+    image3Blog33,
+    image4Blog33,
+    image5Blog33,
+    image6Blog33,
+    image7Blog33,
+    image8Blog33,
 
     blog32Banner,
     blog32Container1,
@@ -968,7 +1045,7 @@ const TAB_CONFIG = [
     },
     {
         key: "preparing",
-        label: "Đang soạn"
+        label: "Đang soạn hàng"
     },
     {
         key: "shipping",

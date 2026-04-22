@@ -51,10 +51,10 @@ const OriginOfDream = () => {
                 exit="exit"
               >
                 {activeTab === 'dream' ? (
-                  <>
+                  <div className='flex flex-col gap-4'>
                     <p>{t('dream_content1')}</p>
                     <p>{t('dream_content2')}</p>
-                  </>
+                  </div>
                 ) : (
                   <div className="flex flex-col gap-10">
                     <div className="flex flex-col gap-6">
@@ -234,7 +234,7 @@ const OriginOfDream = () => {
           src={appImages.homeMebifarm}
           alt="Home Mebifarm Background"
           priority
-          className="object-cover object-center md:block hidden"
+          className="object-cover object-center md:block hidden w-full"
           sizes="100vw"
           height={344}
           width={1920}
