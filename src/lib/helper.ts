@@ -671,3 +671,25 @@ export const cleanObject = (obj: Record<string, any>) => {
     Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null)
   )
 }
+
+export const formatSoldQuantity = (quantity: number): string => {
+  if (quantity >= 1000000000) {
+    return (quantity / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
+  }
+
+  if (quantity >= 1000000) {
+    const value = quantity / 1000000;
+    if (value >= 999.5) return '1M';
+
+    return value.toFixed(1).replace(/\.0$/, '') + 'M';
+  }
+
+  if (quantity >= 1000) {
+    const value = quantity / 1000;
+    if (value >= 999.5) return '1M';
+
+    return value.toFixed(1).replace(/\.0$/, '') + 'K';
+  }
+
+  return quantity.toString();
+};
