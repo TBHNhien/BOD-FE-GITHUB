@@ -68,21 +68,21 @@ const Content3 = () => {
         {/* content 1 done */}
         <div className="relative w-full overflow-hidden">
           <div className="absolute bottom-20 left-0 right-0 z-0">
-            <Image src={appImages.blog3backgoud} alt="Background" priority />
+            <Image src={appImages.blog3backgoud} alt="Background" />
           </div>
 
           <div className="relative z-10">
             {/* content 1.1 */}
-            <div className="relative mb-4 flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden lg:mb-6">
+            <h2 className="relative mb-4 flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden lg:mb-6">
               <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
                 <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
                   01
                 </span>
               </div>
-              <p className="w-[230px] text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+              <span className="w-[230px] text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
                 Thị trường đón nhận trứng Pinky ra sao?
-              </p>
-            </div>
+              </span>
+            </h2>
 
             {/* content 1.2 */}
             <div className="mx-auto flex w-full flex-col gap-2 px-4 text-justify md:gap-4 lg:mb-10 lg:w-[640px] lg:px-0">
@@ -122,7 +122,6 @@ const Content3 = () => {
                       src={appImages.blog3Container1}
                       alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 3"
                       fill
-                      priority
                       className="object-contain object-bottom"
                       sizes="(max-width: 768px) 35vw, 300px"
                     />
@@ -147,17 +146,17 @@ const Content3 = () => {
         </div>
 
         {/* content 2 */}
-        <div className="relative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
+        <h2 className="relative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
           <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
             <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
               02
             </span>
           </div>
-          <p className="w-[300px] px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+          <span className="w-[300px] px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
             PV: Thưa Ông, dòng trứng gia cầm này đã được cộng đồng đón nhận ra
             sao?
-          </p>
-        </div>
+          </span>
+        </h2>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify lg:w-[640px] lg:px-0">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] lg:text-base lg:leading-6">
@@ -189,14 +188,12 @@ const Content3 = () => {
                 src={appImages.blog3bgcontent}
                 alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 5"
                 fill
-                priority
                 className="hidden sm:block"
               />
               <Image
                 src={appImages.blog3bgcontent1}
                 alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 6"
                 fill
-                priority
                 className="block sm:hidden"
               />
             </div>
@@ -218,7 +215,6 @@ const Content3 = () => {
             <Image
               src={appImages.blog3Container2}
               alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 7"
-              priority
               className="h-auto"
               width={1024}
               height={780}
@@ -227,18 +223,18 @@ const Content3 = () => {
         </div>
 
         {/* content 3 */}
-        <div className="elative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
+        <h2 className="elative flex w-full flex-col items-center justify-center md:gap-4 gap-2 overflow-hidden">
           <div className="flex h-[53px] w-[53px] items-center justify-center rounded-full bg-gradient-to-b from-[#F7ED8B] to-[#DCD686] shadow-inner">
             <span className="block translate-y-[1px] transform font-oleoScript text-2xl font-bold leading-none text-[#431407] lg:text-[30px]">
               03
             </span>
           </div>
-          <p className="px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
+          <span className="px-1 text-center font-phudu text-2xl font-bold leading-10 tracking-normal text-[#0D9488] lg:w-[760px] lg:text-4xl lg:leading-10">
             PV: Ông có thể chia sẻ các quy chuẩn kỹ thuật trong chăn nuôi, con
             giống, thức ăn và quy trình xử lý sau thu hoạch tạo nên sự khác biệt
             của trứng Pinky, hướng đến tiêu chuẩn “xanh”?
-          </p>
-        </div>
+          </span>
+        </h2>
 
         <div className="mx-auto flex w-full flex-col gap-2 px-4 text-justify md:gap-4 lg:w-[640px] lg:px-0">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] lg:text-base lg:leading-6">
@@ -283,7 +279,6 @@ const Content3 = () => {
               <Image
                 src={appImages.bannr14}
                 alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 8"
-                priority
                 className="h-auto"
                 width={715}
                 height={555}
@@ -350,7 +345,6 @@ const Content3 = () => {
                     src={appImages.blog3Container3}
                     alt="Làm ra thực phẩm sạch là bổn phận của nhà sản xuất - Hình 9"
                     fill
-                    priority
                     className="object-contain object-bottom"
                     sizes="(max-width: 768px) 40vw, 559px"
                   />
