@@ -34,13 +34,20 @@ const Content8 = () => {
             // className="object-cover"         
           />
         </Button>
-        <Image src={appImages.bannerBlog8} alt={'Mebi Farm '} fill priority />
+        <Image src={appImages.bannerBlog8} alt={'Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 1'} fill priority />
       </div>
 
-      <div
-        style={{ backgroundImage: `url(${appImages.bg1Blog8.src})` }}
-        className="flex md:h-[645px] items-end justify-center bg-cover bg-no-repeat"
-      >
+      <div className="relative flex md:h-[645px] items-end justify-center bg-cover bg-no-repeat">
+        <Image
+          src={appImages.bg1Blog8}
+          alt="Background Mebi Farm và San Hà"
+          fill
+          priority
+          fetchPriority="high"
+          className="object-cover -z-10"
+          sizes="100vw"
+          quality={20}
+        />
         <div className="md:pb-[24px] md:pt-[50px] md:p-0 p-4 ">
           <div className="flex flex-col items-center md:gap-6 gap-8">
 
@@ -82,8 +89,11 @@ const Content8 = () => {
       <div className="w-full md:h-[835px]">
         <Image
           src={appImages.image1Blog8}
-          alt="Mebi Farm"
+          alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 2"
           className="w-full h-full object-cover"
+          width={1200}
+          height={835}
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
       </div>
 
@@ -126,12 +136,15 @@ const Content8 = () => {
         <div className='flex items-center md:justify-start justify-center md:mb-0 md:pt-0'>
           <Image
             src={appImages.image2Blog8}
-            alt="Mebi Farm"
+            alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 3"
             className="w-[324px] object-cover hidden md:block"
           />
           <Image
             src={appImages.image4Blog8}
-            alt="Mebi Farm"
+            alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 4"
+            width={89}
+            height={110}
+            quality={50}
             className="w-[89px] object-cover block md:hidden"
           />
         </div>
@@ -163,8 +176,9 @@ const Content8 = () => {
       <div className="w-full">
         <Image
           src={appImages.image3Blog8}
-          alt="Mebi Farm"
+          alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 5"
           className="w-full object-cover"
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
       </div>
 
