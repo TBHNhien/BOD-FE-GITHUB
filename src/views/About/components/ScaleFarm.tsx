@@ -23,9 +23,9 @@ const ScaleFarm = () => {
                     {t('title')}
                 </h3>
                 <div className='w-full flex flex-col xl:flex-row lg:h-full items-center justify-center gap-10 xl:gap-8 rounded-2xl py-10 px-10 border border-[#028037] bg-[#FBFEFC]'>
-                  <div className="gap-10 md:gap-20 xl:gap-8 flex flex-col md:flex-row">
+                  <div className="gap-10 md:gap-20 xl:gap-8 flex flex-col md:flex-row items-end">
                     <div className='flex flex-col md:items-start items-center'>
-                        <div className='flex gap-1 items-center'>
+                        <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {area}
                             </h3>
@@ -33,7 +33,7 @@ const ScaleFarm = () => {
                                 <p className='text-base bg-gradient-to-b from-[#FF804D] font-[900] to-[#FF4900] bg-clip-text text-transparent'>
                                     +
                                 </p>
-                                <p className='text-base bg-gradient-to-b mb-1 font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
                                     ha
                                 </p>
                             </div>
@@ -54,7 +54,7 @@ const ScaleFarm = () => {
                         <p className='bg-gradient-to-b from-[#028037] to-[#029741] bg-clip-text text-transparent text-xl font-bold leading-none'>{t('chicken')}</p>
                     </div>
                     <div className='flex flex-col md:items-start items-center'>
-                        <div className='flex gap-1 items-center'>
+                        <div className='flex gap-1'>
                             <h3 className='bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent text-[48px] font-[900] leading-none'>
                                 {(eggs / 1000000).toFixed(1)}
                             </h3>
@@ -62,7 +62,7 @@ const ScaleFarm = () => {
                                 <p className='text-base bg-gradient-to-b from-[#FF804D] font-[900] to-[#FF4900] bg-clip-text text-transparent'>
                                     +
                                 </p>
-                                <p className='text-base bg-gradient-to-b mb-1 font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
+                                <p className='text-base bg-gradient-to-b font-[900] from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent'>
                                     {t('million')}
                                 </p>
                             </div>

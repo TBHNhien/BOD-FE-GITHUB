@@ -6,7 +6,7 @@
         "contact": "Liên Hệ",
         "distributor": "Nhà Phân Phối",
         "partner": "Đối Tác",
-        "news": "Tin Tức",
+        "news": "Truyền thông",
         "recruitment": "Tuyển Dụng",
         "cart": "Mebi Farm Shop",
         "language": "Ngôn Ngữ"
@@ -25,7 +25,7 @@
         "vision_label": "Tầm nhìn",
         "vision_content": "Phát triển Mebifarm thành nhà sản xuất thực phẩm bổ dưỡng và an toàn thông qua nông nghiệp ứng dụng công nghệ cao.",
         "mission_label": "Sứ mệnh",
-        "mission_content1": "Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bởi phần mềm chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, phục vụ người tiêu dùng Việt Nam và hướng đến xuất khẩu dưới quy trình kiểm soát nghiêm ngặt đến từng chi tiết.",
+        "mission_content1": "Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bằng phần mềm quản lý trang trại chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, cung cấp cho người tiêu dùng Việt Nam và hướng đến xuất khẩu trong điều kiện được kiểm soát nghiêm ngặt đến từng chi tiết.",
         "mission_content2": "Doanh nghiệp thiết lập và thường xuyên cải thiện quy trình sản xuất thân thiện môi trường làm nền tảng cho sự phát triển bền vững. Ưu tiên của chúng tôi là cống hiến nguồn thực phẩm bổ dưỡng và an toàn vì một cộng đồng khỏe mạnh và hạnh phúc.",
         "core_values_label": "Giá trị cốt lõi",
         "core_values_content": "Mebifarm theo đuổi các chiến lược phát triển bền vững, như tuân thủ pháp luật, bảo tồn môi trường, trách nhiệm xã hội, quản lý minh bạch và cân bằng lợi ích của các bên liên quan.",
@@ -47,8 +47,8 @@
         "pipeline_label5": "Môi trường",
         "pipeline_content1": "Gà mái được nhập từ trại giống bố mẹ, hoàn toàn sạch bệnh và khỏe mạnh.\n\nĐàn gà được định kỳ tiêm vaccine phòng bệnh.",
         "pipeline_content2": "Thức ăn được sản xuất hàng ngày ngay tại trại với công thức dinh dưỡng khoa học của Mebipha, giúp đảm bảo khẩu phần ăn tươi mới và phù hợp với từng giai đoạn phát triển của đàn gà.\n\nHệ thống nước được xử lý bằng công nghệ lọc Ultra Filtration, giữ lại các khoáng chất cần thiết, cung cấp nguồn nước an toàn cho đàn gà.",
-        "pipeline_content4": "Hệ thống công nghệ cao của Nhật Bản giúp xử lý diệt khuẩn và đóng gói trứng an toàn.\n\nHệ thống tấm làm mát Cooling Pad và thông gió vận hành tự động, đảm bảo môi trường tối ưu cho trang trại.\n\nCông nghệ xử lý phân Compost giúp xử lý phân hữu cơ hiệu quả.",
-        "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà.\n\nTất cả cán bộ, công nhân viên và phương tiện phải được phun khử trùng nghiêm ngặt trước khi vào trang trại.",
+        "pipeline_content4": "Hệ thống công nghệ cao của Nhật Bản giúp xử lý diệt khuẩn và đóng gói trứng an toàn.\n\nHệ thống tấm làm mát Cooling Pad và thông gió vận hành tự động, đảm bảo môi trường tối ưu cho trang trại.\n\nCông nghệ xử lý phân Compost giúp xử lý phân hữu cơ.",
+        "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà.\n\nTất cả cán bộ, công nhân viên và phương tiện phải được phun khử trùng trước khi vào Farm.",
         "label": {
             "title_partner": "Trở thành đối tác của MebiFarm",
             "sub_title_partner": "Để lại thông tin chúng tôi sẽ liên hệ lại"
@@ -97,7 +97,7 @@
             "title5": "Nhà máy\nsản xuất thức ăn",
             "description5": "Sản xuất thức ăn ngay tại trại theo công thức dinh dưỡng khoa học, 100% thức ăn chay – không đạm động vật, đảm bảo gà luôn được cung cấp thức ăn tươi.",
             "title6": "Hệ thống điện\nnăng lượng tái tạo",
-            "description6": "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành và bảo vệ môi trường."
+            "description6": "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành, nâng cao hiệu quả kinh tế và bảo vệ môi trường."
         },
         "mebi_egg": {
             "egg_part_1": "Sản phẩm trứng mebi egg 5.0",

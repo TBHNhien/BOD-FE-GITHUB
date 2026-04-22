@@ -158,12 +158,6 @@ const ProductDetail = (props: Props) => {
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
         const imgRef = (window as any).__productImgRef;
         const cartRef = (window as any).__cartRef;
-
-        if (!auth) {
-            dispatch(openLogin());
-            return;
-        }
-
         try {
             await dispatch(addOrUpdateCartAsync({ productId: id, quantity })).unwrap();
 
@@ -196,10 +190,6 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {
-        if (!auth) {
-            dispatch(openLogin());
-            return;
-        }
         try {
             setIsBuyNow(true);
             setShowPageLoader(true);

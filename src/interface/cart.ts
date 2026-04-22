@@ -92,6 +92,19 @@ export interface PaymentMethodItem {
   isActive?: boolean;
 }
 
+export interface CustomerCheckout {
+  orderNote: string;
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  isRedInvoice?: boolean;
+  companyName?: string;
+  taxCode?: string;
+  companyAddress?: string;
+  invoiceEmail?: string;
+}
+
+
 export interface TransportItem {
   id: number;
   name: string;

@@ -1,0 +1,730 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getDeliveryMethods, getPayments } from '@/actions/common';
+import AddressModal from '@/components/address/AddressModal';
+import Breadcrumb from '@/components/layout/breadcrumb';
+import { Loader } from '@/components/loading/loading';
+import PaymentModal from '@/components/modal/paymentModal';
+import PaymentMethodList from '@/components/payment/PaymentMethodList';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import Transport from '@/components/transport/Transport';
+import { Input } from '@/components/ui/input';
+import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
+import VoucherModal from '@/components/voucher/VoucherModal';
+import PaymentDetail from '../CartPage/components/PaymentDetail';
+import ProductItem from '../CartPage/components/ProductItem';
+import VoucherCart from '../CartPage/components/Voucher';
+
+import { getDefaultTransport, OrderType } from '@/constants/order';
+import { PaymentMethodItem, TransportItem } from '@/interface/cart';
+import { Coupon } from '@/interface/coupon';
+import {
+  cleanObject,
+  formatPrice,
+  getGuestAddressFromStorage,
+  getTransportIcon,
+  RemoveCart,
+  RemoveCartByNow,
+} from '@/lib/helper';
+import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
+import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
+import {
+  applyDeliveryAsync,
+  applyVoucherAsync,
+  checkOutAsync,
+  removeVoucherAsync,
+  updateCartItemQuantityAsync,
+} from '@/redux/store/slices/cart/cart.action';
+import { clearBuyNowItem, clearCart } from '@/redux/store/slices/cart/cat.reducer';
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
+import { AppDispatch, RootState } from '@/redux/store/store';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import { appImages } from '@/constants/appInfo';
+
+type GuestAddress = {
+  fullAddress?: string;
+  address?: string;
+  province?: string;
+  ward?: string;
+};
+
+const Checkout = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+
+  const user = useSelector((state: RootState) => state.auth.user);
+  const { data, cartBuyNow, loading } = useSelector((state: RootState) => state.cart);
+
+  const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
+  const [transportData, setTransportData] = useState<TransportItem[]>([]);
+  const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState('');
+  const [typePurchase, setTypePurchase] = useState<'cart' | 'buy_now'>('cart');
+
+  const [openModal, setOpenModal] = useState(false);
+  const [openTransport, setOpenTransport] = useState(false);
+  const [isVoucherOpen, setIsVoucherOpen] = useState(false);
+  const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
+
+  const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
+  const [loadingPayment, setLoadingPayment] = useState(false);
+
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [urlLink, setUrlLink] = useState('');
+  const [orderCode, setOrderCode] = useState('');
+  const [orderNote, setOrderNote] = useState('');
+
+  const autoAppliedTransportRef = useRef(false);
+  const trackedCheckoutRef = useRef<string | null>(null);
+
+  const isBuyNow = searchParams.get('type') === OrderType;
+  const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
+
+  useEffect(() => {
+    setTypePurchase(isBuyNow ? OrderType : 'cart');
+  }, [isBuyNow]);
+
+  useEffect(() => {
+    setCrumb({
+      name: 'Giỏ hàng',
+      pathname: '/cart',
+      childName: 'Thanh toán',
+    });
+  }, [setCrumb]);
+
+  const currentData = useMemo(() => {
+    return typePurchase === OrderType ? cartBuyNow : data;
+  }, [typePurchase, cartBuyNow, data]);
+
+  const currentProducts = currentData?.products ?? [];
+  const currentVoucher = currentData?.voucher ?? null;
+
+  const guestAddress = useMemo<GuestAddress | null>(() => {
+    if (user) return null;
+    return getGuestAddressFromStorage();
+  }, [user]);
+
+  const resolvedAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
+
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      try {
+        const [paymentRes, transportRes] = await Promise.all([
+          getPayments(),
+          getDeliveryMethods(),
+        ]);
+
+        const paymentMethods: PaymentMethodItem[] = paymentRes?.data || [];
+        const deliveryMethods: TransportItem[] = transportRes?.data || [];
+
+        setPaymentData(paymentMethods);
+        setTransportData(deliveryMethods);
+
+        const activeMethods = paymentMethods.filter((item) => item.isActive);
+        const defaultMethod =
+          activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
+          activeMethods[0]?.code?.toLowerCase() ||
+          '';
+
+        setSelectedPayment(defaultMethod);
+      } catch (error) {
+        console.log(error);
+        setPaymentData([]);
+        setTransportData([]);
+        setSelectedPayment('');
+      }
+    };
+
+    fetchInitialData();
+  }, []);
+
+  useEffect(() => {
+    if (!currentData?.delivery || transportData.length === 0) return;
+
+    const matchedTransport = transportData.find(
+      (item) => item.id === currentData.delivery.deliveryMethodId
+    );
+
+    if (matchedTransport) {
+      setSelectedTransport(matchedTransport);
+    }
+  }, [currentData?.delivery, transportData]);
+
+  useEffect(() => {
+    autoAppliedTransportRef.current = false;
+  }, [resolvedAddress, typePurchase]);
+
+  useEffect(() => {
+    if (autoAppliedTransportRef.current) 
+      return;
+    if (!resolvedAddress) 
+      return;
+    if (!currentProducts.length) 
+      return;
+    if (!transportData.length) 
+      return;
+    if (currentData?.delivery?.deliveryMethodId) 
+      return;
+
+    const defaultTransport = getDefaultTransport(transportData);
+    if (!defaultTransport) 
+      return;
+
+    autoAppliedTransportRef.current = true;
+    void handleSelectTransport(defaultTransport);
+  }, [
+    resolvedAddress,
+    currentProducts.length,
+    transportData,
+    currentData?.delivery?.deliveryMethodId,
+  ]);
+
+  const summary = useMemo(() => {
+    const subtotal = currentProducts.reduce((sum, item) => {
+      const quantity = Number(item?.quantity || 0);
+      const unitFinalPrice = item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null ? Number(item.promotion.discountedPrice || 0) : Number(item.price || 0) - Number(item.discount || 0);
+      return sum + unitFinalPrice * quantity;
+    }, 0);
+
+    const productDiscount = currentProducts.reduce((sum, item) => {
+      if (typeof item?.totalDiscount === 'number') {
+        return sum + Number(item.totalDiscount || 0);
+      }
+
+      const quantity = Number(item?.quantity || 0);
+
+      if (item?.promotion?.isEnabled && item?.promotion?.discountedPrice != null) {
+        const originalPrice = Number(item?.price || 0);
+        const discountedPrice = Number(item?.promotion?.discountedPrice || 0);
+        return sum + Math.max(originalPrice - discountedPrice, 0) * quantity;
+      }
+
+      return sum + Number(item?.discount || 0) * quantity;
+    }, 0);
+
+    const voucherDiscount = Number(currentVoucher?.discount || 0);
+    const deliveryFee = Number(currentData?.delivery?.amount || 0);
+    const total = subtotal - voucherDiscount + deliveryFee;
+
+    return {
+      subtotal,
+      productDiscount,
+      voucherDiscount,
+      deliveryFee,
+      total,
+    };
+  }, [currentProducts, currentVoucher, currentData?.delivery?.amount]);
+
+  const beginCheckoutPayload = useMemo(() => {
+    if (!currentData || !currentProducts.length) return null;
+
+    return {
+      checkoutType: typePurchase,
+      totalAmount: summary.total,
+      subtotal: summary.subtotal,
+      productDiscount: summary.productDiscount,
+      voucherDiscount: summary.voucherDiscount,
+      deliveryFee: summary.deliveryFee,
+      currency: 'VND',
+      itemCount: currentProducts.length,
+      voucherCode: currentVoucher?.code,
+      deliveryMethodName: selectedTransport?.name,
+      items: currentProducts.map((item) =>
+        cleanObject({
+          name: item.name,
+          price: item.promotion?.isEnabled ? item.promotion.discountedPrice : item.price,
+          originalPrice: item.price,
+          quantity: item.quantity,
+          discount: item.totalDiscount,
+          productType: item.productType,
+          promotionName: item.promotion?.promotionName,
+          discountPercent: item.promotion?.discountPercent,
+        })
+      ),
+    };
+  }, [currentData, currentProducts, currentVoucher, selectedTransport, summary, typePurchase]);
+
+  useEffect(() => {
+    if (!beginCheckoutPayload) return;
+
+    const trackKey = JSON.stringify({
+      typePurchase,
+      items: currentProducts.map((item) => ({
+        name: item.name,
+        quantity: item.quantity,
+        price: item.price,
+      })),
+      voucherCode: currentVoucher?.code ?? '',
+      total: summary.total,
+    });
+
+    if (trackedCheckoutRef.current === trackKey) 
+      return;
+
+    trackedCheckoutRef.current = trackKey;
+    trackBeginCheckout(beginCheckoutPayload, customerRef);
+  }, [
+    beginCheckoutPayload,
+    currentProducts,
+    currentVoucher?.code,
+    summary.total,
+    typePurchase,
+    customerRef,
+  ]);
+
+  const handleQuantityChange = (productId: number, quantity: number) => {
+    dispatch(updateCartItemQuantityAsync({ productId, quantity }));
+  };
+
+  const handleOpenTransport = () => {
+    if (!resolvedAddress) {
+      showCustomToast({
+        message: 'Vui lòng nhập địa chỉ nhận hàng trước khi chọn đơn vị vận chuyển.',
+        type: 'error',
+      });
+      return;
+    }
+
+    setOpenTransport(true);
+  };
+
+  const handleSelectTransport = async (item: TransportItem) => {
+    if (!resolvedAddress) {
+      showCustomToast({
+        message: 'Vui lòng thêm địa chỉ nhận hàng',
+        type: 'error',
+      });
+      return;
+    }
+
+    try {
+      const res = await dispatch(
+        applyDeliveryAsync({
+          address: resolvedAddress,
+          deliveryId: item.id,
+        })
+      ).unwrap();
+
+      if (res?.success) {
+        setSelectedTransport(item);
+        setOpenTransport(false);
+      }
+    } catch (error) {
+      console.log(error);
+      showCustomToast({
+        message: 'Áp dụng đơn vị vận chuyển thất bại',
+        type: 'error',
+      });
+    }
+  };
+
+  const handleCheckOut = async () => {
+    if (!user) {
+      dispatch(openLogin());
+      return;
+    }
+
+    if (!resolvedAddress) {
+      showCustomToast({
+        message: 'Vui lòng thêm địa chỉ',
+        type: 'error',
+      });
+      return;
+    }
+
+    if (!selectedTransport) {
+      showCustomToast({
+        message: 'Vui lòng chọn đơn vị vận chuyển',
+        type: 'error',
+      });
+      return;
+    }
+
+    const paymentMethod = paymentData.find(
+      (item) => item.code?.toUpperCase() === selectedPayment?.toUpperCase()
+    );
+
+    if (!paymentMethod) {
+      showCustomToast({
+        message: 'Vui lòng chọn hình thức thanh toán',
+        type: 'error',
+      });
+      return;
+    }
+
+    setLoadingPayment(true);
+
+    // try {
+    //   const baseUrl = `${window.location.origin}/account?tab=orders`;
+
+    //   const res = await dispatch(
+    //     checkOutAsync({
+    //       paymentInfo: {
+    //         ...paymentMethod,
+    //       },
+    //       baseUrl,
+    //     })
+    //   ).unwrap();
+
+    //   if (res?.success) {
+    //     setShowPaymentModal(true);
+    //     setUrlLink(res.urlCode || '');
+    //     setOrderCode(res.orderCode || '');
+    //   }
+    // } catch (error: any) {
+    //   console.log(error);
+    //   showCustomToast({
+    //     message: error || 'Mua hàng thất bại',
+    //     type: 'error',
+    //   });
+    // } finally {
+    //   setLoadingPayment(false);
+    // }
+  };
+
+  const handlePaymentAsync = async () => {
+    try {
+      router.push(`/account?tab=orders&orderCode=${orderCode}`);
+      await dispatch(clearCart());
+      await dispatch(clearBuyNowItem());
+      RemoveCart();
+      RemoveCartByNow();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const closeVoucherModal = () => setIsVoucherOpen(false);
+  const closeVoucherDetailModal = () => setIsVoucherDetailOpen(false);
+
+  const handleOpenCondition = (coupon: Coupon) => {
+    setSelectedCoupon(coupon);
+    setIsVoucherOpen(false);
+    setIsVoucherDetailOpen(true);
+  };
+
+  const handleBackToVoucherList = () => {
+    setIsVoucherDetailOpen(false);
+    setIsVoucherOpen(true);
+  };
+
+  const handleAddVoucher = async (value: string) => {
+    if (!value) return;
+
+    try {
+      setIsLoadingVoucher(true);
+      await dispatch(applyVoucherAsync({ voucher: value })).unwrap();
+
+      showCustomToast({
+        message: 'Thêm voucher thành công',
+        type: 'success',
+      });
+    } catch (error: any) {
+      showCustomToast({
+        message: error || 'Thêm voucher thất bại',
+        type: 'error',
+      });
+    } finally {
+      setIsLoadingVoucher(false);
+    }
+  };
+
+  const handleDeleteVoucher = async () => {
+    try {
+      setIsLoadingVoucher(true);
+      await dispatch(removeVoucherAsync()).unwrap();
+
+      showCustomToast({
+        message: 'Xoá voucher thành công',
+        type: 'success',
+      });
+    } catch (error: any) {
+      showCustomToast({
+        message: error || 'Xoá voucher thất bại',
+        type: 'error',
+      });
+    } finally {
+      setIsLoadingVoucher(false);
+    }
+  };
+
+  if (!currentData) {
+    return <Loader />;
+  }
+
+  return (
+    <>
+      <div className="bg-[#FFF8F5] w-full py-3">
+        <div className="container-page py-3 flex flex-col gap-2">
+          <Breadcrumb />
+
+          <div className="w-full flex gap-3 items-start">
+            <div className="flex-1 flex flex-col gap-5 mt-3">
+              <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+                <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+                  <h3 className="font-bold text-base text-black">
+                    Sản phẩm ({currentProducts.length})
+                  </h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-center">
+                    Số lượng
+                  </h3>
+                  <h3 className="hidden md:block text-base text-[#737373] text-right">
+                    Thành tiền
+                  </h3>
+                </div>
+
+                <div className="px-4">
+                  {currentProducts.map((item: any) => (
+                    <ProductItem
+                      key={item.id}
+                      item={item}
+                      showDelete={false}
+                      showQuantity={false}
+                      onQuantityChange={handleQuantityChange}
+                      isCheckoutPage
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full border-b flex items-center justify-between p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Thông tin khách hàng
+                  </h3>
+                </div>
+
+                <div className='h-[162px]'>
+
+                </div>
+              </div>
+
+              <div className="md:hidden">
+                <VoucherCart
+                  onDeleteVoucher={handleDeleteVoucher}
+                  voucher={currentVoucher}
+                  isLoading={isLoadingVoucher}
+                  onOpenModal={() => setIsVoucherOpen(true)}
+                  onAddVoucher={handleAddVoucher}
+                />
+              </div>
+
+              <div className="md:hidden flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full border-b flex items-center p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Chọn hình thức thanh toán
+                  </h3>
+                </div>
+
+                <div className="flex-1 p-4">
+                  <PaymentMethodList
+                    methods={paymentData}
+                    value={selectedPayment}
+                    onChange={setSelectedPayment}
+                  />
+                </div>
+              </div>
+
+              <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full flex justify-between items-center border-b p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Đơn vị vận chuyển
+                  </h3>
+                  <button
+                    onClick={handleOpenTransport}
+                    className="font-medium text-sm text-[#EB5E25] hover:opacity-85"
+                  >
+                    Thay đổi
+                  </button>
+                </div>
+
+                <div className="flex-1 py-3 px-4">
+                  {loading ? (
+                    <div className="w-full h-[56px] border rounded-[8px] border-[#E5E5E5] px-4 flex items-center justify-center bg-white">
+                      <div className="flex items-center gap-2">
+                        <span className="transport-dot" />
+                        <span className="transport-dot" />
+                        <span className="transport-dot" />
+                      </div>
+                    </div>
+                  ) : selectedTransport ? (
+                    <div className="w-full flex justify-between h-[56px] border rounded-[8px] border-[#E5E5E5] py-2 px-4">
+                      <div className="flex gap-3">
+                        <Image
+                          src={getTransportIcon(selectedTransport.code)}
+                          alt="icon-transport"
+                          width={40}
+                          height={40}
+                        />
+                        <div className="flex flex-col">
+                          <h3 className="text-sm font-normal text-[#0A0A0A]">
+                            {currentData?.delivery?.deliveryMethodName ||
+                              `${selectedTransport.name} (Tiêu chuẩn)`}
+                          </h3>
+                          <p className="text-xs font-normal text-[#737373]">
+                            Thời gian: <span>Dự kiến giao 1 ngày</span>
+                          </p>
+                        </div>
+                      </div>
+                      <p className="text-xs text-[#0A0A0A]">
+                        {formatPrice(currentData?.delivery?.amount || 0)}
+                      </p>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleOpenTransport}
+                      className="w-full py-2 text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white"
+                    >
+                      Vui lòng chọn đơn vị vận chuyển
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="md:hidden w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full border-b flex items-center p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Ghi chú đơn hàng
+                  </h3>
+                </div>
+
+                <div className='px-4 py-3'>
+                  <div className="relative">
+                    <Input
+                        placeholder="Nhập mã voucher (nếu có)"
+                        className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                    />
+                    <Image
+                      src={appImages.NotebookPen}
+                      alt="search"
+                      width={16}
+                      height={16}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="md:hidden">
+                <PaymentDetail
+                  paymentText="Hoàn Tất Thanh Toán"
+                  loading={loadingPayment}
+                  isCheckout
+                  summary={summary}
+                  onCheckout={handleCheckOut}
+                />
+              </div>
+            </div>
+
+            <div className="hidden md:flex w-[31.3%] mt-3 flex-col gap-5">
+              <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full border-b flex items-center p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Chọn hình thức thanh toán
+                  </h3>
+                </div>
+
+                <div className="flex-1 p-4">
+                  <PaymentMethodList
+                    methods={paymentData}
+                    value={selectedPayment}
+                    onChange={setSelectedPayment}
+                  />
+                </div>
+              </div>
+
+              <VoucherCart
+                onDeleteVoucher={handleDeleteVoucher}
+                voucher={currentVoucher}
+                isLoading={isLoadingVoucher}
+                onAddVoucher={handleAddVoucher}
+                onOpenModal={() => setIsVoucherOpen(true)}
+              />
+
+              <div className="flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
+                <div className="w-full border-b flex items-center p-4">
+                  <h3 className="text-base font-bold text-[#0A0A0A]">
+                    Ghi chú đơn hàng
+                  </h3>
+                </div>
+                <div className='px-4 py-3'>
+                  <div className="relative">
+                    <Input
+                        placeholder="Nhập mã voucher (nếu có)"
+                        className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                    />
+                    <Image
+                      src={appImages.NotebookPen}
+                      alt="search"
+                      width={16}
+                      height={16}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <PaymentDetail
+                paymentText="Hoàn Tất Thanh Toán"
+                loading={loadingPayment}
+                isCheckout
+                summary={summary}
+                onCheckout={handleCheckOut}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Transport
+        isOpen={openTransport}
+        methods={transportData}
+        onClose={() => setOpenTransport(false)}
+        selectedMethod={selectedTransport}
+        onSelect={handleSelectTransport}
+      />
+
+      <AddressModal
+        isOpen={openModal}
+        onClose={() => setOpenModal(false)}
+      />
+
+      <VoucherModal
+        isOpen={isVoucherOpen}
+        appliedCouponCode={currentData?.voucher?.code}
+        onClickCoupon={(value) => {
+          void handleAddVoucher(value);
+          setIsVoucherOpen(false);
+        }}
+        onClose={closeVoucherModal}
+        onOpenCondition={handleOpenCondition}
+      />
+
+      <VoucherDetailModal
+        data={selectedCoupon}
+        isOpen={isVoucherDetailOpen}
+        onClose={closeVoucherDetailModal}
+        onBack={handleBackToVoucherList}
+      />
+
+      <PaymentModal
+        isOpen={showPaymentModal}
+        loading={loadingPayment}
+        urlLink={urlLink}
+        onPayment={handlePaymentAsync}
+        onClose={() => setShowPaymentModal(false)}
+      />
+    </>
+  );
+};
+
+export default Checkout;

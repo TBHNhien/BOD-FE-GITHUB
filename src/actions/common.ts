@@ -6,11 +6,20 @@ const getProvinces = async(page: number, size: number) => {
     return await callApi(url)
 }
 
-const getWards = async(page: number, size: number, id: number) => {
-    const url = `${ApiRouters.WARDS}?province_id=${id}&page=${page}&page_size=${size}`;
-    return await callApi(url)
-}
+const getWards = async (page: number, size: number, provinceId: number, name?: string) => {
+  const params = new URLSearchParams({
+    province_id: String(provinceId),
+    page: String(page),
+    page_size: String(size),
+  });
 
+  if (name?.trim()) {
+    params.set("name", name.trim());
+  }
+
+  const url = `${ApiRouters.WARDS}?${params.toString()}`;
+  return await callApi(url);
+};
 const updateAddress = async(payload: any) => {
     const url = `${ApiRouters.ADDRESS}`;
     return await callApi(url, payload, 'post')
