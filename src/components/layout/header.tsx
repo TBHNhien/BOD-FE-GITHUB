@@ -54,7 +54,6 @@ export default function Header() {
   const address = getSelectedAddress();
 
   useEffect(() => {
-    console.log({auth})
     if (auth) {
       setGuestAddress(null);
       return;
