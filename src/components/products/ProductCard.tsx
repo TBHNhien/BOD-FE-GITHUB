@@ -2,7 +2,7 @@
 
 import { appImages } from "@/constants/appInfo";
 import { ProductInterface } from "@/interface/product";
-import { calculateDiscountPercent, formatPrice } from "@/lib/helper";
+import { calculateDiscountPercent, formatPrice, formatSoldQuantity } from "@/lib/helper";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Skeleton } from "../ui/skeleton";
@@ -170,7 +170,7 @@ const ProductCard = (props: Props) => {
                                         </p>
                                     </Link>
                                     <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
-                                        {item.soldQuantity} đã bán
+                                        {formatSoldQuantity(item.soldQuantity)} đã bán
                                     </p>
                                     <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                         {formatPrice(item.sellingPrice - item.discount)}
