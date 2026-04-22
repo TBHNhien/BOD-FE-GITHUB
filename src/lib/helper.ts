@@ -597,7 +597,7 @@ export const maskPhoneNumber = (phone: string) => {
 export const convertSexToGender = (sex: boolean | null | undefined): string => {
   if (sex === true) return 'male'
   if (sex === false) return 'female'
-  return ''
+  return 'other'
 }
 
 export const convertGenderToSex = (gender: string): boolean | null => {
