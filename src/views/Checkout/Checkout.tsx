@@ -150,7 +150,9 @@ const Checkout = () => {
   }, [user]);
 
   const resolvedAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
-
+  useEffect(() => {
+    console.log({resolvedAddress})
+  }, [resolvedAddress])
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -367,7 +369,6 @@ const Checkout = () => {
   };
 
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
-    console.log("vao dayr oi")
     const submitData = {
       ...formValues,
       orderNote,
@@ -413,6 +414,7 @@ const Checkout = () => {
         setShowLoader(true)
         if(user){
           router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+          return;
         } 
         router.push(`/tracking-order?orderCode=${res.orderCode}`);
         
