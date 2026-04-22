@@ -49,7 +49,7 @@ const Content15 = () => {
             </p>
           </div>
 
-          <div className='flex md:flex-row flex-col md:gap-4 gap-2'>
+          <div className='flex md:flex-row flex-col md:gap-4 gap-2 items-center'>
             <div className='flex flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5'>
               <p>Bình Thuận - một vùng đất nắng gió tưởng chừng chỉ phù hợp với cây thanh long và hồ tiêu, nay lại đang chuyển mình từng ngày với mô hình chăn nuôi gà đẻ công nghệ cao, tuần hoàn, không chất thải do Công ty Cổ phần Mebi Farm triển khai.</p>
               <p>Toạ lạc trên diện tích hơn 70 hecta tại xã Tân Thắng, tỉnh Bình Thuận, khu chăn nuôi gà đẻ trứng của Mebi Farm không chỉ ấn tượng bởi quy mô, mà còn bởi cách bài trí quy hoạch chuẩn mực, hiện đại và an toàn sinh học tối ưu.</p>
@@ -109,7 +109,7 @@ const Content15 = () => {
           </div>
 
           {/* container 5 */}
-          <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] px-4 py-4 pl-6 md:py-4 md:pl-8">
+          <div className="w-full overflow-hidden border-l-2 border-[#EB5E25] p-4 md:px-9 md:py-4 md:pl-8">
             <p className="text-lg font-bold leading-7 text-[#EB5E25] md:text-[24px] md:leading-8">
               Mebi Farm nâng tầm sản phẩm với công nghệ xử lý trứng của hãng
               Nabel – Nhật Bản, giúp đảm bảo trứng được tiệt trùng cả bên ngoài
@@ -121,7 +121,7 @@ const Content15 = () => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-4 text-sm font-normal leading-5 text-[#0A0A0A] md:gap-6 md:text-base md:leading-6">
+          <div className="flex w-full flex-col gap-2 text-sm font-normal leading-5 text-[#0A0A0A] md:gap-4 md:text-base md:leading-6">
             <p>
               Với mỗi khu nuôi, Mebi Farm đều bố trí máy xử lý phân com – post
               công suất lớn. Phân gà sau khi lên men ở nhiệt độ 64 – 70°C trong
