@@ -2,7 +2,7 @@
 import { appVideo } from '@/constants/appInfo';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import React, { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 interface Props {
     openVideo: boolean
@@ -10,8 +10,9 @@ interface Props {
     onClose: () => void;
 }
 
-const PlayVideo = (props: Props) => {
-    const { openVideo, videoSrc, onClose } = props; 
+const PlayVideo = ({ openVideo, videoSrc, onClose }: Props) => {
+    const lastVideoId = useRef<string | null>(null)
+    if (videoSrc) lastVideoId.current = videoSrc
     useEffect(() => {
         const html = document.documentElement;
     
@@ -31,11 +32,14 @@ const PlayVideo = (props: Props) => {
         window.addEventListener('keydown', handleEsc);
         return () => window.removeEventListener('keydown', handleEsc);
     }, [onClose]);
+    const currentId = videoSrc ?? lastVideoId.current
+
     return (
         <AnimatePresence>
-            {openVideo && (
+            {openVideo && currentId && (
                 <motion.div
-                    className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 bg-[rgba(0,0,0,0.5)]"
+                    className="fixed inset-0 z-[999] flex items-center justify-center"
+                    style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -49,7 +53,7 @@ const PlayVideo = (props: Props) => {
                         <X size={32} strokeWidth={2.5} />
                     </button>
                     <motion.div
-                        className="relative w-[900px] max-w-[90vw]"
+                        className="relative w-[min(900px,90vw)] aspect-video"
                         initial={{ scale: 0.8, y: 40, opacity: 0 }}
                         animate={{ scale: 1, y: 0, opacity: 1 }}
                         exit={{ scale: 0.8, y: 40, opacity: 0 }}
@@ -59,11 +63,12 @@ const PlayVideo = (props: Props) => {
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <video
-                            src={videoSrc ?? ""}
-                            controls
-                            autoPlay
-                            className="w-full rounded-xl"
+                        <iframe
+                            className="absolute inset-0 w-full h-full rounded-xl"
+                            src={`https://www.youtube.com/embed/${currentId}?autoplay=1&rel=0&modestbranding=1`}
+                            allow="autoplay; encrypted-media; fullscreen"
+                            allowFullScreen
+                            title="Video popup"
                         />
                     </motion.div>
                 </motion.div>
