@@ -49,7 +49,7 @@ const Content21 = () => {
           background:
             'linear-gradient(180deg, #FFDBEF -44.84%, #FFFFFF 47.51%, #FECACA 144.29%)',
         }}
-        className="flex flex-col items-center justify-center px-4 py-6 md:px-10 md:py-16"
+        className="flex flex-col items-center justify-center px-4 py-6 md:px-10 md:py-20 lg:max-h-[300px] h-full"
       >
         <p className="max-w-[1268px] text-center font-bebas text-sm tracking-normal text-[#EE0F72] md:text-[40px] md:leading-[50px]">
           “Tôi nghĩ phụ nữ có lợi thế tự nhiên là luôn đặt yếu tố an toàn và sự
@@ -71,7 +71,7 @@ const Content21 = () => {
           />
         </div>
 
-        <div className="absolute left-1/2 top-0 z-20 aspect-[16/2] w-full -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute left-1/2 top-0 z-20 aspect-[1440/173] w-full -translate-x-1/2 -translate-y-1/2">
           <Image
             src={appImages.blog21line}
             alt="Quả trứng của sự tử tế - Hình 3"
@@ -105,17 +105,17 @@ const Content21 = () => {
           </p>
         </div>
 
-        <div className="elative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
+        <h2 className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
           <div className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F9A8D4]">
             <span className="font-calistoga text-2xl font-bold text-[#EE0F72] md:text-3xl">
               01
             </span>
           </div>
-          <p className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
+          <span className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
             Khi “khung xương” kỷ luật
             <br /> được vận hành bởi “trái tim”
-          </p>
-        </div>
+          </span>
+        </h2>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
@@ -148,7 +148,6 @@ const Content21 = () => {
             <Image
               src={appImages.blog21Container2}
               alt="Quả trứng của sự tử tế - Hình 4"
-              priority
               className="h-auto"
               width={900}
               height={400}
@@ -172,18 +171,18 @@ const Content21 = () => {
           </p>
         </div>
 
-        <div className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
+        <h2 className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
           <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F9A8D4] shadow-sm">
             <span className="font-calistoga text-xl font-bold text-[#EE0F72] md:text-3xl">
               02
             </span>
           </div>
-          <p className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
+          <span className="text-center font-calistoga text-2xl font-normal leading-8 tracking-normal text-[#EE0F72] md:text-4xl md:leading-[50px]">
             “Cân bằng” là biết
             <br />
             ưu tiên từng giai đoạn
-          </p>
-        </div>
+          </span>
+        </h2>
 
         <div className="mx-auto flex w-full flex-col gap-4 px-4 text-justify md:w-[640px] md:px-0">
           <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-base md:leading-6">
@@ -201,7 +200,6 @@ const Content21 = () => {
           <Image
             src={appImages.blog21Container3}
             alt="Quả trứng của sự tử tế - Hình 5"
-            priority
             className="h-auto"
             width={420}
             height={550}

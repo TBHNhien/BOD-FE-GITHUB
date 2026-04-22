@@ -40,7 +40,7 @@ export const PLATFORMS: Platform[] = [
     },
     {
         id: 'other',
-        name: 'Nền tảng khác',
+        name: 'Other',
         color: '#6B7280',
         icon: PLATFORM_ICONS.other,
     },

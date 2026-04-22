@@ -156,7 +156,7 @@ const ProductionProcess = () => {
           </motion.div>
         </div>
 
-        <div className="container blog-container relative z-30 mx-auto pt-[10%] px-10">
+        <div className="container relative z-30 mx-auto pt-[10%] px-10">
           <div className="grid h-full grid-cols-2 items-center">
             <div />
             <div className="flex justify-end">

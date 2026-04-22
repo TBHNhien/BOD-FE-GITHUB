@@ -142,7 +142,7 @@ export const ORDER_STATUS_UI = {
     icon: appImages.clock,
   },
   [OrderEnum.PROCESSING]: {
-    label: 'Đang xử lý',
+    label: 'Đang soạn hàng',
     color: 'text-[#FE7B2A]',
     bg: 'bg-[#FFF8F5]',
     border: 'border-[#FE7B2A]',

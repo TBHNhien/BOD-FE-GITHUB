@@ -4,7 +4,7 @@ import Cookies from "js-cookie";
 import { OptionType } from '@/components/ui/react-select/select';
 import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 import { CustomerComment } from '@/interface/customer';
-import { COMMENT_STORAGE_KEY } from '@/constants/type';
+import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
@@ -292,6 +292,28 @@ export const saveAddressToStorage = (address: string) => {
   }
 }
 
+export const saveGuestAddressesToStorage = (addresses: any) => {
+  localStorage.setItem(GUEST_ADDRESS_STORAGE_KEY, JSON.stringify(addresses));
+};
+
+export const getGuestAddressFromStorage = () => {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = localStorage.getItem(GUEST_ADDRESS_STORAGE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+
+    if (!parsed || typeof parsed !== "object") return null;
+
+    return parsed;
+  } catch (error) {
+    console.log("read guest address storage error", error);
+    return null;
+  }
+};
+
 export const getSelectedAddress = (): string | null => {
   if (typeof window === "undefined") 
     return null;
@@ -575,7 +597,7 @@ export const maskPhoneNumber = (phone: string) => {
 export const convertSexToGender = (sex: boolean | null | undefined): string => {
   if (sex === true) return 'male'
   if (sex === false) return 'female'
-  return ''
+  return 'other'
 }
 
 export const convertGenderToSex = (gender: string): boolean | null => {
@@ -649,3 +671,25 @@ export const cleanObject = (obj: Record<string, any>) => {
     Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null)
   )
 }
+
+export const formatSoldQuantity = (quantity: number): string => {
+  if (quantity >= 1000000000) {
+    return (quantity / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
+  }
+
+  if (quantity >= 1000000) {
+    const value = quantity / 1000000;
+    if (value >= 999.5) return '1M';
+
+    return value.toFixed(1).replace(/\.0$/, '') + 'M';
+  }
+
+  if (quantity >= 1000) {
+    const value = quantity / 1000;
+    if (value >= 999.5) return '1M';
+
+    return value.toFixed(1).replace(/\.0$/, '') + 'K';
+  }
+
+  return quantity.toString();
+};

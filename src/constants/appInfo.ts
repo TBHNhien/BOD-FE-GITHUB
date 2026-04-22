@@ -392,6 +392,10 @@ import blog18Container4 from "@/public/images/content/news/blog18/container4.web
 import blog18Container5 from "@/public/images/content/news/blog18/container5.webp";
 import blog18Container6 from "@/public/images/content/news/blog18/container6.webp";
 import gift from "@/public/images/icon/gift.png";
+import NotebookPen from "@/public/images/icon/cart/NotebookPen.png";
+import iconMapPinCart from "@/public/images/icon/cart/MapPinCart.png";
+import iconBuilding from "@/public/images/icon/cart/Building.png";
+import iconHash from "@/public/images/icon/cart/Hash.png";
 
 import posterRank from "@/public/images/content/posterRank.png";
 import gold from "@/public/images/content/rank/gold.png";
@@ -400,6 +404,8 @@ import platinum from "@/public/images/content/rank/platinum.png";
 import diamond from "@/public/images/content/rank/diamond.png";
 import logoSilver from "@/public/images/content/rank/logo-silver.png";
 import iconBack from "@/public/images/icon/icon-back.png";
+import iconFileSearch from "@/public/images/icon/cart/FileSearch.png";
+import iconTrackingOrder from "@/public/images/icon/cart/tracking-order.png";
 
 import image11Blog11 from "@/public/images/content/news/blog11/image11Blog11.webp";
 import image12Blog11 from "@/public/images/content/news/blog11/image12Blog11.webp";
@@ -427,6 +433,14 @@ import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp"
 import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import image1Blog33 from "@/public/images/content/news/blog33/image1Blog33.webp";
+import image2Blog33 from "@/public/images/content/news/blog33/image2Blog33.webp";
+import image3Blog33 from "@/public/images/content/news/blog33/image3Blog33.webp";
+import image4Blog33 from "@/public/images/content/news/blog33/image4Blog33.webp";
+import image5Blog33 from "@/public/images/content/news/blog33/image5Blog33.webp";
+import image6Blog33 from "@/public/images/content/news/blog33/image6Blog33.webp";
+import image7Blog33 from "@/public/images/content/news/blog33/image7Blog33.webp";
+import image8Blog33 from "@/public/images/content/news/blog33/image8Blog33.webp";
 import image1Blog31 from "@/public/images/content/news/blog31/image1Blog31.webp";
 import image2Blog31 from "@/public/images/content/news/blog31/image2Blog31.webp";
 import blog30Banner from "@/public/images/content/news/blog30/banner.webp";
@@ -479,9 +493,12 @@ const appImages = {
     arrowRight,
     posterRank,
     logoSilver,
+    iconMapPinCart,
     gold,
     silver,
     gift,
+    iconBuilding,
+    iconHash,
     platinum,
     diamond,
     bannerAffiliate,
@@ -495,10 +512,13 @@ const appImages = {
     momo,
     codPayment,
     bankTransfer,
+    iconFileSearch,
     circleHelpOrange,
+    NotebookPen,
     data1,
     data2,
     data3,
+    iconTrackingOrder,
     data4,
     data5,
     iconPlusAddress,
@@ -905,6 +925,14 @@ const appImages = {
     image3blog27,
     blog24Banner,
     blog24Container1,
+    image1Blog33,
+    image2Blog33,
+    image3Blog33,
+    image4Blog33,
+    image5Blog33,
+    image6Blog33,
+    image7Blog33,
+    image8Blog33,
 
     blog32Banner,
     blog32Container1,
@@ -968,7 +996,7 @@ const TAB_CONFIG = [
     },
     {
         key: "preparing",
-        label: "Đang soạn"
+        label: "Đang soạn hàng"
     },
     {
         key: "shipping",
