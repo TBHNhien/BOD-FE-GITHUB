@@ -433,6 +433,14 @@ import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp"
 import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import image1Blog33 from "@/public/images/content/news/blog33/image1Blog33.webp";
+import image2Blog33 from "@/public/images/content/news/blog33/image2Blog33.webp";
+import image3Blog33 from "@/public/images/content/news/blog33/image3Blog33.webp";
+import image4Blog33 from "@/public/images/content/news/blog33/image4Blog33.webp";
+import image5Blog33 from "@/public/images/content/news/blog33/image5Blog33.webp";
+import image6Blog33 from "@/public/images/content/news/blog33/image6Blog33.webp";
+import image7Blog33 from "@/public/images/content/news/blog33/image7Blog33.webp";
+import image8Blog33 from "@/public/images/content/news/blog33/image8Blog33.webp";
 import image1Blog31 from "@/public/images/content/news/blog31/image1Blog31.webp";
 import image2Blog31 from "@/public/images/content/news/blog31/image2Blog31.webp";
 import blog30Banner from "@/public/images/content/news/blog30/banner.webp";
@@ -917,6 +925,14 @@ const appImages = {
     image3blog27,
     blog24Banner,
     blog24Container1,
+    image1Blog33,
+    image2Blog33,
+    image3Blog33,
+    image4Blog33,
+    image5Blog33,
+    image6Blog33,
+    image7Blog33,
+    image8Blog33,
 
     blog32Banner,
     blog32Container1,
