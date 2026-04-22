@@ -6,7 +6,7 @@ import { useDebounce } from "@/hook/useDebounce";
 import { useIsMobile } from "@/hook/useIsMobile";
 import { User } from "@/interface/auth";
 import { ProductInterface } from "@/interface/product";
-import { getSelectedAddress } from "@/lib/helper";
+import { getGuestAddressFromStorage, getSelectedAddress } from "@/lib/helper";
 import { logoutUser } from "@/redux/store/slices/auth/auth.action";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
@@ -35,6 +35,7 @@ export default function Header() {
 
   const [value, setValue] = useState("");
   const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [guestAddress, setGuestAddress] = useState<any | null>(null);
   const [openUpdateAddressModal, setOpenUpdateAddressModal] = useState(false);
   const [valueSearch, setValueSearch] = useState<ProductInterface[]>([]);
   const [isOpenSearch, setIsOpenSearch] = useState(false);
@@ -51,6 +52,17 @@ export default function Header() {
   const isAppView = fromApp && !!platform;
   const total = cartItem.length;
   const address = getSelectedAddress();
+
+  useEffect(() => {
+    console.log({auth})
+    if (auth) {
+      setGuestAddress(null);
+      return;
+    }
+
+    const localAddress = getGuestAddressFromStorage();
+    setGuestAddress(localAddress);
+  }, [auth, openAddressModal, openUpdateAddressModal]);
 
   const handleShowModalLogin = () => {
     dispatch(openLogin());
@@ -119,21 +131,24 @@ export default function Header() {
   }, [debounce]);
 
   const handleShowAddressModal = () => {
-    if(!auth){
-      dispatch(openLogin())
-    } else {
-      setOpenAddressModal(true)
-    }
+    // if(!auth){
+    //   dispatch(openLogin())
+    // } else {
+    //   setOpenAddressModal(true)
+    // }
+    setOpenAddressModal(true)
   }
 
   const handleShowUpdateAddressModal = () => {
     if(!auth){
-      dispatch(openLogin())
+      setOpenAddressModal(true)
     } else {
       setOpenUpdateAddressModal(true)
     }
   }
 
+  const displayAddress = !!auth ? auth?.defaultAddress : guestAddress;
+  console.log(displayAddress)
   return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -160,9 +175,38 @@ export default function Header() {
                 {/* <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button> */}
+                <Link href="/tracking-order" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    <Image 
+                      src={appImages.iconFileSearch}
+                      alt="icon-file"
+                      width={16}
+                      height={16}
+                    />
+                  </Link>
                 {!isAffiliatePage && (
-                  auth ? (
-                    <div ref={cartRef} className="relative w-8 h-8">
+                  // auth ? (
+                  //   <div ref={cartRef} className="relative w-8 h-8">
+                  //     <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                  //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                  //     </Link>
+                  //     {cartItem.length > 0 && (
+                  //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                  //     )}
+                  //   </div>
+                  // ) : (
+                  //   <div className="relative w-10 h-10">
+                  //     <button
+                  //       onClick={() => dispatch(openLogin())}
+                  //       className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                  //     >
+                  //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                  //     </button>
+                  //     {cartItem.length > 0 && (
+                  //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                  //     )}
+                  //   </div>
+                  // )
+                  <div ref={cartRef} className="relative w-8 h-8">
                       <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                         <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
                       </Link>
@@ -170,19 +214,6 @@ export default function Header() {
                         <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
                       )}
                     </div>
-                  ) : (
-                    <div className="relative w-10 h-10">
-                      <button
-                        onClick={() => dispatch(openLogin())}
-                        className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                      >
-                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                      </button>
-                      {cartItem.length > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                      )}
-                    </div>
-                  )
                 )}
                 {
                   !auth ? (
@@ -215,10 +246,10 @@ export default function Header() {
                     <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                   </div>
                   <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
-                   {auth?.defaultAddress ? (
+                   {displayAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
-                        {auth?.defaultAddress.fullAddress || ''}
+                        {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
@@ -298,6 +329,14 @@ export default function Header() {
                 )}
 
                 <div className="flex items-center gap-3 shrink-0">
+                  <Link href="/tracking-order" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    <Image 
+                      src={appImages.iconFileSearch}
+                      alt="icon-file"
+                      width={16}
+                      height={16}
+                    />
+                  </Link>
                   {/* {!isAffiliateProgram && (
                     <div className="relative w-10 h-10">
                       <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
@@ -312,28 +351,36 @@ export default function Header() {
                     </div>
                   )} */}
                   {!isAffiliatePage && (
-                    auth ? (
-                      <div ref={cartRef} className="relative w-10 h-10">
-                        <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                          <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                        </Link>
-                        {cartItem.length > 0 && (
-                          <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="relative w-10 h-10">
-                        <button
-                          onClick={() => dispatch(openLogin())}
-                          className="w-10 h-10 btn-hover-glow rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
-                        >
-                          <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                        </button>
-                        {cartItem.length > 0 && (
-                          <span className="absolute -top-1 btn-hover-glow -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                        )}
-                      </div>
-                    )
+                    // auth ? (
+                    //   <div ref={cartRef} className="relative w-10 h-10">
+                    //     <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                    //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    //     </Link>
+                    //     {cartItem.length > 0 && (
+                    //       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    //     )}
+                    //   </div>
+                    // ) : (
+                    //   <div className="relative w-10 h-10">
+                    //     <button
+                    //       onClick={() => dispatch(openLogin())}
+                    //       className="w-10 h-10 btn-hover-glow rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center"
+                    //     >
+                    //       <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    //     </button>
+                    //     {cartItem.length > 0 && (
+                    //       <span className="absolute -top-1 btn-hover-glow -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    //     )}
+                    //   </div>
+                    // )
+                    <div ref={cartRef} className="relative w-10 h-10">
+                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                      </Link>
+                      {cartItem.length > 0 && (
+                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                      )}
+                    </div>
                   )}
                   {isAffiliateProgram ? (
                     <div className="w-40 h-10 rounded-[8px] bg-white btn-hover-glow shadow-xs border border-[#EB5E25]">
@@ -386,10 +433,10 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {auth?.defaultAddress ? (
+                   {displayAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
-                        {auth?.defaultAddress.fullAddress || ''}
+                        {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
@@ -415,6 +462,7 @@ export default function Header() {
 
       <AddressModal 
         isOpen={openAddressModal}
+        isAuth={!!auth}
         onClose={() => setOpenAddressModal(false)}
       />
       <UpdateAddressModal 

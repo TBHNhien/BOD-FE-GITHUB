@@ -5,6 +5,7 @@ import { appImages } from '@/constants/appInfo'
 import { Calendar } from 'lucide-react'
 import { PromotionDetail } from '@/interface/promotion'
 import { formatDate } from '@/lib/helper'
+import PromotionDescription from './PromotionDescription'
 interface Props{
   data: PromotionDetail
 }
@@ -60,7 +61,7 @@ const ProductDetail = (props: Props) => {
                 </ul>
               </div>
             </div> */}
-            <p className='text-sm text-[#737373] leading-5'>{data.description}</p>
+            <PromotionDescription content={data.description} />
           </div>
         </div>
       </div>

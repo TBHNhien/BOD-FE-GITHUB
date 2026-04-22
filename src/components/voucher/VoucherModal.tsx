@@ -254,10 +254,12 @@ export default function VoucherModal(props: Props) {
                                                     />
                                                     <div className="mt-3 flex flex-col items-center">
                                                         <p className="text-base font-normal text-[#0A0A0A]">
-                                                            {activeTab === 'voucher'? 'Không có mã giảm giá' : 'Không có điểm để đổi'}
+                                                            {/* {activeTab === 'voucher'? 'Không có mã giảm giá' : 'Không có điểm để đổi'} */}
+                                                            {activeTab === 'voucher'? 'Không có mã giảm giá' : 'Tính năng này sắp được ra mắt'}
                                                         </p>
                                                         <span className="text-sm font-normal text-[#737373]">
-                                                            {activeTab === 'voucher' ? 'Hiện tại bạn chưa có mã giảm giá nào' : 'Hiện tại bạn chưa có ưu đãi đổi điểm nào'}
+                                                            {/* {activeTab === 'voucher' ? 'Hiện tại bạn chưa có mã giảm giá nào' : 'Hiện tại bạn chưa có ưu đãi đổi điểm nào'} */}
+                                                            {activeTab === 'voucher' ? 'Hiện tại bạn chưa có mã giảm giá nào' : ''}
                                                         </span>
                                                     </div>
                                                 </div>
