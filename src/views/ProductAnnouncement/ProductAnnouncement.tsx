@@ -4,7 +4,7 @@ import React from 'react'
 
 const ProductAnnouncement = () => {
     return (
-        <div className='bg-white w-full py-3 flex flex-col gap-5'>
+        <div className='bg-white w-full py-3 flex flex-col gap-5 mt-[64px] lg:mt-[90px]'>
             <div className="relative w-full aspect-[16/9] overflow-hidden">
                 <Image
                     src={appImages.bannerTCCS}
@@ -132,7 +132,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='w-full md:w-[800px] bg-[#FFF8F5] pt-8 px-4 pb-4 flex flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl font-bold mb-3 bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent">
-                        Kết Quả Thử Nghiệm
+                        Nhãn Bao Bì Pinky Egg
                     </h1>
                     <div className='grid grid-cols-1 md:grid-cols-3 gap-2'>
                         <Image 
