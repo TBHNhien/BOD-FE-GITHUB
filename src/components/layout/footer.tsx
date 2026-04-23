@@ -64,6 +64,12 @@ const Footer = () => {
                 Chính sách bảo mật
               </Link>
               <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
+              >
+                Tiêu chuẩn cơ sở
+              </Link>
+              <Link
                 className="text-sm font-normal text-white"
                 href={
                   !auth

@@ -433,6 +433,9 @@ import image2blog27 from "@/public/images/content/news/blog27/image2blog27.webp"
 import image3blog27 from "@/public/images/content/news/blog27/image3blog27.webp";
 import blog24Banner from "@/public/images/content/news/blog24/banner.webp";
 import blog24Container1 from "@/public/images/content/news/blog24/container1.webp";
+import image1Blog35 from "@/public/images/content/news/blog35/image1Blog35.webp";
+import image2Blog35 from "@/public/images/content/news/blog35/image2Blog35.webp";
+import image3Blog35 from "@/public/images/content/news/blog35/image3Blog35.webp";
 import image1Blog33 from "@/public/images/content/news/blog33/image1Blog33.webp";
 import image2Blog33 from "@/public/images/content/news/blog33/image2Blog33.webp";
 import image3Blog33 from "@/public/images/content/news/blog33/image3Blog33.webp";
@@ -485,6 +488,31 @@ import blog26Container4 from "@/public/images/content/news/blog26/container4.web
 import blog26Container5 from "@/public/images/content/news/blog26/container5.webp";
 import bgMarkMobile from "@/public/images/content/about/bg-mask-mobile.webp"
 
+import bannerTCCS from "@/public/images/content/tccs/banner-tccs.webp";
+import tccs1 from "@/public/images/content/tccs/tccs-1.webp";
+import tccs2 from "@/public/images/content/tccs/tccs-2.webp";
+import tccs3 from "@/public/images/content/tccs/tccs-3.webp";
+import tccs4 from "@/public/images/content/tccs/tccs-4.webp";
+import tccs5 from "@/public/images/content/tccs/tccs-5.webp";
+import tccs6 from "@/public/images/content/tccs/tccs-6.webp";
+import tccs7 from "@/public/images/content/tccs/tccs-7.webp";
+import tccs8 from "@/public/images/content/tccs/tccs-8.webp";
+import tccs9 from "@/public/images/content/tccs/tccs-9.webp";
+import tccs10 from "@/public/images/content/tccs/tccs-10.webp";
+import tccs11 from "@/public/images/content/tccs/tccs-11.webp";
+import tccs12 from "@/public/images/content/tccs/tccs-12.webp";
+import tccs13 from "@/public/images/content/tccs/tccs-13.webp";
+import tccs14 from "@/public/images/content/tccs/tccs-14.webp";
+import tccs15 from "@/public/images/content/tccs/tccs-15.webp";
+import tccs16 from "@/public/images/content/tccs/tccs-16.webp";
+import tccs17 from "@/public/images/content/tccs/tccs-17.webp";
+import tccs18 from "@/public/images/content/tccs/tccs-18.webp";
+import tccs19 from "@/public/images/content/tccs/tccs-19.webp";
+import tccs20 from "@/public/images/content/tccs/tccs-20.webp";
+import tccs21 from "@/public/images/content/tccs/tccs-21.webp";
+import tccs22 from "@/public/images/content/tccs/tccs-22.webp";
+import tccs23 from "@/public/images/content/tccs/tccs-23.webp";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -495,12 +523,36 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    bannerTCCS,
     iconListFilter,
     QrCodeApp,
     arrowRight,
     posterRank,
     logoSilver,
     iconMapPinCart,
+    tccs1,
+    tccs2,
+    tccs3,
+    tccs4,
+    tccs5,
+    tccs6,
+    tccs7,
+    tccs8,
+    tccs9,
+    tccs10,
+    tccs11,
+    tccs12,
+    tccs13,
+    tccs14,
+    tccs15,
+    tccs16,
+    tccs17,
+    tccs18,
+    tccs19,
+    tccs20,
+    tccs21,
+    tccs22,
+    tccs23,
     gold,
     silver,
     gift,
@@ -939,6 +991,10 @@ const appImages = {
     blog34Container4,
     blog34Container5,
     blog34Container6,
+    image1Blog35,
+    image2Blog35,
+    image3Blog35,
+
     image1Blog33,
     image2Blog33,
     image3Blog33,
