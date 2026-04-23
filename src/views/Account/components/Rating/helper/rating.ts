@@ -18,6 +18,24 @@ export const getRankBackground = (rankName?: string) => {
     }
 };
 
+export const getRankBackgroundLabel = (rankName?: string): React.CSSProperties => {
+    const normalizedRank = rankName?.trim().toLowerCase();
+
+    switch (normalizedRank) {
+        case 'silver':
+            return { background: "linear-gradient(320.59deg, #60A5FA -33.35%, #64748B 106.68%)" };
+        case 'gold':
+            return {background: "linear-gradient(296.21deg, #FDB78C -75.45%, #F59E0B 97.07%)"};
+        case 'platinum':
+            return {background: "background: linear-gradient(120.53deg, #0891B2 -16.89%, #D8B4FE 161.16%)"};
+        case 'diamond':
+            return { background: "linear-gradient(118.86deg, #A855F7 44.28%, #CFFAFE 234.59%)" };
+        default:
+            return {};
+    }
+
+}
+
 export const getTabRankName = (tab: TabKeyRating) => {
     switch (tab) {
         case 'sliver': return 'Silver';

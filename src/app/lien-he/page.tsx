@@ -5,7 +5,7 @@ import { siteConfig } from '@/config/site'
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/contact`
 
-  const title = 'Liên hệ | MebiFarm'
+  const title = 'Liên hệ'
   const description = 'Liên hệ với MebiFarm để được hỗ trợ về sản phẩm, đơn hàng, hợp tác và các thông tin liên quan đến trứng sạch, nông sản và dịch vụ của chúng tôi.'
 
   return {
