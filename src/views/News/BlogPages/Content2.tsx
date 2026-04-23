@@ -152,11 +152,11 @@ const Content2 = () => {
         />
       </div>
 
-      <div className="hidden items-center justify-center pt-[24px]  md:flex">
+      <div className="flex items-center justify-center pt-4 md:pt-6">
         <Image
           src={appImages.iconSparkle}
           alt="Mebi Farm"
-          className="h-[62px] w-[52px] object-cover"
+          className="h-[38px] w-[32px] object-cover md:h-[62px] md:w-[52px]"
         />
       </div>
 

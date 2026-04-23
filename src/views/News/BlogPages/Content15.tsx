@@ -14,29 +14,31 @@ const Content15 = () => {
       bannerRole=""
     >
       <div>
-        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
+        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
           <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
             Mebi Farm - Nông trại gà đẻ trứng công nghệ cao, xanh và sạch hàng
             đầu Việt Nam
           </h1>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
                 width={20}
                 height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
+              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Image
-                src={appImages.iconUser}
+            <div className="flex items-center gap-1">
+              <Image 
+                src={appImages.iconUser} 
                 alt="role"
                 width={20}
                 height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm text-[#737373]">Admin</span>
+              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
             </div>
           </div>
         </div>
