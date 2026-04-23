@@ -42,10 +42,6 @@ export default function AboutHeader() {
     useEffect(() => {
         const handleScroll = () => {
             const currentY = window.scrollY;
-            if (currentY < 0) {
-                lastScrollY.current = 0;
-                return;
-            }
             if (currentY < 10) {
                 setIsVisible(true);
                 lastScrollY.current = currentY;
