@@ -114,6 +114,13 @@ export default function AddLinkModal(props: AddLinkModalProps) {
         }
     }, [open, reset])
 
+    const getPlaceholder = (platformName: string): string => {
+        const platform = platformName.toLowerCase();
+        const hasAtSymbol = ['tiktok', 'youtube'].includes(platform);
+        const pathPrefix = hasAtSymbol ? '/@' : '/';
+        return `Ví dụ https://www.${platform}.com${pathPrefix}mebifarm123`;
+    };
+
     return (
         <AnimatePresence>
             {open && (
@@ -167,7 +174,7 @@ export default function AddLinkModal(props: AddLinkModalProps) {
                                         <input
                                             type="text"
                                             {...register('url')}
-                                            placeholder={`Ví dụ https://www.${platformName.toLowerCase()}.com/mebifarm123`}
+                                            placeholder={getPlaceholder(platformName)}
                                             className="flex-1 min-w-0 bg-transparent text-sm text-[#0A0A0A] outline-none"
                                             onKeyDown={(e) => {
                                                 if (e.key === 'Enter' && !errors.url && urlValue) {

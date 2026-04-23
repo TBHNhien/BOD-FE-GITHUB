@@ -61,18 +61,18 @@ export const createLinkSchema = (validate?: (url: string) => string | null) => {
     url: z
       .string()
       .min(1, 'Vui lòng nhập đường dẫn.')
-      .url('Đường dẫn không hợp lệ. Vui lòng nhập link trang cá nhân của bạn.')
-      .refine(
-        (url) => {
-          if (!validate) return true
+      .url('Đường dẫn không hợp lệ. Vui lòng nhập link trang cá nhân của bạn.')
+      .superRefine((url, ctx) => {
+        if (!validate) return
 
-          const error = validate(url)
-          return !error
-        },
-        {
-          message: 'URL không hợp lệ',
-        }
-      ),
+        const error = validate(url)
+        if (!error) return
+
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: error,
+        })
+      }),
   })
 }
 
@@ -82,31 +82,31 @@ export const platformValidators: Record<
 > = {
   Facebook: (url) => {
     if (!url.includes('facebook.com') && !url.includes('fb.com')) {
-      return 'URL phải là trang cá nhân Facebook'
+      return 'Đường dẫn này không đúng định dạng nền tảng đã chọn.'
     }
     return null
   },
   Instagram: (url) => {
     if (!url.includes('instagram.com') && !url.includes('ig.com')) {
-      return 'URL phải là tài khoản Instagram'
+      return 'Đường dẫn này không đúng định dạng nền tảng đã chọn.'
     }
     return null
   },
   Tiktok: (url) => {
     if (!url.includes('tiktok.com')) {
-      return 'URL phải là trang TikTok'
+      return 'Đường dẫn này không đúng định dạng nền tảng đã chọn.'
     }
     return null
   },
   Youtube: (url) => {
     if (!url.includes('youtube.com') && !url.includes('youtu.be')) {
-      return 'URL phải là kênh YouTube'
+      return 'Đường dẫn này không đúng định dạng nền tảng đã chọn.'
     }
     return null
   },
   X: (url) => {
     if (!url.includes('twitter.com') && !url.includes('x.com')) {
-      return 'URL phải là tài khoản X (Twitter)'
+      return 'Đường dẫn này không đúng định dạng nền tảng đã chọn.'
     }
     return null
   },
