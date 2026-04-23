@@ -38,7 +38,7 @@ const Content13 = () => {
     {
       id: 5,
       icon: appImages.iconPanFrying,
-      title: 'Lòng đỏ trứng dẻo, lòng trắng trưng dày và thơm',
+      title: 'Lòng đỏ trứng dẻo, lòng trắng trứng dày và thơm',
       description:
         'Trứng có màu đẹp không tanh và độ kết dính cao phù hợp cho các món ăn cao cấp.',
     },
@@ -145,7 +145,7 @@ const Content13 = () => {
 
           <div className="rounded-[8px] bg-[#FFF8F5] p-4">
             <div className="mx-auto">
-              <h2 className="px-4 pb-4 text-center text-lg font-bold text-[#EB5E25] md:text-[30px]">
+              <h2 className="px-4 pb-4 text-center text-lg leading-7 font-bold text-[#EB5E25] md:text-[30px] md:leading-9">
                 10 điểm khác biệt nổi bật trứng gà Pinky Egg của MEBIFARM
               </h2>
 
