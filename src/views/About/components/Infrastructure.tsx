@@ -59,13 +59,13 @@ const Infrastructure = () => {
                     sizes="33vw"
                 />
             </div>
-            <div className='relative z-10 blog-container flex flex-col-reverse lg:flex-row gap-4 py-3'>      
+            <div className='relative z-10 blog-container flex flex-col-reverse lg:flex-row gap-4 py-3]'>      
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar lg:overflow-visible lg:w-[70%]"
+                    className="h-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto no-scrollbar lg:overflow-visible lg:w-[800px]"
                 >
                     {InfrastructureData.map((item) => (
                         <motion.div
@@ -93,9 +93,9 @@ const Infrastructure = () => {
                     ))}
                 </motion.div>
 
-                <div className='w-full lg:w-[30%] relative'>
-                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[135px] lg:-right-[100px] 
-                        w-[208px] h-[208px] lg:w-[408px] lg:h-[408px]"> 
+                <div className='w-full lg:w-[25%] relative'>
+                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[220px] lg:-right-[200px] 
+                        w-[208px] h-[208px] lg:w-[608px] lg:h-[608px]"> 
                         <Image
                             src={appImages.sun}
                             alt="sun"

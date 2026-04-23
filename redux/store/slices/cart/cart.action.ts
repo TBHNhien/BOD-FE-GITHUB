@@ -1,6 +1,6 @@
 import basket from "@/actions/basket";
 import { User } from "@/interface/auth";
-import { PaymentMethodItem } from "@/interface/cart";
+import { CustomerCheckout, PaymentMethodItem } from "@/interface/cart";
 import { RemoveCart, RemoveCartByNow, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
@@ -42,7 +42,9 @@ interface Payment {
 
 interface CheckoutBasket {
     paymentInfo: PaymentMethodItem;
+    customer: CustomerCheckout;
     baseUrl: string;
+    address: string;
 }
 
 interface VoucherBasket{
@@ -525,11 +527,14 @@ export const applyVoucherAsync = createAsyncThunk<
             if (firstError?.code === ERROR_CODE.CODE_UNAVAILABLE) {
                 return rejectWithValue("Voucher hết lượt sử dụng");
             }
+            if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
+                return rejectWithValue("Voucher đã hết hạn");
+            }
             
             return rejectWithValue(
                 firstError?.message ||
-                error?.response?.data?.message ||
-                error?.message ||
+                // error?.response?.data?.message ||
+                // error?.message ||
                 "Áp dụng voucher thất bại"
             );
         } finally {
@@ -569,6 +574,7 @@ export const removeVoucherAsync = createAsyncThunk<
                     id: Number(item.id),
                     quantity: Number(item.quantity),
                 })),
+                voucher: null
             };
 
             const basketResponse = await basket.updateBasket(payload, currentBasketId);
@@ -599,7 +605,7 @@ export const checkOutAsync = createAsyncThunk <
     { state: RootState, rejectValue: string }
 >(
     "cart/checkOutAsync",
-    async({ paymentInfo, baseUrl }, thunkAPI) => {
+    async({ paymentInfo, customer, baseUrl, address }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
@@ -609,24 +615,29 @@ export const checkOutAsync = createAsyncThunk <
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
-            const user: User = state.auth.user;
+            
+            console.log({paymentInfo, customer, baseUrl, address})
+            
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
-            if(!user) 
-                return  rejectWithValue("Không tìm thấy thông tin người dùng")
             const payload = {
                 customer: {
-                    phone: user?.phone,
-                    fullname: user?.fullName,
-                    address: user?.defaultAddress?.fullAddress,
-                    email: user?.email
+                    phone: customer?.phone,
+                    fullname: customer?.fullName,
+                    address: address,
+                    email: customer?.email
                 },
-                invoice: null,
+                invoice: {
+                    address: customer.companyAddress,
+                    companyName: customer.companyName,
+                    email: customer.invoiceEmail,
+                    taxCode: customer.taxCode
+                },
                 shippingInfo: {
-                    phone: user?.phone,
-                    fullname: user?.fullName,
-                    address: user?.defaultAddress?.fullAddress,
-                    email: user?.email,
+                    phone: customer?.phone,
+                    fullname: customer?.fullName,
+                    address,
+                    email: customer?.email,
                     createdTime: new Date().toISOString(),
                     expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
@@ -639,7 +650,7 @@ export const checkOutAsync = createAsyncThunk <
                     cancelUrl: baseUrl
 
                 },
-                note: "",
+                note: customer.orderNote,
                 orderType: 'Delivery',
                 getAccessories: false
             }
@@ -656,7 +667,8 @@ export const checkOutAsync = createAsyncThunk <
             return {
                 success: true,
                 orderCode: res?.data?.orderCode,
-                paymentLink: res?.data?.payment.payUrl
+                paymentLink: res?.data?.payment.payUrl,
+                urlCode: res?.data.payment.qrCodeUrl
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")

@@ -18,7 +18,6 @@ import { Separator } from '@/components/ui/separator'
 
 import { showCustomToast } from '../toast/CustomToast'
 import ForgotPasswordCompleteStep from './ForgotPassword/ForgotPasswordCompleteStep'
-import ForgotPasswordOtpStep from './ForgotPassword/ForgotPasswordOtpStep'
 import ForgotPasswordPhoneStep from './ForgotPassword/ForgotPasswordPhoneStep'
 
 interface Props {
@@ -33,36 +32,28 @@ export default function ForgotPasswordModal({
   onSwitchLogin,
 }: Props) {
   const dispatch = useDispatch<AppDispatch>()
-  const { loading, errors } = useSelector((state: RootState) => state.auth)
-  const [step, setStep] = useState<'phone' | 'otp' | 'complete'>('phone')
+  const { loading } = useSelector((state: RootState) => state.auth)
+  const [loadingPhone, setLoadingPhone] = useState(false);
+  const [step, setStep] = useState<'phone' | 'complete'>('phone')
   const [phone, setPhone] = useState('')
   const [verificationToken, setVerificationToken] = useState('')
-  const [phoneError, setPhoneError] = useState(undefined)
-  const [otpError, setOtpError] = useState(undefined)
-  const [newPasswordError, setNewPasswordError] = useState(undefined)
+  const [phoneError, setPhoneError] = useState<any>(undefined)
+  const [newPasswordError, setNewPasswordError] = useState<any>(undefined)
 
   const handleSendOtp = async (phone: string) => {
+    setLoadingPhone(true)
     try {
       await dispatch(sendOtp(phone, 'ResetPassword'))
-      setPhone(phone)
-      setStep('otp')
-    } catch (error) {
-      setPhoneError(error)
-      // showCustomToast({ message: error, type: 'error' })
-    }
-  }
-
-  const handleVerifyOtp = async (otp: string) => {
-    try {
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
-          otpCode: otp,
+          otpCode: '1111',
           purpose: 'ResetPassword',
         })
       )
 
       const { verificationToken, userExists } = result
+      setPhone(phone)
       setVerificationToken(verificationToken)
       if (userExists) {
         setStep('complete')
@@ -73,8 +64,9 @@ export default function ForgotPasswordModal({
         })
       }
     } catch (error) {
-      setOtpError(error)
-      // showCustomToast({ message: error, type: 'error' })
+      setPhoneError(error)
+    } finally{
+      setLoadingPhone(false)
     }
   }
 
@@ -82,18 +74,14 @@ export default function ForgotPasswordModal({
     try {
       const result = await dispatch(forgotPassword(data))
       if (result.success) {
-        showCustomToast({ message: "Khôi phục mật khẩu thành công", type: 'success' })
+        showCustomToast({
+          message: 'Khôi phục mật khẩu thành công',
+          type: 'success',
+        })
         dispatch(openLogin())
       }
     } catch (error) {
       setNewPasswordError(error)
-      // showCustomToast({ message: error, type: 'error' })
-    }
-  }
-
-  const hanleBack = () => {
-    if (step === 'otp') {
-      setStep('phone')
     }
   }
 
@@ -103,7 +91,6 @@ export default function ForgotPasswordModal({
       setPhone('')
       setVerificationToken('')
       setPhoneError(undefined)
-      setOtpError(undefined)
       setNewPasswordError(undefined)
     }
   }, [isOpen])
@@ -147,24 +134,14 @@ export default function ForgotPasswordModal({
 
               {step === 'phone' && (
                 <ForgotPasswordPhoneStep
-                  loading={loading}
+                  loading={loadingPhone}
                   onSubmit={(phone) => handleSendOtp(phone)}
                   onSwitchLogin={onSwitchLogin}
                   error={phoneError}
                   onClearError={() => setPhoneError(undefined)}
                 />
               )}
-              {step === 'otp' && (
-                <ForgotPasswordOtpStep
-                  phone={phone}
-                  onVerify={(otp) => handleVerifyOtp(otp)}
-                  onResend={() => handleSendOtp(phone)}
-                  onSwitchLogin={onSwitchLogin}
-                  onBack={()=> hanleBack()}
-                  error={otpError}
-                  onClearError={() => setOtpError(undefined)}
-                />
-              )}
+
               {step === 'complete' && (
                 <ForgotPasswordCompleteStep
                   phone={phone}

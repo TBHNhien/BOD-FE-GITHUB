@@ -14,35 +14,35 @@ const Content10 = () => {
       bannerRole=""
     >
       <div className="flex flex-col">
-        <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
-          <h1 className="text-xl font-[700] uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:font-extrabold md:leading-10">
-            MEBI FARM KHẲNG ĐỊNH VỊ THẾ TIÊN PHONG TRONG QUẢN LÝ AN TOÀN THỰC
-            PHẨM NGÀNH TRỨNG
+        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
+          <h1 className="text-xl font-[700] leading-7 text-[#0A0A0A] md:text-[36px] md:font-extrabold md:leading-10">
+            Mebi Farm khẳng định vị thế tiên phong trong quản lý an toàn thực
+            phẩm ngành trứng
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                width={24}
-                height={24}
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm leading-5 text-[#737373]">
-                Tháng 8 27, 2025
-              </span>
+              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
             </div>
             <div className="flex items-center gap-1">
-              <Image
-                src={appImages.iconUser}
+              <Image 
+                src={appImages.iconUser} 
                 alt="role"
-                width={24}
-                height={24}
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm leading-5 text-[#737373]">Admin</span>
+              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-8">
+        <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
           <div className="flex flex-col gap-4">
             <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
               TP.HCM, ngày 08/10/2025 - Trong khuôn khổ Triển lãm quốc tế
@@ -69,10 +69,11 @@ const Content10 = () => {
             />
 
             <p className="text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px] ">
-              Văn Ngà đang trực tiếp điều hành hệ thống trang trại gà đẻ công
-              nghệ cao Mebi Farm với quy mô lên tới 1,2 triệu con gà đẻ và
-              400.000 con gà hậu bị. Mỗi ngày, hệ thống cung ứng ra thị trường
-              trung bình hơn 1 triệu quả trứng sạch, đạt tiêu chuẩn Nhật Bản.{' '}
+              Hiện nay, ông Nguyễn Văn Ngà đang trực tiếp điều hành hệ thống
+              trang trại gà đẻ công nghệ cao Mebi Farm với quy mô lên tới 1,2
+              triệu con gà đẻ và 400.000 con gà hậu bị. Mỗi ngày, hệ thống cung
+              ứng ra thị trường trung bình hơn 1 triệu quả trứng sạch, đạt tiêu
+              chuẩn Nhật Bản.
             </p>
 
             <Image
@@ -164,7 +165,7 @@ const Content10 = () => {
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h3 className="text-sm font-bold uppercase leading-5 text-[#EB5E25] md:text-xl md:leading-7">
+            <h3 className="text-lg leading-7 font-bold uppercase text-[#EB5E25] md:text-2xl md:leading-8">
               THÔNG TIN VỀ BUỔI CHIA SẺ
             </h3>
 
@@ -210,9 +211,7 @@ const Content10 = () => {
 
             <div>
               <p className="flex justify-center text-center text-sm font-bold leading-5 text-[#EB5E25] md:text-base md:leading-6">
-                MEBI FARM HÂN HẠNH ĐÓN TIẾP QUÝ KHÁCH HÀNG, QUÝ ĐỐI TÁC ĐẾN THAM
-                QUAN VÀ CÙNG ĐỒNG HÀNH VÌ MỘT NGÀNH CHĂN NUÔI AN TOÀN – BỀN
-                VỮNG!
+                MEBI FARM HÂN HẠNH ĐÓN TIẾP QUÝ KHÁCH HÀNG VÀ ĐỐI TÁC CÙNG ĐỒNG HÀNH VÌ MỘT NGÀNH CHĂN NUÔI AN TOÀN - BỀN VỮNG!
               </p>
             </div>
           </div>

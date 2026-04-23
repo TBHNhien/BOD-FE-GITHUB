@@ -15,25 +15,30 @@ const Content16 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 lg:gap-6 lg:p-8">
+      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 lg:gap-6 lg:p-8">
         <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] lg:text-[36px] lg:leading-10">
           Đưa điện mặt trời vào trang trại gà, tiết kiệm hàng tỷ đồng
         </h1>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <div className="flex items-center gap-1">
             <Image
               src={appImages.iconCalendarDays}
               alt="time"
-              width={24}
-              height={24}
+              width={20}
+              height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
             />
-            <span className="text-sm leading-5 text-[#737373]">
-              Tháng 8 27, 2025
-            </span>
+            <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
           </div>
           <div className="flex items-center gap-1">
-            <Image src={appImages.iconUser} alt="role" width={24} height={24} />
-            <span className="text-sm leading-5 text-[#737373]">Admin</span>
+            <Image 
+              src={appImages.iconUser} 
+              alt="role"
+              width={20}
+              height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
+            />
+            <span className="text-xs md:text-sm text-[#737373]">Admin</span>
           </div>
         </div>
       </div>
@@ -47,7 +52,7 @@ const Content16 = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-4">
           <div className="flex flex-1 flex-col md:gap-4 gap-2 text-center">
             <Image src={appImages.image6Blog16} alt="image1" />
             <p className="md:text-sm font-normal md:leading-5 text-xs leading-4">
@@ -95,7 +100,7 @@ const Content16 = () => {
           </p>
         </div>
 
-        <div className="border-l-2 border-[#EB5E25] p-4 text-base font-bold italic leading-6 text-[#EB5E25] md:px-8 md:text-2xl md:leading-8">
+        <div className="border-l-2 border-[#EB5E25] p-4 text-base font-bold leading-6 text-[#EB5E25] md:px-8 md:text-2xl md:leading-8">
           <p>
             Giải pháp năng lượng không chỉ là công nghệ mà còn là công cụ để
             doanh nghiệp nông nghiệp chuyển mình xanh hóa, tiết kiệm chi phí và

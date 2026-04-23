@@ -1,5 +1,5 @@
 "use client";
-import { getProductList, getProductListSlug } from '@/actions/product';
+import { getProductListSlug } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
@@ -84,10 +84,10 @@ const ProductDetail = (props: Props) => {
         setLoading(true);
 
         try {
-            // const res = await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
-            const res = categoryParam === 'tat-ca'
-                ? await getProductListSlug(pageParam, PAGE_SIZE) 
-                : await getProductListSlug(pageParam, PAGE_SIZE, categoryParam ?? undefined );
+            const normalizedCategory = categoryParam?.trim();
+            const res = normalizedCategory
+                ? await getProductListSlug(pageParam, PAGE_SIZE, normalizedCategory)
+                : await getProductListSlug(pageParam, PAGE_SIZE);
 
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;
@@ -158,12 +158,6 @@ const ProductDetail = (props: Props) => {
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
         const imgRef = (window as any).__productImgRef;
         const cartRef = (window as any).__cartRef;
-
-        if (!auth) {
-            dispatch(openLogin());
-            return;
-        }
-
         try {
             await dispatch(addOrUpdateCartAsync({ productId: id, quantity })).unwrap();
 
@@ -196,10 +190,6 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {
-        if (!auth) {
-            dispatch(openLogin());
-            return;
-        }
         try {
             setIsBuyNow(true);
             setShowPageLoader(true);
@@ -261,6 +251,7 @@ const ProductDetail = (props: Props) => {
                             showSeeMore
                             showTag
                             data={products}
+                            selectedCategorySlug={categorySlug ?? ""}
                             onChangeCategory={setCategorySlug}
                             totalProduct={total}
                             onSeeMore={handleSeeMore}

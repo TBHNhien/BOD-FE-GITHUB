@@ -9,20 +9,12 @@ import { SORT_TAGS } from '@/constants/data';
 import { useIsMobile } from '@/hook/useIsMobile';
 import { ProductInterface } from '@/interface/product';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-
-
-
 import { Button } from '@/components/ui/button';
 import CategoryFilter from '@/components/categoryFilter/CategoryFilter';
 import MobileCategoryFilterSheet from '@/components/categoryFilter/MobileCategoryFilterSheet';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
 import TagSelector from '@/components/tag/TagSelector';
-
-
-
-
-
 interface Props {
     categoryParam?: string
     keywordParam?: string
@@ -43,14 +35,14 @@ const ProductList = (props: Props) => {
     const isMobile = useIsMobile();
 
     const normalizedCategorySlugs = useMemo(() => {
-      if (!categoryParam) return ['tat-ca']
+      if (!categoryParam?.trim()) return []
 
       const arr = categoryParam
         .split(',')
         .map((item) => item.trim())
         .filter(Boolean)
 
-      return arr.length > 0 ? arr : ['tat-ca']
+      return arr.length > 0 ? arr : []
     }, [categoryParam])
     const activeCategorySlug = normalizedCategorySlugs[0];
     const keyword = useMemo(() => (keywordParam ?? "").trim(), [keywordParam]);
@@ -69,10 +61,7 @@ const ProductList = (props: Props) => {
         }
     }, [currentSort]);
     const categoryApiParam = useMemo(() => {
-        if (normalizedCategorySlugs.includes("tat-ca")) {
-            return undefined;
-        }
-
+        if (normalizedCategorySlugs.length === 0) return undefined;
         return normalizedCategorySlugs.join(",");
     }, [normalizedCategorySlugs]);
 
@@ -82,7 +71,7 @@ const ProductList = (props: Props) => {
     const [total, setTotal] = useState(undefined);
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(true);
-    const [categoryName, setCategoryName] = useState(activeCategorySlug === "tat-ca" ? "Tất cả" : activeCategorySlug);
+    const [categoryName, setCategoryName] = useState(activeCategorySlug ? activeCategorySlug : "Tất cả");
     const [openMobileFilter, setOpenMobileFilter] = useState(false);
 
     const isFetchingRef = useRef(false);
@@ -143,7 +132,7 @@ const ProductList = (props: Props) => {
             return;
         }
 
-        if (normalizedCategorySlugs.includes("tat-ca")) {
+        if (normalizedCategorySlugs.length === 0) {
             setCategoryName("Tất cả");
             return;
         }
@@ -179,18 +168,18 @@ const ProductList = (props: Props) => {
     }, [loading, hasMore, page, fetchProducts]);
 
     const handleChangeCategory = useCallback((nextSlugs: string[]) => {
-        if (nextSlugs.length === 0)
-            return;
-
-        const normalizedNextSlugs = nextSlugs.includes("tat-ca") ? ["tat-ca"] : nextSlugs;
         const currentCategoryParam = normalizedCategorySlugs.join(",");
-        const nextCategoryParam = normalizedNextSlugs.join(",");
+        const nextCategoryParam = nextSlugs.join(",");
         if (currentCategoryParam === nextCategoryParam) {
             return;
         }
 
         const params = new URLSearchParams(searchParams.toString());
-        params.set("category", nextCategoryParam);
+        if (!nextCategoryParam) {
+            params.delete("category");
+        } else {
+            params.set("category", nextCategoryParam);
+        }
 
         startTransition(() => {
             router.replace(`/product-list?${params.toString()}`);

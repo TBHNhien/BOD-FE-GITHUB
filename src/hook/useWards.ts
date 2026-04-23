@@ -1,125 +1,188 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getWards } from "@/actions/common";
-
-type Ward = {
+interface Ward {
   id: number;
   name: string;
   nameEn: string;
   code: string;
 };
 
-const normalizeText = (value?: string | null) => (value ?? "").trim().toLowerCase();
+const normalizeText = (value?: string | null) =>(value ?? "").trim().toLowerCase();
 
-export const useWards = (
-    provinceId?: number | null,
-    targetWardName?: string | null
-) => {
-    const [data, setData] = useState<Ward[]>([]);
-    const [page, setPage] = useState(1);
-    const [totalPage, setTotalPage] = useState(1);
-    const [loading, setLoading] = useState(false);
+export const useWards = (provinceId?: number | null, searchTerm?: string, targetWardName?: string | null) => {
+  const [data, setData] = useState<Ward[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPage, setTotalPage] = useState(1);
+  const [loading, setLoading] = useState(false);
 
-    const loadingRef = useRef(false);
+  const loadingRef = useRef(false);
+  const requestIdRef = useRef(0);
 
-    const fetchData = async (pageNumber: number, reset = false) => {
-        if (!provinceId || loadingRef.current) 
-            return [];
+  const resetState = useCallback(() => {
+    setData([]);
+    setPage(1);
+    setTotalPage(1);
+  }, []);
 
-        try {
-            loadingRef.current = true;
-            setLoading(true);
-            const res = await getWards(pageNumber, 100, provinceId);
-            const items: Ward[] = res?.data?.items || [];
-            const total = res?.data?.totalPage || 1;
-            setData((prev) => {
-                if (reset) 
-                    return items;
+  const fetchData = useCallback(
+    async ({
+      pageNumber,
+      reset = false,
+      keyword = "",
+    }: {
+      pageNumber: number;
+      reset?: boolean;
+      keyword?: string;
+    }) => {
+      if (!provinceId || loadingRef.current) 
+        return [];
 
-                const newItems = items.filter(
-                    (item) => !prev.some((p) => p.id === item.id)
-                );
+      const currentRequestId = ++requestIdRef.current;
 
-                return [...prev, ...newItems];
-            });
-            setTotalPage(total);
-            setPage(pageNumber);
-            return items;
-        } finally {
-            loadingRef.current = false;
-            setLoading(false);
-        }
-    };
+      try {
+        loadingRef.current = true;
+        setLoading(true);
 
-    const fetchUntilFound = async () => {
-        if (!provinceId) {
-            setData([]);
-            setPage(1);
-            setTotalPage(1);
-            return;
-        }
+        const res = await getWards(pageNumber, 20, provinceId, keyword);
+        const items: Ward[] = res?.data?.items || [];
+        const total = res?.data?.totalPage || 1;
 
-        setData([]);
-        setPage(1);
-        setTotalPage(1);
+        if (currentRequestId !== requestIdRef.current) 
+          return [];
 
-        let currentPage = 1;
-        let finalTotalPage = 1;
-        let found = false;
+        setData((prev) => {
+          if (reset) return items;
 
-        while (true) {
-            const res = await getWards(currentPage, 100, provinceId);
-            const items: Ward[] = res?.data?.items || [];
-            finalTotalPage = res?.data?.totalPage || 1;
+          const existingIds = new Set(prev.map((item) => item.id));
+          const next = [...prev];
 
-            setData((prev) => {
-                const base = currentPage === 1 ? [] : prev;
-                const merged = [...base, ...items];
-
-                return merged.filter((item, index, self) =>index === self.findIndex((x) => x.id === item.id));
-            });
-
-            setPage(currentPage);
-            setTotalPage(finalTotalPage);
-            const checkName = items.some((item) => normalizeText(item.name) === normalizeText(targetWardName))
-            if (targetWardName && checkName) {
-                found = true;
-                break;
+          for (const item of items) {
+            if (!existingIds.has(item.id)) {
+              next.push(item);
             }
-            if (!targetWardName) {
-                break;
-            }
+          }
 
-            if (currentPage >= finalTotalPage) {
-                break;
-            }
-            currentPage += 1;
+          return next;
+        });
+
+        setPage(pageNumber);
+        setTotalPage(total);
+
+        return items;
+      } catch(e){
+        console.log(e)
+      }finally {
+        if (currentRequestId === requestIdRef.current) {
+          loadingRef.current = false;
+          setLoading(false);
         }
-        return found;
-    };
+      }
+    },
+    [provinceId]
+  );
 
-    useEffect(() => {
-        if (!provinceId) {
-            setData([]);
-            setPage(1);
-            setTotalPage(1);
-            return;
-        }
-        fetchUntilFound();
-    }, [provinceId, targetWardName]);
+  const fetchUntilFound = useCallback(async () => {
+    if (!provinceId || !targetWardName) 
+      return;
 
-    const loadMore = () => {
-        if (loadingRef.current) 
-            return;
-        if (page >= totalPage) 
-            return;
-        fetchData(page + 1);
-    };
+    const currentRequestId = ++requestIdRef.current;
 
-    return {
-        wards: data,
-        loadMore,
-        loading,
-        page,
-        totalPage,
-    };
+    try {
+      loadingRef.current = true;
+      setLoading(true);
+      resetState();
+
+      let currentPage = 1;
+      let finalTotalPage = 1;
+      let mergedData: Ward[] = [];
+
+      while (true) {
+        const res = await getWards(currentPage, 100, provinceId);
+        const items: Ward[] = res?.data?.items || [];
+        finalTotalPage = res?.data?.totalPage || 1;
+
+        if (currentRequestId !== requestIdRef.current) return;
+
+        const map = new Map<number, Ward>();
+        [...mergedData, ...items].forEach((item) => {
+          map.set(item.id, item);
+        });
+        mergedData = Array.from(map.values());
+
+        setData(mergedData);
+        setPage(currentPage);
+        setTotalPage(finalTotalPage);
+
+        const found = items.some(
+          (item) => normalizeText(item.name) === normalizeText(targetWardName)
+        );
+
+        if (found || currentPage >= finalTotalPage) break;
+
+        currentPage += 1;
+      }
+    } finally {
+      if (currentRequestId === requestIdRef.current) {
+        loadingRef.current = false;
+        setLoading(false);
+      }
+    }
+  }, [provinceId, targetWardName, resetState]);
+
+  useEffect(() => {
+    if (!provinceId) {
+      requestIdRef.current += 1;
+      loadingRef.current = false;
+      setLoading(false);
+      resetState();
+      return;
+    }
+
+    const keyword = searchTerm?.trim() || "";
+
+    if (keyword) {
+      fetchData({
+        pageNumber: 1,
+        reset: true,
+        keyword,
+      });
+      return;
+    }
+
+    if (targetWardName) {
+      fetchUntilFound();
+      return;
+    }
+
+    fetchData({
+      pageNumber: 1,
+      reset: true,
+      keyword: "",
+    });
+  }, [provinceId, searchTerm, targetWardName, fetchData, fetchUntilFound, resetState]);
+
+  const loadMore = useCallback(() => {
+    const keyword = searchTerm?.trim() || "";
+
+    if (loadingRef.current) 
+      return;
+    if (!provinceId) 
+      return;
+    if (page >= totalPage) 
+      return;
+
+    fetchData({
+      pageNumber: page + 1,
+      reset: false,
+      keyword,
+    });
+  }, [fetchData, page, totalPage, provinceId, searchTerm]);
+
+  return {
+    wards: data,
+    loadMore,
+    loading,
+    page,
+    totalPage,
+  };
 };

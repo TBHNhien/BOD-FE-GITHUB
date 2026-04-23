@@ -14,24 +14,31 @@ const Content19 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
-        <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
+        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
           Trang trại nuôi gà đẻ trứng Mebi Farm công nghệ Nhật Bản bắt đầu hoàn
           thiện
         </h1>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-1">
             <Image
               src={appImages.iconCalendarDays}
               alt="time"
               width={20}
               height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
             />
-            <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
+            <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Image src={appImages.iconUser} alt="role" width={20} height={20} />
-            <span className="text-sm text-[#737373]">Admin</span>
+          <div className="flex items-center gap-1">
+            <Image 
+              src={appImages.iconUser} 
+              alt="role"
+              width={20}
+              height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
+            />
+            <span className="text-xs md:text-sm text-[#737373]">Admin</span>
           </div>
         </div>
       </div>
@@ -68,13 +75,45 @@ const Content19 = () => {
             </h2>
 
             <div className="flex flex-col justify-center gap-4 md:flex-row">
+              {/* cột trên mobile*/}
+              <div className="block md:hidden">
+                <div className="flex h-full w-full flex-col gap-2 md:w-[200px] md:justify-between md:gap-4">
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      1,2 Triệu+
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Gà đẻ trứng
+                    </p>
+                  </div>
+
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      400 Ngàn+
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Gà hậu bị
+                    </p>
+                  </div>
+
+                  <div className="flex h-full flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3 shadow-sm">
+                    <p className="text-sm font-[800] leading-[20px] text-[#EB5E25]">
+                      70 Hecta
+                    </p>
+                    <p className="text-[10px] font-normal leading-[16px] text-[#0A0A0A]">
+                      Tổng diện tích
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               {/* cột trái*/}
               <div className="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-6 ">
                 <h3 className="mb-4 text-center text-sm font-bold leading-5 text-[#EB5E25] md:text-base md:leading-6">
                   Trang thiết bị máy móc công nghệ Nhật Bản
                 </h3>
 
-                <ul className="list-inside space-y-2 text-sm leading-5 text-[#0A0A0A] md:text-base md:leading-6">
+                <ul className="list-inside space-y-2 text-xs leading-4 text-[#0A0A0A] md:text-base md:leading-6">
                   <li className="flex gap-2">
                     <span className="shrink-0 text-[#0A0A0A]">•</span>
                     <p>
@@ -233,11 +272,11 @@ const Content19 = () => {
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full flex-col gap-2 md:gap-4">
           <p className="text-[18px] font-bold leading-[28px] text-[#0A0A0A] md:text-2xl md:leading-8">
             Trang trại theo tiêu chí nông nghiệp tuần hoàn
           </p>
-          <div className="flex flex-col gap-4 text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
+          <div className="flex flex-col gap-2 md:gap-4 text-sm font-normal leading-5 text-[#0A0A0A] md:text-[16px] md:leading-[24px]">
             <p>
               Đặc biệt, trang trại được xây dựng dựa trên các tiêu chí nông
               nghiệp tuần hoàn. Chia sẻ về tâm huyết này, ông Nguyễn Văn Ngà –
@@ -263,8 +302,8 @@ const Content19 = () => {
           </div>
 
           {/* container Chăn nuôi công nghệ cao Mebi Farm */}
-          <div className="flex flex-col items-center justify-between gap-6 rounded-[12px] bg-[#FFF8F5] p-4 md:flex-row">
-            <div className="max-w-[230px]">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-[12px] bg-[#FFF8F5] p-4 md:flex-row">
+            <div className="flex-1 flex">
               <h2 className="text-center text-base font-bold leading-6 text-[#EB5E25] md:max-w-[400px]">
                 Chăn nuôi công nghệ cao Mebi Farm Bình Thuận gồm hai khu tổ chức
                 riêng biệt

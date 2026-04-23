@@ -114,14 +114,14 @@ export const scrollToId = (id: string, duration = 2500) => {
     const element = document.getElementById(id);
     if (!element) return;
 
-    const headerHeight = window.innerWidth < 1024 ? 64 : 100;
-
+    const start = window.scrollY;
     const bodyRect = document.body.getBoundingClientRect().top;
     const elementRect = element.getBoundingClientRect().top;
     const elementPosition = elementRect - bodyRect;
-    const offsetPosition = elementPosition - headerHeight;
+    const isScrollingDown = elementPosition > start;
+    const offset = isScrollingDown ? 0 : (window.innerWidth < 1024 ? 64 : 100);
 
-    const start = window.scrollY;
+    const offsetPosition = elementPosition - offset;
     const distance = offsetPosition - start;
 
     if (Math.abs(distance) < 5) return;

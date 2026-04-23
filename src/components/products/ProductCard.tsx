@@ -2,9 +2,9 @@
 
 import { appImages } from "@/constants/appInfo";
 import { ProductInterface } from "@/interface/product";
-import { calculateDiscountPercent, formatPrice } from "@/lib/helper";
+import { calculateDiscountPercent, formatPrice, formatSoldQuantity } from "@/lib/helper";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ProductTags from "./ProductTags";
 import { useIsMobile } from "@/hook/useIsMobile";
@@ -28,6 +28,7 @@ interface Props {
     onSeeMore?: () => void;
     hasMore?: boolean;
     promotionSlug?: string;
+    selectedCategorySlug?: string;
 }
 
 const ProductCard = (props: Props) => {
@@ -41,7 +42,7 @@ const ProductCard = (props: Props) => {
         skeleton = 8,
         title,
         data,
-        cardClassName = "min-w-[167px] lg:min-w-[302px]",
+        cardClassName = "min-w-[170px] md:min-w-[195px] lg:min-w-[302px]",
         discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
@@ -49,13 +50,15 @@ const ProductCard = (props: Props) => {
         hasMore,
         slugCollection,
         promotionSlug,
+        selectedCategorySlug,
         onChangeCategory,
         onSeeMore,
     } = props;
 
-    const [cateSlug, setCateSlug] = useState("");
-
-
+    const category = selectedCategorySlug?.trim();
+    const seeMoreHref = category
+        ? `/product-list?category=${encodeURIComponent(category)}`
+        : "/product-list";
     const products = data ?? [];
     const isInitialLoading = isLoading && products.length === 0;
     const isRefetching = isLoading && products.length > 0;
@@ -66,7 +69,7 @@ const ProductCard = (props: Props) => {
         Array.from({ length: skeleton }).map((_, index) => (
             <Skeleton
                 key={index}
-                className="bg-white rounded-[8px] w-[195px] md:w-[302px] h-[251px] lg:h-[406px] border animate-pulse"
+                className={`bg-white rounded-[8px] ${cardClassName} h-[251px] lg:h-[406px] border animate-pulse`}
             >
                 <div className="h-[60%] bg-gray-200 rounded-t-[8px]" />
                 <div className="p-4 flex flex-col gap-2">
@@ -79,8 +82,8 @@ const ProductCard = (props: Props) => {
     ),[]);
     return (
         <div className="w-full flex flex-col gap-2 md:gap-4">
-            <div className="flex justify-between">
-                <h3 className="text-sm md:text-xl  font-bold font-nunito text-[#030712] leading-7">
+            <div className="flex justify-between items-center">
+                <h3 className="text-sm md:text-xl  font-bold truncate w-fit font-nunito text-[#030712] leading-7">
                     {title}
                 </h3>
 
@@ -88,7 +91,7 @@ const ProductCard = (props: Props) => {
                     <Link
                         // href={`/product-collection/${slugCollection}`}
                         href={`/product-collection/${promotionSlug}`}
-                        className="font-nunito font-medium text-sm text-[#EB5E25] hover:opacity-85"
+                        className="font-nunito font-medium text-xs md:text-sm text-[#EB5E25] hover:opacity-85"
                     >
                         Xem tất cả
                     </Link>
@@ -100,9 +103,8 @@ const ProductCard = (props: Props) => {
                     )
                 )}
             </div>
-            {showTag && <ProductTags onChangeCategory={(id, slug) => {
-                onChangeCategory(slug);
-                setCateSlug(slug)
+            {showTag && <ProductTags onChangeCategory={(_, slug) => {
+                onChangeCategory?.(slug);
             }} />}
             <div className="relative">
                 {isInitialLoading ? (
@@ -168,7 +170,7 @@ const ProductCard = (props: Props) => {
                                         </p>
                                     </Link>
                                     <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
-                                        {item.soldQuantity} đã bán
+                                        {formatSoldQuantity(item.soldQuantity)} đã bán
                                     </p>
                                     <p className="font-nunito font-bold text-base text-[#EB5E25]">
                                         {formatPrice(item.sellingPrice - item.discount)}
@@ -193,7 +195,7 @@ const ProductCard = (props: Props) => {
                 <div className="flex items-center justify-center">
                     {isDirect ? (
                         <Link
-                            href="/product-list?category=tat-ca"
+                            href={seeMoreHref}
                             className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             Xem thêm

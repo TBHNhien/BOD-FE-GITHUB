@@ -1,18 +1,53 @@
 "use client";
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useAppWebView } from '@/hook/useAppWebView';
+import { Button } from '@/components/ui/button';
 
 const Content8 = () => {
+  const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+
   return (
-    <div className="flex flex-col lg:mt-[100px] mt-[64px]">
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
       <div className="relative aspect-[16/9] w-full ">
-        <Image src={appImages.bannerBlog8} alt={'Mebi Farm '} fill priority />
+        <Button
+          onClick={handleBackToList}
+          className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={20}
+            height={20}
+            // className="object-cover"         
+          />
+        </Button>
+        <Image src={appImages.bannerBlog8} alt={'Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 1'} fill priority />
       </div>
 
-      <div
-        style={{ backgroundImage: `url(${appImages.bg1Blog8.src})` }}
-        className="flex md:h-[645px] items-end justify-center bg-cover bg-no-repeat"
-      >
+      <div className="relative flex md:h-[645px] items-end justify-center bg-cover bg-no-repeat">
+        <Image
+          src={appImages.bg1Blog8}
+          alt="Background Mebi Farm và San Hà"
+          fill
+          priority
+          fetchPriority="high"
+          className="object-cover -z-10"
+          sizes="100vw"
+          quality={20}
+        />
         <div className="md:pb-[24px] md:pt-[50px] md:p-0 p-4 ">
           <div className="flex flex-col items-center md:gap-6 gap-8">
 
@@ -54,8 +89,11 @@ const Content8 = () => {
       <div className="w-full md:h-[835px]">
         <Image
           src={appImages.image1Blog8}
-          alt="Mebi Farm"
+          alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 2"
           className="w-full h-full object-cover"
+          width={1200}
+          height={835}
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
       </div>
 
@@ -64,7 +102,7 @@ const Content8 = () => {
           <div className="flex flex-col items-center gap-6">
             <div className="flex max-w-[900px] flex-col items-center md:gap-[30px] text-center">
               <p
-                className="font-pollerOne bg-clip-text md:text-[96px] text-[40px] leading-[100%] text-transparent"
+                className="font-pollerOne bg-clip-text md:text-[80px] text-[40px] leading-[100%] text-transparent"
                 style={{
                   backgroundImage:
                     'linear-gradient(180deg, #FF0A0A 0%, #FFA9A9 73.33%, #FFFFFF 109.72%)',
@@ -94,26 +132,29 @@ const Content8 = () => {
         </div>
       </div>
 
-      <div className="mx-auto md:w-[90%]">
+      <div className="max-w-[1245px] mx-auto w-full">
         <div className='flex items-center md:justify-start justify-center md:mb-0 md:pt-0'>
           <Image
             src={appImages.image2Blog8}
-            alt="Mebi Farm"
+            alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 3"
             className="w-[324px] object-cover hidden md:block"
           />
           <Image
             src={appImages.image4Blog8}
-            alt="Mebi Farm"
+            alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 4"
+            width={89}
+            height={110}
+            quality={50}
             className="w-[89px] object-cover block md:hidden"
           />
         </div>
         <div className="flex items-center justify-end md:px-0 px-4">
-          <div className="w-[20%] hidden md:block"></div>
+          <div className="w-[10%] hidden md:block"></div>
           <div
             style={{ backgroundImage: `url(${appImages.bg2Blog8.src})` }}
-            className="flex-1 w-full bg-cover bg-no-repeat md:px-[46px] md:py-[30px] p-4 rounded-3xl"
+            className="flex-1 w-full bg-cover bg-no-repeat md:px-[46px] md:py-[30px] p-4 rounded-3xl max-w-[1120px]"
           >
-            <p className="text-center md:text-3xl text-md font-extrabold md:leading-[36px] leading-6">
+            <p className="text-center md:text-[30px] text-md font-extrabold md:leading-[36px] leading-6">
               “Chúng tôi trân quý cơ hội hợp tác cùng San Hà, khi hai doanh
               nghiệp cùng chung khát vọng xây dựng một nền thực phẩm sạch, tử tế
               cho người Việt. Đây không chỉ là việc đưa Pinky Egg vào hệ thống
@@ -135,11 +176,24 @@ const Content8 = () => {
       <div className="w-full">
         <Image
           src={appImages.image3Blog8}
-          alt="Mebi Farm"
+          alt="Doanh Nghiệp Bắt Tay Đưa Trứng Gà Thuần Chay Vào Hệ Thống Bán Lẻ - Hình 5"
           className="w-full object-cover"
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
       </div>
 
+      <Button 
+        className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs m-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+        onClick={handleBackToList}
+      >
+        <Image 
+          src={appImages.iconBack}
+          alt='icon-back'
+          width={16}
+          height={16}
+        />
+        <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+      </Button>
     </div>
   )
 }

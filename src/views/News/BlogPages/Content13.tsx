@@ -38,7 +38,7 @@ const Content13 = () => {
     {
       id: 5,
       icon: appImages.iconPanFrying,
-      title: 'Lòng đỏ trứng dẻo, lòng trắng trưng dày và thơm',
+      title: 'Lòng đỏ trứng dẻo, lòng trắng trứng dày và thơm',
       description:
         'Trứng có màu đẹp không tanh và độ kết dính cao phù hợp cho các món ăn cao cấp.',
     },
@@ -86,42 +86,45 @@ const Content13 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className=" text-justify">
-        <div className="flex flex-col gap-3 border-b border-[#EB5E25] p-4 md:gap-6 md:p-8">
-          <h1 className="text-[20px] font-extrabold uppercase leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+      <div>
+        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
+          <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
             10 điểm khác biệt nổi bật giữa quả trứng Pinky của Mebi Farm so với
             các loại trứng thông thường trên thị trường
           </h1>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
                 width={20}
                 height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm text-[#737373]">Tháng 8 27, 2025</span>
+              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Image
-                src={appImages.iconUser}
+            <div className="flex items-center gap-1">
+              <Image 
+                src={appImages.iconUser} 
                 alt="role"
                 width={20}
                 height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-sm text-[#737373]">Admin</span>
+              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
+        <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8 text-justify">
 
           <div className='flex flex-col gap-4'>
             <div>
                 <Image
                   src={appImages.blog13Container}
-                  alt="10 điểm khác biệt nổi bật trứng gà PINKY EGG của MEBIFARM"
+                  alt="10 điểm khác biệt nổi bật giữa quả trứng Pinky của Mebi Farm so với
+                  các loại trứng thông thường trên thị trường - Hình 1"
                   className='object-cover'
                 />
             </div>
@@ -144,7 +147,7 @@ const Content13 = () => {
 
           <div className="rounded-[8px] bg-[#FFF8F5] p-4">
             <div className="mx-auto">
-              <h2 className="px-4 pb-4 text-center text-[18px] font-bold text-[#EB5E25] md:text-4xl">
+              <h2 className="px-4 pb-4 text-center text-lg leading-7 font-bold text-[#EB5E25] md:text-[30px] md:leading-9">
                 10 điểm khác biệt nổi bật trứng gà Pinky Egg của MEBIFARM
               </h2>
 
@@ -152,7 +155,7 @@ const Content13 = () => {
                 {pinkyFeatures.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-col gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-3"
+                    className="flex flex-col gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4"
                   >
                     <div className="flex flex-col items-start gap-4 text-center">
                       <div className="flex flex-col justify-center items-center gap-2">
@@ -162,13 +165,13 @@ const Content13 = () => {
                           width={20}
                           height={20}
                         />
-                        <h3 className="text-[16px] font-bold text-[#EB5E25]">
+                        <h3 className="text-sm leading-5 md:text-base md:leading-6 font-bold text-[#EB5E25]">
                           {item.title}
                         </h3>
                       </div>
                       <div className="flex flex-col gap-1">
 
-                        <p className="text-sm leading-relaxed text-[#0A0A0A]">
+                        <p className="text-sm leading-5 md:text-base md:leading-6 text-[#0A0A0A]">
                           {item.description}
                         </p>
                       </div>

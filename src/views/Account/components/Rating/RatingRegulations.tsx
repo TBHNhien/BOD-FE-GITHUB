@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import RatingTabs, { TabKeyRating } from './compoents/RatingTab'
 import { AnimatePresence, motion } from 'framer-motion'
-import { getRankBackground, getTabByRankName, getTabRankName } from './helper/rating'
+import { getRankBackground, getTabByRankName, getTabRankName, getRankBackgroundLabel } from './helper/rating'
 import { Button } from '@/components/ui/button'
 import { ChevronRight, Gift } from 'lucide-react'
 import ScoreRange from '@/components/ui/score-range'
@@ -98,9 +98,7 @@ const RatingRegulations = () => {
                         >
                             <div
                                 className="inline-flex items-center gap-2 rounded-full px-4 py-2"
-                                style={{
-                                    background: "linear-gradient(to right, #64748B 0%, #60A5FA 100%)",
-                                }}
+                                style={getRankBackgroundLabel(currentRankName)}
                             >
                                 <Image
                                     src={appImages.logoSilver}

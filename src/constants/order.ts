@@ -2,6 +2,7 @@ import { Clock, Package, Truck, CheckCircle } from "lucide-react";
 import { appImages } from "./appInfo";
 import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
 import { getOrderFromStorage } from "@/lib/helper";
+import { TransportItem } from "@/interface/cart";
 
 type StoredOrder = {
   code: number
@@ -141,7 +142,7 @@ export const ORDER_STATUS_UI = {
     icon: appImages.clock,
   },
   [OrderEnum.PROCESSING]: {
-    label: 'Đang xử lý',
+    label: 'Đang soạn hàng',
     color: 'text-[#FE7B2A]',
     bg: 'bg-[#FFF8F5]',
     border: 'border-[#FE7B2A]',
@@ -188,4 +189,14 @@ export const getPurchaseEventName = (status: string) => {
     default:
       return null;
     }
+};
+
+const DEFAULT_TRANSPORT_CODE = 'XanhSM';
+
+export const getDefaultTransport = (methods: TransportItem[]) => {
+  const activeMethods = methods.filter((item) => item.isActive);
+
+  return (
+    activeMethods.find((item) => item.code === DEFAULT_TRANSPORT_CODE) || activeMethods.find((item) => item.isDefault) || activeMethods[0] || null
+  );
 };

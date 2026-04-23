@@ -101,7 +101,7 @@ const MebiEgg = () => {
                             </div>
                         </div>
 
-                        <div className='w-full md:w-[40%] order-1 md:order-2'>
+                        <div className='w-full md:w-[400px] order-1 md:order-2'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.eggFood} 
@@ -116,7 +116,7 @@ const MebiEgg = () => {
                         variants={itemVariants}
                         className='w-full flex flex-col md:flex-row gap-10'
                     >
-                        <div className='w-full md:w-[40%]'>
+                        <div className='w-full md:w-[400px]'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.aboutLabor}
@@ -177,7 +177,7 @@ const MebiEgg = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='w-full md:w-[40%] order-1 md:order-2'>
+                        <div className='w-full md:w-[400px] order-1 md:order-2'>
                             <div className='relative w-full aspect-[400/430]'>
                                 <Image
                                     src={appImages.aboutScience}

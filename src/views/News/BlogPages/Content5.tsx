@@ -2,13 +2,39 @@
 import { appImages } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView';
 import Image from 'next/image'
+import { useLocale } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 
 const Content5 = () => {
   const { isAppWebView } = useAppWebView();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const currentQuery = searchParams.toString();
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
+
   return (
-    <div className={`flex flex-col ${isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
+    <div className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
           <div className="relative aspect-[16/9] w-full ">
+            <Button
+              onClick={handleBackToList}
+              className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+            >
+              <Image 
+                src={appImages.iconBack}
+                alt='icon-back'
+                width={20}
+                height={20}
+                // className="object-cover"         
+              />
+            </Button>
             <Image src={appImages.bannerBlog5} alt={'Mebifarm'} fill priority />
           </div>
     
@@ -17,7 +43,7 @@ const Content5 = () => {
             className="flex flex-col justify-start bg-cover bg-no-repeat [background-position:center_-50px] md:h-[776px] md:justify-between md:pt-[63px] 
                       md:[background-position:center_-150px] 2xl:[background-position:center_-400px]"
           >
-            <div className="p-4 xl:px-[266px]">
+            <div className="p-4 xl:max-w-[1026px] mx-auto">
               <p className="text-center font-bold text-base leading-6 md:text-center md:text-[30px] md:leading-[36px] ">
                 Lần đầu tiên tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM, Mebi Farm
                 đã vinh dự được xướng tên trong danh sách các doanh nghiệp tiêu biểu
@@ -165,6 +191,19 @@ const Content5 = () => {
      
             </div>
           </div>
+
+          <Button 
+            className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+            onClick={handleBackToList}
+          >
+            <Image 
+              src={appImages.iconBack}
+              alt='icon-back'
+              width={16}
+              height={16}
+            />
+            <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+          </Button>                        
         </div>
   )
 }

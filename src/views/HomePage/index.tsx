@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Banner from "./components/Banner";
 import { getBanners } from "@/actions/common";
 import { BannerInterface } from "@/interface/banner";
+import { getApprovedBanners } from "@/lib/banner";
 
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
@@ -28,13 +29,13 @@ export default function HomePage() {
 
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const fetchProducts = useCallback(async (category: string) => {
+  const fetchProducts = useCallback(async (category?: string) => {
     setLoadingProducts(true);
     try {
-      const res =
-        category === 'tat-ca'
-          ? await getProductListSlug(1, 12)
-          : await getProductListSlug(1, 12, category);
+      const normalizedCategory = category?.trim();
+      const res = normalizedCategory
+        ? await getProductListSlug(1, 12, normalizedCategory)
+        : await getProductListSlug(1, 12);
 
       setProducts(res?.data?.items ?? []);
     } catch (error) {
@@ -63,7 +64,8 @@ export default function HomePage() {
     const fetchBanners = async () => {
       try {
         const res = await getBanners();
-        setBanners(res?.data?.items ?? []);
+        const approvedBanners = getApprovedBanners(res?.data?.items ?? []);
+        setBanners(approvedBanners);
       } catch (error) {
         console.log(error);
       } finally {
@@ -125,7 +127,7 @@ export default function HomePage() {
         <div className="flex flex-col gap-10 pt-2 md:pt-6">
           <div className="container-page flex flex-col gap-6">
             {promotions.length > 0 && (
-              <section className="min-h-[600px] md:min-h-[400px] flex flex-col gap-8" id={`promotion-campaign`}>
+              <section className="flex flex-col gap-8" id={`promotion-campaign`}>
                 {promotions.length > 0 &&
                   promotions.map((promotion) => (
                     <PromotionSection
@@ -147,16 +149,17 @@ export default function HomePage() {
                 isDirect
                 isLoading={loadingProducts || !hasTriggeredEgg}
                 data={products}
+                selectedCategorySlug={categorySlug}
                 onChangeCategory={setCategorySlug}
               />
             </section>
 
-            <section
-              id="why-choose-pinky-egg"
-            >
-              <WhyChoosePinky />
-            </section>
           </div>
+          <section
+            id="why-choose-pinky-egg"
+          >
+            <WhyChoosePinky />
+          </section>
         </div>
       </main>
 

@@ -14,28 +14,30 @@ const Content12 = () => {
       bannerRole=""
     >
       <div className="flex flex-col">
-        <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
-          <h1 className="text-xl font-[700] uppercase leading-7 md:text-[36px] md:font-extrabold md:leading-10">
-            TRỨNG PINKY – MINH BẠCH TỪ NÔNG TRẠI ĐẾN BÀN ĂN
+        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
+          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
+            Trứng Pinky - Minh bạch từ nông trại đến bàn ăn
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className='md:w-6 md:h-6 w-4 h-4'
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="md:text-sm text-xs md:leading-5 leading-4 text-[#737373]">
-                Tháng 8 27, 2025
-              </span>
+              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
             </div>
             <div className="flex items-center gap-1">
-              <Image
-                src={appImages.iconUser}
+              <Image 
+                src={appImages.iconUser} 
                 alt="role"
-                className='md:w-6 md:h-6 w-4 h-4'
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="md:text-sm text-xs md:leading-5 leading-4 text-[#737373]">Admin</span>
+              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
             </div>
           </div>
         </div>
@@ -43,7 +45,7 @@ const Content12 = () => {
         <div className="flex flex-col gap-4 p-4 md:p-8 md:gap-8">
           <div className="flex flex-col gap-4 md:gap-6">
             <div className="w-full border-l-2 border-[#EB5E25] px-3 md:border-l-4 md:pl-6">
-              <p className="md:text-base text-[#EB5E25] text-lg italic md:leading-6 leading-7 font-bold">
+              <p className="md:text-base text-[#EB5E25] text-sm italic md:leading-6 leading-5 font-bold">
                 Trong bối cảnh thị trường thực phẩm đang đối mặt với nhiều vấn đề về an toàn và nguồn gốc, trứng Pinky của Mebi Farm ra đời với sứ mệnh mang đến cho người tiêu dùng sự yên tâm tuyệt đối. Điểm khác biệt lớn nhất của Pinky nằm ở sự minh bạch - mỗi quả trứng không chỉ chứa dinh dưỡng thuần khiết mà còn là minh chứng rõ ràng cho quy trình sản xuất chuẩn mực, có thể truy xuất đến từng lô gà đẻ.
               </p>
             </div>
@@ -63,7 +65,7 @@ const Content12 = () => {
                 Hệ thống chăn nuôi chuẩn mực tại Mebi Farm
               </h2>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-1 md:gap-6 text-center">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-1 text-center">
                 {/* card 1 */}
                 <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
                   <div className="flex items-center gap-2">

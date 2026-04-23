@@ -21,11 +21,11 @@ interface Props {
 const ALL_CATEGORY: CategoryItem = {
   id: 0,
   name: "Tất cả sản phẩm",
-  slug: "tat-ca",
+  slug: "",
 };
 
 export default function MobileCategoryFilterSheet(props: Props) {
-  const { open, selectedSlugs = ["tat-ca"], onClose, onApply } = props;
+  const { open, selectedSlugs = [], onClose, onApply } = props;
   const { data: response } = useGetApiCategoryQuery();
 
   const categories = useMemo(() => {
@@ -49,16 +49,16 @@ export default function MobileCategoryFilterSheet(props: Props) {
   }, [open, selectedSlugs]);
 
   const handleReset = () => {
-    setTempSlugs(["tat-ca"]);
+    setTempSlugs([]);
   };
 
   const handleToggleCategory = (category: CategoryItem) => {
-    if (category.slug === "tat-ca") {
-      setTempSlugs(["tat-ca"]);
+    if (!category.slug) {
+      setTempSlugs([]);
       return;
     }
 
-    const nextSet = new Set(tempSlugs.filter((item) => item !== "tat-ca"));
+    const nextSet = new Set(tempSlugs);
     if (nextSet.has(category.slug)) {
       nextSet.delete(category.slug);
     } else {
@@ -66,16 +66,17 @@ export default function MobileCategoryFilterSheet(props: Props) {
     }
 
     const nextSlugs = Array.from(nextSet);
-    setTempSlugs(nextSlugs.length > 0 ? nextSlugs : ["tat-ca"]);
+    setTempSlugs(nextSlugs);
   };
 
   const handleApply = () => {
-    const normalizedSlugs =
-      tempSlugs.length === 0 || tempSlugs.includes("tat-ca") ? ["tat-ca"] : tempSlugs;
     const nameLookup = new Map(categories.map((item) => [item.slug, item.name]));
-    const normalizedNames = normalizedSlugs.map((slug) => nameLookup.get(slug) ?? slug);
+    const normalizedNames =
+      tempSlugs.length === 0
+        ? [ALL_CATEGORY.name]
+        : tempSlugs.map((slug) => nameLookup.get(slug) ?? slug);
 
-    onApply(normalizedSlugs, normalizedNames);
+    onApply(tempSlugs, normalizedNames);
     onClose();
   };
 
@@ -115,8 +116,8 @@ export default function MobileCategoryFilterSheet(props: Props) {
             <div className="flex flex-col gap-4">
               {categories.map((category) => {
                 const checked =
-                  category.slug === "tat-ca"
-                    ? tempSlugs.includes("tat-ca") || tempSlugs.length === 0
+                  !category.slug
+                    ? tempSlugs.length === 0
                     : tempSlugs.includes(category.slug);
 
                 return (

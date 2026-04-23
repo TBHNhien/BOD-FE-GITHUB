@@ -16,30 +16,30 @@ const Content17 = () => {
       bannerRole=""
     >
       <div className="flex flex-col text-justify">
-        <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
-          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
+        <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
+          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10 text-start">
             Cận cảnh khu chăn nuôi hơn 1 triệu gà đẻ của Mebi Farm
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Tháng 8 27, 2025
-              </span>
+              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
             </div>
             <div className="flex items-center gap-1">
-              <Image
-                src={appImages.iconUser}
+              <Image 
+                src={appImages.iconUser} 
                 alt="role"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Admin
-              </span>
+              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ const Content17 = () => {
 
             <div className="flex flex-col items-center gap-2 md:gap-4">
               <Image src={appImages.image2Blog17} alt="Image 1" />
-              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
+              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                 Bên ngoài khu chăn nuôi gà hậu bị của Mebi Farm
               </p>
             </div>
@@ -85,7 +85,7 @@ const Content17 = () => {
                 alt="Image 1"
                 className="rounded-lg"
               />
-              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
+              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                 Khu chăn nuôi gà đẻ trứng Mebi Farm được đầu tư đồng bộ, hiện
                 đại
               </p>
@@ -105,7 +105,7 @@ const Content17 = () => {
 
             <div className="flex flex-col gap-2 overflow-hidden rounded-lg md:gap-4">
               <Image src={appImages.image4Blog17} alt="Image 1" className="" />
-              <p className="text-center text-sm leading-5">
+              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                 Khu lọc hoàn khoáng bên trong trại gà hậu bị
               </p>
             </div>
@@ -151,7 +151,7 @@ const Content17 = () => {
                 alt="Image 1"
                 className="h-[100%] rounded-lg object-cover"
               />
-              <p className="text-center text-sm leading-5">
+              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                 Hệ thống chuồng trại hiện đại, tự động
               </p>
             </div>
@@ -174,14 +174,14 @@ const Content17 = () => {
                 alt="Image 1"
                 className="rounded-lg"
               />
-              <p className="text-center text-sm leading-5 md:text-base md:leading-6">
+              <p className="text-center text-xs leading-4 md:text-sm md:leading-5">
                 Bà Lâm Thúy Ái ( mặc áo dài) giới thiệu cho khách tham quan về
                 hệ thống máy móc bên trong trang trại
               </p>
             </div>
 
             <div className="flex flex-col gap-2 md:flex-row md:gap-4">
-              <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 md:text-base md:leading-6 text-sm leading-5">
                 <p>
                   Trang trại sử dụng hệ thống làm mát bằng tấm cooling pad và
                   quạt hút công suất lớn, duy trì nhiệt độ ổn định từ 26 đến 28
