@@ -32,7 +32,7 @@ export default function AffiliateMain() {
     resolver: zodResolver(affiliateFormSchema),
     defaultValues: {
       links: [],
-      fullName: '',
+      // fullName: '',
       email: '',
       otp: '',
       agreeTerms: false,
@@ -54,12 +54,16 @@ export default function AffiliateMain() {
 
   const onSubmit = async(data: AffiliateFormValues) => {
     try {
-      const res = await dispatch(registerCollaborators(data));
+      const submitData = {
+        ...data,
+        fullName: user?.fullName || ''
+      };
+      const res = await dispatch(registerCollaborators(submitData));
       if(res){
         router.push('/affiliate-program/congratulations')
       }
     } catch (error) {
-      console.log(error)
+      showCustomToast({ message: error, type: 'error' });
     }    
   };
 
@@ -70,12 +74,12 @@ export default function AffiliateMain() {
     }
   };
 
-  const watchedFullName = methods.watch('fullName') ?? '';
+  // const watchedFullName = methods.watch('fullName') ?? '';
   const watchedEmail = methods.watch('email') ?? '';
   const watchedOtp = methods.watch('otp') ?? '';
   const watchedAgree = methods.watch('agreeTerms') ?? false;
 
-  const isFormComplete = (watchedFullName ?? '').trim().length > 0 && (watchedEmail ?? '').trim().length > 0 && (watchedOtp ?? '').trim().length > 0 && watchedAgree === true;
+  const isFormComplete = (watchedEmail ?? '').trim().length > 0 && (watchedOtp ?? '').trim().length > 0 && watchedAgree === true;
   return (
     <div className='w-full bg-[#FFF8F5] py-3'>
       <div className='container-page py-3 flex flex-col gap-3'>

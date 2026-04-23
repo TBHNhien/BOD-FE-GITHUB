@@ -275,6 +275,7 @@ import circleHelpOrange from "@/public/images/icon/CircleHelpOrange.png";
 import letterSuccess from "@/public/images/icon/letterSuccess.png";
 import iconPlusAddress from "@/public/images/icon/cart/iconPlus.png";
 import rotateCw from "@/public/images/icon/cart/rotateCw.png";
+import badge from "@/public/images/icon/cart/badge.png";
 import circleX from "@/public/images/icon/cart/circleX.png";
 import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
@@ -585,6 +586,7 @@ const appImages = {
     data5,
     iconPlusAddress,
     rotateCw,
+    badge,
     circleX,
     clock,
     checked,
