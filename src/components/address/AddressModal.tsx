@@ -13,6 +13,7 @@ import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
 import { saveAddressToStorage, saveGuestAddressesToStorage } from "@/lib/helper";
 import { getProfile } from "@/redux/store/slices/auth/auth.action";
+import { setGuestAddress } from "@/redux/store/slices/auth/authSlice.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SelectViewport } from "@radix-ui/react-select";
@@ -35,8 +36,6 @@ import {
 } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
-import AddressMap from "./AddressMap";
-import { setGuestAddress } from "@/redux/store/slices/auth/authSlice.reducer";
 
 interface Props {
   isOpen: boolean;
@@ -490,49 +489,46 @@ export default function AddressModal(props: Props) {
                                                 )}
                                             />
                                             <FormField
-  control={form.control}
-  name="address"
-  render={({ field, fieldState }) => (
-    <FormItem>
-      <FormControl>
-        <div className="space-y-2">
-          <div className="relative">
-            <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2">
-              <Image
-                src={appImages.iconMapPinBlur}
-                alt="map-pin"
-                width={16}
-                height={16}
-              />
-            </div>
-
-            <Input
-              {...field}
-              maxLength={255}
-              disabled={!selectedCityId || !selectedWard}
-              placeholder="Số nhà, tên đường..."
-              className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
-              ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
-            />
-          </div>
-
-          <AddressMap
-            value={field.value}
-            province={form.watch("city")}
-            ward={form.watch("ward")}
-            disabled={!selectedCityId || !selectedWard}
-            onSelect={({ lat, lng, fullAddress }) => {
-              field.onChange(fullAddress);
-              console.log({ lat, lng });
-              // setSelectedLocation({ lat, lng });
-            }}
-          />
-        </div>
-      </FormControl>
-      <FormMessage />
-    </FormItem>
-  )}
-/>
+                                                control={form.control}
+                                                name="address"
+                                                render={({ field, fieldState }) => (
+                                                    <FormItem>
+                                                        <FormControl>
+                                                            <div className="space-y-2">
+                                                                <div className="relative">
+                                                                    <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2">
+                                                                        <Image
+                                                                            src={appImages.iconMapPinBlur}
+                                                                            alt="map-pin"
+                                                                            width={16}
+                                                                            height={16}
+                                                                        />
+                                                                    </div>
+                                                                    <Input
+                                                                        {...field}
+                                                                        maxLength={255}
+                                                                        disabled={!selectedCityId || !selectedWard}
+                                                                        placeholder="Số nhà, tên đường..."
+                                                                        className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                        ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
+                                                                    />
+                                                                </div>
+                                                                {/* <AddressMap
+                                                                    value={field.value}
+                                                                    province={form.watch("city")}
+                                                                    ward={form.watch("ward")}
+                                                                    disabled={!selectedCityId || !selectedWard}
+                                                                    onSelect={({ lat, lng, fullAddress }) => {
+                                                                        field.onChange(fullAddress);
+                                                                        console.log({ lat, lng });
+                                                                    }}
+                                                                /> */}
+                                                            </div>
+                                                        </FormControl>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
                                         </div>
                                         {isAuth && (
                                             <FormField
