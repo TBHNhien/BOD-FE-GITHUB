@@ -212,7 +212,6 @@ const Content10 = () => {
             <div>
               <p className="flex justify-center text-center text-sm font-bold leading-5 text-[#EB5E25] md:text-base md:leading-6">
                 MEBI FARM HÂN HẠNH ĐÓN TIẾP QUÝ KHÁCH HÀNG VÀ ĐỐI TÁC CÙNG ĐỒNG HÀNH VÌ MỘT NGÀNH CHĂN NUÔI AN TOÀN - BỀN VỮNG!
-                VỮNG!
               </p>
             </div>
           </div>

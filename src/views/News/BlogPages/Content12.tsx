@@ -63,7 +63,7 @@ const Content12 = () => {
                 Hệ thống chăn nuôi chuẩn mực tại Mebi Farm
               </h2>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-1 md:gap-6 text-center">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-1 text-center">
                 {/* card 1 */}
                 <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-[#EB5E25] bg-white p-4">
                   <div className="flex items-center gap-2">
