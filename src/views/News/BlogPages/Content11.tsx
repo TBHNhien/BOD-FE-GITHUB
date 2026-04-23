@@ -14,25 +14,30 @@ const Content11 = () => {
       bannerTime=""
       bannerRole=""
     >
-      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-4 md:gap-4 md:p-8">
+      <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
         <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
           Trứng gà chăn nuôi chất lượng cao, khác biệt và an toàn
         </h1>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <div className="flex items-center gap-1">
             <Image
               src={appImages.iconCalendarDays}
               alt="time"
-              width={24}
-              height={24}
+              width={20}
+              height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
             />
-            <span className="text-sm leading-5 text-[#737373]">
-              Tháng 8 27, 2025
-            </span>
+            <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
           </div>
           <div className="flex items-center gap-1">
-            <Image src={appImages.iconUser} alt="role" width={24} height={24} />
-            <span className="text-sm leading-5 text-[#737373]">Admin</span>
+            <Image 
+              src={appImages.iconUser} 
+              alt="role"
+              width={20}
+              height={20}
+              className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
+            />
+            <span className="text-xs md:text-sm text-[#737373]">Admin</span>
           </div>
         </div>
       </div>
@@ -71,7 +76,7 @@ const Content11 = () => {
               biệt và an toàn
             </p>
 
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rotate-180 bg-white text-[#EB5E25]">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-white text-[#EB5E25]">
               <Image
                 src={appImages.iconQuote2Blog11}
                 alt="Quote"

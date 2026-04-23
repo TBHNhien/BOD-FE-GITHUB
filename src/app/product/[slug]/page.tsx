@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       data?.basicInfo?.imageUrl ||
       siteConfig.ogImage
 
-    const title = productName ? `${productName} | MebiFarm` : 'Sản phẩm | MebiFarm'
+    const title = productName ? `${productName}` : 'Sản phẩm'
 
     return {
       title,
@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   } catch {
     return {
-      title: 'Sản phẩm | MebiFarm',
+      title: 'Sản phẩm',
       description: 'Khám phá sản phẩm chất lượng tại MebiFarm.',
       keywords: [
         'MebiFarm',

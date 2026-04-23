@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Account",
+    title: "Tài khoản",
     description: 'MebiFarm Account',
     keywords: ["mebifarm, account, information"],
   };

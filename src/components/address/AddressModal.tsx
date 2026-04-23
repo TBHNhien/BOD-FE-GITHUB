@@ -13,6 +13,7 @@ import { useProvinces } from "@/hook/useProvinces";
 import { useWards } from "@/hook/useWards";
 import { saveAddressToStorage, saveGuestAddressesToStorage } from "@/lib/helper";
 import { getProfile } from "@/redux/store/slices/auth/auth.action";
+import { setGuestAddress } from "@/redux/store/slices/auth/authSlice.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SelectViewport } from "@radix-ui/react-select";
@@ -208,6 +209,7 @@ export default function AddressModal(props: Props) {
             ward: data.ward,
         }
         saveGuestAddressesToStorage(payload);
+        dispatch(setGuestAddress(payload));
         showCustomToast({
             message: "Thêm địa chỉ thành công",
             type: "success",
@@ -492,48 +494,42 @@ export default function AddressModal(props: Props) {
                                                 render={({ field, fieldState }) => (
                                                     <FormItem>
                                                         <FormControl>
-                                                            <div className="relative">
-                                                                <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2">
-                                                                    <Image
-                                                                        src={appImages.iconMapPinBlur}
-                                                                        alt="map-pin"
-                                                                        width={16}
-                                                                        height={16}
+                                                            <div className="space-y-2">
+                                                                <div className="relative">
+                                                                    <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2">
+                                                                        <Image
+                                                                            src={appImages.iconMapPinBlur}
+                                                                            alt="map-pin"
+                                                                            width={16}
+                                                                            height={16}
+                                                                        />
+                                                                    </div>
+                                                                    <Input
+                                                                        {...field}
+                                                                        maxLength={255}
+                                                                        disabled={!selectedCityId || !selectedWard}
+                                                                        placeholder="Số nhà, tên đường..."
+                                                                        className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
+                                                                        ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
                                                                 </div>
-
-                                                                <Input
-                                                                    {...field}
-                                                                    maxLength={255}
+                                                                {/* <AddressMap
+                                                                    value={field.value}
+                                                                    province={form.watch("city")}
+                                                                    ward={form.watch("ward")}
                                                                     disabled={!selectedCityId || !selectedWard}
-                                                                    placeholder="Số nhà, tên đường..."
-                                                                    className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
-                                                                    ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
-                                                                />
-                                                             </div>
+                                                                    onSelect={({ lat, lng, fullAddress }) => {
+                                                                        field.onChange(fullAddress);
+                                                                        console.log({ lat, lng });
+                                                                    }}
+                                                                /> */}
+                                                            </div>
                                                         </FormControl>
                                                         <FormMessage />
                                                     </FormItem>
                                                 )}
                                             />
                                         </div>
-                                        {/* <div className="w-full h-[180px] border rounded-[8px] flex items-center justify-center text-sm mt-2 text-gray-400">
-                                            Google Map placeholder
-                                        </div> */}
-                                        {/* <div className="w-full h-[180px] mt-2 rounded-[8px] overflow-hidden border">
-                                            <iframe
-                                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5638325668563!2d106.64004683589143!3d10.801532929945836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175294fdbd4ec47%3A0x46625174622ebe83!2zRS5Ub3duIDMsIMSQLiDhuqRwIELhuq9jLCBUw6JuIELDrG5oLCBI4buTIENow60gTWluaCA3MDAwMDAsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1773982855428!5m2!1svi!2s"
-                                                width="100%"
-                                                height="100%"
-                                                style={{ border: 0 }}
-                                                allowFullScreen
-                                                loading="lazy"
-                                                referrerPolicy="no-referrer-when-downgrade"
-                                                title="Google Map"
-                                                className="w-full h-full"
-                                            />
-                                        </div> */}
-                                        {/* <AddressMap /> */}
                                         {isAuth && (
                                             <FormField
                                                 control={form.control}

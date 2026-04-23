@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site'
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/privacy-policy`
-  const title = 'Chính sách bảo mật | MebiFarm'
+  const title = 'Chính sách bảo mật'
   const description = 'Chính sách bảo mật của MebiFarm. Tìm hiểu cách chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn khi sử dụng dịch vụ.'
   return {
     title,
