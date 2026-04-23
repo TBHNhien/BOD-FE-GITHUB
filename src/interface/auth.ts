@@ -45,6 +45,13 @@ export interface User {
   defaultPaymentMethod?: DefaultPaymentMethod
 }
 
+export interface AddressTamp {
+  address: string
+  fullAddress: string
+  province: string
+  ward: string
+}
+
 export interface Rank {
   nextRank?: RankDetail | null
   currentRank?: RankDetail | null

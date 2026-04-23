@@ -53,13 +53,7 @@ import {
 } from './schema';
 import CustomerInfoForm from './component/CustomerInfoForm';
 import SpinLoader from '@/components/loading/SpinLoader';
-
-type GuestAddress = {
-  fullAddress?: string;
-  address?: string;
-  province?: string;
-  ward?: string;
-};
+import { AddressTamp } from '@/interface/auth';
 
 const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -70,6 +64,7 @@ const Checkout = () => {
 
   const user = useSelector((state: RootState) => state.auth.user);
   const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
+  const addressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
@@ -144,10 +139,11 @@ const Checkout = () => {
   const currentProducts = currentData?.products ?? [];
   const currentVoucher = currentData?.voucher ?? null;
 
-  const guestAddress = useMemo<GuestAddress | null>(() => {
-    if (user) return null;
-    return getGuestAddressFromStorage();
-  }, [user]);
+  const guestAddress = useMemo<AddressTamp | null>(() => {
+    if (user) 
+      return null;
+    return addressTamp;
+  }, [user, addressTamp]);
 
   const resolvedAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
   useEffect(() => {
