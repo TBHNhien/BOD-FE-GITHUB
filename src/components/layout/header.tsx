@@ -4,17 +4,16 @@ import { getProductList } from "@/actions/product";
 import { appImages } from "@/constants/appInfo";
 import { useDebounce } from "@/hook/useDebounce";
 import { useIsMobile } from "@/hook/useIsMobile";
-import { User } from "@/interface/auth";
+import { AddressTamp, User } from "@/interface/auth";
 import { ProductInterface } from "@/interface/product";
-import { getGuestAddressFromStorage, getSelectedAddress } from "@/lib/helper";
 import { logoutUser } from "@/redux/store/slices/auth/auth.action";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
-import { Bell, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import AddressModal from "../address/AddressModal";
@@ -22,7 +21,6 @@ import UpdateAddressModal from "../address/UpdateAddressModal";
 import UserMenu from "../auth/UserMenu";
 import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
-import { useSearchParams } from "next/navigation";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -43,6 +41,7 @@ export default function Header() {
   const debounce = useDebounce(value, 300);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
+  const addressTamp: AddressTamp = useSelector((state:RootState) => state.auth.guestAddress);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
 
   const searchParams = useSearchParams();
@@ -51,17 +50,14 @@ export default function Header() {
 
   const isAppView = fromApp && !!platform;
   const total = cartItem.length;
-  const address = getSelectedAddress();
 
   useEffect(() => {
     if (auth) {
       setGuestAddress(null);
       return;
     }
-
-    const localAddress = getGuestAddressFromStorage();
-    setGuestAddress(localAddress);
-  }, [auth, openAddressModal, openUpdateAddressModal]);
+    setGuestAddress(addressTamp);
+  }, [auth, openAddressModal, openUpdateAddressModal, addressTamp]);
 
   const handleShowModalLogin = () => {
     dispatch(openLogin());
@@ -147,7 +143,6 @@ export default function Header() {
   }
 
   const displayAddress = !!auth ? auth?.defaultAddress : guestAddress;
-  console.log(displayAddress)
   return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">

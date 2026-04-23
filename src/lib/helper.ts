@@ -8,6 +8,7 @@ import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type
 import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
+import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
 
 export function infoTotalTable(
   page: number,
@@ -413,20 +414,20 @@ export const loadStateFromLocalStorage = () => {
   if (typeof window === "undefined") return undefined;
 
   try {
-    const authRaw = localStorage.getItem("auth");
+    const addressRaw = localStorage.getItem(GUEST_ADDRESS_STORAGE_KEY);
 
-    if (!authRaw) return undefined;
-
-    const auth = JSON.parse(authRaw);
-
-    if (auth.expiry && Date.now() > auth.expiry) {
-      localStorage.removeItem("auth");
+    if (!addressRaw) 
       return undefined;
-    }
+
+    const guestAddress = JSON.parse(addressRaw);
 
     return {
       auth: {
-        ...auth.value,
+        ...initialState,
+        guestAddress: {
+          ...initialState.guestAddress,
+          ...guestAddress,
+        },
       },
     };
   } catch (e) {
