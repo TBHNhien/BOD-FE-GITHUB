@@ -1,20 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { getProductListSlug } from '@/actions/product';
-import { appImages } from '@/constants/appInfo';
-import { SORT_TAGS } from '@/constants/data';
-import { useIsMobile } from '@/hook/useIsMobile';
-import { ProductInterface } from '@/interface/product';
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import { Button } from '@/components/ui/button';
 import CategoryFilter from '@/components/categoryFilter/CategoryFilter';
 import MobileCategoryFilterSheet from '@/components/categoryFilter/MobileCategoryFilterSheet';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductCard from '@/components/products/ProductCard';
 import TagSelector from '@/components/tag/TagSelector';
+import { Button } from '@/components/ui/button';
+import { appImages } from '@/constants/appInfo';
+import { SORT_TAGS } from '@/constants/data';
+import { useIsMobile } from '@/hook/useIsMobile';
+import { ProductInterface } from '@/interface/product';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 interface Props {
     categoryParam?: string
     keywordParam?: string
@@ -33,14 +33,12 @@ const ProductList = (props: Props) => {
     const currentSort = searchParams.get("sort");
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const isMobile = useIsMobile();
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
     const normalizedCategorySlugs = useMemo(() => {
       if (!categoryParam?.trim()) return []
 
-      const arr = categoryParam
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean)
+      const arr = categoryParam.split(',').map((item) => item.trim()).filter(Boolean)
 
       return arr.length > 0 ? arr : []
     }, [categoryParam])
@@ -115,17 +113,43 @@ const ProductList = (props: Props) => {
                 );
                 return merged;
             });
-        } catch (error) {
-            console.error("Fetch products failed:", error);
-        } finally {
-            isFetchingRef.current = false;
-            setLoading(false);
-        }
-    },
-    [categoryApiParam, keyword, productTag]
-  );
+            } catch (error) {
+                console.error("Fetch products failed:", error);
+            } finally {
+                isFetchingRef.current = false;
+                setLoading(false);
+            }
+        },
+        [categoryApiParam, keyword, productTag]
+    );
 
+    useEffect(() => {
+        const target = loadMoreRef.current;
+        if (!target) 
+            return;
 
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const first = entries[0];
+
+                if (first.isIntersecting && hasMore && !loading && !isFetchingRef.current) {
+                    fetchProducts({
+                    pageParam: page + 1,
+                    append: true,
+                    });
+                }
+            },
+            {
+                root: null,
+                rootMargin: "300px",
+                threshold: 0,
+            }
+        );
+        observer.observe(target);
+        return () => {
+            observer.disconnect();
+        };
+    }, [hasMore, loading, page, fetchProducts]);
     useEffect(() => {
         if (keyword) {
             setCategoryName(`${decodeSlugLabel(keyword)}`);
@@ -237,7 +261,7 @@ const ProductList = (props: Props) => {
                             </div>
                             <ProductCard
                                 data={products}
-                                showSeeMore
+                                showSeeMore={false}
                                 onSeeMore={handleSeeMore}
                                 hasMore={hasMore}
                                 isLoading={loading}
@@ -247,6 +271,12 @@ const ProductList = (props: Props) => {
                                 imageHeight={224}
                                 showTotal={false}
                             />
+                            <div ref={loadMoreRef} className="h-8" />
+                            {loading && products.length > 0 && (
+                                <p className="text-center text-sm text-[#737373] py-3">
+                                    Đang tải...
+                                </p>
+                            )}
                         </div>
                     </div>
                 </div>
