@@ -28,7 +28,7 @@
 
 .swiper-slide-prev .home-banner-slide-card,
 .swiper-slide-next .home-banner-slide-card {
-  opacity: 1;
+  opacity: 0.5;
 }
 
 .custom-pagination .swiper-pagination-bullet {
