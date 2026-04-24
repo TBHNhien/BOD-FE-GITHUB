@@ -328,18 +328,20 @@ const OrderDetail = (props: Props) => {
                                 <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
                                 <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
                             </div>
-                            <div className='w-full flex justify-between items-end'>
-                                <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
-                                <div className='flex gap-2'>
-                                    <Image 
-                                        src={appImages.lllustrations}
-                                        alt='lllustrations'
-                                        width={24.37}
-                                        height={24.37}
-                                    />
-                                    <p className='text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                            {user && (
+                                <div className='w-full flex justify-between items-end'>
+                                    <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
+                                    <div className='flex gap-2'>
+                                        <Image 
+                                            src={appImages.lllustrations}
+                                            alt='lllustrations'
+                                            width={24.37}
+                                            height={24.37}
+                                        />
+                                        <p className='text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                         </div>
                     </div>
                 </div>
