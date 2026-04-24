@@ -39,8 +39,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     ? `${siteConfig.url.base}/product-list?${query.toString()}`
     : `${siteConfig.url.base}/product-list`
 
-  const title = `${metadataLabel} | Trứng sạch, nông sản chất lượng từ MebiFarm`
-  const description = `Khám phá danh sách sản phẩm ${metadataLabel} tại MebiFarm. Chuyên cung cấp trứng sạch, Pinky Egg, thực phẩm nông nghiệp chất lượng, an toàn và tiện lợi cho gia đình bạn.`
+  const title = `Danh Sách Sản Phẩm Mebifarm | Trứng sạch, nông sản chất lượng từ MebiFarm`
+  const description = `Khám phá danh sách sản phẩm tại MebiFarm. Chuyên cung cấp trứng sạch, Pinky Egg, thực phẩm nông nghiệp chất lượng, an toàn và tiện lợi cho gia đình bạn.`
 
   const keywords = [
     'MebiFarm',
@@ -102,5 +102,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function Home({ searchParams }: PageProps) {
-  return <ProductList categoryParam={searchParams?.category} keywordParam={searchParams?.kw} />
+  return <ProductList 
+    categoryParam={searchParams?.category} 
+    keywordParam={searchParams?.kw} 
+  />
 }
