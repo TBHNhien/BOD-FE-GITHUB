@@ -336,6 +336,7 @@ const OrderDetail = (props: Props) => {
                                         alt='lllustrations'
                                         width={24.37}
                                         height={24.37}
+                                        className='shrink-0 w-6 h-6 self-center'    
                                     />
                                     <p className='text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
                                 </div>

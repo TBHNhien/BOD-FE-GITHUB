@@ -244,7 +244,7 @@ const Content9 = () => {
 
           <div className="flex w-full flex-col gap-4 lg:flex-1">
             <div className="flex flex-col justify-center p-6 text-justify lg:flex-1">
-              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-[40px] font-bold leading-none text-transparent md:text-[100px]">
+              <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-[40px] font-bold leading-[55px] text-transparent md:text-[100px]">
                 &ldquo;
               </p>
               <p className="bg-[linear-gradient(180deg,#7EF355_-31.32%,#28A1CF_100%)] bg-clip-text font-avo text-base leading-6 text-transparent md:text-[23px] md:leading-9 uppercase">

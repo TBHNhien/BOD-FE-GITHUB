@@ -145,7 +145,7 @@ const ProductList = (props: Props) => {
 
     useEffect(() => {
         setCrumb({
-            name: categoryName,
+            name: "Danh sách sản phẩm ",
             pathname: "",
         })
     }, [categoryName, setCrumb])

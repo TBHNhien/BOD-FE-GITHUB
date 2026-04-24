@@ -126,7 +126,7 @@ export default function HomePage() {
         </section>
         <div className="flex flex-col gap-10 pt-2 md:pt-6">
           <div className="container-page flex flex-col gap-6">
-            {promotions.length > 0 && (
+            {/* {promotions.length > 0 && (
               <section className="flex flex-col gap-8" id={`promotion-campaign`}>
                 {promotions.length > 0 &&
                   promotions.map((promotion) => (
@@ -136,7 +136,7 @@ export default function HomePage() {
                     />
                 ))}
               </section>
-            )}
+            )} */}
             <section
               id="product-egg"
               ref={sectionRef}

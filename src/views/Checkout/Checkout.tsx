@@ -92,7 +92,6 @@ const Checkout = () => {
 
   const isBuyNow = searchParams.get('type') === OrderType;
   const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
-
   const form = useForm<CheckoutCustomerFormValues>({
     resolver: zodResolver(checkoutCustomerSchema),
     defaultValues: {
@@ -457,8 +456,8 @@ const Checkout = () => {
         });
         return;
       }
-
-      setUrlLink(`https://img.vietqr.io/image/ICB-112807788888-compact2.png?amount=${finalPrice}&addInfo=Thanh+toan+don+hang+Mebifarm&accountName=CONG+TY+CO+PHAN+MEBI+FARM`);
+      const price = isBuyNow ? cartBuyNow.finalPrice : finalPrice;
+      setUrlLink(`https://img.vietqr.io/image/ICB-112807788888-compact2.png?amount=${price}&addInfo=Thanh+toan+don+hang+Mebifarm&accountName=CONG+TY+CO+PHAN+MEBI+FARM`);
       setShowPaymentModal(true);
     })();
   };
