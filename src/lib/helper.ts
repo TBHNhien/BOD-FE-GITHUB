@@ -510,14 +510,16 @@ export const getDiscountLabel = (voucher: Coupon) => {
   return '--'
 }
 
-export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000}: {
+export const calculateOrderPoint = ({total, bonusPointPercentage = 1, ratio = 1000, voucherDiscount = 0,}: {
   total: number;
   bonusPointPercentage?: number;
   ratio?: number;
+  voucherDiscount?: number
 }) => {
   if (!total || total <= 0 || ratio <= 0) 
     return 0;
-  const rawPoint = (total / ratio) * bonusPointPercentage;
+  const finalTotal = Math.max(total - voucherDiscount, 0);
+  const rawPoint = (finalTotal / ratio) * bonusPointPercentage;
   return Math.floor(rawPoint);
 };
 

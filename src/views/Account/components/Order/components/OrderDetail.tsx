@@ -103,13 +103,13 @@ const OrderDetail = (props: Props) => {
     const subtotal = order?.items?.reduce((sum, item) => {
         return sum + getFinalLinePrice(item);
     }, 0) ?? 0;
-
     const voucherDiscount = Number(order?.voucher?.amount || 0);
     const shippingFee = Number(order?.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
 
     const earnedPoint = calculateOrderPoint({
         total: subtotal,
+        voucherDiscount: order?.voucher ? order.voucher.amount : 0,
         bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
     useEffect(() => {
