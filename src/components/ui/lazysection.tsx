@@ -1,49 +1,65 @@
 'use client'
 
-import { useEffect, useRef, useState, ReactNode } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
 
 interface LazySectionProps {
     children: ReactNode
     placeholderHeight?: number
     rootMargin?: string
     className?: string
+    eager?: boolean
 }
 
-const LazySection = (props: LazySectionProps) => {
-    const { children, placeholderHeight = 600, rootMargin = '300px', className = '' } = props;
-    const ref = useRef<HTMLDivElement | null>(null);
-    const [isVisible, setIsVisible] = useState(false);
+export default function LazySection(props: LazySectionProps) {
+    const {
+        children,
+        placeholderHeight = 600,
+        rootMargin = '800px 0px',
+        className = '',
+        eager = false,
+    } = props;
+    const ref = useRef<HTMLDivElement | null>(null)
+    const [isVisible, setIsVisible] = useState(eager)
 
     useEffect(() => {
-        const el = ref.current;
+        if (isVisible) 
+            return
 
-        if(!el)
-            return;
+        const el = ref.current
+        if (!el) 
+            return
 
         const handleForceRender = () => {
-            setIsVisible(true);
-        };
+            setIsVisible(true)
+        }
 
-        window.addEventListener('render-sections', handleForceRender);
+        window.addEventListener('render-sections', handleForceRender)
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if(entry.isIntersecting){
+                if (entry?.isIntersecting) {
                     setIsVisible(true)
                     observer.disconnect()
                 }
             },
-            {rootMargin}
+            {
+                root: null,
+                rootMargin,
+                threshold: 0,
+            }
         )
+
         observer.observe(el)
-        return () => observer.disconnect();
-    }, [rootMargin])
+
+        return () => {
+            observer.disconnect()
+            window.removeEventListener('render-sections', handleForceRender)
+        }
+    }, [isVisible, rootMargin])
 
     return (
-        <div className={className} ref={ref}>
-            {isVisible ? children : <div style={{ minHeight: placeholderHeight }}/>}
+        <div ref={ref} className={className}>
+            {isVisible ? children : <div style={{ minHeight: placeholderHeight }} />}
         </div>
     )
 }
-
-export default LazySection

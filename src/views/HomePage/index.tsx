@@ -145,7 +145,7 @@ export default function HomePage() {
                 title="Egg Gallery"
                 showTag
                 skeleton={12}
-                showSeeMore
+                showSeeMore={false}
                 isDirect
                 isLoading={loadingProducts || !hasTriggeredEgg}
                 data={products}

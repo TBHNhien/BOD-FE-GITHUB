@@ -180,13 +180,13 @@ const ProductCard = (props: Props) => {
                             </div>
                         ))}
                         </div>
-                        {isRefetching && (
+                        {/* {isRefetching && (
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <div className="px-3 py-1.5 rounded-md bg-white/90 shadow text-sm text-[#737373]">
                                     Đang tải...
                                 </div>
                             </div>
-                        )}
+                        )} */}
                     </>
                 )}
             </div>
