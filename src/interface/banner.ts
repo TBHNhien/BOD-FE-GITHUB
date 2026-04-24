@@ -11,6 +11,7 @@ export interface BannerInterface {
   mobileAppImageUrlEn: string
   deepLink: string
   code: string
+  promotionSlug: any
   description: string
   clickCount: number
   order: number
