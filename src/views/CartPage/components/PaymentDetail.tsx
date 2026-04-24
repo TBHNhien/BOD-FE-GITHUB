@@ -115,7 +115,7 @@ const PaymentDetail = (props: Props) => {
                     </Button>
                 )}
 
-                {isCheckout && (
+                {(isCheckout && user) && (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#0A0A0A]'>
                             Điểm nhận được từ đơn hàng
