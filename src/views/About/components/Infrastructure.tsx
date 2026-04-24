@@ -39,7 +39,7 @@ const Infrastructure = () => {
     const t = useTranslations('about.infrastructure')
     
     return (
-        <div className='w-full relative min-h-screen lg:h-[1080px] overflow-hidden flex items-center justify-center'>
+        <div className='w-full relative h-auto lg:h-[1080px] overflow-hidden flex items-center justify-center pb-4'>
             <video
                 autoPlay
                 loop
@@ -56,7 +56,7 @@ const Infrastructure = () => {
                     src={appImages.infrastructure}
                     alt="infrastructure"
                     className="w-full h-auto"
-                    sizes="33vw"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
                 />
             </div>
             <div className='relative z-10 blog-container flex flex-col-reverse lg:flex-row gap-4 py-3]'>      
@@ -100,14 +100,13 @@ const Infrastructure = () => {
                             src={appImages.sun}
                             alt="sun"
                             fill
-                            priority
-                            quality={90}
+                            quality={50}
                             sizes="(max-width: 1024px) 208px, 408px"
                             className="animate-spin-slow object-contain"
                         />
                     </div>
                     <div className='relative z-10 lg:absolute lg:top-0 lg:right-0 flex flex-col my-3 items-end container-page'>
-                        <div className='w-full lg:w-[186px] flex flex-row lg:flex-col lg:items-start lg:justify-start justify-end
+                        <div className='w-full lg:w-[240px] flex flex-row lg:flex-col lg:items-start lg:justify-start justify-end
                             gap-1 lg:gap-0 border-b-[4px] lg:border-b-[8px] border-[#FF4A00] pb-3 lg:pb-4 text-right
                             bg-gradient-to-t from-[#FF4A00] to-[#FF804D] bg-clip-text text-transparent'
                         >
