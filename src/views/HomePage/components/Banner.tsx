@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -104,7 +104,7 @@ export default function Banner({ data = [], loading }: Props) {
               : false
           }
           pagination={
-            data.length > 3
+            banners.length > 3
               ? {
                   el: ".custom-pagination",
                   clickable: true,
@@ -158,28 +158,28 @@ export default function Banner({ data = [], loading }: Props) {
               type="button"
               aria-label="Previous banner"
               className="
-                home-banner-prev absolute top-1/2 left-2 z-20 flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(17,24,39,0.06)]
+                home-banner-prev absolute top-1/2 left-2 z-20 md:flex hidden h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(17,24,39,0.06)]
                 bg-[rgba(255,255,255,0.92)] text-[#111827] shadow-[0_8px_20px_rgba(0,0,0,0.08)]
                 transition-all duration-200 hover:scale-105 hover:bg-white opacity-100 visible pointer-events-auto
-                md:left-[max(8px,calc(50%-(78vw/2)-12px))] md:h-[52px] md:w-[52px] xl:left-[calc(50%-410px-30px)] xl:h-[64px] xl:w-[64px]
+                md:left-[max(8px,calc(50%-(78vw/2)-12px))] md:h-[64px] md:w-[64px] xl:left-[calc(50%-410px-30px)] xl:h-[64px] xl:w-[64px]
                 xl1300:left-[calc(50%-500px-36px)] xl1300:opacity-0 xl1300:invisible xl1300:pointer-events-none
                 xl1300:group-hover:opacity-100 xl1300:group-hover:visible xl1300:group-hover:pointer-events-auto"
             >
-              <ChevronLeft className="h-5 w-5 md:h-6 md:w-6 xl:h-7 xl:w-7" />
+              <ArrowLeft strokeWidth={1.5} className="h-5 w-5 md:h-10 md:w-10 text-[#0A0A0A]" />
             </button>
 
             <button
               type="button"
               aria-label="Next banner"
               className="
-                home-banner-next absolute top-1/2 right-2 z-20 flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(17,24,39,0.06)]
+                home-banner-next absolute top-1/2 right-2 z-20 md:flex hidden h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(17,24,39,0.06)]
                 bg-[rgba(255,255,255,0.92)] text-[#111827] shadow-[0_8px_20px_rgba(0,0,0,0.08)]
                 transition-all duration-200 hover:scale-105 hover:bg-white opacity-100 visible pointer-events-auto
-                md:right-[max(8px,calc(50%-(78vw/2)-12px))] md:h-[52px] md:w-[52px] xl:right-[calc(50%-410px-30px)] xl:h-[64px] xl:w-[64px]
+                md:right-[max(8px,calc(50%-(78vw/2)-12px))] md:h-[64px] md:w-[64px] xl:right-[calc(50%-410px-30px)] xl:h-[64px] xl:w-[64px]
                 xl1300:right-[calc(50%-500px-36px)] xl1300:opacity-0 xl1300:invisible xl1300:pointer-events-none
                 xl1300:group-hover:opacity-100 xl1300:group-hover:visible xl1300:group-hover:pointer-events-auto"
             >
-              <ChevronRight className="h-5 w-5 md:h-6 md:w-6 xl:h-7 xl:w-7" />
+              <ArrowRight strokeWidth={1.5} className="h-5 w-5 md:h-10 md:w-10 text-[#0A0A0A]" />
             </button>
           </>
         )}
