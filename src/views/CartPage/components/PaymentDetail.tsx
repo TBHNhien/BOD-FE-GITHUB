@@ -41,6 +41,7 @@ const PaymentDetail = (props: Props) => {
   const earnedPoint = useMemo(() => {
     return calculateOrderPoint({
       total: Number(summary.subtotal || 0),
+      voucherDiscount: summary.voucherDiscount,
       bonusPointPercentage,
       ratio,
     })

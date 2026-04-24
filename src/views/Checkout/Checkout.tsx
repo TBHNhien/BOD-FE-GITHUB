@@ -1,16 +1,17 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { getDeliveryMethods, getPayments } from '@/actions/common';
 import AddressModal from '@/components/address/AddressModal';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
+import SpinLoader from '@/components/loading/SpinLoader';
 import PaymentModal from '@/components/modal/paymentModal';
 import PaymentMethodList from '@/components/payment/PaymentMethodList';
 import { showCustomToast } from '@/components/toast/CustomToast';
@@ -21,18 +22,16 @@ import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
 import VoucherModal from '@/components/voucher/VoucherModal';
 import { appImages } from '@/constants/appInfo';
 import { getDefaultTransport, OrderType } from '@/constants/order';
+import { AddressTamp } from '@/interface/auth';
 import { PaymentMethodItem, TransportItem } from '@/interface/cart';
 import { Coupon } from '@/interface/coupon';
+import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
+import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
 import {
   cleanObject,
   formatPrice,
-  getGuestAddressFromStorage,
-  getTransportIcon,
-  RemoveCart,
-  RemoveCartByNow,
+  getTransportIcon
 } from '@/lib/helper';
-import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
-import { trackBeginCheckout } from '@/lib/analytics/ecommerce';
 import {
   applyDeliveryAsync,
   applyVoucherAsync,
@@ -40,20 +39,16 @@ import {
   removeVoucherAsync,
   updateCartItemQuantityAsync,
 } from '@/redux/store/slices/cart/cart.action';
-import { clearBuyNowItem, clearCart } from '@/redux/store/slices/cart/cat.reducer';
-import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import VoucherCart from '../CartPage/components/Voucher';
-import {
-  checkoutCustomerSchema,
-  CheckoutCustomerFormValues,
-} from './schema';
 import CustomerInfoForm from './component/CustomerInfoForm';
-import SpinLoader from '@/components/loading/SpinLoader';
-import { AddressTamp } from '@/interface/auth';
+import {
+  CheckoutCustomerFormValues,
+  checkoutCustomerSchema,
+} from './schema';
 
 const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
