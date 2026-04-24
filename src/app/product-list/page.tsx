@@ -10,7 +10,7 @@ type PageProps = {
 }
 
 const formatCategoryLabel = (categoryParam?: string) => {
-  if (!categoryParam?.trim()) return 'Product List'
+  if (!categoryParam?.trim()) return 'Danh sách sản phẩm'
 
   const labels = categoryParam
     .split(',')
@@ -22,7 +22,7 @@ const formatCategoryLabel = (categoryParam?: string) => {
         .replace(/\b\w/g, (char) => char.toUpperCase())
     )
 
-  if (labels.length === 0) return 'Product List'
+  if (labels.length === 0) return 'Danh sách sản phẩm'
   return labels.join(', ')
 }
 
@@ -39,7 +39,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     ? `${siteConfig.url.base}/product-list?${query.toString()}`
     : `${siteConfig.url.base}/product-list`
 
-  const title = `${metadataLabel} | Trứng sạch, nông sản chất lượng từ MebiFarm`
+  // const title = `${metadataLabel} | Trứng sạch, nông sản chất lượng từ MebiFarm`
+  const title = `Danh sách sản phẩm | Trứng sạch, nông sản chất lượng từ MebiFarm`
   const description = `Khám phá danh sách sản phẩm ${metadataLabel} tại MebiFarm. Chuyên cung cấp trứng sạch, Pinky Egg, thực phẩm nông nghiệp chất lượng, an toàn và tiện lợi cho gia đình bạn.`
 
   const keywords = [

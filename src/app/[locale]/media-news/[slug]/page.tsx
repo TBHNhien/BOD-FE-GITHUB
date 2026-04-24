@@ -238,7 +238,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!config) {
     return {
-      title: 'Tin tức | MebiFarm',
+      title: 'Tin tức',
       description: 'Tin tức và bài viết mới nhất từ MebiFarm.',
       robots: {
         index: false,
@@ -251,7 +251,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { title, description, keywords = [], image = siteConfig.ogImage } = config.seo
 
   return {
-    title: `${title} | MebiFarm`,
+    title: `${title}  `,
     description,
     keywords: [
       'MebiFarm',
