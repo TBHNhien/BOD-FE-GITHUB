@@ -72,8 +72,8 @@ export default function Banner({ data = [], loading }: Props) {
 
   if (!banners.length) return null;
   return (
-    <section className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden py-6 lg:py-4">
-      <div className="group relative h-[220px] w-full overflow-hidden md:h-[360px] xl:h-[470px] xl1300:h-[563px]">
+    <section className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden py-2 lg:py-4">
+      <div className="group relative h-[184px] sm:h-[220px] w-full overflow-hidden md:h-[360px] xl:h-[470px] xl1300:h-[563px]">
         <Swiper
           modules={[Autoplay, Navigation, Pagination]}
           className="home-banner-swiper h-full w-full"
@@ -104,7 +104,7 @@ export default function Banner({ data = [], loading }: Props) {
               : false
           }
           pagination={
-            banners.length > 3
+            data.length > 3
               ? {
                   el: ".custom-pagination",
                   clickable: true,
@@ -113,8 +113,8 @@ export default function Banner({ data = [], loading }: Props) {
           }
           breakpoints={{
             0: {
-              slidesPerView: 1.2,
-              spaceBetween: 4,
+              slidesPerView: "auto",
+              spaceBetween: 0,
             },
             768: {
               slidesPerView: "auto",
@@ -129,7 +129,7 @@ export default function Banner({ data = [], loading }: Props) {
             return (
               <SwiperSlide
                 key={`${banner.id}-${index}`}
-                className={`!flex items-center justify-center !h-[220px] md:!h-[360px] xl:!h-[470px] xl1300:!h-[563px] ${isSingle ? "!w-full" : "md:!w-[78vw] xl:!w-[820px] xl1300:!w-[1000px]"}`}
+                className={`!flex items-center justify-center !h-[184px] sm:!h-[220px] md:!h-[360px] xl:!h-[470px] xl1300:!h-[563px] ${isSingle ? "!w-full" : "!w-[87vw] md:!w-[78vw] xl:!w-[820px] xl1300:!w-[1000px]"}`}
               >
                 <Link
                   href={href}
@@ -143,7 +143,7 @@ export default function Banner({ data = [], loading }: Props) {
                     alt={banner.title || "banner"}
                     fill
                     priority={index === 0}
-                    sizes="(max-width: 767px) 92vw, (max-width: 991px) 78vw, 68vw"
+                    sizes="(max-width: 767px) 87vw, (max-width: 991px) 78vw, 68vw"
                     className="object-cover"
                   />
                 </Link>
