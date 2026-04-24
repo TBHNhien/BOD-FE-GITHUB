@@ -13,9 +13,10 @@ import { registerMailCollaborators } from '@/redux/store/slices/auth/auth.action
 import { showCustomToast } from '@/components/toast/CustomToast';
 
 export default function PersonalInfoSection() {
-    const { register, watch, formState: { errors }, trigger } = useFormContext<AffiliateFormValues>();
+    const { register, watch, formState: { errors }, trigger, clearErrors } = useFormContext<AffiliateFormValues>();
     const dispatch = useDispatch<AppDispatch>();
     const fullName = watch('fullName') || '';
+    const agreeTermsValue = watch('agreeTerms') || false;
     const [countdown, setCountdown] = useState(0);
     const [isVerifying, setIsVerifying] = useState(false);
     const [otpVerified, setOtpVerified] = useState(false);
@@ -65,6 +66,16 @@ export default function PersonalInfoSection() {
     const otpError = otpExpired
         ? 'Mã xác minh không còn hiệu lực. Vui lòng bấm Gửi lại mã xác minh'
         : (errors.otp?.message as string | undefined);
+
+    const agreeTermsRegister = register('agreeTerms', {
+        onChange: (event) => {
+            if (event?.target?.checked) {
+                clearErrors('agreeTerms');
+                return;
+            }
+            trigger('agreeTerms');
+        },
+    });
 
     return (
         <>
@@ -156,7 +167,7 @@ export default function PersonalInfoSection() {
             <div className="flex items-start !gap-3">
                 <input
                     type="checkbox"
-                    {...register('agreeTerms')}
+                    {...agreeTermsRegister}
                     id="agreeTerms"
                     className="appearance-none w-5 h-5 min-w-[20px] border-2 border-gray-300 rounded cursor-pointer checked:bg-[#EB5E25] checked:border-[#EB5E25] transition-colors mt-0.5"
                     style={{
@@ -174,8 +185,10 @@ export default function PersonalInfoSection() {
                     của Mebifarm.
                 </label>
             </div>
-            {errors.agreeTerms && (
-                <span className="text-[#EB5E25] text-sm">Vui lòng đồng ý điều khoản để tiếp tục.</span>
+            {errors.agreeTerms && !agreeTermsValue && (
+                <span className="text-[#EB5E25] text-sm">
+                    {(errors.agreeTerms.message as string)}
+                </span>
             )}
         </>
     );
