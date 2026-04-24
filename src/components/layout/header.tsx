@@ -160,16 +160,16 @@ export default function Header() {
               <div className="flex items-center gap-3 shrink-0">
                 <Link
                     href="/about"
-                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25]  py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
+                    className="h-8 md:h-10 relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25]  py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden"
                   >
-                    <span className="text-[12px] relative z-10 group-hover:text-white transition-colors duration-300">
+                    <span className="text-[12px] leading-4 relative z-10 group-hover:text-white transition-colors duration-300">
                       Khám phá Mebi Farm
                     </span>
                   </Link>
                 {/* <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button> */}
-                <Link href="/tracking-order" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                <Link href="/tracking-order" className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                     <Image 
                       src={appImages.iconFileSearch}
                       alt="icon-file"
@@ -213,7 +213,7 @@ export default function Header() {
                   !auth ? (
                     <button
                         onClick={() => dispatch(openLogin())}
-                        className="w-10 h-10 rounded-[8px] bg-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex items-center justify-center"
+                        className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] bg-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex items-center justify-center"
                       >
                         <Image 
                           src={appImages.iconUserWhite}

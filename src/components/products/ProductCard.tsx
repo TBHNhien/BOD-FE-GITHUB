@@ -196,17 +196,17 @@ const ProductCard = (props: Props) => {
                     {isDirect ? (
                         <Link
                             href={seeMoreHref}
-                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="py-2 px-4 leading-5 rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            Xem thêm
+                            Xem danh sách
                         </Link>
                     ) : (
                         <button
                             onClick={onSeeMore}
                             disabled={isLoading}
-                            className="w-[97px] h-[36px] rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="py-2 px-4 leading-5 rounded-[8px] btn-hover-glow border border-[#EB5E25] text-sm flex items-center justify-center cursor-pointer my-2 font-medium text-[#EB5E25] hover:opacity-85 bg-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            {isLoading ? "Đang tải..." : "Xem thêm"}
+                            {isLoading ? "Đang tải..." : "Xem danh sách"}
                         </button>
                     )}
                 </div>

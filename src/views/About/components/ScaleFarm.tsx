@@ -17,7 +17,7 @@ const ScaleFarm = () => {
     const daily = useCountUp(1000000, 1500, 0, isInView)
     const invest = useCountUp(1500, 1500, 0, isInView)
     return (
-        <div ref={ref} className='w-full bg-white blog-container'>
+        <div ref={ref} className='w-full min-h-[660px] md:min-h-[280px] bg-white blog-container'>
             <div className='flex flex-col items-center py-4 md:py-10 justify-between'>
                 <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[24px] leading-8 md:text-[38px] md:leading-[46px]">
                     {t('title')}

@@ -10,7 +10,7 @@ type PageProps = {
 }
 
 const formatCategoryLabel = (categoryParam?: string) => {
-  if (!categoryParam?.trim()) return 'Product List'
+  if (!categoryParam?.trim()) return 'Danh sách sản phẩm'
 
   const labels = categoryParam
     .split(',')
@@ -22,7 +22,7 @@ const formatCategoryLabel = (categoryParam?: string) => {
         .replace(/\b\w/g, (char) => char.toUpperCase())
     )
 
-  if (labels.length === 0) return 'Product List'
+  if (labels.length === 0) return 'Danh sách sản phẩm'
   return labels.join(', ')
 }
 

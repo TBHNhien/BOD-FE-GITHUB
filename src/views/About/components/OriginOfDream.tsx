@@ -223,7 +223,6 @@ const OriginOfDream = () => {
         <Image
           src={appImages.homeMebifarm}
           alt="Home Mebifarm Background"
-          priority
           quality={2}
           className="object-cover object-center md:hidden block"
           sizes="100vw"
@@ -233,7 +232,6 @@ const OriginOfDream = () => {
         <Image
           src={appImages.homeMebifarm}
           alt="Home Mebifarm Background"
-          priority
           className="object-cover object-center md:block hidden w-full"
           sizes="100vw"
           height={344}

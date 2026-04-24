@@ -108,7 +108,7 @@ const ProductionProcess = () => {
                 src={appImages.productionProcess}
                 alt="Production Decor"
                 fill
-                quality={50}
+                quality={40}
                 className="object-contain object-bottom"
               />
             </div>

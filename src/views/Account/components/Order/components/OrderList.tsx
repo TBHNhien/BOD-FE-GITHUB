@@ -158,13 +158,17 @@ const OrderList = () => {
   }, [searchParam]);
 
   useEffect(() => {
+    const tab = searchParam.get("orderTab") as TabKey | null;
+    const currentTab: TabKey =
+      tab && TAB_TO_API_STATUS[tab] !== undefined ? tab : 'all';
+    
     const normalizedCode = debouncedValue.trim();
     fetchOrder(
       normalizedCode || undefined,
       true,
-      activeTab
+      currentTab
     );
-  }, [activeTab, debouncedValue, pagination.page, pagination.size]);
+  }, [searchParam, debouncedValue, pagination.page, pagination.size]);
 
 
 
