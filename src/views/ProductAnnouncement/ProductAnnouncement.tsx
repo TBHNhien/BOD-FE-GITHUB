@@ -87,7 +87,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        Bản Tự Công Bố Sản Phẩm
+                        Quyết Định Về Việc Cấp Giấy Chứng Nhận
                     </h1>
                     <div className='w-full flex flex-col md:flex-row gap-3 md:justify-between'>
                         <div className='md:w-[50%]'>
