@@ -1,33 +1,11 @@
-"use client"
-import { Button } from '@/components/ui/button';
 import { appImages } from '@/constants/appInfo'
-import { useAppWebView } from '@/hook/useAppWebView';
 import Image from 'next/image'
-import { useRouter } from 'next/navigation';
 import React from 'react'
 
 const ProductAnnouncement = () => {
-    const { isAppWebView } = useAppWebView();
-    const router = useRouter();
-
-    const handleBackToList = () => {
-        sessionStorage.setItem('news_list_back_loading', '1');
-        router.back();
-    };
     return (
-        <div className={`flex flex-col gap-4 md:gap-8 md:pb-8 ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px] mb-4 md:mb-0'} text-justify`}>
+        <div className='flex flex-col gap-4 md:gap-8 md:pb-8 pb-4 mt-[64px] lg:mt-[100px] text-justify'>
             <div className="relative w-full aspect-[16/9] overflow-hidden">
-                <Button
-                    onClick={handleBackToList}
-                    className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
-                    >
-                    <Image 
-                        src={appImages.iconBack}
-                        alt='icon-back'
-                        width={20}
-                        height={20}
-                    />
-                </Button>
                 <Image
                     src={appImages.bannerTCCS}
                     alt={'banner-tccs'}
@@ -196,18 +174,6 @@ const ProductAnnouncement = () => {
                     </div>
                 </div>
             </div>
-            <Button 
-                className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
-                onClick={handleBackToList}
-            >
-                <Image 
-                    src={appImages.iconBack}
-                    alt='icon-back'
-                    width={16}
-                    height={16}
-                />
-                <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
-            </Button>
         </div>
     )
 }
