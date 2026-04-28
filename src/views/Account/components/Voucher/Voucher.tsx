@@ -6,7 +6,7 @@ import { Coupon } from '@/interface/coupon'
 import { AnimatePresence, motion } from 'framer-motion'
 import DiscountVouchers from './components/DiscountVouchers'
 import PointVouchers from './components/PointVouchers'
-import { VOUCHER_TABS, VoucherTab } from './types'
+import { VOUCHER_STATUS, VOUCHER_TABS, VoucherTab } from './types'
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal'
 
 const Voucher = () => {
@@ -20,7 +20,7 @@ const Voucher = () => {
     const fetchListCoupon = async () => {
       setLoading(true)
       try {
-        const res = await getListCoupon(1, 5, activeTab)
+        const res = await getListCoupon(1, 5, VOUCHER_STATUS.ACTIVE, activeTab)
         if (res.success) {
           const items: Coupon[] = res?.data?.items || []
           setDiscountVouchers(items)
