@@ -7,6 +7,7 @@ import { showCustomToast } from '@/components/toast/CustomToast';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { appImages } from '@/constants/appInfo';
+import { ERROR_CODE } from '@/constants/error';
 import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
 import { OrderDetailInterface, Payment } from '@/interface/order';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
@@ -72,13 +73,28 @@ const OrderDetail = (props: Props) => {
                     setLoading(true)
                     const res = await orderApi.orderDetail(finalOrderCode);
                     setOrder(res.data);
-                } catch (error) {
-                    console.log(error)
+                } catch (error: any) {
+                    let errorMessage = 'Lấy thông tin đơn hàng không thành công';
+                    if (error?.errors?.[0]?.code === ERROR_CODE.ORDER_NOT_FOUND) {
+                        errorMessage = 'Không tìm thấy thông tin đơn hàng';
+                    }
+
+                    showCustomToast({
+                        message: errorMessage,
+                        type: 'error',
+                    });
                 } finally {
                     setLoading(false)
                 }
-            } catch (error) {
-                console.log(error)
+            } catch (error: any) {
+                let errorMessage = 'Lấy thông tin đơn hàng không thành công';
+                if (error?.errors?.[0]?.code === ERROR_CODE.ORDER_NOT_FOUND) {
+                    errorMessage = 'Không tìm thấy thông tin đơn hàng';
+                }
+                showCustomToast({
+                    message: errorMessage,
+                    type: 'error',
+                });
             }
        }
        getOrderDetail()
@@ -190,8 +206,12 @@ const OrderDetail = (props: Props) => {
             setLoadingRePay(false)
         }
     }
-    if(loading || !order) 
+    if (loading) 
         return <Loader />
+        
+    if (!order)
+        return null;
+
     return (
         <>
             <div className='w-full flex flex-col'>

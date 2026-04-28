@@ -1,13 +1,16 @@
 'use client';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import OrderDetail from '../Account/components/Order/components/OrderDetail';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import Breadcrumb from '@/components/layout/breadcrumb';
 
 const TrackingOrder = () => {
     const router = useRouter();
+    const setCrumb = useBreadcrumbStore((state) => state.setCrumb);    
     const searchParams = useSearchParams();
     const [orderCode, setOrderCode] = useState(searchParams.get('orderCode') || '');
     const handleSearch = () => {
@@ -15,9 +18,18 @@ const TrackingOrder = () => {
             return;
         router.push(`/tracking-order?orderCode=${orderCode.trim()}`);
     }
+
+    useEffect(() => {
+        setCrumb({
+            name: "Tra cứu đơn hàng",
+            pathname: "",
+        })
+    }, [setCrumb])
+
     return (
         <div className='bg-[#FFF8F5] w-full py-3'>
-            <div className='container-page py-3 flex flex-col gap-3'>
+            <div className='container-page py-3 flex flex-col gap-4'>
+                <Breadcrumb />
                 <div className="w-full py-6 px-4 rounded-[8px] bg-white shadow-sm flex items-center justify-center">
                     <div className="flex flex-col items-center text-center">
                         <div className="relative w-[120px] h-[120px]">
