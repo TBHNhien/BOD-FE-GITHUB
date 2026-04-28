@@ -185,7 +185,8 @@ export const register = (payload: UserRegister) => {
             verificationToken: payload.token,
             password: payload.password,
             confirmPassword: payload.password,
-            email: payload.email
+            email: payload.email,
+            fullName: payload.fullName
         }
         dispatch(setLoading());
         try{
