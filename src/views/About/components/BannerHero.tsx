@@ -114,6 +114,7 @@ const BannerHero = (props: Props) => {
                     alt="union"
                     fill
                     priority
+                    quality={40}
                     sizes="100vw"
                     className="z-10 object-contain object-bottom"
                   />
@@ -142,7 +143,7 @@ const BannerHero = (props: Props) => {
                       alt="sun"
                       fill
                       priority
-                      quality={50}
+                      quality={10}
                       sizes="(max-width: 1024px) 150px, 608px"
                       className="animate-spin-slow object-contain"
                     />
