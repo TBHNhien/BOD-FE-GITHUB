@@ -103,7 +103,7 @@ const Content1 = () => {
             </div>
           </div>
 
-          <div className="w-full">
+          <div className="w-full mt-4 md:mt-6">
             <Image
               src={appImages.image2Blog1}
               alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 2"
