@@ -1,39 +1,303 @@
 "use client";
 
-import { GoogleMap, Marker, useLoadScript } from "@react-google-maps/api";
-import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-const center = {
+declare global {
+  interface Window {
+    vietmapgl: any;
+  }
+}
+
+type SuggestionItem = {
+  ref_id: string;
+  name?: string;
+  address?: string;
+  display?: string;
+};
+
+type SelectLocationPayload = {
+  lat: number;
+  lng: number;
+  fullAddress: string;
+};
+
+interface AddressMapProps {
+  value: string;
+  province?: string;
+  ward?: string;
+  disabled?: boolean;
+  onSelect: (payload: SelectLocationPayload) => void;
+}
+
+const DEFAULT_CENTER = {
   lat: 10.762622,
   lng: 106.660172,
 };
 
-export default function AddressMap() {
-  const { isLoaded } = useLoadScript({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
-  });
+export default function AddressMap({
+  value,
+  province,
+  ward,
+  disabled = false,
+  onSelect,
+}: AddressMapProps) {
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<any>(null);
+  const markerRef = useRef<any>(null);
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const skipNextSearchRef = useRef(false);
 
-  // const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!
+  const [position, setPosition] = useState(DEFAULT_CENTER);
+  const [suggestions, setSuggestions] = useState<SuggestionItem[]>([]);
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [position, setPosition] = useState(center);
+  const mapStyleUrl = useMemo(() => {
+    return `https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=${process.env.NEXT_PUBLIC_VIETMAP_API_KEY}`;
+  }, []);
 
-  if (!isLoaded) return <div>Loading map...</div>;
+  useEffect(() => {
+    let mounted = true;
+
+    const loadMap = async () => {
+      try {
+        if (!document.getElementById("vietmap-gl-css")) {
+          const link = document.createElement("link");
+          link.id = "vietmap-gl-css";
+          link.rel = "stylesheet";
+          link.href =
+            "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.css";
+          document.head.appendChild(link);
+        }
+
+        if (!window.vietmapgl) {
+          await new Promise<void>((resolve, reject) => {
+            const existing = document.getElementById("vietmap-gl-script");
+            if (existing) {
+              const waitUntilReady = () => {
+                if (window.vietmapgl) resolve();
+                else setTimeout(waitUntilReady, 100);
+              };
+              waitUntilReady();
+              return;
+            }
+
+            const script = document.createElement("script");
+            script.id = "vietmap-gl-script";
+            script.src =
+              "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Failed to load Vietmap GL"));
+            document.body.appendChild(script);
+          });
+        }
+
+        if (!mounted || !mapContainerRef.current || mapInstanceRef.current) return;
+
+        const map = new window.vietmapgl.Map({
+          container: mapContainerRef.current,
+          style: mapStyleUrl,
+          center: [DEFAULT_CENTER.lng, DEFAULT_CENTER.lat],
+          zoom: 15,
+        });
+
+        const marker = new window.vietmapgl.Marker()
+          .setLngLat([DEFAULT_CENTER.lng, DEFAULT_CENTER.lat])
+          .addTo(map);
+
+        map.on("click", (e: any) => {
+          const lng = e.lngLat.lng;
+          const lat = e.lngLat.lat;
+
+          setPosition({ lat, lng });
+          marker.setLngLat([lng, lat]);
+        });
+
+        mapInstanceRef.current = map;
+        markerRef.current = marker;
+      } catch (error) {
+        console.error("Load Vietmap failed:", error);
+      }
+    };
+
+    loadMap();
+
+    return () => {
+      mounted = false;
+      markerRef.current?.remove?.();
+      mapInstanceRef.current?.remove?.();
+      markerRef.current = null;
+      mapInstanceRef.current = null;
+    };
+  }, [mapStyleUrl]);
+
+  useEffect(() => {
+    if (disabled) {
+      setSuggestions([]);
+      setOpenDropdown(false);
+      return;
+    }
+
+    const trimmedValue = value?.trim();
+
+    if (!trimmedValue || trimmedValue.length < 2) {
+      setSuggestions([]);
+      setOpenDropdown(false);
+      return;
+    }
+
+    if (skipNextSearchRef.current) {
+      skipNextSearchRef.current = false;
+      return;
+    }
+
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    debounceRef.current = setTimeout(async () => {
+      try {
+        setLoading(true);
+
+        const fullQuery = [trimmedValue, ward, province].filter(Boolean).join(", ");
+        const focus = `${position.lat},${position.lng}`;
+
+        const res = await fetch(
+          `/api/vietmap/autocomplete?q=${encodeURIComponent(fullQuery)}&focus=${encodeURIComponent(focus)}`
+        );
+        const json = await res.json();
+
+        const items: SuggestionItem[] = Array.isArray(json?.data)
+          ? json.data
+          : Array.isArray(json)
+          ? json
+          : [];
+
+        setSuggestions(items);
+        setOpenDropdown(items.length > 0);
+      } catch (error) {
+        console.error("Autocomplete error:", error);
+        setSuggestions([]);
+        setOpenDropdown(false);
+      } finally {
+        setLoading(false);
+      }
+    }, 400);
+
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
+  }, [value, province, ward, disabled, position.lat, position.lng]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!dropdownRef.current) return;
+      if (!dropdownRef.current.contains(event.target as Node)) {
+        setOpenDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const handleSelectSuggestion = async (item: SuggestionItem) => {
+    try {
+      skipNextSearchRef.current = true;
+      setOpenDropdown(false);
+      setSuggestions([]);
+
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+
+      const res = await fetch(
+        `/api/vietmap/place?refid=${encodeURIComponent(item.ref_id)}`
+      );
+      const json = await res.json();
+
+      const lat = json?.lat ?? json?.data?.lat ?? json?.result?.lat ?? json?.geometry?.coordinates?.[1];
+
+      const lng = json?.lng ?? json?.data?.lng ?? json?.result?.lng ??  json?.geometry?.coordinates?.[0];
+
+      const fullAddress = item.display || item.address || json?.display || json?.address || json?.result?.display || json?.result?.address || json?.data?.display || json?.data?.address || item.name || value;
+
+      if (typeof lat === "number" && typeof lng === "number") {
+        setPosition({ lat, lng });
+
+        markerRef.current?.setLngLat([lng, lat]);
+        mapInstanceRef.current?.flyTo({
+          center: [lng, lat],
+          zoom: 17,
+        });
+      }
+
+      // luôn trả full address về cha để set vào input
+      onSelect({
+        lat: typeof lat === "number" ? lat : DEFAULT_CENTER.lat,
+        lng: typeof lng === "number" ? lng : DEFAULT_CENTER.lng,
+        fullAddress,
+      });
+    } catch (error) {
+      console.error("Place error:", error);
+      skipNextSearchRef.current = false;
+    }
+  };
 
   return (
-    <GoogleMap
-      zoom={15}
-      center={position}
-      mapContainerStyle={{ width: "100%", height: "180px" }}
-      onClick={(e) => {
-        const lat = e.latLng?.lat();
-        const lng = e.latLng?.lng();
+    <div className="w-full" ref={dropdownRef}>
+      <div className="relative mt-2">
+        {loading && value?.trim().length >= 2 && !disabled && (
+          <div className="mb-2 text-sm text-gray-500">Đang tìm địa chỉ...</div>
+        )}
 
-        if (lat && lng) {
-          setPosition({ lat, lng });
-        }
-      }}
-    >
-      <Marker position={position} />
-    </GoogleMap>
+        <AnimatePresence>
+          {openDropdown && (
+            <motion.div
+              initial={{ opacity: 0, y: -6, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="absolute left-0 right-0 top-0 z-50 max-h-72 overflow-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-lg"
+            >
+              {suggestions.length === 0 ? (
+                <div className="px-4 py-3 text-sm text-gray-500">
+                  Không có kết quả
+                </div>
+              ) : (
+                suggestions.map((item, index) => (
+                  <motion.button
+                    key={`${item.ref_id}-${index}`}
+                    type="button"
+                    // whileHover={{ backgroundColor: "#F9FAFB" }}
+                    whileTap={{ scale: 0.995 }}
+                    onClick={() => handleSelectSuggestion(item)}
+                    className="block w-full border-b border-[#E5E5E5] px-4 py-3 text-left hover:opacity-85"
+                  >
+                    <div className="text-sm font-medium text-[#0A0A0A]">
+                      {item.name || "Địa điểm"}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      {item.display || item.address}
+                    </div>
+                  </motion.button>
+                ))
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <div
+        ref={mapContainerRef}
+        className="mt-2 w-full overflow-hidden rounded-[8px] border border-[#E5E5E5]"
+        style={{ height: "180px" }}
+      />
+    </div>
   );
 }
