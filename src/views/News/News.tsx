@@ -256,7 +256,7 @@ const News = () => {
                             transition={{ duration: 0.4, ease: "easeOut" }}
                             className="blog-container pb-5"
                         >
-                            <div className={`grid grid-cols-1 xl:grid-cols-2 gap-5 ${isAppWebView && 'mb-[100px] md:mb-0'}`}>
+                            <div className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 ${isAppWebView && 'mb-[100px] md:mb-0'}`}>
                                 {moreBlogs.map((blog, index) => (
                                     <motion.div
                                         key={blog.id}
@@ -272,19 +272,19 @@ const News = () => {
                                             href={buildHref(blog.slug)}
                                             className="block w-full"
                                         >
-                                            <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
-                                                <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
+                                            <div className="w-full flex flex-col border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
+                                                <div className="w-full relative aspect-[16/9] flex-none bg-gray-100">
                                                     <Image
                                                         src={blog.image}
                                                         alt={blog.title}
                                                         fill
                                                         sizes="(max-width: 768px) 100vw, 40vw"
-                                                        className="object-contain"
+                                                        className="object-cover"
                                                     />
                                                 </div>
 
                                                 <div className="flex flex-1 flex-col justify-center p-4 overflow-hidden">
-                                                    <h3 className="text-[16px] font-semibold text-[#0A0A0A] truncate">
+                                                    <h3 className="text-sm leading-5 md:text-2xl md:leading-8 font-semibold text-[#0A0A0A] truncate">
                                                         {blog.title}
                                                     </h3>
 
