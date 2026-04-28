@@ -600,7 +600,8 @@ const Checkout = () => {
                       <button
                         type="button"
                         onClick={handleOpenTransport}
-                        className="font-medium text-sm text-[#EB5E25] hover:opacity-85"
+                        className="font-medium text-sm text-[#EB5E25] hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
+                        disabled={!selectedTransport}
                       >
                         Thay đổi
                       </button>
@@ -644,7 +645,7 @@ const Checkout = () => {
                           onClick={handleOpenTransport}
                           className="w-full py-2 text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white"
                         >
-                          Vui lòng chọn đơn vị vận chuyển
+                          Vui lòng nhập địa chỉ nhận hàng
                         </button>
                       )}
                     </div>
