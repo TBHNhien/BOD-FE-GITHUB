@@ -114,6 +114,7 @@ export interface UserRegister {
   token: string,
   phone: string,
   email: string,
+  fullName: string,
   password: string
 }
 
