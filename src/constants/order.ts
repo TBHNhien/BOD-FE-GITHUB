@@ -143,10 +143,10 @@ export const ORDER_STATUS_UI = {
   },
   [OrderEnum.PROCESSING]: {
     label: 'Đang soạn hàng',
-    color: 'text-[#FE7B2A]',
-    bg: 'bg-[#FFF8F5]',
-    border: 'border-[#FE7B2A]',
-    icon: appImages.rotateCw,
+    color: 'text-[#3B82F6]',
+    bg: 'bg-[#EFF6FF]',
+    border: 'border-[#60A5FA]',
+    icon: appImages.badge,
   },
   [OrderEnum.SHIPPING]: {
     label: 'Đang giao',

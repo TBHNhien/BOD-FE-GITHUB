@@ -79,7 +79,7 @@ export default function PersonalInfoSection() {
 
     return (
         <>
-            <section>
+            {/* <section>
                 <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
                     Nhập họ và tên<span className="text-red-500">*</span>
                 </h3>
@@ -101,7 +101,7 @@ export default function PersonalInfoSection() {
                         </span>
                     )}
                 </div>
-            </section>
+            </section> */}
 
             <section>
                 <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
