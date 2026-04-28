@@ -13,6 +13,7 @@ import { formatPriceShort } from '@/lib/helper'
 import { Loader } from '../loading/loading'
 import { useSearchParams } from 'next/navigation'
 import { OrderType } from '@/constants/order'
+import { VOUCHER_STATUS } from '@/views/Account/components/Voucher/types'
 
 interface Props {
   isOpen: boolean
@@ -68,7 +69,7 @@ export default function VoucherModal(props: Props) {
     const fetchListCoupon = async () => {
         setLoading(true)
         try {
-            const res = await getListCoupon(pagination.page, pagination.size, 'Discount', basketId)
+            const res = await getListCoupon(pagination.page, pagination.size, 'Discount', VOUCHER_STATUS.ACTIVE, basketId)
             setCouponList(res?.data?.items || [])
         } catch (error) {
             console.log(error)

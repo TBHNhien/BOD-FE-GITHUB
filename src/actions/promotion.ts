@@ -27,11 +27,12 @@ const checkPromotion = async(payload: PromotionPayload) => {
     return await callApi(url, payload, 'post')
 }
 
-const getListCoupon = async (page: number, size: number, type: string, basketId?: string) => {
+const getListCoupon = async (page: number, size: number, type: string, status: string, basketId?: string) => {
     const params = new URLSearchParams({
         page: String(page),
         page_size: String(size),
-        type: String(type)
+        type: String(type),
+        status: String(status)
     });
     if(basketId?.trim()){
         params.append("basket_id", basketId.trim())
