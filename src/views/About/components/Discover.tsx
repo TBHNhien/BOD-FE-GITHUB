@@ -76,7 +76,7 @@ const Discover = () => {
 
     return (
         <>
-            <div ref={ref} className="w-full p-4 lg:p-20 relative overflow-hidden flex justify-center items-center ">
+            <div ref={ref} className="w-full p-4 md:p-20 relative overflow-hidden flex justify-center items-center ">
                 <motion.div
                     style={{ scale, opacity }}
                     className="absolute"
@@ -95,9 +95,9 @@ const Discover = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 lg:flex-row lg:gap-2 xl:gap-4"
+                    className="relative w-full h-full mx-auto flex items-center justify-center flex-col gap-4 md:flex-row md:gap-2 xl:gap-4"
                 >
-                    <motion.div variants={cardVariants} className="relative z-20 block lg:hidden w-full">
+                    <motion.div variants={cardVariants} className="relative z-20 flex md:hidden w-full justify-center md:justify-end md:items-center">
                         <VideoCard
                             ref={centerVideoRef}
                             title={t("intro_mbf")}
@@ -107,7 +107,7 @@ const Discover = () => {
                         />
                     </motion.div>
 
-                    <motion.div variants={cardVariants} className="relative z-10 w-full lg:flex lg:justify-end lg:items-center">
+                    <motion.div variants={cardVariants} className="relative z-10 w-full flex justify-center md:justify-end md:items-center">
                         <VideoCard
                             title={t("construction_journey")}
                             image={appImages.TvcLeft.src}
@@ -118,7 +118,7 @@ const Discover = () => {
                         />
                     </motion.div>
 
-                    <motion.div variants={cardVariants} className="relative z-20 hidden lg:block">
+                    <motion.div variants={cardVariants} className="relative z-20 hidden md:block">
                         <VideoCard
                             ref={centerVideoRef}
                             title={t("intro_mbf")}
@@ -129,7 +129,7 @@ const Discover = () => {
                         />
                     </motion.div>
 
-                    <motion.div variants={cardVariants} className="relative z-10 w-full lg:flex lg:items-center">
+                    <motion.div variants={cardVariants} className="relative z-10 w-full flex justify-center md:items-center">
                         <VideoCard
                             title={t("pinky_egg")}
                             image={appImages.TvcRight.src}

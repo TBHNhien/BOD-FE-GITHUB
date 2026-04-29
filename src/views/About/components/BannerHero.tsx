@@ -109,15 +109,29 @@ const BannerHero = (props: Props) => {
                   style={{ y: unionY, opacity: unionOpacity }}
                   className="absolute inset-0 bottom-1"
                 >
-                  <Image
-                    src={appImages.union}
-                    alt="union"
-                    fill
-                    priority
-                    quality={40}
-                    sizes="100vw"
-                    className="z-10 object-contain object-bottom"
-                  />
+                  <div className="block xs:hidden">
+                    <Image
+                      src={appImages.union}
+                      alt="union"
+                      fill
+                      priority
+                      quality={40}
+                      sizes="100vw"
+                      className="z-10 object-contain object-bottom"
+                    />
+                  </div>
+                  <div className="hidden xs:block">
+                    <Image
+                      src={appImages.union}
+                      alt="union"
+                      fill
+                      priority
+                      quality={40}
+                      sizes="100vw"
+                      className="z-10 object-contain object-bottom"
+                    />
+                  </div>
+
                   <div
                     className="pointer-events-none absolute inset-y-0 left-1/2 w-[100vw] -translate-x-1/2"
                     style={{
@@ -142,7 +156,6 @@ const BannerHero = (props: Props) => {
                       src={appImages.sun}
                       alt="sun"
                       fill
-                      priority
                       quality={10}
                       sizes="(max-width: 1024px) 150px, 608px"
                       className="animate-spin-slow object-contain"
@@ -181,8 +194,8 @@ const BannerHero = (props: Props) => {
           alt="Background Mark"
           priority
           className="z-0 block min-h-[186px] w-full object-cover lg:hidden"
-          quality={40}
-          sizes="(max-width: 768px) 100vw, 777px"
+          quality={50}
+          sizes="(max-width: 480px) 400px, 100vw"
         />
 
         <Image

@@ -219,20 +219,19 @@ const OriginOfDream = () => {
           </AnimatePresence>
         </div>
       </div>
-      <div className="relative min-h-[68px] z-10 w-full md:h-auto overflow-hidden">
+      <div className="relative min-h-[68px] aspect-[1920/344] z-10 w-full md:h-auto overflow-hidden">
         <Image
-          src={appImages.homeMebifarm}
+          src={appImages.originBottomMobile}
           alt="Home Mebifarm Background"
-          quality={2}
-          className="object-cover object-center md:hidden block"
+          quality={5}
+          className="object-cover object-center xs:hidden block"
           sizes="100vw"
-          height={344}
-          width={1920}
+          fill
         />
         <Image
           src={appImages.homeMebifarm}
           alt="Home Mebifarm Background"
-          className="object-cover object-center md:block hidden w-full"
+          className="object-cover object-center xs:block hidden w-full"
           sizes="100vw"
           height={344}
           width={1920}
