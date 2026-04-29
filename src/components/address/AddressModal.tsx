@@ -36,6 +36,7 @@ import {
 } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
+import AddressMap from "./AddressMap";
 
 interface Props {
   isOpen: boolean;
@@ -513,16 +514,16 @@ export default function AddressModal(props: Props) {
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
                                                                 </div>
-                                                                {/* <AddressMap
+                                                                <AddressMap
                                                                     value={field.value}
                                                                     province={form.watch("city")}
                                                                     ward={form.watch("ward")}
                                                                     disabled={!selectedCityId || !selectedWard}
                                                                     onSelect={({ lat, lng, fullAddress }) => {
                                                                         field.onChange(fullAddress);
-                                                                        console.log({ lat, lng });
+                                                                        // console.log({ lat, lng });
                                                                     }}
-                                                                /> */}
+                                                                />
                                                             </div>
                                                         </FormControl>
                                                         <FormMessage />
