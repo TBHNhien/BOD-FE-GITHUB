@@ -52,11 +52,31 @@ const MebiEgg = () => {
     const t = useTranslations('about.mebi_egg')
     return (
         <div 
-            className='w-full py-4 md:p-10 bg-cover bg-center bg-white'
-            style={{
-                backgroundImage: `url(${appImages.backGround5.src})`
-            }}
+            className='w-full py-4 md:p-10 bg-cover bg-center bg-white relative overflow-hidden isolate'
+            // style={{
+            //     backgroundImage: `url(${appImages.backGround5.src})`
+            // }}
         >   
+            <div className="block xs:hidden">
+                <Image
+                    src={appImages.bgEggMobile}
+                    alt="Background Pattern"
+                    fill
+                    className="object-cover object-center -z-10"
+                    sizes="100vw"
+                />
+            </div>
+
+            <div className="hidden xs:block">
+                <Image
+                    src={appImages.backGround5}
+                    alt="Background Pattern"
+                    fill
+                    className="object-cover object-center -z-10"
+                    sizes="100vw"
+                />
+            </div>
+
             <div className='w-full blog-container flex flex-col'>
                 <motion.div
                     variants={titleVariants}

@@ -63,7 +63,7 @@ const VideoCard = forwardRef<VideoCardRef, Props>((props, ref) => {
 
     if (isCenter) {
         return (
-            <div className="rounded-[8px] overflow-hidden lg:w-[450px] xl:w-[600px]">
+            <div className="rounded-[8px] overflow-hidden w-[450px] lg:w-[450px] xl:w-[600px]">
                 <div className="bg-gradient-to-r text-[20px] leading-7 p-4 from-[#FF804D] to-[#FF4900] text-white font-bold flex items-center justify-center uppercase">
                     {title}
                 </div>
@@ -95,7 +95,7 @@ const VideoCard = forwardRef<VideoCardRef, Props>((props, ref) => {
     }
 
     return (
-        <div className="rounded-[8px] overflow-hidden w-full lg:w-[280px] xl:w-[400px]">
+        <div className="rounded-[8px] overflow-hidden w-full xs:w-[450px] md:w-[300px] xl:w-[400px]">
             <div className="bg-gradient-to-r text-[20px] leading-7 p-4 from-[#FF804D] to-[#FF4900] text-white font-bold flex items-center justify-center uppercase">
                 {title}
             </div>
@@ -114,7 +114,7 @@ const VideoCard = forwardRef<VideoCardRef, Props>((props, ref) => {
                             src={image}
                             alt={title}
                             priority
-                            quality={isCenter ? 65 : 40}
+                            quality={isCenter ? 65 : 10}
                             fill
                             className="object-cover"
                         />

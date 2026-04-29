@@ -22,7 +22,7 @@ const ScaleFarm = () => {
                 <h3 className="bg-gradient-to-b mb-3 from-[#028037] to-[#029741] bg-clip-text text-transparent font-bold text-[24px] leading-8 md:text-[38px] md:leading-[46px]">
                     {t('title')}
                 </h3>
-                <div className='w-full flex flex-col xl:flex-row lg:h-full items-center justify-center gap-10 xl:gap-8 rounded-2xl py-10 px-10 border border-[#028037] bg-[#FBFEFC]'>
+                <div className='w-full flex flex-col xl:flex-row lg:h-full items-center justify-center gap-10 xl:gap-8 rounded-2xl py-10 px-2 md:px-10 border border-[#028037] bg-[#FBFEFC]'>
                   <div className="gap-10 md:gap-20 xl:gap-8 flex flex-col md:flex-row items-center">
                     <div className='flex flex-col md:items-start items-center'>
                         <div className='flex gap-1'>

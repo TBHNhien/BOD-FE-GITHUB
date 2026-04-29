@@ -17,7 +17,6 @@ import Factory from "@/public/images/content/about/factory.png";
 import iconFarm from "@/public/images/content/about/farm.png";
 import homeMebifarm from "@/public/images/content/about/home-mebi.webp";
 import infrastructure from "@/public/images/content/about/infrastructure.webp";
-import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.webp";
 import backgroundNested from "@/public/images/content/about/nested.webp";
 import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.webp";
 import pipelineChicken from "@/public/images/content/about/quy-trinh-ga-mai.webp";
@@ -521,6 +520,9 @@ import tccs20 from "@/public/images/content/tccs/tccs-20.webp";
 import tccs21 from "@/public/images/content/tccs/tccs-21.webp";
 import tccs22 from "@/public/images/content/tccs/tccs-22.webp";
 import tccs23 from "@/public/images/content/tccs/tccs-23.webp";
+import bgEggMobile from "@/public/images/content/about/bg-egg-mobile.webp";
+import bgProduction from "@/public/images/content/about/bg-production-mobile.webp";
+import unionMobile from "@/public/images/content/about/union-mobile.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -741,7 +743,6 @@ const appImages = {
     TvcLeft,
     TvcRight,
     iconPlay,
-    originOfDream,
     productionProcess,
     originBottomMobile,
     infrastructure,
@@ -1052,7 +1053,10 @@ const appImages = {
     blog25Container3,
     blog25Container4,
     blog25Container5,
-    bgMarkMobile
+    bgMarkMobile,
+    bgEggMobile,
+    bgProduction,
+    unionMobile,
     
 
 }
