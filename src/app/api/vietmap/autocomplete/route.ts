@@ -50,8 +50,6 @@ export async function GET(req: NextRequest) {
 
         return NextResponse.json(JSON.parse(rawText));
     } catch (error) {
-        console.error("Autocomplete route error:", error);
-
         return NextResponse.json(
             {message: "Internal server error when calling Vietmap autocomplete"},
             { status: 500 }
