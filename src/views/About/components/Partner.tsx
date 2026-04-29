@@ -4,6 +4,7 @@ import 'react-phone-input-2/lib/style.css'
 
 import { useMemo, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import Script from 'next/script'
 import { zodResolver } from '@hookform/resolvers/zod'
 import PhoneInput from 'react-phone-input-2'
 import { useLocale, useTranslations } from 'next-intl'
@@ -32,7 +33,7 @@ const PartnerMebiFarm = () => {
   const locale = useLocale()
   const t = useTranslations('about')
   const [successOpen, setSuccessOpen] = useState(false)
-
+  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
   const partnerSchema = useMemo(
     () =>
       createPartnerSchema({
@@ -65,7 +66,29 @@ const PartnerMebiFarm = () => {
   } = form
 
   const onSubmit = async (values: PartnerFormValues) => {
+    const grecaptcha = (window as any).grecaptcha
+    if (!grecaptcha) {
+      showCustomToast({ message: t('captcha_loading'), type: 'error' })
+      return
+    }
     try {
+      const token = await new Promise<string | null>((resolve) => {
+        grecaptcha.ready(async () => {
+          try {
+            const res = await grecaptcha.execute(SITE_KEY, {
+              action: 'submit_partner',
+            })
+            resolve(res)
+          } catch (e) {
+            resolve(null)
+          }
+        })
+      })
+
+      if (!token) {
+        showCustomToast({ message: t('captcha_failed'), type: 'error' })
+        return
+      }
       const payload: PartnerFormValues = {
         ...values,
         name: values.name.trim(),
@@ -89,7 +112,11 @@ const PartnerMebiFarm = () => {
     value: string,
     data: {} | { countryCode?: string },
   ) => {
-    form.setValue('phone', value, { shouldValidate: true })
+    let digits = value.replace(/\D/g, '');
+    if (digits.startsWith('840')) {
+      digits = '84' + digits.slice(3);
+    }
+    form.setValue('phone', digits, { shouldValidate: true })
 
     const countryCode =
       'countryCode' in data && typeof data.countryCode === 'string'
@@ -100,6 +127,10 @@ const PartnerMebiFarm = () => {
   }
   return (
     <>
+      <Script
+        src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
+        strategy="afterInteractive"
+      />
       <div
         key={locale}
         className="relative flex min-h-[714px] w-full flex-col md:min-h-[800px]"
@@ -121,7 +152,6 @@ const PartnerMebiFarm = () => {
         </div>
 
         <div className="absolute left-1/2 top-[16px] z-30 flex h-fit w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 flex-col gap-4 rounded-[24px] bg-white p-8 md:top-[80px] md:max-w-[600px]">
-
           <div>
             <h2 className="style-bold text-center text-[30px] font-bold leading-[38px] text-[#FF5F00]">
               {t('label.title_partner')}
@@ -166,6 +196,8 @@ const PartnerMebiFarm = () => {
                                 country="vn"
                                 preferredCountries={['vn']}
                                 localization={{ vn: 'Việt Nam' }}
+                                countryCodeEditable={false}
+                                masks={{ vn: '... ... ...' }}
                                 specialLabel=""
                                 placeholder={t('placeholder.phone')}
                                 value={field.value}
