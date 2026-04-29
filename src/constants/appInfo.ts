@@ -35,6 +35,7 @@ import banner from "@/public/images/content/banner.png";
 import bgFooter from "@/public/images/content/bg-footer.png";
 import logoIndustry from "@/public/images/content/bo-cong-thuong.png";
 import cartEmpty from "@/public/images/content/cartEmpty.png";
+import myOrderEmpty from "@/public/images/content/myOrderEmpty.png";
 import discount from "@/public/images/content/discount.png";
 import eggs from "@/public/images/content/eggs.png";
 import googlePlay from "@/public/images/content/google-play.png";
@@ -764,6 +765,7 @@ const appImages = {
     aboutLabor,
     bgSky,
     cartEmpty,
+    myOrderEmpty,
     bannr11,
     bannr14,
     iconShopping,
