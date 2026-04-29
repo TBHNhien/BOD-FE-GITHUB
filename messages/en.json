@@ -82,7 +82,6 @@
       "message_max": "Message must not exceed 2000 characters",
       "toast_config": "Unable to submit the form. Please try again later.",
       "toast_submit_failed": "Something went wrong. Please try again later.",
-      "captcha_loading": "Authentication system is loading, please try again in a moment.",
       "captcha_failed": "Verification failed, please try again."
     },
     "infrastructure": {

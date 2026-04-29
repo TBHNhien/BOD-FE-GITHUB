@@ -4,7 +4,6 @@ import 'react-phone-input-2/lib/style.css'
 
 import { useMemo, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import Script from 'next/script'
 import { zodResolver } from '@hookform/resolvers/zod'
 import PhoneInput from 'react-phone-input-2'
 import { useLocale, useTranslations } from 'next-intl'
@@ -20,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { createPartnerSchema } from '../schema'
 import type { PartnerFormValues } from '../types'
 import { submitPartnerForm } from '../service/partner.service'
+import { captchaService } from '../service/captcha.service'
 
 const DEFAULT_VALUES: PartnerFormValues = {
   name: '',
@@ -33,7 +33,6 @@ const PartnerMebiFarm = () => {
   const locale = useLocale()
   const t = useTranslations('about')
   const [successOpen, setSuccessOpen] = useState(false)
-  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
   const partnerSchema = useMemo(
     () =>
       createPartnerSchema({
@@ -66,27 +65,11 @@ const PartnerMebiFarm = () => {
   } = form
 
   const onSubmit = async (values: PartnerFormValues) => {
-    const grecaptcha = (window as any).grecaptcha
-    if (!grecaptcha) {
-      showCustomToast({ message: t('captcha_loading'), type: 'error' })
-      return
-    }
     try {
-      const token = await new Promise<string | null>((resolve) => {
-        grecaptcha.ready(async () => {
-          try {
-            const res = await grecaptcha.execute(SITE_KEY, {
-              action: 'submit_partner',
-            })
-            resolve(res)
-          } catch (e) {
-            resolve(null)
-          }
-        })
-      })
+      const token = await captchaService.execute('submit_partner')
 
       if (!token) {
-        showCustomToast({ message: t('captcha_failed'), type: 'error' })
+        showCustomToast({ message: t('partner_errors.captcha_failed'), type: 'error' })
         return
       }
       const payload: PartnerFormValues = {
@@ -127,10 +110,6 @@ const PartnerMebiFarm = () => {
   }
   return (
     <>
-      <Script
-        src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
-        strategy="afterInteractive"
-      />
       <div
         key={locale}
         className="relative flex min-h-[714px] w-full flex-col md:min-h-[800px]"
