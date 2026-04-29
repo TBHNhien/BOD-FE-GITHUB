@@ -110,7 +110,51 @@ export default function About() {
 
     return (
         <main className="w-full flex flex-col">
+            <section id="banner-hero">
+                <BannerHero scrollToDiscover={scrollToDiscover} />
+            </section>
 
+            <section id="video" ref={discoverRef}>
+                <LazySection placeholderHeight={700} rootMargin="1000px 0px" eager>
+                    <Discover />
+                </LazySection>
+            </section>
+
+            <section id="khoi-nguon-cua-giac-mo">
+                <LazySection placeholderHeight={900} rootMargin="1000px 0px" eager>
+                    <OriginOfDream />
+                </LazySection>
+            </section>
+
+            <section id="quy-mo-trang-trai">
+                <LazySection placeholderHeight={320} rootMargin="1000px 0px">
+                    <ScaleFarm />
+                </LazySection>
+            </section>
+
+            <section id="he-thong-thu-gom-va-dong-goi-trung">
+                <LazySection placeholderHeight={800} rootMargin="1000px 0px">
+                    <ProductionProcess />
+                </LazySection>
+            </section>
+
+            <section id="co-so-ha-tang">
+                <LazySection placeholderHeight={800} rootMargin="1000px 0px">
+                    <Infrastructure />
+                </LazySection>
+            </section>
+
+            <section id="quy-trinh-chan-nuoi">
+                <LazySection placeholderHeight={800} rootMargin="1000px 0px">
+                    <BreedingProcess />
+                </LazySection>
+            </section>
+
+            <section id="san-pham-trung-mebi-egg-5">
+                <LazySection placeholderHeight={1200} rootMargin="1000px 0px">
+                    <MebiEgg />
+                </LazySection>
+            </section>
 
             <section id="partner-mebifarm">
                 <LazySection placeholderHeight={600} rootMargin="1000px 0px">
