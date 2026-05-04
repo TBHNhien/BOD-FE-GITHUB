@@ -306,7 +306,7 @@ export default function AddressModal(props: Props) {
                                                             </div>
                                                             <Input
                                                                 {...field}
-                                                                placeholder="Tên khách hàng"
+                                                                placeholder="Nhập họ và tên"
                                                                 className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                 ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                             />
@@ -423,7 +423,7 @@ export default function AddressModal(props: Props) {
                                                                     if (!selectedCityId) return;
                                                                     setIsWardOpen((prev) => !prev);
                                                                 }}
-                                                                className={`w-full h-10 rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
+                                                                className={`w-full h-10 text-sm rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
                                                                     fieldState.error ? "border-red-500" : "border-[#E5E5E5]"
                                                                 } ${!selectedCityId ? "bg-gray-100 text-gray-400" : "bg-white text-[#0A0A0A]"}`}
                                                             >
@@ -520,6 +520,7 @@ export default function AddressModal(props: Props) {
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
                                                                 </div>
+                                                                <FormMessage />
                                                                 <AddressMap
                                                                     value={field.value}
                                                                     province={form.watch("city")}
@@ -532,7 +533,7 @@ export default function AddressModal(props: Props) {
                                                                 />
                                                             </div>
                                                         </FormControl>
-                                                        <FormMessage />
+                                                        
                                                     </FormItem>
                                                 )}
                                             />
