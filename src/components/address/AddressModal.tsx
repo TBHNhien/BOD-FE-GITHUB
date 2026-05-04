@@ -34,9 +34,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from "../ui/select";
+import AddressMap from "./AddressMap";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
-import AddressMap from "./AddressMap";
 
 interface Props {
   isOpen: boolean;
@@ -62,6 +62,10 @@ export default function AddressModal(props: Props) {
     const [isSubmit, setIsSubmit] = useState(false);
     const [wardKeyword, setWardKeyword] = useState("");
     const [isWardOpen, setIsWardOpen] = useState(false);
+    const [selectedLocation, setSelectedLocation] = useState<{
+        lat: string;
+        long: string
+    } | null>(null);
     const { provinces, loadMore, loading } = useProvinces(isOpen);
     const isPrefillingEditRef = useRef(false);
     const wardDropdownRef = useRef<HTMLDivElement | null>(null);
@@ -125,6 +129,7 @@ export default function AddressModal(props: Props) {
                 isDefault: user?.defaultAddress ? false : true,
             });
             setSelectedCityId(null);
+            setSelectedLocation(null);
             return;
         }
 
@@ -188,8 +193,8 @@ export default function AddressModal(props: Props) {
         isDefault: data.isDefault,
         customerName: data.name,
         addressType: data.type,
-        lat: editingAddress?.lat || "10.801527660573356",
-        long: editingAddress?.long || "106.64133429618474",
+        lat: selectedLocation?.lat || "10.801527660573356",
+        long: selectedLocation?.long || "106.64133429618474",
       };
 
       let updatedAddressList = [...addressList];
@@ -214,6 +219,8 @@ export default function AddressModal(props: Props) {
             address: data.address,
             province: data.city,
             ward: data.ward,
+            lat: selectedLocation.lat,
+            long: selectedLocation.long
         }
         saveGuestAddressesToStorage(payload);
         dispatch(setGuestAddress(payload));
@@ -367,6 +374,7 @@ export default function AddressModal(props: Props) {
                                                                 form.setValue("address", "");
                                                                 setWardKeyword("");
                                                                 setIsWardOpen(false);
+                                                                setSelectedLocation(null);
                                                             }}
                                                         >
                                                             <FormControl>
@@ -468,6 +476,8 @@ export default function AddressModal(props: Props) {
                                                                                         onClick={() => {
                                                                                             field.onChange(w.name);
                                                                                             setIsWardOpen(false);
+                                                                                            setSelectedLocation(null);
+                                                                                            setIsWardOpen(false);
                                                                                         }}
                                                                                         className={`w-full px-3 py-2 text-left text-sm transition-colors ${
                                                                                             isSelected
@@ -527,7 +537,11 @@ export default function AddressModal(props: Props) {
                                                                     disabled={!selectedCityId || !selectedWard}
                                                                     onSelect={({ lat, lng, fullAddress }) => {
                                                                         field.onChange(fullAddress);
-                                                                        // console.log({ lat, lng });
+                                                                        setSelectedLocation({
+                                                                            lat: String(lat),
+                                                                            long: String(lng)
+                                                                        })
+                                                                        form.clearErrors("address");
                                                                     }}
                                                                 />
                                                             </div>
