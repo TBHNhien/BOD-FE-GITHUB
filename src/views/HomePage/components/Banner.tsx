@@ -186,7 +186,7 @@ export default function Banner({ data = [], loading }: Props) {
       </div>
 
       {hasMultipleSlides && (
-        <div className="custom-pagination mt-6 flex justify-center" />
+        <div className="custom-pagination mt-4 flex justify-center" />
       )}
     </section>
   );
