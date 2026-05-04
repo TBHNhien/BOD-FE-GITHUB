@@ -23,7 +23,9 @@ export const initialState: AuthState = {
         address: '',
         fullAddress: '',
         province: '',
-        ward: ''
+        ward: '',
+        lat: '',
+        long: '',
     },
     errors: null,
     loading: false,

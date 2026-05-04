@@ -50,6 +50,8 @@ export interface AddressTamp {
   fullAddress: string
   province: string
   ward: string
+  lat: string
+  long: string
 }
 
 export interface Rank {
@@ -87,6 +89,8 @@ export interface DefaultAddress {
   receiverName: string
   phone: string
   fullAddress: string
+  lat: string
+  long: string
   isDefault: boolean
   addressType: string
 }
