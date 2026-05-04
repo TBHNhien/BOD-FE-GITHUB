@@ -1,4 +1,4 @@
-import { Clock, Package, Truck, CheckCircle } from "lucide-react";
+import { Clock, Package, Truck, CheckCircle, ShoppingBag, FileText } from "lucide-react";
 import { appImages } from "./appInfo";
 import { TabKey } from "@/views/Account/components/Order/components/OrderTabs";
 import { getOrderFromStorage } from "@/lib/helper";
@@ -53,6 +53,35 @@ export const ORDER_META = {
     icon: CheckCircle,
   },
 };
+
+
+export enum RecurringOrderEnum {
+  PICK_UP = 0,
+  INFORMATION = 1,
+  CONFIRMATION = 2,
+}
+
+export const RECURRING_ORDER_STEPS = [
+  RecurringOrderEnum.PICK_UP,
+  RecurringOrderEnum.INFORMATION,
+  RecurringOrderEnum.CONFIRMATION,
+]
+
+export const RECURRING_ORDER_META = {
+  [RecurringOrderEnum.PICK_UP]: {
+    label: 'Chọn sản phẩm',
+    icon: ShoppingBag,
+  },
+  [RecurringOrderEnum.INFORMATION]: {
+    label: 'Thông tin',
+    icon: FileText,
+  },
+  [RecurringOrderEnum.CONFIRMATION]: {
+    label: 'Xác nhận',
+    icon: CheckCircle,
+  },
+}
+
 
 export const mapOrderStatus = (status: string): OrderEnum => {
   switch (status) {

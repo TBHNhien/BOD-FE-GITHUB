@@ -5,6 +5,7 @@ export const ACCOUNT_TABS = {
     INFORMATION: 'information',
     ADDRESS: 'address',
     ORDERS: 'orders',
+    RECURRING_ORDER: 'recurring-order',
     PAYMENT: 'payment',
     SUBSCRIPTION: 'subscription',
     RANKING: 'ranking',
@@ -40,6 +41,11 @@ export const accountMenu: AccountMenuItem[] = [
     {
         label: 'Đơn hàng của tôi',
         tab: ACCOUNT_TABS.ORDERS,
+        icon: appImages.ShoppingCart,
+    },
+    {
+        label: 'Đơn hàng định kỳ',
+        tab: ACCOUNT_TABS.RECURRING_ORDER,
         icon: appImages.ShoppingCart,
     },
     // {
