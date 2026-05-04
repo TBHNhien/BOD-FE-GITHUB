@@ -39,15 +39,15 @@ export function createPartnerSchema(m: PartnerFormMessages) {
       ),
     phone: z
       .string()
-      .transform((s) => s.trim())
+      .transform((s) => s.trim().replace(/\D/g, ''))
       .pipe(
         z
           .string()
           .min(1, m.phoneRequired)
-          .regex(/^\d+$/, m.phoneDigitsOnly)
+          .regex(/^84(3|5|7|8|9)\d{8}$/, m.phoneInvalid)
           .min(PHONE_DIGITS_MIN, m.phoneInvalid)
           .max(PHONE_DIGITS_MAX, m.phoneInvalid),
-    ),
+      ),
     email: z
       .string()
       .transform((s) => s.trim().toLowerCase())
