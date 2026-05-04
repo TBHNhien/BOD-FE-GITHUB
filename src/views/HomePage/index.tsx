@@ -124,8 +124,8 @@ export default function HomePage() {
         <section id="banner">
           <Banner data={banners} loading={bannerLoading}/>
         </section>
-        <div className="flex flex-col gap-10 pt-2 md:pt-6">
-          <div className="container-page flex flex-col gap-6">
+        <div className="flex flex-col gap-4 md:gap-6 pt-2 md:pt-6 justify-center items-center">
+          <div className="w-full max-w-[1280px] flex flex-col gap-6 px-4 xl1440:px-0">
             {/* {promotions.length > 0 && (
               <section className="flex flex-col gap-8" id={`promotion-campaign`}>
                 {promotions.length > 0 &&
