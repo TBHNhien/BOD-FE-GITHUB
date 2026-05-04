@@ -371,7 +371,7 @@ export default function AddressModal(props: Props) {
                                                         >
                                                             <FormControl>
                                                                 <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
-                                                                    <SelectValue placeholder="Chọn tỉnh / thành" />
+                                                                    <SelectValue placeholder="Chọn Tỉnh/Thành phố" />
                                                                 </SelectTrigger>
                                                             </FormControl>
 
@@ -427,7 +427,7 @@ export default function AddressModal(props: Props) {
                                                                     fieldState.error ? "border-red-500" : "border-[#E5E5E5]"
                                                                 } ${!selectedCityId ? "bg-gray-100 text-gray-400" : "bg-white text-[#0A0A0A]"}`}
                                                             >
-                                                                {field.value || "Chọn phường / xã"}
+                                                                {field.value || "Chọn Phường/Xã"}
                                                             </button>
 
                                                             {selectedCityId && isWardOpen && (
@@ -436,7 +436,7 @@ export default function AddressModal(props: Props) {
                                                                         <Input
                                                                             value={wardKeyword}
                                                                             onChange={(e) => setWardKeyword(e.target.value)}
-                                                                            placeholder="Tìm phường / xã"
+                                                                            placeholder="Tìm Phường/Xã"
                                                                             autoFocus
                                                                             className="h-9 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25]"
                                                                         />
@@ -515,7 +515,7 @@ export default function AddressModal(props: Props) {
                                                                         {...field}
                                                                         maxLength={255}
                                                                         disabled={!selectedCityId || !selectedWard}
-                                                                        placeholder="Số nhà, tên đường..."
+                                                                        placeholder="Địa chỉ cụ thể"
                                                                         className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
