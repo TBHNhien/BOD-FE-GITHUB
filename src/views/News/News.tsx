@@ -122,7 +122,7 @@ const News = () => {
 
     return (
         <>
-            <div className='w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]'>
+            <div className='w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]' ref={containerRef}>
                 <div className={`w-full relative z-10 lg:h-[400px] flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
                     <div className='w-full h-[50%] relative overflow-hidden justify-center flex'
                         style={{
@@ -157,8 +157,6 @@ const News = () => {
                         </motion.div>                            
 
                     </div>
-
-
 
                     <div
                         className='w-full relative z-20 bg-no-repeat max-h-48'
