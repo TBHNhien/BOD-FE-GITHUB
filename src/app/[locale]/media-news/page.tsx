@@ -1,6 +1,6 @@
-import News from '@/views/News/News'
-import type { Metadata } from 'next'
 import { siteConfig } from '@/config/site'
+import MediaNews from '@/views/MediaNews/MediaNews'
+import type { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/news`
@@ -61,5 +61,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  return <News />
+  return <MediaNews />
 }
