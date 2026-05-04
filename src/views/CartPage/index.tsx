@@ -179,7 +179,7 @@ const Cart = () => {
                   <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
                   <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
-                <div className="px-4">
+                <div className="flex flex-col px-4 py-3 gap-4">
                   {data?.products?.map((item) => (
                     <ProductItem 
                       key={item.id}
