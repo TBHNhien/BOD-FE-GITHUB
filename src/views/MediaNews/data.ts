@@ -35,14 +35,14 @@ export const blogMockData: BlogItem[] = [
         id: 4,
         title: "Mebi Group Hành Trình Từ Chuẩn Mực Đến Hệ Sinh Thái Nông Nghiệp Bền Vững",
         description: "Mebi Group đánh dấu cột mốc quan trọng trong hành trình phát triển hệ sinh thái nông nghiệp bền vững tại Việt Nam.",
-        image: appImages.data4,
+        image: appImages.bannerBlog4,
         slug: "mebi-group-hanh-trinh-tu-chuan-muc-den-he-sinh-thai-nong-nghiep-ben-vung",
     },
     {
         id: 5,
         title: "Mebi Farm Được Vinh Danh Doanh Nghiệp Xanh TP.HCM 2025",
         description: "Mebi Farm vinh dự nhận giải thưởng Doanh nghiệp Xanh TP.HCM 2025, khẳng định vị thế trong ngành nông nghiệp sạch.",
-        image: appImages.data5,
+        image: appImages.bannerBlog5,
         slug: "mebi-farm-duoc-vinh-danh-doanh-nghiep-xanh-tp-hcm-2025-khang-dinh-gia-tri-real-farm-real-food-vi-cong-dong-ben-vung",
     },
     {
