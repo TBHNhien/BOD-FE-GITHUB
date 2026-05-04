@@ -539,7 +539,7 @@ const Checkout = () => {
                       </h3>
                     </div>
 
-                    <div className="px-3 py-4">
+                    <div className="flex flex-col gap-4 px-3 py-4">
                       {currentProducts.map((item: any) => (
                         <ProductItem
                           key={item.id}
