@@ -35,13 +35,14 @@ const DEFAULT_CENTER = {
   lng: 106.660172,
 };
 
-export default function AddressMap({
-  value,
-  province,
-  ward,
-  disabled = false,
-  onSelect,
-}: AddressMapProps) {
+export default function AddressMap(props: AddressMapProps) {
+  const {
+    value,
+    province,
+    ward,
+    disabled = false,
+    onSelect,
+  } = props;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
   const markerRef = useRef<any>(null);
@@ -67,8 +68,7 @@ export default function AddressMap({
           const link = document.createElement("link");
           link.id = "vietmap-gl-css";
           link.rel = "stylesheet";
-          link.href =
-            "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.css";
+          link.href = "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.css";
           document.head.appendChild(link);
         }
 
@@ -86,8 +86,7 @@ export default function AddressMap({
 
             const script = document.createElement("script");
             script.id = "vietmap-gl-script";
-            script.src =
-              "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.js";
+            script.src = "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.js";
             script.onload = () => resolve();
             script.onerror = () => reject(new Error("Failed to load Vietmap GL"));
             document.body.appendChild(script);
@@ -169,11 +168,7 @@ export default function AddressMap({
         );
         const json = await res.json();
 
-        const items: SuggestionItem[] = Array.isArray(json?.data)
-          ? json.data
-          : Array.isArray(json)
-          ? json
-          : [];
+        const items: SuggestionItem[] = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
 
         setSuggestions(items);
         setOpenDropdown(items.length > 0);
@@ -238,14 +233,12 @@ export default function AddressMap({
         });
       }
 
-      // luôn trả full address về cha để set vào input
       onSelect({
         lat: typeof lat === "number" ? lat : DEFAULT_CENTER.lat,
         lng: typeof lng === "number" ? lng : DEFAULT_CENTER.lng,
         fullAddress,
       });
     } catch (error) {
-      console.error("Place error:", error);
       skipNextSearchRef.current = false;
     }
   };
@@ -275,7 +268,6 @@ export default function AddressMap({
                   <motion.button
                     key={`${item.ref_id}-${index}`}
                     type="button"
-                    // whileHover={{ backgroundColor: "#F9FAFB" }}
                     whileTap={{ scale: 0.995 }}
                     onClick={() => handleSelectSuggestion(item)}
                     className="block w-full border-b border-[#E5E5E5] px-4 py-3 text-left hover:opacity-85"

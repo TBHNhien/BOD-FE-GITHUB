@@ -94,7 +94,7 @@ const Infrastructure = () => {
                 </motion.div>
 
                 <div className='w-full lg:w-[25%] relative'>
-                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[220px] lg:-right-[200px] 
+                    <div className="z-0 absolute -top-[70px] -right-[20px] lg:-top-[220px] lg:-right-[230px] 
                         w-[208px] h-[208px] lg:w-[608px] lg:h-[608px]"> 
                         <Image
                             src={appImages.sun}
@@ -105,7 +105,7 @@ const Infrastructure = () => {
                             className="animate-spin-slow object-contain"
                         />
                     </div>
-                    <div className='relative z-10 lg:absolute lg:top-0 lg:right-0 flex flex-col my-3 items-end container-page'>
+                    <div className='relative z-10 lg:absolute lg:top-0 lg:-right-16 flex flex-col my-3 items-end'>
                         <div className='w-full lg:w-[240px] flex flex-row lg:flex-col lg:items-start lg:justify-start justify-end
                             gap-1 lg:gap-0 border-b-[4px] lg:border-b-[8px] border-[#FF4A00] pb-3 lg:pb-4 text-right
                             bg-gradient-to-t from-[#FF4A00] to-[#FF804D] bg-clip-text text-transparent'

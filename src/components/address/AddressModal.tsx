@@ -36,6 +36,7 @@ import {
 } from "../ui/select";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
+import AddressMap from "./AddressMap";
 
 interface Props {
   isOpen: boolean;
@@ -79,10 +80,16 @@ export default function AddressModal(props: Props) {
     const selectedWard = form.watch("ward");
     const debouncedWardKeyword = useDebounce(wardKeyword, 300);
     const effectiveTargetWard = debouncedWardKeyword.trim() ? null : editingAddress?.ward || null;
-    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
+    const {
+        wards,
+        loadMore: loadMoreWard,
+        loading: loadingWard,
+        hasMore: hasMoreWard,
+        isEmpty: isWardEmpty,
+    } = useWards(
         selectedCityId,
         debouncedWardKeyword,
-        editingAddress?.ward || null
+        effectiveTargetWard
     );
 
 
@@ -441,12 +448,12 @@ export default function AddressModal(props: Props) {
                                                                             const target = e.currentTarget;
                                                                             const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
 
-                                                                            if (isNearBottom) {
+                                                                            if (isNearBottom && hasMoreWard && !loadingWard) {
                                                                                 loadMoreWard();
                                                                             }
                                                                         }}
                                                                     >
-                                                                        {wards.length === 0 && !loadingWard ? (
+                                                                        {isWardEmpty && !loadingWard ? (
                                                                             <div className="p-3 text-sm text-gray-400">
                                                                                 Không tìm thấy phường / xã
                                                                             </div>
@@ -513,16 +520,16 @@ export default function AddressModal(props: Props) {
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
                                                                 </div>
-                                                                {/* <AddressMap
+                                                                <AddressMap
                                                                     value={field.value}
                                                                     province={form.watch("city")}
                                                                     ward={form.watch("ward")}
                                                                     disabled={!selectedCityId || !selectedWard}
                                                                     onSelect={({ lat, lng, fullAddress }) => {
                                                                         field.onChange(fullAddress);
-                                                                        console.log({ lat, lng });
+                                                                        // console.log({ lat, lng });
                                                                     }}
-                                                                /> */}
+                                                                />
                                                             </div>
                                                         </FormControl>
                                                         <FormMessage />
