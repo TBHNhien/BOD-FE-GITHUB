@@ -503,6 +503,8 @@ import unionMobile from "@/public/images/content/about/union-mobile.webp";
 import friedEggs from "@/public/images/content/news/fried-eggs.webp";
 import eggBannerMobile from "@/public/images/content/news/LamThuyAiBanner.webp";
 import friedEggsMobile from "@/public/images/content/news/fried-eggs-mobile.webp";
+import titleNewsPage from "@/public/images/content/news/title-news-page.png";
+import titleNutritionPage from "@/public/images/content/news/title-nutrition-page.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1020,6 +1022,8 @@ const appImages = {
     friedEggs,
     friedEggsMobile,
     eggBannerMobile,
+    titleNewsPage,
+    titleNutritionPage,
     
 
 }
