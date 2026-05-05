@@ -293,10 +293,10 @@ const NutritionPages = () => {
                           />
                         </div>
                         <div className="flex flex-1 flex-col p-4">
-                          <h3 className="line-clamp-2 text-sm font-bold text-[#0A0A0A] md:text-lg">
+                          <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
                             {blog.title}
                           </h3>
-                          <p className="mt-2 line-clamp-3 text-[14px] text-[#737373]">
+                          <p className="sx:text-sm mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
                             {blog.description}
                           </p>
                         </div>
