@@ -143,6 +143,7 @@ export default function Header() {
   }
 
   const displayAddress = !!auth ? auth?.defaultAddress : guestAddress;
+  const hasAddress = !!displayAddress?.fullAddress?.trim();
   return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -427,7 +428,7 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {displayAddress ? (
+                   {hasAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
                         {displayAddress.fullAddress || ""}

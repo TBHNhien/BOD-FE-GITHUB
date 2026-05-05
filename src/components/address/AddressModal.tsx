@@ -275,7 +275,7 @@ export default function AddressModal(props: Props) {
                         transition={{ duration: 0.2 }}
                     >
                         {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
-                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col h-full overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
