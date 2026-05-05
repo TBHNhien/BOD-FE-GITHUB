@@ -234,11 +234,11 @@ const MediaNews = () => {
                                         <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px] gap-1'>
                                             <Link
                                                 href={buildHref("qua-trung-cua-su-tu-te")}
-                                                className='text-sm leading-5 lg:text-2xl lg:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
+                                                className='text-sm leading-5 md:text-2xl md:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
                                             >
                                                 Quả Trứng Của Sự Tử Tế
                                             </Link>
-                                            <p className='text-xs leading-4 lg:text-sm lg:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
+                                            <p className='text-xs leading-4 md:text-sm md:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
                                                 [Trích nội dung nguồn từ báo TheLEADER]<br/>
                                                 Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.
                                             </p>
@@ -263,10 +263,10 @@ const MediaNews = () => {
                                             </div>
 
                                             <div className='flex flex-col w-full lg:w-[60%] p-4 gap-1'>
-                                                <h3 className='text-sm font-bold text-[#0A0A0A] truncate'>
+                                                <h3 className='text-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
-                                                <p className='text-xs leading-4 lg:text-sm lg:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
+                                                <p className='text-xs leading-4 md:text-sm md:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
                                                     {blog.description}
                                                 </p>
                                             </div>
@@ -341,14 +341,14 @@ const MediaNews = () => {
                                             </div>
                                         </Link>
 
-                                        <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px] gap-1'>
+                                        <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px]'>
                                             <Link
                                                 href={buildHrefNutrition("bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong")}
-                                                className='text-sm leading-5 lg:text-2xl lg:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer line-clamp-1'
+                                                className='text-sm leading-5 md:text-2xl md:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer line-clamp-1'
                                             >
                                                 Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng
                                             </Link>
-                                            <p className='text-xs leading-4 lg:text-sm lg:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
+                                            <p className='text-xs leading-4 md:text-sm md:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
                                                 Bột chiên trứng là món ăn vặt quen thuộc được nhiều người yêu thích nhờ lớp bột chiên vàng giòn bên ngoài, mềm dẻo bên trong, kết hợp cùng trứng béo thơm và nước chấm đậm đà.
                                             </p>
                                         </div>
@@ -372,10 +372,10 @@ const MediaNews = () => {
                                             </div>
 
                                             <div className='w-full lg:w-[60%] p-4'>
-                                                <h3 className='text-sm font-bold text-[#0A0A0A] truncate'>
+                                                <h3 className='ttext-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
-                                                <p className='text-xs leading-4 lg:text-sm lg:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
+                                                <p className='text-xs leading-4 md:text-sm md:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
                                                     {blog.description}
                                                 </p>
                                             </div>
