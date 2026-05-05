@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { getProductListSlug } from '@/actions/product'
+import { getProductDetail, getProductListSlug } from '@/actions/product'
 import { appImages } from '@/constants/appInfo'
-import { ProductInterface } from '@/interface/product'
+import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { Plus } from 'lucide-react'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
 import { RecurringItemInterface } from './type'
+import DeleteModal from '@/components/modal/deleteModal'
 
 const RecurringOrders = () => {
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
@@ -21,6 +22,9 @@ const RecurringOrders = () => {
   const PAGE_SIZE = 8
   const [currentPage, setCurrentPage] = useState(1)
   const [hasMore, setHasMore] = useState(true)
+  const [detailProduct, setDetailProduct] = useState<ProductDetailInterface | null>(null)
+  const [slugProductViewing, setSlugProductViewing] = useState<string | null>(null)
+  const [isCloseModal, setIsCloseModal] = useState(false)
 
   const fetchProducts = async (page: number) => {
     if (isFetchingRef.current) return
@@ -53,6 +57,17 @@ const RecurringOrders = () => {
   useEffect(() => {
     fetchProducts(1)
   }, [])
+
+  useEffect(() => {
+    const fetchProductDetail = async () => {
+      if (slugProductViewing) {
+        const res = await getProductDetail(slugProductViewing)
+        setDetailProduct(res.data)
+      }
+    }
+
+    fetchProductDetail()
+  }, [slugProductViewing, productList])
 
   const totalPrice = useMemo(() => {
     return listItem.reduce(
@@ -96,6 +111,28 @@ const RecurringOrders = () => {
     []
   )
 
+  const handleViewDetailProduct = (product: ProductInterface) => {
+    setSlugProductViewing(product.slug)
+  } 
+
+  const handleBackDetailProduct = () => {
+    setSlugProductViewing(null)
+    setDetailProduct(null)
+  }
+
+  const handleAddProductDetailToList = (productDetail: ProductDetailInterface, quantity: number) => {
+    const baseProduct = productList?.find((item) => item.id === productDetail.id);
+    if (baseProduct) {
+        handleQuantityChange(baseProduct, quantity);
+    }
+    handleBackDetailProduct();
+
+  }
+
+
+  console.log("product detail", detailProduct);
+  
+
   return (
     <>
       <div className="flex flex-col items-center rounded-md bg-white">
@@ -136,15 +173,35 @@ const RecurringOrders = () => {
 
       {isOpenCreateModal && (
         <CreateRecurringOrderModal
+          title={detailProduct ? "Chi tiết sản phẩm" : "Tạo đơn hàng định kỳ mới"}
           isOpen={isOpenCreateModal}
           productList={productList}
           selectedListItem={listItem}
           loadingProducts={loadingProducts}
           totalPrice={totalPrice}
-          onClose={() => setIsOpenCreateModal(false)}
+          onClose={() => {setIsCloseModal(true)}}
           onLoadMoreProducts={handleLoadMore}
           hasMore={hasMore}
           onChangeQuantity={handleQuantityChange}
+          onViewDetailProduct={handleViewDetailProduct}
+          detailProduct={detailProduct}
+          onBackDetailProduct={handleBackDetailProduct}
+          onAddToList={handleAddProductDetailToList}
+
+        />
+      )}
+      {isCloseModal && (
+        <DeleteModal 
+          isOpen={isCloseModal}
+          title="Xác nhận đóng đơn hàng?"
+          description="Bạn có chắc chắn muốn đóng đơn hàng này không? Hành động này sẽ không thể hoàn tác."
+          textConfirm="Đồng ý"
+          textCancel="Hủy"
+          onClose={() => setIsCloseModal(false)}
+          onConfirm={() => {
+            setIsCloseModal(false)
+            setIsOpenCreateModal(false)
+          }}
         />
       )}
     </>

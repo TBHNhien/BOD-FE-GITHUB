@@ -1,6 +1,6 @@
 import { use, useState } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
-import { ProductInterface } from '@/interface/product'
+import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
@@ -10,8 +10,10 @@ import { RecurringItemInterface } from '../type'
 import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
+import RecurringProductDetail from './RecurringProductDetail'
 
 interface Props {
+  title?: string
   isOpen: boolean
   productList?: ProductInterface[]
   selectedListItem?: RecurringItemInterface[]
@@ -21,9 +23,14 @@ interface Props {
   onClose: () => void
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
+  onViewDetailProduct?: (product: ProductInterface) => void
+  detailProduct?: ProductDetailInterface | null
+  onBackDetailProduct?: () => void
+  onAddToList?: (item: ProductDetailInterface, quantity: number) => void
 }
 
 const CreateRecurringOrderModal = ({
+  title = "Tạo đơn hàng định kỳ mới",
   isOpen,
   productList,
   selectedListItem = [],
@@ -33,6 +40,10 @@ const CreateRecurringOrderModal = ({
   onClose,
   onLoadMoreProducts,
   onChangeQuantity,
+  onViewDetailProduct,
+  detailProduct,
+  onBackDetailProduct,
+  onAddToList,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
 
@@ -64,7 +75,7 @@ const CreateRecurringOrderModal = ({
             <div className="relative flex max-h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-[10px] bg-white shadow-lg">
               <div className="p-6">
                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
-                  Tạo đơn hàng định kỳ mới
+                  {title}
                 </h3>
                 <button
                   onClick={onClose}
@@ -74,14 +85,14 @@ const CreateRecurringOrderModal = ({
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-6 pb-2">
+              <div className="flex-1 overflow-x-hidden overflow-y-auto px-6 pb-2">
                 <div className="w-full">
                   <RecurringOrdersTimeLine
                     status={currentStep as RecurringOrderEnum}
                   />
                 </div>
 
-                <div className="flex min-h-[500px] flex-col overflow-hidden">
+                <div className="flex min-h-[500px] flex-col ">
                   <AnimatePresence mode="wait" initial={false}>
                     {currentStep === RecurringOrderEnum.PICK_UP && (
                       <motion.div
@@ -92,6 +103,13 @@ const CreateRecurringOrderModal = ({
                         transition={{ duration: 0.25 }}
                         className="flex-1"
                       >
+                        {detailProduct ? (
+                          <RecurringProductDetail
+                            product={detailProduct}
+                            onBack={onBackDetailProduct}
+                            onAddToList={onAddToList} 
+                          />
+                        ) : (
                         <RecurringPickProductStep
                           productList={productList}
                           selectedListItem={selectedListItem}
@@ -99,7 +117,8 @@ const CreateRecurringOrderModal = ({
                           hasMore={hasMore}
                           onLoadMoreProducts={onLoadMoreProducts}
                           onChangeQuantity={onChangeQuantity}
-                        />
+                          onViewDetailProduct={onViewDetailProduct}
+                        /> )}
                       </motion.div>
                     )}
                     {currentStep === RecurringOrderEnum.INFORMATION && (

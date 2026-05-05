@@ -33,6 +33,7 @@ interface Props {
     showQuantitySelector?: boolean;
     onQuantityChange?: (item: ProductInterface, quantity: number) => void;
     selectedQuantities?: Record<number, number>;
+    onViewDetailProduct?: (product: ProductInterface) => void;
 }
 
 const ProductCard = (props: Props) => {
@@ -60,6 +61,7 @@ const ProductCard = (props: Props) => {
         showQuantitySelector = false,
         onQuantityChange,
         selectedQuantities,
+        onViewDetailProduct
     } = props;
 
     const category = selectedCategorySlug?.trim();
@@ -178,16 +180,37 @@ const ProductCard = (props: Props) => {
                                             loading="lazy"
                                         />
                                     </Link> */}
-                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
-                                        <Image
-                                            src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
-                                            alt={item.name}
-                                            fill
-                                            className="object-cover"
-                                            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                                            loading="lazy"
-                                        />
-                                    </Link>
+                                    {
+                                        onViewDetailProduct ? (
+                                            <div 
+                                                onClick={(e) => {
+                                                    e.stopPropagation(); 
+                                                    onViewDetailProduct(item);
+                                                }} 
+                                                className="block w-full h-full"
+                                            >
+                                                <Image
+                                                    src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
+                                                    alt={item.name}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                                <Image
+                                                    src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
+                                                    alt={item.name}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                                    loading="lazy"
+                                                />
+                                            </Link>
+                                        )
+                                    }
                                     {showQuantitySelector && (
                                         <QuantitySelector
                                             quantity={quantities[item.id] || 0}
@@ -198,11 +221,23 @@ const ProductCard = (props: Props) => {
                                     )}
                                 </div>
                                 <div className="p-2 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
-                                    <Link href={`/product/${item.slug}`}>
-                                        <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
+                                    {onViewDetailProduct ? (
+                                        <p 
+                                            className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onViewDetailProduct(item);
+                                            }}
+                                        >
                                             {item.name}
                                         </p>
-                                    </Link>
+                                    ) : (
+                                        <Link href={`/product/${item.slug}`}>
+                                            <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
+                                                {item.name}
+                                            </p>
+                                        </Link>
+                                    )}
                                     <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
                                         {formatSoldQuantity(item.soldQuantity)} đã bán
                                     </p>

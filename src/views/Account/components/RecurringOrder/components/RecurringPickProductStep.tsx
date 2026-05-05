@@ -13,6 +13,7 @@ interface RecurringPickProductStepProps {
   hasMore?: boolean
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
+  onViewDetailProduct?: (product: ProductInterface) => void
 }
 
 const RecurringPickProductStep = ({
@@ -22,6 +23,7 @@ const RecurringPickProductStep = ({
   hasMore,
   onLoadMoreProducts,
   onChangeQuantity,
+  onViewDetailProduct,
 }: RecurringPickProductStepProps) => {
   const isMobile = useIsMobile()
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
@@ -72,6 +74,7 @@ const RecurringPickProductStep = ({
         showQuantitySelector={true}
         selectedQuantities={selectedQuantities}
         onQuantityChange={onChangeQuantity}
+        onViewDetailProduct={onViewDetailProduct}
       />
 
       <div ref={loadMoreRef} className="h-8" />
