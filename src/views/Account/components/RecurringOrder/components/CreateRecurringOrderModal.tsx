@@ -1,35 +1,46 @@
+import { use, useState } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
 import { ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useState } from 'react'
 
 import { formatPrice } from '@/lib/helper'
 
+import { RecurringItemInterface } from '../type'
+import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
 
 interface Props {
   isOpen: boolean
   productList?: ProductInterface[]
+  selectedListItem?: RecurringItemInterface[]
   loadingProducts?: boolean
   totalPrice: number
   hasMore?: boolean
   onClose: () => void
   onLoadMoreProducts?: () => void
+  onChangeQuantity?: (item: ProductInterface, quantity: number) => void
 }
 
 const CreateRecurringOrderModal = ({
   isOpen,
   productList,
+  selectedListItem = [],
   loadingProducts,
   totalPrice,
   hasMore,
   onClose,
   onLoadMoreProducts,
+  onChangeQuantity,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
 
+  useState(() => {
+    if (!isOpen) {
+      setCurrentStep(RecurringOrderEnum.PICK_UP)
+    }
+  })
 
   return (
     <AnimatePresence>
@@ -63,10 +74,8 @@ const CreateRecurringOrderModal = ({
                 </button>
               </div>
 
-              <div
-                className="flex-1 overflow-y-auto px-6 pb-2 pt-6"
-              >
-                <div className="mb-6 w-full">
+              <div className="flex-1 overflow-y-auto px-6 pb-2">
+                <div className="w-full">
                   <RecurringOrdersTimeLine
                     status={currentStep as RecurringOrderEnum}
                   />
@@ -83,13 +92,20 @@ const CreateRecurringOrderModal = ({
                         transition={{ duration: 0.25 }}
                         className="flex-1"
                       >
-                        <RecurringPickProductStep 
+                        <RecurringPickProductStep
                           productList={productList}
+                          selectedListItem={selectedListItem}
                           loadingProducts={loadingProducts}
                           hasMore={hasMore}
                           onLoadMoreProducts={onLoadMoreProducts}
+                          onChangeQuantity={onChangeQuantity}
                         />
                       </motion.div>
+                    )}
+                    {currentStep === RecurringOrderEnum.INFORMATION && (
+                      <RecurringInformationStep
+                        onNextStep={() => setCurrentStep(2)}
+                      />
                     )}
                   </AnimatePresence>
                 </div>
@@ -99,7 +115,8 @@ const CreateRecurringOrderModal = ({
                 {currentStep === RecurringOrderEnum.PICK_UP && (
                   <div className="flex items-center justify-between">
                     <button
-                      className="rounded-lg bg-[#EB5E25] px-8 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                      className="rounded-lg bg-[#EB5E25] px-8 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={!totalPrice}
                       onClick={() =>
                         setCurrentStep(RecurringOrderEnum.INFORMATION)
                       }
@@ -114,6 +131,23 @@ const CreateRecurringOrderModal = ({
                         {formatPrice(totalPrice)}
                       </span>
                     </div>
+                  </div>
+                )}
+                {currentStep === RecurringOrderEnum.INFORMATION && (
+                  <div className="flex items-center justify-between">
+                    <button
+                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
+                      onClick={() => setCurrentStep(0)}
+                    >
+                      Quay lại
+                    </button>
+                    <button
+                      type="submit"
+                      form="recurring-info-form"
+                      className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
+                    >
+                      Tiếp tục
+                    </button>
                   </div>
                 )}
               </div>

@@ -303,13 +303,13 @@ export const MultiSelectShad = React.forwardRef<
                 <CommandItem
                   key="all"
                   onSelect={toggleAll}
-                  className="cursor-pointer"
+                  className="cursor-pointer aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                 >
                   <div
                     className={cn(
-                      'mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary',
+                      'mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-[#EB5E25]',
                       selectedValues.length === options.length
-                        ? 'bg-primary text-primary-foreground'
+                        ? 'bg-[#EB5E25] text-white'
                         : 'opacity-50 [&_svg]:invisible'
                     )}
                   >
@@ -323,13 +323,13 @@ export const MultiSelectShad = React.forwardRef<
                     <CommandItem
                       key={option.value}
                       onSelect={() => toggleOption(option.value)}
-                      className="cursor-pointer"
+                      className="cursor-pointer aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                     >
                       <div
                         className={cn(
-                          'mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary',
+                          'mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-[#EB5E25]',
                           isSelected
-                            ? 'bg-primary text-primary-foreground'
+                            ? 'bg-[#EB5E25] text-white'
                             : 'opacity-50 [&_svg]:invisible'
                         )}
                       >
@@ -350,7 +350,7 @@ export const MultiSelectShad = React.forwardRef<
                     <>
                       <CommandItem
                         onSelect={handleClear}
-                        className="flex-1 cursor-pointer justify-center"
+                        className="flex-1 cursor-pointer justify-center aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                       >
                         Clear
                       </CommandItem>
@@ -362,7 +362,7 @@ export const MultiSelectShad = React.forwardRef<
                   )}
                   <CommandItem
                     onSelect={() => setIsPopoverOpen(false)}
-                    className="max-w-full flex-1 cursor-pointer justify-center"
+                    className="max-w-full flex-1 cursor-pointer justify-center aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                   >
                     Close
                   </CommandItem>

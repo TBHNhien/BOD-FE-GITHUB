@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { getProductListSlug } from '@/actions/product'
 import { appImages } from '@/constants/appInfo'
@@ -29,9 +29,9 @@ const RecurringOrders = () => {
 
     try {
       const res = await getProductListSlug(page, PAGE_SIZE)
-      const items = res?.data?.items ?? [];
+      const items = res?.data?.items ?? []
 
-      if(items.length < PAGE_SIZE) {
+      if (items.length < PAGE_SIZE) {
         setHasMore(false)
       }
 
@@ -68,11 +68,33 @@ const RecurringOrders = () => {
 
   const handleLoadMore = () => {
     if (hasMore && !loadingProducts) {
-      const nextPage = currentPage + 1;
-      setCurrentPage(nextPage);
-      fetchProducts(nextPage);
+      const nextPage = currentPage + 1
+      setCurrentPage(nextPage)
+      fetchProducts(nextPage)
     }
   }
+
+  const handleQuantityChange = useCallback(
+    (product: ProductInterface, quantity: number) => {
+      setListItem((prev) => {
+        const existingItemIndex = prev.findIndex(
+          (item) => item.id === product.id
+        )
+        if (existingItemIndex >= 0) {
+          if (quantity === 0) {
+            return prev.filter((item) => item.id !== product.id)
+          }
+          const newItems = [...prev]
+          newItems[existingItemIndex].quantity = quantity
+          return newItems
+        } else if (quantity > 0) {
+          return [...prev, { ...product, quantity }]
+        }
+        return prev
+      })
+    },
+    []
+  )
 
   return (
     <>
@@ -116,11 +138,13 @@ const RecurringOrders = () => {
         <CreateRecurringOrderModal
           isOpen={isOpenCreateModal}
           productList={productList}
+          selectedListItem={listItem}
           loadingProducts={loadingProducts}
           totalPrice={totalPrice}
           onClose={() => setIsOpenCreateModal(false)}
           onLoadMoreProducts={handleLoadMore}
           hasMore={hasMore}
+          onChangeQuantity={handleQuantityChange}
         />
       )}
     </>

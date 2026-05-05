@@ -87,7 +87,7 @@ const RecurringOrdersTimeLine = ({ status }: RecurringOrdersTimeLineProps) => {
             }}
           />
 
-          <div className="relative h-[120px] w-full">
+          <div className="relative h-[85px] w-full">
             {RECURRING_ORDER_STEPS.map((step, index) => {
               const isActive = index <= currentStepIndex
               const isCurrent = index === currentStepIndex
