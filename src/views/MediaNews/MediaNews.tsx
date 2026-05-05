@@ -212,7 +212,7 @@ const MediaNews = () => {
                                 </div>
                             </div>
 
-                            <div className='w-full xs:max-w-[706px] lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
+                            <div className='w-full lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
                                 <div className='col-span-1 block lg:hidden'>
                                     <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
                                         <Link
@@ -322,7 +322,7 @@ const MediaNews = () => {
                                 </div>
                             </div>
 
-                            <div className='w-full xs:max-w-[706px] lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
+                            <div className='w-full lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
                                 <div className='col-span-1 block lg:hidden'>
                                     <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
                                         <Link
