@@ -46,7 +46,7 @@ const AddressCard = ({
         style={{ accentColor: '#EB5E25' }}
       />
       <div className="flex-1 flex cursor-pointer flex-col gap-2  transition-colors hover:bg-[#FFF8F5] md:gap-4">
-        <div className="flex h-fit justify-between">
+        <div className="flex h-fit justify-between gap-4">
           <div className="flex flex-col gap-2 md:flex-row md:items-center">
             <span className="font-nunito text-base font-bold leading-6 text-[#0A0A0A] md:text-base">
               {name}
