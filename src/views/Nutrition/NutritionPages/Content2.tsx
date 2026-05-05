@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content23 = () => {
+const Content2 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.blog23Banner.src}
@@ -19,14 +19,16 @@ const Content23 = () => {
           <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
             Mắm chưng thịt trứng – Món ăn đậm đà, mềm thơm cho bữa cơm gia đình
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
+              <span className="text-xs text-[#737373] md:text-sm">
                 Tháng 8 27, 2025
               </span>
             </div>
@@ -34,11 +36,11 @@ const Content23 = () => {
               <Image
                 src={appImages.iconUser}
                 alt="role"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Admin
-              </span>
+              <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
           </div>
         </div>
@@ -209,4 +211,4 @@ const Content23 = () => {
   )
 }
 
-export default Content23
+export default Content2
