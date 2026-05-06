@@ -61,6 +61,9 @@ export default function AddressModal(props: Props) {
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [isSubmit, setIsSubmit] = useState(false);
     const [wardKeyword, setWardKeyword] = useState("");
+    const [selectedWardId, setSelectedWardId] = useState<number | null>(null);
+    const [selectedProvinceCode, setSelectedProvinceCode] = useState<string | null>(null);
+    const [selectedWardCode, setSelectedWardCode] = useState<string | null>(null);
     const [isWardOpen, setIsWardOpen] = useState(false);
     const [selectedLocation, setSelectedLocation] = useState<{
         lat: string;
@@ -163,6 +166,7 @@ export default function AddressModal(props: Props) {
             isDefault: user?.defaultAddress ? false : true,
         });
         setSelectedCityId(null);
+        setSelectedWardId(null);
     }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
 
     useEffect(() => {
@@ -271,7 +275,7 @@ export default function AddressModal(props: Props) {
                         transition={{ duration: 0.2 }}
                     >
                         {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
-                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col h-full overflow-hidden">
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
                             <div className="px-6 pt-5">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
@@ -366,8 +370,13 @@ export default function AddressModal(props: Props) {
                                                             value={field.value}
                                                             onValueChange={(value) => {
                                                                 const selectedProvince = provinces.find((item) => item.name === value);
+
                                                                 field.onChange(value);
                                                                 setSelectedCityId(selectedProvince?.id ?? null);
+                                                                setSelectedProvinceCode(selectedProvince?.code ?? null);
+                                                                setSelectedWardCode(null);
+                                                                setSelectedWardId(null);
+
                                                                 form.setValue("ward", "");
                                                                 form.setValue("address", "");
                                                                 setWardKeyword("");
@@ -449,7 +458,7 @@ export default function AddressModal(props: Props) {
                                                                     </div>
 
                                                                     <div
-                                                                        className="max-h-[240px] overflow-y-auto"
+                                                                        className="max-h-[180px] overflow-y-auto"
                                                                         onScroll={(e) => {
                                                                             const target = e.currentTarget;
                                                                             const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
@@ -475,6 +484,8 @@ export default function AddressModal(props: Props) {
                                                                                             const currentWard = field.value;
 
                                                                                             field.onChange(w.name);
+                                                                                            setSelectedWardId(w.id);
+                                                                                            setSelectedWardCode(w.code ?? null);
                                                                                             setWardKeyword("");
                                                                                             setIsWardOpen(false);
                                                                                             setSelectedLocation(null);
@@ -543,6 +554,8 @@ export default function AddressModal(props: Props) {
                                                                     value={field.value}
                                                                     province={form.watch("city")}
                                                                     ward={form.watch("ward")}
+                                                                    provinceCode={selectedProvinceCode}
+                                                                    wardCode={selectedWardCode}
                                                                     disabled={!selectedCityId || !selectedWard}
                                                                     onSelect={({ lat, lng, fullAddress }) => {
                                                                         field.onChange(fullAddress);

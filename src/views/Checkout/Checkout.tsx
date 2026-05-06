@@ -405,20 +405,18 @@ const Checkout = () => {
           long,
         })
       ).unwrap();
-      console.log({long, lat})
-
-      // if (res?.success) {
-      //   setShowLoader(true)
-      //   if(user){
-      //     router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
-      //     return;
-      //   } 
-      //   router.push(`/tracking-order?orderCode=${res.orderCode}`);
+      if (res?.success) {
+        setShowLoader(true)
+        if(user){
+          router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+          return;
+        } 
+        router.push(`/tracking-order?orderCode=${res.orderCode}`);
         
-      //   // setShowPaymentModal(true);
-      //   // setUrlLink(res.urlCode || '');
-      //   // setOrderCode(res.orderCode || '');
-      // }
+        // setShowPaymentModal(true);
+        // setUrlLink(res.urlCode || '');
+        // setOrderCode(res.orderCode || '');
+      }
     } catch (error: any) {
       console.log(error);
       showCustomToast({

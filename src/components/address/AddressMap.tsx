@@ -15,7 +15,7 @@ export interface SuggestionItem {
   name?: string;
   address?: string;
   display?: string;
-};
+}
 
 type SelectLocationPayload = {
   lat: number;
@@ -27,8 +27,9 @@ interface AddressMapProps {
   value: string;
   province?: string;
   ward?: string;
+  provinceCode?: string | null;
+  wardCode?: string | null;
   disabled?: boolean;
-  height?: number | string;
   onSelect: (payload: SelectLocationPayload) => void;
 }
 
@@ -37,14 +38,37 @@ const DEFAULT_CENTER = {
   lng: 106.660172,
 };
 
+const normalizeSuggestion = (item: any): SuggestionItem => {
+  const src = item?.data_new || item;
+
+  return {
+    ref_id: src?.ref_id || item?.ref_id,
+    name: src?.name,
+    address: src?.address,
+    display: src?.display,
+  };
+};
+
+const getNumber = (value: unknown): number | null => {
+  if (typeof value === "number" && !Number.isNaN(value)) return value;
+
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    if (!Number.isNaN(parsed)) return parsed;
+  }
+
+  return null;
+};
+
 export default function AddressMap(props: AddressMapProps) {
   const {
     value,
     province,
     ward,
+    provinceCode,
+    wardCode,
     disabled = false,
     onSelect,
-    height = "180px",
   } = props;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -72,7 +96,7 @@ export default function AddressMap(props: AddressMapProps) {
           const link = document.createElement("link");
           link.id = "vietmap-gl-css";
           link.rel = "stylesheet";
-          link.href = "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.css";
+          link.href ="https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.css";
           document.head.appendChild(link);
         }
 
@@ -90,14 +114,17 @@ export default function AddressMap(props: AddressMapProps) {
 
             const script = document.createElement("script");
             script.id = "vietmap-gl-script";
-            script.src = "https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.js";
+            script.src ="https://unpkg.com/@vietmap/vietmap-gl-js@6.0.1/dist/vietmap-gl.js";
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error("Failed to load Vietmap GL"));
+            script.onerror = () =>
+              reject(new Error("Failed to load Vietmap GL"));
             document.body.appendChild(script);
           });
         }
 
-        if (!mounted || !mapContainerRef.current || mapInstanceRef.current) return;
+        if (!mounted || !mapContainerRef.current || mapInstanceRef.current) {
+          return;
+        }
 
         const map = new window.vietmapgl.Map({
           container: mapContainerRef.current,
@@ -155,14 +182,10 @@ export default function AddressMap(props: AddressMapProps) {
 
     if (hasDifferentProvinceInInput(trimmedValue, province)) {
       setSuggestions([]);
-      setEmptyMessage(`Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}`);
+      setEmptyMessage(
+        `Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}`
+      );
       setOpenDropdown(true);
-      return;
-    }
-
-    if (!trimmedValue || trimmedValue.length < 2) {
-      setSuggestions([]);
-      setOpenDropdown(false);
       return;
     }
 
@@ -179,13 +202,25 @@ export default function AddressMap(props: AddressMapProps) {
       try {
         setLoading(true);
 
-        const fullQuery = [trimmedValue, ward, province].filter(Boolean).join(", ");
-        const focus = `${position.lat},${position.lng}`;
+        const query = [trimmedValue, ward, province]
+          .filter(Boolean)
+          .join(", ");
 
-        const res = await fetch(
-          `/api/vietmap/autocomplete?q=${encodeURIComponent(fullQuery)}&focus=${encodeURIComponent(focus)}&display_type=5`
-        );
+        const params = new URLSearchParams({
+          q: query,
+          focus: `${position.lat},${position.lng}`,
+          admin_new: "true",
+        });
 
+        if (provinceCode) {
+          params.set("cityId", String(provinceCode));
+        }
+
+        if (wardCode) {
+          params.set("wardId", String(wardCode));
+        }
+
+        const res = await fetch(`/api/vietmap/autocomplete?${params.toString()}`);
         const json = await res.json();
 
         const rawItems: any[] = Array.isArray(json?.data)
@@ -194,16 +229,7 @@ export default function AddressMap(props: AddressMapProps) {
             ? json
             : [];
 
-        const items: SuggestionItem[] = rawItems.map((item) => {
-          const src = item.data_new || item;
-
-          return {
-            ref_id: src.ref_id || item.ref_id,
-            name: src.name,
-            address: src.address,
-            display: src.display,
-          };
-        });
+        const items = rawItems.map(normalizeSuggestion);
 
         setSuggestions(items);
         setOpenDropdown(true);
@@ -217,7 +243,8 @@ export default function AddressMap(props: AddressMapProps) {
       } catch (error) {
         console.error("Autocomplete error:", error);
         setSuggestions([]);
-        setOpenDropdown(false);
+        setEmptyMessage("Không thể tìm địa chỉ. Vui lòng thử lại.");
+        setOpenDropdown(true);
       } finally {
         setLoading(false);
       }
@@ -228,7 +255,16 @@ export default function AddressMap(props: AddressMapProps) {
         clearTimeout(debounceRef.current);
       }
     };
-  }, [value, province, ward, disabled, position.lat, position.lng]);
+  }, [
+    value,
+    province,
+    ward,
+    provinceCode,
+    wardCode,
+    disabled,
+    position.lat,
+    position.lng,
+  ]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -243,12 +279,13 @@ export default function AddressMap(props: AddressMapProps) {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-  
+
   const handleSelectSuggestion = async (item: SuggestionItem) => {
     try {
       skipNextSearchRef.current = true;
       setOpenDropdown(false);
       setSuggestions([]);
+      setEmptyMessage("");
 
       if (debounceRef.current) {
         clearTimeout(debounceRef.current);
@@ -259,30 +296,54 @@ export default function AddressMap(props: AddressMapProps) {
       );
       const json = await res.json();
 
-      const lat = json?.lat ?? json?.data?.lat ?? json?.result?.lat ?? json?.geometry?.coordinates?.[1];
+      const lat =
+        getNumber(json?.lat) ??
+        getNumber(json?.data?.lat) ??
+        getNumber(json?.result?.lat) ??
+        getNumber(json?.geometry?.coordinates?.[1]);
 
-      const lng = json?.lng ?? json?.data?.lng ?? json?.result?.lng ??  json?.geometry?.coordinates?.[0];
+      const lng =
+        getNumber(json?.lng) ??
+        getNumber(json?.data?.lng) ??
+        getNumber(json?.result?.lng) ??
+        getNumber(json?.geometry?.coordinates?.[0]);
 
-      const fullAddress = item.display || item.address || json?.display || json?.address || json?.result?.display || json?.result?.address || json?.data?.display || json?.data?.address || item.name || value;
+      const fullAddress =
+        item.display ||
+        item.address ||
+        json?.display ||
+        json?.address ||
+        json?.result?.display ||
+        json?.result?.address ||
+        json?.data?.display ||
+        json?.data?.address ||
+        item.name ||
+        value;
 
-      if (typeof lat === "number" && typeof lng === "number") {
-        setPosition({ lat, lng });
+      const finalLat = lat ?? DEFAULT_CENTER.lat;
+      const finalLng = lng ?? DEFAULT_CENTER.lng;
 
-        markerRef.current?.setLngLat([lng, lat]);
-        mapInstanceRef.current?.flyTo({
-          center: [lng, lat],
-          zoom: 17,
-        });
-      }
+      setPosition({
+        lat: finalLat,
+        lng: finalLng,
+      });
+
+      markerRef.current?.setLngLat([finalLng, finalLat]);
+      mapInstanceRef.current?.flyTo({
+        center: [finalLng, finalLat],
+        zoom: 17,
+      });
 
       onSelect({
-        lat: typeof lat === "number" ? lat : DEFAULT_CENTER.lat,
-        lng: typeof lng === "number" ? lng : DEFAULT_CENTER.lng,
+        lat: finalLat,
+        lng: finalLng,
         fullAddress,
       });
     } catch (error) {
+      console.error("Place error:", error);
       skipNextSearchRef.current = false;
-      setEmptyMessage("");
+      setEmptyMessage("Không thể lấy tọa độ địa chỉ. Vui lòng thử lại.");
+      setOpenDropdown(true);
     }
   };
 
@@ -331,7 +392,7 @@ export default function AddressMap(props: AddressMapProps) {
       <div
         ref={mapContainerRef}
         className="mt-2 w-full overflow-hidden rounded-[8px] border border-[#E5E5E5]"
-        style={{ height }}
+        style={{ height: "180px" }}
       />
     </div>
   );

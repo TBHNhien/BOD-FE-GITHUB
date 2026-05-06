@@ -224,14 +224,13 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                     disabled={!selectedCityId || !selectedWard}
                     placeholder="Số nhà, tên đường..."
                     className={`h-10 rounded-[8px] pl-9 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
-                                                              ${fieldState.error ? 'border-red-500' : 'border-[#E5E5E5]'}`}
+                      ${fieldState.error ? 'border-red-500' : 'border-[#E5E5E5]'}`}
                   />
                 </div>
                 <AddressMap
                   value={field.value}
                   province={form.watch('city')}
                   ward={form.watch('ward')}
-                  height={300}
                   disabled={!selectedCityId || !selectedWard}
                   onSelect={({ lat, lng, fullAddress }) => {
                     field.onChange(fullAddress)
