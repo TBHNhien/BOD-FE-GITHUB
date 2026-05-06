@@ -69,7 +69,7 @@ export const RECURRING_ORDER_STEPS = [
 
 export const RECURRING_ORDER_META = {
   [RecurringOrderEnum.PICK_UP]: {
-    label: 'Chọn sản phẩm',
+    label: 'Sản phẩm',
     icon: ShoppingBag,
   },
   [RecurringOrderEnum.INFORMATION]: {
@@ -77,7 +77,7 @@ export const RECURRING_ORDER_META = {
     icon: FileText,
   },
   [RecurringOrderEnum.CONFIRMATION]: {
-    label: 'Xác nhận',
+    label: 'Hoàn tất',
     icon: CheckCircle,
   },
 }
