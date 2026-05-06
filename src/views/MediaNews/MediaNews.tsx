@@ -183,7 +183,7 @@ const MediaNews = () => {
                         </div>
                         <Link 
                             className='px-2 py-4 flex items-center justify-center bg-white border border-[#EB5E25] rounded-[8px] cursor-pointer h-[40px] text-sm font-medium text-[#EB5E25]'
-                            href={`/${locale}/news`}
+                            href={buildHref("")}
                         >
                             Xem tất cả
                         </Link>
@@ -295,7 +295,7 @@ const MediaNews = () => {
                         </div>
                         <Link 
                             className='px-2 py-4 flex items-center justify-center bg-white border border-[#EB5E25] rounded-[8px] cursor-pointer h-[40px] text-sm font-medium text-[#EB5E25]'
-                            href={`/${locale}/nutrition`}
+                            href={buildHrefNutrition("")}
                         >
                             Xem tất cả
                         </Link>
