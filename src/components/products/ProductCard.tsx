@@ -47,7 +47,7 @@ const ProductCard = (props: Props) => {
         skeleton = 8,
         title,
         data,
-        cardClassName = "min-w-[120px] md:min-w-[195px] lg:min-w-[302px]",
+        cardClassName = "min-w-[120px] md:min-w-[195px] lg:min-w-[296px]",
         discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,

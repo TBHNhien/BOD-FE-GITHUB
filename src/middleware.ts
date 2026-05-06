@@ -37,7 +37,10 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/vi/about") ||
     pathname.startsWith("/en/about") ||
     pathname === "/media-news" ||
+    pathname === "/news" ||
     pathname.startsWith("/vi/media-news") ||
+    pathname.startsWith("/vi/news") ||
+    pathname.startsWith("/en/news") ||
     pathname.startsWith("/en/media-news");
 
   if (!isLocalePage) {

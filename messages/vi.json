@@ -81,7 +81,8 @@
             "email_max": "Email quá dài",
             "message_max": "Nội dung không quá 2000 ký tự",
             "toast_config": "Không thể gửi form. Vui lòng thử lại sau.",
-            "toast_submit_failed": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+            "toast_submit_failed": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
+            "captcha_failed": "Xác thực không thành công, vui lòng thử lại."
         },
         "infrastructure": {
             "infra_part_1": "Cơ Sở",

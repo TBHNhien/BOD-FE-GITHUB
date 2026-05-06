@@ -36,7 +36,6 @@ export const trackEvent = async (props: TrackEventParams) => {
             payload.properties = properties
         }
 
-        console.log('CDP payload:', payload)
         await cdpApi.trackEvent(payload)
     } catch (error) {
         console.error('CDP error:', error)

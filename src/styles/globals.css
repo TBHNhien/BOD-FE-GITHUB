@@ -447,3 +447,7 @@ a.btn-white-link:hover svg path {
   transform: scale(1.04);
   box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }
+
+.grecaptcha-badge { 
+  visibility: hidden; 
+}

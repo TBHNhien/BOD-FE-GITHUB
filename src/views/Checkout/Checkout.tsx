@@ -59,7 +59,7 @@ const Checkout = () => {
 
   const user = useSelector((state: RootState) => state.auth.user);
   const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
-  const addressTamp = useSelector((state: RootState) => state.auth.guestAddress);
+  const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
@@ -140,9 +140,7 @@ const Checkout = () => {
   }, [user, addressTamp]);
 
   const resolvedAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
-  useEffect(() => {
-    console.log({resolvedAddress})
-  }, [resolvedAddress])
+  
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -395,11 +393,18 @@ const Checkout = () => {
 
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
-
+      const long = !!user ? user?.defaultAddress.long : addressTamp.long;
+      const lat = !!user ? user?.defaultAddress.lat : addressTamp.lat;
       const res = await dispatch(
-        checkOutAsync({ paymentInfo: paymentMethod, customer: submitData, baseUrl, address: resolvedAddress })
+        checkOutAsync({ 
+          paymentInfo: paymentMethod, 
+          customer: submitData, 
+          baseUrl, 
+          address: resolvedAddress,
+          lat,
+          long,
+        })
       ).unwrap();
-
       if (res?.success) {
         setShowLoader(true)
         if(user){
@@ -539,7 +544,7 @@ const Checkout = () => {
                       </h3>
                     </div>
 
-                    <div className="px-4">
+                    <div className="flex flex-col gap-4 px-3 py-4">
                       {currentProducts.map((item: any) => (
                         <ProductItem
                           key={item.id}

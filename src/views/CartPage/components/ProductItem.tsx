@@ -58,7 +58,7 @@ const ProductItem = (props: Props) => {
         <div
             className={`grid ${
                 showQuantity ? 'md:grid-cols-[1fr_130px_80px_65px]' : 'md:grid-cols-[1fr_130px_105px_65px]'
-            } items-center gap-4 py-4`}
+            } items-center gap-4`}
         >
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">

@@ -55,6 +55,11 @@ const getBanners = async() => {
     return await callApi(url)
 }
 
+const getStores = async(lat: string, lng: string) => {
+    const url = `${ApiRouters.STORE}?lat=${lat}&lng=${lng}&page=1&page_size=1`
+    return await callApi(url);
+}
+
 export {
     getProvinces,
     getWards,
@@ -64,5 +69,6 @@ export {
     getPayments,
     getDeliveryMethods,
     getDeliveryMethodsCalculateFee,
-    getBanners
+    getBanners,
+    getStores
 }

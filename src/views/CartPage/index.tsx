@@ -179,7 +179,7 @@ const Cart = () => {
                   <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
                   <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                 </div>
-                <div className="px-4">
+                <div className="flex flex-col px-4 py-3 gap-4">
                   {data?.products?.map((item) => (
                     <ProductItem 
                       key={item.id}
@@ -193,7 +193,7 @@ const Cart = () => {
                   ))}
                 </div>
               </div>
-              <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-6 md:gap-8'>
+              <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-4 md:gap-6'>
                 <VoucherCart 
                   onOpenModal={() => setIsVoucherOpen(true)}
                   onAddVoucher={handleAddVoucher}
