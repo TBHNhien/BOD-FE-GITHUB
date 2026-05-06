@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useDebounce } from '@/hook/useDebounce'
@@ -34,6 +34,7 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
   const [selectedCityId, setSelectedCityId] = useState<number | null>(null)
   const [isWardOpen, setIsWardOpen] = useState(false)
   const [wardKeyword, setWardKeyword] = useState('')
+  const [mapSearchValue, setMapSearchValue] = useState('')
   const { provinces, loadMore, loading } = useProvinces(true)
   const debouncedWardKeyword = useDebounce(wardKeyword, 300)
   const effectiveTargetWard = debouncedWardKeyword.trim() ? null : undefined
@@ -46,6 +47,16 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
   } = useWards(selectedCityId, debouncedWardKeyword, effectiveTargetWard)
 
   const selectedWard = form.watch('ward')
+  const currentCity = form.watch('city')
+
+  useEffect(() => {
+    if (currentCity && provinces.length > 0 && selectedCityId === null) {
+      const city = provinces.find((p) => p.name === currentCity)
+      if (city) {
+        setSelectedCityId(city.id)
+      }
+    }
+  }, [currentCity, provinces, selectedCityId])
 
   return (
     <div className="flex flex-col gap-3">
@@ -68,6 +79,7 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                 setSelectedCityId(selectedProvince?.id ?? null)
                 form.setValue('ward', '')
                 form.setValue('address', '')
+                setMapSearchValue('')
                 setWardKeyword('')
                 setIsWardOpen(false)
               }}
@@ -220,6 +232,10 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                   </div>
                   <Input
                     {...field}
+                    onChange={(e) => {
+                      field.onChange(e)
+                      setMapSearchValue(e.target.value)
+                    }}
                     maxLength={255}
                     disabled={!selectedCityId || !selectedWard}
                     placeholder="Số nhà, tên đường..."
@@ -228,12 +244,14 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                   />
                 </div>
                 <AddressMap
-                  value={field.value}
+                  value={mapSearchValue}
                   province={form.watch('city')}
                   ward={form.watch('ward')}
+                  height={300}
                   disabled={!selectedCityId || !selectedWard}
                   onSelect={({ lat, lng, fullAddress }) => {
                     field.onChange(fullAddress)
+                    setMapSearchValue(fullAddress)
                   }}
                 />
               </div>

@@ -44,11 +44,17 @@ const sections = [
             //     tabKey: "payment",
             // },
             {
-                label: "Đăng ký định kỳ",
-                href: "/account?tab=subscription",
+                label: "Đơn hàng định kỳ",
+                href: "/account?tab=recurring-order",
                 icon: appImages.Repeat,
-                tabKey: "subscription",
+                tabKey: "recurring-order",
             },
+            // {
+            //     label: "Đăng ký định kỳ",
+            //     href: "/account?tab=subscription",
+            //     icon: appImages.Repeat,
+            //     tabKey: "subscription",
+            // },
             {
                 label: "Quy chế xếp hạng",
                 href: "/account?tab=ranking",

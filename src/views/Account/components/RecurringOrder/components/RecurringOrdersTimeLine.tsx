@@ -121,7 +121,7 @@ const RecurringOrdersTimeLine = ({ status }: RecurringOrdersTimeLineProps) => {
                   </div>
 
                   <p
-                    className={`mt-4 text-sm 2xl:text-base ${
+                    className={`mt-2 text-sm 2xl:text-base ${
                       isFirst ? 'text-left' : isLast ? 'text-right' : 'text-center'
                     } ${
                       isCurrent
