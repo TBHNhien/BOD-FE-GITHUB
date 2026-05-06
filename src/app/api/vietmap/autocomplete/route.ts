@@ -3,8 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(req: NextRequest) {
     const q = req.nextUrl.searchParams.get("q")?.trim();
     const focus = req.nextUrl.searchParams.get("focus");
-
-    if (!q) {
+    if (!q) { 
         return NextResponse.json({ data: [] });
     }
 
@@ -28,7 +27,6 @@ export async function GET(req: NextRequest) {
     }
 
     const vietmapUrl = `https://maps.vietmap.vn/api/autocomplete/v4?${params.toString()}`;
-
     try {
         const res = await fetch(vietmapUrl, {
             method: "GET",
