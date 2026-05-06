@@ -45,6 +45,11 @@ const getDeliveryMethods = async() => {
     return await callApi(url)
 }
 
+const getDeliveryMethodsCalculateFee = async() => {
+    const url = `${ApiRouters.DELIVERY.CALCULATE_FEE}`;
+    return await callApi(url, {}, 'post')
+}
+
 const getBanners = async() => {
     const url = `${ApiRouters.BANNER}`;
     return await callApi(url)
@@ -63,6 +68,7 @@ export {
     deleteAddress,
     getPayments,
     getDeliveryMethods,
+    getDeliveryMethodsCalculateFee,
     getBanners,
     getStores
 }

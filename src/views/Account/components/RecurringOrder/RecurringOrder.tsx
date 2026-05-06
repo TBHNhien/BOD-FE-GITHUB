@@ -10,6 +10,9 @@ import { Plus } from 'lucide-react'
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
 import { RecurringItemInterface } from './type'
 import DeleteModal from '@/components/modal/deleteModal'
+import { InformationRecurringOrderFormValues } from './schema'
+import { PaymentMethodItem, TransportItem } from '@/interface/cart'
+import { getDeliveryMethods, getDeliveryMethodsCalculateFee, getPayments } from '@/actions/common'
 
 const RecurringOrders = () => {
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
@@ -25,6 +28,11 @@ const RecurringOrders = () => {
   const [detailProduct, setDetailProduct] = useState<ProductDetailInterface | null>(null)
   const [slugProductViewing, setSlugProductViewing] = useState<string | null>(null)
   const [isCloseModal, setIsCloseModal] = useState(false)
+  const [recurringInfo, setRecurringInfo] = useState<InformationRecurringOrderFormValues | null>(null)
+  const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
+  const [transportData, setTransportData] = useState<TransportItem[]>([]);
+  const [selectedPayment, setSelectedPayment] = useState('');
+    const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
 
   const fetchProducts = async (page: number) => {
     if (isFetchingRef.current) return
@@ -55,8 +63,20 @@ const RecurringOrders = () => {
   }
 
   useEffect(() => {
-    fetchProducts(1)
-  }, [])
+    if (isOpenCreateModal && productList.length === 0) {
+      setLoadingProducts(true)
+      const timer = setTimeout(() => {
+        fetchProducts(1)
+      }, 1500)
+      
+      return () => {
+        clearTimeout(timer)
+        if (!isFetchingRef.current) {
+          setLoadingProducts(false)
+        }
+      }
+    }
+  }, [isOpenCreateModal, productList.length])
 
   useEffect(() => {
     const fetchProductDetail = async () => {
@@ -69,6 +89,42 @@ const RecurringOrders = () => {
     fetchProductDetail()
   }, [slugProductViewing, productList])
 
+
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      try {
+        const [paymentRes, transportRes] = await Promise.all([
+          getPayments(),
+          getDeliveryMethodsCalculateFee(),
+        ]);
+
+        const paymentMethods: PaymentMethodItem[] = paymentRes?.data || [];
+        const deliveryMethods: TransportItem[] = transportRes?.data || [];
+
+        setPaymentData(paymentMethods);
+        setTransportData(deliveryMethods);
+
+        const activeMethods = paymentMethods.filter((item) => item.isActive);
+        const defaultMethod =
+          activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
+          activeMethods[0]?.code?.toLowerCase() ||
+          '';
+
+        const defaultTransport = deliveryMethods.find((item) => item.isDefault) || null;
+
+        setSelectedTransport(defaultTransport);
+        setSelectedPayment(defaultMethod);
+      } catch (error) {
+        console.log(error);
+        setPaymentData([]);
+        setTransportData([]);
+        setSelectedPayment('');
+      }
+    };
+
+    fetchInitialData();
+  }, []);
+
   const totalPrice = useMemo(() => {
     return listItem.reduce(
       (total, item) =>
@@ -78,11 +134,14 @@ const RecurringOrders = () => {
   }, [listItem])
 
   const handleOpenCreateModal = () => {
+    if (productList.length === 0) {
+      setLoadingProducts(true)
+    }
     setIsOpenCreateModal(true)
   }
 
   const handleLoadMore = () => {
-    if (hasMore && !loadingProducts) {
+    if (hasMore && !loadingProducts && productList.length > 0) {
       const nextPage = currentPage + 1
       setCurrentPage(nextPage)
       fetchProducts(nextPage)
@@ -129,9 +188,17 @@ const RecurringOrders = () => {
 
   }
 
+  const handleCloseModal = (shouldConfirm?: boolean) => {
+    if (shouldConfirm) {
+      setIsCloseModal(true)
+    } else {
+      setIsOpenCreateModal(false)
+      handleBackDetailProduct()
+    }
+  }
+
 
   console.log("product detail", detailProduct);
-  
 
   return (
     <>
@@ -179,7 +246,7 @@ const RecurringOrders = () => {
           selectedListItem={listItem}
           loadingProducts={loadingProducts}
           totalPrice={totalPrice}
-          onClose={() => {setIsCloseModal(true)}}
+          onClose={handleCloseModal}
           onLoadMoreProducts={handleLoadMore}
           hasMore={hasMore}
           onChangeQuantity={handleQuantityChange}
@@ -187,7 +254,12 @@ const RecurringOrders = () => {
           detailProduct={detailProduct}
           onBackDetailProduct={handleBackDetailProduct}
           onAddToList={handleAddProductDetailToList}
-
+          recurringInfo={recurringInfo}
+          onChangeRecurringInfo={setRecurringInfo}
+          paymentData={paymentData}
+          selectedPayment={selectedPayment}
+          onChangeSelectedPayment={setSelectedPayment}
+          selectedTransport={selectedTransport}
         />
       )}
       {isCloseModal && (
@@ -201,6 +273,7 @@ const RecurringOrders = () => {
           onConfirm={() => {
             setIsCloseModal(false)
             setIsOpenCreateModal(false)
+            handleBackDetailProduct()
           }}
         />
       )}

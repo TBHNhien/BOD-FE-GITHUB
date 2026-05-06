@@ -87,7 +87,7 @@ const News = () => {
 
   const currentQuery = searchParams.toString()
   const buildHref = (slug: string) => {
-    const pathname = `/${locale}/media-news/${slug}`
+    const pathname = `/${locale}/news/${slug}`
     return currentQuery ? `${pathname}?${currentQuery}` : pathname
   }
 

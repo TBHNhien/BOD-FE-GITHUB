@@ -217,7 +217,7 @@ const ProductInfo = (props: Props) => {
                                 <Button
                                     loading={isLoading}
                                     disabled={isLoading || maxQuantity <= 0}
-                                    className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
                                     onClick={onBack}
                                 >
                                     Quay lại
@@ -226,7 +226,7 @@ const ProductInfo = (props: Props) => {
                                 <Button
                                     loading={isBuyNow}
                                     disabled={isBuyNow || maxQuantity <= 0}
-                                    className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
                                     onClick={()=> onAddToList && onAddToList(productDetail, quantity)}
                                 >
                                     Thêm vào giỏ hàng
@@ -237,7 +237,7 @@ const ProductInfo = (props: Props) => {
                             <Button
                                 loading={isLoading}
                                 disabled={isLoading || maxQuantity <= 0}
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
+                                className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
                                 onClick={handleAddToCart}
                             >
                                 Thêm vào giỏ hàng
@@ -246,7 +246,7 @@ const ProductInfo = (props: Props) => {
                             <Button
                                 loading={isBuyNow}
                                 disabled={isBuyNow || maxQuantity <= 0}
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                                className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
                                 onClick={handleBuyNow}
                             >
                                 Mua ngay
@@ -264,7 +264,7 @@ const ProductInfo = (props: Props) => {
                                 <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
                                     <Button
                                         loading={isLoading}
-                                        className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
+                                        className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
                                         onClick={onBack}
                                     >
                                         Quay lại
@@ -273,7 +273,7 @@ const ProductInfo = (props: Props) => {
                                     <Button
                                         loading={isBuyNow}
                                         disabled={isBuyNow || maxQuantity <= 0}
-                                        className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                                        className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
                                         onClick={()=> onAddToList && onAddToList(productDetail, quantity)}
                                     >
                                         Thêm vào giỏ hàng
@@ -283,14 +283,14 @@ const ProductInfo = (props: Props) => {
                             <div className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:gap-4">
                                 <Button
                                     disabled
-                                    className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-[#A3A3A3] text-sm font-medium cursor-not-allowed"
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-[#A3A3A3] text-sm font-medium cursor-not-allowed"
                                 >
                                     Thêm vào giỏ hàng
                                 </Button>
 
                                 <Button
                                     disabled
-                                    className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#D4D4D4] hover:bg-[#D4D4D4] flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-white text-sm font-medium cursor-not-allowed"
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#D4D4D4] hover:bg-[#D4D4D4] flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-white text-sm font-medium cursor-not-allowed"
                                 >
                                     Mua ngay
                                 </Button>

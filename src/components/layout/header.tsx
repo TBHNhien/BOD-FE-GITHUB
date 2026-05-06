@@ -243,7 +243,7 @@ export default function Header() {
                   <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
                    {displayAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
+                      <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
@@ -420,7 +420,7 @@ export default function Header() {
 
             {!isAffiliatePage && (
               <div className="w-full max-w-[1280px] mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2">
-                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0 h-[44px]">
+                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 h-[44px]">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}
@@ -430,7 +430,7 @@ export default function Header() {
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
                    {hasAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
+                      <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
