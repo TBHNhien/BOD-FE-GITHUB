@@ -420,7 +420,7 @@ export default function Header() {
 
             {!isAffiliatePage && (
               <div className="w-full max-w-[1280px] mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2">
-                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0 h-[44px]">
+                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 h-[44px]">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}
