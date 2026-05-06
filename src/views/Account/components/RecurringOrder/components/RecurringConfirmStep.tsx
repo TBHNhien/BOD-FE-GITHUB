@@ -8,7 +8,7 @@ import PaymentMethodList from '@/components/payment/PaymentMethodList'
 
 import { getFormattedPreview } from '../helper'
 import { InformationRecurringOrderFormValues } from '../schema'
-import { RecurringItemInterface } from '../type'
+import { RecurringItemInterface, dayMap } from '../type'
 import RecurringConfirmProductList from './RecurringConfirmProductList'
 import RecurringProductItem from './RecurringProductItem'
 
@@ -88,7 +88,7 @@ const RecurringConfirmStep = ({
                 </div>
               </div>
               <p className="text-xs text-[#0A0A0A]">
-                {formatPrice(selectedTransport.fee || 0)}
+                {formatPrice(30000)}
               </p>
             </div>
           </div>
@@ -120,8 +120,7 @@ const RecurringConfirmStep = ({
             <div className="flex gap-2">
               <MapPin size={18} className="mt-0.5 shrink-0 text-[#737373]" />
               <span className="text-[#737373]">
-                {recurringInfo.address}, {recurringInfo.ward},{' '}
-                {recurringInfo.city}
+                {recurringInfo?.address}
               </span>
             </div>
 
@@ -164,7 +163,7 @@ const RecurringConfirmStep = ({
           </p>
           <p>
             <span className="text-[#737373]">Ngày đặt:</span>{' '}
-            {recurringInfo.theseDays.join(', ')}
+            {recurringInfo.theseDays.map(day => dayMap[day]).join(', ')}
           </p>
           <p>
             <span className="text-[#737373]">Thời gian:</span> {timeText}

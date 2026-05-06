@@ -28,7 +28,7 @@ interface Props {
   selectedPayment?: string;
   selectedTransport?: any;
   onChangeSelectedPayment?: (paymentCode: string) => void;
-  onClose: () => void
+  onClose: (shouldConfirm?: boolean) => void
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
   onViewDetailProduct?: (product: ProductInterface) => void
@@ -69,13 +69,18 @@ const CreateRecurringOrderModal = ({
     }
   }, [isOpen])
 
+  const handleClose = () => {
+    const hasSelectedItems = selectedListItem.length > 0
+    onClose(currentStep >= RecurringOrderEnum.INFORMATION || hasSelectedItems)
+  }
+
   return (
     <AnimatePresence>
       {isOpen && (
         <>
           <motion.div
             className="bg-black/40 fixed inset-0 z-40 bg-[rgba(0,0,0,0.5)]"
-            onClick={onClose}
+            onClick={handleClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -94,7 +99,7 @@ const CreateRecurringOrderModal = ({
                   {title}
                 </h3>
                 <button
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="hover:text-black absolute right-4 top-4 text-gray-500"
                 >
                   <X size={24} />

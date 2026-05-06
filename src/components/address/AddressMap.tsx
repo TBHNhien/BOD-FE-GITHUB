@@ -30,6 +30,7 @@ interface AddressMapProps {
   provinceCode?: string | null;
   wardCode?: string | null;
   disabled?: boolean;
+  height?: number | string;
   onSelect: (payload: SelectLocationPayload) => void;
 }
 
@@ -68,6 +69,7 @@ export default function AddressMap(props: AddressMapProps) {
     provinceCode,
     wardCode,
     disabled = false,
+    height = "180px",
     onSelect,
   } = props;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -392,7 +394,7 @@ export default function AddressMap(props: AddressMapProps) {
       <div
         ref={mapContainerRef}
         className="mt-2 w-full overflow-hidden rounded-[8px] border border-[#E5E5E5]"
-        style={{ height: "180px" }}
+        style={{ height }}
       />
     </div>
   );

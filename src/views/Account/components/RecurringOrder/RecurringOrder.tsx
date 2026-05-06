@@ -63,8 +63,20 @@ const RecurringOrders = () => {
   }
 
   useEffect(() => {
-    fetchProducts(1)
-  }, [])
+    if (isOpenCreateModal && productList.length === 0) {
+      setLoadingProducts(true)
+      const timer = setTimeout(() => {
+        fetchProducts(1)
+      }, 1500)
+      
+      return () => {
+        clearTimeout(timer)
+        if (!isFetchingRef.current) {
+          setLoadingProducts(false)
+        }
+      }
+    }
+  }, [isOpenCreateModal, productList.length])
 
   useEffect(() => {
     const fetchProductDetail = async () => {
@@ -122,11 +134,14 @@ const RecurringOrders = () => {
   }, [listItem])
 
   const handleOpenCreateModal = () => {
+    if (productList.length === 0) {
+      setLoadingProducts(true)
+    }
     setIsOpenCreateModal(true)
   }
 
   const handleLoadMore = () => {
-    if (hasMore && !loadingProducts) {
+    if (hasMore && !loadingProducts && productList.length > 0) {
       const nextPage = currentPage + 1
       setCurrentPage(nextPage)
       fetchProducts(nextPage)
@@ -171,6 +186,15 @@ const RecurringOrders = () => {
     }
     handleBackDetailProduct();
 
+  }
+
+  const handleCloseModal = (shouldConfirm?: boolean) => {
+    if (shouldConfirm) {
+      setIsCloseModal(true)
+    } else {
+      setIsOpenCreateModal(false)
+      handleBackDetailProduct()
+    }
   }
 
 
@@ -222,7 +246,7 @@ const RecurringOrders = () => {
           selectedListItem={listItem}
           loadingProducts={loadingProducts}
           totalPrice={totalPrice}
-          onClose={() => {setIsCloseModal(true)}}
+          onClose={handleCloseModal}
           onLoadMoreProducts={handleLoadMore}
           hasMore={hasMore}
           onChangeQuantity={handleQuantityChange}

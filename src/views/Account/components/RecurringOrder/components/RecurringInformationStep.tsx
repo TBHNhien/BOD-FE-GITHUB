@@ -122,7 +122,7 @@ const RecurringInformationStep = ({
                       </div>
                     </div>
                     <p className="text-xs text-[#0A0A0A]">
-                      {formatPrice(selectedTransport.fee || 0)}
+                      {formatPrice(30000)}
                     </p>
                   </div>
                 </div>
