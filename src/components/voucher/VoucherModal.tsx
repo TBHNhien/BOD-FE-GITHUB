@@ -2,10 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
 import { getListCoupon } from '@/actions/promotion'
 import { appImages } from '@/constants/appInfo'
-import { OrderType } from '@/constants/order'
 import { Coupon } from '@/interface/coupon'
 import { RootState } from '@/redux/store/store'
 import VoucherCard from '@/views/Account/components/Voucher/components/VoucherCard'
@@ -23,35 +21,16 @@ interface Props {
   onClickCoupon: (val: string) => void
   onOpenCondition: (coupon: Coupon) => void
   appliedCouponCode?: string | null
+  orderAmountForMinimumOrder: number
 }
 
 type TabType = 'voucher' | 'point'
 
 export default function VoucherModal(props: Props) {
-  const searchParams = useSearchParams()
-  const isBuyNow = searchParams.get('type') === OrderType
   const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } =
     props
-  const { cartBuyNow, basketId, totalPrice, totalDiscount } = useSelector(
-    (state: RootState) => state.cart
-  )
-
-  const orderAmountBeforeVoucher = useMemo(() => {
-    if (isBuyNow) {
-      const buyNowTotalPrice = Number(cartBuyNow?.totalPrice ?? 0)
-      const buyNowTotalDiscount = Number(cartBuyNow?.totalDiscount ?? 0)
-
-      return Math.max(buyNowTotalPrice - buyNowTotalDiscount, 0)
-    }
-
-    return Math.max(Number(totalPrice ?? 0) - Number(totalDiscount ?? 0), 0)
-  }, [
-    isBuyNow,
-    cartBuyNow?.totalPrice,
-    cartBuyNow?.totalDiscount,
-    totalPrice,
-    totalDiscount,
-  ])
+  const { orderAmountForMinimumOrder } = props
+  const basketId = useSelector((state: RootState) => state.cart.basketId)
 
   const [activeTab, setActiveTab] = useState<TabType>('voucher')
   const [selectedCode, setSelectedCode] = useState<string | null>(null)
@@ -118,7 +97,7 @@ export default function VoucherModal(props: Props) {
       coupon.code.trim().toLowerCase() === activeNormalized
 
     const isUsable = (coupon: Coupon) =>
-      orderAmountBeforeVoucher >= (coupon.minimumOrderAmount || 0)
+      orderAmountForMinimumOrder >= (coupon.minimumOrderAmount || 0)
 
     const sortRank = (coupon: Coupon) => {
       if (isAppliedActive(coupon)) return 0
@@ -131,7 +110,7 @@ export default function VoucherModal(props: Props) {
       if (diff !== 0) return diff
       return a.couponId - b.couponId
     })
-  }, [displayList, orderAmountBeforeVoucher, appliedCouponCode])
+  }, [displayList, orderAmountForMinimumOrder, appliedCouponCode])
 
   useEffect(() => {
     if (!isOpen) return
@@ -244,7 +223,7 @@ export default function VoucherModal(props: Props) {
                             <div className="space-y-3">
                               {sortedDisplayList.map((coupon) => {
                                 const isMinimumOrderNotMet =
-                                  orderAmountBeforeVoucher <
+                                  orderAmountForMinimumOrder <
                                   (coupon.minimumOrderAmount || 0)
                                 return (
                                   <div key={coupon.couponId}>
