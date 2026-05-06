@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
 import {
@@ -32,21 +32,28 @@ const unionVariants: Variants = {
 
 const News = () => {
   const locale = useLocale()
-  // const [showMore, setShowMore] = useState(false);
   const [showLoader, setShowLoader] = useState(false)
   const [pageReady, setPageReady] = useState(false)
   const searchParams = useSearchParams()
   const [currentPage, setCurrentPage] = useState(1)
-
+  const router = useRouter();
   const { isAppWebView } = useAppWebView()
 
   const previewBlogs = blogMockData.slice(0, 5)
   const moreBlogs = blogMockData.slice(5)
-  const totalPages = Math.ceil(moreBlogs.length / 6)
-  const currentPagedBlogs = moreBlogs.slice(
-    (currentPage - 1) * 6,
-    currentPage * 6
-  )
+  const remainingAfterFirst = moreBlogs.length - 6
+  const totalPages =
+    1 + (remainingAfterFirst > 0 ? Math.ceil(remainingAfterFirst / 12) : 0)
+
+  const getCurrentPagedBlogs = () => {
+    if (currentPage === 1) {
+      return moreBlogs.slice(0, 6)
+    }
+    const offset = 6 + (currentPage - 2) * 12
+    return moreBlogs.slice(offset, offset + 12)
+  }
+  const currentPagedBlogs = getCurrentPagedBlogs()
+  const isFirstPage = currentPage === 1
   const moreRef = useRef<HTMLDivElement | null>(null)
 
   const containerRef = useRef(null)
@@ -55,13 +62,12 @@ const News = () => {
     target: containerRef,
     offset: ['start start', 'end start'],
   })
-  const unionY = useTransform(scrollYProgress, [0, 1], [0, 250])
+  const unionY = useTransform(scrollYProgress, [0, 1], [0, 550])
   const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
   useEffect(() => {
     setHasMounted(true)
   }, [])
 
-  // const shouldShowAllBlogs = isAppWebView || showMore;
   useEffect(() => {
     if (typeof window === 'undefined') return
 
@@ -91,67 +97,34 @@ const News = () => {
     return currentQuery ? `${pathname}?${currentQuery}` : pathname
   }
 
-  // const smoothScrollTo = (targetY: number, duration = 1200) => {
-  //     const startY = window.scrollY;
-  //     const distance = targetY - startY;
-  //     let startTime: number | null = null;
-
-  //     const easeInOutCubic = (t: number) => {
-  //         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  //     };
-
-  //     const step = (timestamp: number) => {
-  //         if (!startTime) startTime = timestamp;
-
-  //         const progress = Math.min((timestamp - startTime) / duration, 1);
-  //         const easedProgress = easeInOutCubic(progress);
-
-  //         window.scrollTo({
-  //             top: startY + distance * easedProgress,
-  //             behavior: "auto",
-  //         });
-
-  //         if (progress < 1) {
-  //             window.requestAnimationFrame(step);
-  //         }
-  //     };
-
-  //     window.requestAnimationFrame(step);
-  // };
-
-  // const handleShowMore = () => {
-  //     setShowMore(true);
-
-  //     setTimeout(() => {
-  //         if (!moreRef.current) return;
-
-  //         const yOffset = -60;
-  //         const targetY =
-  //             moreRef.current.getBoundingClientRect().top +
-  //             window.scrollY +
-  //             yOffset;
-
-  //         smoothScrollTo(targetY, 1400);
-  //     }, 120);
-  // };
   const handlePageChange = (page: number) => {
     setCurrentPage(page)
-    if (moreRef.current) {
-      const yOffset = -100
-      const targetY =
-        moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset
-      window.scrollTo({ top: targetY, behavior: 'smooth' })
+    if (page === 1) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      if (moreRef.current) {
+        const yOffset = -100
+        const targetY =
+          moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset
+        window.scrollTo({ top: targetY, behavior: 'smooth' })
+      }
     }
   }
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1');
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    router.push(listUrl);
+  };
 
   return (
     <>
       <div
-        className="w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]"
+        className={`w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF] ${isAppWebView ? 'pb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}
         ref={containerRef}
       >
         <div
-          className={`relative z-10 flex w-full flex-col lg:h-[400px] ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}
+          className={`relative z-10 flex w-full flex-col lg:h-[400px]`}
         >
           <div
             className="relative flex h-[50%] w-full justify-center overflow-hidden"
@@ -160,6 +133,17 @@ const News = () => {
               width: '100%',
             }}
           >
+            <Button 
+              onClick={handleBackToList}
+              className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+            >
+              <Image 
+                src={appImages.iconBack}
+                alt='icon-back'
+                width={20}
+                height={20}
+              />
+            </Button>
             <video
               className="absolute inset-0 h-full w-full object-cover"
               autoPlay
@@ -169,7 +153,7 @@ const News = () => {
             >
               <source src={appVideo.SkyVideo} type="video/mp4" />
             </video>
-
+            <div className="pointer-events-none absolute bottom-0 z-0 w-full h-10 lg:h-24 bg-gradient-to-b from-transparent to-white" />
             <div className="pointer-events-none absolute bottom-0 z-10 h-3 w-full bg-gradient-to-t from-white via-white/5 to-white/0 lg:h-7" />
             <motion.div
               style={{ y: unionY, opacity: unionOpacity }}
@@ -200,116 +184,120 @@ const News = () => {
           />
         </div>
 
-        <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
-          <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
-            <div className="hidden w-full md:w-[58.4%] lg:block">
-              <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
-                <Link
-                  href={buildHref('qua-trung-cua-su-tu-te')}
-                  className="cursor-pointer md:h-[80%]"
-                >
-                  <Image
-                    src={appImages.meGauThuy}
-                    alt="img-news-main"
-                    className="rounded-[8px] object-cover"
-                  />
-                </Link>
+        <AnimatePresence initial={false}>
+          {isFirstPage && (
+            <motion.div
+              key="hero-preview"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              style={{ overflow: 'hidden' }}
+            >
+              <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
+                <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
+                  <div className="hidden w-full md:w-[58.4%] lg:block">
+                    <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
+                      <Link
+                        href={buildHref('qua-trung-cua-su-tu-te')}
+                        className="cursor-pointer md:h-[80%]"
+                      >
+                        <Image
+                          src={appImages.meGauThuy}
+                          alt="img-news-main"
+                          className="rounded-[8px] object-cover"
+                        />
+                      </Link>
 
-                <div className="flex-1 rounded-[8px] bg-white p-4">
-                  <Link
-                    href={buildHref('qua-trung-cua-su-tu-te')}
-                    className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]"
-                  >
-                    Quả Trứng Của Sự Tử Tế
-                  </Link>
-                  <p className="text-sm font-normal text-[#737373]">
-                    [Trích nội dung nguồn từ báo TheLEADER]
-                  </p>
-                  <span className="text-sm font-normal text-[#737373]">
-                    Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản
-                    trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm
-                    gia đình.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
-              <div className="col-span-1 block lg:hidden">
-                <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]">
-                  <Link
-                    href={buildHref('qua-trung-cua-su-tu-te')}
-                    className="cursor-pointer lg:h-[80%]"
-                  >
-                    <div className="relative aspect-[16/9] w-full">
-                      <Image
-                        src={appImages.eggBannerMobile}
-                        alt="img-news-main"
-                        className="rounded-t-[8px] object-cover"
-                        priority
-                        fill
-                        sizes="40vw"
-                      />
+                      <div className="flex-1 rounded-[8px] bg-white p-4">
+                        <Link
+                          href={buildHref('qua-trung-cua-su-tu-te')}
+                          className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]"
+                        >
+                          Quả Trứng Của Sự Tử Tế
+                        </Link>
+                        <p className="text-sm font-normal text-[#737373]">
+                          [Trích nội dung nguồn từ báo TheLEADER]
+                        </p>
+                        <span className="text-sm font-normal text-[#737373]">
+                          Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản
+                          trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm
+                          gia đình.
+                        </span>
+                      </div>
                     </div>
-                  </Link>
+                  </div>
 
-                  <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                    <Link
-                      href={buildHref('qua-trung-cua-su-tu-te')}
-                      className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] md:text-2xl md:leading-8"
-                    >
-                      Quả Trứng Của Sự Tử Tế
-                    </Link>
-                    <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                      [Trích nội dung nguồn từ báo TheLEADER]
-                      <br />
-                      Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
-                      quản trị bằng sự tử tế của một người phụ nữ lo toan cho
-                      bữa cơm gia đình.
-                    </p>
+                  <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                    <div className="col-span-1 block lg:hidden">
+                      <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]">
+                        <Link
+                          href={buildHref('qua-trung-cua-su-tu-te')}
+                          className="cursor-pointer lg:h-[80%]"
+                        >
+                          <div className="relative aspect-[16/9] w-full">
+                            <Image
+                              src={appImages.eggBannerMobile}
+                              alt="img-news-main"
+                              className="rounded-t-[8px] object-cover"
+                              priority
+                              fill
+                              sizes="40vw"
+                            />
+                          </div>
+                        </Link>
+
+                        <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
+                          <Link
+                            href={buildHref('qua-trung-cua-su-tu-te')}
+                            className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] md:text-2xl md:leading-8"
+                          >
+                            Quả Trứng Của Sự Tử Tế
+                          </Link>
+                          <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                            [Trích nội dung nguồn từ báo TheLEADER]
+                            <br />
+                            Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
+                            quản trị bằng sự tử tế của một người phụ nữ lo toan cho
+                            bữa cơm gia đình.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    {previewBlogs.map((blog) => (
+                      <Link
+                        key={blog.id}
+                        href={buildHref(blog.slug)}
+                        className="block w-full"
+                      >
+                        <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                          <div className="relative aspect-[16/9] w-full lg:w-[40%]">
+                            <Image
+                              src={blog.image}
+                              alt={blog.title}
+                              fill
+                              sizes="40vw"
+                              className="object-cover"
+                            />
+                          </div>
+
+                          <div className="flex w-full flex-col gap-1 p-4 lg:w-[60%]">
+                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
+                              {blog.title}
+                            </h3>
+                            <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
+                              {blog.description}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
-              {previewBlogs.map((blog) => (
-                <Link
-                  key={blog.id}
-                  href={buildHref(blog.slug)}
-                  className="block w-full"
-                >
-                  <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                    <div className="relative aspect-[16/9] w-full lg:w-[40%]">
-                      <Image
-                        src={blog.image}
-                        alt={blog.title}
-                        fill
-                        sizes="40vw"
-                        className="object-cover"
-                      />
-                    </div>
-
-                    <div className="flex w-full flex-col gap-1 p-4 lg:w-[60%]">
-                      <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
-                        {blog.title}
-                      </h3>
-                      <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                        {blog.description}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-
-              {/* {!isAppWebView && !showMore && moreBlogs.length > 0 && (
-                                <Button
-                                    onClick={handleShowMore}
-                                    className='w-full bg-transparent shadow-xs text-sm font-medium text-[#EB5E25] rounded-[8px] btn-hover-glow py-2 px-4 hover:bg-transparent border border-[#EB5E25]'
-                                >
-                                    Xem thêm
-                                </Button>
-                            )} */}
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div
           ref={moreRef}
@@ -324,7 +312,7 @@ const News = () => {
               transition={{ duration: 0.4, ease: 'easeOut' }}
             >
               <div
-                className={`grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10 ${isAppWebView && 'mb-[100px] md:mb-0'}`}
+                className={`grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10`}
               >
                 {currentPagedBlogs.map((blog, index) => (
                   <motion.div
@@ -370,8 +358,21 @@ const News = () => {
             </div>
           </div>
         </div>
+        <Button 
+          className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
+          onClick={handleBackToList}
+        >
+          <Image 
+            src={appImages.iconBack}
+            alt='icon-back'
+            width={16}
+            height={16}
+          />
+          <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+        </Button>
       </div>
       <SpinLoader visible={showLoader} text="Mebifarm" />
+
     </>
   )
 }
