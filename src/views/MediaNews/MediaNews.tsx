@@ -143,7 +143,7 @@ const MediaNews = () => {
                         >
                             <source src={appVideo.SkyVideo} type="video/mp4" />
                         </video>
-
+                        <div className="pointer-events-none absolute bottom-0 z-0 w-full h-10 lg:h-24 bg-gradient-to-b from-transparent to-white" />
                         <div className="via-white/5 pointer-events-none absolute bottom-0 z-10 h-3 lg:h-7 w-full bg-gradient-to-t from-white to-white/0" />
                         <motion.div 
                             style={{ y: unionY, opacity: unionOpacity }} 
