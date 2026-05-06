@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
+import { blogMockDataNutrition } from '../data'
 
 const Content16 = () => {
   return (
@@ -13,7 +14,7 @@ const Content16 = () => {
       bannerTitle=""
       bannerTime=""
       bannerRole=""
-      categoryType="nutrition"
+      data={blogMockDataNutrition.slice(1, 6)}
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">

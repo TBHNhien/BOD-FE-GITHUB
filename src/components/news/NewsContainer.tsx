@@ -1,29 +1,20 @@
 'use client'
 import { appImages } from '@/constants/appInfo';
-import { CommentTags } from '@/constants/data';
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ReactNode, useEffect } from 'react';
-import Breadcrumb from '../layout/breadcrumb';
-import TagSelector from '../tag/TagSelector';
+import { ReactNode } from 'react';
 import BannerNews from './components/BannerNews';
-import LeadForm from './components/LeadForm';
-import { News_Mocks } from '@/views/News/data/index';
 import { useAppWebView } from '@/hook/useAppWebView';
 import { Button } from '../ui/button';
 import { useLocale } from 'next-intl';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { blogMockData } from '@/views/News/data';
-import { blogMockDataNutrition } from '@/views/Nutrition/data';
-
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 interface Props {
     bannerImage: string
     bannerTitle: string
     bannerTime: string
     bannerRole: string
     children: ReactNode
-    categoryType?: 'news' | 'nutrition'
+    data?: any[]
 }
 
 const NewsContainer = (props: Props) => {
@@ -33,50 +24,35 @@ const NewsContainer = (props: Props) => {
         bannerTime,
         bannerRole, 
         children,
-        categoryType,
+        data
     } = props;
-    const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const { isAppWebView } = useAppWebView();
     const router = useRouter();
     const searchParams = useSearchParams();
     const locale = useLocale();
     const currentQuery = searchParams.toString();
-
-    const relatedData = categoryType === 'news' 
-        ? blogMockData.slice(0, 5) 
-        : blogMockDataNutrition.slice(1, 6);
+    const pathname = usePathname();
+    const segments = pathname.split('/').filter(Boolean);
+    const urlPath = segments[1];
 
     const buildItemHref = (slug: string) => {
-        const folder = categoryType === 'news' ? 'news' : 'nutrition';
-        const pathname = `/${locale}/${folder}/${slug}`;
+        const pathname = `/${locale}/${urlPath}/${slug}`;
         return currentQuery ? `${pathname}?${currentQuery}` : pathname;
     };
 
-    useEffect(() => {
-        const categoryName = categoryType === 'news' ? "Tin tức" : "Dinh dưỡng";
-        setCrumb({
-            name: categoryName,
-            pathname: categoryType === 'news' ? `/${locale}/news` : `/${locale}/nutrition`,
-        })
-    }, [setCrumb, categoryType, locale]);
-
     const handleBackToList = () => {
         sessionStorage.setItem('news_list_back_loading', '1');
-        const basePath = categoryType === 'news' ? 'news' : 'nutrition';
-        const listUrl = `/${locale}/${basePath}${currentQuery ? `?${currentQuery}` : ''}`;
+        const listUrl = `/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`;
         router.push(listUrl);
-    };        
+    };
     return (
         <div className={`bg-[#FFF8F5] w-full pb-3 flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
-            {/* <div className='container-page py-3'>
-                <Breadcrumb />
-            </div> */}
             <BannerNews 
                 image={bannerImage}
                 title={bannerTitle}
                 time={bannerTime}
                 role={bannerRole}
-                categoryType={categoryType}
+                urlPath={urlPath}
             />
             <div className='min-h-[100vh] container-page my-3 flex flex-col lg:flex-row gap-2 justify-center'>
                 <div className='lg:max-w-[640px] min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
@@ -137,7 +113,7 @@ const NewsContainer = (props: Props) => {
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
-                            {relatedData.map((item) => (
+                            {data.map((item) => (
                                 <Link
                                     href={buildItemHref(item.slug)}
                                     className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
@@ -167,7 +143,7 @@ const NewsContainer = (props: Props) => {
                             ))}
                         </div>
                         <Link 
-                            href={`/${locale}/${categoryType === 'news' ? 'news' : 'nutrition'}${currentQuery ? `?${currentQuery}` : ''}`}
+                            href={`/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`}
                             className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'
                         >
                             Xem tất cả

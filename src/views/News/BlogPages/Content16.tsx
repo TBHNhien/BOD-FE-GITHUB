@@ -6,6 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import { Separator } from '@/components/ui/separator'
 import NewsContainer from '@/components/news/NewsContainer'
+import { blogMockData } from '../data'
 
 const Content16 = () => {
   return (
@@ -14,7 +15,7 @@ const Content16 = () => {
       bannerTitle=""
       bannerTime=""
       bannerRole=""
-      categoryType='news'
+      data={blogMockData.slice(0, 5)}
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 lg:gap-6 lg:p-8">
         <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] lg:text-[36px] lg:leading-10">
