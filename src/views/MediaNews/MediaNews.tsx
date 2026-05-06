@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { blogMockData } from './data';
+import { blogMockDataNutrition } from '../Nutrition/data';
 
 const unionVariants: Variants = {
     hidden: { opacity: 0, y: 48 },
@@ -30,6 +31,8 @@ const MediaNews = () => {
     const { isAppWebView } = useAppWebView();
 
     const previewBlogs = blogMockData.slice(0, 5);
+    const previewBlogsNutrition = blogMockDataNutrition.slice(1, 6);
+    
     const moreRef = useRef<HTMLDivElement | null>(null);
 
     const [hasMounted, setHasMounted] = useState(false)
@@ -63,7 +66,11 @@ const MediaNews = () => {
 
     const currentQuery = searchParams.toString();
     const buildHref = (slug: string) => {
-        const pathname = `/${locale}/media-news/${slug}`;
+        const pathname = `/${locale}/news/${slug}`;
+        return currentQuery ? `${pathname}?${currentQuery}` : pathname;
+    };
+    const buildHrefNutrition = (slug: string) => {
+        const pathname = `/${locale}/nutrition/${slug}`;
         return currentQuery ? `${pathname}?${currentQuery}` : pathname;
     };
 
@@ -160,9 +167,11 @@ const MediaNews = () => {
                     />
                 </div>
                 
-                <div className='flex flex-col gap-3 mt-10'>
-                    <div className='flex justify-between text-[38px] items-center blog-container mb-5'>
-                        <div>
+                <div className='flex flex-col gap-4 mt-4 md:mt-10 xl:mt-20'>
+                    <div className='flex justify-between items-center blog-container'>
+                        <div
+                            className="whitespace-pre-line lg:whitespace-normal inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-1 lg:pb-4 text-[24px] leading-[32px] font-bold text-transparent lg:text-[38px] lg:leading-[46px]"    
+                        >
                             Tin Tức
                         </div>
                         <Link 
@@ -173,46 +182,77 @@ const MediaNews = () => {
                         </Link>
                     </div>
                     <div className='w-full flex items-center justify-center'>
-                        <div className='blog-container flex flex-col md:flex-row gap-5'>
-                            <div className='w-full md:w-[56.5%]'>
-                                <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col md:h-[736px] shadow-md'>
+                        <div className='blog-container flex flex-col lg:flex-row gap-4 lg:gap-10 items-center'>
+                            <div className='w-full lg:w-[58.4%] hidden lg:block'>
+                                <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
                                     <Link
                                         href={buildHref("qua-trung-cua-su-tu-te")}
-                                        className='md:h-[80%] cursor-pointer'
+                                        className='lg:h-[80%] cursor-pointer'
                                     >
                                         <Image
                                             src={appImages.meGauThuy}
                                             alt='img-news-main'
-                                            className="object-cover rounded-[8px]"
-                                        />
+                                            className="object-cover rounded-t-[8px]"
+                                            priority
+                                        />      
                                     </Link>
 
-                                    <div className='flex-1 bg-white p-4 rounded-[8px]'>
+                                    <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px] gap-1'>
                                         <Link
                                             href={buildHref("qua-trung-cua-su-tu-te")}
-                                            className='text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
+                                            className='text-sm leading-5 lg:text-2xl lg:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
                                         >
                                             Quả Trứng Của Sự Tử Tế
                                         </Link>
-                                        <p className='text-sm font-normal text-[#737373]'>
-                                            [Trích nội dung nguồn từ báo TheLEADER]
-                                        </p>
-                                        <span className='text-sm font-normal text-[#737373]'>
+                                        <p className='text-xs leading-4 lg:text-sm lg:leading-5 text-[#737373]'>
+                                            [Trích nội dung nguồn từ báo TheLEADER]<br/>
                                             Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.
-                                        </span>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className='w-full md:w-[43.5%] flex flex-col gap-5 md:gap-0 justify-between'>
+                            <div className='w-full lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
+                                <div className='col-span-1 block lg:hidden'>
+                                    <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
+                                        <Link
+                                            href={buildHref("qua-trung-cua-su-tu-te")}
+                                            className='lg:h-[80%] cursor-pointer'
+                                        >
+                                            <div className="w-full aspect-[16/9] relative">
+                                                <Image
+                                                    src={appImages.eggBannerMobile}
+                                                    alt='img-news-main'
+                                                    className="object-cover rounded-t-[8px]"
+                                                    priority
+                                                    fill
+                                                    sizes="40vw"
+                                                />      
+                                            </div>
+                                        </Link>
+
+                                        <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px] gap-1'>
+                                            <Link
+                                                href={buildHref("qua-trung-cua-su-tu-te")}
+                                                className='text-sm leading-5 md:text-2xl md:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
+                                            >
+                                                Quả Trứng Của Sự Tử Tế
+                                            </Link>
+                                            <p className='text-xs leading-4 md:text-sm md:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
+                                                [Trích nội dung nguồn từ báo TheLEADER]<br/>
+                                                Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
                                 {previewBlogs.map((blog) => (
                                     <Link
                                         key={blog.id}
                                         href={buildHref(blog.slug)}
                                         className="block w-full"
                                     >
-                                        <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
-                                            <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
+                                        <div className="w-full flex flex-col lg:flex-row lg:h-[128px] border border-[#DEE4ED] shadow-lg rounded-[8px] overflow-hidden lg:transform-gpu lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                                            <div className="w-full lg:w-[40%] aspect-[16/9] relative">
                                                 <Image
                                                     src={blog.image}
                                                     alt={blog.title}
@@ -222,11 +262,11 @@ const MediaNews = () => {
                                                 />
                                             </div>
 
-                                            <div className='w-full md:w-[60%] p-4'>
-                                                <h3 className='text-sm font-bold text-[#0A0A0A] truncate'>
+                                            <div className='flex flex-col w-full lg:w-[60%] p-4 gap-1'>
+                                                <h3 className='text-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
-                                                <p className='text-sm my-1 font-normal text-[#737373] line-clamp-3'>
+                                                <p className='text-xs leading-4 md:text-sm md:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
                                                     {blog.description}
                                                 </p>
                                             </div>
@@ -237,9 +277,13 @@ const MediaNews = () => {
                         </div>
                     </div>
                 </div>
-                <div className='flex flex-col gap-3 my-10'>
-                    <div className='flex justify-between text-[38px] items-center blog-container mb-5'>
-                        <div>
+                
+                {/* Nutrition */}
+                <div className='flex flex-col gap-4 mt-4 md:mt-7 xl:mt-10 pb-4 md:pb-10 lg:pb-20'>
+                    <div className='flex justify-between items-center blog-container'>
+                        <div
+                            className="whitespace-pre-line lg:whitespace-normal inline-block border-b-[4px] lg:border-b-[8px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-1 lg:pb-4 text-[24px] leading-[32px] font-bold text-transparent lg:text-[38px] lg:leading-[46px]"    
+                        >
                             Dinh Dưỡng
                         </div>
                         <Link 
@@ -250,46 +294,74 @@ const MediaNews = () => {
                         </Link>
                     </div>
                     <div className='w-full flex items-center justify-center'>
-                        <div className='blog-container flex flex-col md:flex-row gap-5'>
-                            <div className='w-full md:w-[56.5%]'>
-                                <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col md:h-[736px] shadow-md'>
+                        <div className='blog-container flex flex-col lg:flex-row gap-4 lg:gap-10 items-center'>
+                            <div className='w-full lg:w-[58.4%] hidden lg:block'>
+                                <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
                                     <Link
-                                        href={buildHref("qua-trung-cua-su-tu-te")}
-                                        className='md:h-[80%] cursor-pointer'
+                                        href={buildHrefNutrition("bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong")}
+                                        className='lg:h-[80%] cursor-pointer'
                                     >
                                         <Image
-                                            src={appImages.meGauThuy}
+                                            src={appImages.friedEggs}
                                             alt='img-news-main'
-                                            className="object-cover rounded-[8px]"
-                                        />
+                                            className="object-cover rounded-t-[8px]"
+                                        />      
                                     </Link>
 
-                                    <div className='flex-1 bg-white p-4 rounded-[8px]'>
+                                    <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px] gap-1'>
                                         <Link
-                                            href={buildHref("qua-trung-cua-su-tu-te")}
-                                            className='text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
+                                            href={buildHrefNutrition("bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong")}
+                                            className='text-sm leading-5 lg:text-2xl lg:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer line-clamp-1'
                                         >
-                                            Quả Trứng Của Sự Tử Tế
+                                            Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng
                                         </Link>
-                                        <p className='text-sm font-normal text-[#737373]'>
-                                            [Trích nội dung nguồn từ báo TheLEADER]
+                                        <p className='text-xs leading-4 lg:text-sm lg:leading-5 font-normal text-[#737373]'>
+                                            Bột chiên trứng là món ăn vặt quen thuộc được nhiều người yêu thích nhờ lớp bột chiên vàng giòn bên ngoài, mềm dẻo bên trong, kết hợp cùng trứng béo thơm và nước chấm đậm đà.
                                         </p>
-                                        <span className='text-sm font-normal text-[#737373]'>
-                                            Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.
-                                        </span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className='w-full md:w-[43.5%] flex flex-col gap-5 md:gap-0 justify-between'>
-                                {previewBlogs.map((blog) => (
+                            <div className='w-full lg:w-[41.6%] grid grid-cols-1 xs:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-6'>
+                                <div className='col-span-1 block lg:hidden'>
+                                    <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
+                                        <Link
+                                            href={buildHrefNutrition("qua-trung-cua-su-tu-te")}
+                                            className='lg:h-[80%] cursor-pointer'
+                                        >
+                                            <div className="w-full aspect-[16/9] relative">
+                                                <Image
+                                                    src={appImages.friedEggsMobile}
+                                                    alt='img-news-main'
+                                                    className="object-cover rounded-t-[8px]"
+                                                    fill
+                                                    sizes="40vw"
+                                                    quality={50}
+                                                />      
+                                            </div>
+                                        </Link>
+
+                                        <div className='flex flex-col flex-1 bg-white p-4 rounded-b-[8px]'>
+                                            <Link
+                                                href={buildHrefNutrition("bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong")}
+                                                className='text-sm leading-5 md:text-2xl md:leading-8 font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer line-clamp-1'
+                                            >
+                                                Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn Khó Cưỡng
+                                            </Link>
+                                            <p className='text-xs leading-4 md:text-sm md:leading-5 text-[#737373] line-clamp-4 xs:line-clamp-3 lg:line-clamp-4'>
+                                                Bột chiên trứng là món ăn vặt quen thuộc được nhiều người yêu thích nhờ lớp bột chiên vàng giòn bên ngoài, mềm dẻo bên trong, kết hợp cùng trứng béo thơm và nước chấm đậm đà.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {previewBlogsNutrition.map((blog) => (
                                     <Link
                                         key={blog.id}
-                                        href={buildHref(blog.slug)}
+                                        href={buildHrefNutrition(blog.slug)}
                                         className="block w-full"
                                     >
-                                        <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
-                                            <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
+                                        <div className="w-full flex flex-col lg:flex-row lg:h-[128px] border border-[#DEE4ED] shadow-lg rounded-[8px] overflow-hidden lg:transform-gpu lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                                            <div className="w-full lg:w-[40%] aspect-[16/9] relative">
                                                 <Image
                                                     src={blog.image}
                                                     alt={blog.title}
@@ -299,11 +371,11 @@ const MediaNews = () => {
                                                 />
                                             </div>
 
-                                            <div className='w-full md:w-[60%] p-4'>
-                                                <h3 className='text-sm font-bold text-[#0A0A0A] truncate'>
+                                            <div className='w-full lg:w-[60%] p-4'>
+                                                <h3 className='ttext-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
-                                                <p className='text-sm my-1 font-normal text-[#737373] line-clamp-3'>
+                                                <p className='text-xs leading-4 md:text-sm md:leading-5 y-1 font-normal text-[#737373] line-clamp-2 xs:line-clamp-3'>
                                                     {blog.description}
                                                 </p>
                                             </div>

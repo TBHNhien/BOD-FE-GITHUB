@@ -9,7 +9,7 @@ export interface BlogItem {
   slug: string;
 }
 
-export const blogMockData: BlogItem[] = [
+export const blogMockDataNutrition: BlogItem[] = [
   {
     id: 1,
     title: "Bột chiên trứng - Món ăn quen thuộc, giòn ngon và hấp dẫn khó cưỡng",
