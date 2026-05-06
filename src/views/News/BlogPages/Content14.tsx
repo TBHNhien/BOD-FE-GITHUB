@@ -11,6 +11,7 @@ const Content14 = () => {
       bannerTitle=""
       bannerTime=""
       bannerRole=""
+      categoryType='news'
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">

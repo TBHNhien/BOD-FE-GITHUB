@@ -14,6 +14,8 @@ import { useAppWebView } from '@/hook/useAppWebView';
 import { Button } from '../ui/button';
 import { useLocale } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { blogMockData } from '@/views/News/data';
+import { blogMockDataNutrition } from '@/views/Nutrition/data';
 
 interface Props {
     bannerImage: string
@@ -21,6 +23,7 @@ interface Props {
     bannerTime: string
     bannerRole: string
     children: ReactNode
+    categoryType?: 'news' | 'nutrition'
 }
 
 const NewsContainer = (props: Props) => {
@@ -29,24 +32,38 @@ const NewsContainer = (props: Props) => {
         bannerTitle,
         bannerTime,
         bannerRole, 
-        children
+        children,
+        categoryType,
     } = props;
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
-    useEffect(() => {
-        setCrumb({
-            name: "Truyền thông, tin tức",
-            pathname: '#',
-        })
-    }, [setCrumb])
     const { isAppWebView } = useAppWebView();
     const router = useRouter();
     const searchParams = useSearchParams();
     const locale = useLocale();
     const currentQuery = searchParams.toString();
 
+    const relatedData = categoryType === 'news' 
+        ? blogMockData.slice(0, 5) 
+        : blogMockDataNutrition.slice(1, 6);
+
+    const buildItemHref = (slug: string) => {
+        const folder = categoryType === 'news' ? 'news' : 'nutrition';
+        const pathname = `/${locale}/${folder}/${slug}`;
+        return currentQuery ? `${pathname}?${currentQuery}` : pathname;
+    };
+
+    useEffect(() => {
+        const categoryName = categoryType === 'news' ? "Tin tức" : "Dinh dưỡng";
+        setCrumb({
+            name: categoryName,
+            pathname: categoryType === 'news' ? `/${locale}/news` : `/${locale}/nutrition`,
+        })
+    }, [setCrumb, categoryType, locale]);
+
     const handleBackToList = () => {
         sessionStorage.setItem('news_list_back_loading', '1');
-        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        const basePath = categoryType === 'news' ? 'news' : 'nutrition';
+        const listUrl = `/${locale}/${basePath}${currentQuery ? `?${currentQuery}` : ''}`;
         router.push(listUrl);
     };        
     return (
@@ -59,6 +76,7 @@ const NewsContainer = (props: Props) => {
                 title={bannerTitle}
                 time={bannerTime}
                 role={bannerRole}
+                categoryType={categoryType}
             />
             <div className='min-h-[100vh] container-page my-3 flex flex-col lg:flex-row gap-2 justify-center'>
                 <div className='lg:max-w-[640px] min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
@@ -119,17 +137,19 @@ const NewsContainer = (props: Props) => {
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
-                            {News_Mocks.map((item) => (
-                                <div 
+                            {relatedData.map((item) => (
+                                <Link
+                                    href={buildItemHref(item.slug)}
                                     className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
                                     key={item.id}
                                 >
                                     <div>
                                         <Image 
-                                            src={item.images}
+                                            src={item.image}
                                             alt='img-related'
                                             width={110}
                                             height={73}
+                                            className='rounded-[8px]'
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>
@@ -143,10 +163,13 @@ const NewsContainer = (props: Props) => {
                                             height={16}
                                         />
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
-                        <Link href="#" className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'>
+                        <Link 
+                            href={`/${locale}/${categoryType === 'news' ? 'news' : 'nutrition'}${currentQuery ? `?${currentQuery}` : ''}`}
+                            className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'
+                        >
                             Xem tất cả
                             <Image 
                                 src={appImages.chevronRightOrange}

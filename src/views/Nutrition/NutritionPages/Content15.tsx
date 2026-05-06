@@ -13,6 +13,7 @@ const Content15 = () => {
       bannerTitle=""
       bannerTime=""
       bannerRole=""
+      categoryType="nutrition"
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">

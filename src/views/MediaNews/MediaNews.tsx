@@ -326,7 +326,7 @@ const MediaNews = () => {
                                 <div className='col-span-1 block lg:hidden'>
                                     <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col lg:h-[736px] shadow-lg'>
                                         <Link
-                                            href={buildHrefNutrition("qua-trung-cua-su-tu-te")}
+                                            href={buildHrefNutrition("bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong")}
                                             className='lg:h-[80%] cursor-pointer'
                                         >
                                             <div className="w-full aspect-[16/9] relative">

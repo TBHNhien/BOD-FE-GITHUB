@@ -11,9 +11,10 @@ interface BannerNewsProps {
   title: string
   time: string
   role: string
+  categoryType?: 'news' | 'nutrition'
 }
 
-const BannerNews = ({ image, title, time, role }: BannerNewsProps) => {
+const BannerNews = ({ image, title, time, role, categoryType }: BannerNewsProps) => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const locale = useLocale();
@@ -21,7 +22,8 @@ const BannerNews = ({ image, title, time, role }: BannerNewsProps) => {
 
     const handleBackToList = () => {
         sessionStorage.setItem('news_list_back_loading', '1');
-        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        const basePath = categoryType === 'news' ? 'news' : 'nutrition';
+        const listUrl = `/${locale}/${basePath}${currentQuery ? `?${currentQuery}` : ''}`;
         router.push(listUrl);
     };    
     return (
