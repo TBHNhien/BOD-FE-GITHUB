@@ -74,7 +74,7 @@ const AddressCard = ({
         </div>
 
         <div>
-          <p className="font-nunito text-sm leading-5 text-[#737373]">
+          <p className="font-nunito text-sm leading-5 text-[#737373] break-all">
             {address}
           </p>
         </div>
