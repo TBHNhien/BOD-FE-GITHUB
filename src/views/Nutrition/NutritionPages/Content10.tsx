@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content31 = () => {
+const Content10 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.image1Blog31.src}
@@ -19,14 +19,16 @@ const Content31 = () => {
           <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
             Thịt kho trứng – Cách nấu mềm ngon, đậm vị, chuẩn cơm nhà Việt
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
+              <span className="text-xs text-[#737373] md:text-sm">
                 Tháng 8 27, 2025
               </span>
             </div>
@@ -34,11 +36,11 @@ const Content31 = () => {
               <Image
                 src={appImages.iconUser}
                 alt="role"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Admin
-              </span>
+              <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
           </div>
         </div>
@@ -84,7 +86,7 @@ const Content31 = () => {
             priority
             height={324}
             width={576}
-            className='rounded-lg'
+            className="rounded-lg"
           />
 
           <div className="flex flex-col gap-4">
@@ -149,8 +151,9 @@ const Content31 = () => {
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Cho thịt vào tô, ướp cùng nước mắm, đường, tiêu, hành tím và tỏi
-              băm trong khoảng <span className="font-bold">20–30 phút</span>. Đây là bước giúp thịt ngấm gia vị từ
-              bên trong, khi kho sẽ đậm đà hơn và không bị nhạt phần nạc.
+              băm trong khoảng <span className="font-bold">20–30 phút</span>.
+              Đây là bước giúp thịt ngấm gia vị từ bên trong, khi kho sẽ đậm đà
+              hơn và không bị nhạt phần nạc.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nếu muốn vị hài hòa hơn, có thể đảo đều thịt vài lần trong lúc ướp
@@ -175,15 +178,17 @@ const Content31 = () => {
               Bước 4: Kho thịt đến khi mềm
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho thịt đã ướp vào nồi nước màu, đảo đều khoảng <span className="font-bold">3–5 phút</span> để thịt
-              săn lại và thấm màu đẹp hơn. Sau đó cho nước dừa tươi vào, lượng
-              nước nên xâm xấp mặt thịt hoặc cao hơn một chút.
+              Cho thịt đã ướp vào nồi nước màu, đảo đều khoảng{' '}
+              <span className="font-bold">3–5 phút</span> để thịt săn lại và
+              thấm màu đẹp hơn. Sau đó cho nước dừa tươi vào, lượng nước nên xâm
+              xấp mặt thịt hoặc cao hơn một chút.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Đun sôi, hớt bọt nếu có, rồi hạ xuống lửa nhỏ. Kho liu riu khoảng
-              <span className='font-bold'>35–45 phút</span> để thịt từ từ mềm ra, phần mỡ trong lại và nước kho đậm
-              hơn. Không nên kho lửa lớn vì thịt dễ bị cứng bên ngoài mà bên
-              trong chưa mềm, đồng thời nước cũng cạn nhanh.
+              <span className="font-bold">35–45 phút</span> để thịt từ từ mềm
+              ra, phần mỡ trong lại và nước kho đậm hơn. Không nên kho lửa lớn
+              vì thịt dễ bị cứng bên ngoài mà bên trong chưa mềm, đồng thời nước
+              cũng cạn nhanh.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nếu dùng miếng thịt dày hoặc muốn thịt mềm hơn kiểu truyền thống,
@@ -199,14 +204,16 @@ const Content31 = () => {
               đỏ dễ khô.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sau khi cho trứng vào, tiếp tục kho thêm <span className='font-bold'>15–20 phút</span> với lửa nhỏ để
-              trứng ngấm nước kho từ từ. Trong lúc kho, nên trở trứng nhẹ tay
-              hoặc chan nước kho lên mặt trứng để màu lên đều và đẹp hơn.
+              Sau khi cho trứng vào, tiếp tục kho thêm{' '}
+              <span className="font-bold">15–20 phút</span> với lửa nhỏ để trứng
+              ngấm nước kho từ từ. Trong lúc kho, nên trở trứng nhẹ tay hoặc
+              chan nước kho lên mặt trứng để màu lên đều và đẹp hơn.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nếu dùng trứng gà tươi, chất lượng ổn định như <span className='font-bold'>Pinky Egg</span>, phần
-              trứng sau khi kho thường giữ được độ bùi béo rõ hơn, màu sắc cũng
-              đẹp mắt và hài hòa hơn khi lên món.
+              Nếu dùng trứng gà tươi, chất lượng ổn định như{' '}
+              <span className="font-bold">Pinky Egg</span>, phần trứng sau khi
+              kho thường giữ được độ bùi béo rõ hơn, màu sắc cũng đẹp mắt và hài
+              hòa hơn khi lên món.
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
@@ -220,8 +227,9 @@ const Content31 = () => {
               nên hương vị sẽ đậm hơn lúc ban đầu.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chỉ nên nêm từng ít một, đảo nhẹ rồi nấu thêm <span className='font-bold'>3–5 phút</span> cho gia vị
-              tan đều. Cuối cùng rắc thêm chút tiêu, tắt bếp là hoàn thành.
+              Chỉ nên nêm từng ít một, đảo nhẹ rồi nấu thêm{' '}
+              <span className="font-bold">3–5 phút</span> cho gia vị tan đều.
+              Cuối cùng rắc thêm chút tiêu, tắt bếp là hoàn thành.
             </p>
           </div>
 
@@ -230,7 +238,7 @@ const Content31 = () => {
             alt="Thịt kho trứng – Cách nấu mềm ngon, đậm vị, chuẩn cơm nhà Việtg - Hình 2"
             height={345}
             width={576}
-            className='rounded-lg overflow-hidden'
+            className="overflow-hidden rounded-lg"
           />
 
           <div className="flex flex-col gap-4">
@@ -270,4 +278,4 @@ const Content31 = () => {
   )
 }
 
-export default Content31
+export default Content10

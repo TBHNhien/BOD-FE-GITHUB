@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content27 = () => {
+const Content6 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.image1blog27.src}
@@ -19,14 +19,16 @@ const Content27 = () => {
           <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
             Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
+              <span className="text-xs text-[#737373] md:text-sm">
                 Tháng 8 27, 2025
               </span>
             </div>
@@ -34,11 +36,11 @@ const Content27 = () => {
               <Image
                 src={appImages.iconUser}
                 alt="role"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Admin
-              </span>
+              <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
           </div>
         </div>
@@ -68,7 +70,7 @@ const Content27 = () => {
             priority
             height={324}
             width={576}
-            className='rounded-lg'
+            className="rounded-lg"
           />
 
           <div className="flex flex-col gap-4">
@@ -116,7 +118,7 @@ const Content27 = () => {
               alt="Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình - Hình 2"
               height={324}
               width={576}
-              className='rounded-lg'
+              className="rounded-lg"
             />
           </div>
 
@@ -175,7 +177,7 @@ const Content27 = () => {
               alt="Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình - Hình 3"
               height={383}
               width={576}
-              className='rounded-lg'
+              className="rounded-lg"
             />
           </div>
 
@@ -242,4 +244,4 @@ const Content27 = () => {
   )
 }
 
-export default Content27
+export default Content6

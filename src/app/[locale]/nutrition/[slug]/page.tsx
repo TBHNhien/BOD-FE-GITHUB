@@ -3,6 +3,21 @@ import { notFound } from 'next/navigation'
 import { siteConfig } from '@/config/site'
 import ArticleGestureBack from '@/components/ArticleGestureBack/ArticleGestureBack'
 import Content1 from '@/views/Nutrition/NutritionPages/Content1'
+import Content2 from '@/views/Nutrition/NutritionPages/Content2'
+import Content3 from '@/views/Nutrition/NutritionPages/Content3'
+import Content4 from '@/views/Nutrition/NutritionPages/Content4'
+import Content5 from '@/views/Nutrition/NutritionPages/Content5'
+import Content6 from '@/views/Nutrition/NutritionPages/Content6'
+import Content7 from '@/views/Nutrition/NutritionPages/Content7'
+import Content8 from '@/views/Nutrition/NutritionPages/Content8'
+import Content9 from '@/views/Nutrition/NutritionPages/Content9'
+import Content10 from '@/views/Nutrition/NutritionPages/Content10'
+import Content11 from '@/views/Nutrition/NutritionPages/Content11'
+import Content12 from '@/views/Nutrition/NutritionPages/Content12'
+import Content13 from '@/views/Nutrition/NutritionPages/Content13'
+import Content14 from '@/views/Nutrition/NutritionPages/Content14'
+import Content15 from '@/views/Nutrition/NutritionPages/Content15'
+import Content16 from '@/views/Nutrition/NutritionPages/Content16'
 
 type PageProps = {
   params: {
@@ -21,15 +36,135 @@ type RouteItem = {
 }
 
 const routeConfig: Record<string, RouteItem> = {
-  'test1': {
+  'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong': {
     component: Content1,
     seo: {
-      title: 'VCCI Đồng bằng sông Cửu Long thăm và làm việc tại MebiFarm',
-      description:
-        'Thông tin về chuyến thăm và làm việc của VCCI Đồng bằng sông Cửu Long tại MebiFarm, cùng định hướng phát triển nông nghiệp bền vững.',
-      keywords: ['MebiFarm', 'VCCI', 'đồng bằng sông cửu long', 'tin tức mebifarm', 'nông nghiệp bền vững'],
+      title: 'Bột chiên trứng - Món ăn quen thuộc, giòn ngon hấp dẫn',
+      description: 'Bột chiên trứng từ lâu đã là món ăn vặt quốc dân chinh phục mọi thực khách bởi lớp vỏ ngoài vàng rực, giòn rụm quyện cùng trứng béo ngậy.',
+      keywords: ['bột chiên trứng', 'món ăn vặt', 'công thức nấu ăn', 'MebiFarm'],
     },
   },
+  'mam-chung-thit-trung-mon-an-dam-da-mem-thom-cho-bua-com-gia-dinh': {
+    component: Content2,
+    seo: {
+      title: 'Mắm chưng thịt trứng – Món ăn đậm đà, mềm thơm chuẩn vị',
+      description: 'Khám phá cách làm mắm chưng thịt trứng chuẩn vị tại nhà. Sự kết hợp giữa thịt băm, trứng gà tươi tạo nên món ăn cực kỳ bắt cơm.',
+      keywords: ['mắm chưng thịt trứng', 'món ngon gia đình', 'trứng gà sạch'],
+    },
+  },
+  'canh-ca-chua-trung-mon-canh-thanh-nhe-quen-thuoc-cua-bua-an-gia-dinh': {
+    component: Content3,
+    seo: {
+      title: 'Canh cà chua trứng – Món canh thanh nhẹ, bổ dưỡng',
+      description: 'Canh cà chua trứng (canh mây) là món ăn thanh mát với vị chua dịu của cà chua chín quyện cùng vân trứng bồng bềnh.',
+      keywords: ['canh cà chua trứng', 'canh mây', 'món ngon mỗi ngày'],
+    },
+  },
+  'sushi-trung-cuon-rong-bien-mon-ngon-dep-mat-de-lam-tai-nha': {
+    component: Content4,
+    seo: {
+      title: 'Sushi trứng cuộn rong biển – Món ngon đẹp mắt, dễ làm',
+      description: 'Sự kết hợp giữa cơm dẻo, trứng cuộn Pinky Egg béo thơm và rong biển đậm đà. Lựa chọn tuyệt vời cho bữa sáng hoặc văn phòng.',
+      keywords: ['sushi trứng', 'trứng cuộn rong biển', 'Pinky Egg', 'sushi tại nhà'],
+    },
+  },
+  'trung-ga-chien-rau-cu-mon-ngon-don-gian-de-lam-cho-ca-gia-dinh': {
+    component: Content5,
+    seo: {
+      title: 'Trứng gà chiên rau củ – Món ngon đơn giản, đủ chất',
+      description: 'Sự kết hợp hoàn hảo giữa trứng gà béo thơm và các loại rau củ giòn ngọt. Món ăn bắt mắt, phù hợp cho cả người lớn và trẻ nhỏ.',
+      keywords: ['trứng chiên rau củ', 'món ngon cho bé', 'dinh dưỡng'],
+    },
+  },
+  'su-su-xao-trung-ga-mon-ngon-thanh-nhe-de-lam-cho-bua-com-gia-dinh': {
+    component: Content6,
+    seo: {
+      title: 'Su su xào trứng gà – Món ngon thanh nhẹ, dân dã',
+      description: 'Vị ngọt thanh của su su kết hợp với độ béo mềm của trứng gà Pinky Egg tạo nên món xào cực kỳ bắt cơm.',
+      keywords: ['su su xào trứng', 'món xào đơn giản', 'MebiFarm'],
+    },
+  },
+  'trung-cuon-rong-bien-mon-trung-don-gian-nhung-dep-mat-de-lam-tai-nha': {
+    component: Content7,
+    seo: {
+      title: 'Trứng cuộn rong biển – Đẹp mắt, chuẩn vị Hàn - Nhật',
+      description: 'Biến tấu món trứng quen thuộc với lớp trứng Pinky Egg mềm xốp cuộn cùng rong biển thơm nhẹ, tạo nên món ăn hấp dẫn.',
+      keywords: ['trứng cuộn', 'rong biển', 'món ngon dễ làm'],
+    },
+  },
+  'la-mo-chien-trung-pinky-egg-mon-an-don-gian-tot-cho-xuong-khop': {
+    component: Content8,
+    seo: {
+      title: 'Lá mơ chiên trứng Pinky Egg – Tốt cho xương khớp',
+      description: 'Khám phá bài thuốc dân gian từ lá mơ và trứng gà Pinky Egg. Món ăn hỗ trợ tiêu hóa và giảm đau nhức xương khớp hiệu quả.',
+      keywords: ['lá mơ chiên trứng', 'bài thuốc dân gian', 'sức khỏe'],
+    },
+  },
+  'trung-chien-long-dao-sot-chua-ngot-mon-don-gian-nhung-cuc-hao-com': {
+    component: Content9,
+    seo: {
+      title: 'Trứng chiên lòng đào sốt chua ngọt – Cực kỳ hao cơm',
+      description: 'Bí quyết làm món trứng chiên lòng đào với lớp sốt chua ngọt đậm đà, béo ngậy giúp đổi vị cho bữa cơm gia đình.',
+      keywords: ['trứng lòng đào', 'sốt chua ngọt', 'món ngon hao cơm'],
+    },
+  },
+  'thit-kho-trung-cach-nau-mem-ngon-dam-vi-chuan-com-nha-viet': {
+    component: Content10,
+    seo: {
+      title: 'Thịt Kho Trứng – Cách nấu mềm ngon, chuẩn vị Việt',
+      description: 'Hướng dẫn bí quyết nấu món thịt kho trứng truyền thống với thịt ba chỉ mềm béo và trứng gà Pinky Egg thấm vị.',
+      keywords: ['thịt kho trứng', 'món ăn truyền thống', 'cách nấu thịt kho'],
+    },
+  },
+  'kho-qua-xao-trung-mon-quen-thuoc-thanh-mat-khong-dang-de-an': {
+    component: Content11,
+    seo: {
+      title: 'Khổ qua xào trứng – Thanh mát, không đắng, dễ ăn',
+      description: 'Bí quyết sơ chế khổ qua không đắng và cách xào cùng trứng gà Pinky Egg giữ được độ giòn, béo ngậy.',
+      keywords: ['khổ qua xào trứng', 'món ăn thanh nhiệt', 'bí quyết nấu ăn'],
+    },
+  },
+  'banh-flan-trung-mem-min-khong-ro-bi-quyet-don-gian-ai-cung-lam-duoc': {
+    component: Content12,
+    seo: {
+      title: 'Bánh flan trứng mềm mịn, không rỗ – Bí quyết từ chuyên gia',
+      description: 'Bí quyết làm bánh flan mịn mượt, không tanh bằng trứng gà Pinky Egg. Hướng dẫn chi tiết kỹ thuật hấp bánh không bị rỗ.',
+      keywords: ['bánh flan', 'làm bánh tại nhà', 'trứng gà Pinky Egg'],
+    },
+  },
+  'trung-sot-ca-chua-pinky-egg-mon-an-nhanh-gon-cho-nhung-ngay-ban-ron': {
+    component: Content13,
+    seo: {
+      title: 'Trứng sốt cà chua Pinky Egg – Nhanh gọn, đủ chất',
+      description: 'Bí quyết làm món trứng sốt cà chua mềm mịn, vàng óng và không tanh. Lựa chọn hoàn hảo cho ngày bận rộn.',
+      keywords: ['trứng sốt cà chua', 'món ăn nhanh', 'dinh dưỡng'],
+    },
+  },
+  'sandwich-trung-mayo-voi-pinky-egg-bua-sang-nhanh-gon-beo-min-khong-ngay': {
+    component: Content14,
+    seo: {
+      title: 'Sandwich trứng mayo – Bữa sáng nhanh gọn, béo mịn',
+      description: 'Cách làm sandwich trứng mayo chuẩn vị Nhật với trứng gà Pinky Egg. Chỉ mất 10 phút cho bữa sáng đủ chất.',
+      keywords: ['sandwich trứng', 'trứng mayo', 'bữa sáng nhanh'],
+    },
+  },
+  '7-yeu-to-quyet-dinh-chat-luong-cua-mot-qua-trung': {
+    component: Content15,
+    seo: {
+      title: '7 yếu tố quyết định chất lượng của một quả trứng',
+      description: 'Khám phá quy trình kiểm soát tại Mebi Farm từ dinh dưỡng, môi trường đến an toàn sinh học cho quả trứng chất lượng.',
+      keywords: ['chất lượng trứng', 'Mebi Farm', 'trứng sạch', 'dinh dưỡng'],
+    },
+  },
+  'ga-hau-bi-la-gi-vi-sao-giai-doan-nay-anh-huong-lau-dai-den-chat-luong-trung': {
+    component: Content16,
+    seo: {
+      title: 'Gà hậu bị là gì? Tầm quan trọng đối với chất lượng trứng',
+      description: 'Tìm hiểu giai đoạn gà hậu bị – nền móng quyết định sức khỏe đàn gà và chất lượng trứng đồng đều tại Mebi Farm.',
+      keywords: ['gà hậu bị', 'quy trình chăn nuôi', 'Mebi Farm', 'trứng chất lượng cao'],
+    },
+  },
+  
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
