@@ -1,35 +1,57 @@
+import { use, useState } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
-import { ProductInterface } from '@/interface/product'
+import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useState } from 'react'
 
 import { formatPrice } from '@/lib/helper'
 
+import { RecurringItemInterface } from '../type'
+import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
+import RecurringProductDetail from './RecurringProductDetail'
 
 interface Props {
+  title?: string
   isOpen: boolean
   productList?: ProductInterface[]
+  selectedListItem?: RecurringItemInterface[]
   loadingProducts?: boolean
   totalPrice: number
   hasMore?: boolean
   onClose: () => void
   onLoadMoreProducts?: () => void
+  onChangeQuantity?: (item: ProductInterface, quantity: number) => void
+  onViewDetailProduct?: (product: ProductInterface) => void
+  detailProduct?: ProductDetailInterface | null
+  onBackDetailProduct?: () => void
+  onAddToList?: (item: ProductDetailInterface, quantity: number) => void
 }
 
 const CreateRecurringOrderModal = ({
+  title = "Tạo đơn hàng định kỳ mới",
   isOpen,
   productList,
+  selectedListItem = [],
   loadingProducts,
   totalPrice,
   hasMore,
   onClose,
   onLoadMoreProducts,
+  onChangeQuantity,
+  onViewDetailProduct,
+  detailProduct,
+  onBackDetailProduct,
+  onAddToList,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
 
+  useState(() => {
+    if (!isOpen) {
+      setCurrentStep(RecurringOrderEnum.PICK_UP)
+    }
+  })
 
   return (
     <AnimatePresence>
@@ -53,7 +75,7 @@ const CreateRecurringOrderModal = ({
             <div className="relative flex max-h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-[10px] bg-white shadow-lg">
               <div className="p-6">
                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
-                  Tạo đơn hàng định kỳ mới
+                  {title}
                 </h3>
                 <button
                   onClick={onClose}
@@ -63,16 +85,14 @@ const CreateRecurringOrderModal = ({
                 </button>
               </div>
 
-              <div
-                className="flex-1 overflow-y-auto px-6 pb-2 pt-6"
-              >
-                <div className="mb-6 w-full">
+              <div className="flex-1 overflow-x-hidden overflow-y-auto px-6 pb-2">
+                <div className="w-full">
                   <RecurringOrdersTimeLine
                     status={currentStep as RecurringOrderEnum}
                   />
                 </div>
 
-                <div className="flex min-h-[500px] flex-col overflow-hidden">
+                <div className="flex min-h-[500px] flex-col ">
                   <AnimatePresence mode="wait" initial={false}>
                     {currentStep === RecurringOrderEnum.PICK_UP && (
                       <motion.div
@@ -83,13 +103,28 @@ const CreateRecurringOrderModal = ({
                         transition={{ duration: 0.25 }}
                         className="flex-1"
                       >
-                        <RecurringPickProductStep 
+                        {detailProduct ? (
+                          <RecurringProductDetail
+                            product={detailProduct}
+                            onBack={onBackDetailProduct}
+                            onAddToList={onAddToList} 
+                          />
+                        ) : (
+                        <RecurringPickProductStep
                           productList={productList}
+                          selectedListItem={selectedListItem}
                           loadingProducts={loadingProducts}
                           hasMore={hasMore}
                           onLoadMoreProducts={onLoadMoreProducts}
-                        />
+                          onChangeQuantity={onChangeQuantity}
+                          onViewDetailProduct={onViewDetailProduct}
+                        /> )}
                       </motion.div>
+                    )}
+                    {currentStep === RecurringOrderEnum.INFORMATION && (
+                      <RecurringInformationStep
+                        onNextStep={() => setCurrentStep(2)}
+                      />
                     )}
                   </AnimatePresence>
                 </div>
@@ -99,7 +134,8 @@ const CreateRecurringOrderModal = ({
                 {currentStep === RecurringOrderEnum.PICK_UP && (
                   <div className="flex items-center justify-between">
                     <button
-                      className="rounded-lg bg-[#EB5E25] px-8 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                      className="rounded-lg bg-[#EB5E25] px-8 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={!totalPrice}
                       onClick={() =>
                         setCurrentStep(RecurringOrderEnum.INFORMATION)
                       }
@@ -114,6 +150,23 @@ const CreateRecurringOrderModal = ({
                         {formatPrice(totalPrice)}
                       </span>
                     </div>
+                  </div>
+                )}
+                {currentStep === RecurringOrderEnum.INFORMATION && (
+                  <div className="flex items-center justify-between">
+                    <button
+                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
+                      onClick={() => setCurrentStep(0)}
+                    >
+                      Quay lại
+                    </button>
+                    <button
+                      type="submit"
+                      form="recurring-info-form"
+                      className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
+                    >
+                      Tiếp tục
+                    </button>
                   </div>
                 )}
               </div>

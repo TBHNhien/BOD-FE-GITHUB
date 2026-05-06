@@ -73,40 +73,45 @@ const RecurringOrdersTimeLine = ({ status }: RecurringOrdersTimeLineProps) => {
       <div className="hidden md:block">
         <div className="relative w-full">
           <div
-            className="absolute top-5 h-[2px] bg-[#D4D4D8]"
+            className="absolute top-6 h-[2px] bg-[#D4D4D8] -translate-y-1/2"
             style={{
-              left: `${DESKTOP_EDGE_OFFSET}%`,
-              right: `${DESKTOP_EDGE_OFFSET}%`,
+              left: '24px',
+              right: '24px',
             }}
           />
           <div
-            className="absolute top-5 h-[2px] bg-[#EB5E25] transition-all duration-300"
+            className="absolute top-6 h-[2px] bg-[#EB5E25] -translate-y-1/2 transition-all duration-300"
             style={{
-              left: `${DESKTOP_EDGE_OFFSET}%`,
-              width: activeWidth,
+              left: '24px',
+              width: `calc((100% - 48px) * ${currentStepIndex / (totalSteps - 1)})`,
             }}
           />
 
-          <div className="relative h-[120px] w-full">
+          <div className="relative h-[85px] w-full">
             {RECURRING_ORDER_STEPS.map((step, index) => {
               const isActive = index <= currentStepIndex
               const isCurrent = index === currentStepIndex
+              const isFirst = index === 0
+              const isLast = index === totalSteps - 1
               const Icon = RECURRING_ORDER_META[step].icon
-              const leftPercent =
-                DESKTOP_EDGE_OFFSET +
-                (index / (totalSteps - 1)) * (100 - DESKTOP_EDGE_OFFSET * 2)
+              const progress = index / (totalSteps - 1)
+              const centerPos = `calc(24px + (100% - 48px) * ${progress})`
 
               return (
                 <div
                   key={step}
-                  className="absolute flex flex-col items-center"
+                  className={`absolute flex flex-col ${
+                    isFirst ? 'items-start' : isLast ? 'items-end' : 'items-center'
+                  }`}
                   style={{
-                    left: `${leftPercent}%`,
-                    transform: 'translateX(-50%)',
+                    left: isFirst ? '0' : isLast ? 'auto' : centerPos,
+                    right: isLast ? '0' : 'auto',
+                    transform: isFirst || isLast ? 'none' : 'translateX(-50%)',
+                    width: '140px',
                   }}
                 >
                   <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white ${
+                    className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white relative z-10 cursor-pointer ${
                       isActive
                         ? 'border-[#EB5E25] text-[#EB5E25]'
                         : 'border-[#D4D4D8] text-[#A1A1AA]'
@@ -116,7 +121,9 @@ const RecurringOrdersTimeLine = ({ status }: RecurringOrdersTimeLineProps) => {
                   </div>
 
                   <p
-                    className={`mt-4 text-center text-sm 2xl:text-base ${
+                    className={`mt-4 text-sm 2xl:text-base ${
+                      isFirst ? 'text-left' : isLast ? 'text-right' : 'text-center'
+                    } ${
                       isCurrent
                         ? 'font-medium text-[#0A0A0A]'
                         : 'text-[#737373]'

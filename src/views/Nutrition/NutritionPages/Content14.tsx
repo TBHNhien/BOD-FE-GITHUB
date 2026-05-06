@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content35 = () => {
+const Content14 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.image1Blog35.src}
@@ -20,14 +20,16 @@ const Content35 = () => {
             Sandwich trứng mayo với Pinky Egg – Bữa sáng nhanh gọn, béo mịn,
             không ngấy
           </h1>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
               <Image
                 src={appImages.iconCalendarDays}
                 alt="time"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
+              <span className="text-xs text-[#737373] md:text-sm">
                 Tháng 8 27, 2025
               </span>
             </div>
@@ -35,11 +37,11 @@ const Content35 = () => {
               <Image
                 src={appImages.iconUser}
                 alt="role"
-                className="h-4 w-4 md:h-6 md:w-6"
+                width={20}
+                height={20}
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs leading-4 text-[#737373] md:text-sm md:leading-5">
-                Admin
-              </span>
+              <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
           </div>
         </div>
@@ -67,7 +69,7 @@ const Content35 = () => {
             className="rounded-lg"
           />
 
-          <div className="flex flex-col md:gap-4 gap-2">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao sandwich trứng ngon hơn khi dùng Pinky Egg?
             </h2>
@@ -101,7 +103,7 @@ const Content35 = () => {
             </div>
           </div>
 
-          <div className="flex flex-col md:gap-4 gap-2">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Chuẩn bị nguyên liệu (Dành cho 2 phần ăn)
             </h2>
@@ -118,11 +120,11 @@ const Content35 = () => {
             <Image
               src={appImages.image2Blog35}
               alt="Sandwich trứng mayo với Pinky Egg – Bữa sáng nhanh gọn, béo mịn, không ngấy - Hình 2"
-              className='rounded-lg'
+              className="rounded-lg"
             />
           </div>
 
-          <div className="flex flex-col md:gap-4 gap-2">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Cách làm sandwich trứng mayo với Pinky Egg
             </h2>
@@ -185,7 +187,7 @@ const Content35 = () => {
             />
           </div>
 
-          <div className="flex flex-col md:gap-4 gap-2">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo nhỏ để sandwich ngon hơn
             </h2>
@@ -207,7 +209,7 @@ const Content35 = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col md:gap-4 gap-2">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
@@ -228,4 +230,4 @@ const Content35 = () => {
   )
 }
 
-export default Content35
+export default Content14

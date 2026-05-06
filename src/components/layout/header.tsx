@@ -143,6 +143,7 @@ export default function Header() {
   }
 
   const displayAddress = !!auth ? auth?.defaultAddress : guestAddress;
+  const hasAddress = !!displayAddress?.fullAddress?.trim();
   return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -418,8 +419,8 @@ export default function Header() {
             </div>
 
             {!isAffiliatePage && (
-              <div className="w-full max-w-[1280px]  mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2 lg:px-0">
-                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 h-[44px]">
+              <div className="w-full max-w-[1280px] mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2">
+                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0 h-[44px]">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}
@@ -427,7 +428,7 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {displayAddress ? (
+                   {hasAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}

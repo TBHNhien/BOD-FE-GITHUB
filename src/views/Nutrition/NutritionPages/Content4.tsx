@@ -6,7 +6,7 @@ import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
 
-const Content25 = () => {
+const Content4 = () => {
   return (
     <NewsContainer
       bannerImage={appImages.blog25Banner.src}
@@ -26,19 +26,21 @@ const Content25 = () => {
                 alt="time"
                 width={20}
                 height={20}
-                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs md:text-sm text-[#737373]">Tháng 8 27, 2025</span>
+              <span className="text-xs text-[#737373] md:text-sm">
+                Tháng 8 27, 2025
+              </span>
             </div>
             <div className="flex items-center gap-1">
-              <Image 
-                src={appImages.iconUser} 
+              <Image
+                src={appImages.iconUser}
                 alt="role"
                 width={20}
                 height={20}
-                className="w-[14px] h-[14px] md:w-[20px] md:h-[20px]"
+                className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
-              <span className="text-xs md:text-sm text-[#737373]">Admin</span>
+              <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
           </div>
         </div>
@@ -208,4 +210,4 @@ const Content25 = () => {
   )
 }
 
-export default Content25
+export default Content4

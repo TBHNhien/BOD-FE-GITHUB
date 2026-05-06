@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { hasDifferentProvinceInInput, isSuggestionMatched } from "./helper";
+import { hasDifferentProvinceInInput } from "./helper";
 
 declare global {
   interface Window {
@@ -28,6 +28,7 @@ interface AddressMapProps {
   province?: string;
   ward?: string;
   disabled?: boolean;
+  height?: number | string;
   onSelect: (payload: SelectLocationPayload) => void;
 }
 
@@ -43,6 +44,7 @@ export default function AddressMap(props: AddressMapProps) {
     ward,
     disabled = false,
     onSelect,
+    height = "180px",
   } = props;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -181,21 +183,37 @@ export default function AddressMap(props: AddressMapProps) {
         const focus = `${position.lat},${position.lng}`;
 
         const res = await fetch(
-          `/api/vietmap/autocomplete?q=${encodeURIComponent(fullQuery)}&focus=${encodeURIComponent(focus)}`
+          `/api/vietmap/autocomplete?q=${encodeURIComponent(fullQuery)}&focus=${encodeURIComponent(focus)}&display_type=5`
         );
+
         const json = await res.json();
 
-        const items: SuggestionItem[] = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+        const rawItems: any[] = Array.isArray(json?.data)
+          ? json.data
+          : Array.isArray(json)
+            ? json
+            : [];
 
-        const filteredItems = items.filter((item) => isSuggestionMatched(item, province, ward));
-        setSuggestions(filteredItems);
-        if(items.length > 0 && filteredItems.length === 0){
-          setEmptyMessage(`Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}${ward ? `, Phường/Xã ${ward}` : ""}`);
-          setOpenDropdown(true);
-          return;
-        }
-        setEmptyMessage("");
-        setOpenDropdown(filteredItems.length > 0);
+        const items: SuggestionItem[] = rawItems.map((item) => {
+          const src = item.data_new || item;
+
+          return {
+            ref_id: src.ref_id || item.ref_id,
+            name: src.name,
+            address: src.address,
+            display: src.display,
+          };
+        });
+
+        setSuggestions(items);
+        setOpenDropdown(true);
+        setEmptyMessage(
+          items.length === 0
+            ? `Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}${
+                ward ? `, Phường/Xã ${ward}` : ""
+              }`
+            : ""
+        );
       } catch (error) {
         console.error("Autocomplete error:", error);
         setSuggestions([]);
@@ -313,7 +331,7 @@ export default function AddressMap(props: AddressMapProps) {
       <div
         ref={mapContainerRef}
         className="mt-2 w-full overflow-hidden rounded-[8px] border border-[#E5E5E5]"
-        style={{ height: "180px" }}
+        style={{ height }}
       />
     </div>
   );
