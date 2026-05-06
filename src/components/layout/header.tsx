@@ -242,7 +242,7 @@ export default function Header() {
                   <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
                    {displayAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] overflow-hidden truncate text-xs font-bold">
+                      <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
@@ -429,7 +429,7 @@ export default function Header() {
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
                    {displayAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] font-bold overflow-hidden truncate min-w-0">
+                      <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
