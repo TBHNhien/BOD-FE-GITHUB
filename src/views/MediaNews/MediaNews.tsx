@@ -36,6 +36,12 @@ const MediaNews = () => {
     const moreRef = useRef<HTMLDivElement | null>(null);
 
     const [hasMounted, setHasMounted] = useState(false)
+    const { scrollYProgress } = useScroll({
+        target: moreRef,
+        offset: ['start start', 'end start'],
+    })
+    const unionY = useTransform(scrollYProgress, [0, 1], [0, 550])
+    const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
     
     useEffect(() => {
       setHasMounted(true)
@@ -120,8 +126,8 @@ const MediaNews = () => {
 
     return (
         <>
-            <div className='w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]'>
-                <div className={`w-full relative z-10 lg:h-[400px] flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
+            <div className={`w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]  ${isAppWebView ? 'pb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
+                <div className={`w-full relative z-10 lg:h-[400px] flex flex-col`}>
                     <div className='w-full h-[50%] relative overflow-hidden justify-center flex'
                         style={{
                             aspectRatio: '1440 / 200', 
@@ -140,6 +146,7 @@ const MediaNews = () => {
 
                         <div className="via-white/5 pointer-events-none absolute bottom-0 z-10 h-3 lg:h-7 w-full bg-gradient-to-t from-white to-white/0" />
                         <motion.div 
+                            style={{ y: unionY, opacity: unionOpacity }} 
                             variants={unionVariants}
                             initial="hidden"
                             animate={hasMounted ? 'visible' : 'hidden'}
