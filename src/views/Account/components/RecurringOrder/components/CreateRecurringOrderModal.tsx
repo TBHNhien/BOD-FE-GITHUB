@@ -1,4 +1,4 @@
-import { use, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -11,6 +11,10 @@ import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
 import RecurringProductDetail from './RecurringProductDetail'
+import RecurringConfirmStep from './RecurringConfirmStep'
+import { InformationRecurringOrderFormValues } from '../schema'
+import { showCustomToast } from '@/components/toast/CustomToast'
+import { PaymentMethodItem } from '@/interface/cart'
 
 interface Props {
   title?: string
@@ -20,6 +24,10 @@ interface Props {
   loadingProducts?: boolean
   totalPrice: number
   hasMore?: boolean
+  paymentData?: PaymentMethodItem[];
+  selectedPayment?: string;
+  selectedTransport?: any;
+  onChangeSelectedPayment?: (paymentCode: string) => void;
   onClose: () => void
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
@@ -27,6 +35,8 @@ interface Props {
   detailProduct?: ProductDetailInterface | null
   onBackDetailProduct?: () => void
   onAddToList?: (item: ProductDetailInterface, quantity: number) => void
+  recurringInfo?: InformationRecurringOrderFormValues | null
+  onChangeRecurringInfo?: (info: InformationRecurringOrderFormValues) => void
 }
 
 const CreateRecurringOrderModal = ({
@@ -44,14 +54,20 @@ const CreateRecurringOrderModal = ({
   detailProduct,
   onBackDetailProduct,
   onAddToList,
+  recurringInfo,
+  onChangeRecurringInfo,
+  paymentData = [],
+  selectedPayment = '',
+  selectedTransport,
+  onChangeSelectedPayment,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
 
-  useState(() => {
+  useEffect(() => {
     if (!isOpen) {
       setCurrentStep(RecurringOrderEnum.PICK_UP)
     }
-  })
+  }, [isOpen])
 
   return (
     <AnimatePresence>
@@ -94,22 +110,31 @@ const CreateRecurringOrderModal = ({
 
                 <div className="flex min-h-[500px] flex-col ">
                   <AnimatePresence mode="wait" initial={false}>
-                    {currentStep === RecurringOrderEnum.PICK_UP && (
+                    {currentStep === RecurringOrderEnum.PICK_UP && detailProduct && (
                       <motion.div
-                        key="step1"
+                        key="step1-detail"
                         initial={{ x: 40, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: 40, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="flex-1"
+                      >
+                        <RecurringProductDetail
+                          product={detailProduct}
+                          onBack={onBackDetailProduct}
+                          onAddToList={onAddToList} 
+                        />
+                      </motion.div>
+                    )}
+                    {currentStep === RecurringOrderEnum.PICK_UP && !detailProduct && (
+                      <motion.div
+                        key="step1-list"
+                        initial={{ x: -40, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         exit={{ x: -40, opacity: 0 }}
                         transition={{ duration: 0.25 }}
                         className="flex-1"
                       >
-                        {detailProduct ? (
-                          <RecurringProductDetail
-                            product={detailProduct}
-                            onBack={onBackDetailProduct}
-                            onAddToList={onAddToList} 
-                          />
-                        ) : (
                         <RecurringPickProductStep
                           productList={productList}
                           selectedListItem={selectedListItem}
@@ -118,13 +143,49 @@ const CreateRecurringOrderModal = ({
                           onLoadMoreProducts={onLoadMoreProducts}
                           onChangeQuantity={onChangeQuantity}
                           onViewDetailProduct={onViewDetailProduct}
-                        /> )}
+                        />
                       </motion.div>
                     )}
                     {currentStep === RecurringOrderEnum.INFORMATION && (
-                      <RecurringInformationStep
-                        onNextStep={() => setCurrentStep(2)}
-                      />
+                      <motion.div
+                        key="step2"
+                        initial={{ x: 40, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: -40, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="flex-1"
+                      >
+                        <RecurringInformationStep
+                          initialData={recurringInfo}
+                          onNextStep={(data) => {
+                            onChangeRecurringInfo?.(data)
+                            setCurrentStep(2)
+                          }}
+                          paymentData={paymentData}
+                          selectedPayment={selectedPayment}
+                          selectedTransport={selectedTransport}
+                          onChangeSelectedPayment={onChangeSelectedPayment}
+                        />
+                      </motion.div>
+                    )}
+                    {currentStep === RecurringOrderEnum.CONFIRMATION && (
+                      <motion.div
+                        key="step3"
+                        initial={{ x: 40, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: -40, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="flex-1"
+                      >
+                        <RecurringConfirmStep 
+                          selectedListItem={selectedListItem}
+                          recurringInfo={recurringInfo}
+                          totalPrice={totalPrice}
+                          paymentData={paymentData}
+                          selectedPayment={selectedPayment}
+                          selectedTransport={selectedTransport}
+                        />
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -166,6 +227,24 @@ const CreateRecurringOrderModal = ({
                       className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
                     >
                       Tiếp tục
+                    </button>
+                  </div>
+                )}
+                {currentStep === RecurringOrderEnum.CONFIRMATION && (
+                  <div className="flex items-center justify-between">
+                    <button
+                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
+                      onClick={() => setCurrentStep(1)}
+                    >
+                      Quay lại
+                    </button>
+                    <button
+                      className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
+                      onClick={()=>{
+                        showCustomToast({ message: "Đơn hàng đã được tạo thành công!", type: "success" })
+                      }}
+                    >
+                      Xác nhận
                     </button>
                   </div>
                 )}

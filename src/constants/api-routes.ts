@@ -19,6 +19,7 @@ export const ApiRouters = {
     ADDRESS: `${BASE_URL}/addresses`,
     DELIVERY: {
         METHOD: `${BASE_URL}/delivery-methods`,
+        CALCULATE_FEE: `${BASE_URL}/delivery-methods/calculate-fee`
     },
     PAYMENTS: {
         METHOD: `${BASE_URL}/payment-methods`,
