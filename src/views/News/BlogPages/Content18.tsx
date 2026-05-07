@@ -1,20 +1,25 @@
-'use client'
-
-import React from 'react'
+"use client";
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
-import { blogMockData } from '../data'
+import { BlogItem, blogMockData } from '../data'
+import { getRandomBlogs } from '@/lib/helper'
 
 const Content18 = () => {
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  useEffect(() => {
+    const randomData = getRandomBlogs(blogMockData, 18);
+    setSuggestedBlogs(randomData);
+  }, []);
   return (
     <NewsContainer
       bannerImage={appImages.blog18Banner.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
-      data={blogMockData.slice(0, 5)}
+      data={suggestedBlogs}
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
         <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">

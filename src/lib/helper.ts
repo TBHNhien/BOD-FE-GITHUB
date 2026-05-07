@@ -9,6 +9,7 @@ import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
 import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
+import { BlogItem } from '@/views/News/data';
 
 export function infoTotalTable(
   page: number,
@@ -695,4 +696,16 @@ export const formatSoldQuantity = (quantity: number): string => {
   }
 
   return quantity.toString();
+};
+
+export const getRandomBlogs = (
+  data: BlogItem[],
+  excludeId?: number,
+): BlogItem[] => {
+  const seed = Date.now() + data.length;
+
+  return [...data]
+    .filter((item) => item.id !== excludeId)
+    .sort(() => Math.sin(seed + Math.random()) - 0.5)
+    .slice(0, 5);
 };
