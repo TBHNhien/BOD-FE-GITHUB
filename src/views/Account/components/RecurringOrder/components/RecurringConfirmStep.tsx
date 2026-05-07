@@ -6,9 +6,9 @@ import { Info, Mail, MapPin, Phone, User } from 'lucide-react'
 import { formatPrice, getTransportIcon } from '@/lib/helper'
 import PaymentMethodList from '@/components/payment/PaymentMethodList'
 
-import { getFormattedPreview } from '../helper'
+import { getFormattedPreview, formatScheduleDays } from '../helper'
 import { InformationRecurringOrderFormValues } from '../schema'
-import { RecurringItemInterface, dayMap } from '../type'
+import { FrequencyEnum, RecurringItemInterface } from '../type'
 import RecurringConfirmProductList from './RecurringConfirmProductList'
 import RecurringProductItem from './RecurringProductItem'
 
@@ -31,7 +31,7 @@ const RecurringConfirmStep = ({
 }: RecurringConfirmStepProps) => {
   if (!recurringInfo) return null
 
-  const scheduleText = `${recurringInfo.interval} ${recurringInfo.frequency === 'week' ? 'tuần' : recurringInfo.frequency === 'month' ? 'tháng' : 'ngày'}`
+  const scheduleText = `${recurringInfo.interval} ${recurringInfo.frequency === FrequencyEnum.Weekly ? 'tuần' : recurringInfo.frequency === FrequencyEnum.Monthly ? 'tháng' : 'ngày'}`
   const timeText = `${String(recurringInfo.theseHours).padStart(2, '0')}:${String(recurringInfo.theseMinutes).padStart(2, '0')}`
 
   console.log('selectedListItem', selectedListItem)
@@ -163,7 +163,7 @@ const RecurringConfirmStep = ({
           </p>
           <p>
             <span className="text-[#737373]">Ngày đặt:</span>{' '}
-            {recurringInfo.theseDays.map(day => dayMap[day]).join(', ')}
+            {formatScheduleDays(recurringInfo.theseDays, recurringInfo.frequency)}
           </p>
           <p>
             <span className="text-[#737373]">Thời gian:</span> {timeText}

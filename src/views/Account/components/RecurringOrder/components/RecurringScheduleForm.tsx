@@ -21,12 +21,17 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 import { getFormattedPreview } from '../helper'
 import { InformationRecurringOrderFormValues } from '../schema'
+import { DayEnum, FrequencyEnum } from '../type'
+import { User } from '@/interface/auth'
+import { useSelector } from 'react-redux'
+import { RootState } from '@/redux/store/store'
 
 interface RecurringScheduleFormProps {
   form: UseFormReturn<InformationRecurringOrderFormValues>
 }
 
 const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
+  const user: User = useSelector((state: RootState) => state.auth.user);
   const interval = form.watch('interval')
   const frequency = form.watch('frequency')
   const theseDays = form.watch('theseDays') || []
@@ -83,15 +88,15 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
               <Select
                 onValueChange={(value) => {
                   field.onChange(value)
-                  if (value === 'Day') {
+                  if (value === FrequencyEnum.Daily) {
                     form.setValue('theseDays', [
-                      'Monday',
-                      'Tuesday',
-                      'Wednesday',
-                      'Thursday',
-                      'Friday',
-                      'Saturday',
-                      'Sunday',
+                      DayEnum.MONDAY,
+                      DayEnum.TUESDAY,
+                      DayEnum.WEDNESDAY,
+                      DayEnum.THURSDAY,
+                      DayEnum.FRIDAY,
+                      DayEnum.SATURDAY,
+                      DayEnum.SUNDAY,
                     ])
                   } else {
                     form.setValue('theseDays', [])
@@ -106,19 +111,19 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                 </FormControl>
                 <SelectContent className="rounded-[8px] border-[#E5E5E5] bg-white shadow-md">
                   <SelectItem
-                    value="Day"
+                    value={FrequencyEnum.Daily}
                     className="focus:bg-[#EB5E25]/10 focus:text-[#EB5E25]"
                   >
                     Theo ngày
                   </SelectItem>
                   <SelectItem
-                    value="Week"
+                    value={FrequencyEnum.Weekly}
                     className="focus:bg-[#EB5E25]/10 focus:text-[#EB5E25]"
                   >
                     Theo tuần
                   </SelectItem>
                   <SelectItem
-                    value="Month"
+                    value={FrequencyEnum.Monthly}
                     className="focus:bg-[#EB5E25]/10 focus:text-[#EB5E25]"
                   >
                     Theo tháng
@@ -160,7 +165,7 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
               Vào các ngày<span className="text-[#DC2626]">*</span>
             </label>
             <FormControl>
-              {frequency === 'Month' ? (
+              {frequency === FrequencyEnum.Monthly ? (
                 <MultiSelectShad
                   key={frequency}
                   options={Array.from({ length: 31 }, (_, i) => ({
@@ -180,13 +185,13 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                   className="flex flex-wrap items-center justify-start gap-2"
                 >
                   {[
-                    { label: 'Thứ hai', value: 'Monday' },
-                    { label: 'Thứ ba', value: 'Tuesday' },
-                    { label: 'Thứ tư', value: 'Wednesday' },
-                    { label: 'Thứ năm', value: 'Thursday' },
-                    { label: 'Thứ sáu', value: 'Friday' },
-                    { label: 'Thứ bảy', value: 'Saturday' },
-                    { label: 'Chủ nhật', value: 'Sunday' },
+                    { label: 'Thứ hai', value: DayEnum.MONDAY },
+                    { label: 'Thứ ba', value: DayEnum.TUESDAY },
+                    { label: 'Thứ tư', value: DayEnum.WEDNESDAY },
+                    { label: 'Thứ năm', value: DayEnum.THURSDAY },
+                    { label: 'Thứ sáu', value: DayEnum.FRIDAY },
+                    { label: 'Thứ bảy', value: DayEnum.SATURDAY },
+                    { label: 'Chủ nhật', value: DayEnum.SUNDAY },
                   ].map((day) => (
                     <ToggleGroupItem
                       key={day.value}
