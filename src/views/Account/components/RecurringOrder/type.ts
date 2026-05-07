@@ -19,3 +19,22 @@ export const dayMap: Record<string, string> = {
   Saturday: 'Thứ 7',
   Sunday: 'Chủ nhật',
 }
+
+export interface RecurringOrderItem {
+  productId: number;
+  imageUrl: string;
+  name: string;
+  price: number;
+  discount: number;
+  quantity: number;
+}
+
+export interface RecurringOrder {
+  id: number;
+  code: string;
+  status: 'active' | 'paused' | 'cancelled';
+  frequency: string;
+  nextDelivery: string;
+  total: number;
+  items: RecurringOrderItem[];
+}

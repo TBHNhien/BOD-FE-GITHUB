@@ -1074,6 +1074,25 @@ const TAB_CONFIG = [
     },
 ] as const;
 
+ const TAB_CONFIG_RECURRING = [
+    {
+        key: "all",
+        label: "Tất cả"
+    },
+    {
+        key: "active",
+        label: "Đang hoạt động"
+    },
+    {
+        key: "paused",
+        label: "Tạm dừng"
+    },
+    {
+        key: "cancelled",
+        label: "Đã hủy"
+    }
+] as const;
+
 const TAB_RATING = [
     {
         key: "sliver",
@@ -1122,5 +1141,6 @@ export {
     TRANSPORT,
     TAB_CONFIG,
     TAB_RATING,
+    TAB_CONFIG_RECURRING,
     APP_LINKS
 };
