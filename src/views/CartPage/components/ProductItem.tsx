@@ -151,7 +151,7 @@ const ProductItem = (props: Props) => {
                 )}
             </div>
 
-            <div className="hidden md:flex items-center justify-center text-[#EB5E25] font-semibold">
+            <div className="hidden md:flex items-center justify-end text-[#EB5E25] font-semibold">
                 {formatPrice(lineTotal)}
             </div>
 

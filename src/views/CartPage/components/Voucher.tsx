@@ -65,7 +65,7 @@ const VoucherCart = (props: Props) => {
                                     <div className="relative">
                                         <Input
                                             placeholder="Nhập mã voucher (nếu có)"
-                                            className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                                            className="pl-10 h-8 md:h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                             {...field}
                                         />
                                         <Image
@@ -88,7 +88,7 @@ const VoucherCart = (props: Props) => {
                         type="button"
                         onClick={form.handleSubmit(onSubmit)}
                         variant="outline"
-                        className="h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
+                        className="h-8 md:h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
                     >
                         Áp dụng
                     </Button>
@@ -110,7 +110,7 @@ const VoucherCart = (props: Props) => {
                 </div>
             )}
             <div className='py-2 px-4'>
-                <div className='h-[40px] w-full rounded-[8px] flex gap-3 items-center bg-[#FFF8F5] py-2 px-4 cursor-pointer hover:bg-[#EB5E25]/15 transition-colors'>
+                <div className='h-8 md:h-10 w-full rounded-[8px] flex gap-3 items-center bg-[#FFF8F5] py-2 px-4 cursor-pointer hover:bg-[#EB5E25]/15 transition-colors'>
                     <div className='w-[5%]'>
                         <Ticket className="w-4 h-4 shrink-0 text-[#EB5E25]" />
                     </div>
