@@ -190,12 +190,14 @@ const NutritionPages = () => {
             >
               <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
                 <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
-                  <div className="hidden w-full md:w-[58.4%] lg:block">
-                    <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
-                      <Link
-                        href={buildHref(
-                          'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                        )}
+                  <div className="hidden w-full md:w-[58.4%] lg:block transform-gpu duration-300 hover:scale-[1.01] pb-2">
+                    <Link 
+                      href={buildHref(
+                        'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
+                      )}
+                      className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
+                    >
+                      <div
                         className="cursor-pointer md:h-[80%]"
                       >
                         <Image
@@ -203,18 +205,15 @@ const NutritionPages = () => {
                           alt="img-news-main"
                           className="rounded-[8px] object-cover"
                         />
-                      </Link>
+                      </div>
 
                       <div className="flex-1 rounded-b-[8px] bg-white p-4">
-                        <Link
-                          href={buildHref(
-                            'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                          )}
+                        <h3
                           className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8"
                         >
                           Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp
                           Dẫn Khó Cưỡng
-                        </Link>
+                        </h3>
                         <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
                           Bột chiên trứng là món ăn vặt quen thuộc được nhiều
                           người yêu thích nhờ lớp bột chiên vàng giòn bên ngoài,
@@ -222,16 +221,18 @@ const NutritionPages = () => {
                           chấm đậm đà.
                         </p>
                       </div>
-                    </div>
+                    </Link>
                   </div>
 
                   <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
                     <div className="col-span-1 block lg:hidden">
-                      <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]">
-                        <Link
-                          href={buildHref(
-                            'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                          )}
+                      <Link 
+                        href={buildHref(
+                          'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
+                        )}
+                        className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]"
+                      >
+                        <div
                           className="cursor-pointer lg:h-[80%]"
                         >
                           <div className="relative aspect-[16/9] w-full">
@@ -244,18 +245,15 @@ const NutritionPages = () => {
                               sizes="40vw"
                             />
                           </div>
-                        </Link>
+                        </div>
 
                         <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                          <Link
-                            href={buildHref(
-                              'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                            )}
-                            className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] md:text-2xl md:leading-8"
+                          <h3
+                            className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8"
                           >
                             Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và
                             Hấp Dẫn Khó Cưỡng
-                          </Link>
+                          </h3>
                           <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
                             Bột chiên trứng là món ăn vặt quen thuộc được nhiều
                             người yêu thích nhờ lớp bột chiên vàng giòn bên
@@ -263,7 +261,7 @@ const NutritionPages = () => {
                             thơm và nước chấm đậm đà.
                           </p>
                         </div>
-                      </div>
+                      </Link>
                     </div>
 
                     {previewBlogs.map((blog) => (
@@ -283,7 +281,7 @@ const NutritionPages = () => {
                             />
                           </div>
                           <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
+                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
                               {blog.title}
                             </h3>
                             <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
@@ -302,7 +300,7 @@ const NutritionPages = () => {
 
         <div
           ref={moreRef}
-          className="blog-container mt-4 pb-4 md:pb-10 lg:mt-10 lg:pb-20"
+          className="blog-container mt-4 pb-4 md:pb-10 lg:mt-8 lg:pb-20"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -334,7 +332,7 @@ const NutritionPages = () => {
                           />
                         </div>
                         <div className="flex flex-1 flex-col p-4">
-                          <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
+                          <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl md:leading-8">
                             {blog.title}
                           </h3>
                           <p className="sx:text-sm mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">

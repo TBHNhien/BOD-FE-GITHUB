@@ -196,10 +196,9 @@ const News = () => {
             >
               <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
                 <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
-                  <div className="hidden w-full md:w-[58.4%] lg:block">
-                    <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
-                      <Link
-                        href={buildHref('qua-trung-cua-su-tu-te')}
+                  <div className="hidden w-full md:w-[58.4%] lg:block transform-gpu duration-300 hover:scale-[1.01] pb-2">
+                    <Link href={buildHref('qua-trung-cua-su-tu-te')} className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
+                      <div
                         className="cursor-pointer md:h-[80%]"
                       >
                         <Image
@@ -207,15 +206,14 @@ const News = () => {
                           alt="img-news-main"
                           className="rounded-[8px] object-cover"
                         />
-                      </Link>
+                      </div>
 
-                      <div className="flex-1 rounded-[8px] bg-white p-4">
-                        <Link
-                          href={buildHref('qua-trung-cua-su-tu-te')}
+                      <div className="flex-1 rounded-b-[8px] bg-white p-4">
+                        <h3
                           className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]"
                         >
                           Quả Trứng Của Sự Tử Tế
-                        </Link>
+                        </h3>
                         <p className="text-sm font-normal text-[#737373]">
                           [Trích nội dung nguồn từ báo TheLEADER]
                         </p>
@@ -225,14 +223,13 @@ const News = () => {
                           gia đình.
                         </span>
                       </div>
-                    </div>
+                    </Link>
                   </div>
 
                   <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
                     <div className="col-span-1 block lg:hidden">
-                      <div className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]">
-                        <Link
-                          href={buildHref('qua-trung-cua-su-tu-te')}
+                      <Link href={buildHref('qua-trung-cua-su-tu-te')} className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]">
+                        <div
                           className="cursor-pointer lg:h-[80%]"
                         >
                           <div className="relative aspect-[16/9] w-full">
@@ -245,15 +242,14 @@ const News = () => {
                               sizes="40vw"
                             />
                           </div>
-                        </Link>
+                        </div>
 
                         <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                          <Link
-                            href={buildHref('qua-trung-cua-su-tu-te')}
-                            className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] md:text-2xl md:leading-8"
+                          <h3
+                            className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8"
                           >
                             Quả Trứng Của Sự Tử Tế
-                          </Link>
+                          </h3>
                           <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
                             [Trích nội dung nguồn từ báo TheLEADER]
                             <br />
@@ -262,7 +258,7 @@ const News = () => {
                             bữa cơm gia đình.
                           </p>
                         </div>
-                      </div>
+                      </Link>
                     </div>
                     {previewBlogs.map((blog) => (
                       <Link
@@ -270,7 +266,7 @@ const News = () => {
                         href={buildHref(blog.slug)}
                         className="block w-full"
                       >
-                        <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                        <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
                           <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                             <Image
                               src={blog.image}
@@ -282,7 +278,7 @@ const News = () => {
                           </div>
 
                           <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
+                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
                               {blog.title}
                             </h3>
                             <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
@@ -301,7 +297,7 @@ const News = () => {
 
         <div
           ref={moreRef}
-          className="blog-container mt-4 pb-4 md:pb-10 lg:mt-10 lg:pb-20"
+          className="blog-container mt-4 pb-4 md:pb-10 lg:mt-8 lg:pb-20"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -333,7 +329,7 @@ const News = () => {
                           />
                         </div>
                         <div className="flex flex-1 flex-col p-4">
-                          <h3 className="line-clamp-1 text-sm font-bold text-[#0A0A0A] md:text-2xl">
+                          <h3 className="line-clamp-1 text-sm font-bold text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl">
                             {blog.title}
                           </h3>
                           <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
