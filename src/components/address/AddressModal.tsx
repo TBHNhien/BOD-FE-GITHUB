@@ -37,6 +37,7 @@ import {
 import AddressMap from "./AddressMap";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
+import { ERROR_CODE } from "@/constants/error";
 
 interface Props {
   isOpen: boolean;
@@ -244,12 +245,19 @@ export default function AddressModal(props: Props) {
             onSuccess?.();
             onClose();
         }
-        } catch (error) {
+        } catch (error: any) {
             console.log(error);
-            showCustomToast({
-                message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
-                type: "error",
-            });
+            if(error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR){
+                showCustomToast({
+                    message: error?.errors?.[0]?.message,
+                    type: "error",
+                });
+            }else{
+                showCustomToast({
+                    message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+                    type: "error",
+                });
+            }
         } finally {
             setIsSubmit(false);
         }
@@ -275,8 +283,8 @@ export default function AddressModal(props: Props) {
                         transition={{ duration: 0.2 }}
                     >
                         {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
-                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
-                            <div className="px-6 pt-5">
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col max-h-full h-fit overflow-hidden">
+                            <div className="px-6 pt-5 pb-4">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
                                 </h3>
@@ -287,7 +295,7 @@ export default function AddressModal(props: Props) {
                                     <X size={24} />
                                 </button>
                             </div>
-                            <div className="flex-1 overflow-y-auto px-6 pt-4 pb-2">
+                            <div className="flex-1 overflow-y-auto px-6">
                                 <Form {...form}>
                                     <form
                                         onSubmit={form.handleSubmit(onSubmit)}
