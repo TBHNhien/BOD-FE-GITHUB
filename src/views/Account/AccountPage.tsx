@@ -72,7 +72,7 @@ const AccountPage = () => {
                                         alt={user?.fullName || 'user'}
                                         width={40}
                                         height={40}
-                                        className="object-cover"
+                                        className="h-full w-full rounded-[8px] border object-cover"
                                     />
                                 </div>
 
