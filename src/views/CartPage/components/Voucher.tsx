@@ -55,7 +55,7 @@ const VoucherCart = (props: Props) => {
                 <h3 className='text-base text-[#0A0A0A] font-bold'>Mã giảm giá</h3>
             </div>
             <Form {...form}>
-                <div className="flex items-start gap-3 px-4 py-3">
+                <div className="flex items-start gap-3 px-4 pt-3 pb-1">
                     <FormField
                         control={form.control}
                         name="voucher"
@@ -95,7 +95,7 @@ const VoucherCart = (props: Props) => {
                 </div>
             </Form>
             {voucher !== null && (
-                <div className='py-2 px-4'>
+                <div className='pt-1 pb-3 px-4'>
                     <div className='h-[40px] w-full rounded-[8px] flex gap-3 border border-[#BBF7D0] items-center bg-[#F0FDF4] py-2 px-4 cursor-pointer hover:opacity-85 transition-colors'>
                         <div className='flex-1'>
                             <h3 className='text-sm font-bold text-[#16A34A]'>{voucher?.code}</h3>
