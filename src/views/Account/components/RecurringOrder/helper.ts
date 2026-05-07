@@ -1,4 +1,4 @@
-import { dayMap } from './type'
+import { DayEnum, dayMap, dayOrder, FrequencyEnum } from './type'
 
 export interface Preview {
   interval?: number | string
@@ -6,6 +6,19 @@ export interface Preview {
   theseDays?: string[]
   theseHours?: number | null
   theseMinutes?: number | null
+}
+
+export const formatScheduleDays = (days: string[], frequency: string): string => {
+  if (frequency === FrequencyEnum.Monthly) {
+    return [...days]
+      .sort((a, b) => Number(a) - Number(b))
+      .map(d => `ngày ${d}`)
+      .join(', ')
+  }
+  return [...days]
+    .sort((a, b) => dayOrder.indexOf(a as DayEnum) - dayOrder.indexOf(b as DayEnum))
+    .map(day => dayMap[day])
+    .join(', ')
 }
 
 export const getFormattedPreview = ({
@@ -21,11 +34,8 @@ export const getFormattedPreview = ({
 
   let text = 'Đơn hàng của bạn sẽ được tự động tạo và giao'
 
-  if (frequency === 'Week') {
-    const daysStr =
-      theseDays.length > 0
-        ? theseDays.map((d: string) => dayMap[d] || d).join(', ')
-        : ''
+  if (frequency === FrequencyEnum.Weekly) {
+    const daysStr = theseDays.length > 0 ? formatScheduleDays(theseDays, frequency) : ''
 
     if (interval === 1 || !interval) {
       text += daysStr ? ` vào ${daysStr} hàng tuần` : ` hàng tuần`
@@ -34,16 +44,16 @@ export const getFormattedPreview = ({
         ? ` vào ${daysStr} mỗi ${interval} tuần`
         : ` mỗi ${interval} tuần`
     }
-  } else if (frequency === 'Month') {
+  } else if (frequency === FrequencyEnum.Monthly) {
     if (interval === 1 || !interval) {
       text += ` hàng tháng`
     } else {
       text += ` mỗi ${interval} tháng`
     }
     if (theseDays.length > 0) {
-      text += ` vào các ngày ${theseDays.map((d: string) => dayMap[d] || d).join(', ')}`
+      text += ` vào các ngày ${formatScheduleDays(theseDays, frequency)}`
     }
-  } else if (frequency === 'Day') {
+  } else if (frequency === FrequencyEnum.Daily) {
     if (interval === 1 || !interval) {
       text += ` hàng ngày`
     } else {

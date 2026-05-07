@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useState } from 'react'
 import { RootState } from '@/redux/store/store'
 import CustomerInfoForm from '@/views/Checkout/component/CustomerInfoForm'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useSelector } from 'react-redux'
+import { MapPin } from 'lucide-react'
 
 import { Form } from '@/components/ui/form'
 
@@ -36,6 +37,13 @@ const RecurringInformationStep = ({
   onChangeSelectedPayment,
 }: RecurringInformationStepProps) => {
   const user = useSelector((state: RootState) => state.auth.user)
+  const defaultAddress = user?.defaultAddress
+
+  const [isChangingAddress, setIsChangingAddress] = useState(() => {
+    if (!defaultAddress) return true
+    if (!initialData) return false
+    return initialData.address !== defaultAddress.fullAddress
+  })
 
   const form = useForm<InformationRecurringOrderFormValues>({
     resolver: zodResolver(informationRecurringOrderSchema),
@@ -50,7 +58,7 @@ const RecurringInformationStep = ({
       invoiceEmail: '',
       city: '',
       ward: '',
-      address: '',
+      address: defaultAddress ? defaultAddress.fullAddress : '',
       interval: 1,
       frequency: '',
       timeZone: '(UTC+07:00) Bangkok, Hanoi, Jakarta',
@@ -61,21 +69,49 @@ const RecurringInformationStep = ({
     },
   })
 
+  const handleChangeAddress = () => {
+    setIsChangingAddress(true)
+    form.setValue('city', '')
+    form.setValue('ward', '')
+    form.setValue('address', '')
+  }
+
+  const handleCancelChange = () => {
+    setIsChangingAddress(false)
+    form.setValue('address', defaultAddress?.fullAddress || '')
+    form.setValue('city', '')
+    form.setValue('ward', '')
+  }
+
   const onSubmit = (data: InformationRecurringOrderFormValues) => {
     onNextStep(data)
+  }
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!isChangingAddress && defaultAddress) {
+      const isValid = await form.trigger([
+        'fullName', 'phone', 'email',
+        'interval', 'frequency', 'timeZone', 'theseDays', 'theseHours', 'theseMinutes',
+      ])
+      if (!isValid) return
+      const data = form.getValues()
+      onNextStep({ ...data, address: defaultAddress.fullAddress, city: '', ward: '' })
+    } else {
+      form.handleSubmit(onSubmit)(e)
+    }
   }
 
   return (
     <div>
       <Form {...form}>
-        <form id="recurring-info-form" onSubmit={form.handleSubmit(onSubmit)}>
+        <form id="recurring-info-form" onSubmit={handleFormSubmit}>
           <div className="mt-2 flex w-full flex-col rounded-[8px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center justify-between border-b p-4">
               <h3 className="text-base font-bold text-[#0A0A0A]">
                 Thông tin khách hàng
               </h3>
             </div>
-
             <CustomerInfoForm control={form.control} watch={form.watch} />
           </div>
 
@@ -100,10 +136,10 @@ const RecurringInformationStep = ({
               <h3 className="text-base font-bold text-[#0A0A0A]">
                 Đơn vị vận chuyển
               </h3>
-            </div>            
+            </div>
             {
               selectedTransport && (
-                <div className="flex-1 py-3 px-4"> 
+                <div className="flex-1 py-3 px-4">
                   <div className="w-full flex justify-between border rounded-[8px] border-[#E5E5E5] py-2 px-4">
                     <div className="flex gap-3 items-center">
                       <Image
@@ -126,9 +162,7 @@ const RecurringInformationStep = ({
                     </p>
                   </div>
                 </div>
-              )
-                
-            }
+              )}
           </div>
 
           <div className="mt-4 flex w-full flex-col rounded-[8px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
@@ -136,11 +170,37 @@ const RecurringInformationStep = ({
               <h3 className="text-base font-bold text-[#0A0A0A]">
                 Địa chỉ nhận hàng
               </h3>
+              {defaultAddress && isChangingAddress && (
+                <button
+                  type="button"
+                  onClick={handleCancelChange}
+                  className="text-sm font-medium text-[#737373] hover:underline"
+                >
+                  Hủy
+                </button>
+              )}
             </div>
 
-            <div className="p-4">
-              <RecurringAddressForm form={form} />
-            </div>
+            {defaultAddress && !isChangingAddress ? (
+              <div className="flex items-center gap-2 px-4 py-3 text-sm text-[#0A0A0A]">
+                <MapPin size={16} className="shrink-0 text-[#737373]" />
+                <span className="flex-1">
+                  <span className="text-[#737373]">Giao đến: </span>
+                  {defaultAddress.fullAddress}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleChangeAddress}
+                  className="shrink-0 text-sm font-medium text-[#EB5E25] hover:underline"
+                >
+                  Thay đổi
+                </button>
+              </div>
+            ) : (
+              <div className="p-4">
+                <RecurringAddressForm form={form} />
+              </div>
+            )}
           </div>
           <div className="mt-4 flex w-full flex-col rounded-[8px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center justify-between border-b p-4">
