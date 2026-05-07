@@ -271,7 +271,7 @@ const News = () => {
                         className="block w-full"
                       >
                         <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                          <div className="relative aspect-[16/9] w-full lg:w-[40%]">
+                          <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                             <Image
                               src={blog.image}
                               alt={blog.title}
@@ -281,7 +281,7 @@ const News = () => {
                             />
                           </div>
 
-                          <div className="flex w-full flex-col gap-1 p-4 lg:w-[60%]">
+                          <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
                             <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
                               {blog.title}
                             </h3>
