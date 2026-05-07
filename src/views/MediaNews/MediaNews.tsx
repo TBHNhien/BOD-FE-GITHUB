@@ -259,7 +259,7 @@ const MediaNews = () => {
                                         className="block w-full"
                                     >
                                         <div className="w-full flex flex-col lg:flex-row lg:h-[128px] border border-[#DEE4ED] shadow-lg rounded-[8px] overflow-hidden lg:transform-gpu lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                                            <div className="w-full lg:w-[40%] aspect-[16/9] relative">
+                                            <div className="w-full lg:w-[46%] aspect-[16/9] relative">
                                                 <Image
                                                     src={blog.image}
                                                     alt={blog.title}
@@ -269,7 +269,7 @@ const MediaNews = () => {
                                                 />
                                             </div>
 
-                                            <div className='flex flex-col w-full lg:w-[60%] p-4 gap-1'>
+                                            <div className='flex flex-col w-full lg:w-[54%] p-4 gap-1'>
                                                 <h3 className='text-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
@@ -368,7 +368,7 @@ const MediaNews = () => {
                                         className="block w-full"
                                     >
                                         <div className="w-full flex flex-col lg:flex-row lg:h-[128px] border border-[#DEE4ED] shadow-lg rounded-[8px] overflow-hidden lg:transform-gpu lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                                            <div className="w-full lg:w-[40%] aspect-[16/9] relative">
+                                            <div className="w-full lg:w-[46%] aspect-[16/9] relative">
                                                 <Image
                                                     src={blog.image}
                                                     alt={blog.title}
@@ -378,7 +378,7 @@ const MediaNews = () => {
                                                 />
                                             </div>
 
-                                            <div className='w-full lg:w-[60%] p-4'>
+                                            <div className='w-full lg:w-[54%] p-4'>
                                                 <h3 className='ttext-sm leading-5 md:text-2xl md:leading-8 lg:text-sm lg:leading-5 font-bold text-[#0A0A0A] truncate'>
                                                     {blog.title}
                                                 </h3>
