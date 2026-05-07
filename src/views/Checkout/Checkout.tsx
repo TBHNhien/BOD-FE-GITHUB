@@ -773,6 +773,7 @@ const Checkout = () => {
 
       <VoucherModal
         isOpen={isVoucherOpen}
+        orderAmountForMinimumOrder={Math.max(summary.subtotal, 0)}
         appliedCouponCode={currentData?.voucher?.code}
         onClickCoupon={(value) => {
           void handleAddVoucher(value);
