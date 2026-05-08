@@ -127,6 +127,7 @@ const MediaNews = () => {
   return (
     <>
       <div
+        ref={moreRef}
         className={`w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]  ${isAppWebView ? 'pb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}
       >
         <div className={`relative z-10 flex w-full flex-col lg:h-[400px]`}>
