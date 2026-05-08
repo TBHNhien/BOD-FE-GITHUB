@@ -26,9 +26,17 @@ const VoucherCard = ({
   onClickCoupon,
   isMinimumOrderNotMet = false,
 }: VoucherCardProps) => {
+
+  const handleCardClick = () => {
+    if (!isMinimumOrderNotMet && onClickCoupon) {
+      onClickCoupon(data);
+    }
+  };
+
   return (
     <>
       <div
+        onClick={handleCardClick}
         className={`flex flex-col items-center gap-4 overflow-hidden rounded-[8px] border border-[#E5E5E5] p-2 ${isMinimumOrderNotMet ? 'cursor-not-allowed' : 'cursor-pointer hover:border-[#EB5E25]'} ${isSelected ? 'border-[#EB5E25] bg-[#FFF8F5]' : ''}`}
       >
         <div className="flex w-full flex-row items-center gap-4">
@@ -63,7 +71,7 @@ const VoucherCard = ({
               {!isMinimumOrderNotMet && (
                 <Checkbox
                   checked={isSelected}
-                  onCheckedChange={() => onClickCoupon?.(data)}
+                  // onCheckedChange={() => onClickCoupon?.(data)}
                   className={`h-5 w-5 rounded-full border-[#E5E5E5] data-[state=checked]:border-[#EB5E25] data-[state=checked]:bg-[#EB5E25] data-[state=checked]:text-white
                    ${hasCheckbox ? '' : 'hidden'}`}
                 />
@@ -79,7 +87,10 @@ const VoucherCard = ({
                 {hasConditionButton && (
                   <button
                     className="p-2 text-xs font-medium text-[#E85D33] hover:underline md:text-sm"
-                    onClick={() => onOpenCondition(data)}
+                    onClick={(e) => {
+                      e.stopPropagation(); 
+                      onOpenCondition(data)}
+                    }
                   >
                     Điều kiện
                   </button>
