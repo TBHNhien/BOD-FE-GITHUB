@@ -150,19 +150,21 @@ const NutritionPages = () => {
             <div className="pointer-events-none absolute bottom-0 z-0 w-full h-10 lg:h-24 bg-gradient-to-b from-transparent to-white" />
             <div className="pointer-events-none absolute bottom-0 z-10 h-3 w-full bg-gradient-to-t from-white via-white/5 to-white/0 lg:h-7" />
             <motion.div
-              style={{ y: unionY, opacity: unionOpacity }}
               variants={unionVariants}
               initial="hidden"
               animate={hasMounted ? 'visible' : 'hidden'}
               className="absolute bottom-0 z-0 w-[50%] max-w-[670px] translate-y-0"
             >
-              <Image
-                src={appImages.titleNutritionPage}
-                alt="union"
-                sizes="(max-width: 768px) 85vw, 70vw"
-                priority
-                className="h-auto w-full object-cover"
-              />
+              <motion.div style={{ y: unionY, opacity: unionOpacity }}>
+                <Image
+                  src={appImages.titleNutritionPage}
+                  alt="union"
+                  sizes="(max-width: 768px) 85vw, 70vw"
+                  priority
+                  className="h-auto w-full object-cover"
+                />                
+              </motion.div>
+
             </motion.div>
           </div>
 
