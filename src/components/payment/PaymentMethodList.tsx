@@ -49,15 +49,15 @@ const PaymentMethodList = ({
             <RadioGroupItem
               value={radioValue}
               id={`payment-${item.id}`}
-              className="border-[#D9D9D9] text-[#EB5E25] w-4 h-4"
+              className="border-[#D9D9D9] text-[#EB5E25] w-4 h-4 hidden"
             />
 
-            <div className="w-[52px] rounded-[12px] flex items-center justify-center shrink-0">
+            <div className="p-2 rounded-[12px] border border-[#E5E5E5] flex items-center justify-center shrink-0">
               <Image
                 src={getPaymentIcon(item.code)}
                 alt={item.name}
-                width={40}
-                height={40}
+                width={24}
+                height={24}
                 className="object-contain"
               />
             </div>

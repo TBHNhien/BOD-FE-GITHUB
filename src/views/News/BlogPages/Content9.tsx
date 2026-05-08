@@ -16,7 +16,7 @@ const Content9 = () => {
 
   const handleBackToList = () => {
     sessionStorage.setItem('news_list_back_loading', '1');
-    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    const listUrl = `/${locale}/news${currentQuery ? `?${currentQuery}` : ''}`;
     router.push(listUrl);
   };
 

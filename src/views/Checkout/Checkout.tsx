@@ -584,7 +584,7 @@ const Checkout = () => {
                   <div className="md:hidden flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Chọn hình thức thanh toán
+                        Phương thức thanh toán
                       </h3>
                     </div>
 
@@ -697,7 +697,7 @@ const Checkout = () => {
                   <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Chọn hình thức thanh toán
+                        Phương thức thanh toán
                       </h3>
                     </div>
 
@@ -710,13 +710,7 @@ const Checkout = () => {
                     </div>
                   </div>
 
-                  <VoucherCart
-                    onDeleteVoucher={handleDeleteVoucher}
-                    voucher={currentVoucher}
-                    isLoading={isLoadingVoucher}
-                    onAddVoucher={handleAddVoucher}
-                    onOpenModal={() => setIsVoucherOpen(true)}
-                  />
+                  
 
                   <div className="flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
@@ -743,6 +737,14 @@ const Checkout = () => {
                       </div>
                     </div>
                   </div>
+
+                  <VoucherCart
+                    onDeleteVoucher={handleDeleteVoucher}
+                    voucher={currentVoucher}
+                    isLoading={isLoadingVoucher}
+                    onAddVoucher={handleAddVoucher}
+                    onOpenModal={() => setIsVoucherOpen(true)}
+                  />
 
                   <PaymentDetail
                     paymentText="Thanh Toán"
@@ -773,6 +775,7 @@ const Checkout = () => {
 
       <VoucherModal
         isOpen={isVoucherOpen}
+        orderAmountForMinimumOrder={Math.max(summary.subtotal, 0)}
         appliedCouponCode={currentData?.voucher?.code}
         onClickCoupon={(value) => {
           void handleAddVoucher(value);

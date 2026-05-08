@@ -85,7 +85,7 @@ export default function QuantitySelector({
     };
 
     return (
-        <div className="flex items-center h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
+        <div className="flex items-center h-[32px] md:h-[40px] border border-gray-300 rounded-[8px] overflow-hidden bg-white">
             <button
                 type="button"
                 onClick={decrease}

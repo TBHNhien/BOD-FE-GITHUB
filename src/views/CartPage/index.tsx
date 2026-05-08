@@ -242,6 +242,7 @@ const Cart = () => {
       />
       <VoucherModal 
         isOpen={isVoucherOpen}
+        orderAmountForMinimumOrder={Math.max(subtotal - productDiscount, 0)}
         appliedCouponCode={data?.voucher?.code}
         onClickCoupon={(val) => {
           handleAddVoucher(val);

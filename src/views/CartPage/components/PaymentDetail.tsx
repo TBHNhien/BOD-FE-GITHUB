@@ -53,7 +53,7 @@ const PaymentDetail = (props: Props) => {
                 <h3 className='text-base font-bold text-[#0A0A0A]'>Chi tiết thanh toán</h3>
             </div>
 
-            <div className='flex flex-col gap-3 px-4 py-3'>
+            <div className='flex flex-col gap-2 px-4 py-3'>
                 <div className='flex justify-between'>
                     <h3 className='text-base font-normal text-[#737373]'>Tạm tính</h3>
                     <span className='text-base font-normal text-[#0A0A0A]'>
@@ -71,7 +71,7 @@ const PaymentDetail = (props: Props) => {
                 )}
 
                 {summary.deliveryFee !== 0 && showDeliveryFee && (
-                    <div className='flex justify-between border-b pb-3'>
+                    <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
                         <span className='text-base font-normal text-[#0A0A0A]'>
                         {formatPrice(summary.deliveryFee || 0)}
@@ -88,7 +88,7 @@ const PaymentDetail = (props: Props) => {
                     </div>
                 ) : null}
 
-                <div className='flex justify-between'>
+                <div className='flex justify-between border-t pt-2'>
                     <h3 className='text-base font-normal text-[#0A0A0A]'>Tổng tiền</h3>
                     <span className='text-base font-bold text-[#EB5E25]'>
                         {formatPrice(summary.total)}
@@ -97,7 +97,7 @@ const PaymentDetail = (props: Props) => {
 
                 {isCheckout ? (
                     <Button
-                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] px-4 py-2 text-sm font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
+                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] h-[32px] md:h-[40px] px-4 text-xs font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
                         disabled={loading}
                         loading={loading}
                         onClick={onCheckout}
@@ -106,7 +106,7 @@ const PaymentDetail = (props: Props) => {
                     </Button>
                 ) : (
                     <Button
-                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] py-2 text-sm font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
+                        className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] h-[32px] md:h-[40px] py-2 text-xs font-normal text-[#FAFAFA] hover:bg-[#EB5E25]'
                         disabled={loading}
                     >
                         <Link href='/checkout' className='w-full'>

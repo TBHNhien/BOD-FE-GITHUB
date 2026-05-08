@@ -76,8 +76,21 @@ const getProductListSlug = async (
     return callApi(url);
 };
 
+const getProductListRelated = async (slug: string, page: number, pageSize: number) => {
+    const params = new URLSearchParams({
+        Page: String(page),
+        PageSize: String(pageSize),
+        IsAdmin: "true",
+        IsActive: "true",
+    });
+    
+    const url = `${ApiRouters.PRODUCT}/${slug}/related?${params.toString()}`;
+    return callApi(url);
+};
+
 export {
     getProductDetail,
     getProductList,
-    getProductListSlug
+    getProductListSlug,
+    getProductListRelated
 }

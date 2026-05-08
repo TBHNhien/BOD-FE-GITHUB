@@ -220,7 +220,7 @@ const ProductCard = (props: Props) => {
                                         />
                                     )}
                                 </div>
-                                <div className="p-2 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
+                                <div className="p-2 md:p-4 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
                                     {onViewDetailProduct ? (
                                         <p 
                                             className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer"

@@ -9,13 +9,13 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { appImages } from '@/constants/appInfo';
 import { ERROR_CODE } from '@/constants/error';
 import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
-import { OrderDetailInterface, Payment } from '@/interface/order';
+import { histories, OrderDetailInterface, Payment } from '@/interface/order';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackEvent } from '@/lib/analytics/tracker';
-import { calculateOrderPoint, formatDate, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
+import { calculateOrderPoint, formatDate, formatDateTime, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
-import { Info } from 'lucide-react';
+import { Info, XCircle } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -24,11 +24,12 @@ import CustomerInfoItem from './CustomerInfoItem';
 import ProductOrder from './ProductOrder';
 
 interface Props {
-    showBackIcon?: boolean
+    showBackIcon?: boolean;
+    onNotFound?: () => void;
 }
 
 const OrderDetail = (props: Props) => {
-    const { showBackIcon = true } = props;
+    const { showBackIcon = true, onNotFound } = props;
 
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
@@ -77,6 +78,7 @@ const OrderDetail = (props: Props) => {
                     let errorMessage = 'Lấy thông tin đơn hàng không thành công';
                     if (error?.errors?.[0]?.code === ERROR_CODE.ORDER_NOT_FOUND) {
                         errorMessage = 'Không tìm thấy thông tin đơn hàng';
+                        onNotFound?.();
                     }
 
                     showCustomToast({
@@ -128,6 +130,10 @@ const OrderDetail = (props: Props) => {
         voucherDiscount: order?.voucher ? order.voucher.amount : 0,
         bonusPointPercentage: user?.rank?.currentRank?.bonusPointPercentage ?? 1,
     });
+    const getHistoryTimeByStatus = (histories: histories[] | undefined, status: string) => {
+        const history = histories?.find(item => item.status?.toLowerCase() === status.toLowerCase());
+        return history?.createdTime;
+    };
     useEffect(() => {
         if (!order) 
             return;
@@ -286,6 +292,21 @@ const OrderDetail = (props: Props) => {
                         createdTime={order.shipping.createdTime}
                     />
                 </div>
+                {
+                    order.status.toLowerCase() === TAB_TO_API_STATUS.cancelled.toLowerCase() && (
+                        <div className='p-4'>
+                            <div className='px-4 py-3  rounded-lg bg-[#FEF2F2] border border-[#E5E5E5] flex items-start gap-3'>
+                                <div className='mt-[2px]'>
+                                    <XCircle className='text-[#DC2626]' size={16}/>
+                                </div>
+                                <div className='flex flex-col'>
+                                    <p className='text-sm text-[#DC2626] font-medium'>Đơn hàng đã bị huỷ</p>
+                                    <p className='text-sm text-[#DC2626] font-normal'>{formatDateTime(getHistoryTimeByStatus(order?.histories, TAB_TO_API_STATUS.cancelled.toLowerCase()),false)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    )
+                }
 
                 <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
                     <div className='w-full md:w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
