@@ -1,26 +1,20 @@
 'use client'
 import { appImages } from '@/constants/appInfo';
-import { CommentTags } from '@/constants/data';
-import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ReactNode, useEffect } from 'react';
-import Breadcrumb from '../layout/breadcrumb';
-import TagSelector from '../tag/TagSelector';
+import { ReactNode } from 'react';
 import BannerNews from './components/BannerNews';
-import LeadForm from './components/LeadForm';
-import { News_Mocks } from '@/views/News/data/index';
 import { useAppWebView } from '@/hook/useAppWebView';
 import { Button } from '../ui/button';
 import { useLocale } from 'next-intl';
-import { useRouter, useSearchParams } from 'next/navigation';
-
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 interface Props {
     bannerImage: string
     bannerTitle: string
     bannerTime: string
     bannerRole: string
     children: ReactNode
+    data?: any[]
 }
 
 const NewsContainer = (props: Props) => {
@@ -29,36 +23,36 @@ const NewsContainer = (props: Props) => {
         bannerTitle,
         bannerTime,
         bannerRole, 
-        children
+        children,
+        data
     } = props;
-    const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
-    useEffect(() => {
-        setCrumb({
-            name: "Truyền thông, tin tức",
-            pathname: '#',
-        })
-    }, [setCrumb])
     const { isAppWebView } = useAppWebView();
     const router = useRouter();
     const searchParams = useSearchParams();
     const locale = useLocale();
     const currentQuery = searchParams.toString();
+    const pathname = usePathname();
+    const segments = pathname.split('/').filter(Boolean);
+    const urlPath = segments[1];
+
+    const buildItemHref = (slug: string) => {
+        const pathname = `/${locale}/${urlPath}/${slug}`;
+        return currentQuery ? `${pathname}?${currentQuery}` : pathname;
+    };
 
     const handleBackToList = () => {
         sessionStorage.setItem('news_list_back_loading', '1');
-        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        const listUrl = `/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`;
         router.push(listUrl);
-    };        
+    };
     return (
         <div className={`bg-[#FFF8F5] w-full pb-3 flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}>
-            {/* <div className='container-page py-3'>
-                <Breadcrumb />
-            </div> */}
             <BannerNews 
                 image={bannerImage}
                 title={bannerTitle}
                 time={bannerTime}
                 role={bannerRole}
+                urlPath={urlPath}
             />
             <div className='min-h-[100vh] container-page my-3 flex flex-col lg:flex-row gap-2 justify-center'>
                 <div className='lg:max-w-[640px] min-h-[100vh] bg-white rounded-[8px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
@@ -119,17 +113,19 @@ const NewsContainer = (props: Props) => {
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
-                            {News_Mocks.map((item) => (
-                                <div 
+                            {data.map((item) => (
+                                <Link
+                                    href={buildItemHref(item.slug)}
                                     className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
                                     key={item.id}
                                 >
                                     <div>
                                         <Image 
-                                            src={item.images}
+                                            src={item.image}
                                             alt='img-related'
                                             width={110}
                                             height={73}
+                                            className='rounded-[8px]'
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>
@@ -143,10 +139,13 @@ const NewsContainer = (props: Props) => {
                                             height={16}
                                         />
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
-                        <Link href="#" className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'>
+                        <Link 
+                            href={`/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`}
+                            className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'
+                        >
                             Xem tất cả
                             <Image 
                                 src={appImages.chevronRightOrange}

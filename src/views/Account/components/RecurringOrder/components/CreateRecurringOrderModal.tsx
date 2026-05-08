@@ -2,19 +2,21 @@ import { useEffect, useState } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { Loader2, X } from 'lucide-react'
 
 import { formatPrice } from '@/lib/helper'
 
-import { RecurringItemInterface } from '../type'
+import { CreateRecurringOrderFormValues, DayEnum, FrequencyEnum, RecurringItemInterface } from '../type'
 import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
 import RecurringProductDetail from './RecurringProductDetail'
 import RecurringConfirmStep from './RecurringConfirmStep'
 import { InformationRecurringOrderFormValues } from '../schema'
-import { showCustomToast } from '@/components/toast/CustomToast'
 import { PaymentMethodItem } from '@/interface/cart'
+import { User } from '@/interface/auth'
+import { useSelector } from 'react-redux'
+import { RootState } from '@/redux/store/store'
 
 interface Props {
   title?: string
@@ -22,6 +24,7 @@ interface Props {
   productList?: ProductInterface[]
   selectedListItem?: RecurringItemInterface[]
   loadingProducts?: boolean
+  isSubmitting?: boolean
   totalPrice: number
   hasMore?: boolean
   paymentData?: PaymentMethodItem[];
@@ -37,6 +40,7 @@ interface Props {
   onAddToList?: (item: ProductDetailInterface, quantity: number) => void
   recurringInfo?: InformationRecurringOrderFormValues | null
   onChangeRecurringInfo?: (info: InformationRecurringOrderFormValues) => void
+  onSubmitOrder: (payload: CreateRecurringOrderFormValues) => void
 }
 
 const CreateRecurringOrderModal = ({
@@ -45,6 +49,7 @@ const CreateRecurringOrderModal = ({
   productList,
   selectedListItem = [],
   loadingProducts,
+  isSubmitting,
   totalPrice,
   hasMore,
   onClose,
@@ -60,8 +65,10 @@ const CreateRecurringOrderModal = ({
   selectedPayment = '',
   selectedTransport,
   onChangeSelectedPayment,
+  onSubmitOrder,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
+  const user: User = useSelector((state: RootState) => state.auth.user);
 
   useEffect(() => {
     if (!isOpen) {
@@ -70,8 +77,46 @@ const CreateRecurringOrderModal = ({
   }, [isOpen])
 
   const handleClose = () => {
+    if (isSubmitting) return
     const hasSelectedItems = selectedListItem.length > 0
     onClose(currentStep >= RecurringOrderEnum.INFORMATION || hasSelectedItems)
+  }
+
+  const buildPayload = (info: InformationRecurringOrderFormValues): CreateRecurringOrderFormValues => {
+    
+    const timeOfDay = `${String(info.theseHours).padStart(2, '0')}:${String(info.theseMinutes).padStart(2, '0')}`
+    const frequency = info.frequency as FrequencyEnum
+    const isMonthly = frequency === FrequencyEnum.Monthly
+    const days = info.theseDays as DayEnum[]
+    return {
+      storeId: 1,
+      userId: user.id,
+      paymentMethod: "ATM",
+      frequency,
+      scheduleConfig: {
+        interval: info.interval,
+        timeOfDay,
+        daysOfWeek: isMonthly ? null : days,
+        daysOfMonth: isMonthly ? info.theseDays.map(Number) : null,
+      },
+      note: info.note || null,
+      buyer: {
+        phone: info.phone,
+        fullName: info.fullName,
+        address: info.address,
+        email: info.email,
+      },
+      shipping: {
+        phone: info.phone,
+        fullName: info.fullName,
+        address: info.address,
+        email: info.email,
+      },
+      items: selectedListItem.map((item) => ({
+        productId: item.id,
+        quantity: item.quantity,
+      })),
+    }
   }
 
   return (
@@ -238,18 +283,23 @@ const CreateRecurringOrderModal = ({
                 {currentStep === RecurringOrderEnum.CONFIRMATION && (
                   <div className="flex items-center justify-between">
                     <button
-                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
+                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-50"
                       onClick={() => setCurrentStep(1)}
+                      disabled={isSubmitting}
                     >
                       Quay lại
                     </button>
                     <button
-                      className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
-                      onClick={()=>{
-                        showCustomToast({ message: "Đơn hàng đã được tạo thành công!", type: "success" })
+                      className="flex w-fit items-center gap-2 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                      onClick={() => {
+                        if (recurringInfo) {
+                          onSubmitOrder(buildPayload(recurringInfo))
+                        }
                       }}
+                      disabled={isSubmitting}
                     >
-                      Xác nhận
+                      {isSubmitting && <Loader2 size={15} className="animate-spin" />}
+                      {isSubmitting ? 'Đang tạo...' : 'Xác nhận'}
                     </button>
                   </div>
                 )}

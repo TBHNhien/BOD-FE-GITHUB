@@ -315,7 +315,7 @@ export const MultiSelectShad = React.forwardRef<
                   >
                     <CheckIcon className="h-4 w-4" />
                   </div>
-                  <span>(Select All)</span>
+                  <span>(Chọn tất cả)</span>
                 </CommandItem>
                 {options.map((option) => {
                   const isSelected = selectedValues.includes(option.value)
@@ -364,7 +364,7 @@ export const MultiSelectShad = React.forwardRef<
                     onSelect={() => setIsPopoverOpen(false)}
                     className="max-w-full flex-1 cursor-pointer justify-center aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                   >
-                    Close
+                    Đóng
                   </CommandItem>
                 </div>
               </CommandGroup>

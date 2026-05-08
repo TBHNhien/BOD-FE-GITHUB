@@ -1,9 +1,11 @@
 "use client";
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
 import NewsContainer from '@/components/news/NewsContainer'
+import { BlogItem, blogMockData } from '../data'
+import { getRandomBlogs } from '@/lib/helper'
 
 const Content13 = () => {
   const pinkyFeatures = [
@@ -79,12 +81,18 @@ const Content13 = () => {
         'Tập trung vào giá trị sạch và khác biệt thay vì cạnh tranh giá với trứng truyền thống.',
     },
   ]
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  useEffect(() => {
+    const randomData = getRandomBlogs(blogMockData, 13);
+    setSuggestedBlogs(randomData);
+  }, []);  
   return (
     <NewsContainer
       bannerImage={appImages.blog13Banner.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
+      data={suggestedBlogs}
     >
       <div>
         <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">

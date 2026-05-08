@@ -11,7 +11,7 @@ const Footer = () => {
   )
   return (
     <footer className="w-full bg-[#EB5E25] text-white">
-      <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col gap-3 px-4 py-4 sm:px-0 sm:py-3 lg:items-center lg:!gap-4 lg:!py-4">
+      <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col gap-3 px-3 py-10 sm:px-0 lg:items-center lg:!gap-4">
         <div className="flex items-center justify-center">
           <Image
             src={appImages.logoFooter}

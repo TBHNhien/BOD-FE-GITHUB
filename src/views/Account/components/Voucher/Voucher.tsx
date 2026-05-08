@@ -20,7 +20,7 @@ const Voucher = () => {
     const fetchListCoupon = async () => {
       setLoading(true)
       try {
-        const res = await getListCoupon(1, 5, VOUCHER_STATUS.ACTIVE, activeTab)
+        const res = await getListCoupon(1, 5, activeTab, VOUCHER_STATUS.ACTIVE)
         if (res.success) {
           const items: Coupon[] = res?.data?.items || []
           setDiscountVouchers(items)

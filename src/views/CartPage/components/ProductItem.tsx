@@ -20,9 +20,13 @@ const getItemPricing = (item: CartProduct) => {
   const promotionPrice = item.promotion?.discountedPrice
   const manualDiscount = Number(item.discount ?? 0)
   const quantity = Number(item.quantity ?? 1)
+  const promotionStatus = item.promotion?.isEnabled
 
   const hasPromotionPrice = promotionPrice !== undefined && promotionPrice !== null && !Number.isNaN(Number(promotionPrice))
-  const unitFinalPrice = hasPromotionPrice ? Number(promotionPrice) : Math.max(basePrice - manualDiscount, 0)
+  const unitFinalPrice =
+    hasPromotionPrice && promotionStatus
+      ? Number(promotionPrice)
+      : Math.max(basePrice - manualDiscount, 0)
   const hasDiscount = unitFinalPrice < basePrice
   const discountPercent = hasDiscount && basePrice > 0 ? Math.round(((basePrice - unitFinalPrice) / basePrice) * 100) : 0
   const lineTotal = unitFinalPrice * quantity
@@ -147,7 +151,7 @@ const ProductItem = (props: Props) => {
                 )}
             </div>
 
-            <div className="hidden md:flex items-center justify-center text-[#EB5E25] font-semibold">
+            <div className="hidden md:flex items-center justify-end text-[#EB5E25] font-semibold">
                 {formatPrice(lineTotal)}
             </div>
 

@@ -4,20 +4,20 @@ export interface RecurringItemInterface extends ProductInterface {
   quantity: number
 }
 
-export const freqMap: Record<string, string> = {
-  Day: 'ngày',
-  Week: 'tuần',
-  Month: 'tháng',
+export enum FrequencyEnum {
+  Daily = 'Daily',
+  Weekly = 'Weekly',
+  Monthly = 'Monthly',
 }
 
-export const dayMap: Record<string, string> = {
-  Monday: 'Thứ 2',
-  Tuesday: 'Thứ 3',
-  Wednesday: 'Thứ 4',
-  Thursday: 'Thứ 5',
-  Friday: 'Thứ 6',
-  Saturday: 'Thứ 7',
-  Sunday: 'Chủ nhật',
+export enum DayEnum {
+  MONDAY = 'MONDAY',
+  TUESDAY = 'TUESDAY',
+  WEDNESDAY = 'WEDNESDAY',
+  THURSDAY = 'THURSDAY',
+  FRIDAY = 'FRIDAY',
+  SATURDAY = 'SATURDAY',
+  SUNDAY = 'SUNDAY',
 }
 
 export interface RecurringOrderItem {
@@ -37,4 +37,61 @@ export interface RecurringOrder {
   nextDelivery: string;
   total: number;
   items: RecurringOrderItem[];
+}
+export const freqMap: Record<FrequencyEnum, string> = {
+  [FrequencyEnum.Daily]: 'ngày',
+  [FrequencyEnum.Weekly]: 'tuần',
+  [FrequencyEnum.Monthly]: 'tháng',
+}
+
+export const dayMap: Record<DayEnum, string> = {
+  [DayEnum.MONDAY]: 'Thứ 2',
+  [DayEnum.TUESDAY]: 'Thứ 3',
+  [DayEnum.WEDNESDAY]: 'Thứ 4',
+  [DayEnum.THURSDAY]: 'Thứ 5',
+  [DayEnum.FRIDAY]: 'Thứ 6',
+  [DayEnum.SATURDAY]: 'Thứ 7',
+  [DayEnum.SUNDAY]: 'Chủ nhật',
+}
+
+export const dayOrder: DayEnum[] = [
+  DayEnum.MONDAY,
+  DayEnum.TUESDAY,
+  DayEnum.WEDNESDAY,
+  DayEnum.THURSDAY,
+  DayEnum.FRIDAY,
+  DayEnum.SATURDAY,
+  DayEnum.SUNDAY,
+]
+
+export interface RecurringPersonInfo {
+  firstName?: string | null
+  lastName?: string | null
+  phone: string | null
+  fullName: string | null
+  address: string | null
+  email: string | null
+}
+
+export interface CreateRecurringOrderFormValues {
+  storeId: number
+  userId: string | number | null
+  paymentMethod: string | null
+  frequency: FrequencyEnum | null
+  scheduleConfig: {
+    interval: number
+    timeOfDay: string | null
+    daysOfWeek: DayEnum[] | null
+    daysOfMonth: number[] | null
+    timezone?: string | null
+    startDate?: string | null
+    endDate?: string | null
+  }
+  note: string | null
+  buyer: RecurringPersonInfo
+  shipping: RecurringPersonInfo
+  items: {
+    productId: number
+    quantity: number
+  }[]
 }

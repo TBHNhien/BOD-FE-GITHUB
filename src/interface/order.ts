@@ -8,9 +8,15 @@ export interface OrderListInterface {
   previousPage: null
   items: OrderDetailInterface[]
 }
+export interface histories { 
+  createdTime: string;
+  status: string;
+}
+
 export interface OrderDetailInterface {
-  items: Item[]
-  events: any[]
+  items: Item[];
+  events: any[];
+  histories: histories[]
   orderCount: number
   id: number
   userId: number

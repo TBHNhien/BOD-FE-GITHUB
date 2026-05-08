@@ -505,6 +505,41 @@ import eggBannerMobile from "@/public/images/content/news/LamThuyAiBanner.webp";
 import friedEggsMobile from "@/public/images/content/news/fried-eggs-mobile.webp";
 import titleNewsPage from "@/public/images/content/news/title-news-page.png";
 import titleNutritionPage from "@/public/images/content/news/title-nutrition-page.png";
+import imgNews1 from "@/public/images/content/news/blog/news1.webp";
+import imgNews2 from "@/public/images/content/news/blog/news2.webp";
+import imgNews3 from "@/public/images/content/news/blog/news3.webp";
+import imgNews4 from "@/public/images/content/news/blog/news4.webp";
+import imgNews5 from "@/public/images/content/news/blog/news5.webp";
+import imgNews6 from "@/public/images/content/news/blog/news6.webp";
+import imgNews7 from "@/public/images/content/news/blog/news7.webp";
+import imgNews8 from "@/public/images/content/news/blog/news8.webp";
+import imgNews9 from "@/public/images/content/news/blog/news9.webp";
+import imgNews10 from "@/public/images/content/news/blog/news10.webp";
+import imgNews11 from "@/public/images/content/news/blog/news11.webp";
+import imgNews12 from "@/public/images/content/news/blog/news12.webp";
+import imgNews13 from "@/public/images/content/news/blog/news13.webp";
+import imgNews14 from "@/public/images/content/news/blog/news14.webp";
+import imgNews15 from "@/public/images/content/news/blog/news15.webp";
+import imgNews16 from "@/public/images/content/news/blog/news16.webp";
+import imgNews17 from "@/public/images/content/news/blog/news17.webp";
+import imgNews18 from "@/public/images/content/news/blog/news18.webp";
+import imgNews19 from "@/public/images/content/news/blog/news19.webp";
+import imgNews20 from "@/public/images/content/news/blog/news20.webp";
+import imgNutrition2 from "@/public/images/content/news/blog/nutrition2.webp";
+import imgNutrition3 from "@/public/images/content/news/blog/nutrition3.webp";
+import imgNutrition4 from "@/public/images/content/news/blog/nutrition4.webp";
+import imgNutrition5 from "@/public/images/content/news/blog/nutrition5.webp";
+import imgNutrition6 from "@/public/images/content/news/blog/nutrition6.webp";
+import imgNutrition7 from "@/public/images/content/news/blog/nutrition7.webp";
+import imgNutrition8 from "@/public/images/content/news/blog/nutrition8.webp";
+import imgNutrition9 from "@/public/images/content/news/blog/nutrition9.webp";
+import imgNutrition10 from "@/public/images/content/news/blog/nutrition10.webp";
+import imgNutrition11 from "@/public/images/content/news/blog/nutrition11.webp";
+import imgNutrition12 from "@/public/images/content/news/blog/nutrition12.webp";
+import imgNutrition13 from "@/public/images/content/news/blog/nutrition13.webp";
+import imgNutrition14 from "@/public/images/content/news/blog/nutrition14.webp";
+import imgNutrition15 from "@/public/images/content/news/blog/nutrition15.webp";
+import imgNutrition16 from "@/public/images/content/news/blog/nutrition16.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1024,6 +1059,41 @@ const appImages = {
     eggBannerMobile,
     titleNewsPage,
     titleNutritionPage,
+    imgNews1,
+    imgNews2,
+    imgNews3,
+    imgNews4,
+    imgNews5,
+    imgNews6,
+    imgNews7,
+    imgNews8,
+    imgNews9,
+    imgNews10,
+    imgNews11,
+    imgNews12,
+    imgNews13,
+    imgNews14,
+    imgNews15,
+    imgNews16,
+    imgNews17,
+    imgNews18,
+    imgNews19,
+    imgNews20,
+    imgNutrition2,
+    imgNutrition3,
+    imgNutrition4,
+    imgNutrition5,
+    imgNutrition6,
+    imgNutrition7,
+    imgNutrition8,
+    imgNutrition9,
+    imgNutrition10,
+    imgNutrition11,
+    imgNutrition12,
+    imgNutrition13,
+    imgNutrition14,
+    imgNutrition15,
+    imgNutrition16,
     
 
 }

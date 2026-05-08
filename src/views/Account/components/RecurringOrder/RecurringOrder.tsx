@@ -8,7 +8,7 @@ import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { Plus } from 'lucide-react'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
-import { RecurringItemInterface } from './type'
+import { CreateRecurringOrderFormValues, RecurringItemInterface } from './type'
 import DeleteModal from '@/components/modal/deleteModal'
 import { InformationRecurringOrderFormValues } from './schema'
 import { PaymentMethodItem, TransportItem } from '@/interface/cart'
@@ -17,6 +17,8 @@ import RecurringOrderList from './components/RecurringOrderList'
 import { useSearchParams } from 'next/navigation'
 import RecurringOrderDetail from './components/RecurringOrderDetail'
 
+import { showCustomToast } from '@/components/toast/CustomToast'
+import { createRecurringOrder } from './services/recurringOrder.service'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
@@ -39,6 +41,7 @@ const RecurringOrders = () => {
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const orderCode = searchParams.get('orderCode');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const fetchProducts = async (page: number) => {
     if (isFetchingRef.current) return
@@ -194,17 +197,43 @@ const RecurringOrders = () => {
 
   }
 
+  const resetModalData = () => {
+    setListItem([])
+    setRecurringInfo(null)
+    setProductList([])
+    setCurrentPage(1)
+    setHasMore(true)
+    handleBackDetailProduct()
+  }
+
   const handleCloseModal = (shouldConfirm?: boolean) => {
     if (shouldConfirm) {
       setIsCloseModal(true)
     } else {
       setIsOpenCreateModal(false)
-      handleBackDetailProduct()
+      resetModalData()
     }
   }
 
+  const handleSubmitOrder = async (value: CreateRecurringOrderFormValues) => {
 
-  console.log("product detail", detailProduct);
+    try {
+      setIsSubmitting(true)
+      const res = await createRecurringOrder(value)
+      
+      if(res.success){
+        showCustomToast({ message: 'Đơn hàng đã được tạo thành công!', type: 'success' })
+        setIsOpenCreateModal(false)
+        resetModalData()
+      } else {
+        showCustomToast({ message: res.message || 'Đơn hàng đã được tạo thất bại!', type: 'error' })
+      }
+    } catch (error) {
+      showCustomToast({ message: 'Đơn hàng đã được tạo thất bại!' , type: 'error' })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   if (orderCode) {
     return <RecurringOrderDetail />;
@@ -268,6 +297,7 @@ const RecurringOrders = () => {
           productList={productList}
           selectedListItem={listItem}
           loadingProducts={loadingProducts}
+          isSubmitting={isSubmitting}
           totalPrice={totalPrice}
           onClose={handleCloseModal}
           onLoadMoreProducts={handleLoadMore}
@@ -283,6 +313,7 @@ const RecurringOrders = () => {
           selectedPayment={selectedPayment}
           onChangeSelectedPayment={setSelectedPayment}
           selectedTransport={selectedTransport}
+          onSubmitOrder={handleSubmitOrder}
         />
       )}
       {isCloseModal && (
@@ -296,7 +327,7 @@ const RecurringOrders = () => {
           onConfirm={() => {
             setIsCloseModal(false)
             setIsOpenCreateModal(false)
-            handleBackDetailProduct()
+            resetModalData()
           }}
         />
       )}

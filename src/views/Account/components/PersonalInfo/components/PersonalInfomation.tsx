@@ -73,7 +73,7 @@ const PersonalInformation = () => {
 
   const [previewAvatar, setPreviewAvatar] = useState('')
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
-
+  const [month, setMonth] = useState<Date>(new Date());
   const defaultValues = useMemo<PersonalInfoForm>(
     () => ({
       avatarUrl: auth?.avatar || '',
@@ -101,6 +101,13 @@ const PersonalInformation = () => {
     const parsedDate = parse(value, 'yyyy-MM-dd', new Date())
     return isValid(parsedDate) ? parsedDate : undefined
   }, [])
+
+  useEffect(() => {
+    const parsedDate = getParsedBirthDate(form.getValues('birthDate'));
+    if (parsedDate) {
+      setMonth(parsedDate);
+    }
+  }, [auth?.dateOfBirth, getParsedBirthDate, form]);
 
   const getErrorMessage = useCallback((error: unknown, fallback: string) => {
     return error instanceof Error ? error.message : fallback
@@ -349,9 +356,13 @@ const PersonalInformation = () => {
                               <div className="flex items-center gap-3">
                                 <CalendarIcon className="h-5 w-5 text-[#737373]" />
                                 <span>
-                                  {selectedDate
-                                    ? format(selectedDate, 'dd/MM/yyyy')
-                                    : 'Ngày/Tháng/Năm'}
+                                  {selectedDate ? (
+                                      !form.formState.dirtyFields.birthDate 
+                                      ? `**/**/${format(selectedDate, 'yyyy')}` 
+                                      : format(selectedDate, 'dd/MM/yyyy')
+                                  ) : (
+                                    'Ngày/Tháng/Năm'
+                                  )}
                                 </span>
                               </div>
                             </button>
@@ -371,6 +382,8 @@ const PersonalInformation = () => {
                                 date ? format(date, 'yyyy-MM-dd') : ''
                               )
                             }
+                            month={month}
+                            onMonthChange={setMonth}
                             disabled={(date) =>
                               date > new Date() || date < MIN_BIRTH_DATE
                             }
