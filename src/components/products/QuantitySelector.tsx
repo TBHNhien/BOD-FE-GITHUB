@@ -26,15 +26,15 @@ const QuantitySelector = ({
       {!quantity ? (
         <button
           onClick={onIncrease}
-          className={`flex h-7 w-7 items-center justify-center rounded-full bg-[#EB5E25] text-white hover:opacity-90 shadow-md`}
+          className={`flex h-6 w-6 items-center justify-center rounded-full bg-[#EB5E25] text-white hover:opacity-90 shadow-md`}
         >
           <Plus size={16} />
         </button>
       ) : (
-        <div className={`flex h-7 items-center rounded-full border border-[#E5E5E5] bg-white shadow-md`}>
+        <div className={`flex h-6 items-center rounded-full border border-[#E5E5E5] bg-white shadow-md`}>
           <button
             onClick={onDecrease}
-            className="flex h-full w-7 items-center justify-center text-[#737373] hover:text-[#0A0A0A]"
+            className="flex h-full w-6 items-center justify-center text-[#737373] hover:text-[#0A0A0A]"
           >
             <Minus size={16} />
           </button>
@@ -43,7 +43,7 @@ const QuantitySelector = ({
           </span>
           <button
             onClick={onIncrease}
-            className="flex h-full w-7 items-center justify-center text-[#737373] hover:text-[#0A0A0A]"
+            className="flex h-full w-6 items-center justify-center text-[#737373] hover:text-[#0A0A0A]"
           >
             <Plus size={16} />
           </button>
