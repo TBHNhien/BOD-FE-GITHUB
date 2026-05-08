@@ -1,8 +1,15 @@
 export interface AddressItem {
   id: number
-  customerName: string
-  phone: string
   fullAddress: string
-  addressType: string
+  address: string
+  wardId: number
+  ward: string
+  provinceId: number
+  province: string
+  phone: string
   isDefault: boolean
+  customerName: string
+  addressType: string
+  lat: string
+  long: string
 }
