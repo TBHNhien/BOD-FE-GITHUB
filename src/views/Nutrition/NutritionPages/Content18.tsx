@@ -9,7 +9,7 @@ import NewsContainer from '@/components/news/NewsContainer'
 
 import { BlogItem, blogMockDataNutrition } from '../data'
 
-const Content17 = () => {
+const Content18 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 17)
@@ -214,4 +214,4 @@ const Content17 = () => {
   )
 }
 
-export default Content17
+export default Content18
