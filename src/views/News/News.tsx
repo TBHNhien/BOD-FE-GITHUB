@@ -102,12 +102,14 @@ const News = () => {
     if (page === 1) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      if (moreRef.current) {
-        const yOffset = -100
-        const targetY =
-          moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset
-        window.scrollTo({ top: targetY, behavior: 'smooth' })
-      }
+      setTimeout(() => {
+        if (moreRef.current) {
+          const yOffset = -100
+          const targetY =
+            moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset
+          window.scrollTo({ top: targetY, behavior: 'smooth' })
+        }
+      }, 400)
     }
   }
 
@@ -317,7 +319,7 @@ const News = () => {
                     key={blog.id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
                   >
                     <Link href={buildHref(blog.slug)} className="block w-full">
                       <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
