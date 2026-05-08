@@ -12,7 +12,7 @@ import { BlogItem, blogMockDataNutrition } from '../data'
 const Content18 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 17)
+    const randomData = getRandomBlogs(blogMockDataNutrition, 18)
     setSuggestedBlogs(randomData)
   }, [])
   return (
