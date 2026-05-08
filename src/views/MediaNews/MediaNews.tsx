@@ -12,7 +12,7 @@ import { useLocale } from 'next-intl'
 import SpinLoader from '@/components/loading/SpinLoader'
 
 import { blogMockDataNutrition } from '../Nutrition/data'
-import { blogMockData } from './data'
+import { blogMockData } from '../News/data'
 
 const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
