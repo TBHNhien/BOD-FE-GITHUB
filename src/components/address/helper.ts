@@ -71,3 +71,16 @@ export const isSuggestionMatched = (item: SuggestionItem, province?: string, war
     return false;
   return true;
 };
+
+export const reverseLocation = async(lat: number, lng: number) => {
+  const res = await fetch(
+    `/api/vietmap/reverse?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`
+  );
+  const json = await res.json();
+
+  if(!res.ok || !json?.isValid){
+    throw new Error(json?.message || "Vị trí không hợp lệ");
+  }
+
+  return json.data;
+}
