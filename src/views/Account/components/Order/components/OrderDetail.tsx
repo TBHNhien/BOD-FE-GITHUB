@@ -24,11 +24,12 @@ import CustomerInfoItem from './CustomerInfoItem';
 import ProductOrder from './ProductOrder';
 
 interface Props {
-    showBackIcon?: boolean
+    showBackIcon?: boolean;
+    onNotFound?: () => void;
 }
 
 const OrderDetail = (props: Props) => {
-    const { showBackIcon = true } = props;
+    const { showBackIcon = true, onNotFound } = props;
 
     const router = useRouter();
     const [order, setOrder] = useState<OrderDetailInterface | undefined>(undefined);
@@ -77,6 +78,7 @@ const OrderDetail = (props: Props) => {
                     let errorMessage = 'Lấy thông tin đơn hàng không thành công';
                     if (error?.errors?.[0]?.code === ERROR_CODE.ORDER_NOT_FOUND) {
                         errorMessage = 'Không tìm thấy thông tin đơn hàng';
+                        onNotFound?.();
                     }
 
                     showCustomToast({

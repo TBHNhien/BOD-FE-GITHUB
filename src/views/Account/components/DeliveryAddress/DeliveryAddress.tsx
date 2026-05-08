@@ -7,6 +7,7 @@ import DeleteModal from '@/components/modal/deleteModal'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { appImages } from '@/constants/appInfo'
 import { AppDispatch, RootState } from '@/redux/store/store'
+import { fetchAddressList as fetchAddressListAction } from '@/redux/store/slices/address/address.action'
 import { Plus } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -18,10 +19,10 @@ const DeliveryAddress = () => {
   const user = useSelector((state: RootState) => state.auth.user)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [openAddressModal, setOpenAddressModal] = useState(false)
-  const [addressList, setAddressList] = useState<AddressItem[]>([])
+  const addressList = useSelector((state: RootState) => state.address.addressList)
+  const loading = useSelector((state: RootState) => state.address.loading)
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
   const [editingAddress, setEditingAddress] = useState<AddressItem | null>(null)
-  const [loading, setLoading] = useState(false)
 
   const fetchedUserIdRef = useRef<number | string | null>(null)
 
@@ -29,21 +30,11 @@ const DeliveryAddress = () => {
 
   const fetchAddressList = useCallback(async () => {
     if (!userCode) return
-
-    try {
-      setLoading(true)
-      const res = await getAddress()
-      setAddressList(res?.data ?? [])
-    } catch (error) {
-      console.error('Get address failed:', error)
-    } finally {
-      setLoading(false)
-    }
-  }, [userCode])
+    dispatch(fetchAddressListAction())
+  }, [userCode, dispatch])
 
   useEffect(() => {
     if (!userCode) {
-      setAddressList([])
       fetchedUserIdRef.current = null
       return
     }
@@ -90,9 +81,7 @@ const DeliveryAddress = () => {
       const res = await deleteAddress([selectedAddressId])
 
       if (res?.success) {
-        setAddressList((prev) =>
-          prev.filter((address) => address.id !== selectedAddressId)
-        )
+        dispatch(fetchAddressListAction())
         showCustomToast({
           message: 'Xoá địa chỉ thành công',
           type: 'success',
