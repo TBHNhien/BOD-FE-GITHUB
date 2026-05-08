@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { deleteAddress, getAddress, updateAddress } from '@/actions/common'
+import { fetchAddressList as fetchAddressListAction } from '@/redux/store/slices/address/address.action'
+import { setAddressList } from '@/redux/store/slices/address/addressSlice.reducer'
 import { getProfile } from '@/redux/store/slices/auth/auth.action'
 import { AppDispatch, RootState } from '@/redux/store/store'
+import { AddressItem } from '@/views/Account/components/DeliveryAddress/types'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus, X } from 'lucide-react'
 import { Button } from 'react-day-picker'
@@ -9,11 +12,10 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { saveAddressToStorage } from '@/lib/helper'
 
+import DeleteModal from '../modal/deleteModal'
 import { showCustomToast } from '../toast/CustomToast'
 import AddressCard from './AddressCard'
 import AddressModal from './AddressModal'
-import DeleteModal from '../modal/deleteModal'
-import { AddressItem } from '@/views/Account/components/DeliveryAddress/types'
 
 interface Props {
   isOpen: boolean
@@ -23,32 +25,26 @@ interface Props {
 const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
   const dispatch = useDispatch<AppDispatch>()
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
-  const [addressList, setAddressList] = useState<AddressItem[]>([])
+  const addressList = useSelector(
+    (state: RootState) => state.address.addressList
+  )
   const user = useSelector((state: RootState) => state.auth.user)
   const [openAddressModal, setOpenAddressModal] = useState(false)
-  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
+  const [selectedAddressId, setSelectedAddressId] = useState<number | null>(
+    null
+  )
   const [editingAddress, setEditingAddress] = useState<AddressItem | null>(null)
-  const [loading, setLoading] = useState(false)
+  const loading = useSelector((state: RootState) => state.address.loading)
   const fetchedUserIdRef = useRef<number | string | null>(null)
   const userCode = user?.code ?? null
 
   const fetchAddressList = useCallback(async () => {
     if (!userCode) return
-
-    try {
-      setLoading(true)
-      const res = await getAddress()
-      setAddressList(res?.data ?? [])
-    } catch (error) {
-      console.error('Get address failed:', error)
-    } finally {
-      setLoading(false)
-    }
-  }, [userCode])
+    dispatch(fetchAddressListAction())
+  }, [userCode, dispatch])
 
   useEffect(() => {
     if (!userCode) {
-      setAddressList([])
       fetchedUserIdRef.current = null
       return
     }
@@ -57,18 +53,6 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
     fetchedUserIdRef.current = userCode
     fetchAddressList()
   }, [userCode, fetchAddressList])
-
-
-  useEffect(() => {
-    if (!user) return
-    getAddress()
-      .then((res) => {
-        setAddressList(res.data)
-      })
-      .catch((err) => {
-        console.log(err)
-      })
-  }, [user])
 
   const handleDeleteClick = (id: number) => {
     const addressToDelete = addressList.find((address) => address.id === id)
@@ -88,9 +72,7 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
 
     const res = await deleteAddress([selectedAddressId])
     if (res.success) {
-      setAddressList((prev) =>
-        prev.filter((address) => address.id !== selectedAddressId)
-      )
+      dispatch(fetchAddressListAction())
       showCustomToast({ message: 'Xoá địa chỉ thành công', type: 'success' })
     }
 
@@ -119,13 +101,16 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
         ...address,
         isDefault: address.id === id,
       }))
-      setAddressList(updatedAddresses)
+      dispatch(setAddressList(updatedAddresses))
 
       const res = await updateAddress(updatedAddresses)
       if (res.success) {
-        const selectedAddress =  updatedAddresses.find((address) => address.id === id);
-        saveAddressToStorage(selectedAddress.fullAddress)
+        const selectedAddress = updatedAddresses.find((address) => address.id === id);     
+        if (selectedAddress) {
+          saveAddressToStorage(selectedAddress.fullAddress)
+        }
         dispatch(getProfile())
+        dispatch(fetchAddressListAction())
         showCustomToast({
           message: 'Cập nhật địa chỉ mặc định thành công',
           type: 'success',

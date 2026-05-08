@@ -39,7 +39,7 @@ const AddressCard = ({
     <div className="flex cursor-pointer items-start gap-4 rounded-md border border-[#E5E5E5] p-4 transition-colors hover:bg-[#FFF8F5] md:gap-4">
       <input
         type="radio"
-        name="address-select"
+        // name="address-select"
         checked={isDefault}
         onChange={() => onSetDefault?.(id)}
         className={`w-4 h-4 mt-1 cursor-pointer ${isCompact ? '' : 'hidden'}`}

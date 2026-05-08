@@ -13,9 +13,12 @@ const TrackingOrder = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);    
     const searchParams = useSearchParams();
     const [orderCode, setOrderCode] = useState(searchParams.get('orderCode') || '');
+    const [showDetail, setShowDetail] = useState(!!searchParams.get('orderCode'));
+
     const handleSearch = () => {
         if(!orderCode.trim())
             return;
+        setShowDetail(true);
         router.push(`/tracking-order?orderCode=${orderCode.trim()}`);
     }
 
@@ -71,10 +74,11 @@ const TrackingOrder = () => {
                         </Button>
                     </div>
                 </div>
-                {orderCode && (
+                {showDetail && orderCode.trim() === searchParams.get('orderCode') && (
                     <div className='w-full bg-white shadow-sm'>
                         <OrderDetail 
                             showBackIcon={false}
+                            onNotFound={() => setShowDetail(false)}
                         />
                     </div>
                 )}
