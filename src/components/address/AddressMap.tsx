@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { hasDifferentProvinceInInput } from "./helper";
+import { hasDifferentProvinceInInput, reverseLocation } from "./helper";
 
 declare global {
   interface Window {
@@ -21,6 +21,16 @@ type SelectLocationPayload = {
   lat: number;
   lng: number;
   fullAddress: string;
+  province?: {
+    id?: number;
+    name?: string;
+    fullName?: string;
+  };
+  ward?: {
+    id?: number;
+    name?: string;
+    fullName?: string;
+  };
 };
 
 interface AddressMapProps {
@@ -32,6 +42,7 @@ interface AddressMapProps {
   disabled?: boolean;
   height?: number | string;
   onSelect: (payload: SelectLocationPayload) => void;
+  onReverseInvalid?: (message: string) => void;
 }
 
 const DEFAULT_CENTER = {
@@ -71,6 +82,7 @@ export default function AddressMap(props: AddressMapProps) {
     disabled = false,
     height = "180px",
     onSelect,
+    onReverseInvalid,
   } = props;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -85,10 +97,24 @@ export default function AddressMap(props: AddressMapProps) {
   const [loading, setLoading] = useState(false);
   const [emptyMessage, setEmptyMessage] = useState("");
 
+  const onSelectRef = useRef(onSelect);
+  const onReverseInvalidRef = useRef(onReverseInvalid);
+  const positionRef = useRef(position);
+
   const mapStyleUrl = useMemo(() => {
     return `https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=${process.env.NEXT_PUBLIC_VIETMAP_API_KEY}`;
   }, []);
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
 
+  useEffect(() => {
+    onReverseInvalidRef.current = onReverseInvalid;
+  }, [onReverseInvalid]);
+
+  useEffect(() => {
+    positionRef.current = position;
+}, [position]);
   useEffect(() => {
     let mounted = true;
 
@@ -139,12 +165,59 @@ export default function AddressMap(props: AddressMapProps) {
           .setLngLat([DEFAULT_CENTER.lng, DEFAULT_CENTER.lat])
           .addTo(map);
 
-        map.on("click", (e: any) => {
+        map.on("click", async(e: any) => {
+          // const lng = e.lngLat.lng;
+          // const lat = e.lngLat.lat;
+
+          // setPosition({ lat, lng });
+          // marker.setLngLat([lng, lat]);
           const lng = e.lngLat.lng;
           const lat = e.lngLat.lat;
 
-          setPosition({ lat, lng });
-          marker.setLngLat([lng, lat]);
+          try {
+            setEmptyMessage("");
+            setLoading(true);
+
+            const data = await reverseLocation(lat, lng);
+            setPosition({ lat, lng })
+            marker.setLngLat([lng, lat]);
+            const provinceBoundary = data.boundaries?.find(
+              (item: any) => Number(item.type) === 0
+            );
+
+            const wardBoundary = data.boundaries?.find(
+              (item: any) => Number(item.type) === 2
+            );
+            onSelectRef.current({
+              lat: data.lat ?? lat,
+              lng: data.lng ?? lng,
+              fullAddress: data.fullAddress,
+              province: provinceBoundary
+                ? {
+                    id: provinceBoundary.id,
+                    name: provinceBoundary.name,
+                    fullName: provinceBoundary.full_name,
+                  }
+                : undefined,
+              ward: wardBoundary
+                ? {
+                    id: wardBoundary.id,
+                    name: wardBoundary.name,
+                    fullName: wardBoundary.full_name,
+                  }
+                : undefined,
+            });
+            setOpenDropdown(false);
+            setSuggestions([]);
+          } catch (error) {
+            marker.setLngLat([positionRef.current.lng, positionRef.current.lat]);
+            const message = error instanceof Error && error.message === "Selected location is outside Hồ Chí Minh" ? "Vui lòng chọn vị trí nằm trong TP. Hồ Chí Minh" : "Không thể lấy địa chỉ từ vị trí đã chọn";
+            setEmptyMessage(message);
+            setOpenDropdown(true);
+            onReverseInvalidRef.current?.(message);
+          } finally{
+            setLoading(false)
+          }
         });
 
         mapInstanceRef.current = map;
@@ -222,7 +295,7 @@ export default function AddressMap(props: AddressMapProps) {
           params.set("wardId", String(wardCode));
         }
 
-        const res = await fetch(`/api/vietmap/autocomplete?${params.toString()}`);
+        const res = await fetch(`/api/vietmap/geocode?${params.toString()}`);
         const json = await res.json();
 
         const rawItems: any[] = Array.isArray(json?.data)

@@ -68,7 +68,8 @@ export default function AddressModal(props: Props) {
     const [isWardOpen, setIsWardOpen] = useState(false);
     const [selectedLocation, setSelectedLocation] = useState<{
         lat: string;
-        long: string
+        long: string;
+        fullAddress: string;
     } | null>(null);
     const { provinces, loadMore, loading } = useProvinces(isOpen);
     const isPrefillingEditRef = useRef(false);
@@ -181,8 +182,103 @@ export default function AddressModal(props: Props) {
         isPrefillingEditRef.current = false;
     }, [isOpen, editingAddress, wards, form]);
 
+    // const onSubmit = async (data: AddressFormValues) => {
+    //     setIsSubmit(true);
+    //     try {
+    //         const newAddress = {
+    //             ...(editingAddress || {}),
+    //             fullAddress: data.address,
+    //             address: data.address,
+    //             ward: data.ward,
+    //             province: data.city,
+    //             phone: data.phone,
+    //             isDefault: data.isDefault,
+    //             customerName: data.name,
+    //             addressType: data.type,
+    //             lat: selectedLocation?.lat || "10.801527660573356",
+    //             long: selectedLocation?.long || "106.64133429618474",
+    //         };
+
+    //         let updatedAddressList = [...addressList];
+
+    //         if (data.isDefault) {
+    //             updatedAddressList = updatedAddressList.map((address) => ({
+    //                 ...address,
+    //                 isDefault: false,
+    //             }));
+    //         }
+
+    //         if (editingAddress?.id) {
+    //             updatedAddressList = updatedAddressList.map((address) =>
+    //                 address.id === editingAddress.id ? newAddress : address
+    //             );
+    //         } else {
+    //             updatedAddressList = [...updatedAddressList, newAddress];
+    //         }
+    //         if(!isAuth){
+    //             const payload = {
+    //                 fullAddress: data.address,
+    //                 address: data.address,
+    //                 province: data.city,
+    //                 ward: data.ward,
+    //                 lat: selectedLocation.lat,
+    //                 long: selectedLocation.long
+    //             }
+    //             saveGuestAddressesToStorage(payload);
+    //             dispatch(setGuestAddress(payload));
+    //             showCustomToast({
+    //                 message: "Thêm địa chỉ thành công",
+    //                 type: "success",
+    //             });
+    //             onSuccess?.();
+    //             onClose();
+    //             return;
+    //         }
+    //     const res = await updateAddress(updatedAddressList);
+
+    //     if (res?.success) {
+    //         saveAddressToStorage(data.address);
+    //         dispatch(getProfile());
+    //         showCustomToast({
+    //         message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+    //         type: "success",
+    //         });
+    //         onSuccess?.();
+    //         onClose();
+    //     }
+    //     } catch (error: any) {
+    //         console.log(error);
+    //         if(error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR){
+    //             showCustomToast({
+    //                 message: error?.errors?.[0]?.message,
+    //                 type: "error",
+    //             });
+    //         }else{
+    //             showCustomToast({
+    //                 message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+    //                 type: "error",
+    //             });
+    //         }
+    //     } finally {
+    //         setIsSubmit(false);
+    //     }
+    // };
     const onSubmit = async (data: AddressFormValues) => {
+        if (!selectedLocation) {
+            form.setError(
+                "address",
+                {
+                    type: "manual",
+                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý",
+                },
+                { shouldFocus: true }
+            );
+
+            return;
+        }
+
         setIsSubmit(true);
+
         try {
             const newAddress = {
                 ...(editingAddress || {}),
@@ -194,10 +290,9 @@ export default function AddressModal(props: Props) {
                 isDefault: data.isDefault,
                 customerName: data.name,
                 addressType: data.type,
-                lat: selectedLocation?.lat || "10.801527660573356",
-                long: selectedLocation?.long || "106.64133429618474",
+                lat: selectedLocation.lat,
+                long: selectedLocation.long,
             };
-
             let updatedAddressList = [...addressList];
 
             if (data.isDefault) {
@@ -233,28 +328,29 @@ export default function AddressModal(props: Props) {
                 onClose();
                 return;
             }
-        const res = await updateAddress(updatedAddressList);
+            const res = await updateAddress(updatedAddressList);
 
-        if (res?.success) {
-            saveAddressToStorage(data.address);
-            dispatch(getProfile());
-            showCustomToast({
-            message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
-            type: "success",
-            });
-            onSuccess?.();
-            onClose();
-        }
+            if (res?.success) {
+                saveAddressToStorage(data.address);
+                dispatch(getProfile());
+                showCustomToast({
+                    message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+                    type: "success",
+                });
+                onSuccess?.();
+                onClose();
+            }
         } catch (error: any) {
-            console.log(error);
-            if(error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR){
+            if (error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR) {
                 showCustomToast({
                     message: error?.errors?.[0]?.message,
                     type: "error",
                 });
-            }else{
+            } else {
                 showCustomToast({
-                    message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+                    message: editingAddress
+                        ? "Cập nhật địa chỉ thất bại"
+                        : "Thêm địa chỉ thất bại",
                     type: "error",
                 });
             }
@@ -262,7 +358,6 @@ export default function AddressModal(props: Props) {
             setIsSubmit(false);
         }
     };
-
     return (
         <AnimatePresence>
             {isOpen && (
@@ -551,8 +646,23 @@ export default function AddressModal(props: Props) {
                                                                     <Input
                                                                         {...field}
                                                                         maxLength={255}
-                                                                        disabled={!selectedCityId || !selectedWard}
+                                                                        disabled={!selectedCityId}
                                                                         placeholder="Địa chỉ cụ thể"
+                                                                        onChange={(e) => {
+                                                                            field.onChange(e.target.value);
+                                                                            setSelectedLocation(null);
+                                                                            form.clearErrors("address");
+                                                                        }}
+                                                                        onBlur={() => {
+                                                                            field.onBlur();
+                                                                            const value = field.value?.trim();
+                                                                            if (value && !selectedLocation) {
+                                                                                form.setError("address", {
+                                                                                    type: "manual",
+                                                                                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý",
+                                                                                });
+                                                                            }
+                                                                        }}
                                                                         className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
@@ -565,13 +675,50 @@ export default function AddressModal(props: Props) {
                                                                     provinceCode={selectedProvinceCode}
                                                                     wardCode={selectedWardCode}
                                                                     disabled={!selectedCityId || !selectedWard}
-                                                                    onSelect={({ lat, lng, fullAddress }) => {
+                                                                    onSelect={({ lat, lng, fullAddress, province, ward }) => {
                                                                         field.onChange(fullAddress);
+
                                                                         setSelectedLocation({
                                                                             lat: String(lat),
-                                                                            long: String(lng)
-                                                                        })
+                                                                            long: String(lng),
+                                                                            fullAddress,
+                                                                        });
+
+                                                                        if (province) {
+                                                                            const matchedProvince = provinces.find(
+                                                                            (item) =>
+                                                                                String(item.code) === String(province.id) ||
+                                                                                item.name === province.name ||
+                                                                                item.name === province.fullName
+                                                                            );
+
+                                                                            form.setValue("city", matchedProvince?.name || province.fullName || province.name || "", {
+                                                                            shouldDirty: true,
+                                                                            shouldValidate: true,
+                                                                            });
+
+                                                                            setSelectedCityId(matchedProvince?.id ?? Number(province.id) ?? null);
+                                                                            setSelectedProvinceCode(matchedProvince?.code ?? String(province.id));
+                                                                        }
+
+                                                                        if (ward) {
+                                                                            form.setValue("ward", ward.name || ward.fullName || "", {
+                                                                                shouldDirty: true,
+                                                                                shouldValidate: true,
+                                                                            });
+
+                                                                            setSelectedWardId(Number(ward.id) || null);
+                                                                            setSelectedWardCode(String(ward.id));
+                                                                        }
+                                                                        form.clearErrors(["city", "ward", "address"]);
                                                                         form.clearErrors("address");
+                                                                    }}
+                                                                    onReverseInvalid={(message) => {
+                                                                        setSelectedLocation(null);
+                                                                         form.setError("address", {
+                                                                            type: "manual",
+                                                                            message,
+                                                                        });
                                                                     }}
                                                                 />
                                                             </div>
