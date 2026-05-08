@@ -1,5 +1,5 @@
 "use client";
-import { getProductListSlug } from '@/actions/product';
+import { getProductListRelated } from '@/actions/product';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
@@ -25,7 +25,6 @@ interface Props{
 
 type ProductParams = {
     pageParam?: number;
-    categoryParam?: string;
     append?: boolean
 }
 
@@ -38,14 +37,13 @@ const ProductDetail = (props: Props) => {
     const router = useRouter();
     const PAGE_SIZE = 12;
 
-    const [products, setProducts] = useState<ProductInterface[]>([]);
+    const [relatedProducts, setRelatedProducts] = useState<ProductInterface[]>([]);
     const [loading, setLoading] = useState(false);
     const [isBuyNow, setIsBuyNow] = useState(false);
     const [hasFetched, setHasFetched] = useState(false);
-    const [categorySlug, setCategorySlug] = useState< string | null >(null);
     const [total, setTotal] = useState(undefined);
     const [page, setPage] = useState(1);
-    const [hasMore, setHasMore] = useState(true);
+    // const [hasMore, setHasMore] = useState(true);
     const [showPageLoader, setShowPageLoader] = useState(true);
 
     const sectionRef = useRef<HTMLElement | null>(null);
@@ -76,7 +74,7 @@ const ProductDetail = (props: Props) => {
         trackViewProduct(productPayload, customerRef)
     }, [productPayload])
 
-    const fetchProducts = useCallback( async ({ pageParam = 1, categoryParam = categorySlug, append = false }: ProductParams) => {
+    const fetchRelatedProducts = useCallback( async ({ pageParam = 1, append = false }: ProductParams) => {
         if (isFetchingRef.current) 
             return;
 
@@ -84,29 +82,26 @@ const ProductDetail = (props: Props) => {
         setLoading(true);
 
         try {
-            const normalizedCategory = categoryParam?.trim();
-            const res = normalizedCategory
-                ? await getProductListSlug(pageParam, PAGE_SIZE, normalizedCategory)
-                : await getProductListSlug(pageParam, PAGE_SIZE);
+            const res = await getProductListRelated(data.slug, pageParam, PAGE_SIZE);
 
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;
             setTotal(totalItems);
-            setProducts((prev) => {
+            setRelatedProducts((prev) => {
                 if (!append) 
                     return items;
                 const merged = [...prev, ...items];
                 return merged.filter((item, index, self) => index === self.findIndex((p) => p.id === item.id));
             });
             setPage(pageParam);
-            setHasMore(pageParam * PAGE_SIZE < totalItems);
+            // setHasMore(pageParam * PAGE_SIZE < totalItems);
         } catch (error) {
             console.error(error);
         } finally {
             isFetchingRef.current = false;
             setLoading(false);
         }
-        },[categorySlug]
+        },[data.slug]
     );
     useEffect(() => {
         const category = data?.basicInfo?.category;
@@ -147,12 +142,11 @@ const ProductDetail = (props: Props) => {
         if (!hasFetched) 
             return;
 
-        fetchProducts({
+        fetchRelatedProducts({
             pageParam: 1,
-            categoryParam: categorySlug,
             append: false,
         });
-    }, [hasFetched, categorySlug, fetchProducts]);
+    }, [hasFetched, fetchRelatedProducts]);
 
    
     const handleAddToCart = useCallback(async(id: number, quantity: number) => {
@@ -207,16 +201,15 @@ const ProductDetail = (props: Props) => {
         }
     }, [auth, dispatch, router, data]);
 
-    const handleSeeMore = useCallback(async () => {
-        if (loading || !hasMore) 
-            return;
-        const nextPage = page + 1;
-        await fetchProducts({
-            pageParam: nextPage,
-            categoryParam: categorySlug,
-            append: true,
-        });
-    }, [loading, hasMore, page, fetchProducts, categorySlug]);
+    // const handleSeeMore = useCallback(async () => {
+    //     if (loading || !hasMore) 
+    //         return;
+    //     const nextPage = page + 1;
+    //     await fetchProducts({
+    //         pageParam: nextPage,
+    //         append: true,
+    //     });
+    // }, [loading, hasMore, page, fetchProducts, categorySlug]);
 
     const defaultDocument = useMemo(() => {
         return data.nutritionInfo?.documents?.find((item) => item.isDefault) || data.nutritionInfo?.documents?.[0] || null;
@@ -247,16 +240,14 @@ const ProductDetail = (props: Props) => {
                     </section>  
                     <section className='mt-5' ref={sectionRef} id="product-eggs">
                         <ProductCard 
-                            title='Egg Gallery'
-                            showSeeMore
-                            showTag
-                            data={products}
-                            selectedCategorySlug={categorySlug ?? ""}
-                            onChangeCategory={setCategorySlug}
+                            title='Sản phẩm liên quan'
+                            data={relatedProducts}
                             totalProduct={total}
-                            onSeeMore={handleSeeMore}
-                            hasMore={hasMore}
                             isLoading={loading}
+                            // showSeeMore
+                            // hasMore={hasMore}
+                            // onSeeMore={handleSeeMore}
+                            // showTag
                         />
                     </section>
                 </div>
