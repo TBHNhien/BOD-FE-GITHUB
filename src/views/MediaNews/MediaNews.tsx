@@ -149,19 +149,20 @@ const MediaNews = () => {
             <div className="pointer-events-none absolute bottom-0 z-0 h-10 w-full bg-gradient-to-b from-transparent to-white lg:h-24" />
             <div className="pointer-events-none absolute bottom-0 z-10 h-3 w-full bg-gradient-to-t from-white via-white/5 to-white/0 lg:h-7" />
             <motion.div
-              style={{ y: unionY, opacity: unionOpacity }}
               variants={unionVariants}
               initial="hidden"
               animate={hasMounted ? 'visible' : 'hidden'}
               className="absolute bottom-0 z-0 w-[70%] max-w-[800px] translate-y-0"
             >
-              <Image
-                src={appImages.titleNews}
-                alt="union"
-                sizes="(max-width: 768px) 85vw, 70vw"
-                priority
-                className="h-auto w-full object-cover"
-              />
+                <motion.div style={{ y: unionY, opacity: unionOpacity }} >
+                    <Image
+                        src={appImages.titleNews}
+                        alt="union"
+                        sizes="(max-width: 768px) 85vw, 70vw"
+                        priority
+                        className="h-auto w-full object-cover"
+                    />
+                </motion.div>
             </motion.div>
           </div>
 
