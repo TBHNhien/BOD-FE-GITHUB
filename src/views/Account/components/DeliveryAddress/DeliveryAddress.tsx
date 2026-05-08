@@ -128,7 +128,7 @@ const DeliveryAddress = () => {
         <div className="flex w-full flex-col gap-6 p-4">
           <button
             onClick={handleOpenCreateModal}
-            className="flex h-10 w-full items-center justify-center gap-2 self-end rounded-lg bg-[#EB5E25] px-4 py-2 font-nunito text-xs font-medium text-white transition-opacity hover:opacity-90 md:w-fit md:text-sm"
+            className="flex h-8 sm:h-10 w-full items-center justify-center gap-2 self-end rounded-lg bg-[#EB5E25] px-4 py-2 font-nunito text-xs font-medium text-white transition-opacity hover:opacity-90 md:w-fit md:text-sm"
           >
             <Plus size={16} />
             Thêm địa chỉ mới
