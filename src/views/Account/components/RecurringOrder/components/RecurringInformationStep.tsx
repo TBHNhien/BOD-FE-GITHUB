@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { RootState } from '@/redux/store/store'
 import CustomerInfoForm from '@/views/Checkout/component/CustomerInfoForm'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -39,11 +39,17 @@ const RecurringInformationStep = ({
   const user = useSelector((state: RootState) => state.auth.user)
   const defaultAddress = user?.defaultAddress
 
-  const [isChangingAddress, setIsChangingAddress] = useState(() => {
-    if (!defaultAddress) return true
-    if (!initialData) return false
-    return initialData.address !== defaultAddress.fullAddress
-  })
+  const [isChangingAddress, setIsChangingAddress] = useState(false)
+
+  useEffect(() => {
+    if (!defaultAddress) {
+      setIsChangingAddress(true)
+    } else if (!initialData) {
+      setIsChangingAddress(false)
+    } else {
+      setIsChangingAddress(initialData.address !== defaultAddress.fullAddress)
+    }
+  }, [initialData, defaultAddress])
 
   const form = useForm<InformationRecurringOrderFormValues>({
     resolver: zodResolver(informationRecurringOrderSchema),

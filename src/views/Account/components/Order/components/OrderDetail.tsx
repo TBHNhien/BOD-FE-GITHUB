@@ -124,6 +124,7 @@ const OrderDetail = (props: Props) => {
     const voucherDiscount = Number(order?.voucher?.amount || 0);
     const shippingFee = Number(order?.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
+    const isGuest = !order?.userId;
 
     const earnedPoint = calculateOrderPoint({
         total: subtotal,
@@ -369,7 +370,7 @@ const OrderDetail = (props: Props) => {
                                 <p className='text-2xl font-normal text-[#0A0A0A]'>Tổng tiền</p>
                                 <span className='text-2xl font-bold text-[#EB5E25]'>{formatPrice(finalTotal)}</span>
                             </div>
-                            {user && (
+                            {!isGuest && (
                                 <div className='w-full flex justify-between items-end'>
                                     <p className='text-base font-normal text-[#000000]'>Điểm nhận được từ đơn hàng</p>
                                     <div className='flex gap-2'>
