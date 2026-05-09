@@ -45,6 +45,7 @@ const AccountPage = () => {
             [ACCOUNT_TABS.ORDERS]: 'Đơn hàng của tôi',
             // [ACCOUNT_TABS.PAYMENT]: 'Quản lý thanh toán',
             [ACCOUNT_TABS.SUBSCRIPTION]: 'Đăng ký định kỳ',
+            [ACCOUNT_TABS.RECURRING_ORDER]: 'Đơn hàng định kỳ',
             [ACCOUNT_TABS.RANKING]: 'Quy chế xếp hạng',
             [ACCOUNT_TABS.POINTS]: 'Lịch sử điểm thưởng',
             [ACCOUNT_TABS.VOUCHER]: 'Voucher',

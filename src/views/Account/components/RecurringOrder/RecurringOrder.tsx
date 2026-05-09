@@ -6,6 +6,7 @@ import { getProductDetail, getProductListSlug } from '@/actions/product'
 import { appImages } from '@/constants/appInfo'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { Plus } from 'lucide-react'
+import { useDebounce } from '@/hook/useDebounce'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
 import { CreateRecurringOrderFormValues, RecurringItemInterface } from './type'
@@ -40,8 +41,21 @@ const RecurringOrders = () => {
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
-  const orderCode = searchParams.get('orderCode');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const orderId = searchParams.get('orderId');
+  
+  const [value, setValue] = useState('');
+  const debouncedValue = useDebounce(value, 500);
+
+  const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setValue(e.target.value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+    }
+  };
 
   const fetchProducts = async (page: number) => {
     if (isFetchingRef.current) return
@@ -112,7 +126,6 @@ const RecurringOrders = () => {
 
         setPaymentData(paymentMethods);
         setTransportData(deliveryMethods);
-
         const activeMethods = paymentMethods.filter((item) => item.isActive);
         const defaultMethod =
           activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
@@ -235,10 +248,9 @@ const RecurringOrders = () => {
     }
   }
 
-  if (orderCode) {
-    return <RecurringOrderDetail />;
+  if (orderId) {
+    return <RecurringOrderDetail selectedTransport={selectedTransport} />;
   }
-
 
   return (
     <>
@@ -249,9 +261,9 @@ const RecurringOrders = () => {
             <Image src={appImages.iconSearch} alt="search" className="w-4 h-4 opacity-60" />
             <input
               type="text"
-              // value={value}
-              // onChange={handleChangeValue}
-              // onKeyDown={handleKeyDown}
+              value={value}
+              onChange={handleChangeValue}
+              onKeyDown={handleKeyDown}
               placeholder="Tìm kiếm bằng mã đơn hàng"
               className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
             />
@@ -269,10 +281,8 @@ const RecurringOrders = () => {
             Thêm đơn hàng mới
           </button>
         </div>
-        {loading ? null : orderCode ? (
-          <RecurringOrderDetail />
-        ) : (
-          <RecurringOrderList />
+        {loading ? null : (
+          <RecurringOrderList searchCode={debouncedValue} />
           // <div className="flex min-h-[500px] w-full flex-col items-center justify-center gap-4 p-4">
           //   <Image
           //     src={appImages.myOrderEmpty}

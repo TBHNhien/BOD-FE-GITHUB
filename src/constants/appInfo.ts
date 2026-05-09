@@ -1154,13 +1154,18 @@ const TAB_CONFIG = [
         label: "Đang hoạt động"
     },
     {
-        key: "paused",
-        label: "Tạm dừng"
-    },
-    {
-        key: "cancelled",
-        label: "Đã hủy"
+        key: "inactive",
+        label: "Ngừng hoạt động"
     }
+
+    // {
+    //     key: "paused",
+    //     label: "Tạm dừng"
+    // },
+    // {
+    //     key: "cancelled",
+    //     label: "Đã hủy"
+    // }
 ] as const;
 
 const TAB_RATING = [
