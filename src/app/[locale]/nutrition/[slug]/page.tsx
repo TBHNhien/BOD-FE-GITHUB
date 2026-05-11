@@ -18,10 +18,11 @@ import Content13 from '@/views/Nutrition/NutritionPages/Content13'
 import Content14 from '@/views/Nutrition/NutritionPages/Content14'
 import Content15 from '@/views/Nutrition/NutritionPages/Content15'
 import Content16 from '@/views/Nutrition/NutritionPages/Content16'
-import Content20 from '@/views/Nutrition/NutritionPages/Content20'
 import Content17 from '@/views/Nutrition/NutritionPages/Content17'
 import Content18 from '@/views/Nutrition/NutritionPages/Content18'
 import Content19 from '@/views/Nutrition/NutritionPages/Content19'
+import Content20 from '@/views/Nutrition/NutritionPages/Content20'
+import Content21 from '@/views/Nutrition/NutritionPages/Content21'
 
 type PageProps = {
   params: {
@@ -198,6 +199,14 @@ const routeConfig: Record<string, RouteItem> = {
       title: 'Trứng xào rau ngót – Món ăn thanh mát, giải nhiệt cho gia đình',
       description: 'Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn.',
       keywords: ['trứng xào rau ngót', 'món ăn gia đình', 'trứng gà Pinky Egg', 'món xào thanh mát', 'MebiFarm'],
+    },
+  },
+   'trung-xao-hanh-tay-mon-an-don-gian-thom-mem-de-lam-cho-bua-com-gia-dinh': {
+    component: Content21,
+    seo: {
+      title: 'Trứng xào hành tây – Món ăn đơn giản, thơm mềm, dễ làm cho bữa cơm gia đình',
+      description: 'Bí quyết làm món trứng xào hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu.',
+      keywords: ['trứng xào hành tây', 'món xào', 'dinh dưỡng', 'trứng xào', 'hành tây', 'cơm gia đình', 'Mebi Farm', 'trứng Pinky Egg'],
     },
   },
 }
