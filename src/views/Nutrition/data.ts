@@ -143,12 +143,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container19,
     slug: "nuoc-uong-co-that-su-anh-huong-den-chat-luong-trung",
   },
-  
-  // {
-  //   id: 20,
-  //   title: "Khởi Công Xây Dựng Trạm Trộn Thức Ăn Chăn Nuôi Mebi Farm",
-  //   description: "Khởi công trạm trộn thức ăn 10.000m² tại Bình Thuận – mắt xích chiến lược giúp Mebi Farm chủ động kiểm soát 100% nguồn dinh dưỡng sạch, đảm bảo chất lượng cho hệ thống 1,2 triệu gà đẻ trứng.",
-  //   image: appImages.bannr20i,
-  //   slug: "khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm",
-  // },
+  {
+    id: 20,
+    title: "Trứng xào rau ngót - Món ăn dân dã, thanh mát và dễ làm cho bữa cơm gia đình",
+    description: "Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn.",
+    image: appImages.nutri1Container20,
+    slug: "trung-xao-rau-ngot-mon-an-dan-da-thanh-mat-va-de-lam-cho-bua-com-gia-dinh",
+  },
 ];

@@ -18,6 +18,7 @@ import Content13 from '@/views/Nutrition/NutritionPages/Content13'
 import Content14 from '@/views/Nutrition/NutritionPages/Content14'
 import Content15 from '@/views/Nutrition/NutritionPages/Content15'
 import Content16 from '@/views/Nutrition/NutritionPages/Content16'
+import Content20 from '@/views/Nutrition/NutritionPages/Content20'
 import Content17 from '@/views/Nutrition/NutritionPages/Content17'
 import Content18 from '@/views/Nutrition/NutritionPages/Content18'
 import Content19 from '@/views/Nutrition/NutritionPages/Content19'
@@ -184,13 +185,21 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'nuoc-uong-co-that-su-anh-huong-den-chat-luong-trung': {
-  component: Content19,
-  seo: {
-    title: 'Nước uống của gà có ảnh hưởng đến chất lượng trứng không?',
-    description: 'Tìm hiểu vai trò của nước sạch trong chăn nuôi gà đẻ. Tại Mebi Farm, công nghệ lọc UF giúp loại bỏ vi khuẩn, giữ lại khoáng chất, tạo nên những quả trứng chất lượng cao.',
-    keywords: ['nước uống cho gà', 'công nghệ lọc UF', 'chất lượng trứng gà', 'Mebi Farm', 'chăm sóc gà đẻ trứng'],
+    component: Content19,
+    seo: {
+      title: 'Nước uống của gà có ảnh hưởng đến chất lượng trứng không?',
+      description: 'Tìm hiểu vai trò của nước sạch trong chăn nuôi gà đẻ. Tại Mebi Farm, công nghệ lọc UF giúp loại bỏ vi khuẩn, giữ lại khoáng chất, tạo nên những quả trứng chất lượng cao.',
+      keywords: ['nước uống cho gà', 'công nghệ lọc UF', 'chất lượng trứng gà', 'Mebi Farm', 'chăm sóc gà đẻ trứng'],
+    },
   },
-},
+  'trung-xao-rau-ngot-mon-an-dan-da-thanh-mat-va-de-lam-cho-bua-com-gia-dinh': {
+    component: Content20,
+    seo: {
+      title: 'Trứng xào rau ngót – Món ăn thanh mát, giải nhiệt cho gia đình',
+      description: 'Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn.',
+      keywords: ['trứng xào rau ngót', 'món ăn gia đình', 'trứng gà Pinky Egg', 'món xào thanh mát', 'MebiFarm'],
+    },
+  },
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
