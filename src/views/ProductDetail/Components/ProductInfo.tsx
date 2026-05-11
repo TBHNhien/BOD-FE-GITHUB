@@ -218,7 +218,7 @@ const ProductInfo = (props: Props) => {
                     <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
                         <Button
                             loading={isLoading}
-                            disabled={isLoading || maxQuantity <= 0}
+                            disabled={isLoading}
                             className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
                             onClick={onBack}
                         >
