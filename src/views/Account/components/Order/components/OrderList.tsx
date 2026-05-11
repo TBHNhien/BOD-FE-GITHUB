@@ -31,8 +31,7 @@ const OrderList = () => {
     page: 1,
     size: 5,
   });
-  const [loadingInitial, setLoadingInitial] = useState(true);
-  const [loadingFilter, setLoadingFilter] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [showFilterLoader, setShowFilterLoader] = useState(false);
   const [loadingOrderCode, setLoadingOrderCode] = useState<string | null>(null);
   const [urlLink, setUrlLink] = useState('');
@@ -53,20 +52,6 @@ const OrderList = () => {
     cancelled: 0,
     return: 0,
   });
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-
-    if (loadingFilter) {
-      timer = setTimeout(() => {
-        setShowFilterLoader(true);
-      }, 200);
-    } else {
-      setShowFilterLoader(false);
-    }
-
-    return () => clearTimeout(timer);
-  }, [loadingFilter]);
 
   const handleCopy = async (orderCode: string) => {
     try {
@@ -102,11 +87,7 @@ const OrderList = () => {
     const status = getStatusByTab(tab ?? activeTab);
 
     try {
-      if (isFilter) {
-        setLoadingFilter(true);
-      } else {
-        setLoadingInitial(true);
-      }
+      setIsLoading(true)
 
       const res = await orderApi.getOrderList(
         pagination.page,
@@ -136,16 +117,7 @@ const OrderList = () => {
     } catch (error) {
       console.log(error);
     } finally {
-      const elapsed = Date.now() - start;
-      const remain = Math.max(0, 300 - elapsed);
-
-      setTimeout(() => {
-        if (isFilter) {
-          setLoadingFilter(false);
-        } else {
-          setLoadingInitial(false);
-        }
-      }, remain);
+      setIsLoading(false);
     }
   };
   useEffect(() => {
@@ -289,7 +261,7 @@ const OrderList = () => {
 
           {ordersData.items.length > 0 ? (
             <div className="relative w-full p-4">
-              {showFilterLoader && (
+              {isLoading && (
                 <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
                   <Loader />
                 </div>
