@@ -556,6 +556,20 @@ import nutri2Content21 from "@/public/images/content/nutrition/blog21/content2.w
 import nutri1Container22 from "@/public/images/content/nutrition/blog22/container1.webp";
 import nutri2Container22 from "@/public/images/content/nutrition/blog22/container2.webp";
 import nutri3Container22 from "@/public/images/content/nutrition/blog22/container3.webp";
+import nutri1Container23 from "@/public/images/content/nutrition/blog23/container1.webp";
+import nutri2Container23 from "@/public/images/content/nutrition/blog23/container2.webp";
+import nutri1Container24 from "@/public/images/content/nutrition/blog24/container1.webp";
+import nutri2Container24 from "@/public/images/content/nutrition/blog24/container2.webp";
+import nutri1Container25 from "@/public/images/content/nutrition/blog25/container1.webp";
+import nutri2Container25 from "@/public/images/content/nutrition/blog25/container2.webp";
+import nutri3Container25 from "@/public/images/content/nutrition/blog25/container3.webp";
+import nutri1Container26 from "@/public/images/content/nutrition/blog26/container1.webp";
+import nutri2Container26 from "@/public/images/content/nutrition/blog26/container2.webp";
+import nutri3Container26 from "@/public/images/content/nutrition/blog26/container3.webp";
+import nutri4Container26 from "@/public/images/content/nutrition/blog26/container4.webp";
+import nutri1Container27 from "@/public/images/content/nutrition/blog27/container1.webp";
+import nutri2Container27 from "@/public/images/content/nutrition/blog27/container2.webp";
+import nutri3Container27 from "@/public/images/content/nutrition/blog27/container3.webp";
 import nutri1Container28 from "@/public/images/content/nutrition/blog28/container1.webp";
 import nutri2Container28 from "@/public/images/content/nutrition/blog28/container2.webp";
 
@@ -1128,8 +1142,23 @@ const appImages = {
     nutri1Container22,
     nutri2Container22,
     nutri3Container22,
+    nutri1Container23,
+    nutri2Container23,
+    nutri1Container24,
+    nutri2Container24,
+    nutri1Container25,
+    nutri2Container25,
+    nutri3Container25,
+    nutri1Container26,
+    nutri2Container26,
+    nutri3Container26,
+    nutri4Container26,
+    nutri1Container27,
+    nutri2Container27,
+    nutri3Container27,
     nutri1Container28,
     nutri2Container28
+    
 }
 
 const appVideo = {

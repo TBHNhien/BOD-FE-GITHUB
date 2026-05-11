@@ -75,9 +75,9 @@ const Content22 = () => {
             <div className="my-2 flex w-full justify-center">
               <Image
                 src={appImages.nutri1Container22}
-                alt="Chất lượng trứng bắt đầu từ khẩu phần ăn"
-                width={711}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 1"
+                width={576}
+                height={324}
                 className="rounded-lg object-cover"
               />
             </div>
@@ -93,7 +93,7 @@ const Content22 = () => {
               trứng?
             </h2>
 
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               Độ chắc của vỏ trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -107,7 +107,7 @@ const Content22 = () => {
               <li>Khó bảo quản trong quá trình vận chuyển</li>
             </ul>
 
-            <h3 className="text-md mt-4 font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               Độ sánh của lòng trắng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -141,9 +141,9 @@ const Content22 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container22}
-                alt="Thức ăn cung cấp dinh dưỡng cho quá trình tạo trứng"
-                width={711}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 2"
+                width={576}
+                height={324}
                 className="rounded-lg"
               />
             </div>
@@ -164,9 +164,9 @@ const Content22 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri3Container22}
-                alt="Nguyên liệu thực vật trong chăn nuôi"
-                width={613}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 3"
+                width={576}
+                height={324}
                 className="rounded-lg"
               />
             </div>
