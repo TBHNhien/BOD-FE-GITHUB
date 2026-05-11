@@ -18,6 +18,7 @@ import Content13 from '@/views/Nutrition/NutritionPages/Content13'
 import Content14 from '@/views/Nutrition/NutritionPages/Content14'
 import Content15 from '@/views/Nutrition/NutritionPages/Content15'
 import Content16 from '@/views/Nutrition/NutritionPages/Content16'
+import Content21 from '@/views/Nutrition/NutritionPages/Content21'
 
 type PageProps = {
   params: {
@@ -162,6 +163,14 @@ const routeConfig: Record<string, RouteItem> = {
       title: 'Gà hậu bị là gì? Tầm quan trọng đối với chất lượng trứng',
       description: 'Tìm hiểu giai đoạn gà hậu bị – nền móng quyết định sức khỏe đàn gà và chất lượng trứng đồng đều tại Mebi Farm.',
       keywords: ['gà hậu bị', 'quy trình chăn nuôi', 'Mebi Farm', 'trứng chất lượng cao'],
+    },
+  },
+  'trung-xao-hanh-tay-mon-an-don-gian-thom-mem-de-lam-cho-bua-com-gia-dinh': {
+    component: Content21,
+    seo: {
+      title: 'Trứng xào hành tây – Món ăn đơn giản, thơm mềm, dễ làm cho bữa cơm gia đình',
+      description: 'Bí quyết làm món trứng xào hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu.',
+      keywords: ['trứng xào hành tây', 'món xào', 'dinh dưỡng', 'trứng xào', 'hành tây', 'cơm gia đình', 'Mebi Farm', 'trứng Pinky Egg'],
     },
   },
   

@@ -150,4 +150,11 @@ export const blogMockDataNutrition: BlogItem[] = [
   //   image: appImages.bannr20i,
   //   slug: "khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm",
   // },
+   {
+    id: 21,
+    title: "Trứng chiên hành tây – món ăn quen thuộc, dễ làm nhưng vẫn đủ dinh dưỡng cho bữa cơm gia đình",
+    description: "Khám phá bí quyết làm món trứng chiên hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu.",
+    image: appImages.nutri1Content21,
+    slug: "trung-xao-hanh-tay-mon-an-don-gian-thom-mem-de-lam-cho-bua-com-gia-dinh",
+  },
 ];
