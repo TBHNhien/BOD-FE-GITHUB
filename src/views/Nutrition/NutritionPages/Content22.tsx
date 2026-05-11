@@ -93,7 +93,7 @@ const Content22 = () => {
               trứng?
             </h2>
 
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               Độ chắc của vỏ trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -107,7 +107,7 @@ const Content22 = () => {
               <li>Khó bảo quản trong quá trình vận chuyển</li>
             </ul>
 
-            <h3 className="text-md mt-4 font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               Độ sánh của lòng trắng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">

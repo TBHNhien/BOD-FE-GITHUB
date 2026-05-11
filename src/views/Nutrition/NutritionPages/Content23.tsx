@@ -99,7 +99,7 @@ const Content23 = () => {
               2. Sức khỏe gà mẹ ảnh hưởng đến những yếu tố nào?
             </h2>
 
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               2.1. Độ dày và độ chắc của vỏ trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -128,7 +128,7 @@ const Content23 = () => {
               nguồn cung bên ngoài.
             </p>
 
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               2.2. Độ sánh của lòng trắng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -147,7 +147,7 @@ const Content23 = () => {
               định theo thời gian.
             </p>
 
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               2.3. Màu sắc và độ dẻo của lòng đỏ
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -181,7 +181,7 @@ const Content23 = () => {
               nước uống - môi trường được quản lý chặt chẽ từ đầu vào đến thành
               phẩm.
             </p>
-            <h3 className="text-md font-bold md:text-xl">
+            <h3 className="text-base font-bold md:text-xl">
               2.4. Hàm lượng dinh dưỡng trong trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -280,7 +280,7 @@ const Content23 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
