@@ -18,6 +18,7 @@ import Content13 from '@/views/Nutrition/NutritionPages/Content13'
 import Content14 from '@/views/Nutrition/NutritionPages/Content14'
 import Content15 from '@/views/Nutrition/NutritionPages/Content15'
 import Content16 from '@/views/Nutrition/NutritionPages/Content16'
+import Content20 from '@/views/Nutrition/NutritionPages/Content20'
 
 type PageProps = {
   params: {
@@ -164,6 +165,14 @@ const routeConfig: Record<string, RouteItem> = {
       keywords: ['gà hậu bị', 'quy trình chăn nuôi', 'Mebi Farm', 'trứng chất lượng cao'],
     },
   },
+  'trung-xao-rau-ngot-mon-an-dan-da-thanh-mat-va-de-lam-cho-bua-com-gia-dinh': {
+    component: Content20,
+    seo: {
+      title: 'Trứng xào rau ngót – Món ăn thanh mát, giải nhiệt cho gia đình',
+      description: 'Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn.',
+      keywords: ['trứng xào rau ngót', 'món ăn gia đình', 'trứng gà Pinky Egg', 'món xào thanh mát', 'MebiFarm'],
+    },
+  }
   
 }
 
