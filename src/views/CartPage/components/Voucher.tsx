@@ -52,7 +52,7 @@ const VoucherCart = (props: Props) => {
     return (
         <div className='w-full rounded-[8px] flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]'>
             <div className='px-4 py-3 border-b'>
-                <h3 className='text-base leading-6 text-[#0A0A0A] font-bold'>Mã giảm giá</h3>
+                <h3 className='text-sm leading-5 md:text-base md:leading-6 text-[#0A0A0A] font-bold'>Mã giảm giá</h3>
             </div>
             <Form {...form}>
                 <div className="flex items-start gap-2 px-4 py-3">
@@ -88,7 +88,7 @@ const VoucherCart = (props: Props) => {
                         type="button"
                         onClick={form.handleSubmit(onSubmit)}
                         variant="outline"
-                        className="h-8 md:h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
+                        className="h-8 w-[79px] md:w-[87px] md:h-10 px-4 py-2 btn-hover-glow rounded-[8px] border-[#EB5E25] text-[#EB5E25] hover:text-[#EB5E25] hover:bg-transparent"
                     >
                         Áp dụng
                     </Button>
