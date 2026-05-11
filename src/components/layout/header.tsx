@@ -233,8 +233,8 @@ export default function Header() {
                 }
               </div>
             </div>
-            <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-              <div className="flex gap-1 items-center text-sm min-w-0">
+            <div className="w-full px-4 py-2 md:px-10 border-b border-[#E5E5E5]">
+              <div className="flex gap-1 items-center text-sm min-w-0 py-1">
                 <div className="w-[16px] h-[16px] shrink-0">
                   <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                 </div>
@@ -244,20 +244,22 @@ export default function Header() {
                     <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
                       {displayAddress.fullAddress || ""}
                     </h4>
-                    <Button
+                    <button
+                      type="button"
                       onClick={handleShowUpdateAddressModal}
-                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
                     >
                       Thay đổi
-                    </Button>
+                    </button>
                   </>
                 ) : (
-                  <Button
+                  <button
+                    type="button"
                     onClick={handleShowAddressModal}
-                    className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                    className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
                   >
                     Thêm địa chỉ
-                  </Button>
+                  </button>
                 )}
               </div>
             </div>
@@ -408,8 +410,8 @@ export default function Header() {
                 </div>
               </div>
             </div>
-              <div className="w-full max-w-[1280px] mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2">
-                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 h-[44px]">
+              <div className="w-full max-w-[1280px] mx-auto px-3 py-2 md:px-3 lg:px-10 xl:px-3 sm:py-3 lg:py-[9px]">
+                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 py-1">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}
@@ -424,7 +426,7 @@ export default function Header() {
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                       >
                         Thay đổi
                       </Button>
@@ -432,7 +434,7 @@ export default function Header() {
                   ) : (
                     <Button
                       onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                     >
                       Thêm địa chỉ
                     </Button>
