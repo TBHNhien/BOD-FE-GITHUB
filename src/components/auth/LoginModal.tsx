@@ -147,8 +147,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   className="space-y-4"
                 >
                   {msgError && (
-                    <div className="h-[64px] flex items-start gap-3 border border-[#E5E5E5] bg-white px-4 py-3 rounded-[10px] shadow-sm">
-                      <XCircle size={16} className="!text-[#DC2626] shrink-0" />
+                    <div className="h-fit flex items-start gap-3 border border-[#E5E5E5] bg-white px-4 py-3 rounded-[10px] shadow-sm">
+                      <XCircle size={16} className="!text-[#DC2626] shrink-0 mt-[1px]" />
                       <p className="text-[#DC2626] text-sm leading-5">
                         {msgError}
                       </p>

@@ -4,6 +4,7 @@ import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRe
 import Cookies from "js-cookie";
 import { AppDispatch } from "../../store";
 import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
+import { ERROR_CODE } from "@/constants/error";
 
 const attachRankToUser = (user: User, rankData?: Rank | null): User => {
   if (!rankData) return user;
@@ -42,8 +43,10 @@ export const loginUser = (data) => {
             }
             dispatch(setAuth({user, token, isRemember}));
             return true;
-        } catch(e) {
-            const errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
+        } catch(e) {             
+            const errorMsg = e?.errorCode === ERROR_CODE.FORBIDDEN
+              ? 'Tài khoản của bạn đã bị vô hiệu hóa'
+              : 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
