@@ -19,6 +19,9 @@ import Content14 from '@/views/Nutrition/NutritionPages/Content14'
 import Content15 from '@/views/Nutrition/NutritionPages/Content15'
 import Content16 from '@/views/Nutrition/NutritionPages/Content16'
 import Content20 from '@/views/Nutrition/NutritionPages/Content20'
+import Content17 from '@/views/Nutrition/NutritionPages/Content17'
+import Content18 from '@/views/Nutrition/NutritionPages/Content18'
+import Content19 from '@/views/Nutrition/NutritionPages/Content19'
 
 type PageProps = {
   params: {
@@ -165,6 +168,30 @@ const routeConfig: Record<string, RouteItem> = {
       keywords: ['gà hậu bị', 'quy trình chăn nuôi', 'Mebi Farm', 'trứng chất lượng cao'],
     },
   },
+  'moi-truong-nuoi-an-toan-tao-nhung-qua-trung-dang-tin': {
+  component: Content17,
+    seo: {
+      title: 'Môi trường nuôi an toàn tạo nên những quả trứng đáng tin cậy',
+      description: 'Khám phá cách Mebi Farm áp dụng an toàn sinh học và kiểm soát môi trường nuôi để đảm bảo chất lượng trứng ổn định, vỏ dày và lòng đỏ giàu dinh dưỡng.',
+      keywords: ['an toàn sinh học', 'quy trình nuôi gà sạch', 'Mebi Farm', 'chất lượng trứng ổn định', 'môi trường nuôi an toàn'],
+    },
+  },
+  'moi-truong-song-cua-ga-anh-huong-nhu-nao-den-trung': {
+  component: Content18,
+    seo: {
+      title: 'Môi trường sống của gà ảnh hưởng thế nào đến chất lượng trứng?',
+      description: 'Khám phá cách Mebi Farm kiểm soát nhiệt độ, âm thanh và ánh sáng để giúp đàn gà không bị stress, đảm bảo trứng luôn tươi ngon và giàu dinh dưỡng.',
+      keywords: ['môi trường nuôi gà', 'giảm stress cho gà', 'chất lượng trứng Mebi Farm', 'trứng gà sạch', 'dinh dưỡng trứng gà' ],
+    },
+  },
+  'nuoc-uong-co-that-su-anh-huong-den-chat-luong-trung': {
+    component: Content19,
+    seo: {
+      title: 'Nước uống của gà có ảnh hưởng đến chất lượng trứng không?',
+      description: 'Tìm hiểu vai trò của nước sạch trong chăn nuôi gà đẻ. Tại Mebi Farm, công nghệ lọc UF giúp loại bỏ vi khuẩn, giữ lại khoáng chất, tạo nên những quả trứng chất lượng cao.',
+      keywords: ['nước uống cho gà', 'công nghệ lọc UF', 'chất lượng trứng gà', 'Mebi Farm', 'chăm sóc gà đẻ trứng'],
+    },
+  },
   'trung-xao-rau-ngot-mon-an-dan-da-thanh-mat-va-de-lam-cho-bua-com-gia-dinh': {
     component: Content20,
     seo: {
@@ -172,8 +199,7 @@ const routeConfig: Record<string, RouteItem> = {
       description: 'Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn.',
       keywords: ['trứng xào rau ngót', 'món ăn gia đình', 'trứng gà Pinky Egg', 'món xào thanh mát', 'MebiFarm'],
     },
-  }
-  
+  },
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
