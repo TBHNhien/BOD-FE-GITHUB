@@ -290,7 +290,7 @@ const CreateRecurringOrderModal = ({
                       Quay lại
                     </button>
                     <button
-                      className="h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="flex items-center justify-center gap-2 h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
                       onClick={() => {
                         if (recurringInfo) {
                           onSubmitOrder(buildPayload(recurringInfo))
