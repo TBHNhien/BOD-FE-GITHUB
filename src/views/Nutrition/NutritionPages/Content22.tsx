@@ -75,9 +75,9 @@ const Content22 = () => {
             <div className="my-2 flex w-full justify-center">
               <Image
                 src={appImages.nutri1Container22}
-                alt="Chất lượng trứng bắt đầu từ khẩu phần ăn"
-                width={711}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 1"
+                width={576}
+                height={324}
                 className="rounded-lg object-cover"
               />
             </div>
@@ -141,9 +141,9 @@ const Content22 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container22}
-                alt="Thức ăn cung cấp dinh dưỡng cho quá trình tạo trứng"
-                width={711}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 2"
+                width={576}
+                height={324}
                 className="rounded-lg"
               />
             </div>
@@ -164,9 +164,9 @@ const Content22 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri3Container22}
-                alt="Nguyên liệu thực vật trong chăn nuôi"
-                width={613}
-                height={400}
+                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 3"
+                width={576}
+                height={324}
                 className="rounded-lg"
               />
             </div>
