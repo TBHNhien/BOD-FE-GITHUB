@@ -176,7 +176,7 @@ const Content22 = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 rounded-xl bg-[#F5F5F5] p-4 md:gap-4 md:p-6">
+          <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Kết luận
             </h2>
