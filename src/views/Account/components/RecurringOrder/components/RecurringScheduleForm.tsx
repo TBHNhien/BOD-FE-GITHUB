@@ -65,9 +65,13 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                   }}
                   onChange={(e) => {
                     const valStr = e.target.value
-                    if (!valStr) return field.onChange('')
-                    const val = parseInt(valStr, 10)
-                    field.onChange(isNaN(val) ? '' : val)
+                    if (!valStr) {
+                      field.onChange('')
+                    } else {
+                      const val = parseInt(valStr, 10)
+                      field.onChange(isNaN(val) ? '' : val)
+                    }
+                    form.clearErrors('interval')
                   }}
                   placeholder="Nhập chu kỳ lặp lại (VD: 1, 2, 3...)"
                   className="h-10 rounded-[8px] border-[#E5E5E5] text-[#0A0A0A] placeholder:text-[#737373] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
@@ -88,6 +92,7 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
               <Select
                 onValueChange={(value) => {
                   field.onChange(value)
+                  form.clearErrors('frequency')
                   if (value === FrequencyEnum.Daily) {
                     form.setValue('theseDays', [
                       DayEnum.MONDAY,
@@ -97,9 +102,9 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                       DayEnum.FRIDAY,
                       DayEnum.SATURDAY,
                       DayEnum.SUNDAY,
-                    ])
+                    ], { shouldValidate: true })
                   } else {
-                    form.setValue('theseDays', [])
+                    form.setValue('theseDays', [], { shouldValidate: true })
                   }
                 }}
                 value={field.value}
@@ -172,7 +177,10 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                     label: `Ngày ${i + 1}`,
                     value: (i + 1).toString(),
                   }))}
-                  onValueChange={field.onChange}
+                  onValueChange={(val) => {
+                    field.onChange(val)
+                    if (val && val.length > 0) form.clearErrors('theseDays')
+                  }}
                   defaultValue={field.value}
                   placeholder="Chọn ngày"
                   className=""
@@ -181,7 +189,10 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                 <ToggleGroup
                   type="multiple"
                   value={field.value}
-                  onValueChange={field.onChange}
+                  onValueChange={(val) => {
+                    field.onChange(val)
+                    if (val && val.length > 0) form.clearErrors('theseDays')
+                  }}
                   className="flex flex-wrap items-center justify-start gap-2"
                 >
                   {[
@@ -218,7 +229,10 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
               Vào giờ<span className="text-[#DC2626]">*</span>
             </label>
             <Select
-              onValueChange={(val) => field.onChange(Number(val))}
+              onValueChange={(val) => {
+                field.onChange(Number(val))
+                form.clearErrors('theseHours')
+              }}
               value={field.value?.toString()}
             >
               <FormControl>
@@ -264,9 +278,13 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                 }}
                 onChange={(e) => {
                   const valStr = e.target.value
-                  if (valStr === '') return field.onChange(0)
-                  const val = parseInt(valStr, 10)
-                  field.onChange(isNaN(val) ? 0 : val > 59 ? 59 : val)
+                  if (valStr === '') {
+                    field.onChange(0)
+                  } else {
+                    const val = parseInt(valStr, 10)
+                    field.onChange(isNaN(val) ? 0 : val > 59 ? 59 : val)
+                  }
+                  form.clearErrors('theseMinutes')
                 }}
                 className="h-10 rounded-[8px] border-[#E5E5E5] text-[#0A0A0A] placeholder:text-[#737373] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
               />
