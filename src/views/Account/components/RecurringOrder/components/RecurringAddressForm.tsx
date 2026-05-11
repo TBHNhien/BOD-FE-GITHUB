@@ -140,7 +140,7 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                   if (!selectedCityId) return
                   setIsWardOpen((prev) => !prev)
                 }}
-                className={`h-10 w-full rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
+                className={`text-[14px] h-10 w-full rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
                   fieldState.error ? 'border-red-500' : 'border-[#E5E5E5]'
                 } ${!selectedCityId ? 'bg-gray-100 text-gray-400' : 'bg-white text-[#0A0A0A]'}`}
               >
@@ -237,7 +237,6 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                       setMapSearchValue(e.target.value)
                     }}
                     maxLength={255}
-                    disabled={!selectedCityId || !selectedWard}
                     placeholder="Số nhà, tên đường..."
                     className={`h-10 rounded-[8px] pl-9 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                       ${fieldState.error ? 'border-red-500' : 'border-[#E5E5E5]'}`}
@@ -248,10 +247,49 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                   province={form.watch('city')}
                   ward={form.watch('ward')}
                   height={300}
-                  disabled={!selectedCityId || !selectedWard}
-                  onSelect={({ lat, lng, fullAddress }) => {
+                  onSelect={({ lat, lng, fullAddress, province, ward }) => {
                     field.onChange(fullAddress)
                     setMapSearchValue(fullAddress)
+
+                    if (province) {
+                      const matchedProvince = provinces.find(
+                        (item) =>
+                          String(item.code) === String(province.id) ||
+                          item.name.toLowerCase() === province.name?.toLowerCase() ||
+                          item.name.toLowerCase() === province.fullName?.toLowerCase()
+                      )
+
+                      if (matchedProvince) {
+                        form.setValue('city', matchedProvince.name, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                        setSelectedCityId(matchedProvince.id)
+                      }
+                    }
+
+                    if (ward) {
+
+                      const matchedWard = wards.find(
+                        (item) =>
+                          String(item.code) === String(ward.id) ||
+                          item.name.toLowerCase() === ward.name?.toLowerCase() ||
+                          item.name.toLowerCase() === ward.fullName?.toLowerCase()
+                      )
+
+                      if (matchedWard) {
+                        form.setValue('ward', matchedWard.name, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      } else {
+                        const wardName = ward.name || ward.fullName || ''
+                        form.setValue('ward', wardName, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                    }
                   }}
                 />
               </div>

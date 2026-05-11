@@ -139,7 +139,7 @@ const CreateRecurringOrderModal = ({
             exit={{ opacity: 0 }}
           >
             <div className="relative flex max-h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-[10px] bg-white shadow-lg">
-              <div className="p-6">
+              <div className="md:p-6 p-4">
                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                   {title}
                 </h3>
@@ -151,7 +151,7 @@ const CreateRecurringOrderModal = ({
                 </button>
               </div>
 
-              <div className="flex-1 overflow-x-hidden overflow-y-auto px-6 pb-2">
+              <div className="flex-1 overflow-x-hidden overflow-y-auto md:px-6 px-4 pb-2">
                 <div className="w-full">
                   <RecurringOrdersTimeLine
                     status={currentStep as RecurringOrderEnum}
@@ -241,11 +241,11 @@ const CreateRecurringOrderModal = ({
                 </div>
               </div>
 
-              <div className="border-t border-[#E5E5E5] px-6 py-2">
+              <div className="border-t border-[#E5E5E5] px-6">
                 {currentStep === RecurringOrderEnum.PICK_UP && (
-                  <div className="flex items-center justify-between">
+                  <div className="md:h-[70px] h-[55px] flex items-center justify-between">
                     <button
-                      className="rounded-lg bg-[#EB5E25] px-8 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="h-10 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={!totalPrice}
                       onClick={() =>
                         setCurrentStep(RecurringOrderEnum.INFORMATION)
@@ -254,19 +254,19 @@ const CreateRecurringOrderModal = ({
                       Tiếp tục
                     </button>
                     <div className="flex flex-col text-right">
-                      <span className="text-sm font-medium text-[#737373]">
+                      <span className="text-sm font-medium text-[#737373] leading-5">
                         Tạm tính
                       </span>
-                      <span className="text-lg font-bold text-[#EB5E25]">
+                      <span className="text-lg font-bold text-[#EB5E25] leading-7">
                         {formatPrice(totalPrice)}
                       </span>
                     </div>
                   </div>
                 )}
                 {currentStep === RecurringOrderEnum.INFORMATION && (
-                  <div className="flex items-center justify-between">
+                  <div className="md:h-[70px] h-[55px] flex items-center justify-between">
                     <button
-                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
+                      className="h-10 w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A]"
                       onClick={() => setCurrentStep(0)}
                     >
                       Quay lại
@@ -274,23 +274,23 @@ const CreateRecurringOrderModal = ({
                     <button
                       type="submit"
                       form="recurring-info-form"
-                      className="w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
+                      className="h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
                     >
                       Tiếp tục
                     </button>
                   </div>
                 )}
                 {currentStep === RecurringOrderEnum.CONFIRMATION && (
-                  <div className="flex items-center justify-between">
+                  <div className="md:h-[70px] h-[55px] flex items-center justify-between">
                     <button
-                      className="w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="h-10 w-fit rounded-lg border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-50"
                       onClick={() => setCurrentStep(1)}
                       disabled={isSubmitting}
                     >
                       Quay lại
                     </button>
                     <button
-                      className="flex w-fit items-center gap-2 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
                       onClick={() => {
                         if (recurringInfo) {
                           onSubmitOrder(buildPayload(recurringInfo))
