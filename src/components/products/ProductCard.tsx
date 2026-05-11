@@ -10,6 +10,7 @@ import ProductTags from "./ProductTags";
 import { useIsMobile } from "@/hook/useIsMobile";
 import Image from "next/image";
 import QuantitySelector from "./QuantitySelector";
+import { showCustomToast } from "@/components/toast/CustomToast";
 interface Props {
     showTag?: boolean;
     showSeeMore?: boolean;
@@ -86,10 +87,17 @@ const ProductCard = (props: Props) => {
         e.preventDefault();
         setQuantities(prev => {
             const current = prev[item.id] || 0;
-            if (onQuantityChange) {
-                onQuantityChange(item, current + quantity);
+            const newQty = current + quantity;
+
+            if (quantity > 0 && newQty > item.stockQuantity) {
+                showCustomToast({ message: "Số lượng sản phầm đã đạt giới hạn tồn kho", type: 'error' });
+                return prev;
             }
-            return { ...prev, [item.id]: current + quantity };
+
+            if (onQuantityChange) {
+                onQuantityChange(item, newQty);
+            }
+            return { ...prev, [item.id]: newQty };
         });
     };
 
