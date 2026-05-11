@@ -358,18 +358,6 @@ const News = () => {
             </div>
           </div>
         </div>
-        <Button 
-          className='w-[225px] md:hidden bg-[#F5F5F5] shadow-xs mx-4 mb-4 px-2 py-4 flex gap-2 rounded-[8px] hover:bg-[#F5F5F5]'
-          onClick={handleBackToList}
-        >
-          <Image 
-            src={appImages.iconBack}
-            alt='icon-back'
-            width={16}
-            height={16}
-          />
-          <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
-        </Button>
       </div>
       <SpinLoader visible={showLoader} text="Mebifarm" />
 
