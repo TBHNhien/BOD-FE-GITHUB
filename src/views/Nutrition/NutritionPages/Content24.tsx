@@ -131,7 +131,7 @@ const Content24 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Một môi trường được kiểm soát tốt sẽ:
             </p>
-            <ul className="ml-4 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>Hạn chế nguy cơ nhiễm chéo từ các nguồn bệnh bên ngoài</li>
               <li>
                 Giảm tác động tiêu cực từ sự thay đổi thất thường của thời tiết
@@ -154,7 +154,7 @@ const Content24 = () => {
               Một quả trứng sau khi được thu hoạch sẽ tiếp tục chịu ảnh hưởng từ
               các yếu tố vận hành kỹ thuật:
             </p>
-            <ul className="ml-4 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>Thời gian lưu trữ</li>
               <li>Cách xử lý và phân loại</li>
               <li>Điều kiện đóng gói</li>
