@@ -532,16 +532,18 @@ const Checkout = () => {
               <div className="w-full flex gap-3 items-start">
                 <div className="flex-1 flex flex-col gap-5 mt-3">
                   <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                    <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+                    <div className="grid md:grid-cols-[1fr_284px] items-center border-b p-4">
                       <h3 className="font-bold text-base text-black">
                         Sản phẩm ({currentProducts.length})
                       </h3>
-                      <h3 className="hidden md:block text-base text-[#737373] text-center">
-                        Số lượng
-                      </h3>
-                      <h3 className="hidden md:block text-base text-[#737373] text-right">
-                        Thành tiền
-                      </h3>
+                      <div className='grid grid-cols-[120px_84px_32px] gap-6'>
+                        <h3 className="hidden md:block text-base text-[#737373] text-center">
+                          Số lượng
+                        </h3>
+                        <h3 className="hidden md:block text-base text-[#737373] text-right">
+                          Thành tiền
+                        </h3>
+                      </div>
                     </div>
 
                     <div className="flex flex-col gap-4 px-3 py-4">

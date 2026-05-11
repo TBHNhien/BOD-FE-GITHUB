@@ -169,15 +169,17 @@ const Cart = () => {
   return (
     <>
       <div className='bg-[#FFF8F5] w-full py-3'>
-        <div className={`container-page py-3 ${data.products.length > 0 ? '' : 'min-h-[40vh]'} flex flex-col gap-2`}>
+        <div className={`container-page xl1440:px-0 py-3 ${data.products.length > 0 ? '' : 'min-h-[40vh]'} flex flex-col gap-2`}>
           <Breadcrumb />
           {data.products.length > 0 ? (
-            <div className='w-full flex flex-col md:flex-row gap-3 items-start'>
-              <div className="flex-1 mt-3  bg-white w-full md:w-full rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+            <div className='w-full flex flex-col md:flex-row gap-6 items-start'>
+              <div className="flex-1 mt-3 bg-white w-full rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+                <div className="grid md:grid-cols-[1fr_284px] items-center border-b p-4 ">
                   <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
-                  <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
-                  <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
+                  <div className='grid grid-cols-[120px_84px_32px] gap-6'>
+                    <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
+                    <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
+                  </div>
                 </div>
                 <div className="flex flex-col px-4 py-3 gap-4">
                   {data?.products?.map((item) => (
@@ -193,7 +195,7 @@ const Cart = () => {
                   ))}
                 </div>
               </div>
-              <div className='w-full md:w-[31.3%] mt-3 flex flex-col gap-4 md:gap-6'>
+              <div className='w-full  md:max-w-[400px] mt-3 flex flex-col gap-4 md:gap-6'>
                 <VoucherCart 
                   onOpenModal={() => setIsVoucherOpen(true)}
                   onAddVoucher={handleAddVoucher}
