@@ -24,9 +24,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
   const searchParam = useSearchParams()
   const initialTab = (searchParam.get('recurringOrderTab') as TabKey) || 'all'
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab)
-  const [loadingInitial, setLoadingInitial] = useState(true);
-  const [loadingFilter, setLoadingFilter] = useState(false);
-  const [showFilterLoader, setShowFilterLoader] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const isFirstRender = useRef(true);
   const [recurringOrdersData, setRecurringOrdersData] = useState<RecurringOrderListInterface | undefined>(undefined);
   const [pagination, setPagination] = useState({
@@ -53,20 +51,6 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
       })
     }
   }
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-
-    if (loadingFilter) {
-      timer = setTimeout(() => {
-        setShowFilterLoader(true);
-      }, 200);
-    } else {
-      setShowFilterLoader(false);
-    }
-
-    return () => clearTimeout(timer);
-  }, [loadingFilter]);
   
   const handlePageChange = (nextPage: number) => {
     setPagination(prev => ({ ...prev, page: nextPage }));
@@ -93,7 +77,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
           message: 'Đã cập nhật đơn hàng định kỳ',
           type: 'success',
         })
-        await fetchRecurringOrders(false)
+        await fetchRecurringOrders()
       }
     } catch (error) {
       showCustomToast({
@@ -103,14 +87,10 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
     }
   }
 
-  const fetchRecurringOrders = async(isFilter: boolean = false) => {
+  const fetchRecurringOrders = async() => {
     const start = Date.now();
     try{
-      if (isFilter) {
-        setLoadingFilter(true);
-      } else {
-        setLoadingInitial(true);
-      }
+      setIsLoading(true)
 
       const params ={
         Page: pagination.page,
@@ -135,16 +115,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
     }catch(err:any){
       console.log(" error:", err);
     }finally{
-      const elapsed = Date.now() - start;
-      const remain = Math.max(0, 300 - elapsed);
-
-      setTimeout(() => {
-        if (isFilter) {
-          setLoadingFilter(false);
-        } else {
-          setLoadingInitial(false);
-        }
-      }, remain);
+      setIsLoading(false);
     }
   }
   
@@ -153,10 +124,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
   }, [searchCode]);
 
   useEffect(()=>{
-    fetchRecurringOrders(!isFirstRender.current)
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-    }
+    fetchRecurringOrders()
   },[activeTab, pagination.page, searchCode])
 
   return (
@@ -170,13 +138,13 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
       </div>
       
       <div className="relative flex min-h-[200px] w-full flex-col gap-4">
-        {(loadingInitial || showFilterLoader) && (
+        {isLoading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-[1px]">
             <Loader />
           </div>
         )}
 
-        {recurringOrdersData?.items?.length === 0 && !loadingInitial && !showFilterLoader ? (
+        {recurringOrdersData?.items?.length === 0 && !isLoading ? (
           <div className='w-full flex flex-col items-center justify-center gap-4 py-[80px] lg:py-0'>
             <Image src={appImages.myOrderEmpty} alt="Shopping" className='w-[120px] h-[120px] object-contain' />
             <div className='flex-col items-center justify-center flex'>
