@@ -549,6 +549,24 @@ import nutri2Container18 from "@/public/images/content/nutrition/blog18/containe
 import nutriBanner19 from "@/public/images/content/nutrition/blog19/banner.webp";
 import nutri1Container19 from "@/public/images/content/nutrition/blog19/container1.webp";
 import nutri2Container19 from "@/public/images/content/nutrition/blog19/container2.webp";
+import nutri1Container20 from "@/public/images/content/nutrition/blog20/container1.webp";
+import nutri2Container20 from "@/public/images/content/nutrition/blog20/container2.webp";
+import nutri1Content21 from "@/public/images/content/nutrition/blog21/content1.webp";
+import nutri2Content21 from "@/public/images/content/nutrition/blog21/content2.webp";
+import nutri1Container22 from "@/public/images/content/nutrition/blog22/container1.webp";
+import nutri2Container22 from "@/public/images/content/nutrition/blog22/container2.webp";
+import nutri3Container22 from "@/public/images/content/nutrition/blog22/container3.webp";
+import nutri1Container23 from "@/public/images/content/nutrition/blog23/container1.webp";
+import nutri2Container23 from "@/public/images/content/nutrition/blog23/container2.webp";
+import nutri1Container24 from "@/public/images/content/nutrition/blog24/container1.webp";
+import nutri2Container24 from "@/public/images/content/nutrition/blog24/container2.webp";
+import nutri1Container25 from "@/public/images/content/nutrition/blog25/container1.webp";
+import nutri2Container25 from "@/public/images/content/nutrition/blog25/container2.webp";
+import nutri3Container25 from "@/public/images/content/nutrition/blog25/container3.webp";
+import nutri1Container26 from "@/public/images/content/nutrition/blog26/container1.webp";
+import nutri2Container26 from "@/public/images/content/nutrition/blog26/container2.webp";
+import nutri3Container26 from "@/public/images/content/nutrition/blog26/container3.webp";
+import nutri4Container26 from "@/public/images/content/nutrition/blog26/container4.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1112,7 +1130,24 @@ const appImages = {
     nutriBanner19,
     nutri1Container19,
     nutri2Container19,
-    
+    nutri1Container20,
+    nutri2Container20,
+    nutri1Content21,
+    nutri2Content21,
+    nutri1Container22,
+    nutri2Container22,
+    nutri3Container22,
+    nutri1Container23,
+    nutri2Container23,
+    nutri1Container24,
+    nutri2Container24,
+    nutri1Container25,
+    nutri2Container25,
+    nutri3Container25,
+    nutri1Container26,
+    nutri2Container26,
+    nutri3Container26,
+    nutri4Container26,
 
 }
 

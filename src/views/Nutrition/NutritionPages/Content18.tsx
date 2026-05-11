@@ -107,7 +107,7 @@ const Content18 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nhờ đó, trứng đạt được chất lượng đồng đều:
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
                 <span className="font-bold">Vỏ trứng chắc và dày hơn</span>, ít
                 nứt vỡ
@@ -138,7 +138,7 @@ const Content18 = () => {
               Tại Mebi Farm, mọi yếu tố đều được kiểm soát để hạn chế tối đa các
               tác nhân gây stress:
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>Nhiệt độ được duy trì ổn định</li>
               <li>Hệ thống thông gió giúp không khí luôn trong lành</li>
               <li>Ánh sáng được điều chỉnh phù hợp</li>
@@ -172,7 +172,7 @@ const Content18 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Điều này có thể dẫn đến:
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>Gà đẻ ít hơn hoặc gián đoạn chu kỳ đẻ</li>
               <li>Vỏ trứng mỏng, dễ nứt</li>
               <li>Lòng trắng loãng hơn</li>
