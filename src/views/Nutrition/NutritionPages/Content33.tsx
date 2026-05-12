@@ -231,7 +231,7 @@ const Content33 = () => {
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              <span className="font-bold">Pinkky Egg</span>được kiểm soát chặt
+              <span className="font-bold">Pinkky Egg </span>được kiểm soát chặt
               chẽ từ nguồn nuôi đến khâu phân phối, mang đến những quả trứng
               tươi sạch, dễ chế biến và phù hợp với nhiều nhu cầu dinh dưỡng
               khác nhau.
