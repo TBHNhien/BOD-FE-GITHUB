@@ -173,7 +173,7 @@ const RecurringConfirmStep = ({
             {recurringInfo.timeZone}
           </p>
           <div className="flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
-            <Info className="mt-0.5 shrink-0 text-[#EB5E25]" size={16} />
+            <Info className="shrink-0 text-[#EB5E25]" size={16} />
             <p className="text-sm font-medium leading-relaxed text-[#404040]">
               {getFormattedPreview({
                 interval: recurringInfo.interval,
