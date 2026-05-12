@@ -22,6 +22,7 @@ import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
 import IOSInputZoom from '@/components/common/IOSInputZoom'
 import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
+import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
 
 
 interface RootLayoutProps {
@@ -90,6 +91,7 @@ export default async function RootLayout({
       <body
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
+        <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
