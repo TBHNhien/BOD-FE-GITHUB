@@ -61,8 +61,8 @@ const ProductItem = (props: Props) => {
     return (
         <div
             className={`grid ${
-                showQuantity ? 'md:grid-cols-[1fr_130px_80px_65px]' : 'md:grid-cols-[1fr_130px_105px_65px]'
-            } items-center gap-4`}
+                showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'
+            } items-start gap-6`}
         >
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
@@ -79,8 +79,8 @@ const ProductItem = (props: Props) => {
                     <div className="flex flex-col flex-1 min-w-0">
                         <h3 className="text-sm text-black line-clamp-2">{item.name}</h3>
 
-                        <div className="w-full flex items-center justify-between">
-                            <span className="text-[#EB5E25] text-base font-semibold">
+                        <div className="w-full flex items-center justify-between mt-1">
+                            <span className="text-[#EB5E25] text-base font-bold">
                                 {formatPrice(unitFinalPrice)}
                             </span>
 
@@ -101,24 +101,26 @@ const ProductItem = (props: Props) => {
                         )}
 
                         {!isCheckoutPage && (
-                        <div className="md:hidden flex gap-8">
-                            {showQuantity ? (
-                                <QuantitySelector
-                                    min={1}
-                                    max={99}
-                                    value={quantity}
-                                    onChange={handleChange}
-                                    onDecreaseAtMin={() => onDelete?.(item.id)}
-                                    disableDecreaseAtMin={false}
-                                />
-                            ) : (
-                                <p>{quantity}</p>
-                            )}
+                        <div className="md:hidden flex mt-2 gap-4 ">
+                            <div className='w-[96px]'>
+                                {showQuantity ? (
+                                    <QuantitySelector
+                                        min={1}
+                                        max={99}
+                                        value={quantity}
+                                        onChange={handleChange}
+                                        onDecreaseAtMin={() => onDelete?.(item.id)}
+                                        disableDecreaseAtMin={false}
+                                    />
+                                ) : (
+                                    <p>{quantity}</p>
+                                )}
+                            </div>
 
                             {showDelete && (
                                 <button
                                     type="button"
-                                    className="flex items-center justify-center"
+                                    className="flex items-center justify-center w-8 h-8"
                                     onClick={() => onDelete?.(item.id)}
                                 >
                                     <Image
@@ -135,41 +137,42 @@ const ProductItem = (props: Props) => {
                     </div>
                 </div>
             </div>
+            <div className='grid grid-cols-[120px_84px_32px] gap-4 md:gap-6'>
+                <div className="hidden md:flex justify-center">
+                    {showQuantity ? (
+                        <QuantitySelector
+                            min={1}
+                            max={stockQuantity}
+                            value={quantity}
+                            onChange={handleChange}
+                            onDecreaseAtMin={() => onDelete?.(item.id)}
+                            disableDecreaseAtMin={false}
+                        />
+                    ) : (
+                        <p>{quantity}</p>
+                    )}
+                </div>
 
-            <div className="hidden md:flex justify-center">
-                {showQuantity ? (
-                    <QuantitySelector
-                        min={1}
-                        max={stockQuantity}
-                        value={quantity}
-                        onChange={handleChange}
-                        onDecreaseAtMin={() => onDelete?.(item.id)}
-                        disableDecreaseAtMin={false}
-                    />
-                ) : (
-                    <p>{quantity}</p>
+                <div className="hidden md:flex items-center justify-end text-[#EB5E25] font-semibold">
+                    {formatPrice(lineTotal)}
+                </div>
+
+                {showDelete && (
+                    <button
+                        type="button"
+                        className="hidden md:flex items-center justify-center"
+                        onClick={() => onDelete?.(item.id)}
+                    >
+                        <Image
+                            src={appImages.iconTrashCart}
+                            alt="delete"
+                            width={16}
+                            height={16}
+                            className="cursor-pointer"
+                        />
+                    </button>
                 )}
             </div>
-
-            <div className="hidden md:flex items-center justify-end text-[#EB5E25] font-semibold">
-                {formatPrice(lineTotal)}
-            </div>
-
-            {showDelete && (
-                <button
-                    type="button"
-                    className="hidden md:flex items-center justify-center"
-                    onClick={() => onDelete?.(item.id)}
-                >
-                    <Image
-                        src={appImages.iconTrashCart}
-                        alt="delete"
-                        width={16}
-                        height={16}
-                        className="cursor-pointer"
-                    />
-                </button>
-            )}
         </div>
     )
 }
