@@ -587,6 +587,17 @@ import nutri5Container31 from "@/public/images/content/nutrition/blog31/containe
 import nutri1Container32 from "@/public/images/content/nutrition/blog32/container1.webp";
 import nutri2Container32 from "@/public/images/content/nutrition/blog32/container2.webp";
 import nutri3Container32 from "@/public/images/content/nutrition/blog32/container3.webp";
+import nutri1Container35 from "@/public/images/content/nutrition/blog35/container1.webp";
+import nutri2Container35 from "@/public/images/content/nutrition/blog35/container2.webp";
+import nutri3Container35 from "@/public/images/content/nutrition/blog35/container3.webp";
+import nutri4Container35 from "@/public/images/content/nutrition/blog35/container4.webp";
+import nutri5Container35 from "@/public/images/content/nutrition/blog35/container5.webp";
+import nutri6Container35 from "@/public/images/content/nutrition/blog35/container6.webp";
+import nutri1Container36 from "@/public/images/content/nutrition/blog36/container1.webp";
+import nutri2Container36 from "@/public/images/content/nutrition/blog36/container2.webp";
+import nutri3Container36 from "@/public/images/content/nutrition/blog36/container3.webp";
+import nutri4Container36 from "@/public/images/content/nutrition/blog36/container4.webp";
+import nutri5Container36 from "@/public/images/content/nutrition/blog36/container5.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1188,7 +1199,17 @@ const appImages = {
     nutri1Container32,
     nutri2Container32,
     nutri3Container32,
-    
+    nutri1Container35,
+    nutri2Container35,
+    nutri3Container35,
+    nutri4Container35,
+    nutri5Container35,
+    nutri6Container35,
+    nutri1Container36,
+    nutri2Container36,
+    nutri3Container36,
+    nutri4Container36,
+    nutri5Container36,
 }
 
 const appVideo = {
