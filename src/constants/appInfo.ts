@@ -572,6 +572,18 @@ import nutri2Container27 from "@/public/images/content/nutrition/blog27/containe
 import nutri3Container27 from "@/public/images/content/nutrition/blog27/container3.webp";
 import nutri1Container28 from "@/public/images/content/nutrition/blog28/container1.webp";
 import nutri2Container28 from "@/public/images/content/nutrition/blog28/container2.webp";
+import nutri1Container29 from "@/public/images/content/nutrition/blog29/container1.webp";
+import nutri2Container29 from "@/public/images/content/nutrition/blog29/container2.webp";
+import nutri3Container29 from "@/public/images/content/nutrition/blog29/container3.webp";
+import nutri1Container30 from "@/public/images/content/nutrition/blog30/container1.webp";
+import nutri2Container30 from "@/public/images/content/nutrition/blog30/container2.webp";
+import nutri3Container30 from "@/public/images/content/nutrition/blog30/container3.webp";
+import nutri4Container30 from "@/public/images/content/nutrition/blog30/container4.webp";
+import nutri1Container31 from "@/public/images/content/nutrition/blog31/container1.webp";
+import nutri2Container31 from "@/public/images/content/nutrition/blog31/container2.webp";
+import nutri3Container31 from "@/public/images/content/nutrition/blog31/container3.webp";
+import nutri4Container31 from "@/public/images/content/nutrition/blog31/container4.webp";
+import nutri5Container31 from "@/public/images/content/nutrition/blog31/container5.webp";
 import nutri1Container32 from "@/public/images/content/nutrition/blog32/container1.webp";
 import nutri2Container32 from "@/public/images/content/nutrition/blog32/container2.webp";
 import nutri3Container32 from "@/public/images/content/nutrition/blog32/container3.webp";
@@ -1161,6 +1173,18 @@ const appImages = {
     nutri3Container27,
     nutri1Container28,
     nutri2Container28,
+    nutri1Container29,
+    nutri2Container29,
+    nutri3Container29,
+    nutri1Container30,
+    nutri2Container30,
+    nutri3Container30,
+    nutri4Container30,
+    nutri1Container31,
+    nutri2Container31,
+    nutri3Container31,
+    nutri4Container31,
+    nutri5Container31,
     nutri1Container32,
     nutri2Container32,
     nutri3Container32,
