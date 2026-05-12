@@ -587,6 +587,9 @@ import nutri5Container31 from "@/public/images/content/nutrition/blog31/containe
 import nutri1Container32 from "@/public/images/content/nutrition/blog32/container1.webp";
 import nutri2Container32 from "@/public/images/content/nutrition/blog32/container2.webp";
 import nutri3Container32 from "@/public/images/content/nutrition/blog32/container3.webp";
+import nutri1Container33 from "@/public/images/content/nutrition/blog33/container1.webp";
+import nutri2Container33 from "@/public/images/content/nutrition/blog33/container2.webp";
+import nutri3Container33 from "@/public/images/content/nutrition/blog33/container3.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1188,6 +1191,9 @@ const appImages = {
     nutri1Container32,
     nutri2Container32,
     nutri3Container32,
+    nutri1Container33,
+    nutri2Container33,
+    nutri3Container33,
     
 }
 

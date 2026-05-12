@@ -33,6 +33,7 @@ import Content29 from '@/views/Nutrition/NutritionPages/Content29'
 import Content30 from '@/views/Nutrition/NutritionPages/Content30'
 import Content31 from '@/views/Nutrition/NutritionPages/Content31'
 import Content32 from '@/views/Nutrition/NutritionPages/Content32'
+import Content33 from '@/views/Nutrition/NutritionPages/Content33'
 
 type PageProps = {
   params: {
@@ -379,6 +380,21 @@ const routeConfig: Record<string, RouteItem> = {
           'eat clean với trứng gà', 
           'bí quyết luộc trứng ngon',
           'thực đơn cho người bận rộn'
+      ],
+    },
+  },
+    'trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap': {
+    component: Content33,
+    seo: {
+      title: 'Trứng gà bao nhiêu calo? So sánh trứng luộc, chiên, hấp | Mebi Farm',
+      description: '1 quả trứng gà bao nhiêu calo? So sánh chi tiết lượng calo giữa trứng luộc, hấp và chiên. Hướng dẫn cách ăn trứng gà Pinkky Egg để giữ dáng và tốt cho sức khỏe.',
+      keywords: [
+          'trứng gà bao nhiêu calo', 
+          'calo trong trứng luộc', 
+          'ăn trứng gà có béo không', 
+          'trứng chiên bao nhiêu calo', 
+          'cách ăn trứng giảm cân', 
+          'dinh dưỡng trứng gà pinkky egg'
       ],
     },
   },
