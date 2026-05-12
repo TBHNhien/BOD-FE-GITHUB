@@ -51,6 +51,7 @@ export interface RecurringOrder {
   totalOrdersCreated: number;
   paymentMethod: string;
   isActive: boolean;
+  frequency: FrequencyEnum | null;
   status: string;
   scheduleConfig: ScheduleConfig | null
   lastExecutedTime: string | null;
@@ -132,7 +133,7 @@ export interface RecurringOrderDetails {
   cycleDescription: string;
   lastExecutedTime: string | null;
   createdTime: string;
-  invoice: any | null;
+  invoice: Invoice | null;
   deliveryMethodId: number | null;
 }
 
@@ -153,4 +154,11 @@ export interface ContactInfo {
   fullName: string;
   address: string;
   email: string;
+}
+
+export interface Invoice {
+  companyName: string | null;
+  address: string | null;
+  email: string | null;
+  taxCode: string | null;
 }

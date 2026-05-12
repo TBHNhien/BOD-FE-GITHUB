@@ -102,9 +102,9 @@ export const RecurringOrderItem = ({
           <p className="text-sm font-normal text-[#737373]">
             Sản phẩm: <span className="text-[#0A0A0A]">{order.productCount} sản phẩm</span>
           </p>
-          {/* <p className="text-sm font-normal text-[#737373]">
+          <p className="text-sm font-normal text-[#737373]">
             Lịch định kì: <span className="font-medium text-[#0A0A0A]">{buildScheduleMessage(order.scheduleConfig, order.frequency )}</span>
-          </p> */}
+          </p>
           <p className="text-sm font-normal text-[#737373]">
             Đơn đã tạo: <span className='font-medium text-[#0A0A0A]'>{order.totalOrdersCreated} đơn</span> 
           </p>
@@ -131,14 +131,14 @@ export const RecurringOrderItem = ({
           {order.isActive  && (
             <Button 
               onClick={() => handleToggle(order.id.toString())}
-            className="order-2 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
+            className="order-2 h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
               Tạm dừng
             </Button>
           )}
           {!order.isActive && (
             <Button 
               onClick={() => handleToggle(order.id.toString())}
-            className="order-2 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
+            className="order-2 h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
               Tiếp tục
             </Button>
           )}

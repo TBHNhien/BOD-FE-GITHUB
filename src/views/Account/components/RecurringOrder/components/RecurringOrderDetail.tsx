@@ -16,7 +16,7 @@ import { TabKey } from '@/views/Account/components/Order/components/OrderTabs'
 import PaginationCustom from '@/components/pagination/PaginationCustom';
 import { useIsMobile } from '@/hook/useIsMobile'
 import { RecurringOrderDetails, RecurringOrderItem, dayMap, freqMap } from '@/views/Account/components/RecurringOrder/type'
-import { getRecurringOrderDetail } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
+import { cancelRecurringOrder, getRecurringOrderDetail, toggleRecurringOrder } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
 import orderApi from '@/actions/order'
 import { ERROR_CODE } from '@/constants/error'
 import { OrderDetailInterface, OrderListInterface } from '@/interface/order'
@@ -24,6 +24,7 @@ import { TransportItem } from '@/interface/cart'
 import { buildScheduleMessage, getFormattedPreview } from '@/views/Account/components/RecurringOrder/helper'
 import { ppid } from 'process'
 import { Loader } from '@/components/loading/loading'
+import { Button } from '@/components/ui/button'
 
 interface RecurringOrderDetailProps {
   showBackIcon?: boolean
@@ -43,8 +44,8 @@ const RecurringOrderDetail = ({
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<RecurringOrderDetails | undefined>(undefined)
   const [generatedOrders, setGeneratedOrders] = useState<OrderListInterface | undefined>(undefined)
-  const [loadingFilter, setLoadingFilter] = useState(false);
-  const [loadingInitial, setLoadingInitial] = useState(true);
+  // const [loadingFilter, setLoadingFilter] = useState(false);
+  // const [loadingInitial, setLoadingInitial] = useState(true);
 
   const [pagination, setPagination] = useState({
     page: 1, 
@@ -132,24 +133,54 @@ const RecurringOrderDetail = ({
       });
     }
   }
+  const handleToggle = async (id: string) => {
+    try {
+      const res = await toggleRecurringOrder(id)
+      if (res.success) {
+        showCustomToast({
+          message: 'Đã cập nhật đơn hàng định kỳ',
+          type: 'success',
+        })
+        await fetchOrderDetail()
+      }
+    } catch (error) {
+      showCustomToast({
+        message: 'Cập nhật thất bại',
+        type: 'error',
+      })
+    }
+  }
+  const handleCancle = async(id:string)=>{
+    try {
+      const res = await cancelRecurringOrder(id)
+      if (res.success) {
+        showCustomToast({
+          message: 'Đã hủy đơn hàng định kỳ',
+          type: 'success',
+        })
+        await fetchOrderDetail()
+      }
+    } catch (error) {
+      showCustomToast({
+        message: 'Hủy thất bại',
+        type: 'error',
+      })
+    }
+  }
 
-  const fetchOrders = async (isFilter = false, recurringOrderId?: string) => {
-    const start = Date.now();
+  const fetchOrders = async ( recurringOrderId?: string) => {
     const status = getStatusByTab(activeTab);
 
     try {
-      if (isFilter) {
-        setLoadingFilter(true);
-      } else {
-        setLoadingInitial(true);
-      }
+      setLoading(true);
 
       const [ orderRes, summaryRes] = await Promise.all([
       orderApi.getOrderList(
         pagination.page,
         pagination.size,
+        undefined,
         status?.trim() || undefined,
-        recurringOrderId
+        recurringOrderId,
       ),
       orderApi.getOrderSummary(recurringOrderId),
     ]);
@@ -177,15 +208,7 @@ const RecurringOrderDetail = ({
       type: 'error',
     });
   } finally{
-      const elapsed = Date.now() - start;
-      const remain = Math.max(0, 300 - elapsed);
-      setTimeout(() => {
-      if (isFilter) {
-        setLoadingFilter(false);
-      } else {
-        setLoadingInitial(false);
-      }
-    }, remain);
+    setLoading(false);
     }
   }
 
@@ -195,7 +218,7 @@ const RecurringOrderDetail = ({
 
   useEffect(() => {
     if(recurringOrderId){
-      fetchOrders(false, recurringOrderId)
+      fetchOrders(recurringOrderId)
     }
   }, [recurringOrderId, pagination, activeTab]);
 
@@ -330,6 +353,27 @@ const RecurringOrderDetail = ({
           </div>
         </div>
 
+        {order.invoice && (
+        <div className="flex w-full mb-4 flex-col justify-between px-4 md:flex-row">
+          <div className="flex h-full min-h-[153px] w-full flex-col justify-between rounded-[8px] border border-[#E5E5E5] overflow-hidden">
+            <h3 className="text-lg font-bold text-white py-3 px-4 text-center bg-[#EB5E25]">Hóa đơn đỏ</h3>
+            <div className="flex flex-col gap-2 text-base text-[#0A0A0A] p-4">
+              <p className='flex justify-between'>
+                <span className="text-[#737373] text-left w-[100px] shrink-0">Tên công ty:</span> <span className='text-right'>{order.invoice.companyName ? order.invoice.companyName : "--"}</span>
+              </p>
+              <p className='flex justify-between'>
+                <span className="text-[#737373] w-[100px] shrink-0">Mã số thuế:</span> <span className='text-right break-all'>{order.invoice.taxCode ? order.invoice.taxCode : "--"}</span>
+              </p>
+              <p className='flex justify-between'>
+                <span className="text-[#737373] w-[100px]">Email:</span> <span className='text-right'>{order.invoice.email ? order.invoice.email : "--"}</span>
+              </p>
+              <p className='flex justify-between'>
+                <span className="text-[#737373] w-[100px]">Địa chỉ:</span> <span className='text-right'>{order.invoice.address ? order.invoice.address : "--"}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        )}
         <div className="flex w-full flex-col justify-between gap-4 px-4 md:flex-row">
           <div className="flex h-full min-h-[201px] w-full flex-col gap-3 justify-between rounded-[8px] border border-[#E5E5E5] p-4">
             <h3 className="text-lg font-bold text-[#0A0A0A]">Lịch đặt hàng</h3>
@@ -379,13 +423,40 @@ const RecurringOrderDetail = ({
                   </span>
                 </div>
               </div>
-              <div className="flex  w-full items-end justify-between">
-                <p className="text-2xl font-normal text-[#0A0A0A]">Tổng tiền</p>
-                <span className="text-2xl font-bold text-[#EB5E25]">
-                  {formatPrice(finalTotal)}
-                </span>
+              <div className="mt-3 border-t border-[#D4D4D8] pt-2 flex w-full flex-col items-stretch justify-between gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
+                <div className='flex gap-4 order-2 '>
+                {order.isActive  && (
+                  <Button 
+                    onClick={() => handleToggle(order.id.toString())}
+                  className=" h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
+                    Tạm dừng
+                  </Button>
+                )}
+                {!order.isActive && (
+                  <Button 
+                    onClick={() => handleToggle(order.id.toString())}
+                  className=" h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
+                    Tiếp tục
+                  </Button>
+                )}
+                {order.isActive !== null && (
+                  <Button 
+                    variant="outline"
+                    onClick={() => handleCancle(order.id.toString())}
+                  className=" h-8 w-full rounded-[8px] border-[#EB5E25]  px-4 py-2 text-center text-sm font-medium text-[#EB5E25] hover:bg-[#EB5E25]/10 hover:text-[#EB5E25] md:order-1 md:w-auto">
+                    Hủy đơn hàng
+                  </Button>
+                )}
+               </div>
+                <div className="order-1 flex w-full md:w-fit items-center justify-between md:justify-end  gap-2">
+                  <p className="text-xl font-normal text-[#0A0A0A]">Tổng tiền:</p>
+                  <span className="text-lg font-bold text-[#EB5E25]">
+                    {formatPrice(Number(finalTotal || 0))}
+                  </span>
+                </div>
               </div>
             </div>
+            
           </div>
         </div>
 
@@ -466,7 +537,7 @@ const RecurringOrderDetail = ({
                             <button
                               className="items-center gap-2 hidden md:flex"
                               onClick={() =>
-                                router.push(`/account?tab=orders&orderCode=${order.code}`)
+                                router.push(`/tracking-order?orderCode=${genOrder.code}`)
                               }
                             >
                               <p className="text-xs font-medium text-[#EB5E25]">Xem chi tiết</p>

@@ -17,15 +17,15 @@ import { Loader } from '@/components/loading/loading'
 
 interface RecurringOrderListProps {
   searchCode?: string;
+  refreshKey?: number;
 }
 
-const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
+const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps) => {
   const router = useRouter()
   const searchParam = useSearchParams()
   const initialTab = (searchParam.get('recurringOrderTab') as TabKey) || 'all'
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab)
   const [isLoading, setIsLoading] = useState(false);
-  const isFirstRender = useRef(true);
   const [recurringOrdersData, setRecurringOrdersData] = useState<RecurringOrderListInterface | undefined>(undefined);
   const [pagination, setPagination] = useState({
     page: 1,
@@ -35,6 +35,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
     all: 0,
     active: 0,
     inactive: 0,
+    // cancelled: 0,
   })
 
   const handleCopy = async (orderCode: string) => {
@@ -95,13 +96,13 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
       const params ={
         Page: pagination.page,
         PageSize: pagination.size,
+        // isActive: activeTab === "active" ? true : activeTab === "inactive" ? false : activeTab === "cancelled" ? null : undefined,
         isActive: activeTab === "active" ? true : activeTab === "inactive" ? false : undefined,
         Code: searchCode?.trim() || undefined,
       }
       const res = await getListRecurringOrder(params);
       if (res.success) {
         setRecurringOrdersData(res.data)
-        
         setPagination(prev => ({
           ...prev,
           totalPage: res.data.totalPage 
@@ -115,7 +116,11 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
     }catch(err:any){
       console.log(" error:", err);
     }finally{
-      setIsLoading(false);
+      const elapsed = Date.now() - start;
+      const remain = Math.max(0, 500 - elapsed);
+      setTimeout(() => {
+        setIsLoading(false);
+      }, remain);
     }
   }
   
@@ -125,7 +130,7 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
 
   useEffect(()=>{
     fetchRecurringOrders()
-  },[activeTab, pagination.page, searchCode])
+  },[activeTab, pagination.page, searchCode, refreshKey])
 
   return (
     <div className="flex w-full h-full flex-col px-4 pb-4 gap-4">
@@ -133,13 +138,13 @@ const RecurringOrderList = ({ searchCode }: RecurringOrderListProps) => {
         <RecurringOrderListTab
           activeTab={activeTab}
           onChange={handleTabChange}
-          counts={counts}
+          // counts={counts}
         />
       </div>
       
-      <div className="relative flex min-h-[200px] w-full flex-col gap-4">
+      <div className="relative flex min-h-[320px] w-full flex-col gap-4">
         {isLoading && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-[1px]">
+          <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
             <Loader />
           </div>
         )}

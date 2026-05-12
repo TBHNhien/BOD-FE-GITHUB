@@ -42,6 +42,7 @@ const RecurringOrders = () => {
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const orderId = searchParams.get('orderId');
   
   const [value, setValue] = useState('');
@@ -238,6 +239,7 @@ const RecurringOrders = () => {
         showCustomToast({ message: 'Đơn hàng đã được tạo thành công!', type: 'success' })
         setIsOpenCreateModal(false)
         resetModalData()
+        setRefreshKey(prev => prev + 1)
       } else {
         showCustomToast({ message: res.message || 'Đơn hàng đã được tạo thất bại!', type: 'error' })
       }
@@ -282,7 +284,7 @@ const RecurringOrders = () => {
           </button>
         </div>
         {loading ? null : (
-          <RecurringOrderList searchCode={debouncedValue} />
+          <RecurringOrderList searchCode={debouncedValue} refreshKey={refreshKey} />
           // <div className="flex min-h-[500px] w-full flex-col items-center justify-center gap-4 p-4">
           //   <Image
           //     src={appImages.myOrderEmpty}

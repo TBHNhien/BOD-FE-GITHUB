@@ -1219,12 +1219,7 @@ const TAB_CONFIG = [
     {
         key: "inactive",
         label: "Ngừng hoạt động"
-    }
-
-    // {
-    //     key: "paused",
-    //     label: "Tạm dừng"
-    // },
+    },
     // {
     //     key: "cancelled",
     //     label: "Đã hủy"
