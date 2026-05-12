@@ -248,4 +248,18 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container34,
     slug: "long-do-trung-luoc-vien-xanh-hieu-dung-de-dung-trung-ga-pinky-egg-an-toan-va-tron-duong-chat",
   },
+  {
+    id: 35,
+    title: "Ăn trứng vào bữa sáng thường xuyên: Sau 6 tháng, cơ thể có thể nhận được 6 lợi ích tích cực",
+    description: "Ăn trứng buổi sáng có tốt không? Khám phá 6 lợi ích tuyệt vời của trứng gà Pinky Egg.",
+    image: appImages.nutri1Container35,
+    slug: "loi-ich-an-trung-buoi-sang",
+  },
+  {
+    id: 36,
+    title: "Trứng gà chiên lá lốt – Món ăn quen thuộc giúp giảm đau mỏi xương khớp tự nhiên",
+    description: "Trứng gà chiên lá lốt không chỉ ngon mà còn là bài thuốc hỗ trợ giảm đau mỏi xương khớp, tê bì tay chân hiệu quả. Khám phá ngay công thức từ trứng Pinky Egg!",
+    image: appImages.nutri1Container36,
+    slug: "trung-ga-chien-la-lot-giup-giam-dau-moi-xuong-khop",
+  },
 ];
