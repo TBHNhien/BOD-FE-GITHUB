@@ -33,6 +33,8 @@ import Content29 from '@/views/Nutrition/NutritionPages/Content29'
 import Content30 from '@/views/Nutrition/NutritionPages/Content30'
 import Content31 from '@/views/Nutrition/NutritionPages/Content31'
 import Content32 from '@/views/Nutrition/NutritionPages/Content32'
+import Content33 from '@/views/Nutrition/NutritionPages/Content33'
+import Content34 from '@/views/Nutrition/NutritionPages/Content34'
 import Content35 from '@/views/Nutrition/NutritionPages/Content35'
 import Content36 from '@/views/Nutrition/NutritionPages/Content36'
 
@@ -381,6 +383,36 @@ const routeConfig: Record<string, RouteItem> = {
           'eat clean với trứng gà', 
           'bí quyết luộc trứng ngon',
           'thực đơn cho người bận rộn'
+      ],
+    },
+  },
+  'trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap': {
+    component: Content33,
+    seo: {
+      title: 'Trứng gà bao nhiêu calo? So sánh trứng luộc, chiên, hấp | Mebi Farm',
+      description: '1 quả trứng gà bao nhiêu calo? So sánh chi tiết lượng calo giữa trứng luộc, hấp và chiên. Hướng dẫn cách ăn trứng gà Pinkky Egg để giữ dáng và tốt cho sức khỏe.',
+      keywords: [
+          'trứng gà bao nhiêu calo', 
+          'calo trong trứng luộc', 
+          'ăn trứng gà có béo không', 
+          'trứng chiên bao nhiêu calo', 
+          'cách ăn trứng giảm cân', 
+          'dinh dưỡng trứng gà pinkky egg'
+      ],
+    },
+  },
+  'long-do-trung-luoc-vien-xanh-hieu-dung-de-dung-trung-ga-pinky-egg-an-toan-va-tron-duong-chat': {
+    component: Content34,
+    seo: {
+      title: 'Tại sao lòng đỏ trứng có viền xanh? Có độc không? | Mebi Farm',
+      description: 'Tìm hiểu nguyên nhân lòng đỏ trứng luộc có viền xanh xám và cách khắc phục. Hướng dẫn thời gian luộc trứng gà Pinky Egg chuẩn để lòng đỏ vàng mịn, đẹp mắt.',
+      keywords: [
+          'lòng đỏ trứng viền xanh', 
+          'tại sao trứng luộc bị xanh', 
+          'trứng luộc viền xanh có ăn được không', 
+          'sắt sulfide trong trứng', 
+          'mẹo luộc trứng không bị xanh',
+          'cách luộc trứng gà pinky egg'
       ],
     },
   },

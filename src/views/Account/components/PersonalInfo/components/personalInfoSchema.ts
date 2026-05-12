@@ -10,6 +10,7 @@ export const personalInfoSchema = z.object({
   birthDate: z
     .string()
     .refine((date) => {
+      if (!date) return true;
       const dateObj = new Date(date)
       const today = new Date()
       let age = today.getFullYear() - dateObj.getFullYear()

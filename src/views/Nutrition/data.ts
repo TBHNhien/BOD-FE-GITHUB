@@ -233,5 +233,19 @@ export const blogMockDataNutrition: BlogItem[] = [
     description: "Lòng đỏ hay lòng trắng trứng: Đâu là lựa chọn tốt nhất cho sức khỏe? Khám phá sự khác biệt về dinh dưỡng giữa hai phần của quả trứng và cách tối ưu hóa lợi ích từ Pinky Egg.",
     image: appImages.nutri2Container32,
     slug: "long-do-hay-long-trang-trung-ga-bo-duong-hon",
-  }
+  },
+  {
+    id: 33,
+    title: "Trứng gà bao nhiêu calo? Cách ăn trứng để giữ dáng và đủ chất",
+    description: "Khám phá lượng calo chi tiết trong trứng gà luộc, chiên, hấp và bí quyết xây dựng thực đơn ăn trứng giúp kiểm soát cân nặng hiệu quả mà vẫn đủ dinh dưỡng.",
+    image: appImages.nutri1Container33,
+    slug: "trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap",
+  },
+  {
+    id: 34,
+    title: "Tại sao lòng đỏ trứng luộc có viền màu xanh? Có ảnh hưởng đến sức khỏe không?",
+    description: "Giải mã hiện tượng viền xanh xám quanh lòng đỏ trứng sau khi luộc. Tìm hiểu nguyên nhân hóa học, độ an toàn và mẹo luộc trứng Pinky Egg vàng ươm, không bị đổi màu.",
+    image: appImages.nutri1Container34,
+    slug: "long-do-trung-luoc-vien-xanh-hieu-dung-de-dung-trung-ga-pinky-egg-an-toan-va-tron-duong-chat",
+  },
 ];
