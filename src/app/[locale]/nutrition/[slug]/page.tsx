@@ -31,6 +31,7 @@ import Content27 from '@/views/Nutrition/NutritionPages/Content27'
 import Content28 from '@/views/Nutrition/NutritionPages/Content28'
 import Content29 from '@/views/Nutrition/NutritionPages/Content29'
 import Content30 from '@/views/Nutrition/NutritionPages/Content30'
+import Content31 from '@/views/Nutrition/NutritionPages/Content31'
 
 type PageProps = {
   params: {
@@ -350,7 +351,22 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
-}
+  'salad-trung-ga-cho-bua-toi-nhe-bung-dang-thon': {
+    component: Content31,
+    seo: {
+      title: 'Cách làm Salad trứng gà Pinky Egg giảm cân, nhẹ bụng | Mebi Farm',
+      description: 'Hướng dẫn làm salad trứng gà eat clean trong 15 phút. Bí quyết luộc trứng lòng đào ngon và công thức nước sốt sữa chua không đường tốt cho sức khỏe.',
+      keywords: [
+          'salad trứng gà pinky egg', 
+          'cách làm salad trứng giảm cân', 
+          'món ăn tối nhẹ bụng', 
+          'eat clean với trứng gà', 
+          'bí quyết luộc trứng ngon',
+          'thực đơn cho người bận rộn'
+      ],
+    },
+  },
+  }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const config = routeConfig[params.slug]

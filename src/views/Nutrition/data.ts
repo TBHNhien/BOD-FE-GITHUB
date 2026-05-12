@@ -220,4 +220,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container30,
     slug: "mat-na-long-trang-trung-ga-pinky-egg-duong-da",
   },
+  {
+    id: 31,
+    title: "Salad trứng gà Pinky Egg: Bữa tối nhanh gọn, đủ chất cho người bận rộn",
+    description: "Chỉ với 15 phút, bạn đã có ngay món salad trứng gà giàu protein, nhẹ bụng và chuẩn eat clean. Khám phá bí quyết luộc trứng ngon và công thức sốt đơn giản tại nhà.",
+    image: appImages.nutri1Container31, 
+    slug: "salad-trung-ga-cho-bua-toi-nhe-bung-dang-thon",
+  },
 ];
