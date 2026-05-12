@@ -138,19 +138,17 @@ const NutritionPages = () => {
     setIsPageLoading(true)
     setCurrentPage(page)
 
-    setTimeout(() => {
-      if (moreRef.current) {
-        const yOffset = -100
-        const elementPosition = moreRef.current.getBoundingClientRect().top
-        const offsetPosition = elementPosition + window.scrollY + yOffset
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: page === 1 ? 'smooth' : 'instant',
-        })
-      }
-      setIsPageLoading(false)
-    }, 50)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (moreRef.current) {
+          const yOffset = -100
+          const elementPosition = moreRef.current.getBoundingClientRect().top
+          const offsetPosition = elementPosition + window.scrollY + yOffset
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+        }
+        setTimeout(() => setIsPageLoading(false), 400)
+      })
+    })
   }
   const handleBackToList = () => {
     sessionStorage.setItem('news_list_back_loading', '1')
