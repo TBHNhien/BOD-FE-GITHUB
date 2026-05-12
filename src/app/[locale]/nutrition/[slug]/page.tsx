@@ -35,6 +35,8 @@ import Content31 from '@/views/Nutrition/NutritionPages/Content31'
 import Content32 from '@/views/Nutrition/NutritionPages/Content32'
 import Content33 from '@/views/Nutrition/NutritionPages/Content33'
 import Content34 from '@/views/Nutrition/NutritionPages/Content34'
+import Content35 from '@/views/Nutrition/NutritionPages/Content35'
+import Content36 from '@/views/Nutrition/NutritionPages/Content36'
 
 type PageProps = {
   params: {
@@ -54,7 +56,7 @@ type RouteItem = {
 
 const routeConfig: Record<string, RouteItem> = {
   'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong': {
-    component: Content1,
+    component: Content36,
     seo: {
       title: 'Bột chiên trứng - Món ăn quen thuộc, giòn ngon hấp dẫn',
       description: 'Bột chiên trứng từ lâu đã là món ăn vặt quốc dân chinh phục mọi thực khách bởi lớp vỏ ngoài vàng rực, giòn rụm quyện cùng trứng béo ngậy.',
@@ -411,6 +413,38 @@ const routeConfig: Record<string, RouteItem> = {
           'sắt sulfide trong trứng', 
           'mẹo luộc trứng không bị xanh',
           'cách luộc trứng gà pinky egg'
+      ],
+    },
+  },
+  'loi-ich-an-trung-buoi-sang': {
+    component: Content35,
+    seo: {
+      title: '7 Lợi ích ăn trứng buổi sáng giúp làm ấm cơ thể | Mebi Farm',
+      description: 'Ăn trứng buổi sáng có tốt không? Khám phá lợi ích tuyệt vời của trứng gà Pinky Egg kết hợp lá lốt giúp giảm đau nhức xương khớp và bồi bổ sức khỏe tại Mebi Farm.',
+      keywords: [
+          'lợi ích ăn trứng buổi sáng', 
+          'ăn trứng buổi sáng tốt không', 
+          'Pinky Egg',
+          'Mebi Farm',
+          'bữa sáng với trứng',
+          'trứng gà chiên lá lốt',
+          'dinh dưỡng cho người trung niên'
+      ],
+    },
+  },
+  'trung-ga-chien-la-lot-giup-giam-dau-moi-xuong-khop': {
+    component: Content36,
+    seo: {
+      title: 'Trứng gà chiên lá lốt – Món ăn quen thuộc giúp giảm đau mỏi xương khớp tự nhiên | Mebi Farm',
+      description: 'Trứng gà chiên lá lốt không chỉ ngon mà còn là bài thuốc hỗ trợ giảm đau mỏi xương khớp, tê bì tay chân hiệu quả. Khám phá ngay công thức từ trứng Pinky Egg!',
+      keywords: [
+        'trứng gà chiên lá lốt',
+        'giảm đau xương khớp tự nhiên',
+        'lợi ích của lá lốt với xương khớp',
+        'trứng gà Pinky Egg',
+        'món ăn cho người đau khớp',
+        'Mebi Farm',
+        'dinh dưỡng cho người già'
       ],
     },
   },
