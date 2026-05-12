@@ -60,7 +60,7 @@ export default function ProductGallery(props: Props) {
                 </Swiper>
                 {outOfStock && (
                     <div className="absolute bottom-0 left-0 w-full h-[60px] bg-black-2a/70 flex items-center justify-center z-20">
-                        <span className="text-white text-base font-semibold font-nunito">
+                        <span className="text-white text-[30px] font-medium font-nunito">
                         Hết hàng
                         </span>
                     </div>
