@@ -81,12 +81,12 @@ const AddressCard = ({
 
         <div className="flex h-7 items-center gap-2">
             {addressType && (
-                <span className={`inline-block rounded-md px-2 py-[2px] text-xs font-semibold ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
+                <span className={`inline-block rounded-[8px] h-5 px-2 py-[2px] leading-4 text-xs font-semibold ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
                 {addressTypeMap[addressType.toLowerCase()]?.label}
                 </span>
             )}
           {isDefault && (
-            <span className="inline-block rounded-md bg-[#EB5E25] px-2 py-1 text-xs font-medium text-white">
+            <span className="inline-block rounded-[8px] bg-[#EB5E25] h-5 px-2 py-[2px] leading-4 text-xs font-medium text-white">
               Mặc định
             </span>
           )}

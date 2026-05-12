@@ -174,8 +174,8 @@ const Cart = () => {
           {data.products.length > 0 ? (
             <div className='w-full flex flex-col md:flex-row gap-6 items-start'>
               <div className="flex-1 mt-3 bg-white w-full rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                <div className="grid md:grid-cols-[1fr_284px] items-center border-b p-4 ">
-                  <h3 className="font-bold text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
+                <div className="grid md:grid-cols-[1fr_284px] items-center border-b px-4 py-3 md:py-4 ">
+                  <h3 className="font-bold text-sm leading-5 md:leading-6 md:text-base text-black"> Sản phẩm ({data?.products?.length || 0}) </h3>
                   <div className='grid grid-cols-[120px_84px_32px] gap-6'>
                     <h3 className="hidden md:block text-base text-[#737373] text-center">Số lượng</h3>
                     <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
