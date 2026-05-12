@@ -206,4 +206,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container28,
     slug: "an-trung-ga-ho-tro-ngu-ngon",
   },
+  {
+    id: 29,
+    title: "So sánh protein từ trứng gà và các loại thịt: Đâu là lựa chọn tốt nhất?",
+    description: "Trứng gà là 'protein chuẩn sinh học' với khả năng hấp thu 97%, trong khi thịt gà là nguồn đạm cô đặc. Khám phá bảng so sánh chi tiết để tối ưu thực đơn tăng cơ và sức khỏe.",
+    image: appImages.nutri2Container29,
+    slug: "so-sanh-protein-tu-trung-ga-va-cac-loai-thit",
+  },
 ];

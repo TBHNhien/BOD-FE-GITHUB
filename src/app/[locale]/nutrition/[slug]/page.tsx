@@ -29,6 +29,7 @@ import Content24 from '@/views/Nutrition/NutritionPages/Content24'
 import Content25 from '@/views/Nutrition/NutritionPages/Content25'
 import Content27 from '@/views/Nutrition/NutritionPages/Content27'
 import Content28 from '@/views/Nutrition/NutritionPages/Content28'
+import Content29 from '@/views/Nutrition/NutritionPages/Content29'
 
 type PageProps = {
   params: {
@@ -315,6 +316,21 @@ const routeConfig: Record<string, RouteItem> = {
           'lợi ích của choline', 
           'Pinky Egg Mebi Farm',
           'ăn gì buổi tối để dễ ngủ'
+      ],
+    },
+  },
+  'so-sanh-protein-tu-trung-ga-va-cac-loai-thit': {
+    component: Content29,
+    seo: {
+      title: 'Protein trứng gà vs Thịt: Loại nào tốt hơn? | Mebi Farm',
+      description: 'So sánh hàm lượng đạm, khả năng hấp thu và giá trị sinh học giữa trứng gà, ức gà, thịt bò và đạm thực vật. Tại sao trứng Pinky Egg là lựa chọn hoàn hảo cho bữa sáng?',
+      keywords: [
+          'so sánh protein trứng và thịt', 
+          'hàm lượng protein trong trứng gà', 
+          'khả năng hấp thu protein', 
+          'Pinky Egg Mebi Farm', 
+          'protein chuẩn sinh học',
+          'ăn gì để tăng cơ'
       ],
     },
   },
