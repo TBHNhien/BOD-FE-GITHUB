@@ -30,6 +30,7 @@ import Content25 from '@/views/Nutrition/NutritionPages/Content25'
 import Content27 from '@/views/Nutrition/NutritionPages/Content27'
 import Content28 from '@/views/Nutrition/NutritionPages/Content28'
 import Content29 from '@/views/Nutrition/NutritionPages/Content29'
+import Content30 from '@/views/Nutrition/NutritionPages/Content30'
 
 type PageProps = {
   params: {
@@ -331,6 +332,21 @@ const routeConfig: Record<string, RouteItem> = {
           'Pinky Egg Mebi Farm', 
           'protein chuẩn sinh học',
           'ăn gì để tăng cơ'
+      ],
+    },
+  },
+  'mat-na-long-trang-trung-ga-pinky-egg-duong-da': {
+    component: Content30,
+    seo: {
+      title: '4 Cách làm mặt nạ lòng trắng trứng gà dưỡng da trắng mịn | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm mặt nạ trứng gà kết hợp mật ong, sữa chua, yến mạch và nghệ giúp se khít lỗ chân lông, trị thâm và chống lão hóa an toàn tại nhà.',
+      keywords: [
+          'mặt nạ lòng trắng trứng gà', 
+          'làm đẹp bằng trứng gà', 
+          'mặt nạ trứng gà mật ong', 
+          'se khít lỗ chân lông bằng trứng gà', 
+          'Pinky Egg dưỡng da',
+          'chăm sóc da thiên nhiên'
       ],
     },
   },
