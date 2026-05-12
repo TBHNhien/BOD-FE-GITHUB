@@ -161,14 +161,14 @@ export const blogMockDataNutrition: BlogItem[] = [
     id: 22,
     title: "Thức ăn ảnh hưởng thế nào đến chất lượng trứng?",
     description: "Chất lượng trứng bắt đầu từ chính khẩu phần ăn của gà mái. Khám phá bí quyết từ khẩu phần ăn chay hoàn toàn tại Mebi Farm giúp trứng sạch, vỏ chắc và lòng trắng sánh đặc tự nhiên.",
-    image: appImages.nutri1Container22, 
+    image: appImages.nutri1Container22,
     slug: "thuc-an-anh-huong-the-nao-den-chat-luong-trung",
   },
   {
     id: 23,
     title: "Sức khỏe gà mẹ ảnh hưởng đến chất lượng trứng như thế nào?",
     description: "Trứng là một sản phẩm sinh học phản ánh trực tiếp sức khỏe của gà mái. Tại Mebi Farm, gà mẹ khỏe mạnh là nền tảng để tạo ra những quả trứng có lòng đỏ dẻo, lòng trắng sánh và vỏ chắc dày.",
-    image: appImages.nutri1Container23, 
+    image: appImages.nutri1Container23,
     slug: "suc-khoe-ga-me-quyet-dinh-chat-luong-trung",
   },
   {
@@ -210,7 +210,14 @@ export const blogMockDataNutrition: BlogItem[] = [
     id: 29,
     title: "So sánh protein từ trứng gà và các loại thịt: Đâu là lựa chọn tốt nhất?",
     description: "Trứng gà là 'protein chuẩn sinh học' với khả năng hấp thu 97%, trong khi thịt gà là nguồn đạm cô đặc. Khám phá bảng so sánh chi tiết để tối ưu thực đơn tăng cơ và sức khỏe.",
-    image: appImages.nutri2Container29,
+    image: appImages.nutri1Container29,
     slug: "so-sanh-protein-tu-trung-ga-va-cac-loai-thit",
+  },
+  {
+    id: 30,
+    title: "Bỏ túi 4 công thức mặt nạ lòng trắng trứng gà Pinky Egg dưỡng da hiệu quả",
+    description: "Lòng trắng trứng gà Pinky Egg giàu protein và vitamin nhóm B là 'mỹ phẩm' thiên nhiên giúp se khít lỗ chân lông và sáng da. Khám phá ngay 4 công thức mặt nạ dễ làm tại nhà.",
+    image: appImages.nutri1Container30,
+    slug: "mat-na-long-trang-trung-ga-pinky-egg-duong-da",
   },
 ];
