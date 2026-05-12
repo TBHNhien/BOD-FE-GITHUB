@@ -206,4 +206,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container28,
     slug: "an-trung-ga-ho-tro-ngu-ngon",
   },
+  {
+    id: 32,
+    title: "Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?",
+    description: "Lòng đỏ hay lòng trắng trứng: Đâu là lựa chọn tốt nhất cho sức khỏe? Khám phá sự khác biệt về dinh dưỡng giữa hai phần của quả trứng và cách tối ưu hóa lợi ích từ Pinky Egg.",
+    image: appImages.nutri2Container32,
+    slug: "long-do-hay-long-trang-trung-ga-bo-duong-hon",
+  },
 ];
