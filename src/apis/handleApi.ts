@@ -14,7 +14,7 @@ interface ApiResponse<T = any> {
 const callApi = async <T = any>(
   url: string,
   payload?: any,
-  method: 'post' | 'put' | 'get' | 'delete' = 'get',
+  method: 'post' | 'put' | 'patch' | 'get' | 'delete' = 'get',
 ): Promise<ApiResponse<T>> => {
   const config: any = {
     method,
@@ -29,7 +29,7 @@ const callApi = async <T = any>(
     } else {
       config.data = payload;
     }
-  } else {
+  }else{
     config.data = payload;
   }
 

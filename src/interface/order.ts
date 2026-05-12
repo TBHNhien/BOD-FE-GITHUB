@@ -39,6 +39,31 @@ export interface OrderDetailInterface {
   cancellationReason: any
   posOrder: PosOrder
 }
+export interface RecurringOrderDetailInterface {
+  items: Item[]
+  events: any[]
+  orderCount: number
+  id: number
+  userId: number
+  storeId: any
+  code: string
+  createdTime: string
+  note: string
+  deliveryStatus: string
+  voucher: any
+  status: string
+  type: string
+  total: number
+  customer: Customer
+  invoice: any
+  shipping: Shipping
+  store: any
+  payment: Payment
+  getAccessories: boolean
+  createdSource: string
+  cancellationReason: any
+  posOrder: PosOrder
+}
 
 export interface Item {
   productId: number

@@ -54,6 +54,11 @@ export const ORDER_META = {
   },
 };
 
+export enum RecurringOrderEnumStatus {
+  ACTIVE = 0,
+  PAUSED = 1,
+  CANCELLED = 2,
+}
 
 export enum RecurringOrderEnum {
   PICK_UP = 0,

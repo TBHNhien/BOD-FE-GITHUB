@@ -1,4 +1,4 @@
-import { DayEnum, dayMap, dayOrder, FrequencyEnum } from './type'
+import { DayEnum, dayMap, dayOrder, FrequencyEnum, ScheduleConfig } from './type'
 
 export interface Preview {
   interval?: number | string
@@ -67,4 +67,44 @@ export const getFormattedPreview = ({
   }
 
   return text
+}
+
+export function buildScheduleMessage(
+  schedule: ScheduleConfig,
+  frequency: FrequencyEnum | null
+): string {
+  if (!schedule || !frequency) return '';
+
+  const { timeOfDay, interval, daysOfWeek, daysOfMonth } = schedule;
+
+  const timeText = `Chạy lúc ${timeOfDay}`;
+
+  switch (frequency) {
+    case FrequencyEnum.Daily: {
+      return `${timeText} mỗi ${interval} ngày`;
+    }
+
+    case FrequencyEnum.Weekly: {
+      const daysText =
+        daysOfWeek && daysOfWeek.length
+          ? daysOfWeek
+              .map((d) => dayMap[d])
+              .join(', ')
+          : '';
+
+      return `${timeText} vào ${daysText} mỗi ${interval} tuần`;
+    }
+
+    case FrequencyEnum.Monthly: {
+      const daysText =
+        daysOfMonth && daysOfMonth.length
+          ? daysOfMonth.join(', ')
+          : '';
+
+      return `${timeText} ngày ${daysText} mỗi ${interval} tháng`;
+    }
+
+    default:
+      return '--';
+  }
 }

@@ -6,6 +6,7 @@ import { getProductDetail, getProductListSlug } from '@/actions/product'
 import { appImages } from '@/constants/appInfo'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { Plus } from 'lucide-react'
+import { useDebounce } from '@/hook/useDebounce'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
 import { CreateRecurringOrderFormValues, RecurringItemInterface } from './type'
@@ -13,10 +14,15 @@ import DeleteModal from '@/components/modal/deleteModal'
 import { InformationRecurringOrderFormValues } from './schema'
 import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import { getDeliveryMethods, getDeliveryMethodsCalculateFee, getPayments } from '@/actions/common'
+import RecurringOrderList from './components/RecurringOrderList'
+import { useSearchParams } from 'next/navigation'
+import RecurringOrderDetail from './components/RecurringOrderDetail'
+
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { createRecurringOrder } from './services/recurringOrder.service'
 
 const RecurringOrders = () => {
+  const searchParams = useSearchParams();
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
   const [listOrders, setListOrders] = useState([])
   const [loading, setLoading] = useState(false)
@@ -36,6 +42,20 @@ const RecurringOrders = () => {
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const orderId = searchParams.get('orderId');
+  
+  const [value, setValue] = useState('');
+  const debouncedValue = useDebounce(value, 500);
+
+  const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setValue(e.target.value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+    }
+  };
 
   const fetchProducts = async (page: number) => {
     if (isFetchingRef.current) return
@@ -106,7 +126,6 @@ const RecurringOrders = () => {
 
         setPaymentData(paymentMethods);
         setTransportData(deliveryMethods);
-
         const activeMethods = paymentMethods.filter((item) => item.isActive);
         const defaultMethod =
           activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
@@ -229,13 +248,26 @@ const RecurringOrders = () => {
     }
   }
 
+  if (orderId) {
+    return <RecurringOrderDetail selectedTransport={selectedTransport} />;
+  }
+
   return (
     <>
-      <div className="flex flex-col items-center rounded-md bg-white">
-        <div className="flex w-full p-4">
-          <h2 className="font-nunito text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6">
-            Đơn hàng định kỳ
-          </h2>
+      <div className="flex flex-col  rounded-md bg-white">
+        <div className="md:h-[52px] flex flex-col md:flex-row md:justify-between md:items-center border-b border-[#E5E5E5] p-4">
+          <h3 className="text-base font-bold text-[#0A0A0A]">Đơn hàng định kỳ</h3>
+          <div className="h-[40px] w-full md:w-[298px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white">
+            <Image src={appImages.iconSearch} alt="search" className="w-4 h-4 opacity-60" />
+            <input
+              type="text"
+              value={value}
+              onChange={handleChangeValue}
+              onKeyDown={handleKeyDown}
+              placeholder="Tìm kiếm bằng mã đơn hàng"
+              className="flex-1 min-w-0 ml-2 outline-none bg-transparent text-sm placeholder:text-[#737373] text-[#0A0A0A] leading-5"
+            />
+          </div>
         </div>
 
         <hr className="h-[1px] w-full bg-[#E5E5E5]" />
@@ -249,21 +281,22 @@ const RecurringOrders = () => {
             Thêm đơn hàng mới
           </button>
         </div>
-        {loading ? null : listOrders.length > 0 ? null : (
-          <div className="flex min-h-[500px] w-full flex-col items-center justify-center gap-4 p-4">
-            <Image
-              src={appImages.myOrderEmpty}
-              alt="No orders"
-              className="h-[120px] w-[120px] object-contain"
-              width={120}
-              height={120}
-            />
-            <div className="flex flex-col items-center justify-center text-center">
-              <p className="font-nunito text-base font-normal leading-6 text-[#0A0A0A]">
-                Chưa có đơn hàng định kỳ
-              </p>
-            </div>
-          </div>
+        {loading ? null : (
+          <RecurringOrderList searchCode={debouncedValue} />
+          // <div className="flex min-h-[500px] w-full flex-col items-center justify-center gap-4 p-4">
+          //   <Image
+          //     src={appImages.myOrderEmpty}
+          //     alt="No orders"
+          //     className="h-[120px] w-[120px] object-contain"
+          //     width={120}
+          //     height={120}
+          //   />
+          //   <div className="flex flex-col items-center justify-center text-center">
+          //     <p className="font-nunito text-base font-normal leading-6 text-[#0A0A0A]">
+          //       Chưa có đơn hàng định kỳ
+          //     </p>
+          //   </div>
+          // </div>
         )}
       </div>
 
