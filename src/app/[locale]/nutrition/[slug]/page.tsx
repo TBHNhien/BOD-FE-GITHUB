@@ -34,6 +34,7 @@ import Content30 from '@/views/Nutrition/NutritionPages/Content30'
 import Content31 from '@/views/Nutrition/NutritionPages/Content31'
 import Content32 from '@/views/Nutrition/NutritionPages/Content32'
 import Content33 from '@/views/Nutrition/NutritionPages/Content33'
+import Content34 from '@/views/Nutrition/NutritionPages/Content34'
 
 type PageProps = {
   params: {
@@ -383,7 +384,7 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
-    'trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap': {
+  'trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap': {
     component: Content33,
     seo: {
       title: 'Trứng gà bao nhiêu calo? So sánh trứng luộc, chiên, hấp | Mebi Farm',
@@ -395,6 +396,21 @@ const routeConfig: Record<string, RouteItem> = {
           'trứng chiên bao nhiêu calo', 
           'cách ăn trứng giảm cân', 
           'dinh dưỡng trứng gà pinkky egg'
+      ],
+    },
+  },
+  'long-do-trung-luoc-vien-xanh-hieu-dung-de-dung-trung-ga-pinky-egg-an-toan-va-tron-duong-chat': {
+    component: Content34,
+    seo: {
+      title: 'Tại sao lòng đỏ trứng có viền xanh? Có độc không? | Mebi Farm',
+      description: 'Tìm hiểu nguyên nhân lòng đỏ trứng luộc có viền xanh xám và cách khắc phục. Hướng dẫn thời gian luộc trứng gà Pinky Egg chuẩn để lòng đỏ vàng mịn, đẹp mắt.',
+      keywords: [
+          'lòng đỏ trứng viền xanh', 
+          'tại sao trứng luộc bị xanh', 
+          'trứng luộc viền xanh có ăn được không', 
+          'sắt sulfide trong trứng', 
+          'mẹo luộc trứng không bị xanh',
+          'cách luộc trứng gà pinky egg'
       ],
     },
   },
