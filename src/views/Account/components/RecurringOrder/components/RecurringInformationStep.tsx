@@ -53,6 +53,7 @@ const RecurringInformationStep = ({
 
   const form = useForm<InformationRecurringOrderFormValues>({
     resolver: zodResolver(informationRecurringOrderSchema),
+    mode : 'onChange',
     defaultValues: initialData || {
       fullName: user?.fullName || '',
       phone: user?.phone || '',

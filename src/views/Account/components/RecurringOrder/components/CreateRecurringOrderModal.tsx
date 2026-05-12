@@ -92,7 +92,7 @@ const CreateRecurringOrderModal = ({
     return {
       storeId: 1,
       userId: user.id,
-      paymentMethod: "ATM",
+      paymentMethod: "BankTransfer",
       frequency,
       scheduleConfig: {
         interval: info.interval,
@@ -126,6 +126,8 @@ const CreateRecurringOrderModal = ({
       })),
     }
   }
+
+  const currentItemQuantity = detailProduct ? selectedListItem.find((item) => item.id === detailProduct.id)?.quantity || 1 : 1
 
   return (
     <AnimatePresence>
@@ -181,6 +183,7 @@ const CreateRecurringOrderModal = ({
                           product={detailProduct}
                           onBack={onBackDetailProduct}
                           onAddToList={onAddToList} 
+                          initialQuantity={currentItemQuantity}
                         />
                       </motion.div>
                     )}
@@ -315,7 +318,7 @@ const CreateRecurringOrderModal = ({
                           Tạm tính
                         </span>
                         <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice)}
+                          {formatPrice(totalPrice + 30000)}
                         </span>
                       </div>
                       <button

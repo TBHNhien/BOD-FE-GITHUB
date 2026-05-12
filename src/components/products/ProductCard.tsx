@@ -35,6 +35,7 @@ interface Props {
     onQuantityChange?: (item: ProductInterface, quantity: number) => void;
     selectedQuantities?: Record<number, number>;
     onViewDetailProduct?: (product: ProductInterface) => void;
+    hideDiscountPrice?: boolean;
 }
 
 const ProductCard = (props: Props) => {
@@ -62,7 +63,8 @@ const ProductCard = (props: Props) => {
         showQuantitySelector = false,
         onQuantityChange,
         selectedQuantities,
-        onViewDetailProduct
+        onViewDetailProduct,
+        hideDiscountPrice = false
     } = props;
 
     const category = selectedCategorySlug?.trim();
@@ -160,7 +162,7 @@ const ProductCard = (props: Props) => {
                                 className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] ${cardClassName}`}
                             >
                                 <div className="relative w-full aspect-square overflow-hidden">
-                                    {item.discount !== 0 && (
+                                    {!hideDiscountPrice && item.discount !== 0 && (
                                         <div
                                             className={`absolute -top-[0] -right-[0] z-10 rounded-tr-[8px] flex flex-col pt-[5px] lg:pt-[10px] text-center text-black font-bold ${discountClassName}`}
                                             style={{
@@ -251,8 +253,14 @@ const ProductCard = (props: Props) => {
                                     </p>
                                     <div className="flex items-center justify-between">
                                         <p className="font-nunito font-bold text-base text-[#EB5E25]">
-                                            {formatPrice(item.sellingPrice - item.discount)}
-                                            {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
+                                            {!hideDiscountPrice ? (
+                                                <>
+                                                    {formatPrice(item.sellingPrice - item.discount)}
+                                                    {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
+                                                </>
+                                            ) : (
+                                                formatPrice(item.sellingPrice)
+                                            )}
                                         </p>
                                         {showQuantitySelector && (
                                             <QuantitySelector

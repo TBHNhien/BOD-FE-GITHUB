@@ -150,7 +150,8 @@ const RecurringOrders = () => {
   const totalPrice = useMemo(() => {
     return listItem.reduce(
       (total, item) =>
-        total + (item.sellingPrice - item.discount) * item.quantity,
+        // total + (item.sellingPrice - item.discount) * item.quantity,
+        total + (item.sellingPrice * item.quantity),
       0
     )
   }, [listItem])
