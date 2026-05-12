@@ -1220,10 +1220,10 @@ const TAB_CONFIG = [
         key: "inactive",
         label: "Ngừng hoạt động"
     },
-    // {
-    //     key: "cancelled",
-    //     label: "Đã hủy"
-    // }
+    {
+        key: "cancelled",
+        label: "Đã hủy"
+    }
 ] as const;
 
 const TAB_RATING = [

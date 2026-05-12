@@ -35,7 +35,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
     all: 0,
     active: 0,
     inactive: 0,
-    // cancelled: 0,
+    cancelled: 0,
   })
 
   const handleCopy = async (orderCode: string) => {
@@ -96,8 +96,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
       const params ={
         Page: pagination.page,
         PageSize: pagination.size,
-        // isActive: activeTab === "active" ? true : activeTab === "inactive" ? false : activeTab === "cancelled" ? null : undefined,
-        isActive: activeTab === "active" ? true : activeTab === "inactive" ? false : undefined,
+        isActive: activeTab === 'all' ? undefined : activeTab.charAt(0).toUpperCase() + activeTab.slice(1).toLowerCase(),
         Code: searchCode?.trim() || undefined,
       }
       const res = await getListRecurringOrder(params);

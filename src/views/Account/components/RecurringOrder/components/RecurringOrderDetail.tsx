@@ -425,14 +425,14 @@ const RecurringOrderDetail = ({
               </div>
               <div className="mt-3 border-t border-[#D4D4D8] pt-2 flex w-full flex-col items-stretch justify-between gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
                 <div className='flex gap-4 order-2 '>
-                {order.isActive  && (
+                {order.isActive === true && (
                   <Button 
                     onClick={() => handleToggle(order.id.toString())}
                   className=" h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
                     Tạm dừng
                   </Button>
                 )}
-                {!order.isActive && (
+                {order.isActive === false && (
                   <Button 
                     onClick={() => handleToggle(order.id.toString())}
                   className=" h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
