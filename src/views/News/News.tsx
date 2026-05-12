@@ -15,7 +15,9 @@ import {
 } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import SpinLoader from '@/components/loading/SpinLoader'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 
@@ -30,29 +32,66 @@ const unionVariants: Variants = {
   },
 }
 
+const BlogCardSkeleton = () => (
+  <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md">
+    <Skeleton className="aspect-[16/9] w-full rounded-none" />
+    <div className="flex flex-1 flex-col gap-2 p-4">
+      <Skeleton className="h-5 w-3/4" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-2/3" />
+    </div>
+  </div>
+)
+
+const BlogCard = ({
+  blog,
+  href,
+}: {
+  blog: (typeof blogMockData)[0]
+  href: string
+}) => (
+  <Link href={href} className="block w-full">
+    <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
+      <div className="relative aspect-[16/9] w-full flex-none">
+        <Image
+          src={blog.image}
+          alt={blog.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 40vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:hover:text-[#EB5E25]">
+          {blog.title}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
+          {blog.description}
+        </p>
+      </div>
+    </div>
+  </Link>
+)
 const News = () => {
   const locale = useLocale()
   const [showLoader, setShowLoader] = useState(false)
   const [pageReady, setPageReady] = useState(false)
   const searchParams = useSearchParams()
+  const [isPageLoading, setIsPageLoading] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
-  const router = useRouter();
+  const router = useRouter()
   const { isAppWebView } = useAppWebView()
 
-  const previewBlogs = blogMockData.slice(0, 5)
-  const moreBlogs = blogMockData.slice(5)
-  const remainingAfterFirst = moreBlogs.length - 6
-  const totalPages =
-    1 + (remainingAfterFirst > 0 ? Math.ceil(remainingAfterFirst / 12) : 0)
+  const previewBlogs = blogMockData.slice(1, 6)
+  const firstPageGridBlogs = blogMockData.slice(6, 12)
+  const remainingBlogs = blogMockData.slice(12)
+  const totalPages = 1 + Math.ceil(remainingBlogs.length / 12)
 
   const getCurrentPagedBlogs = () => {
-    if (currentPage === 1) {
-      return moreBlogs.slice(0, 6)
-    }
-    const offset = 6 + (currentPage - 2) * 12
-    return moreBlogs.slice(offset, offset + 12)
+    const offset = (currentPage - 2) * 12
+    return remainingBlogs.slice(offset, offset + 12)
   }
-  const currentPagedBlogs = getCurrentPagedBlogs()
+
   const isFirstPage = currentPage === 1
   const moreRef = useRef<HTMLDivElement | null>(null)
 
@@ -98,26 +137,29 @@ const News = () => {
   }
 
   const handlePageChange = (page: number) => {
+    setIsPageLoading(true)
     setCurrentPage(page)
-    if (page === 1) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    } else {
-      setTimeout(() => {
-        if (moreRef.current) {
-          const yOffset = -100
-          const targetY =
-            moreRef.current.getBoundingClientRect().top + window.scrollY + yOffset
-          window.scrollTo({ top: targetY, behavior: 'smooth' })
-        }
-      }, 400)
-    }
+
+    setTimeout(() => {
+      if (moreRef.current) {
+        const yOffset = -100
+        const elementPosition = moreRef.current.getBoundingClientRect().top
+        const offsetPosition = elementPosition + window.scrollY + yOffset
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: page === 1 ? 'smooth' : 'instant',
+        })
+      }
+      setIsPageLoading(false)
+    }, 50)
   }
 
   const handleBackToList = () => {
-    sessionStorage.setItem('news_list_back_loading', '1');
-    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
-    router.push(listUrl);
-  };
+    sessionStorage.setItem('news_list_back_loading', '1')
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`
+    router.push(listUrl)
+  }
 
   return (
     <>
@@ -125,9 +167,7 @@ const News = () => {
         className={`w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF] ${isAppWebView ? 'pb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}
         ref={containerRef}
       >
-        <div
-          className={`relative z-10 flex w-full flex-col lg:h-[400px]`}
-        >
+        <div className={`relative z-10 flex w-full flex-col lg:h-[400px]`}>
           <div
             className="relative flex h-[50%] w-full justify-center overflow-hidden"
             style={{
@@ -135,13 +175,13 @@ const News = () => {
               width: '100%',
             }}
           >
-            <Button 
+            <Button
               onClick={handleBackToList}
-              className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
+              className="absolute left-4 top-4 z-20 flex items-center justify-center rounded-full border border-[#E5E5E5] bg-white/50 p-[10px] hover:bg-white md:hidden"
             >
-              <Image 
+              <Image
                 src={appImages.iconBack}
-                alt='icon-back'
+                alt="icon-back"
                 width={20}
                 height={20}
               />
@@ -155,7 +195,7 @@ const News = () => {
             >
               <source src={appVideo.SkyVideo} type="video/mp4" />
             </video>
-            <div className="pointer-events-none absolute bottom-0 z-0 w-full h-10 lg:h-24 bg-gradient-to-b from-transparent to-white" />
+            <div className="pointer-events-none absolute bottom-0 z-0 h-10 w-full bg-gradient-to-b from-transparent to-white lg:h-24" />
             <div className="pointer-events-none absolute bottom-0 z-10 h-3 w-full bg-gradient-to-t from-white via-white/5 to-white/0 lg:h-7" />
             <motion.div
               variants={unionVariants}
@@ -172,7 +212,6 @@ const News = () => {
                   className="h-auto w-full object-cover"
                 />
               </motion.div>
-
             </motion.div>
           </div>
 
@@ -188,166 +227,140 @@ const News = () => {
           />
         </div>
 
-        <AnimatePresence initial={false}>
-          {isFirstPage && (
-            <motion.div
-              key="hero-preview"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-              style={{ overflow: 'hidden' }}
-            >
-              <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
-                <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
-                  <div className="hidden w-full md:w-[58.4%] lg:block transform-gpu duration-300 hover:scale-[1.01] pb-2">
-                    <Link href={buildHref('qua-trung-cua-su-tu-te')} className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]">
-                      <div
-                        className="cursor-pointer md:h-[80%]"
-                      >
-                        <Image
-                          src={appImages.meGauThuy}
-                          alt="img-news-main"
-                          className="rounded-[8px] object-cover"
-                        />
+        <div ref={moreRef} className="invisible h-0 w-0" id="scroll-anchor" />
+
+        {isFirstPage && (
+          <>
+            <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
+              <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
+                <div className="hidden w-full transform-gpu pb-2 duration-300 hover:scale-[1.01] md:w-[58.4%] lg:block">
+                  <Link
+                    href={buildHref('qua-trung-cua-su-tu-te')}
+                    className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
+                  >
+                    <div className="cursor-pointer md:h-[80%]">
+                      <Image
+                        src={appImages.meGauThuy}
+                        alt="img-news-main"
+                        className="rounded-[8px] object-cover"
+                      />
+                    </div>
+
+                    <div className="flex-1 rounded-b-[8px] bg-white p-4">
+                      <h3 className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]">
+                        Quả Trứng Của Sự Tử Tế
+                      </h3>
+                      <p className="text-sm font-normal text-[#737373]">
+                        [Trích nội dung nguồn từ báo TheLEADER]
+                      </p>
+                      <span className="text-sm font-normal text-[#737373]">
+                        Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
+                        quản trị bằng sự tử tế của một người phụ nữ lo toan cho
+                        bữa cơm gia đình.
+                      </span>
+                    </div>
+                  </Link>
+                </div>
+
+                <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                  <div className="col-span-1 block lg:hidden">
+                    <Link
+                      href={buildHref('qua-trung-cua-su-tu-te')}
+                      className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]"
+                    >
+                      <div className="cursor-pointer lg:h-[80%]">
+                        <div className="relative aspect-[16/9] w-full">
+                          <Image
+                            src={appImages.eggBannerMobile}
+                            alt="img-news-main"
+                            className="rounded-t-[8px] object-cover"
+                            priority
+                            fill
+                            sizes="40vw"
+                          />
+                        </div>
                       </div>
 
-                      <div className="flex-1 rounded-b-[8px] bg-white p-4">
-                        <h3
-                          className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]"
-                        >
+                      <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
+                        <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
                           Quả Trứng Của Sự Tử Tế
                         </h3>
-                        <p className="text-sm font-normal text-[#737373]">
+                        <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
                           [Trích nội dung nguồn từ báo TheLEADER]
+                          <br />
+                          Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm
+                          chọn quản trị bằng sự tử tế của một người phụ nữ lo
+                          toan cho bữa cơm gia đình.
                         </p>
-                        <span className="text-sm font-normal text-[#737373]">
-                          Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản
-                          trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm
-                          gia đình.
-                        </span>
                       </div>
                     </Link>
                   </div>
-
-                  <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
-                    <div className="col-span-1 block lg:hidden">
-                      <Link href={buildHref('qua-trung-cua-su-tu-te')} className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]">
-                        <div
-                          className="cursor-pointer lg:h-[80%]"
-                        >
-                          <div className="relative aspect-[16/9] w-full">
-                            <Image
-                              src={appImages.eggBannerMobile}
-                              alt="img-news-main"
-                              className="rounded-t-[8px] object-cover"
-                              priority
-                              fill
-                              sizes="40vw"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                          <h3
-                            className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8"
-                          >
-                            Quả Trứng Của Sự Tử Tế
-                          </h3>
-                          <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                            [Trích nội dung nguồn từ báo TheLEADER]
-                            <br />
-                            Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
-                            quản trị bằng sự tử tế của một người phụ nữ lo toan cho
-                            bữa cơm gia đình.
-                          </p>
-                        </div>
-                      </Link>
-                    </div>
-                    {previewBlogs.map((blog) => (
-                      <Link
-                        key={blog.id}
-                        href={buildHref(blog.slug)}
-                        className="block w-full"
-                      >
-                        <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                          <div className="relative aspect-[16/9] w-full lg:w-[46%]">
-                            <Image
-                              src={blog.image}
-                              alt={blog.title}
-                              fill
-                              sizes="40vw"
-                              className="object-cover"
-                            />
-                          </div>
-
-                          <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                            <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl md:leading-8 lg:text-sm lg:leading-5">
-                              {blog.title}
-                            </h3>
-                            <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                              {blog.description}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div
-          ref={moreRef}
-          className="blog-container mt-4 pb-4 md:pb-10 lg:mt-8 lg:pb-20"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentPage}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -24 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-            >
-              <div
-                className={`grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10`}
-              >
-                {currentPagedBlogs.map((blog, index) => (
-                  <motion.div
-                    key={blog.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.08 }}
-                  >
-                    <Link href={buildHref(blog.slug)} className="block w-full">
-                      <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
-                        <div className="relative aspect-[16/9] w-full flex-none">
+                  {previewBlogs.map((blog) => (
+                    <Link
+                      key={blog.id}
+                      href={buildHref(blog.slug)}
+                      className="block w-full"
+                    >
+                      <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                        <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                           <Image
                             src={blog.image}
                             alt={blog.title}
                             fill
-                            sizes="(max-width: 768px) 100vw, 40vw"
+                            sizes="40vw"
                             className="object-cover"
                           />
                         </div>
-                        <div className="flex flex-1 flex-col p-4">
-                          <h3 className="line-clamp-1 text-sm font-bold text-[#0A0A0A] lg:hover:text-[#EB5E25] md:text-2xl">
+
+                        <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
+                          <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
                             {blog.title}
                           </h3>
-                          <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
+                          <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
                             {blog.description}
                           </p>
                         </div>
                       </div>
                     </Link>
-                  </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="blog-container mt-4 lg:mt-8">
+              <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+                {firstPageGridBlogs.map((blog) => (
+                  <BlogCard
+                    key={blog.id}
+                    blog={blog}
+                    href={buildHref(blog.slug)}
+                  />
                 ))}
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </>
+        )}
 
+        <div
+          className={cn(
+            'blog-container pb-4 md:pb-10 lg:pb-20',
+            isFirstPage ? 'mt-4 lg:mt-8' : 'mt-4 lg:mt-12'
+          )}
+        >
+          {!isFirstPage && (
+            <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+              {isPageLoading
+                ? Array.from({ length: 12 }).map((_, i) => (
+                    <BlogCardSkeleton key={i} />
+                  ))
+                : getCurrentPagedBlogs().map((blog) => (
+                    <BlogCard
+                      key={blog.id}
+                      blog={blog}
+                      href={buildHref(blog.slug)}
+                    />
+                  ))}
+            </div>
+          )}
           <div className="mt-4 flex w-full justify-center">
             <div className="flex w-full max-w-max items-center justify-center">
               <PaginationCustom
@@ -360,7 +373,6 @@ const News = () => {
         </div>
       </div>
       <SpinLoader visible={showLoader} text="Mebifarm" />
-
     </>
   )
 }
