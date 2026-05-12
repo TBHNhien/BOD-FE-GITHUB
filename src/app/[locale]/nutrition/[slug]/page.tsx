@@ -23,6 +23,12 @@ import Content18 from '@/views/Nutrition/NutritionPages/Content18'
 import Content19 from '@/views/Nutrition/NutritionPages/Content19'
 import Content20 from '@/views/Nutrition/NutritionPages/Content20'
 import Content21 from '@/views/Nutrition/NutritionPages/Content21'
+import Content22 from '@/views/Nutrition/NutritionPages/Content22'
+import Content23 from '@/views/Nutrition/NutritionPages/Content23'
+import Content24 from '@/views/Nutrition/NutritionPages/Content24'
+import Content25 from '@/views/Nutrition/NutritionPages/Content25'
+import Content27 from '@/views/Nutrition/NutritionPages/Content27'
+import Content28 from '@/views/Nutrition/NutritionPages/Content28'
 
 type PageProps = {
   params: {
@@ -207,6 +213,109 @@ const routeConfig: Record<string, RouteItem> = {
       title: 'Trứng xào hành tây – Món ăn đơn giản, thơm mềm, dễ làm cho bữa cơm gia đình',
       description: 'Bí quyết làm món trứng xào hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu.',
       keywords: ['trứng xào hành tây', 'món xào', 'dinh dưỡng', 'trứng xào', 'hành tây', 'cơm gia đình', 'Mebi Farm', 'trứng Pinky Egg'],
+    },
+  },
+  'thuc-an-anh-huong-the-nao-den-chat-luong-trung': {
+    component: Content22,
+    seo: {
+      title: 'Thức ăn ảnh hưởng thế nào đến chất lượng trứng? | Mebi Farm',
+      description: 'Tìm hiểu mối liên hệ giữa dinh dưỡng thực vật và chất lượng trứng gà. Mebi Farm cam kết khẩu phần ăn chay, không kháng sinh, không hormone cho trứng gà sạch chuẩn quốc tế.',
+      keywords: [
+          'dinh dưỡng gà đẻ', 
+          'thức ăn chay cho gà', 
+          'trứng gà không kháng sinh', 
+          'vỏ trứng chắc khỏe', 
+          'lòng trắng trứng sánh'
+      ],
+    },
+  },
+  'suc-khoe-ga-me-quyet-dinh-chat-luong-trung': {
+    component: Content23,
+    seo: {
+      title: 'Sức khỏe gà mẹ: Yếu tố quyết định chất lượng trứng | Mebi Farm',
+      description: 'Khám phá lý do vì sao sức khỏe gà mẹ lại ảnh hưởng đến độ sánh lòng trắng, màu sắc lòng đỏ và giá trị dinh dưỡng của trứng. Quy trình chăm sóc gà chuẩn ISO tại Mebi Farm.',
+      keywords: [
+          'sức khỏe gà mẹ', 
+          'chất lượng trứng sinh học', 
+          'Mebi Farm', 
+          'lòng đỏ trứng dẻo', 
+          'quy trình nuôi gà khép kín'
+      ],
+    },
+  },
+  'khong-chi-o-long-do-4-yeu-to-tao-nen-su-on-dinh': {
+    component: Content24,
+    seo: {
+      title: '4 yếu tố tạo nên sự ổn định của quả trứng | Pinky Egg Mebi Farm',
+      description: 'Tại sao trứng Pinky Egg luôn đồng đều về chất lượng? Khám phá quy trình kiểm soát 4 bước từ dinh dưỡng, môi trường đến thu hoạch và bảo quản tại Mebi Farm.',
+      keywords: [
+          'chất lượng trứng gà', 
+          'lòng đỏ trứng gà', 
+          'Pinky Egg', 
+          'Mebi Farm', 
+          'sự ổn định chất lượng thực phẩm',
+          'quy trình sản xuất trứng'
+      ],
+    },
+  },
+  'trung-long-dao-hay-trung-chin-an-the-nao-cho-an-toan': {
+    component: Content25,
+    seo: {
+      title: 'Nên ăn trứng lòng đào hay trứng chín kỹ? Hướng dẫn từ Pinky Egg',
+      description: 'Giải đáp thắc mắc về độ an toàn của trứng lòng đào. Tìm hiểu quy trình xử lý trứng chuẩn Nhật tại Mebi Farm giúp bạn an tâm chế biến mọi món ngon mỗi ngày.',
+      keywords: [
+          'trứng lòng đào', 
+          'trứng chín kỹ', 
+          'ăn trứng đúng cách', 
+          'Pinky Egg Mebi Farm', 
+          'an toàn thực phẩm',
+          'trứng gà sạch'
+      ],
+    },
+  },
+  'vi-sao-mau-long-do-trung-khac-nhau': {
+    component: Content27,
+    seo: {
+      title: 'Tại sao lòng đỏ trứng gà có màu khác nhau? | Mebi Farm',
+      description: 'Tìm hiểu sự thật về màu sắc lòng đỏ trứng gà. Lòng đỏ đậm có tốt hơn lòng đỏ nhạt? Khám phá chế độ dinh dưỡng carotenoid giúp trứng Pinky Egg giàu vi chất cho mắt.',
+      keywords: [
+          'màu lòng đỏ trứng gà', 
+          'carotenoid trong trứng', 
+          'lutein và zeaxanthin', 
+          'Pinky Egg', 
+          'dinh dưỡng trứng gà',
+          'tại sao lòng đỏ trứng màu cam'
+      ],
+    },
+  },
+  'an-trung-ga-co-tot-cho-nguoi-can-kiem-soat-duong-huyet': {
+    component: Content27,
+    seo: {
+      title: 'Trứng gà và đường huyết: Lợi ích bất ngờ cho người ăn kiêng | Mebi Farm',
+      description: 'Trứng gà có làm tăng đường huyết không? Tìm hiểu cách protein trong trứng giúp ổn định Insulin và hỗ trợ người tiểu đường type 2 trong chế độ ăn hằng ngày.',
+      keywords: [
+          'trứng gà kiểm soát đường huyết', 
+          'chế độ ăn tiểu đường', 
+          'protein từ trứng', 
+          'Pinky Egg', 
+          'ăn trứng có béo không',
+          'eat clean với trứng gà'
+      ],
+    },
+  },
+  'an-trung-ga-ho-tro-ngu-ngon': {
+    component: Content28,
+    seo: {
+      title: 'Ăn trứng gà có giúp ngủ ngon không? Giải đáp từ chuyên gia | Mebi Farm',
+      description: 'Tìm hiểu mối liên hệ giữa Tryptophan trong trứng gà và hormone giấc ngủ Melatonin. Bí quyết ăn trứng đúng cách vào buổi tối để giảm căng thẳng và ngủ sâu giấc.',
+      keywords: [
+          'ăn trứng gà ngủ ngon', 
+          'tryptophan trong trứng gà', 
+          'thực phẩm giảm căng thẳng', 
+          'lợi ích của choline', 
+          'Pinky Egg Mebi Farm',
+          'ăn gì buổi tối để dễ ngủ'
+      ],
     },
   },
 }
