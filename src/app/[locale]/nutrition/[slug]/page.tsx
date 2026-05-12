@@ -32,6 +32,7 @@ import Content28 from '@/views/Nutrition/NutritionPages/Content28'
 import Content29 from '@/views/Nutrition/NutritionPages/Content29'
 import Content30 from '@/views/Nutrition/NutritionPages/Content30'
 import Content31 from '@/views/Nutrition/NutritionPages/Content31'
+import Content32 from '@/views/Nutrition/NutritionPages/Content32'
 
 type PageProps = {
   params: {
@@ -321,6 +322,21 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  'long-do-hay-long-trang-trung-ga-bo-duong-hon': {
+    component: Content32,
+    seo: {
+      title: 'Lòng đỏ và lòng trắng trứng: Đâu là phần bổ dưỡng hơn? | Mebi Farm',
+      description: 'Lòng đỏ hay lòng trắng: Đâu là lựa chọn tốt nhất cho sức khỏe? Khám phá sự khác biệt về dinh dưỡng giữa hai phần của quả trứng và cách tối ưu hóa lợi ích từ Pinky Egg.',
+      keywords: [
+          'lòng đỏ trứng bổ dưỡng hơn', 
+          'lòng trắng trứng bổ dưỡng hơn', 
+          'protein từ trứng', 
+          'lợi ích của choline', 
+          'Pinky Egg',
+          'Mebi Farm'
+      ],
+    },
+  },
   'so-sanh-protein-tu-trung-ga-va-cac-loai-thit': {
     component: Content29,
     seo: {
@@ -366,7 +382,7 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
-  }
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const config = routeConfig[params.slug]
