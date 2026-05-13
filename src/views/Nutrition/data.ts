@@ -264,7 +264,7 @@ export const blogMockDataNutrition: BlogItem[] = [
   },
   {
     id: 37,
-    title: "Bí quyết làm chả trứng cơm tấm mềm béo, vàng óng như ngoài tiệm",
+    title: "Cách làm chả trứng cơm tấm ngon như ngoài hàng",
     description: "Làm sao để chả trứng không bị khô hay rỗ mặt? Khám phá ngay công thức làm chả trứng chuẩn vị với trứng gà Pinky Egg giúp thành phẩm thơm ngậy, đẹp mắt.",
     image: appImages.nutri1Container37,
     slug: "cach-lam-cha-trung-com-tam-ngon-nhu-ngoai-hang",
