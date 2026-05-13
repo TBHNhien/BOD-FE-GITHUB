@@ -107,7 +107,7 @@ const Content18 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nhờ đó, trứng đạt được chất lượng đồng đều:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
                 <span className="font-bold">Vỏ trứng chắc và dày hơn</span>, ít
                 nứt vỡ
@@ -128,9 +128,9 @@ const Content18 = () => {
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Trong chăn nuôi hiện đại, chất lượng trứng không chỉ đến từ thức
-              ăn mà còn đến từ
+              ăn mà còn đến từ{' '}
               <span className="font-bold">
-                qcách chăm sóc và môi trường sống của đàn gà
+                cách chăm sóc và môi trường sống của đàn gà
               </span>
               .
             </p>
@@ -138,7 +138,7 @@ const Content18 = () => {
               Tại Mebi Farm, mọi yếu tố đều được kiểm soát để hạn chế tối đa các
               tác nhân gây stress:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Nhiệt độ được duy trì ổn định</li>
               <li>Hệ thống thông gió giúp không khí luôn trong lành</li>
               <li>Ánh sáng được điều chỉnh phù hợp</li>
@@ -172,7 +172,7 @@ const Content18 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Điều này có thể dẫn đến:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Gà đẻ ít hơn hoặc gián đoạn chu kỳ đẻ</li>
               <li>Vỏ trứng mỏng, dễ nứt</li>
               <li>Lòng trắng loãng hơn</li>

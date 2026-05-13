@@ -262,4 +262,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container36,
     slug: "trung-ga-chien-la-lot-giup-giam-dau-moi-xuong-khop",
   },
+  {
+    id: 40,
+    title: "6 mẹo kiểm tra và nhận biết trứng hỏng ai cũng làm được",
+    description: "Làm sao để biết trứng còn tươi hay đã hỏng? Khám phá 6 cách kiểm tra cực đơn giản tại nhà như thử nước, lắc trứng, soi đèn... để bảo vệ sức khỏe gia đình.",
+    image: appImages.nutri1Container40,
+    slug: "6-meo-kiem-tra-nhanh-trung-ga-da-hong",
+  },
 ];
