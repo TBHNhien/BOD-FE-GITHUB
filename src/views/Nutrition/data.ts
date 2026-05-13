@@ -301,7 +301,7 @@ export const blogMockDataNutrition: BlogItem[] = [
     id: 42,
     title: "Cách làm trứng hấp kiểu Hàn Quốc với Pinky Egg — Mềm mịn, bồng bềnh ngay tại nhà",
     description: "Trứng hấp Hàn Quốc (Gyeran-jjim) là món ăn 'quốc dân' nhờ kết cấu xốp mịn. Khám phá bí quyết hấp trứng bồng bềnh, không tanh và ngọt thanh từ tảo bẹ cùng trứng Pinky Egg.",
-    image: appImages.nutri1Container41,
+    image: appImages.nutri1Container42,
     slug: "cach-lam-trung-hap-kieu-han-quoc-voi-pinky-egg",
   },
   {
