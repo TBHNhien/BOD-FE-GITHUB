@@ -14,9 +14,13 @@ const RecurringProductItem = ({ item }: Props) => {
   const promotionStatus = item.promotion?.isEnabled
   
   const hasPromotionPrice = promotionPrice !== undefined && promotionPrice !== null && !Number.isNaN(Number(promotionPrice))
-  const unitFinalPrice = hasPromotionPrice && promotionStatus ? Number(promotionPrice) : Math.max(basePrice - manualDiscount, 0)
-  const hasDiscount = unitFinalPrice < basePrice
-  const discountPercent = hasDiscount && basePrice > 0 ? Math.round(((basePrice - unitFinalPrice) / basePrice) * 100) : 0
+  // const unitFinalPrice = hasPromotionPrice && promotionStatus ? Number(promotionPrice) : Math.max(basePrice - manualDiscount, 0)
+  // const hasDiscount = unitFinalPrice < basePrice
+  // const discountPercent = hasDiscount && basePrice > 0 ? Math.round(((basePrice - unitFinalPrice) / basePrice) * 100) : 0
+  const unitFinalPrice = basePrice
+  const hasDiscount = false
+  const discountPercent = 0
+  
   const lineTotal = unitFinalPrice * quantity
   const imageUrl = item.image?.desktopUrl || item.image?.mobileUrl || ''
   

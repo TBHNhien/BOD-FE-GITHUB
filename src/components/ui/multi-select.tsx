@@ -352,7 +352,7 @@ export const MultiSelectShad = React.forwardRef<
                         onSelect={handleClear}
                         className="flex-1 cursor-pointer justify-center aria-selected:bg-[#EB5E25]/10 aria-selected:text-[#EB5E25] data-[selected=true]:bg-[#EB5E25]/10 data-[selected=true]:text-[#EB5E25]"
                       >
-                        Clear
+                        Xóa tất cả
                       </CommandItem>
                       <Separator
                         orientation="vertical"
