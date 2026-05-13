@@ -41,8 +41,12 @@ import Content37 from '@/views/Nutrition/NutritionPages/Content37'
 import Content38 from '@/views/Nutrition/NutritionPages/Content38'
 import Content39 from '@/views/Nutrition/NutritionPages/Content39'
 import Content40 from '@/views/Nutrition/NutritionPages/Content40'
-import Content46 from '@/views/Nutrition/NutritionPages/Content46'
+import Content41 from '@/views/Nutrition/NutritionPages/Content41'
+import Content42 from '@/views/Nutrition/NutritionPages/Content42'
+import Content43 from '@/views/Nutrition/NutritionPages/Content43'
+import Content44 from '@/views/Nutrition/NutritionPages/Content44'
 import Content45 from '@/views/Nutrition/NutritionPages/Content45'
+import Content46 from '@/views/Nutrition/NutritionPages/Content46'
 
 type PageProps = {
   params: {
@@ -515,7 +519,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'banh-trung-khoai-tay-voi-trung-pinky-egg': {
-    component: Content40, //41
+    component: Content41,
     seo: {
       title: 'Cách làm bánh trứng khoai tây (Tortilla) mềm mịn, béo thơm | Mebi Farm',
       description: 'Công thức làm bánh trứng khoai tây phong cách Tây Ban Nha đơn giản tại nhà. Bí quyết kết hợp trứng Pinky Egg giúp bánh kết dính đẹp, vàng óng và giàu dinh dưỡng.',
@@ -530,7 +534,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'cach-lam-trung-hap-kieu-han-quoc-voi-pinky-egg': {
-    component: Content40, //42
+    component: Content42,
     seo: {
       title: 'Cách làm trứng hấp Hàn Quốc bồng bềnh, mịn mượt | Mebi Farm',
       description: 'Hướng dẫn chi tiết món trứng hấp kiểu Hàn Quốc (Gyeran-jjim). Mẹo dùng tảo bẹ Dashima tạo vị ngọt và bí quyết hấp trứng nở phồng, vàng óng với trứng gà Pinky Egg.',
@@ -545,7 +549,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   '7-meo-luoc-trung-khong-nut-vo-boc-sieu-de': {
-    component: Content40,  //43
+    component: Content43,
     seo: {
       title: 'Cách luộc trứng không nứt vỏ và bóc trứng cực nhanh | Mebi Farm',
       description: 'Tổng hợp 7 mẹo luộc trứng thông minh: dùng giấm, baking soda, kỹ thuật sốc nhiệt nước lạnh và các cách bóc vỏ siêu tốc. Giúp món trứng Pinky Egg thêm hoàn hảo.',
@@ -560,7 +564,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ngam-tuong-cung-voi-pinky-egg-4-buoc-sieu-de': {
-    component: Content40, //44
+    component: Content44,
     seo: {
       title: 'Cách làm trứng ngâm tương lòng đào chuẩn vị Hàn Quốc | Mebi Farm',
       description: 'Hướng dẫn 4 bước làm trứng ngâm tương (Mayak Gyeran) dẻo béo, thấm vị. Bí quyết luộc trứng lòng đào 6-7 phút hoàn hảo và mẹo nấu nước tương ngâm đậm đà.',
