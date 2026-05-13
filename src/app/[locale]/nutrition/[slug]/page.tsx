@@ -42,6 +42,7 @@ import Content38 from '@/views/Nutrition/NutritionPages/Content38'
 import Content39 from '@/views/Nutrition/NutritionPages/Content39'
 import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 import Content41 from '@/views/Nutrition/NutritionPages/Content41'
+import Content42 from '@/views/Nutrition/NutritionPages/Content42'
 
 type PageProps = {
   params: {
@@ -529,7 +530,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'cach-lam-trung-hap-kieu-han-quoc-voi-pinky-egg': {
-    component: Content40, //42
+    component: Content42,
     seo: {
       title: 'Cách làm trứng hấp Hàn Quốc bồng bềnh, mịn mượt | Mebi Farm',
       description: 'Hướng dẫn chi tiết món trứng hấp kiểu Hàn Quốc (Gyeran-jjim). Mẹo dùng tảo bẹ Dashima tạo vị ngọt và bí quyết hấp trứng nở phồng, vàng óng với trứng gà Pinky Egg.',
