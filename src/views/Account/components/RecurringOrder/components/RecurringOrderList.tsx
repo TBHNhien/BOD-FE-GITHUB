@@ -29,7 +29,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
   const [recurringOrdersData, setRecurringOrdersData] = useState<RecurringOrderListInterface | undefined>(undefined);
   const [pagination, setPagination] = useState({
     page: 1,
-    size: 10,
+    size: 5,
   })
   const [counts, setCounts] = useState<Record<TabKey, number>>({
     all: 0,
@@ -141,13 +141,13 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
 
   if (!recurringOrdersData) {
     return (
-      <div className="flex min-h-[60vh] w-full items-center justify-center">
+      <div className="flex w-full items-center justify-center">
         <Loader />
       </div>
     )
   }
   return (
-    <div className="flex w-full h-full flex-col px-4 pb-4 gap-4">
+    <div className="flex w-full h-full min-h-[60vh] flex-col px-4 pb-4 gap-4">
       <div className="mb-4">
         <RecurringOrderListTab
           activeTab={activeTab}
@@ -156,7 +156,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
         />
       </div>
       
-      <div className="relative flex min-h-[60vh] w-full flex-col gap-4">
+      <div className="relative flex  w-full flex-col gap-4">
         {isLoading && (
           <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
             <Loader />

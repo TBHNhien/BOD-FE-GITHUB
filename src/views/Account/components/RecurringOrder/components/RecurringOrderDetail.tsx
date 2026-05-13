@@ -25,6 +25,9 @@ import { buildScheduleMessage, getFormattedPreview } from '@/views/Account/compo
 import { ppid } from 'process'
 import { Loader } from '@/components/loading/loading'
 import { Button } from '@/components/ui/button'
+import { ConfirmDialog } from '@/components/modal/confirmModal'
+import DeleteModal from '@/components/modal/deleteModal'
+import ActionReasonModal from '@/components/modal/ActionReasonModal'
 
 interface RecurringOrderDetailProps {
   showBackIcon?: boolean
@@ -44,8 +47,9 @@ const RecurringOrderDetail = ({
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<RecurringOrderDetails | undefined>(undefined)
   const [generatedOrders, setGeneratedOrders] = useState<OrderListInterface | undefined>(undefined)
-  // const [loadingFilter, setLoadingFilter] = useState(false);
-  // const [loadingInitial, setLoadingInitial] = useState(true);
+  const [openCancelOrder, setOpenCancelOrder] = useState(false);
+  const [openPausedOrder, setOpenPausedOrder] = useState(false);
+
 
   const [pagination, setPagination] = useState({
     page: 1, 
@@ -150,9 +154,9 @@ const RecurringOrderDetail = ({
       })
     }
   }
-  const handleCancle = async(id:string)=>{
+  const handleCancle = async(id:string, reason?: string)=>{
     try {
-      const res = await cancelRecurringOrder(id)
+      const res = await cancelRecurringOrder(id, reason)
       if (res.success) {
         showCustomToast({
           message: 'Đã hủy đơn hàng định kỳ',
@@ -427,7 +431,7 @@ const RecurringOrderDetail = ({
                 <div className='flex gap-4 order-2 '>
                 {order.isActive === true && (
                   <Button 
-                    onClick={() => handleToggle(order.id.toString())}
+                    onClick={() => setOpenPausedOrder(true)}
                   className=" h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
                     Tạm dừng
                   </Button>
@@ -442,7 +446,7 @@ const RecurringOrderDetail = ({
                 {order.isActive !== null && (
                   <Button 
                     variant="outline"
-                    onClick={() => handleCancle(order.id.toString())}
+                    onClick={() => setOpenCancelOrder(true)}
                   className=" h-8 w-full rounded-[8px] border-[#EB5E25]  px-4 py-2 text-center text-sm font-medium text-[#EB5E25] hover:bg-[#EB5E25]/10 hover:text-[#EB5E25] md:order-1 md:w-auto">
                     Hủy đơn hàng
                   </Button>
@@ -695,6 +699,30 @@ const RecurringOrderDetail = ({
           </div>
         </div>
       </div>
+      <ActionReasonModal  
+        isOpen={openCancelOrder} 
+        onClose={() => setOpenCancelOrder(false)}
+        onConfirm={async (reason) => {
+          await handleCancle(order?.id.toString() || '', reason)
+          setOpenCancelOrder(false)
+        }}
+        title="Bạn có chắc chắn muốn hủy đơn đăng ký định kỳ này không?"
+        description="Sau khi hủy, hệ thống sẽ ngừng tạo các đơn hàng tiếp theo và không thể khôi phục đơn này."
+        textCancel="Hủy"
+        textConfirm="Đồng ý"
+      />
+       <DeleteModal  
+        isOpen={openPausedOrder} 
+        onClose={() => setOpenPausedOrder(false)}
+        onConfirm={async () => {
+          await handleToggle(order?.id.toString() || '')
+          setOpenPausedOrder(false)
+        }}
+        title="Tạm dừng đơn hàng"
+        description="Bạn có chắc chắn muốn tạm dừng đơn định kỳ này?"
+        textCancel="Hủy"
+        textConfirm="Đồng ý"
+      />
     </>
   )
 }
