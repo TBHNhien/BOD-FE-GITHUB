@@ -17,7 +17,7 @@ const Content18 = () => {
   }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.nutriBanner18.src}
+      bannerImage={appImages.nutri1Container18.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
@@ -90,9 +90,9 @@ const Content18 = () => {
               src={appImages.nutri1Container18}
               alt="Không chỉ dinh dưỡng, môi trường sống cũng là yếu tố quan trọng
               quyết định chất lượng trứng - Hình 1"
-              priority
               width={576}
               height={324}
+              className="rounded-lg"
             />
           </div>
 
@@ -149,7 +149,6 @@ const Content18 = () => {
                 src={appImages.nutri2Container18}
                 alt="Không chỉ dinh dưỡng, môi trường sống cũng là yếu tố quan trọng
                 quyết định chất lượng trứng - Hình 2"
-                priority
                 height={324}
                 width={576}
               />

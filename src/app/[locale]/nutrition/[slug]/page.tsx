@@ -52,6 +52,11 @@ import Content48 from '@/views/Nutrition/NutritionPages/Content48'
 import Content49 from '@/views/Nutrition/NutritionPages/Content49'
 import Content50 from '@/views/Nutrition/NutritionPages/Content50'
 import Content51 from '@/views/Nutrition/NutritionPages/Content51'
+import Content52 from '@/views/Nutrition/NutritionPages/Content52'
+import Content53 from '@/views/Nutrition/NutritionPages/Content53'
+import Content54 from '@/views/Nutrition/NutritionPages/Content54'
+import Content55 from '@/views/Nutrition/NutritionPages/Content55'
+import Content56 from '@/views/Nutrition/NutritionPages/Content56'
 
 type PageProps = {
   params: {
@@ -689,7 +694,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'huong-dan-5-buoc-u-nuoc-nong-lam-trung-ga-lacoste-ngon': {
-    component: Content45, //52
+    component: Content52,
     seo: {
       title: 'Cách làm trứng gà Lacoste bằng bình giữ nhiệt cực dễ | Mebi Farm',
       description: 'Hướng dẫn 5 bước ủ trứng gà Lacoste (trứng chần nước nóng) chuẩn vị. Mẹo ủ trứng bằng bình giữ nhiệt trong 10 phút với trứng Pinky Egg giúp lòng đỏ dẻo béo, không tanh.',
@@ -704,7 +709,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ga-thuc-pham-vang-cho-thi-luc': {
-    component: Content46, //53
+    component: Content53,
     seo: {
       title: 'Ăn trứng gà có tốt cho mắt không? Lợi ích từ Lutein & Zeaxanthin | Mebi Farm',
       description: 'Lòng đỏ trứng gà chứa bộ đôi vàng Lutein và Zeaxanthin giúp bảo vệ điểm vàng võng mạc. Tìm hiểu liều lượng ăn trứng hợp lý để duy trì đôi mắt sáng khỏe.',
@@ -719,7 +724,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'bi-quyet-chon-trung-ga-tuoi-ngon-khi-di-cho': {
-    component: Content46, //54
+    component: Content54,
     seo: {
       title: 'Cách chọn trứng gà tươi ngon & phân biệt trứng tẩy trắng | Mebi Farm',
       description: 'Hướng dẫn các mẹo chọn trứng gà tươi chuẩn xác khi đi chợ. Cách phân biệt trứng thật, trứng giả và dấu hiệu nhận biết trứng gà công nghiệp bị tẩy trắng hóa chất.',
@@ -734,7 +739,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   '5-su-that-ve-cholesterol-trong-trung': {
-    component: Content46, //55
+    component: Content55,
     seo: {
       title: 'Ăn trứng có làm tăng cholesterol máu không? Sự thật khoa học | Mebi Farm',
       description: 'Tìm hiểu mối liên hệ giữa việc ăn trứng và cholesterol. Nghiên cứu chỉ ra trứng không gây hại tim mạch ở người khỏe mạnh và cách kết hợp thực phẩm hợp lý.',
@@ -749,7 +754,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'an-trung-vao-thoi-gian-nao-de-tan-dung-toi-da-loi-ich': {
-    component: Content46, //56
+    component: Content56,
     seo: {
       title: 'Nên ăn trứng vào lúc nào trong ngày là tốt nhất? | Mebi Farm',
       description: 'Hướng dẫn thời điểm ăn trứng gà để tối ưu sức khỏe. Lợi ích của việc ăn trứng vào bữa sáng và bữa tối, cùng những lưu ý quan trọng khi tiêu thụ trứng.',
