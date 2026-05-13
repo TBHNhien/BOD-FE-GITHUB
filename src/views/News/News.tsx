@@ -78,7 +78,10 @@ const News = () => {
   const [pageReady, setPageReady] = useState(false)
   const searchParams = useSearchParams()
   const [isPageLoading, setIsPageLoading] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
+  const pageFromQuery = searchParams.get('page')
+  const [currentPage, setCurrentPage] = useState(
+    pageFromQuery ? parseInt(pageFromQuery) : 1
+  )
   const router = useRouter()
   const { isAppWebView } = useAppWebView()
 
@@ -139,6 +142,10 @@ const News = () => {
   const handlePageChange = (page: number) => {
     setIsPageLoading(true)
     setCurrentPage(page)
+
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('page', page.toString())
+    router.push(`?${params.toString()}`, { scroll: false })
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
