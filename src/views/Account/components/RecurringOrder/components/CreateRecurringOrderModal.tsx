@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -69,10 +69,23 @@ const CreateRecurringOrderModal = ({
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
   const user: User = useSelector((state: RootState) => state.auth.user);
+  const scrollRef = useRef(null);
+  const [selectedLocation, setSelectedLocation] = useState<{
+    lat: string
+    long: string
+    fullAddress: string
+  } | null>(null)
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      (scrollRef.current).scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [currentStep, detailProduct]);
 
   useEffect(() => {
     if (!isOpen) {
       setCurrentStep(RecurringOrderEnum.PICK_UP)
+      setSelectedLocation(null)
     }
   }, [isOpen])
 
@@ -115,9 +128,9 @@ const CreateRecurringOrderModal = ({
       },
       invoice: {
         companyName: info.isRedInvoice ? info?.companyName || null : null,
-        address: info.isRedInvoice ? info?.taxCode || null : null,
-        email: info.isRedInvoice ? info?.companyAddress || null : null,
-        taxCode: info.isRedInvoice ? info?.invoiceEmail || null : null,
+        address: info.isRedInvoice ? info?.companyAddress || null : null,
+        email: info.isRedInvoice ? info?.invoiceEmail || null : null,
+        taxCode: info.isRedInvoice ? info?.taxCode || null : null,
       },
       deliveryMethod: selectedTransport ? selectedTransport?.code || null : null,
       items: selectedListItem.map((item) => ({
@@ -161,7 +174,7 @@ const CreateRecurringOrderModal = ({
                 </button>
               </div>
 
-              <div className="flex-1 overflow-x-hidden overflow-y-auto md:px-6 px-4 pb-2">
+              <div ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto md:px-6 px-4 pb-2">
                 <div className="w-full">
                   <RecurringOrdersTimeLine
                     status={currentStep as RecurringOrderEnum}
@@ -226,6 +239,8 @@ const CreateRecurringOrderModal = ({
                           selectedPayment={selectedPayment}
                           selectedTransport={selectedTransport}
                           onChangeSelectedPayment={onChangeSelectedPayment}
+                          selectedLocation={selectedLocation}
+                          setSelectedLocation={setSelectedLocation}
                         />
                       </motion.div>
                     )}
