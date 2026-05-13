@@ -20,6 +20,7 @@ import PersonalInfomation from './components/PersonalInfo/components/PersonalInf
 import DeliveryAddress from './components/DeliveryAddress/DeliveryAddress';
 import Voucher from './components/Voucher/Voucher';
 import RatingRegulations from './components/Rating/RatingRegulations';
+import RecurringOrders from './components/RecurringOrder/RecurringOrder';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -44,6 +45,7 @@ const AccountPage = () => {
             [ACCOUNT_TABS.ORDERS]: 'Đơn hàng của tôi',
             // [ACCOUNT_TABS.PAYMENT]: 'Quản lý thanh toán',
             [ACCOUNT_TABS.SUBSCRIPTION]: 'Đăng ký định kỳ',
+            [ACCOUNT_TABS.RECURRING_ORDER]: 'Đơn hàng định kỳ',
             [ACCOUNT_TABS.RANKING]: 'Quy chế xếp hạng',
             [ACCOUNT_TABS.POINTS]: 'Lịch sử điểm thưởng',
             [ACCOUNT_TABS.VOUCHER]: 'Voucher',
@@ -71,7 +73,7 @@ const AccountPage = () => {
                                         alt={user?.fullName || 'user'}
                                         width={40}
                                         height={40}
-                                        className="object-cover"
+                                        className="h-full w-full rounded-[8px] border object-cover"
                                     />
                                 </div>
 
@@ -128,6 +130,7 @@ const AccountPage = () => {
                         {currentTab === ACCOUNT_TABS.INFORMATION && <PersonalInfomation />}
                         {currentTab === ACCOUNT_TABS.ADDRESS && <DeliveryAddress />}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
+                        {currentTab === ACCOUNT_TABS.RECURRING_ORDER && <RecurringOrders />}
                         {/* {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>} */}
                         {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}
                         {currentTab === ACCOUNT_TABS.RANKING && <RatingRegulations />}

@@ -19,6 +19,7 @@ export const ApiRouters = {
     ADDRESS: `${BASE_URL}/addresses`,
     DELIVERY: {
         METHOD: `${BASE_URL}/delivery-methods`,
+        CALCULATE_FEE: `${BASE_URL}/delivery-methods/calculate-fee`
     },
     PAYMENTS: {
         METHOD: `${BASE_URL}/payment-methods`,
@@ -30,5 +31,7 @@ export const ApiRouters = {
     FILE: `${BASE_URL}/files`,
     COUPON: `${BASE_URL}/coupons`,
     COOKIE: BASE_URL + '/cookies',
-    BANNER: BASE_URL + '/banners'
+    BANNER: BASE_URL + '/banners',
+    STORE: BASE_URL + '/stores',
+    RECURRING_ORDER: `${BASE_URL}/recurring-orders` 
 }

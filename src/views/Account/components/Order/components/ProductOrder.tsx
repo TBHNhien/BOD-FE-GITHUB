@@ -1,8 +1,9 @@
 'use client';
 
-import { Item } from '@/interface/order';
+import { RecurringOrderItem } from '@/views/Account/components/RecurringOrder/type';
 import { calculateDiscountPercent, formatPrice } from '@/lib/helper';
 import React from 'react';
+import { Item } from '@/interface/order';
 
 interface Props {
   items: Item[];

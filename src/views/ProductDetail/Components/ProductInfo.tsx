@@ -17,7 +17,11 @@ interface Props {
     isBuyNow: boolean;
     onAddToCart: (id: number, quantity: number) => void;
     onBuyNow: (id: number, quantity: number) => void;
+    onBack?: () => void;
+    onAddToList?: (item: any, quantity: number) => void;
     urlDeclaration?: string;
+    isRecurringMode?: boolean;
+    initialQuantity?: number;
 }
 
 const ProductInfo = (props: Props) => {
@@ -27,12 +31,16 @@ const ProductInfo = (props: Props) => {
         isBuyNow,
         urlDeclaration,
         onAddToCart,
-        onBuyNow
+        onBuyNow,
+        onBack,
+        onAddToList,
+        isRecurringMode,
+        initialQuantity
     } = props;
 
     const [outOfStock, setOutOfStock] = useState(false);
     const [expandedAll, setExpandedAll] = useState(false);
-    const [quantity, setQuantity] = useState(1);
+    const [quantity, setQuantity] = useState(initialQuantity || 1);
 
     const {
         sellingPrice,
@@ -48,6 +56,10 @@ const ProductInfo = (props: Props) => {
     const maxQuantity = stockQuantity;
 
     const finalPrice = useMemo(() => {
+        if (isRecurringMode) {
+            return sellingPrice;
+        }
+
         if (promotion?.isEnabled && promotion.discountedPrice) {
             return promotion.discountedPrice;
         }
@@ -57,7 +69,7 @@ const ProductInfo = (props: Props) => {
         }
 
         return sellingPrice;
-    }, [sellingPrice, discountPrice, promotion]);
+    }, [sellingPrice, discountPrice, promotion, isRecurringMode]);
 
     const totalPrice = useMemo(() => {
         if (quantity <= 0) return 0;
@@ -65,6 +77,8 @@ const ProductInfo = (props: Props) => {
     }, [finalPrice, quantity]);
 
     const discountPercent = useMemo(() => {
+        if (isRecurringMode) return 0;
+        
         if (promotion?.isEnabled && promotion.discountPercent) {
             return Math.floor(promotion.discountPercent);
         }
@@ -74,14 +88,16 @@ const ProductInfo = (props: Props) => {
         }
 
         return 0;
-    }, [promotion, discountPrice, sellingPrice]);
+    }, [promotion, discountPrice, sellingPrice, isRecurringMode]);
 
     const shouldShowDiscount = useMemo(() => {
+        if (isRecurringMode) return false;
+
         return (
             (promotion?.isEnabled && !!promotion?.discountedPrice && discountPercent > 0) ||
             (!!discountPrice && discountPrice > 0 && discountPercent > 0)
         );
-    }, [promotion, discountPrice, discountPercent]);
+    }, [promotion, discountPrice, discountPercent, isRecurringMode]);
 
     const shouldShowNutritionToggle = useMemo(() => {
         const nutrition = productDetail.nutritionInfo;
@@ -101,8 +117,7 @@ const ProductInfo = (props: Props) => {
             const items = Array.isArray(field) ? field.filter(Boolean) : field.split("\n").map((item) => item.trim()).filter(Boolean);
             return total + items.length;
         }, 0);
-
-        return totalItems > 8;
+        return totalItems >= 6;
     }, [productDetail.nutritionInfo]);
 
     useEffect(() => {
@@ -115,11 +130,12 @@ const ProductInfo = (props: Props) => {
         setOutOfStock(false);
 
         setQuantity((prev) => {
-            if (prev <= 0) return 1;
-            if (prev > maxQuantity) return maxQuantity;
-            return prev;
+            const baseQty = initialQuantity || prev || 1;
+            if (baseQty <= 0) return 1;
+            if (baseQty > maxQuantity) return maxQuantity;
+            return baseQty;
         });
-    }, [maxQuantity]);
+    }, [maxQuantity, initialQuantity]);
 
     const handleChangeQuantity = (val: number) => {
         if (maxQuantity <= 0) {
@@ -189,68 +205,68 @@ const ProductInfo = (props: Props) => {
                     )}
                 </div>
 
-                {!outOfStock ? (
-                    <div className="w-full mt-4 space-y-4">
-                        <div className="w-[120px] h-[40px] md:w-[22%]">
-                            <QuantitySelector
-                                min={1}
-                                max={stockQuantity}
-                                value={quantity}
-                                onChange={handleChangeQuantity}
-                            />
-                        </div>
-
-                        <div className="flex justify-between items-center w-full shadow-sm bg-[#F0FDF4] rounded-[8px] p-3">
-                            <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
-                            <span className="text-sm font-bold text-[#0A0A0A]">
-                                {formatPrice(totalPrice)}
-                            </span>
-                        </div>
-
-                        <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
-                            <Button
-                                loading={isLoading}
-                                disabled={isLoading || maxQuantity <= 0}
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
-                                onClick={handleAddToCart}
-                            >
-                                Thêm vào giỏ hàng
-                            </Button>
-
-                            <Button
-                                loading={isBuyNow}
-                                disabled={isBuyNow || maxQuantity <= 0}
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
-                                onClick={handleBuyNow}
-                            >
-                                Mua ngay
-                            </Button>
-                        </div>
+                <div className="w-full mt-4 space-y-4">
+                    <div className="w-[120px] h-[40px] md:w-[22%]">
+                        <QuantitySelector
+                            min={1}
+                            max={outOfStock ? 1 : stockQuantity}
+                            value={outOfStock ? 1 : quantity}
+                            onChange={handleChangeQuantity}
+                            disabled={outOfStock}
+                        />
                     </div>
-                ) : (
-                    <div className="w-full mt-4 space-y-4">
-                        <div className="flex justify-between items-center w-full shadow-sm bg-[#FEF2F2] rounded-[8px] p-3">
-                            <p className="text-sm font-normal text-[#737373]">Tình trạng</p>
-                            <span className="text-sm font-bold text-[#DC2626]">Hết hàng</span>
-                        </div>
 
-                        <div className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:gap-4">
-                            <Button
-                                disabled
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-[#A3A3A3] text-sm font-medium cursor-not-allowed"
-                            >
-                                Thêm vào giỏ hàng
-                            </Button>
-
-                            <Button
-                                disabled
-                                className="flex-[1_1_0%] min-w-[311px] md:min-w-0 min-h-[40px] bg-[#D4D4D4] hover:bg-[#D4D4D4] flex items-center font-nunito justify-center border border-[#D4D4D4] rounded-[8px] text-white text-sm font-medium cursor-not-allowed"
-                            >
-                                Mua ngay
-                            </Button>
-                        </div>
+                {!outOfStock && (
+                    <div className="flex justify-between items-center w-full bg-[#F0FDF4] rounded-[8px] p-3 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),_0_1px_3px_0_rgba(0,0,0,0.1)]">
+                        <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
+                        <span className="text-sm font-bold text-[#0A0A0A]">
+                            {formatPrice(totalPrice)}
+                        </span>
                     </div>
                 )}
+
+                {isRecurringMode ? (
+                    <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
+                        <Button
+                            loading={isLoading}
+                            disabled={isLoading}
+                            className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
+                            onClick={onBack}
+                        >
+                            Quay lại
+                        </Button>
+
+                        <Button
+                            loading={isBuyNow}
+                            disabled={isBuyNow || maxQuantity <= 0}
+                            className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                            onClick={()=> onAddToList && onAddToList(productDetail, quantity)}
+                        >
+                            Thêm vào giỏ hàng
+                        </Button>
+                    </div>   
+                ) : (
+                    <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
+                        <Button
+                            loading={!outOfStock && isLoading}
+                            disabled={outOfStock || isLoading || maxQuantity <= 0}
+                            className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border rounded-[8px] text-sm font-medium border-[#EB5E25] hover:opacity-85 text-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+                            onClick={!outOfStock ? handleAddToCart : undefined}
+                        >
+                            Thêm vào giỏ hàng
+                        </Button>
+
+                        <Button
+                            loading={!outOfStock && isBuyNow}
+                            disabled={outOfStock || isBuyNow || maxQuantity <= 0}
+                            className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] flex items-center font-nunito justify-center border rounded-[8px] text-white text-sm font-medium bg-[#EB5E25] hover:bg-[#EB5E25] border-[#EB5E25] hover:opacity-90 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                            onClick={!outOfStock ? handleBuyNow : undefined}
+                        >
+                            Mua ngay
+                        </Button>
+                    </div>
+                )}
+                </div>
 
                 <hr className="bg-[#E5E5E5] w-full h-[1px] my-4" />
 
@@ -365,7 +381,7 @@ const ProductInfo = (props: Props) => {
                     disabled={!urlDeclaration}
                     type="button"
                     onClick={handleOpenDocument}
-                    className="flex gap-3 items-center bg-transparent hover:bg-transparent w-fit cursor-pointer hover:opacity-80 transition"
+                    className="flex gap-3 items-center bg-transparent hover:bg-transparent w-fit cursor-pointer hover:opacity-80 transition p-0 h-5"
                 >
                     <div className="w-4 h-4">
                         <Image

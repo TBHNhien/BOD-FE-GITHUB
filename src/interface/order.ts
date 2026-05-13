@@ -8,7 +8,38 @@ export interface OrderListInterface {
   previousPage: null
   items: OrderDetailInterface[]
 }
+export interface histories { 
+  createdTime: string;
+  status: string;
+}
+
 export interface OrderDetailInterface {
+  items: Item[];
+  events: any[];
+  histories: histories[]
+  orderCount: number
+  id: number
+  userId: number
+  storeId: any
+  code: string
+  createdTime: string
+  note: string
+  deliveryStatus: string
+  voucher: any
+  status: string
+  type: string
+  total: number
+  customer: Customer
+  invoice: any
+  shipping: Shipping
+  store: any
+  payment: Payment
+  getAccessories: boolean
+  createdSource: string
+  cancellationReason: any
+  posOrder: PosOrder
+}
+export interface RecurringOrderDetailInterface {
   items: Item[]
   events: any[]
   orderCount: number

@@ -5,10 +5,11 @@ export const registerSchema = z
         email: z
             .string()
             .min(1, "Email không được bỏ trống")
-            .email("Email không hợp lệ")
-            .optional()
-            .or(z.literal("")),
-
+            .email("Email không hợp lệ"),
+        fullName: z
+            .string()
+            .min(2, "Họ và tên ít nhất 2 ký tự")
+            .max(100, "Họ và tên tối đa 100 ký tự"),
         password: z
            .string()
             .min(6, "Mật khẩu ít nhất 6 ký tự")

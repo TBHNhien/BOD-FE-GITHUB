@@ -16,7 +16,7 @@ const Content1 = () => {
 
   const handleBackToList = () => {
     sessionStorage.setItem('news_list_back_loading', '1');
-    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    const listUrl = `/${locale}/news${currentQuery ? `?${currentQuery}` : ''}`;
     router.push(listUrl);
   };
 
@@ -103,7 +103,7 @@ const Content1 = () => {
             </div>
           </div>
 
-          <div className="w-full">
+          <div className="w-full mt-4 md:mt-6">
             <Image
               src={appImages.image2Blog1}
               alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 2"

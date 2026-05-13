@@ -7,6 +7,7 @@ import { formatPrice } from '@/lib/helper'
 import { Loader } from '../loading/loading'
 import { Popover, PopoverAnchor, PopoverContent } from '../ui/popover'
 import Link from 'next/link'
+import { X } from 'lucide-react'
 
 interface Props {
   data?: ProductInterface[]
@@ -69,7 +70,7 @@ const ResultSearch = ({
       <PopoverAnchor asChild>
         <div
           className="relative flex h-[32px] md:h-[40px] w-full items-center rounded-[10px] border border-[#E5E5E5] bg-white px-3 
-          transition-colors focus-within:border-[#EB5E25] md:rounded-[8px]"
+          transition-all focus-within:border-[#EB5E25] focus-within:ring-[3px] focus-within:ring-[#FDDDC9] md:rounded-[8px]"
         >
           <button
             type="button"
@@ -91,6 +92,15 @@ const ResultSearch = ({
             className="ml-2 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400 md:leading-5 
             md:text-[#0A0A0A] md:placeholder:text-[#737373]"
           />
+          {kw && (
+            <button
+              type="button"
+              onClick={() => onSearchValueChange('')}
+              className="shrink-0 cursor-pointer ml-2 text-[#737373] hover:text-[#0A0A0A]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </PopoverAnchor>
 
@@ -102,11 +112,13 @@ const ResultSearch = ({
         className="z-[99] w-[var(--radix-popover-trigger-width)] max-w-[calc(100vw-24px)] border border-[#E5E5E5] p-0 shadow-lg"
       >
         <div className="w-full overflow-hidden rounded-[8px] bg-white">
-          <div className="border-b border-[#F1F1F1] px-4 py-3">
-            <p className="text-sm text-[#0A0A0A]">
-              Kết quả tìm kiếm cho <span className="font-bold">“{kw}”</span>
-            </p>
-          </div>
+          {(hasResult || isLoading) && (
+            <div className="border-b border-[#F1F1F1] px-4 py-3">
+              <p className="text-sm text-[#0A0A0A]">
+                Kết quả tìm kiếm cho <span className="font-bold">“{kw}”</span>
+              </p>
+            </div>
+          )}
 
           <div className="max-h-[450px] overflow-y-auto">
             {isLoading ? (
@@ -159,7 +171,7 @@ const ResultSearch = ({
                 )
               })
             ) : (
-              <p className="px-4 py-6 text-center text-sm text-[#737373]">
+              <p className="px-4 py-6 text-center text-base text-[#0A0A0A]">
                 Không có kết quả tìm kiếm nào cho{' '}
                 <span className="font-bold text-[#0A0A0A]">“{kw}”</span>
               </p>

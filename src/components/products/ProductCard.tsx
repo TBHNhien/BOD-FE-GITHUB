@@ -4,11 +4,13 @@ import { appImages } from "@/constants/appInfo";
 import { ProductInterface } from "@/interface/product";
 import { calculateDiscountPercent, formatPrice, formatSoldQuantity } from "@/lib/helper";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ProductTags from "./ProductTags";
 import { useIsMobile } from "@/hook/useIsMobile";
 import Image from "next/image";
+import QuantitySelector from "./QuantitySelector";
+import { showCustomToast } from "@/components/toast/CustomToast";
 interface Props {
     showTag?: boolean;
     showSeeMore?: boolean;
@@ -29,6 +31,11 @@ interface Props {
     hasMore?: boolean;
     promotionSlug?: string;
     selectedCategorySlug?: string;
+    showQuantitySelector?: boolean;
+    onQuantityChange?: (item: ProductInterface, quantity: number) => void;
+    selectedQuantities?: Record<number, number>;
+    onViewDetailProduct?: (product: ProductInterface) => void;
+    hideDiscountPrice?: boolean;
 }
 
 const ProductCard = (props: Props) => {
@@ -42,7 +49,7 @@ const ProductCard = (props: Props) => {
         skeleton = 8,
         title,
         data,
-        cardClassName = "min-w-[170px] md:min-w-[195px] lg:min-w-[302px]",
+        cardClassName = "min-w-[120px] md:min-w-[195px] lg:min-w-[296px]",
         discountClassName = "w-[40px] lg:w-[50px] h-[60px] lg:h-[76px]",
         isLoading = false,
         totalProduct,
@@ -53,6 +60,11 @@ const ProductCard = (props: Props) => {
         selectedCategorySlug,
         onChangeCategory,
         onSeeMore,
+        showQuantitySelector = false,
+        onQuantityChange,
+        selectedQuantities,
+        onViewDetailProduct,
+        hideDiscountPrice = false
     } = props;
 
     const category = selectedCategorySlug?.trim();
@@ -64,6 +76,32 @@ const ProductCard = (props: Props) => {
     const isRefetching = isLoading && products.length > 0;
     const hasMorePropProvided = typeof hasMore !== "undefined";
     const shouldShowSeeMore = showSeeMore && products.length > 0 && (!hasMorePropProvided || hasMore);
+    const [quantities, setQuantities] = useState<Record<number, number>>(selectedQuantities || {});
+
+
+    useMemo(() => {
+        if (selectedQuantities && Object.keys(selectedQuantities).length > 0) {
+            setQuantities(selectedQuantities);
+        }
+    }, [selectedQuantities]);
+
+    const handleUpdateQuantity = (e: any, item: ProductInterface, quantity: number) => {
+        e.preventDefault();
+        setQuantities(prev => {
+            const current = prev[item.id] || 0;
+            const newQty = current + quantity;
+
+            if (quantity > 0 && newQty > item.stockQuantity) {
+                showCustomToast({ message: "Số lượng sản phầm đã đạt giới hạn tồn kho", type: 'error' });
+                return prev;
+            }
+
+            if (onQuantityChange) {
+                onQuantityChange(item, newQty);
+            }
+            return { ...prev, [item.id]: newQty };
+        });
+    };
 
     const renderSkeleton = useMemo(() =>
         Array.from({ length: skeleton }).map((_, index) => (
@@ -124,7 +162,7 @@ const ProductCard = (props: Props) => {
                                 className={`bg-white rounded-[8px] overflow-hidden cursor-pointer transition-transform duration-200 hover:scale-[1.02] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] ${cardClassName}`}
                             >
                                 <div className="relative w-full aspect-square overflow-hidden">
-                                    {item.discount !== 0 && (
+                                    {!hideDiscountPrice && item.discount !== 0 && (
                                         <div
                                             className={`absolute -top-[0] -right-[0] z-10 rounded-tr-[8px] flex flex-col pt-[5px] lg:pt-[10px] text-center text-black font-bold ${discountClassName}`}
                                             style={{
@@ -152,30 +190,87 @@ const ProductCard = (props: Props) => {
                                             loading="lazy"
                                         />
                                     </Link> */}
-                                    <Link href={`/product/${item.slug}`} className="block w-full h-full">
-                                        <Image
-                                            src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
-                                            alt={item.name}
-                                            fill
-                                            className="object-cover"
-                                            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                                            loading="lazy"
+                                    {
+                                        onViewDetailProduct ? (
+                                            <div 
+                                                onClick={(e) => {
+                                                    e.stopPropagation(); 
+                                                    onViewDetailProduct(item);
+                                                }} 
+                                                className="block w-full h-full"
+                                            >
+                                                <Image
+                                                    src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
+                                                    alt={item.name}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <Link href={`/product/${item.slug}`} className="block w-full h-full">
+                                                <Image
+                                                    src={item?.image?.desktopUrl || item.defaultImageUrl || appImages.egg1.src}
+                                                    alt={item.name}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                                    loading="lazy"
+                                                />
+                                            </Link>
+                                        )
+                                    }
+                                    {showQuantitySelector && (
+                                        <QuantitySelector
+                                            quantity={quantities[item.id] || 0}
+                                            onIncrease={(e) => handleUpdateQuantity(e, item, 1)}
+                                            onDecrease={(e) => handleUpdateQuantity(e, item, -1)}
+                                            className="absolute bottom-2 right-2 z-10 md:hidden"
                                         />
-                                    </Link>
+                                    )}
                                 </div>
-                                <div className="p-2 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
-                                    <Link href={`/product/${item.slug}`}>
-                                        <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
+                                <div className="p-2 md:p-4 h-[84px] md:h-[104px] flex flex-col justify-center gap-1 border-t">
+                                    {onViewDetailProduct ? (
+                                        <p 
+                                            className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onViewDetailProduct(item);
+                                            }}
+                                        >
                                             {item.name}
                                         </p>
-                                    </Link>
+                                    ) : (
+                                        <Link href={`/product/${item.slug}`}>
+                                            <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
+                                                {item.name}
+                                            </p>
+                                        </Link>
+                                    )}
                                     <p className="text-xs font-nunito text-[#737373] font-normal leading-4">
                                         {formatSoldQuantity(item.soldQuantity)} đã bán
                                     </p>
-                                    <p className="font-nunito font-bold text-base text-[#EB5E25]">
-                                        {formatPrice(item.sellingPrice - item.discount)}
-                                        {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
-                                    </p>
+                                    <div className="flex items-center justify-between">
+                                        <p className="font-nunito font-bold text-base text-[#EB5E25]">
+                                            {!hideDiscountPrice ? (
+                                                <>
+                                                    {formatPrice(item.sellingPrice - item.discount)}
+                                                    {item.discount !== 0 && (<span className="text-[#737373] text-xs line-through font-normal ml-1">{formatPrice(item.sellingPrice)} </span>)}
+                                                </>
+                                            ) : (
+                                                formatPrice(item.sellingPrice)
+                                            )}
+                                        </p>
+                                        {showQuantitySelector && (
+                                            <QuantitySelector
+                                                quantity={quantities[item.id] || 0}
+                                                onIncrease={(e) => handleUpdateQuantity(e, item, 1)}
+                                                onDecrease={(e) => handleUpdateQuantity(e, item, -1)}
+                                                className="hidden md:block"
+                                            />
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         ))}

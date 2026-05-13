@@ -17,6 +17,7 @@ import { getApprovedBanners } from "@/lib/banner";
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
   const [products, setProducts] = useState<ProductInterface[]>([]);
+  const [total, setTotal] = useState(undefined);
   const [banners, setBanners] = useState<BannerInterface[]>([]);
   const [bannerLoading, setBannerLoading] = useState(true);
 
@@ -37,6 +38,8 @@ export default function HomePage() {
         ? await getProductListSlug(1, 12, normalizedCategory)
         : await getProductListSlug(1, 12);
 
+      const totalItems = res?.data?.total ?? 0;
+      setTotal(totalItems);
       setProducts(res?.data?.items ?? []);
     } catch (error) {
       console.error("Fetch egg products failed:", error);
@@ -124,7 +127,7 @@ export default function HomePage() {
         <section id="banner">
           <Banner data={banners} loading={bannerLoading}/>
         </section>
-        <div className="flex flex-col gap-10 pt-2 md:pt-6">
+        <div className="flex flex-col gap-4 md:gap-6 pt-2 md:pt-6">
           <div className="container-page flex flex-col gap-6">
             {/* {promotions.length > 0 && (
               <section className="flex flex-col gap-8" id={`promotion-campaign`}>
@@ -144,6 +147,7 @@ export default function HomePage() {
               <ProductCard
                 title="Egg Gallery"
                 showTag
+                totalProduct={total}
                 skeleton={12}
                 showSeeMore={false}
                 isDirect

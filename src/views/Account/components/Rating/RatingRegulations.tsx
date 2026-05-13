@@ -76,8 +76,8 @@ const RatingRegulations = () => {
                     <Image 
                         src={appImages.lllustrations}
                         alt='lllustrations'
-                        width={22}
-                        height={22}
+                        width={24}
+                        height={24}
                     />
                 </div>
             </div>  

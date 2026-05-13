@@ -14,7 +14,8 @@ export const useWards = (provinceId?: number | null, searchTerm?: string, target
   const [page, setPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
   const [loading, setLoading] = useState(false);
-
+  const [hasMore, setHasMore] = useState(true);
+  const [isEmpty, setIsEmpty] = useState(false);
   const loadingRef = useRef(false);
   const requestIdRef = useRef(0);
 
@@ -22,62 +23,55 @@ export const useWards = (provinceId?: number | null, searchTerm?: string, target
     setData([]);
     setPage(1);
     setTotalPage(1);
+    setHasMore(true);
+    setIsEmpty(false);
   }, []);
 
-  const fetchData = useCallback(
-    async ({
-      pageNumber,
-      reset = false,
-      keyword = "",
-    }: {
-      pageNumber: number;
-      reset?: boolean;
-      keyword?: string;
-    }) => {
-      if (!provinceId || loadingRef.current) 
+  const fetchData = useCallback(async ({ pageNumber, reset = false, keyword = "" }: { pageNumber: number; reset?: boolean; keyword?: string;}) => {
+    if (!provinceId || loadingRef.current) 
+      return [];
+
+    const currentRequestId = ++requestIdRef.current;
+
+    try {
+      loadingRef.current = true;
+      setLoading(true);
+
+      const res = await getWards(pageNumber, 20, provinceId, keyword);
+      const items: Ward[] = res?.data?.items || [];
+      const total = res?.data?.totalPage || 1;
+
+      if (currentRequestId !== requestIdRef.current) 
         return [];
 
-      const currentRequestId = ++requestIdRef.current;
+      setData((prev) => {
+        if (reset) 
+          return items;
 
-      try {
-        loadingRef.current = true;
-        setLoading(true);
+        const existingIds = new Set(prev.map((item) => item.id));
+        return [...prev, ...items.filter((item) => !existingIds.has(item.id))];
+      });
 
-        const res = await getWards(pageNumber, 20, provinceId, keyword);
-        const items: Ward[] = res?.data?.items || [];
-        const total = res?.data?.totalPage || 1;
-
-        if (currentRequestId !== requestIdRef.current) 
-          return [];
-
-        setData((prev) => {
-          if (reset) return items;
-
-          const existingIds = new Set(prev.map((item) => item.id));
-          const next = [...prev];
-
-          for (const item of items) {
-            if (!existingIds.has(item.id)) {
-              next.push(item);
-            }
-          }
-
-          return next;
-        });
-
-        setPage(pageNumber);
-        setTotalPage(total);
-
-        return items;
-      } catch(e){
-        console.log(e)
-      }finally {
-        if (currentRequestId === requestIdRef.current) {
-          loadingRef.current = false;
-          setLoading(false);
-        }
+      setPage(pageNumber);
+      setTotalPage(total);
+      setHasMore(pageNumber < total && items.length > 0);
+      setIsEmpty(reset && items.length === 0);
+      return items;
+    } catch (e) {
+      if (currentRequestId === requestIdRef.current) {
+        if (reset) setData([]);
+          setTotalPage(1);
+          setHasMore(false);
+          setIsEmpty(true);
       }
-    },
+      return [];
+    } finally {
+      if (currentRequestId === requestIdRef.current) {
+        loadingRef.current = false;
+        setLoading(false);
+      }
+    }
+  },
     [provinceId]
   );
 
@@ -168,6 +162,8 @@ export const useWards = (provinceId?: number | null, searchTerm?: string, target
       return;
     if (!provinceId) 
       return;
+    if (!hasMore) 
+      return;
     if (page >= totalPage) 
       return;
 
@@ -176,13 +172,15 @@ export const useWards = (provinceId?: number | null, searchTerm?: string, target
       reset: false,
       keyword,
     });
-  }, [fetchData, page, totalPage, provinceId, searchTerm]);
+  }, [fetchData, page, totalPage, provinceId, searchTerm, hasMore]);
 
   return {
-    wards: data,
-    loadMore,
-    loading,
-    page,
-    totalPage,
-  };
+  wards: data,
+  loadMore,
+  loading,
+  page,
+  totalPage,
+  hasMore,
+  isEmpty,
+};
 };

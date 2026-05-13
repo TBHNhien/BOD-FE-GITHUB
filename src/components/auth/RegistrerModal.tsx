@@ -92,20 +92,21 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-50 flex items-center justify-center py-4"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="relative bg-white rounded-[8px] w-[90%] md:w-[450px] p-6">
+            <div className="relative bg-white rounded-[8px] w-[90%] md:w-[450px] max-h-full overflow-hidden flex flex-col">
               <button
-                className="absolute right-4 top-4 text-gray-600"
+                className="absolute right-4 top-4 text-gray-600 z-10 bg-white/80 rounded-full w-4 h-4 flex items-center justify-center"
                 onClick={onClose}
               >
                 ✕
               </button>
 
-              <div className="flex justify-center">
+              <div className="p-6 overflow-y-auto flex-1 [scrollbar-width:none]">
+                <div className="flex justify-center">
                 <Image
                   src={appImages.logoMebiFarm}
                   alt="Mebi Farm"
@@ -136,6 +137,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                   onSwitchLogin={onSwitchLogin}
                 />
               )}
+              </div>
             </div>
           </motion.div>
         </>

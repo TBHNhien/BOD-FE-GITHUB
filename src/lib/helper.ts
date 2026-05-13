@@ -9,6 +9,7 @@ import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
 import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
+import { BlogItem } from '@/views/News/data';
 
 export function infoTotalTable(
   page: number,
@@ -45,7 +46,7 @@ export const formatTime = (dateString?: string) => {
   return `${hours}:${minutes}`;
 };
 
-export const formatDateTime = (dateString?: string | null) => {
+export const formatDateTime = (dateString?: string | null, isDateFirst: boolean = true) => {
   if (!dateString) return '';
   try {
     const date = new Date(dateString);
@@ -54,6 +55,9 @@ export const formatDateTime = (dateString?: string | null) => {
     const year = date.getFullYear();
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
+    if (!isDateFirst) {
+      return `${hours}:${minutes} ${day}/${month}/${year}`;
+    }
     return `${day}/${month}/${year}, ${hours}:${minutes}`;
   } catch {
     return '';
@@ -695,4 +699,16 @@ export const formatSoldQuantity = (quantity: number): string => {
   }
 
   return quantity.toString();
+};
+
+export const getRandomBlogs = (
+  data: BlogItem[],
+  excludeId?: number,
+): BlogItem[] => {
+  const seed = Date.now() + data.length;
+
+  return [...data]
+    .filter((item) => item.id !== excludeId)
+    .sort(() => Math.sin(seed + Math.random()) - 0.5)
+    .slice(0, 5);
 };

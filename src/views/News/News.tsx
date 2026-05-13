@@ -1,309 +1,385 @@
-"use client";
+'use client'
 
-import { Button } from '@/components/ui/button';
-import { appImages, appVideo } from '@/constants/appInfo';
-import { AnimatePresence, motion, useScroll, useTransform, Variants } from "framer-motion";
-import { useLocale } from 'next-intl';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { blogMockData } from './data';
-import { useAppWebView } from '@/hook/useAppWebView';
-import SpinLoader from '@/components/loading/SpinLoader';
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { appImages, appVideo } from '@/constants/appInfo'
+import { useAppWebView } from '@/hook/useAppWebView'
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  Variants,
+} from 'framer-motion'
+import { useLocale } from 'next-intl'
+
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import SpinLoader from '@/components/loading/SpinLoader'
+import PaginationCustom from '@/components/pagination/PaginationCustom'
+
+import { blogMockData } from './data'
 
 const unionVariants: Variants = {
-    hidden: { opacity: 0, y: 48 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.9, ease: 'easeOut' },
-    },
+  hidden: { opacity: 0, y: 48 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.9, ease: 'easeOut' },
+  },
 }
 
+const BlogCardSkeleton = () => (
+  <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md">
+    <Skeleton className="aspect-[16/9] w-full rounded-none" />
+    <div className="flex flex-1 flex-col gap-2 p-4">
+      <Skeleton className="h-5 w-3/4" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-2/3" />
+    </div>
+  </div>
+)
+
+const BlogCard = ({
+  blog,
+  href,
+}: {
+  blog: (typeof blogMockData)[0]
+  href: string
+}) => (
+  <Link href={href} className="block w-full">
+    <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
+      <div className="relative aspect-[16/9] w-full flex-none">
+        <Image
+          src={blog.image}
+          alt={blog.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 40vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:hover:text-[#EB5E25]">
+          {blog.title}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
+          {blog.description}
+        </p>
+      </div>
+    </div>
+  </Link>
+)
 const News = () => {
-    const locale = useLocale();
-    const [showMore, setShowMore] = useState(false);
-    const [showLoader, setShowLoader] = useState(false);
-    const [pageReady, setPageReady] = useState(false);
-    const searchParams = useSearchParams();
+  const locale = useLocale()
+  const [showLoader, setShowLoader] = useState(false)
+  const [pageReady, setPageReady] = useState(false)
+  const searchParams = useSearchParams()
+  const [isPageLoading, setIsPageLoading] = useState(false)
+  const pageFromQuery = searchParams.get('page')
+  const [currentPage, setCurrentPage] = useState(
+    pageFromQuery ? parseInt(pageFromQuery) : 1
+  )
+  const router = useRouter()
+  const { isAppWebView } = useAppWebView()
 
-    const { isAppWebView } = useAppWebView();
+  const previewBlogs = blogMockData.slice(1, 6)
+  const firstPageGridBlogs = blogMockData.slice(6, 12)
+  const remainingBlogs = blogMockData.slice(12)
+  const totalPages = 1 + Math.ceil(remainingBlogs.length / 12)
 
-    const previewBlogs = blogMockData.slice(0, 5);
-    const moreBlogs = blogMockData.slice(5);
-    const moreRef = useRef<HTMLDivElement | null>(null);
+  const getCurrentPagedBlogs = () => {
+    const offset = (currentPage - 2) * 12
+    return remainingBlogs.slice(offset, offset + 12)
+  }
 
-    const containerRef = useRef(null);
-    const [hasMounted, setHasMounted] = useState(false)
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ['start start', 'end start'],
-    });
-    const unionY = useTransform(scrollYProgress, [0, 1], [0, 250])
-    const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-    useEffect(() => {
-      setHasMounted(true)
-    }, [])
+  const isFirstPage = currentPage === 1
+  const moreRef = useRef<HTMLDivElement | null>(null)
 
-    const shouldShowAllBlogs = isAppWebView || showMore;
-    useEffect(() => {
-        if (typeof window === 'undefined') 
-            return;
+  const containerRef = useRef(null)
+  const [hasMounted, setHasMounted] = useState(false)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  })
+  const unionY = useTransform(scrollYProgress, [0, 1], [0, 550])
+  const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
 
-        const shouldShowBackLoader = isAppWebView && sessionStorage.getItem('news_list_back_loading') === '1';
+  useEffect(() => {
+    if (typeof window === 'undefined') return
 
-        if (!shouldShowBackLoader) {
-            setPageReady(true);
-            return;
+    const shouldShowBackLoader =
+      isAppWebView && sessionStorage.getItem('news_list_back_loading') === '1'
+
+    if (!shouldShowBackLoader) {
+      setPageReady(true)
+      return
+    }
+
+    setShowLoader(true)
+    setPageReady(false)
+
+    const timer = window.setTimeout(() => {
+      setShowLoader(false)
+      setPageReady(true)
+      sessionStorage.removeItem('news_list_back_loading')
+    }, 650)
+
+    return () => window.clearTimeout(timer)
+  }, [isAppWebView])
+
+  const currentQuery = searchParams.toString()
+  const buildHref = (slug: string) => {
+    const pathname = `/${locale}/news/${slug}`
+    return currentQuery ? `${pathname}?${currentQuery}` : pathname
+  }
+
+  const handlePageChange = (page: number) => {
+    setIsPageLoading(true)
+    setCurrentPage(page)
+
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('page', page.toString())
+    router.push(`?${params.toString()}`, { scroll: false })
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (moreRef.current) {
+          const yOffset = -100
+          const elementPosition = moreRef.current.getBoundingClientRect().top
+          const offsetPosition = elementPosition + window.scrollY + yOffset
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
         }
+        setTimeout(() => setIsPageLoading(false), 400)
+      })
+    })
+  }
 
-        setShowLoader(true);
-        setPageReady(false);
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1')
+    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`
+    router.push(listUrl)
+  }
 
-        const timer = window.setTimeout(() => {
-            setShowLoader(false);
-            setPageReady(true);
-            sessionStorage.removeItem('news_list_back_loading');
-        }, 650);
+  return (
+    <>
+      <div
+        className={`w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF] ${isAppWebView ? 'pb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}
+        ref={containerRef}
+      >
+        <div className={`relative z-10 flex w-full flex-col lg:h-[400px]`}>
+          <div
+            className="relative flex h-[50%] w-full justify-center overflow-hidden"
+            style={{
+              aspectRatio: '1440 / 200',
+              width: '100%',
+            }}
+          >
+            <Button
+              onClick={handleBackToList}
+              className="absolute left-4 top-4 z-20 flex items-center justify-center rounded-full border border-[#E5E5E5] bg-white/50 p-[10px] hover:bg-white md:hidden"
+            >
+              <Image
+                src={appImages.iconBack}
+                alt="icon-back"
+                width={20}
+                height={20}
+              />
+            </Button>
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+            >
+              <source src={appVideo.SkyVideo} type="video/mp4" />
+            </video>
+            <div className="pointer-events-none absolute bottom-0 z-0 h-10 w-full bg-gradient-to-b from-transparent to-white lg:h-24" />
+            <div className="pointer-events-none absolute bottom-0 z-10 h-3 w-full bg-gradient-to-t from-white via-white/5 to-white/0 lg:h-7" />
+            <motion.div
+              variants={unionVariants}
+              initial="hidden"
+              animate={hasMounted ? 'visible' : 'hidden'}
+              className="absolute bottom-0 z-0 w-[30%] max-w-[402px] translate-y-0"
+            >
+              <motion.div style={{ y: unionY, opacity: unionOpacity }}>
+                <Image
+                  src={appImages.titleNewsPage}
+                  alt="union"
+                  sizes="(max-width: 768px) 85vw, 70vw"
+                  priority
+                  className="h-auto w-full object-cover"
+                />
+              </motion.div>
+            </motion.div>
+          </div>
 
-        return () => window.clearTimeout(timer);
-    }, [isAppWebView]);
+          <div
+            className="relative z-20 max-h-48 w-full bg-no-repeat"
+            style={{
+              backgroundImage: `url(${appImages.bgMark.src})`,
+              backgroundSize: '100% auto',
+              backgroundPosition: 'top center',
+              aspectRatio: '1440 / 200',
+              height: 'auto',
+            }}
+          />
+        </div>
 
-    const currentQuery = searchParams.toString();
-    const buildHref = (slug: string) => {
-        const pathname = `/${locale}/media-news/${slug}`;
-        return currentQuery ? `${pathname}?${currentQuery}` : pathname;
-    };
+        <div ref={moreRef} className="invisible h-0 w-0" id="scroll-anchor" />
 
-    const smoothScrollTo = (targetY: number, duration = 1200) => {
-        const startY = window.scrollY;
-        const distance = targetY - startY;
-        let startTime: number | null = null;
+        {isFirstPage && (
+          <>
+            <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
+              <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
+                <div className="hidden w-full transform-gpu pb-2 duration-300 hover:scale-[1.01] md:w-[58.4%] lg:block">
+                  <Link
+                    href={buildHref('qua-trung-cua-su-tu-te')}
+                    className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
+                  >
+                    <div className="cursor-pointer md:h-[80%]">
+                      <Image
+                        src={appImages.meGauThuy}
+                        alt="img-news-main"
+                        className="rounded-[8px] object-cover"
+                      />
+                    </div>
 
-        const easeInOutCubic = (t: number) => {
-            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        };
+                    <div className="flex-1 rounded-b-[8px] bg-white p-4">
+                      <h3 className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]">
+                        Quả Trứng Của Sự Tử Tế
+                      </h3>
+                      <p className="text-sm font-normal text-[#737373]">
+                        [Trích nội dung nguồn từ báo TheLEADER]
+                      </p>
+                      <span className="text-sm font-normal text-[#737373]">
+                        Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
+                        quản trị bằng sự tử tế của một người phụ nữ lo toan cho
+                        bữa cơm gia đình.
+                      </span>
+                    </div>
+                  </Link>
+                </div>
 
-        const step = (timestamp: number) => {
-            if (!startTime) startTime = timestamp;
-
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const easedProgress = easeInOutCubic(progress);
-
-            window.scrollTo({
-                top: startY + distance * easedProgress,
-                behavior: "auto",
-            });
-
-            if (progress < 1) {
-                window.requestAnimationFrame(step);
-            }
-        };
-
-        window.requestAnimationFrame(step);
-    };
-
-    const handleShowMore = () => {
-        setShowMore(true);
-
-        setTimeout(() => {
-            if (!moreRef.current) return;
-
-            const yOffset = -60;
-            const targetY =
-                moreRef.current.getBoundingClientRect().top +
-                window.scrollY +
-                yOffset;
-
-            smoothScrollTo(targetY, 1400);
-        }, 120);
-    };
-
-    return (
-        <>
-            <div className='w-full bg-gradient-to-l from-[#FFFFFF] to-[#F5FAFF]'>
-                <div className={`w-full relative z-10 lg:h-[400px] flex flex-col ${!isAppWebView && 'mt-[64px] lg:mt-[100px]'}`}>
-                    <div className='w-full h-[50%] relative overflow-hidden justify-center flex'
-                        style={{
-                            aspectRatio: '1440 / 200', 
-                            width: '100%'
-                        }}
+                <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                  <div className="col-span-1 block lg:hidden">
+                    <Link
+                      href={buildHref('qua-trung-cua-su-tu-te')}
+                      className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[736px]"
                     >
-                        <video
-                            className='absolute inset-0 w-full h-full object-cover'
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                        >
-                            <source src={appVideo.SkyVideo} type="video/mp4" />
-                        </video>
+                      <div className="cursor-pointer lg:h-[80%]">
+                        <div className="relative aspect-[16/9] w-full">
+                          <Image
+                            src={appImages.eggBannerMobile}
+                            alt="img-news-main"
+                            className="rounded-t-[8px] object-cover"
+                            priority
+                            fill
+                            sizes="40vw"
+                          />
+                        </div>
+                      </div>
 
-                        <div className="via-white/5 pointer-events-none absolute bottom-0 z-10 h-3 lg:h-7 w-full bg-gradient-to-t from-white to-white/0" />
-                        <motion.div 
-                            style={{ y: unionY, opacity: unionOpacity }}
-                            variants={unionVariants}
-                            initial="hidden"
-                            animate={hasMounted ? 'visible' : 'hidden'}
-                            className='absolute bottom-0 z-0 translate-y-0 w-[70%] max-w-[800px]'>
-                            <Image
-                                src={appImages.titleNews}
-                                alt="union"
-                                sizes="(max-width: 768px) 85vw, 70vw"
-                                priority
-                                className="w-full h-auto object-cover"
-                            />
-                        </motion.div>                            
-
-                    </div>
-
-
-
-                    <div
-                        className='w-full relative z-20 bg-no-repeat max-h-48'
-                        style={{
-                            backgroundImage: `url(${appImages.bgMark.src})`,
-                            backgroundSize: '100% auto',
-                            backgroundPosition: 'top center',
-                            aspectRatio: '1440 / 200',
-                            height: 'auto'
-                        }}
-                    />
-                </div>
-
-                <div className='w-full py-5 md:pt-20 md:pb-5 flex items-center justify-center'>
-                    <div className='blog-container flex flex-col md:flex-row gap-5'>
-                        <div className='w-full md:w-[56.5%]'>
-                            <div className='border border-[#DEE4ED] rounded-[8px] flex flex-col md:h-[736px] shadow-md'>
-                                <Link
-                                    href={buildHref("qua-trung-cua-su-tu-te")}
-                                    className='md:h-[80%] cursor-pointer'
-                                >
-                                    <Image
-                                        src={appImages.meGauThuy}
-                                        alt='img-news-main'
-                                        className="object-cover rounded-[8px]"
-                                    />
-                                </Link>
-
-                                <div className='flex-1 bg-white p-4 rounded-[8px]'>
-                                    <Link
-                                        href={buildHref("qua-trung-cua-su-tu-te")}
-                                        className='text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25] cursor-pointer'
-                                    >
-                                        Quả Trứng Của Sự Tử Tế
-                                    </Link>
-                                    <p className='text-sm font-normal text-[#737373]'>
-                                        [Trích nội dung nguồn từ báo TheLEADER]
-                                    </p>
-                                    <span className='text-sm font-normal text-[#737373]'>
-                                        Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.
-                                    </span>
-                                </div>
-                            </div>
+                      <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
+                        <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
+                          Quả Trứng Của Sự Tử Tế
+                        </h3>
+                        <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                          [Trích nội dung nguồn từ báo TheLEADER]
+                          <br />
+                          Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm
+                          chọn quản trị bằng sự tử tế của một người phụ nữ lo
+                          toan cho bữa cơm gia đình.
+                        </p>
+                      </div>
+                    </Link>
+                  </div>
+                  {previewBlogs.map((blog) => (
+                    <Link
+                      key={blog.id}
+                      href={buildHref(blog.slug)}
+                      className="block w-full"
+                    >
+                      <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                        <div className="relative aspect-[16/9] w-full lg:w-[46%]">
+                          <Image
+                            src={blog.image}
+                            alt={blog.title}
+                            fill
+                            sizes="40vw"
+                            className="object-cover"
+                          />
                         </div>
 
-                        <div className='w-full md:w-[43.5%] flex flex-col gap-5 md:gap-0 justify-between'>
-                            {previewBlogs.map((blog) => (
-                                <Link
-                                    key={blog.id}
-                                    href={buildHref(blog.slug)}
-                                    className="block w-full"
-                                >
-                                    <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
-                                        <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
-                                            <Image
-                                                src={blog.image}
-                                                alt={blog.title}
-                                                fill
-                                                sizes="40vw"
-                                                className="object-cover"
-                                            />
-                                        </div>
-
-                                        <div className='w-full md:w-[60%] p-4'>
-                                            <h3 className='text-sm font-bold text-[#0A0A0A] truncate'>
-                                                {blog.title}
-                                            </h3>
-                                            <p className='text-sm my-1 font-normal text-[#737373] line-clamp-3'>
-                                                {blog.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </Link>
-                            ))}
-
-                            {!isAppWebView && !showMore && moreBlogs.length > 0 && (
-                                <Button
-                                    onClick={handleShowMore}
-                                    className='w-full bg-transparent shadow-xs text-sm font-medium text-[#EB5E25] rounded-[8px] btn-hover-glow py-2 px-4 hover:bg-transparent border border-[#EB5E25]'
-                                >
-                                    Xem thêm
-                                </Button>
-                            )}
+                        <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
+                          <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                            {blog.title}
+                          </h3>
+                          <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
+                            {blog.description}
+                          </p>
                         </div>
-                    </div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-
-                <AnimatePresence mode="wait">
-                    {shouldShowAllBlogs && moreBlogs.length > 0 && (
-                        <motion.div
-                            ref={moreRef}
-                            initial={isAppWebView ? false : { opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={isAppWebView ? undefined : { opacity: 0, y: 24 }}
-                            transition={{ duration: 0.4, ease: "easeOut" }}
-                            className="blog-container pb-5"
-                        >
-                            <div className={`grid grid-cols-1 xl:grid-cols-2 gap-5 ${isAppWebView && 'mb-[100px] md:mb-0'}`}>
-                                {moreBlogs.map((blog, index) => (
-                                    <motion.div
-                                        key={blog.id}
-                                        initial={isAppWebView ? false : { opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{
-                                            duration: 0.35,
-                                            delay: isAppWebView ? 0 : index * 0.08,
-                                            ease: "easeOut",
-                                        }}
-                                    >
-                                        <Link
-                                            href={buildHref(blog.slug)}
-                                            className="block w-full"
-                                        >
-                                            <div className="w-full flex flex-col md:flex-row md:h-[120px] border border-[#DEE4ED] shadow-md rounded-[8px] overflow-hidden md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-lg">
-                                                <div className="w-full md:w-[40%] h-[192.94px] md:h-[120px] relative">
-                                                    <Image
-                                                        src={blog.image}
-                                                        alt={blog.title}
-                                                        fill
-                                                        sizes="(max-width: 768px) 100vw, 40vw"
-                                                        className="object-contain"
-                                                    />
-                                                </div>
-
-                                                <div className="flex flex-1 flex-col justify-center p-4 overflow-hidden">
-                                                    <h3 className="text-[16px] font-semibold text-[#0A0A0A] truncate">
-                                                        {blog.title}
-                                                    </h3>
-
-                                                    <p className="mt-2 text-[14px] text-[#737373] line-clamp-3">
-                                                        {blog.description}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </Link>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+              </div>
             </div>
-            <SpinLoader visible={showLoader} text="Mebifarm" />
-        </>
-    );
-};
+            <div className="blog-container mt-4 lg:mt-8">
+              <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+                {firstPageGridBlogs.map((blog) => (
+                  <BlogCard
+                    key={blog.id}
+                    blog={blog}
+                    href={buildHref(blog.slug)}
+                  />
+                ))}
+              </div>
+            </div>
+          </>
+        )}
 
-export default News;
+        <div
+          className={cn(
+            'blog-container pb-4 md:pb-10 lg:pb-20',
+            isFirstPage ? 'mt-4 lg:mt-8' : 'mt-4 lg:mt-12'
+          )}
+        >
+          {!isFirstPage && (
+            <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+              {isPageLoading
+                ? Array.from({ length: 12 }).map((_, i) => (
+                    <BlogCardSkeleton key={i} />
+                  ))
+                : getCurrentPagedBlogs().map((blog) => (
+                    <BlogCard
+                      key={blog.id}
+                      blog={blog}
+                      href={buildHref(blog.slug)}
+                    />
+                  ))}
+            </div>
+          )}
+          <div className="mt-4 flex w-full justify-center">
+            <div className="flex w-full max-w-max items-center justify-center">
+              <PaginationCustom
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <SpinLoader visible={showLoader} text="Mebifarm" />
+    </>
+  )
+}
+
+export default News

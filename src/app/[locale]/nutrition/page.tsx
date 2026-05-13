@@ -1,6 +1,6 @@
-import Privacy from '@/views/Privacy/Privacy'
-import type { Metadata } from 'next'
 import { siteConfig } from '@/config/site'
+import NutritionPages from '@/views/Nutrition/Nutrition'
+import type { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageUrl = `${siteConfig.url.base}/privacy-policy`
@@ -13,5 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Nutrition() {
-  return <Privacy />
+  return <NutritionPages />
 }

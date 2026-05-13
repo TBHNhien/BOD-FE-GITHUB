@@ -11,9 +11,10 @@ interface BannerNewsProps {
   title: string
   time: string
   role: string
+  urlPath?: string
 }
 
-const BannerNews = ({ image, title, time, role }: BannerNewsProps) => {
+const BannerNews = ({ image, title, time, role, urlPath }: BannerNewsProps) => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const locale = useLocale();
@@ -21,11 +22,11 @@ const BannerNews = ({ image, title, time, role }: BannerNewsProps) => {
 
     const handleBackToList = () => {
         sessionStorage.setItem('news_list_back_loading', '1');
-        const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+        const listUrl = `/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`;
         router.push(listUrl);
     };    
     return (
-        <div className="relative w-full aspect-[16/9] overflow-hidden">
+        <div className="relative w-full aspect-[16/9] overflow-hidden md:hidden">
             <Button
                 onClick={handleBackToList}
                 className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'

@@ -45,6 +45,7 @@ export default function RegisterCompleteStep({
         resolver: zodResolver(registerSchema),
         defaultValues: {
             email: "",
+            fullName: "",
             password: "",
             confirmPassword: ""
         }
@@ -58,6 +59,7 @@ export default function RegisterCompleteStep({
         const payload = {
             phone,
             token,
+            fullName: data.fullName,
             email: data.email,
             password: data.password
         }
@@ -79,7 +81,9 @@ export default function RegisterCompleteStep({
                     name="email"
                     render={({ field }) => (
                         <FormItem className="">
-                            <label className="block h-[14px] text-sm font-medium leading-[14px]">Email</label>
+                            <label className="block h-[14px] text-sm font-medium leading-[14px]">
+                                Email<span className="text-red-500">*</span>
+                            </label>
                             <FormControl>
                                 <div className="relative">
                                     <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
@@ -91,6 +95,33 @@ export default function RegisterCompleteStep({
                                     <Input
                                         {...field}
                                         placeholder="Nhập email"
+                                        className="pl-9 pr-9 pt-3 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                                    />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                        <FormItem className="">
+                            <label className="block h-[14px] text-sm font-medium leading-[14px]">
+                                Họ và tên<span className="text-red-500">*</span>
+                            </label>
+                            <FormControl>
+                                <div className="relative">
+                                    <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
+                                        <Image
+                                            src={appImages.iconMailSignIn}
+                                            alt="icon-phone"
+                                        />
+                                    </div>
+                                    <Input
+                                        {...field}
+                                        placeholder="Nhập họ và tên"
                                         className="pl-9 pr-9 pt-3 h-10 border-[#E5E5E5] rounded-[8px] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                     />
                                 </div>

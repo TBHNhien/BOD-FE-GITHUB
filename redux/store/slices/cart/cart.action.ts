@@ -8,6 +8,7 @@ import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading } from "
 import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
+import { getStores } from "@/actions/common";
 
 interface CartPayload {
     productId: number;
@@ -45,6 +46,8 @@ interface CheckoutBasket {
     customer: CustomerCheckout;
     baseUrl: string;
     address: string;
+    long: string;
+    lat: string;
 }
 
 interface VoucherBasket{
@@ -525,7 +528,7 @@ export const applyVoucherAsync = createAsyncThunk<
         } catch (error: any) {
             const firstError = error?.errors?.[0];
             if (firstError?.code === ERROR_CODE.CODE_UNAVAILABLE) {
-                return rejectWithValue("Voucher hết lượt sử dụng");
+                return rejectWithValue("Mã giảm giá không hợp lệ. Vui lòng thử lại.");
             }
             if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
                 return rejectWithValue("Voucher đã hết hạn");
@@ -605,21 +608,27 @@ export const checkOutAsync = createAsyncThunk <
     { state: RootState, rejectValue: string }
 >(
     "cart/checkOutAsync",
-    async({ paymentInfo, customer, baseUrl, address }, thunkAPI) => {
+    async({ paymentInfo, customer, baseUrl, address, lat, long }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
             const state = getState();
+            let storeId: string | null = null;
             const { basketId, createdAt, delivery } = state.cart;
             const deliveryBuyNow = state.cart.cartBuyNow?.delivery;
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
-            
-            console.log({paymentInfo, customer, baseUrl, address})
-            
+            const hasLocation = lat != null && long != null && String(lat).trim() !== ""&& String(long).trim() !== "";
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
+            if(hasLocation) {
+                const res = await getStores(String(lat), String(long));
+                storeId = res?.data?.items?.[0]?.id ?? null;
+                if (!storeId) {
+                    return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
+                }
+            }
             const payload = {
                 customer: {
                     phone: customer?.phone,
@@ -652,6 +661,7 @@ export const checkOutAsync = createAsyncThunk <
                 },
                 note: customer.orderNote,
                 orderType: 'Delivery',
+                storeId,
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);

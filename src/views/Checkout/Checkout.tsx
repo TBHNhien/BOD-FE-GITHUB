@@ -59,7 +59,7 @@ const Checkout = () => {
 
   const user = useSelector((state: RootState) => state.auth.user);
   const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
-  const addressTamp = useSelector((state: RootState) => state.auth.guestAddress);
+  const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
@@ -140,9 +140,7 @@ const Checkout = () => {
   }, [user, addressTamp]);
 
   const resolvedAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
-  useEffect(() => {
-    console.log({resolvedAddress})
-  }, [resolvedAddress])
+  
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -395,11 +393,18 @@ const Checkout = () => {
 
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
-
+      const long = !!user ? user?.defaultAddress.long : addressTamp.long;
+      const lat = !!user ? user?.defaultAddress.lat : addressTamp.lat;
       const res = await dispatch(
-        checkOutAsync({ paymentInfo: paymentMethod, customer: submitData, baseUrl, address: resolvedAddress })
+        checkOutAsync({ 
+          paymentInfo: paymentMethod, 
+          customer: submitData, 
+          baseUrl, 
+          address: resolvedAddress,
+          lat,
+          long,
+        })
       ).unwrap();
-
       if (res?.success) {
         setShowLoader(true)
         if(user){
@@ -527,19 +532,21 @@ const Checkout = () => {
               <div className="w-full flex gap-3 items-start">
                 <div className="flex-1 flex flex-col gap-5 mt-3">
                   <div className="bg-white rounded-[8px] flex flex-col shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
-                    <div className="grid md:grid-cols-[1fr_180px_80px_75px] items-center border-b px-4 py-[15.5px]">
+                    <div className="grid md:grid-cols-[1fr_284px] items-center border-b p-4">
                       <h3 className="font-bold text-base text-black">
                         Sản phẩm ({currentProducts.length})
                       </h3>
-                      <h3 className="hidden md:block text-base text-[#737373] text-center">
-                        Số lượng
-                      </h3>
-                      <h3 className="hidden md:block text-base text-[#737373] text-right">
-                        Thành tiền
-                      </h3>
+                      <div className='grid grid-cols-[120px_84px_32px] gap-6'>
+                        <h3 className="hidden md:block text-base text-[#737373] text-center">
+                          Số lượng
+                        </h3>
+                        <h3 className="hidden md:block text-base text-[#737373] text-right">
+                          Thành tiền
+                        </h3>
+                      </div>
                     </div>
 
-                    <div className="px-4">
+                    <div className="flex flex-col gap-4 px-3 py-4">
                       {currentProducts.map((item: any) => (
                         <ProductItem
                           key={item.id}
@@ -579,7 +586,7 @@ const Checkout = () => {
                   <div className="md:hidden flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Chọn hình thức thanh toán
+                        Phương thức thanh toán
                       </h3>
                     </div>
 
@@ -600,7 +607,8 @@ const Checkout = () => {
                       <button
                         type="button"
                         onClick={handleOpenTransport}
-                        className="font-medium text-sm text-[#EB5E25] hover:opacity-85"
+                        className="font-medium text-sm text-[#EB5E25] hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
+                        disabled={!selectedTransport}
                       >
                         Thay đổi
                       </button>
@@ -644,7 +652,7 @@ const Checkout = () => {
                           onClick={handleOpenTransport}
                           className="w-full py-2 text-[#737373] text-sm hover:cursor-pointer hover:opacity-85 px-4 flex items-center justify-center border rounded-[8px] border-[#E5E5E5] bg-white"
                         >
-                          Vui lòng chọn đơn vị vận chuyển
+                          Vui lòng nhập địa chỉ nhận hàng
                         </button>
                       )}
                     </div>
@@ -662,8 +670,8 @@ const Checkout = () => {
                         <Input
                           value={orderNote}
                           onChange={(e) => setOrderNote(e.target.value)}
-                          placeholder="Nhập ghi chú cho đơn hàng"
-                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                          placeholder="Nhập ghi chú"
+                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                         />
                         <Image
                           src={appImages.NotebookPen}
@@ -691,7 +699,7 @@ const Checkout = () => {
                   <div className="w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Chọn hình thức thanh toán
+                        Phương thức thanh toán
                       </h3>
                     </div>
 
@@ -704,13 +712,7 @@ const Checkout = () => {
                     </div>
                   </div>
 
-                  <VoucherCart
-                    onDeleteVoucher={handleDeleteVoucher}
-                    voucher={currentVoucher}
-                    isLoading={isLoadingVoucher}
-                    onAddVoucher={handleAddVoucher}
-                    onOpenModal={() => setIsVoucherOpen(true)}
-                  />
+                  
 
                   <div className="flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
@@ -724,8 +726,8 @@ const Checkout = () => {
                         <Input
                           value={orderNote}
                           onChange={(e) => setOrderNote(e.target.value)}
-                          placeholder="Nhập ghi chú cho đơn hàng"
-                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                          placeholder="Nhập ghi chú"
+                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                         />
                         <Image
                           src={appImages.NotebookPen}
@@ -737,6 +739,14 @@ const Checkout = () => {
                       </div>
                     </div>
                   </div>
+
+                  <VoucherCart
+                    onDeleteVoucher={handleDeleteVoucher}
+                    voucher={currentVoucher}
+                    isLoading={isLoadingVoucher}
+                    onAddVoucher={handleAddVoucher}
+                    onOpenModal={() => setIsVoucherOpen(true)}
+                  />
 
                   <PaymentDetail
                     paymentText="Thanh Toán"
@@ -767,6 +777,7 @@ const Checkout = () => {
 
       <VoucherModal
         isOpen={isVoucherOpen}
+        orderAmountForMinimumOrder={Math.max(summary.subtotal, 0)}
         appliedCouponCode={currentData?.voucher?.code}
         onClickCoupon={(value) => {
           void handleAddVoucher(value);

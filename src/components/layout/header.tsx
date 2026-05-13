@@ -143,6 +143,7 @@ export default function Header() {
   }
 
   const displayAddress = !!auth ? auth?.defaultAddress : guestAddress;
+  const hasAddress = !!displayAddress?.fullAddress?.trim();
   return !isAppView ? (
     <>
       <header className="w-full lg:border-b lg:border-[#E5E5E5] overflow-x-hidden bg-white">
@@ -170,14 +171,14 @@ export default function Header() {
                   <Bell className="w-4 h-4 text-[#EB5E25]" />
                 </button> */}
                 <Link href="/tracking-order" className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                    <Image 
-                      src={appImages.iconFileSearch}
-                      alt="icon-file"
-                      width={16}
-                      height={16}
-                    />
-                  </Link>
-                {!isAffiliatePage && (
+                  <Image 
+                    src={appImages.iconFileSearch}
+                    alt="icon-file"
+                    width={16}
+                    height={16}
+                  />
+                </Link>
+                  {
                   // auth ? (
                   //   <div ref={cartRef} className="relative w-8 h-8">
                   //     <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
@@ -200,28 +201,28 @@ export default function Header() {
                   //     )}
                   //   </div>
                   // )
-                  <div ref={cartRef} className="relative w-10 h-10">
-                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                      </Link>
-                      {cartItem.length > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                      )}
-                    </div>
-                )}
+                  }
+                  <div ref={cartRef} className="relative w-8 h-8">
+                    <Link href="/cart" className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    </Link>
+                    {cartItem.length > 0 && (
+                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    )}
+                  </div>
                 {
                   !auth ? (
                     <button
-                        onClick={() => dispatch(openLogin())}
-                        className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] bg-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex items-center justify-center"
-                      >
-                        <Image 
-                          src={appImages.iconUserWhite}
-                          alt="icon-user"
-                          width={16}
-                          height={16}
-                        />
-                      </button>
+                      onClick={() => dispatch(openLogin())}
+                      className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] bg-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex items-center justify-center"
+                    >
+                      <Image 
+                        src={appImages.iconUserWhite}
+                        alt="icon-user"
+                        width={16}
+                        height={16}
+                      />
+                    </button>
                   ) :(
                     <UserMenu 
                       name={auth.fullName}
@@ -232,37 +233,36 @@ export default function Header() {
                 }
               </div>
             </div>
-
-            {!isAffiliatePage && (
-              <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
-                <div className="flex gap-1 items-center text-sm min-w-0">
-                  <div className="w-[16px] h-[16px] shrink-0">
-                    <Image src={appImages.iconMapPin} alt="icon-map-pin" />
-                  </div>
-                  <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
-                   {displayAddress ? (
-                    <>
-                      <h4 className="text-[#0A0A0A] truncate text-xs font-bold break-words min-w-0">
-                        {displayAddress.fullAddress || ""}
-                      </h4>
-                      <Button
-                        onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
-                      >
-                        Thay đổi
-                      </Button>
-                    </>
-                  ) : (
-                    <Button
-                      onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
-                    >
-                      Thêm địa chỉ
-                    </Button>
-                  )}
+            <div className="w-full px-4 py-2 md:px-10 border-b border-[#E5E5E5]">
+              <div className="flex gap-1 items-center text-sm min-w-0 py-1">
+                <div className="w-[16px] h-[16px] shrink-0">
+                  <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                 </div>
+                <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
+                {displayAddress ? (
+                  <>
+                    <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
+                      {displayAddress.fullAddress || ""}
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={handleShowUpdateAddressModal}
+                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
+                    >
+                      Thay đổi
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleShowAddressModal}
+                    className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
+                  >
+                    Thêm địa chỉ
+                  </button>
+                )}
               </div>
-            )}
+            </div>
 
             <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
               <ResultSearch
@@ -292,36 +292,30 @@ export default function Header() {
                       height={64}
                     />
                   </Link>
-                  {!isAffiliatePage && (
-                    <Link
-                      href="/about"
-                      className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden group transition-all duration-300 ease-out"
-                    >
-                      <span className="absolute inset-0 bg-[#EB5E25] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-                      <span className="relative z-10 group-hover:text-white transition-colors duration-300">
-                        Khám phá Mebi Farm
-                      </span>
-                    </Link>
-                  )}
+                  <Link
+                    href="/about"
+                    className="relative inline-flex items-center justify-center text-sm font-medium text-[#EB5E25] py-2 px-4 rounded-[8px] border border-[#EB5E25] overflow-hidden group transition-all duration-300 ease-out"
+                  >
+                    <span className="absolute inset-0 bg-[#EB5E25] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                    <span className="relative z-10 group-hover:text-white transition-colors duration-300">
+                      Khám phá Mebi Farm
+                    </span>
+                  </Link>       
                 </div>
-
-                {!isAffiliateProgram && (
-                  <div className="flex-1 min-w-0 flex justify-center">
-                    <div className="w-full max-w-[600px] relative">
-                      <ResultSearch
-                        open={isOpenSearch}
-                        onOpenChange={setIsOpenSearch}
-                        data={valueSearch}
-                        isLoading={isLoadingSearch}
-                        kw={value}
-                        onSearch={handleSearch}
-                        onSearchValueChange={handleSearchValueChange}
-                        onSearchOnEnter={handleSearchOnEnter}
-                      />
-                    </div>
+                <div className="flex-1 min-w-0 flex justify-center">
+                  <div className="w-full max-w-[600px] relative">
+                    <ResultSearch
+                      open={isOpenSearch}
+                      onOpenChange={setIsOpenSearch}
+                      data={valueSearch}
+                      isLoading={isLoadingSearch}
+                      kw={value}
+                      onSearch={handleSearch}
+                      onSearchValueChange={handleSearchValueChange}
+                      onSearchOnEnter={handleSearchOnEnter}
+                    />
                   </div>
-                )}
-
+                </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <Link href="/tracking-order" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                     <Image 
@@ -344,7 +338,7 @@ export default function Header() {
                       <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">3</span>
                     </div>
                   )} */}
-                  {!isAffiliatePage && (
+                  {
                     // auth ? (
                     //   <div ref={cartRef} className="relative w-10 h-10">
                     //     <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
@@ -367,16 +361,16 @@ export default function Header() {
                     //     )}
                     //   </div>
                     // )
-                    <div ref={cartRef} className="relative w-10 h-10">
-                      <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                        <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
-                      </Link>
-                      {cartItem.length > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
-                      )}
-                    </div>
-                  )}
-                  {isAffiliateProgram ? (
+                  }
+                  <div ref={cartRef} className="relative w-10 h-10">
+                    <Link href="/cart" className="w-10 h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
+                      <ShoppingCart className="w-4 h-4 text-[#EB5E25]" />
+                    </Link>
+                    {cartItem.length > 0 && (
+                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">{cartItem.length}</span>
+                    )}
+                  </div>
+                  {/* {isAffiliateProgram ? (
                     <div className="w-40 h-10 rounded-[8px] bg-white btn-hover-glow shadow-xs border border-[#EB5E25]">
                       <div className="w-full h-full flex items-center gap-2 justify-center cursor-pointer">
                         <Image 
@@ -393,7 +387,9 @@ export default function Header() {
                         </button>
                       </div>
                     </div>
-                  ): !auth ? (
+                  ):  */}
+                  {
+                  !auth ? (
                     <div className="w-40 h-10 rounded-[8px] bg-[#EB5E25] btn-hover-glow shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
                       <div className="w-full h-full flex items-center justify-center cursor-pointer">
                         <button
@@ -412,14 +408,10 @@ export default function Header() {
                     />
                   )}
                 </div>
-
               </div>
-
             </div>
-
-            {!isAffiliatePage && (
-              <div className="w-full max-w-[1280px]  mx-auto px-3 py-2 sm:px-4 sm:py-3 lg:py-2 lg:px-0">
-                <div className="flex gap-1 items-center text-xs sm:text-sm flex-wrap min-w-0 h-[44px]">
+              <div className="w-full max-w-[1280px] mx-auto px-3 py-2 md:px-3 lg:px-10 xl:px-3 sm:py-3 lg:py-[9px]">
+                <div className="flex gap-1 items-center text-xs sm:text-sm min-w-0 py-1">
                   <div className="w-[16px] h-[16px] shrink-0">
                     <Image
                       src={appImages.iconMapPin}
@@ -427,14 +419,14 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {displayAddress ? (
+                   {hasAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] font-bold break-words min-w-0">
+                      <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                       >
                         Thay đổi
                       </Button>
@@ -442,14 +434,13 @@ export default function Header() {
                   ) : (
                     <Button
                       onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent"
+                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                     >
                       Thêm địa chỉ
                     </Button>
                   )}
                 </div>
               </div>
-            )}
           </div>
         )}
       </header>

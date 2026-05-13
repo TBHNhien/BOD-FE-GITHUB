@@ -60,13 +60,13 @@ export default function ProductGallery(props: Props) {
                 </Swiper>
                 {outOfStock && (
                     <div className="absolute bottom-0 left-0 w-full h-[60px] bg-black-2a/70 flex items-center justify-center z-20">
-                        <span className="text-white text-base font-semibold font-nunito">
+                        <span className="text-white text-[30px] font-medium font-nunito">
                         Hết hàng
                         </span>
                     </div>
                 )}
 
-                <div className="absolute top-3 right-3 text-sm px-[10px] leading-7 rounded-[8px] bg-[#F5F5F5] font-nunito z-10">
+                <div className="absolute top-3 right-3 text-sm px-2.5 py-1 leading-5 rounded-[8px] bg-[#F5F5F5] color-[#525252] font-nunito z-10">
                     {activeIndex + 1}/{images.length}
                 </div>
                 <button className="product-gallery-prev hidden md:flex w-10 h-10 absolute left-3 top-1/2 -translate-y-1/2 bg-[#F5F5F5] rounded-md items-center justify-center z-10

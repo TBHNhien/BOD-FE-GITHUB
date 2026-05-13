@@ -24,9 +24,9 @@ const Affiliate = () => {
         }
     }
     return (
-       <div className='bg-[#FFF8F5] w-full py-3'>
-            <div className='container-page py-3 flex flex-col gap-2'>
-                <div className='w-full h-full bg-white flex flex-col md:flex-row justify-between md:gap-4 rounded-2xl shadow-sm'>
+       <div className='bg-[#FFF8F5] w-full'>
+            <div className='container-page py-4 flex flex-col gap-2'>
+                <div className='w-full h-full bg-white flex flex-col md:flex-row justify-between md:gap-4 rounded-2xl overflow-hidden shadow-sm'>
                     <div className={`relative ${isMobile && 'top-[30px]'} w-full md:w-[43%] flex items-center justify-center`}>
                         <div className='px-8 flex flex-col items-center justify-between gap-8'>
                             <div className='flex flex-col items-center gap-3'>

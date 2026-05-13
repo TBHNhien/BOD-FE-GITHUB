@@ -34,8 +34,10 @@ import {
     SelectTrigger,
     SelectValue,
 } from "../ui/select";
+import AddressMap from "./AddressMap";
 import { addressTypes } from "./data";
 import { AddressFormValues, addressSchema } from "./schema";
+import { ERROR_CODE } from "@/constants/error";
 
 interface Props {
   isOpen: boolean;
@@ -60,7 +62,15 @@ export default function AddressModal(props: Props) {
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [isSubmit, setIsSubmit] = useState(false);
     const [wardKeyword, setWardKeyword] = useState("");
+    const [selectedWardId, setSelectedWardId] = useState<number | null>(null);
+    const [selectedProvinceCode, setSelectedProvinceCode] = useState<string | null>(null);
+    const [selectedWardCode, setSelectedWardCode] = useState<string | null>(null);
     const [isWardOpen, setIsWardOpen] = useState(false);
+    const [selectedLocation, setSelectedLocation] = useState<{
+        lat: string;
+        long: string;
+        fullAddress: string;
+    } | null>(null);
     const { provinces, loadMore, loading } = useProvinces(isOpen);
     const isPrefillingEditRef = useRef(false);
     const wardDropdownRef = useRef<HTMLDivElement | null>(null);
@@ -79,10 +89,16 @@ export default function AddressModal(props: Props) {
     const selectedWard = form.watch("ward");
     const debouncedWardKeyword = useDebounce(wardKeyword, 300);
     const effectiveTargetWard = debouncedWardKeyword.trim() ? null : editingAddress?.ward || null;
-    const { wards, loadMore: loadMoreWard, loading: loadingWard } = useWards(
+    const {
+        wards,
+        loadMore: loadMoreWard,
+        loading: loadingWard,
+        hasMore: hasMoreWard,
+        isEmpty: isWardEmpty,
+    } = useWards(
         selectedCityId,
         debouncedWardKeyword,
-        editingAddress?.ward || null
+        effectiveTargetWard
     );
 
 
@@ -91,14 +107,10 @@ export default function AddressModal(props: Props) {
     }, [editingAddress?.province]);
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
-            if (
-            wardDropdownRef.current &&
-            !wardDropdownRef.current.contains(event.target as Node)
-            ) {
-            setIsWardOpen(false);
+            if (wardDropdownRef.current && !wardDropdownRef.current.contains(event.target as Node)) {
+                setIsWardOpen(false);
             }
         };
-
         document.addEventListener("mousedown", handleClickOutside);
 
         return () => {
@@ -118,6 +130,7 @@ export default function AddressModal(props: Props) {
                 isDefault: user?.defaultAddress ? false : true,
             });
             setSelectedCityId(null);
+            setSelectedLocation(null);
             return;
         }
 
@@ -155,6 +168,7 @@ export default function AddressModal(props: Props) {
             isDefault: user?.defaultAddress ? false : true,
         });
         setSelectedCityId(null);
+        setSelectedWardId(null);
     }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
 
     useEffect(() => {
@@ -168,79 +182,182 @@ export default function AddressModal(props: Props) {
         isPrefillingEditRef.current = false;
     }, [isOpen, editingAddress, wards, form]);
 
-  const onSubmit = async (data: AddressFormValues) => {
-    setIsSubmit(true);
-    try {
-      const newAddress = {
-        ...(editingAddress || {}),
-        fullAddress: data.address,
-        address: data.address,
-        ward: data.ward,
-        province: data.city,
-        phone: data.phone,
-        isDefault: data.isDefault,
-        customerName: data.name,
-        addressType: data.type,
-        lat: editingAddress?.lat || "10.801527660573356",
-        long: editingAddress?.long || "106.64133429618474",
-      };
+    // const onSubmit = async (data: AddressFormValues) => {
+    //     setIsSubmit(true);
+    //     try {
+    //         const newAddress = {
+    //             ...(editingAddress || {}),
+    //             fullAddress: data.address,
+    //             address: data.address,
+    //             ward: data.ward,
+    //             province: data.city,
+    //             phone: data.phone,
+    //             isDefault: data.isDefault,
+    //             customerName: data.name,
+    //             addressType: data.type,
+    //             lat: selectedLocation?.lat || "10.801527660573356",
+    //             long: selectedLocation?.long || "106.64133429618474",
+    //         };
 
-      let updatedAddressList = [...addressList];
+    //         let updatedAddressList = [...addressList];
 
-      if (data.isDefault) {
-        updatedAddressList = updatedAddressList.map((address) => ({
-          ...address,
-          isDefault: false,
-        }));
-      }
+    //         if (data.isDefault) {
+    //             updatedAddressList = updatedAddressList.map((address) => ({
+    //                 ...address,
+    //                 isDefault: false,
+    //             }));
+    //         }
 
-      if (editingAddress?.id) {
-        updatedAddressList = updatedAddressList.map((address) =>
-          address.id === editingAddress.id ? newAddress : address
-        );
-      } else {
-        updatedAddressList = [...updatedAddressList, newAddress];
-      }
-      if(!isAuth){
-        const payload = {
-            fullAddress: data.address,
-            address: data.address,
-            province: data.city,
-            ward: data.ward,
+    //         if (editingAddress?.id) {
+    //             updatedAddressList = updatedAddressList.map((address) =>
+    //                 address.id === editingAddress.id ? newAddress : address
+    //             );
+    //         } else {
+    //             updatedAddressList = [...updatedAddressList, newAddress];
+    //         }
+    //         if(!isAuth){
+    //             const payload = {
+    //                 fullAddress: data.address,
+    //                 address: data.address,
+    //                 province: data.city,
+    //                 ward: data.ward,
+    //                 lat: selectedLocation.lat,
+    //                 long: selectedLocation.long
+    //             }
+    //             saveGuestAddressesToStorage(payload);
+    //             dispatch(setGuestAddress(payload));
+    //             showCustomToast({
+    //                 message: "Thêm địa chỉ thành công",
+    //                 type: "success",
+    //             });
+    //             onSuccess?.();
+    //             onClose();
+    //             return;
+    //         }
+    //     const res = await updateAddress(updatedAddressList);
+
+    //     if (res?.success) {
+    //         saveAddressToStorage(data.address);
+    //         dispatch(getProfile());
+    //         showCustomToast({
+    //         message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+    //         type: "success",
+    //         });
+    //         onSuccess?.();
+    //         onClose();
+    //     }
+    //     } catch (error: any) {
+    //         console.log(error);
+    //         if(error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR){
+    //             showCustomToast({
+    //                 message: error?.errors?.[0]?.message,
+    //                 type: "error",
+    //             });
+    //         }else{
+    //             showCustomToast({
+    //                 message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
+    //                 type: "error",
+    //             });
+    //         }
+    //     } finally {
+    //         setIsSubmit(false);
+    //     }
+    // };
+    const onSubmit = async (data: AddressFormValues) => {
+        if (!selectedLocation) {
+            form.setError(
+                "address",
+                {
+                    type: "manual",
+                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý.",
+                },
+                { shouldFocus: true }
+            );
+
+            return;
         }
-        saveGuestAddressesToStorage(payload);
-        dispatch(setGuestAddress(payload));
-        showCustomToast({
-            message: "Thêm địa chỉ thành công",
-            type: "success",
-        });
-        onSuccess?.();
-        onClose();
-        return;
-      }
-      const res = await updateAddress(updatedAddressList);
 
-      if (res?.success) {
-        saveAddressToStorage(data.address);
-        dispatch(getProfile());
-        showCustomToast({
-          message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
-          type: "success",
-        });
-        onSuccess?.();
-        onClose();
-      }
-    } catch (error) {
-      console.log(error);
-      showCustomToast({
-        message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
-        type: "error",
-      });
-    } finally {
-      setIsSubmit(false);
-    }
-  };
+        setIsSubmit(true);
 
+        try {
+            const newAddress = {
+                ...(editingAddress || {}),
+                fullAddress: data.address,
+                address: data.address,
+                ward: data.ward,
+                province: data.city,
+                phone: data.phone,
+                isDefault: data.isDefault,
+                customerName: data.name,
+                addressType: data.type,
+                lat: selectedLocation.lat,
+                long: selectedLocation.long,
+            };
+            let updatedAddressList = [...addressList];
+
+            if (data.isDefault) {
+                updatedAddressList = updatedAddressList.map((address) => ({
+                    ...address,
+                    isDefault: false,
+                }));
+            }
+
+            if (editingAddress?.id) {
+                updatedAddressList = updatedAddressList.map((address) =>
+                    address.id === editingAddress.id ? newAddress : address
+                );
+            } else {
+                updatedAddressList = [...updatedAddressList, newAddress];
+            }
+            if(!isAuth){
+                const payload = {
+                    fullAddress: data.address,
+                    address: data.address,
+                    province: data.city,
+                    ward: data.ward,
+                    lat: selectedLocation.lat,
+                    long: selectedLocation.long
+                }
+                saveGuestAddressesToStorage(payload);
+                dispatch(setGuestAddress(payload));
+                showCustomToast({
+                    message: "Thêm địa chỉ thành công",
+                    type: "success",
+                });
+                onSuccess?.();
+                onClose();
+                return;
+            }
+            const res = await updateAddress(updatedAddressList);
+
+            if (res?.success) {
+                saveAddressToStorage(data.address);
+                dispatch(getProfile());
+                showCustomToast({
+                    message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
+                    type: "success",
+                });
+                onSuccess?.();
+                onClose();
+            }
+        } catch (error: any) {
+            if (error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR) {
+                showCustomToast({
+                    message: error?.errors?.[0]?.message,
+                    type: "error",
+                });
+            } else {
+                showCustomToast({
+                    message: editingAddress
+                        ? "Cập nhật địa chỉ thất bại"
+                        : "Thêm địa chỉ thất bại",
+                    type: "error",
+                });
+            }
+        } finally {
+            setIsSubmit(false);
+        }
+    };
     return (
         <AnimatePresence>
             {isOpen && (
@@ -261,8 +378,8 @@ export default function AddressModal(props: Props) {
                         transition={{ duration: 0.2 }}
                     >
                         {/* <div className="relative w-full max-w-[450px] h-[90vh] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden"> */}
-                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col overflow-hidden">
-                            <div className="px-6 pt-5">
+                        <div className="relative w-full max-w-[450px] bg-white rounded-[10px] shadow-lg flex flex-col max-h-full h-fit overflow-hidden">
+                            <div className="px-6 pt-5 pb-4">
                                 <h3 className="text-lg font-bold leading-none text-[#0A0A0A]">
                                     {editingAddress ? 'Cập nhật địa chỉ' : 'Thêm địa chỉ mới'}
                                 </h3>
@@ -273,7 +390,7 @@ export default function AddressModal(props: Props) {
                                     <X size={24} />
                                 </button>
                             </div>
-                            <div className="flex-1 overflow-y-auto px-6 pt-4 pb-2">
+                            <div className="flex-1 overflow-y-auto px-6">
                                 <Form {...form}>
                                     <form
                                         onSubmit={form.handleSubmit(onSubmit)}
@@ -299,7 +416,7 @@ export default function AddressModal(props: Props) {
                                                             </div>
                                                             <Input
                                                                 {...field}
-                                                                placeholder="Tên khách hàng"
+                                                                placeholder="Nhập họ và tên"
                                                                 className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                 ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                             />
@@ -330,6 +447,8 @@ export default function AddressModal(props: Props) {
 
                                                             <Input
                                                                 {...field}
+                                                                maxLength={10}
+                                                                inputMode="numeric"
                                                                 placeholder="Nhập số điện thoại"
                                                                 className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                 ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
@@ -354,17 +473,23 @@ export default function AddressModal(props: Props) {
                                                             value={field.value}
                                                             onValueChange={(value) => {
                                                                 const selectedProvince = provinces.find((item) => item.name === value);
+
                                                                 field.onChange(value);
                                                                 setSelectedCityId(selectedProvince?.id ?? null);
+                                                                setSelectedProvinceCode(selectedProvince?.code ?? null);
+                                                                setSelectedWardCode(null);
+                                                                setSelectedWardId(null);
+
                                                                 form.setValue("ward", "");
                                                                 form.setValue("address", "");
                                                                 setWardKeyword("");
                                                                 setIsWardOpen(false);
+                                                                setSelectedLocation(null);
                                                             }}
                                                         >
                                                             <FormControl>
                                                                 <SelectTrigger className="h-10 rounded-[8px] border-[#E5E5E5] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25]">
-                                                                    <SelectValue placeholder="Chọn tỉnh / thành" />
+                                                                    <SelectValue placeholder="Chọn Tỉnh/Thành phố" />
                                                                 </SelectTrigger>
                                                             </FormControl>
 
@@ -416,11 +541,11 @@ export default function AddressModal(props: Props) {
                                                                     if (!selectedCityId) return;
                                                                     setIsWardOpen((prev) => !prev);
                                                                 }}
-                                                                className={`w-full h-10 rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
+                                                                className={`w-full h-10 text-sm rounded-[8px] border px-3 text-left shadow-[0px_1px_2px_rgba(0,0,0,0.05)] ${
                                                                     fieldState.error ? "border-red-500" : "border-[#E5E5E5]"
                                                                 } ${!selectedCityId ? "bg-gray-100 text-gray-400" : "bg-white text-[#0A0A0A]"}`}
                                                             >
-                                                                {field.value || "Chọn phường / xã"}
+                                                                {field.value || "Chọn Phường/Xã"}
                                                             </button>
 
                                                             {selectedCityId && isWardOpen && (
@@ -429,24 +554,24 @@ export default function AddressModal(props: Props) {
                                                                         <Input
                                                                             value={wardKeyword}
                                                                             onChange={(e) => setWardKeyword(e.target.value)}
-                                                                            placeholder="Tìm phường / xã"
+                                                                            placeholder="Tìm Phường/Xã"
                                                                             autoFocus
                                                                             className="h-9 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25]"
                                                                         />
                                                                     </div>
 
                                                                     <div
-                                                                        className="max-h-[240px] overflow-y-auto"
+                                                                        className="max-h-[180px] overflow-y-auto"
                                                                         onScroll={(e) => {
                                                                             const target = e.currentTarget;
                                                                             const isNearBottom = target.scrollTop + target.clientHeight >= target.scrollHeight - 20;
 
-                                                                            if (isNearBottom) {
+                                                                            if (isNearBottom && hasMoreWard && !loadingWard) {
                                                                                 loadMoreWard();
                                                                             }
                                                                         }}
                                                                     >
-                                                                        {wards.length === 0 && !loadingWard ? (
+                                                                        {isWardEmpty && !loadingWard ? (
                                                                             <div className="p-3 text-sm text-gray-400">
                                                                                 Không tìm thấy phường / xã
                                                                             </div>
@@ -459,8 +584,22 @@ export default function AddressModal(props: Props) {
                                                                                         key={w.id}
                                                                                         type="button"
                                                                                         onClick={() => {
+                                                                                            const currentWard = field.value;
+
                                                                                             field.onChange(w.name);
+                                                                                            setSelectedWardId(w.id);
+                                                                                            setSelectedWardCode(w.code ?? null);
+                                                                                            setWardKeyword("");
                                                                                             setIsWardOpen(false);
+                                                                                            setSelectedLocation(null);
+
+                                                                                            if (currentWard !== w.name) {
+                                                                                                form.setValue("address", "", {
+                                                                                                    shouldDirty: true,
+                                                                                                    shouldValidate: true,
+                                                                                                });
+                                                                                                form.clearErrors("address");
+                                                                                            }
                                                                                         }}
                                                                                         className={`w-full px-3 py-2 text-left text-sm transition-colors ${
                                                                                             isSelected
@@ -476,7 +615,7 @@ export default function AddressModal(props: Props) {
 
                                                                         {loadingWard && (
                                                                             <div className="p-3 text-center text-sm text-gray-400">
-                                                                            Đang tải phường / xã...
+                                                                                Đang tải phường / xã...
                                                                             </div>
                                                                         )}
                                                                     </div>
@@ -507,25 +646,84 @@ export default function AddressModal(props: Props) {
                                                                     <Input
                                                                         {...field}
                                                                         maxLength={255}
-                                                                        disabled={!selectedCityId || !selectedWard}
-                                                                        placeholder="Số nhà, tên đường..."
+                                                                        disabled={!selectedCityId}
+                                                                        placeholder="Địa chỉ cụ thể"
+                                                                        onChange={(e) => {
+                                                                            field.onChange(e.target.value);
+                                                                            setSelectedLocation(null);
+                                                                            form.clearErrors("address");
+                                                                        }}
+                                                                        onBlur={() => {
+                                                                            field.onBlur();
+                                                                            const value = field.value?.trim();
+                                                                            if (value && !selectedLocation) {
+                                                                                form.setError("address", {
+                                                                                    type: "manual",
+                                                                                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý.",
+                                                                                });
+                                                                            }
+                                                                        }}
                                                                         className={`pl-9 h-10 rounded-[8px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] focus-visible:ring-[#EB5E25]
                                                                         ${fieldState.error ? "border-red-500" : "border-[#E5E5E5]"}`}
                                                                     />
                                                                 </div>
-                                                                {/* <AddressMap
+                                                                <FormMessage />
+                                                                <AddressMap
                                                                     value={field.value}
                                                                     province={form.watch("city")}
                                                                     ward={form.watch("ward")}
+                                                                    provinceCode={selectedProvinceCode}
+                                                                    wardCode={selectedWardCode}
                                                                     disabled={!selectedCityId || !selectedWard}
-                                                                    onSelect={({ lat, lng, fullAddress }) => {
+                                                                    onSelect={({ lat, lng, fullAddress, province, ward }) => {
                                                                         field.onChange(fullAddress);
-                                                                        console.log({ lat, lng });
+
+                                                                        setSelectedLocation({
+                                                                            lat: String(lat),
+                                                                            long: String(lng),
+                                                                            fullAddress,
+                                                                        });
+
+                                                                        if (province) {
+                                                                            const matchedProvince = provinces.find(
+                                                                            (item) =>
+                                                                                String(item.code) === String(province.id) ||
+                                                                                item.name === province.name ||
+                                                                                item.name === province.fullName
+                                                                            );
+
+                                                                            form.setValue("city", matchedProvince?.name || province.fullName || province.name || "", {
+                                                                            shouldDirty: true,
+                                                                            shouldValidate: true,
+                                                                            });
+
+                                                                            setSelectedCityId(matchedProvince?.id ?? Number(province.id) ?? null);
+                                                                            setSelectedProvinceCode(matchedProvince?.code ?? String(province.id));
+                                                                        }
+
+                                                                        if (ward) {
+                                                                            form.setValue("ward", ward.name || ward.fullName || "", {
+                                                                                shouldDirty: true,
+                                                                                shouldValidate: true,
+                                                                            });
+
+                                                                            setSelectedWardId(Number(ward.id) || null);
+                                                                            setSelectedWardCode(String(ward.id));
+                                                                        }
+                                                                        form.clearErrors(["city", "ward", "address"]);
+                                                                        form.clearErrors("address");
                                                                     }}
-                                                                /> */}
+                                                                    onReverseInvalid={(message) => {
+                                                                        setSelectedLocation(null);
+                                                                         form.setError("address", {
+                                                                            type: "manual",
+                                                                            message,
+                                                                        });
+                                                                    }}
+                                                                />
                                                             </div>
                                                         </FormControl>
-                                                        <FormMessage />
+                                                        
                                                     </FormItem>
                                                 )}
                                             />

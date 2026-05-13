@@ -105,10 +105,10 @@ const ProductionProcess = () => {
           >
             <div className="relative h-full w-full">
               <Image
-                src={appImages.productionProcess}
+                src={appImages.bgProduction}
                 alt="Production Decor"
                 fill
-                quality={40}
+                quality={10}
                 className="object-contain object-bottom"
               />
             </div>

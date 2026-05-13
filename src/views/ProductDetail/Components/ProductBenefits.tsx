@@ -29,9 +29,12 @@ export default function ProductBenefits({ title, content }: Props) {
                 {title}
             </p>
 
-            <ul className="list-disc pl-6 text-[#737373] text-sm font-nunito space-y-1 leading-5">
+            <ul className="text-[#737373] text-sm font-nunito space-y-1 leading-5">
                 {items.map((item, index) => (
-                    <li key={index}>{item}</li>
+                    <li key={index} className="flex items-start gap-2 pl-2">
+                        <span className="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#737373]"></span>
+                        <span>{item}</span>
+                    </li>
                 ))}
             </ul>
         </div>

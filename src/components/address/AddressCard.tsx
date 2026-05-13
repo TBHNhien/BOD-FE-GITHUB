@@ -39,14 +39,14 @@ const AddressCard = ({
     <div className="flex cursor-pointer items-start gap-4 rounded-md border border-[#E5E5E5] p-4 transition-colors hover:bg-[#FFF8F5] md:gap-4">
       <input
         type="radio"
-        name="address-select"
+        // name="address-select"
         checked={isDefault}
         onChange={() => onSetDefault?.(id)}
         className={`w-4 h-4 mt-1 cursor-pointer ${isCompact ? '' : 'hidden'}`}
         style={{ accentColor: '#EB5E25' }}
       />
       <div className="flex-1 flex cursor-pointer flex-col gap-2  transition-colors hover:bg-[#FFF8F5] md:gap-4">
-        <div className="flex h-fit justify-between">
+        <div className="flex h-fit justify-between gap-4">
           <div className="flex flex-col gap-2 md:flex-row md:items-center">
             <span className="font-nunito text-base font-bold leading-6 text-[#0A0A0A] md:text-base">
               {name}
@@ -74,19 +74,19 @@ const AddressCard = ({
         </div>
 
         <div>
-          <p className="font-nunito text-sm leading-5 text-[#737373]">
+          <p className="font-nunito text-sm leading-5 text-[#737373] break-all">
             {address}
           </p>
         </div>
 
         <div className="flex h-7 items-center gap-2">
             {addressType && (
-                <span className={`inline-block rounded-md px-2 py-[2px] text-xs font-semibold ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
+                <span className={`inline-block rounded-[8px] h-5 px-2 py-[2px] leading-4 text-xs font-semibold ${addressTypeMap[addressType.toLowerCase()]?.class}`}>
                 {addressTypeMap[addressType.toLowerCase()]?.label}
                 </span>
             )}
           {isDefault && (
-            <span className="inline-block rounded-md bg-[#EB5E25] px-2 py-1 text-xs font-medium text-white">
+            <span className="inline-block rounded-[8px] bg-[#EB5E25] h-5 px-2 py-[2px] leading-4 text-xs font-medium text-white">
               Mặc định
             </span>
           )}

@@ -50,7 +50,7 @@
     "pipeline_content4": "Our high-tech system from Japan ensures comprehensive sterilization and safe egg packaging.\n\nThe farm environment is maintained at an optimal level through an automated Cooling Pad and ventilation system.\n\nFurthermore, we utilize Compost technology to process organic waste into high-quality fertilizer.",
     "pipeline_content5": "Environmental indicators, such as lighting and water temperature, are automatically adjusted to optimal levels to ensure maximum comfort for the flock.\n\nAdditionally, all personnel and vehicles must undergo a thorough disinfection spray before entering the farm premises.",
     "label": {
-      "title_partner": "Become a Partner of MebiFarm",
+      "title_partner": "Become a Partner of Mebi Farm",
       "sub_title_partner": "Leave your information and we will contact you back"
     },
     "placeholder": {
@@ -81,7 +81,8 @@
       "email_max": "Email is too long",
       "message_max": "Message must not exceed 2000 characters",
       "toast_config": "Unable to submit the form. Please try again later.",
-      "toast_submit_failed": "Something went wrong. Please try again later."
+      "toast_submit_failed": "Something went wrong. Please try again later.",
+      "captcha_failed": "Verification failed, please try again."
     },
     "infrastructure": {
       "infra_part_1": "",

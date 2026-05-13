@@ -16,7 +16,7 @@ const Content2 = () => {
 
   const handleBackToList = () => {
     sessionStorage.setItem('news_list_back_loading', '1');
-    const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`;
+    const listUrl = `/${locale}/news${currentQuery ? `?${currentQuery}` : ''}`;
     router.push(listUrl);
   };
   
@@ -58,7 +58,7 @@ const Content2 = () => {
       <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
             font-bold md:text-4xl md:leading-12 text-2xl leading-8 md:py-6">
         <p className="text-[#1E3A8A] font-calistoga">01</p>
-        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent md:leading-tight">
+        <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent md:leading-snug">
           “Giấy thông hành”, nhưng không dễ có
         </p>
       </div>

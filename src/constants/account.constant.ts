@@ -5,6 +5,7 @@ export const ACCOUNT_TABS = {
     INFORMATION: 'information',
     ADDRESS: 'address',
     ORDERS: 'orders',
+    RECURRING_ORDER: 'recurring-order',
     PAYMENT: 'payment',
     SUBSCRIPTION: 'subscription',
     RANKING: 'ranking',
@@ -42,16 +43,21 @@ export const accountMenu: AccountMenuItem[] = [
         tab: ACCOUNT_TABS.ORDERS,
         icon: appImages.ShoppingCart,
     },
+    {
+        label: 'Đơn hàng định kỳ',
+        tab: ACCOUNT_TABS.RECURRING_ORDER,
+        icon: appImages.Repeat,
+    },
     // {
     //     label: 'Quản lý thanh toán',
     //     tab: ACCOUNT_TABS.PAYMENT,
     //     icon: appImages.CreditCard,
     // },
-    {
-        label: 'Đăng ký định kỳ',
-        tab: ACCOUNT_TABS.SUBSCRIPTION,
-        icon: appImages.Repeat,
-    },
+    // {
+    //     label: 'Đăng ký định kỳ',
+    //     tab: ACCOUNT_TABS.SUBSCRIPTION,
+    //     icon: appImages.Repeat,
+    // },
     {
         label: 'Quy chế xếp hạng',
         tab: ACCOUNT_TABS.RANKING,

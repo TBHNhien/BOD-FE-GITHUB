@@ -22,6 +22,7 @@ import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
 import IOSInputZoom from '@/components/common/IOSInputZoom'
 import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
+import Script from 'next/script'
 import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
 
 
@@ -84,6 +85,7 @@ export default async function RootLayout({
   params: { locale },
 }: RootLayoutProps) {
   const messages = await getMessages({ locale })
+  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -91,6 +93,10 @@ export default async function RootLayout({
       <body
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
+          strategy="afterInteractive"
+        />
         <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />

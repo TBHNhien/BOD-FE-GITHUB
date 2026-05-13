@@ -17,7 +17,7 @@ export default function DeleteModal({ isOpen, title, description, textConfirm, t
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 z-40 bg-black/40 bg-[rgba(0,0,0,0.5)]"
+            className="fixed inset-0 z-40 bg-black/40 bg-[rgba(0,0,0,0.2)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -25,7 +25,7 @@ export default function DeleteModal({ isOpen, title, description, textConfirm, t
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.1)]"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}

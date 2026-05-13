@@ -17,39 +17,28 @@ import Factory from "@/public/images/content/about/factory.png";
 import iconFarm from "@/public/images/content/about/farm.png";
 import homeMebifarm from "@/public/images/content/about/home-mebi.webp";
 import infrastructure from "@/public/images/content/about/infrastructure.webp";
-import originOfDream from "@/public/images/content/about/khoi-nguon-giac-mo.webp";
 import backgroundNested from "@/public/images/content/about/nested.webp";
 import originBottomMobile from "@/public/images/content/about/origin-bottom-mobile.webp";
 import pipelineChicken from "@/public/images/content/about/quy-trinh-ga-mai.webp";
 import pipelineEnvironment from "@/public/images/content/about/quy-trinh-moi-truong.webp";
-import pipelineWater from "@/public/images/content/about/quy-trinh-nuoc-uong.webp";
 import productionProcess from "@/public/images/content/about/quy-trinh-san-xuat.webp";
 import pipelineDevice from "@/public/images/content/about/quy-trinh-thiet-bi.webp";
-import pipelineFood from "@/public/images/content/about/quy-trinh-thuc-an.webp";
 import sun from "@/public/images/content/about/sun.webp";
 import TvcLeft from "@/public/images/content/about/tvc-left.webp";
 import TvcRight from "@/public/images/content/about/tvc-right.webp";
 import address from "@/public/images/content/address.png";
 import appleStore from "@/public/images/content/apple-store.png";
 import banner from "@/public/images/content/banner.png";
-import bgFooter from "@/public/images/content/bg-footer.png";
 import logoIndustry from "@/public/images/content/bo-cong-thuong.png";
 import cartEmpty from "@/public/images/content/cartEmpty.png";
+import myOrderEmpty from "@/public/images/content/myOrderEmpty.png";
 import discount from "@/public/images/content/discount.png";
 import eggs from "@/public/images/content/eggs.png";
 import googlePlay from "@/public/images/content/google-play.png";
-import newsBanner from "@/public/images/content/news/banner.webp";
-import newsBannerC3 from "@/public/images/content/news/banner1.webp";
-import newsBannerC32 from "@/public/images/content/news/banner2.webp";
-import newsBannerC33 from "@/public/images/content/news/banner3.webp";
-import newsBannerC34 from "@/public/images/content/news/banner4.webp";
-import newsBannerC35 from "@/public/images/content/news/banner5.webp";
-import newsBannerC36 from "@/public/images/content/news/banner6.webp";
 import facebook from "@/public/images/content/news/icon/facebook.png";
 import google from "@/public/images/content/news/icon/google.png";
 import tag from "@/public/images/content/news/icon/tag.png";
 import tiktok from "@/public/images/content/news/icon/tiktok.png";
-import mrThanhNga from "@/public/images/content/news/mrThanhNga.webp";
 import related1 from "@/public/images/content/news/related/related1.webp";
 import related2 from "@/public/images/content/news/related/related2.webp";
 import related3 from "@/public/images/content/news/related/related3.webp";
@@ -94,11 +83,6 @@ import bannr14 from "@/public/images/content/news/content3/banner1-4.webp";
 import blog1Container1 from "@/public/images/content/news/blog1/container1.webp";
 import blog1Container2 from "@/public/images/content/news/blog1/container2.webp";
 import blog1Container3 from "@/public/images/content/news/blog1/container3.webp";
-// import bannerBlog2 from "@/public/images/content/bannerBlog2.webp";
-import talkShowBlog2 from "@/public/images/content/talkShowBlog2.webp";
-// import bannerBlog5 from "@/public/images/content/bannerBlog5.webp";
-import interviewBlog51 from "@/public/images/content/interviewBlog51.webp";
-import interviewBlog52 from "@/public/images/content/interviewBlog52.webp";
 import visa from "@/public/images/icon-payment/visa.png";
 import zaloPay from "@/public/images/icon-payment/zalopay.png";
 import emptyCartIcon from "@/public/images/icon/EmptyCartIcon.png";
@@ -185,7 +169,6 @@ import image10Blog11 from "@/public/images/content/news/blog11/image10Blog11.web
 import iconQuote1Blog11 from "@/public/images/content/iconQuote1Blog11.webp";
 import iconQuote2Blog11 from "@/public/images/content/iconQuote2Blog11.webp";
 import iconQuote3Blog11 from "@/public/images/content/iconQuote3Blog11.webp";
-import banner12 from "@/public/images/content/news/blog12/banner12.webp";
 import blog12Container from "@/public/images/content/news/blog12/container.webp";
 import iconQrcode from "@/public/images/content/news/icon/qrcode.png";
 import iconWarehouse from "@/public/images/content/news/icon/warehouse.png";
@@ -194,9 +177,7 @@ import iconIgf from "@/public/images/content/news/icon/iconigf.png";
 import bannr10i from "@/public/images/content/news/content10/banner10i.webp";
 import bannr101 from "@/public/images/content/news/content10/banner101.webp";
 import bannr102 from "@/public/images/content/news/content10/banner102.webp";
-// import bannerBlog8 from "@/public/images/content/bannerBlog8.webp";
 import contractBlog8 from "@/public/images/content/contractBlog8.webp";
-import workShopBlog8 from "@/public/images/content/workShopBlog8.webp";
 import banenr9blog from "@/public/images/content/news/blog9/banner9.webp";
 import blog9Container1 from "@/public/images/content/news/blog9/container1.webp";
 import blog9Container2 from "@/public/images/content/news/blog9/container2.webp";
@@ -275,6 +256,7 @@ import circleHelpOrange from "@/public/images/icon/CircleHelpOrange.png";
 import letterSuccess from "@/public/images/icon/letterSuccess.png";
 import iconPlusAddress from "@/public/images/icon/cart/iconPlus.png";
 import rotateCw from "@/public/images/icon/cart/rotateCw.png";
+import badge from "@/public/images/icon/cart/badge.png";
 import circleX from "@/public/images/icon/cart/circleX.png";
 import truck from "@/public/images/icon/cart/truck.png";
 import cancelOrder from "@/public/images/icon/cart/cancelOrder.png";
@@ -302,11 +284,6 @@ import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
 import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
 import image3Blog1 from "@/public/images/content/news/blog1/image3Blog1.webp";
 import image4Blog1 from "@/public/images/content/news/blog1/image4Blog1.webp";
-import data1 from "@/public/images/content/news/blog/data1.webp";
-import data2 from "@/public/images/content/news/blog/data2.webp";
-import data3 from "@/public/images/content/news/blog/data3.webp";
-import data4 from "@/public/images/content/news/blog/data4.webp";
-import data5 from "@/public/images/content/news/blog/data5.webp";
 
 import blog21Banner from "@/public/images/content/news/blog21/banner.webp";
 import blog21Container1 from "@/public/images/content/news/blog21/container1.webp";
@@ -321,7 +298,7 @@ import blog7Container4 from "@/public/images/content/news/content7/container4.we
 import blog7Container5 from "@/public/images/content/news/content7/container5.webp";
 import blog7Container6 from "@/public/images/content/news/content7/container6.webp";
 import blog7Container7 from "@/public/images/content/news/content7/container7.webp";
-import bannerBlog4 from "@/public/images/content/news/blog4/bannerBlog4.webp";
+import bannerBlog4 from "@/public/images/content/news/blog4/banner4i.webp";
 import image1Blog4 from "@/public/images/content/news/blog4/image1Blog4.webp";
 import image2Blog4 from "@/public/images/content/news/blog4/image2Blog4.webp";
 import image3Blog4 from "@/public/images/content/news/blog4/image3Blog4.webp";
@@ -520,6 +497,195 @@ import tccs20 from "@/public/images/content/tccs/tccs-20.webp";
 import tccs21 from "@/public/images/content/tccs/tccs-21.webp";
 import tccs22 from "@/public/images/content/tccs/tccs-22.webp";
 import tccs23 from "@/public/images/content/tccs/tccs-23.webp";
+import bgEggMobile from "@/public/images/content/about/bg-egg-mobile.webp";
+import bgProduction from "@/public/images/content/about/bg-production-mobile.webp";
+import unionMobile from "@/public/images/content/about/union-mobile.webp";
+import friedEggs from "@/public/images/content/news/fried-eggs.webp";
+import eggBannerMobile from "@/public/images/content/news/LamThuyAiBanner.webp";
+import friedEggsMobile from "@/public/images/content/news/fried-eggs-mobile.webp";
+import titleNewsPage from "@/public/images/content/news/title-news-page.png";
+import titleNutritionPage from "@/public/images/content/news/title-nutrition-page.png";
+import imgNews1 from "@/public/images/content/news/blog/news1.webp";
+import imgNews2 from "@/public/images/content/news/blog/news2.webp";
+import imgNews3 from "@/public/images/content/news/blog/news3.webp";
+import imgNews4 from "@/public/images/content/news/blog/news4.webp";
+import imgNews5 from "@/public/images/content/news/blog/news5.webp";
+import imgNews6 from "@/public/images/content/news/blog/news6.webp";
+import imgNews7 from "@/public/images/content/news/blog/news7.webp";
+import imgNews8 from "@/public/images/content/news/blog/news8.webp";
+import imgNews9 from "@/public/images/content/news/blog/news9.webp";
+import imgNews10 from "@/public/images/content/news/blog/news10.webp";
+import imgNews11 from "@/public/images/content/news/blog/news11.webp";
+import imgNews12 from "@/public/images/content/news/blog/news12.webp";
+import imgNews13 from "@/public/images/content/news/blog/news13.webp";
+import imgNews14 from "@/public/images/content/news/blog/news14.webp";
+import imgNews15 from "@/public/images/content/news/blog/news15.webp";
+import imgNews16 from "@/public/images/content/news/blog/news16.webp";
+import imgNews17 from "@/public/images/content/news/blog/news17.webp";
+import imgNews18 from "@/public/images/content/news/blog/news18.webp";
+import imgNews19 from "@/public/images/content/news/blog/news19.webp";
+import imgNews20 from "@/public/images/content/news/blog/news20.webp";
+import imgNutrition2 from "@/public/images/content/news/blog/nutrition2.webp";
+import imgNutrition3 from "@/public/images/content/news/blog/nutrition3.webp";
+import imgNutrition4 from "@/public/images/content/news/blog/nutrition4.webp";
+import imgNutrition5 from "@/public/images/content/news/blog/nutrition5.webp";
+import imgNutrition6 from "@/public/images/content/news/blog/nutrition6.webp";
+import imgNutrition7 from "@/public/images/content/news/blog/nutrition7.webp";
+import imgNutrition8 from "@/public/images/content/news/blog/nutrition8.webp";
+import imgNutrition9 from "@/public/images/content/news/blog/nutrition9.webp";
+import imgNutrition10 from "@/public/images/content/news/blog/nutrition10.webp";
+import imgNutrition11 from "@/public/images/content/news/blog/nutrition11.webp";
+import imgNutrition12 from "@/public/images/content/news/blog/nutrition12.webp";
+import imgNutrition13 from "@/public/images/content/news/blog/nutrition13.webp";
+import imgNutrition14 from "@/public/images/content/news/blog/nutrition14.webp";
+import imgNutrition15 from "@/public/images/content/news/blog/nutrition15.webp";
+import imgNutrition16 from "@/public/images/content/news/blog/nutrition16.webp";
+import nutri1Container17 from "@/public/images/content/nutrition/blog17/container1.webp";
+import nutri2Container17 from "@/public/images/content/nutrition/blog17/container2.webp";
+import nutri1Container18 from "@/public/images/content/nutrition/blog18/container1.webp";
+import nutri2Container18 from "@/public/images/content/nutrition/blog18/container2.webp";
+import nutri1Container19 from "@/public/images/content/nutrition/blog19/container1.webp";
+import nutri2Container19 from "@/public/images/content/nutrition/blog19/container2.webp";
+import nutri1Container20 from "@/public/images/content/nutrition/blog20/container1.webp";
+import nutri2Container20 from "@/public/images/content/nutrition/blog20/container2.webp";
+import nutri1Content21 from "@/public/images/content/nutrition/blog21/content1.webp";
+import nutri2Content21 from "@/public/images/content/nutrition/blog21/content2.webp";
+import nutri1Container22 from "@/public/images/content/nutrition/blog22/container1.webp";
+import nutri2Container22 from "@/public/images/content/nutrition/blog22/container2.webp";
+import nutri3Container22 from "@/public/images/content/nutrition/blog22/container3.webp";
+import nutri1Container23 from "@/public/images/content/nutrition/blog23/container1.webp";
+import nutri2Container23 from "@/public/images/content/nutrition/blog23/container2.webp";
+import nutri1Container24 from "@/public/images/content/nutrition/blog24/container1.webp";
+import nutri2Container24 from "@/public/images/content/nutrition/blog24/container2.webp";
+import nutri1Container25 from "@/public/images/content/nutrition/blog25/container1.webp";
+import nutri2Container25 from "@/public/images/content/nutrition/blog25/container2.webp";
+import nutri3Container25 from "@/public/images/content/nutrition/blog25/container3.webp";
+import nutri1Container26 from "@/public/images/content/nutrition/blog26/container1.webp";
+import nutri2Container26 from "@/public/images/content/nutrition/blog26/container2.webp";
+import nutri3Container26 from "@/public/images/content/nutrition/blog26/container3.webp";
+import nutri4Container26 from "@/public/images/content/nutrition/blog26/container4.webp";
+import nutri1Container27 from "@/public/images/content/nutrition/blog27/container1.webp";
+import nutri2Container27 from "@/public/images/content/nutrition/blog27/container2.webp";
+import nutri3Container27 from "@/public/images/content/nutrition/blog27/container3.webp";
+import nutri1Container28 from "@/public/images/content/nutrition/blog28/container1.webp";
+import nutri2Container28 from "@/public/images/content/nutrition/blog28/container2.webp";
+import nutri1Container29 from "@/public/images/content/nutrition/blog29/container1.webp";
+import nutri2Container29 from "@/public/images/content/nutrition/blog29/container2.webp";
+import nutri3Container29 from "@/public/images/content/nutrition/blog29/container3.webp";
+import nutri1Container30 from "@/public/images/content/nutrition/blog30/container1.webp";
+import nutri2Container30 from "@/public/images/content/nutrition/blog30/container2.webp";
+import nutri3Container30 from "@/public/images/content/nutrition/blog30/container3.webp";
+import nutri4Container30 from "@/public/images/content/nutrition/blog30/container4.webp";
+import nutri1Container31 from "@/public/images/content/nutrition/blog31/container1.webp";
+import nutri2Container31 from "@/public/images/content/nutrition/blog31/container2.webp";
+import nutri3Container31 from "@/public/images/content/nutrition/blog31/container3.webp";
+import nutri4Container31 from "@/public/images/content/nutrition/blog31/container4.webp";
+import nutri5Container31 from "@/public/images/content/nutrition/blog31/container5.webp";
+import nutri1Container32 from "@/public/images/content/nutrition/blog32/container1.webp";
+import nutri2Container32 from "@/public/images/content/nutrition/blog32/container2.webp";
+import nutri3Container32 from "@/public/images/content/nutrition/blog32/container3.webp";
+import nutri1Container33 from "@/public/images/content/nutrition/blog33/container1.webp";
+import nutri2Container33 from "@/public/images/content/nutrition/blog33/container2.webp";
+import nutri3Container33 from "@/public/images/content/nutrition/blog33/container3.webp";
+import nutri1Container34 from "@/public/images/content/nutrition/blog34/container1.webp";
+import nutri2Container34 from "@/public/images/content/nutrition/blog34/container2.webp";
+import nutri1Container35 from "@/public/images/content/nutrition/blog35/container1.webp";
+import nutri2Container35 from "@/public/images/content/nutrition/blog35/container2.webp";
+import nutri3Container35 from "@/public/images/content/nutrition/blog35/container3.webp";
+import nutri4Container35 from "@/public/images/content/nutrition/blog35/container4.webp";
+import nutri5Container35 from "@/public/images/content/nutrition/blog35/container5.webp";
+import nutri6Container35 from "@/public/images/content/nutrition/blog35/container6.webp";
+import nutri1Container36 from "@/public/images/content/nutrition/blog36/container1.webp";
+import nutri2Container36 from "@/public/images/content/nutrition/blog36/container2.webp";
+import nutri3Container36 from "@/public/images/content/nutrition/blog36/container3.webp";
+import nutri4Container36 from "@/public/images/content/nutrition/blog36/container4.webp";
+import nutri5Container36 from "@/public/images/content/nutrition/blog36/container5.webp";
+import nutri1Container37 from "@/public/images/content/nutrition/blog37/container1.webp";
+import nutri2Container37 from "@/public/images/content/nutrition/blog37/container2.webp";
+import nutri3Container37 from "@/public/images/content/nutrition/blog37/container3.webp";
+import nutri4Container37 from "@/public/images/content/nutrition/blog37/container4.webp";
+import nutri5Container37 from "@/public/images/content/nutrition/blog37/container5.webp";
+import nutri6Container37 from "@/public/images/content/nutrition/blog37/container6.webp";
+import nutri1Container38 from "@/public/images/content/nutrition/blog38/container1.webp";
+import nutri2Container38 from "@/public/images/content/nutrition/blog38/container2.webp";
+import nutri3Container38 from "@/public/images/content/nutrition/blog38/container3.webp";
+import nutri4Container38 from "@/public/images/content/nutrition/blog38/container4.webp";
+import nutri5Container38 from "@/public/images/content/nutrition/blog38/container5.webp";
+import nutri1Container39 from "@/public/images/content/nutrition/blog39/container1.webp";
+import nutri2Container39 from "@/public/images/content/nutrition/blog39/container2.webp";
+import nutri3Container39 from "@/public/images/content/nutrition/blog39/container3.webp";
+import nutri4Container39 from "@/public/images/content/nutrition/blog39/container4.webp";
+import nutri5Container39 from "@/public/images/content/nutrition/blog39/container5.webp";
+import nutri6Container39 from "@/public/images/content/nutrition/blog39/container6.webp";
+import nutri1Container40 from "@/public/images/content/nutrition/blog40/container1.webp";
+import nutri2Container40 from "@/public/images/content/nutrition/blog40/container2.webp";
+import nutri3Container40 from "@/public/images/content/nutrition/blog40/container3.webp";
+import nutri1Container41 from "@/public/images/content/nutrition/blog41/container1.webp";
+import nutri2Container41 from "@/public/images/content/nutrition/blog41/container2.webp";
+import nutri3Container41 from "@/public/images/content/nutrition/blog41/container3.webp";
+import nutri4Container41 from "@/public/images/content/nutrition/blog41/container4.webp";
+import nutri5Container41 from "@/public/images/content/nutrition/blog41/container5.webp";
+import nutri6Container41 from "@/public/images/content/nutrition/blog41/container6.webp";
+import nutri1Container42 from "@/public/images/content/nutrition/blog42/container1.webp";
+import nutri2Container42 from "@/public/images/content/nutrition/blog42/container2.webp";
+import nutri3Container42 from "@/public/images/content/nutrition/blog42/container3.webp";
+import nutri4Container42 from "@/public/images/content/nutrition/blog42/container4.webp";
+import nutri5Container42 from "@/public/images/content/nutrition/blog42/container5.webp";
+import nutri1Container43 from "@/public/images/content/nutrition/blog43/container1.webp";
+import nutri2Container43 from "@/public/images/content/nutrition/blog43/container2.webp";
+import nutri3Container43 from "@/public/images/content/nutrition/blog43/container3.webp";
+import nutri4Container43 from "@/public/images/content/nutrition/blog43/container4.webp";
+import nutri5Container43 from "@/public/images/content/nutrition/blog43/container5.webp";
+import nutri6Container43 from "@/public/images/content/nutrition/blog43/container6.webp";
+import nutri7Container43 from "@/public/images/content/nutrition/blog43/container7.webp";
+import nutri1Container44 from "@/public/images/content/nutrition/blog44/container1.webp";
+import nutri2Container44 from "@/public/images/content/nutrition/blog44/container2.webp";
+import nutri3Container44 from "@/public/images/content/nutrition/blog44/container3.webp";
+import nutri4Container44 from "@/public/images/content/nutrition/blog44/container4.webp";
+import nutri5Container44 from "@/public/images/content/nutrition/blog44/container5.webp";
+import nutri6Container44 from "@/public/images/content/nutrition/blog44/container6.webp";
+import nutri1Container45 from "@/public/images/content/nutrition/blog45/container1.webp";
+import nutri2Container45 from "@/public/images/content/nutrition/blog45/container2.webp";
+import nutri3Container45 from "@/public/images/content/nutrition/blog45/container3.webp";
+import nutri1Container46 from "@/public/images/content/nutrition/blog46/container1.webp";
+import nutri2Container46 from "@/public/images/content/nutrition/blog46/container2.webp";
+import nutri3Container46 from "@/public/images/content/nutrition/blog46/container3.webp";
+import nutri4Container46 from "@/public/images/content/nutrition/blog46/container4.webp";
+import nutri5Container46 from "@/public/images/content/nutrition/blog46/container5.webp";
+import nutri6Container46 from "@/public/images/content/nutrition/blog46/container6.webp";
+import nutri1Container47 from "@/public/images/content/nutrition/blog47/container1.webp";
+import nutri2Container47 from "@/public/images/content/nutrition/blog47/container2.webp";
+import nutri3Container47 from "@/public/images/content/nutrition/blog47/container3.webp";
+import nutri1Container48 from "@/public/images/content/nutrition/blog48/container1.webp";
+import nutri2Container48 from "@/public/images/content/nutrition/blog48/container2.webp";
+import nutri3Container48 from "@/public/images/content/nutrition/blog48/container3.webp";
+import nutri4Container48 from "@/public/images/content/nutrition/blog48/container4.webp";
+import nutri5Container48 from "@/public/images/content/nutrition/blog48/container5.webp";
+import nutri1Container49 from "@/public/images/content/nutrition/blog49/container1.webp";
+import nutri2Container49 from "@/public/images/content/nutrition/blog49/container2.webp";
+import nutri3Container49 from "@/public/images/content/nutrition/blog49/container3.webp";
+import nutri4Container49 from "@/public/images/content/nutrition/blog49/container4.webp";
+import nutri5Container49 from "@/public/images/content/nutrition/blog49/container5.webp";
+import nutri6Container49 from "@/public/images/content/nutrition/blog49/container6.webp";
+import nutri7Container49 from "@/public/images/content/nutrition/blog49/container7.webp";
+import nutri1Container50 from "@/public/images/content/nutrition/blog50/container1.webp";
+import nutri2Container50 from "@/public/images/content/nutrition/blog50/container2.webp";
+import nutri1Container51 from "@/public/images/content/nutrition/blog51/container1.webp";
+import nutri2Container51 from "@/public/images/content/nutrition/blog51/container2.webp";
+import nutri3Container51 from "@/public/images/content/nutrition/blog51/container3.webp";
+import nutri1Container52 from "@/public/images/content/nutrition/blog52/container1.webp";
+import nutri2Container52 from "@/public/images/content/nutrition/blog52/container2.webp";
+import nutri3Container52 from "@/public/images/content/nutrition/blog52/container3.webp";
+import nutri4Container52 from "@/public/images/content/nutrition/blog52/container4.webp";
+import nutri5Container52 from "@/public/images/content/nutrition/blog52/container5.webp";
+import nutri1Container54 from "@/public/images/content/nutrition/blog54/container1.webp";
+import nutri2Container54 from "@/public/images/content/nutrition/blog54/container2.webp";
+import nutri3Container54 from "@/public/images/content/nutrition/blog54/container3.webp";
+import nutri4Container54 from "@/public/images/content/nutrition/blog54/container4.webp";
+import nutri1Container55 from "@/public/images/content/nutrition/blog55/container1.webp";
+import nutri1Container56 from "@/public/images/content/nutrition/blog56/container1.webp";
+import nutri2Container56 from "@/public/images/content/nutrition/blog56/container2.webp";
+
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -582,14 +748,10 @@ const appImages = {
     iconFileSearch,
     circleHelpOrange,
     NotebookPen,
-    data1,
-    data2,
-    data3,
     iconTrackingOrder,
-    data4,
-    data5,
     iconPlusAddress,
     rotateCw,
+    badge,
     circleX,
     clock,
     checked,
@@ -609,7 +771,6 @@ const appImages = {
     iconMapPin,
     iconMapPinBlur,
     chevronRightCart,
-    bgFooter,
     titleNews,
     headerBanner,
     logoFooter,
@@ -704,15 +865,7 @@ const appImages = {
     iconTrash,
     iconVector,
     iconUser,
-    newsBanner,
-    newsBannerC3,
-    newsBannerC32,
-    newsBannerC33,
-    newsBannerC34,
-    newsBannerC35,
-    newsBannerC36,
     iconCalendarDays,
-    mrThanhNga,
     iconCalendar,
     iconUserWhite,
     chevronRightOrange,
@@ -739,7 +892,6 @@ const appImages = {
     TvcLeft,
     TvcRight,
     iconPlay,
-    originOfDream,
     productionProcess,
     originBottomMobile,
     infrastructure,
@@ -750,8 +902,6 @@ const appImages = {
     ElectricalSystem,
     AirSystem,
     pipelineChicken,
-    pipelineFood,
-    pipelineWater,
     pipelineDevice,
     pipelineEnvironment,
     homeMebifarm,
@@ -762,6 +912,7 @@ const appImages = {
     aboutLabor,
     bgSky,
     cartEmpty,
+    myOrderEmpty,
     bannr11,
     bannr14,
     iconShopping,
@@ -769,10 +920,7 @@ const appImages = {
     blog1Container2,
     blog1Container3,
     bannerBlog2,
-    talkShowBlog2,
     bannerBlog5,
-    interviewBlog51,
-    interviewBlog52,
     backButton,
     userCart,
     mapCart,
@@ -792,7 +940,6 @@ const appImages = {
     iconQuote2Blog11,
     iconQuote3Blog11,
 
-    banner12,
     blog12Container,
     iconQrcode,
     iconWarehouse,
@@ -804,7 +951,6 @@ const appImages = {
     bannr102,
     bannerBlog8,
     contractBlog8,
-    workShopBlog8,
 
     banenr9blog,
     blog9Container1,
@@ -1050,9 +1196,195 @@ const appImages = {
     blog25Container3,
     blog25Container4,
     blog25Container5,
-    bgMarkMobile
-    
-
+    bgMarkMobile,
+    bgEggMobile,
+    bgProduction,
+    unionMobile,
+    friedEggs,
+    friedEggsMobile,
+    eggBannerMobile,
+    titleNewsPage,
+    titleNutritionPage,
+    imgNews1,
+    imgNews2,
+    imgNews3,
+    imgNews4,
+    imgNews5,
+    imgNews6,
+    imgNews7,
+    imgNews8,
+    imgNews9,
+    imgNews10,
+    imgNews11,
+    imgNews12,
+    imgNews13,
+    imgNews14,
+    imgNews15,
+    imgNews16,
+    imgNews17,
+    imgNews18,
+    imgNews19,
+    imgNews20,
+    imgNutrition2,
+    imgNutrition3,
+    imgNutrition4,
+    imgNutrition5,
+    imgNutrition6,
+    imgNutrition7,
+    imgNutrition8,
+    imgNutrition9,
+    imgNutrition10,
+    imgNutrition11,
+    imgNutrition12,
+    imgNutrition13,
+    imgNutrition14,
+    imgNutrition15,
+    imgNutrition16,
+    nutri1Container17,
+    nutri2Container17,
+    nutri1Container18,
+    nutri2Container18,
+    nutri1Container19,
+    nutri2Container19,
+    nutri1Container20,
+    nutri2Container20,
+    nutri1Content21,
+    nutri2Content21,
+    nutri1Container22,
+    nutri2Container22,
+    nutri3Container22,
+    nutri1Container23,
+    nutri2Container23,
+    nutri1Container24,
+    nutri2Container24,
+    nutri1Container25,
+    nutri2Container25,
+    nutri3Container25,
+    nutri1Container26,
+    nutri2Container26,
+    nutri3Container26,
+    nutri4Container26,
+    nutri1Container27,
+    nutri2Container27,
+    nutri3Container27,
+    nutri1Container28,
+    nutri2Container28,
+    nutri1Container29,
+    nutri2Container29,
+    nutri3Container29,
+    nutri1Container30,
+    nutri2Container30,
+    nutri3Container30,
+    nutri4Container30,
+    nutri1Container31,
+    nutri2Container31,
+    nutri3Container31,
+    nutri4Container31,
+    nutri5Container31,
+    nutri1Container32,
+    nutri2Container32,
+    nutri3Container32,
+    nutri1Container33,
+    nutri2Container33,
+    nutri3Container33,
+    nutri1Container34,
+    nutri2Container34,
+    nutri1Container35,
+    nutri2Container35,
+    nutri3Container35,
+    nutri4Container35,
+    nutri5Container35,
+    nutri6Container35,
+    nutri1Container36,
+    nutri2Container36,
+    nutri3Container36,
+    nutri4Container36,
+    nutri5Container36,
+    nutri1Container37,
+    nutri2Container37,
+    nutri3Container37,
+    nutri4Container37,
+    nutri5Container37,
+    nutri6Container37,
+    nutri1Container38,
+    nutri2Container38,
+    nutri3Container38,
+    nutri4Container38,
+    nutri5Container38,
+    nutri1Container39,
+    nutri2Container39,
+    nutri3Container39,
+    nutri4Container39,
+    nutri5Container39,
+    nutri6Container39,
+    nutri1Container40,
+    nutri2Container40,
+    nutri3Container40,
+    nutri1Container41,
+    nutri2Container41,
+    nutri3Container41,
+    nutri4Container41,
+    nutri5Container41,
+    nutri6Container41,
+    nutri1Container42,
+    nutri2Container42,
+    nutri3Container42,
+    nutri4Container42,
+    nutri5Container42,
+    nutri1Container43,
+    nutri2Container43,
+    nutri3Container43,
+    nutri4Container43,
+    nutri5Container43,
+    nutri6Container43,
+    nutri7Container43,
+    nutri1Container44,
+    nutri2Container44,
+    nutri3Container44,
+    nutri4Container44,
+    nutri5Container44,
+    nutri6Container44,
+    nutri1Container45,
+    nutri2Container45,
+    nutri3Container45,
+    nutri1Container46,
+    nutri2Container46,
+    nutri3Container46,
+    nutri4Container46,
+    nutri5Container46,
+    nutri6Container46,
+    nutri1Container47,
+    nutri2Container47,
+    nutri3Container47,
+    nutri1Container48,
+    nutri2Container48,
+    nutri3Container48,
+    nutri4Container48,
+    nutri5Container48,
+    nutri1Container49,
+    nutri2Container49,
+    nutri3Container49,
+    nutri4Container49,
+    nutri5Container49,
+    nutri6Container49,
+    nutri7Container49,
+    nutri1Container50,
+    nutri2Container50,
+    nutri1Container51,
+    nutri2Container51,
+    nutri3Container51,
+    nutri1Container52,
+    nutri2Container52,
+    nutri3Container52,
+    nutri4Container52,
+    nutri5Container52,
+    nutri1Container54,
+    nutri2Container54,
+    nutri3Container54,
+    nutri4Container54,
+    nutri1Container55,
+    nutri1Container56,
+    nutri2Container56,
 }
 
 const appVideo = {
@@ -1099,6 +1431,25 @@ const TAB_CONFIG = [
         key: "return",
         label: "Đổi/Trả"
     },
+] as const;
+
+ const TAB_CONFIG_RECURRING = [
+    {
+        key: "All",
+        label: "Tất cả"
+    },
+    {
+        key: "Active",
+        label: "Đang hoạt động"
+    },
+    {
+        key: "Inactive",
+        label: "Ngừng hoạt động"
+    },
+    {
+        key: "Cancelled",
+        label: "Đã hủy"
+    }
 ] as const;
 
 const TAB_RATING = [
@@ -1149,5 +1500,6 @@ export {
     TRANSPORT,
     TAB_CONFIG,
     TAB_RATING,
+    TAB_CONFIG_RECURRING,
     APP_LINKS
 };

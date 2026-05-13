@@ -25,14 +25,14 @@ const Breadcrumb = () => {
           <>
             <Link
               href={crumb.pathname}
-              className="text-sm hover:text-black"
+              className="text-sm text-[#737373] hover:text-black"
             >
               {crumb.name}
             </Link>
 
             <Icons.chevronRight size={14} />
 
-            <span className="text-sm font-semibold text-black-69">
+            <span className="text-sm font-semibold text-[#0A0A0A]">
               {crumb.childName}
             </span>
           </>
