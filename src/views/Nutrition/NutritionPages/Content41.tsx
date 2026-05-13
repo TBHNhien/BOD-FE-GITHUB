@@ -99,7 +99,7 @@ const Content41 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri1Container41}
-                alt=" - Hình 1"
+                alt="Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg - Hình 1"
                 width={576}
                 height={324}
                 className="rounded-lg"
@@ -117,7 +117,7 @@ const Content41 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container41}
-                alt=" - Hình 2"
+                alt="Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg - Hình 2"
                 width={576}
                 height={324}
                 className="rounded-lg"
@@ -136,7 +136,7 @@ const Content41 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri3Container41}
-                alt=" - Hình 3"
+                alt="Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg - Hình 3"
                 width={576}
                 height={324}
                 className="rounded-lg"
@@ -155,7 +155,7 @@ const Content41 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri4Container41}
-                alt=" - Hình 4"
+                alt="Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg - Hình 4"
                 width={576}
                 height={324}
                 className="rounded-lg"
@@ -171,7 +171,7 @@ const Content41 = () => {
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri5Container41}
-                alt=" - Hình 5"
+                alt="Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg - Hình 5"
                 width={576}
                 height={324}
                 className="rounded-lg"
