@@ -17,7 +17,7 @@ const Content19 = () => {
   }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.nutriBanner19.src}
+      bannerImage={appImages.nutri1Container19.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
@@ -87,7 +87,7 @@ const Content19 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nước đóng vai trò quan trọng trong nhiều quá trình của cơ thể gà:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Hỗ trợ tiêu hóa và hấp thu dinh dưỡng</li>
               <li>Điều hòa thân nhiệt</li>
               <li>Vận chuyển khoáng chất và vitamin</li>
@@ -97,9 +97,9 @@ const Content19 = () => {
               <Image
                 src={appImages.nutri1Container19}
                 alt="Nước uống của gà có thật sự ảnh hưởng đến chất lượng trứng? - Hình 1"
-                priority
                 width={576}
                 height={380}
+                className="rounded-lg"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -118,7 +118,7 @@ const Content19 = () => {
               hoặc kim loại nặng. Khi gà sử dụng nguồn nước này trong thời gian
               dài, một số vấn đề có thể xảy ra:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Rối loạn tiêu hóa</li>
               <li>Suy giảm hệ miễn dịch</li>
               <li>Giảm khả năng hấp thu dinh dưỡng</li>
@@ -149,7 +149,7 @@ const Content19 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Khi gà được cung cấp nguồn nước sạch và ổn định:{' '}
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Lòng trắng trứng có độ sánh tốt hơn</li>
               <li>
                 Quá trình vận chuyển khoáng chất để hình thành vỏ trứng diễn ra
@@ -161,7 +161,6 @@ const Content19 = () => {
               <Image
                 src={appImages.nutri2Container19}
                 alt="Nước uống của gà có thật sự ảnh hưởng đến chất lượng trứng? - Hình 2"
-                priority
                 height={300}
                 width={576}
               />
@@ -182,7 +181,7 @@ const Content19 = () => {
               hình chăn nuôi hiện đại áp dụng các hệ thống xử lý nước tiên tiến
               trước khi đưa vào sử dụng.
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Rối loạn tiêu hóa</li>
               <li>Suy giảm hệ miễn dịch</li>
               <li>Giảm khả năng hấp thu dinh dưỡng</li>
@@ -233,7 +232,7 @@ const Content19 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nguồn nước sạch và ổn định giúp:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Hỗ trợ quá trình tiêu hóa và hấp thu dinh dưỡng</li>
               <li>Duy trì sức khỏe đàn gà</li>
               <li>Góp phần đảm bảo cấu trúc và chất lượng trứng</li>

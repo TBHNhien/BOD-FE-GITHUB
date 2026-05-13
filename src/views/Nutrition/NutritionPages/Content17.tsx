@@ -17,7 +17,7 @@ const Content17 = () => {
   }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.nutriBanner17.src}
+      bannerImage={appImages.nutri1Container17.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
@@ -73,9 +73,9 @@ const Content17 = () => {
             <Image
               src={appImages.nutri1Container17}
               alt="Môi trường nuôi an toàn tạo nên những quả trứng đáng tin cậy - Hình 1"
-              priority
               width={576}
               height={324}
+              className="rounded-lg"
             />
           </div>
 
@@ -100,7 +100,7 @@ const Content17 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nhờ đó:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Gà ăn tốt và hấp thu dinh dưỡng hiệu quả</li>
               <li>Chu kỳ đẻ trứng được duy trì đều đặn</li>
               <li>Chất lượng trứng giữ được sự ổn định theo thời gian</li>
@@ -122,7 +122,7 @@ const Content17 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Những việc này diễn ra mỗi ngày tại Mebi Farm:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Kiểm soát người và phương tiện ra vào</li>
               <li>Vệ sinh, khử trùng khu vực chăn nuôi thường xuyên</li>
               <li>Đảm bảo nguồn nước và thức ăn sạch</li>
@@ -133,7 +133,6 @@ const Content17 = () => {
               <Image
                 src={appImages.nutri2Container17}
                 alt="Môi trường nuôi an toàn tạo nên những quả trứng đáng tin cậy - Hình 2"
-                priority
                 height={384}
                 width={576}
               />
@@ -157,7 +156,7 @@ const Content17 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Cụ thể, người tiêu dùng có thể gặp phải:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
                 Trứng có{' '}
                 <span className="font-bold">
@@ -181,7 +180,7 @@ const Content17 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Những thay đổi này khiến trứng:
             </p>
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Khó sử dụng trong nấu ăn</li>
               <li>Giảm cảm nhận về độ tươi</li>
               <li>Ảnh hưởng đến chất lượng bữa ăn hàng ngày</li>
