@@ -287,7 +287,7 @@ const Content25 = () => {
               </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhưng dù chọn cách ăn nào, yếu tố quan trọng nhất vẫn là:
+              Nhưng dù chọn cách ăn nào, yếu tố quan trọng nhất vẫn là:{' '}
               <span className="font-bold">
                 trứng có nguồn gốc rõ ràng và được kiểm soát quy trình an toàn
                 hay không.

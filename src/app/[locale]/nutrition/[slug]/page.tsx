@@ -23,6 +23,24 @@ import Content18 from '@/views/Nutrition/NutritionPages/Content18'
 import Content19 from '@/views/Nutrition/NutritionPages/Content19'
 import Content20 from '@/views/Nutrition/NutritionPages/Content20'
 import Content21 from '@/views/Nutrition/NutritionPages/Content21'
+import Content22 from '@/views/Nutrition/NutritionPages/Content22'
+import Content23 from '@/views/Nutrition/NutritionPages/Content23'
+import Content24 from '@/views/Nutrition/NutritionPages/Content24'
+import Content25 from '@/views/Nutrition/NutritionPages/Content25'
+import Content27 from '@/views/Nutrition/NutritionPages/Content27'
+import Content28 from '@/views/Nutrition/NutritionPages/Content28'
+import Content29 from '@/views/Nutrition/NutritionPages/Content29'
+import Content30 from '@/views/Nutrition/NutritionPages/Content30'
+import Content31 from '@/views/Nutrition/NutritionPages/Content31'
+import Content32 from '@/views/Nutrition/NutritionPages/Content32'
+import Content33 from '@/views/Nutrition/NutritionPages/Content33'
+import Content34 from '@/views/Nutrition/NutritionPages/Content34'
+import Content35 from '@/views/Nutrition/NutritionPages/Content35'
+import Content36 from '@/views/Nutrition/NutritionPages/Content36'
+import Content37 from '@/views/Nutrition/NutritionPages/Content37'
+import Content38 from '@/views/Nutrition/NutritionPages/Content38'
+import Content39 from '@/views/Nutrition/NutritionPages/Content39'
+import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 
 type PageProps = {
   params: {
@@ -42,7 +60,7 @@ type RouteItem = {
 
 const routeConfig: Record<string, RouteItem> = {
   'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong': {
-    component: Content1,
+    component: Content36,
     seo: {
       title: 'Bột chiên trứng - Món ăn quen thuộc, giòn ngon hấp dẫn',
       description: 'Bột chiên trứng từ lâu đã là món ăn vặt quốc dân chinh phục mọi thực khách bởi lớp vỏ ngoài vàng rực, giòn rụm quyện cùng trứng béo ngậy.',
@@ -207,6 +225,381 @@ const routeConfig: Record<string, RouteItem> = {
       title: 'Trứng xào hành tây – Món ăn đơn giản, thơm mềm, dễ làm cho bữa cơm gia đình',
       description: 'Bí quyết làm món trứng xào hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu.',
       keywords: ['trứng xào hành tây', 'món xào', 'dinh dưỡng', 'trứng xào', 'hành tây', 'cơm gia đình', 'Mebi Farm', 'trứng Pinky Egg'],
+    },
+  },
+  'thuc-an-anh-huong-the-nao-den-chat-luong-trung': {
+    component: Content22,
+    seo: {
+      title: 'Thức ăn ảnh hưởng thế nào đến chất lượng trứng? | Mebi Farm',
+      description: 'Tìm hiểu mối liên hệ giữa dinh dưỡng thực vật và chất lượng trứng gà. Mebi Farm cam kết khẩu phần ăn chay, không kháng sinh, không hormone cho trứng gà sạch chuẩn quốc tế.',
+      keywords: [
+          'dinh dưỡng gà đẻ', 
+          'thức ăn chay cho gà', 
+          'trứng gà không kháng sinh', 
+          'vỏ trứng chắc khỏe', 
+          'lòng trắng trứng sánh'
+      ],
+    },
+  },
+  'suc-khoe-ga-me-quyet-dinh-chat-luong-trung': {
+    component: Content23,
+    seo: {
+      title: 'Sức khỏe gà mẹ: Yếu tố quyết định chất lượng trứng | Mebi Farm',
+      description: 'Khám phá lý do vì sao sức khỏe gà mẹ lại ảnh hưởng đến độ sánh lòng trắng, màu sắc lòng đỏ và giá trị dinh dưỡng của trứng. Quy trình chăm sóc gà chuẩn ISO tại Mebi Farm.',
+      keywords: [
+          'sức khỏe gà mẹ', 
+          'chất lượng trứng sinh học', 
+          'Mebi Farm', 
+          'lòng đỏ trứng dẻo', 
+          'quy trình nuôi gà khép kín'
+      ],
+    },
+  },
+  'khong-chi-o-long-do-4-yeu-to-tao-nen-su-on-dinh': {
+    component: Content24,
+    seo: {
+      title: '4 yếu tố tạo nên sự ổn định của quả trứng | Pinky Egg Mebi Farm',
+      description: 'Tại sao trứng Pinky Egg luôn đồng đều về chất lượng? Khám phá quy trình kiểm soát 4 bước từ dinh dưỡng, môi trường đến thu hoạch và bảo quản tại Mebi Farm.',
+      keywords: [
+          'chất lượng trứng gà', 
+          'lòng đỏ trứng gà', 
+          'Pinky Egg', 
+          'Mebi Farm', 
+          'sự ổn định chất lượng thực phẩm',
+          'quy trình sản xuất trứng'
+      ],
+    },
+  },
+  'trung-long-dao-hay-trung-chin-an-the-nao-cho-an-toan': {
+    component: Content25,
+    seo: {
+      title: 'Nên ăn trứng lòng đào hay trứng chín kỹ? Hướng dẫn từ Pinky Egg',
+      description: 'Giải đáp thắc mắc về độ an toàn của trứng lòng đào. Tìm hiểu quy trình xử lý trứng chuẩn Nhật tại Mebi Farm giúp bạn an tâm chế biến mọi món ngon mỗi ngày.',
+      keywords: [
+          'trứng lòng đào', 
+          'trứng chín kỹ', 
+          'ăn trứng đúng cách', 
+          'Pinky Egg Mebi Farm', 
+          'an toàn thực phẩm',
+          'trứng gà sạch'
+      ],
+    },
+  },
+  'vi-sao-mau-long-do-trung-khac-nhau': {
+    component: Content27,
+    seo: {
+      title: 'Tại sao lòng đỏ trứng gà có màu khác nhau? | Mebi Farm',
+      description: 'Tìm hiểu sự thật về màu sắc lòng đỏ trứng gà. Lòng đỏ đậm có tốt hơn lòng đỏ nhạt? Khám phá chế độ dinh dưỡng carotenoid giúp trứng Pinky Egg giàu vi chất cho mắt.',
+      keywords: [
+          'màu lòng đỏ trứng gà', 
+          'carotenoid trong trứng', 
+          'lutein và zeaxanthin', 
+          'Pinky Egg', 
+          'dinh dưỡng trứng gà',
+          'tại sao lòng đỏ trứng màu cam'
+      ],
+    },
+  },
+  'an-trung-ga-co-tot-cho-nguoi-can-kiem-soat-duong-huyet': {
+    component: Content27,
+    seo: {
+      title: 'Trứng gà và đường huyết: Lợi ích bất ngờ cho người ăn kiêng | Mebi Farm',
+      description: 'Trứng gà có làm tăng đường huyết không? Tìm hiểu cách protein trong trứng giúp ổn định Insulin và hỗ trợ người tiểu đường type 2 trong chế độ ăn hằng ngày.',
+      keywords: [
+          'trứng gà kiểm soát đường huyết', 
+          'chế độ ăn tiểu đường', 
+          'protein từ trứng', 
+          'Pinky Egg', 
+          'ăn trứng có béo không',
+          'eat clean với trứng gà'
+      ],
+    },
+  },
+  'an-trung-ga-ho-tro-ngu-ngon': {
+    component: Content28,
+    seo: {
+      title: 'Ăn trứng gà có giúp ngủ ngon không? Giải đáp từ chuyên gia | Mebi Farm',
+      description: 'Tìm hiểu mối liên hệ giữa Tryptophan trong trứng gà và hormone giấc ngủ Melatonin. Bí quyết ăn trứng đúng cách vào buổi tối để giảm căng thẳng và ngủ sâu giấc.',
+      keywords: [
+          'ăn trứng gà ngủ ngon', 
+          'tryptophan trong trứng gà', 
+          'thực phẩm giảm căng thẳng', 
+          'lợi ích của choline', 
+          'Pinky Egg Mebi Farm',
+          'ăn gì buổi tối để dễ ngủ'
+      ],
+    },
+  },
+  'long-do-hay-long-trang-trung-ga-bo-duong-hon': {
+    component: Content32,
+    seo: {
+      title: 'Lòng đỏ và lòng trắng trứng: Đâu là phần bổ dưỡng hơn? | Mebi Farm',
+      description: 'Lòng đỏ hay lòng trắng: Đâu là lựa chọn tốt nhất cho sức khỏe? Khám phá sự khác biệt về dinh dưỡng giữa hai phần của quả trứng và cách tối ưu hóa lợi ích từ Pinky Egg.',
+      keywords: [
+          'lòng đỏ trứng bổ dưỡng hơn', 
+          'lòng trắng trứng bổ dưỡng hơn', 
+          'protein từ trứng', 
+          'lợi ích của choline', 
+          'Pinky Egg',
+          'Mebi Farm'
+      ],
+    },
+  },
+  'so-sanh-protein-tu-trung-ga-va-cac-loai-thit': {
+    component: Content29,
+    seo: {
+      title: 'Protein trứng gà vs Thịt: Loại nào tốt hơn? | Mebi Farm',
+      description: 'So sánh hàm lượng đạm, khả năng hấp thu và giá trị sinh học giữa trứng gà, ức gà, thịt bò và đạm thực vật. Tại sao trứng Pinky Egg là lựa chọn hoàn hảo cho bữa sáng?',
+      keywords: [
+          'so sánh protein trứng và thịt', 
+          'hàm lượng protein trong trứng gà', 
+          'khả năng hấp thu protein', 
+          'Pinky Egg Mebi Farm', 
+          'protein chuẩn sinh học',
+          'ăn gì để tăng cơ'
+      ],
+    },
+  },
+  'mat-na-long-trang-trung-ga-pinky-egg-duong-da': {
+    component: Content30,
+    seo: {
+      title: '4 Cách làm mặt nạ lòng trắng trứng gà dưỡng da trắng mịn | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm mặt nạ trứng gà kết hợp mật ong, sữa chua, yến mạch và nghệ giúp se khít lỗ chân lông, trị thâm và chống lão hóa an toàn tại nhà.',
+      keywords: [
+          'mặt nạ lòng trắng trứng gà', 
+          'làm đẹp bằng trứng gà', 
+          'mặt nạ trứng gà mật ong', 
+          'se khít lỗ chân lông bằng trứng gà', 
+          'Pinky Egg dưỡng da',
+          'chăm sóc da thiên nhiên'
+      ],
+    },
+  },
+  'salad-trung-ga-cho-bua-toi-nhe-bung-dang-thon': {
+    component: Content31,
+    seo: {
+      title: 'Cách làm Salad trứng gà Pinky Egg giảm cân, nhẹ bụng | Mebi Farm',
+      description: 'Hướng dẫn làm salad trứng gà eat clean trong 15 phút. Bí quyết luộc trứng lòng đào ngon và công thức nước sốt sữa chua không đường tốt cho sức khỏe.',
+      keywords: [
+          'salad trứng gà pinky egg', 
+          'cách làm salad trứng giảm cân', 
+          'món ăn tối nhẹ bụng', 
+          'eat clean với trứng gà', 
+          'bí quyết luộc trứng ngon',
+          'thực đơn cho người bận rộn'
+      ],
+    },
+  },
+  'trung-ga-bao-nhieu-calo-so-sanh-trung-luoc-trung-chien-trung-hap': {
+    component: Content33,
+    seo: {
+      title: 'Trứng gà bao nhiêu calo? So sánh trứng luộc, chiên, hấp | Mebi Farm',
+      description: '1 quả trứng gà bao nhiêu calo? So sánh chi tiết lượng calo giữa trứng luộc, hấp và chiên. Hướng dẫn cách ăn trứng gà Pinkky Egg để giữ dáng và tốt cho sức khỏe.',
+      keywords: [
+          'trứng gà bao nhiêu calo', 
+          'calo trong trứng luộc', 
+          'ăn trứng gà có béo không', 
+          'trứng chiên bao nhiêu calo', 
+          'cách ăn trứng giảm cân', 
+          'dinh dưỡng trứng gà pinkky egg'
+      ],
+    },
+  },
+  'long-do-trung-luoc-vien-xanh-hieu-dung-de-dung-trung-ga-pinky-egg-an-toan-va-tron-duong-chat': {
+    component: Content34,
+    seo: {
+      title: 'Tại sao lòng đỏ trứng có viền xanh? Có độc không? | Mebi Farm',
+      description: 'Tìm hiểu nguyên nhân lòng đỏ trứng luộc có viền xanh xám và cách khắc phục. Hướng dẫn thời gian luộc trứng gà Pinky Egg chuẩn để lòng đỏ vàng mịn, đẹp mắt.',
+      keywords: [
+          'lòng đỏ trứng viền xanh', 
+          'tại sao trứng luộc bị xanh', 
+          'trứng luộc viền xanh có ăn được không', 
+          'sắt sulfide trong trứng', 
+          'mẹo luộc trứng không bị xanh',
+          'cách luộc trứng gà pinky egg'
+      ],
+    },
+  },
+  'loi-ich-an-trung-buoi-sang': {
+    component: Content35,
+    seo: {
+      title: '7 Lợi ích ăn trứng buổi sáng giúp làm ấm cơ thể | Mebi Farm',
+      description: 'Ăn trứng buổi sáng có tốt không? Khám phá lợi ích tuyệt vời của trứng gà Pinky Egg kết hợp lá lốt giúp giảm đau nhức xương khớp và bồi bổ sức khỏe tại Mebi Farm.',
+      keywords: [
+          'lợi ích ăn trứng buổi sáng', 
+          'ăn trứng buổi sáng tốt không', 
+          'Pinky Egg',
+          'Mebi Farm',
+          'bữa sáng với trứng',
+          'trứng gà chiên lá lốt',
+          'dinh dưỡng cho người trung niên'
+      ],
+    },
+  },
+  'trung-ga-chien-la-lot-giup-giam-dau-moi-xuong-khop': {
+    component: Content36,
+    seo: {
+      title: 'Trứng gà chiên lá lốt – Món ăn quen thuộc giúp giảm đau mỏi xương khớp tự nhiên | Mebi Farm',
+      description: 'Trứng gà chiên lá lốt không chỉ ngon mà còn là bài thuốc hỗ trợ giảm đau mỏi xương khớp, tê bì tay chân hiệu quả. Khám phá ngay công thức từ trứng Pinky Egg!',
+      keywords: [
+        'trứng gà chiên lá lốt',
+        'giảm đau xương khớp tự nhiên',
+        'lợi ích của lá lốt với xương khớp',
+        'trứng gà Pinky Egg',
+        'món ăn cho người đau khớp',
+        'Mebi Farm',
+        'dinh dưỡng cho người già'
+      ],
+    },
+  },
+  'cach-lam-cha-trung-com-tam-ngon-nhu-ngoai-hang': {
+    component: Content37, 
+    seo: {
+      title: 'Cách làm chả trứng cơm tấm ngon, mềm béo, không bị khô | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm chả trứng cơm tấm chuẩn vị tại nhà. Mẹo hấp chả không bị rỗ, cách phết mặt chả vàng óng và bí quyết dùng trứng Pinky Egg cho món ăn thêm béo thơm.',
+      keywords: [
+          'cách làm chả trứng cơm tấm', 
+          'bí quyết hấp chả trứng không rỗ', 
+          'chả trứng gà pinky egg', 
+          'công thức chả trứng mềm béo', 
+          'mẹo làm chả trứng vàng óng', 
+          'chả trứng cơm tấm chuẩn vị'
+      ],
+    },
+  },
+  'vo-trung-pinky-egg-tai-che': {
+    component: Content38,
+    seo: {
+      title: 'Cách tái chế vỏ trứng gà làm đồ trang trí, quà handmade | Mebi Farm',
+      description: 'Hướng dẫn 5 cách làm đồ decor từ vỏ trứng Pinky Egg: chậu sen đá, tóc cỏ ngộ nghĩnh, tiểu cảnh nấm, cây hoa nghệ thuật. Mẹo làm sạch và bảo quản vỏ trứng bền đẹp.',
+      keywords: [
+          'tái chế vỏ trứng gà', 
+          'quà handmade từ vỏ trứng', 
+          'đồ trang trí vỏ trứng pinky egg', 
+          'cách làm chậu cây từ vỏ trứng', 
+          'tự làm đồ decor từ rác bếp', 
+          'ý tưởng sống xanh với vỏ trứng'
+      ],
+    },
+  },
+  'trung-ga-nuong-cung-pinky-egg': {
+    component: Content39,
+    seo: {
+      title: 'Cách làm trứng gà nướng tại nhà dẻo mịn, không rỗ mặt | Mebi Farm',
+      description: 'Hướng dẫn 5 bước làm trứng gà nướng chuẩn vị Thái Lan bằng nồi chiên không dầu. Mẹo pha gia vị mật ong thơm ngon và bí quyết nướng trứng không bị nứt vỏ.',
+      keywords: [
+          'cách làm trứng gà nướng', 
+          'trứng nướng thái lan tại nhà', 
+          'gia vị làm trứng nướng', 
+          'nướng trứng bằng nồi chiên không dầu', 
+          'mẹo làm trứng nướng không bị rỗ', 
+          'trứng gà pinky egg làm món gì ngon'
+      ],
+    },
+  },
+  '6-meo-kiem-tra-nhanh-trung-ga-da-hong': {
+    component: Content40,
+    seo: {
+      title: 'Cách nhận biết trứng gà hỏng đơn giản và chính xác | Mebi Farm',
+      description: 'Hướng dẫn 6 mẹo kiểm tra trứng gà tươi hay hỏng: thử nước, ngửi mùi, lắc trứng, soi đèn pin. Cách bảo quản trứng gà lâu hỏng và dấu hiệu ngộ độc cần lưu ý.',
+      keywords: [
+          'mẹo kiểm tra trứng hỏng', 
+          'cách biết trứng gà tươi', 
+          'thử trứng bằng nước', 
+          'trứng nổi hay chìm', 
+          'cách bảo quản trứng gà', 
+          'ăn phải trứng hỏng có sao không'
+      ],
+    },
+  },
+  'banh-trung-khoai-tay-voi-trung-pinky-egg': {
+    component: Content40, //41
+    seo: {
+      title: 'Cách làm bánh trứng khoai tây (Tortilla) mềm mịn, béo thơm | Mebi Farm',
+      description: 'Công thức làm bánh trứng khoai tây phong cách Tây Ban Nha đơn giản tại nhà. Bí quyết kết hợp trứng Pinky Egg giúp bánh kết dính đẹp, vàng óng và giàu dinh dưỡng.',
+      keywords: [
+          'bánh trứng khoai tây', 
+          'cách làm tortilla española', 
+          'món ngon từ trứng và khoai tây', 
+          'trứng gà pinky egg làm bánh', 
+          'bữa xế dinh dưỡng cho bé', 
+          'món trứng nổi tiếng thế giới'
+      ],
+    },
+  },
+  'cach-lam-trung-hap-kieu-han-quoc-voi-pinky-egg': {
+    component: Content40, //42
+    seo: {
+      title: 'Cách làm trứng hấp Hàn Quốc bồng bềnh, mịn mượt | Mebi Farm',
+      description: 'Hướng dẫn chi tiết món trứng hấp kiểu Hàn Quốc (Gyeran-jjim). Mẹo dùng tảo bẹ Dashima tạo vị ngọt và bí quyết hấp trứng nở phồng, vàng óng với trứng gà Pinky Egg.',
+      keywords: [
+          'trứng hấp hàn quốc', 
+          'cách làm gyeran jjim', 
+          'trứng hấp bồng bềnh', 
+          'bí quyết hấp trứng không tanh', 
+          'món ngon từ trứng gà pinky egg', 
+          'nấu nước dùng tảo bẹ dashima'
+      ],
+    },
+  },
+  '7-meo-luoc-trung-khong-nut-vo-boc-sieu-de': {
+    component: Content40,  //43
+    seo: {
+      title: 'Cách luộc trứng không nứt vỏ và bóc trứng cực nhanh | Mebi Farm',
+      description: 'Tổng hợp 7 mẹo luộc trứng thông minh: dùng giấm, baking soda, kỹ thuật sốc nhiệt nước lạnh và các cách bóc vỏ siêu tốc. Giúp món trứng Pinky Egg thêm hoàn hảo.',
+      keywords: [
+          'mẹo luộc trứng không nứt', 
+          'cách bóc vỏ trứng không dính', 
+          'luộc trứng với baking soda', 
+          'mẹo bóc trứng nhanh', 
+          'luộc trứng gà pinky egg', 
+          'kỹ thuật luộc trứng lòng đào'
+      ],
+    },
+  },
+  'trung-ngam-tuong-cung-voi-pinky-egg-4-buoc-sieu-de': {
+    component: Content40, //44
+    seo: {
+      title: 'Cách làm trứng ngâm tương lòng đào chuẩn vị Hàn Quốc | Mebi Farm',
+      description: 'Hướng dẫn 4 bước làm trứng ngâm tương (Mayak Gyeran) dẻo béo, thấm vị. Bí quyết luộc trứng lòng đào 6-7 phút hoàn hảo và mẹo nấu nước tương ngâm đậm đà.',
+      keywords: [
+          'trứng ngâm tương hàn quốc', 
+          'cách làm mayak gyeran', 
+          'trứng lòng đào ngâm tương', 
+          'bí quyết luộc trứng lòng đào', 
+          'món ngon từ trứng pinky egg', 
+          'trứng ngâm tương để được bao lâu'
+      ],
+    },
+  },
+  'loi-ich-cua-trung-ga-doi-voi-nguoi-thieu-sat': {
+    component: Content40, //45
+    seo: {
+      title: 'Hàm lượng sắt trong trứng gà và cách bổ sung hiệu quả | Mebi Farm',
+      description: 'Trứng gà chứa bao nhiêu sắt? Khám phá lợi ích của trứng đối với người thiếu máu, thiếu sắt và mẹo kết hợp vitamin C để tăng khả năng hấp thụ sắt từ trứng Pinky Egg.',
+      keywords: [
+          'sắt trong trứng gà', 
+          'trứng gà bổ máu', 
+          'thực phẩm giàu sắt cho bà bầu', 
+          'cách hấp thụ sắt từ trứng', 
+          'lòng đỏ trứng gà có bao nhiêu sắt', 
+          'dinh dưỡng từ trứng pinky egg'
+      ],
+    },
+  },
+  'omurice-pinky-egg-com-trung-nhat-ban': {
+    component: Content40, //46
+    seo: {
+      title: 'Cách làm cơm trứng Omurice Nhật Bản mềm mịn, béo thơm | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm Omurice bọc trứng chuẩn phong cách Nhật Bản. Bí quyết tráng trứng mềm mượt, vàng óng không bị khô với trứng gà sạch Pinky Egg.',
+      keywords: [
+          'omurice nhật bản', 
+          'cách làm cơm trứng bọc', 
+          'cơm chiên sốt cà chua nhật bản', 
+          'tráng trứng kiểu nhật', 
+          'món ngon từ trứng pinky egg', 
+          'thực đơn bữa trưa cho bé'
+      ],
     },
   },
 }

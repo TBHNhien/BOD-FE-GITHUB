@@ -32,7 +32,7 @@ const MediaNews = () => {
 
   const { isAppWebView } = useAppWebView()
 
-  const previewBlogs = blogMockData.slice(0, 5)
+  const previewBlogs = blogMockData.slice(1, 6)
   const previewBlogsNutrition = blogMockDataNutrition.slice(1, 6)
 
   const moreRef = useRef<HTMLDivElement | null>(null)

@@ -13,6 +13,7 @@ interface Props {
   iconAlt: string;
   required?: boolean;
   iconSrc?: string | StaticImageData;
+  maxLength?: number;
 };
 
 
@@ -27,6 +28,7 @@ export const InputCustom = (props: Props) => {
         iconAlt,
         required = false,
         iconSrc,
+        maxLength,
     } = props;
     return (
         <FormItem>
@@ -42,6 +44,7 @@ export const InputCustom = (props: Props) => {
                         onChange={onChange}
                         onBlur={onBlur}
                         placeholder={placeholder}
+                        maxLength={maxLength}
                         className="pl-10 h-10 sm:h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                     />
                     <Image

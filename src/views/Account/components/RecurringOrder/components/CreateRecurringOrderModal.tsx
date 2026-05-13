@@ -87,16 +87,17 @@ const CreateRecurringOrderModal = ({
     const timeOfDay = `${String(info.theseHours).padStart(2, '0')}:${String(info.theseMinutes).padStart(2, '0')}`
     const frequency = info.frequency as FrequencyEnum
     const isMonthly = frequency === FrequencyEnum.Monthly
+    const isDaily = frequency === FrequencyEnum.Daily
     const days = info.theseDays as DayEnum[]
     return {
       storeId: 1,
       userId: user.id,
-      paymentMethod: "ATM",
+      paymentMethod: "BankTransfer",
       frequency,
       scheduleConfig: {
         interval: info.interval,
         timeOfDay,
-        daysOfWeek: isMonthly ? null : days,
+        daysOfWeek: isMonthly || isDaily ? null : days,
         daysOfMonth: isMonthly ? info.theseDays.map(Number) : null,
       },
       note: info.note || null,
@@ -112,12 +113,21 @@ const CreateRecurringOrderModal = ({
         address: info.address,
         email: info.email,
       },
+      invoice: {
+        companyName: info.isRedInvoice ? info?.companyName || null : null,
+        address: info.isRedInvoice ? info?.taxCode || null : null,
+        email: info.isRedInvoice ? info?.companyAddress || null : null,
+        taxCode: info.isRedInvoice ? info?.invoiceEmail || null : null,
+      },
+      deliveryMethod: selectedTransport ? selectedTransport?.code || null : null,
       items: selectedListItem.map((item) => ({
         productId: item.id,
         quantity: item.quantity,
       })),
     }
   }
+
+  const currentItemQuantity = detailProduct ? selectedListItem.find((item) => item.id === detailProduct.id)?.quantity || 1 : 1
 
   return (
     <AnimatePresence>
@@ -173,6 +183,7 @@ const CreateRecurringOrderModal = ({
                           product={detailProduct}
                           onBack={onBackDetailProduct}
                           onAddToList={onAddToList} 
+                          initialQuantity={currentItemQuantity}
                         />
                       </motion.div>
                     )}
@@ -241,25 +252,27 @@ const CreateRecurringOrderModal = ({
                 </div>
               </div>
 
-              <div className="border-t border-[#E5E5E5] px-6">
+              <div className="border-t border-[#E5E5E5] md:px-6 px-4">
                 {currentStep === RecurringOrderEnum.PICK_UP && (
-                  <div className="md:h-[70px] h-[55px] flex items-center justify-between">
-                    <button
-                      className="h-10 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={!totalPrice}
-                      onClick={() =>
-                        setCurrentStep(RecurringOrderEnum.INFORMATION)
-                      }
-                    >
-                      Tiếp tục
-                    </button>
-                    <div className="flex flex-col text-right">
-                      <span className="text-sm font-medium text-[#737373] leading-5">
-                        Tạm tính
-                      </span>
-                      <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                        {formatPrice(totalPrice)}
-                      </span>
+                  <div className="md:h-[70px] h-[55px] flex items-center justify-end">
+                    <div className="flex items-center gap-6">
+                      <div className="flex flex-col text-right">
+                        <span className="text-sm font-medium text-[#737373] leading-5">
+                          Tạm tính
+                        </span>
+                        <span className="text-lg font-bold text-[#EB5E25] leading-7">
+                          {formatPrice(totalPrice)}
+                        </span>
+                      </div>
+                      <button
+                        className="h-10 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                        disabled={!totalPrice}
+                        onClick={() =>
+                          setCurrentStep(RecurringOrderEnum.INFORMATION)
+                        }
+                      >
+                        Tiếp tục
+                      </button>
                     </div>
                   </div>
                 )}
@@ -271,13 +284,23 @@ const CreateRecurringOrderModal = ({
                     >
                       Quay lại
                     </button>
-                    <button
-                      type="submit"
-                      form="recurring-info-form"
-                      className="h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
-                    >
-                      Tiếp tục
-                    </button>
+                    <div className="flex items-center gap-6">
+                      <div className="flex flex-col text-right">
+                        <span className="text-sm font-medium text-[#737373] leading-5">
+                          Tạm tính
+                        </span>
+                        <span className="text-lg font-bold text-[#EB5E25] leading-7">
+                          {formatPrice(totalPrice)}
+                        </span>
+                      </div>
+                      <button
+                        type="submit"
+                        form="recurring-info-form"
+                        className="h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white"
+                      >
+                        Tiếp tục
+                      </button>
+                    </div>
                   </div>
                 )}
                 {currentStep === RecurringOrderEnum.CONFIRMATION && (
@@ -289,18 +312,28 @@ const CreateRecurringOrderModal = ({
                     >
                       Quay lại
                     </button>
-                    <button
-                      className="flex items-center justify-center gap-2 h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-                      onClick={() => {
-                        if (recurringInfo) {
-                          onSubmitOrder(buildPayload(recurringInfo))
-                        }
-                      }}
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting && <Loader2 size={15} className="animate-spin" />}
-                      {isSubmitting ? 'Đang tạo...' : 'Xác nhận'}
-                    </button>
+                    <div className="flex items-center gap-6">
+                      <div className="flex flex-col text-right">
+                        <span className="text-sm font-medium text-[#737373] leading-5">
+                          Tạm tính
+                        </span>
+                        <span className="text-lg font-bold text-[#EB5E25] leading-7">
+                          {formatPrice(totalPrice + 30000)}
+                        </span>
+                      </div>
+                      <button
+                        className="flex items-center justify-center gap-2 h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                        onClick={() => {
+                          if (recurringInfo) {
+                            onSubmitOrder(buildPayload(recurringInfo))
+                          }
+                        }}
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting && <Loader2 size={15} className="animate-spin" />}
+                        {isSubmitting ? 'Đang tạo...' : 'Xác nhận'}
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

@@ -53,6 +53,7 @@ const RecurringInformationStep = ({
 
   const form = useForm<InformationRecurringOrderFormValues>({
     resolver: zodResolver(informationRecurringOrderSchema),
+    mode : 'onChange',
     defaultValues: initialData || {
       fullName: user?.fullName || '',
       phone: user?.phone || '',
@@ -96,10 +97,16 @@ const RecurringInformationStep = ({
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!isChangingAddress && defaultAddress) {
-      const isValid = await form.trigger([
-        'fullName', 'phone', 'email',
+      const fieldsToValidate: (keyof InformationRecurringOrderFormValues)[] = [
+        'fullName', 'phone', 'email', 'isRedInvoice',
         'interval', 'frequency', 'timeZone', 'theseDays', 'theseHours', 'theseMinutes',
-      ])
+      ]
+      
+      if (form.getValues('isRedInvoice')) {
+        fieldsToValidate.push('companyName', 'taxCode', 'companyAddress', 'invoiceEmail')
+      }
+
+      const isValid = await form.trigger(fieldsToValidate)
       if (!isValid) return
       const data = form.getValues()
       onNextStep({ ...data, address: defaultAddress.fullAddress, city: '', ward: '' })

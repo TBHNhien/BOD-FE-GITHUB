@@ -47,6 +47,10 @@ const CustomerInfoForm = (props: CustomerInfoFormProps) => {
                     render={({ field }) => (
                         <InputCustom
                             {...field}
+                            maxLength={10}
+                            onChange={(e) => {
+                                field.onChange(e.target.value.replace(/\D/g, ''))
+                            }}
                             label="Số điện thoại"
                             required
                             placeholder="Nhập số điện thoại"

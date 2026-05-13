@@ -269,7 +269,7 @@ export default function AddressModal(props: Props) {
                 "address",
                 {
                     type: "manual",
-                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý",
+                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý.",
                 },
                 { shouldFocus: true }
             );
@@ -659,7 +659,7 @@ export default function AddressModal(props: Props) {
                                                                             if (value && !selectedLocation) {
                                                                                 form.setError("address", {
                                                                                     type: "manual",
-                                                                                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý",
+                                                                                    message: "Vui lòng chọn địa chỉ từ danh sách gợi ý.",
                                                                                 });
                                                                             }
                                                                         }}

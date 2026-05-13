@@ -114,6 +114,8 @@ export interface CreateRecurringOrderFormValues {
   note: string | null
   buyer: RecurringPersonInfo
   shipping: RecurringPersonInfo
+  invoice: Invoice | null
+  deliveryMethod: string | null
   items: {
     productId: number
     quantity: number

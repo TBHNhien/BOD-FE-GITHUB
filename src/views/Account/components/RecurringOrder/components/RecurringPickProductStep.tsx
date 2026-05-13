@@ -75,6 +75,7 @@ const RecurringPickProductStep = ({
         selectedQuantities={selectedQuantities}
         onQuantityChange={onChangeQuantity}
         onViewDetailProduct={onViewDetailProduct}
+        hideDiscountPrice={true}
       />
 
       <div ref={loadMoreRef} className="h-8" />

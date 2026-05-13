@@ -206,7 +206,7 @@ const Content24 = () => {
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tại Mebi Farm, <span className="font-bold">Pinky Egg</span> đinh
+              Tại Mebi Farm, <span className="font-bold">Pinky Egg</span> định
               hướng không sử dụng hormone tăng trưởng, không sử dụng chất cấm
               trong chăn nuôi và quản lý rủi ro tồn dư kháng sinh theo quy trình
               cũng là một phần trong hệ thống kiểm soát này.

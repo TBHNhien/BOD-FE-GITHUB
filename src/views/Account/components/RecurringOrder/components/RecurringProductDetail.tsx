@@ -8,12 +8,14 @@ interface RecurringProductDetailProps {
   product: ProductDetailInterface
   onBack: () => void
   onAddToList?: (item: any, quantity: number) => void;
+  initialQuantity?: number;
 }
 
 const RecurringProductDetail = ({
   product,
   onBack,
   onAddToList,
+  initialQuantity,
 }: RecurringProductDetailProps) => {
   const defaultDocument = useMemo(() => {
     return (
@@ -45,6 +47,7 @@ const RecurringProductDetail = ({
             onBack={onBack}
             onAddToList={onAddToList}
             urlDeclaration={defaultDocument.url}
+            initialQuantity={initialQuantity}
           />
         </div>
       </section>
