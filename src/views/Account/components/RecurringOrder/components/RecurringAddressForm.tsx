@@ -27,9 +27,11 @@ import { InformationRecurringOrderFormValues } from '../schema'
 
 interface RecurringAddressFormProps {
   form: UseFormReturn<InformationRecurringOrderFormValues>
+  selectedLocation: { lat: string; long: string; fullAddress: string } | null
+  setSelectedLocation: (val: { lat: string; long: string; fullAddress: string } | null) => void
 }
 
-const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
+const RecurringAddressForm = ({ form, selectedLocation, setSelectedLocation }: RecurringAddressFormProps) => {
   const wardDropdownRef = useRef<HTMLDivElement | null>(null)
   const [selectedCityId, setSelectedCityId] = useState<number | null>(null)
   const [isWardOpen, setIsWardOpen] = useState(false)
@@ -82,6 +84,7 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                 setMapSearchValue('')
                 setWardKeyword('')
                 setIsWardOpen(false)
+                setSelectedLocation(null)
               }}
             >
               <FormControl>
@@ -185,8 +188,18 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                             key={w.id}
                             type="button"
                             onClick={() => {
+                              const currentWard = field.value
                               field.onChange(w.name)
                               setIsWardOpen(false)
+                              setSelectedLocation(null)
+
+                              if (currentWard !== w.name) {
+                                form.setValue('address', '', {
+                                  shouldDirty: true,
+                                  shouldValidate: true,
+                                })
+                                form.clearErrors('address')
+                              }
                             }}
                             className={`w-full px-3 py-2 text-left text-sm transition-colors ${
                               isSelected
@@ -235,6 +248,18 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                     onChange={(e) => {
                       field.onChange(e)
                       setMapSearchValue(e.target.value)
+                      setSelectedLocation(null)
+                      form.clearErrors('address')
+                    }}
+                    onBlur={() => {
+                      field.onBlur()
+                      const value = field.value?.trim()
+                      if (value && !selectedLocation) {
+                        form.setError('address', {
+                          type: 'manual',
+                          message: 'Vui lòng chọn địa chỉ từ danh sách gợi ý.',
+                        })
+                      }
                     }}
                     maxLength={255}
                     placeholder="Số nhà, tên đường..."
@@ -242,6 +267,7 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                       ${fieldState.error ? 'border-red-500' : 'border-[#E5E5E5]'}`}
                   />
                 </div>
+                <FormMessage />
                 <AddressMap
                   value={mapSearchValue}
                   province={form.watch('city')}
@@ -250,6 +276,12 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                   onSelect={({ lat, lng, fullAddress, province, ward }) => {
                     field.onChange(fullAddress)
                     setMapSearchValue(fullAddress)
+
+                    setSelectedLocation({
+                      lat: String(lat),
+                      long: String(lng),
+                      fullAddress,
+                    })
 
                     if (province) {
                       const matchedProvince = provinces.find(
@@ -290,11 +322,18 @@ const RecurringAddressForm = ({ form }: RecurringAddressFormProps) => {
                         })
                       }
                     }
+                    form.clearErrors(['city', 'ward', 'address'])
+                  }}
+                  onReverseInvalid={(message) => {
+                    setSelectedLocation(null)
+                    form.setError('address', {
+                      type: 'manual',
+                      message,
+                    })
                   }}
                 />
               </div>
             </FormControl>
-            <FormMessage />
           </FormItem>
         )}
       />

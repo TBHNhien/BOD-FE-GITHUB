@@ -40,6 +40,11 @@ const RecurringInformationStep = ({
   const defaultAddress = user?.defaultAddress
 
   const [isChangingAddress, setIsChangingAddress] = useState(false)
+  const [selectedLocation, setSelectedLocation] = useState<{
+    lat: string
+    long: string
+    fullAddress: string
+  } | null>(null)
 
   useEffect(() => {
     if (!defaultAddress) {
@@ -81,6 +86,7 @@ const RecurringInformationStep = ({
     form.setValue('city', '')
     form.setValue('ward', '')
     form.setValue('address', '')
+    setSelectedLocation(null)
   }
 
   const handleCancelChange = () => {
@@ -91,6 +97,17 @@ const RecurringInformationStep = ({
   }
 
   const onSubmit = (data: InformationRecurringOrderFormValues) => {
+    if (isChangingAddress && !selectedLocation) {
+      form.setError(
+        'address',
+        {
+          type: 'manual',
+          message: 'Vui lòng chọn địa chỉ từ danh sách gợi ý.',
+        },
+        { shouldFocus: true }
+      )
+      return
+    }
     onNextStep(data)
   }
 
@@ -111,7 +128,18 @@ const RecurringInformationStep = ({
       const data = form.getValues()
       onNextStep({ ...data, address: defaultAddress.fullAddress, city: '', ward: '' })
     } else {
-      form.handleSubmit(onSubmit)(e)
+      form.handleSubmit(onSubmit, (errors) => {
+        if (isChangingAddress && !selectedLocation && form.getValues('address')) {
+          form.setError(
+            'address',
+            {
+              type: 'manual',
+              message: 'Vui lòng chọn địa chỉ từ danh sách gợi ý.',
+            },
+            { shouldFocus: true }
+          )
+        }
+      })(e)
     }
   }
 
@@ -211,7 +239,11 @@ const RecurringInformationStep = ({
               </div>
             ) : (
               <div className="p-4">
-                <RecurringAddressForm form={form} />
+                <RecurringAddressForm 
+                  form={form} 
+                  selectedLocation={selectedLocation}
+                  setSelectedLocation={setSelectedLocation}
+                />
               </div>
             )}
           </div>
