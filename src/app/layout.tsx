@@ -23,6 +23,7 @@ import AppWatcher from '@/redux/auth/authWatcher'
 import IOSInputZoom from '@/components/common/IOSInputZoom'
 import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
 import Script from 'next/script'
+import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
 
 
 interface RootLayoutProps {
@@ -96,6 +97,7 @@ export default async function RootLayout({
           src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
           strategy="afterInteractive"
         />
+        <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
