@@ -41,6 +41,7 @@ import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 import Content41 from '@/views/Nutrition/NutritionPages/Content41'
 import Content42 from '@/views/Nutrition/NutritionPages/Content42'
 import Content43 from '@/views/Nutrition/NutritionPages/Content43'
+import Content44 from '@/views/Nutrition/NutritionPages/Content44'
 
 type PageProps = {
   params: {
@@ -558,7 +559,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ngam-tuong-cung-voi-pinky-egg-4-buoc-sieu-de': {
-    component: Content40, //44
+    component: Content44,
     seo: {
       title: 'Cách làm trứng ngâm tương lòng đào chuẩn vị Hàn Quốc | Mebi Farm',
       description: 'Hướng dẫn 4 bước làm trứng ngâm tương (Mayak Gyeran) dẻo béo, thấm vị. Bí quyết luộc trứng lòng đào 6-7 phút hoàn hảo và mẹo nấu nước tương ngâm đậm đà.',
