@@ -608,6 +608,156 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  'cach-bao-quan-trung-trong-tu-lanh-dai-ngay': {
+    component: Content46, //47
+    seo: {
+      title: 'Cách bảo quản trứng trong tủ lạnh tươi lâu, an toàn | Mebi Farm',
+      description: 'Tìm hiểu 4 bước bảo quản trứng trong tủ lạnh chuẩn khoa học. Bí quyết xếp trứng đúng chiều, vị trí đặt trứng lý tưởng và cách nhận biết trứng hỏng cực dễ.',
+      keywords: [
+          'cách bảo quản trứng trong tủ lạnh', 
+          'bảo quản trứng tươi lâu', 
+          'có nên rửa trứng trước khi cất tủ lạnh', 
+          'vị trí để trứng trong tủ lạnh', 
+          'mẹo bảo quản trứng', 
+          'trứng gà sạch Mebi Farm'
+      ],
+    },
+  },
+  'com-tom-phu-trung-chuan-ngon-voi-pinky-egg': {
+    component: Content46, //48
+    seo: {
+      title: 'Cách làm cơm tôm phủ trứng mềm mịn, bổ dưỡng | Mebi Farm',
+      description: 'Công thức cơm tôm phủ trứng chuẩn vị với trứng gà sạch Pinky Egg. Lớp trứng vàng óng, mềm mượt kết hợp cùng tôm tươi, giàu protein và vitamin cho cả gia đình.',
+      keywords: [
+          'cơm tôm phủ trứng', 
+          'cách làm cơm trứng phủ tôm', 
+          'trứng gà Pinky Egg', 
+          'món ngon từ trứng cho bé', 
+          'cơm chiên trứng kiểu nhật', 
+          'dinh dưỡng từ trứng gà'
+      ],
+    },
+  },
+  'trung-long-dao-boc-thit-chien-xu': {
+    component: Content46,  //49
+    seo: {
+      title: 'Cách làm trứng lòng đào bọc thịt chiên xù giòn rụm | Mebi Farm',
+      description: 'Bí quyết làm trứng lòng đào bọc thịt chiên xù với lòng đỏ dẻo quánh, lớp vỏ vàng ươm không bị nứt. Hướng dẫn chi tiết 4 bước thực hiện cùng trứng sạch Pinky Egg.',
+      keywords: [
+          'trứng lòng đào bọc thịt chiên xù', 
+          'scotch egg cách làm', 
+          'trứng gà chiên xù', 
+          'món ngon từ trứng Pinky Egg', 
+          'cách luộc trứng lòng đào chuẩn', 
+          'thịt bọc trứng chiên'
+      ],
+    },
+  },
+  'an-trung-hang-tuan-giam-nguy-co-alzheimer-gan-50': {
+    component: Content46, //50
+    seo: {
+      title: 'Ăn trứng giúp giảm nguy cơ Alzheimer: Bằng chứng khoa học | Mebi Farm',
+      description: 'Việc duy trì thói quen ăn trứng hàng tuần có thể giảm tới 47% nguy cơ mắc bệnh Alzheimer. Tìm hiểu vai trò của Choline, Omega-3 và Lutein đối với sức khỏe não bộ.',
+      keywords: [
+          'ăn trứng giảm nguy cơ alzheimer', 
+          'lợi ích của trứng với não bộ', 
+          'dinh dưỡng ngăn ngừa mất trí nhớ', 
+          'choline trong trứng gà', 
+          'trứng gà Pinky Egg', 
+          'sức khỏe người cao tuổi'
+      ],
+    },
+  },
+  'bi-quyet-3-buoc-lam-ca-phe-trung-chuan-vi': {
+    component: Content46, //51
+    seo: {
+      title: 'Cách làm cà phê trứng Hà Nội thơm béo, không tanh | Mebi Farm',
+      description: 'Hướng dẫn chi tiết 3 bước làm cà phê trứng chuẩn vị Hà Nội. Mẹo đánh lòng đỏ trứng Pinky Egg bông mịn, thơm lừng và cách thưởng thức cà phê trứng đúng điệu.',
+      keywords: [
+          'cách làm cà phê trứng', 
+          'cà phê trứng hà nội', 
+          'bí quyết đánh kem trứng không tanh', 
+          'cà phê trứng pinky egg', 
+          'đồ uống ngon từ trứng', 
+          'thức uống đặc sản việt nam'
+      ],
+    },
+  },
+  'huong-dan-5-buoc-u-nuoc-nong-lam-trung-ga-lacoste-ngon': {
+    component: Content45, //52
+    seo: {
+      title: 'Cách làm trứng gà Lacoste bằng bình giữ nhiệt cực dễ | Mebi Farm',
+      description: 'Hướng dẫn 5 bước ủ trứng gà Lacoste (trứng chần nước nóng) chuẩn vị. Mẹo ủ trứng bằng bình giữ nhiệt trong 10 phút với trứng Pinky Egg giúp lòng đỏ dẻo béo, không tanh.',
+      keywords: [
+          'trứng gà lacoste là gì', 
+          'cách làm trứng gà lacoste', 
+          'ủ trứng gà bằng bình giữ nhiệt', 
+          'trứng gà pinky egg', 
+          'cách làm trứng chần nước nóng', 
+          'mẹo luộc trứng lòng đào'
+      ],
+    },
+  },
+  'trung-ga-thuc-pham-vang-cho-thi-luc': {
+    component: Content46, //53
+    seo: {
+      title: 'Ăn trứng gà có tốt cho mắt không? Lợi ích từ Lutein & Zeaxanthin | Mebi Farm',
+      description: 'Lòng đỏ trứng gà chứa bộ đôi vàng Lutein và Zeaxanthin giúp bảo vệ điểm vàng võng mạc. Tìm hiểu liều lượng ăn trứng hợp lý để duy trì đôi mắt sáng khỏe.',
+      keywords: [
+          'ăn trứng tốt cho mắt', 
+          'lutein và zeaxanthin trong trứng gà', 
+          'ngăn ngừa thoái hóa điểm vàng', 
+          'thực phẩm bổ mắt cho trẻ em', 
+          'vitamin A trong trứng gà', 
+          'trứng gà pinky egg'
+      ],
+    },
+  },
+  'bi-quyet-chon-trung-ga-tuoi-ngon-khi-di-cho': {
+    component: Content46, //54
+    seo: {
+      title: 'Cách chọn trứng gà tươi ngon & phân biệt trứng tẩy trắng | Mebi Farm',
+      description: 'Hướng dẫn các mẹo chọn trứng gà tươi chuẩn xác khi đi chợ. Cách phân biệt trứng thật, trứng giả và dấu hiệu nhận biết trứng gà công nghiệp bị tẩy trắng hóa chất.',
+      keywords: [
+          'cách chọn trứng gà tươi', 
+          'mẹo chọn trứng ngon', 
+          'phân biệt trứng gà tẩy trắng', 
+          'nhận biết trứng gà giả', 
+          'dinh dưỡng trong trứng gà', 
+          'trứng gà pinky egg'
+      ],
+    },
+  },
+  '5-su-that-ve-cholesterol-trong-trung': {
+    component: Content46, //55
+    seo: {
+      title: 'Ăn trứng có làm tăng cholesterol máu không? Sự thật khoa học | Mebi Farm',
+      description: 'Tìm hiểu mối liên hệ giữa việc ăn trứng và cholesterol. Nghiên cứu chỉ ra trứng không gây hại tim mạch ở người khỏe mạnh và cách kết hợp thực phẩm hợp lý.',
+      keywords: [
+          'cholesterol trong trứng gà', 
+          'ăn trứng có tăng cholesterol không', 
+          'lợi ích của trứng với tim mạch', 
+          'trứng gà sạch mebi farm', 
+          'cholesterol tốt và xấu', 
+          'chế độ ăn cho người mỡ máu'
+      ],
+    },
+  },
+  'an-trung-vao-thoi-gian-nao-de-tan-dung-toi-da-loi-ich': {
+    component: Content46, //56
+    seo: {
+      title: 'Nên ăn trứng vào lúc nào trong ngày là tốt nhất? | Mebi Farm',
+      description: 'Hướng dẫn thời điểm ăn trứng gà để tối ưu sức khỏe. Lợi ích của việc ăn trứng vào bữa sáng và bữa tối, cùng những lưu ý quan trọng khi tiêu thụ trứng.',
+      keywords: [
+          'nên ăn trứng vào lúc nào', 
+          'ăn trứng buổi sáng có tác dụng gì', 
+          'có nên ăn trứng buổi tối', 
+          'lượng trứng ăn mỗi tuần', 
+          'lưu ý khi ăn trứng gà', 
+          'trứng gà pinky egg'
+      ],
+    },
+  },
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
