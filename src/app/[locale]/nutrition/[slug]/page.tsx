@@ -40,6 +40,7 @@ import Content36 from '@/views/Nutrition/NutritionPages/Content36'
 import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 import Content41 from '@/views/Nutrition/NutritionPages/Content41'
 import Content42 from '@/views/Nutrition/NutritionPages/Content42'
+import Content43 from '@/views/Nutrition/NutritionPages/Content43'
 
 type PageProps = {
   params: {
@@ -542,7 +543,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   '7-meo-luoc-trung-khong-nut-vo-boc-sieu-de': {
-    component: Content40,  //43
+    component: Content43,
     seo: {
       title: 'Cách luộc trứng không nứt vỏ và bóc trứng cực nhanh | Mebi Farm',
       description: 'Tổng hợp 7 mẹo luộc trứng thông minh: dùng giấm, baking soda, kỹ thuật sốc nhiệt nước lạnh và các cách bóc vỏ siêu tốc. Giúp món trứng Pinky Egg thêm hoàn hảo.',
