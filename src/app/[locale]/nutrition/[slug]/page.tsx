@@ -37,6 +37,9 @@ import Content33 from '@/views/Nutrition/NutritionPages/Content33'
 import Content34 from '@/views/Nutrition/NutritionPages/Content34'
 import Content35 from '@/views/Nutrition/NutritionPages/Content35'
 import Content36 from '@/views/Nutrition/NutritionPages/Content36'
+import Content37 from '@/views/Nutrition/NutritionPages/Content37'
+import Content38 from '@/views/Nutrition/NutritionPages/Content38'
+import Content39 from '@/views/Nutrition/NutritionPages/Content39'
 import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 
 type PageProps = {
@@ -450,7 +453,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'cach-lam-cha-trung-com-tam-ngon-nhu-ngoai-hang': {
-    component: Content35, // 37
+    component: Content37, 
     seo: {
       title: 'Cách làm chả trứng cơm tấm ngon, mềm béo, không bị khô | Mebi Farm',
       description: 'Hướng dẫn chi tiết cách làm chả trứng cơm tấm chuẩn vị tại nhà. Mẹo hấp chả không bị rỗ, cách phết mặt chả vàng óng và bí quyết dùng trứng Pinky Egg cho món ăn thêm béo thơm.',
@@ -465,7 +468,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'vo-trung-pinky-egg-tai-che': {
-    component: Content36, //38
+    component: Content38,
     seo: {
       title: 'Cách tái chế vỏ trứng gà làm đồ trang trí, quà handmade | Mebi Farm',
       description: 'Hướng dẫn 5 cách làm đồ decor từ vỏ trứng Pinky Egg: chậu sen đá, tóc cỏ ngộ nghĩnh, tiểu cảnh nấm, cây hoa nghệ thuật. Mẹo làm sạch và bảo quản vỏ trứng bền đẹp.',
@@ -480,7 +483,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ga-nuong-cung-pinky-egg': {
-    component: Content36, //39
+    component: Content39,
     seo: {
       title: 'Cách làm trứng gà nướng tại nhà dẻo mịn, không rỗ mặt | Mebi Farm',
       description: 'Hướng dẫn 5 bước làm trứng gà nướng chuẩn vị Thái Lan bằng nồi chiên không dầu. Mẹo pha gia vị mật ong thơm ngon và bí quyết nướng trứng không bị nứt vỏ.',
