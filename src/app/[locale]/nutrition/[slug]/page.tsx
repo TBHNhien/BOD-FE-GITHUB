@@ -449,6 +449,51 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  'cach-lam-cha-trung-com-tam-ngon-nhu-ngoai-hang': {
+    component: Content35, // 37
+    seo: {
+      title: 'Cách làm chả trứng cơm tấm ngon, mềm béo, không bị khô | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm chả trứng cơm tấm chuẩn vị tại nhà. Mẹo hấp chả không bị rỗ, cách phết mặt chả vàng óng và bí quyết dùng trứng Pinky Egg cho món ăn thêm béo thơm.',
+      keywords: [
+          'cách làm chả trứng cơm tấm', 
+          'bí quyết hấp chả trứng không rỗ', 
+          'chả trứng gà pinky egg', 
+          'công thức chả trứng mềm béo', 
+          'mẹo làm chả trứng vàng óng', 
+          'chả trứng cơm tấm chuẩn vị'
+      ],
+    },
+  },
+  'vo-trung-pinky-egg-tai-che': {
+    component: Content36, //38
+    seo: {
+      title: 'Cách tái chế vỏ trứng gà làm đồ trang trí, quà handmade | Mebi Farm',
+      description: 'Hướng dẫn 5 cách làm đồ decor từ vỏ trứng Pinky Egg: chậu sen đá, tóc cỏ ngộ nghĩnh, tiểu cảnh nấm, cây hoa nghệ thuật. Mẹo làm sạch và bảo quản vỏ trứng bền đẹp.',
+      keywords: [
+          'tái chế vỏ trứng gà', 
+          'quà handmade từ vỏ trứng', 
+          'đồ trang trí vỏ trứng pinky egg', 
+          'cách làm chậu cây từ vỏ trứng', 
+          'tự làm đồ decor từ rác bếp', 
+          'ý tưởng sống xanh với vỏ trứng'
+      ],
+    },
+  },
+  'trung-ga-nuong-cung-pinky-egg': {
+    component: Content36, //39
+    seo: {
+      title: 'Cách làm trứng gà nướng tại nhà dẻo mịn, không rỗ mặt | Mebi Farm',
+      description: 'Hướng dẫn 5 bước làm trứng gà nướng chuẩn vị Thái Lan bằng nồi chiên không dầu. Mẹo pha gia vị mật ong thơm ngon và bí quyết nướng trứng không bị nứt vỏ.',
+      keywords: [
+          'cách làm trứng gà nướng', 
+          'trứng nướng thái lan tại nhà', 
+          'gia vị làm trứng nướng', 
+          'nướng trứng bằng nồi chiên không dầu', 
+          'mẹo làm trứng nướng không bị rỗ', 
+          'trứng gà pinky egg làm món gì ngon'
+      ],
+    },
+  },
   '6-meo-kiem-tra-nhanh-trung-ga-da-hong': {
     component: Content40,
     seo: {
@@ -461,6 +506,96 @@ const routeConfig: Record<string, RouteItem> = {
           'trứng nổi hay chìm', 
           'cách bảo quản trứng gà', 
           'ăn phải trứng hỏng có sao không'
+      ],
+    },
+  },
+  'banh-trung-khoai-tay-voi-trung-pinky-egg': {
+    component: Content40, //41
+    seo: {
+      title: 'Cách làm bánh trứng khoai tây (Tortilla) mềm mịn, béo thơm | Mebi Farm',
+      description: 'Công thức làm bánh trứng khoai tây phong cách Tây Ban Nha đơn giản tại nhà. Bí quyết kết hợp trứng Pinky Egg giúp bánh kết dính đẹp, vàng óng và giàu dinh dưỡng.',
+      keywords: [
+          'bánh trứng khoai tây', 
+          'cách làm tortilla española', 
+          'món ngon từ trứng và khoai tây', 
+          'trứng gà pinky egg làm bánh', 
+          'bữa xế dinh dưỡng cho bé', 
+          'món trứng nổi tiếng thế giới'
+      ],
+    },
+  },
+  'cach-lam-trung-hap-kieu-han-quoc-voi-pinky-egg': {
+    component: Content40, //42
+    seo: {
+      title: 'Cách làm trứng hấp Hàn Quốc bồng bềnh, mịn mượt | Mebi Farm',
+      description: 'Hướng dẫn chi tiết món trứng hấp kiểu Hàn Quốc (Gyeran-jjim). Mẹo dùng tảo bẹ Dashima tạo vị ngọt và bí quyết hấp trứng nở phồng, vàng óng với trứng gà Pinky Egg.',
+      keywords: [
+          'trứng hấp hàn quốc', 
+          'cách làm gyeran jjim', 
+          'trứng hấp bồng bềnh', 
+          'bí quyết hấp trứng không tanh', 
+          'món ngon từ trứng gà pinky egg', 
+          'nấu nước dùng tảo bẹ dashima'
+      ],
+    },
+  },
+  '7-meo-luoc-trung-khong-nut-vo-boc-sieu-de': {
+    component: Content40,  //43
+    seo: {
+      title: 'Cách luộc trứng không nứt vỏ và bóc trứng cực nhanh | Mebi Farm',
+      description: 'Tổng hợp 7 mẹo luộc trứng thông minh: dùng giấm, baking soda, kỹ thuật sốc nhiệt nước lạnh và các cách bóc vỏ siêu tốc. Giúp món trứng Pinky Egg thêm hoàn hảo.',
+      keywords: [
+          'mẹo luộc trứng không nứt', 
+          'cách bóc vỏ trứng không dính', 
+          'luộc trứng với baking soda', 
+          'mẹo bóc trứng nhanh', 
+          'luộc trứng gà pinky egg', 
+          'kỹ thuật luộc trứng lòng đào'
+      ],
+    },
+  },
+  'trung-ngam-tuong-cung-voi-pinky-egg-4-buoc-sieu-de': {
+    component: Content40, //44
+    seo: {
+      title: 'Cách làm trứng ngâm tương lòng đào chuẩn vị Hàn Quốc | Mebi Farm',
+      description: 'Hướng dẫn 4 bước làm trứng ngâm tương (Mayak Gyeran) dẻo béo, thấm vị. Bí quyết luộc trứng lòng đào 6-7 phút hoàn hảo và mẹo nấu nước tương ngâm đậm đà.',
+      keywords: [
+          'trứng ngâm tương hàn quốc', 
+          'cách làm mayak gyeran', 
+          'trứng lòng đào ngâm tương', 
+          'bí quyết luộc trứng lòng đào', 
+          'món ngon từ trứng pinky egg', 
+          'trứng ngâm tương để được bao lâu'
+      ],
+    },
+  },
+  'loi-ich-cua-trung-ga-doi-voi-nguoi-thieu-sat': {
+    component: Content40, //45
+    seo: {
+      title: 'Hàm lượng sắt trong trứng gà và cách bổ sung hiệu quả | Mebi Farm',
+      description: 'Trứng gà chứa bao nhiêu sắt? Khám phá lợi ích của trứng đối với người thiếu máu, thiếu sắt và mẹo kết hợp vitamin C để tăng khả năng hấp thụ sắt từ trứng Pinky Egg.',
+      keywords: [
+          'sắt trong trứng gà', 
+          'trứng gà bổ máu', 
+          'thực phẩm giàu sắt cho bà bầu', 
+          'cách hấp thụ sắt từ trứng', 
+          'lòng đỏ trứng gà có bao nhiêu sắt', 
+          'dinh dưỡng từ trứng pinky egg'
+      ],
+    },
+  },
+  'omurice-pinky-egg-com-trung-nhat-ban': {
+    component: Content40, //46
+    seo: {
+      title: 'Cách làm cơm trứng Omurice Nhật Bản mềm mịn, béo thơm | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách làm Omurice bọc trứng chuẩn phong cách Nhật Bản. Bí quyết tráng trứng mềm mượt, vàng óng không bị khô với trứng gà sạch Pinky Egg.',
+      keywords: [
+          'omurice nhật bản', 
+          'cách làm cơm trứng bọc', 
+          'cơm chiên sốt cà chua nhật bản', 
+          'tráng trứng kiểu nhật', 
+          'món ngon từ trứng pinky egg', 
+          'thực đơn bữa trưa cho bé'
       ],
     },
   },
