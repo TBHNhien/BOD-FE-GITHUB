@@ -61,7 +61,7 @@ const RecurringPickProductStep = ({
   }, [hasMore, loadingProducts, onLoadMoreProducts])
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 ">
       <ProductCard
         data={productList}
         isLoading={loadingProducts}
@@ -70,6 +70,7 @@ const RecurringPickProductStep = ({
         imageHeight={224}
         showTotal={false}
         showSeeMore={false}
+        skeleton={isMobile ? 4 : 12}
         hasMore={hasMore}
         showQuantitySelector={true}
         selectedQuantities={selectedQuantities}
