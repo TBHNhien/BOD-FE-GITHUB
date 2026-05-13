@@ -37,6 +37,7 @@ import Content33 from '@/views/Nutrition/NutritionPages/Content33'
 import Content34 from '@/views/Nutrition/NutritionPages/Content34'
 import Content35 from '@/views/Nutrition/NutritionPages/Content35'
 import Content36 from '@/views/Nutrition/NutritionPages/Content36'
+import Content40 from '@/views/Nutrition/NutritionPages/Content40'
 
 type PageProps = {
   params: {
@@ -445,6 +446,21 @@ const routeConfig: Record<string, RouteItem> = {
         'món ăn cho người đau khớp',
         'Mebi Farm',
         'dinh dưỡng cho người già'
+      ],
+    },
+  },
+  '6-meo-kiem-tra-nhanh-trung-ga-da-hong': {
+    component: Content40,
+    seo: {
+      title: 'Cách nhận biết trứng gà hỏng đơn giản và chính xác | Mebi Farm',
+      description: 'Hướng dẫn 6 mẹo kiểm tra trứng gà tươi hay hỏng: thử nước, ngửi mùi, lắc trứng, soi đèn pin. Cách bảo quản trứng gà lâu hỏng và dấu hiệu ngộ độc cần lưu ý.',
+      keywords: [
+          'mẹo kiểm tra trứng hỏng', 
+          'cách biết trứng gà tươi', 
+          'thử trứng bằng nước', 
+          'trứng nổi hay chìm', 
+          'cách bảo quản trứng gà', 
+          'ăn phải trứng hỏng có sao không'
       ],
     },
   },
