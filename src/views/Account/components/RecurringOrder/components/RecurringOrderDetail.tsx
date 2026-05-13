@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { appImages } from '@/constants/appInfo'
 import { ORDER_STATUS_UI, OrderEnum, TAB_TO_API_STATUS, getFinalOrderCode, mapOrderStatus } from '@/constants/order'
-import { ChevronDown, ChevronRight, Info } from 'lucide-react'
+import { ChevronDown, ChevronRight, Info, InfoIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { formatDate, formatPrice, getPaymentIcon, getTransportIcon } from '@/lib/helper'
@@ -15,7 +15,7 @@ import OrderTabs from '@/views/Account/components/Order/components/OrderTabs'
 import { TabKey } from '@/views/Account/components/Order/components/OrderTabs'
 import PaginationCustom from '@/components/pagination/PaginationCustom';
 import { useIsMobile } from '@/hook/useIsMobile'
-import { RecurringOrderDetails, RecurringOrderItem, dayMap, freqMap } from '@/views/Account/components/RecurringOrder/type'
+import { RecurringOrderDetails, RecurringOrderItem, StatusEnum, dayMap, freqMap } from '@/views/Account/components/RecurringOrder/type'
 import { cancelRecurringOrder, getRecurringOrderDetail, toggleRecurringOrder } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
 import orderApi from '@/actions/order'
 import { ERROR_CODE } from '@/constants/error'
@@ -28,6 +28,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/modal/confirmModal'
 import DeleteModal from '@/components/modal/deleteModal'
 import ActionReasonModal from '@/components/modal/ActionReasonModal'
+import Link from 'next/link'
 
 interface RecurringOrderDetailProps {
   showBackIcon?: boolean
@@ -48,8 +49,6 @@ const RecurringOrderDetail = ({
   const [order, setOrder] = useState<RecurringOrderDetails | undefined>(undefined)
   const [generatedOrders, setGeneratedOrders] = useState<OrderListInterface | undefined>(undefined)
   const [openCancelOrder, setOpenCancelOrder] = useState(false);
-  const [openPausedOrder, setOpenPausedOrder] = useState(false);
-
 
   const [pagination, setPagination] = useState({
     page: 1, 
@@ -335,7 +334,7 @@ const RecurringOrderDetail = ({
                 />
               </div>
               <p className="text-base font-normal text-[#0A0A0A]">
-                {order.paymentMethod}
+                {order.paymentMethod === "BankTransfer" ? "Chuyển khoản ngân hàng" : order.paymentMethod}
               </p>
             </div>
             <h3 className="text-lg font-bold text-[#0A0A0A]">Vận chuyển</h3>
@@ -428,31 +427,7 @@ const RecurringOrderDetail = ({
                 </div>
               </div>
               <div className="mt-3 border-t border-[#D4D4D8] pt-2 flex w-full flex-col items-stretch justify-between gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
-                <div className='flex gap-4 order-2 '>
-                {order.isActive === true && (
-                  <Button 
-                    onClick={() => setOpenPausedOrder(true)}
-                  className=" h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
-                    Tạm dừng
-                  </Button>
-                )}
-                {order.isActive === false && (
-                  <Button 
-                    onClick={() => handleToggle(order.id.toString())}
-                  className=" h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
-                    Tiếp tục
-                  </Button>
-                )}
-                {order.isActive !== null && (
-                  <Button 
-                    variant="outline"
-                    onClick={() => setOpenCancelOrder(true)}
-                  className=" h-8 w-full rounded-[8px] border-[#EB5E25]  px-4 py-2 text-center text-sm font-medium text-[#EB5E25] hover:bg-[#EB5E25]/10 hover:text-[#EB5E25] md:order-1 md:w-auto">
-                    Hủy đơn hàng
-                  </Button>
-                )}
-               </div>
-                <div className="order-1 flex w-full md:w-fit items-center justify-between md:justify-end  gap-2">
+                <div className="flex w-full items-center justify-between  gap-2">
                   <p className="text-xl font-normal text-[#0A0A0A]">Tổng tiền:</p>
                   <span className="text-lg font-bold text-[#EB5E25]">
                     {formatPrice(Number(finalTotal || 0))}
@@ -698,6 +673,21 @@ const RecurringOrderDetail = ({
             </div>
           </div>
         </div>
+        <div className='p-4 pt-0 w-full flex gap-4'>
+          <Link 
+            href="/lien-he"
+            className=" w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 ">
+              Liên hệ hỗ trợ
+          </Link>
+          {order.isActive !== null && (
+            <Button 
+              variant="outline"
+              onClick={() => setOpenCancelOrder(true)}
+              className=" w-full rounded-[8px] border-[#EB5E25]  px-4 py-2 text-center text-sm font-medium text-[#EB5E25] hover:bg-[#EB5E25]/10 hover:text-[#EB5E25] md:order-1">
+              Hủy đơn hàng
+            </Button>
+          )}
+        </div>
       </div>
       <ActionReasonModal  
         isOpen={openCancelOrder} 
@@ -708,18 +698,6 @@ const RecurringOrderDetail = ({
         }}
         title="Bạn có chắc chắn muốn hủy đơn đăng ký định kỳ này không?"
         description="Sau khi hủy, hệ thống sẽ ngừng tạo các đơn hàng tiếp theo và không thể khôi phục đơn này."
-        textCancel="Hủy"
-        textConfirm="Đồng ý"
-      />
-       <DeleteModal  
-        isOpen={openPausedOrder} 
-        onClose={() => setOpenPausedOrder(false)}
-        onConfirm={async () => {
-          await handleToggle(order?.id.toString() || '')
-          setOpenPausedOrder(false)
-        }}
-        title="Tạm dừng đơn hàng"
-        description="Bạn có chắc chắn muốn tạm dừng đơn định kỳ này?"
         textCancel="Hủy"
         textConfirm="Đồng ý"
       />

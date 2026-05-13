@@ -8,9 +8,13 @@ export const createRecurringOrder = (payload: CreateRecurringOrderFormValues) =>
     return callApi(url, payload, 'post');
 }
 
-export const getListRecurringOrder = (params: { Page?: number, PageSize?: number, IsActive?: boolean, Code?: string }) => {
+export const getListRecurringOrder = (params: { Page?: number, PageSize?: number, Status?: string, Code?: string }) => {
     const url = ApiRouters.RECURRING_ORDER;
     return callApi(url, params, 'get');
+}
+export const summaryRecurringOrder = () => {
+    const url = `${ApiRouters.RECURRING_ORDER}/summary`;
+    return callApi(url, {}, 'get');
 }
 
 export const getRecurringOrderDetail = (id: string) => {

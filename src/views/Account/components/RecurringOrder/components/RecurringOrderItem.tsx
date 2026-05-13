@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { appImages } from '@/constants/appInfo'
@@ -12,17 +12,20 @@ import { showCustomToast } from '@/components/toast/CustomToast'
 
 import { RecurringOrder, ScheduleConfig } from '../type'
 import { buildScheduleMessage } from '@/views/Account/components/RecurringOrder/helper'
+import DeleteModal from '@/components/modal/deleteModal'
 
 interface RecurringOrderItemProps {
   order: RecurringOrder
   handleCopy: (code: string) => void
   handleToggle: (id: string) => void
+  handlePauseClick?: (id: string) => void
 }
 
 export const RecurringOrderItem = ({
   order,
   handleCopy,
   handleToggle,
+  handlePauseClick,
 }: RecurringOrderItemProps) => {
   const router = useRouter()
   const isMobile = useIsMobile()
@@ -131,8 +134,8 @@ export const RecurringOrderItem = ({
           <p className='text-xs'>
             <span className="text-[#737373]">Ngày tạo:</span> {new Date(order.createdTime).toLocaleString('vi-VN')}
           </p>
-          <p className="w-full text-xs font-normal text-[#737373] md:w-[50%]">
-            Thực thi lần cuối:{' '}
+          <p className="w-full text-xs font-normal text-[#737373]">
+            Lần cuối tạo đơn hàng:{' '}
             <span className="font-medium text-[#0A0A0A]">
               {order.lastExecutedTime ? new Date(order.lastExecutedTime).toLocaleString('vi-VN') : '--'}
             </span>
@@ -141,9 +144,9 @@ export const RecurringOrderItem = ({
         </div>
 
         <div className="mt-3 flex w-full flex-col items-stretch justify-end gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
-          {/* {order.isActive === true && (
+          {order.isActive === true && (
             <Button 
-              onClick={() => handleToggle(order.id.toString())}
+              onClick={() => handlePauseClick ? handlePauseClick(order.id.toString()) : handleToggle(order.id.toString())}
             className="order-2 h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
               Tạm dừng
             </Button>
@@ -154,7 +157,7 @@ export const RecurringOrderItem = ({
             className="order-2 h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
               Tiếp tục
             </Button>
-          )} */}
+          )}
 
           <div className="order-1 flex w-fit items-center justify-end gap-2 md:order-2">
             <p className="text-sm font-normal text-[#0A0A0A]">Thành tiền:</p>

@@ -1437,19 +1437,19 @@ const TAB_CONFIG = [
 
  const TAB_CONFIG_RECURRING = [
     {
-        key: "all",
+        key: "All",
         label: "Tất cả"
     },
     {
-        key: "active",
+        key: "Active",
         label: "Đang hoạt động"
     },
     {
-        key: "inactive",
+        key: "Inactive",
         label: "Ngừng hoạt động"
     },
     {
-        key: "cancelled",
+        key: "Cancelled",
         label: "Đã hủy"
     }
 ] as const;
