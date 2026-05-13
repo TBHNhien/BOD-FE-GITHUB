@@ -65,7 +65,7 @@ const VoucherCart = (props: Props) => {
                                     <div className="relative">
                                         <Input
                                             placeholder="Nhập mã voucher (nếu có)"
-                                            className="pl-10 h-8 md:h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                                            className="pl-10 h-8 md:h-10 rounded-[8px] text-sm placeholder:text-[#737373] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                                             {...field}
                                         />
                                         <Image

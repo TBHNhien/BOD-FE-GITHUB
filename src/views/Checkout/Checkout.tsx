@@ -670,8 +670,8 @@ const Checkout = () => {
                         <Input
                           value={orderNote}
                           onChange={(e) => setOrderNote(e.target.value)}
-                          placeholder="Nhập ghi chú cho đơn hàng"
-                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                          placeholder="Nhập ghi chú"
+                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                         />
                         <Image
                           src={appImages.NotebookPen}
@@ -726,8 +726,8 @@ const Checkout = () => {
                         <Input
                           value={orderNote}
                           onChange={(e) => setOrderNote(e.target.value)}
-                          placeholder="Nhập ghi chú cho đơn hàng"
-                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                          placeholder="Nhập ghi chú"
+                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                         />
                         <Image
                           src={appImages.NotebookPen}
