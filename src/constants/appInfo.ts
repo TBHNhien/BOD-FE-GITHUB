@@ -540,13 +540,10 @@ import imgNutrition13 from "@/public/images/content/news/blog/nutrition13.webp";
 import imgNutrition14 from "@/public/images/content/news/blog/nutrition14.webp";
 import imgNutrition15 from "@/public/images/content/news/blog/nutrition15.webp";
 import imgNutrition16 from "@/public/images/content/news/blog/nutrition16.webp";
-import nutriBanner17 from "@/public/images/content/nutrition/blog17/banner.webp";
 import nutri1Container17 from "@/public/images/content/nutrition/blog17/container1.webp";
 import nutri2Container17 from "@/public/images/content/nutrition/blog17/container2.webp";
-import nutriBanner18 from "@/public/images/content/nutrition/blog18/banner.webp";
 import nutri1Container18 from "@/public/images/content/nutrition/blog18/container1.webp";
 import nutri2Container18 from "@/public/images/content/nutrition/blog18/container2.webp";
-import nutriBanner19 from "@/public/images/content/nutrition/blog19/banner.webp";
 import nutri1Container19 from "@/public/images/content/nutrition/blog19/container1.webp";
 import nutri2Container19 from "@/public/images/content/nutrition/blog19/container2.webp";
 import nutri1Container20 from "@/public/images/content/nutrition/blog20/container1.webp";
@@ -683,6 +680,8 @@ import nutri4Container52 from "@/public/images/content/nutrition/blog52/containe
 import nutri5Container52 from "@/public/images/content/nutrition/blog52/container5.webp";
 import nutri1Container54 from "@/public/images/content/nutrition/blog54/container1.webp";
 import nutri2Container54 from "@/public/images/content/nutrition/blog54/container2.webp";
+import nutri3Container54 from "@/public/images/content/nutrition/blog54/container3.webp";
+import nutri4Container54 from "@/public/images/content/nutrition/blog54/container4.webp";
 import nutri1Container55 from "@/public/images/content/nutrition/blog55/container1.webp";
 import nutri1Container56 from "@/public/images/content/nutrition/blog56/container1.webp";
 import nutri2Container56 from "@/public/images/content/nutrition/blog56/container2.webp";
@@ -1241,13 +1240,10 @@ const appImages = {
     imgNutrition14,
     imgNutrition15,
     imgNutrition16,
-    nutriBanner17,
     nutri1Container17,
     nutri2Container17,
-    nutriBanner18,
     nutri1Container18,
     nutri2Container18,
-    nutriBanner19,
     nutri1Container19,
     nutri2Container19,
     nutri1Container20,
@@ -1384,6 +1380,8 @@ const appImages = {
     nutri5Container52,
     nutri1Container54,
     nutri2Container54,
+    nutri3Container54,
+    nutri4Container54,
     nutri1Container55,
     nutri1Container56,
     nutri2Container56,

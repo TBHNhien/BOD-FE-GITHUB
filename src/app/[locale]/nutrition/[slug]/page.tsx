@@ -47,6 +47,16 @@ import Content43 from '@/views/Nutrition/NutritionPages/Content43'
 import Content44 from '@/views/Nutrition/NutritionPages/Content44'
 import Content45 from '@/views/Nutrition/NutritionPages/Content45'
 import Content46 from '@/views/Nutrition/NutritionPages/Content46'
+import Content47 from '@/views/Nutrition/NutritionPages/Content47'
+import Content48 from '@/views/Nutrition/NutritionPages/Content48'
+import Content49 from '@/views/Nutrition/NutritionPages/Content49'
+import Content50 from '@/views/Nutrition/NutritionPages/Content50'
+import Content51 from '@/views/Nutrition/NutritionPages/Content51'
+import Content52 from '@/views/Nutrition/NutritionPages/Content52'
+import Content53 from '@/views/Nutrition/NutritionPages/Content53'
+import Content54 from '@/views/Nutrition/NutritionPages/Content54'
+import Content55 from '@/views/Nutrition/NutritionPages/Content55'
+import Content56 from '@/views/Nutrition/NutritionPages/Content56'
 
 type PageProps = {
   params: {
@@ -609,7 +619,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'cach-bao-quan-trung-trong-tu-lanh-dai-ngay': {
-    component: Content46, //47
+    component: Content47, 
     seo: {
       title: 'Cách bảo quản trứng trong tủ lạnh tươi lâu, an toàn | Mebi Farm',
       description: 'Tìm hiểu 4 bước bảo quản trứng trong tủ lạnh chuẩn khoa học. Bí quyết xếp trứng đúng chiều, vị trí đặt trứng lý tưởng và cách nhận biết trứng hỏng cực dễ.',
@@ -624,7 +634,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'com-tom-phu-trung-chuan-ngon-voi-pinky-egg': {
-    component: Content46, //48
+    component: Content48,
     seo: {
       title: 'Cách làm cơm tôm phủ trứng mềm mịn, bổ dưỡng | Mebi Farm',
       description: 'Công thức cơm tôm phủ trứng chuẩn vị với trứng gà sạch Pinky Egg. Lớp trứng vàng óng, mềm mượt kết hợp cùng tôm tươi, giàu protein và vitamin cho cả gia đình.',
@@ -639,7 +649,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-long-dao-boc-thit-chien-xu': {
-    component: Content46,  //49
+    component: Content49,
     seo: {
       title: 'Cách làm trứng lòng đào bọc thịt chiên xù giòn rụm | Mebi Farm',
       description: 'Bí quyết làm trứng lòng đào bọc thịt chiên xù với lòng đỏ dẻo quánh, lớp vỏ vàng ươm không bị nứt. Hướng dẫn chi tiết 4 bước thực hiện cùng trứng sạch Pinky Egg.',
@@ -654,7 +664,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'an-trung-hang-tuan-giam-nguy-co-alzheimer-gan-50': {
-    component: Content46, //50
+    component: Content50,
     seo: {
       title: 'Ăn trứng giúp giảm nguy cơ Alzheimer: Bằng chứng khoa học | Mebi Farm',
       description: 'Việc duy trì thói quen ăn trứng hàng tuần có thể giảm tới 47% nguy cơ mắc bệnh Alzheimer. Tìm hiểu vai trò của Choline, Omega-3 và Lutein đối với sức khỏe não bộ.',
@@ -669,7 +679,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'bi-quyet-3-buoc-lam-ca-phe-trung-chuan-vi': {
-    component: Content46, //51
+    component: Content51,
     seo: {
       title: 'Cách làm cà phê trứng Hà Nội thơm béo, không tanh | Mebi Farm',
       description: 'Hướng dẫn chi tiết 3 bước làm cà phê trứng chuẩn vị Hà Nội. Mẹo đánh lòng đỏ trứng Pinky Egg bông mịn, thơm lừng và cách thưởng thức cà phê trứng đúng điệu.',
@@ -684,7 +694,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'huong-dan-5-buoc-u-nuoc-nong-lam-trung-ga-lacoste-ngon': {
-    component: Content45, //52
+    component: Content52,
     seo: {
       title: 'Cách làm trứng gà Lacoste bằng bình giữ nhiệt cực dễ | Mebi Farm',
       description: 'Hướng dẫn 5 bước ủ trứng gà Lacoste (trứng chần nước nóng) chuẩn vị. Mẹo ủ trứng bằng bình giữ nhiệt trong 10 phút với trứng Pinky Egg giúp lòng đỏ dẻo béo, không tanh.',
@@ -699,7 +709,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ga-thuc-pham-vang-cho-thi-luc': {
-    component: Content46, //53
+    component: Content53,
     seo: {
       title: 'Ăn trứng gà có tốt cho mắt không? Lợi ích từ Lutein & Zeaxanthin | Mebi Farm',
       description: 'Lòng đỏ trứng gà chứa bộ đôi vàng Lutein và Zeaxanthin giúp bảo vệ điểm vàng võng mạc. Tìm hiểu liều lượng ăn trứng hợp lý để duy trì đôi mắt sáng khỏe.',
@@ -714,7 +724,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'bi-quyet-chon-trung-ga-tuoi-ngon-khi-di-cho': {
-    component: Content46, //54
+    component: Content54,
     seo: {
       title: 'Cách chọn trứng gà tươi ngon & phân biệt trứng tẩy trắng | Mebi Farm',
       description: 'Hướng dẫn các mẹo chọn trứng gà tươi chuẩn xác khi đi chợ. Cách phân biệt trứng thật, trứng giả và dấu hiệu nhận biết trứng gà công nghiệp bị tẩy trắng hóa chất.',
@@ -729,7 +739,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   '5-su-that-ve-cholesterol-trong-trung': {
-    component: Content46, //55
+    component: Content55,
     seo: {
       title: 'Ăn trứng có làm tăng cholesterol máu không? Sự thật khoa học | Mebi Farm',
       description: 'Tìm hiểu mối liên hệ giữa việc ăn trứng và cholesterol. Nghiên cứu chỉ ra trứng không gây hại tim mạch ở người khỏe mạnh và cách kết hợp thực phẩm hợp lý.',
@@ -744,7 +754,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'an-trung-vao-thoi-gian-nao-de-tan-dung-toi-da-loi-ich': {
-    component: Content46, //56
+    component: Content56,
     seo: {
       title: 'Nên ăn trứng vào lúc nào trong ngày là tốt nhất? | Mebi Farm',
       description: 'Hướng dẫn thời điểm ăn trứng gà để tối ưu sức khỏe. Lợi ích của việc ăn trứng vào bữa sáng và bữa tối, cùng những lưu ý quan trọng khi tiêu thụ trứng.',
