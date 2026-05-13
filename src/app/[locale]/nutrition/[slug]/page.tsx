@@ -45,6 +45,8 @@ import Content41 from '@/views/Nutrition/NutritionPages/Content41'
 import Content42 from '@/views/Nutrition/NutritionPages/Content42'
 import Content43 from '@/views/Nutrition/NutritionPages/Content43'
 import Content44 from '@/views/Nutrition/NutritionPages/Content44'
+import Content45 from '@/views/Nutrition/NutritionPages/Content45'
+import Content46 from '@/views/Nutrition/NutritionPages/Content46'
 
 type PageProps = {
   params: {
@@ -577,7 +579,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'loi-ich-cua-trung-ga-doi-voi-nguoi-thieu-sat': {
-    component: Content40, //45
+    component: Content45,
     seo: {
       title: 'Hàm lượng sắt trong trứng gà và cách bổ sung hiệu quả | Mebi Farm',
       description: 'Trứng gà chứa bao nhiêu sắt? Khám phá lợi ích của trứng đối với người thiếu máu, thiếu sắt và mẹo kết hợp vitamin C để tăng khả năng hấp thụ sắt từ trứng Pinky Egg.',
@@ -592,7 +594,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'omurice-pinky-egg-com-trung-nhat-ban': {
-    component: Content40, //46
+    component: Content46,
     seo: {
       title: 'Cách làm cơm trứng Omurice Nhật Bản mềm mịn, béo thơm | Mebi Farm',
       description: 'Hướng dẫn chi tiết cách làm Omurice bọc trứng chuẩn phong cách Nhật Bản. Bí quyết tráng trứng mềm mượt, vàng óng không bị khô với trứng gà sạch Pinky Egg.',
