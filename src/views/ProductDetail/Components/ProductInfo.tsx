@@ -21,6 +21,7 @@ interface Props {
     onAddToList?: (item: any, quantity: number) => void;
     urlDeclaration?: string;
     isRecurringMode?: boolean;
+    initialQuantity?: number;
 }
 
 const ProductInfo = (props: Props) => {
@@ -33,12 +34,13 @@ const ProductInfo = (props: Props) => {
         onBuyNow,
         onBack,
         onAddToList,
-        isRecurringMode
+        isRecurringMode,
+        initialQuantity
     } = props;
 
     const [outOfStock, setOutOfStock] = useState(false);
     const [expandedAll, setExpandedAll] = useState(false);
-    const [quantity, setQuantity] = useState(1);
+    const [quantity, setQuantity] = useState(initialQuantity || 1);
 
     const {
         sellingPrice,
@@ -54,6 +56,10 @@ const ProductInfo = (props: Props) => {
     const maxQuantity = stockQuantity;
 
     const finalPrice = useMemo(() => {
+        if (isRecurringMode) {
+            return sellingPrice;
+        }
+
         if (promotion?.isEnabled && promotion.discountedPrice) {
             return promotion.discountedPrice;
         }
@@ -63,7 +69,7 @@ const ProductInfo = (props: Props) => {
         }
 
         return sellingPrice;
-    }, [sellingPrice, discountPrice, promotion]);
+    }, [sellingPrice, discountPrice, promotion, isRecurringMode]);
 
     const totalPrice = useMemo(() => {
         if (quantity <= 0) return 0;
@@ -71,6 +77,8 @@ const ProductInfo = (props: Props) => {
     }, [finalPrice, quantity]);
 
     const discountPercent = useMemo(() => {
+        if (isRecurringMode) return 0;
+        
         if (promotion?.isEnabled && promotion.discountPercent) {
             return Math.floor(promotion.discountPercent);
         }
@@ -80,14 +88,16 @@ const ProductInfo = (props: Props) => {
         }
 
         return 0;
-    }, [promotion, discountPrice, sellingPrice]);
+    }, [promotion, discountPrice, sellingPrice, isRecurringMode]);
 
     const shouldShowDiscount = useMemo(() => {
+        if (isRecurringMode) return false;
+
         return (
             (promotion?.isEnabled && !!promotion?.discountedPrice && discountPercent > 0) ||
             (!!discountPrice && discountPrice > 0 && discountPercent > 0)
         );
-    }, [promotion, discountPrice, discountPercent]);
+    }, [promotion, discountPrice, discountPercent, isRecurringMode]);
 
     const shouldShowNutritionToggle = useMemo(() => {
         const nutrition = productDetail.nutritionInfo;
@@ -120,11 +130,12 @@ const ProductInfo = (props: Props) => {
         setOutOfStock(false);
 
         setQuantity((prev) => {
-            if (prev <= 0) return 1;
-            if (prev > maxQuantity) return maxQuantity;
-            return prev;
+            const baseQty = initialQuantity || prev || 1;
+            if (baseQty <= 0) return 1;
+            if (baseQty > maxQuantity) return maxQuantity;
+            return baseQty;
         });
-    }, [maxQuantity]);
+    }, [maxQuantity, initialQuantity]);
 
     const handleChangeQuantity = (val: number) => {
         if (maxQuantity <= 0) {

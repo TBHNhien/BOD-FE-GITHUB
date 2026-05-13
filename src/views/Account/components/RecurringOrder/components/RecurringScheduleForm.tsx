@@ -93,19 +93,7 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                 onValueChange={(value) => {
                   field.onChange(value)
                   form.clearErrors('frequency')
-                  if (value === FrequencyEnum.Daily) {
-                    form.setValue('theseDays', [
-                      DayEnum.MONDAY,
-                      DayEnum.TUESDAY,
-                      DayEnum.WEDNESDAY,
-                      DayEnum.THURSDAY,
-                      DayEnum.FRIDAY,
-                      DayEnum.SATURDAY,
-                      DayEnum.SUNDAY,
-                    ], { shouldValidate: true })
-                  } else {
-                    form.setValue('theseDays', [], { shouldValidate: true })
-                  }
+                  form.setValue('theseDays', [], { shouldValidate: true })
                 }}
                 value={field.value}
               >
@@ -161,43 +149,44 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
         )}
       />
 
-      <FormField
-        control={form.control}
-        name="theseDays"
-        render={({ field }) => (
-          <FormItem>
-            <label className="block h-[14px] text-sm font-medium leading-[14px]">
-              Vào các ngày<span className="text-[#DC2626]">*</span>
-            </label>
-            <FormControl>
-              {frequency === FrequencyEnum.Monthly ? (
-                <MultiSelectShad
-                  key={frequency}
-                  options={Array.from({ length: 31 }, (_, i) => ({
-                    label: `Ngày ${i + 1}`,
-                    value: (i + 1).toString(),
-                  }))}
-                  onValueChange={(val) => {
-                    field.onChange(val)
-                    if (val && val.length > 0) form.clearErrors('theseDays')
-                  }}
-                  defaultValue={field.value}
-                  placeholder="Chọn ngày"
-                  className=""
-                />
-              ) : (
-                <ToggleGroup
-                  type="multiple"
-                  value={field.value}
-                  onValueChange={(val) => {
-                    field.onChange(val)
-                    if (val && val.length > 0) form.clearErrors('theseDays')
-                  }}
-                  className="flex flex-wrap items-center justify-start gap-2"
-                >
-                  {[
-                    { label: 'Thứ hai', value: DayEnum.MONDAY },
-                    { label: 'Thứ ba', value: DayEnum.TUESDAY },
+      {frequency !== FrequencyEnum.Daily && (
+        <FormField
+          control={form.control}
+          name="theseDays"
+          render={({ field }) => (
+            <FormItem>
+              <label className="block h-[14px] text-sm font-medium leading-[14px]">
+                Vào các ngày<span className="text-[#DC2626]">*</span>
+              </label>
+              <FormControl>
+                {frequency === FrequencyEnum.Monthly ? (
+                  <MultiSelectShad
+                    key={frequency}
+                    options={Array.from({ length: 31 }, (_, i) => ({
+                      label: `Ngày ${i + 1}`,
+                      value: (i + 1).toString(),
+                    }))}
+                    onValueChange={(val) => {
+                      field.onChange(val)
+                      if (val && val.length > 0) form.clearErrors('theseDays')
+                    }}
+                    defaultValue={field.value}
+                    placeholder="Chọn ngày"
+                    className=""
+                  />
+                ) : (
+                  <ToggleGroup
+                    type="multiple"
+                    value={field.value}
+                    onValueChange={(val) => {
+                      field.onChange(val)
+                      if (val && val.length > 0) form.clearErrors('theseDays')
+                    }}
+                    className="flex flex-wrap items-center justify-start gap-2"
+                  >
+                    {[
+                      { label: 'Thứ hai', value: DayEnum.MONDAY },
+                      { label: 'Thứ ba', value: DayEnum.TUESDAY },
                     { label: 'Thứ tư', value: DayEnum.WEDNESDAY },
                     { label: 'Thứ năm', value: DayEnum.THURSDAY },
                     { label: 'Thứ sáu', value: DayEnum.FRIDAY },
@@ -219,7 +208,7 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
             <FormMessage className="font-normal leading-5 text-[#DC2626]" />
           </FormItem>
         )}
-      />
+      />)}
       <FormField
         control={form.control}
         name="theseHours"
@@ -315,7 +304,7 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
       />
 
       <div className="flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
-        <Info className="mt-0.5 shrink-0 text-[#EB5E25]" size={16} />
+        <Info className="shrink-0 text-[#EB5E25]" size={16} />
         <p className="text-sm font-medium leading-relaxed text-[#404040]">
           {getFormattedPreview({
             interval,

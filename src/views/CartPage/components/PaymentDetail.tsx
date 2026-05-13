@@ -55,7 +55,7 @@ const PaymentDetail = (props: Props) => {
 
             <div className='flex flex-col gap-2 px-4 py-3'>
                 <div className='flex justify-between'>
-                    <h3 className='text-base font-normal text-[#737373]'>Tạm tính</h3>
+                    <h3 className='text-base font-normal text-[#737373]'>{isCheckout ? 'Tổng tiền hàng' : 'Tạm tính'}</h3>
                     <span className='text-base font-normal text-[#0A0A0A]'>
                         {formatPrice(summary.subtotal)}
                     </span>
@@ -70,14 +70,6 @@ const PaymentDetail = (props: Props) => {
                     </div>
                 )}
 
-                {summary.deliveryFee !== 0 && showDeliveryFee && (
-                    <div className='flex justify-between'>
-                        <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
-                        <span className='text-base font-normal text-[#0A0A0A]'>
-                        {formatPrice(summary.deliveryFee || 0)}
-                        </span>
-                    </div>
-                )}
 
                 {summary.voucherDiscount ? (
                     <div className='flex justify-between'>
@@ -88,6 +80,15 @@ const PaymentDetail = (props: Props) => {
                     </div>
                 ) : null}
 
+                {summary.deliveryFee !== 0 && showDeliveryFee && (
+                    <div className='flex justify-between'>
+                        <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
+                        <span className='text-base font-normal text-[#0A0A0A]'>
+                        {formatPrice(summary.deliveryFee || 0)}
+                        </span>
+                    </div>
+                )}
+                
                 <div className='flex justify-between border-t pt-2'>
                     <h3 className='text-base font-normal text-[#0A0A0A]'>Tổng tiền</h3>
                     <span className='text-base font-bold text-[#EB5E25]'>
@@ -117,18 +118,19 @@ const PaymentDetail = (props: Props) => {
 
                 {(isCheckout && user) && (
                     <div className='flex justify-between'>
-                        <h3 className='text-base font-normal text-[#0A0A0A]'>
+                        <h3 className='text-sm font-normal text-[#0A0A0A]'>
                             Điểm nhận được từ đơn hàng
                         </h3>
 
-                        <div className='flex'>
+                        <div className='flex items-center gap-1'>
                             <Image
                                 src={appImages.lllustrations}
                                 alt='lllustrations'
-                                width={24.37}
-                                height={24.37}
+                                width={16}
+                                height={16}
+                                className='w-4 h-4 shrink-0'
                             />
-                            <p className='text-base font-bold text-[#EB5E25]'>
+                            <p className='text-xs font-bold text-[#EB5E25] flex items-center gap-1'>
                                 {earnedPoint}{' '}
                                 <span className='text-sm font-normal text-[#737373]'>điểm</span>
                             </p>

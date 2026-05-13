@@ -1,5 +1,6 @@
 import { add } from 'date-fns'
 import { z } from 'zod'
+import { FrequencyEnum } from './type'
 
 export const informationRecurringOrderSchema = z
   .object({
@@ -36,14 +37,18 @@ export const informationRecurringOrderSchema = z
       .refine((val) => val > 0, 'Chu kỳ lặp lại phải là số lớn hơn 0'),
     frequency: z.string().trim().min(1, 'Vui lòng chọn tần suất lặp lại'),
     timeZone: z.string().trim().min(1, 'Vui lòng nhập múi giờ'),
-    theseDays: z.array(z.string()).min(1, 'Vui lòng chọn ngày'),
+    theseDays: z.array(z.string()),
     theseHours: z.number().min(0, 'Vui lòng chọn giờ').max(23, 'Giờ không hợp lệ'),
     theseMinutes: z.number().min(0, 'Vui lòng chọn phút').max(59, 'Phút không hợp lệ'),
   })
   .superRefine((data, ctx) => {
-    if (!data.isRedInvoice) return
-  })
-  .superRefine((data, ctx) => {
+    if (data.frequency !== FrequencyEnum.Daily && data.theseDays.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['theseDays'],
+        message: 'Vui lòng chọn ngày',
+      })
+    }
     if (!data.isRedInvoice) return
 
     if (!data.companyName) {

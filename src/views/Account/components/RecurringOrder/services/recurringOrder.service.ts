@@ -22,3 +22,7 @@ export const toggleRecurringOrder = (id: string) => {
     const url = `${ApiRouters.RECURRING_ORDER}/${id}/toggle`;
     return callApi(url,{}, 'patch');
 }
+export const cancelRecurringOrder = (id: string) => {
+    const url = `${ApiRouters.RECURRING_ORDER}/${id}/cancel`;
+    return callApi(url,{}, 'patch');
+}
