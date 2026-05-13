@@ -21,10 +21,11 @@ export enum DayEnum {
   SUNDAY = 'SUNDAY',
 }
 export enum StatusEnum {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  CANCELLED = 'CANCELLED',
+  ACTIVE = 'Active',
+  INACTIVE = 'Inactive',
+  CANCELLED = 'Cancelled',
 }
+
 
 export interface RecurringOrderItem {
   productId: number;

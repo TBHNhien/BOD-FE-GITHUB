@@ -230,13 +230,13 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
                 </SelectTrigger>
               </FormControl>
               <SelectContent className="max-h-[200px] max-w-[200px] rounded-[8px] border-[#E5E5E5] bg-white shadow-md">
-                {Array.from({ length: 24 }, (_, i) => (
+                {Array.from({ length: 11 }, (_, i) => i + 8).map((hour) => (
                   <SelectItem
-                    key={i}
-                    value={i.toString()}
+                    key={hour}
+                    value={hour.toString()}
                     className="focus:bg-[#EB5E25]/10 focus:text-[#EB5E25]"
                   >
-                    {i.toString()}
+                    {hour.toString()}
                   </SelectItem>
                 ))}
               </SelectContent>

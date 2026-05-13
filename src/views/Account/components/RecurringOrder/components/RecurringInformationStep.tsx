@@ -26,6 +26,8 @@ interface RecurringInformationStepProps {
   selectedPayment?: string;
   selectedTransport?: any;
   onChangeSelectedPayment?: (paymentCode: string) => void;
+  selectedLocation: { lat: string; long: string; fullAddress: string } | null
+  setSelectedLocation: (val: { lat: string; long: string; fullAddress: string } | null) => void
 }
 
 const RecurringInformationStep = ({
@@ -35,16 +37,13 @@ const RecurringInformationStep = ({
   selectedPayment = '',
   selectedTransport,
   onChangeSelectedPayment,
+  selectedLocation,
+  setSelectedLocation
 }: RecurringInformationStepProps) => {
   const user = useSelector((state: RootState) => state.auth.user)
   const defaultAddress = user?.defaultAddress
 
   const [isChangingAddress, setIsChangingAddress] = useState(false)
-  const [selectedLocation, setSelectedLocation] = useState<{
-    lat: string
-    long: string
-    fullAddress: string
-  } | null>(null)
 
   useEffect(() => {
     if (!defaultAddress) {

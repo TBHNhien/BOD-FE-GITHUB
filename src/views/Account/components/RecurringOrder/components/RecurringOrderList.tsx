@@ -6,14 +6,15 @@ import { appImages, TAB_CONFIG_RECURRING } from '@/constants/appInfo'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
 
-import { RecurringOrder, RecurringOrderDetails, RecurringOrderListInterface } from '../type'
+import { RecurringOrder, RecurringOrderDetails, RecurringOrderListInterface, StatusEnum } from '../type'
 import { RecurringOrderItem } from './RecurringOrderItem'
 import RecurringOrderListTab, { TabKey } from './RecurringOrderListTab'
 import PaginationCustom from '@/components/pagination/PaginationCustom';
-import { getListRecurringOrder, toggleRecurringOrder } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
+import { getListRecurringOrder, summaryRecurringOrder, toggleRecurringOrder } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
 import { Link } from 'lucide-react'
 import Image from 'next/image'
 import { Loader } from '@/components/loading/loading'
+import DeleteModal from '@/components/modal/deleteModal'
 
 interface RecurringOrderListProps {
   searchCode?: string;
@@ -23,20 +24,27 @@ interface RecurringOrderListProps {
 const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps) => {
   const router = useRouter()
   const searchParam = useSearchParams()
-  const initialTab = (searchParam.get('recurringOrderTab') as TabKey) || 'all'
+  const initialTab = (searchParam.get('recurringOrderTab') as TabKey) || 'All'
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab)
   const [isLoading, setIsLoading] = useState(false);
+  const [openPausedOrder, setOpenPausedOrder] = useState(false);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [recurringOrdersData, setRecurringOrdersData] = useState<RecurringOrderListInterface | undefined>(undefined);
   const [pagination, setPagination] = useState({
     page: 1,
     size: 5,
   })
   const [counts, setCounts] = useState<Record<TabKey, number>>({
-    all: 0,
-    active: 0,
-    inactive: 0,
-    cancelled: 0,
+    All: 0,
+    Active: 0,
+    Inactive: 0,
+    Cancelled: 0,
   })
+
+  const getStatusByTab = (tab: TabKey) => {
+    if (tab === 'All') return undefined;
+    return tab;
+  };
 
   const handleCopy = async (orderCode: string) => {
     try {
@@ -88,29 +96,41 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
     }
   }
 
+  const handlePauseClick = (id: string) => {
+    setSelectedOrderId(id);
+    setOpenPausedOrder(true);
+  }
+
   const fetchRecurringOrders = async() => {
     const start = Date.now();
+    const status = getStatusByTab(activeTab);
     try{
       setIsLoading(true)
 
       const params ={
         Page: pagination.page,
         PageSize: pagination.size,
-        isActive: activeTab === 'all' ? undefined : activeTab.charAt(0).toUpperCase() + activeTab.slice(1).toLowerCase(),
+        Status: status,
         Code: searchCode?.trim() || undefined,
       }
-      const res = await getListRecurringOrder(params);
-      if (res.success) {
-        setRecurringOrdersData(res.data)
+
+      const [resRecurringOrder, summaryRes] = await Promise.all([
+        getListRecurringOrder(params),
+        summaryRecurringOrder()
+      ])
+      const summaryData = summaryRes?.data;
+      if (resRecurringOrder.success && summaryRes.success) {
+        setRecurringOrdersData(resRecurringOrder.data)
         setPagination(prev => ({
           ...prev,
-          totalPage: res.data.totalPage 
+          totalPage: resRecurringOrder.data.totalPage 
         }))
-        setCounts(prev => ({
-          ...prev,
-          all: activeTab === 'all' ? res.data.total : prev.all,
-          [activeTab]: res.data.total
-        }))
+        setCounts({
+          All: summaryData?.all || 0,
+          Active: summaryData?.active || 0,
+          Inactive: summaryData?.inactive || 0,
+          Cancelled: summaryData?.cancelled || 0,
+        })
       }
     }catch(err:any){
       console.log(" error:", err);
@@ -147,14 +167,17 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
     )
   }
   return (
-    <div className="flex w-full h-full min-h-[60vh] flex-col px-4 pb-4 gap-4">
-      <div className="mb-4">
-        <RecurringOrderListTab
-          activeTab={activeTab}
-          onChange={handleTabChange}
-          // counts={counts}
-        />
-      </div>
+    <div className="flex w-full h-full align-center justify-center min-h-[40vh] flex-col px-4 pb-4 gap-4">
+      { recurringOrdersData?.items?.length > 0 && (
+        <div className="mb-4 w-full">
+          <RecurringOrderListTab
+            activeTab={activeTab}
+            onChange={handleTabChange}
+            counts={counts}
+          />
+        </div>
+      )}
+      
       
       <div className="relative flex  w-full flex-col gap-4">
         {isLoading && (
@@ -180,6 +203,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
               order={order}
               handleCopy={handleCopy}
               handleToggle={handleToggle}
+              handlePauseClick={handlePauseClick}
             />
           ))
         )}
@@ -192,6 +216,24 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
           onPageChange={handlePageChange}
         />
       )}
+      <DeleteModal  
+          isOpen={openPausedOrder} 
+          onClose={() => {
+            setOpenPausedOrder(false);
+            setSelectedOrderId(null);
+          }}
+          onConfirm={async () => {
+            if (selectedOrderId) {
+              await handleToggle(selectedOrderId);
+            }
+            setOpenPausedOrder(false);
+            setSelectedOrderId(null);
+          }}
+          title="Tạm dừng đơn hàng"
+          description="Bạn có chắc chắn muốn tạm dừng đơn định kỳ này?"
+          textCancel="Hủy"
+          textConfirm="Đồng ý"
+        />
     </div>
   )
 }

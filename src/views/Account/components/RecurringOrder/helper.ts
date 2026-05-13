@@ -32,7 +32,7 @@ export const getFormattedPreview = ({
     return 'Vui lòng cấu hình các tùy chọn bên trên để xem trước lịch trình'
   }
 
-  let text = 'Đơn hàng của bạn sẽ được tự động tạo và giao'
+  let text = 'Đơn hàng của bạn sẽ được tự động tạo'
 
   if (frequency === FrequencyEnum.Weekly) {
     const daysStr = theseDays.length > 0 ? formatScheduleDays(theseDays, frequency) : ''
