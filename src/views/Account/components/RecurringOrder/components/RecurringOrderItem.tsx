@@ -27,19 +27,32 @@ export const RecurringOrderItem = ({
   const router = useRouter()
   const isMobile = useIsMobile()
 
-  const statusUI = order.isActive
-    ? {
+  const getStatusUI = (isActive: boolean | null) => {
+    if (isActive === true) {
+      return {
         label: 'Đang hoạt động',
         color: 'text-[#10B981]',
         bg: 'bg-[#D1FAE5]',
         border: 'border-[#10B981]',
       }
-    : {
+    }
+    if (isActive === false) {
+      return {
         label: 'Không hoạt động',
         color: 'text-[#737373]',
         bg: 'bg-[#F5F5F5]',
         border: 'border-[#E5E5E5]',
       }
+    }
+    return {
+      label: 'Đã hủy',
+      color: 'text-[#EF4444]',
+      bg: 'bg-[#FEE2E2]',
+      border: 'border-[#EF4444]',
+    }
+  }
+
+  const statusUI = getStatusUI(order.isActive)
 
   return (
     <div className="flex flex-col rounded-[8px] border border-[#E5E5E5] p-4 bg-white transition-colors duration-300">
@@ -102,9 +115,9 @@ export const RecurringOrderItem = ({
           <p className="text-sm font-normal text-[#737373]">
             Sản phẩm: <span className="text-[#0A0A0A]">{order.productCount} sản phẩm</span>
           </p>
-          {/* <p className="text-sm font-normal text-[#737373]">
+          <p className="text-sm font-normal text-[#737373]">
             Lịch định kì: <span className="font-medium text-[#0A0A0A]">{buildScheduleMessage(order.scheduleConfig, order.frequency )}</span>
-          </p> */}
+          </p>
           <p className="text-sm font-normal text-[#737373]">
             Đơn đã tạo: <span className='font-medium text-[#0A0A0A]'>{order.totalOrdersCreated} đơn</span> 
           </p>
@@ -128,17 +141,17 @@ export const RecurringOrderItem = ({
         </div>
 
         <div className="mt-3 flex w-full flex-col items-stretch justify-end gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
-          {order.isActive  && (
+          {order.isActive === true && (
             <Button 
               onClick={() => handleToggle(order.id.toString())}
-            className="order-2 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
+            className="order-2 h-8 w-full rounded-[8px] border border-[#E5E5E5] bg-white px-4 py-2 text-center text-sm font-medium text-[#0A0A0A] hover:bg-gray-50 md:order-1 md:w-auto">
               Tạm dừng
             </Button>
           )}
-          {!order.isActive && (
+          {order.isActive === false && (
             <Button 
               onClick={() => handleToggle(order.id.toString())}
-            className="order-2 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
+            className="order-2 h-8 w-full rounded-[8px] bg-[#EB5E25] px-4 py-2 text-center text-sm font-medium text-[#FAFAFA] hover:bg-[#d9531e] md:order-1 md:w-auto">
               Tiếp tục
             </Button>
           )}

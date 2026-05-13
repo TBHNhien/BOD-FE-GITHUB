@@ -20,6 +20,11 @@ export enum DayEnum {
   SATURDAY = 'SATURDAY',
   SUNDAY = 'SUNDAY',
 }
+export enum StatusEnum {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  CANCELLED = 'CANCELLED',
+}
 
 export interface RecurringOrderItem {
   productId: number;
@@ -50,7 +55,8 @@ export interface RecurringOrder {
   cycleDescription: string;
   totalOrdersCreated: number;
   paymentMethod: string;
-  isActive: boolean;
+  isActive: boolean | null;
+  frequency: FrequencyEnum | null;
   status: string;
   scheduleConfig: ScheduleConfig | null
   lastExecutedTime: string | null;
@@ -134,7 +140,7 @@ export interface RecurringOrderDetails {
   cycleDescription: string;
   lastExecutedTime: string | null;
   createdTime: string;
-  invoice: any | null;
+  invoice: Invoice | null;
   deliveryMethodId: number | null;
 }
 

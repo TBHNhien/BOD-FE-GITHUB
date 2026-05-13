@@ -35,7 +35,7 @@ export default function RecurringOrderListTab(props: Props) {
 
     useEffect(() => {
         const checkScreen = () => {
-            setIsLargeScreen(window.innerWidth >= 1280);
+            setIsLargeScreen(window.innerWidth >= 768);
         };
 
         checkScreen();
@@ -127,7 +127,6 @@ export default function RecurringOrderListTab(props: Props) {
         return null;
 
     const shouldUseSwiper = !isLargeScreen;
-
     return (
         <div className="w-full min-w-0 overflow-hidden rounded-[12px] bg-[#F5F5F5] p-1">
             {shouldUseSwiper ? (
