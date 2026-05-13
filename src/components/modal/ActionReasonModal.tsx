@@ -70,7 +70,7 @@ export default function ActionReasonModal({
                       placeholder={placeholder}
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      className="resize-none"
+                      className="resize-none rounded-[8px] border-[#E5E5E5] text-[#0A0A0A] placeholder:text-[#737373] focus-visible:border-[#EB5E25] focus-visible:ring-1 focus-visible:ring-[#EB5E25] focus-visible:ring-offset-0"
                       rows={2}
                     />
                 </div>
