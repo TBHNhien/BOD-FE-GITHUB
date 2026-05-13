@@ -41,6 +41,7 @@ import Content37 from '@/views/Nutrition/NutritionPages/Content37'
 import Content38 from '@/views/Nutrition/NutritionPages/Content38'
 import Content39 from '@/views/Nutrition/NutritionPages/Content39'
 import Content40 from '@/views/Nutrition/NutritionPages/Content40'
+import Content41 from '@/views/Nutrition/NutritionPages/Content41'
 
 type PageProps = {
   params: {
@@ -513,7 +514,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'banh-trung-khoai-tay-voi-trung-pinky-egg': {
-    component: Content40, //41
+    component: Content41,
     seo: {
       title: 'Cách làm bánh trứng khoai tây (Tortilla) mềm mịn, béo thơm | Mebi Farm',
       description: 'Công thức làm bánh trứng khoai tây phong cách Tây Ban Nha đơn giản tại nhà. Bí quyết kết hợp trứng Pinky Egg giúp bánh kết dính đẹp, vàng óng và giàu dinh dưỡng.',
