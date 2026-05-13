@@ -188,7 +188,6 @@ const Content29 = () => {
                       label: 'Cholesterol',
                       ga: '101 miligam (mg)',
                       trung: '372mg',
-                      link: 'https://en.wikipedia.org/wiki/Cholesterol',
                     },
                     { label: 'Protein', ga: '31,1 g', trung: '12,56 g' },
                     {
@@ -227,16 +226,7 @@ const Content29 = () => {
                       className={index % 2 === 0 ? 'bg-white' : 'bg-orange-50'}
                     >
                       <td className="border-x-0 border-gray-300 p-2 font-medium md:p-3">
-                        {row.link ? (
-                          <a
-                            href={row.link}
-                            className="text-blue-600 underline"
-                          >
-                            {row.label}
-                          </a>
-                        ) : (
-                          row.label
-                        )}
+                        {row.label}
                       </td>
                       <td className="border-x-2 border-gray-300 p-2 text-center md:p-3">
                         {row.ga}
@@ -338,7 +328,7 @@ const Content29 = () => {
                       <td className="border-x-2 border-gray-300 p-2 text-center md:p-3">
                         {row.tyLe}
                       </td>
-                      <td className="p-2 md:p-3">{row.ghiChu}</td>
+                      <td className="p-2 text-left md:p-3">{row.ghiChu}</td>
                     </tr>
                   ))}
                 </tbody>
