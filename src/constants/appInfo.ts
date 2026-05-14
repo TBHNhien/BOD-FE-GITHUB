@@ -689,6 +689,11 @@ import nutri2Container56 from "@/public/images/content/nutrition/blog56/containe
 import nutri1Container57 from "@/public/images/content/nutrition/blog57/container1.webp";
 import nutri1Container60 from "@/public/images/content/nutrition/blog60/container1.webp";
 import nutri1Container61 from "@/public/images/content/nutrition/blog61/container1.webp";
+import nutri1Container88 from "@/public/images/content/nutrition/blog88/container1.webp";
+import nutri2Container88 from "@/public/images/content/nutrition/blog88/container2.webp";
+import nutri1Container89 from "@/public/images/content/nutrition/blog89/container1.webp";
+import nutri2Container89 from "@/public/images/content/nutrition/blog89/container2.webp";
+import nutri3Container89 from "@/public/images/content/nutrition/blog89/container3.webp";
 
 
 const color = "#FF8500";
@@ -1394,6 +1399,11 @@ const appImages = {
     nutri1Container60,
     nutri1Container61,
     
+    nutri1Container88,
+    nutri2Container88,
+    nutri1Container89,
+    nutri2Container89,
+    nutri3Container89,
 }
 
 const appVideo = {

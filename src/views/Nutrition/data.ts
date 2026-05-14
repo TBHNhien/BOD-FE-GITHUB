@@ -437,4 +437,18 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container61,
     slug: "5-dau-hieu-nhan-biet-trung-ga-bi-tiem-hoa-chat-hoac-bao-quan-lau",
   },
+  {
+    id: 88,
+    title: "Trứng xào nấm hương - Món ăn thơm ngon, thanh nhẹ dễ làm tại nhà",
+    description: "Trứng xào nấm hương là món ăn đơn giản, thơm ngon và dễ thực hiện. Khám phá cách làm trứng xào nấm hương mềm béo, đậm vị cho bữa cơm gia đình.",
+    image: appImages.nutri1Container88,
+    slug: "trung-xao-nam-huong-mon-an-thom-ngon-thanh-nhe-va-de-lam-tai-nha",
+  },
+  {
+    id: 89,
+    title: "Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm",
+    description: "Bánh tart trứng với lớp vỏ giòn nhẹ, nhân trứng sữa mềm mịn và béo thơm. Tham khảo cách làm bánh tart trứng đơn giản tại nhà cực dễ thành công.",
+    image: appImages.nutri1Container89,
+    slug: "banh-tart-trung-vo-gion-thom-nhan-mem-min-beo-ngay-de-lam",
+  },
 ];

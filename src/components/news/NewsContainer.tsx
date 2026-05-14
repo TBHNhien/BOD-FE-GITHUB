@@ -116,16 +116,16 @@ const NewsContainer = (props: Props) => {
                             {data.map((item) => (
                                 <Link
                                     href={buildItemHref(item.slug)}
-                                    className='p-4 border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
+                                    className='p-4  border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
                                     key={item.id}
                                 >
-                                    <div>
+                                    <div className='aspect-video'>
                                         <Image 
                                             src={item.image}
                                             alt='img-related'
                                             width={110}
                                             height={73}
-                                            className='rounded-[8px]'
+                                            className='rounded-[8px] h-full object-cover'
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>
