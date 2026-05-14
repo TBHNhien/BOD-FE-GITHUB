@@ -242,7 +242,7 @@ const MediaNews = () => {
                     </div>
 
                     <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                      <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
+                      <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
                         Quả Trứng Của Sự Tử Tế
                       </h3>
                       <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
@@ -273,7 +273,7 @@ const MediaNews = () => {
                       </div>
 
                       <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                        <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                        <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
                           {blog.title}
                         </h3>
                         <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
@@ -355,7 +355,7 @@ const MediaNews = () => {
                     </div>
 
                     <div className="flex flex-1 flex-col rounded-b-[8px] bg-white p-4">
-                      <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
+                      <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
                         Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp
                         Dẫn Khó Cưỡng
                       </h3>
@@ -386,7 +386,7 @@ const MediaNews = () => {
                       </div>
 
                       <div className="w-full p-4 lg:w-[54%]">
-                        <h3 className="ttext-sm truncate font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                        <h3 className="ttext-sm truncate font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
                           {blog.title}
                         </h3>
                         <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
