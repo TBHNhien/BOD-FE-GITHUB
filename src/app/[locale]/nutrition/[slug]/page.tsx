@@ -948,6 +948,322 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  'an-trung-co-the-ho-tro-dieu-tri-va-phong-ngua-nhung-benh-gi': {
+    component: Content60,  //67
+    seo: {
+      title: 'Tác dụng của trứng gà trong phòng ngừa và điều trị bệnh | Mebi Farm',
+      description: 'Trứng gà không chỉ bổ dưỡng mà còn hỗ trợ phòng bệnh tim mạch, Alzheimer, tiểu đường và gan nhiễm mỡ. Tìm hiểu cách ăn trứng khoa học để bảo vệ sức khỏe.',
+      keywords: [
+          'tác dụng của trứng gà', 
+          'ăn trứng phòng bệnh gì', 
+          'lợi ích của choline trong trứng', 
+          'trứng gà và bệnh tim mạch', 
+          'ăn trứng giảm cân', 
+          'thực phẩm bổ não'
+      ],
+    },
+  },
+  'trung-nguon-dinh-duong-quan-trong-doi-voi-nguoi-choi-the-thao': {
+    component: Content60,  //68
+    seo: {
+      title: 'Lợi ích của trứng đối với người tập gym và thể thao | Mebi Farm',
+      description: 'Trứng cung cấp protein hoàn chỉnh và axit amin thiết yếu giúp phục hồi cơ bắp hiệu quả. Tìm hiểu thực đơn dinh dưỡng từ trứng cho người chơi thể thao.',
+      keywords: [
+          'trứng gà cho người tập gym', 
+          'protein trong trứng gà', 
+          'phục hồi cơ bắp sau tập luyện', 
+          'dinh dưỡng thể thao', 
+          'ăn trứng có tăng cơ không', 
+          'trứng gà sạch cho vận động viên'
+      ],
+    },
+  },
+  'ho-an-trung-ga-duoc-khong-trung-ga-co-gay-dom-hoac-khien-ho-nang-hon-khong': {
+    component: Content60,  //69
+    seo: {
+      title: 'Bị ho có nên ăn trứng gà không? Giải đáp từ chuyên gia | Mebi Farm',
+      description: 'Nhiều người lo ngại ăn trứng gà gây đờm khi bị ho. Sự thật là trứng gà rất bổ dưỡng nếu biết cách chế biến. Xem ngay các món trứng tốt cho người đang bị ho.',
+      keywords: [
+          'bị ho ăn trứng gà được không', 
+          'ăn trứng gà có bị đờm không', 
+          'món ăn từ trứng cho người ho', 
+          'dinh dưỡng khi bị ho', 
+          'trứng gà sạch mebi farm', 
+          'kiêng gì khi bị ho'
+      ],
+    },
+  },
+  'lam-dep-voi-trung-ga-bi-quyet-tu-thien-nhien-cho-lan-da-va-mai-toc-khoe-dep': {
+    component: Content60,  //70
+    seo: {
+      title: 'Cách làm đẹp bằng trứng gà tại nhà hiệu quả nhất | Mebi Farm',
+      description: 'Tổng hợp các công thức mặt nạ trứng gà trị mụn, dưỡng trắng da và ủ tóc suôn mượt. Bí quyết làm đẹp an toàn, tiết kiệm từ trứng gà sạch Pinky Egg.',
+      keywords: [
+          'làm đẹp bằng trứng gà', 
+          'mặt nạ lòng trắng trứng', 
+          'trị mụn bằng trứng gà', 
+          'ủ tóc bằng trứng gà', 
+          'dưỡng da thiên nhiên', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'trung-ga-sach-thuc-don-an-kieng-giam-can-giai-phap-vua-ngon-vua-hieu-qua': {
+    component: Content60,  //71
+    seo: {
+      title: 'Thực đơn giảm cân với trứng gà sạch hiệu quả trong 7 ngày | Mebi Farm',
+      description: 'Cách ăn trứng gà để giảm cân mà không mệt mỏi. Gợi ý thực đơn ăn kiêng giàu protein, ít calo từ trứng gà sạch Pinky Egg giúp bạn giữ dáng thon gọn.',
+      keywords: [
+          'giảm cân bằng trứng gà', 
+          'thực đơn ăn kiêng với trứng', 
+          'ăn trứng gà có giảm cân không', 
+          'lượng calo trong trứng gà', 
+          'chế độ ăn protein giảm mỡ', 
+          'trứng gà sạch mebi farm'
+      ],
+    },
+  },
+  'loi-ich-lau-dai-khi-dung-trung-sach-dac-biet-doi-voi-tre-em': {
+    component: Content60,  //72
+    seo: {
+      title: 'Lợi ích của trứng gà sạch đối với sự phát triển của trẻ nhỏ | Mebi Farm',
+      description: 'Trứng gà sạch giúp trẻ tăng chỉ số IQ, phát triển chiều cao và tăng sức đề kháng. Tìm hiểu lý do mẹ nên chọn trứng gà không kháng sinh cho bé ăn dặm.',
+      keywords: [
+          'trứng gà sạch cho bé ăn dặm', 
+          'lợi ích của trứng với trẻ em', 
+          'phát triển trí não cho trẻ', 
+          'trứng gà không kháng sinh', 
+          'dinh dưỡng nhi khoa', 
+          'trứng gà sạch mebi farm'
+      ],
+    },
+  },
+  'tac-hai-cua-viec-an-trung-kem-chat-luong-ton-du-khang-sinh-nguy-hiem-hon-ban-nghi': {
+    component: Content60,  //73
+    seo: {
+      title: 'Tác hại của tồn dư kháng sinh trong trứng gà | Mebi Farm cảnh báo',
+      description: 'Ăn trứng gà kém chất lượng không chỉ gây ngộ độc mà còn dẫn đến tình trạng kháng kháng sinh nguy hiểm. Hãy bảo vệ gia đình bằng thực phẩm sạch chuẩn VietGAP.',
+      keywords: [
+          'tác hại của trứng gà bẩn', 
+          'tồn dư kháng sinh trong trứng', 
+          'kháng kháng sinh là gì', 
+          'vi khuẩn salmonella trong trứng', 
+          'tác hại thực phẩm bẩn với trẻ em', 
+          'mua trứng gà sạch ở đâu'
+      ],
+    },
+  },
+  'me-bau-nen-an-trung-gi': {
+    component: Content60,  //74
+    seo: {
+      title: 'Mẹ bầu nên ăn trứng gì tốt cho thai nhi? | Tư vấn dinh dưỡng Mebi Farm',
+      description: 'Chuyên gia giải đáp mẹ bầu nên ăn trứng gà hay trứng vịt, liều lượng ăn mỗi tuần và cách nhận biết trứng sạch không tồn dư kháng sinh cho phụ nữ mang thai.',
+      keywords: [
+          'mẹ bầu nên ăn trứng gì', 
+          'lợi ích của trứng gà với bà bầu', 
+          'bà bầu ăn bao nhiêu trứng một tuần', 
+          'trứng gà sạch cho phụ nữ mang thai', 
+          'dinh dưỡng thai kỳ', 
+          'trứng gà pinky egg'
+      ],
+    },
+  },
+  'co-nen-mua-trung-khong-ro-nguon-goc-ngoai-cho': {
+    component: Content60,  //75
+    seo: {
+      title: 'Nguy cơ từ trứng gà không rõ nguồn gốc ngoài chợ | Mebi Farm',
+      description: 'Phân tích lý do không nên mua trứng trôi nổi ngoài chợ. Cách nhận biết trứng kém chất lượng và tầm quan trọng của việc truy xuất nguồn gốc trứng gà sạch.',
+      keywords: [
+          'có nên mua trứng ngoài chợ', 
+          'nguy cơ trứng gà bẩn', 
+          'trứng gà ta thật và giả', 
+          'truy xuất nguồn gốc trứng gà', 
+          'vi khuẩn salmonella', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'bao-ve-suc-khoe-ca-nha-tu-nhung-qua-trung-an-toan': {
+    component: Content60,  //76
+    seo: {
+      title: 'Cách bảo vệ sức khỏe gia đình bằng trứng gà sạch an toàn | Mebi Farm',
+      description: 'Tại sao trứng gà sạch lại là nhu cầu cấp thiết hiện nay? Tìm hiểu bí quyết chọn trứng an toàn, giàu dinh dưỡng cho bữa cơm gia đình trọn vẹn.',
+      keywords: [
+          'bảo vệ sức khỏe bằng thực phẩm sạch', 
+          'lợi ích của trứng gà an toàn', 
+          'cách chọn trứng gà tươi', 
+          'trứng gà giàu omega-3', 
+          'trứng gà sạch pinky egg', 
+          'thực phẩm an toàn cho gia đình'
+      ],
+    },
+  },
+  'canh-bao-nhung-nguy-co-khi-su-dung-trung-ga-khong-ro-nguon-goc': {
+    component: Content60,  //77
+    seo: {
+      title: 'Cảnh báo nguy cơ từ trứng gà không rõ nguồn gốc | Mebi Farm',
+      description: 'Đừng chủ quan với trứng gà không nhãn mác. Cảnh báo rủi ro nhiễm khuẩn Salmonella, tồn dư hormone tăng trưởng và cách lựa chọn trứng gà sạch an toàn.',
+      keywords: [
+          'nguy cơ trứng gà không rõ nguồn gốc', 
+          'vi khuẩn salmonella trong trứng', 
+          'tồn dư kháng sinh ở thực phẩm', 
+          'nhận biết trứng gà giả', 
+          'trứng gà sạch pinky egg', 
+          'an toàn thực phẩm gia đình'
+      ],
+    },
+  },
+  'meo-bao-quan-trung-ga-sach-dung-cach-dung-vo-tinh-lam-hong-trung': {
+    component: Content60,  //78
+    seo: {
+      title: 'Cách bảo quản trứng gà tươi lâu đúng chuẩn chuyên gia | Mebi Farm',
+      description: 'Hướng dẫn bảo quản trứng gà sạch trong tủ lạnh và nhiệt độ phòng. Tại sao không nên rửa trứng? Bí quyết giữ trứng Pinky Egg tươi ngon đến 45 ngày.',
+      keywords: [
+          'cách bảo quản trứng gà', 
+          'có nên rửa trứng trước khi cất', 
+          'bảo quản trứng trong tủ lạnh bao lâu', 
+          'lớp màng bloom của trứng', 
+          'mẹo giữ trứng tươi lâu', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'tai-tao-nen-dung-trung-ga-sach-cho-bua-an-hang-ngay': {
+    component: Content60,  //79
+    seo: {
+      title: 'Lợi ích của việc dùng trứng gà sạch mỗi ngày | Mebi Farm',
+      description: 'Tại sao nên chọn trứng gà sạch thay vì trứng thông thường? Tìm hiểu giá trị dinh dưỡng vượt trội và sự an toàn tuyệt đối cho trẻ nhỏ, người già từ trứng gà Pinky Egg.',
+      keywords: [
+          'tại sao nên dùng trứng gà sạch', 
+          'lợi ích trứng gà sạch hằng ngày', 
+          'trứng gà không hormone tăng trưởng', 
+          'dinh dưỡng trong trứng gà sạch', 
+          'trứng gà cho người già và trẻ nhỏ', 
+          'trứng gà tươi pinky egg'
+      ],
+    },
+  },
+  'trung-ga-pinky-nguoi-ban-dong-hanh-ly-tuong-trong-che-do-eat-clean-va-giam-can': {
+    component: Content60,  //80
+    seo: {
+      title: 'Eat Clean và giảm cân hiệu quả với trứng gà sạch Pinky | Mebi Farm',
+      description: 'Trứng gà Pinky là lựa chọn số 1 cho chế độ Eat Clean. Hàm lượng protein cao, ít calo giúp no lâu, giữ cơ và hỗ trợ giảm cân an toàn, lành mạnh.',
+      keywords: [
+          'trứng gà giảm cân', 
+          'thực đơn eat clean với trứng', 
+          'lợi ích trứng gà pinky cho gymers', 
+          'protein trong trứng gà sạch', 
+          'giảm mỡ bụng với trứng gà', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'nhung-hieu-lam-pho-bien-ve-trung-ga-su-that-ban-nen-biet': {
+    component: Content60,  //81
+    seo: {
+      title: 'Sự thật về các hiểu lầm khi ăn trứng gà | Mebi Farm',
+      description: 'Giải mã 10 hiểu lầm phổ biến về trứng gà: từ cách luộc trứng, bảo quản đến các thực phẩm kỵ nhau. Hướng dẫn ăn trứng gà khoa học cho sức khỏe.',
+      keywords: [
+          'hiểu lầm về trứng gà', 
+          'ăn trứng sống có tốt không', 
+          'trứng gà kỵ gì', 
+          'cách luộc trứng gà đúng cách', 
+          'đốm máu trong trứng gà', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'tong-hop-10-mon-ngon-tu-trung-ga-de-lam-an-mai-chang-ngan': {
+    component: Content60,  //82
+    seo: {
+      title: 'Top 10 món ngon từ trứng gà dễ làm tại nhà | Mebi Farm',
+      description: 'Khám phá cách chế biến 10 món ăn hấp dẫn từ trứng gà: trứng cuộn rau củ, salad trứng, cơm chiên trứng và nhiều hơn thế. Công thức đơn giản cho bữa cơm gia đình.',
+      keywords: [
+          'món ngon từ trứng gà', 
+          'công thức nấu trứng gà đơn giản', 
+          'cách làm trứng gà nướng tại nhà', 
+          'trứng cuộn rau củ', 
+          'canh cà chua trứng gà', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'an-trung-moi-ngay-dieu-gi-xay-ra-voi-co-the': {
+    component: Content60,  //83
+    seo: {
+      title: 'Lợi ích và lưu ý khi ăn trứng gà mỗi ngày | Mebi Farm',
+      description: 'Ăn trứng mỗi ngày có tốt không? Tìm hiểu tác động của trứng gà đến cơ bắp, cân nặng và nồng độ cholesterol. Bảng thành phần dinh dưỡng chuẩn của một quả trứng.',
+      keywords: [
+          'ăn trứng mỗi ngày có tốt không', 
+          'tác dụng của trứng gà với cơ bắp', 
+          'ăn trứng gà giảm cân', 
+          'cholesterol trong trứng gà', 
+          'dinh dưỡng một quả trứng gà', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  '9-loi-ich-bat-ngo-khi-an-trung-vao-buoi-sang': {
+    component: Content60,  //84
+    seo: {
+      title: 'Lợi ích của việc ăn trứng gà vào bữa sáng | Mebi Farm',
+      description: 'Khám phá 9 lợi ích sức khỏe tuyệt vời khi ăn trứng gà buổi sáng: tốt cho não bộ, thị lực, hỗ trợ giảm cân và bảo vệ gan. Thực phẩm hoàn hảo cho cả gia đình.',
+      keywords: [
+          'lợi ích ăn trứng buổi sáng', 
+          'ăn trứng gà có tốt cho gan không', 
+          'ăn trứng gà đẹp da', 
+          'tăng cường thị lực với trứng gà', 
+          'bữa sáng dinh dưỡng với trứng', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'loi-ich-cua-trung-ga-sieu-thuc-pham-cho-suc-khoe': {
+    component: Content60,  //85
+    seo: {
+      title: 'Lợi ích của trứng gà - Siêu thực phẩm cho sức khỏe | Mebi Farm',
+      description: 'Trứng gà chứa protein chất lượng cao, Omega-3 và vitamin thiết yếu. Tìm hiểu 6 lợi ích tuyệt vời của trứng gà đối với mắt, não bộ và hệ tim mạch.',
+      keywords: [
+          'lợi ích của trứng gà', 
+          'dinh dưỡng trong trứng gà', 
+          'trứng gà giàu omega-3', 
+          'ăn trứng gà có tốt không', 
+          'siêu thực phẩm trứng gà', 
+          'trứng gà sạch pinky egg'
+      ],
+    },
+  },
+  'trung-pinky-nho-be-nhung-day-dinh-duong': {
+    component: Content60,  //86
+    seo: {
+      title: 'Dinh dưỡng trong trứng Pinky: Axit amin và khoáng chất | Mebi Farm',
+      description: 'Tìm hiểu chi tiết các thành phần quý giá trong trứng Pinky như Crôm, Lysin, Tryptophan và bộ ba Isoleucin - Leucin - Valin giúp bảo vệ sức khỏe toàn diện.',
+      keywords: [
+          'dinh dưỡng trứng pinky', 
+          'axit amin thiết yếu trong trứng gà', 
+          'tác dụng của lysin trong trứng', 
+          'trứng gà cho người tiểu đường', 
+          'giải độc gan bằng methionin', 
+          'trứng gà sạch mebi farm'
+      ],
+    },
+  },
+  'phat-hien-tin-vui-cho-nhung-nguoi-thich-an-trung': {
+    component: Content60,  //87
+
+    seo: {
+      title: 'Nghiên cứu mới: Ăn 2 quả trứng mỗi ngày giúp giảm cholesterol | Mebi Farm',
+      description: 'Tin vui y khoa: Trứng không có hại cho tim như quan niệm cũ. Khám phá nghiên cứu giải oan cho trứng gà và tác động thực sự của nó đến mức cholesterol LDL.',
+      keywords: [
+          'nghiên cứu mới về trứng gà', 
+          'ăn trứng gà có tăng cholesterol không', 
+          'giảm cholesterol xấu bằng trứng gà', 
+          'lợi ích của trứng với tim mạch', 
+          'trứng gà sạch mebi farm', 
+          'pinky egg'
+      ],
+    },
+  },
   'trung-xao-nam-huong-mon-an-thom-ngon-thanh-nhe-va-de-lam-tai-nha': {
     component: Content88,
     seo: {
