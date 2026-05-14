@@ -27,6 +27,7 @@ import Content22 from '@/views/Nutrition/NutritionPages/Content22'
 import Content23 from '@/views/Nutrition/NutritionPages/Content23'
 import Content24 from '@/views/Nutrition/NutritionPages/Content24'
 import Content25 from '@/views/Nutrition/NutritionPages/Content25'
+import Content26 from '@/views/Nutrition/NutritionPages/Content26'
 import Content27 from '@/views/Nutrition/NutritionPages/Content27'
 import Content28 from '@/views/Nutrition/NutritionPages/Content28'
 import Content29 from '@/views/Nutrition/NutritionPages/Content29'
@@ -57,6 +58,11 @@ import Content53 from '@/views/Nutrition/NutritionPages/Content53'
 import Content54 from '@/views/Nutrition/NutritionPages/Content54'
 import Content55 from '@/views/Nutrition/NutritionPages/Content55'
 import Content56 from '@/views/Nutrition/NutritionPages/Content56'
+import Content57 from '@/views/Nutrition/NutritionPages/Content57'
+import Content58 from '@/views/Nutrition/NutritionPages/Content58'
+import Content59 from '@/views/Nutrition/NutritionPages/Content59'
+import Content60 from '@/views/Nutrition/NutritionPages/Content60'
+import Content61 from '@/views/Nutrition/NutritionPages/Content61'
 
 type PageProps = {
   params: {
@@ -302,7 +308,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'vi-sao-mau-long-do-trung-khac-nhau': {
-    component: Content27,
+    component: Content26,
     seo: {
       title: 'Tại sao lòng đỏ trứng gà có màu khác nhau? | Mebi Farm',
       description: 'Tìm hiểu sự thật về màu sắc lòng đỏ trứng gà. Lòng đỏ đậm có tốt hơn lòng đỏ nhạt? Khám phá chế độ dinh dưỡng carotenoid giúp trứng Pinky Egg giàu vi chất cho mắt.',
@@ -765,6 +771,81 @@ const routeConfig: Record<string, RouteItem> = {
           'lượng trứng ăn mỗi tuần', 
           'lưu ý khi ăn trứng gà', 
           'trứng gà pinky egg'
+      ],
+    },
+  },
+  'calcium-vitamin-d-from-eggs-strengthen-the-bones-every-day': {
+    component: Content57,
+    seo: {
+      title: 'How Eggs Support Bone Health: Vitamin D & Calcium Absorption | Mebi Farm',
+      description: 'Learn why eggs are essential for strong bones. Explore the benefits of Vitamin D, K2, and phosphorus in clean eggs for children’s height and elderly bone density.',
+      keywords: [
+          'vitamin D in eggs', 
+          'eggs for bone health', 
+          'calcium absorption from eggs', 
+          'prevent osteoporosis with eggs', 
+          'clean eggs benefits', 
+          'pinky egg nutrition'
+      ],
+    },
+  },
+  'top-7-ly-do-nen-an-trung-ga-sach-moi-ngay': {
+    component: Content58,
+    seo: {
+      title: '7 lợi ích của trứng gà sạch đối với sức khỏe | Mebi Farm',
+      description: 'Tại sao nên ăn trứng gà sạch mỗi ngày? Tổng hợp 7 lý do khoa học về giá trị dinh dưỡng của trứng gà trong việc bảo vệ tim mạch, não bộ và làm đẹp da tóc.',
+      keywords: [
+          'lợi ích của trứng gà sạch', 
+          'ăn trứng gà có tác dụng gì', 
+          'dinh dưỡng trong trứng gà', 
+          'trứng gà sạch mebi farm', 
+          'ăn trứng giảm cân', 
+          'nguồn protein hoàn chỉnh'
+      ],
+    },
+  },
+  'khi-tre-nho-duoc-hoc-ve-trung-sach-bai-hoc-nho-y-nghia-lon': {
+    component: Content59,
+    seo: {
+      title: 'Giáo dục trẻ em về thực phẩm sạch qua quả trứng | Mebi Farm',
+      description: 'Dạy trẻ về nguồn gốc trứng gà sạch giúp hình thành ý thức sống xanh và trân trọng thực phẩm. Khám phá phương pháp giáo dục con trẻ qua những điều giản dị hàng ngày.',
+      keywords: [
+          'dạy trẻ về thực phẩm sạch', 
+          'giáo dục trẻ em sống xanh', 
+          'nguồn gốc trứng gà sạch', 
+          'bài học cho trẻ từ thiên nhiên', 
+          'trứng gà sạch cho bé', 
+          'nuôi dưỡng tâm hồn trẻ thơ'
+      ],
+    },
+  },
+  'lam-do-thu-cong-tu-vo-trung': {
+    component: Content60,
+    seo: {
+      title: 'Cách tái chế vỏ trứng làm phân bón và đồ thủ công | Mebi Farm',
+      description: 'Hướng dẫn tận dụng vỏ trứng làm phân bón hữu cơ, đồ trang trí và viên tẩy rửa tự nhiên. Giải pháp sống xanh (Zero Waste) đơn giản cho gia đình bạn.',
+      keywords: [
+          'tái chế vỏ trứng', 
+          'làm phân bón từ vỏ trứng', 
+          'đồ thủ công từ vỏ trứng', 
+          'sống xanh zero waste', 
+          'mẹo vặt nhà bếp', 
+          'trứng gà sạch mebi farm'
+      ],
+    },
+  },
+  '5-dau-hieu-nhan-biet-trung-ga-bi-tiem-hoa-chat-hoac-bao-quan-lau': {
+    component: Content61,
+    seo: {
+      title: 'Cách nhận biết trứng gà sạch và trứng gà hóa chất | Mebi Farm',
+      description: 'Hướng dẫn chi tiết 5 cách phân biệt trứng gà tươi sạch với trứng để lâu hoặc bị xử lý hóa chất. Mẹo chọn trứng gà ngon, an toàn cho sức khỏe gia đình.',
+      keywords: [
+          'nhận biết trứng gà hóa chất', 
+          'cách chọn trứng gà sạch', 
+          'thử trứng bằng nước', 
+          'trứng gà tươi mebi farm', 
+          'phân biệt trứng gà thật giả', 
+          'an toàn thực phẩm'
       ],
     },
   },

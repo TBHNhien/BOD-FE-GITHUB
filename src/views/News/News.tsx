@@ -62,7 +62,7 @@ const BlogCard = ({
         />
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:hover:text-[#EB5E25]">
+        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
           {blog.title}
         </h3>
         <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
@@ -287,7 +287,7 @@ const News = () => {
                       </div>
 
                       <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                        <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8">
+                        <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
                           Quả Trứng Của Sự Tử Tế
                         </h3>
                         <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
@@ -318,7 +318,7 @@ const News = () => {
                         </div>
 
                         <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                          <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-2xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                          <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
                             {blog.title}
                           </h3>
                           <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
