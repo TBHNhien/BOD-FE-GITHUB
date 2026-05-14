@@ -58,7 +58,7 @@ const ProductOrder = ({ items }: Props) => {
                                 )}
                             </div>
 
-                            <span className="text-base font-bold text-[#EB5E25] whitespace-nowrap self-start">
+                            <span className="text-base font-bold text-[#EB5E25] whitespace-nowrap self-center">
                                 {formatPrice(lineTotal)}
                             </span>
                         </div>

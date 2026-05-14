@@ -153,6 +153,7 @@ import backButton from "@/public/images/icon/back-button.png";
 import iconCopy from "@/public/images/icon/iconCopy.png";
 import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
+import shippingCart from "@/public/images/icon/cart/shippingCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
@@ -923,6 +924,7 @@ const appImages = {
     bannerBlog5,
     backButton,
     userCart,
+    shippingCart,
     mapCart,
     phoneCart,
     bannerBlog11,
