@@ -257,7 +257,7 @@ const RecurringOrders = () => {
 
   return (
     <>
-      <div className="flex flex-col  rounded-md bg-white">
+      <div className="flex flex-col  rounded-md bg-white h-full">
         <div className="md:h-[52px] flex flex-col md:flex-row md:justify-between md:items-center border-b border-[#E5E5E5] p-4">
           <h3 className="text-base font-bold text-[#0A0A0A]">Đơn hàng định kỳ</h3>
           <div className="h-[40px] w-full md:w-[298px] rounded-[8px] border border-[#E5E5E5] px-3 flex items-center bg-white transition-all focus-within:border-[#EB5E25] focus-within:ring-[3px] focus-within:ring-[#FDDDC9] md:rounded-[8px]">
