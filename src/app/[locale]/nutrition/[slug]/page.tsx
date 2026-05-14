@@ -67,6 +67,12 @@ import Content61 from '@/views/Nutrition/NutritionPages/Content61'
 
 import Content88 from '@/views/Nutrition/NutritionPages/Content88'
 import Content89 from '@/views/Nutrition/NutritionPages/Content89'
+import Content62 from '@/views/Nutrition/NutritionPages/Content62'
+import Content63 from '@/views/Nutrition/NutritionPages/Content63'
+import Content64 from '@/views/Nutrition/NutritionPages/Content64'
+import Content65 from '@/views/Nutrition/NutritionPages/Content65'
+import Content66 from '@/views/Nutrition/NutritionPages/Content66'
+
 type PageProps = {
   params: {
     slug: string
@@ -867,6 +873,81 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  '1-tuan-nen-an-may-qua-trung-su-that-ve-trung-ma-ban-can-biet':{
+    component: Content62,
+    seo: {
+      title: '1 Tuần Nên Ăn Mấy Quả Trứng? Sự Thật Về Trứng Mà Bạn Cần Biết | Mebi Farm',
+      description: 'Khám phá sự thật về trứng và tìm câu trả lời cho câu hỏi: 1 tuần nên ăn mấy quả trứng? Hướng dẫn ăn trứng đúng cách để tối ưu dinh dưỡng và sức khỏe.',
+      keywords: [
+          'ăn bao nhiêu trứng mỗi tuần', 
+          'ăn trứng có tốt không', 
+          'lợi ích của trứng gà',
+          'trứng gà sạch mebi farm',
+          'dinh dưỡng từ trứng gà', 
+          'ăn trứng hàng ngày'
+      ],
+    }
+  },
+  'nhung-dieu-khong-phai-ai-cung-biet-ve-trung-ga-sach': {
+    component: Content63,
+    seo: {
+      title: 'Những Điều Không Phải Ai Cũng Biết Về Trứng Gà Sạch | Mebi Farm',
+      description: 'Thế nào mới là trứng gà sạch? Mua trứng gà sạch ở đâu an toàn? Tìm hiểu sự thật đằng sau quy trình chăn nuôi gà ta thả vườn và tiêu chuẩn đánh giá trứng gà sạch chuẩn khoa học.',
+      keywords: [
+          'trứng gà sạch',
+          'trứng gà ta',
+          'trứng gà thả vườn',
+          'trứng gà sạch mebi farm',
+          'trứng gà hữu cơ',
+          'mua trứng gà sạch'
+      ],
+    }
+  },
+  'trung-thuc-pham-vang-cho-suc-khoe-me-bau-va-thai-nhi': {
+    component: Content64,
+    seo: {
+      title: 'Trứng – Thực Phẩm Vàng Cho Sức Khỏe Mẹ Bầu Và Thai Nhi | Mebi Farm',
+      description: 'Trứng gà chứa nhiều protein, vitamin và khoáng chất thiết yếu cho thai kỳ. Tìm hiểu lợi ích dinh dưỡng của trứng đối với sự phát triển của thai nhi và cách chọn trứng sạch cho mẹ bầu.',
+      keywords: [
+          'trứng cho mẹ bầu', 
+          'dinh dưỡng thai kỳ', 
+          'trứng gà sạch', 
+          'trứng gà Pinky Egg', 
+          'lợi ích của trứng', 
+          'thai nhi phát triển'
+      ],
+    },
+  },
+  'canxi-vitamin-d-tu-trung-giup-xuong-chac-khoe-moi-ngay': {
+    component: Content65,
+    seo: {
+      title: 'Canxi & Vitamin D từ trứng – Lợi ích giúp xương chắc khỏe mỗi ngày | Mebi Farm',
+      description: 'Trứng gà chứa canxi và vitamin D giúp xương chắc khỏe. Khám phá lợi ích dinh dưỡng của trứng đối với sức khỏe xương khớp, đặc biệt tốt cho người cao tuổi và phụ nữ mang thai.',
+      keywords: [
+          'canxi từ trứng', 
+          'vitamin D từ trứng', 
+          'trứng gà sạch', 
+          'Pinky Egg', 
+          'lợi ích của trứng', 
+          'xương chắc khỏe'
+      ],
+    },
+  },
+  'bo-sung-dha-choline-tu-trung-cho-be-yeu-phat-trien-tri-nao': {
+    component: Content66,
+    seo: {
+      title: 'Bổ sung DHA, Choline từ trứng cho bé yêu phát triển trí não | Mebi Farm',
+      description: 'Trứng gà chứa DHA và Choline, dưỡng chất vàng giúp phát triển trí não và thị lực cho bé. Tìm hiểu lợi ích dinh dưỡng của trứng và cách chọn trứng sạch an toàn cho bé.',
+      keywords: [
+          'bổ sung DHA cho bé',
+          'choline cho bé',
+          'trứng gà sạch',
+          'trứng gà pinky egg',
+          'lợi ích của trứng',
+          'trí não trẻ phát triển'
+      ],
+    },
+  },
   'trung-xao-nam-huong-mon-an-thom-ngon-thanh-nhe-va-de-lam-tai-nha': {
     component: Content88,
     seo: {
@@ -894,6 +975,20 @@ const routeConfig: Record<string, RouteItem> = {
           'nhân bánh tart trứng mịn',
           'trứng gà pinky egg',
           'làm bánh tại nhà'
+      ],
+    },
+  },
+  'sup-trung-pinky-egg-mon-an-nong-hoi-nhe-bung-cho-ca-gia-dinh': {
+    component: Content90,
+    seo: {
+      title: 'Súp trứng Pinky Egg - Món ăn nóng hổi, nhẹ bụng cho cả gia đình',
+      description: 'Súp trứng Pinky Egg là món ăn bổ dưỡng, thơm ngon và dễ thực hiện. Khám phá cách làm súp trứng Pinky Egg mềm béo, đậm vị cho bữa cơm gia đình.',
+      keywords: [
+          'súp trứng pinky egg', 
+          'món ăn dễ làm', 
+          'dinh dưỡng từ trứng gà', 
+          'trứng gà pinky egg', 
+          'bữa ăn gia đình'
       ],
     },
   },
