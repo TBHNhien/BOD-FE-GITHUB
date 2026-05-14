@@ -13,7 +13,7 @@ const Content64 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
 
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 20)
+    const randomData = getRandomBlogs(blogMockDataNutrition, 64)
     setSuggestedBlogs(randomData)
   }, [])
 

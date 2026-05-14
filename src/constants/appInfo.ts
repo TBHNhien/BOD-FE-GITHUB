@@ -699,6 +699,7 @@ import nutri2Container88 from "@/public/images/content/nutrition/blog88/containe
 import nutri1Container89 from "@/public/images/content/nutrition/blog89/container1.webp";
 import nutri2Container89 from "@/public/images/content/nutrition/blog89/container2.webp";
 import nutri3Container89 from "@/public/images/content/nutrition/blog89/container3.webp";
+import nutri2Container69 from "@/public/images/content/nutrition/blog69/container2.webp";
 
 
 const color = "#FF8500";
@@ -1413,6 +1414,7 @@ const appImages = {
     nutri1Container89,
     nutri2Container89,
     nutri3Container89,
+    nutri2Container69,
 }
 
 const appVideo = {

@@ -72,6 +72,13 @@ import Content63 from '@/views/Nutrition/NutritionPages/Content63'
 import Content64 from '@/views/Nutrition/NutritionPages/Content64'
 import Content65 from '@/views/Nutrition/NutritionPages/Content65'
 import Content66 from '@/views/Nutrition/NutritionPages/Content66'
+import Content67 from '@/views/Nutrition/NutritionPages/Content67'
+import Content68 from '@/views/Nutrition/NutritionPages/Content68'
+import Content69 from '@/views/Nutrition/NutritionPages/Content69'
+import Content70 from '@/views/Nutrition/NutritionPages/Content70'
+import Content71 from '@/views/Nutrition/NutritionPages/Content71'
+import Content72 from '@/views/Nutrition/NutritionPages/Content72'
+import Content73 from '@/views/Nutrition/NutritionPages/Content73'
 
 type PageProps = {
   params: {
@@ -949,7 +956,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'an-trung-co-the-ho-tro-dieu-tri-va-phong-ngua-nhung-benh-gi': {
-    component: Content60,  //67
+    component: Content67,
     seo: {
       title: 'Tác dụng của trứng gà trong phòng ngừa và điều trị bệnh | Mebi Farm',
       description: 'Trứng gà không chỉ bổ dưỡng mà còn hỗ trợ phòng bệnh tim mạch, Alzheimer, tiểu đường và gan nhiễm mỡ. Tìm hiểu cách ăn trứng khoa học để bảo vệ sức khỏe.',
@@ -964,7 +971,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-nguon-dinh-duong-quan-trong-doi-voi-nguoi-choi-the-thao': {
-    component: Content60,  //68
+    component: Content68,
     seo: {
       title: 'Lợi ích của trứng đối với người tập gym và thể thao | Mebi Farm',
       description: 'Trứng cung cấp protein hoàn chỉnh và axit amin thiết yếu giúp phục hồi cơ bắp hiệu quả. Tìm hiểu thực đơn dinh dưỡng từ trứng cho người chơi thể thao.',
@@ -979,7 +986,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'ho-an-trung-ga-duoc-khong-trung-ga-co-gay-dom-hoac-khien-ho-nang-hon-khong': {
-    component: Content60,  //69
+    component: Content69,
     seo: {
       title: 'Bị ho có nên ăn trứng gà không? Giải đáp từ chuyên gia | Mebi Farm',
       description: 'Nhiều người lo ngại ăn trứng gà gây đờm khi bị ho. Sự thật là trứng gà rất bổ dưỡng nếu biết cách chế biến. Xem ngay các món trứng tốt cho người đang bị ho.',
@@ -994,7 +1001,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'lam-dep-voi-trung-ga-bi-quyet-tu-thien-nhien-cho-lan-da-va-mai-toc-khoe-dep': {
-    component: Content60,  //70
+    component: Content70,
     seo: {
       title: 'Cách làm đẹp bằng trứng gà tại nhà hiệu quả nhất | Mebi Farm',
       description: 'Tổng hợp các công thức mặt nạ trứng gà trị mụn, dưỡng trắng da và ủ tóc suôn mượt. Bí quyết làm đẹp an toàn, tiết kiệm từ trứng gà sạch Pinky Egg.',
@@ -1009,7 +1016,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ga-sach-thuc-don-an-kieng-giam-can-giai-phap-vua-ngon-vua-hieu-qua': {
-    component: Content60,  //71
+    component: Content71,
     seo: {
       title: 'Thực đơn giảm cân với trứng gà sạch hiệu quả trong 7 ngày | Mebi Farm',
       description: 'Cách ăn trứng gà để giảm cân mà không mệt mỏi. Gợi ý thực đơn ăn kiêng giàu protein, ít calo từ trứng gà sạch Pinky Egg giúp bạn giữ dáng thon gọn.',
@@ -1024,7 +1031,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'loi-ich-lau-dai-khi-dung-trung-sach-dac-biet-doi-voi-tre-em': {
-    component: Content60,  //72
+    component: Content72,
     seo: {
       title: 'Lợi ích của trứng gà sạch đối với sự phát triển của trẻ nhỏ | Mebi Farm',
       description: 'Trứng gà sạch giúp trẻ tăng chỉ số IQ, phát triển chiều cao và tăng sức đề kháng. Tìm hiểu lý do mẹ nên chọn trứng gà không kháng sinh cho bé ăn dặm.',
@@ -1039,7 +1046,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'tac-hai-cua-viec-an-trung-kem-chat-luong-ton-du-khang-sinh-nguy-hiem-hon-ban-nghi': {
-    component: Content60,  //73
+    component: Content73,
     seo: {
       title: 'Tác hại của tồn dư kháng sinh trong trứng gà | Mebi Farm cảnh báo',
       description: 'Ăn trứng gà kém chất lượng không chỉ gây ngộ độc mà còn dẫn đến tình trạng kháng kháng sinh nguy hiểm. Hãy bảo vệ gia đình bằng thực phẩm sạch chuẩn VietGAP.',
