@@ -58,6 +58,7 @@ import Content53 from '@/views/Nutrition/NutritionPages/Content53'
 import Content54 from '@/views/Nutrition/NutritionPages/Content54'
 import Content55 from '@/views/Nutrition/NutritionPages/Content55'
 import Content56 from '@/views/Nutrition/NutritionPages/Content56'
+import Content90 from '@/views/Nutrition/NutritionPages/Content90'
 import Content57 from '@/views/Nutrition/NutritionPages/Content57'
 import Content58 from '@/views/Nutrition/NutritionPages/Content58'
 import Content59 from '@/views/Nutrition/NutritionPages/Content59'
@@ -775,6 +776,21 @@ const routeConfig: Record<string, RouteItem> = {
           'trứng gà pinky egg'
       ],
     },
+  },
+  'cach-nau-sup-trung-pinky-egg-thom-ngon-tai-nha' :{
+    component: Content90,
+    seo: {
+      title: 'Cách nấu súp trứng gà Pinky Egg thơm ngon tại nhà | Mebi Farm',
+      description: 'Hướng dẫn chi tiết cách nấu súp trứng gà đơn giản, bổ dưỡng với trứng Pinky Egg. Công thức kết hợp rau củ tươi ngon tạo nên món súp thơm lừng, dễ ăn cho cả gia đình.',
+      keywords: [
+          'cách nấu súp trứng gà', 
+          'súp trứng gà pinky egg',
+          'món súp bổ dưỡng',
+          'công thức súp trứng gà', 
+          'món ngon từ trứng gà',
+          'dinh dưỡng từ trứng gà'
+      ],
+    }
   },
   'calcium-vitamin-d-from-eggs-strengthen-the-bones-every-day': {
     component: Content57,

@@ -686,6 +686,8 @@ import nutri4Container54 from "@/public/images/content/nutrition/blog54/containe
 import nutri1Container55 from "@/public/images/content/nutrition/blog55/container1.webp";
 import nutri1Container56 from "@/public/images/content/nutrition/blog56/container1.webp";
 import nutri2Container56 from "@/public/images/content/nutrition/blog56/container2.webp";
+import nutri1Container90 from "@/public/images/content/nutrition/blog90/container1.webp";
+import nutri2Container90 from "@/public/images/content/nutrition/blog90/container2.webp";
 import nutri1Container57 from "@/public/images/content/nutrition/blog57/container1.webp";
 import nutri1Container60 from "@/public/images/content/nutrition/blog60/container1.webp";
 import nutri1Container61 from "@/public/images/content/nutrition/blog61/container1.webp";
@@ -1394,6 +1396,8 @@ const appImages = {
     nutri4Container54,
     nutri1Container55,
     nutri1Container56,
+    nutri1Container90,
+    nutri2Container90,
     nutri2Container56,
     nutri1Container57,
     nutri1Container60,
