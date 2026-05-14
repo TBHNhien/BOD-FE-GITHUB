@@ -64,6 +64,8 @@ import Content59 from '@/views/Nutrition/NutritionPages/Content59'
 import Content60 from '@/views/Nutrition/NutritionPages/Content60'
 import Content61 from '@/views/Nutrition/NutritionPages/Content61'
 
+import Content88 from '@/views/Nutrition/NutritionPages/Content88'
+import Content89 from '@/views/Nutrition/NutritionPages/Content89'
 type PageProps = {
   params: {
     slug: string
@@ -846,6 +848,36 @@ const routeConfig: Record<string, RouteItem> = {
           'trứng gà tươi mebi farm', 
           'phân biệt trứng gà thật giả', 
           'an toàn thực phẩm'
+      ],
+    },
+  },
+  'trung-xao-nam-huong-mon-an-thom-ngon-thanh-nhe-va-de-lam-tai-nha': {
+    component: Content88,
+    seo: {
+      title: 'Trứng xào nấm hương - Món ăn thơm ngon, thanh nhẹ dễ làm tại nhà',
+      description: 'Trứng xào nấm hương là món ăn đơn giản, thơm ngon và dễ thực hiện. Khám phá cách làm trứng xào nấm hương mềm béo, đậm vị cho bữa cơm gia đình.',
+      keywords: [
+          'trứng xào nấm hương', 
+          'món ăn dễ làm', 
+          'dinh dưỡng từ trứng gà', 
+          'nấm hương', 
+          'Pinky Egg', 
+          'bữa ăn gia đình'
+      ],
+    },
+  },
+  'banh-tart-trung-vo-gion-thom-nhan-mem-min-beo-ngay-de-lam': {
+    component: Content89,
+    seo: {
+      title: 'Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm',
+      description: 'Bánh tart trứng với lớp vỏ giòn nhẹ, nhân trứng sữa mềm mịn và béo thơm. Tham khảo cách làm bánh tart trứng đơn giản tại nhà cực dễ thành công.',
+      keywords: [
+          'bánh tart trứng', 
+          'công thức làm bánh tart trứng', 
+          'vỏ bánh tart trứng giòn', 
+          'nhân bánh tart trứng mịn',
+          'trứng gà pinky egg',
+          'làm bánh tại nhà'
       ],
     },
   },
