@@ -486,7 +486,7 @@ const RecurringOrderDetail = ({
                           >
                             <div className="flex gap-2 items-center justify-between md:justify-start w-full md:w-[80%]">
                               <div className='flex items-center gap-2'>
-                                <p className="truncate text-sm font-normal text-[#737373]">#{genOrder.code}</p>
+                                <p className="truncate text-sm font-normal text-[#737373] w-[100px] sm:w-auto">#{genOrder.code}</p>
 
                                 <div
                                   className="w-3 h-3 cursor-pointer"

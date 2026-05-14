@@ -55,7 +55,7 @@ const Contact = () => {
                                 <FormField
                                     control={form.control}
                                     name="fullName"
-                                    render={({ field }) => (
+                                    render={({ field, fieldState }) => (
                                         <FormItem className="flex-1">
                                             <FormLabel className='font-nunito'>
                                                 Họ và tên <span className="text-red-500">*</span>
@@ -65,7 +65,15 @@ const Contact = () => {
                                                 <Input
                                                     placeholder="Họ và tên"
                                                     {...field}
-                                                    className='!rounded-[8px] h-10'
+                                                    className={`
+                                                        rounded-[8px]
+                                                        border
+                                                        ${
+                                                            fieldState.error
+                                                                ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
+                                                                : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                                                        }
+                                                    `}
                                                 />
                                             </FormControl>
                                             <FormMessage />
@@ -76,7 +84,7 @@ const Contact = () => {
                                 <FormField
                                     control={form.control}
                                     name="phone"
-                                    render={({ field }) => (
+                                    render={({ field, fieldState }) => (
                                         <FormItem className="flex-1">
                                             <FormLabel className='font-nunito'>
                                                 Số điện thoại <span className="text-red-500">*</span>
@@ -85,7 +93,15 @@ const Contact = () => {
                                                 <Input
                                                     placeholder="Số điện thoại"
                                                     {...field}
-                                                    className='!rounded-[8px] h-10'
+                                                    className={`
+                                                        rounded-[8px]
+                                                        border
+                                                        ${
+                                                            fieldState.error
+                                                                ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
+                                                                : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                                                        }
+                                                    `}
                                                 />
                                             </FormControl>
                                             <FormMessage />
@@ -96,7 +112,7 @@ const Contact = () => {
                             <FormField
                                 control={form.control}
                                 name="email"
-                                render={({ field }) => (
+                                render={({ field, fieldState }) => (
                                     <FormItem>
                                         <FormLabel className='font-nunito'>
                                             Email <span className="text-red-500">*</span>
@@ -106,7 +122,15 @@ const Contact = () => {
                                             <Input
                                                 placeholder="Email"
                                                 {...field}
-                                                className="rounded-[8px] h-10"
+                                                className={`
+                                                    rounded-[8px]
+                                                    border
+                                                    ${
+                                                        fieldState.error
+                                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
+                                                            : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                                                    }
+                                                `}
                                             />
                                         </FormControl>
 
@@ -117,7 +141,7 @@ const Contact = () => {
                             <FormField
                                 control={form.control}
                                 name="message"
-                                render={({ field }) => (
+                                render={({ field, fieldState }) => (
                                     <FormItem>
                                         <FormLabel className='font-nunito'>
                                             Nội dung lời nhắn <span className="text-red-500">*</span>
@@ -128,7 +152,15 @@ const Contact = () => {
                                                 placeholder="Để lại lời nhắn"
                                                 {...field}
                                                 rows={5}
-                                                className="rounded-[8px]"
+                                                className={`
+                                                    rounded-[8px]
+                                                    border
+                                                    ${
+                                                        fieldState.error
+                                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
+                                                            : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                                                    }
+                                                `}
                                             />
                                         </FormControl>
 

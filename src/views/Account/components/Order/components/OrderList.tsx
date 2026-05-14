@@ -320,7 +320,7 @@ const OrderList = () => {
                       >
                         <div className="flex gap-2 items-center justify-between md:justify-start w-full md:w-[80%]">
                           <div className='flex items-center gap-2'>
-                            <p className="text-sm font-normal text-[#737373]">#{order.code}</p>
+                            <p className="text-sm font-normal text-[#737373] truncate w-[120px] sm:w-auto">#{order.code}</p>
 
                             <div
                               className="w-3 h-3 cursor-pointer"
