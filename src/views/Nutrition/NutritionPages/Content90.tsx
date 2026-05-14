@@ -95,7 +95,7 @@ const Content90 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Vì sao súp trứng “hợp” Pinky Egg?
             </h2>
-            <ul className="list-inside list-disc space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
                 <span className="font-bold">Lòng đỏ đậm màu tự nhiên</span>,
                 giúp phần súp có màu vàng đẹp mắt hơn
@@ -128,7 +128,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               (Cho 2-3 người ăn)
             </h3>
-            <ul className="list-inside list-disc space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>2-3 quả trứng gà Pinky Egg</li>
               <li>1 lít nước dùng gà hoặc nước lọc</li>
               <li>1 bắp ngô ngọt</li>
@@ -141,7 +141,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Gia vị:
             </h3>
-            <ul className="list-inside list-disc space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Muối</li>
               <li>Tiêu</li>
               <li>Hạt nêm</li>
@@ -155,7 +155,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Bước 1: Sơ chế nguyên liệu
             </h3>
-            <ul className="list-inside  space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside  pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Ngô tách hạt, cà rốt cắt hạt lựu nhỏ.</li>
               <li>Nấm rửa sạch rồi cắt nhỏ hoặc xé vừa ăn.</li>
               <li>Đập trứng Pinky Egg ra tô, đánh nhẹ tay cho tan đều.</li>
@@ -165,7 +165,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Bước 2: Nấu phần nước súp
             </h3>
-            <ul className="list-inside space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Cho nước dùng vào nồi rồi đun sôi.</li>
               <li>
                 Thêm ngô, cà rốt và nấm vào nấu khoảng 5-7 phút đến khi nguyên
@@ -177,7 +177,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Bước 3: Tạo độ sánh và cho trứng vào
             </h3>
-            <ul className="list-inside space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
                 Đổ từ từ phần bột bắp đã hòa tan vào nồi, khuấy nhẹ để tạo độ
                 sánh vừa phải.
@@ -196,7 +196,7 @@ const Content90 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Bước 4: Hoàn thành món ăn
             </h3>
-            <ul className="list-inside space-y-2 pl-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
                 Khi súp đạt độ sánh mong muốn, nêm nếm lại cho vừa khẩu vị rồi
                 tắt bếp.
