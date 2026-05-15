@@ -98,7 +98,7 @@ const OrderList = () => {
     return status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status;
   };
 
-  const fetchOrder = async (searchCode?: string, isFilter = false, tab?: TabKey) => {
+  const fetchOrder = async (keyword?: string, isFilter = false, tab?: TabKey) => {
     const start = Date.now();
     const status = getStatusByTab(tab ?? activeTab);
 
@@ -112,7 +112,8 @@ const OrderList = () => {
       const res = await orderApi.getOrderList(
         pagination.page,
         pagination.size,
-        searchCode?.trim() || undefined,
+        undefined,
+        keyword?.trim() || undefined,
         status?.trim() || undefined
       );
 

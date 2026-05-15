@@ -182,6 +182,7 @@ const RecurringOrderDetail = ({
         pagination.page,
         pagination.size,
         undefined,
+        undefined,
         status?.trim() || undefined,
         recurringOrderId,
       ),
