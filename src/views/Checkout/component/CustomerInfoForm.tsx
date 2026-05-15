@@ -1,7 +1,9 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { Control, UseFormWatch } from 'react-hook-form';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { Control, UseFormSetValue, UseFormTrigger, UseFormWatch } from 'react-hook-form';
 
 import {
     FormControl,
@@ -13,15 +15,89 @@ import CustomCheckbox from '@/components/checkbox/CustomCheckbox';
 import { InputCustom } from '@/components/input/InputCustom';
 import { CheckoutCustomerFormValues } from '../schema';
 import { appImages } from '@/constants/appInfo';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import { Button } from '@/components/ui/button';
+import { TaxInfo } from '@/views/Account/components/RecurringOrder/type';
 
 interface CustomerInfoFormProps {
   control: Control<CheckoutCustomerFormValues>;
   watch: UseFormWatch<CheckoutCustomerFormValues>;
+  setValue: UseFormSetValue<CheckoutCustomerFormValues>;
+  trigger?: UseFormTrigger<CheckoutCustomerFormValues>;
+  onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
 };
 
 const CustomerInfoForm = (props: CustomerInfoFormProps) => {
-    const { control, watch } = props;
+    const { control, watch, setValue, trigger, onGetTaxInfo } = props;
     const isRedInvoice = watch('isRedInvoice');
+    const [isVerifyingTaxInfo, setIsVerifyingTaxInfo] = useState(false);
+
+    const resetTaxInfoVerification = () => {
+        setValue('isTaxCodeVerified', false, {
+            shouldDirty: true,
+            shouldTouch: true,
+        });
+    };
+
+    const handleVerifyTaxInfo = async () => {
+        const taxCode = String(watch('taxCode') || '').trim();
+
+        if (!taxCode) {
+            await trigger?.('taxCode');
+            return;
+        }
+
+
+        try {
+            setIsVerifyingTaxInfo(true);
+            resetTaxInfoVerification();
+            const taxInfo = await onGetTaxInfo(taxCode);
+
+            if (taxInfo) {
+                const { companyName, taxCode, address } = taxInfo;
+
+                setValue('companyName', companyName, {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                });
+                setValue('taxCode', taxCode , {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                });
+                setValue('companyAddress', address, {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                });
+                setValue('isTaxCodeVerified', true, {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                });
+
+                await trigger?.(['companyName', 'taxCode', 'companyAddress']);
+                showCustomToast({
+                    message: 'Đã lấy thông tin mã số thuế',
+                    type: 'success',
+                });
+                return;
+            }
+
+            showCustomToast({
+                message: 'Không thể kiểm tra mã số thuế. Vui lòng thử lại.',
+                type: 'error',
+            });
+        } catch (error) {
+            showCustomToast({
+                message: 'Không thể kiểm tra mã số thuế. Vui lòng thử lại.',
+                type: 'error',
+            });
+        } finally {
+            setIsVerifyingTaxInfo(false);
+        }
+    };
 
     return (
         <div className="p-4">
@@ -144,6 +220,23 @@ const CustomerInfoForm = (props: CustomerInfoFormProps) => {
                                         placeholder="Nhập mã số thuế"
                                         iconAlt="icon-tax-code"
                                         iconSrc={appImages.iconHash}
+                                        onChange={(e) => {
+                                            field.onChange(e);
+                                            resetTaxInfoVerification();
+                                        }}
+                                        rightElement={
+                                            <Button
+                                                type="button"
+                                                onClick={handleVerifyTaxInfo}
+                                                disabled={isVerifyingTaxInfo}
+                                                className="absolute right-0 top-1/2 flex h-full -translate-y-1/2 items-center gap-1 rounded-md bg-[#EB5E25]  hover:bg-[#EB5E25]/80 border border-[#EB5E25] px-6 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                                            >
+                                                {isVerifyingTaxInfo && (
+                                                    <Loader2 size={12} className="animate-spin" />
+                                                )}
+                                                Kiểm tra
+                                            </Button>
+                                        }
                                     />
                                 )}
                             />

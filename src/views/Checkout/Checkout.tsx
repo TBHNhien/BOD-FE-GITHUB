@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -49,6 +49,8 @@ import {
   CheckoutCustomerFormValues,
   checkoutCustomerSchema,
 } from './schema';
+import { getTaxInfo } from '../Account/components/RecurringOrder/services/recurringOrder.service';
+import { TaxInfo } from '../Account/components/RecurringOrder/type';
 
 const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -96,6 +98,7 @@ const Checkout = () => {
       isRedInvoice: false,
       companyName: '',
       taxCode: '',
+      isTaxCodeVerified: false,
       companyAddress: '',
       invoiceEmail: '',
     },
@@ -109,6 +112,7 @@ const Checkout = () => {
       isRedInvoice: false,
       companyName: '',
       taxCode: '',
+      isTaxCodeVerified: false,
       companyAddress: '',
       invoiceEmail: '',
     });
@@ -356,9 +360,68 @@ const Checkout = () => {
     }
   };
 
+  const handleGetTaxInfo = async (taxCode: string) => {
+    try {
+      const res = await getTaxInfo(taxCode);
+
+      if (res?.success && res?.data) {
+        return res.data as TaxInfo;
+      }
+    } catch (error) {
+      console.error('Error fetching tax info:', error);
+    }
+
+    return null;
+  };
+
+  const reCheckInvoiceInfo = async (data: CheckoutCustomerFormValues) => {
+    if (!data.isRedInvoice || !data.taxCode) {
+      return data;
+    }
+
+    const res = await handleGetTaxInfo(data.taxCode.trim());
+
+    if (!res) {
+      form.setError(
+        'taxCode',
+        {
+          type: 'manual',
+          message: 'Mã số thuế không hợp lệ. Vui lòng nhập lại.',
+        },
+        { shouldFocus: true }
+      );
+      form.setValue('isTaxCodeVerified', false, {
+        shouldDirty: true,
+        shouldTouch: true,
+      });
+      return null;
+    }
+
+    const nextData = {
+      ...data,
+      companyName: res.companyName || data.companyName,
+      taxCode: res.taxCode || data.taxCode,
+      companyAddress: res.address || data.companyAddress,
+      isTaxCodeVerified: true,
+    };
+
+    form.setValue('companyName', nextData?.companyName || '');
+    form.setValue('taxCode', nextData?.taxCode || '');
+    form.setValue('companyAddress', nextData?.companyAddress || '');
+    form.setValue('isTaxCodeVerified', true);
+
+    return nextData;
+  };
+
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
+    const nextData = !formValues.isTaxCodeVerified
+      ? await reCheckInvoiceInfo(formValues)
+      : formValues;
+
+    if (!nextData) return;
+
     const submitData = {
-      ...formValues,
+      ...nextData,
       orderNote,
     };
     if (!resolvedAddress) {
@@ -570,6 +633,9 @@ const Checkout = () => {
                     <CustomerInfoForm
                       control={form.control}
                       watch={form.watch}
+                      setValue={form.setValue}
+                      trigger={form.trigger}
+                      onGetTaxInfo={handleGetTaxInfo}
                     />
                   </div>
 
