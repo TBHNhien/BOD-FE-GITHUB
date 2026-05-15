@@ -239,7 +239,7 @@ export default function Header() {
                   <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                 </div>
                 <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
-                {displayAddress ? (
+                {hasAddress ? (
                   <>
                     <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
                       {displayAddress.fullAddress || ""}
@@ -419,7 +419,7 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {displayAddress ? (
+                   {hasAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}

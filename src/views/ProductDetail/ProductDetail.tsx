@@ -238,18 +238,20 @@ const ProductDetail = (props: Props) => {
                             />
                         </div>
                     </section>  
-                    <section className='mt-5' ref={sectionRef} id="product-eggs">
-                        <ProductCard 
-                            title='Sản phẩm liên quan'
-                            data={relatedProducts}
-                            totalProduct={total}
-                            isLoading={loading}
-                            // showSeeMore
-                            // hasMore={hasMore}
-                            // onSeeMore={handleSeeMore}
-                            // showTag
-                        />
-                    </section>
+                    {( !hasFetched || loading || relatedProducts.length > 0) && (
+                        <section className='mt-5' ref={sectionRef} id="product-eggs">
+                            <ProductCard 
+                                title='Sản phẩm liên quan'
+                                data={relatedProducts}
+                                totalProduct={total}
+                                isLoading={loading}
+                                // showSeeMore
+                                // hasMore={hasMore}
+                                // onSeeMore={handleSeeMore}
+                                // showTag
+                            />
+                        </section>
+                    )}
                 </div>
             </main>
             <SpinLoader visible={showPageLoader} text="Pinky Egg" />

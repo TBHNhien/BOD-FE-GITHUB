@@ -62,9 +62,9 @@ const Content71 = () => {
               Trong hành trình giảm cân, việc lựa chọn thực phẩm không chỉ cần{' '}
               <strong>giàu dinh dưỡng</strong> mà còn phải{' '}
               <strong>an toàn và hỗ trợ đốt mỡ hiệu quả</strong>. Một trong
-              những &ldquo;người bạn đồng hành&rdquo; tuyệt vời mà bạn không nên bỏ qua
-              chính là <strong>trứng gà sạch</strong> – nhỏ bé nhưng giàu sức
-              mạnh.
+              những &ldquo;người bạn đồng hành&rdquo; tuyệt vời mà bạn không nên
+              bỏ qua chính là <strong>trứng gà sạch</strong> – nhỏ bé nhưng giàu
+              sức mạnh.
             </p>
           </div>
 
@@ -123,7 +123,7 @@ const Content71 = () => {
               <li>1 quả bơ nhỏ hoặc 1 quả chuối</li>
               <li>1 ly nước ấm chanh không đường</li>
             </ul>
-            <blockquote className="border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base rounded-lg">
+            <blockquote className="rounded-lg border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base">
               ✅ No lâu đến trưa, hạn chế thèm tinh bột
             </blockquote>
 
@@ -135,19 +135,19 @@ const Content71 = () => {
               <li>2 quả trứng ốp la không dầu hoặc trứng hấp</li>
               <li>½ chén cơm gạo lứt hoặc khoai lang</li>
             </ul>
-            <blockquote className="border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base rounded-lg">
+            <blockquote className="rounded-lg border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base">
               ✅ Giữ đường huyết ổn định, không buồn ngủ sau ăn
             </blockquote>
 
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bữa tối: Nhẹ bụng – dễ tiêu hóa
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>1 bát canh rau củ (không dầu)</li>
               <li>1 quả trứng luộc</li>
               <li>1 chén nhỏ yến mạch hoặc sữa hạt không đường (nếu đói)</li>
             </ul>
-            <blockquote className="border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base rounded-lg">
+            <blockquote className="rounded-lg border-l-4 border-[#EB5E25] bg-gray-50 p-4 text-sm italic md:text-base">
               ✅ Giảm mỡ hiệu quả, ngủ ngon hơn
             </blockquote>
           </div>
@@ -184,7 +184,7 @@ const Content71 = () => {
               <strong>ngon – rẻ – hiệu quả</strong>, thì việc đưa trứng gà sạch
               vào thực đơn mỗi ngày là lựa chọn hoàn hảo.
             </p>
-            <blockquote className="border-l-4 border-[#EB5E25] bg-orange-50 p-4 text-center text-sm font-bold md:text-base rounded-lg">
+            <blockquote className="rounded-lg border-l-4 border-[#EB5E25] bg-orange-50 p-4 text-center text-sm font-bold md:text-base">
               Hãy bắt đầu từ hôm nay – giảm cân thông minh, khỏe mạnh cùng những
               quả trứng nhỏ mà “có võ” nhé!
             </blockquote>

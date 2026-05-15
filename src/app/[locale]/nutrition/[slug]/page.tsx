@@ -79,6 +79,13 @@ import Content70 from '@/views/Nutrition/NutritionPages/Content70'
 import Content71 from '@/views/Nutrition/NutritionPages/Content71'
 import Content72 from '@/views/Nutrition/NutritionPages/Content72'
 import Content73 from '@/views/Nutrition/NutritionPages/Content73'
+import Content74 from '@/views/Nutrition/NutritionPages/Content74'
+import Content75 from '@/views/Nutrition/NutritionPages/Content75'
+import Content76 from '@/views/Nutrition/NutritionPages/Content76'
+import Content77 from '@/views/Nutrition/NutritionPages/Content77'
+import Content78 from '@/views/Nutrition/NutritionPages/Content78'
+import Content79 from '@/views/Nutrition/NutritionPages/Content79'
+import Content80 from '@/views/Nutrition/NutritionPages/Content80'
 import Content81 from '@/views/Nutrition/NutritionPages/Content81'
 import Content82 from '@/views/Nutrition/NutritionPages/Content82'
 import Content83 from '@/views/Nutrition/NutritionPages/Content83'
@@ -1068,7 +1075,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'me-bau-nen-an-trung-gi': {
-    component: Content60,  //74
+    component: Content74,
     seo: {
       title: 'Mẹ bầu nên ăn trứng gì tốt cho thai nhi? | Tư vấn dinh dưỡng Mebi Farm',
       description: 'Chuyên gia giải đáp mẹ bầu nên ăn trứng gà hay trứng vịt, liều lượng ăn mỗi tuần và cách nhận biết trứng sạch không tồn dư kháng sinh cho phụ nữ mang thai.',
@@ -1083,7 +1090,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'co-nen-mua-trung-khong-ro-nguon-goc-ngoai-cho': {
-    component: Content60,  //75
+    component: Content75,
     seo: {
       title: 'Nguy cơ từ trứng gà không rõ nguồn gốc ngoài chợ | Mebi Farm',
       description: 'Phân tích lý do không nên mua trứng trôi nổi ngoài chợ. Cách nhận biết trứng kém chất lượng và tầm quan trọng của việc truy xuất nguồn gốc trứng gà sạch.',
@@ -1098,7 +1105,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'bao-ve-suc-khoe-ca-nha-tu-nhung-qua-trung-an-toan': {
-    component: Content60,  //76
+    component: Content76,
     seo: {
       title: 'Cách bảo vệ sức khỏe gia đình bằng trứng gà sạch an toàn | Mebi Farm',
       description: 'Tại sao trứng gà sạch lại là nhu cầu cấp thiết hiện nay? Tìm hiểu bí quyết chọn trứng an toàn, giàu dinh dưỡng cho bữa cơm gia đình trọn vẹn.',
@@ -1113,7 +1120,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'canh-bao-nhung-nguy-co-khi-su-dung-trung-ga-khong-ro-nguon-goc': {
-    component: Content60,  //77
+    component: Content77,
     seo: {
       title: 'Cảnh báo nguy cơ từ trứng gà không rõ nguồn gốc | Mebi Farm',
       description: 'Đừng chủ quan với trứng gà không nhãn mác. Cảnh báo rủi ro nhiễm khuẩn Salmonella, tồn dư hormone tăng trưởng và cách lựa chọn trứng gà sạch an toàn.',
@@ -1128,7 +1135,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'meo-bao-quan-trung-ga-sach-dung-cach-dung-vo-tinh-lam-hong-trung': {
-    component: Content60,  //78
+    component: Content78,
     seo: {
       title: 'Cách bảo quản trứng gà tươi lâu đúng chuẩn chuyên gia | Mebi Farm',
       description: 'Hướng dẫn bảo quản trứng gà sạch trong tủ lạnh và nhiệt độ phòng. Tại sao không nên rửa trứng? Bí quyết giữ trứng Pinky Egg tươi ngon đến 45 ngày.',
@@ -1143,7 +1150,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'tai-tao-nen-dung-trung-ga-sach-cho-bua-an-hang-ngay': {
-    component: Content60,  //79
+    component: Content79,
     seo: {
       title: 'Lợi ích của việc dùng trứng gà sạch mỗi ngày | Mebi Farm',
       description: 'Tại sao nên chọn trứng gà sạch thay vì trứng thông thường? Tìm hiểu giá trị dinh dưỡng vượt trội và sự an toàn tuyệt đối cho trẻ nhỏ, người già từ trứng gà Pinky Egg.',
@@ -1158,7 +1165,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-ga-pinky-nguoi-ban-dong-hanh-ly-tuong-trong-che-do-eat-clean-va-giam-can': {
-    component: Content60,  //80
+    component: Content80,
     seo: {
       title: 'Eat Clean và giảm cân hiệu quả với trứng gà sạch Pinky | Mebi Farm',
       description: 'Trứng gà Pinky là lựa chọn số 1 cho chế độ Eat Clean. Hàm lượng protein cao, ít calo giúp no lâu, giữ cơ và hỗ trợ giảm cân an toàn, lành mạnh.',
