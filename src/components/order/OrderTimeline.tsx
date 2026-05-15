@@ -1,20 +1,32 @@
 import React from "react";
-import { ORDER_META, ORDER_STEPS, OrderEnum } from "@/constants/order";
+import { mapOrderStatus, ORDER_META, ORDER_STEPS, OrderEnum } from "@/constants/order";
 import { formatDate, formatTime } from "@/lib/helper";
+import { Histories } from "@/interface/order";
 
 interface OrderTimelineProps {
   status: OrderEnum;
   createdTime?: string;
+  histories?: Histories[];
 }
 
 const DESKTOP_EDGE_OFFSET = 8;
 const MOBILE_LINE_HEIGHT = 56;
 
-const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
+const OrderTimeline = ({ status, createdTime, histories  }: OrderTimelineProps) => {
   const currentStepIndex = ORDER_STEPS.indexOf(status);
   const totalSteps = ORDER_STEPS.length;
 
   const activeWidth = currentStepIndex <= 0 ? "0%" : `calc((100% - ${DESKTOP_EDGE_OFFSET * 2}%) * ${currentStepIndex / (totalSteps - 1)})`;
+
+  const getStepTime = (step: OrderEnum, histories?: Histories[]) => {
+    if (!histories?.length) return null;
+
+    const matched = histories.find(
+      (item) => mapOrderStatus(item.status) === step
+    );
+
+    return matched?.createdTime ?? null;
+  };
 
   return (
     <div className="w-full bg-white">
@@ -25,7 +37,7 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
             const isCurrent = index === currentStepIndex;
             const isLast = index === ORDER_STEPS.length - 1;
             const Icon = ORDER_META[step].icon;
-
+            const stepTime = getStepTime(step, histories);            
             return (
               <div key={step} className="flex items-start gap-4">
                 <div className="flex flex-col items-center">
@@ -56,7 +68,7 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
                 >
                   <p
                     className={`text-sm ${
-                      isCurrent
+                      isActive
                         ? "font-medium text-[#0A0A0A]"
                         : "text-[#737373]"
                     }`}
@@ -64,9 +76,14 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
                     {ORDER_META[step].label}
                   </p>
 
-                  {index === 0 && createdTime && (
+                  {/* {index === 0 && createdTime && (
                     <span className="mt-1 text-sm text-[#737373]">
                       {formatTime(createdTime)} {formatDate(createdTime)}
+                    </span>
+                  )} */}
+                  {stepTime && (
+                    <span className="mt-1 text-base text-[#737373] ">
+                      {formatTime(stepTime)} {formatDate(stepTime)}
                     </span>
                   )}
                 </div>
@@ -100,7 +117,7 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
               const leftPercent =
                 DESKTOP_EDGE_OFFSET +
                 (index / (totalSteps - 1)) * (100 - DESKTOP_EDGE_OFFSET * 2);
-
+              const stepTime = getStepTime(step,histories);              
               return (
                 <div
                   key={step}
@@ -121,14 +138,19 @@ const OrderTimeline = ({ status, createdTime }: OrderTimelineProps) => {
                   </div>
 
                   <p
-                    className={`mt-4 text-center text-sm 2xl:text-base ${
-                      isCurrent
+                    className={`mt-4 text-center text-sm 2xl:text-base min-w-[100px] ${
+                      isActive
                         ? "font-medium text-[#0A0A0A]"
                         : "text-[#737373]"
                     }`}
                   >
                     {ORDER_META[step].label}
                   </p>
+                  {stepTime && (
+                    <span className="mt-1 text-base text-[#737373] whitespace-nowrap">
+                      {formatTime(stepTime)} {formatDate(stepTime)}
+                    </span>
+                  )}
                 </div>
               );
             })}

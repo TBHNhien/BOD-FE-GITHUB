@@ -15,7 +15,6 @@ export const addressSchema = z.object({
 
     city: z.string().min(1, "Chọn tỉnh / thành."),
     ward: z.string().min(1, "Chọn phường / xã."),
-
     address: z
         .string()
         .min(1, "Nhập địa chỉ cụ thể.")

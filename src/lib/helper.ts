@@ -601,6 +601,23 @@ export const maskPhoneNumber = (phone: string) => {
   return masked
 }
 
+export const formatPhoneNumber = (phone: string): string => {
+  if (!phone) return '';
+  let digits = phone.replace(/\D/g, '');
+  if (digits.startsWith('84')) {
+    digits = digits.substring(2);
+  } else if (digits.startsWith('0')) {
+    digits = digits.substring(1);
+  }
+  
+  const match = digits.match(/^(\d{3})(\d{3})(\d{3,4})$/);
+  if (match) {
+    return `(+84) ${match[1]} ${match[2]} ${match[3]}`;
+  }
+  
+  return `(+84) ${digits}`;
+};
+
 export const convertSexToGender = (sex: boolean | null | undefined): string => {
   if (sex === true) return 'male'
   if (sex === false) return 'female'

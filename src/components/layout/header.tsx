@@ -419,7 +419,7 @@ export default function Header() {
                     />
                   </div>
                   <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
-                   {hasAddress ? (
+                   {displayAddress ? (
                     <>
                       <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
                         {displayAddress.fullAddress || ""}

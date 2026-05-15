@@ -153,6 +153,7 @@ import backButton from "@/public/images/icon/back-button.png";
 import iconCopy from "@/public/images/icon/iconCopy.png";
 import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
+import shippingCart from "@/public/images/icon/cart/shippingCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
@@ -685,6 +686,20 @@ import nutri4Container54 from "@/public/images/content/nutrition/blog54/containe
 import nutri1Container55 from "@/public/images/content/nutrition/blog55/container1.webp";
 import nutri1Container56 from "@/public/images/content/nutrition/blog56/container1.webp";
 import nutri2Container56 from "@/public/images/content/nutrition/blog56/container2.webp";
+import nutri1Container90 from "@/public/images/content/nutrition/blog90/container1.webp";
+import nutri2Container90 from "@/public/images/content/nutrition/blog90/container2.webp";
+import nutri1Container57 from "@/public/images/content/nutrition/blog57/container1.webp";
+import nutri1Container60 from "@/public/images/content/nutrition/blog60/container1.webp";
+import nutri1Container61 from "@/public/images/content/nutrition/blog61/container1.webp";
+import nutri1Container62 from "@/public/images/content/nutrition/blog62/container1.webp";
+import nutri1Container63 from "@/public/images/content/nutrition/blog63/container1.webp";
+import nutri1Container65 from "@/public/images/content/nutrition/blog65/container1.webp";
+import nutri1Container88 from "@/public/images/content/nutrition/blog88/container1.webp";
+import nutri2Container88 from "@/public/images/content/nutrition/blog88/container2.webp";
+import nutri1Container89 from "@/public/images/content/nutrition/blog89/container1.webp";
+import nutri2Container89 from "@/public/images/content/nutrition/blog89/container2.webp";
+import nutri3Container89 from "@/public/images/content/nutrition/blog89/container3.webp";
+import nutri2Container69 from "@/public/images/content/nutrition/blog69/container2.webp";
 
 
 const color = "#FF8500";
@@ -923,6 +938,7 @@ const appImages = {
     bannerBlog5,
     backButton,
     userCart,
+    shippingCart,
     mapCart,
     phoneCart,
     bannerBlog11,
@@ -1384,7 +1400,21 @@ const appImages = {
     nutri4Container54,
     nutri1Container55,
     nutri1Container56,
+    nutri1Container90,
+    nutri2Container90,
     nutri2Container56,
+    nutri1Container57,
+    nutri1Container60,
+    nutri1Container61,
+    nutri1Container62,
+    nutri1Container63,
+    nutri1Container65,
+    nutri1Container88,
+    nutri2Container88,
+    nutri1Container89,
+    nutri2Container89,
+    nutri3Container89,
+    nutri2Container69,
 }
 
 const appVideo = {
