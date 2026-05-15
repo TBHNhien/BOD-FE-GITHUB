@@ -88,8 +88,8 @@ export function buildScheduleMessage(
       const daysText =
         daysOfWeek && daysOfWeek.length
           ? daysOfWeek
-              .map((d) => dayMap[d])
-              .join(', ')
+            .map((d: string) => dayMap[d.toUpperCase() as DayEnum])
+            .join(', ')
           : '';
 
       return `${timeText} vào ${daysText} mỗi ${interval} tuần`;
