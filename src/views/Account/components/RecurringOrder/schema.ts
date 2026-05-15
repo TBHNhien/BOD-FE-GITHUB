@@ -22,6 +22,7 @@ export const informationRecurringOrderSchema = z
 
     companyName: z.string().trim().optional(),
     taxCode: z.string().trim().optional(),
+    isTaxCodeVerified: z.boolean().default(false),
     companyAddress: z.string().trim().optional(),
     invoiceEmail: z.string().trim().optional(),
     city: z.string().min(1, 'Chọn tỉnh / thành'),

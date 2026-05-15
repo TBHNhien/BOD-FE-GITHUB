@@ -170,3 +170,9 @@ export interface Invoice {
   email: string | null;
   taxCode: string | null;
 }
+
+export interface TaxInfo {
+  companyName: string,
+  taxCode: string,
+  address: string
+}

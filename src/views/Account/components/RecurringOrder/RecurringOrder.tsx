@@ -9,7 +9,7 @@ import { Plus } from 'lucide-react'
 import { useDebounce } from '@/hook/useDebounce'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
-import { CreateRecurringOrderFormValues, RecurringItemInterface } from './type'
+import { CreateRecurringOrderFormValues, RecurringItemInterface, TaxInfo } from './type'
 import DeleteModal from '@/components/modal/deleteModal'
 import { InformationRecurringOrderFormValues } from './schema'
 import { PaymentMethodItem, TransportItem } from '@/interface/cart'
@@ -19,7 +19,7 @@ import { useSearchParams } from 'next/navigation'
 import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
-import { createRecurringOrder } from './services/recurringOrder.service'
+import { createRecurringOrder, getStoreInfo, getTaxInfo } from './services/recurringOrder.service'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
@@ -251,6 +251,34 @@ const RecurringOrders = () => {
     }
   }
 
+  const handleGetTaxInfo = async (taxCode: string) => {
+    try {
+      const res = await getTaxInfo(taxCode.trim())
+
+      if (res?.success && res?.data) {
+        return res.data
+      }
+    } catch (error) {
+      showCustomToast({ message: 'Không tìm thấy thông tin mã số thuế của bạn. Vui lòng kiểm tra lại.', type: 'error' })
+    }
+
+    return null
+  }
+
+  const handleGetStoreInfo = async (page: number, pageSize: number, lat: number, lng: number) => {
+    try {
+      const res = await getStoreInfo(page, pageSize, lat, lng)
+      if (res?.success && res?.data) {
+        const storeId = res.data.items[0].id
+
+        return storeId
+      }
+    } catch (error) {
+      showCustomToast({ message: 'Không tìm thấy thông tin cửa hàng.', type: 'error' })
+    }
+    return null
+  }
+
   if (orderId) {
     return <RecurringOrderDetail selectedTransport={selectedTransport} />;
   }
@@ -327,6 +355,8 @@ const RecurringOrders = () => {
           onChangeSelectedPayment={setSelectedPayment}
           selectedTransport={selectedTransport}
           onSubmitOrder={handleSubmitOrder}
+          onGetTaxInfo={handleGetTaxInfo}
+          onGetStoreInfo={handleGetStoreInfo}
         />
       )}
       {isCloseModal && (

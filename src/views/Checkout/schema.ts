@@ -23,6 +23,7 @@ export const checkoutCustomerSchema = z
 
     companyName: z.string().trim().optional(),
     taxCode: z.string().trim().optional(),
+    isTaxCodeVerified: z.boolean().default(false),
     companyAddress: z.string().trim().optional(),
     invoiceEmail: z.string().trim().optional(),
   })

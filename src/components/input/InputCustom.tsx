@@ -1,7 +1,7 @@
 import Image, { StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import { FormControl, FormItem, FormMessage } from "../ui/form";
 import { Input } from "../ui/input";
-import { appImages } from "@/constants/appInfo";
 
 interface Props {
   value?: string;
@@ -14,6 +14,7 @@ interface Props {
   required?: boolean;
   iconSrc?: string | StaticImageData;
   maxLength?: number;
+  rightElement?: ReactNode;
 };
 
 
@@ -29,6 +30,7 @@ export const InputCustom = (props: Props) => {
         required = false,
         iconSrc,
         maxLength,
+        rightElement,
     } = props;
     return (
         <FormItem>
@@ -45,7 +47,7 @@ export const InputCustom = (props: Props) => {
                         onBlur={onBlur}
                         placeholder={placeholder}
                         maxLength={maxLength}
-                        className="pl-10 h-10 sm:h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                        className={`pl-10 ${rightElement ? 'pr-24' : ''} h-10 sm:h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]`}
                     />
                     <Image
                         src={iconSrc}
@@ -54,6 +56,7 @@ export const InputCustom = (props: Props) => {
                         height={16}
                         className="absolute left-4 top-1/2 -translate-y-1/2 opacity-60"
                     />
+                    {rightElement}
                 </div>
             </FormControl>
             <FormMessage />
