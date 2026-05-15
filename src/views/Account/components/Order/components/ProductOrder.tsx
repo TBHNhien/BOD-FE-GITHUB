@@ -18,6 +18,7 @@ const ProductOrder = ({ items }: Props) => {
                 const quantity = Number(item.quantity || 0);
 
                 const finalUnitPrice = Math.max(originalPrice - discountAmount, 0);
+                const originalLineTotal = originalPrice * quantity;
                 const lineTotal = finalUnitPrice * quantity;
 
                 const discountPercent = discountAmount > 0 ? calculateDiscountPercent(originalPrice, discountAmount) : 0;
@@ -35,32 +36,26 @@ const ProductOrder = ({ items }: Props) => {
                             />
                         </div>
 
-                        <div className="flex-1 flex gap-3 justify-between">
-                            <div className="flex flex-col gap-1 items-start">
-                                <h3 className="text-sm text-black">
-                                    {item.name}
-                                </h3>
-
-                                <span className="text-base font-normal text-[#737373]">
-                                    {formatPrice(finalUnitPrice)} x {quantity}
+                        <div className="flex flex-1 flex-col gap-1">
+                            <h3 className="text-sm text-black">
+                                {item.name}
+                            </h3>
+                            <div className='flex-1 flex gap-2 justify-between'>
+                                <span className="text-sm md:text-base font-normal text-[#737373]">
+                                    x{quantity}
                                 </span>
-
-                                {discountAmount > 0 && (
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-[#737373] line-through text-xs font-semibold">
+                                <div className="flex gap-1 items-center h-fit">
+                                    {discountAmount > 0 && (
+                                        <span className="text-[#737373] line-through text-xs md:text-sm font-semibold">
                                             {formatPrice(originalPrice)}
                                         </span>
+                                    )}
 
-                                        <span className="w-[56px] h-[28px] text-sm font-medium text-[#DC2626] rounded-[8px] bg-[#FEE2E2] flex items-center justify-center">
-                                            -{discountPercent}%
-                                        </span>
-                                    </div>
-                                )}
+                                    <span className="text-sm md:text-base font-bold text-[#EB5E25] whitespace-nowrap">
+                                        {formatPrice(finalUnitPrice)}
+                                    </span>
+                                </div>
                             </div>
-
-                            <span className="text-base font-bold text-[#EB5E25] whitespace-nowrap self-center">
-                                {formatPrice(lineTotal)}
-                            </span>
                         </div>
                     </div>
                 );
