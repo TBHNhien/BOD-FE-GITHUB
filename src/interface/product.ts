@@ -1,6 +1,7 @@
 export interface ProductInterface {
   id: number
   name: string
+  shortName: string
   sku: string
   slug: string
   description: string
