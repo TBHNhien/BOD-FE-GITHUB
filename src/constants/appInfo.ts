@@ -700,6 +700,19 @@ import nutri1Container89 from "@/public/images/content/nutrition/blog89/containe
 import nutri2Container89 from "@/public/images/content/nutrition/blog89/container2.webp";
 import nutri3Container89 from "@/public/images/content/nutrition/blog89/container3.webp";
 import nutri2Container69 from "@/public/images/content/nutrition/blog69/container2.webp";
+import nutri1Container81 from "@/public/images/content/nutrition/blog81/container1.webp";
+import nutri1Container82 from "@/public/images/content/nutrition/blog82/container1.webp";
+import nutri2Container82 from "@/public/images/content/nutrition/blog82/container2.webp";
+import nutri3Container82 from "@/public/images/content/nutrition/blog82/container3.webp";
+import nutri4Container82 from "@/public/images/content/nutrition/blog82/container4.webp";
+import nutri5Container82 from "@/public/images/content/nutrition/blog82/container5.webp";
+import nutri6Container82 from "@/public/images/content/nutrition/blog82/container6.webp";
+import nutri7Container82 from "@/public/images/content/nutrition/blog82/container7.webp";
+import nutri8Container82 from "@/public/images/content/nutrition/blog82/container8.webp";
+import nutri9Container82 from "@/public/images/content/nutrition/blog82/container9.webp";
+import nutri10Container82 from "@/public/images/content/nutrition/blog82/container10.webp";
+import nutri1Container84 from "@/public/images/content/nutrition/blog83/container1.webp";
+import nutri2Container84 from "@/public/images/content/nutrition/blog83/container2.webp";
 
 
 const color = "#FF8500";
@@ -1415,6 +1428,20 @@ const appImages = {
     nutri2Container89,
     nutri3Container89,
     nutri2Container69,
+    nutri1Container81,
+    nutri1Container82,
+    nutri2Container82,
+    nutri3Container82,
+    nutri4Container82,
+    nutri5Container82,
+    nutri6Container82,
+    nutri7Container82,
+    nutri8Container82,
+    nutri9Container82,
+    nutri10Container82,
+    nutri1Container84,
+    nutri2Container84,
+    
 }
 
 const appVideo = {
