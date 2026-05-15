@@ -96,7 +96,7 @@ const Content13 = () => {
     >
       <div>
         <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
-          <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[36px] md:leading-10">
+          <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] md:text-[32px] md:leading-10">
             10 điểm khác biệt nổi bật giữa quả trứng Pinky của Mebi Farm so với
             các loại trứng thông thường trên thị trường
           </h1>

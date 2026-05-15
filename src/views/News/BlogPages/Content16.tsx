@@ -22,7 +22,7 @@ const Content16 = () => {
       data={suggestedBlogs}
     >
       <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 lg:gap-6 lg:p-8">
-        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] lg:text-[36px] lg:leading-10">
+        <h1 className="text-[20px] font-extrabold leading-7 text-[#0A0A0A] lg:text-[32px] lg:leading-10">
           Đưa điện mặt trời vào trang trại gà, tiết kiệm hàng tỷ đồng
         </h1>
         <div className="flex items-center gap-2 md:gap-4">
