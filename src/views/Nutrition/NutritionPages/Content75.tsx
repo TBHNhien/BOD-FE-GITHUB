@@ -80,7 +80,7 @@ const Content75 = () => {
               Không thể phủ nhận, trứng bán ngoài chợ dân sinh có những điểm
               “hấp dẫn”:
             </p>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>
                 <span className="font-bold">Giá rẻ hơn</span> từ 15–30% so với
                 siêu thị hoặc cửa hàng thực phẩm sạch.
@@ -174,7 +174,7 @@ const Content75 = () => {
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Mặc dù không phải tất cả trứng ngoài chợ đều là &ldquo;trứng
-              bẩn&rdlquo;, nhưng{' '}
+              bẩn&rdquo;, nhưng{' '}
               <span className="font-bold">
                 rủi ro quá lớn so với số tiền tiết kiệm được
               </span>
