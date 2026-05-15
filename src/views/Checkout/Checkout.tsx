@@ -604,14 +604,17 @@ const Checkout = () => {
                       <h3 className="text-base font-bold text-[#0A0A0A]">
                         Đơn vị vận chuyển
                       </h3>
-                      <button
-                        type="button"
-                        onClick={handleOpenTransport}
-                        className="font-medium text-sm text-[#EB5E25] hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
-                        disabled={!selectedTransport}
-                      >
-                        Thay đổi
-                      </button>
+                      {
+                        selectedTransport && (
+                          <button
+                            type="button"
+                            onClick={handleOpenTransport}
+                            className="font-medium text-sm text-[#EB5E25] hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
+                          >
+                            Thay đổi
+                          </button>
+                        )
+                      }
                     </div>
 
                     <div className="flex-1 py-3 px-4">
