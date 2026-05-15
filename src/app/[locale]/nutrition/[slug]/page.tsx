@@ -86,6 +86,13 @@ import Content77 from '@/views/Nutrition/NutritionPages/Content77'
 import Content78 from '@/views/Nutrition/NutritionPages/Content78'
 import Content79 from '@/views/Nutrition/NutritionPages/Content79'
 import Content80 from '@/views/Nutrition/NutritionPages/Content80'
+import Content81 from '@/views/Nutrition/NutritionPages/Content81'
+import Content82 from '@/views/Nutrition/NutritionPages/Content82'
+import Content83 from '@/views/Nutrition/NutritionPages/Content83'
+import Content84 from '@/views/Nutrition/NutritionPages/Content84'
+import Content85 from '@/views/Nutrition/NutritionPages/Content85'
+import Content86 from '@/views/Nutrition/NutritionPages/Content86'
+import Content87 from '@/views/Nutrition/NutritionPages/Content87'
 
 type PageProps = {
   params: {
@@ -1173,7 +1180,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'nhung-hieu-lam-pho-bien-ve-trung-ga-su-that-ban-nen-biet': {
-    component: Content60,
+    component: Content81,
     seo: {
       title: 'Sự thật về các hiểu lầm khi ăn trứng gà | Mebi Farm',
       description: 'Giải mã 10 hiểu lầm phổ biến về trứng gà: từ cách luộc trứng, bảo quản đến các thực phẩm kỵ nhau. Hướng dẫn ăn trứng gà khoa học cho sức khỏe.',
@@ -1188,7 +1195,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'tong-hop-10-mon-ngon-tu-trung-ga-de-lam-an-mai-chang-ngan': {
-    component: Content60,  //82
+    component: Content82,
     seo: {
       title: 'Top 10 món ngon từ trứng gà dễ làm tại nhà | Mebi Farm',
       description: 'Khám phá cách chế biến 10 món ăn hấp dẫn từ trứng gà: trứng cuộn rau củ, salad trứng, cơm chiên trứng và nhiều hơn thế. Công thức đơn giản cho bữa cơm gia đình.',
@@ -1203,7 +1210,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'an-trung-moi-ngay-dieu-gi-xay-ra-voi-co-the': {
-    component: Content60,  //83
+    component: Content83,
     seo: {
       title: 'Lợi ích và lưu ý khi ăn trứng gà mỗi ngày | Mebi Farm',
       description: 'Ăn trứng mỗi ngày có tốt không? Tìm hiểu tác động của trứng gà đến cơ bắp, cân nặng và nồng độ cholesterol. Bảng thành phần dinh dưỡng chuẩn của một quả trứng.',
@@ -1218,7 +1225,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   '9-loi-ich-bat-ngo-khi-an-trung-vao-buoi-sang': {
-    component: Content60,  //84
+    component: Content84,
     seo: {
       title: 'Lợi ích của việc ăn trứng gà vào bữa sáng | Mebi Farm',
       description: 'Khám phá 9 lợi ích sức khỏe tuyệt vời khi ăn trứng gà buổi sáng: tốt cho não bộ, thị lực, hỗ trợ giảm cân và bảo vệ gan. Thực phẩm hoàn hảo cho cả gia đình.',
@@ -1233,7 +1240,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'loi-ich-cua-trung-ga-sieu-thuc-pham-cho-suc-khoe': {
-    component: Content60,  //85
+    component: Content85,
     seo: {
       title: 'Lợi ích của trứng gà - Siêu thực phẩm cho sức khỏe | Mebi Farm',
       description: 'Trứng gà chứa protein chất lượng cao, Omega-3 và vitamin thiết yếu. Tìm hiểu 6 lợi ích tuyệt vời của trứng gà đối với mắt, não bộ và hệ tim mạch.',
@@ -1248,7 +1255,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'trung-pinky-nho-be-nhung-day-dinh-duong': {
-    component: Content60,  //86
+    component: Content86,
     seo: {
       title: 'Dinh dưỡng trong trứng Pinky: Axit amin và khoáng chất | Mebi Farm',
       description: 'Tìm hiểu chi tiết các thành phần quý giá trong trứng Pinky như Crôm, Lysin, Tryptophan và bộ ba Isoleucin - Leucin - Valin giúp bảo vệ sức khỏe toàn diện.',
@@ -1263,7 +1270,7 @@ const routeConfig: Record<string, RouteItem> = {
     },
   },
   'phat-hien-tin-vui-cho-nhung-nguoi-thich-an-trung': {
-    component: Content60,  //87
+    component: Content87,
 
     seo: {
       title: 'Nghiên cứu mới: Ăn 2 quả trứng mỗi ngày giúp giảm cholesterol | Mebi Farm',
