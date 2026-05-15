@@ -167,8 +167,8 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
     )
   }
   return (
-    <div className="flex w-full h-full align-center justify-center min-h-[40vh] flex-col px-4 pb-4 gap-4">
-      { recurringOrdersData?.items?.length > 0 && (
+    <div className="flex w-full h-full min-h-[40vh] flex-col px-4 pb-4 gap-4">
+      { counts.All > 0 && (
         <div className="mb-4 w-full">
           <RecurringOrderListTab
             activeTab={activeTab}
@@ -179,7 +179,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
       )}
       
       
-      <div className="relative flex  w-full flex-col gap-4">
+      <div className="relative flex  w-full flex-col gap-4 h-full justify-center">
         {isLoading && (
           <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
             <Loader />

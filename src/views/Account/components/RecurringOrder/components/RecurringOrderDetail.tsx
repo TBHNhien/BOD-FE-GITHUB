@@ -185,9 +185,9 @@ const RecurringOrderDetail = ({
         status?.trim() || undefined,
         recurringOrderId,
       ),
-      orderApi.getOrderSummary(recurringOrderId),
+      orderApi.getOrderSummary(recurringOrderId),  
     ]);
-
+    
     setGeneratedOrders(orderRes.data);
     const summaryData = summaryRes?.data;
     if (summaryData) {
@@ -385,7 +385,7 @@ const RecurringOrderDetail = ({
                 <span className="text-[#737373]">Tần suất:</span> {order.frequency ? `Hàng ${freqMap[order.frequency]}` : '--'}
               </p>
               <p>
-                <span className="text-[#737373]">Ngày đặt:</span> {order.scheduleConfig?.daysOfMonth?.join(', ') || order.scheduleConfig?.daysOfWeek?.map((day: any) => dayMap[day as keyof typeof dayMap])?.join(', ') || '--'}
+                <span className="text-[#737373]">Ngày đặt:</span> {order.scheduleConfig?.daysOfMonth?.join(', ') || order.scheduleConfig?.daysOfWeek?.map((day: string) => dayMap[day.toUpperCase() as keyof typeof dayMap])?.join(', ') || '--'}
               </p>
               <p>
                 <span className="text-[#737373]">Thời gian:</span> {order.scheduleConfig?.timeOfDay}
@@ -451,7 +451,7 @@ const RecurringOrderDetail = ({
                 </p>
               </div>
               <span className="inline-flex h-9 items-center rounded-[8px] bg-[#F5F5F5] px-3 text-sm font-medium text-[#404040]">
-                {generatedOrders?.items.length} đơn
+                {counts.all} đơn
               </span>
             </div>
             <div className='flex flex-col gap-4 w-full p-4'>
