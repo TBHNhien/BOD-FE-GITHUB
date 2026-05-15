@@ -319,13 +319,13 @@ const OrderDetail = (props: Props) => {
 
                 <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
                     <div className='w-full md:w-[50%] rounded-[12px] min-h-[201px] p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
-                        <h3 className='font-bold text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
+                        <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
                         <CustomerInfoItem icon={appImages.userCart} text={order.shipping.fullName} />
                         <CustomerInfoItem icon={appImages.phoneCart} text={formatPhoneNumber(order.shipping.phone)} />
                         <CustomerInfoItem icon={appImages.mapCart} text={order.shipping.address} />
                     </div>
                     <div className='w-full md:w-[50%] rounded-[12px] p-5 md:min-h-[201px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
-                        <h3 className='font-bold text-lg text-[#0A0A0A]'>Thanh toán</h3>
+                        <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thanh toán</h3>
                         <div className='flex items-center gap-3'>
                             <div className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] rounded-[8px] shrink-0 bg-white">
                                 <div className="relative w-5 h-5">
@@ -352,12 +352,16 @@ const OrderDetail = (props: Props) => {
                             items={order.items}
                         />
                         <div className='w-full border-t flex md:flex-row flex-col gap-6 p-4 border-[#D4D4D8] mt-1'> 
-                            <div className='w-full md:w-[400px] h-fit flex flex-col gap-3 bg-[#F9FAFB] p-[20px] rounded-[12px] border border-[#E5E5E5]'>
-                                <h3 className='font-bold text-lg text-[#0A0A0A]'>Ghi chú đơn hàng</h3>
-                                <p>{order?.note || 'Không có ghi chú'}</p>
-                            </div>
+                            {
+                                order?.note && (
+                                    <div className='w-full md:w-[400px] h-fit flex flex-col gap-3 bg-[#F9FAFB] p-3 rounded-[12px] border border-[#E5E5E5]'>
+                                        <h3 className='font-bold text-sm md:text-base text-[#0A0A0A]'>Ghi chú đơn hàng</h3>
+                                        <p>{order?.note || 'Không có ghi chú'}</p>
+                                    </div>
+                                )
+                            }
                             <div className='flex-1'>
-                                <h3 className='font-bold text-lg text-[#0A0A0A]'>Chi tiết thanh toán</h3>
+                                <h3 className='font-bold text-sm md:text-base text-[#0A0A0A]'>Chi tiết thanh toán</h3>
                                 <div className='w-full my-2 flex flex-col gap-4'>
                                     <div className='w-full flex justify-between'>
                                         <p className='text-lg font-normal text-[#0A0A0A]'>Tổng tiền hàng</p>
