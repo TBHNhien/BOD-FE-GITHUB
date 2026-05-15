@@ -194,7 +194,7 @@ const Content78 = () => {
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Tóm lại – Bảo quản trứng đúng cách như sau:
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>Không rửa trứng trước khi cất</li>
               <li>Nếu thời tiết nóng → cho vào tủ lạnh càng sớm càng tốt</li>
               <li>
