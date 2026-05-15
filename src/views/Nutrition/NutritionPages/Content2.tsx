@@ -24,7 +24,7 @@ const Content2 = () => {
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
-          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
+          <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
             Mắm chưng thịt trứng – Món ăn đậm đà, mềm thơm cho bữa cơm gia đình
           </h1>
           <div className="flex items-center gap-2 md:gap-4">

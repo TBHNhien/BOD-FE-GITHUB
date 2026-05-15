@@ -23,7 +23,7 @@ const Content14 = () => {
     >
       <div className="flex flex-col">
         <div className="flex flex-col gap-4 border-b border-[#EB5E25] p-3 md:gap-6 md:p-8">
-          <h1 className="text-xl font-[700] leading-7 md:text-[36px] md:font-extrabold md:leading-10">
+          <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
             Mebi Farm - Hành trình mang trứng sạch đến mọi nhà
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
