@@ -238,16 +238,16 @@ export default function Header() {
                 <div className="w-[16px] h-[16px] shrink-0">
                   <Image src={appImages.iconMapPin} alt="icon-map-pin" />
                 </div>
-                <p className="text-[#0A0A0A] text-xs font-normal shrink-0">Giao đến:</p>
+                <p className="text-[#0A0A0A] text-xs font-normal shrink-0 md:leading-5 leading-4">Giao đến:</p>
                 {hasAddress ? (
                   <>
-                    <h4 className="text-[#0A0A0A] truncate text-xs font-bold">
+                    <h4 className="text-[#0A0A0A] truncate text-xs font-bold md:leading-5 leading-4">
                       {displayAddress.fullAddress || ""}
                     </h4>
                     <button
                       type="button"
                       onClick={handleShowUpdateAddressModal}
-                      className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
+                      className="md:leading-5 leading-4 text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
                     >
                       Thay đổi
                     </button>
@@ -256,7 +256,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={handleShowAddressModal}
-                    className="text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
+                    className="md:leading-5 leading-4 text-[#EB5E25] text-xs !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent !h-4"
                   >
                     Thêm địa chỉ
                   </button>
@@ -418,15 +418,15 @@ export default function Header() {
                       alt="icon-map-pin"
                     />
                   </div>
-                  <p className="text-[#0A0A0A] font-normal font-nunito shrink-0">Giao đến:</p>
+                  <p className="text-[#0A0A0A] font-normal font-nunito shrink-0 md:leading-5 leading-4">Giao đến:</p>
                    {hasAddress ? (
                     <>
-                      <h4 className="text-[#0A0A0A] font-bold truncate min-w-0">
+                      <h4 className="text-[#0A0A0A] font-bold truncate min-w-0 md:leading-5 leading-4">
                         {displayAddress.fullAddress || ""}
                       </h4>
                       <Button
                         onClick={handleShowUpdateAddressModal}
-                        className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
+                        className="md:leading-5 leading-4 text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                       >
                         Thay đổi
                       </Button>
@@ -434,7 +434,7 @@ export default function Header() {
                   ) : (
                     <Button
                       onClick={handleShowAddressModal}
-                      className="text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
+                      className="md:leading-5 leading-4 text-[#EB5E25] !p-0 font-medium hover:opacity-95 shrink-0 bg-transparent hover:bg-transparent h-5"
                     >
                       Thêm địa chỉ
                     </Button>
