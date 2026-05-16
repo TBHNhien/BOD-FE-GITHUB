@@ -1,7 +1,6 @@
-import { runtimeEnv } from "@/lib/runtime-env";
 import axios from "axios"
 import queryString from "query-string";
-const baseURL = runtimeEnv.apiUrl;
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 /**
  * 

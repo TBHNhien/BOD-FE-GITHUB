@@ -1,10 +1,9 @@
 import { CURRENCY, LOCALE_COOKIE, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
-import { runtimeEnv } from "@/lib/runtime-env";
 import axios from "axios";
 import Cookies from "js-cookie";
 import queryString from "query-string";
 
-const baseURL = runtimeEnv.apiUrl;
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 const axiosClient = axios.create({
   baseURL,
