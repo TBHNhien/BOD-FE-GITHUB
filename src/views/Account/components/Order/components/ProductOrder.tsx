@@ -30,7 +30,7 @@ const ProductOrder = ({ items }: Props) => {
                     >
                         <div className="w-20 h-20 shrink-0">
                             <img
-                                src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
+                                src={item.imageUrl}
                                 alt={item.name}
                                 className="object-contain w-full h-full rounded-[8px]"
                             />

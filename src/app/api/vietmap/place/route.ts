@@ -1,10 +1,16 @@
+import { corsPreflightResponse, getCorsHeaders } from "@/lib/cors";
 import { NextRequest, NextResponse } from "next/server";
 
+export async function OPTIONS(req: NextRequest) {
+  return corsPreflightResponse(req);
+}
+
 export async function GET(req: NextRequest) {
+    const corsHeaders = getCorsHeaders(req);
     const refid = req.nextUrl.searchParams.get("refid");
 
     if (!refid) {
-        return NextResponse.json({ message: "Missing refid" }, { status: 400 });
+        return NextResponse.json({ message: "Missing refid" }, { status: 400, headers: corsHeaders });
     }
 
     const apikey = process.env.VIETMAP_API_KEY;
@@ -12,7 +18,7 @@ export async function GET(req: NextRequest) {
     if (!apikey) {
         return NextResponse.json(
             { message: "Missing VIETMAP_API_KEY" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders}
         );
     }
 
@@ -38,15 +44,17 @@ export async function GET(req: NextRequest) {
                     upstreamStatus: res.status,
                     upstreamBody: rawText,
                 },
-                { status: res.status }
+                { status: res.status, headers: corsHeaders }
             );
         }
 
-        return NextResponse.json(JSON.parse(rawText));
+        return NextResponse.json(JSON.parse(rawText), {
+            headers: corsHeaders,
+        });
     } catch {
         return NextResponse.json(
             { message: "Internal server error when calling Vietmap place" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders }
         );
     }
 }

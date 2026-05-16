@@ -1,15 +1,21 @@
+import { corsPreflightResponse, getCorsHeaders } from "@/lib/cors";
 import { NextRequest, NextResponse } from "next/server";
 
 const HCM_CODE = "12";
 
+export async function OPTIONS(req: NextRequest) {
+  return corsPreflightResponse(req);
+}
+
 export async function GET(req: NextRequest) {
+    const corsHeaders = getCorsHeaders(req);
     const lat = req.nextUrl.searchParams.get("lat");
     const lng = req.nextUrl.searchParams.get("lng");
 
     if(!lat || !lng){
         return NextResponse.json(
             { message: "Missing lat/lng" },
-            { status: 400 }
+            { status: 400, headers: corsHeaders }
         )
     }
     const apiKey = process.env.VIETMAP_API_KEY;
@@ -17,7 +23,7 @@ export async function GET(req: NextRequest) {
     if(!apiKey){
         return NextResponse.json(
             { message: "Missing key Vietmap" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders }
         )
     }
     const params = new URLSearchParams({
@@ -41,7 +47,7 @@ export async function GET(req: NextRequest) {
                     upstreamStatus: res.status,
                     upstreamBody: json,
                 },
-                { status: res.status }
+                { status: res.status, headers: corsHeaders }
             )
         }
 
@@ -59,7 +65,7 @@ export async function GET(req: NextRequest) {
                     isValid: false,
                     data: src,
                 },
-                { status: 422 }
+                { status: 422, headers: corsHeaders }
             )
         }
 
@@ -72,12 +78,15 @@ export async function GET(req: NextRequest) {
                 address: src?.address || "",
                 name: src?.name || "",
                 boundaries: src?.boundaries || [],
-            }
-        })
+            },
+            
+        },
+        {headers: corsHeaders}
+    )
     }catch{
         return NextResponse.json(
             { message: "Internal server error when calling Vietmap reverse" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders }
         )
     }
 }

@@ -540,7 +540,7 @@ const RecurringOrderDetail = ({
                               <div className="w-[80px] h-[80px] shrink-0 bg-[#F5F5F5] rounded-[8px] flex items-center justify-center">
                                 {firstItem.imageUrl ? (
                                   <img
-                                    src={firstItem.imageUrl.startsWith('http') ? firstItem.imageUrl : `${process.env.NEXT_PUBLIC_FILE_URL}/${firstItem.imageUrl}`}
+                                    src={firstItem.imageUrl}
                                     alt={firstItem.name}
                                     className="object-contain w-full h-full rounded-[8px]"
                                   />
@@ -581,7 +581,7 @@ const RecurringOrderDetail = ({
                                       <div className="w-[80px] h-[80px] shrink-0 bg-[#F5F5F5] rounded-[8px] flex items-center justify-center">
                                         {subItem.imageUrl ? (
                                           <img
-                                            src={subItem.imageUrl.startsWith('http') ? subItem.imageUrl : `${process.env.NEXT_PUBLIC_FILE_URL}/${subItem.imageUrl}`}
+                                            src=''
                                             alt={subItem.name}
                                             className="object-contain w-full h-full rounded-[8px]"
                                           />
