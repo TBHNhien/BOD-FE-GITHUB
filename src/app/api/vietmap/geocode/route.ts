@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
                 data: [],
                 message: "Keyword must be at least 2 characters",
             },
-            { status: 400 }
+            { status: 400, headers: corsHeaders },
         )
     }
 
@@ -66,11 +66,13 @@ export async function GET(req: NextRequest) {
                 { status: res.status, headers: corsHeaders },
             );
         }
-        return NextResponse.json(JSON.parse(rawText));
+        return NextResponse.json(JSON.parse(rawText), {
+            headers: corsHeaders,
+        });
     }catch {
         return NextResponse.json(
             { message: "Internal server error when calling Vietmap search" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders }
         );
     }
 }
