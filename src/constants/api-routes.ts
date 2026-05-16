@@ -1,6 +1,5 @@
-import { runtimeEnv } from "@/lib/runtime-env";
 
-const API_URL = runtimeEnv.apiUrl;
+const API_URL = process.env.NEXT_PUBLIC_API_URL
 const API = '/api/v1'
 const BASE_URL = `${API_URL + API}`
 
