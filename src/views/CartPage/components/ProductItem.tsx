@@ -67,7 +67,7 @@ const ProductItem = (props: Props) => {
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
                     <img
-                        src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
+                        src={item.imageUrl}
                         alt={item.name || 'product'}
                         width={80}
                         height={80}
