@@ -97,6 +97,10 @@ export default async function RootLayout({
           src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
           strategy="afterInteractive"
         />
+        <Script
+          src="/env-config.js"
+          strategy="beforeInteractive"
+        />
         <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
