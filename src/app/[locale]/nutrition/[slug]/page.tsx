@@ -113,7 +113,7 @@ type RouteItem = {
 
 const routeConfig: Record<string, RouteItem> = {
   'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong': {
-    component: Content36,
+    component: Content1,
     seo: {
       title: 'Bột chiên trứng - Món ăn quen thuộc, giòn ngon hấp dẫn',
       description: 'Bột chiên trứng từ lâu đã là món ăn vặt quốc dân chinh phục mọi thực khách bởi lớp vỏ ngoài vàng rực, giòn rụm quyện cùng trứng béo ngậy.',
