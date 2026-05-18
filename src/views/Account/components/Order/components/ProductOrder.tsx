@@ -28,7 +28,7 @@ const ProductOrder = ({ items }: Props) => {
                         key={`${item.productId}-${index}`}
                         className="w-full flex gap-4 min-h-[80px]"
                     >
-                        <div className="w-20 h-20 shrink-0">
+                        <div className="w-[60px] h-[60px] md:w-20 md:h-20 shrink-0">
                             <img
                                 src={item.imageUrl}
                                 alt={item.name}
@@ -37,16 +37,16 @@ const ProductOrder = ({ items }: Props) => {
                         </div>
 
                         <div className="flex flex-1 flex-col gap-1">
-                            <h3 className="text-sm text-black">
+                            <h3 className="text-base text-black">
                                 {item.name}
                             </h3>
                             <div className='flex-1 flex gap-2 justify-between'>
-                                <span className="text-sm md:text-base font-normal text-[#737373]">
+                                <span className="text-sm font-normal text-[#737373]">
                                     x{quantity}
                                 </span>
                                 <div className="flex gap-1 items-center h-fit">
                                     {discountAmount > 0 && (
-                                        <span className="text-[#737373] line-through text-xs md:text-sm font-semibold">
+                                        <span className="text-[#737373] line-through text-xs md:text-sm">
                                             {formatPrice(originalPrice)}
                                         </span>
                                     )}
