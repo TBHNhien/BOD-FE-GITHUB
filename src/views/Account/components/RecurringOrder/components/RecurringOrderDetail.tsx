@@ -15,7 +15,7 @@ import OrderTabs from '@/views/Account/components/Order/components/OrderTabs'
 import { TabKey } from '@/views/Account/components/Order/components/OrderTabs'
 import PaginationCustom from '@/components/pagination/PaginationCustom';
 import { useIsMobile } from '@/hook/useIsMobile'
-import { RecurringOrderDetails, RecurringOrderItem, StatusEnum, dayMap, freqMap } from '@/views/Account/components/RecurringOrder/type'
+import { FrequencyEnum, RecurringOrderDetails, RecurringOrderItem, StatusEnum, dayMap, freqMap } from '@/views/Account/components/RecurringOrder/type'
 import { cancelRecurringOrder, getRecurringOrderDetail, toggleRecurringOrder } from '@/views/Account/components/RecurringOrder/services/recurringOrder.service'
 import orderApi from '@/actions/order'
 import { ERROR_CODE } from '@/constants/error'
@@ -386,7 +386,12 @@ const RecurringOrderDetail = ({
                 <span className="text-[#737373]">Tần suất:</span> {order.frequency ? `Hàng ${freqMap[order.frequency]}` : '--'}
               </p>
               <p>
-                <span className="text-[#737373]">Ngày đặt:</span> {order.scheduleConfig?.daysOfMonth?.join(', ') || order.scheduleConfig?.daysOfWeek?.map((day: string) => dayMap[day.toUpperCase() as keyof typeof dayMap])?.join(', ') || '--'}
+                <span className="text-[#737373]">Ngày đặt:</span>{' '}
+                {order.frequency === FrequencyEnum.Daily
+                  ? 'Thứ hai đến Chủ nhật'
+                  : order.scheduleConfig?.daysOfMonth?.join(', ') ||
+                    order.scheduleConfig?.daysOfWeek?.map((day: string) => dayMap[day.toUpperCase() as keyof typeof dayMap])?.join(', ') ||
+                    '--'}
               </p>
               <p>
                 <span className="text-[#737373]">Thời gian:</span> {order.scheduleConfig?.timeOfDay}
@@ -405,34 +410,45 @@ const RecurringOrderDetail = ({
         <div className="w-full p-4">
           <div className="flex w-full flex-col rounded-[8px] border border-[#E5E5E5]">
             <ProductOrder items={order.items} />
-            <div className="mt-1 flex w-full flex-col gap-3 border-t border-[#D4D4D8] p-4">
-              <h3 className="text-lg font-bold text-[#0A0A0A]">
-                Chi tiết thanh toán
-              </h3>
-              <div className="flex w-full flex-col gap-2">
-                <div className="flex w-full justify-between">
-                  <p className="text-base font-normal text-[#0A0A0A]">
-                    Tổng tiền hàng
-                  </p>
-                  <span className="text-base font-normal text-[#0A0A0A]">
-                    {formatPrice(subtotal)}
-                  </span>
+            <div className='w-full border-t flex flex-col gap-4 p-4 border-[#D4D4D8] mt-1'> 
+              {
+                order?.note && (
+                  <div className='w-full h-fit flex flex-col gap-2 bg-[#F9FAFB] p-3 rounded-[8px] border border-[#E5E5E5]'>
+                    <h3 className='font-bold text-base text-[#0A0A0A]'>Ghi chú đơn hàng:</h3>
+                    <p className='text-base text-[#0A0A0A]'>{order?.note}</p>
+                  </div>
+                )
+
+              }
+              <div className="mt-1 flex w-full flex-col">
+                <h3 className="text-lg font-bold text-[#0A0A0A]">
+                  Chi tiết thanh toán
+                </h3>
+                <div className="flex w-full flex-col gap-2">
+                  <div className="flex w-full justify-between">
+                    <p className="text-base font-normal text-[#0A0A0A]">
+                      Tổng tiền hàng
+                    </p>
+                    <span className="text-base font-normal text-[#0A0A0A]">
+                      {formatPrice(subtotal)}
+                    </span>
+                  </div>
+                  <div className="flex w-full justify-between">
+                    <p className="text-base font-normal text-[#0A0A0A]">
+                      Phí vận chuyển
+                    </p>
+                    <span className="text-base font-normal text-[#0A0A0A]">
+                      {formatPrice(shippingFee)}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex w-full justify-between">
-                  <p className="text-base font-normal text-[#0A0A0A]">
-                    Phí vận chuyển
-                  </p>
-                  <span className="text-base font-normal text-[#0A0A0A]">
-                    {formatPrice(shippingFee)}
-                  </span>
-                </div>
-              </div>
-              <div className="mt-3 border-t border-[#D4D4D8] pt-2 flex w-full flex-col items-stretch justify-between gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
-                <div className="flex w-full items-center justify-between  gap-2">
-                  <p className="text-xl font-normal text-[#0A0A0A]">Tổng tiền:</p>
-                  <span className="text-lg font-bold text-[#EB5E25]">
-                    {formatPrice(Number(finalTotal || 0))}
-                  </span>
+                <div className="mt-3 border-t border-[#D4D4D8] pt-2 flex w-full flex-col items-stretch justify-between gap-3 md:ml-auto md:mt-0 md:flex-row md:items-center">
+                  <div className="flex w-full items-center justify-between  gap-2">
+                    <p className="text-xl font-normal text-[#0A0A0A]">Tổng tiền:</p>
+                    <span className="text-lg font-bold text-[#EB5E25]">
+                      {formatPrice(Number(finalTotal || 0))}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
