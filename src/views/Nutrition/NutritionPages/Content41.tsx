@@ -17,7 +17,7 @@ const Content41 = () => {
   }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.nutri1Container41.src}
+      bannerImage={appImages.imgNutrition41.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
