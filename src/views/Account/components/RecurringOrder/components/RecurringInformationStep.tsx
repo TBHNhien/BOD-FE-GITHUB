@@ -18,6 +18,7 @@ import PaymentMethodList from '@/components/payment/PaymentMethodList'
 import { PaymentMethodItem } from '@/interface/cart'
 import Image from 'next/image'
 import { formatPrice, getTransportIcon } from '@/lib/helper'
+import { TaxInfo } from '../type'
 
 interface RecurringInformationStepProps {
   onNextStep: (data: InformationRecurringOrderFormValues) => void
@@ -26,6 +27,7 @@ interface RecurringInformationStepProps {
   selectedPayment?: string;
   selectedTransport?: any;
   onChangeSelectedPayment?: (paymentCode: string) => void;
+  onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
   selectedLocation: { lat: string; long: string; fullAddress: string } | null
   setSelectedLocation: (val: { lat: string; long: string; fullAddress: string } | null) => void
 }
@@ -37,6 +39,7 @@ const RecurringInformationStep = ({
   selectedPayment = '',
   selectedTransport,
   onChangeSelectedPayment,
+  onGetTaxInfo,
   selectedLocation,
   setSelectedLocation
 }: RecurringInformationStepProps) => {
@@ -65,6 +68,7 @@ const RecurringInformationStep = ({
       isRedInvoice: false,
       companyName: '',
       taxCode: '',
+      isTaxCodeVerified: false,
       companyAddress: '',
       invoiceEmail: '',
       city: '',
@@ -95,7 +99,46 @@ const RecurringInformationStep = ({
     form.setValue('ward', '')
   }
 
-  const onSubmit = (data: InformationRecurringOrderFormValues) => {
+  const reCheckInvoiceInfo = async (data: InformationRecurringOrderFormValues) => {
+    if (!data.isRedInvoice || !data.taxCode || !onGetTaxInfo) {
+      return data
+    }
+
+    const res = await onGetTaxInfo(data.taxCode.trim())
+
+    if (!res) {
+      form.setError(
+        'taxCode',
+        {
+          type: 'manual',
+          message: 'Mã số thuế không hợp lệ. Vui lòng nhập lại.',
+        },
+        { shouldFocus: true }
+      )
+      form.setValue('isTaxCodeVerified', false, {
+        shouldDirty: true,
+        shouldTouch: true,
+      })
+      return null
+    }
+
+    const nextData = {
+      ...data,
+      companyName: res.companyName || data.companyName,
+      taxCode: res.taxCode || data.taxCode,
+      companyAddress: res.address || data.companyAddress,
+      isTaxCodeVerified: true,
+    }
+
+    form.setValue('companyName', nextData?.companyName || '')
+    form.setValue('taxCode', nextData?.taxCode || '')
+    form.setValue('companyAddress', nextData?.companyAddress || '')
+    form.setValue('isTaxCodeVerified', true)
+
+    return nextData
+  }
+
+  const onSubmit = async (data: InformationRecurringOrderFormValues) => {
     if (isChangingAddress && !selectedLocation) {
       form.setError(
         'address',
@@ -107,7 +150,11 @@ const RecurringInformationStep = ({
       )
       return
     }
-    onNextStep(data)
+    const nextData = !data.isTaxCodeVerified
+      ? await reCheckInvoiceInfo(data)
+      : data
+    if (!nextData) return
+    onNextStep(nextData)
   }
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -125,7 +172,17 @@ const RecurringInformationStep = ({
       const isValid = await form.trigger(fieldsToValidate)
       if (!isValid) return
       const data = form.getValues()
-      onNextStep({ ...data, address: defaultAddress.fullAddress, city: '', ward: '' })
+      const submitData = {
+        ...data,
+        address: defaultAddress.fullAddress,
+        city: '',
+        ward: '',
+      }
+      const nextData = !submitData.isTaxCodeVerified
+        ? await reCheckInvoiceInfo(submitData)
+        : submitData
+      if (!nextData) return
+      onNextStep(nextData)
     } else {
       form.handleSubmit(onSubmit, (errors) => {
         if (isChangingAddress && !selectedLocation && form.getValues('address')) {
@@ -152,7 +209,13 @@ const RecurringInformationStep = ({
                 Thông tin khách hàng
               </h3>
             </div>
-            <CustomerInfoForm control={form.control} watch={form.watch} />
+            <CustomerInfoForm
+              control={form.control}
+              watch={form.watch}
+              setValue={form.setValue}
+              trigger={form.trigger}
+              onGetTaxInfo={onGetTaxInfo}
+            />
           </div>
 
           <div className="mt-4 w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">

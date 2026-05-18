@@ -33,5 +33,7 @@ export const ApiRouters = {
     COOKIE: BASE_URL + '/cookies',
     BANNER: BASE_URL + '/banners',
     STORE: BASE_URL + '/stores',
-    RECURRING_ORDER: `${BASE_URL}/recurring-orders` 
+    RECURRING_ORDER: `${BASE_URL}/recurring-orders`,
+    TAX_INFO: `${BASE_URL}/tax-number`,
+    STORE_INFO: `${BASE_URL}/stores`
 }

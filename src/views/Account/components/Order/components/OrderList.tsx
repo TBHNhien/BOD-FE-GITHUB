@@ -13,7 +13,7 @@ import { formatPrice, getPaymentDeadline, saveOrderToStorage } from '@/lib/helpe
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { AlertCircle, ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
@@ -22,6 +22,7 @@ import OrderTabs, { TabKey } from './OrderTabs';
 import PaginationCustom from '@/components/pagination/PaginationCustom';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import PaymentModal from '@/components/modal/paymentModal';
+import Link from 'next/link';
 
 const OrderList = () => {
   const router = useRouter();
@@ -97,7 +98,7 @@ const OrderList = () => {
     return status === TAB_TO_API_STATUS.shipping ? `${status},PickedUp` : status;
   };
 
-  const fetchOrder = async (searchCode?: string, isFilter = false, tab?: TabKey) => {
+  const fetchOrder = async (keyword?: string, isFilter = false, tab?: TabKey) => {
     const start = Date.now();
     const status = getStatusByTab(tab ?? activeTab);
 
@@ -111,7 +112,8 @@ const OrderList = () => {
       const res = await orderApi.getOrderList(
         pagination.page,
         pagination.size,
-        searchCode?.trim() || undefined,
+        undefined,
+        keyword?.trim() || undefined,
         status?.trim() || undefined
       );
 
@@ -319,7 +321,7 @@ const OrderList = () => {
                       >
                         <div className="flex gap-2 items-center justify-between md:justify-start w-full md:w-[80%]">
                           <div className='flex items-center gap-2'>
-                            <p className="text-sm font-normal text-[#737373]">#{order.code}</p>
+                            <p className="text-sm font-normal text-[#737373] truncate w-[120px] sm:w-auto">#{order.code}</p>
 
                             <div
                               className="w-3 h-3 cursor-pointer"
@@ -330,7 +332,7 @@ const OrderList = () => {
                           </div>
 
                           <span
-                            className={`py-[2px] px-2 gap-1 rounded-[8px] border ${statusUI.border} ${statusUI.bg} h-[20px] flex justify-center items-center`}
+                            className={`shrink-0 py-[2px] px-2 gap-1 rounded-[8px] border ${statusUI.border} ${statusUI.bg} h-[20px] flex justify-center items-center`}
                           >
                             <Image
                               src={statusUI.icon}
@@ -368,7 +370,7 @@ const OrderList = () => {
                       >
                         <div className="w-[80px] h-[80px] shrink-0">
                           <img
-                            src={`${process.env.NEXT_PUBLIC_FILE_URL}/${firstItem.imageUrl}`}
+                            src={firstItem.imageUrl}
                             alt={firstItem.name}
                             className="object-contain w-full h-full rounded-[8px]"
                           />
@@ -404,7 +406,7 @@ const OrderList = () => {
                                 >
                                   <div className="w-[80px] h-[80px] shrink-0">
                                     <img
-                                      src={`${process.env.NEXT_PUBLIC_FILE_URL}/${subItem.imageUrl}`}
+                                      src={subItem.imageUrl}
                                       alt={subItem.name}
                                       className="object-contain w-full h-full rounded-[8px]"
                                     />
@@ -451,14 +453,14 @@ const OrderList = () => {
                       )}
                       <div className="w-full h-[1px] bg-[#E5E5E5]" />
                       <div className="flex flex-col md:flex-row justify-between items-start md:items-center my-2">
-                        {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
+                        {/* {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                           <p className="w-full md:w-[50%] text-xs font-normal text-[#737373]">
                             Thanh toán trước ngày {getPaymentDeadline(order.createdTime)}
                           </p>
-                        )}
+                        )} */}
 
                         <div className="w-full md:w-auto flex flex-col md:flex-row items-stretch md:items-center gap-3 md:ml-auto mt-3 md:mt-0">
-                          {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
+                          {/* {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
                             // <Button
                             //   loading={loadingOrderCode === order.code}
                             //   disabled={loadingOrderCode === order.code}
@@ -489,7 +491,7 @@ const OrderList = () => {
                                       </Tooltip>
                                   </TooltipProvider>
                               </div>
-                          )}
+                          )} */}
 
                           <div className="w-full flex gap-2 items-center justify-end order-1 md:order-2">
                             <p className="text-sm font-normal text-[#0A0A0A]">Thành tiền:</p>
@@ -499,6 +501,39 @@ const OrderList = () => {
                           </div>
                         </div>
                       </div>
+                      {order.payment !== null && (order.status.toLowerCase() === TAB_TO_API_STATUS.preparing.toLowerCase() || order.status.toLowerCase() === TAB_TO_API_STATUS.pending.toLowerCase()) && order?.payment.status.toLowerCase() === UNPAID && (
+                        <div className='w-full border border-[#FACC15] bg-[#FEFCE8] py-3 px-4 flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between rounded-[8px]'>
+                            <div className='flex gap-3 md:items-center items-start'>
+                                <AlertCircle size={16} className="text-[#F59E0B]" />
+                                <p className="w-full text-sm font-medium text-[#0A0A0A]">
+                                    Vui lòng thanh toán <span className='text-[#EB5E25] font-bold'>trong 24 giờ</span> để hoàn tất đơn hàng. Sau thời gian này, đơn hàng của bạn sẽ tự động huỷ.
+                                </p>
+                            </div>
+                          
+                            <div className="relative w-full md:w-auto">
+                              <Button
+                                  loading={loadingOrderCode === order.code}
+                                  disabled={loadingOrderCode === order.code}
+                                  onClick={() => handleRePayment(order.code, order.id, order.payment.transCount, order.payment)}
+                                  className="w-full bg-[#EB5E25] order-2 md:order-1 text-sm font-medium text-[#FAFAFA] hover:bg-[#EB5E25] btn-hover-glow text-center py-2 px-4 rounded-[8px]"
+                              >
+                                  Thanh toán ngay
+                              </Button>
+                              <TooltipProvider>
+                                  <Tooltip>
+                                      <TooltipTrigger asChild>
+                                          <span className="absolute right-1 top-1 z-10 cursor-pointer">
+                                          <Info className="h-3 w-3 text-white/80 hover:text-white" />
+                                          </span>
+                                      </TooltipTrigger>
+                                      <TooltipContent side="top">
+                                          Vui lòng bỏ qua nếu bạn đã thanh toán đơn hàng!
+                                      </TooltipContent>
+                                  </Tooltip>
+                              </TooltipProvider>
+                            </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -512,9 +547,23 @@ const OrderList = () => {
               )}
             </div>
           ) : (
-            <h3 className="text-xs font-medium flex items-center justify-center mt-5 text-[#737373]">
-              Không tìm thấy đơn hàng!!!
-            </h3>
+            <div className='w-full h-full flex flex-col items-center justify-center gap-4 py-[80px] lg:py-0'>
+              <Image src={appImages.myOrderEmpty} alt="Shopping" className='w-[120px] h-[120px] object-contain' />
+              <div className='flex-col gap-3 items-center text-center justify-center flex'>
+                <div>
+                  <p className="text-base font-bold text-[#0A0A0A]">
+                    Chưa có đơn hàng nào
+                  </p>
+                  <p className='text-sm font-normal text-[#737373] leading-5'>Về trang chủ để chọn mua sản phẩm bạn nhé!</p>
+                </div>
+                <Link
+                  href='/'
+                  className='flex items-center justify-center md:h-10 h-8 shadow-sm px-4 bg-[#EB5E25] text-[#FAFAFA] md:text-sm text-xs font-medium rounded-md'
+                >
+                  Khám phá ngay
+                </Link>
+              </div>
+          </div>
           )}
         </>
       </div>

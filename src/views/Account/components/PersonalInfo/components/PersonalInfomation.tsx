@@ -137,7 +137,7 @@ const PersonalInformation = () => {
         const response = await authenticationapi.uploadAvatar(file)
 
         if (response?.length) {
-          const avatarUrl = `${process.env.NEXT_PUBLIC_FILE_URL}/${response[0]}`
+          const avatarUrl = response[0]
           setPreviewAvatar(avatarUrl)
           form.setValue('avatarUrl', avatarUrl, {
             shouldDirty: true,

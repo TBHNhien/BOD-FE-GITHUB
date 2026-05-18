@@ -12,7 +12,6 @@ node_modules/
 .env.prod
 .dockerignore
 .vscode
-deploy/
 Dockerfile
 nginx-Dockerfile
 docker-compose.*.yml

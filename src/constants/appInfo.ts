@@ -153,6 +153,7 @@ import backButton from "@/public/images/icon/back-button.png";
 import iconCopy from "@/public/images/icon/iconCopy.png";
 import iconCalendarCart from "@/public/images/icon/iconCalendar.png";
 import userCart from "@/public/images/icon/cart/userCart.png";
+import shippingCart from "@/public/images/icon/cart/shippingCart.png";
 import mapCart from "@/public/images/icon/cart/mapCart.png";
 import phoneCart from "@/public/images/icon/cart/phoneCart.png";
 import bannerBlog11 from "@/public/images/content/bannerBlog11.webp";
@@ -685,6 +686,45 @@ import nutri4Container54 from "@/public/images/content/nutrition/blog54/containe
 import nutri1Container55 from "@/public/images/content/nutrition/blog55/container1.webp";
 import nutri1Container56 from "@/public/images/content/nutrition/blog56/container1.webp";
 import nutri2Container56 from "@/public/images/content/nutrition/blog56/container2.webp";
+import nutri1Container90 from "@/public/images/content/nutrition/blog90/container1.webp";
+import nutri2Container90 from "@/public/images/content/nutrition/blog90/container2.webp";
+import nutri1Container57 from "@/public/images/content/nutrition/blog57/container1.webp";
+import nutri1Container60 from "@/public/images/content/nutrition/blog60/container1.webp";
+import nutri1Container61 from "@/public/images/content/nutrition/blog61/container1.webp";
+import nutri1Container62 from "@/public/images/content/nutrition/blog62/container1.webp";
+import nutri1Container63 from "@/public/images/content/nutrition/blog63/container1.webp";
+import nutri1Container65 from "@/public/images/content/nutrition/blog65/container1.webp";
+import nutri1Container88 from "@/public/images/content/nutrition/blog88/container1.webp";
+import nutri2Container88 from "@/public/images/content/nutrition/blog88/container2.webp";
+import nutri1Container89 from "@/public/images/content/nutrition/blog89/container1.webp";
+import nutri2Container89 from "@/public/images/content/nutrition/blog89/container2.webp";
+import nutri3Container89 from "@/public/images/content/nutrition/blog89/container3.webp";
+import nutri2Container69 from "@/public/images/content/nutrition/blog69/container2.webp";
+import nutri1Container81 from "@/public/images/content/nutrition/blog81/container1.webp";
+import nutri1Container82 from "@/public/images/content/nutrition/blog82/container1.webp";
+import nutri2Container82 from "@/public/images/content/nutrition/blog82/container2.webp";
+import nutri3Container82 from "@/public/images/content/nutrition/blog82/container3.webp";
+import nutri4Container82 from "@/public/images/content/nutrition/blog82/container4.webp";
+import nutri5Container82 from "@/public/images/content/nutrition/blog82/container5.webp";
+import nutri6Container82 from "@/public/images/content/nutrition/blog82/container6.webp";
+import nutri7Container82 from "@/public/images/content/nutrition/blog82/container7.webp";
+import nutri8Container82 from "@/public/images/content/nutrition/blog82/container8.webp";
+import nutri9Container82 from "@/public/images/content/nutrition/blog82/container9.webp";
+import nutri10Container82 from "@/public/images/content/nutrition/blog82/container10.webp";
+import nutri1Container84 from "@/public/images/content/nutrition/blog83/container1.webp";
+import nutri2Container84 from "@/public/images/content/nutrition/blog83/container2.webp";
+import nutri1Container74 from "@/public/images/content/nutrition/blog74/container1.webp";
+import nutri1Container75 from "@/public/images/content/nutrition/blog75/container1.webp";
+import imgNutrition39 from "@/public/images/content/nutrition/blog39/banner.webp";
+import imgNutrition40 from "@/public/images/content/nutrition/blog40/banner.webp";
+import imgNutrition41 from "@/public/images/content/nutrition/blog41/banner.webp";
+import imgNutrition42 from "@/public/images/content/nutrition/blog42/banner.webp";
+import imgNutrition44 from "@/public/images/content/nutrition/blog44/banner.webp";
+import imgNutrition48 from "@/public/images/content/nutrition/blog48/banner.webp";
+import imgNutrition51 from "@/public/images/content/nutrition/blog51/banner.webp";
+import imgNutrition52 from "@/public/images/content/nutrition/blog52/banner.webp";
+import nutri1Container91 from "@/public/images/content/nutrition/blog91/container1.webp";
+import nutri2Container91 from "@/public/images/content/nutrition/blog91/container2.webp";
 
 
 const color = "#FF8500";
@@ -923,6 +963,7 @@ const appImages = {
     bannerBlog5,
     backButton,
     userCart,
+    shippingCart,
     mapCart,
     phoneCart,
     bannerBlog11,
@@ -1384,7 +1425,47 @@ const appImages = {
     nutri4Container54,
     nutri1Container55,
     nutri1Container56,
+    nutri1Container90,
+    nutri2Container90,
     nutri2Container56,
+    nutri1Container57,
+    nutri1Container60,
+    nutri1Container61,
+    nutri1Container62,
+    nutri1Container63,
+    nutri1Container65,
+    nutri1Container88,
+    nutri2Container88,
+    nutri1Container89,
+    nutri2Container89,
+    nutri3Container89,
+    nutri2Container69,
+    nutri1Container81,
+    nutri1Container82,
+    nutri2Container82,
+    nutri3Container82,
+    nutri4Container82,
+    nutri5Container82,
+    nutri6Container82,
+    nutri7Container82,
+    nutri8Container82,
+    nutri9Container82,
+    nutri10Container82,
+    nutri1Container84,
+    nutri2Container84,
+    nutri1Container74,
+    nutri1Container75,
+    imgNutrition39,
+    imgNutrition40,
+    imgNutrition41,
+    imgNutrition42,
+    imgNutrition44,
+    imgNutrition48,
+    imgNutrition51,
+    imgNutrition52,
+    nutri1Container91,
+    nutri2Container91,
+
 }
 
 const appVideo = {
@@ -1433,7 +1514,7 @@ const TAB_CONFIG = [
     },
 ] as const;
 
- const TAB_CONFIG_RECURRING = [
+const TAB_CONFIG_RECURRING = [
     {
         key: "All",
         label: "Tất cả"
@@ -1486,8 +1567,8 @@ const TRANSPORT: Record<string, string> = {
 }
 
 const APP_LINKS = {
-  android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
-  ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
+    android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
+    ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
 };
 
 

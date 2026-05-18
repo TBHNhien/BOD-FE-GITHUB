@@ -1,14 +1,26 @@
+import { corsPreflightResponse, getCorsHeaders } from "@/lib/cors";
 import { NextRequest, NextResponse } from "next/server";
 
+export async function OPTIONS(req: NextRequest) {
+  return corsPreflightResponse(req);
+}
+
 export async function GET(req: NextRequest) {
+    const corsHeaders = getCorsHeaders(req);
     const q = req.nextUrl.searchParams.get("q")?.trim();
     const focus = req.nextUrl.searchParams.get("focus");
     const cityId = req.nextUrl.searchParams.get("cityId");
     const wardId = req.nextUrl.searchParams.get("wardId");
     const adminNew = req.nextUrl.searchParams.get("admin_new");
 
-    if(!q) {
-        return NextResponse.json({data: []})
+    if (!q || q.length < 2) {
+        return NextResponse.json(
+            {
+                data: [],
+                message: "Keyword must be at least 2 characters",
+            },
+            { status: 400, headers: corsHeaders },
+        )
     }
 
     const apiKey = process.env.VIETMAP_API_KEY;
@@ -16,7 +28,7 @@ export async function GET(req: NextRequest) {
     if(!apiKey){
         return NextResponse.json(
             {message: "Apikey Error"},
-            {status: 500}
+           { status: 500, headers: corsHeaders },
         )
     }
 
@@ -51,14 +63,16 @@ export async function GET(req: NextRequest) {
                     upstreamStatus: res.status,
                     upstreamBody: rawText,
                 },
-                { status: res.status }
+                { status: res.status, headers: corsHeaders },
             );
         }
-        return NextResponse.json(JSON.parse(rawText));
+        return NextResponse.json(JSON.parse(rawText), {
+            headers: corsHeaders,
+        });
     }catch {
         return NextResponse.json(
             { message: "Internal server error when calling Vietmap search" },
-            { status: 500 }
+            { status: 500, headers: corsHeaders }
         );
     }
 }

@@ -17,7 +17,7 @@ const Content42 = () => {
   }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.nutri1Container42.src}
+      bannerImage={appImages.imgNutrition42.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
@@ -99,7 +99,7 @@ const Content42 = () => {
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Nguyên liệu làm trứng hấp Hàn Quốc (dành cho 2–3 người):
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>Trứng gà Pinky Egg (5 quả)</li>
               <li>Tảo bẹ Dashima: 10 g (hoặc mua gói dashi/tảo bẹ Hàn)</li>
               <li>Muối: ¼ hoặc ½ muỗng (tuỳ khẩu vị)</li>

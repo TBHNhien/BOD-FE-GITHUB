@@ -5,8 +5,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Loader2, X } from 'lucide-react'
 
 import { formatPrice } from '@/lib/helper'
+ import { showCustomToast } from '@/components/toast/CustomToast'
 
-import { CreateRecurringOrderFormValues, DayEnum, FrequencyEnum, RecurringItemInterface } from '../type'
+import { CreateRecurringOrderFormValues, DayEnum, FrequencyEnum, RecurringItemInterface, TaxInfo } from '../type'
 import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
@@ -41,6 +42,8 @@ interface Props {
   recurringInfo?: InformationRecurringOrderFormValues | null
   onChangeRecurringInfo?: (info: InformationRecurringOrderFormValues) => void
   onSubmitOrder: (payload: CreateRecurringOrderFormValues) => void
+  onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
+  onGetStoreInfo?: (page: number, pageSize: number, lat: number, lng: number) => Promise<number | null>;
 }
 
 const CreateRecurringOrderModal = ({
@@ -66,10 +69,13 @@ const CreateRecurringOrderModal = ({
   selectedTransport,
   onChangeSelectedPayment,
   onSubmitOrder,
+  onGetTaxInfo,
+  onGetStoreInfo,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
   const user: User = useSelector((state: RootState) => state.auth.user);
   const scrollRef = useRef(null);
+  const [isResolvingStore, setIsResolvingStore] = useState(false)
   const [selectedLocation, setSelectedLocation] = useState<{
     lat: string
     long: string
@@ -90,22 +96,21 @@ const CreateRecurringOrderModal = ({
   }, [isOpen])
 
   const handleClose = () => {
-    if (isSubmitting) return
+    if (isSubmitting || isResolvingStore) return
     const hasSelectedItems = selectedListItem.length > 0
     onClose(currentStep >= RecurringOrderEnum.INFORMATION || hasSelectedItems)
   }
 
-  const buildPayload = (info: InformationRecurringOrderFormValues): CreateRecurringOrderFormValues => {
-    
+  const buildPayload = (info: InformationRecurringOrderFormValues, storeId: number): CreateRecurringOrderFormValues => {
     const timeOfDay = `${String(info.theseHours).padStart(2, '0')}:${String(info.theseMinutes).padStart(2, '0')}`
     const frequency = info.frequency as FrequencyEnum
     const isMonthly = frequency === FrequencyEnum.Monthly
     const isDaily = frequency === FrequencyEnum.Daily
     const days = info.theseDays as DayEnum[]
     return {
-      storeId: 1,
+      storeId,
       userId: user.id,
-      paymentMethod: "BankTransfer",
+      paymentMethod: selectedPayment,
       frequency,
       scheduleConfig: {
         interval: info.interval,
@@ -137,6 +142,56 @@ const CreateRecurringOrderModal = ({
         productId: item.id,
         quantity: item.quantity,
       })),
+    }
+  }
+
+  const resolveSubmitLocation = () => {
+    if (selectedLocation) {
+      return selectedLocation
+    }
+
+    if (user?.defaultAddress?.lat && user?.defaultAddress?.long) {
+      return {
+        lat: user.defaultAddress.lat,
+        long: user.defaultAddress.long,
+        fullAddress: user.defaultAddress.fullAddress,
+      }
+    }
+
+    return null
+  }
+
+  const handleSubmitRecurringOrder = async () => {
+    if (!recurringInfo) return
+
+    const location = resolveSubmitLocation()
+
+    if (!location) {
+      showCustomToast({
+        message: 'Vui lòng chọn địa chỉ nhận hàng trước khi đặt đơn.',
+        type: 'error',
+      })
+      return
+    }
+
+    const lat = Number(location.lat)
+    const lng = Number(location.long)
+
+    try {
+      setIsResolvingStore(true)
+      const storeId = await onGetStoreInfo(1, 1, lat, lng)
+
+      if (!storeId) {
+        showCustomToast({
+          message: 'Không tìm thấy cửa hàng phù hợp với địa chỉ đã chọn.',
+          type: 'error',
+        })
+        return
+      }
+
+      await onSubmitOrder(buildPayload(recurringInfo, storeId))
+    } finally {
+      setIsResolvingStore(false)
     }
   }
 
@@ -235,6 +290,7 @@ const CreateRecurringOrderModal = ({
                             onChangeRecurringInfo?.(data)
                             setCurrentStep(2)
                           }}
+                          onGetTaxInfo={onGetTaxInfo}
                           paymentData={paymentData}
                           selectedPayment={selectedPayment}
                           selectedTransport={selectedTransport}
@@ -338,15 +394,15 @@ const CreateRecurringOrderModal = ({
                       </div>
                       <button
                         className="flex items-center justify-center gap-2 h-10 w-fit rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-                        onClick={() => {
-                          if (recurringInfo) {
-                            onSubmitOrder(buildPayload(recurringInfo))
-                          }
-                        }}
-                        disabled={isSubmitting}
+                        onClick={handleSubmitRecurringOrder}
+                        disabled={isSubmitting || isResolvingStore}
                       >
-                        {isSubmitting && <Loader2 size={15} className="animate-spin" />}
-                        {isSubmitting ? 'Đang tạo...' : 'Xác nhận'}
+                        {(isSubmitting || isResolvingStore) && <Loader2 size={15} className="animate-spin" />}
+                        {isSubmitting
+                          ? 'Đang tạo...'
+                          : isResolvingStore
+                            ? 'Đang tìm cửa hàng...'
+                            : 'Xác nhận'}
                       </button>
                     </div>
                   </div>

@@ -646,7 +646,7 @@ export default function AddressModal(props: Props) {
                                                                     <Input
                                                                         {...field}
                                                                         maxLength={255}
-                                                                        disabled={!selectedCityId}
+                                                                        disabled={!selectedWard}
                                                                         placeholder="Địa chỉ cụ thể"
                                                                         onChange={(e) => {
                                                                             field.onChange(e.target.value);

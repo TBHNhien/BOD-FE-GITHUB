@@ -239,12 +239,12 @@ const ProductCard = (props: Props) => {
                                                 onViewDetailProduct(item);
                                             }}
                                         >
-                                            {item.name}
+                                            {item.shortName ? item.shortName : item.name}
                                         </p>
                                     ) : (
                                         <Link href={`/product/${item.slug}`}>
                                             <p className="truncate text-[#0A0A0A] font-nunito font-bold text-sm md:text-base hover:text-[#EB5E25] cursor-pointer">
-                                                {item.name}
+                                                {item.shortName ? item.shortName : item.name}
                                             </p>
                                         </Link>
                                     )}
