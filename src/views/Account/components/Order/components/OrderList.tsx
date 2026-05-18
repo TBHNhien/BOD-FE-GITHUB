@@ -370,7 +370,7 @@ const OrderList = () => {
                       >
                         <div className="w-[80px] h-[80px] shrink-0">
                           <img
-                            src={firstItem.imageUrl}
+                            src={`${process.env.NEXT_PUBLIC_FILE_URL}/${firstItem.imageUrl}`}
                             alt={firstItem.name}
                             className="object-contain w-full h-full rounded-[8px]"
                           />
@@ -406,7 +406,7 @@ const OrderList = () => {
                                 >
                                   <div className="w-[80px] h-[80px] shrink-0">
                                     <img
-                                      src={subItem.imageUrl}
+                                      src={`${process.env.NEXT_PUBLIC_FILE_URL}/${subItem.imageUrl}`}
                                       alt={subItem.name}
                                       className="object-contain w-full h-full rounded-[8px]"
                                     />
