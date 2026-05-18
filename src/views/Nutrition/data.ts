@@ -640,4 +640,11 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container90,
     slug: "sup-trung-pinky-egg-mon-an-nong-hoi-nhe-bung-cho-ca-gia-dinh",
   },
+  {
+    id: 91,
+    title: "Cách làm trứng chiên nước mắm Pinky Egg - Món ngon đơn giản nhưng cực hao cơm",
+    description: "Trứng chiên nước mắm Pinky Egg - món ăn đậm đà, bắt cơm với lớp sốt mặn ngọt hài hòa...",
+    image: appImages.nutri1Container91,
+    slug: "cach-lam-trung-chien-nuoc-mam-sieu-hao-com",
+  },
 ];

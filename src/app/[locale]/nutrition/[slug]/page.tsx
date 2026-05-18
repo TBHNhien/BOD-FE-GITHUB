@@ -93,6 +93,7 @@ import Content84 from '@/views/Nutrition/NutritionPages/Content84'
 import Content85 from '@/views/Nutrition/NutritionPages/Content85'
 import Content86 from '@/views/Nutrition/NutritionPages/Content86'
 import Content87 from '@/views/Nutrition/NutritionPages/Content87'
+import Content91 from '@/views/Nutrition/NutritionPages/Content91'
 
 type PageProps = {
   params: {
@@ -1326,6 +1327,21 @@ const routeConfig: Record<string, RouteItem> = {
           'dinh dưỡng từ trứng gà', 
           'trứng gà pinky egg', 
           'bữa ăn gia đình'
+      ],
+    },
+  },
+  'cach-lam-trung-chien-nuoc-mam-sieu-hao-com': {
+    component: Content91,
+    seo: {
+      title: 'Cách làm trứng chiên nước mắm Pinky Egg - Món ngon đơn giản nhưng cực hao cơm',
+      description: 'Trứng chiên nước mắm Pinky Egg - món ăn đậm đà, bắt cơm với lớp sốt mặn ngọt hài hòa. Khám phá cách làm trứng chiên nước mắm đơn giản, nhanh gọn cho bữa cơm gia đình.',
+      keywords: [
+        'trứng chiên nước mắm',
+        'cách làm trứng chiên nước mắm',
+        'trứng chiên nước mắm pinky egg',
+        'món trứng hao cơm',
+        'trứng gà pinky egg',
+        'món ăn đơn giản dễ làm',
       ],
     },
   },
