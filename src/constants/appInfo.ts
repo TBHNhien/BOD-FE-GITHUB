@@ -713,6 +713,16 @@ import nutri9Container82 from "@/public/images/content/nutrition/blog82/containe
 import nutri10Container82 from "@/public/images/content/nutrition/blog82/container10.webp";
 import nutri1Container84 from "@/public/images/content/nutrition/blog83/container1.webp";
 import nutri2Container84 from "@/public/images/content/nutrition/blog83/container2.webp";
+import nutri1Container74 from "@/public/images/content/nutrition/blog74/container1.webp";
+import nutri1Container75 from "@/public/images/content/nutrition/blog75/container1.webp";
+import imgNutrition39 from "@/public/images/content/nutrition/blog39/banner.webp";
+import imgNutrition40 from "@/public/images/content/nutrition/blog40/banner.webp";
+import imgNutrition41 from "@/public/images/content/nutrition/blog41/banner.webp";
+import imgNutrition42 from "@/public/images/content/nutrition/blog42/banner.webp";
+import imgNutrition44 from "@/public/images/content/nutrition/blog44/banner.webp";
+import imgNutrition48 from "@/public/images/content/nutrition/blog48/banner.webp";
+import imgNutrition51 from "@/public/images/content/nutrition/blog51/banner.webp";
+import imgNutrition52 from "@/public/images/content/nutrition/blog52/banner.webp";
 
 
 const color = "#FF8500";
@@ -1441,7 +1451,17 @@ const appImages = {
     nutri10Container82,
     nutri1Container84,
     nutri2Container84,
-    
+    nutri1Container74,
+    nutri1Container75,
+    imgNutrition39,
+    imgNutrition40,
+    imgNutrition41,
+    imgNutrition42,
+    imgNutrition44,
+    imgNutrition48,
+    imgNutrition51,
+    imgNutrition52,
+
 }
 
 const appVideo = {
@@ -1490,7 +1510,7 @@ const TAB_CONFIG = [
     },
 ] as const;
 
- const TAB_CONFIG_RECURRING = [
+const TAB_CONFIG_RECURRING = [
     {
         key: "All",
         label: "Tất cả"
@@ -1543,8 +1563,8 @@ const TRANSPORT: Record<string, string> = {
 }
 
 const APP_LINKS = {
-  android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
-  ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
+    android: "https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm",
+    ios: "https://apps.apple.com/vn/app/mebifarm/id6759996714",
 };
 
 
