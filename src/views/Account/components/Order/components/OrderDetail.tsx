@@ -318,7 +318,7 @@ const OrderDetail = (props: Props) => {
                 }
 
                 <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
-                    <div className='w-full md:w-[50%] rounded-[12px] min-h-[177px] p-4 md:p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
+                    <div className='w-full gap-3 md:w-[50%] rounded-[12px] min-h-[177px] p-4 md:p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
                         <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
                         <CustomerInfoItem icon={appImages.userCart} text={order.shipping.fullName} />
                         <CustomerInfoItem icon={appImages.phoneCart} text={formatPhoneNumber(order.shipping.phone)} />

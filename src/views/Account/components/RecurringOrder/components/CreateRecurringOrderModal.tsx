@@ -6,8 +6,9 @@ import { Loader2, X } from 'lucide-react'
 
 import { formatPrice } from '@/lib/helper'
  import { showCustomToast } from '@/components/toast/CustomToast'
+import { sortDaysOfWeek, sortDaysOfMonth } from '../helper'
 
-import { CreateRecurringOrderFormValues, DayEnum, FrequencyEnum, RecurringItemInterface, TaxInfo } from '../type'
+import { CreateRecurringOrderFormValues, DayEnum, FrequencyEnum, RecurringItemInterface, TaxInfo, dayOrder } from '../type'
 import RecurringInformationStep from './RecurringInformationStep'
 import RecurringOrdersTimeLine from './RecurringOrdersTimeLine'
 import RecurringPickProductStep from './RecurringPickProductStep'
@@ -115,8 +116,8 @@ const CreateRecurringOrderModal = ({
       scheduleConfig: {
         interval: info.interval,
         timeOfDay,
-        daysOfWeek: isMonthly || isDaily ? null : days,
-        daysOfMonth: isMonthly ? info.theseDays.map(Number) : null,
+        daysOfWeek: isMonthly || isDaily ? null : sortDaysOfWeek(days),
+        daysOfMonth: isMonthly ? sortDaysOfMonth(info.theseDays) : null,
       },
       note: info.note || null,
       buyer: {
