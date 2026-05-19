@@ -290,7 +290,7 @@ import blog21Banner from "@/public/images/content/news/blog21/banner.webp";
 import blog21Container1 from "@/public/images/content/news/blog21/container1.webp";
 import blog21Container2 from "@/public/images/content/news/blog21/container2.webp";
 import blog21Container3 from "@/public/images/content/news/blog21/container3.webp";
-import blog21line from "@/public/images/content/news/blog21/line.png";
+import blog21line from "@/public/images/content/news/blog21/line.webp";
 import blog7Banner from "@/public/images/content/news/content7/banner.webp";
 import blog7Container1 from "@/public/images/content/news/content7/container1.webp";
 import blog7Container2 from "@/public/images/content/news/content7/container2.webp";
