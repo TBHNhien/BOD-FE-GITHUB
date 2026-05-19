@@ -20,10 +20,10 @@ import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import { default as _document, default as DocumentScripts } from '@/components/document/document'
 import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
 import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
-import OneSignalProvider from '@/components/provider/OneSignalProvider'
 import { ToastProvider } from '@/components/toast/ToastProvider'
 import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
+import FirebaseProvider from '@/components/provider/FirebaseProvider'
 
 
 interface RootLayoutProps {
@@ -97,7 +97,7 @@ export default async function RootLayout({
         <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
-        <OneSignalProvider />
+        <FirebaseProvider />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
           <LoadingProvider>
             <NextTopLoader color="#EB5E25" height={2} />
