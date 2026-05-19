@@ -23,7 +23,8 @@ export const ApiRouters = {
     },
     PAYMENTS: {
         METHOD: `${BASE_URL}/payment-methods`,
-        CHECKOUT: `${BASE_URL}/payments`
+        CHECKOUT: `${BASE_URL}/payments`,
+        STATUS: `${BASE_URL}/payments/status`
     },
     ORDERS: `${BASE_URL}/orders`,
     COLLABORATORS: `${BASE_URL}/collaborators`,
@@ -35,5 +36,7 @@ export const ApiRouters = {
     STORE: BASE_URL + '/stores',
     RECURRING_ORDER: `${BASE_URL}/recurring-orders`,
     TAX_INFO: `${BASE_URL}/tax-number`,
-    STORE_INFO: `${BASE_URL}/stores`
+    STORE_INFO: `${BASE_URL}/stores`,
+    FCM_TOKEN: `${BASE_URL}/fcm-tokens`,
+
 }

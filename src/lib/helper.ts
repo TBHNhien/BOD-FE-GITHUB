@@ -718,6 +718,22 @@ export const formatSoldQuantity = (quantity: number): string => {
   return quantity.toString();
 };
 
+export function getOrCreateDeviceId() {
+  if(typeof window === "undefined")
+    return null;
+
+  const cookieName = "device_id";
+  const existing = document.cookie.split("; ").find((row) => row.startsWith(`${cookieName}=`))?.split("=")[1];
+
+  if(existing)
+    return existing
+
+  const deviceId = crypto.randomUUID();
+  document.cookie = `${cookieName}=${deviceId}; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax; Secure`;
+
+  return deviceId;
+}
+
 export const getRandomBlogs = (
   data: BlogItem[],
   excludeId?: number,
