@@ -34,21 +34,26 @@ const Content4 = () => {
             // className="object-cover"         
           />
         </Button>
-        <Image src={appImages.bannerBlog4} alt={'Mebi Farm '} fill priority />
+        <Image src={appImages.bannerBlog4} alt={'Mebi Farm '} fill priority sizes="100vw"
+        />
       </div>
 
       <div className="hidden w-full md:block">
         <Image
           src={appImages.image1Blog4}
           alt="Mebi Farm"
+          priority
           className="w-full object-cover"
+          sizes="100vw"
         />
       </div>
       <div className="block w-full md:hidden">
         <Image
           src={appImages.image2Blog4}
           alt="Mebi Farm"
+          priority
           className="w-full object-cover"
+          sizes="100vw"
         />
       </div>
 
@@ -97,6 +102,7 @@ const Content4 = () => {
           src={appImages.image4Blog4}
           alt="Mebi Farm"
           className="w-full object-cover"
+          sizes="100vw"
         />
       </div>
 
@@ -105,6 +111,7 @@ const Content4 = () => {
           src={appImages.image13Blog4}
           alt="Mebi Farm"
           className="w-full object-cover"
+          sizes="100vw"
         />
       </div>
 
@@ -117,6 +124,7 @@ const Content4 = () => {
             src={appImages.image5Blog4}
             alt="Mebi Farm"
             className="h-[102px] w-[105px] object-cover md:h-[178px] md:w-[182px]"
+            sizes="100vw"
           />
           <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
             Triết Lý <br className='md:hidden'/> “Real Farm - Real Food&quot;
@@ -159,6 +167,7 @@ const Content4 = () => {
             src={appImages.image6Blog4}
             alt="Mebi Farm"
             className="w-full object-cover "
+            sizes="100vw"
           />
         </div>
 
@@ -166,6 +175,7 @@ const Content4 = () => {
           src={appImages.image7Blog4}
           alt="Mebi Farm"
           className="hidden w-full object-cover md:block"
+          sizes="100vw"
         />
       </div>
 
@@ -191,6 +201,7 @@ const Content4 = () => {
             src={appImages.image8Blog4}
             alt="Mebi Farm"
             className="h-[102px] w-[103px] object-cover md:h-[178px] md:w-[181px]"
+            sizes="100vw"
           />
           <h3 className="absolute text-center font-calistoga text-[24px] leading-7 text-[#028037] md:text-[36px] md:leading-[47px]">
             Kiến tạo hệ sinh thái <br className='md:hidden'/> nông nghiệp <br className='hidden md:block'/> Tuần hoàn <br className='md:hidden'/> và trách nhiệm
@@ -207,21 +218,25 @@ const Content4 = () => {
             src={appImages.image10Blog4}
             alt="Mebi Farm"
             className="w-[634px] rounded-br-[60px] rounded-tl-[60px] object-cover"
+            sizes="100vw"
           />
           <Image
             src={appImages.image9Blog4}
             alt="Mebi Farm"
             className="w-[634px] object-cover rounded-tr-[60px] rounded-bl-[60px]"
+            sizes="100vw"
           />
           <Image
             src={appImages.image12Blog4}
             alt="Mebi Farm"
             className="w-[634px] object-cover rounded-tr-[60px] rounded-bl-[60px]"
+            sizes="100vw"
           />
           <Image
             src={appImages.image11Blog4}
             alt="Mebi Farm"
             className="w-[634px] object-cover rounded-br-[60px] rounded-tl-[60px]"
+            sizes="100vw"
           />
         </div>
 
@@ -262,6 +277,7 @@ const Content4 = () => {
             src={appImages.image10Blog4}
             alt="Mebi Farm"
             className="rounded-[16px] object-cover mt-[-100px]"
+            sizes="100vw"
           />
           <div className="mt-4 flex flex-col gap-4 md:leading-6 text-sm leading-5">
             <p>
@@ -276,6 +292,7 @@ const Content4 = () => {
               src={appImages.image9Blog4}
               alt="Mebi Farm"
               className="rounded-[16px] object-cover"
+              sizes="100vw"
             />
             <p>
               Trong giai đoạn phát triển tới, Mebipha xác định tiếp tục đầu tư
@@ -288,6 +305,7 @@ const Content4 = () => {
               src={appImages.image12Blog4}
               alt="Mebi Farm"
               className="rounded-[16px] object-cover"
+              sizes="100vw"
             />
             <p>
               Song song đó, mục tiêu của Mebi Farm không dừng lại ở việc mở rộng
@@ -300,6 +318,7 @@ const Content4 = () => {
               src={appImages.image11Blog4}
               alt="Mebi Farm"
               className="rounded-[16px] object-cover"
+              sizes="100vw"
             />
           </div>
         </div>

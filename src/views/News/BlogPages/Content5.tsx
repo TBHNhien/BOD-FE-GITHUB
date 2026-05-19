@@ -35,15 +35,22 @@ const Content5 = () => {
                 // className="object-cover"         
               />
             </Button>
-            <Image src={appImages.bannerBlog5} alt={'Mebifarm'} fill priority />
+            <Image src={appImages.bannerBlog5} alt={'Mebifarm'} fill priority sizes="100vw"/>
           </div>
     
           <div
-            style={{ backgroundImage: `url(${appImages.bg1Blog5.src})` }}
-            className="flex flex-col justify-start bg-cover bg-no-repeat [background-position:center_-50px] md:h-[776px] md:justify-between md:pt-[63px] 
-                      md:[background-position:center_-150px] 2xl:[background-position:center_-400px]"
+            className="relative flex flex-col justify-start bg-cover bg-no-repeat md:h-[776px] md:justify-between md:pt-[63px]"
           >
-            <div className="p-4 xl:max-w-[1026px] mx-auto">
+            <Image 
+              src={appImages.bg1Blog5} 
+              alt="Background Mebi Farm"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover z-0" 
+              style={{ objectPosition: 'center -50px' }} 
+            />
+            <div className="p-4 xl:max-w-[1026px] mx-auto z-10">
               <p className="text-center font-bold text-base leading-6 md:text-center md:text-[30px] md:leading-[36px] ">
                 Lần đầu tiên tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM, Mebi Farm
                 đã vinh dự được xướng tên trong danh sách các doanh nghiệp tiêu biểu
@@ -57,12 +64,16 @@ const Content5 = () => {
             <Image
               src={appImages.image1Blog5}
               alt="Mebi Farm"
-              className="hidden  object-cover md:block"
+              priority
+              className="hidden  object-cover md:block z-10"
+              sizes="100vw"
             />
             <Image
               src={appImages.image4Blog5}
               alt="Mebi Farm"
-              className="block object-cover md:hidden"
+              priority
+              className="block object-cover md:hidden z-10"
+              sizes="100vw"
             />
           </div>
     
@@ -113,6 +124,7 @@ const Content5 = () => {
                       src={appImages.image2Blog5}
                       alt="Mebi Farm"
                       className="h-full w-full object-cover"
+                      sizes="100vw"
                     />
                   </div>
                   <div className="flex flex-col items-start md:gap-4 gap-2">
@@ -137,14 +149,15 @@ const Content5 = () => {
                       src={appImages.image3Blog5}
                       alt="Mebi Farm"
                       className="h-full w-full object-cover"
+                      sizes="100vw"
                     />
                   </div>
                 </div>
               </div>
             </div>
     
-            <div className="block xl:hidden md:text-base md:leading-6 text-sm leading-5">
-              <div className="px-4">
+            <div className="block xl:hidden md:text-base md:leading-6 text-sm leading-5 max-w-[640px] text-justify">
+              <div className="py-4">
                 <p>
                   Từ nền tảng trang trại thật, Mebi Farm hướng tới tạo ra “Real
                   Food” – thực phẩm có nguồn gốc rõ ràng, chất lượng được kiểm soát
@@ -153,15 +166,16 @@ const Content5 = () => {
                 </p>
               </div>
     
-              <div className="px-4">
+              <div className="px-4 max-w-[460px] mx-auto">
                 <Image
                   src={appImages.image2Blog5}
                   alt="Mebi Farm"
                   className="h-full w-full object-cover"
+                  sizes="100vw"
                 />
               </div>
     
-              <div className="p-4">
+              <div className="py-4">
                 <p>
                   Việc được vinh danh ngay trong lần đầu tham dự Giải thưởng Doanh
                   nghiệp Xanh TP.HCM không phải là đích đến, mà là điểm khởi đầu cho
@@ -172,7 +186,7 @@ const Content5 = () => {
                 </p>
               </div>
     
-              <div className="px-4 pb-4">
+              <div className="py-4">
                 <p>
                   Từ một trang trại được xây dựng bằng niềm tin và chuẩn mực, Mebi
                   Farm đang từng bước chứng minh rằng nông nghiệp xanh không chỉ là
@@ -181,11 +195,13 @@ const Content5 = () => {
                 </p>
               </div>
     
-              <div className="p-4">
+              <div className="p-4 max-w-[460px] mx-auto">
                 <Image
                   src={appImages.image3Blog5}
                   alt="Mebi Farm"
                   className="h-full w-full object-cover"
+                  sizes="100vw"
+                  quality={50}
                 />
               </div>
      

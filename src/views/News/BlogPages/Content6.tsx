@@ -70,6 +70,7 @@ const Content6 = () => {
           alt={'Khi pinky egg bước vào nhà bếp đẳng cấp quốc tế'}
           fill
           priority
+          sizes="100vw"
         />
       </div>
 
@@ -104,6 +105,7 @@ const Content6 = () => {
             priority
             width={795}
             height={306}
+            sizes="100vw"
             className="rounded-xl shadow-[0px_16px_40px_0px_#4285F426]"
           />
         </div>
@@ -143,6 +145,7 @@ const Content6 = () => {
             priority
             width={795}
             height={335}
+            sizes="100vw"
           />
         </div>
         <div className="relative flex w-full items-center justify-center overflow-hidden">
@@ -153,6 +156,7 @@ const Content6 = () => {
             width={928}
             height={674}
             className="hidden sm:block"
+            sizes="100vw"
           />
           <Image
             src={appImages.blog6Container4}
@@ -161,6 +165,7 @@ const Content6 = () => {
             width={928}
             height={674}
             className="block sm:hidden"
+            sizes="100vw"
           />
           <div className="from-black/80 absolute bottom-0 left-0 right-0 flex max-w-full items-end justify-center bg-gradient-to-t to-transparent p-2 sm:p-4 md:p-6 lg:p-12">
             <p className="max-w-[720px] text-xs font-medium leading-relaxed text-[#0A0A0A] md:text-2xl md:font-bold md:leading-8">
