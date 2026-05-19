@@ -76,9 +76,9 @@ const Content6 = () => {
 
       <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="elative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
-          <p className="max-w-[860px] text-center md:text-4xl md:leading-10 text-2xl leading-8 font-extrabold ">
+          <h1 className="max-w-[860px] text-center md:text-4xl md:leading-10 text-2xl leading-8 font-extrabold ">
             KHI PINKY EGG BƯỚC VÀO NHÀ BẾP ĐẲNG CẤP QUỐC TẾ
-          </p>
+          </h1>
         </div>
 
         <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:px-0">
@@ -111,10 +111,10 @@ const Content6 = () => {
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-2 text-justify md:w-[600px] md:px-0">
-          <p className="text-center md:text-[30px] md:leading-9 text-2xl leading-8 font-bold  text-[#0A0A0A]">
+          <h1 className="text-center md:text-[30px] md:leading-9 text-2xl leading-8 font-bold  text-[#0A0A0A]">
             Với tiêu chí ngon – sạch – chuẩn mực, Pinky Egg được các đầu bếp
             Michelin đánh giá cao nhờ:
-          </p>
+          </h1>
         </div>
 
         <div className="flex w-full flex-col items-center justify-center">

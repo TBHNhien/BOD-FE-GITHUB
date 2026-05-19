@@ -78,9 +78,9 @@ const Content5 = () => {
           </div>
     
           <div className="p-4 md:py-6">
-            <p className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold  md:text-center">
+            <h2 className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold  md:text-center">
               Real Farm – làm nông nghiệp thật, từ gốc rễ
-            </p>
+            </h2>
           </div>
     
           <div className="flex items-center justify-center px-4 md:py-6 md:text-base md:leading-6 text-sm leading-5">
@@ -102,9 +102,9 @@ const Content5 = () => {
           </div>
     
           <div className="p-4 xl:py-6">
-            <p className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold md:text-center">
+            <h2 className="text-justify md:text-4xl md:leading-10 text-2xl leading-8 font-bold md:text-center">
               Real Food – thực phẩm thật cho sức khỏe cộng đồng
-            </p>
+            </h2>
           </div>
     
           <div className="flex flex-col items-center justify-center md:py-6">
