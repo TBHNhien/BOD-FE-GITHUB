@@ -43,6 +43,25 @@ export async function requestNotificationPermission() {
     return token;
 }
 
+export async function getFcmToken(){
+    const supported = await isSupported()
+    if (!supported) {
+        return null
+    }
+    const permission = await Notification.requestPermission()
+    if (permission !== 'granted') {
+        return null
+    }
+
+    const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+    const messaging = getMessaging(app)
+    const token = await getToken(messaging, {
+        vapidKey:process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY!,
+        serviceWorkerRegistration: registration,
+    })
+    return token
+}
+
 export async function listenForegroundMessage() {
     const supported = await isSupported();
 
@@ -55,3 +74,4 @@ export async function listenForegroundMessage() {
         console.log("Foreground message:", payload);
     });
 }
+

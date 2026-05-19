@@ -2,9 +2,16 @@ import authenticationapi from "@/actions/auth";
 import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
 import Cookies from "js-cookie";
-import { AppDispatch } from "../../store";
+import { AppDispatch, RootState } from "../../store";
 import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import { ERROR_CODE } from "@/constants/error";
+import { createAsyncThunk } from "@reduxjs/toolkit";
+
+interface FCMToken {
+    deviceID: string;
+    deviceName: string;
+    token: string;
+}
 
 const attachRankToUser = (user: User, rankData?: Rank | null): User => {
   if (!rankData) return user;
@@ -272,6 +279,34 @@ export const logoutUser = () => {
     dispatch(logOut(null));
   };
 };
+
+export const updateToken = createAsyncThunk<
+    any,
+    FCMToken,
+    { state: RootState, rejectValue: string }
+>(
+    "auth/updateToken",
+    async({ deviceID, deviceName, token }, thunkApi) => {
+        const { getState, rejectWithValue } = thunkApi;
+        const state = getState();
+
+        const user = state.auth.user;
+        if(!deviceID && !deviceName) 
+            return rejectWithValue("Không tìm thấy thông tin thiết bị");
+        try {
+            const payload = {
+                deviceId: deviceID,
+                deviceName: deviceName,
+                phoneNumber: user?.phone,
+                token
+            }
+            await authenticationapi.fcmToken(payload);
+            return true;
+        } catch (error) {
+            console.log(error)
+        }
+    }
+)
 // {
 //   "phoneNumber": "0914705078",
 //   "otpCode": "1111",
