@@ -1,5 +1,13 @@
 import { DayEnum, dayMap, dayOrder, FrequencyEnum, ScheduleConfig } from './type'
 
+export const sortDaysOfWeek = (days: DayEnum[]): DayEnum[] => {
+  return [...days].sort((a, b) => dayOrder.indexOf(a) - dayOrder.indexOf(b))
+}
+
+export const sortDaysOfMonth = (days: string[]): number[] => {
+  return [...days].map(Number).sort((a, b) => a - b)
+}
+
 export interface Preview {
   interval?: number | string
   frequency?: string
