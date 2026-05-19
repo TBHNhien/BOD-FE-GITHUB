@@ -120,10 +120,10 @@ const CreateRecurringOrderModal = ({
       },
       note: info.note || null,
       buyer: {
-        phone: info.phone,
-        fullName: info.fullName,
-        address: info.address,
-        email: info.email,
+        phone: user.phone,
+        fullName: user.fullName,
+        address: user?.defaultAddress?.fullAddress || info.address,
+        email: user.email,
       },
       shipping: {
         phone: info.phone,
@@ -328,12 +328,18 @@ const CreateRecurringOrderModal = ({
                   <div className="md:h-[70px] h-[55px] flex items-center justify-end">
                     <div className="flex items-center gap-6">
                       <div className="flex flex-col text-right">
-                        <span className="text-sm font-medium text-[#737373] leading-5">
-                          Tạm tính
-                        </span>
-                        <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice)}
-                        </span>
+                        {
+                          totalPrice > 0 && (
+                            <>
+                              <span className="text-sm font-medium text-[#737373] leading-5">
+                                Tạm tính
+                              </span>
+                              <span className="text-lg font-bold text-[#EB5E25] leading-7">
+                                {formatPrice(totalPrice)}
+                              </span>
+                            </>
+                          )
+                        }
                       </div>
                       <button
                         className="h-10 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
