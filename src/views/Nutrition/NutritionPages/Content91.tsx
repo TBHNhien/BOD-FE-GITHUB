@@ -78,6 +78,7 @@ const Content91 = () => {
                 height={324}
                 priority
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -215,6 +216,7 @@ const Content91 = () => {
                 width={576}
                 height={324}
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
           </div>

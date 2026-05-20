@@ -144,8 +144,9 @@ const isLoadingRelated = !data || data.length === 0;
                                             src={item.image}
                                             alt='img-related'
                                             width={110}
-                                            height={73}
+                                            height={62}
                                             className='rounded-[8px] h-full object-cover'
+                                            sizes="110px"
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>

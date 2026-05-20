@@ -83,6 +83,7 @@ const Content90 = () => {
                 priority
                 width={576}
                 height={380}
+                sizes="576px"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -216,6 +217,7 @@ const Content90 = () => {
                 alt="Súp trứng Pinky Egg - Món ăn nóng hổi, nhẹ bụng cho cả gia đình - hình 2"
                 width={576}
                 height={380}
+                sizes="576px"
               />
             </div>
           </div>

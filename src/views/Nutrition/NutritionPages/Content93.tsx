@@ -84,6 +84,7 @@ const Content93 = () => {
                 height={383}
                 className="rounded-lg"
                 priority
+                sizes="576px"
               />
             </div>
           </div>
@@ -220,7 +221,7 @@ const Content93 = () => {
                 width={576}
                 height={576}
                 className="rounded-lg"
-                sizes="100vw"
+                sizes="576px"
               />
             </div>
           </div>

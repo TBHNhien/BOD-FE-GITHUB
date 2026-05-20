@@ -81,6 +81,7 @@ const Content88 = () => {
                 width={576}
                 height={324}
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
           </div>
@@ -221,6 +222,7 @@ const Content88 = () => {
                 width={576}
                 height={324}
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
           </div>

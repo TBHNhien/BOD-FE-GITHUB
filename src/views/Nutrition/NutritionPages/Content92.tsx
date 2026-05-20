@@ -48,6 +48,7 @@ const Content92 = () => {
                 width={20}
                 height={20}
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
+                sizes="(max-width: 640px) 100vw, 576px"
               />
               <span className="text-xs text-[#737373] md:text-sm">Admin</span>
             </div>
@@ -86,6 +87,7 @@ const Content92 = () => {
                 height={384}
                 className="rounded-lg"
                 priority
+                sizes="576px"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -225,6 +227,7 @@ const Content92 = () => {
                 width={576}
                 height={456}
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
           </div>
