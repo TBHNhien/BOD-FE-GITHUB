@@ -57,7 +57,7 @@ const BlogCard = ({
           src={blog.image}
           alt={blog.title}
           fill
-          sizes="(max-width: 768px) 100vw, 40vw"
+          sizes="(max-width: 445px) 100vw, 354px"
           className="object-cover"
         />
       </div>

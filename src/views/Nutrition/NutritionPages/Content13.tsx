@@ -4,19 +4,20 @@ import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 
-import NewsContainer from '@/components/news/NewsContainer'
-import { BlogItem, blogMockDataNutrition } from '../data'
 import { getRandomBlogs } from '@/lib/helper'
+import NewsContainer from '@/components/news/NewsContainer'
+
+import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content13 = () => {
-  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 13);
-    setSuggestedBlogs(randomData);
-  }, []);
+    const randomData = getRandomBlogs(blogMockDataNutrition, 13)
+    setSuggestedBlogs(randomData)
+  }, [])
   return (
     <NewsContainer
-      bannerImage={appImages.blog34Banner.src}
+      bannerImage={appImages.blog34Container1.src}
       bannerTitle=""
       bannerTime=""
       bannerRole=""
