@@ -339,6 +339,10 @@ const NotificationList = () => {
   const hasMore = visibleNotifications.length < filteredNotifications.length;
 
   const markAsRead = (id: number) => {
+    const mockItem = INITIAL_NOTIFICATIONS.find((n) => n.id === id);
+    if (mockItem) {
+      mockItem.read = true;
+    }
     setNotifications((prev) =>
       prev.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
@@ -393,8 +397,8 @@ const NotificationList = () => {
   }, [activeTab, hasMore]);
 
   return (
-    <div className='min-h-[70vh] w-full mx-auto py-6 bg-[#FBFBFC]'>
-      <div className="border-b border-[#E5E5E5] flex gap-4 justify-center z-1">
+    <div className='min-h-[70vh] w-full mx-auto py-6 '>
+      <div className="border-b  flex gap-4 justify-center z-1">
         {tabs.map((tab) => (
           <button
             key={tab.key}

@@ -17,6 +17,9 @@ const NotificationDetail = ({ id }: { id: number }) => {
   useEffect(() => {
     setIsLoading(true);
     const found = INITIAL_NOTIFICATIONS.find((item) => item.id === id);
+    if (found) {
+      found.read = true;
+    }
     console.log(found)
     setNotification(found || null);
     setIsLoading(false);
