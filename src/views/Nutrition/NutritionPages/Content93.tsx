@@ -38,7 +38,7 @@ const Content93 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 12 23, 2025
+                Tháng 05 19, 2026
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -84,6 +84,7 @@ const Content93 = () => {
                 height={383}
                 className="rounded-lg"
                 priority
+                sizes="576px"
               />
             </div>
           </div>
@@ -93,13 +94,13 @@ const Content93 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm trứng nướng Pinky Egg
             </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">
               (Cho 4-5 quả)
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>5 quả trứng gà Pinky Egg</li>
             </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
               Gia vị:
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
@@ -109,7 +110,7 @@ const Content93 = () => {
               <li>1/2 muỗng cà phê tiêu</li>
               <li>1/4 muỗng cà phê muối</li>
             </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
               Ăn kèm:
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
@@ -135,11 +136,8 @@ const Content93 = () => {
               bị tanh khi nướng.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Dùng dao nhọn hoặc cán thìa nhỏ{' '}
-              <span className="font-bold">
-                đục một lỗ ở phần đầu to của quả trứng
-              </span>
-              , sau đó nhẹ nhàng đổ phần trứng ra bát.
+              Dùng dao nhọn hoặc cán thìa nhỏ đục một lỗ ở phần đầu to của quả
+              trứng, sau đó nhẹ nhàng đổ phần trứng ra bát.
             </p>
 
             {/* Bước 2 */}
@@ -157,32 +155,31 @@ const Content93 = () => {
               <li>1/4 muỗng cà phê muối</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Đánh nhẹ tay cho hỗn hợp hòa quyện rồi{' '}
-              <span className="font-bold">lọc qua rây</span>. Bước này giúp phần
-              trứng sau khi nướng mịn hơn, hạn chế lợn cợn và có{' '}
-              <span className="font-bold">kết cấu mềm dẻo đẹp mắt</span> hơn.
+              Đánh nhẹ tay cho hỗn hợp hòa quyện rồilọc qua rây.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Bước này giúp phần trứng sau khi nướng mịn hơn, hạn chế lợn cợn và
+              có kết cấu mềm dẻo đẹp mắt hơn.
             </p>
 
             {/* Bước 3 */}
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bước 3: Rót trứng lại vào vỏ
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Đặt các vỏ trứng lên cốc hoặc chén nhỏ để cố định.</li>
-              <li>
-                Rót phần hỗn hợp trứng đã lọc ngược trở lại từng quả, khoảng{' '}
-                <span className="font-bold">3/4 dung tích</span>.
-              </li>
-              <li>
-                Không nên rót quá đầy để tránh trứng bị trào trong quá trình
-                nướng.
-              </li>
-            </ul>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Đặt các vỏ trứng lên cốc hoặc chén nhỏ để cố định.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Rót phần hỗn hợp trứng đã lọc ngược trở lại từng quả, khoảng 3/4
+              dung tích.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Không nên rót quá đầy để tránh trứng bị trào trong quá trình
+              nướng.
+            </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nếu sử dụng trứng có lòng đỏ đậm màu tự nhiên như Pinky Egg, thành
-              phẩm sau khi nướng thường sẽ{' '}
-              <span className="font-bold">lên màu vàng đẹp và bắt mắt hơn</span>
-              .
+              phẩm sau khi nướng thường sẽ lên màu vàng đẹp và bắt mắt hơn.
             </p>
 
             {/* Bước 4 */}
@@ -210,8 +207,10 @@ const Content93 = () => {
               </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nướng ở nhiệt độ thấp trước giúp trứng chín từ từ, giữ được{' '}
-              <span className="font-bold">độ mềm mịn</span> và hạn chế nứt vỏ.
+              Nướng ở nhiệt độ thấp trước giúp trứng chín từ từ, giữ được độ mềm
+              mịn và hạn chế nứt vỏ.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
               Nhờ vị béo thanh nhẹ và kết cấu ổn định của trứng tươi, phần trứng
               nướng sau khi hoàn thành thường dẻo mềm, thơm nhẹ và không bị khô.
             </p>
@@ -222,7 +221,7 @@ const Content93 = () => {
                 width={576}
                 height={576}
                 className="rounded-lg"
-                sizes="100vw"
+                sizes="576px"
               />
             </div>
           </div>
@@ -234,11 +233,11 @@ const Content93 = () => {
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Trứng nướng đạt chuẩn thường giữ nguyên được hình dáng vỏ, không
-              bị nứt hoặc trào ra ngoài. Khi bóc, phần trứng róc vỏ,{' '}
-              <span className="font-bold">
-                mềm dẻo nhẹ, thơm và có màu vàng ươm hấp dẫn
-              </span>
-              .
+              bị nứt hoặc trào ra ngoài.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Khi bóc, phần trứng róc vỏ, mềm dẻo nhẹ, thơm và có màu vàng ươm
+              hấp dẫn.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Món này ăn kèm rau răm và muối tiêu chanh sẽ ngon hơn, đặc biệt
