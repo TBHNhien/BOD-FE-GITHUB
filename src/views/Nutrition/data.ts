@@ -647,4 +647,18 @@ export const blogMockDataNutrition: BlogItem[] = [
     image: appImages.nutri1Container91,
     slug: "cach-lam-trung-chien-nuoc-mam-sieu-hao-com",
   },
+  {
+    id: 92,
+    title: "Pizza làm từ trứng Pinky Egg - Món ăn mới lạ, đủ chất và cực bắt mắt",
+    description: "Pizza trứng Pinky Egg - món ăn sáng tạo với nền trứng vàng óng, topping rau củ và phô mai tan chảy. Khám phá cách làm pizza trứng đơn giản, nhanh gọn tại nhà.",
+    image: appImages.nutri1Container92,
+    slug: "cach-lam-pizza-trung-pinky-egg-don-gian-tai-nha",
+  },
+  {
+    id: 93,
+    title: "Trứng nướng Pinky Egg - Món ăn lạ miệng, thơm béo và dễ làm tại nhà",
+    description: "Trứng nướng Pinky Egg với kết cấu dẻo mềm, thơm nhẹ và lòng đỏ vàng ươm hấp dẫn. Khám phá cách làm trứng nướng độc đáo, đơn giản tại nhà để đổi vị thực đơn hằng ngày.",
+    image: appImages.nutri1Container93,
+    slug: "trung-nuong-pinky-egg-thom-beo-de-lam",
+  },
 ];

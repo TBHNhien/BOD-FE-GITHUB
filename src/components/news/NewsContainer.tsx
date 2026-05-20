@@ -8,6 +8,7 @@ import { useAppWebView } from '@/hook/useAppWebView';
 import { Button } from '../ui/button';
 import { useLocale } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Skeleton } from '../ui/skeleton';
 interface Props {
     bannerImage: string
     bannerTitle: string
@@ -17,6 +18,20 @@ interface Props {
     data?: any[]
 }
 
+const RelatedArticleSkeleton = () => (
+    <div className='p-4 border border-[#E5E5E5] flex gap-2 rounded-[8px] w-full max-w-[368px]'>
+        <Skeleton className='w-[110px] h-[62px] rounded-[8px] shrink-0' />
+        <div className='flex-1 pl-3 flex flex-col gap-2 justify-center w-52'>
+            <Skeleton className='h-3.5 w-full' />
+            <Skeleton className='h-3.5 w-[80%]' />
+            <Skeleton className='h-3.5 w-[60%]' />
+        </div>
+        <div className='w-[10%] flex items-center justify-center'>
+            <Skeleton className='w-4 h-4 rounded-full' />
+        </div>
+    </div>
+);
+
 const NewsContainer = (props: Props) => {
     const {
         bannerImage,
@@ -24,7 +39,7 @@ const NewsContainer = (props: Props) => {
         bannerTime,
         bannerRole, 
         children,
-        data
+        data,
     } = props;
     const { isAppWebView } = useAppWebView();
     const router = useRouter();
@@ -34,6 +49,7 @@ const NewsContainer = (props: Props) => {
     const pathname = usePathname();
     const segments = pathname.split('/').filter(Boolean);
     const urlPath = segments[1];
+const isLoadingRelated = !data || data.length === 0;
 
     const buildItemHref = (slug: string) => {
         const pathname = `/${locale}/${urlPath}/${slug}`;
@@ -113,7 +129,11 @@ const NewsContainer = (props: Props) => {
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
-                            {data.map((item) => (
+                        {isLoadingRelated
+                            ? Array.from({ length: 5 }).map((_, i) => (
+                                <RelatedArticleSkeleton key={i} />
+                            ))
+                            : data.map((item) => (
                                 <Link
                                     href={buildItemHref(item.slug)}
                                     className='p-4  border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
