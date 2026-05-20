@@ -71,9 +71,9 @@ const Content92 = () => {
               dinh dưỡng.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi sử dụng trứng gà{' '}
+              Khi sử dụng{' '}
               <span className="font-bold">
-                Pinky Egg - trứng sạch từ Mebi Farm
+                trứng gà Pinky Egg - trứng sạch từ Mebi Farm
               </span>
               , món ăn càng nổi bật hơn nhờ nền trứng vàng óng tự nhiên, mềm mịn
               và vị béo thanh nhẹ, giúp tổng thể món ăn hài hòa hơn.
@@ -101,15 +101,21 @@ const Content92 = () => {
             </h2>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                Lòng đỏ đậm màu tự nhiên, giúp nền pizza vàng đẹp và hấp dẫn hơn
+                <strong>Lòng đỏ đậm màu tự nhiên</strong>, giúp nền pizza vàng
+                đẹp và hấp dẫn hơn
               </li>
               <li>
-                Trứng tươi, mềm mịn, dễ tạo lớp nền chắc nhưng không bị khô
+                <strong>Trứng tươi, mềm mịn</strong>, dễ tạo lớp nền chắc nhưng
+                không bị khô
               </li>
               <li>
-                Vị béo thanh nhẹ, kết hợp hài hòa với topping mặn và rau củ
+                <strong>Vị béo thanh nhẹ</strong>, kết hợp hài hòa với topping
+                mặn và rau củ
               </li>
-              <li>Không tanh, phù hợp cho các món áp chảo hoặc nướng</li>
+              <li>
+                <strong>Không tanh</strong>, phù hợp cho các món áp chảo hoặc
+                nướng
+              </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Với những món có nguyên liệu đơn giản như pizza trứng, chất lượng
@@ -155,69 +161,63 @@ const Content92 = () => {
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bước 1: Sơ chế nguyên liệu
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Lạp xưởng cắt lát mỏng hoặc cắt hạt nhỏ.</li>
-              <li>Đậu que rửa sạch rồi cắt nhỏ.</li>
-              <li>Cà rốt và hành tây cắt hạt lựu.</li>
-              <li>
-                Trứng Pinky Egg đập ra tô, thêm muối và tiêu rồi{' '}
-                <span className="font-bold">đánh nhẹ cho tan đều</span>.
-              </li>
-            </ul>
+            <div className="space-y-1 text-sm leading-5 md:space-y-2 md:text-base md:leading-6">
+              <p>Lạp xưởng cắt lát mỏng hoặc cắt hạt nhỏ.</p>
+              <p>Đậu que rửa sạch rồi cắt nhỏ.</p>
+              <p>Cà rốt và hành tây cắt hạt lựu.</p>
+              <p>
+                Trứng Pinky Egg đập ra tô, thêm muối và tiêu rồi đánh nhẹ cho
+                tan đều
+              </p>
+            </div>
 
             {/* Bước 2 */}
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bước 2: Xào sơ topping
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Làm nóng chảo với một ít dầu hoặc bơ. Cho lạp xưởng, đậu que, cà
-              rốt và hành tây vào đảo nhanh khoảng{' '}
-              <span className="font-bold">2-3 phút</span> để topping chín sơ.
-              Không cần xào quá lâu để giữ màu sắc đẹp mắt.
-            </p>
+            <div className="space-y-1 text-sm leading-5 md:space-y-2 md:text-base md:leading-6">
+              <p>Làm nóng chảo với một ít dầu hoặc bơ.</p>
+              <p>
+                Cho lạp xưởng, đậu que, cà rốt và hành tây vào đảo nhanh khoảng
+                2-3 phút để topping chín sơ.
+              </p>
+              <p>Không cần xào quá lâu để giữ màu sắc đẹp mắt.</p>
+            </div>
 
             {/* Bước 3 */}
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bước 3: Tạo nền pizza trứng
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Giảm nhỏ lửa.</li>
-              <li>
-                Đổ phần trứng đã đánh vào chảo,{' '}
-                <span className="font-bold">
-                  dàn đều tạo thành lớp nền tròn
-                </span>
-                .
-              </li>
-              <li>Rải đều topping đã xào lên trên mặt trứng.</li>
-              <li>Thêm phô mai bào sợi và ngô ngọt nếu thích.</li>
-              <li>
-                Đậy nắp khoảng <span className="font-bold">4-5 phút</span> để
-                trứng chín và phô mai tan chảy.
-              </li>
-            </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhờ lòng đỏ đậm màu tự nhiên của Pinky Egg, phần nền pizza sau khi
-              hoàn thành sẽ{' '}
-              <span className="font-bold">vàng đẹp và hấp dẫn hơn</span>.
-            </p>
+            <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
+              <p>Giảm nhỏ lửa.</p>
+              <p>
+                Đổ phần trứng đã đánh vào chảo, dàn đều tạo thành lớp nền tròn.
+              </p>
+              <p>Rải đều topping đã xào lên trên mặt trứng.</p>
+              <p>Thêm phô mai bào sợi và ngô ngọt nếu thích.</p>
+              <p>Đậy nắp khoảng 4-5 phút để trứng chín và phô mai tan chảy.</p>
+              <p>
+                Nhờ lòng đỏ đậm màu tự nhiên của Pinky Egg, phần nền pizza sau
+                khi hoàn thành sẽ vàng đẹp và hấp dẫn hơn.
+              </p>
+            </div>
 
             {/* Bước 4 */}
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
               Bước 4: Hoàn thành món ăn
             </h3>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
+            <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
+              <p>
                 Khi mặt trứng đã chín và phô mai tan đều, lấy pizza trứng ra
                 đĩa.
-              </li>
-              <li>
+              </p>
+              <p>
                 Dùng dao cắt thành{' '}
                 <span className="font-bold">6-8 miếng tam giác</span> giống
                 pizza.
-              </li>
-              <li>Rắc thêm hành lá hoặc oregano khô để tăng hương thơm.</li>
-            </ul>
+              </p>
+              <p>Rắc thêm hành lá hoặc oregano khô để tăng hương thơm.</p>
+            </div>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container92}
@@ -234,13 +234,10 @@ const Content92 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo để pizza trứng ngon hơn
             </h2>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>Cắt topping nhỏ để dễ bám mặt trứng hơn</li>
               <li>Không cho quá nhiều topping để nền trứng không bị nặng</li>
-              <li>
-                Nên dùng <span className="font-bold">chảo chống dính</span> để
-                tạo hình pizza đẹp hơn
-              </li>
+              <li>Nên dùng chảo chống dính để tạo hình pizza đẹp hơn</li>
               <li>Có thể thêm xúc xích, nấm hoặc thanh cua tùy khẩu vị</li>
             </ul>
           </div>

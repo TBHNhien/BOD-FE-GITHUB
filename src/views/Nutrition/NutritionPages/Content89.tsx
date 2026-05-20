@@ -62,9 +62,9 @@ const Content89 = () => {
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Bánh tart trứng là món bánh được nhiều người yêu thích nhờ lớp vỏ
-              giòn nhẹ kết hợp với phần nhân trứng sữa mềm mịn, béo thơm và
-              ngọt dịu. Món bánh này có hình thức nhỏ xinh, dễ ăn, rất hợp để
-              dùng làm món tráng miệng, bữa xế hoặc ăn kèm trà, cà phê.
+              giòn nhẹ kết hợp với phần nhân trứng sữa mềm mịn, béo thơm và ngọt
+              dịu. Món bánh này có hình thức nhỏ xinh, dễ ăn, rất hợp để dùng
+              làm món tráng miệng, bữa xế hoặc ăn kèm trà, cà phê.
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -75,13 +75,14 @@ const Content89 = () => {
             </p>
           </div>
           <div className="flex w-full justify-center overflow-hidden rounded-lg">
-              <Image
-                src={appImages.nutri1Container89}
-                alt="Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm - Hình 1"
-                width={400}
-                height={324}
-                className='rounded-lg'
-              />
+            <Image
+              src={appImages.nutri1Container89}
+              alt="Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm - Hình 1"
+              width={400}
+              height={324}
+              priority
+              className="rounded-lg"
+            />
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
@@ -93,7 +94,7 @@ const Content89 = () => {
               Để làm khoảng 8-10 bánh tart trứng cỡ nhỏ, bạn có thể chuẩn bị:
             </p>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>2 quả trứng gà nguyên</li>
               <li>1 lòng đỏ trứng</li>
               <li>200ml sữa tươi không đường</li>
@@ -154,8 +155,8 @@ const Content89 = () => {
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Đập 2 quả trứng và 1 lòng đỏ vào tô. Dùng phới lồng hoặc nĩa khuấy
-              nhẹ tay cho lòng đỏ và lòng trắng hòa quyện. Không đánh quá mạnh vì
-              sẽ tạo nhiều bọt khí, khi nướng mặt tart dễ bị rỗ.
+              nhẹ tay cho lòng đỏ và lòng trắng hòa quyện. Không đánh quá mạnh
+              vì sẽ tạo nhiều bọt khí, khi nướng mặt tart dễ bị rỗ.
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -183,9 +184,9 @@ const Content89 = () => {
                 alt="Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm - Hình 2"
                 width={400}
                 height={324}
-                className='rounded-lg'
+                className="rounded-lg"
               />
-          </div>
+            </div>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               Bước 5: Lọc hỗn hợp
@@ -228,9 +229,9 @@ const Content89 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Khi thấy phần viền vỏ hơi vàng, nhân bánh chín, mặt bánh có màu
               vàng nhẹ hoặc hơi sậm loang nhẹ là được. Nếu thích kiểu tart trứng
-              có mặt cháy nhẹ đẹp mắt hơn, cuối thời gian nướng có thể tăng nhiệt
-              thêm chút trong vài phút cuối, nhưng cần canh kỹ để bánh không bị
-              khô.
+              có mặt cháy nhẹ đẹp mắt hơn, cuối thời gian nướng có thể tăng
+              nhiệt thêm chút trong vài phút cuối, nhưng cần canh kỹ để bánh
+              không bị khô.
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
@@ -249,13 +250,13 @@ const Content89 = () => {
           </div>
 
           <div className="flex w-full justify-center overflow-hidden rounded-lg">
-              <Image
-                src={appImages.nutri3Container89}
-                alt="Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm - Hình 3"
-                width={400}
-                height={324}
-                className='rounded-lg'
-              />
+            <Image
+              src={appImages.nutri3Container89}
+              alt="Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm - Hình 3"
+              width={400}
+              height={324}
+              className="rounded-lg"
+            />
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
@@ -263,7 +264,7 @@ const Content89 = () => {
               Mẹo để bánh tart trứng ngon hơn
             </h2>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Dùng hỗn hợp sữa ấm, không quá nóng khi trộn với trứng.</li>
               <li>Đánh trứng nhẹ tay để hạn chế bọt khí.</li>
               <li>Lọc hỗn hợp 1-2 lần để nhân bánh mịn.</li>

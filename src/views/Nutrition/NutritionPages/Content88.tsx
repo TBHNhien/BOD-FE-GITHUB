@@ -80,7 +80,7 @@ const Content88 = () => {
                 priority
                 width={576}
                 height={324}
-                className='rounded-lg'
+                className="rounded-lg"
               />
             </div>
           </div>
@@ -95,7 +95,7 @@ const Content88 = () => {
               quen thuộc:
             </p>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Nấm hương có mùi thơm đặc trưng, vị ngọt nhẹ tự nhiên.</li>
               <li>Trứng gà mềm béo, giúp món ăn cân bằng và dễ ăn hơn.</li>
               <li>Cách chế biến nhanh gọn, phù hợp cho bữa cơm hằng ngày.</li>
@@ -113,10 +113,10 @@ const Content88 = () => {
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chuẩn bị nguyên liệu cho 2-3 người ăn:
+              (Cho 2-3 người ăn)
             </p>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>3 quả trứng gà</li>
               <li>8-10 tai nấm hương tươi hoặc 5-6 tai nấm hương khô</li>
               <li>2 tép tỏi băm</li>
@@ -124,11 +124,11 @@ const Content88 = () => {
               <li>1 muỗng canh dầu ăn</li>
             </ul>
 
-            <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
+            <h3 className="text-base leading-6 md:text-lg md:leading-7">
               Gia vị
             </h3>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>1/2 muỗng cà phê muối</li>
               <li>1/2 muỗng cà phê tiêu</li>
               <li>1 muỗng cà phê nước mắm hoặc hạt nêm</li>
@@ -137,8 +137,8 @@ const Content88 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Để món ăn có màu sắc đẹp và phần trứng mềm hơn khi xào, nhiều
               người thường ưu tiên chọn trứng tươi, chất lượng ổn định. Nếu
-              thích phần trứng lên màu vàng đậm và thơm nhẹ hơn, bạn có thể
-              tham khảo Pinky Egg.
+              thích phần trứng lên màu vàng đậm và thơm nhẹ hơn, bạn có thể tham
+              khảo Pinky Egg.
             </p>
           </div>
 
@@ -158,6 +158,9 @@ const Content88 = () => {
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Nếu dùng nấm tươi, rửa nhanh và để ráo, sau đó thái lát vừa ăn.
+            </p>
+
+            <p className="text-sm leading-5 md:text-base md:leading-6">
               Trứng đập ra tô, thêm một chút muối và tiêu rồi đánh nhẹ tay cho
               tan đều.
             </p>
@@ -170,8 +173,8 @@ const Content88 = () => {
               Bắc chảo lên bếp, cho dầu ăn vào đun nóng rồi phi thơm tỏi.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho nấm vào xào trên lửa vừa khoảng 2-3 phút đến khi nấm mềm nhẹ và
-              dậy mùi thơm.
+              Cho nấm vào xào trên lửa vừa khoảng 2-3 phút đến khi nấm mềm nhẹ
+              và dậy mùi thơm.
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -200,7 +203,7 @@ const Content88 = () => {
             </h3>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi trứng vừa chín tới, nêm nếm lại cho vừa khẩu vị. 
+              Khi trứng vừa chín tới, nêm nếm lại cho vừa khẩu vị.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Thêm hành lá hoặc tiêu xay rồi tắt bếp.
@@ -215,10 +218,9 @@ const Content88 = () => {
               <Image
                 src={appImages.nutri2Container88}
                 alt="Trứng xào nấm hương - Món ăn thơm ngon, thanh nhẹ và dễ làm tại nhà - Hình 2"
-                priority
                 width={576}
                 height={324}
-                className='rounded-lg'
+                className="rounded-lg"
               />
             </div>
           </div>
@@ -228,10 +230,12 @@ const Content88 = () => {
               Mẹo để trứng xào nấm hương ngon hơn
             </h2>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Không xào nấm quá lâu để tránh mất độ ngọt tự nhiên.</li>
               <li>Đánh trứng vừa tan là đủ, không cần đánh quá mạnh.</li>
-              <li>Cho trứng vào sau khi nấm vừa chín để món ăn không bị khô.</li>
+              <li>
+                Cho trứng vào sau khi nấm vừa chín để món ăn không bị khô.
+              </li>
               <li>Nếu dùng nấm khô, nên ngâm đủ mềm để món ăn dễ ăn hơn.</li>
             </ul>
           </div>
@@ -245,7 +249,7 @@ const Content88 = () => {
               Không chỉ ngon miệng, món ăn này còn khá cân bằng dinh dưỡng:
             </p>
 
-            <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>Bổ sung protein từ trứng.</li>
               <li>Nấm hương chứa chất xơ, vitamin và khoáng chất tự nhiên.</li>
               <li>Phù hợp cho bữa ăn nhẹ nhàng, thanh vị và dễ tiêu hóa.</li>

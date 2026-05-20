@@ -76,13 +76,14 @@ const Content91 = () => {
                 alt="Cách làm trứng chiên nước mắm Pinky Egg - Hình 1"
                 width={576}
                 height={324}
+                priority
                 className="rounded-lg"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi sử dụng trứng gà{' '}
+              Khi sử dụng{' '}
               <span className="font-bold">
-                Pinky Egg - trứng sạch từ Mebi Farm
+                trứng gà Pinky Egg - trứng sạch từ Mebi Farm
               </span>
               , món ăn càng ngon hơn nhờ lòng đỏ đậm màu tự nhiên, vị béo thanh
               nhẹ và kết cấu mềm mịn, giúp trứng sau khi chế biến vẫn giữ được
@@ -97,11 +98,20 @@ const Content91 = () => {
             </h2>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                Lòng đỏ đậm màu tự nhiên, giúp món ăn lên màu vàng óng đẹp mắt
+                <strong>Lòng đỏ đậm màu tự nhiên</strong>, giúp món ăn lên màu
+                vàng óng đẹp mắt
               </li>
-              <li>Vị béo thanh nhẹ, kết hợp hài hòa cùng nước mắm đậm đà</li>
-              <li>Trứng tươi, không tanh, phù hợp cho món chiên và rim sốt</li>
-              <li>Kết cấu mềm mịn, không bị khô hay bở khi áo sốt</li>
+              <li>
+                <strong>Vị béo thanh nhẹ</strong>, kết hợp hài hòa cùng nước mắm
+                đậm đà
+              </li>
+              <li>
+                <strong>Trứng tươi, không tanh</strong>, phù hợp cho món chiên
+                và rim sốt
+              </li>
+              <li>
+                <strong>Kết cấu mềm mịn</strong>, không bị khô hay bở khi áo sốt
+              </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Với những món ăn đơn giản như trứng chiên nước mắm, nguyên liệu
@@ -114,7 +124,7 @@ const Content91 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu cho món trứng chiên nước mắm Pinky Egg
             </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">
               (Khẩu phần: 2-3 người)
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
@@ -139,10 +149,14 @@ const Content91 = () => {
               Bước 1: Luộc trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho trứng Pinky Egg vào nồi nước và luộc khoảng{' '}
-              <span className="font-bold">6-8 phút</span>. Đây là khoảng thời
-              gian phù hợp để lòng đỏ đạt độ dẻo ngon vừa phải. Sau khi luộc
-              xong, vớt trứng ra và bóc vỏ nhẹ nhàng.
+              Cho trứng Pinky Egg vào nồi nước và luộc khoảng 6-8 phút.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Đây là khoảng thời gian phù hợp để lòng đỏ đạt độ dẻo ngon vừa
+              phải.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Sau khi luộc xong, vớt trứng ra và bóc vỏ nhẹ nhàng.
             </p>
 
             {/* Bước 2 */}
@@ -150,10 +164,14 @@ const Content91 = () => {
               Bước 2: Chiên trứng
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Làm nóng chảo với một ít dầu ăn. Cho trứng đã bóc vỏ vào chiên
-              trên <span className="font-bold">lửa vừa</span> đến khi bề mặt{' '}
-              <span className="font-bold">vàng nhẹ và hơi xém đều các mặt</span>
-              . Không cần chiên quá lâu để giữ phần trứng bên trong mềm hơn.
+              Làm nóng chảo với một ít dầu ăn.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Cho trứng đã bóc vỏ vào chiên trên lửa vừa đến khi bề mặt vàng nhẹ
+              và hơi xém đều các mặt.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Không cần chiên quá lâu để giữ phần trứng bên trong mềm hơn.
             </p>
 
             {/* Bước 3 */}
@@ -168,9 +186,10 @@ const Content91 = () => {
               <li>1 muỗng đường</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khuấy đều đến khi hỗn hợp tan hoàn toàn và{' '}
-              <span className="font-bold">hơi sánh lại</span>. Phần sốt nên có
-              vị mặn ngọt hài hòa, thơm nhẹ và không quá gắt.
+              Khuấy đều đến khi hỗn hợp tan hoàn toàn vàhơi sánh lại.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Phần sốt nên có vị mặn ngọt hài hòa, thơm nhẹ và không quá gắt.
             </p>
 
             {/* Bước 4 */}
@@ -178,9 +197,16 @@ const Content91 = () => {
               Bước 4: Áo trứng và hoàn thành
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho trứng đã chiên vào chảo sốt. Đảo đều nhẹ tay để phần sốt áo
-              quanh bề mặt trứng. Rắc thêm hành lá rồi tắt bếp. Món ăn ngon nhất
-              khi <span className="font-bold">dùng nóng cùng cơm trắng</span>.
+              Cho trứng đã chiên vào chảo sốt.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Đảo đều nhẹ tay để phần sốt áo quanh bề mặt trứng.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Rắc thêm hành lá rồi tắt bếp.
+            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">
+              Món ăn ngon nhất khi dùng nóng cùng cơm trắng.
             </p>
             <div className="flex w-full justify-center">
               <Image
@@ -198,7 +224,7 @@ const Content91 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Mẹo nhỏ để món ăn ngon hơn
             </h2>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>
                 Chiên trứng sau khi luộc giúp bề mặt vàng óng và thấm sốt ngon
                 hơn
