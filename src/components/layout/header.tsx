@@ -21,6 +21,7 @@ import UpdateAddressModal from "../address/UpdateAddressModal";
 import UserMenu from "../auth/UserMenu";
 import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
+import NotificationMenu from "@/components/layout/notificationMenu";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -167,9 +168,6 @@ export default function Header() {
                       Khám phá Mebi Farm
                     </span>
                   </Link>
-                {/* <button className="w-8 h-8 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                  <Bell className="w-4 h-4 text-[#EB5E25]" />
-                </button> */}
                 <Link href="/tracking-order" className="w-8 h-8 md:w-10 md:h-10 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
                   <Image 
                     src={appImages.iconFileSearch}
@@ -264,7 +262,7 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="w-full px-3 py-2 border-b border-[#E5E5E5]">
+            <div className="flex gap-3 w-full px-3 py-2 border-b border-[#E5E5E5]">
               <ResultSearch
                 open={isOpenSearch}
                 onOpenChange={setIsOpenSearch}
@@ -275,6 +273,7 @@ export default function Header() {
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
               />
+              <NotificationMenu />
             </div>
           </div>
         ) : (
@@ -325,19 +324,8 @@ export default function Header() {
                       height={16}
                     />
                   </Link>
-                  {/* {!isAffiliateProgram && (
-                    <div className="relative w-10 h-10">
-                      <div className="w-10 h-10 btn-hover-glow cursor-pointer rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] flex items-center justify-center">
-                        <Image
-                          src={appImages.iconBell}
-                          alt="icon-bell"
-                          width={16}
-                          height={16}
-                        />
-                      </div>
-                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">3</span>
-                    </div>
-                  )} */}
+                  <NotificationMenu />
+                  
                   {
                     // auth ? (
                     //   <div ref={cartRef} className="relative w-10 h-10">

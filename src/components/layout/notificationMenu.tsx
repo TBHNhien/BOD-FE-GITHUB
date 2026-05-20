@@ -1,0 +1,209 @@
+"use client";
+
+import Image from "next/image";
+import { useState, useMemo } from "react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { appImages } from "@/constants/appInfo";
+import { 
+  Inbox,
+} from "lucide-react";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { useIsMobile } from "@/hook/useIsMobile";
+import Link from "next/link";
+import { NotificationItems } from "@/views/Notification/type";
+import { useRouter } from "next/navigation";
+
+const INITIAL_NOTIFICATIONS: NotificationItems[] = [
+  {
+    id: 1,
+    userId:"USER1",
+    title: "Đơn hàng đang được giao",
+    body: "Đơn hàng **#MBF-0001** đã được bàn giao cho đơn vị vận chuyển và dự kiến sẽ giao đến bạn vào hôm nay.",
+    sendTime: "5 phút trước",
+    read: false,
+  },
+  {
+    id: 2,
+    userId:"USER2",
+    title: "Tặng bạn khuyến mãi",
+    body: "**Mebi Farm tặng bạn**: Mã giảm giá **50K** cho đơn hàng từ 300K. Hạn sử dụng có hạn, mua ngay kẻo lỡ!",
+    sendTime: "2 giờ trước",
+    read: false,
+  },
+];
+
+
+export default function NotificationMenu() {
+  const [open, setOpen] = useState(false);
+  const [notifications, setNotifications] = useState<NotificationItems[]>(INITIAL_NOTIFICATIONS);
+  const isMobile = useIsMobile();
+  const router = useRouter();
+  const unreadCount = useMemo(() => {
+    return notifications.filter(n => !n.read).length;
+  }, [notifications]);
+
+  const trigger = (
+    <button className="relative w-8 h-8 md:w-10 md:h-10 cursor-pointer outline-none select-none flex items-center justify-center shrink-0 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] transition-all duration-200 shadow-sm">
+      <Image
+        src={appImages.iconBell}
+        alt="icon-bell"
+        width={16}
+        height={16}
+        className="object-contain"
+      />
+      {unreadCount > 0 && (
+        <span className="absolute -top-1 -right-1 h-3 w-3 md:h-4 md:w-4 px-1 rounded-full bg-[#DC2626] text-white text-[10px]  md:text-xs font-semibold flex items-center justify-center shadow-md">
+          {unreadCount}
+        </span>
+      )}
+    </button>
+  )
+  const markAsRead = async (id: number) => {
+   //get api mark as read
+  };
+  const handleDetail = async (item: NotificationItems) => {
+    await markAsRead(item.id);
+    if (item.deeplink) {
+      router.push(item.deeplink);
+    } else {
+      router.push(`/notification/${item.id}`);
+    }
+  }
+
+  if(isMobile){
+    return(
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+
+        <PopoverContent
+          align="end"
+          sideOffset={8}
+          className=" !left-3
+          w-[calc(100vw-24px)] xs:w-[350px] sm:w-[380px] md:w-[410px] rounded-[8px] p-0 shadow-lg border border-gray-100 bg-white overflow-hidden z-[9999] "
+        >
+          <div className="px-4 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
+            <h3 className="text-base font-bold text-[#0A0A0A] font-nunito flex items-center gap-1.5">
+              Thông báo gần đây
+            </h3>
+          </div>
+          <div className="max-h-[452px] divide-y divide-gray-50 scrollbar-thin">
+            {notifications.length > 0 ? (
+              notifications.map(item => {
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleDetail(item)}
+                    className="flex items-start gap-4 p-4 transition-all duration-200 hover:bg-[#F5F5F5] cursor-pointer relative">
+                    {/* Center Content */}
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-sm text-[#0A0A0A] ${!item.read ? "font-bold" : "font-normal"}`}>
+                        {item.title}
+                      </p>
+                      <p className={`text-sm text-[#737373] line-clamp-1 ${!item.read ? "font-medium" : "font-normal"}`}>
+                        {item.body}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-end gap-2 ">
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime}</span>
+                      {!item.read && (
+                        <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="flex flex-col items-center justify-center py-12 px-6 text-center bg-white">
+                <div className="w-14 h-14 rounded-full bg-[#FFF8F5] border border-[#FDDDC9] flex items-center justify-center text-[#EB5E25] mb-3 animate-bounce-subtle">
+                  <Inbox className="w-6 h-6" />
+                </div>
+                <h4 className="text-sm font-bold text-gray-900 font-nunito mb-1">
+                  Không có thông báo
+                </h4>
+              </div>
+            )}
+          </div>
+          { notifications.length > 0 && (
+            <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50 text-center">
+              <button
+                onClick={() => setOpen(false)}
+                className="text-sm font-medium text-[#EB5E25] hover:text-[#d34e1c] transition-colors inline-flex items-center gap-1 font-nunito hover:underline"
+              >
+                Xem tất cả thông báo
+              </button>
+            </div>
+          )}
+        </PopoverContent>
+      </Popover>
+    )
+  }
+  return (
+      <HoverCard openDelay={100} closeDelay={200} open={open} onOpenChange={setOpen}>
+        <HoverCardTrigger asChild>{trigger}</HoverCardTrigger>
+
+        <HoverCardContent
+          align="end"
+          sideOffset={8}
+          className="relative w-[450px] rounded-[8px] p-0 shadow-lg -bottom-[10px] -right-[2.4px] md:-right-5 before:absolute before:-top-2 before:right-[30px] before:h-4 before:w-4 before:rotate-45 before:border-l before:border-t before:bg-white z-[9999]"
+        >
+          <div className="px-4 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
+            <h3 className="text-base font-bold text-[#0A0A0A] font-nunito flex items-center gap-1.5">
+              Thông báo gần đây
+            </h3>
+          </div>
+          <div className="max-h-[452px] divide-y divide-gray-50 scrollbar-thin">
+            {notifications.length > 0 ? (
+              notifications.map(item => {
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleDetail(item)}
+                    className="flex items-start gap-4 p-4 transition-all duration-200 hover:bg-[#F5F5F5] cursor-pointer relative">
+                    {/* Center Content */}
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-sm text-[#0A0A0A] ${!item.read ? "font-bold" : "font-normal"}`}>
+                        {item.title}
+                      </p>
+                      <p className={`text-sm text-[#737373] line-clamp-1 ${!item.read ? "font-medium" : "font-normal"}`}>
+                        {item.body}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-end gap-2 ">
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime}</span>
+                      {!item.read && (
+                        <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="flex flex-col items-center justify-center py-12 px-6 text-center bg-white">
+                <div className="w-14 h-14 rounded-full bg-[#FFF8F5] border border-[#FDDDC9] flex items-center justify-center text-[#EB5E25] mb-3 animate-bounce-subtle">
+                  <Inbox className="w-6 h-6" />
+                </div>
+                <h4 className="text-sm font-bold text-gray-900 font-nunito mb-1">
+                  Không có thông báo
+                </h4>
+              </div>
+            )}
+          </div>
+          { notifications.length > 0 && (
+            <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50 text-center">
+              <Link
+                href={"/notification"}
+                onClick={() => setOpen(false)}
+                className="text-sm font-medium text-[#EB5E25] hover:text-[#d34e1c] transition-colors inline-flex items-center gap-1 font-nunito hover:underline"
+              >
+                Xem tất cả thông báo
+              </Link>
+            </div>
+          )}
+        </HoverCardContent>
+      </HoverCard>
+  );
+}
