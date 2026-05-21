@@ -22,6 +22,8 @@ import UserMenu from "../auth/UserMenu";
 import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
 import NotificationMenu from "@/components/layout/notificationMenu";
+import { getListNotification } from "@/views/Notification/service/notification.service";
+import { NotificationList } from "@/views/Notification/type";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -39,6 +41,8 @@ export default function Header() {
   const [valueSearch, setValueSearch] = useState<ProductInterface[]>([]);
   const [isOpenSearch, setIsOpenSearch] = useState(false);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
+  const [notification, setNotification] = useState<NotificationList | null>(null);
+  const [isLoadingNotification, setIsLoadingNotification] = useState(false);
   const debounce = useDebounce(value, 300);
 
   const auth: User = useSelector((state: RootState) => state.auth.user);
@@ -82,6 +86,30 @@ export default function Header() {
       setIsLoadingSearch(false);
     }
   };
+  const fetchNotification = async () => {
+    try {
+      setIsLoadingNotification(true)
+      const params = {
+        page: 1,
+        pageSize:10
+      }
+      const res = await getListNotification(params);
+      if (res) {
+        setNotification(res?.data?.items || []);
+      }
+    } catch (error) {
+      console.error("Failed to fetch notifications", error);
+    } finally {
+      setIsLoadingNotification(false)
+    }
+  };
+  const handleUpdateNotification = () => {
+    fetchNotification();
+  }
+
+  useEffect(() => {
+    fetchNotification();
+  }, []);
 
   const handleSearch = () => {
     searchProducts(value);
@@ -273,7 +301,7 @@ export default function Header() {
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
               />
-              <NotificationMenu />
+              <NotificationMenu  notification={notification} isLoadingNotification={isLoadingNotification}/>
             </div>
           </div>
         ) : (
@@ -324,7 +352,7 @@ export default function Header() {
                       height={16}
                     />
                   </Link>
-                  <NotificationMenu />
+                  <NotificationMenu notification={notification} isLoadingNotification={isLoadingNotification}/>
                   
                   {
                     // auth ? (
