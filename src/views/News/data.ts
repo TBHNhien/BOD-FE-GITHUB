@@ -2,25 +2,25 @@ import { appImages } from "@/constants/appInfo";
 import { StaticImageData } from "next/image";
 
 export interface BlogItem {
-  id: number;
-  title: string;
-  description: string;
-  image: StaticImageData;
-  slug: string;
+    id: number;
+    title: string;
+    description: string;
+    image: StaticImageData;
+    slug: string;
 }
 
 export const blogMockData: BlogItem[] = [
     {
         id: 1,
         title: "Quả Trứng Của Sự Tử Tế",
-        description:"[Trích nội dung nguồn từ báo TheLEADER] Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.",
+        description: "[Trích nội dung nguồn từ báo TheLEADER] Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.",
         image: appImages.eggBannerMobile,
         slug: "qua-trung-cua-su-tu-te",
     },
     {
         id: 2,
         title: "VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm",
-        description:"VCCI Đồng bằng sông Cửu Long thăm và làm việc tại Mebi Farm, kết nối cộng đồng doanh nghiệp – thúc đẩy nông nghiệp xanh và minh bạch.",
+        description: "VCCI Đồng bằng sông Cửu Long thăm và làm việc tại Mebi Farm, kết nối cộng đồng doanh nghiệp – thúc đẩy nông nghiệp xanh và minh bạch.",
         image: appImages.imgNews1,
         slug: "vcci-dong-bang-song-cuu-long-tham-va-lam-viec-tai-mebifarm",
     },
@@ -84,77 +84,77 @@ export const blogMockData: BlogItem[] = [
         id: 11,
         title: "Mebi Farm Khẳng Định Vị Thế Tiên Phong Trong Quản Lý An Toàn Thực Phẩm Ngành Trứng",
         description: "Khám phá chiến lược quản lý ATTP tại Mebi Farm – nơi vận hành hệ thống 1,2 triệu gà đẻ, cung ứng hơn 1 triệu quả trứng sạch chuẩn Nhật Bản mỗi ngày thông qua quy trình khép kín và tự động hóa hoàn toàn.",
-        image: appImages.imgNews10,
+        image: appImages.bannerBlog10,
         slug: "mebi-farm-khang-dinh-vi-the-tien-phong-trong-quan-ly-an-toan-thuc-pham-nganh-trung",
     },
     {
         id: 12,
         title: "Trứng Gà Chăn Nuôi Chất Lượng Cao, Khác Biệt Và An Toàn",
         description: "Hành trình 5 năm đi qua 8 quốc gia để tìm lời giải cho quả trứng 'sạch và lành'. Mebi Farm kiến tạo chuẩn mực mới với trứng gà nhân văn: Gà ăn chay, uống nước UF và sống hạnh phúc trong hệ sinh thái 72ha.",
-        image: appImages.imgNews11,
+        image: appImages.bannerBlog11,
         slug: "trung-ga-chan-nuoi-chat-luong-cao-khac-biet-va-an-toan",
     },
     {
         id: 13,
         title: "Trứng Pinky Minh Bạch Từ Nông Trại Đến Bàn Ăn",
         description: "Xây dựng niềm tin từ sự minh bạch tuyệt đối, trứng Pinky cho phép người dùng truy xuất nguồn gốc 100% qua mã QR, đảm bảo quy trình sản xuất chuẩn Nhật Bản từ chuồng trại công nghệ cao đến bàn ăn.",
-        image: appImages.imgNews12,
+        image: appImages.bannerBlog12,
         slug: "trung-pinky-minh-bach-tu-nong-trai-den-ban-an",
     },
     {
         id: 14,
         title: "10 Điểm Khác Biệt Nổi Bật Giữa Trứng Pinky Của Mebi Farm So Với Các Loại Trứng Trên Thị Trường",
         description: "Từ quy trình gà ăn chay, uống nước siêu lọc UF đến tiêu chuẩn ăn sống chuẩn Nhật Bản, khám phá 10 lý do khiến trứng Pinky trở thành dòng sản phẩm cao cấp, khác biệt hoàn toàn với trứng thông thường.",
-        image: appImages.imgNews13,
+        image: appImages.blog13Banner,
         slug: "10-diem-khac-biet-noi-bat-giua-trung-pinky-cua-mebifarm-so-voi-cac-loai-trung-tren-thi-truong",
     },
     {
         id: 15,
         title: "Mebi Farm Hành Trình Mang Trứng Sạch Đến Mọi Nhà",
         description: "Từ trăn trở 'người Việt phải được ăn thực phẩm tốt nhất', Mebi Farm hiện thực hóa sứ mệnh mang trứng sạch công nghệ cao đến mọi gia đình, khẳng định quyền tiếp cận thực phẩm an toàn cho tất cả mọi người.",
-        image: appImages.imgNews14,
+        image: appImages.bannerBlog14,
         slug: "mebi-farm-hanh-trinh-mang-trung-sach-den-moi-nha",
     },
     {
         id: 16,
         title: "Mebi Farm Nông Trại Gà Đẻ Trứng Công Nghệ Cao, Xanh Và Sạch Hàng Đầu Việt Nam",
         description: "Khám phá siêu nông trại 1.000 tỷ đồng tại Bình Thuận – hệ sinh thái chăn nuôi 70ha vận hành tự động bằng robot, đạt chuẩn Global GAP và ESG, cung ứng 375 triệu quả trứng sạch mỗi năm cho thị trường.",
-        image: appImages.imgNews15,
+        image: appImages.blog15Banner,
         slug: "mebi-farm-nong-trai-ga-de-trung-cong-nghe-cao-xanh-va-sach-hang-dau-viet-nam",
     },
     {
         id: 17,
         title: "Điện Mặt Trời Giúp Tiết Kiệm Hàng Tỷ Đồng Sau Khi Đưa Vào Trang Trại Gà",
         description: "Mebi Farm hiện thực hóa mô hình trang trại xanh đạt chuẩn ESG với hệ thống điện mặt trời 1.142 kWp, giúp tiết kiệm 3,3 tỷ đồng chi phí vận hành và giảm phát thải 1.500 tấn CO₂ mỗi năm.",
-        image: appImages.imgNews16,
+        image: appImages.bannerBlog16,
         slug: "dua-dien-mat-troi-vao-trang-trai-ga-tiet-kiem-hang-ty-dong",
     },
     {
         id: 18,
         title: "Cận Cảnh Khu Chăn Nuôi Hơn 1 Triệu Gà Đẻ Của Mebi Farm",
         description: "Khám phá quy trình an toàn sinh học nghiêm ngặt tại siêu trang trại 70ha: Thiết kế đường đi một chiều, hệ thống cách ly 28 ngày và công nghệ nuôi gà hậu bị chuẩn quốc tế với mức đầu tư hơn 1.000 tỷ đồng.",
-        image: appImages.imgNews17,
+        image: appImages.bannerBlog17,
         slug: "can-canh-khu-chan-nuoi-hon-1-trieu-ga-de-cua-mebi-farm",
     },
     {
         id: 19,
         title: "Mebi Farm Khánh Thành Khu Chăn Nuôi Gà Đẻ Trứng Công Nghệ Cao",
         description: "Khánh thành siêu dự án 70ha tại Bình Thuận, đánh dấu bước tiến mới của Mebi Farm trong việc vận hành chuỗi sản xuất khép kín tự động và ứng dụng công nghệ COMPO Nhật Bản vào nông nghiệp tuần hoàn.",
-        image: appImages.imgNews18,
+        image: appImages.blog18Banner,
         slug: "mebi-farm-khanh-thanh-khu-chan-nuoi-ga-de-trung-cong-nghe-cao",
     },
     {
         id: 20,
         title: "Trang Trại Nuôi Gà Mái Đẻ Trứng Mebi Farm Công Nghệ Nhật Bản Bắt Đầu Hoàn Thiện",
         description: "Mebi Farm hoàn thiện lắp đặt hệ thống thiết bị từ các tập đoàn hàng đầu Nhật Bản (Hytem, Chubu Ecotec, NABEL), hiện thực hóa mô hình tự động hóa 100% cho trang trại 1,2 triệu gà đẻ tại Bình Thuận.",
-        image: appImages.imgNews19,
+        image: appImages.blog19Banner,
         slug: "trang-trai-nuoi-ga-mai-de-trung-mebi-farm-cong-nghe-nhat-ban-bat-dau-hoan-thien",
     },
     {
         id: 21,
         title: "Khởi Công Xây Dựng Trạm Trộn Thức Ăn Chăn Nuôi Mebi Farm",
         description: "Khởi công trạm trộn thức ăn 10.000m² tại Bình Thuận – mắt xích chiến lược giúp Mebi Farm chủ động kiểm soát 100% nguồn dinh dưỡng sạch, đảm bảo chất lượng cho hệ thống 1,2 triệu gà đẻ trứng.",
-        image: appImages.imgNews20,
+        image: appImages.bannr20i,
         slug: "khoi-cong-xay-dung-tram-thuc-an-chan-nuoi-mebifarm",
     },
 ];

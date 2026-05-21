@@ -83,6 +83,7 @@ const Content90 = () => {
                 priority
                 width={576}
                 height={380}
+                sizes="576px"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
@@ -125,7 +126,7 @@ const Content90 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm súp trứng Pinky Egg
             </h2>
-            <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
+            <h3 className="text-sm leading-5 md:text-base md:leading-6">
               (Cho 2-3 người ăn)
             </h3>
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
@@ -138,7 +139,7 @@ const Content90 = () => {
               <li>1 ít hành lá, ngò rí</li>
             </ul>
 
-            <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
+            <h3 className="text-sm leading-5 md:text-base md:leading-6">
               Gia vị:
             </h3>
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
@@ -214,9 +215,9 @@ const Content90 = () => {
               <Image
                 src={appImages.nutri2Container90}
                 alt="Súp trứng Pinky Egg - Món ăn nóng hổi, nhẹ bụng cho cả gia đình - hình 2"
-                priority
                 width={576}
                 height={380}
+                sizes="576px"
               />
             </div>
           </div>
@@ -231,10 +232,10 @@ const Content90 = () => {
               nhẹ nhàng hoặc những ngày cần một món ăn thanh vị, dễ tiêu hóa.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Không chỉ giúp món ăn ngon mắt hơn nhờ màu vàng óng đặc trưng,
-              Pinky Egg của Mebi Farm còn là lựa chọn được nhiều gia đình yêu
-              thích nhờ độ tươi ổn định, vị thơm béo nhẹ và sự an tâm khi sử
-              dụng trong bữa ăn hằng ngày.
+              Không chỉ giúp món ăn ngon mắt hơn nhờ màu vàng óng đặc trưng,{' '}
+              <strong>Pinky Egg của Mebi Farm</strong> còn là lựa chọn được
+              nhiều gia đình yêu thích nhờ độ tươi ổn định, vị thơm béo nhẹ và
+              sự an tâm khi sử dụng trong bữa ăn hằng ngày.
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
               Một món ăn đơn giản, nhanh gọn nhưng vẫn đủ chỉn chu để chăm chút

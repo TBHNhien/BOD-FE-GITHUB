@@ -94,6 +94,8 @@ import Content85 from '@/views/Nutrition/NutritionPages/Content85'
 import Content86 from '@/views/Nutrition/NutritionPages/Content86'
 import Content87 from '@/views/Nutrition/NutritionPages/Content87'
 import Content91 from '@/views/Nutrition/NutritionPages/Content91'
+import Content92 from '@/views/Nutrition/NutritionPages/Content92'
+import Content93 from '@/views/Nutrition/NutritionPages/Content93'
 
 type PageProps = {
   params: {
@@ -1342,6 +1344,36 @@ const routeConfig: Record<string, RouteItem> = {
         'món trứng hao cơm',
         'trứng gà pinky egg',
         'món ăn đơn giản dễ làm',
+      ],
+    },
+  },
+  'cach-lam-pizza-trung-pinky-egg-don-gian-tai-nha': {
+    component: Content92,
+    seo: {
+      title: 'Pizza làm từ trứng Pinky Egg - Món ăn mới lạ, đủ chất và cực bắt mắt',
+      description: 'Pizza trứng Pinky Egg - món ăn sáng tạo với nền trứng vàng óng, topping rau củ và phô mai tan chảy. Khám phá cách làm pizza trứng đơn giản, nhanh gọn tại nhà.',
+      keywords: [
+        'pizza trứng',
+        'cách làm pizza trứng',
+        'pizza trứng pinky egg',
+        'món ăn mới lạ từ trứng',
+        'trứng gà pinky egg',
+        'món ăn đơn giản tại nhà',
+      ],
+    },
+  },
+  'trung-nuong-pinky-egg-thom-beo-de-lam': {
+    component: Content93,
+    seo: {
+      title: 'Trứng nướng Pinky Egg - Món ăn lạ miệng, thơm béo và dễ làm tại nhà',
+      description: 'Trứng nướng Pinky Egg với kết cấu dẻo mềm, thơm nhẹ và lòng đỏ vàng ươm hấp dẫn. Khám phá cách làm trứng nướng độc đáo, đơn giản tại nhà để đổi vị thực đơn hằng ngày.',
+      keywords: [
+        'trứng nướng',
+        'cách làm trứng nướng',
+        'trứng nướng pinky egg',
+        'món ăn lạ từ trứng',
+        'trứng gà pinky egg',
+        'món ăn đơn giản tại nhà',
       ],
     },
   },

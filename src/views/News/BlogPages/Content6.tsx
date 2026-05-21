@@ -70,14 +70,15 @@ const Content6 = () => {
           alt={'Khi pinky egg bước vào nhà bếp đẳng cấp quốc tế'}
           fill
           priority
+          sizes="100vw"
         />
       </div>
 
       <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="elative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
-          <p className="max-w-[860px] text-center md:text-4xl md:leading-10 text-2xl leading-8 font-extrabold ">
+          <h1 className="max-w-[860px] text-center md:text-4xl md:leading-10 text-2xl leading-8 font-extrabold ">
             KHI PINKY EGG BƯỚC VÀO NHÀ BẾP ĐẲNG CẤP QUỐC TẾ
-          </p>
+          </h1>
         </div>
 
         <div className="mx-auto flex w-full flex-col md:gap-4 gap-2 text-justify md:w-[640px] md:px-0">
@@ -104,15 +105,16 @@ const Content6 = () => {
             priority
             width={795}
             height={306}
+            sizes="100vw"
             className="rounded-xl shadow-[0px_16px_40px_0px_#4285F426]"
           />
         </div>
 
         <div className="mx-auto flex w-full flex-col gap-2 text-justify md:w-[600px] md:px-0">
-          <p className="text-center md:text-[30px] md:leading-9 text-2xl leading-8 font-bold  text-[#0A0A0A]">
+          <h1 className="text-center md:text-[30px] md:leading-9 text-2xl leading-8 font-bold  text-[#0A0A0A]">
             Với tiêu chí ngon – sạch – chuẩn mực, Pinky Egg được các đầu bếp
             Michelin đánh giá cao nhờ:
-          </p>
+          </h1>
         </div>
 
         <div className="flex w-full flex-col items-center justify-center">
@@ -143,6 +145,7 @@ const Content6 = () => {
             priority
             width={795}
             height={335}
+            sizes="100vw"
           />
         </div>
         <div className="relative flex w-full items-center justify-center overflow-hidden">
@@ -153,6 +156,7 @@ const Content6 = () => {
             width={928}
             height={674}
             className="hidden sm:block"
+            sizes="100vw"
           />
           <Image
             src={appImages.blog6Container4}
@@ -161,6 +165,7 @@ const Content6 = () => {
             width={928}
             height={674}
             className="block sm:hidden"
+            sizes="100vw"
           />
           <div className="from-black/80 absolute bottom-0 left-0 right-0 flex max-w-full items-end justify-center bg-gradient-to-t to-transparent p-2 sm:p-4 md:p-6 lg:p-12">
             <p className="max-w-[720px] text-xs font-medium leading-relaxed text-[#0A0A0A] md:text-2xl md:font-bold md:leading-8">

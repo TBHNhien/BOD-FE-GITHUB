@@ -55,13 +55,13 @@ const Content2 = () => {
         />
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
+      <h2 className="flex flex-col items-center justify-center gap-2 p-4 text-center font-calistoga 
             font-bold md:text-4xl md:leading-12 text-2xl leading-8 md:py-6">
         <p className="text-[#1E3A8A] font-calistoga">01</p>
         <p className="font-calistoga bg-[linear-gradient(0deg,_#028037_-14.49%,_#FFDF77_197.83%)] bg-clip-text text-transparent md:leading-snug">
           “Giấy thông hành”, nhưng không dễ có
         </p>
-      </div>
+      </h2>
 
       <div className="flex items-center justify-center p-4 md:p-0 md:text-base md:leading-6 text-sm leading-5">
         <div className="flex w-full max-w-[640px] flex-col md:gap-4 gap-2">
@@ -160,7 +160,7 @@ const Content2 = () => {
         />
       </div>
 
-      <div
+      <h2
         className="flex flex-col items-center justify-center gap-2 p-4 font-calistoga 
         font-bold md:py-6 text-2xl leading-8 md:text-4xl md:leading-[48px]"
       >
@@ -169,7 +169,7 @@ const Content2 = () => {
         ">
           Doanh nghiệp chủ động <br className='block md:hidden'/> tìm lối “Xanh”
         </p>
-      </div>
+      </h2>
 
       <div className="flex items-center justify-center p-4 md:py-6 ">
         <div className="flex w-full max-w-[640px] flex-col md:gap-4 gap-2 md:text-base md:leading-6 text-sm leading-5">

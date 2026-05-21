@@ -112,7 +112,9 @@ export default function Header() {
   }, []);
 
   const handleSearch = () => {
-    searchProducts(value);
+    if (!value.trim()) return;
+    setIsOpenSearch(false);
+    router.push(`/product-list?kw=${encodeURIComponent(value.trim())}`);
   };
 
   const handleSearchOnEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
