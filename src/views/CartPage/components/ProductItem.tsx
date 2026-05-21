@@ -53,6 +53,7 @@ const ProductItem = (props: Props) => {
         onDelete,
     } = props;
     const { quantity, basePrice, unitFinalPrice, hasDiscount, discountPercent, lineTotal, stockQuantity } = getItemPricing(item)
+    const isOutOfStock = stockQuantity <= 0;
 
     const handleChange = (value: number) => {
         onQuantityChange(item.id, value)
@@ -65,7 +66,7 @@ const ProductItem = (props: Props) => {
             } items-start gap-6`}
         >
             <div className="flex gap-4">
-                <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
+                <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0 relative">
                     <img
                         src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
                         alt={item.name || 'product'}
@@ -73,14 +74,19 @@ const ProductItem = (props: Props) => {
                         height={80}
                         className="object-contain w-full h-full"
                     />
+                    {isOutOfStock && (
+                        <div className="absolute bottom-0 left-0 right-0 bg-[#0A0A0A]/70 py-[3px] flex items-center justify-center">
+                            <span className="text-xs leading-4 text-white">Hết hàng</span>
+                        </div>
+                    )}
                 </div>
 
                 <div className="flex justify-between flex-1 min-w-0">
                     <div className="flex flex-col flex-1 min-w-0">
-                        <h3 className="text-sm text-black line-clamp-2">{item.name}</h3>
+                        <h3 className={`text-sm line-clamp-2 ${isOutOfStock ? 'text-[#737373]' : 'text-black'}`}>{item.name}</h3>
 
                         <div className="w-full flex items-center justify-between mt-1">
-                            <span className="text-[#EB5E25] text-base font-bold">
+                            <span className={`text-base font-bold  ${isOutOfStock ? 'text-[#737373]' : 'text-[#EB5E25]'}`}>
                                 {formatPrice(unitFinalPrice)}
                             </span>
 
@@ -101,7 +107,7 @@ const ProductItem = (props: Props) => {
                         )}
 
                         {!isCheckoutPage && (
-                        <div className="md:hidden flex mt-2 gap-4 ">
+                        <div className="md:hidden flex mt-2 gap-4 justify-between">
                             <div className='w-[96px]'>
                                 {showQuantity ? (
                                     <QuantitySelector
@@ -111,6 +117,7 @@ const ProductItem = (props: Props) => {
                                         onChange={handleChange}
                                         onDecreaseAtMin={() => onDelete?.(item.id)}
                                         disableDecreaseAtMin={false}
+                                        disabled={isOutOfStock}
                                     />
                                 ) : (
                                     <p>{quantity}</p>
@@ -147,13 +154,14 @@ const ProductItem = (props: Props) => {
                             onChange={handleChange}
                             onDecreaseAtMin={() => onDelete?.(item.id)}
                             disableDecreaseAtMin={false}
+                            disabled={isOutOfStock}
                         />
                     ) : (
                         <p>{quantity}</p>
                     )}
                 </div>
 
-                <div className="hidden md:flex items-center justify-end text-[#EB5E25] font-semibold">
+                <div className={`hidden md:flex items-center justify-end font-semibold ${isOutOfStock ? 'text-[#737373]' : 'text-[#EB5E25]'}`}>
                     {formatPrice(lineTotal)}
                 </div>
 
