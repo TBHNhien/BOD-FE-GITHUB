@@ -126,7 +126,7 @@ const Content88 = () => {
             </ul>
 
             <h3 className="text-base leading-6 md:text-lg md:leading-7">
-              Gia vị
+              Gia vị:
             </h3>
 
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">

@@ -126,7 +126,7 @@ const Content90 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               Nguyên liệu làm súp trứng Pinky Egg
             </h2>
-            <h3 className="text-base leading-6 md:text-lg md:leading-7">
+            <h3 className="text-sm leading-5 md:text-base md:leading-6">
               (Cho 2-3 người ăn)
             </h3>
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
@@ -139,7 +139,7 @@ const Content90 = () => {
               <li>1 ít hành lá, ngò rí</li>
             </ul>
 
-            <h3 className="text-base leading-6 md:text-lg md:leading-7">
+            <h3 className="text-sm leading-5 md:text-base md:leading-6">
               Gia vị:
             </h3>
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
