@@ -33,6 +33,9 @@ interface BasketItemPayload {
 interface DeliveryPayload {
     address: string;
     deliveryId: number;
+    latitude?: string | null;
+    longitude?: string | null;
+    storeId?: string | null;
 }
 
 interface Payment { 
@@ -424,7 +427,7 @@ export const applyDeliveryAsync = createAsyncThunk<
     { state: RootState, rejectValue: string }
 >(
     "cart/applyDeliveryAsync",
-    async({ address, deliveryId }, thunkAPI) => {
+    async({ address, deliveryId, latitude, longitude, storeId  }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
@@ -433,12 +436,23 @@ export const applyDeliveryAsync = createAsyncThunk<
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
+            const hasLocation = !!latitude && !!longitude && String(latitude).trim() !== "" && String(longitude).trim() !== "";
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
+            if(hasLocation){
+                const res = await getStores(String(latitude), String(longitude));
+                storeId = res?.data?.items?.[0]?.id ?? null;
+                if (!storeId) {
+                    return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
+                }
+            }
             const payload = {
                 basketId: isBuyCart ? basketId : basketIdBuyNow,
                 address,
-                deliveryMethodId: deliveryId
+                deliveryMethodId: deliveryId,
+                latitude: latitude ?? null,
+                longitude: longitude ?? null,
+                storeId: storeId ?? null
             }
             await basket.addDelivery(payload);
             await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
@@ -650,7 +664,8 @@ export const checkOutAsync = createAsyncThunk <
                     createdTime: new Date().toISOString(),
                     expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
-                    deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId
+                    deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
+                    feeId: delivery?.feeId ?? deliveryBuyNow?.feeId
                 },
                 payment: {
                     paymentMethod: mapPaymentMethod(paymentInfo.code),
