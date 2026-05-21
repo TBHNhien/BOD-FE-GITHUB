@@ -4,7 +4,7 @@ import { CustomerCheckout, PaymentMethodItem } from "@/interface/cart";
 import { RemoveCart, RemoveCartByNow, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
-import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading } from "./cat.reducer";
+import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading, setQrCode } from "./cat.reducer";
 import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
@@ -665,23 +665,29 @@ export const checkOutAsync = createAsyncThunk <
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
-            if (isBuyCart) {
-                await dispatch(clearCart());
-                await dispatch(clearBuyNowItem());
-                RemoveCart();
-                RemoveCartByNow();
-            } else {
-                await dispatch(clearBuyNowItem());
-                RemoveCartByNow();
+            const payUrl = res?.data?.payment?.payUrl;
+
+            if (!payUrl) {
+                if (isBuyCart) {
+                    await dispatch(clearCart());
+                    await dispatch(clearBuyNowItem());
+                    RemoveCart();
+                    RemoveCartByNow();
+                } else {
+                    await dispatch(clearBuyNowItem());
+                    RemoveCartByNow();
+                }
             }
+            const qrCodeUrl = res?.data?.payment?.qrCodeUrl || null;
+            dispatch(setQrCode(qrCodeUrl));
             return {
                 success: true,
                 orderCode: res?.data?.orderCode,
-                paymentLink: res?.data?.payment.payUrl,
-                urlCode: res?.data.payment.qrCodeUrl
+                payUrl: res?.data?.payment?.payUrl,
+                qrCodeUrl,
             }
         } catch (error) {
-            return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
+            return rejectWithValue(error?.response?.data?.message || error?.message || error?.errors[0]?.code)
         } finally{
             dispatch(setLoading(false))
         }

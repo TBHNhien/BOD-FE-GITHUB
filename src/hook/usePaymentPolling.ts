@@ -17,11 +17,9 @@ export const usePaymentPolling = (orderCode?: string, token?: string) => {
         try {
             const res = await basket.paymentStatus(orderCode, token);
             setData(res?.data);
-            const status = res?.data?.status;
-            if (status === "SUCCESS") {
-                stopPolling();
-            }
-            if (status === "FAILED") {
+            const isPaid = res?.data?.isPaid;
+            const isExpired = res?.data?.isExpired;
+            if (isPaid || isExpired) {
                 stopPolling();
             }
         } catch (error) {
