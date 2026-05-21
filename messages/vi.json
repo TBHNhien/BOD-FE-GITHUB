@@ -1,144 +1,694 @@
 {
-    "header": {
-        "green_farm": "Nông Trại Xanh",
-        "healthy_food": "Thực Phẩm Lành",
-        "nutrition": "Dinh Dưỡng",
-        "contact": "Liên Hệ",
-        "distributor": "Nhà Phân Phối",
-        "partner": "Đối Tác",
-        "news": "Truyền Thông",
-        "recruitment": "Tuyển Dụng",
-        "cart": "Mebi Farm Shop",
-        "language": "Ngôn Ngữ"
+  "header": {
+    "green_farm": "Nông Trại Xanh",
+    "healthy_food": "Thực Phẩm Lành",
+    "nutrition": "Dinh Dưỡng",
+    "contact": "Liên Hệ",
+    "distributor": "Nhà Phân Phối",
+    "partner": "Đối Tác",
+    "news": "Truyền Thông",
+    "recruitment": "Tuyển Dụng",
+    "cart": "Mebi Farm Shop",
+    "language": "Ngôn Ngữ",
+    "newsblog": "Tin tức",
+    "see_all": "Xem tất cả"
+  },
+  "about": {
+    "banner_title": "Từ Nông Trại Xanh Đến Thực Phẩm Lành",
+    "explore": "Khám Phá Hành Trình",
+    "intro_mbf": "Giới thiệu mebi farm",
+    "construction_journey": "HÀNH TRÌNH XÂY ƯỚC MƠ",
+    "pinky_egg": "TRỨNG GÀ HỒNG PINKY",
+
+    "title_dream": "Khởi nguồn của giấc mơ",
+    "dream_content1": "Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt. Chúng tôi chọn bắt đầu với gà đẻ trứng – một thực phẩm hoàn chỉnh, dinh dưỡng và phù hợp với mọi đối tượng. Xuất phát từ trăn trở: Tại sao những gì tốt nhất luôn dành để xuất khẩu, còn người Việt – nhất là người thu nhập thấp – lại ít có cơ hội tiếp cận? Mebi Farm ra đời để thay đổi điều đó, với khát vọng xây dựng một nền nông nghiệp tử tế, vì sức khỏe cộng đồng.",
+    "dream_content2": "Dựa trên hơn 21 năm kinh nghiệm trong lĩnh vực thuốc thú y và thủy sản, Công ty TNHH Sản xuất và Thương mại Mebipha đã chính thức khởi động dự án Mebi Farm vào ngày 08/03/2017. Nông trại được xây dựng theo mô hình nông trại đô thị sinh thái hiện đại, áp dụng tiêu chuẩn Nhật Bản và quy trình chăn nuôi khép kín, tạo nên chuỗi giá trị hoàn chỉnh cho sản phẩm trứng Pinky Egg chuẩn 5.0 – sạch, an toàn và đầy tâm huyết.",
+    "title_dream2": "Tầm nhìn & Sứ mệnh",
+    "vision_label": "Tầm nhìn",
+    "vision_content": "Phát triển Mebifarm thành nhà sản xuất thực phẩm bổ dưỡng và an toàn thông qua nông nghiệp ứng dụng công nghệ cao.",
+    "mission_label": "Sứ mệnh",
+    "mission_content1": "Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bằng phần mềm quản lý trang trại chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, cung cấp cho người tiêu dùng Việt Nam và hướng đến xuất khẩu trong điều kiện được kiểm soát nghiêm ngặt đến từng chi tiết.",
+    "mission_content2": "Doanh nghiệp thiết lập và thường xuyên cải thiện quy trình sản xuất thân thiện môi trường làm nền tảng cho sự phát triển bền vững. Ưu tiên của chúng tôi là cống hiến nguồn thực phẩm bổ dưỡng và an toàn vì một cộng đồng khỏe mạnh và hạnh phúc.",
+    "core_values_label": "Giá trị cốt lõi",
+    "core_values_content": "Mebifarm theo đuổi các chiến lược phát triển bền vững, như tuân thủ pháp luật, bảo tồn môi trường, trách nhiệm xã hội, quản lý minh bạch và cân bằng lợi ích của các bên liên quan.",
+    "target_label": "Mục tiêu",
+    "target_content1": "Mebi Farm đạt sản lượng",
+    "target_content2": "375.000.000 quả trứng chất lượng cao / năm, vào 31/12/2030.",
+
+    "title_production1": "Quy Trình\nSản Xuất Khép Kín",
+    "title_production2": "Sản Xuất Khép Kín",
+    "production_desc": "Toàn bộ quy trình quản lý chặt chẽ bằng công nghệ cao, đảm bảo tính liên tục, đồng bộ và chất lượng sản phẩm cuối cùng.",
+    "step_1": "Kiểm soát thức ăn, nước uống",
+    "step_2": "Kiểm soát quy trình nuôi",
+    "step_3": "Kiểm soát quy trình đóng gói",
+
+    "title_pipeline": "Quy Trình Chăn Nuôi",
+    "pipeline_label1": "Gà mái",
+    "pipeline_label2": "Thức ăn & Nước uống",
+    "pipeline_label4": "Thiết bị & Công nghệ",
+    "pipeline_label5": "Môi trường",
+    "pipeline_content1": "Gà mái được nhập từ trại giống bố mẹ, hoàn toàn sạch bệnh và khỏe mạnh.\n\nĐàn gà được định kỳ tiêm vaccine phòng bệnh.",
+    "pipeline_content2": "Thức ăn được sản xuất hàng ngày ngay tại trại với công thức dinh dưỡng khoa học của Mebipha, giúp đảm bảo khẩu phần ăn tươi mới và phù hợp với từng giai đoạn phát triển của đàn gà.\n\nHệ thống nước được xử lý bằng công nghệ lọc Ultra Filtration, giữ lại các khoáng chất cần thiết, cung cấp nguồn nước an toàn cho đàn gà.",
+    "pipeline_content4": "Hệ thống công nghệ cao của Nhật Bản giúp xử lý diệt khuẩn và đóng gói trứng an toàn.\n\nHệ thống tấm làm mát Cooling Pad và thông gió vận hành tự động, đảm bảo môi trường tối ưu cho trang trại.\n\nCông nghệ xử lý phân Compost giúp xử lý phân hữu cơ.",
+    "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà.\n\nTất cả cán bộ, công nhân viên và phương tiện phải được phun khử trùng trước khi vào Farm.",
+    "label": {
+      "title_partner": "Trở thành đối tác của Mebi Farm",
+      "sub_title_partner": "Để lại thông tin chúng tôi sẽ liên hệ lại"
     },
-    "about": {
-        "banner_title": "Từ Nông Trại Xanh Đến Thực Phẩm Lành",
-        "explore": "Khám Phá Hành Trình",
-        "intro_mbf": "Giới thiệu mebi farm",
-        "construction_journey": "HÀNH TRÌNH XÂY ƯỚC MƠ",
-        "pinky_egg": "TRỨNG GÀ HỒNG PINKY",
+    "placeholder": {
+      "full_name": "Họ và tên...",
+      "phone": "Số điện thoại...",
+      "email": "Email...",
+      "message": "Nội dung lời nhắn..."
+    },
+    "button": {
+      "register_partner": "Đăng ký ngay",
+      "partner_submitting": "Đang gửi...",
+      "partner_close": "Đóng"
+    },
+    "partner_success": {
+      "title": "Cảm ơn bạn đã liên hệ!",
+      "subtitle": "Đội ngũ của chúng tôi sẽ phản hồi bạn trong thời gian sớm nhất."
+    },
+    "partner_errors": {
+      "full_name_min": "Vui lòng nhập họ và tên (ít nhất 2 ký tự)",
+      "full_name_max": "Họ và tên không quá 100 ký tự",
+      "country_code": "Vui lòng chọn quốc gia",
+      "country_code_invalid": "Mã quốc gia không hợp lệ",
+      "phone_required": "Vui lòng nhập số điện thoại",
+      "phone_digits_only": "Số điện thoại chỉ được chứa chữ số",
+      "phone_invalid": "Số điện thoại không hợp lệ",
+      "email_required": "Vui lòng nhập email",
+      "email_invalid": "Vui lòng nhập email hợp lệ",
+      "email_max": "Email quá dài",
+      "message_max": "Nội dung không quá 2000 ký tự",
+      "toast_config": "Không thể gửi form. Vui lòng thử lại sau.",
+      "toast_submit_failed": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
+      "captcha_failed": "Xác thực không thành công, vui lòng thử lại."
+    },
+    "infrastructure": {
+      "infra_part_1": "Cơ Sở",
+      "infra_part_2": "Hạ Tầng",
+      "title1": "Chuồng trại",
+      "description1": "Được thiết kế và sản xuất bởi các tập đoàn danh tiếng như Hytem (Nhật Bản) và Big Herdsman (Trung Quốc), đảm bảo tiêu chuẩn an toàn sinh học và điều kiện nuôi dưỡng tối ưu.",
+      "title2": "Hệ thống xử lý nước",
+      "description2": "Nước thải được xử lý đạt chuẩn loại A, giúp bảo vệ môi trường.\nNước uống được xử lý bằng công nghệ UF giúp loại bỏ tạp chất nhưng vẫn giữ lại các khoáng chất thiết yếu.",
+      "title3": "Hệ thống xử lý\nphân và không khí",
+      "description3": "Áp dụng công nghệ Compost trong xử lý phân, giảm thiểu mùi hôi và tái sử dụng phân làm phân bón.\nHệ thống xử lý không khí đảm bảo môi trường chuồng luôn thông thoáng, loại bỏ mùi hôi của phân gà.",
+      "title4": "Hệ thống thu gom\nvà đóng gói trứng",
+      "description4": "Được ứng dụng công nghệ đóng gói của tập đoàn Nabel (Nhật Bản) với quy trình đường đi một chiều, từ lúc trứng đẻ ra, được xử lý, đóng gói cho đến khi đến tay người tiêu dùng; đảm bảo mỗi quả trứng có chất lượng đồng nhất và minh bạch.",
+      "title5": "Nhà máy\nsản xuất thức ăn",
+      "description5": "Sản xuất thức ăn ngay tại trại theo công thức dinh dưỡng khoa học, 100% thức ăn chay – không đạm động vật, đảm bảo gà luôn được cung cấp thức ăn tươi.",
+      "title6": "Hệ thống điện\nnăng lượng tái tạo",
+      "description6": "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành, nâng cao hiệu quả kinh tế và bảo vệ môi trường."
+    },
+    "mebi_egg": {
+      "egg_part_1": "Sản phẩm trứng mebi egg 5.0",
+      "egg_part_2": "Trứng Mebi Egg chuẩn 5.0 được hiểu qua ba khía cạnh",
 
-        "title_dream": "Khởi nguồn của giấc mơ",
-        "dream_content1": "Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt. Chúng tôi chọn bắt đầu với gà đẻ trứng – một thực phẩm hoàn chỉnh, dinh dưỡng và phù hợp với mọi đối tượng. Xuất phát từ trăn trở: Tại sao những gì tốt nhất luôn dành để xuất khẩu, còn người Việt – nhất là người thu nhập thấp – lại ít có cơ hội tiếp cận? Mebi Farm ra đời để thay đổi điều đó, với khát vọng xây dựng một nền nông nghiệp tử tế, vì sức khỏe cộng đồng.",
-        "dream_content2": "Dựa trên hơn 21 năm kinh nghiệm trong lĩnh vực thuốc thú y và thủy sản, Công ty TNHH Sản xuất và Thương mại Mebipha đã chính thức khởi động dự án Mebi Farm vào ngày 08/03/2017. Nông trại được xây dựng theo mô hình nông trại đô thị sinh thái hiện đại, áp dụng tiêu chuẩn Nhật Bản và quy trình chăn nuôi khép kín, tạo nên chuỗi giá trị hoàn chỉnh cho sản phẩm trứng Pinky Egg chuẩn 5.0 – sạch, an toàn và đầy tâm huyết.",
-        "title_dream2": "Tầm nhìn & Sứ mệnh",
-        "vision_label": "Tầm nhìn",
-        "vision_content": "Phát triển Mebifarm thành nhà sản xuất thực phẩm bổ dưỡng và an toàn thông qua nông nghiệp ứng dụng công nghệ cao.",
-        "mission_label": "Sứ mệnh",
-        "mission_content1": "Bằng thiết bị công nghệ tiên tiến và hệ thống sản xuất tự động hóa được quản lý bằng phần mềm quản lý trang trại chuyên dụng, đội ngũ nhân viên chuyên nghiệp của Mebifarm cam kết tạo ra nguồn thực phẩm chất lượng cao, cung cấp cho người tiêu dùng Việt Nam và hướng đến xuất khẩu trong điều kiện được kiểm soát nghiêm ngặt đến từng chi tiết.",
-        "mission_content2": "Doanh nghiệp thiết lập và thường xuyên cải thiện quy trình sản xuất thân thiện môi trường làm nền tảng cho sự phát triển bền vững. Ưu tiên của chúng tôi là cống hiến nguồn thực phẩm bổ dưỡng và an toàn vì một cộng đồng khỏe mạnh và hạnh phúc.",
-        "core_values_label": "Giá trị cốt lõi",
-        "core_values_content": "Mebifarm theo đuổi các chiến lược phát triển bền vững, như tuân thủ pháp luật, bảo tồn môi trường, trách nhiệm xã hội, quản lý minh bạch và cân bằng lợi ích của các bên liên quan.",
-        "target_label": "Mục tiêu",
-        "target_content1": "Mebi Farm đạt sản lượng",
-        "target_content2": "375.000.000 quả trứng chất lượng cao / năm, vào 31/12/2030.",
+      "title1": "Về thực phẩm",
+      "span1": "Trứng Tươi Nhất",
+      "description1": "Quy trình xử lý và đóng gói ngay trong ngày gà đẻ đảm bảo độ tươi ngon tối đa.",
+      "span2": "An Toàn Và Minh Bạch",
+      "description2": "Truy xuất nguồn gốc GAP - Mỗi quả trứng được kiểm soát chặt chẽ từ nguồn gốc đến tay người tiêu dùng; không tồn dư kháng sinh, không sử dụng chất cấm hay hoocmon tăng trưởng.",
 
-        "title_production1": "Quy Trình\nSản Xuất Khép Kín",
-        "title_production2": "Sản Xuất Khép Kín",
-        "production_desc": "Toàn bộ quy trình quản lý chặt chẽ bằng công nghệ cao, đảm bảo tính liên tục, đồng bộ và chất lượng sản phẩm cuối cùng.",
-        "step_1": "Kiểm soát thức ăn, nước uống",
-        "step_2": "Kiểm soát quy trình nuôi",
-        "step_3": "Kiểm soát quy trình đóng gói",
+      "title2": "Về người lao động",
+      "span3": "Với Môi Trường",
+      "description3": "Chúng tôi xây dựng mô hình chăn nuôi thân thiện, áp dụng công nghệ sạch, giảm thiểu tác động và bảo vệ hệ sinh thái xung quanh.",
+      "span4": "Với Người Lao Động",
+      "description4": "Mebi Farm ưu tiên tuyển dụng lao động địa phương, tạo việc làm ổn định, đảm bảo quyền lợi và chính sách theo quy định, đồng thời góp phần thúc đẩy phát triển kinh tế vùng.",
+      "span5": "Với Người Tiêu Dùng",
+      "description5": "Chúng tôi mang đến trứng sạch, giàu dinh dưỡng, đạt tiêu chuẩn xuất khẩu nhưng được phân phối với giá cả hợp lý, giúp người Việt dễ dàng tiếp cận thực phẩm chất lượng cao.",
+      "span6": "Với Cổ Đông",
+      "description6": "Mebi Farm phát triển bền vững, minh bạch tài chính và tối ưu hiệu quả hoạt động, mang lại giá trị lợi nhuận ổn định và lâu dài cho cổ đông, đồng thời gia tăng giá trị thương hiệu trên thị trường.",
 
-        "title_pipeline": "Quy Trình Chăn Nuôi",
-        "pipeline_label1": "Gà mái",
-        "pipeline_label2": "Thức ăn & Nước uống",
-        "pipeline_label4": "Thiết bị & Công nghệ",
-        "pipeline_label5": "Môi trường",
-        "pipeline_content1": "Gà mái được nhập từ trại giống bố mẹ, hoàn toàn sạch bệnh và khỏe mạnh.\n\nĐàn gà được định kỳ tiêm vaccine phòng bệnh.",
-        "pipeline_content2": "Thức ăn được sản xuất hàng ngày ngay tại trại với công thức dinh dưỡng khoa học của Mebipha, giúp đảm bảo khẩu phần ăn tươi mới và phù hợp với từng giai đoạn phát triển của đàn gà.\n\nHệ thống nước được xử lý bằng công nghệ lọc Ultra Filtration, giữ lại các khoáng chất cần thiết, cung cấp nguồn nước an toàn cho đàn gà.",
-        "pipeline_content4": "Hệ thống công nghệ cao của Nhật Bản giúp xử lý diệt khuẩn và đóng gói trứng an toàn.\n\nHệ thống tấm làm mát Cooling Pad và thông gió vận hành tự động, đảm bảo môi trường tối ưu cho trang trại.\n\nCông nghệ xử lý phân Compost giúp xử lý phân hữu cơ.",
-        "pipeline_content5": "Các chỉ số môi trường như chiếu sáng, nhiệt độ nước được tự động điều chỉnh luôn ở mức tối ưu, tạo cảm giác thoải mái cho đàn gà.\n\nTất cả cán bộ, công nhân viên và phương tiện phải được phun khử trùng trước khi vào Farm.",
-        "label": {
-            "title_partner": "Trở thành đối tác của Mebi Farm",
-            "sub_title_partner": "Để lại thông tin chúng tôi sẽ liên hệ lại"
+      "title3": "Về khoa học",
+      "span7": "Ứng Dụng Công Nghệ Tiên Tiến",
+      "description7": "Tích hợp CNTT trong quản lý chăn nuôi, giám sát sản xuất và kiểm soát chất lượng tự động, chính xác.",
+      "span8": "An Toàn Vệ Sinh Dịch Tễ Và Sinh Học",
+      "description8": "Quy trình sản xuất được kiểm soát nghiêm ngặt, đảm bảo an toàn cho người lao động, vật nuôi và người tiêu dùng.",
+      "span9": "Kiểm Soát Dinh Dưỡng",
+      "description9": "Giám sát từ đầu vào đến sản phẩm cuối cùng, đảm bảo mỗi quả trứng chứa đựng giá trị dinh dưỡng cao."
+    },
+    "scale_farm": {
+      "title": "Quy Mô Trang Trại",
+      "area": "Diện tích",
+      "chicken": "Gà hậu bị",
+      "laying_hen": "Gà đẻ trứng",
+      "daily_supply": "Cung cấp / ngày",
+      "total_investment": "Tổng mức đầu tư",
+      "thousand": "ngàn",
+      "million": "triệu",
+      "egg": "trứng",
+      "billion": "tỷ"
+    }
+  },
+  "blogs_news": {
+    "blog_1": {
+      "title": "Quả Trứng Của Sự Tử Tế",
+      "description": "[Trích nội dung nguồn từ báo TheLEADER]\n Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.",
+      "content": {
+        "p_1": "Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.",
+        "p_2": "Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái – Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp trong hệ sinh thái kinh tế vùng, đồng thời nhấn mạnh vị thế của VCCI ĐBSCL với tư cách là tổ chức đại diện cộng đồng doanh nghiệp khu vực.",
+        "heading_1": "Giới Thiệu Mô Hình\n Nông Nghiệp Công Nghệ Cao\n - Quản Trị Minh Bạch",
+        "p_3": "Tại buổi làm việc, bà Lâm Thúy Ái đã trực tiếp giới thiệu đến đoàn công tác các trụ cột cốt lõi trong hoạt động của doanh nghiệp, bao gồm:",
+        "pillars": {
+          "item_1": {
+            "label": "Mô hình trang trại công nghệ cao:",
+            "desc": "Vận hành theo chuỗi giá trị khép kín, tối ưu hóa mọi công đoạn từ sản xuất đến thành phẩm."
+          },
+          "item_2": {
+            "label": "Hệ thống quản trị chất lượng:",
+            "desc": "Thiết lập các tiêu chuẩn an toàn sinh học nghiêm ngặt, đảm bảo tính bền vững và an toàn tuyệt đối cho hệ sinh thái chăn nuôi."
+          },
+          "item_3": {
+            "label": "Tiên phong chuyển đổi số:",
+            "desc": "Ứng dụng công nghệ số để kiểm soát dữ liệu sản xuất theo thời gian thực, giúp nâng cao độ chính xác và hiệu quả điều hành."
+          },
+          "item_4": {
+            "label": "Chiến lược thương hiệu minh bạch:",
+            "desc": "Định hướng phát triển dòng trứng gà hồng Pinky Egg dựa trên nền tảng truy xuất nguồn gốc rõ ràng, khẳng định cam kết về sự minh bạch với người tiêu dùng."
+          }
         },
-        "placeholder": {
-            "full_name": "Họ và tên...",
-            "phone": "Số điện thoại...",
-            "email": "Email...",
-            "message": "Nội dung lời nhắn..."
+        "quote_1": "Bà Lâm Thúy Ái khẳng định đầy tâm huyết: “Mebi Farm phát triển dựa trên nền tảng quản trị chuẩn mực, lấy chất lượng và tính minh bạch làm trung tâm. Chúng tôi xem đây là điều kiện tiên quyết để xây dựng niềm tin vững chắc trên thị trường và nâng cao giá trị vị thế cho nông sản Việt.”",
+        "p_4": "Chuyến thăm và làm việc của VCCI ĐBSCL là minh chứng cho sự quan tâm sát sao đối với các mô hình nông nghiệp công nghệ cao, vận hành minh bạch và đi theo định hướng kinh tế xanh – tuần hoàn. Đây là những mô hình tiêu biểu cần được khích lệ để lan tỏa tư duy sản xuất bền vững trong khu vực.",
+        "heading_2": "Đối Thoại Về Chuyển Đổi Xanh Và Nâng Cao Năng Lực Cạnh Tranh",
+        "p_5": "Tại buổi làm việc, hai bên đã đi sâu thảo luận về vai trò then chốt của doanh nghiệp trong việc hiện thực hóa các mục tiêu phát triển kinh tế khu vực:",
+        "dialogue": {
+          "item_1": {
+            "label": "Xây dựng chuẩn mực nông nghiệp mới:",
+            "desc": "Tiên phong tham gia thiết lập các tiêu chuẩn sản xuất hiện đại, đáp ứng yêu cầu khắt khe của thị trường."
+          },
+          "item_2": {
+            "label": "Thúc đẩy liên kết chuỗi giá trị:",
+            "desc": "Tạo dựng sự kết nối bền vững giữa các thành tố trong chuỗi cung ứng, đảm bảo lợi ích hài hòa và sự phát triển ổn định."
+          },
+          "item_3": {
+            "label": "Nâng tầm giá trị sản phẩm:",
+            "desc": "Gia tăng sức cạnh tranh thông qua việc chuẩn hóa quy trình và minh bạch hóa mọi công đoạn sản xuất."
+          },
+          "item_4": {
+            "label": "Đóng góp vào kinh tế xanh:",
+            "desc": "Hiện thực hóa các cam kết về bảo vệ môi trường, góp phần tích cực vào chiến lược phát triển kinh tế xanh và bền vững của vùng Đồng bằng sông Cửu Long."
+          }
         },
-        "button": {
-            "register_partner": "Đăng ký ngay",
-            "partner_submitting": "Đang gửi...",
-            "partner_close": "Đóng"
-        },
-        "partner_success": {
-            "title": "Cảm ơn bạn đã liên hệ!",
-            "subtitle": "Đội ngũ của chúng tôi sẽ phản hồi bạn trong thời gian sớm nhất."
-        },
-        "partner_errors": {
-            "full_name_min": "Vui lòng nhập họ và tên (ít nhất 2 ký tự)",
-            "full_name_max": "Họ và tên không quá 100 ký tự",
-            "country_code": "Vui lòng chọn quốc gia",
-            "country_code_invalid": "Mã quốc gia không hợp lệ",
-            "phone_required": "Vui lòng nhập số điện thoại",
-            "phone_digits_only": "Số điện thoại chỉ được chứa chữ số",
-            "phone_invalid": "Số điện thoại không hợp lệ",
-            "email_required": "Vui lòng nhập email",
-            "email_invalid": "Vui lòng nhập email hợp lệ",
-            "email_max": "Email quá dài",
-            "message_max": "Nội dung không quá 2000 ký tự",
-            "toast_config": "Không thể gửi form. Vui lòng thử lại sau.",
-            "toast_submit_failed": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
-            "captcha_failed": "Xác thực không thành công, vui lòng thử lại."
-        },
-        "infrastructure": {
-            "infra_part_1": "Cơ Sở",
-            "infra_part_2": "Hạ Tầng",
-            "title1": "Chuồng trại",
-            "description1": "Được thiết kế và sản xuất bởi các tập đoàn danh tiếng như Hytem (Nhật Bản) và Big Herdsman (Trung Quốc), đảm bảo tiêu chuẩn an toàn sinh học và điều kiện nuôi dưỡng tối ưu.",
-            "title2": "Hệ thống xử lý nước",
-            "description2": "Nước thải được xử lý đạt chuẩn loại A, giúp bảo vệ môi trường.\nNước uống được xử lý bằng công nghệ UF giúp loại bỏ tạp chất nhưng vẫn giữ lại các khoáng chất thiết yếu.",
-            "title3": "Hệ thống xử lý\nphân và không khí",
-            "description3": "Áp dụng công nghệ Compost trong xử lý phân, giảm thiểu mùi hôi và tái sử dụng phân làm phân bón.\nHệ thống xử lý không khí đảm bảo môi trường chuồng luôn thông thoáng, loại bỏ mùi hôi của phân gà.",
-            "title4": "Hệ thống thu gom\nvà đóng gói trứng",
-            "description4": "Được ứng dụng công nghệ đóng gói của tập đoàn Nabel (Nhật Bản) với quy trình đường đi một chiều, từ lúc trứng đẻ ra, được xử lý, đóng gói cho đến khi đến tay người tiêu dùng; đảm bảo mỗi quả trứng có chất lượng đồng nhất và minh bạch.",
-            "title5": "Nhà máy\nsản xuất thức ăn",
-            "description5": "Sản xuất thức ăn ngay tại trại theo công thức dinh dưỡng khoa học, 100% thức ăn chay – không đạm động vật, đảm bảo gà luôn được cung cấp thức ăn tươi.",
-            "title6": "Hệ thống điện\nnăng lượng tái tạo",
-            "description6": "Đầu tư vào năng lượng sạch, góp phần giảm chi phí vận hành, nâng cao hiệu quả kinh tế và bảo vệ môi trường."
-        },
-        "mebi_egg": {
-            "egg_part_1": "Sản phẩm trứng mebi egg 5.0",
-            "egg_part_2": "Trứng Mebi Egg chuẩn 5.0 được hiểu qua ba khía cạnh",
-    
-            "title1": "Về thực phẩm",
-            "span1": "Trứng Tươi Nhất",
-            "description1": "Quy trình xử lý và đóng gói ngay trong ngày gà đẻ đảm bảo độ tươi ngon tối đa.",
-            "span2": "An Toàn Và Minh Bạch",
-            "description2": "Truy xuất nguồn gốc GAP - Mỗi quả trứng được kiểm soát chặt chẽ từ nguồn gốc đến tay người tiêu dùng; không tồn dư kháng sinh, không sử dụng chất cấm hay hoocmon tăng trưởng.",
-    
-            "title2": "Về người lao động",
-            "span3": "Với Môi Trường",
-            "description3": "Chúng tôi xây dựng mô hình chăn nuôi thân thiện, áp dụng công nghệ sạch, giảm thiểu tác động và bảo vệ hệ sinh thái xung quanh.",
-            "span4": "Với Người Lao Động",
-            "description4": "Mebi Farm ưu tiên tuyển dụng lao động địa phương, tạo việc làm ổn định, đảm bảo quyền lợi và chính sách theo quy định, đồng thời góp phần thúc đẩy phát triển kinh tế vùng.",
-            "span5": "Với Người Tiêu Dùng",
-            "description5": "Chúng tôi mang đến trứng sạch, giàu dinh dưỡng, đạt tiêu chuẩn xuất khẩu nhưng được phân phối với giá cả hợp lý, giúp người Việt dễ dàng tiếp cận thực phẩm chất lượng cao.",
-            "span6": "Với Cổ Đông",
-            "description6": "Mebi Farm phát triển bền vững, minh bạch tài chính và tối ưu hiệu quả hoạt động, mang lại giá trị lợi nhuận ổn định và lâu dài cho cổ đông, đồng thời gia tăng giá trị thương hiệu trên thị trường.",
-    
-            "title3": "Về khoa học",
-            "span7": "Ứng Dụng Công Nghệ Tiên Tiến",
-            "description7": "Tích hợp CNTT trong quản lý chăn nuôi, giám sát sản xuất và kiểm soát chất lượng tự động, chính xác.",
-            "span8": "An Toàn Vệ Sinh Dịch Tễ Và Sinh Học",
-            "description8": "Quy trình sản xuất được kiểm soát nghiêm ngặt, đảm bảo an toàn cho người lao động, vật nuôi và người tiêu dùng.",
-            "span9": "Kiểm Soát Dinh Dưỡng",
-            "description9": "Giám sát từ đầu vào đến sản phẩm cuối cùng, đảm bảo mỗi quả trứng chứa đựng giá trị dinh dưỡng cao."
-        },
-        "scale_farm": {
-            "title": "Quy Mô Trang Trại",
-            "area": "Diện tích",
-            "chicken": "Gà hậu bị",
-            "laying_hen": "Gà đẻ trứng",
-            "daily_supply": "Cung cấp / ngày",
-            "total_investment": "Tổng mức đầu tư",
-            "thousand" :"ngàn",
-            "million": "triệu",
-            "egg": "trứng",
-            "billion": "tỷ"
-        }
+        "p_6": "Vượt qua khuôn khổ của một hoạt động tham quan thông thường, chuyến làm việc đã mở ra những cơ hội hợp tác và kết nối sâu rộng. Đây là tiền đề để lan tỏa các mô hình sản xuất nông nghiệp tiên tiến, góp phần định vị và nâng cao hình ảnh của doanh nghiệp Việt Nam trên lộ trình hội nhập quốc tế.",
+        "p_7": "Sự hiện diện cùng những đánh giá tích cực từ lãnh đạo VCCI ĐBSCL chính là sự ghi nhận xứng đáng cho những nỗ lực đầu tư bài bản, tầm nhìn dài hạn và cam kết phát triển bền vững của Mebi Farm. Những giá trị này không chỉ khẳng định vị thế doanh nghiệp mà còn tạo động lực cho các đơn vị cùng ngành.",
+        "p_8": "Buổi làm việc khép lại trong tinh thần hợp tác và đồng hành chặt chẽ, cùng hướng tới một mục tiêu chung: xây dựng cộng đồng doanh nghiệp năng động, vận hành minh bạch và luôn đặt trách nhiệm với xã hội lên hàng đầu."
+      }
+    },
+    "blog_2": {
+      "title": "VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm",
+      "description": "VCCI Đồng bằng sông Cửu Long thăm và làm việc tại Mebi Farm, kết nối cộng đồng doanh nghiệp – thúc đẩy nông nghiệp xanh và minh bạch.",
+      "content": {
+        "heading_1": "",
+        "p_1": "",
+        "p_2": "",
+
+        "heading_2": "",
+        "p_3": "",
+        "p_4": ""
+      }
+    },
+    "blog_3": {
+      "title": "Doanh Nghiệp Trước Bài Toán Chuyển Đổi Xanh Trong Kỷ Nguyên Mới",
+      "description": "Trong bối cảnh các tiêu chuẩn môi trường ngày càng khắt khe, chuyển đổi xanh trở thành yếu tố sống còn của doanh nghiệp.",
+      "content": {
+        "heading_1": "",
+        "p_1": "",
+        "p_2": "",
+
+        "heading_2": "",
+        "p_3": "",
+        "p_4": ""
+      }
+    },
+    "blog_4": {
+      "title": "Làm Ra Thực Phẩm Sạch Là Bổn Phận Nhà Sản Xuất",
+      "description": "Trong bối cảnh ngành chăn nuôi gia cầm Việt Nam đang chuyển mình, Mebi Farm đặt chất lượng và an toàn lên hàng đầu.",
+      "content": {
+        "heading_1": "",
+        "p_1": "",
+        "p_2": "",
+
+        "heading_2": "",
+        "p_3": "",
+        "p_4": ""
+      }
+    },
+    "blog_5": {
+      "title": "Mebi Group Hành Trình Từ Chuẩn Mực Đến Hệ Sinh Thái Nông Nghiệp Bền Vững",
+      "description": "Mebi Group đánh dấu cột mốc quan trọng trong hành trình phát triển hệ sinh thái nông nghiệp bền vững tại Việt Nam.",
+      "content": {
+        "heading_1": "",
+        "p_1": "",
+        "p_2": "",
+
+        "heading_2": "",
+        "p_3": "",
+        "p_4": ""
+      }
+    },
+    "blog_6": {
+      "title": "Mebi Farm Được Vinh Danh Doanh Nghiệp Xanh TP.HCM 2025",
+      "description": "Mebi Farm vinh dự nhận giải thưởng Doanh nghiệp Xanh TP.HCM 2025, khẳng định vị thế trong ngành nông nghiệp sạch."
+    },
+    "blog_7": {
+      "title": "Mebi Farm Bắt Tay San Hà, Đưa Trứng Pinky Egg Vào Hệ Thống Bán Lẻ",
+      "description": "Trong bối cảnh người tiêu dùng ngày càng quan tâm đến thực phẩm sạch và minh bạch nguồn gốc, sự hợp tác giữa Công ty Cổ phần Mebi Farm và Công ty TNHH San Hà được xem là bước đi chiến lược nhằm đưa sản phẩm chất lượng cao đến gần hơn với thị trường."
+    },
+    "blog_8": {
+      "title": "Nơi Gà Được Nghe Nhạc, Ở Máy Lạnh Và Ăn Thức Ăn Thuần Chay",
+      "description": "Khám phá hệ sinh thái 72ha tại Lâm Đồng – nơi Mebi Farm kiến tạo chuẩn mực nông nghiệp xanh với quy trình 6 trụ cột: Gà ăn chay, nghe nhạc, sống trong môi trường chuẩn Nhật Bản và minh bạch truy xuất 100%."
+    },
+    "blog_9": {
+      "title": "Doanh Nghiệp Bắt Tay Đưa Trứng Gà \"Thuần Chay\" Vào Hệ Thống Bán Lẻ",
+      "description": "Mebi Farm chính thức ký kết hợp tác chiến lược cùng San Hà Foodstore, đưa dòng trứng hồng Pinky Egg tiêu chuẩn Nhật Bản đến gần hơn với người tiêu dùng hiện đại qua hệ thống bán lẻ uy tín."
+    },
+    "blog_10": {
+      "title": "Lan Toả Hợp Tác Nâng Tầm Giá Trị Trứng Việt",
+      "description": "Tại Vietstock 2025, Chủ tịch Hiệp hội Gia cầm Việt Nam nhận định trứng Pinky là biểu tượng của nông nghiệp minh bạch, khẳng định vị thế 'siêu thực phẩm' và cam kết chất lượng của Mebi Farm đối với sức khỏe cộng đồng."
+    },
+    "blog_11": {
+      "title": "Mebi Farm Khẳng Định Vị Thế Tiên Phong Trong Quản Lý An Toàn Thực Phẩm Ngành Trứng",
+      "description": "Khám phá chiến lược quản lý ATTP tại Mebi Farm – nơi vận hành hệ thống 1,2 triệu gà đẻ, cung ứng hơn 1 triệu quả trứng sạch chuẩn Nhật Bản mỗi ngày thông qua quy trình khép kín và tự động hóa hoàn toàn."
+    },
+    "blog_12": {
+      "title": "Trứng Gà Chăn Nuôi Chất Lượng Cao, Khác Biệt Và An Toàn",
+      "description": "Hành trình 5 năm đi qua 8 quốc gia để tìm lời giải cho quả trứng 'sạch và lành'. Mebi Farm kiến tạo chuẩn mực mới với trứng gà nhân văn: Gà ăn chay, uống nước UF và sống hạnh phúc trong hệ sinh thái 72ha."
+    },
+    "blog_13": {
+      "title": "Trứng Pinky Minh Bạch Từ Nông Trại Đến Bàn Ăn",
+      "description": "Xây dựng niềm tin từ sự minh bạch tuyệt đối, trứng Pinky cho phép người dùng truy xuất nguồn gốc 100% qua mã QR, đảm bảo quy trình sản xuất chuẩn Nhật Bản từ chuồng trại công nghệ cao đến bàn ăn."
+    },
+    "blog_14": {
+      "title": "10 Điểm Khác Biệt Nổi Bật Giữa Trứng Pinky Của Mebi Farm So Với Các Loại Trứng Trên Thị Trường",
+      "description": "Từ quy trình gà ăn chay, uống nước siêu lọc UF đến tiêu chuẩn ăn sống chuẩn Nhật Bản, khám phá 10 lý do khiến trứng Pinky trở thành dòng sản phẩm cao cấp, khác biệt hoàn toàn với trứng thông thường."
+    },
+    "blog_15": {
+      "title": "Mebi Farm Hành Trình Mang Trứng Sạch Đến Mọi Nhà",
+      "description": "Từ trăn trở 'người Việt phải được ăn thực phẩm tốt nhất', Mebi Farm hiện thực hóa sứ mệnh mang trứng sạch công nghệ cao đến mọi gia đình, khẳng định quyền tiếp cận thực phẩm an toàn cho tất cả mọi người."
+    },
+    "blog_16": {
+      "title": "Mebi Farm Nông Trại Gà Đẻ Trứng Công Nghệ Cao, Xanh Và Sạch Hàng Đầu Việt Nam",
+      "description": "Khám phá siêu nông trại 1.000 tỷ đồng tại Bình Thuận – hệ sinh thái chăn nuôi 70ha vận hành tự động bằng robot, đạt chuẩn Global GAP và ESG, cung ứng 375 triệu quả trứng sạch mỗi năm cho thị trường."
+    },
+    "blog_17": {
+      "title": "Điện Mặt Trời Giúp Tiết Kiệm Hàng Tỷ Đồng Sau Khi Đưa Vào Trang Trại Gà",
+      "description": "Mebi Farm hiện thực hóa mô hình trang trại xanh đạt chuẩn ESG với hệ thống điện mặt trời 1.142 kWp, giúp tiết kiệm 3,3 tỷ đồng chi phí vận hành và giảm phát thải 1.500 tấn CO₂ mỗi năm."
+    },
+    "blog_18": {
+      "title": "Cận Cảnh Khu Chăn Nuôi Hơn 1 Triệu Gà Đẻ Của Mebi Farm",
+      "description": "Khám phá quy trình an toàn sinh học nghiêm ngặt tại siêu trang trại 70ha: Thiết kế đường đi một chiều, hệ thống cách ly 28 ngày và công nghệ nuôi gà hậu bị chuẩn quốc tế với mức đầu tư hơn 1.000 tỷ đồng."
+    },
+    "blog_19": {
+      "title": "Mebi Farm Khánh Thành Khu Chăn Nuôi Gà Đẻ Trứng Công Nghệ Cao",
+      "description": "Khánh thành siêu dự án 70ha tại Bình Thuận, đánh dấu bước tiến mới của Mebi Farm trong việc vận hành chuỗi sản xuất khép kín tự động và ứng dụng công nghệ COMPO Nhật Bản vào nông nghiệp tuần hoàn."
+    },
+    "blog_20": {
+      "title": "Trang Trại Nuôi Gà Mái Đẻ Trứng Mebi Farm Công Nghệ Nhật Bản Bắt Đầu Hoàn Thiện",
+      "description": "Mebi Farm hoàn thiện lắp đặt hệ thống thiết bị từ các tập đoàn hàng đầu Nhật Bản (Hytem, Chubu Ecotec, NABEL), hiện thực hóa mô hình tự động hóa 100% cho trang trại 1,2 triệu gà đẻ tại Bình Thuận."
+    },
+    "blog_21": {
+      "title": "Khởi Công Xây Dựng Trạm Trộn Thức Ăn Chăn Nuôi Mebi Farm",
+      "description": "Khởi công trạm trộn thức ăn 10.000m² tại Bình Thuận – mắt xích chiến lược giúp Mebi Farm chủ động kiểm soát 100% nguồn dinh dưỡng sạch, đảm bảo chất lượng cho hệ thống 1,2 triệu gà đẻ trứng."
+    }
+  },
+  "blogs_nutrition": {
+    "blog_1": {
+      "title": "Bột chiên trứng - Món ăn quen thuộc, giòn ngon và hấp dẫn khó cưỡng",
+      "description": "Bột chiên trứng từ lâu đã là món ăn vặt quốc dân chinh phục mọi thực khách bởi lớp vỏ ngoài vàng rực, giòn rụm quyện cùng trứng béo ngậy và nước chấm đậm đà."
+    },
+    "blog_2": {
+      "title": "Mắm chưng thịt trứng – Món ăn đậm đà, mềm thơm cho bữa cơm gia đình",
+      "description": "Khám phá cách làm mắm chưng thịt trứng chuẩn vị tại nhà. Sự kết hợp giữa thịt băm, trứng gà tươi và mắm tạo nên món ăn mềm thơm, béo nhẹ và cực kỳ bắt cơm."
+    },
+    "blog_3": {
+      "title": "Canh cà chua trứng – Món canh thanh nhẹ, quen thuộc của bữa ăn gia đình",
+      "description": "Canh cà chua trứng (canh mây) là món ăn thanh mát với vị chua dịu của cà chua chín quyện cùng vân trứng bồng bềnh. Cách nấu đơn giản, nhanh chóng nhưng vẫn đầy đủ dinh dưỡng."
+    },
+    "blog_4": {
+      "title": "Sushi trứng cuộn rong biển – Món ngon đẹp mắt, dễ làm tại nhà",
+      "description": "Sushi trứng cuộn là món ăn đơn giản, nhỏ gọn với sự kết hợp giữa cơm dẻo, trứng cuộn Pinky Egg béo thơm và rong biển đậm đà. Lựa chọn tuyệt vời cho bữa sáng hoặc hộp cơm văn phòng."
+    },
+    "blog_5": {
+      "title": "Trứng gà chiên rau củ – Món ngon đơn giản, dễ làm cho cả gia đình",
+      "description": "Sự kết hợp hoàn hảo giữa trứng gà béo thơm và các loại rau củ giòn ngọt như cà rốt, bắp cải. Món ăn không chỉ bắt mắt mà còn cực kỳ đưa cơm, phù hợp cho cả người lớn và trẻ nhỏ."
+    },
+    "blog_6": {
+      "title": "Su su xào trứng gà – Món ngon thanh nhẹ, dễ làm cho bữa cơm gia đình",
+      "description": "Vị ngọt thanh của su su kết hợp với độ béo mềm của trứng gà Pinky Egg tạo nên món xào dân dã nhưng cực kỳ bắt cơm. Chỉ mất vài phút chế biến cho một bữa ăn dinh dưỡng."
+    },
+    "blog_7": {
+      "title": "Trứng cuộn rong biển – món trứng đơn giản nhưng đẹp mắt, dễ làm tại nhà",
+      "description": "Biến tấu món trứng quen thuộc với phong cách Hàn - Nhật lạ miệng. Lớp trứng Pinky Egg mềm xốp cuộn cùng rong biển thơm nhẹ, tạo nên món ăn vừa bắt mắt vừa dinh dưỡng cho gia đình."
+    },
+    "blog_8": {
+      "title": "Lá mơ chiên trứng Pinky Egg – món ăn đơn giản, tốt cho xương khớp",
+      "description": "Khám phá bài thuốc dân gian từ lá mơ và trứng gà Pinky Egg. Món ăn không chỉ thơm ngon, lạ miệng mà còn hỗ trợ tiêu hóa và giảm đau nhức xương khớp hiệu quả cho gia đình."
+    },
+    "blog_9": {
+      "title": "Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm",
+      "description": "Bí quyết làm món trứng chiên lòng đào với lớp sốt chua ngọt đậm đà, béo ngậy. Món ăn dân dã nhưng cực kỳ bắt vị, giúp đổi vị cho bữa cơm gia đình thêm hấp dẫn."
+    },
+    "blog_10": {
+      "title": "Thịt Kho Trứng – Cách Nấu Mềm Ngon, Đậm Vị, Chuẩn Cơm Nhà Việt",
+      "description": "Hướng dẫn chi tiết bí quyết nấu món thịt kho trứng truyền thống với thịt ba chỉ mềm béo và trứng gà Pinky Egg thấm vị. Món ăn hoàn hảo cho bữa cơm sum họp gia đình."
+    },
+    "blog_11": {
+      "title": "Khổ qua xào trứng – Món quen thuộc thanh mát, không đắng, dễ ăn",
+      "description": "Bí quyết sơ chế khổ qua không đắng và cách xào cùng trứng gà Pinky Egg để giữ được độ giòn, béo ngậy. Món ăn thanh nhiệt hoàn hảo cho bữa cơm gia đình Việt."
+    },
+    "blog_12": {
+      "title": "Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được",
+      "description": "Bí quyết làm bánh flan mịn mượt, không tanh bằng trứng gà Pinky Egg. Hướng dẫn chi tiết từng bước từ làm caramel đến kỹ thuật hấp bánh không bị rỗ tại nhà."
+    },
+    "blog_13": {
+      "title": "Trứng sốt cà chua Pinky Egg – Món ăn nhanh gọn cho những ngày bận rộn",
+      "description": "Bí quyết làm món trứng sốt cà chua mềm mịn, vàng óng và không tanh với trứng gà Pinky Egg. Lựa chọn hoàn hảo cho bữa cơm gia đình nhanh gọn, đủ chất và cực kỳ đưa cơm."
+    },
+    "blog_14": {
+      "title": "Sandwich trứng mayo với Pinky Egg – Bữa sáng nhanh gọn, béo mịn, không ngấy",
+      "description": "Cách làm sandwich trứng mayo chuẩn vị Nhật với trứng gà Pinky Egg. Chỉ mất 10 phút để có bữa sáng đủ chất, mềm mịn và thơm ngon cho cả gia đình."
+    },
+    "blog_15": {
+      "title": "7 yếu tố quyết định chất lượng của một quả trứng",
+      "description": "Khám phá quy trình kiểm soát chặt chẽ tại Mebi Farm, từ dinh dưỡng, môi trường đến an toàn sinh học để tạo ra những quả trứng tươi ngon, chất lượng ổn định mỗi ngày."
+    },
+    "blog_16": {
+      "title": "Gà hậu bị là gì? Vì sao giai đoạn này ảnh hưởng lâu dài đến chất lượng trứng?",
+      "description": "Tìm hiểu tầm quan trọng của giai đoạn gà hậu bị – 'nền móng' quyết định sức khỏe đàn gà, năng suất đẻ và chất lượng trứng đồng đều tại Mebi Farm."
+    },
+    "blog_17": {
+      "title": "Môi trường nuôi an toàn tạo nên những quả trứng đáng tin cậy",
+      "description": "Tìm hiểu quy trình an toàn sinh học nghiêm ngặt tại Mebi Farm, nơi môi trường sống ổn định và sạch khuẩn là nền tảng tạo ra những quả trứng tươi ngon, đồng đều và đáng tin cậy."
+    },
+    "blog_18": {
+      "title": "Không chỉ dinh dưỡng, môi trường sống cũng là yếu tố quan trọng quyết định chất lượng trứng",
+      "description": "Tại Mebi Farm, đàn gà được sống trong môi trường ổn định, ít stress với nhiệt độ và ánh sáng lý tưởng, giúp tạo ra những quả trứng có vỏ dày, lòng trắng sánh và lòng đỏ tròn trịa."
+    },
+    "blog_19": {
+      "title": "Nước uống của gà có thật sự ảnh hưởng đến chất lượng trứng?",
+      "description": "Ít ai biết rằng gà uống nước gấp 2-3 lần lượng thức ăn. Khám phá cách Mebi Farm ứng dụng công nghệ lọc UF để đảm bảo nguồn nước tinh khiết, giúp trứng có lòng trắng sánh và chất lượng đồng đều."
+    },
+    "blog_20": {
+      "title": "Trứng xào rau ngót - Món ăn dân dã, thanh mát và dễ làm cho bữa cơm gia đình",
+      "description": "Gợi ý cách làm món trứng xào rau ngót kết hợp cùng trứng gà Pinky Egg mềm mịn. Món ăn dân dã, dễ làm, thanh mát và cực kỳ đưa cơm cho gia đình bạn."
+    },
+    "blog_21": {
+      "title": "Trứng chiên hành tây – món ăn quen thuộc, dễ làm nhưng vẫn đủ dinh dưỡng cho bữa cơm gia đình",
+      "description": "Khám phá bí quyết làm món trứng chiên hành tây thơm mềm, không bị khô. Sự kết hợp hoàn hảo giữa trứng gà Pinky Egg và hành tây ngọt dịu."
+    },
+    "blog_22": {
+      "title": "Thức ăn ảnh hưởng thế nào đến chất lượng trứng?",
+      "description": "Chất lượng trứng bắt đầu từ chính khẩu phần ăn của gà mái. Khám phá bí quyết từ khẩu phần ăn chay hoàn toàn tại Mebi Farm giúp trứng sạch, vỏ chắc và lòng trắng sánh đặc tự nhiên."
+    },
+    "blog_23": {
+      "title": "Sức khỏe gà mẹ ảnh hưởng đến chất lượng trứng như thế nào?",
+      "description": "Trứng là một sản phẩm sinh học phản ánh trực tiếp sức khỏe của gà mái. Tại Mebi Farm, gà mẹ khỏe mạnh là nền tảng để tạo ra những quả trứng có lòng đỏ dẻo, lòng trắng sánh và vỏ chắc dày."
+    },
+    "blog_24": {
+      "title": "Trứng ngon không chỉ nằm ở lòng đỏ: 4 yếu tố tạo nên sự ổn định của một quả trứng",
+      "description": "Lòng đỏ đẹp là điểm cộng, nhưng sự ổn định mới là yếu tố quyết định chất lượng. Khám phá 4 nền tảng từ dinh dưỡng đến quy trình xử lý tạo nên thương hiệu trứng Pinky Egg."
+    },
+    "blog_25": {
+      "title": "Trứng lòng đào hay trứng chín: Ăn trứng thế nào cho đúng và an toàn?",
+      "description": "Trứng lòng đào mềm béo hay trứng chín kỹ an tâm? Khám phá cách lựa chọn trứng dựa trên đối tượng sử dụng và tầm quan trọng của quy trình sản xuất khép kín tại Mebi Farm."
+    },
+    "blog_26": {
+      "title": "Vì sao màu lòng đỏ trứng khác nhau? Lòng đỏ đậm có thực sự bổ hơn?",
+      "description": "Màu lòng đỏ trứng vàng nhạt hay cam đậm phụ thuộc vào điều gì? Khám phá vai trò của carotenoid trong khẩu phần ăn của gà và cách Mebi Farm tạo ra những quả trứng Pinky Egg có màu sắc tự nhiên, ổn định."
+    },
+    "blog_27": {
+      "title": "Ăn trứng gà có tốt cho người cần kiểm soát đường huyết?",
+      "description": "Trứng gà hầu như không chứa carbohydrate và giàu protein chất lượng cao. Khám phá lý do vì sao trứng là lựa chọn vàng cho chế độ ăn kiểm soát đường huyết và Eat Clean."
+    },
+    "blog_28": {
+      "title": "Vì sao ăn trứng đều giúp hỗ trợ ngủ ngon và giảm căng thẳng?",
+      "description": "Trứng gà chứa tryptophan và choline - những dưỡng chất 'vàng' giúp xoa dịu hệ thần kinh. Khám phá cách bổ sung trứng vào bữa tối để cải thiện chất lượng giấc ngủ tự nhiên."
+    },
+    "blog_29": {
+      "title": "So sánh protein từ trứng gà và các loại thịt: Đâu là lựa chọn tốt nhất?",
+      "description": "Trứng gà là 'protein chuẩn sinh học' với khả năng hấp thu 97%, trong khi thịt gà là nguồn đạm cô đặc. Khám phá bảng so sánh chi tiết để tối ưu thực đơn tăng cơ và sức khỏe."
+    },
+    "blog_30": {
+      "title": "Bỏ túi 4 công thức mặt nạ lòng trắng trứng gà Pinky Egg dưỡng da hiệu quả",
+      "description": "Lòng trắng trứng gà Pinky Egg giàu protein và vitamin nhóm B là 'mỹ phẩm' thiên nhiên giúp se khít lỗ chân lông và sáng da. Khám phá ngay 4 công thức mặt nạ dễ làm tại nhà."
+    },
+    "blog_31": {
+      "title": "Salad trứng gà Pinky Egg cho bữa tối nhẹ bụng, dáng thon",
+      "description": "Chỉ với 15 phút, bạn đã có ngay món salad trứng gà giàu protein, nhẹ bụng và chuẩn eat clean. Khám phá bí quyết luộc trứng ngon và công thức sốt đơn giản tại nhà."
+    },
+    "blog_32": {
+      "title": "Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?",
+      "description": "Lòng đỏ hay lòng trắng trứng: Đâu là lựa chọn tốt nhất cho sức khỏe? Khám phá sự khác biệt về dinh dưỡng giữa hai phần của quả trứng và cách tối ưu hóa lợi ích từ Pinky Egg."
+    },
+    "blog_33": {
+      "title": "Trứng gà bao nhiêu calo? So sánh trứng luộc – trứng chiên – trứng hấp",
+      "description": "Khám phá lượng calo chi tiết trong trứng gà luộc, chiên, hấp và bí quyết xây dựng thực đơn ăn trứng giúp kiểm soát cân nặng hiệu quả mà vẫn đủ dinh dưỡng."
+    },
+    "blog_34": {
+      "title": "Lòng đỏ trứng luộc viền xanh: Hiểu đúng để dùng trứng gà Pinky Egg an toàn và trọn dưỡng chất",
+      "description": "Giải mã hiện tượng viền xanh xám quanh lòng đỏ trứng sau khi luộc. Tìm hiểu nguyên nhân hóa học, độ an toàn và mẹo luộc trứng Pinky Egg vàng ươm, không bị đổi màu."
+    },
+    "blog_35": {
+      "title": "Ăn trứng vào bữa sáng thường xuyên: Sau 6 tháng, cơ thể có thể nhận được 6 lợi ích tích cực",
+      "description": "Ăn trứng buổi sáng có tốt không? Khám phá 6 lợi ích tuyệt vời của trứng gà Pinky Egg."
+    },
+    "blog_36": {
+      "title": "Trứng gà chiên lá lốt – Món ăn quen thuộc giúp giảm đau mỏi xương khớp tự nhiên",
+      "description": "Trứng gà chiên lá lốt không chỉ ngon mà còn là bài thuốc hỗ trợ giảm đau mỏi xương khớp, tê bì tay chân hiệu quả. Khám phá ngay công thức từ trứng Pinky Egg!"
+    },
+    "blog_37": {
+      "title": "Cách làm chả trứng cơm tấm ngon như ngoài hàng",
+      "description": "Làm sao để chả trứng không bị khô hay rỗ mặt? Khám phá ngay công thức làm chả trứng chuẩn vị với trứng gà Pinky Egg giúp thành phẩm thơm ngậy, đẹp mắt."
+    },
+    "blog_38": {
+      "title": "5 ý tưởng đồ trang trí xinh xắn từ vỏ trứng Pinky Egg tái chế",
+      "description": "Đừng vội bỏ vỏ trứng! Khám phá ngay 5 cách tái chế vỏ trứng gà Pinky Egg thành chậu cây mini, bình hoa hồng pastel hay tiểu cảnh nấm cực xinh xắn và dễ làm."
+    },
+    "blog_39": {
+      "title": "5 bước làm trứng gà nướng dẻo mịn, không bị vỡ với Pinky Egg",
+      "description": "Trứng gà nướng dẻo thơm, không bị rỗ hay nứt vỏ là bí quyết mà không phải ai cũng biết. Khám phá ngay cách làm trứng nướng chuẩn vị Thái tại nhà cực đơn giản."
+    },
+    "blog_40": {
+      "title": "6 mẹo kiểm tra và nhận biết trứng hỏng ai cũng làm được",
+      "description": "Làm sao để biết trứng còn tươi hay đã hỏng? Khám phá 6 cách kiểm tra cực đơn giản tại nhà như thử nước, lắc trứng, soi đèn... để bảo vệ sức khỏe gia đình."
+    },
+    "blog_41": {
+      "title": "Bánh trứng khoai tây ngon miệng cho bữa xế với trứng Pinky Egg",
+      "description": "Chỉ với khoai tây, hành tây và trứng Pinky Egg, bạn có thể tự tay làm món Tortilla Española chuẩn vị Tây Ban Nha tại nhà. Bánh mềm mịn, béo thơm, cực kỳ đưa miệng."
+    },
+    "blog_42": {
+      "title": "Cách làm trứng hấp kiểu Hàn Quốc với Pinky Egg — Mềm mịn, bồng bềnh ngay tại nhà",
+      "description": "Trứng hấp Hàn Quốc (Gyeran-jjim) là món ăn 'quốc dân' nhờ kết cấu xốp mịn. Khám phá bí quyết hấp trứng bồng bềnh, không tanh và ngọt thanh từ tảo bẹ cùng trứng Pinky Egg."
+    },
+    "blog_43": {
+      "title": "7 Mẹo luộc trứng không nứt vỏ, bóc siêu dễ ai cũng làm được",
+      "description": "Bóc trứng bị dính vỏ hay trứng nứt khi luộc sẽ không còn là nỗi lo. Khám phá ngay 7 mẹo cực đơn giản từ chuyên gia để có món trứng luộc hoàn hảo, đẹp mắt."
+    },
+    "blog_44": {
+      "title": "Trứng ngâm tương cùng với Pinky Egg - 4 bước siêu dễ, thấm vị chuẩn Hàn",
+      "description": "Trứng ngâm tương (Mayak Gyeran) với lòng đào dẻo quánh, thấm đẫm nước sốt mặn ngọt là món cực bắt cơm. Khám phá bí quyết làm trứng ngâm tương không tanh với Pinky Egg."
+    },
+    "blog_45": {
+      "title": "Trứng gà có giàu sắt không? Lợi ích của trứng gà đối với người thiếu sắt",
+      "description": "Trứng gà là nguồn cung cấp sắt tự nhiên và dễ hấp thụ. Tìm hiểu hàm lượng sắt trong trứng gà và cách kết hợp thực phẩm để tối ưu hóa việc bổ sung sắt cho cơ thể."
+    },
+    "blog_46": {
+      "title": "Omurice Pinky Egg – Cơm trứng Nhật Bản ngon chuẩn vị, ai cũng làm được",
+      "description": "Omurice là sự kết hợp hoàn hảo giữa cơm chiên sốt cà chua và lớp trứng bọc mềm mịn. Khám phá bí quyết làm Omurice chuẩn Nhật với màu vàng óng ả từ trứng Pinky Egg."
+    },
+    "blog_47": {
+      "title": "4 Cách bảo quản trứng trong tủ lạnh dài ngày mà vẫn tươi ngon – Mẹo chuẩn từ Mebi Farm",
+      "description": "Bảo quản trứng đúng cách giúp giữ trọn dinh dưỡng và độ tươi. Khám phá 4 bí quyết từ Mebi Farm để trứng sạch - an toàn - tươi lâu đến 45 ngày trong tủ lạnh."
+    },
+    "blog_48": {
+      "title": "Hướng dẫn làm cơm tôm phủ trứng chuẩn ngon với Pinky Egg",
+      "description": "Cơm tôm phủ trứng là món ăn đẹp mắt, giàu dưỡng chất với lớp trứng Pinky Egg mềm mịn hòa quyện cùng tôm tươi ngọt. Khám phá ngay 5 bước thực hiện cực đơn giản tại nhà."
+    },
+    "blog_49": {
+      "title": "Trứng Lòng Đào Bọc Thịt Chiên Xù Từ Pinky Egg Với 4 Bước Siêu Dễ Dàng",
+      "description": "Đổi vị bữa cơm với món trứng lòng đào bọc thịt chiên xù giòn rụm, lòng đỏ Pinky Egg dẻo béo khó cưỡng. Công thức đơn giản, đẹp mắt như nhà hàng ngay tại bếp nhà."
+    },
+    "blog_50": {
+      "title": "Ăn Trứng Hàng Tuần: Bí Quyết Giảm Nguy Cơ Alzheimer Gần 50%",
+      "description": "Nghiên cứu mới cho thấy ăn ít nhất 1 quả trứng mỗi tuần giúp giảm 47% nguy cơ mắc Alzheimer. Khám phá 'hệ sinh thái dinh dưỡng' từ trứng giúp bảo vệ não bộ hiệu quả."
+    },
+    "blog_51": {
+      "title": "Bí Quyết 3 Bước Làm Cà Phê Trứng Chuẩn Vị, Thơm Béo, Không Tanh",
+      "description": "Khám phá cách làm cà phê trứng Hà Nội chuẩn vị ngay tại nhà. Bí quyết đánh kem trứng béo mịn, đặc biệt không tanh khi kết hợp cùng trứng gà sạch Pinky Egg."
+    },
+    "blog_52": {
+      "title": "Hướng Dẫn 5 Bước Ủ Nước Nóng Làm Trứng Gà Lacoste Ngon Đúng Điệu",
+      "description": "Cách làm trứng gà Lacoste (ủ nước nóng) cực đơn giản, không cần bếp mà trứng vẫn mềm sánh, lòng đỏ dẻo béo. Bí quyết giữ trọn dinh dưỡng cùng trứng gà sạch Pinky Egg."
+    },
+    "blog_53": {
+      "title": "Trứng Gà – Thực Phẩm Vàng Cho Thị Lực",
+      "description": "Khám phá lợi ích tuyệt vời của Lutein và Zeaxanthin trong trứng gà giúp bảo vệ võng mạc, ngăn ngừa đục thủy tinh thể và thoái hóa điểm vàng hiệu quả."
+    },
+    "blog_54": {
+      "title": "Bí Quyết Chọn Trứng Gà Tươi Ngon Khi Đi Chợ - 4 Mẹo Chuẩn Xác Ai Cũng Làm Được",
+      "description": "Nắm lòng 4 mẹo đơn giản: quan sát vỏ, sờ bề mặt, soi ánh sáng và lắc nhẹ để chọn được trứng gà tươi ngon, tránh mua nhầm trứng cũ hoặc trứng bị tẩy trắng."
+    },
+    "blog_55": {
+      "title": "5 Sự Thật Về Cholesterol Trong Trứng",
+      "description": "Giải mã nỗi lo về cholesterol khi ăn trứng. Khám phá lý do tại sao cholesterol thực phẩm không đáng sợ như bạn nghĩ và cách ăn trứng khoa học để bảo vệ tim mạch."
+    },
+    "blog_56": {
+      "title": "Nên Ăn Trứng Vào Lúc Nào? - Thời Điểm Vàng Giúp Cơ Thể Hấp Thu Tốt Nhất",
+      "description": "Ăn trứng buổi sáng giúp giảm cân, ăn buổi tối giúp ngủ ngon. Khám phá thời điểm lý tưởng để cơ thể hấp thu trọn vẹn protein và vitamin từ trứng gà."
+    },
+    "blog_57": {
+      "title": "Calcium & Vitamin D from Eggs – Strengthen the Bones Every Day",
+      "description": "Khám phá cách trứng sạch hoạt động như một nguồn cung cấp tự nhiên quý hiếm của Vitamin D và K2, đóng vai trò quan trọng trong việc hấp thụ canxi và ngăn ngừa loãng xương cho mọi lứa tuổi."
+    },
+    "blog_58": {
+      "title": "7 Lý Do Khoa Học Bạn Nên Ăn Trứng Gà Sạch Mỗi Ngày",
+      "description": "Khám phá lợi ích vượt trội của trứng gà sạch: từ việc xây dựng cơ bắp, phát triển trí não đến bảo vệ thị lực và hỗ trợ giảm cân hiệu quả cho cả gia đình."
+    },
+    "blog_59": {
+      "title": "Khi Trẻ Nhỏ Được Học Về Trứng Sạch – Bài Học Nhỏ, Ý Nghĩa Lớn",
+      "description": "Không chỉ là dinh dưỡng, câu chuyện về quả trứng sạch còn là bài học đầu đời về sự biết ơn, lòng trung thực và ý thức bảo vệ thiên nhiên dành cho trẻ nhỏ."
+    },
+    "blog_60": {
+      "title": "Làm Đồ Thủ Công Từ Vỏ Trứng - Biến \"Rác Bếp\" Thành Sáng Tạo Xanh",
+      "description": "Đừng vội vứt vỏ trứng! Khám phá 5 cách cực hay để tái sử dụng vỏ trứng làm phân bón, chậu cây mini và đồ thủ công sáng tạo giúp bảo vệ môi trường."
+    },
+    "blog_61": {
+      "title": "5 Dấu Hiệu Nhận Biết Trứng Gà Bị Tiêm Hóa Chất Hoặc Bảo Quản Lâu – Cách Chọn Trứng Sạch Chuẩn Nhất",
+      "description": "Làm sao để không mua nhầm trứng kém chất lượng? Bỏ túi ngay 5 mẹo nhận biết trứng gà bị tiêm hóa chất và cách chọn trứng tươi chuẩn nhất."
+    },
+    "blog_62": {
+      "title": "1 Tuần Nên Ăn Mấy Quả Trứng? Sự Thật Về Trứng Mà Bạn Cần Biết",
+      "description": "Ăn bao nhiêu trứng là hợp lý? Mổ xẻ sự thật về cholesterol trong trứng và đưa ra lời khuyên khoa học về liều lượng ăn trứng mỗi tuần cho sức khỏe tối ưu."
+    },
+    "blog_63": {
+      "title": "Những Điều Không Phải Ai Cũng Biết Về Trứng Gà Sạch",
+      "description": "Thế nào mới là trứng gà sạch? Mua trứng gà sạch ở đâu an toàn? Tìm hiểu sự thật đằng sau quy trình chăn nuôi gà ta thả vườn và tiêu chuẩn đánh giá trứng gà sạch chuẩn khoa học."
+    },
+    "blog_64": {
+      "title": "Trứng – Thực Phẩm Vàng Cho Sức Khỏe Mẹ Bầu Và Thai Nhi",
+      "description": "Trứng gà chứa nhiều protein, vitamin và khoáng chất thiết yếu cho thai kỳ. Khám phá lợi ích dinh dưỡng của trứng đối với sự phát triển của thai nhi và cách chọn trứng sạch cho mẹ bầu."
+    },
+    "blog_65": {
+      "title": "Canxi & Vitamin D từ trứng – Lợi ích giúp xương chắc khỏe mỗi ngày",
+      "description": "Khám phá sự kết hợp hoàn hảo giữa Canxi và Vitamin D có trong trứng giúp tăng cường mật độ xương, phát triển khung xương vững chắc và ngăn ngừa loãng xương."
+    },
+    "blog_66": {
+      "title": "Bổ sung DHA, Choline từ trứng cho bé yêu phát triển trí não",
+      "description": "Trứng gà chứa DHA và Choline, dưỡng chất vàng giúp phát triển trí não và thị lực cho bé. Khám phá lợi ích dinh dưỡng của trứng và cách chọn trứng sạch an toàn cho bé."
+    },
+    "blog_67": {
+      "title": "Ăn Trứng Có Thể Hỗ Trợ Điều Trị Và Phòng Ngừa Những Bệnh Gì?",
+      "description": "Khám phá lợi ích của 'siêu thực phẩm' trứng gà trong việc bảo vệ tim mạch, ngăn ngừa gan nhiễm mỡ, cải thiện thị lực và hỗ trợ kiểm soát đường huyết."
+    },
+    "blog_68": {
+      "title": "Trứng – Nguồn dinh dưỡng quan trọng đối với người chơi thể thao",
+      "description": "Khám phá lý do tại sao trứng được coi là 'siêu thực phẩm' cho gymer và vận động viên: từ việc xây dựng cơ bắp đến phục hồi thể lực thần tốc."
+    },
+    "blog_69": {
+      "title": "Ho ăn trứng gà được không? Trứng gà có gây đờm hoặc khiến ho nặng hơn không?",
+      "description": "Giải đáp thắc mắc khoa học: Bị ho có nên ăn trứng gà? Tìm hiểu cách chế biến trứng đúng cách để bổ sung dinh dưỡng mà không gây kích ứng cổ họng."
+    },
+    "blog_70": {
+      "title": "Làm đẹp với trứng gà – Bí quyết từ thiên nhiên cho làn da và mái tóc khỏe đẹp",
+      "description": "Khám phá 'thần dược' giá rẻ ngay trong căn bếp: Cách làm mặt nạ trắng da, se khít lỗ chân lông và ủ tóc chắc khỏe từ trứng gà sạch tại nhà."
+    },
+    "blog_71": {
+      "title": "Trứng Gà Sạch & Thực Đơn Ăn Kiêng Giảm Cân: Giải Pháp Vừa Ngon Vừa Hiệu Quả!",
+      "description": "Bạn muốn giảm cân nhưng vẫn đủ chất? Khám phá thực đơn 3 bữa mỗi ngày với trứng gà sạch giúp no lâu, đốt mỡ và bảo vệ cơ bắp hiệu quả."
+    },
+    "blog_72": {
+      "title": "Lợi Ích Lâu Dài Khi Dùng Trứng Sạch – Đặc Biệt Đối Với Trẻ Em",
+      "description": "Hệ miễn dịch của trẻ rất non nớt. Khám phá lý do tại sao trứng gà sạch không kháng sinh là lựa chọn sống còn giúp trẻ phát triển trí não và thể chất toàn diện."
+    },
+    "blog_73": {
+      "title": "Tác Hại Của Việc Ăn Trứng Kém Chất Lượng, Tồn Dư Kháng Sinh – Nguy Hiểm Hơn Bạn Nghĩ!",
+      "description": "Đừng để thực phẩm bẩn 'rước họa vào thân'. Tìm hiểu tác hại nghiêm trọng của tồn dư kháng sinh trong trứng đối với gan, thận và hệ miễn dịch của trẻ nhỏ."
+    },
+    "blog_74": {
+      "title": "Mẹ Bầu Nên Ăn Trứng Gì?",
+      "description": "Trứng là 'siêu thực phẩm' cho thai kỳ nhưng không phải loại nào cũng an toàn. Tìm hiểu cách chọn trứng sạch không kháng sinh để bảo vệ sức khỏe mẹ và bé."
+    },
+    "blog_75": {
+      "title": "Có Nên Mua Trứng Không Rõ Nguồn Gốc Ngoài Chợ?",
+      "description": "Trứng 'quê' tự xưng liệu có thực sự tốt? Phân tích những nguy cơ tiềm ẩn về vi khuẩn và hóa chất khi mua trứng không tem nhãn ngoài chợ dân sinh."
+    },
+    "blog_76": {
+      "title": "Bảo Vệ Sức Khỏe Cả Nhà Từ Những Quả Trứng An Toàn",
+      "description": "Chất lượng trứng ảnh hưởng trực tiếp đến hệ miễn dịch của gia dịch. Khám phá cách chọn trứng sạch, giàu Omega-3 để chăm sóc sức khỏe bền vững cho người thân."
+    },
+    "blog_77": {
+      "title": "Cảnh Báo: Những Nguy Cơ Khi Sử Dụng Trứng Gà Không Rõ Nguồn Gốc",
+      "description": "Trứng bẩn, trứng giả, và tồn dư kháng sinh đang đe dọa sức khỏe gia đình bạn. Tìm hiểu các dấu hiệu nhận biết và cách phòng tránh ngộ độc Salmonella."
+    },
+    "blog_78": {
+      "title": "Mẹo Bảo Quản Trứng Gà Sách Đúng Cách – Đừng Vô Tình Làm Hỏng Trứng!",
+      "description": "Bạn có đang rửa trứng trước khi cho vào tủ lạnh? Khám phá những sai lầm phổ biến và cách giữ trứng tươi ngon đến 45 ngày mà vẫn vẹn nguyên dinh dưỡng."
+    },
+    "blog_79": {
+      "title": "Tại Sao Nên Dùng Trứng Gà Sạch Cho Bữa Ăn Hằng Ngày?",
+      "description": "Trứng gà là thực phẩm không thể thiếu, nhưng trứng gà sạch mới là 'chìa khóa' bảo vệ hệ miễn dịch. Khám phá sự khác biệt từ quy trình nuôi không hormone tăng trưởng."
+    },
+    "blog_80": {
+      "title": "Trứng Gà Pinky – “Người Bạn Đồng Hành” Lý Tưởng Trong Chế Độ Eat Clean Và Giảm Cân",
+      "description": "Khám phá lý do vì sao trứng gà sạch là 'siêu thực phẩm' cho người giảm cân. Gợi ý 4 thực đơn Eat Clean đơn giản, đủ chất và ít calo cùng Pinky Egg."
+    },
+    "blog_81": {
+      "title": "Những Hiểu Lầm Phổ Biến Về Trứng Gà: Sự Thật Bạn Nên Biết!",
+      "description": "Ăn trứng sống bổ hơn trứng chín? Trứng vỏ nâu tốt hơn vỏ trắng? Giải đáp 10 hiểu lầm kinh điển để bạn sử dụng trứng gà an toàn và khoa học nhất."
+    },
+    "blog_82": {
+      "title": "Tổng Hợp 10 Món Ngon Từ Trứng Gà – Dễ Làm, Ăn Mãi Chẳng Ngán!",
+      "description": "Biến tấu thực đơn gia đình với 10 công thức từ trứng gà: canh cà chua thanh mát, khổ qua xào bổ dưỡng đến trứng bọc thịt lạ miệng. Nấu nhanh, đủ chất!"
+    },
+    "blog_83": {
+      "title": "Ăn Trứng Mỗi Ngày: Điều Gì Xảy Ra Với Cơ Thể?",
+      "description": "Khám phá 5 tác động kinh ngạc khi duy trì thói quen ăn 1 quả trứng mỗi ngày: từ tăng cơ, giảm viêm đến bảo vệ tim mạch. Xem ngay hồ sơ dinh dưỡng chi tiết!"
+    },
+    "blog_84": {
+      "title": "9 Lợi Ích Bất Ngờ Khi Ăn Trứng Vào Buổi Sáng",
+      "description": "Tại sao nên bắt đầu ngày mới with một quả trứng? Từ tăng cường trí nhớ, bảo vệ gan đến làm đẹp da và hỗ trợ giảm cân. Khám phá ngay 9 lý do thuyết phục nhất!"
+    },
+    "blog_85": {
+      "title": "Lợi Ích Của Trứng Gà: Siêu Thực Phẩm Cho Sức Khỏe",
+      "description": "Khám phá lý sao vì sao trứng gà được gọi là siêu thực phẩm. Từ việc bảo vệ thị lực, chắc khỏe xương đến hỗ trợ não bộ và tim mạch. Tìm hiểu ngay!"
+    },
+    "blog_86": {
+      "title": "Trứng PINKY – Nhỏ Bé Nhưng Đầy Dinh Dưỡng",
+      "description": "Khám phá các dưỡng chất thiết yếu có trong mỗi quả trứng Pinky: từ Crôm hỗ trợ đường huyết đến bộ 9 axit amin thiết yếu giúp phục hồi cơ bắp và tăng cường miễn dịch."
+    },
+    "blog_87": {
+      "title": "Phát Hiện Tin Vui Cho Người Thích Ăn Trứng",
+      "description": "Một nghiên cứu từ Đại học Nam Úc đã bác bỏ quan niệm trứng có hại cho tim. Ăn 2 quả trứng mỗi ngày thực sự có thể giúp giảm mức cholesterol xấu!"
+    },
+    "blog_88": {
+      "title": "Trứng xào nấm hương - Món ăn thơm ngon, thanh nhẹ dễ làm tại nhà",
+      "description": "Trứng xào nấm hương là món ăn đơn giản, thơm ngon và dễ thực hiện. Khám phá cách làm trứng xào nấm hương mềm béo, đậm vị cho bữa cơm gia đình."
+    },
+    "blog_89": {
+      "title": "Bánh tart trứng - Vỏ giòn thơm, nhân mềm mịn béo ngậy dễ làm",
+      "description": "Bánh tart trứng với lớp vỏ giòn nhẹ, nhân trứng sữa mềm mịn và béo thơm. Tham khảo cách làm bánh tart trứng đơn giản tại nhà cực dễ thành công."
+    },
+    "blog_90": {
+      "title": "Súp trứng Pinky Egg - Món ăn nóng hổi, nhẹ bụng cho cả gia đình",
+      "description": "Súp trứng Pinky Egg là món ăn bổ dưỡng, thơm ngon và dễ thực hiện. Khám phá cách làm súp trứng Pinky Egg mềm béo, đậm vị cho bữa cơm gia đình."
+    },
+    "blog_91": {
+      "title": "Cách làm trứng chiên nước mắm Pinky Egg - Món ngon đơn giản nhưng cực hao cơm",
+      "description": "Trứng chiên nước mắm Pinky Egg - món ăn đậm đà, bắt cơm với lớp sốt mặn ngọt hài hòa giúp thay đổi thực đơn hằng ngày của gia đình."
+    },
+    "blog_92": {
+      "title": "Pizza làm từ trứng Pinky Egg - Món ăn mới lạ, đủ chất và cực bắt mắt",
+      "description": "Pizza trứng Pinky Egg - món ăn sáng tạo với nền trứng vàng óng, topping rau củ và phô mai tan chảy. Khám phá cách làm pizza trứng đơn giản, nhanh gọn tại nhà."
+    },
+    "blog_93": {
+      "title": "Trứng nướng Pinky Egg - Món ăn lạ miệng, thơm béo và dễ làm tại nhà",
+      "description": "Trứng nướng Pinky Egg với kết cấu dẻo mềm, thơm nhẹ và lòng đỏ vàng ươm hấp dẫn. Khám phá cách làm trứng nướng độc đáo, đơn giản tại nhà để đổi vị thực đơn hằng ngày."
+    }
+  },
+  "common": {
+    "back_button": "Quay về danh sách bài viết"
   }
 }
