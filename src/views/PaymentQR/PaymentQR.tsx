@@ -112,13 +112,18 @@ function ActivePaymentPage({
     router.replace(getRedirectUrl())
   }, [router, getRedirectUrl])
 
+  const checkoutSource = useSelector((state: RootState) => state.cart.checkoutSource)
+
   useEffect(() => {
     if (!isPaid) return
-    dispatch(clearCart())
-    dispatch(clearBuyNowItem())
-    RemoveCart()
-    RemoveCartByNow()
-  }, [isPaid, dispatch])
+    if (checkoutSource === 'buy_now') {
+      dispatch(clearBuyNowItem())
+      RemoveCartByNow()
+    } else {
+      dispatch(clearCart())
+      RemoveCart()
+    }
+  }, [isPaid, dispatch, checkoutSource])
 
   useEffect(() => {
     if (!isPaid) return

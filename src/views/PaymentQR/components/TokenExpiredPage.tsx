@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useCountdown } from '@/hook/useCountdown'
+import { Clock3 } from 'lucide-react'
 
 const REDIRECT_COUNTDOWN = 10
 
@@ -20,20 +21,7 @@ export default function TokenExpiredPage() {
     <div className="bg-[#FFF8F5] w-full py-3">
       <div className="container-page flex min-h-[50vh] flex-col items-center justify-center gap-4 py-3">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FEF3C7]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-8 w-8 text-[#D97706]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
+          <Clock3 className="h-8 w-8 text-[#D97706]" strokeWidth={2} />
         </div>
 
         <h2 className="text-lg font-bold text-[#0A0A0A]">
