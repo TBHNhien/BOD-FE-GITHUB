@@ -135,6 +135,7 @@ const ResultSearch = ({
                   <Link
                     key={item.id}
                     href={`/product/${encodeURIComponent(item.slug)}`}
+                    onClick={() => onOpenChange(false)}
                     className="flex cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-[#F5F5F5]"
                   >
                     <div className="shrink-0">
@@ -181,6 +182,7 @@ const ResultSearch = ({
           {data?.length > 0 && (
             <Link
               href={`/product-list?kw=${encodeURIComponent(kw)}`}
+              onClick={() => onOpenChange(false)}
               className="md:text-sm text-xs flex items-center justify-center gap-2 border-t border-[#F1F1F1] px-4 py-3"
             >
               <p className="cursor-pointer font-medium text-[#EB5E25]">
