@@ -14,10 +14,14 @@ import {
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { useIsMobile } from "@/hook/useIsMobile";
 import Link from "next/link";
-import { NotificationItems, NotificationList } from "@/views/Notification/type";
+import { NotificationItems } from "@/views/Notification/type";
 import { useRouter } from "next/navigation";
 import { markAsRead as markAsReadNotification } from "@/views/Notification/service/notification.service";
 import { Loader } from "../loading/loading";
+import { AppDispatch, RootState } from "@/redux/store/store";
+import { useDispatch, useSelector } from 'react-redux';
+import { markAsReadNoti } from "@/redux/store/slices/notification/notificationSlice.reducer";
+
 const INITIAL_NOTIFICATIONS: NotificationItems[] = [
   {
     id: 1,
@@ -36,18 +40,18 @@ const INITIAL_NOTIFICATIONS: NotificationItems[] = [
     read: false,
   },
 ];
-interface Props{
-  notification:NotificationList | null;
-  isLoadingNotification:boolean;
-}
-
-export default function NotificationMenu({notification, isLoadingNotification}:Props) {
+export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
   const router = useRouter();
-  const unreadCount = useMemo(() => {
-    return notification?.items.filter(n => !n.read).length || 0;
-  }, [notification]);
+  const dispatch = useDispatch<AppDispatch>();
+  const notificationList = useSelector((state: RootState) => state.notification.notificationList);
+  const unreadCount = useSelector((state: RootState) => state.notification.notificationList.filter(n => !n.read).length);
+  const isLoading = useSelector((state: RootState) => state.notification.loading);
+
+  const displayNotifications = useMemo(() => {
+    return notificationList.slice(0, 10);
+  }, [notificationList]);
 
   const trigger = (
     <button className="relative w-8 h-8 md:w-10 md:h-10 cursor-pointer outline-none select-none flex items-center justify-center shrink-0 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] transition-all duration-200 shadow-sm">
@@ -59,21 +63,21 @@ export default function NotificationMenu({notification, isLoadingNotification}:P
         className="object-contain"
       />
       {unreadCount > 0 && (
-        <span className="absolute -top-1 -right-1 h-3 w-3 md:h-4 md:w-4 px-1 rounded-full bg-[#DC2626] text-white text-[10px]  md:text-xs font-semibold flex items-center justify-center shadow-md">
+        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">
           {unreadCount}
         </span>
       )}
     </button>
   )
   const markAsRead = async (id: number) => {
-   try {
-    const res = await markAsReadNotification(id)
-    if(res.success){
-      console.log("Marked as read successfully");
+    try {
+      const res = await markAsReadNotification(id)
+      if(res.success){
+        dispatch(markAsReadNoti({id}));
+      }
+    } catch (error) {
+      console.error("Failed to mark as read", error);
     }
-   } catch (error) {
-    console.error("Failed to mark as read", error);
-   }
   };
   const handleDetail = async (item: NotificationItems) => {
     await markAsRead(item.id);
@@ -92,24 +96,23 @@ export default function NotificationMenu({notification, isLoadingNotification}:P
         <PopoverContent
           align="end"
           sideOffset={8}
-          className=" !left-3
-          w-[calc(100vw-24px)] xs:w-[350px] sm:w-[380px] md:w-[410px] rounded-[8px] p-0 shadow-lg border border-gray-100 bg-white overflow-hidden z-[9999] "
+          className="!left-3 w-[calc(100vw-24px)] xs:w-[350px] sm:w-[380px] md:w-[410px] rounded-[8px] p-0 shadow-lg border border-[#E5E5E5] bg-white overflow-hidden z-[9999] "
         >
           <div className="px-4 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
             <h3 className="text-base font-bold text-[#0A0A0A] font-nunito flex items-center gap-1.5">
               Thông báo gần đây
             </h3>
           </div>
-          {isLoadingNotification ? (
+          {isLoading ? (
             <div className="flex items-center justify-center py-12 px-6 text-center bg-white">
               <div className="w-14 h-14 rounded-full bg-[#FFF8F5] border border-[#FDDDC9] flex items-center justify-center text-[#EB5E25] mb-3 animate-bounce-subtle">
                 <Loader  />
               </div>
             </div>
           ): (
-          <div className="max-h-[452px] divide-y divide-gray-50 scrollbar-thin">
-            {notification?.items.length > 0 ? (
-              notification?.items.map(item => {
+          <div className="notification-scroll max-h-[450px] overflow-y-auto scrollbar-thin">
+            {displayNotifications.length > 0 ? (
+              displayNotifications.map(item => {
                 return (
                   <div
                     key={item.id}
@@ -145,8 +148,8 @@ export default function NotificationMenu({notification, isLoadingNotification}:P
             )}
           </div>
           )}
-          { notification?.items.length > 0 && (
-            <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50 text-center">
+          { displayNotifications.length > 0 && (
+            <div className="px-4 py-3 border-t border-[#E5E5E5] text-center">
               <button
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-[#EB5E25] hover:text-[#d34e1c] transition-colors inline-flex items-center gap-1 font-nunito hover:underline"
@@ -174,9 +177,9 @@ export default function NotificationMenu({notification, isLoadingNotification}:P
               Thông báo gần đây
             </h3>
           </div>
-          <div className="max-h-[452px] divide-y divide-gray-50 scrollbar-thin">
-            {notification?.items.length > 0 ? (
-              notification?.items.map(item => {
+          <div className="notification-scroll max-h-[452px] overflow-y-auto divide-y divide-gray-50 scroll">
+            {displayNotifications.length > 0 ? (
+              displayNotifications.map(item => {
                 return (
                   <div
                     key={item.id}
@@ -211,7 +214,7 @@ export default function NotificationMenu({notification, isLoadingNotification}:P
               </div>
             )}
           </div>
-          { notification?.items.length > 0 && (
+          { displayNotifications.length > 0 && (
             <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50 text-center">
               <Link
                 href={"/notification"}

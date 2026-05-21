@@ -1,29 +1,41 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { NotificationItems } from '../type';
-import { INITIAL_NOTIFICATIONS } from './NotificationPageList';
 import { ArrowLeft, Clock, Calendar, Bell, Tag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { Loader } from '@/components/loading/loading';
 import { useIsMobile } from '@/hook/useIsMobile';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/redux/store/store';
+import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
+import { markAsRead as markAsReadNotification } from "@/views/Notification/service/notification.service";
 
 const NotificationDetail = ({ id }: { id: number }) => {
   const router = useRouter();
+  const dispatch = useDispatch<AppDispatch>();
+  const notificationList = useSelector((state: RootState) => state.notification.notificationList);
   const [notification, setNotification] = useState<NotificationItems | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const isMobile = useIsMobile();
+
   useEffect(() => {
     setIsLoading(true);
-    const found = INITIAL_NOTIFICATIONS.find((item) => item.id === id);
+    const found = notificationList.find((item) => item.id === id);
     if (found) {
-      found.read = true;
+      if (!found.read) {
+        dispatch(markAsReadNoti({ id }));
+        markAsReadNotification(id).catch((error) => {
+          console.error("Failed to mark as read via API", error);
+        });
+      }
+      setNotification(found);
+    } else {
+      setNotification(null);
     }
-    console.log(found)
-    setNotification(found || null);
     setIsLoading(false);
-  }, [id]);
+  }, [id, notificationList, dispatch]);
 
   const formatContent = (content: string) => {
     if (!content) return '';
