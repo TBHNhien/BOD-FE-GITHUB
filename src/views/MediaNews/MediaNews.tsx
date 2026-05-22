@@ -295,7 +295,7 @@ const MediaNews = () => {
             <div className="blog-container flex flex-col items-center gap-4 lg:flex-row lg:gap-10">
               <div className="hidden w-full transform-gpu duration-300 ease-out hover:scale-[1.01] lg:block lg:w-[58.4%]">
                 <Link
-                  href={buildHref(heroBlogNutrition.slug)}
+                  href={buildHrefNutrition(heroBlogNutrition.slug)}
                   className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
                 >
                   <div className="cursor-pointer lg:h-[80%]">
@@ -320,7 +320,7 @@ const MediaNews = () => {
               <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
                 <div className="col-span-1 block lg:hidden">
                   <Link
-                    href={buildHref(heroBlogNutrition.slug)}
+                    href={buildHrefNutrition(heroBlogNutrition.slug)}
                     className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
                   >
                     <div className="cursor-pointer lg:h-[80%]">
