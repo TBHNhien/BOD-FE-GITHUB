@@ -13,7 +13,7 @@ import {
   useTransform,
   Variants,
 } from 'framer-motion'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -46,16 +46,18 @@ const BlogCardSkeleton = () => (
 const BlogCard = ({
   blog,
   href,
+  t,
 }: {
   blog: (typeof blogMockData)[0]
   href: string
+  t: (key: string) => string
 }) => (
   <Link href={href} className="block w-full">
     <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
       <div className="relative aspect-[16/9] w-full flex-none">
         <Image
           src={blog.image}
-          alt={blog.title}
+          alt={t(blog.title)}
           fill
           sizes="(max-width: 445px) 100vw, 354px"
           className="object-cover"
@@ -63,10 +65,10 @@ const BlogCard = ({
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
-          {blog.title}
+          {t(blog.title)}
         </h3>
         <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
-          {blog.description}
+          {t(blog.description)}
         </p>
       </div>
     </div>
@@ -84,7 +86,9 @@ const News = () => {
   )
   const router = useRouter()
   const { isAppWebView } = useAppWebView()
+  const t = useTranslations('')
 
+  const heroBlog = blogMockData[0]
   const previewBlogs = blogMockData.slice(1, 6)
   const firstPageGridBlogs = blogMockData.slice(6, 12)
   const remainingBlogs = blogMockData.slice(12)
@@ -206,16 +210,12 @@ const News = () => {
               variants={unionVariants}
               initial="hidden"
               animate={hasMounted ? 'visible' : 'hidden'}
-              className="absolute bottom-0 z-0 w-[30%] max-w-[402px] translate-y-0"
+              className="absolute inset-0 z-0 flex w-full items-end justify-center"
             >
               <motion.div style={{ y: unionY, opacity: unionOpacity }}>
-                <Image
-                  src={appImages.titleNewsPage}
-                  alt="union"
-                  sizes="(max-width: 768px) 85vw, 70vw"
-                  priority
-                  className="h-auto w-full object-cover"
-                />
+                <h1 className="translate-y-[28%] bg-gradient-to-t from-[#FF804D] to-[#FF4900] bg-clip-text text-center text-[32px] font-black uppercase text-transparent sm:text-[48px] md:text-[64px] lg:text-[84px] xl:text-[100px]">
+                  {t('header.newsblog')}
+                </h1>
               </motion.div>
             </motion.div>
           </div>
@@ -240,7 +240,7 @@ const News = () => {
               <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
                 <div className="hidden w-full transform-gpu pb-2 duration-300 hover:scale-[1.01] md:w-[58.4%] lg:block">
                   <Link
-                    href={buildHref('qua-trung-cua-su-tu-te')}
+                    href={buildHref(heroBlog.slug)}
                     className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
                   >
                     <div className="cursor-pointer md:h-[80%]">
@@ -253,16 +253,11 @@ const News = () => {
 
                     <div className="flex-1 rounded-b-[8px] bg-white p-4">
                       <h3 className="cursor-pointer text-2xl font-bold text-[#0A0A0A] hover:text-[#EB5E25]">
-                        Quả Trứng Của Sự Tử Tế
+                        {t(heroBlog.title)}
                       </h3>
-                      <p className="text-sm font-normal text-[#737373]">
-                        [Trích nội dung nguồn từ báo TheLEADER]
+                      <p className="whitespace-pre-line text-sm font-normal text-[#737373]">
+                        {t(heroBlog.description)}
                       </p>
-                      <span className="text-sm font-normal text-[#737373]">
-                        Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
-                        quản trị bằng sự tử tế của một người phụ nữ lo toan cho
-                        bữa cơm gia đình.
-                      </span>
                     </div>
                   </Link>
                 </div>
@@ -288,14 +283,10 @@ const News = () => {
 
                       <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
                         <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                          Quả Trứng Của Sự Tử Tế
+                          {t(heroBlog.title)}
                         </h3>
-                        <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                          [Trích nội dung nguồn từ báo TheLEADER]
-                          <br />
-                          Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm
-                          chọn quản trị bằng sự tử tế của một người phụ nữ lo
-                          toan cho bữa cơm gia đình.
+                        <p className="line-clamp-4 whitespace-pre-line text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                          {t(heroBlog.description)}
                         </p>
                       </div>
                     </Link>
@@ -310,7 +301,7 @@ const News = () => {
                         <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                           <Image
                             src={blog.image}
-                            alt={blog.title}
+                            alt={t(blog.title)}
                             fill
                             sizes="40vw"
                             className="object-cover"
@@ -319,10 +310,10 @@ const News = () => {
 
                         <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
                           <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                            {blog.title}
+                            {t(blog.title)}
                           </h3>
                           <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                            {blog.description}
+                            {t(blog.description)}
                           </p>
                         </div>
                       </div>
@@ -338,6 +329,7 @@ const News = () => {
                     key={blog.id}
                     blog={blog}
                     href={buildHref(blog.slug)}
+                    t={t}
                   />
                 ))}
               </div>
@@ -362,6 +354,7 @@ const News = () => {
                       key={blog.id}
                       blog={blog}
                       href={buildHref(blog.slug)}
+                      t={t}
                     />
                   ))}
             </div>
