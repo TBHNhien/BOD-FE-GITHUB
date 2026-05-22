@@ -12,7 +12,6 @@ import AddressModal from '@/components/address/AddressModal';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
-import PaymentModal from '@/components/modal/paymentModal';
 import PaymentMethodList from '@/components/payment/PaymentMethodList';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import Transport from '@/components/transport/Transport';
@@ -78,9 +77,6 @@ const Checkout = () => {
   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [urlLink, setUrlLink] = useState('');
-  const [orderCode, setOrderCode] = useState('');
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
@@ -414,6 +410,8 @@ const Checkout = () => {
   };
 
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
+    if (loadingPayment || loading) return;
+
     const nextData = !formValues.isTaxCodeVerified
       ? await reCheckInvoiceInfo(formValues)
       : formValues;
@@ -469,16 +467,16 @@ const Checkout = () => {
         })
       ).unwrap();
       if (res?.success) {
+        if (res.payUrl) {
+          router.push(res.payUrl);
+          return;
+        }
         setShowLoader(true)
         if(user){
           router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
           return;
         } 
         router.push(`/tracking-order?orderCode=${res.orderCode}`);
-        
-        // setShowPaymentModal(true);
-        // setUrlLink(res.urlCode || '');
-        // setOrderCode(res.orderCode || '');
       }
     } catch (error: any) {
       console.log(error);
@@ -492,38 +490,7 @@ const Checkout = () => {
     }
   };
 
-  const handlePaymentAsync = async () => {
-    await form.handleSubmit(async () => {
-      if (!resolvedAddress) {
-        showCustomToast({
-          message: 'Vui lòng thêm địa chỉ',
-          type: 'error',
-        });
-        return;
-      }
 
-      if (!selectedTransport) {
-        showCustomToast({
-          message: 'Vui lòng chọn đơn vị vận chuyển',
-          type: 'error',
-        });
-        return;
-      }
-
-      const paymentMethod = paymentData.find((item) => item.code?.toUpperCase() === selectedPayment?.toUpperCase());
-
-      if (!paymentMethod) {
-        showCustomToast({
-          message: 'Vui lòng chọn hình thức thanh toán',
-          type: 'error',
-        });
-        return;
-      }
-      const price = isBuyNow ? cartBuyNow.finalPrice : finalPrice;
-      setUrlLink(`https://img.vietqr.io/image/ICB-112807788888-compact2.png?amount=${price}&addInfo=Thanh+toan+don+hang+Mebifarm&accountName=CONG+TY+CO+PHAN+MEBI+FARM`);
-      setShowPaymentModal(true);
-    })();
-  };
 
   const closeVoucherModal = () => setIsVoucherOpen(false);
   const closeVoucherDetailModal = () => setIsVoucherDetailOpen(false);
@@ -759,7 +726,7 @@ const Checkout = () => {
                       loading={loadingPayment}
                       isCheckout
                       summary={summary}
-                      onCheckout={handlePaymentAsync}
+                      onCheckout={form.handleSubmit(onSubmitCheckout)}
                     />
                   </div>
                 </div>
@@ -822,7 +789,7 @@ const Checkout = () => {
                     loading={loadingPayment}
                     isCheckout
                     summary={summary}
-                    onCheckout={handlePaymentAsync}
+                    onCheckout={form.handleSubmit(onSubmitCheckout)}
                   />
                 </div>
               </div>
@@ -830,7 +797,7 @@ const Checkout = () => {
           </div>
         </form>
       </Form>
-      <SpinLoader visible={showLoader} text="Mebifarm" />
+      <SpinLoader visible={showLoader || loadingPayment} text="Mebifarm" />
       <Transport
         isOpen={openTransport}
         methods={transportData}
@@ -863,13 +830,6 @@ const Checkout = () => {
         onBack={handleBackToVoucherList}
       />
 
-      <PaymentModal
-        isOpen={showPaymentModal}
-        loading={loadingPayment}
-        urlLink={urlLink}
-        onPayment={form.handleSubmit(onSubmitCheckout)}
-        onClose={() => setShowPaymentModal(false)}
-      />
     </>
   );
 };
