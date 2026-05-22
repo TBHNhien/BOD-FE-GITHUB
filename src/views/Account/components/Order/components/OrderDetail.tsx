@@ -48,6 +48,9 @@ const OrderDetail = (props: Props) => {
     const paymentStatusFromUrl = useMemo(() => {
         return (searchParams.get('status') || '').toUpperCase();
     }, [searchParams]);
+    const orderTab = useMemo(() => {
+        return searchParams.get('orderTab') || '';
+    }, [searchParams]);
     const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
         try {
@@ -225,8 +228,16 @@ const OrderDetail = (props: Props) => {
                 <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
                     {showBackIcon && (
                         <div className='flex items-center gap-5'>
-                            {/* <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}> */}
-                            <button className='w-6 h-6' onClick={() => router.back()}>
+                            <button 
+                                className='w-6 h-6' 
+                                onClick={() => {
+                                    if (orderTab) {
+                                        router.push(`/account?tab=orders&orderTab=${orderTab}`);
+                                    } else {
+                                        router.push('/account?tab=orders');
+                                    }
+                                }}
+                            >
                                 <Image 
                                     src={appImages.backButton}
                                     alt='icon-back'
