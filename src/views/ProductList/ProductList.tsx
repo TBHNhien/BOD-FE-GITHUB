@@ -12,6 +12,7 @@ import { SORT_TAGS } from '@/constants/data';
 import { useIsMobile } from '@/hook/useIsMobile';
 import { ProductInterface } from '@/interface/product';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import BackToTop from '@/components/common/BackToTop';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
@@ -347,6 +348,7 @@ const ProductList = (props: Props) => {
                 onClose={() => setOpenMobileFilter(false)}
                 onApply={handleChangeCategory}
             />
+            <BackToTop />
         </>
     )
 }
