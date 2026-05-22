@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -11,6 +12,9 @@ import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content9 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_9')
+  const tMonths = useTranslations('months')
+
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 9)
     setSuggestedBlogs(randomData)
@@ -26,7 +30,7 @@ const Content9 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -38,7 +42,7 @@ const Content9 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 8 27, 2025
+                {tMonths('m8')} 27, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -57,15 +61,13 @@ const Content9 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cách làm trứng chiên lòng đào sốt chua ngọt mềm béo, đậm vị, cực
-              hao cơm. Bí quyết chiên trứng đẹp, lòng đào chuẩn và chan sốt ngon
-              tại nhà.
+              {t('p_1')}
             </p>
           </div>
           <div className="flex w-full justify-center">
             <Image
               src={appImages.blog30Container1}
-              alt="Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm - Hình 1"
+              alt={t('title')}
               priority
               height={324}
               width={576}
@@ -74,144 +76,123 @@ const Content9 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Trứng chiên lòng đào sốt chua ngọt – Món ăn quen mà lạ, ai ăn cũng
-              mê
+              {t('h2_1')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng chiên là món quá quen thuộc trong bữa cơm gia đình, nhưng
-              chỉ cần thêm một lớp sốt chua ngọt đậm đà ở trên là hương vị đã
-              khác hẳn. Phần lòng trắng viền giòn nhẹ, lòng đỏ còn sánh mềm, khi
-              ăn cùng nước sốt chua ngọt lại càng trở nên cuốn vị và rất đưa
-              cơm.
+              {t('p_2')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Điểm hấp dẫn của món này nằm ở sự tương phản thú vị: trứng chiên
-              lòng đào béo mềm kết hợp với phần sốt sánh nhẹ, chua ngọt hài hòa.
-              Món ăn không cầu kỳ, nguyên liệu đơn giản nhưng thành phẩm lại rất
-              bắt vị, phù hợp cho cả bữa trưa lẫn bữa tối nhanh gọn.
+              {t('p_3')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Nguyên liệu làm trứng chiên lòng đào sốt chua ngọt
+              {t('h2_2')}
             </h2>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Cho 2-3 phần ăn:
+              {t('h3_1')}
             </h3>
             <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <li>Trứng gà: 3-4 quả</li>
-              <li>Cà chua: 2 quả</li>
-              <li>Tương cà: 1 muỗng canh</li>
-              <li>Nước mắm: 1 muỗng cà phê</li>
-              <li>Đường: 1-1,5 muỗng cà phê</li>
-              <li>Giấm hoặc nước cốt chanh: 1 muỗng cà phê</li>
-              <li>Hành tím: 1 củ</li>
-              <li>Tỏi: 2 tép</li>
-              <li>Dầu ăn: 2-3 muỗng canh</li>
-              <li>Tiêu: 1/4 muỗng cà phê</li>
-              <li>Hành lá hoặc ngò, nếu thích</li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
+              <li>{t('li_11')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Cách làm trứng chiên lòng đào sốt chua ngọt
+              {t('h2_3')}
             </h2>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Bước 1: Chuẩn bị phần sốt
+              {t('h3_2')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
               <p>
-                Cà chua rửa sạch, băm nhỏ hoặc xay sơ. Hành tím và tỏi bóc vỏ,
-                băm nhuyễn.
+                {t('p_4')}
               </p>
               <p>
-                Pha sẵn hỗn hợp gồm tương cà, nước mắm, đường và giấm hoặc nước
-                cốt chanh để khi nấu sốt dễ cân vị hơn.
+                {t('p_5')}
               </p>
             </div>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog30Container2}
-                alt="Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm - Hình 2"
+                alt={t('title')}
                 height={324}
                 width={576}
               />
             </div>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Bước 2: Chiên trứng lòng đào
+              {t('h3_3')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
               <p>
-                Làm nóng chảo với lượng dầu vừa đủ. Khi dầu nóng, đập từng quả
-                trứng vào chảo và chiên trên lửa vừa.
+                {t('p_6')}
               </p>
               <p>
-                Chiên đến khi lòng trắng vừa chín, viền hơi giòn nhưng lòng đỏ
-                vẫn còn mềm và sánh thì gắp ra đĩa.
+                {t('p_7')}
               </p>
               <p>
-                Đây là bước quyết định độ ngon của món ăn, vì trứng cần giữ được
-                lòng đào để khi chan sốt lên vẫn có độ béo mềm đặc trưng. Nếu
-                dùng trứng tươi, lòng đỏ béo và chắc như trứng gà Pinky Egg,
-                phần trứng sau khi chiên sẽ lên màu đẹp và hấp dẫn hơn.
+                {t('p_8')}
               </p>
             </div>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog30Container3}
-                alt="Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm - Hình 3"
+                alt={t('title')}
                 height={324}
                 width={576}
               />
             </div>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Bước 3: Nấu sốt chua ngọt
+              {t('h3_4')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
               <p>
-                Dùng chảo khác hoặc chắt bớt dầu trong chảo vừa chiên, phi thơm
-                hành tím và tỏi. Cho cà chua vào xào đến khi mềm, rồi thêm phần
-                hỗn hợp gia vị đã pha.
+                {t('p_9')}
               </p>
               <p>
-                Đảo đều trên lửa nhỏ đến khi phần sốt sánh lại. Nếm thử để điều
-                chỉnh vị chua, ngọt và mặn sao cho hài hòa.
+                {t('p_10')}
               </p>
               <p>
-                Phần sốt ngon là phần sốt có độ sệt vừa phải, không quá loãng để
-                khi chan lên trứng vẫn bám đều trên bề mặt.
+                {t('p_11')}
               </p>
             </div>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog30Container4}
-                alt="Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm - Hình 4"
+                alt={t('title')}
                 height={324}
                 width={576}
               />
             </div>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Bước 4: Chan sốt lên trứng
+              {t('h3_5')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
               <p>
-                Xếp trứng chiên lòng đào ra đĩa, sau đó chan phần sốt chua ngọt
-                nóng lên trên.
+                {t('p_12')}
               </p>
               <p>
-                Có thể rắc thêm chút tiêu hoặc hành lá cắt nhỏ để món ăn nhìn
-                hấp dẫn hơn.
+                {t('p_13')}
               </p>
             </div>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.blog30Container5}
-                alt="Trứng chiên lòng đào sốt chua ngọt – Món đơn giản nhưng cực hao cơm - Hình 5"
+                alt={t('title')}
                 height={324}
                 width={576}
               />
@@ -220,53 +201,44 @@ const Content9 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Bí quyết để món trứng chiên lòng đào sốt chua ngọt ngon hơn
+              {t('h2_4')}
             </h2>
             <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
               <li>
-                Chiên trứng trên lửa vừa để lòng trắng chín đều mà lòng đỏ không
-                bị đặc.
+                {t('li_12')}
               </li>
-              <li>Không nên chiên quá lâu vì trứng sẽ mất độ mềm.</li>
+              <li>{t('li_13')}</li>
               <li>
-                Sốt nên nấu riêng rồi chan lên trên thay vì đảo trứng trong sốt,
-                như vậy sẽ giữ được lòng đào đẹp hơn.
+                {t('li_14')}
               </li>
-              <li>Cà chua chín đỏ sẽ giúp sốt có màu đẹp và vị dịu hơn.</li>
+              <li>{t('li_15')}</li>
               <li>
-                Chọn trứng tươi sẽ giúp lòng đỏ béo, thơm và ít tanh hơn khi chế
-                biến.
+                {t('li_16')}
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vì sao món này dễ “hao cơm”?
+              {t('h2_5')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Món ăn này hấp dẫn ở chỗ rất dễ làm nhưng hương vị lại tròn vị.
-              Trứng chiên béo mềm vốn đã dễ ăn, khi kết hợp với sốt chua ngọt
-              lại càng kích thích vị giác, nhất là khi ăn cùng cơm nóng.
+              {t('p_14')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chỉ cần một đĩa trứng chiên sốt chua ngọt đơn giản cũng đủ làm bữa
-              cơm trở nên đậm đà hơn rất nhiều.
+              {t('p_15')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_6')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng chiên lòng đào sốt chua ngọt là món ăn phù hợp cho những
-              ngày muốn nấu nhanh nhưng vẫn ngon miệng. Chỉ với vài nguyên liệu
-              quen thuộc, bạn đã có thể làm ra món ăn có phần trứng mềm béo,
-              lòng đào hấp dẫn và lớp sốt chua ngọt cực kỳ bắt cơm.
+              {t('p_16')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lưu lại công thức này để đổi vị cho bữa cơm gia đình nhé.
+              {t('p_17')}
             </p>
           </div>
         </div>
