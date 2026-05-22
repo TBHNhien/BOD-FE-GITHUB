@@ -19,7 +19,6 @@
     "intro_mbf": "Giới thiệu mebi farm",
     "construction_journey": "HÀNH TRÌNH XÂY ƯỚC MƠ",
     "pinky_egg": "TRỨNG GÀ HỒNG PINKY",
-
     "title_dream": "Khởi nguồn của giấc mơ",
     "dream_content1": "Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt. Chúng tôi chọn bắt đầu với gà đẻ trứng – một thực phẩm hoàn chỉnh, dinh dưỡng và phù hợp với mọi đối tượng. Xuất phát từ trăn trở: Tại sao những gì tốt nhất luôn dành để xuất khẩu, còn người Việt – nhất là người thu nhập thấp – lại ít có cơ hội tiếp cận? Mebi Farm ra đời để thay đổi điều đó, với khát vọng xây dựng một nền nông nghiệp tử tế, vì sức khỏe cộng đồng.",
     "dream_content2": "Dựa trên hơn 21 năm kinh nghiệm trong lĩnh vực thuốc thú y và thủy sản, Công ty TNHH Sản xuất và Thương mại Mebipha đã chính thức khởi động dự án Mebi Farm vào ngày 08/03/2017. Nông trại được xây dựng theo mô hình nông trại đô thị sinh thái hiện đại, áp dụng tiêu chuẩn Nhật Bản và quy trình chăn nuôi khép kín, tạo nên chuỗi giá trị hoàn chỉnh cho sản phẩm trứng Pinky Egg chuẩn 5.0 – sạch, an toàn và đầy tâm huyết.",
@@ -34,14 +33,12 @@
     "target_label": "Mục tiêu",
     "target_content1": "Mebi Farm đạt sản lượng",
     "target_content2": "375.000.000 quả trứng chất lượng cao / năm, vào 31/12/2030.",
-
     "title_production1": "Quy Trình\nSản Xuất Khép Kín",
     "title_production2": "Sản Xuất Khép Kín",
     "production_desc": "Toàn bộ quy trình quản lý chặt chẽ bằng công nghệ cao, đảm bảo tính liên tục, đồng bộ và chất lượng sản phẩm cuối cùng.",
     "step_1": "Kiểm soát thức ăn, nước uống",
     "step_2": "Kiểm soát quy trình nuôi",
     "step_3": "Kiểm soát quy trình đóng gói",
-
     "title_pipeline": "Quy Trình Chăn Nuôi",
     "pipeline_label1": "Gà mái",
     "pipeline_label2": "Thức ăn & Nước uống",
@@ -105,13 +102,11 @@
     "mebi_egg": {
       "egg_part_1": "Sản phẩm trứng mebi egg 5.0",
       "egg_part_2": "Trứng Mebi Egg chuẩn 5.0 được hiểu qua ba khía cạnh",
-
       "title1": "Về thực phẩm",
       "span1": "Trứng Tươi Nhất",
       "description1": "Quy trình xử lý và đóng gói ngay trong ngày gà đẻ đảm bảo độ tươi ngon tối đa.",
       "span2": "An Toàn Và Minh Bạch",
       "description2": "Truy xuất nguồn gốc GAP - Mỗi quả trứng được kiểm soát chặt chẽ từ nguồn gốc đến tay người tiêu dùng; không tồn dư kháng sinh, không sử dụng chất cấm hay hoocmon tăng trưởng.",
-
       "title2": "Về người lao động",
       "span3": "Với Môi Trường",
       "description3": "Chúng tôi xây dựng mô hình chăn nuôi thân thiện, áp dụng công nghệ sạch, giảm thiểu tác động và bảo vệ hệ sinh thái xung quanh.",
@@ -121,7 +116,6 @@
       "description5": "Chúng tôi mang đến trứng sạch, giàu dinh dưỡng, đạt tiêu chuẩn xuất khẩu nhưng được phân phối với giá cả hợp lý, giúp người Việt dễ dàng tiếp cận thực phẩm chất lượng cao.",
       "span6": "Với Cổ Đông",
       "description6": "Mebi Farm phát triển bền vững, minh bạch tài chính và tối ưu hiệu quả hoạt động, mang lại giá trị lợi nhuận ổn định và lâu dài cho cổ đông, đồng thời gia tăng giá trị thương hiệu trên thị trường.",
-
       "title3": "Về khoa học",
       "span7": "Ứng Dụng Công Nghệ Tiên Tiến",
       "description7": "Tích hợp CNTT trong quản lý chăn nuôi, giám sát sản xuất và kiểm soát chất lượng tự động, chính xác.",
@@ -147,6 +141,29 @@
     "blog_1": {
       "title": "Quả Trứng Của Sự Tử Tế",
       "description": "[Trích nội dung nguồn từ báo TheLEADER]\n Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn quản trị bằng sự tử tế của một người phụ nữ lo toan cho bữa cơm gia đình.",
+      "quote_1": "“Tôi nghĩ phụ nữ có lợi thế tự nhiên là luôn đặt yếu tố an toàn và sự tử tế lên trước khi nghĩ đến quy mô. Với Pinky Egg, chúng tôi không chạy theo sản lượng đơn thuần. Sự thấu cảm với người tiêu dùng giúp chúng tôi hiểu rằng: Thực phẩm sạch phải là chuẩn mực, không phải là đặc quyền”",
+      "p_1": "Thương trường vốn dĩ là nơi của những quyết định lạnh lùng và đầy lý trí, nhưng với bà Lâm Thúy Ái, quản trị doanh nghiệp lại là sự giao thoa tinh tế giữa một “khung xương” nguyên tắc và một “trái tim” thấu cảm.",
+      "p_2": "Tại Mebi Farm, các tiêu chuẩn vận hành luôn được đẩy lên mức khắt khe nhất: từ khẩu phần dinh dưỡng của đàn gà, môi trường chăn nuôi cho đến hệ thống xử lý trứng và truy xuất nguồn gốc minh bạch. Đó chính là phần kỷ luật thép và những nguyên tắc bất biến mà doanh nghiệp luôn kiên trì theo đuổi.",
+      "p_3": "Thế nhưng, đằng sau lớp quy trình nghiêm ngặt ấy lại là những trăn trở rất đỗi “con người”: Liệu người tiêu dùng có thể đặt trọn niềm tin vào quả trứng này hay không? Và làm thế nào để tạo ra một sản phẩm chất lượng mà chính gia đình mình cũng muốn thưởng thức mỗi ngày?",
+      "section_1_title": "Khi “khung xương” kỷ luật\n được vận hành bởi “trái tim”",
+      "p_4": "Mebi Farm khẳng định vị thế với thương hiệu Pinky Egg - dòng trứng gà thuần chay, giải pháp thực phẩm thân thiện với sức khỏe và môi trường. Tại đây, đàn gà mẹ được nuôi dưỡng bằng chế độ ăn hoàn toàn không chứa đạm động vật, không kháng sinh và không hormone tăng trưởng, trong hệ thống chuồng kín hiện đại nhập khẩu trực tiếp từ Nhật Bản và Trung Quốc.",
+      "p_5": "Trứng sau khi thu hoạch sẽ trải qua quy trình khử khuẩn bằng tia UV, phân loại tự động và kiểm nghiệm định kỳ nghiêm ngặt. Sự đầu tư bài bản này nhằm đảm bảo mỗi sản phẩm khi đến tay khách hàng đều đáp ứng trọn vẹn các tiêu chuẩn an toàn thực phẩm quốc tế.",
+      "p_6": "Giữa “cơn lốc” của nền kinh tế thị trường, khi nhiều doanh nghiệp trẻ bị cuốn vào áp lực tăng trưởng nhanh mà bỏ quên giá trị cốt lõi, bà Ái vẫn kiên định với một hướng đi riêng. Đứng trước sự lựa chọn giữa việc hạ chuẩn để giảm giá thành hay mở rộng quy mô bằng mọi giá, bà quyết chọn con đường khó: Ưu tiên giữ vững chuẩn mực trước khi nghĩ đến chuyện lớn mạnh.",
+      "quote_2": "“Các bạn hãy xác định rõ những điều mình không bao giờ đánh đổi. Đó chính là bản sắc”.",
+      "quote_2_prefix": "Đó cũng chính là lý do nữ doanh nhân luôn dành lời khuyên chân thành cho các bạn trẻ khởi nghiệp: ",
+      "p_7": "Sự kiên định ấy bắt nguồn từ sự ngưỡng mộ sâu sắc của bà dành cho những người phụ nữ Việt Nam - những người luôn âm thầm, tỉ mỉ chăm lo cho từng bữa ăn gia đình. Với bà, thành công không chỉ được đo đếm bằng những con số doanh thu, mà hiện hữu trong khoảnh khắc người tiêu dùng nhìn thấy quả trứng hồng Pinky Egg và cảm thấy hoàn toàn an tâm khi đặt lên bàn ăn cho con trẻ.",
+      "section_2_title": "“Cân bằng” là biết\n ưu tiên từng giai đoạn",
+      "p_8": "Cũng như nhiều nữ lãnh đạo khác, bà Lâm Thúy Ái không tin vào một trạng thái “cân bằng tuyệt đối” giữa công việc và gia đình. Thay vì cố gắng gồng gánh để mọi thứ trở nên hoàn hảo một cách khiên cưỡng, bà chọn cách bình tĩnh chấp nhận sự ưu tiên theo từng giai đoạn: có những lúc doanh nghiệp cần bà hơn, và cũng có lúc gia đình chính là ưu tiên số một.",
+      "p_9": "Mỗi khi thị trường biến động, bà lại tìm về với trang trại. Nhìn những quả trứng được tạo ra từ quy trình minh bạch, bà tìm lại được sự tỉnh táo trong chiến lược. Bởi với bà, nông nghiệp đã dạy rằng những giá trị bền vững luôn cần thời gian để “chín”.",
+      "p_10": "“Chúng ta cần trí tuệ để quản trị, bản lĩnh để đối diện cạnh tranh và sự tử tế để không đánh mất lý do vì sao mình bắt đầu”, bà chia sẻ.",
+      "p_11": "Với kinh nghiệm nhiều năm trong quản trị, đặc biệt là lĩnh vực nông nghiệp thực phẩm, bà Ái khẳng định niềm tin của người tiêu dùng chính là tài sản lớn nhất của doanh nghiệp.",
+      "p_12": "Bà đúc kết: “Hãy tin rằng những lựa chọn tử tế rồi sẽ tạo ra giá trị. Với tôi, niềm tin rằng mỗi sản phẩm làm ra đang góp phần làm cuộc sống tốt đẹp hơn vẫn luôn là kim chỉ nam không bao giờ thay đổi”.",
+      "thank_you": "Xin cảm ơn bà!",
+      "back_to_list": "Quay về danh sách bài viết"
+    },
+    "blog_2": {
+      "title": "VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm",
+      "description": "VCCI Đồng bằng sông Cửu Long thăm và làm việc tại Mebi Farm, kết nối cộng đồng doanh nghiệp – thúc đẩy nông nghiệp xanh và minh bạch.",
       "content": {
         "p_1": "Vào ngày 26/02, đoàn công tác do ông Nguyễn Phương Lam - Giám đốc Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI) Chi nhánh Đồng bằng sông Cửu Long dẫn đầu - đã đến tham quan và làm việc tại Công ty Cổ phần Mebi Farm.",
         "p_2": "Đón tiếp đoàn có ông Huỳnh Công Tuấn – Chủ tịch HĐQT, bà Lâm Thúy Ái – Tổng Giám đốc Công ty Cổ phần Mebi Farm cùng các thành viên trong Ban điều hành. Buổi làm việc tập trung khẳng định vai trò của doanh nghiệp trong hệ sinh thái kinh tế vùng, đồng thời nhấn mạnh vị thế của VCCI ĐBSCL với tư cách là tổ chức đại diện cộng đồng doanh nghiệp khu vực.",
@@ -197,121 +214,588 @@
         "p_8": "Buổi làm việc khép lại trong tinh thần hợp tác và đồng hành chặt chẽ, cùng hướng tới một mục tiêu chung: xây dựng cộng đồng doanh nghiệp năng động, vận hành minh bạch và luôn đặt trách nhiệm với xã hội lên hàng đầu."
       }
     },
-    "blog_2": {
-      "title": "VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm",
-      "description": "VCCI Đồng bằng sông Cửu Long thăm và làm việc tại Mebi Farm, kết nối cộng đồng doanh nghiệp – thúc đẩy nông nghiệp xanh và minh bạch.",
-      "content": {
-        "heading_1": "",
-        "p_1": "",
-        "p_2": "",
-
-        "heading_2": "",
-        "p_3": "",
-        "p_4": ""
-      }
-    },
     "blog_3": {
       "title": "Doanh Nghiệp Trước Bài Toán Chuyển Đổi Xanh Trong Kỷ Nguyên Mới",
       "description": "Trong bối cảnh các tiêu chuẩn môi trường ngày càng khắt khe, chuyển đổi xanh trở thành yếu tố sống còn của doanh nghiệp.",
-      "content": {
-        "heading_1": "",
-        "p_1": "",
-        "p_2": "",
-
-        "heading_2": "",
-        "p_3": "",
-        "p_4": ""
+      "banner_quote": "“Trong bối cảnh các tiêu chuẩn môi trường, phát thải và phát triển bền vững ngày càng trở thành “giấy thông hành” của hàng hóa trên thị trường quốc tế, câu chuyện xanh hóa sản xuất đã vượt ra khỏi phạm vi lựa chọn tự nguyện để trở thành yêu cầu bắt buộc.”",
+      "section_1": {
+        "title": "“Giấy thông hành”, nhưng không dễ có",
+        "p_1": "Theo bà Lâm Thúy Ái - Giám đốc Công ty CP Mebi Farm, thị trường và người tiêu dùng đang có những bước chuyển mình nhanh chóng. Thay vì chọn lựa cảm tính, người mua ngày càng khắt khe hơn khi soi xét kỹ lưỡng mọi thông tin, từ nguồn gốc, tiêu chuẩn chất lượng cho đến các phản hồi thực tế trên thị trường trước khi đưa ra quyết định cuối cùng.",
+        "p_2": "Khi “sống xanh” đã trở thành một giá trị cốt lõi trong nhận thức xã hội, hành vi tiêu dùng tất yếu sẽ ưu tiên những sản phẩm minh bạch và bền vững. Chính sự thay đổi này đang tạo ra một áp lực tích cực, buộc các doanh nghiệp phải tự làm mới mình để thích nghi với đòi hỏi ngày càng cao của cộng đồng.",
+        "p_3": "Thực tế này được minh chứng rõ nét qua câu chuyện của Mebi Farm. Bà Lâm Thúy Ái chia sẻ, mô hình trang trại chăn nuôi và sản xuất trứng gia cầm công nghệ cao tại Lâm Đồng của doanh nghiệp được xây dựng vững chắc trên nền tảng kinh tế tuần hoàn. Tuy nhiên, để hiện thực hóa tầm nhìn bền vững đó, doanh nghiệp đã phải chấp nhận bài toán chi phí đầu tư ban đầu vô cùng lớn.",
+        "highlight_quote": "Không chỉ dừng ở yêu cầu sản xuất sạch, doanh nghiệp còn phải tính toán sao cho giá thành sản phẩm đủ hợp lý để tiếp cận số đông người tiêu dùng",
+        "p_4": "Để hiện thực hóa mô hình đó, nhiều doanh nghiệp buộc phải tối ưu hóa từng mắt xích trong chuỗi sản xuất, từ khâu logistics, nguồn nguyên liệu đến việc đầu tư nhà máy sản xuất thức ăn tại chỗ nhằm giảm thiểu chi phí vận chuyển. Việc tận dụng các phụ phẩm để tạo thêm nguồn thu cũng là một giải pháp then chốt giúp \"kéo\" giá thành xuống mức thị trường có thể chấp nhận. Tuy nhiên, không phải doanh nghiệp nào cũng có đủ tiềm lực tài chính và sự kiên nhẫn để theo đuổi lộ trình khắc nghiệt này.",
+        "p_5": "Trong bối cảnh đó, bà Ái đã chỉ ra một nghịch lý: tín dụng xanh hiện vẫn chưa thực sự đồng hành đúng lúc cùng doanh nghiệp. Thay vì được hỗ trợ từ giai đoạn khởi đầu, phần lớn doanh nghiệp phải tự xoay xở vốn đầu tư và hoàn thiện mọi tiêu chuẩn, chứng nhận khắt khe trước, rồi mới có cơ hội chạm tay vào nguồn vốn ưu đãi. Sự chậm trễ này vô tình tạo ra một rào cản lớn cho những đơn vị đang nỗ lực chuyển đổi bền vững."
+      },
+      "section_2": {
+        "title": "Doanh nghiệp chủ động tìm lối “Xanh”",
+        "p_6": "Trong bối cảnh đó, các diễn giả khẳng định doanh nghiệp không thể chờ đợi một điều kiện lý tưởng mới bắt đầu chuyển đổi xanh. Thay vào đó, hành trình này cần khởi phát ngay từ trong tư duy quản trị. Một hướng đi chiến lược được nhiều đơn vị lựa chọn là chủ động áp dụng mô hình kinh tế tuần hoàn ngay trong nội bộ hệ thống vận hành.",
+        "p_7": "Theo bà Lâm Thúy Ái, thay vì xem phụ phẩm là một gánh nặng chi phí xử lý, doanh nghiệp cần nhìn nhận chúng như những nguồn tài nguyên thứ cấp giá trị. Việc biến đầu ra của công đoạn này thành đầu vào cho công đoạn khác không chỉ giúp giảm thiểu tối đa chất thải ra môi trường, mà còn tạo thêm nguồn thu mới, góp phần quan trọng trong việc tối ưu hóa giá thành sản phẩm.",
+        "p_8": "Tọa đàm nghệ thuật với chủ đề “Vì một tương lai xanh” - một dấu ấn trong chiến dịch cộng đồng “Cùng HTV hành động xanh” - đã đóng vai trò là nhịp cầu kết nối mạnh mẽ giữa cộng đồng, doanh nghiệp và các chuyên gia trên hành trình bảo vệ môi trường. Tại sự kiện, HTV cũng đã chính thức công bố và giới thiệu Hoa hậu Ngọc Châu trong vai trò “Đại sứ xanh HTV 2026”, lan tỏa mạnh mẽ thông điệp phát triển bền vững đến xã hội."
       }
     },
     "blog_4": {
       "title": "Làm Ra Thực Phẩm Sạch Là Bổn Phận Nhà Sản Xuất",
       "description": "Trong bối cảnh ngành chăn nuôi gia cầm Việt Nam đang chuyển mình, Mebi Farm đặt chất lượng và an toàn lên hàng đầu.",
-      "content": {
-        "heading_1": "",
-        "p_1": "",
-        "p_2": "",
-
-        "heading_2": "",
-        "p_3": "",
-        "p_4": ""
+      "p_1": "Thời gian gần đây, doanh nghiệp đã mạnh dạn đầu tư khu chăn nuôi gà đẻ trứng công nghệ cao với tổng vốn hơn 1.000 tỷ đồng tại thôn Hiệp Hòa, xã Sơn Mỹ, tỉnh Lâm Đồng.",
+      "p_2": "Song song với đầu tư hạ tầng, Mebi Farm cũng ra mắt dòng sản phẩm trứng gà ăn chay, tạo dấu ấn mới trên thị trường và thu hút sự quan tâm của người tiêu dùng.",
+      "section_1": {
+        "title": "Thị trường đón nhận trứng Pinky ra sao?",
+        "p_3": "Theo ông Nguyễn Văn Ngà, hành trình đưa trứng Pinky ra thị trường không hề dễ dàng khi Mebi Farm phải đối mặt với hàng loạt thách thức ngay từ những bước đi đầu tiên. Trước hết là việc triển khai mô hình chăn nuôi quy mô lớn, tự động hóa và khép kín tại cùng một địa điểm – một cách làm còn khá mới tại Việt Nam. Trong bối cảnh chưa có tiền lệ để tham chiếu, doanh nghiệp buộc phải vừa triển khai thực tế, vừa phối hợp chặt chẽ với các chuyên gia quốc tế nhằm xây dựng giải pháp phù hợp.",
+        "p_4": "Bên cạnh đó, việc nâng cao nhận thức người tiêu dùng cũng là một bài toán quan trọng. Doanh nghiệp cần phối hợp với các hiệp hội ngành hàng và đơn vị truyền thông để lan tỏa xu hướng tiêu dùng xanh, khuyến khích lựa chọn các sản phẩm chăn nuôi nhân đạo và thân thiện với môi trường. Khi người tiêu dùng cùng chung tay, ngành chăn nuôi sẽ có thêm động lực chuyển mình theo hướng xanh và phát triển bền vững.",
+        "author": "Ông Nguyễn Văn Ngà",
+        "quote": "“Không ngừng đổi mới sáng tạo để nâng cao hiệu quả sản xuất kinh doanh. Ứng dụng công nghệ số và tự động hóa vào hệ thống vận hành, nhằm đưa doanh nghiệp trở nên hiệu suất hơn, sử dụng tài nguyên tối ưu hơn, góp phần giảm phát thải vì mục tiêu phát triển bền vững.”"
+      },
+      "section_2": {
+        "question": "PV: Thưa Ông, dòng trứng gia cầm này đã được cộng đồng đón nhận ra sao?",
+        "answer": "Ông Nguyễn Văn Ngà: Mebi Farm đã đầu tư hệ thống sản xuất gần như khép kín, từ công đoạn chăn nuôi với hệ thống chuồng lạnh tự động điều tiết môi trường, thức ăn pha chế theo công thức riêng, nước uống siêu lọc, hệ thống thiết bị compost xử lý phân hữu cơ, hệ thống điện mặt trời áp mái và nhà máy xử lý đóng gói trứng tại khuông viên nông trại. Nhờ vậy, mỗi quả trứng Pinky được đưa đến tay người tiêu dùng không chỉ đạt phẩm chất tươi nhất mà còn đáp ứng được nhu cầu của phân khúc khách hàng theo xu hướng tiêu dùng xanh, sống khỏe và trách nhiệm bảo tồn môi trường.",
+        "highlight_box": "“Song song đó, Mebi Farm áp dụng hệ thống quản lý ISO 9001:2015 và ISO 22000:2018 từ khu chăn nuôi đến nhà máy đóng gói trứng. Nhờ vậy, doanh nghiệp vinh dự nằm trong Top 155 “Doanh nghiệp xanh năm 2025” do UBND TP. Hồ Chí Minh trao tặng.”"
+      },
+      "section_3": {
+        "question": "PV: Ông có thể chia sẻ các quy chuẩn kỹ thuật trong chăn nuôi, con giống, thức ăn và quy trình xử lý sau thu hoạch tạo nên sự khác biệt của trứng Pinky, hướng đến tiêu chuẩn “xanh”?",
+        "p_5": "Theo ông Nguyễn Văn Ngà, hành trình đưa trứng Pinky ra thị trường không hề dễ dàng khi Mebi Farm phải đối mặt với hàng loạt thách thức ngay từ những bước đi đầu tiên. Trước hết là việc triển khai mô hình chăn nuôi quy mô lớn, tự động hóa và khép kín tại cùng một địa điểm – một cách làm còn khá mới mẻ tại Việt Nam. Trong bối cảnh chưa có tiền lệ để tham chiếu, doanh nghiệp buộc phải vừa triển khai thực tế, vừa phối hợp chặt chẽ với các chuyên gia quốc tế nhằm xây dựng giải pháp phù hợp.",
+        "p_6": "Không chỉ dừng lại ở bài toán kỹ thuật, áp lực tài chính cũng là một thách thức lớn. Mô hình chăn nuôi công nghệ cao đòi hỏi nguồn vốn đầu tư rất lớn, trong khi giá trị của từng sản phẩm lại không cao. Để cân bằng bài toán này, Mebi Farm đã chủ động kết nối với các chuyên gia trong lĩnh vực công nghệ, chăn nuôi và tài chính, từng bước tối ưu hóa quy trình sản xuất và kiểm soát chi phí một cách hiệu quả.",
+        "p_7": "Bên cạnh đó, việc xây dựng niềm tin với người tiêu dùng cũng đặt ra yêu cầu không nhỏ trong bối cảnh thị trường thực phẩm còn nhiều biến động về chất lượng. Trước thực tế này, doanh nghiệp đã mạnh tay đầu tư vào hệ thống truy xuất nguồn gốc, đồng thời áp dụng các tiêu chuẩn quản lý quốc tế như ISO 9001:2015 và ISO 22000:2018 nhằm đảm bảo tính minh bạch và chất lượng sản phẩm.",
+        "p_8": "Những nỗ lực đó đã góp phần giúp Mebi Farm ghi dấu ấn trên thị trường, đồng thời được vinh danh trong Top 155 doanh nghiệp tiêu biểu, nhận danh hiệu “Doanh nghiệp xanh năm 2025” do UBND TP.HCM trao tặng."
+      },
+      "section_4": {
+        "trend_title1": "Xu hướng",
+        "trend_title2": "thị trường trứng Việt Nam",
+        "trend_p1": "Theo ông Nguyễn Văn Ngà, thị trường trứng Việt Nam thời gian qua có nhiều biến động, tuy nhiên xu hướng tiêu dùng xanh và thực phẩm an toàn đang ngày càng rõ rệt. Người tiêu dùng, đặc biệt là thế hệ trẻ, ngày càng quan tâm đến nguồn gốc sản phẩm và tính minh bạch trong sản xuất.",
+        "trend_p2": "Trong bối cảnh đó, các doanh nghiệp cần xây dựng thương hiệu uy tín, đảm bảo chất lượng và minh bạch thông tin để tạo niềm tin với người tiêu dùng.",
+        "trend_title3": "Định hướng",
+        "trend_title4": "phát triển của Mebi Farm",
+        "direction_p": "Trong thời gian tới, Mebi Farm sẽ tiếp tục cải tiến quy trình công nghệ nhằm nâng cao hiệu quả sản xuất. Đồng thời, doanh nghiệp cũng nghiên cứu phát triển các dòng trứng giá trị gia tăng, hướng tới những phân khúc khách hàng cao cấp.",
+        "thank_you": "Trân trọng cảm ơn Ông."
       }
     },
     "blog_5": {
       "title": "Mebi Group Hành Trình Từ Chuẩn Mực Đến Hệ Sinh Thái Nông Nghiệp Bền Vững",
       "description": "Mebi Group đánh dấu cột mốc quan trọng trong hành trình phát triển hệ sinh thái nông nghiệp bền vững tại Việt Nam.",
-      "content": {
-        "heading_1": "",
-        "p_1": "",
-        "p_2": "",
-
-        "heading_2": "",
-        "p_3": "",
-        "p_4": ""
-      }
+      "title_3_years": "3 Năm Giữ Vững Vị Thế “Doanh Nghiệp Xanh”",
+      "p_1": "Việc Mebipha 3 năm liên tiếp được vinh danh \"Doanh nghiệp Xanh\" là minh chứng đanh thép cho thấy đây không phải là một thành tích nhất thời hay phong trào bề nổi. Đó là kết quả của một hành trình bền bỉ, khẳng định vị thế và cam kết dài hạn của doanh nghiệp trên con đường phát triển bền vững.",
+      "p_2": "Trong bối cảnh ngành nông nghiệp, chăn nuôi và thú y đang đối mặt với những thách thức bủa vây về môi trường, an toàn thực phẩm và các rào cản khắt khe từ tiến trình hội nhập, Mebipha đã chọn cho mình một lối đi riêng: khó khăn hơn nhưng vững chãi hơn. Doanh nghiệp xác định lấy thượng tôn pháp luật làm nền tảng, khoa học công nghệ làm công cụ hỗ trợ và lợi ích cộng đồng là mục tiêu xuyên suốt.",
+      "p_3": "Từ một đơn vị chuyên trách sản xuất thuốc thú y và thủy sản, Mebipha đã thực hiện bước chuyển mình mạnh mẽ, chuẩn hóa toàn diện từ khâu nghiên cứu, sản xuất đến quản trị hiện đại. Việc đầu tư bài bản vào công nghệ cao cùng hệ thống kiểm soát môi trường minh bạch đã chứng minh rằng: \"Xanh\" tại Mebipha không còn là một khẩu hiệu truyền thông, mà đã trở thành chuẩn mực hành động bắt buộc, thấm sâu vào mọi quyết định điều hành của doanh nghiệp.",
+      "section_2_title": "Triết Lý “Real Farm - Real Food”",
+      "p_4": "Được đầu tư bài bản như một biểu mẫu trang trại chăn nuôi công nghệ cao, Mebi Farm chính là sự hiện thực hóa sống động cho chiến lược dài hạn của hệ sinh thái Mebi Group. Vận hành nhất quán theo triết lý “Real Farm - Real Food”, trang trại ngay từ những ngày đầu đã khước từ việc chạy theo sản lượng ngắn hạn để dồn lực ưu tiên xây dựng một nền tảng giá trị vững chắc.",
+      "p_5": "Tại đây, mọi mắt xích trong chuỗi vận hành đều được đặt dưới sự kiểm soát nghiêm ngặt: từ tối ưu hóa môi trường nuôi, thắt chặt an toàn sinh học, thiết lập chế độ dinh dưỡng chuyên biệt cho đến việc đảm bảo phúc lợi vật nuôi và minh bạch hóa khả năng truy xuất nguồn gốc. Tất cả tạo nên một quy trình khép kín, chuẩn mực và đầy trách nhiệm.",
+      "highlight_quote": "“Trong bối cảnh người tiêu dùng đặc biệt quan tâm đến nguồn gốc, Mebi Farm kiên định theo đuổi các giá trị “thật”: Trang trại thật, quy trình thật và thực phẩm thật. Các sản phẩm tiêu biểu như trứng Pinky là ví dụ điển hình cho sự ổn định về chất lượng và minh bạch thông tin, giúp củng cố niềm tin của người tiêu dùng vào nông sản nội địa.”",
+      "p_6": "Hệ thống vận hành được thiết kế đồng bộ để đảm bảo mỗi sản phẩm đầu ra không chỉ chạm đến các tiêu chuẩn khắt khe của thị trường, mà còn đáp ứng trọn vẹn kỳ vọng ngày càng cao của xã hội về một nền thực phẩm an toàn, minh bạch và đầy trách nhiệm.",
+      "p_7": "Việc Mebi Farm lần đầu tham dự và ngay lập tức được vinh danh là Doanh nghiệp Xanh chính là minh chứng đanh thép cho một tư duy làm nông nghiệp nghiêm túc và bài bản. Thành quả này không chỉ ghi nhận nỗ lực của doanh nghiệp, mà còn khẳng định hướng đi đúng đắn trong việc kiến tạo những giá trị thực chất cho cộng đồng.",
+      "section_3_title": "Kiến tạo hệ sinh thái nông nghiệp Tuần hoàn và trách nhiệm",
+      "p_8": "Điểm chung lớn nhất gắn kết Mebipha và Mebi Farm chính là cách tiếp cận phát triển bền vững không tách rời trách nhiệm xã hội và bảo vệ môi trường. Đây là lộ trình để doanh nghiệp từng bước lan tỏa tư duy “làm nông nghiệp có trách nhiệm”, kiến tạo giá trị lâu dài cho cộng đồng chăn nuôi trong bối cảnh toàn ngành đang đứng trước yêu cầu chuyển đổi mạnh mẽ.",
+      "p_9": "Trong giai đoạn phát triển tới, Mebipha xác định tiếp tục đầu tư chiều sâu vào khoa học – công nghệ, tối ưu hóa quản trị và phát triển nguồn nhân lực chất lượng cao. Đặc biệt, doanh nghiệp lấy khung tham chiếu ESG (Môi trường - Xã hội - Quản trị) làm kim chỉ nam xuyên suốt cho mọi hoạt động vận hành và chiến lược.",
+      "p_10": "Song song đó, mục tiêu của Mebi Farm không dừng lại ở việc mở rộng quy mô, mà hướng tới hoàn thiện mô hình nông nghiệp xanh, tuần hoàn toàn diện. Hệ sinh thái này được kỳ vọng sẽ trở thành hình mẫu tham chiếu tiêu biểu, góp phần dẫn dắt và thúc đẩy sự phát triển bền vững cho bức tranh chung của nông nghiệp Việt Nam."
     },
     "blog_6": {
       "title": "Mebi Farm Được Vinh Danh Doanh Nghiệp Xanh TP.HCM 2025",
-      "description": "Mebi Farm vinh dự nhận giải thưởng Doanh nghiệp Xanh TP.HCM 2025, khẳng định vị thế trong ngành nông nghiệp sạch."
+      "description": "Mebi Farm vinh dự nhận giải thưởng Doanh nghiệp Xanh TP.HCM 2025, khẳng định vị thế trong ngành nông nghiệp sạch.",
+      "banner_quote": "Lần đầu tiên tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM, Mebi Farm đã vinh dự được xướng tên trong danh sách các doanh nghiệp tiêu biểu năm 2025. Sự ghi nhận này đánh dấu một cột mốc quan trọng, đồng thời khẳng định con đường mà Mebi Farm đã và đang theo đuổi: phát triển nông nghiệp dựa trên giá trị cốt lõi “Real Farm – Real Food”, lấy sự minh bạch, an toàn và bền vững làm nền tảng.",
+      "section_1_title": "Real Farm – làm nông nghiệp thật, từ gốc rễ",
+      "p_1": "Ngay từ khi hình thành, Mebi Farm xác định xây dựng một mô hình trang trại “thật” theo đúng nghĩa: đầu tư bài bản, kiểm soát chặt chẽ từ con giống, môi trường chăn nuôi, dinh dưỡng đến quản lý vận hành. Trang trại được quy hoạch theo hướng công nghệ cao, xanh – tuần hoàn – khép kín, áp dụng các tiêu chuẩn nghiêm ngặt về an toàn sinh học, môi trường và phúc lợi vật nuôi.",
+      "p_2": "Với Mebi Farm, “Real Farm” không chỉ là quy mô hay công nghệ, mà là thái độ làm nghề tử tế, tôn trọng tự nhiên và tuân thủ chuẩn mực trong từng khâu sản xuất.",
+      "section_2_title": "Real Food – thực phẩm thật cho sức khỏe cộng đồng",
+      "p_3": "Từ nền tảng trang trại thật, Mebi Farm hướng tới tạo ra “Real Food” – thực phẩm có nguồn gốc rõ ràng, chất lượng được kiểm soát và an toàn cao, tiêu biểu như trứng Pinky Egg, đáp ứng nhu cầu dinh dưỡng sạch và gắn với sức khỏe cộng đồng.",
+      "p_4": "Việc được vinh danh ngay trong lần đầu tham dự Giải thưởng Doanh nghiệp Xanh TP.HCM không phải là đích đến, mà là điểm khởi đầu cho một hành trình dài hơn. Mebi Farm xác định tiếp tục kiên định với triết lý “Real Farm – Real Food”, đầu tư chiều sâu vào công nghệ, quản trị và con người, hướng tới mục tiêu phát triển bền vững cho cộng đồng và các thế hệ tương lai.",
+      "p_5": "Từ một trang trại được xây dựng bằng niềm tin và chuẩn mực, Mebi Farm đang từng bước chứng minh rằng nông nghiệp xanh không chỉ là xu hướng, mà là con đường tất yếu để bảo vệ sức khỏe cộng đồng và kiến tạo tương lai bền vững cho Việt Nam."
     },
     "blog_7": {
       "title": "Mebi Farm Bắt Tay San Hà, Đưa Trứng Pinky Egg Vào Hệ Thống Bán Lẻ",
-      "description": "Trong bối cảnh người tiêu dùng ngày càng quan tâm đến thực phẩm sạch và minh bạch nguồn gốc, sự hợp tác giữa Công ty Cổ phần Mebi Farm và Công ty TNHH San Hà được xem là bước đi chiến lược nhằm đưa sản phẩm chất lượng cao đến gần hơn với thị trường."
+      "description": "Trong bối cảnh người tiêu dùng ngày càng quan tâm đến thực phẩm sạch và minh bạch nguồn gốc, sự hợp tác giữa Công ty Cổ phần Mebi Farm và Công ty TNHH San Hà được xem là bước đi chiến lược nhằm đưa sản phẩm chất lượng cao đến gần hơn với thị trường.",
+      "title_michelin": "KHI PINKY EGG BƯỚC VÀO NHÀ BẾP ĐẰNG CẤP QUỐC TẾ",
+      "p_1": "Tuần lễ sự kiện 100 FLAVORS – Michelin-Starred Chefs đã chính thức khởi động tại Sài Gòn, quy tụ 13 đầu bếp hàng đầu thế giới – sở hữu tổng cộng 27 sao Michelin.",
+      "p_2_bold": "Mebi Farm tự hào thông báo:",
+      "p_2": "Pinky Egg sẽ đồng hành cùng các Michelin Chefs trong suốt tuần lễ, góp phần tạo nên những món ăn sáng tạo và đẳng cấp quốc tế",
+      "p_3": "Pinky Egg sẽ đồng hành cùng các Michelin Chefs trong suốt tuần lễ để tạo ra những món ăn sáng tạo và đẳng cấp nhất!",
+      "heading_eval": "Với tiêu chí ngon – sạch – chuẩn mực, Pinky Egg được các đầu bếp Michelin đánh giá cao nhờ:",
+      "features": {
+        "item_1": {
+          "title": "1. Gà ăn chay – Không đạm động vật",
+          "description": "Gà đẻ trứng Pinky được nuôi bằng khẩu phần hoàn toàn thực vật, không sử dụng đạm động vật, giúp quả trứng sạch từ trong ra ngoài."
+        },
+        "item_2": {
+          "title": "2. Đảm bảo chất lượng",
+          "description": "Xử lý công nghệ Nabel Nhật Bản – khử khuẩn tia UV, giữ nguyên lớp cuticle tự nhiên."
+        },
+        "item_3": {
+          "title": "3. Tiêu chuẩn quốc tế",
+          "description": "Độ tươi – độ đồng nhất – độ an toàn đạt tiêu chuẩn quốc tế."
+        },
+        "item_4": {
+          "title": "4. Minh bạch về nguồn gốc",
+          "description": "Hoàn toàn truy xuất nguồn gốc từ nông trại đô thị sinh thái 72ha Mebi Farm."
+        }
+      },
+      "highlight_quote": "Trong bàn tay tài hoa của các đầu bếp Michelin, từng quả trứng Pinky sẽ trở thành nguyên liệu để sáng tạo ra những món ăn tinh tế, màu sắc và đầy cảm hứng – kết nối giá trị ẩm thực Việt Nam với tiêu chuẩn quốc tế.",
+      "p_4": "Đây không chỉ là sự đồng hành của một nguyên liệu, mà là bước tiến quan trọng của nông nghiệp Việt Nam:\nPinky Egg – từ nông trại Việt bước vào gian bếp Michelin.",
+      "p_5": "Hãy cùng chờ đón những món ăn đặc biệt mà các Chef thế giới sẽ tạo ra cùng Pinky Egg trong tuần lễ sự kiện này! ",
+      "p_6": "Pinky Egg không chỉ là một nguyên liệu, mà còn là đại diện cho chất lượng và khát vọng vươn ra thế giới của nông nghiệp Việt Nam.",
+      "p_7": "Dưới bàn tay các đầu bếp Michelin, trứng Pinky trở thành nguyên liệu sáng tạo nên những món ăn tinh tế, kết nối ẩm thực Việt với chuẩn mực quốc tế."
     },
     "blog_8": {
       "title": "Nơi Gà Được Nghe Nhạc, Ở Máy Lạnh Và Ăn Thức Ăn Thuần Chay",
-      "description": "Khám phá hệ sinh thái 72ha tại Lâm Đồng – nơi Mebi Farm kiến tạo chuẩn mực nông nghiệp xanh với quy trình 6 trụ cột: Gà ăn chay, nghe nhạc, sống trong môi trường chuẩn Nhật Bản và minh bạch truy xuất 100%."
+      "description": "Khám phá hệ sinh thái 72ha tại Lâm Đồng – nơi Mebi Farm kiến tạo chuẩn mực nông nghiệp xanh với quy trình 6 trụ cột: Gà ăn chay, nghe nhạc, sống trong môi trường chuẩn Nhật Bản và minh bạch truy xuất 100%.",
+      "p_1": "Với hơn hai thập kỷ gắn bó cùng ngành thuốc thú y và thủy sản, bà Lâm Thúy Ái - Tổng Giám đốc Công ty Cổ phần Mebi Farm - thấu hiểu sâu sắc những giá trị cốt lõi nhất cho sức khỏe vật nuôi, cộng đồng và sự bền vững của môi trường.",
+      "p_2": "“Vì sao người Việt vẫn chưa có nhiều cơ hội tiếp cận những sản phẩm đạt chuẩn quốc tế với mức giá hợp lý ngay trên sân nhà?”, câu hỏi đầy trăn trở ấy chính là động lực thôi thúc bà cùng các cộng sự dấn thân vào hành trình kiến tạo Mebi Farm.",
+      "p_3": "Từ những trăn trở đó, một hệ sinh thái chăn nuôi khép kín, ứng dụng công nghệ hiện đại từ Nhật Bản đã ra đời. Đây là lời giải cho bài toán tạo ra những sản phẩm an toàn tuyệt đối và minh bạch hoàn toàn, bắt đầu từ chính gốc rễ nơi trang trại.",
+      "section_1": {
+        "num": "01",
+        "title_green": "Nỗi niềm",
+        "title_red": "Và sự trăn trở",
+        "p_4": "Tọa lạc tại xã Sơn Mỹ, tỉnh Lâm Đồng, nông trại rộng 72ha của Mebi Farm được đầu tư bài bản và biệt lập với khu dân cư. Vị trí chiến lược này không chỉ giúp bảo vệ hệ sinh thái tự nhiên mà còn thiết lập một “lá chắn” an toàn sinh học tuyệt đối cho đàn gà. Hệ thống hạ tầng tại đây được xây dựng đồng bộ, từ khu chuồng gà hậu bị, gà đẻ đến các phân khu chức năng hiện đại: trạm xử lý nước cấp và nước thải, hệ thống kiểm soát không khí, khu thu gom và đóng gói trứng tự động, trạm trộn thức ăn chăn nuôi cùng hệ thống điện năng lượng tái tạo tối ưu.",
+        "p_5": "Mọi hoạt động tại nông trại đều xoay quanh hệ giá trị cốt lõi với 6 trụ cột xanh vững chắc: Nguồn nước sạch – Không khí trong lành – Thức ăn thuần chay – Năng lượng tái tạo – Xử lý phân triệt để – Tuần hoàn chất thải hiệu quả. Đây chính là công thức giúp Mebi Farm duy trì sự cân bằng giữa sản xuất thực phẩm và bảo vệ môi trường.",
+        "p_6": "Bà Lâm Thúy Ái chia sẻ đầy tâm huyết: “Công nghệ hay thiết bị đều có thể mua, nhưng một mô hình nông nghiệp xanh chỉ đứng vững nhờ kỷ luật và sự minh bạch tuyệt đối. Từ con giống, quy trình vận hành đến các tiêu chuẩn ESG, tất cả đều phải chuẩn mực thì mới tạo ra giá trị bền vững. ”"
+      },
+      "section_2": {
+        "num": "02",
+        "title_green": "TẠO NIỀM TIN",
+        "title_red": "TỪ QUẢ TRỨNG PINKY EGG",
+        "p_7": "Trở lại trang trại sau gần một năm, chúng tôi không khỏi ngỡ ngàng trước khung cảnh thơ mộng hiện ra giữa rừng tràm. Với vườn rau xanh mướt, những giàn bầu, giàn mướp trĩu quả bên hồ nước trong veo, nơi đây giống một khu nghỉ dưỡng cao cấp hơn là một trang trại chăn nuôi đơn thuần. Không gian sản xuất tĩnh lặng, môi trường sạch sẽ tuyệt đối và hoàn toàn không có mùi hôi hay rác thải; thay vào đó là hình ảnh một trang trại hiện đại, vận hành tự động đầy ấn tượng.",
+        "p_8": "“Trong khi chăn nuôi truyền thống vẫn dựa nhiều vào kinh nghiệm, chúng tôi chọn lấy dữ liệu làm nền tảng, công nghệ làm công cụ và chuẩn hóa làm kỷ luật vận hành”, bà Ái chia sẻ. Bà vẫn nhớ như in những ngày đầu khi hệ thống làm mát gặp trục trặc, cả đội ngũ đã phải thức trắng đêm vì hiểu rằng chỉ cần nhiệt độ lệch đi một độ, đàn gà sẽ bị stress và chất lượng trứng sẽ giảm sút ngay lập tức.",
+        "p_9": "Chính những nỗ lực không ngừng nghỉ đó đã kết tinh thành niềm hạnh phúc khó tả. Bà Ái mỉm cười nhớ lại: “Chúng tôi đã vô cùng xúc động khi cầm trên tay quả trứng Pinky đầu tiên với sắc hồng tự nhiên và phần lòng đỏ sánh đặc, giàu dinh dưỡng.”",
+        "p_10": "Hệ sinh thái chăn nuôi tại Mebi Farm được tự động hóa hoàn toàn, từ khâu cho ăn, thu hoạch trứng, đóng gói cho đến việc kiểm soát môi trường lý tưởng. Nhờ hệ thống cảm biến IoT theo dõi sát sao từng phút về nhiệt độ, độ ẩm, ánh sáng và sự hỗ trợ của trí tuệ nhân tạo (AI), mọi chỉ số sản xuất đều được tối ưu hóa, đảm bảo khả năng truy xuất nguồn gốc chính xác đến từng quả trứng khi đến tay người tiêu dùng."
+      },
+      "section_3": {
+        "num": "03",
+        "title_green": "HỆ SINH THÁI THÔNG MINH",
+        "title_red": "VÀ PHÁT TRIỂN BỀN VỮNG",
+        "p_11": "Mebi Farm thiết lập hệ thống kiểm soát an ninh sinh học khắt khe qua 4 cấp độ, từ khu hành chính đến tận chuồng nuôi. Sức khỏe đàn gà được truy xuất nguồn gốc chặt chẽ ngay từ đời bố mẹ, trạm ấp cho đến quá trình vận chuyển. Gà được kiểm soát dịch bệnh nghiêm ngặt từ 1 ngày tuổi để đảm bảo sự đồng đều về thể chất.",
+        "p_12": "Song song đó, nguồn thức ăn được lưu trữ hồ sơ truy xuất theo từng lô, còn nguồn nước uống được lọc qua hệ thống UF 100% và kiểm định định kỳ. Trong khâu chăm sóc, đơn vị áp dụng nguyên tắc một chiều, ghi chép nhật ký đầy đủ bởi đội ngũ nhân sự được đào tạo chuyên sâu về an toàn thực phẩm.",
+        "p_13": "Đàn gà đẻ tại đây được chăm sóc trong không gian lý tưởng với nhiệt độ duy trì ổn định từ 26 – 28°C. Chúng được thưởng thức nguồn cám tươi sản xuất ngay trong ngày và uống nước lọc UF tinh khiết nhưng vẫn giữ trọn khoáng chất tự nhiên, giúp tối ưu hóa hàm lượng dinh dưỡng cho từng quả trứng.",
+        "p_14": "Ngay sau khi gà đẻ, trứng sẽ được hệ thống tự động thu gom và chuyển thẳng về trung tâm xử lý, đóng gói. Toàn bộ trang trại được vận hành bởi các kỹ sư tự động hóa tài năng. Nhờ sự đầu tư này, hành trình của quả trứng từ lúc rời ổ đến khi lên kệ siêu thị hầu như không có sự can thiệp trực tiếp từ bàn tay con người, đảm bảo độ tinh khôi và an toàn cao nhất.",
+        "p_15": "Tại nhà máy, trứng được vận chuyển bằng băng tải, soi chiếu và phân loại chính xác qua thiết bị hiện đại từ Nhật Bản, sau đó đi qua hệ thống tia UV diệt khuẩn trước khi đóng gói. Toàn bộ quy trình vận hành đều tuân thủ nghiêm ngặt tiêu chuẩn ISO 22000:2018, áp dụng toàn diện cho tất cả các khâu: từ nuôi gà hậu bị, gà đẻ đến quản lý thức ăn, nước sạch và vật tư đầu vào.",
+        "p_16": "“Một quả trứng an toàn phải an toàn ngay từ bên trong, bắt nguồn từ một đàn gà khỏe mạnh được nuôi dưỡng trong môi trường kiểm soát chặt chẽ về cả thức ăn và nguồn nước. Với chúng tôi, sự minh bạch trong truy xuất nguồn gốc từ trang trại đến bàn ăn chính là lời cam kết mạnh mẽ nhất để người tiêu dùng hoàn toàn yên tâm”, ông Ngà nhấn mạnh."
+      },
+      "footer_quote": "Với quy mô hơn 1,2 triệu gà đẻ trứng và 400.000 gà hậu bị được chăn nuôi theo mô hình khép kín, MebiFarm đặt mục tiêu cung ứng 375 triệu quả trứng mỗi năm, từng bước góp phần vào công cuộc xây dựng nông thôn mới của xã Sơn Mỹ, tỉnh Lâm Đồng."
     },
     "blog_9": {
       "title": "Doanh Nghiệp Bắt Tay Đưa Trứng Gà \"Thuần Chay\" Vào Hệ Thống Bán Lẻ",
-      "description": "Mebi Farm chính thức ký kết hợp tác chiến lược cùng San Hà Foodstore, đưa dòng trứng hồng Pinky Egg tiêu chuẩn Nhật Bản đến gần hơn với người tiêu dùng hiện đại qua hệ thống bán lẻ uy tín."
+      "description": "Mebi Farm chính thức ký kết hợp tác chiến lược cùng San Hà Foodstore, đưa dòng trứng hồng Pinky Egg tiêu chuẩn Nhật Bản đến gần hơn với người tiêu dùng hiện đại qua hệ thống bán lẻ uy tín.",
+      "section_1": {
+        "num": "01",
+        "title": "Mebi Farm bắt tay San Hà, đưa trứng Pinky Egg vào hệ thống bán lẻ",
+        "p_1": "Trong bối cảnh người tiêu dùng ngày càng quan tâm đến thực phẩm sạch và minh bạch nguồn gốc, sự hợp tác giữa Công ty Cổ phần Mebi Farm và Công ty TNHH San Hà được xem là bước đi chiến lược nhằm đưa sản phẩm chất lượng cao đến gần hơn với thị trường.",
+        "p_2": "Tại sự kiện chào mừng Ngày Doanh nhân Việt Nam (13/10) do Hiệp hội Ẩm thực TP.HCM tổ chức, hai doanh nghiệp đã chính thức ký kết hợp tác phân phối dòng sản phẩm trứng gà hồng Pinky Egg – sản phẩm được phát triển theo tiêu chuẩn thuần chay, không kháng sinh, không hormone."
+      },
+      "section_2": {
+        "num": "02",
+        "title": "Mở rộng kênh phân phối, khẳng định tiêu chuẩn chất lượng",
+        "p_3": "Theo thỏa thuận hợp tác, Pinky Egg sẽ chính thức có mặt tại hệ thống San Hà Foodstore, mở rộng kênh tiêu thụ cho dòng sản phẩm trứng sạch hướng đến người tiêu dùng hiện đại.",
+        "p_4": "Sản phẩm được sản xuất theo mô hình chuỗi khép kín, áp dụng tiêu chuẩn Nhật Bản và đạt các chứng nhận quốc tế như ISO 22000 và HACCP, bảo đảm chất lượng cũng như an toàn thực phẩm trong toàn bộ quy trình."
+      },
+      "highlight_quote": "“Chúng tôi trân quý cơ hội hợp tác cùng San Hà, khi hai doanh nghiệp cùng chung khát vọng xây dựng một nền thực phẩm sạch, tử tế cho người Việt. Đây không chỉ là việc đưa Pinky Egg vào hệ thống phân phối lớn, mà còn là hành trình lan tỏa giá trị của nông nghiệp minh bạch, nhân văn và bền vững.”",
+      "p_5": "Chia sẻ tại sự kiện, bà Lâm Thúy Ái – Tổng giám đốc Mebi Farm – cho biết việc hợp tác với San Hà không chỉ giúp mở rộng kênh tiêu thụ mà còn góp phần đưa sản phẩm trứng an toàn, có khả năng truy xuất nguồn gốc rõ ràng đến gần hơn với người tiêu dùng.",
+      "p_6": "Theo đại diện doanh nghiệp, mỗi quả trứng Pinky Egg không chỉ là sản phẩm nông nghiệp mà còn là cam kết về chất lượng, sự tử tế và trách nhiệm với sức khỏe cộng đồng.",
+      "p_7": "Sự hợp tác giữa Mebi Farm và San Hà không chỉ dừng lại ở phân phối sản phẩm, mà còn mở ra định hướng phát triển lâu dài trong việc xây dựng hệ sinh thái thực phẩm an toàn, thân thiện với môi trường và đáp ứng xu hướng tiêu dùng mới."
     },
     "blog_10": {
       "title": "Lan Toả Hợp Tác Nâng Tầm Giá Trị Trứng Việt",
-      "description": "Tại Vietstock 2025, Chủ tịch Hiệp hội Gia cầm Việt Nam nhận định trứng Pinky là biểu tượng của nông nghiệp minh bạch, khẳng định vị thế 'siêu thực phẩm' và cam kết chất lượng của Mebi Farm đối với sức khỏe cộng đồng."
+      "description": "Tại Vietstock 2025, Chủ tịch Hiệp hội Gia cầm Việt Nam nhận định trứng Pinky là biểu tượng của nông nghiệp minh bạch, khẳng định vị thế 'siêu thực phẩm' và cam kết chất lượng của Mebi Farm đối với sức khỏe cộng đồng.",
+      "sr_only": "Lan toả hợp tác nâng tầm giá trị trứng Việt",
+      "p_1": "Sáng ngày 9/10, trong khuôn khổ Triển lãm Vietstock 2025, ông Nguyễn Thanh Sơn – Chủ tịch Hiệp hội Gia cầm Việt Nam (VPA) cùng đoàn lãnh đạo Hiệp hội đã tham quan các gian hàng tiêu biểu của ngành chăn nuôi, nhân dịp kỷ niệm Ngày Trứng thế giới (World Egg Day). ",
+      "p_2": "Tại đây, Chủ tịch VPA đặc biệt dành thời gian ghé thăm gian trưng bày trứng Pinky của Mebi Farm – đơn vị tiên phong trong lĩnh vực chăn nuôi gà đẻ trứng công nghệ cao theo mô hình xanh, tuần hoàn và khép kín.",
+      "p_3": "Nhân dịp Ngày Trứng thế giới, ông Nguyễn Thanh Sơn - Chủ tịch Hiệp hội Gia cầm Việt Nam (VPA) cùng đoàn lãnh đạo Hiệp hội đã có chuyến tham quan các gian hàng trọng điểm tại Triển lãm Vietstock 2025 vào sáng ngày 9/10.",
+      "p_4": "Trong hành trình khảo sát các doanh nghiệp đầu ngành, đoàn đã dừng chân tại gian hàng trứng Pinky của Mebi Farm - thương hiệu dẫn đầu xu hướng chăn nuôi gà đẻ trứng công nghệ cao với mô hình xanh tuần hoàn và khép kín.",
+      "section_1": {
+        "num": "01",
+        "title": "TRỨNG LÀ “SIÊU THỰC PHẨM” CẦN ĐƯỢC ĐÁNH GIÁ ĐÚNG VỊ THẾ",
+        "p_5": "Phát biểu tại Vietstock 2025, Chủ tịch Nguyễn Thanh Sơn nhận định: “Chìa khóa cốt lõi để thúc đẩy ngành trứng Việt Nam chính là nâng cao mức tiêu thụ trên đầu người. Trứng không chỉ là nguồn dinh dưỡng tuyệt vời mà còn là thực phẩm an toàn, tiện lợi, phù hợp với mọi lứa tuổi và tầng lớp trong xã hội.”",
+        "p_6": "Theo ông Sơn, mỗi quả trứng thực sự là một “kỳ quan dinh dưỡng tự nhiên” khi hội tụ đầy đủ protein chất lượng cao, các axit amin thiết yếu, vitamin (A, D, E, B12) cùng các khoáng chất như sắt, kẽm và choline – những dưỡng chất vàng cho sự phát triển thể chất lẫn trí tuệ.",
+        "p_7": "Với giá thành hợp lý, trứng sở hữu giá trị dinh dưỡng trên chi phí cao nhất trong nhóm protein động vật, đóng vai trò đặc biệt quan trọng trong khẩu phần ăn của học sinh, người lao động và người cao tuổi.",
+        "p_8": "Chủ tịch VPA cũng nhấn mạnh, khi người tiêu dùng ngày càng khắt khe về sức khỏe, ngành trứng cần chuyển dịch trọng tâm từ sản lượng sang chất lượng – minh bạch – bền vững."
+      },
+      "section_2": {
+        "num": "02",
+        "title": "KHI CÔNG NGHỆ VÀ SỰ TỬ TẾ KIẾN TẠO NÊN NỀN NÔNG NGHIỆP XANH",
+        "p_9": "Ghé thăm không gian trưng bày của Mebi Farm, ông Nguyễn Thanh Sơn cùng đoàn lãnh đạo và khách tham quan đã hoàn toàn bị thuyết phục bởi dòng trứng gà hồng thuần chay Pinky Egg.",
+        "p_10": "Là biểu tượng của lối sống “ăn sạch – sống xanh”, Pinky Egg được kết tinh từ quy trình chăn nuôi nhân văn: đàn gà ăn khẩu phần chay hoàn toàn, uống nước lọc siêu sạch và thư giãn trong không gian chuồng lạnh từ 26 – 28°C. Thành quả là những quả trứng có lòng đỏ dẻo mịn, lòng trắng sánh đặc, mang vị béo thanh tự nhiên và đạt chuẩn an toàn để thưởng thức sống theo phong cách ẩm thực Nhật Bản."
+      },
+      "highlight_quote1": "“Trứng Pinky không chỉ là một sản phẩm, mà là",
+      "highlight_quote2": "đại diện cho xu hướng sản xuất hiện đại và minh bạch.",
+      "highlight_quote3": "Mebi Farm đã chứng minh được rằng nông nghiệp xanh chính là hướng đi tất yếu và chuẩn mực cho ngành gia cầm nước nhà.”",
+      "author": "Chủ tịch Nguyễn Thanh Sơn",
+      "p_11": "Sức mạnh của Mebi Farm nằm ở hệ sinh thái nông trại công nghệ cao rộng hơn 70 ha tại Bình Thuận (Lâm Đồng), quy tụ 1,2 triệu gà đẻ và 400.000 gà hậu bị. Sự kết hợp giữa công nghệ quản lý Nhật Bản, dây chuyền Nabel và hệ thống truy xuất nguồn gốc trực tuyến đã tạo nên một quy trình vận hành hoàn hảo.",
+      "p_12": "Đúng như lời khẳng định của ông Long: “Chúng tôi khát vọng xây dựng Mebi Farm thành một biểu tượng của nông nghiệp tuần hoàn và bền vững. Ở đó, mỗi quả trứng trao đi là một câu chuyện về sự tử tế, đưa công nghệ Việt tự tin vươn tầm thế giới.”",
+      "section_3": {
+        "num": "03",
+        "title": "CÙNG NHAU NÂNG TẦM GIÁ TRỊ TRỨNG VIỆT",
+        "quote_3": "“Sự kết hợp giữa công nghệ tiên tiến và tâm huyết của Mebi Farm sẽ tạo nên một đối tác kiểu mẫu, cùng Hiệp hội chăm sóc sức khỏe và tầm vóc cho thế hệ trẻ Việt Nam”.",
+        "p_13": "Sự xuất hiện của Chủ tịch Nguyễn Thanh Sơn tại gian hàng Mebi Farm chính là lời khẳng định cho tinh thần đổi mới và khát vọng tiên phong của các doanh nghiệp Việt trong việc chuẩn hóa nguồn trứng sạch và minh bạch.",
+        "p_14": "Tại đây, Chủ tịch VPA đã đưa ra lời mời Mebi Farm đồng hành cùng chương trình “Trứng học đường” – một sáng kiến đầy nhân văn nhằm mang nguồn dinh dưỡng vàng từ trứng sạch đến học đường.",
+        "p_15": "Những buổi gặp gỡ và kết nối giữa VPA cùng các doanh nghiệp như Mebi Farm đang trở thành nhịp cầu quan trọng để đẩy mạnh sự phát triển của ngành. Đây là biểu tượng rõ nét cho tinh thần hợp tác, cùng nhau đưa sản phẩm gia cầm Việt vươn tới những tiêu chuẩn cao hơn.",
+        "h3_sub": "Vừa qua, Mebi Farm và San Hà đã chính thức ký kết hợp tác chiến lược trong việc phân phối dòng trứng gà hồng Pinky Egg",
+        "p_16": "Sự bắt tay giữa hai đơn vị uy tín này không chỉ mở rộng kênh tiêu thụ mà còn khẳng định cam kết mang đến nguồn thực phẩm an toàn, có khả năng truy xuất nguồn gốc minh bạch cho người tiêu dùng.",
+        "p_footer": "Sản phẩm Pinky Egg sẽ hiện diện trên toàn hệ thống San Hà Foodstore, mở rộng kênh tiếp cận cho dòng trứng gà thuần chay không kháng sinh, không hormone tăng trưởng. Sản phẩm được sản xuất theo chuỗi khép kín tiêu chuẩn Nhật Bản, đạt chứng nhận ISO 22000 và HACCP."
+      }
     },
     "blog_11": {
       "title": "Mebi Farm Khẳng Định Vị Thế Tiên Phong Trong Quản Lý An Toàn Thực Phẩm Ngành Trứng",
-      "description": "Khám phá chiến lược quản lý ATTP tại Mebi Farm – nơi vận hành hệ thống 1,2 triệu gà đẻ, cung ứng hơn 1 triệu quả trứng sạch chuẩn Nhật Bản mỗi ngày thông qua quy trình khép kín và tự động hóa hoàn toàn."
+      "description": "Khám phá chiến lược quản lý ATTP tại Mebi Farm – nơi vận hành hệ thống 1,2 triệu gà đẻ, cung ứng hơn 1 triệu quả trứng sạch chuẩn Nhật Bản mỗi ngày thông qua quy trình khép kín và tự động hóa hoàn toàn.",
+      "p_1": "TP.HCM, ngày 08/10/2025 - Trong khuôn khổ Triển lãm quốc tế Vietstock 2025, ông Nguyễn Văn Ngà - Phó Tổng Giám đốc Mebi Farm - sẽ có buổi chia sẻ chuyên đề về chủ đề “Quản lý an toàn thực phẩm trong sản xuất trứng” vào lúc 14h00 đến 14h30.",
+      "p_2": "Sự kiện hứa hẹn thu hút sự quan tâm đặc biệt từ giới chuyên môn, các doanh nghiệp và cơ quan quản lý trong ngành chăn nuôi - thực phẩm.",
+      "p_3": "Hiện nay, ông Nguyễn Văn Ngà đang trực tiếp điều hành hệ thống trang trại gà đẻ công nghệ cao Mebi Farm với quy mô lên tới 1,2 triệu con gà đẻ và 400.000 con gà hậu bị. Mỗi ngày, hệ thống cung ứng ra thị trường trung bình hơn 1 triệu quả trứng sạch, đạt tiêu chuẩn Nhật Bản.",
+      "p_4": "Đây là một trong những mô hình chăn nuôi khép kín, tự động hóa toàn diện và có khả năng truy xuất nguồn gốc cùng quy trình kiểm soát chất lượng nghiêm ngặt hàng đầu Việt Nam.",
+      "p_5": "Trong 30 phút chia sẻ, ông Ngà sẽ tập trung vào 4 nội dung cốt lõi về chuỗi quản lý an toàn thực phẩm (ATTP) tại Mebi Farm:",
+      "p_6": "Sự kiện là minh chứng cho cam kết của Mebi Farm trong việc bảo vệ sức khỏe cộng đồng, đồng thời khẳng định vị thế tiên phong thúc đẩy nền nông nghiệp sạch, trách nhiệm và bền vững tại Việt Nam.",
+      "p_7": "Đặc biệt, tại gian hàng trưng bày, khách tham quan sẽ có cơ hội trải nghiệm miễn phí trứng gà thuần chay Pinky Egg. Đây là sản phẩm lần đầu tiên ra mắt tại Vietstock, đánh dấu bước tiến mới trong xu hướng thực phẩm xanh vì sức khỏe và môi trường.",
+      "p_footer": "MEBI FARM HÂN HẠNH ĐÓN TIẾP QUÝ KHÁCH HÀNG VÀ ĐỐI TÁC CÙNG ĐỒNG HÀNH VÌ MỘT NGÀNH CHĂN NUÔI AN TOÀN - BỀN VỮNG!",
+      "core_contents": {
+        "item_1": {
+          "label": "Thế nào là thực phẩm an toàn?",
+          "desc": "Phân tích các yếu tố then chốt và nhận diện các mối nguy trong chuỗi sản xuất nông nghiệp."
+        },
+        "item_2": {
+          "label": "Quản lý ATTP tại nông trại Mebi Farm",
+          "desc": "Giới thiệu quy trình chăn nuôi khép kín công nghệ cao, kiểm soát chặt chẽ từ con giống, thức ăn đến môi trường sống."
+        },
+        "item_3": {
+          "label": "Quản lý ATTP tại nhà máy xử lý và đóng gói trứng",
+          "desc": "Trình bày quy trình thu hoạch, phân loại và đóng gói đạt chuẩn ISO, HACCP cùng các tiêu chí kiểm định nghiêm ngặt."
+        },
+        "item_4": {
+          "label": "Khuyến nghị bảo quản, vận chuyển và sử dụng",
+          "desc": "Hướng dẫn thực tiễn nhằm duy trì chất lượng trứng tối ưu từ nhà máy đến tay người tiêu dùng."
+        }
+      },
+      "event_info": {
+        "heading": "THÔNG TIN VỀ BUỔI CHIA SẺ",
+        "time_label": "Thời gian:",
+        "time_value": "14h00 – 14h30, ngày 08/10/2025",
+        "location_label": "Địa điểm:",
+        "location_value": "Trung tâm Hội chợ và Triển lãm Sài Gòn (SECC) - 799 Nguyễn Văn Linh, P. Tân Phú, Q.7, TP. Hồ Chí Minh",
+        "area_label": "Khu vực:",
+        "area_value": "Nhà A – EGGCELLENT THEATRE, gian hàng A.M14"
+      }
     },
     "blog_12": {
       "title": "Trứng Gà Chăn Nuôi Chất Lượng Cao, Khác Biệt Và An Toàn",
-      "description": "Hành trình 5 năm đi qua 8 quốc gia để tìm lời giải cho quả trứng 'sạch và lành'. Mebi Farm kiến tạo chuẩn mực mới với trứng gà nhân văn: Gà ăn chay, uống nước UF và sống hạnh phúc trong hệ sinh thái 72ha."
+      "description": "Hành trình 5 năm đi qua 8 quốc gia để tìm lời giải cho quả trứng 'sạch và lành'. Mebi Farm kiến tạo chuẩn mực mới với trứng gà nhân văn: Gà ăn chay, uống nước UF và sống hạnh phúc trong hệ sinh thái 72ha.",
+      "p_1": "Bà Lâm Thuý Ái\n Tổng Giám đốc Công ty CP Mebi Farm",
+      "quote_1": "Quy trình chăn nuôi công nghệ cao sẽ tạo ra một quả trứng khác biệt và an toàn",
+      "p_2": "Gặp lại chúng tôi với ánh mắt lấp lánh niềm vui và sự phấn khởi khó tả, bà Lâm Thúy Ái - Tổng Giám đốc Công ty CP Mebi Farm hào hứng \"khoe\" ngay: ",
+      "p_2_highlight": "“Mebi Farm “có trứng” phục vụ người tiêu dùng rồi”.",
+      "p_3": "Nếu biết bà Lâm Thúy Ái từng đau đáu khát vọng xây dựng một trang trại chăn nuôi tuần hoàn công nghệ cao từ hơn 5 năm trước, mới hiểu rằng đây không chỉ đơn thuần là niềm vui, mà còn là niềm tự hào mãnh liệt khi giấc mơ lớn đã trở thành hiện thực.",
+      "p_4": "Trò chuyện cùng bà Lâm Thuý Ái",
+      "p_5": "Tháng trước, khi bàn về vấn nạn thực phẩm bẩn và không rõ nguồn gốc - vấn đề đang gây nhức nhối trong dư luận, bà Ái tâm sự:",
+      "quote_2": "Khi kinh tế phát triển, ý thức người dân ngày càng cao. Nhà sản xuất giờ đây không chỉ cần tạo ra sản phẩm ngon mà còn phải ‘lành’, nghĩa là vừa đảm bảo an toàn, vừa tối ưu hóa giá trị dinh dưỡng cho sức khỏe. Nhận thức rõ điều này, từ gần mười năm trước, tôi đã ấp ủ giấc mơ về một dòng sản phẩm thực sự sạch và lành.",
+      "p_6": "Riêng về trứng, đây là món khoái khẩu mà chồng con tôi có thể ăn mỗi ngày. Thế nhưng, lo ngại trước những lời cảnh báo rằng ăn nhiều trứng có hại cho gan và gây vàng da, tôi thường xuyên ‘càu nhàu’ ngăn cản họ.",
+      "p_7": "Khi không thuyết phục được gia đình, tôi bắt đầu tự đặt câu hỏi: ‘Tại sao ở nước ngoài, trứng được xem là thực phẩm thiết yếu, giàu dinh dưỡng và có thể ăn hằng ngày? Tại sao một người phương Tây tiêu thụ hàng trăm quả trứng mỗi năm, trong khi người Việt chỉ dùng vài chục quả?’.",
+      "p_8": "Hành trình chinh phục ước mơ",
+      "p_9": "Chưa kể, khái niệm trứng sạch, an toàn thực chất còn sâu xa hơn nhiều so với quan niệm trứng gà đẻ tự nhiên là đảm bảo.",
+      "p_10_prefix": "Để giải đáp những thắc mắc đó, năm 2016, tôi đã thực hiện chuyến hành trình qua Mỹ và các quốc gia châu Âu như ",
+      "p_10_highlight": "Ý, Bỉ, Hà Lan, Pháp, Đức, Đan Mạch, cùng Nhật Bản, Đài Loan, Thái Lan, Singapore...",
+      "p_10_suffix": " Chuyến đi giúp tôi tìm hiểu vì sao họ tiêu thụ trứng nhiều đến thế và cách họ làm nông nghiệp để tạo ra những quả trứng vừa dồi dào dinh dưỡng, vừa tuyệt đối an toàn.”",
+      "p_11": "Bà Lâm Thuý Ái có hơn 20 năm kinh nghiệm quản trị Doanh nghiệp",
+      "q_1": "Bà đã học hỏi được gì và triển khai ra sao từ những chuyến đi đó?",
+      "p_12_prefix": "Dù đi nhiều nơi, ",
+      "p_12_highlight": "không phải mô hình nào cũng khiến tôi tâm đắc.",
+      "p_12_suffix": " Tại Ý, họ sấy khô phân gà, nén lại rồi xuất khẩu sang các nước đang phát triển làm phân bón, nhưng cách làm này không làm tôi thấy thuyết phục. Sang Hà Lan, tôi tiếp cận với mô hình nông nghiệp tuần hoàn rất hiện đại, song quy mô đàn gà quá nhỏ nên chưa thực sự phù hợp để học tập.",
+      "p_13_prefix": "Phải đến khi đặt chân tới Nhật Bản, tôi mới thực sự ngỡ ngàng trước một trang trại 2 triệu con nằm ngay giữa lòng thành phố. Họ vận hành theo ",
+      "p_13_highlight": "quy trình khép kín, kiểm soát dịch bệnh nghiêm ngặt",
+      "p_13_suffix": ". Phân gà được xử lý triệt để để bón lúa và rau sạch, sau đó toàn bộ gạo, rau, trứng cùng các sản phẩm chế biến từ trứng được phân phối trực tiếp qua hệ thống cửa hàng riêng. Chứng kiến cảnh họ xay lúa và làm bánh ngay tại trang trại, tôi đã phải thốt lên: “Wow! Đây chính là mô hình tôi hằng tìm kiếm!”",
+      "q_2": "Mọi kế hoạch sau đó có diễn ra suôn sẻ không, thưa bà?",
+      "p_14_prefix": "Trở về nước, tôi quyết tâm xây dựng quy trình chăn nuôi tuần hoàn theo chuẩn Nhật Bản: ",
+      "p_14_highlight": "thiết kế xanh, đáp ứng tiêu chuẩn ESG (Môi trường - Xã hội - Quản trị), vận hành bằng công nghệ quản lý thông minh và khép kín",
+      "p_14_suffix": ". Tôi mong muốn biến Mebi Farm thành một hình mẫu của ngành chăn nuôi gà đẻ an toàn, có truy xuất nguồn gốc, nơi vật nuôi được hưởng phúc lợi và sống hạnh phúc trong một hệ sinh thái bền vững.",
+      "p_15_prefix": "Tất nhiên, thách thức là không nhỏ. Việc vận hành trang trại công nghệ cao ",
+      "p_15_highlight": "đòi hỏi sự đầu tư bài bản",
+      "p_15_suffix": " từ gốc, kiến thức sâu rộng về chăn nuôi, thực phẩm và trên hết là sự kiên định, dám tiên phong đối mặt với rủi ro.",
+      "p_16": "Bà Lâm Thuý Ái tìm hiểu về thiết bị hiện đại",
+      "p_17_prefix": "Khâu đầu tiên là tìm quỹ đất. Tôi may mắn mua được khu đất 72 ha tại Bình Thuận khá nhanh chóng, nhưng thủ tục pháp lý mới là bài toán nan giải. Nếu đứng tên cá nhân thì rất nhanh, nhưng vì muốn xây dựng theo mô hình công ty chăn nuôi chuyên nghiệp của Nhật Bản, tôi phải ",
+      "p_17_highlight": "kiên trì ròng rã suốt 3 năm",
+      "p_17_suffix": " để hoàn tất thủ tục thành lập Công ty CP Mebi Farm và xin cấp phép dự án.",
+      "p_18_prefix": "Tiếp đến là thủ tục xây dựng. Dù khó khăn hơn nhiều so với quy mô hộ gia đình, nhưng chính ",
+      "p_18_highlight": "sự kiên trì và tâm huyết",
+      "p_18_suffix": " của tôi đã thuyết phục được các cấp quản lý tại địa phương.",
+      "p_19": "Đích thân bà đứng ra giới thiệu về sản phẩm cho khách hàng",
+      "p_20_prefix": "Họ đã tận tình hướng dẫn tôi hoàn thiện pháp lý, thậm chí cấp phép quy hoạch 1/500 tương đương một khu công nghiệp. Nhờ đó, Mebi Farm hiện nay ",
+      "p_20_highlight": "có đầy đủ các phân khu chức năng",
+      "p_20_suffix": " của một trang trại chăn nuôi đạt chuẩn quốc tế.",
+      "q_3": "Bà vừa nhắc đến \"phúc lợi sống hạnh phúc\" cho vật nuôi - một khái niệm nghe khá mới mẻ trong ngành chăn nuôi tại Việt Nam, thưa bà?",
+      "p_21": "Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao",
+      "p_22_prefix": "Thực tế, đây không phải khái niệm mới mà đã được các quốc gia tiên tiến áp dụng từ lâu. Tại Mebi Farm, chúng tôi ",
+      "p_22_highlight": "thiết lập riêng một trạm sản xuất thức ăn hoàn chỉnh",
+      "p_22_suffix": " để kiểm soát tuyệt đối chất lượng đầu vào, từ đó đảm bảo hàm lượng dinh dưỡng cao nhất cho từng quả trứng.",
+      "p_23_prefix": "Trên diện tích 70 ha, hệ thống nông trại của chúng tôi ",
+      "p_23_highlight": "nuôi dưỡng 1,2 triệu con gà đẻ và 400.000 con gà hậu bị.",
+      "p_23_suffix": " Toàn bộ hạ tầng từ chuồng trại, hệ thống đóng gói đến xử lý chất thải đều được đầu tư bài bản, đồng bộ với thiết bị từ các tập đoàn hàng đầu thế giới như Hytem, Nabel (Nhật Bản), Big Herdsman (Trung Quốc) và vận hành hoàn toàn bằng công nghệ AI.",
+      "p_24_prefix": "Đàn gà tại đây được sống trong ",
+      "p_24_highlight": "môi trường trong lành, mát mẻ và tận hưởng nguồn dinh dưỡng cao cấp",
+      "p_24_suffix": " : cám tươi sản xuất trong ngày, bắp, đậu nành, cám gạo, cà rốt, hoa vạn thọ, hoa hướng dương và uống nước lọc UF giữ khoáng. Nhờ chế độ ăn giàu axit amin này, lòng đỏ trứng không chỉ có màu vàng ươm đẹp mắt mà còn thơm ngon với chất lượng đồng nhất.",
+      "p_25": "Thăm quan nông trại Mebi Farm",
+      "p_26_prefix": "Đặc biệt, mỗi dãy chuồng đều có khẩu phần dinh dưỡng riêng biệt để tạo ra các dòng sản phẩm chuyên biệt như: trứng Omega, trứng DHA, trứng thảo dược, hay trứng dành riêng cho người tập gym, người tiểu đường... Toàn bộ trứng đều qua ",
+      "p_26_highlight": "hệ thống soi quét tự động để kiểm định chất lượng",
+      "p_26_suffix": ". Chúng tôi cam kết tuyệt đối không sử dụng đạm động vật như bột xương, bột cá hay bột thịt trong chăn nuôi.",
+      "q_4": "Tâm lý người dùng hiện nay thường ít quan tâm đến quy trình mà chủ yếu so sánh về giá thành. Với mức giá cao, bà có lo ngại về đầu ra cho sản phẩm không?",
+      "p_27_prefix": "Đó chính là ",
+      "p_27_highlight": "thách thức lớn nhất của những người làm thực phẩm sạch",
+      "p_27_suffix": ". Hiện tại, trứng Mebi Farm có giá khoảng 7.000 đồng/quả, gần gấp đôi thị trường. Nhiều người khuyên tôi nên hạ giá để dễ bán, nhưng tôi từ chối vì chất lượng không thể đánh đồng qua giá cả.",
+      "p_28": "Trứng gà Pinky Egg",
+      "p_29_prefix": "Khi chưa hiểu hết quy trình khắt khe để ",
+      "p_29_highlight": "tạo ra một sản phẩm ngon, bổ và an toàn,",
+      "p_29_suffix": " người tiêu dùng thường ưu tiên giá rẻ. Nhưng tôi tin khi đã hiểu rõ những giá trị dinh dưỡng và chi phí khổng lồ để “nuôi” ra một quả trứng sạch đúng nghĩa, khách hàng sẽ thay đổi lựa chọn. Thật mâu thuẫn khi một thùng bia hơn 200 ngàn đồng dù không tốt cho sức khỏe vẫn có người sẵn lòng mua, trong khi một chục trứng gà 70 ngàn đồng đầy bổ dưỡng lại khiến nhiều người đắn đo. Một người tiêu dùng thông minh chắc chắn sẽ biết đâu là khoản đầu tư xứng đáng.",
+      "q_5": "Nếu gói gọn về ưu điểm và sự khác biệt lớn nhất giữa trứng gà Mebi Farm với các dòng trứng sạch khác hiện nay, bà sẽ nói gì?",
+      "p_30_prefix": "Ưu điểm vượt trội nhất chính là ",
+      "p_30_highlight": "độ an toàn tuyệt đối",
+      "p_30_suffix": ": khách hàng có thể đập ngay quả trứng sống trộn vào cơm ăn trực tiếp mà không cần nấu chín, vẫn hoàn toàn yên tâm về vệ sinh. Nếu chế biến ốp la, bạn sẽ cảm nhận rõ hương vị thơm bùi đặc trưng, khác biệt hoàn toàn so với trứng thông thường.",
+      "p_31_prefix": "Sau cùng, đó là sự minh bạch. Việc ",
+      "p_31_highlight": "truy xuất nguồn gốc và kiểm soát chất lượng rõ ràng",
+      "p_31_suffix": " giúp người tiêu dùng làm chủ bữa ăn, biết chính xác mình đang nạp gì vào cơ thể để điều chỉnh khẩu phần một cách khoa học nhất.",
+      "q_6": "Nghe tin vui là trứng gà Mebi Farm đã có đơn hàng xuất khẩu nhưng nghe nói bà vẫn muốn ưu tiên cho người dùng trong nước, vì sao?",
+      "p_32_prefix": "Đúng là hiện tại, tôi đã có hai đơn hàng xuất khẩu trứng sang Singapore nhưng mong muốn của tôi làm ra quả trứng ngon nhất phải ",
+      "p_32_highlight": "dành cho người Việt, cho người dân tiêu dùng trong nước",
+      "p_32_suffix": " trước mới tính đến xuất khẩu.",
+      "p_33_part1": "Tư duy này được tôi ý thức từ khi bắt đầu kinh doanh sản xuất thuốc thú y. Khi làm ra sản phẩm tốt Đúng là hiện tại, tôi đã có hai đơn hàng xuất khẩu trứng sang Singapore nhưng mong muốn của tôi làm ra ",
+      "p_33_highlight": "quả trứng ngon nhất phải dành cho người Việt, cho người dân tiêu dùng trong nước",
+      "p_33_part2": " trước mới tính đến xuất khẩu, điều đầu tiên tôi nghĩ đến là phải phân phối và bán cho người dùng  trong nước. Vì không có lý do gì, sản phẩm mình làm tốt nhất, tâm huyết nhất, an toàn nhất mà lại xuất khẩu, trong khi người dân trong nước không được dùng mà phải mua sản phẩm nhập khẩu từ nước ngoài.",
+      "p_34": "Tư duy này xuất phát từ câu chuyện của chồng tôi. Hồi nhỏ, mỗi khi trong vườn có trái cây nào ngon nhất, mẹ chồng tôi đều cất dể dành bán.",
+      "p_35": "Doanh nhân Lâm Thuý Ái",
+      "p_36": "“Mình trồng trọt khổ cực lắm mới có trái ngon, sao mẹ không để cho con cái gia đình ăn mà lại cho ăn những trái dở?”.",
+      "p_37": "Liên tưởng đến người Nhật, họ cũng có quan niệm cái gì ngon nhất, tốt nhất sẽ ưu tiên người tiêu dùng trong nội địa chứ không đem đi xuất khẩu.",
+      "p_38_prefix": "Trong khi tư duy của người Việt hễ hàng hóa, sản phẩm tốt thì sẽ phải xuất khẩu. Đó là lý do tôi ",
+      "p_38_highlight": "luôn chọn cái gì ngon nhất thì dành cho gia đình, nhân viên và người dùng nội địa dùng trước.",
+      "p_39_prefix": "Như rau sạch trong trang trại, nhiều người hỏi sao không bán mà lại cho nhân viên ăn, tôi nói : ",
+      "p_39_highlight": "“Các bạn trẻ bây giờ hay mua hàng ngoại vì tin hàng ngoại tốt hơn”. Khi hỏi nhân viên tại sao thích mau thực phẩm ngoại, các em nói: “Tụi con mua vì nghĩ nó an toàn chất lượng, đảm bảo vệ sinh”.",
+      "p_40_prefix": "Vì thế, tôi muốn nhân viên của tôi phải là người dùng trước, từ đó các em mới cảm nhận và hiểu được ",
+      "p_40_highlight": "một sản phẩm ngon, sạch và lành",
+      "p_40_suffix": " là như thế nào. Từ cảm nhận, an tâm, các em sẽ thấy giá trị của sản phẩm công ty làm ra và cũng sẽ tâm huyết cùng làm với mình. Đây cũng là cách tôi muốn thay đổi tư duy cho thế hệ trẻ “quen mua hàng nội địa và an tâm với hàng nội địa bởi các em chính là ",
+      "p_40_highlight2": "những người tiêu dùng trẻ thông minh của tương lai.",
+      "q_7": "Bà muốn gửi thông điệp gì đến người tiêu dùng thông qua sản phẩm đầy tâm huyết của mình?",
+      "p_41": "Khách hàng hào hứng với dòng sản phẩm Pinky Egg",
+      "p_42_prefix": "Hiện nay, mô hình trang trại Mebi Farm rất ít người làm và làm được vì tốn rất nhiều chi phí lại thu hồi vốn lâu và không ít rủi ro. Chỉ riêng việc “dùng” miếng đất 72 ha tại Bình Thuận tại vị trí đắc địa để làm nông nghiệp đã là không ai làm vì nếu làm du lịch nghỉ dưỡng sẽ có lợi nhuận nhanh, an toàn và ít rủi ro hơn nhiều. Nhưng giấc mơ của tôi là làm ",
+      "p_42_highlight": "thực phẩm sạch cho người dân",
+      "p_42_suffix": " và điều lớn hơn nữa là tôi muốn việc kinh doanh mang lại niềm tự hào cho các con.",
+      "p_43_prefix": "Tôi muốn các con tôi hoặc các bạn trẻ kế thừa trong công ty cảm thấy tự hào vì công việc công ty đang làm mang lại giá trị thật và ý nghĩa. Vì thế, ngoài việc làm đúng pháp luật, pháp lý, ",
+      "p_43_highlight": "trang trại Mebi Farm còn đáp ứng nghiêm ngặt các tiêu chuẩn, quy định về bảo vệ môi trường, ESG, năng lượng tái tạo và phát triển theo quy trình kinh tế tuần hoàn…",
+      "p_44": "Hiện, các bạn trẻ trong công ty đều rất happy và yêu thích công việc của mình. Các em được làm, được xem tận mắt con gà để trứng, nuôi ra sao và hệ thống, quy trình vận hành như thế nào và tôi cũng mong muốn dự án này chạy trơn tru đúng kế hoạch  đặt ra để khẳng định với tất cả mọi người: Làm nông nghiệp, nhất là sản phẩm nông nghiệp phải nhất định như thế.",
+      "p_45_prefix": "Đúng câu slogan của tôi: ",
+      "p_45_highlight": "“Real farm, real foods - Chỉ có Farm thật thì mới có sản phẩm thật”",
+      "p_45_suffix": " và khi chúng tôi đã tâm huyết đầu tư để làm ra một quả trứng đầy trách nhiệm với người dùng thì cũng mong người tiêu dùng đồng cảm, hiểu được giá trị mà chúng tôi mang đến. Hiểu được, đằng sau mỗi quả trứng gà thật và lành là chặng đường rất khó, đầy tâm huyết mà chúng tôi phải kiên trì vượt qua thách thức và hoàn thiện mỗi ngày.",
+      "q_8": "Hỏi thật, bà có cảm thấy vất vả khi lấn sân sang làm nông nghiệp - lĩnh vực mà ai làm cũng nói “rất khổ”?",
+      "quote_3_part1": "Làm nông nghiệp rất vất vả nhưng nếu tìm ra được mô hình và giá trị mang lại cho cộng đồng, tôi cảm thấy rất vui và cuộc sống rất trọn vẹn, ý nghĩa. Sắp tới, tôi còn mong muốn phát triển trang trại thành điểm tham quan du lịch.",
+      "quote_3_part2": "Ở đó, du khách được tham quan trang trại, dạo thăm các vườn cây và rau sạch theo quy trình trang trại khép kín, được xem gà đẻ trứng, được làm bánh và các món ăn từ trứng, rau sạch và thưởng thức sản phẩm tại chỗ. Qua đó, du khách không chỉ được trải nghiệm mà còn hiểu hơn về mô hình làm nông nghiệp trang trại, hiểu hơn về giá trị sản phẩm mình làm ra và mang lại cho cộng đồng.",
+      "thank_you": "Xin cảm ơn bà và chúc dự án phát triển và nhân rộng!"
     },
     "blog_13": {
-      "title": "Trứng Pinky Minh Bạch Từ Nông Trại Đến Bàn Ăn",
-      "description": "Xây dựng niềm tin từ sự minh bạch tuyệt đối, trứng Pinky cho phép người dùng truy xuất nguồn gốc 100% qua mã QR, đảm bảo quy trình sản xuất chuẩn Nhật Bản từ chuồng trại công nghệ cao đến bàn ăn."
+      "title": "Trứng Pinky - Minh bạch từ nông trại đến bàn ăn",
+      "description": "Trong bối cảnh thị trường thực phẩm đang đối mặt với nhiều vấn đề về an toàn và nguồn gốc, trứng Pinky của Mebi Farm ra đời với sứ mệnh mang đến cho người tiêu dùng sự yên tâm tuyệt đối. Điểm khác biệt lớn nhất của Pinky nằm ở sự minh bạch - mỗi quả trứng không chỉ chứa dinh dưỡng thuần khiết mà còn là minh chứng rõ ràng cho quy trình sản xuất chuẩn mực, có thể truy xuất đến từng lô gà đẻ.",
+      "section_title": "Hệ thống chăn nuôi chuẩn mực tại Mebi Farm",
+      "card_1_title": "Thức ăn nguồn gốc thực vật",
+      "card_1_desc": "Tại Mebi Farm, đàn gà được nuôi trong hệ thống chuồng trại công nghệ cao theo tiêu chuẩn Nhật Bản, nhiệt độ và môi trường được kiểm soát nghiêm ngặt.",
+      "card_2_title": "Chuồng trại công nghệ cao",
+      "card_2_desc": "Thức ăn 100% nguồn gốc thực vật, không kháng sinh, không chất cấm.",
+      "card_3_title": "Quy trình giám sát chặt chẽ",
+      "card_3_desc": "Toàn bộ quy trình từ chọn giống, chăm sóc, thu hoạch đến đóng gói đều được giám sát và lưu hồ sơ chi tiết, cho phép người mua tra cứu thông tin sản phẩm qua mã QR in trên bao bì.",
+      "quote": "Minh bạch không chỉ nằm ở khâu sản xuất, mà còn ở cam kết công khai dữ liệu: Mebi Farm thường xuyên công bố kết quả kiểm nghiệm chất lượng, thành phần dinh dưỡng và tình trạng đàn gà trên các kênh truyền thông chính thức. Điều này giúp người tiêu dùng biết rõ họ đang ăn gì, sản phẩm được tạo ra như thế nào và ai là người chịu trách nhiệm.",
+      "p_1": "Nhờ sự minh bạch này, trứng Pinky không chỉ là thực phẩm, mà còn là biểu tượng cho lối sống sạch, trách nhiệm và tôn trọng sức khỏe cộng đồng. Mỗi quả trứng là một câu chuyện rõ ràng từ trang trại đến bàn ăn – để khi thưởng thức, bạn có thể tin tưởng tuyệt đối rằng giá trị dinh dưỡng và an toàn đã được bảo chứng."
     },
     "blog_14": {
       "title": "10 Điểm Khác Biệt Nổi Bật Giữa Trứng Pinky Của Mebi Farm So Với Các Loại Trứng Trên Thị Trường",
-      "description": "Từ quy trình gà ăn chay, uống nước siêu lọc UF đến tiêu chuẩn ăn sống chuẩn Nhật Bản, khám phá 10 lý do khiến trứng Pinky trở thành dòng sản phẩm cao cấp, khác biệt hoàn toàn với trứng thông thường."
+      "description": "Từ quy trình gà ăn chay, uống nước siêu lọc UF đến tiêu chuẩn ăn sống chuẩn Nhật Bản, khám phá 10 lý do khiến trứng Pinky trở thành dòng sản phẩm cao cấp, khác biệt hoàn toàn với trứng thông thường.",
+      "quote": "Không chỉ là trứng sạch, Pinky là dòng trứng được sản xuất theo tiêu chuẩn cao cấp với quy trình nuôi, xử lý và truy xuất khác biệt rõ ràng so với trứng thông thường.",
+      "section_title": "10 điểm khác biệt nổi bật trứng gà Pinky Egg của MEBIFARM",
+      "features": {
+        "item_1": {
+          "title": "Gà được ăn chay, không đạm động vật",
+          "desc": "Nuôi bằng 100% thực vật giúp trứng sạch từ bên trong và an toàn cho sức khỏe."
+        },
+        "item_2": {
+          "title": "Có thể ăn sống theo tiêu chuẩn kiểu Nhật Bản",
+          "desc": "Quy trình sản xuất nghiêm ngặt tạo ra độ tươi sạch vượt trội và an toàn."
+        },
+        "item_3": {
+          "title": "Hướng ESG theo mô hình xanh, sạch và bền vững",
+          "desc": "Mô hình ESG giảm khí thải và xử lý chất thải giúp môi trường chăn nuôi luôn bền vững."
+        },
+        "item_4": {
+          "title": "Nước uống dùng hệ thống UF siêu lọc tinh khiết",
+          "desc": "Hệ thống UF loại bỏ vi khuẩn và giữ khoáng chất giúp tạo ra nguồn trứng tinh khiết."
+        },
+        "item_5": {
+          "title": "Lòng đỏ trứng dẻo, lòng trắng trứng dày và thơm",
+          "desc": "Trứng có màu đẹp không tanh và độ kết dính cao phù hợp cho các món ăn cao cấp."
+        },
+        "item_6": {
+          "title": "Không sử dụng thuốc kháng sinh hay Hormone",
+          "desc": "Quá trình nuôi không thuốc và không tăng trọng đảm bảo tính tự nhiên của trứng."
+        },
+        "item_7": {
+          "title": "Chuồng lạnh theo mô hình khép kín và hiện đại",
+          "desc": "Kiểm soát tốt nhiệt độ và ánh sáng giúp cho ra chất lượng trứng đồng đều."
+        },
+        "item_8": {
+          "title": "Đóng gói và xử lý bằng công nghệ cao cấp Nabel",
+          "desc": "Dây chuyền Nhật Bản giúp làm sạch và soi trứng đảm bảo vệ sinh cao nhất."
+        },
+        "item_9": {
+          "title": "Truy xuất nguồn gốc của hàng hoá rõ ràng theo số hóa",
+          "desc": "Hệ thống số hóa giúp tra cứu chi tiết từ gà mẹ đến ngày đóng gói quả trứng tận tay."
+        },
+        "item_10": {
+          "title": "Phân khúc cao cấp theo tiêu chuẩn chất lượng riêng",
+          "desc": "Tập trung vào giá trị sạch và khác biệt thay vì cạnh tranh giá với trứng truyền thống."
+        }
+      }
     },
     "blog_15": {
       "title": "Mebi Farm Hành Trình Mang Trứng Sạch Đến Mọi Nhà",
-      "description": "Từ trăn trở 'người Việt phải được ăn thực phẩm tốt nhất', Mebi Farm hiện thực hóa sứ mệnh mang trứng sạch công nghệ cao đến mọi gia đình, khẳng định quyền tiếp cận thực phẩm an toàn cho tất cả mọi người."
+      "description": "Bà Lâm Thuý Ái chia sẻ về khát vọng và nỗ lực đưa nguồn dinh dưỡng trọn vẹn từ quả trứng sạch, an toàn, chuẩn xanh đến từng bữa ăn của gia đình Việt.",
+      "quote_1": "“Bởi vì không thể cái gì ngon nhất đều mang đi xuất khẩu, vậy thì người Việt mình ăn cái gì, người thu nhập thấp ăn cái gì.”",
+      "p_1": "Trong Tọa đàm “Vì một tương lai xanh” do đài truyền hình HTV ghi hình và phát sóng trực tiếp, trả lời câu hỏi về vấn đề “Khủng hoảng truyền thông của ngành lương thực, thực phẩm bẩn”. Bà Lâm Thúy Ái - Tổng Giám đốc Mebi Farm có chia sẻ: “Mebi Farm được hình thành từ giấc mơ mang đến thực phẩm sạch, chất lượng cao cho người Việt.",
+      "p_2": "Khi xây dựng Mebi Farm thì tôi chọn ngành gà đẻ trứng vì trứng là 1 thực phẩm hoàn chỉnh nhất dành cho mọi đối tượng. Một sản phẩm như vậy làm sao để sản xuất an toàn, áp dụng công nghệ cao, mang màu xanh của môi trường.",
+      "p_3": "Khao khát 1 điều duy nhất của chúng tôi là làm sao cung cấp thực phẩm sạch cho người Việt của mình. Bởi vì không thể cái gì ngon nhất đều mang đi xuất khẩu vậy thì người Việt mình ăn cái gì, người thu nhập thấp ăn cái gì.”",
+      "quote_2": "“Chọn ngành gà đẻ trứng vì trứng là 1 thực phẩm hoàn chỉnh nhất dành cho mọi đối tượng. Một sản phẩm như vậy làm sao để sản xuất an toàn, áp dụng công nghệ cao, mang màu xanh của môi trường. “",
+      "p_4": "Cùng HTV hành động xanh là “hành trình xanh” nhằm nâng cao ý thức sống xanh trong cộng đồng, sống thân thiện với môi trường, sống bền vững.",
+      "p_5": "Chương trình thúc đẩy và lan tỏa trách nhiệm giữ gìn và bảo vệ môi trường, đồng thời tuyên truyền xu hướng ứng dụng công nghệ xanh trong giải pháp về môi trường; các giải pháp của đất nước về phát triển kinh tế xanh, kinh tế số, kinh tế tuần hoàn; phấn đấu cho mục tiêu NetZero trước 2050 nhằm ứng phó với biến đổi khí hậu toàn cầu."
     },
     "blog_16": {
-      "title": "Mebi Farm Nông Trại Gà Đẻ Trứng Công Nghệ Cao, Xanh Và Sạch Hàng Đầu Việt Nam",
-      "description": "Khám phá siêu nông trại 1.000 tỷ đồng tại Bình Thuận – hệ sinh thái chăn nuôi 70ha vận hành tự động bằng robot, đạt chuẩn Global GAP và ESG, cung ứng 375 triệu quả trứng sạch mỗi năm cho thị trường."
+      "title": "Mebi Farm Nông Trại Gà Đẻ Trứng Công Nghệ Cao Xanh Và Sạch",
+      "description": "Nằm trên diện tích 70ha tại Bình Thuận, Mebi Farm vận hành tổ hợp chăn nuôi gà đẻ 1,2 triệu con khép kín tự động hóa, xử lý phân bằng công nghệ sinh học compost tuần hoàn.",
+      "quote_1": "“Chúng tôi muốn tạo ra một mô hình nông nghiệp sinh thái, tuần hoàn khép kín, không chỉ giúp bảo vệ môi trường cho mình, mà cho cả thế hệ tương lai con cháu về sau.”",
+      "p_1": "Bình Thuận - một vùng đất nắng gió tưởng chừng chỉ phù hợp với cây thanh long và hồ tiêu, nay lại đang chuyển mình từng ngày với mô hình chăn nuôi gà đẻ công nghệ cao, tuần hoàn, không chất thải do Công ty Cổ phần Mebi Farm triển khai.",
+      "p_2": "Toạ lạc trên diện tích hơn 70 hecta tại xã Tân Thắng, tỉnh Bình Thuận, khu chăn nuôi gà đẻ trứng của Mebi Farm không chỉ ấn tượng bởi quy mô, mà còn bởi cách bài trí quy hoạch chuẩn mực, hiện đại và an toàn sinh học tối ưu.",
+      "p_3": "Trong đó, 45 hecta là diện tích xây dựng, phần còn lại được phủ xanh bởi cây cối làm vùng đệm sinh học tạo nên lá phổi xanh điều hòa khí hậu cho cả khu trang trại.",
+      "p_4": "Với sự đầu tư bài bản ngay từ đầu, trang trại được thiết kế với tổng công suất lên đến 1,2 triệu gà đẻ và 400.000 gà hậu bị, được chia thành hai giai đoạn đầu tư, với hơn 1.000 tỷ đồng cho cả hệ sinh thái chăn nuôi khép kín.",
+      "p_5": "Khi vận hành toàn phần, Mebi Farm sẽ cung cấp ra thị trường khoảng hơn 375 triệu quả trứng/năm. Hệ thống chuồng trại được tự động hóa hoàn toàn: từ cho ăn, uống nước, thu gom trứng, xử lý phân - giúp giảm thiểu lao động thủ công và nâng cao hiệu quả kiểm soát chất lượng.",
+      "p_6": "Toàn bộ quy trình vận hành được tuân thủ nghiêm ngặt theo tiêu chuẩn Global GAP, hướng đến mô hình sản xuất tuần hoàn, không phát thải và đáp ứng trọn vẹn các tiêu chí ESG.",
+      "p_7": "Từ nền tảng đó, dự án không chỉ đặt mục tiêu chinh phục người tiêu dùng nội địa mà còn tự tin đáp ứng những yêu cầu khắt khe nhất từ các thị trường xuất khẩu khó tính.",
+      "p_8": "Hằng ngày, gà được cung cấp nguồn thức ăn sản xuất riêng theo công thức Mig Egg 3%. Việc không sử dụng đạm động vật giúp quả trứng luôn tinh khiết và dồi dào dinh dưỡng.",
+      "p_9": "Gà mẹ được chăm sóc trong điều kiện lý tưởng với nhiệt độ luôn duy trì ở mức 26 đến 28 độ C, uống nước siêu lọc UF và được kiểm soát dịch bệnh chặt chẽ trong môi trường sạch.",
+      "p_10": "Điểm khác biệt nằm ở công nghệ xử lý Nabel từ Nhật Bản, giúp loại bỏ hoàn toàn vi khuẩn cả bên trong lẫn bên ngoài, đảm bảo độ tươi ngon lâu dài và an toàn cho người sử dụng.",
+      "p_11": "Bà Lâm Thúy Ái, Tổng giám đốc Mebi Farm, khẳng định: \"Trong suốt quá trình gà đẻ, vận chuyển và đóng gói, toàn bộ đều do robot thực hiện mà không có bàn tay con người chạm vào.\"",
+      "quote_2": "Mebi Farm nâng tầm sản phẩm với công nghệ xử lý trứng của hãng Nabel – Nhật Bản, giúp đảm bảo trứng được tiệt trùng cả bên ngoài lẫn bên trong, bảo quản lâu hơn, an toàn hơn cho người tiêu dùng. Với sự đầu tư bài bản, dự kiến trong tháng 8, những quả trứng đầu tiên mang thương hiệu Pinky Egg ra đời, không chỉ đạt chuẩn an toàn thực phẩm mà còn giàu dinh dưỡng, không sử dụng đạm động vật, phù hợp cho cả trẻ nhỏ, người cao tuổi và người ăn chay.",
+      "p_12": "Với mỗi khu nuôi, Mebi Farm đều bố trí máy xử lý phân com – post công suất lớn. Phân gà sau khi lên men ở nhiệt độ 64 – 70°C trong 7 – 10 ngày sẽ được vi sinh vật phân hủy gần như hoàn toàn, không còn mùi hôi, độ ẩm chỉ còn 25 – 30%. Phân hữu cơ này sau đó được vận chuyển về nhà máy để sản xuất thành các dòng phân bón chất lượng cao phục vụ cho nông nghiệp.",
+      "p_13": "Không chỉ xử lý rác thải, hệ thống còn thu hồi khí amoniac và nhiệt, góp phần giảm phát thải nhà kính và nâng cao hiệu suất xử lý. Đây chính là minh chứng rõ rệt cho nông nghiệp tuần hoàn – nơi không thứ gì bị bỏ đi, mà tất cả đều được tái tạo thành giá trị mới.",
+      "p_14": "Mô hình mà Mebi Farm đang hướng đến không đơn thuần là nơi nuôi gà lấy trứng, mà là một tổ hợp sản xuất nông nghiệp khép kín với các khu chức năng như: khu nuôi gà hậu bị, khu nuôi gà đẻ, nhà máy thức ăn, nhà máy xử lý trứng, khu sản xuất phân bón hữu cơ, nhà ở nhân viên, văn phòng điều hành, và cả dự án điện mặt trời trải trên mái toàn bộ chuồng trại.",
+      "section_title": "PINKY EGG – TRỨNG SẠCH CÔNG NGHỆ NHẬT CHO BÀN ĂN VIỆT",
+      "p_15": "Mebi Farm không chỉ tạo ra sản phẩm trứng Pinky Egg cao cấp, mà còn hướng tới việc trở thành một mắt xích quan trọng trong chuỗi giá trị thực phẩm an toàn, có thể truy xuất nguồn gốc – một xu hướng đang được người tiêu dùng và các thị trường cao cấp quan tâm.",
+      "p_16": "Ở Tân Thắng, nơi từng là vùng quê nghèo khó của tỉnh Bình Thuận, sự hiện diện của Mebi Farm như một “làn gió mới” mang theo việc làm, cơ hội và tri thức. Hàng trăm lao động địa phương được tuyển dụng và đào tạo kỹ thuật nông nghiệp hiện đại, góp phần nâng cao chất lượng nhân lực, đẩy nhanh quá trình xây dựng nông thôn mới kiểu mẫu.",
+      "p_17": "Mô hình của Mebi Farm tại Bình Thuận là minh chứng cho sự kết hợp giữa khoa học – công nghệ – trách nhiệm xã hội trong nông nghiệp.",
+      "p_18": "Đây cũng là một ví dụ điển hình cho cách mà doanh nghiệp TPHCM có thể tiên phong lan tỏa giá trị kinh tế xanh, bền vững ra khắp các vùng nông thôn Việt Nam, góp phần thay đổi diện mạo đất nước từ những điều thiết thực nhất.",
+      "source": "Nguồn báo Khuyến nông"
     },
     "blog_17": {
-      "title": "Điện Mặt Trời Giúp Tiết Kiệm Hàng Tỷ Đồng Sau Khi Đưa Vào Trang Trại Gà",
-      "description": "Mebi Farm hiện thực hóa mô hình trang trại xanh đạt chuẩn ESG với hệ thống điện mặt trời 1.142 kWp, giúp tiết kiệm 3,3 tỷ đồng chi phí vận hành và giảm phát thải 1.500 tấn CO₂ mỗi năm."
+      "title": "Đưa Điện Mặt Trời Vào Trang Trại Gà Tiết Kiệm Hàng Tỷ Đồng",
+      "description": "Trang trại gà đẻ trứng Mebi Farm đưa vào vận hành hệ thống điện mặt trời 1142.7 kWp, giúp tiết kiệm khoảng 3,3 tỷ đồng/năm, giảm phát thải hơn 1.500 tấn CO₂/năm.",
+      "quote_1": "“Trang trại gà đẻ trứng Mebi Farm đưa vào vận hành hệ thống điện mặt trời 1142.7 kWp, giúp tiết kiệm khoảng 3,3 tỷ đồng/năm, giảm phát thải hơn 1.500 tấn CO₂/năm.”",
+      "caption_1": "Hệ thống điện mặt trời áp mái tại trại gà của Mebi Farm – xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận. Ảnh: Mebi Farm.",
+      "p_1": "Tại xã Tân Thắng (huyện Hàm Tân, tỉnh Bình Thuận), Mebi Farm – một trong những trang trại chăn nuôi gà đẻ trứng theo tiêu chuẩn Nhật Bản vừa đưa vào hoạt động hệ thống điện mặt trời có tổng công suất hơn 1142.67 kWp.",
+      "p_2": "Qua đó, không chỉ giúp trang trại chủ động nguồn năng lượng, giảm chi phí vận hành mà còn thể hiện định hướng phát triển bền vững, thân thiện với môi trường mà Mebi Farm đang theo đuổi.",
+      "p_3": "Ông Huỳnh Công Tuấn, Chủ tịch HĐQT Mebi Group cho biết, phát triển nông nghiệp không chỉ dừng ở sản phẩm sạch mà còn phải gắn liền với trách nhiệm bảo vệ môi trường và cộng đồng. Việc đưa điện mặt trời vào vận hành là bước đi chiến lược để xây dựng mô hình trang trại xanh đạt chuẩn ESG quốc tế.",
+      "p_4": "Hệ thống điện mặt trời tại Mebi Farm do DAT Group triển khai, sử dụng 1.857 tấm pin JA Solar 615W và inverter Sungrow, mang lại sản lượng điện ước tính 1.667 MWh mỗi năm. Điều này giúp Mebi Farm tiết kiệm khoảng 3,3 tỷ đồng/năm, giảm phát thải hơn 1.500 tấn CO₂/năm, tương đương trồng mới hơn 38.000 cây xanh, góp phần giảm phát thải carbon, tăng hiệu quả vận hành.",
+      "quote_2": "Giải pháp năng lượng không chỉ là công nghệ mà còn là công cụ để doanh nghiệp nông nghiệp chuyển mình xanh hóa, tiết kiệm chi phí và giảm phát thải bền vững. - Ông Lê Quốc Anh, Phó Tổng Giám đốc DAT Group",
+      "p_5": "Ngay từ khi thành lập, Mebi Farm đã quy hoạch mô hình “trại trong rừng”, xa khu dân cư, có hệ thống xử lý nước tuần hoàn và sử dụng năng lượng tái tạo. Định hướng này giúp trang trại dần tiệm cận các tiêu chuẩn môi trường - xã hội - quản trị (ESG), đồng thời tăng hiệu quả sản xuất, tạo sức cạnh tranh khi hội nhập vào chuỗi giá trị toàn cầu.",
+      "p_6": "Mebi Farm hiện là một trong số ít trang trại tại Bình Thuận tích hợp điện mặt trời quy mô lớn vào hoạt động chăn nuôi. Việc đầu tư bài bản vào năng lượng sạch không chỉ giúp tối ưu vận hành mà còn góp phần lan tỏa xu hướng nông nghiệp thân thiện với môi trường trong kỷ nguyên kinh tế xanh."
     },
     "blog_18": {
-      "title": "Cận Cảnh Khu Chăn Nuôi Hơn 1 Triệu Gà Đẻ Của Mebi Farm",
-      "description": "Khám phá quy trình an toàn sinh học nghiêm ngặt tại siêu trang trại 70ha: Thiết kế đường đi một chiều, hệ thống cách ly 28 ngày và công nghệ nuôi gà hậu bị chuẩn quốc tế với mức đầu tư hơn 1.000 tỷ đồng."
+      "title": "Cận cảnh khu chăn nuôi hơn 1 triệu gà đẻ của Mebi Farm",
+      "description": "Khu chăn nuôi gà đẻ trứng Mebi Farm của Công ty Cổ phần Mebi Farm có tổng diện tích hơn 70 hecta, với diện tích xây dựng khoảng 45 hecta, còn lại là đất trồng cây xanh làm vùng đệm an toàn sinh học.",
+      "p_1": "Khu chăn nuôi gà đẻ trứng Mebi Farm của Công ty Cổ phần Mebi Farm có tổng diện tích hơn 70 hecta, với diện tích xây dựng khoảng 45 hecta, còn lại là đất trồng cây xanh làm vùng đệm an toàn sinh học.",
+      "p_2": "Quy mô thiết kế của khu chăn nuôi là 1.200.000 gà đẻ và 400.000 gà hậu bị, được chia làm 2 giai đoạn; giai đoạn 1: 600.000 gà đẻ, 200.000 gà hậu bị; giai đoạn 2 với 600.000 gà đẻ, 200.000 gà hậu bị. Khu chăn nuôi có khả năng sản xuất hơn 375 triệu trứng/năm. Tổng mức đầu tư dự án trong 2 giai đoạn là hơn 1.000 tỷ đồng.",
+      "caption_1": "Bên ngoài khu chăn nuôi gà hậu bị của Mebi Farm",
+      "p_3": "Quy hoạch tổng thể của khu chăn nuôi gà đẻ Mebi Farm gồm các khu chức năng như sau: Khu văn phòng và nhà ở nhân viên; khu chăn nuôi gà hậu bị; khu chăn nuôi gà đẻ; nhà máy thức ăn; nhà máy đóng gói trứng; khu sản xuất phân bón hữu cơ; dự án điện mặt trời, panel sẽ được lắp đặt trên mái tất cả các nhà xưởng. Tất cả đều được thiết kế đường đi một chiều đảm bảo an toàn sinh học.",
+      "caption_2": "Khu chăn nuôi gà đẻ trứng Mebi Farm được đầu tư đồng bộ, hiện đại",
+      "section_1_title": "Khu chăn nuôi gà hậu bị",
+      "p_4": "Cụ thể, với khu chăn nuôi gà hậu bị sẽ nuôi gà con từ 1 ngày tuổi đến khi đạt 17 tuần tuổi sẽ chuyển sang nuôi gà đẻ. Gà được ăn 04 loại khẩu phần dinh dưỡng khác nhau. Nước uống và nước làm mát được lọc hoàn khoáng UF; thực hiện trung bình 25 chủng vắc xin.",
+      "caption_3": "Khu lọc hoàn khoáng bên trong trại gà hậu bị",
+      "quote": "An toàn sinh học tại khu chăn nuôi được đảm bảo chặt chẽ: Vệ sinh phun khử trùng và cách ly nhà sẵn sàng trước khi vào gà ít nhất 28 ngày; thực hành cùng vào cùng ra; vệ sinh khử trùng lối đi, trong nhà, vật tư trước khi nhập vào khu nuôi. Y phục, giày dép bên ngoài được thay ra và để lại bên ngoài nhà tắm khử trùng. Sau khi tắm khử trùng phải mặc y phục và giày dép trong khu nuôi theo quy định. Nhân viên của nhà máy tuyệt đối không được tự ý qua lại nhà nọ và nhà kia.",
+      "section_2_title": "Khu chăn nuôi gà hậu bị áp dụng công nghệ mới:",
+      "p_5": "Hệ thống bơm chủ động cấp oxy tươi đến từng ô chuồng; hệ thống phòng ngừa rủi ro 2 cấp: khi điện cúp đột ngột, trong vòng 60 giây hệ thống cửa sổ sẽ tự động bật mở (giúp gà không bị ngạt do thiếu oxy) và tự động đóng khi có điện trở lại.",
+      "p_6": "Hệ thống cảm biến đo đếm, ghi nhận và báo cáo tình trạng lượng thức ăn và nước uống mà gà tiêu thụ hàng ngày và báo cáo các chỉ số môi trường như tốc độ gió, nhiệt độ, ẩm độ và tự động hiệu chỉnh bằng hệ thống quạt thông gió và cooling pad.",
+      "caption_4": "Hệ thống chuồng trại hiện đại, tự động",
+      "section_3_title": "Khu chăn nuôi gà đẻ",
+      "p_7": "Thiết kế mỗi nhà gà đẻ có diện tích 19.54m *112m, 02 phòng mỗi phòng có 06 dãy 6 tầng. Khu nhà thiết kế đủ sức tải để lắp đặt hệ thống panel cho dự án điện mặt trời. Công suất mỗi nhà nuôi là 100.000 con.",
+      "caption_5": "Bà Lâm Thúy Ái (mặc áo dài) giới thiệu cho khách tham quan về hệ thống máy móc bên trong trang trại",
+      "p_8": "Trang trại sử dụng hệ thống làm mát bằng tấm cooling pad và quạt hút công suất lớn, duy trì nhiệt độ ổn định từ 26 đến 28 độ C. Vỏ silo chứa thức ăn cũng được mạ hợp kim cao cấp để chống nắng nóng tối ưu.",
+      "p_9": "Hệ thống phòng ngừa rủi ro hai cấp đảm bảo an toàn tuyệt đối; khi cúp điện, cửa sổ sẽ tự động mở trong 60 giây để cung cấp oxy và tự đóng lại khi có điện. Mọi chỉ số về tiêu thụ thức ăn, nước uống đều được cảm biến ghi lại.",
+      "p_10": "Quy trình chăm sóc được hỗ trợ bởi hệ thống cấp thức ăn, nước uống và băng tải cào phân bán tự động. Các dãy lồng còn trang bị thêm quạt phẩy giúp tăng cường thông gió, tạo môi trường sống thông thoáng nhất cho đàn gà.",
+      "p_11": "Các cảm biến hiện đại liên tục đo đếm và báo cáo chính xác tốc độ gió, nhiệt độ cùng độ ẩm môi trường. Hệ thống sẽ tự động hiệu chỉnh các thiết bị thông gió để duy trì điều kiện chăn nuôi lý tưởng nhất một cách hoàn toàn tự động.",
+      "section_4_title": "Hệ thống băng tải trứng",
+      "p_12": "Tích hợp hệ thống cảm biến đo đếm, ghi nhận và báo cáo sản lượng trứng từng dãy chuồng. Hệ thống băng tải chuyền trứng về nhà máy 02 lần/1 ngày.",
+      "caption_6": "Hệ thống băng tải trứng",
+      "caption_7": "Bảng điều khiển điều chỉnh độ sáng thông minh tại chuồng gà đẻ",
+      "section_5_title": "Hệ thống xử lý phân",
+      "p_13": "Với mỗi khu chăn nuôi gà hậu bị, đẻ đều có khu xử lí phân riêng. Cụ thể, máy compost xử lý phân gà khu hậu bị có thiết kế: Sức chứa 120m3/1 máy, phục vụ 4 nhà hậu bị.",
+      "p_14": "Máy compost xử lý phân gà đẻ có sức chứa 145m3/1 máy. Mỗi máy phục vụ 01 nhà đẻ. Kết cấu thành vách máy bằng thép không gỉ, độ bền 25 năm.",
+      "p_15": "Hệ thống quạt đảo nhằm giúp oxy và nhiệt được trộn đều giúp quá trình lên men phân gà được hoàn hảo.",
+      "p_16": "Hệ thống xử lý khí amoniac hoàn lưu nhiệt vào trong lòng máy (duy trì nhiệt giúp lên men phân được hoàn hảo).",
+      "caption_8": "Hệ thống xử lý phân của khu gà đẻ",
+      "p_17": "Quá trình lên men: Nhiệt độ bên trong lên tới 64-70 độ C, sau 7-10 ngày lên men, kể từ khi nhập liệu, phân gà tươi 70% được vi sinh vật phân hủy hoàn toàn thành phân hữu cơ hoai và không còn mùi hôi (độ ẩm 25-30%).",
+      "p_18": "Trình tự hàng ngày mở cửa xả (bên dưới) để lấy phân hữu cơ đã ủ ra trước, sau đó mới nhập liệu (phân gà tươi) vào cửa máy (bên trên).",
+      "p_19": "Phân hữu cơ đã ủ, được xe tải chuyển về nhà máy để sản xuất các loại phân bón khác nhau (dạng bột, dạng viên với nhiều công thức cho nhiều loại cây khác nhau).",
+      "caption_9": "Khu chăn nuôi gà đẻ được lắp đặt điện mặt trời áp mái",
+      "caption_10": "Một góc xanh tại khu chăn nuôi gà đẻ Mebi Farm"
     },
     "blog_19": {
-      "title": "Mebi Farm Khánh Thành Khu Chăn Nuôi Gà Đẻ Trứng Công Nghệ Cao",
-      "description": "Khánh thành siêu dự án 70ha tại Bình Thuận, đánh dấu bước tiến mới của Mebi Farm trong việc vận hành chuỗi sản xuất khép kín tự động và ứng dụng công nghệ COMPO Nhật Bản vào nông nghiệp tuần hoàn."
+      "title": "Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao",
+      "description": "Ngày 17-1, Công ty cổ phần Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận.",
+      "quote_1": "Ngày 17-1, Công ty cổ phần Mebi Farm khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận.",
+      "p_1": "Khu chăn nuôi gà đẻ trứng công nghệ cao được khởi công từ năm 2021, trên diện tích hơn 70 ha, được quy hoạch bài bản, đồng bộ từ hệ thống giao thông, xử lý nước thải, xử lý môi trường, đến điện năng lượng tái tạo, bảo đảm đáp ứng các tiêu chuẩn xanh và ESG (Môi trường – Xã hội – Quản lý vận hành) mới nhất.",
+      "quote_2": "Mục tiêu của dự án là hướng tới việc cung cấp những quả trứng đạt tiêu chuẩn cao nhất về dinh dưỡng, an toàn và truy xuất nguồn gốc. - Ông Huỳnh Công Tuấn, Chủ tịch HĐQT Mebi Farm.",
+      "p_2": "Dự án được Mebi Farm đầu tư với quy mô 1,2 triệu gà đẻ trứng và 400.000 gà hậu bị, ứng dụng công nghệ cao. Hệ thống chuồng gà được thiết kế và vận hành hoàn toàn tự động, kết nối đồng bộ với các hệ thống công năng khác, tạo nên chuỗi sản xuất khép kín và sản phẩm chất lượng cao. Toàn bộ quy trình được truy xuất nguồn gốc chặt chẽ, từ nguyên liệu đầu vào đến khâu hoàn thiện sản phẩm.",
+      "p_3": "Khu vực chăn nuôi gồm 2 khu riêng biệt: khu nuôi gà mái giai đoạn hậu bị và khu nuôi gà giai đoạn đẻ trứng thương phẩm. Ngoài ra, một khu sơ chế, phân loại và đóng gói trứng được trang bị hệ thống máy móc tự động, kết nối liên hoàn với khu chuồng gà. Hệ thống thu gom phân tự động chuyển phân gà tươi thành phân hữu cơ theo công nghệ COMPO Nhật Bản.",
+      "p_4": "Sau lễ khánh thành, khu chăn nuôi sẽ được khử trùng trước khi đón gà hậu bị 1 ngày tuổi. “Trong hơn 4 tháng, những quả trứng đầu tiên sẽ đến tay người tiêu dùng. Đây là khởi đầu cho hành trình thực phẩm sạch, an toàn của Mebi Farm” – ông Tuấn giới thiệu."
     },
     "blog_20": {
-      "title": "Trang Trại Nuôi Gà Mái Đẻ Trứng Mebi Farm Công Nghệ Nhật Bản Bắt Đầu Hoàn Thiện",
-      "description": "Mebi Farm hoàn thiện lắp đặt hệ thống thiết bị từ các tập đoàn hàng đầu Nhật Bản (Hytem, Chubu Ecotec, NABEL), hiện thực hóa mô hình tự động hóa 100% cho trang trại 1,2 triệu gà đẻ tại Bình Thuận."
+      "title": "Trang Trại Nuôi Gà Đẻ Trứng Mebi Farm Công Nghệ Nhật Bản Hoàn Thiện",
+      "description": "Vào ngày 17-1, Công ty Cổ phần Mebi Farm đã long trọng tổ chức lễ khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận. Đây là một cột mốc quan trọng, đánh dấu bước tiến mới của doanh nghiệp trong lĩnh vực nông nghiệp hiện đại.",
+      "quote_1": "Vào ngày 17-1, Công ty Cổ phần Mebi Farm đã long trọng tổ chức lễ khánh thành khu chăn nuôi gà đẻ trứng công nghệ cao tại thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận. Đây là một cột mốc quan trọng, đánh dấu bước tiến mới của doanh nghiệp trong lĩnh vực nông nghiệp hiện đại.",
+      "section_1_title": "Công nghệ Nhật Bản và quy trình tự động hóa toàn diện",
+      "p_1": "Dự án gây ấn tượng mạnh mẽ khi sở hữu dây chuyền công nghệ Nhật Bản hoàn toàn tự động. Trước đó, từ cuối tháng 5-2023, Công ty Cổ phần Mebi Farm đã bắt đầu triển khai lắp dựng và từng bước hoàn thiện trang trại gà đẻ trực thuộc Khu Chăn nuôi công nghệ cao Mebi Farm Bình Thuận để kịp đi vào vận hành đúng tiến độ.",
+      "section_2_title": "TỔNG QUAN DỰ ÁN",
+      "stat_1_val": "1,2 Triệu+",
+      "stat_1_lbl": "Gà đẻ trứng",
+      "stat_2_val": "400 Ngàn+",
+      "stat_2_lbl": "Gà hậu bị",
+      "stat_3_val": "70 Hecta",
+      "stat_3_lbl": "Tổng diện tích",
+      "list_title": "Trang thiết bị máy móc công nghệ Nhật Bản",
+      "list_item_1": "Hytem: Hệ thống chuồng trại và thiết bị quản lý thông minh",
+      "list_item_2": "Chubu Ecotec: Hệ thống xử lý, chuyển hóa chất thải, kiểm soát môi trường và tuần hoàn kinh tế.",
+      "list_item_3": "NABEL: Xử lý vệ sinh, kiểm định chất lượng, phân loại và đóng gói",
+      "caption_1": "Dự án có tổng diện tích 70 hecta, nằm tại xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận",
+      "quote_2": "Trang trại được đầu tư bài bản theo mô hình công nghệ cao với hệ thống chuồng trại thiết kế tự động hóa hoàn toàn. Sự kết nối đồng bộ giữa các hệ thống công năng đã tạo nên một chuỗi chăn nuôi và sản xuất theo quy trình khép kín, đảm bảo cung ứng ra thị trường những sản phẩm chất lượng vượt trội. Mọi công đoạn, từ kiểm soát nguồn nguyên liệu đầu vào cho đến khâu hoàn thiện sản phẩm đầu ra, đều được giám sát một cách nghiêm ngặt.",
+      "section_3_title": "Công nghệ Nhật Bản tự động hóa toàn bộ",
+      "card_1_title": "Chăm sóc gà theo hệ thống tự động",
+      "card_1_desc": "Hệ thống chuồng gà được vận hành hoàn toàn tự động, kết nối đồng bộ với các công năng khác nhằm tạo nên chuỗi chăn nuôi và sản xuất theo một quy trình khép kín hiện đại.",
+      "card_2_title": "Thu gom và xử lý phân tự động",
+      "card_2_desc": "Trang bị hệ thống thu gom và xử lý phân gà tươi thành phân hữu cơ thành phẩm, đảm bảo tuân thủ nghiêm ngặt các quy trình và tiêu chuẩn công nghệ COMPO tiên tiến từ Nhật Bản.",
+      "card_3_title": "Quản lý dễ dàng qua phần mềm",
+      "card_3_desc": "Khu vực sơ chế và phân loại được trang bị hệ thống máy xử lý trứng kết nối liên hoàn trực tiếp với cụm nhà gà đẻ thương phẩm, giúp tối ưu hóa năng suất và chất lượng đầu ra.",
+      "section_4_title": "Trang trại theo tiêu chí nông nghiệp tuần hoàn",
+      "p_2": "Đặc biệt, trang trại được xây dựng dựa trên các tiêu chí nông nghiệp tuần hoàn. Chia sẻ về tâm huyết này, ông Nguyễn Văn Ngà – Cố vấn chiến lược Mebi Group cho biết:",
+      "p_3": "\"Để thực hiện dự án này, chúng tôi đã tham quan và học hỏi tại rất nhiều quốc gia trên thế giới. Sau quá trình so sánh, đối chiếu, chúng tôi quyết định lựa chọn công nghệ của Nhật Bản – hệ thống tiên tiến nhất và đặc biệt phù hợp với môi trường nóng ẩm tại Việt Nam. Mọi hoạt động từ cho ăn, cho uống đến dọn vệ sinh đều được kiểm soát bằng phần mềm trên ứng dụng điện thoại. Nhờ đó, người quản lý có thể theo dõi và can thiệp vào vận hành hệ thống tự động tại bất cứ đâu trên thế giới.\"",
+      "p_4": "Về quy mô, Khu Chăn nuôi công nghệ cao Mebi Farm Bình Thuận được phân chia thành hai khu vực tổ chức riêng biệt: khu nuôi gà mái giai đoạn hậu bị và khu nuôi gà giai đoạn đẻ trứng thương phẩm. Việc phân tách này giúp tối ưu hóa quy trình chăm sóc và quản lý sức khỏe đàn gia cầm.",
+      "box_title": "Chăn nuôi công nghệ cao Mebi Farm Bình Thuận gồm hai khu tổ chức riêng biệt",
+      "box_item_1": "Khu nuôi gà mái giai đoạn hậu bị",
+      "box_item_2": "Gà trong giai đoạn đẻ trứng",
+      "caption_2": "Trang trại theo tiêu chí nông nghiệp tuần hoàn",
+      "quote_3": "Đây là dự án nông nghiệp tuần hoàn tiêu biểu, đáp ứng đầy đủ các tiêu chuẩn quốc tế về nông nghiệp sạch và xanh. Sau khi hoàn thành, dự án không chỉ trở thành một trong những mô hình ứng dụng công nghệ cao hiện đại bậc nhất Việt Nam và khu vực Đông Nam Á, mà còn giải quyết triệt để bài toán môi trường. Đáng chú ý, nguồn phân hữu cơ thu được còn được chuyển hóa thành nguồn thu chính, khẳng định giá trị bền vững của dự án.",
+      "quote_3_author": "Theo ông Huỳnh Công Tuấn – Chủ tịch HĐQT Mebi Farm",
+      "p_5": "Dự kiến trong năm 2024, Mebi Farm sẽ chính thức đưa những lô trứng gà đạt tiêu chuẩn Nhật Bản lên kệ tại các hệ thống siêu thị, mang đến sự lựa chọn an toàn và chất lượng cho người tiêu dùng Việt Nam."
     },
     "blog_21": {
-      "title": "Khởi Công Xây Dựng Trạm Trộn Thức Ăn Chăn Nuôi Mebi Farm",
-      "description": "Khởi công trạm trộn thức ăn 10.000m² tại Bình Thuận – mắt xích chiến lược giúp Mebi Farm chủ động kiểm soát 100% nguồn dinh dưỡng sạch, đảm bảo chất lượng cho hệ thống 1,2 triệu gà đẻ trứng."
+      "title": "Khởi công xây dựng trạm trộn thức ăn chăn nuôi Mebi Farm",
+      "description": "Bình Thuận, ngày 22/12 - Công ty CP Mebi Farm đã chính thức khởi công xây dựng Trạm trộn thức ăn chăn nuôi tại Khu chăn nuôi gà đẻ trứng công nghệ cao Mebi Farm (xã Tân Thắng, huyện Hàm Tân, Bình Thuận). Đây là hạng mục then chốt trong hệ sinh thái của Mebi Farm, đóng vai trò quyết định trực tiếp đến chất lượng và giá trị dinh dưỡng của sản phẩm trứng đầu ra.",
+      "p_1": "Bình Thuận, ngày 22/12 - Công ty CP Mebi Farm đã chính thức khởi công xây dựng Trạm trộn thức ăn chăn nuôi tại Khu chăn nuôi gà đẻ trứng công nghệ cao Mebi Farm (xã Tân Thắng, huyện Hàm Tân, Bình Thuận). Đây là hạng mục then chốt trong hệ sinh thái của Mebi Farm, đóng vai trò quyết định trực tiếp đến chất lượng và giá trị dinh dưỡng của sản phẩm trứng đầu ra.",
+      "p_2": "Trạm trộn có quy mô diện tích hơn 10.000 m2, được triển khai bởi các nhà thầu uy tín bao gồm Mekocons, Vietcotek và Công ty Thép Nguyên Khang.",
+      "p_3": "Công trình được thiết kế nhằm đáp ứng năng suất cung cấp thức ăn tối ưu cho đàn gà quy mô lớn, lên tới 1,2 triệu con gà đẻ và 400.000 con gà hậu bị.",
+      "section_title": "Quy mô đầu tư cho một hệ thống vận hành lớn",
+      "stat_1_val": "10.000m²",
+      "stat_1_lbl": "Diện tích trạm trộn",
+      "stat_2_val": "1,2 Triệu+",
+      "stat_2_lbl": "Gà đẻ trứng",
+      "stat_3_val": "400.000+",
+      "stat_3_lbl": "Gà hậu bị",
+      "stat_4_val": "197 Triệu+",
+      "stat_4_lbl": "Quả trứng mỗi năm",
+      "stat_5_val": "120.000+",
+      "stat_5_lbl": "Quả trứng mỗi giờ",
+      "stat_6_val": "7.300 Tấn",
+      "stat_6_lbl": "Phân hữu cơ mỗi năm",
+      "quote": "Trang trại Mebi Farm được đầu tư bài bản theo mô hình nông nghiệp thông minh. Hệ thống chuồng trại vận hành hoàn toàn tự động, kết nối đồng bộ với các phân khu công năng khác để tạo nên một chuỗi sản xuất khép kín. Quy trình này cho phép kiểm soát nghiêm ngặt từ nguồn nguyên liệu đầu vào cho đến khâu hoàn thiện thành phẩm cuối cùng.",
+      "p_4": "Đặc biệt, việc đưa trạm trộn vào vận hành sẽ giúp Mebi Farm chủ động xây dựng các công thức dinh dưỡng chuyên biệt, từ đó tạo ra danh mục sản phẩm đa dạng như: trứng gà Omega-3, DHA, trứng thảo dược, hay các dòng trứng dành riêng cho trẻ em và người chơi thể thao. Quan trọng hơn hết, trạm trộn giúp đảm bảo tiêu chuẩn vàng cho sản phẩm: không kháng sinh, không hormone tăng trưởng và tuyệt đối không chất cấm, mang lại sự an tâm tuyệt đối cho người tiêu dùng.",
+      "quote_author": "Theo ông Huỳnh Công Tuấn – Chủ tịch HĐQT Mebi Farm"
     }
   },
   "blogs_nutrition": {
@@ -690,5 +1174,19 @@
   },
   "common": {
     "back_button": "Quay về danh sách bài viết"
+  },
+  "months": {
+    "m1": "Tháng 1",
+    "m2": "Tháng 2",
+    "m3": "Tháng 3",
+    "m4": "Tháng 4",
+    "m5": "Tháng 5",
+    "m6": "Tháng 6",
+    "m7": "Tháng 7",
+    "m8": "Tháng 8",
+    "m9": "Tháng 9",
+    "m10": "Tháng 10",
+    "m11": "Tháng 11",
+    "m12": "Tháng 12"
   }
 }

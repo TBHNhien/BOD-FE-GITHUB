@@ -19,7 +19,6 @@
     "intro_mbf": "Introducing Mebi Farm",
     "construction_journey": "THE JOURNEY TO BUILDING DREAMS",
     "pinky_egg": "PINKY EGGS",
-
     "title_dream": "The Origin of a Dream",
     "dream_content1": "Mebi Farm was born from a dream to provide clean, high-quality food for the Vietnamese people. We chose to start with laying hens—a complete, nutritious food source suitable for everyone. Born from a concern: Why is the best produce always reserved for export, while Vietnamese people—especially those with low incomes—have limited access? Mebi Farm was established to change that, with the aspiration to build an ethical agriculture for community health.",
     "dream_content2": "Building on over 21 years of experience in the veterinary and aquaculture industry, Mebipha Production and Trading Co., Ltd. officially launched the Mebi Farm project on March 8, 2017. The farm is built as a modern ecological urban farm model, applying Japanese standards and a closed-loop farming process, creating a complete value chain for Pinky Egg products—5.0 standard: clean, safe, and full of dedication.",
@@ -34,14 +33,12 @@
     "target_label": "Our Goal",
     "target_content1": "Mebi Farm aims to reach an output of",
     "target_content2": "375,000,000 high-quality eggs per year by December 31, 2030.",
-
     "title_production1": "Closed-Loop\nProduction Process",
     "title_production2": "Production Process",
     "production_desc": "The entire process is strictly managed using high technology, ensuring continuity, consistency, and the ultimate quality of the final product.",
     "step_1": "Control of feed and water sources",
     "step_2": "Control of the farming process",
     "step_3": "Control of the packaging process",
-
     "title_pipeline": "Breeding Process",
     "pipeline_label1": "Hens",
     "pipeline_label2": "Food & water",
@@ -105,13 +102,11 @@
     "mebi_egg": {
       "egg_part_1": "Mebi Egg 5.0 Products",
       "egg_part_2": "Mebi Egg 5.0 standards are defined by three core aspects",
-
       "title1": "Food Quality",
       "span1": "Freshest Eggs",
       "description1": "Processing and packaging occur on the same day the eggs are laid to ensure maximum freshness.",
       "span2": "Safety and Transparency",
       "description2": "GAP traceability - Every egg is strictly monitored from its origin to the consumer; no antibiotic residues, no prohibited substances, and no growth hormones.",
-
       "title2": "Social Responsibility",
       "span3": "For the Environment",
       "description3": "We build eco-friendly farming models using clean technology to minimize impact and protect the surrounding ecosystem.",
@@ -121,7 +116,6 @@
       "description5": "We provide clean, nutrient-rich eggs that meet export standards at reasonable prices, making high-quality food accessible to Vietnamese people.",
       "span6": "For Shareholders",
       "description6": "Mebi Farm focuses on sustainable growth, financial transparency, and operational efficiency to deliver stable, long-term value and enhance brand equity.",
-
       "title3": "Science & Technology",
       "span7": "Advanced Technology Application",
       "description7": "Integrating IT into livestock management, production monitoring, and automated, high-precision quality control.",
@@ -147,6 +141,29 @@
     "blog_1": {
       "title": "The Egg of Kindness",
       "description": "[Excerpt from TheLEADER]\n Ms. Lam Thuy Ai, CEO of Mebi Farm, leads with the kindness of a mother caring for her family's meals.",
+      "quote_1": "“I think women have a natural advantage of always placing safety and kindness before thinking about scale. With Pinky Egg, we do not chase sheer output. Empathy with consumers helps us understand: Clean food must be a standard, not a privilege.”",
+      "p_1": "The marketplace is usually a place of cold and rational decisions, but for Mrs. Lam Thuy Ai, corporate management is a delicate intersection of a \"skeleton\" of principles and a \"heart\" of empathy.",
+      "p_2": "At Mebi Farm, operational standards are always pushed to the most stringent levels: from the flock's nutritional ration, the farming environment, to the egg processing and transparent traceability systems. That is the part of iron discipline and unchanging principles that the business persistently pursues.",
+      "p_3": "Yet, behind that layer of strict procedures are very \"human\" concerns: Can consumers place their complete trust in this egg? And how to create a quality product that our own family wants to enjoy every day?",
+      "section_1_title": "When the “skeleton” of discipline\nis run by a “heart”",
+      "p_4": "Mebi Farm affirms its position with the Pinky Egg brand - a vegetarian egg line, a health and environmentally friendly food solution. Here, the laying hens are raised with a diet completely free of animal protein, antibiotics, and growth hormones, in a modern closed housing system imported directly from Japan and China.",
+      "p_5": "After harvesting, eggs undergo UV disinfection, automated grading, and strict periodic testing. This systematic investment is to ensure that each product, when reaching customers, fully meets international food safety standards.",
+      "p_6": "Amidst the “whirlwind” of the market economy, when many young businesses are caught up in the pressure of rapid growth and forget their core values, Mrs. Ai remains steadfast in her own direction. Faced with the choice between lowering standards to reduce costs or expanding scale at all costs, she chose the hard path: Prioritizing keeping standards before thinking about growing big.",
+      "quote_2": "“Determine clearly what you will never compromise on. That is your identity.”",
+      "quote_2_prefix": "That is also the reason why the female entrepreneur always gives sincere advice to young startups: ",
+      "p_7": "That steadfastness stems from her deep admiration for Vietnamese women - who silently and meticulously care for each family meal. For her, success is not just measured in sales numbers, but manifests in the moment consumers see the pink Pinky Egg and feel completely at peace when placing it on the table for their children.",
+      "section_2_title": "“Balance” means knowing\nhow to prioritize each phase",
+      "p_8": "Like many other female leaders, Mrs. Lam Thuy Ai does not believe in a state of “absolute balance” between work and family. Instead of struggling to make everything perfect in a forced way, she chooses to calmly accept prioritization by stage: there are times when the business needs her more, and times when family is the number one priority.",
+      "p_9": "Whenever the market fluctuates, she returns to the farm. Looking at the eggs produced from a transparent process, she regains strategic clarity. For her, agriculture has taught that sustainable values always need time to “ripen”.",
+      "p_10": "“We need wisdom to manage, courage to face competition, and kindness not to lose the reason why we started,” she shared.",
+      "p_11": "With years of experience in management, especially in the agricultural food sector, Mrs. Ai affirms that consumer trust is the greatest asset of a business.",
+      "p_12": "She concluded: “Believe that kind choices will create value. For me, the belief that each product made is contributing to making life better is always the guiding compass that never changes”.",
+      "thank_you": "Thank you, ma'am!",
+      "back_to_list": "Return to article list"
+    },
+    "blog_2": {
+      "title": "VCCI Mekong Delta Visits and Works with Mebi Farm",
+      "description": "VCCI Mekong Delta visited Mebi Farm to connect the business community and promote green, transparent agriculture.",
       "content": {
         "p_1": "On February 26, a delegation led by Mr. Nguyen Phuong Lam - Director of the Vietnam Chamber of Commerce and Industry (VCCI) Mekong Delta Branch - visited and worked at Mebi Farm Joint Stock Company.",
         "p_2": "The delegation was welcomed by Mr. Huynh Cong Tuấn – Chairman of the Board of Directors, Ms. Lam Thuy Ai – General Director of Mebi Farm Joint Stock Company, along with members of the Executive Board. The working session focused on affirming the role of the enterprise in the regional economic ecosystem, while emphasizing the position of VCCI Mekong Delta as the representative organization for the regional business community.",
@@ -197,85 +214,589 @@
         "p_8": "The working session concluded in a spirit of close cooperation and companionship, moving towards a common goal: building a dynamic, transparently operated business community that always places social responsibility first."
       }
     },
-    "blog_2": {
-      "title": "VCCI Mekong Delta Visits and Works with Mebi Farm",
-      "description": "VCCI Mekong Delta visited Mebi Farm to connect the business community and promote green, transparent agriculture."
-    },
     "blog_3": {
       "title": "Enterprises Facing the Green Transition in the New Era",
-      "description": "With tightening environmental standards, the green transition has become vital for business survival."
+      "description": "With tightening environmental standards, the green transition has become vital for business survival.",
+      "banner_quote": "“In the context where environmental, emission, and sustainable development standards are increasingly becoming the 'passport' for goods in the international market, the story of greening production has moved beyond the scope of voluntary choice to become a mandatory requirement.”",
+      "section_1": {
+        "title": "A “Passport”, but not easy to obtain",
+        "p_1": "According to Ms. Lam Thuy Ai - Director of Mebi Farm JSC, the market and consumers are making rapid transitions. Instead of making emotional choices, buyers are becoming increasingly strict, carefully scrutinizing all information from origin, quality standards to actual market feedback before making a final decision.",
+        "p_2": "When 'green living' has become a core value in social awareness, consumer behavior will inevitably prioritize transparent and sustainable products. This very change is creating a positive pressure, forcing businesses to renew themselves to adapt to the rising demands of the community.",
+        "p_3": "This reality is clearly demonstrated through Mebi Farm's story. Ms. Lam Thuy Ai shared that the enterprise's high-tech poultry farming and egg production model in Lam Dong was solidly built on a circular economy foundation. However, to realize that sustainable vision, the business had to accept an enormous initial investment cost.",
+        "highlight_quote": "Not stopping at clean production requirements, enterprises must also calculate so that the product price is reasonable enough to reach the majority of consumers",
+        "p_4": "To realize that model, many businesses are forced to optimize every link in the production chain, from logistics, raw material sources to investing in on-site feed production factories to minimize transportation costs. Utilizing by-products to generate additional income is also a key solution to 'pull' production costs down to a level that the market can accept. However, not all businesses have enough financial potential and patience to pursue this rigorous roadmap.",
+        "p_5": "In that context, Ms. Ai pointed out a paradox: green credit has not yet truly accompanied businesses at the right time. Instead of being supported from the initial stage, most businesses have to manage investment capital on their own and complete all strict standards and certifications first, before having the opportunity to access preferential capital sources. This delay inadvertently creates a major barrier for units that are striving for sustainable transformation."
+      },
+      "section_2": {
+        "title": "Enterprises proactively finding a “Green” path",
+        "p_6": "In that context, speakers affirmed that businesses cannot wait for an ideal condition to start green transformation. Instead, this journey needs to originate right from the management mindset. A strategic direction chosen by many units is to proactively apply the circular economy model right within their internal operating systems.",
+        "p_7": "According to Ms. Lam Thuy Ai, instead of viewing by-products as a disposal cost burden, businesses need to perceive them as valuable secondary resources. Turning the output of one process into the input of another not only minimizes waste to the environment but also creates new revenue streams, contributing significantly to optimizing product costs.",
+        "p_8": "The art talk with the theme “For a Green Future” - a milestone in the community campaign “Jointly acting green with HTV” - served as a powerful bridge connecting the community, businesses, and experts on the journey of environmental protection. At the event, HTV also officially announced and introduced Miss Ngoc Châu as the “HTV Green Ambassador 2026”, strongly spreading the sustainable development message to society."
+      }
     },
     "blog_4": {
       "title": "Producing Clean Food is a Producer's Duty",
-      "description": "Amidst the transformation of Vietnam's poultry industry, Mebi Farm prioritizes quality and safety above all."
+      "description": "Amidst the transformation of Vietnam's poultry industry, Mebi Farm prioritizes quality and safety above all.",
+      "p_1": "Recently, the enterprise has boldly invested in a high-tech egg-laying poultry farming area with a total capital of over 1,000 billion VND in Hiep Hoa village, Son My commune, Lam Dong province.",
+      "p_2": "In parallel with infrastructure investment, Mebi Farm also launched a vegetarian egg product line, creating a new milestone in the market and attracting consumers' attention.",
+      "section_1": {
+        "title": "How is the market receiving Pinky eggs?",
+        "p_3": "According to Mr. Nguyen Van Nga, the journey of bringing Pinky eggs to the market was by no means easy as Mebi Farm had to face a series of challenges right from the very first steps. First of all, implementing a large-scale, automated, and closed farming model at a single location – an approach that is still quite new in Vietnam. In the absence of precedence for reference, the business was forced to both execute practically and closely cooperate with international experts to build appropriate solutions.",
+        "p_4": "In addition, raising consumer awareness is also an important puzzle. The business needs to coordinate with industry associations and media units to spread the green consumption trend, encouraging the choice of humane and environmentally friendly livestock products. When consumers join hands, the livestock industry will gain more motivation to transform towards a green and sustainable direction.",
+        "author": "Mr. Nguyen Van Nga",
+        "quote": "“Constantly innovating and creating to improve production and business efficiency. Applying digital technology and automation into the operating system to make the enterprise more efficient, optimize resource usage, and contribute to emission reduction for sustainable development goals.”"
+      },
+      "section_2": {
+        "question": "Reporter: Sir, how has this poultry egg line been received by the community?",
+        "answer": "Mr. Nguyen Van Nga: Mebi Farm has invested in a virtually closed production system, from the farming stage with an automated cold coop system regulating the environment, feed formulated with exclusive recipes, ultra-filtered drinking water, compost equipment system processing organic waste, rooftop solar system, and an egg packaging processing plant within the farm premises. Thanks to this, each Pinky egg delivered to consumers not only achieves the freshest quality but also meets the needs of customer segments following the green consumption trend, healthy living, and environmental conservation responsibility.",
+        "highlight_box": "“Simultaneously, Mebi Farm applies ISO 9001:2015 and ISO 22000:2018 management systems from the farming area to the egg packaging plant. As a result, the enterprise is honored to be listed in the Top 155 'Green Enterprises of 2025' awarded by the Ho Chi Minh City People's Committee.”"
+      },
+      "section_3": {
+        "question": "Reporter: Could you share the technical regulations in breeding, livestock breeds, feed, and post-harvest processing procedures that make Pinky eggs distinctive and head towards 'green' standards?",
+        "p_5": "According to Mr. Nguyen Van Nga, the journey of bringing Pinky eggs to the market was by no means easy as Mebi Farm had to face a series of challenges right from the very first steps. First of all, implementing a large-scale, automated, and closed farming model at a single location – an approach that is still quite new in Vietnam. In the absence of precedence for reference, the business was forced to both execute practically and closely cooperate with international experts to build appropriate solutions.",
+        "p_6": "Not stopping at technical issues, financial pressure was also a major challenge. The high-tech farming model requires massive investment capital, while the value of each individual product is not high. To balance this equation, Mebi Farm actively connected with technology, livestock, and finance experts to step-by-step optimize production processes and control costs effectively.",
+        "p_7": "In addition, building trust with consumers posed significant requirements in the context of a food market with high fluctuations in quality. Faced with this reality, the enterprise heavily invested in a traceability system while applying international management standards such as ISO 9001:2015 and ISO 22000:2018 to ensure transparency and product quality.",
+        "p_8": "Those efforts contributed to helping Mebi Farm make its mark on the market and being honored in the Top 155 exemplary enterprises, receiving the 'Green Enterprise of 2025' title awarded by the Ho Chi Minh City People's Committee."
+      },
+      "section_4": {
+        "trend_title1": "Trends",
+        "trend_title2": "in the Vietnamese egg market",
+        "trend_title": "Vietnam's Egg Market Trend",
+        "trend_p1": "According to Mr. Nguyen Van Nga, the Vietnamese egg market has experienced many fluctuations recently; however, the trend towards green consumption and safe food is becoming increasingly distinct. Consumers, especially the younger generation, are paying more attention to product origin and production transparency.",
+        "trend_p2": "In this context, businesses need to build prestigious brands, ensure quality, and keep information transparent to create trust among consumers.",
+        "trend_title3": "Development",
+        "trend_title4": "Orientation of Mebi Farm",
+        "direction_p": "In the coming time, Mebi Farm will continue to improve technological processes to enhance production efficiency. Concurrently, the enterprise is also researching and developing value-added egg lines targeting premium customer segments.",
+        "thank_you": "Sincerely thank you, Sir."
+      }
     },
     "blog_5": {
       "title": "Mebi Group: A Journey from Standards to a Sustainable Ecosystem",
-      "description": "Mebi Group marks a significant milestone in developing a sustainable agricultural ecosystem in Vietnam."
+      "description": "Mebi Group marks a significant milestone in developing a sustainable agricultural ecosystem in Vietnam.",
+      "title_3_years": "3 Years of Maintaining the “Green Enterprise” Status",
+      "p_1": "Mebipha being honored as a “Green Enterprise” for three consecutive years is a solid proof that this is not a temporary achievement or a superficial movement. It is the result of a persistent journey, affirming the enterprise's position and long-term commitment on the path of sustainable development.",
+      "p_2": "In the context where agriculture, livestock, and veterinary sectors are facing surrounding challenges regarding environment, food safety, and strict barriers from the integration process, Mebipha has chosen its own path: more difficult but steadier. The business determines to take compliance with the law as the foundation, science and technology as the supporting tool, and community interest as the consistent goal.",
+      "p_3": "From a specialized unit producing veterinary and aquaculture drugs, Mebipha has made a strong transformation, comprehensively standardizing from research and production to modern management. Methodical investment in high technology and transparent environmental control systems has proven that: “Green” at Mebipha is no longer a media slogan, but has become a mandatory standard of action, deeply embedded in all operational decisions of the enterprise.",
+      "section_2_title": "“Real Farm - Real Food” Philosophy",
+      "p_4": "Methodically invested as a model high-tech livestock farm, Mebi Farm is a vivid realization of the long-term strategy of the Mebi Group ecosystem. Consistently operating under the philosophy of “Real Farm - Real Food”, from the early days, the farm has refused to pursue short-term output to prioritize building a solid foundation of values.",
+      "p_5": "Here, every link in the operational chain is placed under strict control: from optimizing the rearing environment, tightening biosecurity, establishing specialized nutrition diets to ensuring animal welfare and transparent traceability. All create a closed, standardized, and responsible process.",
+      "highlight_quote": "“In the context where consumers are particularly concerned about origins, Mebi Farm consistently pursues 'real' values: Real farm, real process, and real food. Key products like Pinky eggs are typical examples of quality stability and transparent information, helping to strengthen consumers' confidence in domestic agricultural products.”",
+      "p_6": "The operating system is designed synchronously to ensure that each output product not only meets the strict standards of the market, but also fully meets the rising expectations of society for safe, transparent, and responsible food.",
+      "p_7": "Mebi Farm's first participation and immediate recognition as a Green Enterprise is a solid testament to a serious and methodical agricultural mindset. This achievement not only recognizes the efforts of the enterprise but also affirms the correct direction in creating real values for the community.",
+      "section_3_title": "Creating a Circular and Responsible Agricultural Ecosystem",
+      "p_8": "The greatest common point connecting Mebipha and Mebi Farm is the approach to sustainable development inseparable from social responsibility and environmental protection. This is the roadmap for the enterprise to gradually spread the mindset of 'doing responsible agriculture', creating long-term value for the livestock community in the context of the whole industry facing strong transformation requirements.",
+      "p_9": "In the next development phase, Mebipha determines to continue deep investment in science and technology, optimize management, and develop high-quality human resources. In particular, the enterprise takes the ESG (Environmental, Social, and Governance) framework as a consistent guide for all operations and strategies.",
+      "p_10": "Simultaneously, Mebi Farm's goal does not stop at expanding the scale, but aims to perfect a comprehensive green, circular agricultural model. This ecosystem is expected to become an exemplary reference model, contributing to leading and promoting sustainable development for the general picture of Vietnamese agriculture."
     },
     "blog_6": {
       "title": "Mebi Farm Honored as a Green Enterprise of HCMC 2025",
-      "description": "Mebi Farm is proud to receive the HCMC Green Enterprise 2025 award, affirming its status in clean agriculture."
+      "description": "Mebi Farm is proud to receive the HCMC Green Enterprise 2025 award, affirming its status in clean agriculture.",
+      "banner_quote": "Participating in the HCMC Green Enterprise Award for the first time, Mebi Farm was honored to be named in the list of exemplary enterprises in 2025. This recognition marks an important milestone, while affirming the path that Mebi Farm has been pursuing: developing agriculture based on the core value of “Real Farm – Real Food”, with transparency, safety, and sustainability as the foundation.",
+      "section_1_title": "Real Farm – Real farming, from the roots",
+      "p_1": "Right from its inception, Mebi Farm determined to build a “real” farm model in the true sense: methodically investing and strictly controlling breeding stock, livestock environment, nutrition to operational management. The farm is planned towards high-tech, green - circular - closed-loop, applying strict standards on biosecurity, environment, and animal welfare.",
+      "p_2": "To Mebi Farm, “Real Farm” is not just about scale or technology, but a decent professional attitude, respecting nature and complying with standards in every production stage.",
+      "section_2_title": "Real Food – Real food for community health",
+      "p_3": "From the foundation of a real farm, Mebi Farm aims to create “Real Food” – food with clear origin, controlled quality, and high safety, typically Pinky Eggs, meeting clean nutritional needs and associated with public health.",
+      "p_4": "Being honored in its very first participation in the HCMC Green Enterprise Award is not the destination, but the starting point of a longer journey. Mebi Farm determines to remain steadfast with the philosophy of “Real Farm – Real Food”, investing deeply in technology, governance, and people, aiming at sustainable development goals for the community and future generations.",
+      "p_5": "From a farm built on trust and standards, Mebi Farm is step-by-step proving that green agriculture is not just a trend, but the inevitable path to protect public health and create a sustainable future for Vietnam."
     },
     "blog_7": {
       "title": "Mebi Farm Partners with San Ha to Bring Pinky Eggs to Retail",
-      "description": "Partnering with San Ha, Mebi Farm takes a strategic step to bring high-quality products closer to consumers."
+      "description": "Partnering with San Ha, Mebi Farm takes a strategic step to bring high-quality products closer to consumers.",
+      "title_michelin": "WHEN PINKY EGG ENTERS THE WORLD-CLASS KITCHEN",
+      "p_1": "The event week 100 FLAVORS – Michelin-Starred Chefs has officially kicked off in Saigon, gathering 13 leading chefs in the world – owning a total of 27 Michelin stars.",
+      "p_2_bold": "Mebi Farm is proud to announce:",
+      "p_2": "Pinky Egg will accompany Michelin Chefs throughout the week, contributing to creating creative and world-class dishes.",
+      "p_3": "Pinky Egg will accompany Michelin Chefs throughout the week to create the most creative and classiest dishes!",
+      "heading_eval": "With criteria of delicious – clean – standard, Pinky Egg is highly evaluated by Michelin chefs thanks to:",
+      "features": {
+        "item_1": {
+          "title": "1. Vegetarian-fed chickens – No animal protein",
+          "description": "Laying hens of Pinky eggs are raised on a completely plant-based diet, without using animal protein, helping the eggs stay clean from the inside out."
+        },
+        "item_2": {
+          "title": "2. Quality Assurance",
+          "description": "Processed by Japanese Nabel technology – UV sterilization, preserving the natural cuticle layer."
+        },
+        "item_3": {
+          "title": "3. International Standards",
+          "description": "Freshness – uniformity – safety reaching international standards."
+        },
+        "item_4": {
+          "title": "4. Transparency in Origin",
+          "description": "100% traceable origin from the 72ha ecological urban farm Mebi Farm."
+        }
+      },
+      "highlight_quote": "In the talented hands of Michelin chefs, each Pinky egg will become an ingredient to create delicate, colorful, and inspiring dishes – connecting the value of Vietnamese cuisine with international standards.",
+      "p_4": "This is not just the companionship of an ingredient, but a key step forward for Vietnamese agriculture:\nPinky Egg – from Vietnamese farm entering the Michelin kitchen.",
+      "p_5": "Let's look forward to the special dishes that world-class Chefs will create with Pinky Eggs in this event week!",
+      "p_6": "Pinky Egg is not only an ingredient, but also a representative of the quality and ambition to reach out to the world of Vietnamese agriculture.",
+      "p_7": "Under the hands of Michelin chefs, Pinky eggs become creative ingredients for delicate dishes, connecting Vietnamese cuisine with international standards."
     },
     "blog_8": {
       "title": "Where Chickens Listen to Music, Enjoy AC, and Eat Vegan",
-      "description": "Explore a 72ha ecosystem where Mebi Farm sets green standards: vegan-fed, music-listening chickens in a Japanese-standard environment."
+      "description": "Explore a 72ha ecosystem where Mebi Farm sets green standards: vegan-fed, music-listening chickens in a Japanese-standard environment.",
+      "p_1": "With more than two decades working in the veterinary and aquaculture medicine industry, Ms. Lam Thuy Ai - General Director of Mebi Farm Joint Stock Company - deeply understands the most core values for the health of livestock, the community, and the sustainability of the environment.",
+      "p_2": "“Why do Vietnamese people still not have many opportunities to access international-standard products at reasonable prices right in their homeland?”, that concern was the motivation for her and her associates to embark on the journey of creating Mebi Farm.",
+      "p_3": "From those concerns, a closed-loop livestock ecosystem applying modern technology from Japan was born. This is the answer to creating absolutely safe and completely transparent products, starting from the roots of the farm itself.",
+      "section_1": {
+        "num": "01",
+        "title_green": "FEELINGS",
+        "title_red": "AND CONCERNS",
+        "p_4": "Located in Son My commune, Lam Dong province, Mebi Farm's 72-hectare farm is methodically invested and isolated from residential areas. This strategic location not only helps protect the natural ecosystem but also establishes an absolute biosecurity “shield” for the chicken flock. The infrastructure system here is synchronously built, from the pullet houses, laying houses to modern functional subdivisions: water supply and wastewater treatment stations, air control systems, automatic egg collection and packaging areas, animal feed mixing stations along with optimal renewable solar energy systems.",
+        "p_5": "All activities at the farm revolve around the core value system with 6 solid green pillars: Clean water – Fresh air – Vegan feed – Renewable energy – Thorough waste treatment – Effective waste recycling. This is the formula that helps Mebi Farm maintain the balance between food production and environmental protection.",
+        "p_6": "Ms. Lam Thuy Ai passionately shared: “Technology or equipment can be bought, but a green agricultural model only stands firm thanks to discipline and absolute transparency. From breeding stock, operating processes to ESG standards, everything must be standardized to create sustainable value.”"
+      },
+      "section_2": {
+        "num": "02",
+        "title_green": "BUILDING TRUST",
+        "title_red": "FROM THE PINKY EGG",
+        "p_7": "Returning to the farm after nearly a year, we were amazed by the poetic scenery appearing in the middle of the acacia forest. With lush green vegetable gardens, trellises of gourds and melons laden with fruit beside the crystal-clear lake, this place looks more like a high-end resort than a simple livestock farm. The production space is quiet, the environment is absolutely clean with no odor or waste; instead, it is an impressive image of a modern, automated farm.",
+        "p_8": "“While traditional livestock farming still relies heavily on experience, we choose data as the foundation, technology as the tool, and standardization as the operational discipline,” Ms. Ai shared. She still vividly remembers the early days when the cooling system malfunctioned; the entire team had to stay up all night, understanding that if the temperature deviated by even one degree, the chickens would be stressed and the egg quality would drop immediately.",
+        "p_9": "Those relentless efforts crystallized into indescribable happiness. Ms. Ai smiled and recalled: “We were extremely moved when holding the first Pinky egg with its natural pink color and thick, nutrient-rich yolk.”",
+        "p_10": "The livestock ecosystem at Mebi Farm is completely automated, from feeding, egg harvesting, packaging to ideal environmental control. Thanks to IoT sensor systems monitoring temperature, humidity, and light every minute, and the support of artificial intelligence (AI), all production indicators are optimized, ensuring precise traceability for each egg when reaching consumers."
+      },
+      "section_3": {
+        "num": "03",
+        "title_green": "SMART ECOSYSTEM",
+        "title_red": "AND SUSTAINABLE DEVELOPMENT",
+        "p_11": "Mebi Farm establishes a strict biosecurity control system through 4 levels, from the administrative area to the coops. The health of the chickens is strictly traced from the parent generation, the hatchery to transportation. Chickens are strictly controlled for diseases from 1 day old to ensure physical uniformity.",
+        "p_12": "Simultaneously, feed sources have records traced by batch, while drinking water is 100% filtered through the UF system and periodically tested. In care activities, the unit applies a one-way principle, with logs fully recorded by staff intensively trained in food safety.",
+        "p_13": "The laying hens here are cared for in an ideal space with temperature stably maintained at 26 – 28°C. They enjoy fresh feed produced daily and drink pure UF-filtered water that still retains natural minerals, helping optimize the nutritional content of each egg.",
+        "p_14": "Immediately after the chickens lay eggs, the eggs are automatically collected and transferred directly to the processing and packaging center. The entire farm is operated by talented automation engineers. Thanks to this investment, the egg's journey from leaving the nest to the supermarket shelf is virtually free of direct human intervention, ensuring the highest purity and safety.",
+        "p_15": "At the factory, eggs are transported by conveyors, candled and classified accurately through modern Japanese equipment, then pass through a UV disinfection system before packaging. The entire operational process strictly complies with ISO 22000:2018 standards, comprehensively applied to all stages: from rearing pullets, laying hens to managing feed, clean water, and input materials.",
+        "p_16": "“A safe egg must be safe from within, originating from a healthy flock raised in an environment strictly controlled in terms of both feed and water. For us, transparency in traceability from farm to table is the strongest commitment to give consumers absolute peace of mind,” Mr. Nga emphasized."
+      },
+      "footer_quote": "With a scale of over 1.2 million laying hens and 400.000 pullets raised in a closed-loop model, Mebi Farm aims to supply 375 million eggs per year, step by step contributing to the new rural construction of Son My commune, Lam Dong province."
     },
     "blog_9": {
-      "title": "Business Partnership Brings \"Vegan\" Eggs to Retail Stores",
-      "description": "Mebi Farm officially signs a strategic partnership with San Ha Foodstore to distribute Japanese-standard Pinky eggs."
+      "title": "Business Partnership Brings “Vegan” Eggs to Retail Stores",
+      "description": "Mebi Farm officially signs a strategic partnership with San Ha Foodstore to distribute Japanese-standard Pinky eggs.",
+      "section_1": {
+        "num": "01",
+        "title": "Mebi Farm Partners with San Ha to Bring Pinky Eggs to Retail",
+        "p_1": "In the context where consumers are increasingly concerned about clean food and transparent origin, the cooperation between Mebi Farm Joint Stock Company and San Ha Co., Ltd. is considered a strategic step to bring high-quality products closer to the market.",
+        "p_2": "At the event celebrating Vietnamese Entrepreneurs' Day (October 13) organized by the HCMC Culinary Association, the two businesses officially signed a cooperation agreement to distribute the Pinky Egg pink shell egg line – a product developed under vegetarian standards, antibiotic-free, and hormone-free."
+      },
+      "section_2": {
+        "num": "02",
+        "title": "Expanding distribution channels, affirming quality standards",
+        "p_3": "According to the cooperation agreement, Pinky Egg will officially be available at the San Ha Foodstore system, expanding consumption channels for clean egg products targeting modern consumers.",
+        "p_4": "The product is produced in a closed-loop chain model, applying Japanese standards and achieving international certifications such as ISO 22000 and HACCP, ensuring quality as well as food safety throughout the process."
+      },
+      "highlight_quote": "“We cherish the opportunity to cooperate with San Ha, as both enterprises share the desire to build a clean, decent food platform for Vietnamese people. This is not only about bringing Pinky Egg into a large distribution system, but also a journey of spreading the values of transparent, humane, and sustainable agriculture.”",
+      "p_5": "Sharing at the event, Ms. Lam Thuy Ai – General Director of Mebi Farm – said that cooperating with San Ha not only helps expand consumption channels but also contributes to bringing safe, clearly traceable egg products closer to consumers.",
+      "p_6": "According to the business representative, each Pinky Egg is not just an agricultural product but also a commitment to quality, kindness, and responsibility to public health.",
+      "p_7": "The cooperation between Mebi Farm and San Ha does not stop at product distribution, but also opens up a long-term development orientation in building a safe, environmentally friendly food ecosystem that meets new consumption trends."
     },
     "blog_10": {
       "title": "Spreading Cooperation to Enhance the Value of Vietnamese Eggs",
-      "description": "At Vietstock 2025, the Vietnam Poultry Association recognized Pinky eggs as a symbol of transparent agriculture."
+      "description": "At Vietstock 2025, the Vietnam Poultry Association recognized Pinky eggs as a symbol of transparent agriculture.",
+      "sr_only": "Spreading cooperation to enhance the value of Vietnamese eggs",
+      "p_1": "On the morning of October 9, as part of the Vietstock Exhibition 2025, Mr. Nguyen Thanh Sơn – Chairman of the Vietnam Poultry Association (VPA) and the Association's leadership delegation visited typical booths in the livestock industry on the occasion of World Egg Day.",
+      "p_2": "Here, the VPA Chairman spent special time visiting Mebi Farm's Pinky egg display – a pioneering unit in high-tech laying hen farming under a green, circular, and closed model.",
+      "p_3": "On the occasion of World Egg Day, Mr. Nguyen Thanh Son - Chairman of the Vietnam Poultry Association (VPA) and the Association's leadership delegation made a tour of key booths at the Vietstock 2025 Exhibition on the morning of October 9.",
+      "p_4": "During the survey of leading enterprises, the delegation stopped by the Pinky egg booth of Mebi Farm - the brand leading the trend of high-tech laying hen farming with a green circular and closed-loop model.",
+      "section_1": {
+        "num": "01",
+        "title": "EGGS ARE A “SUPERFOOD” THAT NEEDS TO BE EVALUATED CORRECTLY",
+        "p_5": "Speaking at Vietstock 2025, Chairman Nguyen Thanh Son remarked: “The core key to boosting Vietnam's egg industry is to increase consumption per capita. Eggs are not only a wonderful source of nutrition but also a safe, convenient food, suitable for all ages and social classes.”",
+        "p_6": "According to Mr. Son, each egg is truly a “natural nutritional wonder” as it aggregates high-quality protein, essential amino acids, vitamins (A, D, E, B12) along with minerals such as iron, zinc, and choline – golden nutrients for physical and intellectual development.",
+        "p_7": "With reasonable prices, eggs possess the highest nutritional value per cost among animal protein groups, playing a particularly important role in the diets of students, workers, and the elderly.",
+        "p_8": "The VPA Chairman also emphasized that as consumers become increasingly strict about health, the egg industry needs to shift focus from volume to quality – transparency – sustainability."
+      },
+      "section_2": {
+        "num": "02",
+        "title": "WHEN TECHNOLOGY AND KINDNESS CREATE GREEN AGRICULTURE",
+        "p_9": "Visiting the display space of Mebi Farm, Mr. Nguyen Thanh Son along with the leadership delegation and visitors were completely convinced by the Pinky Egg vegan pink shell egg line.",
+        "p_10": "As a symbol of the “eat clean – live green” lifestyle, Pinky Egg is crystallized from a humane farming process: the chickens are fed a completely vegetarian diet, drink super clean filtered water, and relax in a cold coop space from 26 – 28°C. The results are eggs with smooth, jammy yolks, dense egg whites, carrying a natural mild richness and meeting safety standards for raw consumption in Japanese style."
+      },
+      "highlight_quote1": "“Pinky eggs are not just a product, but a",
+      "highlight_quote2": "representative of modern and transparent production trends.",
+      "highlight_quote3": "Mebi Farm has proven that green agriculture is the inevitable and standard direction for the country's poultry industry.”",
+      "author": "Chairman Nguyen Thanh Son",
+      "p_11": "The strength of Mebi Farm lies in its high-tech farm ecosystem spanning over 70 hectares in Binh Thuan (Lam Dong), gathering 1.2 million laying hens and 400,000 pullets. The combination of Japanese management technology, Nabel lines, and online traceability systems has created a perfect operational process.",
+      "p_12": "As affirmed by Mr. Long: “We aspire to build Mebi Farm into a symbol of circular and sustainable agriculture. There, each egg given is a story of kindness, bringing Vietnamese technology confidently to the world.”",
+      "section_3": {
+        "num": "03",
+        "title": "TOGETHER ELEVATING THE VALUE OF VIETNAMESE EGGS",
+        "quote_3": "“The combination of advanced technology and Mebi Farm's dedication will create a model partner, working with the Association to care for the health and stature of the Vietnamese younger generation.”",
+        "p_13": "VPA Chairman Nguyen Thanh Son's presence at Mebi Farm's booth is an affirmation of the spirit of innovation and pioneering ambition of Vietnamese enterprises in standardizing clean and transparent egg sources.",
+        "p_14": "Here, the VPA Chairman invited Mebi Farm to accompany the “School Eggs” program – a deeply humane initiative aimed at bringing golden nutrition from clean eggs to schools.",
+        "p_15": "Meetings and connections between VPA and enterprises like Mebi Farm are becoming important bridges to boost the development of the industry. This is a clear symbol of cooperation, working together to bring Vietnamese poultry products to higher standards.",
+        "h3_sub": "Recently, Mebi Farm and San Ha officially signed a strategic cooperation to distribute the Pinky Egg pink shell egg line",
+        "p_16": "The handshake between these two prestigious units not only expands consumption channels but also affirms the commitment to bring safe, transparently traceable food sources to consumers.",
+        "p_footer": "Pinky Egg products will be present in the entire San Ha Foodstore system, expanding access channels for the vegan chicken egg line that is antibiotic-free and growth-hormone-free. The product is produced in a Japanese-standard closed-loop chain, achieving ISO 22000 and HACCP certifications."
+      }
     },
     "blog_11": {
       "title": "Mebi Farm Affirms its Pioneering Position in Egg Safety Management",
-      "description": "Managing 1.2 million laying hens to provide over 1 million Japanese-standard clean eggs daily via closed-loop automation."
+      "description": "Managing 1.2 million laying hens to provide over 1 million Japanese-standard clean eggs daily via closed-loop automation.",
+      "p_1": "HCMC, October 8, 2025 - Within the framework of Vietstock 2025 International Exhibition, Mr. Nguyen Van Nga - Deputy General Director of Mebi Farm - will have a specialized presentation on the topic “Food Safety Management in Egg Production” from 14:00 to 14:30.",
+      "p_2": "The event promises to attract special attention from experts, businesses, and regulatory agencies in the livestock and food industry.",
+      "p_3": "Currently, Mr. Nguyen Van Nga is directly operating the Mebi Farm high-tech layer farm system with a scale of up to 1.2 million laying hens and 400,000 pullets. Every day, the system supplies an average of over 1 million clean eggs meeting Japanese standards to the market.",
+      "p_4": "This is one of the leading closed-loop, fully automated livestock farming models with traceability and strict quality control processes in Vietnam.",
+      "p_5": "During the 30-minute presentation, Mr. Nga will focus on 4 core contents of the food safety management chain at Mebi Farm:",
+      "p_6": "The event is a testament to Mebi Farm's commitment to protecting public health, while affirming its pioneering position in promoting clean, responsible, and sustainable agriculture in Vietnam.",
+      "p_7": "In particular, at the exhibition booth, visitors will have the opportunity to experience Pinky Egg vegan eggs for free. This product is launched for the first time at Vietstock, marking a new milestone in the green food trend for health and the environment.",
+      "p_footer": "MEBI FARM IS PLEASED TO WELCOME CUSTOMERS AND PARTNERS TO ACCOMPANY US FOR A SAFE AND SUSTAINABLE LIVESTOCK INDUSTRY!",
+      "core_contents": {
+        "item_1": {
+          "label": "What is safe food?",
+          "desc": "Analyzing key factors and identifying hazards in the agricultural production chain."
+        },
+        "item_2": {
+          "label": "Food safety management at Mebi Farm",
+          "desc": "Introducing the high-tech closed livestock farming process, strictly controlling from breeds, feed to living environment."
+        },
+        "item_3": {
+          "label": "Food safety management at the egg processing and packaging plant",
+          "desc": "Presenting harvesting, sorting, and packaging processes achieving ISO and HACCP standards along with strict inspection criteria."
+        },
+        "item_4": {
+          "label": "Recommendations for preservation, transportation, and usage",
+          "desc": "Practical guidelines to maintain optimal egg quality from the factory to consumers."
+        }
+      },
+      "event_info": {
+        "heading": "INFORMATION ABOUT THE PRESENTATION",
+        "time_label": "Time:",
+        "time_value": "14:00 – 14:30, October 8, 2025",
+        "location_label": "Location:",
+        "location_value": "Saigon Exhibition and Convention Center (SECC) - 799 Nguyen Van Linh, Tan Phu Ward, District 7, Ho Chi Minh City",
+        "area_label": "Area:",
+        "area_value": "Hall A – EGGCELLENT THEATRE, Booth A.M14"
+      }
     },
     "blog_12": {
       "title": "High-Quality, Unique, and Safe Poultry Farming",
-      "description": "A 5-year journey across 8 countries to create the \"clean and healthy\" egg: vegetarian-fed hens living happily in a 72ha ecosystem."
+      "description": "A 5-year journey across 8 countries to create the “clean and healthy” egg: vegetarian-fed hens living happily in a 72ha ecosystem.",
+      "p_1": "Mrs. Lam Thuy Ai\n General Director of Mebi Farm JSC",
+      "quote_1": "A high-tech farming process will create a unique and safe egg",
+      "p_2": "Greeting us with sparkling eyes of joy and indescribable excitement, Mrs. Lam Thuy Ai - General Director of Mebi Farm JSC eagerly \"boasted\": ",
+      "p_2_highlight": "“Mebi Farm now has eggs to serve consumers”.",
+      "p_3": "Knowing that Mrs. Lam Thuy Ai had been harboring the desire to build a high-tech circular farming system for more than 5 years, one can understand that this is not just simple joy, but also a proud realization of a big dream.",
+      "p_4": "Chatting with Mrs. Lam Thuy Ai",
+      "p_5": "Last month, when discussing the issue of unsafe and untraceable food - a matter causing public concern, Mrs. Ai confided:",
+      "quote_2": "As the economy grows, people's awareness becomes higher. Producers now not only need to create delicious products but also 'healthy' ones, meaning both ensuring safety and optimizing nutritional value for health. Recognizing this clearly, from nearly ten years ago, I dreamed of a product line that is truly clean and healthy.",
+      "p_6": "Specifically for eggs, this is a favorite dish that my husband and children can eat every day. However, concerned about warnings that eating too many eggs is bad for the liver and causes yellowing of the skin, I often 'grumbled' to stop them.",
+      "p_7": "When I couldn't convince my family, I started asking myself: 'Why are eggs considered a basic, highly nutritious food in other countries that can be eaten daily? Why does a Westerner consume hundreds of eggs a year, while a Vietnamese only consumes a few dozen?'.",
+      "p_8": "The journey to conquer the dream",
+      "p_9": "Moreover, the concept of clean and safe eggs actually goes much deeper than the simple notion that organic backyard eggs are guaranteed to be safe.",
+      "p_10_prefix": "To answer those questions, in 2016, I went on a journey through the US and European countries such as ",
+      "p_10_highlight": "Italy, Belgium, Netherlands, France, Germany, Denmark, along with Japan, Taiwan, Thailand, Singapore...",
+      "p_10_suffix": " The trip helped me understand why they consume so many eggs and how they do agriculture to create eggs that are both highly nutritious and absolutely safe.”",
+      "p_11": "Mrs. Lam Thuy Ai has over 20 years of experience in enterprise management",
+      "q_1": "What did you learn and how did you implement it from those trips?",
+      "p_12_prefix": "Although I visited many places, ",
+      "p_12_highlight": "not every model impressed me.",
+      "p_12_suffix": " In Italy, they dry chicken manure, compress it, and export it to developing countries as fertilizer, but this method didn't convince me. In the Netherlands, I approached a very modern circular agricultural model, but the flock size was too small, so it wasn't really suitable to learn from.",
+      "p_13_prefix": "It was not until I set foot in Japan that I was truly amazed by a 2-million-hen farm located right in the heart of the city. They run a ",
+      "p_13_highlight": "closed process with strict disease control",
+      "p_13_suffix": ". Chicken manure is thoroughly processed to fertilize clean rice and vegetables, and then all rice, vegetables, eggs, and egg products are distributed directly through their own store chain. Witnessing them milling rice and baking right at the farm, I exclaimed: \"Wow! This is exactly the model I've been searching for!\"",
+      "q_2": "Did all plans go smoothly after that, ma'am?",
+      "p_14_prefix": "Returning to the country, I was determined to build a circular farming process according to Japanese standards: ",
+      "p_14_highlight": "green design, meeting ESG (Environmental, Social, and Governance) standards, operated with smart and closed management technology",
+      "p_14_suffix": ". I want to turn Mebi Farm into a model for safe, traceable egg farming, where animals enjoy welfare and live happily in a sustainable ecosystem.",
+      "p_15_prefix": "Of course, the challenge is not small. Operating a high-tech farm ",
+      "p_15_highlight": "requires systematic investment",
+      "p_15_suffix": " from the roots, deep knowledge of farming, food, and above all, persistence and the courage to pioneer against risks.",
+      "p_16": "Mrs. Lam Thuy Ai learning about modern equipment",
+      "p_17_prefix": "The first step was finding land. I was lucky to purchase a 72-hectare land in Binh Thuan quite quickly, but the legal procedures were a difficult puzzle. If it was under a personal name, it would be quick, but because I wanted to build it under a professional Japanese corporate farming model, I had to ",
+      "p_17_highlight": "persistently pursue it for 3 long years",
+      "p_17_suffix": " to complete the establishment procedures for Mebi Farm JSC and obtain project approval.",
+      "p_18_prefix": "Next were construction procedures. Although much more difficult than a family-scale project, my ",
+      "p_18_highlight": "persistence and dedication",
+      "p_18_suffix": " convinced local authorities.",
+      "p_19": "Directly introducing the products to customers",
+      "p_20_prefix": "They dedicatedly guided me to complete the legal process, even approving a 1/500 zoning equivalent to an industrial park. Thanks to that, Mebi Farm currently ",
+      "p_20_highlight": "has full functional subdivisions",
+      "p_20_suffix": " of an international-standard farm.",
+      "q_3": "You just mentioned \"welfare and happy living\" for animals - a concept that sounds quite new in Vietnam's animal husbandry, doesn't it?",
+      "p_21": "Mebi Farm inaugurates its high-tech egg-laying hen farming zone",
+      "p_22_prefix": "Actually, this is not a new concept and has been applied by developed countries for a long time. At Mebi Farm, we ",
+      "p_22_highlight": "established our own complete feed mill",
+      "p_22_suffix": " to absolutely control input quality, thereby ensuring the highest nutrient content for each egg.",
+      "p_23_prefix": "On an area of 70 hectares, our farm system ",
+      "p_23_highlight": "nurtures 1.2 million laying hens and 400,000 pullets.",
+      "p_23_suffix": " The entire infrastructure from housing, packaging systems to waste treatment is invested systematically and synchronized with equipment from leading global corporations such as Hytem, Nabel (Japan), Big Herdsman (China) and operated entirely by AI technology.",
+      "p_24_prefix": "The flock here lives in a ",
+      "p_24_highlight": "clean, cool environment and enjoys high-class nutrition",
+      "p_24_suffix": " : fresh feed produced daily, corn, soybean, rice bran, carrots, marigolds, sunflowers, and drinks UF-filtered mineral-retained water. Thanks to this amino-acid-rich diet, the egg yolk not only has a beautiful golden color but is also delicious with consistent quality.",
+      "p_25": "Visiting Mebi Farm",
+      "p_26_prefix": "In particular, each house has its own nutritional formula to create specialized product lines: Omega eggs, DHA eggs, herbal eggs, or eggs specifically for gym-goers, diabetics... All eggs go through ",
+      "p_26_highlight": "an automatic scanning system for quality control",
+      "p_26_suffix": ". We absolutely commit not to use animal protein such as bone meal, fish meal, or meat meal in farming.",
+      "q_4": "Consumers today often care less about the process and mainly compare prices. With high prices, are you worried about the output for the product?",
+      "p_27_prefix": "That is indeed the ",
+      "p_27_highlight": "biggest challenge for clean food producers",
+      "p_27_suffix": ". Currently, Mebi Farm eggs are priced at about 7,000 VND/egg, nearly double the market rate. Many advised me to lower the price for easier sales, but I refused because quality cannot be equated through price.",
+      "p_28": "Pinky Eggs",
+      "p_29_prefix": "Without fully understanding the strict process to ",
+      "p_29_highlight": "create a delicious, nutritious, and safe product,",
+      "p_29_suffix": " consumers usually prioritize cheap prices. But I believe that once they understand the nutritional value and the huge cost to \"grow\" a truly clean egg, customers will change their choices. It is contradictory that a crate of beer costing over 200 thousand VND is bought willingly despite not being good for health, while a dozen nutritious eggs costing 70 thousand VND makes many hesitate. A smart consumer will definitely know where the worthy investment lies.",
+      "q_5": "If you could summarize the outstanding advantages and the biggest differences of Mebi Farm eggs compared to other clean eggs today, what would you say?",
+      "p_30_prefix": "The most outstanding advantage is ",
+      "p_30_highlight": "absolute safety",
+      "p_30_suffix": ": customers can crack a raw egg directly over rice to eat without cooking, and still feel completely safe. If soft-cooked, you will feel the characteristic rich aroma, completely different from normal eggs.",
+      "p_31_prefix": "Finally, it is transparency. Having ",
+      "p_31_highlight": "clear traceability and quality control",
+      "p_31_suffix": " helps consumers control their meals, knowing exactly what they are putting into their bodies to adjust their diets scientifically.",
+      "q_6": "Hearing the good news that Mebi Farm eggs have export orders, but word has it that you still want to prioritize domestic consumers, why is that?",
+      "p_32_prefix": "It is true that currently, I have two export orders to Singapore, but my wish is that the best eggs we produce must be ",
+      "p_32_highlight": "reserved for Vietnamese, for domestic consumers first",
+      "p_32_suffix": " before thinking about exporting.",
+      "p_33_part1": "I became aware of this mindset when I started my veterinary medicine business. When making a good product, even though I have export orders, I always think that the ",
+      "p_33_highlight": "best eggs must be for Vietnamese consumers first",
+      "p_33_part2": ", we must distribute and sell to domestic users first. There is no reason why the product we make best, with the most dedication and safety, should be exported while domestic people cannot consume it and have to buy imported products.",
+      "p_34": "This mindset comes from a story about my husband. When he was young, whenever there was the best fruit in the garden, my mother-in-law would save it to sell.",
+      "p_35": "Businesswoman Lam Thuy Ai",
+      "p_36": "“We worked so hard to grow good fruit, why don't you let the family eat them but make us eat the bad ones?”.",
+      "p_37": "This is similar to the Japanese, who also believe that whatever is best and most delicious should be prioritized for domestic consumers instead of being exported.",
+      "p_38_prefix": "While the Vietnamese mindset is often to export the best goods, that's why I ",
+      "p_38_highlight": "always choose the best things to give to my family, staff, and domestic users first.",
+      "p_39_prefix": "Like clean vegetables in the farm, many asked why I don't sell them but give them to the staff to eat. I said: ",
+      "p_39_highlight": "“Young people today often buy imported goods believing they are better.” When asked why they like imported food, the staff said: “We buy it because we think it is safe, high quality, and hygienic.”",
+      "p_40_prefix": "Therefore, I want my staff to be the first consumers, so that they can experience and understand what ",
+      "p_40_highlight": "a delicious, clean, and healthy product",
+      "p_40_suffix": " is like. From experiencing and feeling safe, they will see the value of the products the company makes and will work with dedication. This is also how I want to change the mindset of the younger generation to “get used to buying domestic and feeling safe with domestic products” because they are ",
+      "p_40_highlight2": "the smart young consumers of the future.",
+      "q_7": "What message do you want to send to consumers through your dedicated product?",
+      "p_41": "Customers excited about the Pinky Egg product line",
+      "p_42_prefix": "Currently, very few people build and run the Mebi Farm model because it costs a lot and takes a long time to recover capital, along with many risks. Using a prime 72-hectare land in Binh Thuận for agriculture is something no one would do, because doing resort tourism would yield quick, safe profits with much fewer risks. But my dream is to produce ",
+      "p_42_highlight": "clean food for the people",
+      "p_42_suffix": " and more importantly, I want our business to bring pride to my children.",
+      "p_43_prefix": "I want my children and the young successors in the company to feel proud of the meaningful value we bring. Therefore, besides operating legally, ",
+      "p_43_highlight": "Mebi Farm also strictly meets environmental protection standards, ESG, renewable energy, and follows circular economy processes...",
+      "p_44": "Currently, the young staff in the company are very happy and love their work. They get to work, see with their own eyes how the chickens lay eggs and how the system operates, and I hope this project runs smoothly as planned to affirm to everyone: Farming, especially agricultural products, must definitely be done this way.",
+      "p_45_prefix": "Just like my slogan: ",
+      "p_45_highlight": "“Real farm, real foods - Only real farms produce real foods”",
+      "p_45_suffix": " and when we have dedicatedly invested to make a responsible egg, we also hope consumers will empathize and understand the value we bring. Understanding that behind each real and healthy egg is a very difficult, dedicated journey that we must persistently overcome and refine every day.",
+      "q_8": "Honestly, do you feel exhausted venturing into agriculture - a field where everyone says is \"very hard\"?",
+      "quote_3_part1": "Farming is very hard, but if we find the model and value to bring to the community, I feel very happy and life is very fulfilling and meaningful. In the future, I also hope to develop the farm into a tourist attraction.",
+      "quote_3_part2": "There, visitors can tour the farm, walk around the clean fruit and vegetable gardens under the closed loop system, watch the chickens lay eggs, make cakes and dishes from clean eggs and vegetables, and enjoy the products on-site. Through this, visitors not only experience but also understand more about the farm agricultural model, and the value of products made and brought to the community.",
+      "thank_you": "Thank you, and wish the project continued growth and replication!"
     },
     "blog_13": {
       "title": "Pinky Eggs: Transparency from Farm to Table",
-      "description": "Building trust through absolute transparency, Pinky eggs allow 100% traceability via QR codes, following Japanese standards."
+      "description": "Building trust through absolute transparency, Pinky eggs allow 100% traceability via QR codes, ensuring Japanese standards.",
+      "section_title": "Standardized Farming System at Mebi Farm",
+      "card_1_title": "Plant-based Feed",
+      "card_1_desc": "At Mebi Farm, hens are raised in a high-tech housing system according to Japanese standards, with temperature and environment strictly controlled.",
+      "card_2_title": "High-tech Housing",
+      "card_2_desc": "100% plant-based feed, no antibiotics, no prohibited substances.",
+      "card_3_title": "Strict Monitoring Process",
+      "card_3_desc": "The entire process from breeding, care, harvesting to packaging is supervised and detailed records are kept, allowing buyers to look up product information via the QR code printed on the packaging.",
+      "quote": "Transparency lies not only in the production phase but also in the commitment to public data: Mebi Farm regularly publishes quality test results, nutritional ingredients, and flock status on official media channels. This helps consumers know exactly what they are eating, how the product is created, and who is responsible.",
+      "p_1": "Thanks to this transparency, Pinky eggs are not just food, but also a symbol of a clean, responsible lifestyle that respects community health. Each egg is a clear story from farm to table – so that when enjoying them, you can absolutely trust that nutritional value and safety have been guaranteed."
     },
     "blog_14": {
       "title": "10 Notable Differences Between Mebi Farm's Pinky Eggs and Others",
-      "description": "From vegetarian feed and UF-filtered water to Japanese raw-consumption standards, explore why Pinky eggs are superior."
+      "description": "From vegetarian feed and UF-filtered water to Japanese raw-consumption standards, explore why Pinky eggs are superior.",
+      "quote": "Not just clean eggs, Pinky is a premium egg line produced with a process of breeding, treatment, and traceability that is clearly different from ordinary eggs.",
+      "section_title": "10 outstanding differences of Pinky Egg by MEBIFARM",
+      "features": {
+        "item_1": {
+          "title": "Hens fed vegetarian diet, no animal protein",
+          "desc": "Raised with 100% plants, helping the eggs to be clean from within and safe for health."
+        },
+        "item_2": {
+          "title": "Can be eaten raw according to Japanese standards",
+          "desc": "Strict production process creates outstanding freshness and safety."
+        },
+        "item_3": {
+          "title": "ESG-oriented with a green, clean, and sustainable model",
+          "desc": "The ESG model reduces emissions and treats waste to keep the farming environment sustainable."
+        },
+        "item_4": {
+          "title": "Drinking water using UF ultrafiltration system",
+          "desc": "The UF system removes bacteria and retains minerals, helping to create a pure egg source."
+        },
+        "item_5": {
+          "title": "Creamy egg yolks, thick and fragrant egg whites",
+          "desc": "Eggs have beautiful color, no fishy smell, and high cohesion suitable for premium dishes."
+        },
+        "item_6": {
+          "title": "No antibiotics or hormones used",
+          "desc": "The drug-free and weight-gain-free rearing process ensures the naturalness of the eggs."
+        },
+        "item_7": {
+          "title": "Cold housing using a closed and modern model",
+          "desc": "Good control of temperature and light helps produce uniform egg quality."
+        },
+        "item_8": {
+          "title": "Packaged and processed with high-class Nabel technology",
+          "desc": "Japanese assembly line helps clean and scan eggs to ensure the highest hygiene."
+        },
+        "item_9": {
+          "title": "Clear digital traceability of goods",
+          "desc": "Digital system helps search details from parent hen to the egg packaging date."
+        },
+        "item_10": {
+          "title": "Premium segment with distinct quality standards",
+          "desc": "Focus on clean and unique values instead of competing in price with traditional eggs."
+        }
+      }
     },
     "blog_15": {
-      "title": "Mebi Farm’s Journey to Bring Clean Eggs to Every Home",
-      "description": "Driven by the desire for Vietnamese people to access the best food, Mebi Farm brings high-tech clean eggs to every family."
+      "title": "Mebi Farm's Journey to Bring Clean Eggs to Every Home",
+      "description": "Mrs. Lam Thuy Ai shares her passion and efforts to bring complete nutrition from clean, safe, and green-certified eggs to every Vietnamese family meal.",
+      "quote_1": "“Because we cannot export all the best things, what would Vietnamese eat, and what would low-income people eat.”",
+      "p_1": "In the Seminar “For a Green Future” recorded and broadcast live by HTV television station, answering a question on the issue of “Media Crisis in the unsafe food industry”. Mrs. Lam Thuy Ai - General Director of Mebi Farm shared: “Mebi Farm was formed from the dream of bringing clean, high-quality food to Vietnamese people.",
+      "p_2": "When building Mebi Farm, I chose the egg-laying poultry industry because eggs are the most complete food for everyone. How to produce such a product safely, applying high technology, bringing the green color of the environment.",
+      "p_3": "Our only desire is how to supply clean food to our Vietnamese people. Because we cannot export all the best things, what would Vietnamese eat, and what would low-income people eat.”",
+      "quote_2": "“Choosing the egg-laying poultry industry because eggs are the most complete food for everyone. How to produce such a product safely, applying high technology, bringing the green color of the environment. ”",
+      "p_4": "HTV Green Action is a “green journey” to raise awareness of green living in the community, living friendly with the environment, and living sustainably.",
+      "p_5": "The program promotes and spreads the responsibility to preserve and protect the environment, while disseminating green technology applications in environmental solutions; national solutions for green, digital, and circular economy; striving for NetZero goal by 2050 to respond to global climate change."
     },
     "blog_16": {
-      "title": "Mebi Farm: A Leading High-Tech, Green, and Clean Poultry Farm",
-      "description": "A 1,000 billion VND mega-farm in Binh Thuan using robotics, Global GAP, and ESG standards to supply 375 million eggs annually."
+      "title": "Mebi Farm: High-Tech, Green, and Clean Poultry Farm",
+      "description": "Located on 70ha in Binh Thuan, Mebi Farm operates a closed 1.2 million laying hen system with automatic functions and compost manure treatment.",
+      "quote_1": "“We want to create an ecological, closed-loop circular agricultural model that not only protects the environment for ourselves, but also for future generations of our children and grandchildren.”",
+      "p_1": "Binh Thuan - a land of sun and wind that seemed only suitable for dragon fruit and pepper, is now changing day by day with a high-tech, circular, zero-waste laying hen model implemented by Mebi Farm Joint Stock Company.",
+      "p_2": "Located on an area of over 70 hectares in Tan Thang commune, Binh Thuan province, Mebi Farm's laying hen rearing area is impressive not only by its scale, but also by its standardized, modern layout and optimal biosecurity.",
+      "p_3": "Of this, 45 hectares is the construction area, and the rest is covered with trees as a biological buffer zone, creating a green lung to regulate the climate for the entire farm area.",
+      "p_4": "With systematic investment from the beginning, the farm is designed with a total capacity of up to 1.2 million laying hens and 400.000 pullets, divided into two phases of investment, with more than 1,000 billion VND for the entire closed farming ecosystem.",
+      "p_5": "When fully operational, Mebi Farm will supply about 375 million eggs/year to the market. The housing system is completely automated: from feeding, drinking water, collecting eggs, to processing manure - helping to reduce manual labor and improve quality control efficiency.",
+      "p_6": "The entire operation process strictly complies with Global GAP standards, aiming for a circular, zero-emission production model and fully meeting ESG criteria.",
+      "p_7": "From that foundation, the project not only aims to conquer domestic consumers but is also confident in meeting the strictest requirements from demanding export markets.",
+      "p_8": "Daily, hens are supplied with feed produced specifically under the Mig Egg 3% formula. Not using animal protein helps the eggs remain pure and rich in nutrients.",
+      "p_9": "Mother hens are cared for in ideal conditions with temperatures always maintained at 26 to 28 degrees Celsius, drink UF ultra-filtered water, and have strict disease control in a clean environment.",
+      "p_10": "The difference lies in the Nabel treatment technology from Japan, which helps completely eliminate bacteria both inside and outside, ensuring long-term freshness and safety for users.",
+      "p_11": "Mrs. Lam Thuy Ai, General Director of Mebi Farm, affirmed: \"Throughout the process of laying, transporting, and packaging, everything is done by robots without human hands touching them.\"",
+      "quote_2": "Mebi Farm elevates the product with egg processing technology from Nabel – Japan, ensuring that eggs are sterilized both outside and inside, preserved longer, and safer for consumers. With systematic investment, it is expected that in August, the first eggs under the Pinky Egg brand will be born, not only meeting food safety standards but also rich in nutrients, free of animal protein, suitable for young children, the elderly, and vegetarians.",
+      "p_12": "For each rearing area, Mebi Farm installs a large-capacity compost waste processor. Chicken manure, after fermenting at 64 – 70°C for 7 – 10 days, will be almost completely decomposed by microorganisms, without odor, and moisture reduced to only 25 – 30%. This organic fertilizer is then transported to the factory to produce high-quality fertilizer lines for agriculture.",
+      "p_13": "Not only treating waste, the system also recovers ammonia gas and heat, contributing to greenhouse gas emission reduction and improving treatment efficiency. This is a clear demonstration of circular agriculture – where nothing is discarded, and everything is regenerated into new value.",
+      "p_14": "The model Mebi Farm is aiming for is not simply a place to raise chickens for eggs, but a closed agricultural production complex with functional areas such as: pullet rearing area, laying hen area, feed mill, egg processing plant, organic fertilizer production area, staff housing, executive offices, and a rooftop solar project covering all houses.",
+      "section_title": "PINKY EGG – JAPANESE TECHNOLOGY CLEAN EGGS FOR VIETNAMESE TABLES",
+      "p_15": "Mebi Farm not only creates premium Pinky Egg products, but also aims to become an important link in the safe, traceable food value chain – a trend currently of interest to consumers and premium markets.",
+      "p_16": "In Tan Thang, once a poor countryside of Binh Thuan province, the presence of Mebi Farm is like a “new breeze” bringing jobs, opportunities, and knowledge. Hundreds of local workers are recruited and trained in modern agricultural techniques, contributing to improving labor quality and accelerating the building of new-style rural models.",
+      "p_17": "Mebi Farm's model in Binh Thuan is a testament to the combination of science, technology, and social responsibility in agriculture.",
+      "p_18": "This is also a prime example of how Ho Chi Minh City enterprises can pioneer in spreading green, sustainable economic values to rural Vietnam, contributing to changing the country's face from practical actions.",
+      "source": "Source: Agricultural Extension Newspaper"
     },
     "blog_17": {
-      "title": "Solar Power Saves Billions in Operational Costs for Poultry Farms",
-      "description": "Implementing an ESG-standard farm with 1,142 kWp solar power, saving 3.3 billion VND and reducing 1,500 tons of CO₂ annually."
+      "title": "Integrating Rooftop Solar in Chicken Farms, Saving Billions",
+      "description": "Mebi Farm egg-laying hen farm puts into operation a 1142.7 kWp solar power system, saving about 3.3 billion VND/year, reducing emissions by over 1,500 tons of CO₂/year.",
+      "quote_1": "“Mebi Farm egg-laying hen farm puts into operation a 1142.7 kWp solar power system, saving about 3.3 billion VND/year, reducing emissions by over 1,500 tons of CO₂/year.”",
+      "caption_1": "Rooftop solar power system at Mebi Farm's chicken farm – Tan Thang commune, Ham Tan district, Binh Thuan province. Photo: Mebi Farm.",
+      "p_1": "In Tan Thang commune (Ham Tan district, Binh Thuan province), Mebi Farm – one of the egg-laying hen farms following Japanese standards, has just put into operation a solar power system with a total capacity of over 1142.67 kWp.",
+      "p_2": "This not only helps the farm take initiative in energy resources and reduce operating costs, but also demonstrates the sustainable, environmentally friendly development orientation that Mebi Farm is pursuing.",
+      "p_3": "Mr. Huynh Cong Tuan, Chairman of the Board of Directors of Mebi Group, said that agricultural development does not stop at clean products but must also be closely associated with the responsibility to protect the environment and the community. Putting solar power into operation is a strategic step to build a green farm model that meets international ESG standards.",
+      "p_4": "The solar system at Mebi Farm is implemented by DAT Group, using 1,857 JA Solar 615W panels and Sungrow inverters, generating an estimated 1,667 MWh of electricity annually. This helps Mebi Farm save about 3.3 billion VND/year, and reduces emissions by over 1,500 tons of CO₂/year, equivalent to planting more than 38,000 new trees, contributing to carbon reduction and enhancing operational efficiency.",
+      "quote_2": "Energy solutions are not just technology but also tools for agricultural enterprises to transform towards green practices, saving costs and reducing emissions sustainably. - Mr. Le Quoc Anh, Deputy General Director of DAT Group",
+      "p_5": "Right from its establishment, Mebi Farm planned the model of “farm in the forest”, far from residential areas, with a circulating water treatment system and using renewable energy. This direction helps the farm gradually approach environmental, social, and governance (ESG) standards, while increasing production efficiency and creating competitiveness when integrating into the global value chain.",
+      "p_6": "Mebi Farm is currently one of the few farms in Binh Thuan integrating large-scale solar power into husbandry activities. Systematic investment in clean energy not only helps optimize operations but also contributes to spreading environmentally friendly agriculture trends in the green economy era."
     },
     "blog_18": {
-      "title": "Inside Mebi Farm’s Facility for Over 1 Million Laying Hens",
-      "description": "Discover strict biosecurity: one-way traffic design, 28-day isolation, and international-standard rearing technology."
+      "title": "Close-Up of Mebi Farm's Poultry Farming Zone with Over 1 Million Laying Hens",
+      "description": "Mebi Farm's egg-laying hen rearing zone of Mebi Farm Joint Stock Company has a total area of over 70 hectares, with a construction area of about 45 hectares, and the remaining is green land serving as a biosecurity buffer zone.",
+      "p_1": "Mebi Farm's egg-laying hen rearing zone of Mebi Farm Joint Stock Company has a total area of over 70 hectares, with a construction area of about 45 hectares, and the remaining is green land serving as a biosecurity buffer zone.",
+      "p_2": "The design capacity of the poultry farming zone is 1,200,000 laying hens and 400,000 pullets, divided into 2 phases; phase 1: 600,000 laying hens, 200,000 pullets; phase 2: 600,000 laying hens, 200,000 pullets. The farming zone is capable of producing more than 375 million eggs per year. The total investment of the project in 2 phases is more than 1,000 billion VND.",
+      "caption_1": "Outside Mebi Farm's pullet rearing zone",
+      "p_3": "The master plan of Mebi Farm's laying hen rearing zone includes the following functional subdivisions: Office and staff housing zone; pullet rearing zone; laying hen rearing zone; feed mill; egg packaging factory; organic fertilizer production zone; solar energy project (panels will be installed on the roofs of all workshops). All are designed with one-way paths to ensure biosecurity.",
+      "caption_2": "Mebi Farm's egg-laying hen farming zone is invested comprehensively and modernly",
+      "section_1_title": "Pullet Rearing Zone",
+      "p_4": "Specifically, the pullet rearing zone raises chicks from 1 day old to 17 weeks old before transferring them to the laying hen houses. Chickens are fed 4 different nutritional rations. Drinking water and cooling water are filtered by UF mineral removal; an average of 25 vaccine strains are administered.",
+      "caption_3": "UF mineral removal filter system inside the pullet house",
+      "quote": "Biosecurity at the farming zone is tightly guaranteed: Cleaning, disinfection spraying and housing isolation are prepared at least 28 days before chickens enter; practicing all-in, all-out; sanitizing and disinfecting paths, housing interior, and equipment before entering the rearing zone. Outer clothes and footwear are removed and left outside the disinfection shower room. After taking a disinfection shower, staff must wear designated clothes and footwear inside the rearing zone. Factory employees are absolutely prohibited from moving freely between houses.",
+      "section_2_title": "Pullet Rearing Zone Applies New Technologies:",
+      "p_5": "Active pump system supplies fresh oxygen to each cage; 2-stage risk prevention system: when electricity cut off suddenly, windows will automatically open within 60 seconds (preventing hens from suffocation due to oxygen shortage) and close automatically when electricity returns.",
+      "p_6": "Sensor system measures, records, and reports the feed and water consumption of chickens daily, and reports environmental indicators such as wind speed, temperature, humidity, and automatically adjusts them using the ventilation fans and cooling pads.",
+      "caption_4": "Modern and automated housing system",
+      "section_3_title": "Laying Hen Rearing Zone",
+      "p_7": "Each laying hen house has an area of 19.54m * 112m, with 2 rooms, each room has 6 rows of 6 tiers. The house is designed with enough load capacity to install solar panel systems. The capacity of each house is 100,000 hens.",
+      "caption_5": "Mrs. Lam Thuy Ai (wearing Ao Dai) introduces the machinery system inside the farm to visitors",
+      "p_8": "The farm uses a cooling pad system and high-capacity exhaust fans to maintain a stable temperature of 26 to 28 degrees Celsius. The feed silo shell is also plated with high-grade alloy for optimal sun and heat protection.",
+      "p_9": "A two-stage risk prevention system ensures absolute safety; during power outages, windows automatically open in 60 seconds to provide oxygen and close when power returns. All indicators of feed and water consumption are recorded by sensors.",
+      "p_10": "The caring process is supported by automated feed and water supply and semi-automatic manure scraping conveyor belts. The cage rows are also equipped with fans to enhance ventilation, creating the most ventilated living environment for the hens.",
+      "p_11": "Modern sensors continuously measure and report wind speed, temperature, and environment humidity. The system automatically adjusts ventilation devices to maintain ideal farming conditions completely automatically.",
+      "section_4_title": "Egg Conveyor System",
+      "p_12": "Integrates a sensor system to measure, record, and report egg production in each cage row. The conveyor system transfers eggs to the packaging factory 2 times/day.",
+      "caption_6": "Egg conveyor system",
+      "caption_7": "Smart light adjustment control panel at the laying hen house",
+      "section_5_title": "Manure Treatment System",
+      "p_13": "Each pullet and laying hen rearing zone has its own manure treatment area. Specifically, the compost machine for processing pullet manure has a capacity of 120m3 per machine, serving 4 pullet houses.",
+      "p_14": "The compost machine for processing laying hen manure has a capacity of 145m3 per machine. Each machine serves 1 laying house. The wall structure of the machine is made of stainless steel with a durability of 25 years.",
+      "p_15": "The circulating fan system helps oxygen and heat mix evenly for perfect fermentation of chicken manure.",
+      "p_16": "The ammonia gas treatment system recirculates heat back into the machine (maintaining heat to help perfect manure fermentation).",
+      "caption_8": "Manure treatment system of the laying hen zone",
+      "p_17": "Fermentation process: The inside temperature rises to 64-70 degrees Celsius. After 7-10 days of fermentation from input, 70% fresh chicken manure is completely decomposed by microorganisms into fully matured organic fertilizer without odor (moisture 25-30%).",
+      "p_18": "The daily routine is to open the discharge gate (bottom) to discharge fermented organic fertilizer first, then input fresh manure into the feed inlet (top).",
+      "p_19": "Fermented organic fertilizer is transported by trucks to the factory to produce different types of fertilizers (powder, granule form with many formulas for various plants).",
+      "caption_9": "Laying hen house installed with rooftop solar power",
+      "caption_10": "A green corner at Mebi Farm's laying hen rearing zone"
     },
     "blog_19": {
-      "title": "Mebi Farm Inaugurates High-Tech Egg Production Facility",
-      "description": "Inaugurating a 70ha project in Binh Thuan, applying Japanese COMPO technology to circular agriculture."
+      "title": "Mebi Farm Inaugurates High-Tech Egg-Laying Poultry Farming Zone",
+      "description": "On January 17, Mebi Farm Joint Stock Company inaugurated its high-tech egg-laying hen farming zone in Hiep Hoa village, Tan Thang commune, Ham Tan district, Binh Thuan province.",
+      "quote_1": "On January 17, Mebi Farm Joint Stock Company inaugurated its high-tech egg-laying hen farming zone in Hiep Hoa village, Tan Thang commune, Ham Tan district, Binh Thuan province.",
+      "p_1": "The high-tech egg-laying hen farming zone was commenced in 2021, covering an area of over 70 hectares, planned systematically and synchronized from transportation, wastewater treatment, environmental management, to solar renewable energy, ensuring it meets the latest green and ESG (Environmental, Social, and Governance) standards.",
+      "quote_2": "The goal of the project is to provide eggs that meet the highest standards of nutrition, safety, and traceability. - Mr. Huynh Cong Tuan, Chairman of the Board of Directors of Mebi Farm.",
+      "p_2": "The project is invested by Mebi Farm with a capacity of 1.2 million laying hens and 400,000 pullets, applying high technology. The housing system is designed and operated fully automatically, synchronized with other functional systems, creating a closed production chain and high-quality products. The entire process is strictly traced from input materials to final products.",
+      "p_3": "The farming zone consists of 2 separate areas: pullet rearing area and laying hen area. In addition, an egg processing, classification, and packaging area is equipped with automated machinery, connected in series with the poultry house. The automated manure collection system converts fresh chicken manure into organic fertilizer using Japanese COMPO technology.",
+      "p_4": "After the inauguration, the houses will be disinfected before receiving 1-day-old pullets. “In more than 4 months, the first eggs will reach consumers. This is the start of Mebi Farm's clean and safe food journey” – Mr. Tuan introduced."
     },
     "blog_20": {
-      "title": "Mebi Farm’s Japanese-Technology Poultry Farm Nears Completion",
-      "description": "Finalizing the installation of equipment from leading Japanese corporations (Hytem, Chubu Ecotec, NABEL) for full automation."
+      "title": "Mebi Farm Poultry Farm with Japanese Technology Nears Completion",
+      "description": "On January 17, Mebi Farm Joint Stock Company solemnly held the inauguration ceremony of the high-tech egg-laying hen farming zone in Hiep Hoa village, Tan Thang commune, Ham Tan district, Binh Thuan province. This is an important milestone, marking a new step for the enterprise in modern agriculture.",
+      "quote_1": "On January 17, Mebi Farm Joint Stock Company solemnly held the inauguration ceremony of the high-tech egg-laying hen farming zone in Hiep Hoa village, Tan Thang commune, Ham Tan district, Binh Thuan province. This is an important milestone, marking a new step for the enterprise in modern agriculture.",
+      "section_1_title": "Japanese Technology and Full Automation Process",
+      "p_1": "The project makes a strong impression with a fully automated Japanese technology line. Previously, since late May 2023, Mebi Farm Joint Stock Company had started installing and step by step completing the laying farm under the Binh Thuan Mebi Farm High-tech Farming Zone to ensure it went into operation on schedule.",
+      "section_2_title": "PROJECT OVERVIEW",
+      "stat_1_val": "1.2 Million+",
+      "stat_1_lbl": "Laying Hens",
+      "stat_2_val": "400 Thousand+",
+      "stat_2_lbl": "Pullets",
+      "stat_3_val": "70 Hectares",
+      "stat_3_lbl": "Total Area",
+      "list_title": "Machinery & Equipment under Japanese Technology",
+      "list_item_1": "Hytem: Smart housing system and management equipment",
+      "list_item_2": "Chubu Ecotec: Waste processing and transformation system, environmental control, and circular economy.",
+      "list_item_3": "NABEL: Hygienic treatment, quality inspection, grading, and packaging",
+      "caption_1": "The project covers a total area of 70 hectares, located in Tan Thang commune, Ham Tan district, Binh Thuan province",
+      "quote_2": "The farm is systematically invested according to the high-tech model with a fully automated housing system. The synchronized connection between functional systems has created a closed-loop husbandry and production process, ensuring the supply of outstanding quality products to the market. Every step, from controlling input materials to final products, is strictly monitored.",
+      "section_3_title": "Japanese Technology with Full Automation",
+      "card_1_title": "Automated Poultry Care",
+      "card_1_desc": "The housing system is operated completely automatically, synchronized with other functions to create a closed-loop husbandry and production chain under a modern process.",
+      "card_2_title": "Automated Manure Collection and Treatment",
+      "card_2_desc": "Equipped with an automated collection and treatment system that converts fresh chicken manure into finished organic fertilizer, strictly complying with the advanced Japanese COMPO technology.",
+      "card_3_title": "Easy Management via App",
+      "card_3_desc": "The processing and grading area is equipped with an egg treatment machine directly connected to the commercial laying houses, optimizing output capacity and quality.",
+      "section_4_title": "Farm following Circular Agriculture Criteria",
+      "p_2": "In particular, the farm is built based on circular agriculture criteria. Sharing his enthusiasm, Mr. Nguyen Van Nga – Strategic Advisor of Mebi Group said:",
+      "p_3": "\"To implement this project, we visited and learned from many countries worldwide. After comparison and analysis, we decided to choose Japanese technology – the most advanced system and particularly suitable for the hot and humid environment in Vietnam. All activities from feeding and drinking to sanitation are controlled via smartphone apps. As a result, managers can monitor and intervene in system operations from anywhere in the world.\"",
+      "p_4": "In terms of scale, Binh Thuan Mebi Farm High-tech Farming Zone is divided into two separate organized areas: the pullet rearing area and the commercial laying hen area. This separation helps optimize care and health management for the flock.",
+      "box_title": "Binh Thuan Mebi Farm High-Tech Farming Zone consists of two separate organizations",
+      "box_item_1": "Pullet rearing area",
+      "box_item_2": "Laying hen area",
+      "caption_2": "Farm following circular agriculture criteria",
+      "quote_3": "This is a representative circular agriculture project, fully meeting international standards for clean and green agriculture. Once completed, the project will not only become one of the most modern high-tech models in Vietnam and Southeast Asia, but also completely solve the environmental problem. Notably, the organic fertilizer obtained is also converted into a main source of revenue, confirming the sustainable value of the project.",
+      "quote_3_author": "According to Mr. Huynh Cong Tuan – Chairman of the Board of Directors of Mebi Farm",
+      "p_5": "It is expected that in 2024, Mebi Farm will officially launch its Japanese-standard egg lines on supermarket shelves, providing a safe and high-quality choice for Vietnamese consumers."
     },
     "blog_21": {
-      "title": "Groundbreaking for Mebi Farm’s Feed Mixing Station",
-      "description": "A 10,000m² facility in Binh Thuan, a strategic link to control 100% of clean nutritional sources for 1.2 million hens."
+      "title": "Commencement of Mebi Farm Animal Feed Mill",
+      "description": "Binh Thuan, December 22 - Mebi Farm JSC officially broke ground on the construction of the Feed Mill at Mebi Farm High-Tech Egg-Laying Poultry Farming Zone (Tan Thang commune, Ham Tan district, Binh Thuan). This is a key component in the ecosystem of Mebi Farm, directly determining the quality and nutritional value of the output eggs.",
+      "p_1": "Binh Thuan, December 22 - Mebi Farm JSC officially broke ground on the construction of the Feed Mill at Mebi Farm High-Tech Egg-Laying Poultry Farming Zone (Tan Thang commune, Ham Tan district, Binh Thuan). This is a key component in the ecosystem of Mebi Farm, directly determining the quality and nutritional value of the output eggs.",
+      "p_2": "The mill covers an area of over 10,000 m2, implemented by reputable contractors including Mekocons, Vietcotek, and Nguyen Khang Steel Company.",
+      "p_3": "The mill is designed to meet optimal feed supply capacity for a large-scale flock of up to 1.2 million laying hens and 400,000 pullets.",
+      "section_title": "Investment Scale for a Large Operation System",
+      "stat_1_val": "10,000m²",
+      "stat_1_lbl": "Feed Mill Area",
+      "stat_2_val": "1.2 Million+",
+      "stat_2_lbl": "Laying Hens",
+      "stat_3_val": "400,000+",
+      "stat_3_lbl": "Pullets",
+      "stat_4_val": "197 Million+",
+      "stat_4_lbl": "Eggs per Year",
+      "stat_5_val": "120,000+",
+      "stat_5_lbl": "Eggs per Hour",
+      "stat_6_val": "7,300 Tons",
+      "stat_6_lbl": "Organic Fertilizer/Year",
+      "quote": "Mebi Farm is systematically invested according to the smart agriculture model. The housing system is operated completely automatically, synchronized with other functional subdivisions to create a closed production chain. This process allows strict control from input raw materials to final products.",
+      "p_4": "In particular, putting the mill into operation will help Mebi Farm actively formulate specialized nutritional recipes, thereby creating a diverse product portfolio such as: Omega-3, DHA, herbal chicken eggs, or egg lines specifically for children and athletes. Most importantly, the mill helps guarantee the gold standard for products: no antibiotics, no growth hormones, and absolutely no prohibited substances, bringing complete peace of mind to consumers.",
+      "quote_author": "According to Mr. Huynh Cong Tuan – Chairman of the Board of Directors of Mebi Farm"
     }
   },
   "blogs_nutrition": {
@@ -654,5 +1175,19 @@
   },
   "common": {
     "back_button": "Return to the list of articles"
+  },
+  "months": {
+    "m1": "January",
+    "m2": "February",
+    "m3": "March",
+    "m4": "April",
+    "m5": "May",
+    "m6": "June",
+    "m7": "July",
+    "m8": "August",
+    "m9": "September",
+    "m10": "October",
+    "m11": "November",
+    "m12": "December"
   }
 }
