@@ -46,7 +46,7 @@ const Content1 = () => {
           fill
           className="absolute z-10"
           priority
-          sizes="100vw"
+          sizes="(min-width: 1440px) 1440px, 100vw"
         />
       </div>
 
@@ -126,7 +126,7 @@ const Content1 = () => {
               src={appImages.image2Blog1}
               alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 2"
               className="w-full object-cover"
-              sizes="100vw"
+              sizes="(min-width: 1440px) 1440px, 100vw"
             />
           </div>
           <div className="flex max-w-[640px] flex-col gap-4 p-4 md:mt-8 md:px-0 md:py-0">
@@ -145,7 +145,7 @@ const Content1 = () => {
             src={appImages.image3Blog1}
             alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 3"
             className="w-full object-cover"
-            sizes="100vw"
+            sizes="(min-width: 1440px) 1440px, 100vw"
           />
         </div>
 
@@ -193,7 +193,7 @@ const Content1 = () => {
               src={appImages.image4Blog1}
               alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 4"
               className="h-full w-full object-cover"
-              sizes="100vw"
+              sizes="(min-width: 1440px) 1440px, 100vw"
             />
           </div>
         </div>
