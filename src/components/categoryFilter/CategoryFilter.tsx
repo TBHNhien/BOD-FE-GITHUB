@@ -63,7 +63,22 @@ export default function CategoryFilter(props: Props) {
 
   return (
     <div className="w-full rounded-[8px] bg-white p-5 shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
-      <h3 className="text-base font-bold text-[#0A0A0A]">Danh mục</h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-base leading-5 font-bold text-[#0A0A0A]">Danh mục</h3>
+        {selectedSet.size > 0 && (
+          <button
+            onClick={() => onChangeCategory?.([], [ALL_CATEGORY.name])}
+            className="text-sm font-normal text-[#EB5E25] hover:underline bg-transparent p-0"
+          >
+            Đặt lại
+          </button>
+        )}
+        {selectedSet.size === 0 && (
+          <span className="text-sm leading-5 font-normal text-[#EB5E25] opacity-50 cursor-not-allowed">
+            Đặt lại
+          </span>
+        )}
+      </div>
 
       <div className="mt-6 flex flex-col gap-6">
         {categories.map((category) => {

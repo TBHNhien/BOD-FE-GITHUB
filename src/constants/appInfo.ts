@@ -706,6 +706,9 @@ import nutri1Container92 from "@/public/images/content/nutrition/blog92/containe
 import nutri2Container92 from "@/public/images/content/nutrition/blog92/container2.webp";
 import nutri1Container93 from "@/public/images/content/nutrition/blog93/container1.webp";
 import nutri2Container93 from "@/public/images/content/nutrition/blog93/container2.webp";
+import searchEmpty from "@/public/images/icon/product-list/searchEmpty.png";
+import filterEmpty from "@/public/images/icon/product-list/filterEmpty.png";
+
 
 
 const color = "#FF8500";
@@ -1427,6 +1430,8 @@ const appImages = {
     nutri2Container92,
     nutri1Container93,
     nutri2Container93,
+    searchEmpty,
+    filterEmpty,
 
 }
 
