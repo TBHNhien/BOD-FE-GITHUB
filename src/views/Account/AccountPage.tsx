@@ -21,6 +21,10 @@ import DeliveryAddress from './components/DeliveryAddress/DeliveryAddress';
 import Voucher from './components/Voucher/Voucher';
 import RatingRegulations from './components/Rating/RatingRegulations';
 import RecurringOrders from './components/RecurringOrder/RecurringOrder';
+import Subscription from './components/Subscription/Subscription';
+import PointHistory from './components/PointHistory/PointHistory';
+import Notification from './components/Notification/Notification';
+import FrequentlyAskedQuestions from './components/FrequentlyAskedQuestions/FrequentlyAskedQuestions';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -132,12 +136,12 @@ const AccountPage = () => {
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
                         {currentTab === ACCOUNT_TABS.RECURRING_ORDER && <RecurringOrders />}
                         {/* {currentTab === ACCOUNT_TABS.PAYMENT && <div className='p-4'>Quản lý thanh toán (Coming Soon)</div>} */}
-                        {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <div className='p-4'>Đăng ký định kỳ (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.SUBSCRIPTION && <Subscription />}
                         {currentTab === ACCOUNT_TABS.RANKING && <RatingRegulations />}
-                        {currentTab === ACCOUNT_TABS.POINTS && <div className='p-4'>Lịch sử điểm thưởng (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.POINTS && <PointHistory />}
                         {currentTab === ACCOUNT_TABS.VOUCHER && <Voucher />}
-                        {currentTab === ACCOUNT_TABS.NOTIFICATION && <div className='p-4'>Thông báo (Coming Soon)</div>}
-                        {currentTab === ACCOUNT_TABS.FAQ && <div className='p-4'>Câu hỏi thường gặp (Coming Soon)</div>}
+                        {currentTab === ACCOUNT_TABS.NOTIFICATION && <Notification />}
+                        {currentTab === ACCOUNT_TABS.FAQ && <FrequentlyAskedQuestions />}
                     </main>
                 </div>
             </div>
