@@ -1,7 +1,7 @@
 "use client";
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContactFormValues, contactSchema } from './ContactSchema';
@@ -10,9 +10,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
+import { createContact } from './contact.service';
+import { showCustomToast } from '@/components/toast/CustomToast';
+import { User, Phone, Mail, MessageSquare } from 'lucide-react';
 
 const Contact = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+    const [isLoading, setIsLoading] = useState(false);
+
     useEffect(() => {
         setCrumb({
             name: "Liên hệ",
@@ -24,15 +29,27 @@ const Contact = () => {
         resolver: zodResolver(contactSchema),
         defaultValues: {
             fullName: "",
-            phone: "",
+            phoneNumber: "",
             email: "",
             message: "",
         },
     })
 
     const onSubmit = async(data: ContactFormValues) => {
-        console.log({data});
+        setIsLoading(true);
+        try {
+            const res = await createContact(data);
+            if(res?.success) {
+                showCustomToast({ message: "Gửi yêu cầu thành công!", type: 'success' });
+                form.reset();
+            }
+        } catch (error) {
+            showCustomToast({ message: error?.errors[0]?.message || "Gửi yêu cầu thất bại. Vui lòng thử lại sau.", type: 'error' });
+        } finally {
+            setIsLoading(false);
+        }
     }
+
     return (
         <div className='bg-[#FFF8F5] w-full py-3'>
             <div className='container-page py-3 flex flex-col gap-2'>
@@ -56,14 +73,15 @@ const Contact = () => {
                                     control={form.control}
                                     name="fullName"
                                     render={({ field, fieldState }) => (
-                                        <FormItem className="flex-1">
-                                            <FormLabel className='font-nunito'>
-                                                Họ và tên <span className="text-red-500">*</span>
+                                        <FormItem className="flex-1 space-y-0 flex flex-col justify-start gap-2">
+                                            <FormLabel className='leading-[14px] text-sm h-[14px] inline-flex items-center'>
+                                                Họ và tên <span className="text-red-500 ml-1">*</span>
                                             </FormLabel>
 
                                             <FormControl>
                                                 <Input
                                                     placeholder="Họ và tên"
+                                                    startIcon={<User size={16} className="text-[#737373]" />}
                                                     {...field}
                                                     className={`
                                                         rounded-[8px]
@@ -83,15 +101,16 @@ const Contact = () => {
 
                                 <FormField
                                     control={form.control}
-                                    name="phone"
+                                    name="phoneNumber"
                                     render={({ field, fieldState }) => (
-                                        <FormItem className="flex-1">
-                                            <FormLabel className='font-nunito'>
-                                                Số điện thoại <span className="text-red-500">*</span>
+                                        <FormItem className="flex-1 space-y-0 flex flex-col justify-start gap-2">
+                                            <FormLabel className='font-nunito leading-[14px] text-sm h-[14px] inline-flex items-center'>
+                                                Số điện thoại <span className="text-red-500 ml-1">*</span>
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
                                                     placeholder="Số điện thoại"
+                                                    startIcon={<Phone size={16} className="text-[#737373]" />}
                                                     {...field}
                                                     className={`
                                                         rounded-[8px]
@@ -113,14 +132,15 @@ const Contact = () => {
                                 control={form.control}
                                 name="email"
                                 render={({ field, fieldState }) => (
-                                    <FormItem>
-                                        <FormLabel className='font-nunito'>
-                                            Email <span className="text-red-500">*</span>
+                                    <FormItem className="flex-1 space-y-0 flex flex-col justify-start gap-2">
+                                        <FormLabel className='leading-[14px] text-sm h-[14px] inline-flex items-center'>
+                                            Email <span className="text-red-500 ml-1">*</span>
                                         </FormLabel>
 
                                         <FormControl>
                                             <Input
                                                 placeholder="Email"
+                                                startIcon={<Mail size={16} className="text-[#737373]" />}
                                                 {...field}
                                                 className={`
                                                     rounded-[8px]
@@ -142,26 +162,33 @@ const Contact = () => {
                                 control={form.control}
                                 name="message"
                                 render={({ field, fieldState }) => (
-                                    <FormItem>
-                                        <FormLabel className='font-nunito'>
-                                            Nội dung lời nhắn <span className="text-red-500">*</span>
+                                    <FormItem className="flex-1 space-y-0 flex flex-col justify-start gap-2">
+                                        <FormLabel className='leading-[14px] text-sm h-[14px] inline-flex items-center'>
+                                            Nội dung lời nhắn <span className="text-red-500 ml-1">*</span>
                                         </FormLabel>
 
                                         <FormControl>
-                                            <Textarea
-                                                placeholder="Để lại lời nhắn"
-                                                {...field}
-                                                rows={5}
-                                                className={`
-                                                    rounded-[8px]
-                                                    border
-                                                    ${
-                                                        fieldState.error
-                                                            ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
-                                                            : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
-                                                    }
-                                                `}
-                                            />
+                                            <div className="relative w-full">
+                                                <div className="absolute left-3 top-3 transform">
+                                                    <MessageSquare size={16} className="text-[#737373]" />
+                                                </div>
+                                                <Textarea
+                                                    placeholder="Để lại lời nhắn"
+                                                    {...field}
+                                                    rows={5}
+                                                    className={`
+                                                        pl-10
+                                                        max-h-[200px]
+                                                        rounded-[8px]
+                                                        border
+                                                        ${
+                                                            fieldState.error
+                                                                ? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-200"
+                                                                : "border-[#E5E5E5] focus-visible:border-[#EB5E25] focus-visible:ring-[#EB5E25]"
+                                                        }
+                                                    `}
+                                                />
+                                            </div>
                                         </FormControl>
 
                                         <FormMessage />
@@ -216,7 +243,7 @@ const Contact = () => {
                                 width={32}
                                 height={32}
                             />
-                            <p className='text-[#0A0A0A] font-nunito text-base font-normal'>Thôn Hiệp Hòa, Xã Sơn mỹ, Tỉnh Lâm Đồng</p>
+                            <p className='text-[#0A0A0A] font-nunito text-base font-normal'>Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng</p>
                         </div>
                     </div>
                 </div>
