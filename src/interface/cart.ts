@@ -69,6 +69,7 @@ export interface CartState {
   delivery: DeliveryInfo;
   cartBuyNow?: BuyNowData | null;
   checkoutSource: 'cart'|'buy_now'|null;
+  qrCode: string | null;
 }
 
 export interface DeliveryInfo {

@@ -32,7 +32,7 @@ const initialState: CartState = {
   loading: false,
   error: null,
   message: null,
-  
+  qrCode: null,
 };
 
 const cartSlice = createSlice({
@@ -87,6 +87,10 @@ const cartSlice = createSlice({
             state.delivery = null;
             state.finalPrice = 0;
             state.checkoutSource = 'cart';
+            state.qrCode = null;
+        },
+        setQrCode: (state, action) => {
+            state.qrCode = action.payload;
         },
         setBuyNowItem: (state, action) => {
             const payload = action.payload;
@@ -129,7 +133,8 @@ export const {
     updateQuantityCart,
     clearCart,
     setBuyNowItem,
-    clearBuyNowItem
+    clearBuyNowItem,
+    setQrCode
 } = actions;
 
 export default reducer;

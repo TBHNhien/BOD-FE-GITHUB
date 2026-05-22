@@ -7,12 +7,12 @@ import { useSearchParams } from 'next/navigation'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
 import { motion, useScroll, useTransform, Variants } from 'framer-motion'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import SpinLoader from '@/components/loading/SpinLoader'
 
-import { blogMockDataNutrition } from '../Nutrition/data'
 import { blogMockData } from '../News/data'
+import { blogMockDataNutrition } from '../Nutrition/data'
 
 const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -29,9 +29,11 @@ const MediaNews = () => {
   const [showLoader, setShowLoader] = useState(false)
   const [pageReady, setPageReady] = useState(false)
   const searchParams = useSearchParams()
-
+  const t = useTranslations('')
   const { isAppWebView } = useAppWebView()
 
+  const heroBlogNews = blogMockData[0]
+  const heroBlogNutrition = blogMockDataNutrition[0]
   const previewBlogs = blogMockData.slice(1, 6)
   const previewBlogsNutrition = blogMockDataNutrition.slice(1, 6)
 
@@ -153,17 +155,13 @@ const MediaNews = () => {
               variants={unionVariants}
               initial="hidden"
               animate={hasMounted ? 'visible' : 'hidden'}
-              className="absolute bottom-0 z-0 w-[70%] max-w-[800px] translate-y-0"
+              className="absolute inset-0 z-0 flex w-full items-end justify-center"
             >
-                <motion.div style={{ y: unionY, opacity: unionOpacity }} >
-                    <Image
-                        src={appImages.titleNews}
-                        alt="union"
-                        sizes="(max-width: 768px) 85vw, 70vw"
-                        priority
-                        className="h-auto w-full object-cover"
-                    />
-                </motion.div>
+              <motion.div style={{ y: unionY, opacity: unionOpacity }}>
+                <h1 className="translate-y-[28%] bg-gradient-to-t from-[#FF804D] to-[#FF4900] bg-clip-text text-center text-[32px] font-black uppercase text-transparent sm:text-[48px] md:text-[64px] lg:text-[84px] xl:text-[100px]">
+                  {t('header.news')}
+                </h1>
+              </motion.div>
             </motion.div>
           </div>
 
@@ -182,26 +180,26 @@ const MediaNews = () => {
         <div className="mt-4 flex flex-col gap-4 md:mt-10 xl:mt-20">
           <div className="blog-container flex items-center justify-between">
             <div className="inline-block whitespace-pre-line border-b-[4px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-1 text-[24px] font-bold leading-[32px] text-transparent lg:whitespace-normal lg:border-b-[8px] lg:pb-4 lg:text-[38px] lg:leading-[46px]">
-              Tin Tức
+              {t('header.newsblog')}
             </div>
             <Link
               className="flex h-[40px] cursor-pointer items-center justify-center rounded-[8px] border border-[#EB5E25] bg-white px-2 py-4 text-sm font-medium text-[#EB5E25]"
               href={buildHref('')}
             >
-              Xem tất cả
+              {t('header.see_all')}
             </Link>
           </div>
           <div className="flex w-full items-center justify-center">
             <div className="blog-container flex flex-col items-center gap-4 lg:flex-row lg:gap-10">
               <div className="hidden w-full transform-gpu duration-300 ease-out hover:scale-[1.01] lg:block lg:w-[58.4%]">
                 <Link
-                  href={buildHref('qua-trung-cua-su-tu-te')}
+                  href={buildHref(heroBlogNews.slug)}
                   className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
                 >
                   <div className="cursor-pointer lg:h-[80%]">
                     <Image
                       src={appImages.meGauThuy}
-                      alt="img-news-main"
+                      alt={t(heroBlogNews.title)}
                       className="rounded-t-[8px] object-cover"
                       priority
                     />
@@ -209,14 +207,10 @@ const MediaNews = () => {
 
                   <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
                     <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
-                      Quả Trứng Của Sự Tử Tế
+                      {t(heroBlogNews.title)}
                     </h3>
-                    <p className="text-xs leading-4 text-[#737373] lg:text-sm lg:leading-5">
-                      [Trích nội dung nguồn từ báo TheLEADER]
-                      <br />
-                      Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
-                      quản trị bằng sự tử tế của một người phụ nữ lo toan cho
-                      bữa cơm gia đình.
+                    <p className="whitespace-pre-line text-xs leading-4 text-[#737373] lg:text-sm lg:leading-5">
+                      {t(heroBlogNews.description)}
                     </p>
                   </div>
                 </Link>
@@ -232,7 +226,7 @@ const MediaNews = () => {
                       <div className="relative aspect-[16/9] w-full">
                         <Image
                           src={appImages.eggBannerMobile}
-                          alt="img-news-main"
+                          alt={t(heroBlogNews.description)}
                           className="rounded-t-[8px] object-cover"
                           priority
                           fill
@@ -243,14 +237,10 @@ const MediaNews = () => {
 
                     <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
                       <h3 className="cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                        Quả Trứng Của Sự Tử Tế
+                        {t(heroBlogNews.title)}
                       </h3>
-                      <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                        [Trích nội dung nguồn từ báo TheLEADER]
-                        <br />
-                        Bà Lâm Thuý Ái, Tổng giám đốc Công ty CP Mebi Farm chọn
-                        quản trị bằng sự tử tế của một người phụ nữ lo toan cho
-                        bữa cơm gia đình.
+                      <p className="line-clamp-4 whitespace-pre-line text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                        {t(heroBlogNews.description)}
                       </p>
                     </div>
                   </Link>
@@ -265,7 +255,7 @@ const MediaNews = () => {
                       <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                         <Image
                           src={blog.image}
-                          alt={blog.title}
+                          alt={t(blog.title)}
                           fill
                           sizes="40vw"
                           className="object-cover"
@@ -274,10 +264,10 @@ const MediaNews = () => {
 
                       <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
                         <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                          {blog.title}
+                          {t(blog.title)}
                         </h3>
                         <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                          {blog.description}
+                          {t(blog.description)}
                         </p>
                       </div>
                     </div>
@@ -292,42 +282,36 @@ const MediaNews = () => {
         <div className="mt-4 flex flex-col gap-4 pb-4 md:mt-7 md:pb-10 lg:pb-20 xl:mt-10">
           <div className="blog-container flex items-center justify-between">
             <div className="inline-block whitespace-pre-line border-b-[4px] border-[#FF4900] bg-gradient-to-t from-[#FF4900] to-[#FF804D] bg-clip-text pb-1 text-[24px] font-bold leading-[32px] text-transparent lg:whitespace-normal lg:border-b-[8px] lg:pb-4 lg:text-[38px] lg:leading-[46px]">
-              Dinh Dưỡng
+              {t('header.nutrition')}
             </div>
             <Link
               className="flex h-[40px] cursor-pointer items-center justify-center rounded-[8px] border border-[#EB5E25] bg-white px-2 py-4 text-sm font-medium text-[#EB5E25]"
               href={buildHrefNutrition('')}
             >
-              Xem tất cả
+              {t('header.see_all')}
             </Link>
           </div>
           <div className="flex w-full items-center justify-center">
             <div className="blog-container flex flex-col items-center gap-4 lg:flex-row lg:gap-10">
               <div className="hidden w-full transform-gpu duration-300 ease-out hover:scale-[1.01] lg:block lg:w-[58.4%]">
                 <Link
-                  href={buildHrefNutrition(
-                    'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                  )}
+                  href={buildHref(heroBlogNutrition.slug)}
                   className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
                 >
                   <div className="cursor-pointer lg:h-[80%]">
                     <Image
                       src={appImages.friedEggs}
-                      alt="img-news-main"
+                      alt={t(heroBlogNutrition.title)}
                       className="rounded-t-[8px] object-cover"
                     />
                   </div>
 
                   <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
                     <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
-                      Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp Dẫn
-                      Khó Cưỡng
+                      {t(heroBlogNutrition.title)}
                     </h3>
                     <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
-                      Bột chiên trứng là món ăn vặt quen thuộc được nhiều người
-                      yêu thích nhờ lớp bột chiên vàng giòn bên ngoài, mềm dẻo
-                      bên trong, kết hợp cùng trứng béo thơm và nước chấm đậm
-                      đà.
+                      {t(heroBlogNutrition.description)}
                     </p>
                   </div>
                 </Link>
@@ -336,16 +320,14 @@ const MediaNews = () => {
               <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
                 <div className="col-span-1 block lg:hidden">
                   <Link
-                    href={buildHrefNutrition(
-                      'bot-chien-trung-mon-an-quen-thuoc-gion-ngon-va-hap-dan-kho-cuong'
-                    )}
+                    href={buildHref(heroBlogNutrition.slug)}
                     className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
                   >
                     <div className="cursor-pointer lg:h-[80%]">
                       <div className="relative aspect-[16/9] w-full">
                         <Image
                           src={appImages.friedEggsMobile}
-                          alt="img-news-main"
+                          alt={t(heroBlogNutrition.title)}
                           className="rounded-t-[8px] object-cover"
                           fill
                           sizes="40vw"
@@ -356,14 +338,10 @@ const MediaNews = () => {
 
                     <div className="flex flex-1 flex-col rounded-b-[8px] bg-white p-4">
                       <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                        Bột Chiên Trứng - Món Ăn Quen Thuộc, Giòn Ngon Và Hấp
-                        Dẫn Khó Cưỡng
+                        {t(heroBlogNutrition.title)}
                       </h3>
                       <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                        Bột chiên trứng là món ăn vặt quen thuộc được nhiều
-                        người yêu thích nhờ lớp bột chiên vàng giòn bên ngoài,
-                        mềm dẻo bên trong, kết hợp cùng trứng béo thơm và nước
-                        chấm đậm đà.
+                        {t(heroBlogNutrition.description)}
                       </p>
                     </div>
                   </Link>
@@ -378,7 +356,7 @@ const MediaNews = () => {
                       <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                         <Image
                           src={blog.image}
-                          alt={blog.title}
+                          alt={t(blog.title)}
                           fill
                           sizes="40vw"
                           className="object-cover"
@@ -387,10 +365,10 @@ const MediaNews = () => {
 
                       <div className="w-full p-4 lg:w-[54%]">
                         <h3 className="ttext-sm truncate font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                          {blog.title}
+                          {t(blog.title)}
                         </h3>
                         <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                          {blog.description}
+                          {t(blog.description)}
                         </p>
                       </div>
                     </div>
