@@ -101,7 +101,7 @@ const Content1 = () => {
               </div>
             </div>
 
-            <div className="block overflow-hidden lg:hidden">
+            <div className="block max-w-[346px] overflow-hidden lg:hidden">
               <Image
                 src={appImages.image1Blog1}
                 alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 1"
@@ -111,13 +111,13 @@ const Content1 = () => {
               />
             </div>
 
-            <div className="absolute right-0 hidden aspect-[400/380] overflow-hidden lg:-top-14 lg:block lg:w-[20%] lg:max-w-[400px] xl:-top-28 xl:w-[27%]">
+            <div className="absolute right-0 hidden aspect-[400/380] overflow-hidden lg:-top-14 lg:block lg:w-[346px] xl:-top-28">
               <Image
                 src={appImages.image1Blog1}
                 alt="VCCI Đồng Bằng Sông Cửu Long Thăm Và Làm Việc Tại Mebi Farm - Hình 1.1"
                 fill
                 className="object-contain"
-                sizes="(min-width: 1024px) 27vw, 0px"
+                sizes="(min-width: 1024px) 346px, 0px"
               />
             </div>
           </div>
