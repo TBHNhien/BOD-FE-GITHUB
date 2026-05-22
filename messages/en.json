@@ -9,7 +9,9 @@
     "news": "Communication",
     "recruitment": "Recruitment",
     "cart": "Mebi Farm Shop",
-    "language": "Language"
+    "language": "Language",
+    "newsblog": "News",
+    "see_all": "See all"
   },
   "about": {
     "banner_title": "From Green Farms to Healthy Food",
@@ -135,10 +137,522 @@
       "laying_hen": "Laying Hens",
       "daily_supply": "Daily Supply",
       "total_investment": "Total Investment",
-      "thousand" :"thousands",
+      "thousand": "thousands",
       "million": "millions",
       "egg": "eggs",
       "billion": "billions"
     }
+  },
+  "blogs_news": {
+    "blog_1": {
+      "title": "The Egg of Kindness",
+      "description": "[Excerpt from TheLEADER]\n Ms. Lam Thuy Ai, CEO of Mebi Farm, leads with the kindness of a mother caring for her family's meals.",
+      "content": {
+        "p_1": "On February 26, a delegation led by Mr. Nguyen Phuong Lam - Director of the Vietnam Chamber of Commerce and Industry (VCCI) Mekong Delta Branch - visited and worked at Mebi Farm Joint Stock Company.",
+        "p_2": "The delegation was welcomed by Mr. Huynh Cong Tuấn – Chairman of the Board of Directors, Ms. Lam Thuy Ai – General Director of Mebi Farm Joint Stock Company, along with members of the Executive Board. The working session focused on affirming the role of the enterprise in the regional economic ecosystem, while emphasizing the position of VCCI Mekong Delta as the representative organization for the regional business community.",
+        "heading_1": "Introduction of\n High-Tech Agricultural Model\n - Transparent Governance",
+        "p_3": "During the working session, Ms. Lam Thuy Ai directly introduced the core pillars of the enterprise's operations to the delegation, including:",
+        "pillars": {
+          "item_1": {
+            "label": "High-tech farm model:",
+            "desc": "Operating under a closed value chain, optimizing every stage from production to finished products."
+          },
+          "item_2": {
+            "label": "Quality governance system:",
+            "desc": "Establishing strict biosecurity standards, ensuring sustainability and absolute safety for the livestock ecosystem."
+          },
+          "item_3": {
+            "label": "Pioneering digital transformation:",
+            "desc": "Applying digital technology to control production data in real-time, improving operational accuracy and efficiency."
+          },
+          "item_4": {
+            "label": "Transparent brand strategy:",
+            "desc": "Orienting the development of the Pinky Egg pink shell egg line based on a clear traceability platform, affirming the commitment to transparency with consumers."
+          }
+        },
+        "quote_1": "Ms. Lam Thuy Ai passionately affirmed: “Mebi Farm develops based on a standard governance foundation, with quality and transparency at the core. We consider this a prerequisite to building solid trust in the market and enhancing the value and position of Vietnamese agricultural products.”",
+        "p_4": "The visit and working session of VCCI Mekong Delta is a testament to the close attention paid to high-tech agricultural models that operate transparently and follow green – circular economic directions. These are exemplary models that need to be encouraged to spread sustainable production thinking in the region.",
+        "heading_2": "Dialogue on Green Transformation and Enhancing Competitiveness",
+        "p_5": "During the working session, both sides deeply discussed the pivotal role of enterprises in realizing regional economic development goals:",
+        "dialogue": {
+          "item_1": {
+            "label": "Building new agricultural standards:",
+            "desc": "Pioneering participation in establishing modern production standards, meeting the strict requirements of the market."
+          },
+          "item_2": {
+            "label": "Promoting value chain linkages:",
+            "desc": "Creating sustainable connections between components in the supply chain, ensuring balanced benefits and stable development."
+          },
+          "item_3": {
+            "label": "Elevating product value:",
+            "desc": "Increasing competitiveness through process standardization and transparency of all production stages."
+          },
+          "item_4": {
+            "label": "Contributing to the green economy:",
+            "desc": "Realizing environmental protection commitments, actively contributing to the green and sustainable economic development strategy of the Mekong Delta region."
+          }
+        },
+        "p_6": "Moving beyond the scope of a regular visit, the working session opened up opportunities for deep cooperation and networking. This serves as a foundation for spreading advanced agricultural production models, contributing to positioning and elevating the image of Vietnamese enterprises on the path of international integration.",
+        "p_7": "The presence and positive evaluations from the leadership of VCCI Mekong Delta are deserving recognition for Mebi Farm's methodical investment, long-term vision, and commitment to sustainable development. These values not only confirm the enterprise's position but also create motivation for other peers in the industry.",
+        "p_8": "The working session concluded in a spirit of close cooperation and companionship, moving towards a common goal: building a dynamic, transparently operated business community that always places social responsibility first."
+      }
+    },
+    "blog_2": {
+      "title": "VCCI Mekong Delta Visits and Works with Mebi Farm",
+      "description": "VCCI Mekong Delta visited Mebi Farm to connect the business community and promote green, transparent agriculture."
+    },
+    "blog_3": {
+      "title": "Enterprises Facing the Green Transition in the New Era",
+      "description": "With tightening environmental standards, the green transition has become vital for business survival."
+    },
+    "blog_4": {
+      "title": "Producing Clean Food is a Producer's Duty",
+      "description": "Amidst the transformation of Vietnam's poultry industry, Mebi Farm prioritizes quality and safety above all."
+    },
+    "blog_5": {
+      "title": "Mebi Group: A Journey from Standards to a Sustainable Ecosystem",
+      "description": "Mebi Group marks a significant milestone in developing a sustainable agricultural ecosystem in Vietnam."
+    },
+    "blog_6": {
+      "title": "Mebi Farm Honored as a Green Enterprise of HCMC 2025",
+      "description": "Mebi Farm is proud to receive the HCMC Green Enterprise 2025 award, affirming its status in clean agriculture."
+    },
+    "blog_7": {
+      "title": "Mebi Farm Partners with San Ha to Bring Pinky Eggs to Retail",
+      "description": "Partnering with San Ha, Mebi Farm takes a strategic step to bring high-quality products closer to consumers."
+    },
+    "blog_8": {
+      "title": "Where Chickens Listen to Music, Enjoy AC, and Eat Vegan",
+      "description": "Explore a 72ha ecosystem where Mebi Farm sets green standards: vegan-fed, music-listening chickens in a Japanese-standard environment."
+    },
+    "blog_9": {
+      "title": "Business Partnership Brings \"Vegan\" Eggs to Retail Stores",
+      "description": "Mebi Farm officially signs a strategic partnership with San Ha Foodstore to distribute Japanese-standard Pinky eggs."
+    },
+    "blog_10": {
+      "title": "Spreading Cooperation to Enhance the Value of Vietnamese Eggs",
+      "description": "At Vietstock 2025, the Vietnam Poultry Association recognized Pinky eggs as a symbol of transparent agriculture."
+    },
+    "blog_11": {
+      "title": "Mebi Farm Affirms its Pioneering Position in Egg Safety Management",
+      "description": "Managing 1.2 million laying hens to provide over 1 million Japanese-standard clean eggs daily via closed-loop automation."
+    },
+    "blog_12": {
+      "title": "High-Quality, Unique, and Safe Poultry Farming",
+      "description": "A 5-year journey across 8 countries to create the \"clean and healthy\" egg: vegetarian-fed hens living happily in a 72ha ecosystem."
+    },
+    "blog_13": {
+      "title": "Pinky Eggs: Transparency from Farm to Table",
+      "description": "Building trust through absolute transparency, Pinky eggs allow 100% traceability via QR codes, following Japanese standards."
+    },
+    "blog_14": {
+      "title": "10 Notable Differences Between Mebi Farm's Pinky Eggs and Others",
+      "description": "From vegetarian feed and UF-filtered water to Japanese raw-consumption standards, explore why Pinky eggs are superior."
+    },
+    "blog_15": {
+      "title": "Mebi Farm’s Journey to Bring Clean Eggs to Every Home",
+      "description": "Driven by the desire for Vietnamese people to access the best food, Mebi Farm brings high-tech clean eggs to every family."
+    },
+    "blog_16": {
+      "title": "Mebi Farm: A Leading High-Tech, Green, and Clean Poultry Farm",
+      "description": "A 1,000 billion VND mega-farm in Binh Thuan using robotics, Global GAP, and ESG standards to supply 375 million eggs annually."
+    },
+    "blog_17": {
+      "title": "Solar Power Saves Billions in Operational Costs for Poultry Farms",
+      "description": "Implementing an ESG-standard farm with 1,142 kWp solar power, saving 3.3 billion VND and reducing 1,500 tons of CO₂ annually."
+    },
+    "blog_18": {
+      "title": "Inside Mebi Farm’s Facility for Over 1 Million Laying Hens",
+      "description": "Discover strict biosecurity: one-way traffic design, 28-day isolation, and international-standard rearing technology."
+    },
+    "blog_19": {
+      "title": "Mebi Farm Inaugurates High-Tech Egg Production Facility",
+      "description": "Inaugurating a 70ha project in Binh Thuan, applying Japanese COMPO technology to circular agriculture."
+    },
+    "blog_20": {
+      "title": "Mebi Farm’s Japanese-Technology Poultry Farm Nears Completion",
+      "description": "Finalizing the installation of equipment from leading Japanese corporations (Hytem, Chubu Ecotec, NABEL) for full automation."
+    },
+    "blog_21": {
+      "title": "Groundbreaking for Mebi Farm’s Feed Mixing Station",
+      "description": "A 10,000m² facility in Binh Thuan, a strategic link to control 100% of clean nutritional sources for 1.2 million hens."
+    }
+  },
+  "blogs_nutrition": {
+    "blog_1": {
+      "title": "Fried Rice Cake with Egg - A Familiar, Crispy, and Irresistibly Delicious Dish",
+      "description": "Fried rice cake with egg has long been a national street food that wins over every diner with its golden, crispy outer crust blended with rich eggs and savory dipping sauce."
+    },
+    "blog_2": {
+      "title": "Steamed Pork and Egg Meatloaf – A Rich, Tender, and Fragrant Dish for Family Meals",
+      "description": "Discover how to make authentic steamed pork and egg meatloaf at home. The combination of minced pork, fresh chicken eggs, and fish sauce creates a tender, fragrant, lightly rich, and highly appetizing dish."
+    },
+    "blog_3": {
+      "title": "Egg Drop Tomato Soup – A Light, Familiar Soup for Family Meals",
+      "description": "Egg drop tomato soup (cloud soup) is a refreshing dish featuring the mild sourness of ripe tomatoes blended with fluffy egg ribbons. Simple and quick to cook, yet packed with nutrition."
+    },
+    "blog_4": {
+      "title": "Seaweed Egg Roll Sushi – A Beautiful, Easy-to-Make Dish at Home",
+      "description": "Egg roll sushi is a simple, compact dish combining soft rice, rich and fragrant Pinky Egg rolls, and savory seaweed. An excellent choice for breakfast or office lunch boxes."
+    },
+    "blog_5": {
+      "title": "Fried Eggs with Vegetables – A Simple, Easy-to-Make Delicious Dish for the Whole Family",
+      "description": "The perfect combination of rich, fragrant chicken eggs and crispy, sweet vegetables like carrots and cabbage. The dish is not only visually appealing but also goes great with rice, suitable for both adults and children."
+    },
+    "blog_6": {
+      "title": "Stir-Fried Chayote with Chicken Eggs – A Light, Easy-to-Make Dish for Family Meals",
+      "description": "The natural sweetness of chayote combined with the soft, rich texture of Pinky Eggs creates a rustic yet highly appetizing stir-fry. It only takes a few minutes of preparation for a nutritious meal."
+    },
+    "blog_7": {
+      "title": "Seaweed Egg Roll – A Simple Yet Beautiful and Easy-to-Make Egg Dish at Home",
+      "description": "A twist on the familiar egg dish with a unique Korean-Japanese style. The soft, fluffy Pinky Egg layers rolled with lightly fragrant seaweed create a dish that is both eye-catching and nutritious for the family."
+    },
+    "blog_8": {
+      "title": "Fried Pinky Egg with Skunkvine Leaves – A Simple Dish Good for Bones and Joints",
+      "description": "Discover a traditional folk remedy combining skunkvine leaves and Pinky Eggs. The dish is not only delicious and unique but also effectively supports digestion and relieves bone and joint pain for the family."
+    },
+    "blog_9": {
+      "title": "Soft-Boiled Fried Eggs in Sweet and Sour Sauce – Simple Yet Highly Appetizing",
+      "description": "The secret to making soft-boiled fried eggs with a rich, savory sweet and sour sauce. A rustic yet extremely flavorful dish to refresh your family meals and make them more appealing."
+    },
+    "blog_10": {
+      "title": "Caramelized Pork with Eggs – How to Cook Tender, Flavorful, Authentic Vietnamese Home Meals",
+      "description": "Detailed guide on the secrets of cooking traditional caramelized pork with eggs, featuring tender, rich pork belly and flavorful Pinky Eggs. A perfect dish for family gatherings."
+    },
+    "blog_11": {
+      "title": "Stir-Fried Bitter Melon with Eggs – A Familiar, Refreshing, Non-Bitter, and Easy-to-Eat Dish",
+      "description": "Secrets to preparing bitter melon without bitterness and stir-frying it with Pinky Eggs to retain crispness and richness. A perfect heat-clearing dish for Vietnamese family meals."
+    },
+    "blog_12": {
+      "title": "Smooth and Silky Egg Flan Without Holes – A Simple Secret Anyone Can Master",
+      "description": "The secret to making silky-smooth, odor-free egg flan using Pinky Eggs. Detailed step-by-step guide from making caramel to steaming techniques to avoid air holes at home."
+    },
+    "blog_13": {
+      "title": "Pinky Egg Tomato Scramble – A Quick and Easy Dish for Busy Days",
+      "description": "Secrets to making smooth, golden, and odor-free scrambled eggs with tomatoes using Pinky Eggs. A perfect choice for quick, nutritious, and highly appetizing family meals."
+    },
+    "blog_14": {
+      "title": "Egg Mayo Sandwich with Pinky Egg – A Quick, Creamy, and Light Breakfast",
+      "description": "How to make authentic Japanese-style egg mayo sandwiches with Pinky Eggs. It takes only 10 minutes to prepare a nutritious, smooth, and delicious breakfast for the whole family."
+    },
+    "blog_15": {
+      "title": "7 Factors That Determine the Quality of an Egg",
+      "description": "Discover the strict control process at Mebi Farm, from nutrition and environment to biosecurity, to produce fresh, delicious, and consistently high-quality eggs every day."
+    },
+    "blog_16": {
+      "title": "What Are Pullets? Why Does This Stage Have a Long-Term Impact on Egg Quality?",
+      "description": "Learn about the importance of the pullet stage – the 'foundation' that determines flock health, laying productivity, and uniform egg quality at Mebi Farm."
+    },
+    "blog_17": {
+      "title": "A Safe Breeding Environment Produces Trustworthy Eggs",
+      "description": "Explore the strict biosecurity process at Mebi Farm, where a stable and bacteria-free living environment forms the foundation for fresh, uniform, and reliable eggs."
+    },
+    "blog_18": {
+      "title": "Not Just Nutrition, the Living Environment Is Also a Crucial Factor in Determining Egg Quality",
+      "description": "At Mebi Farm, chickens live in a stable, low-stress environment with ideal temperature and lighting, helping produce eggs with thick shells, dense whites, and plump yolks."
+    },
+    "blog_19": {
+      "title": "Does Chickens' Drinking Water Really Affect Egg Quality?",
+      "description": "Few know that chickens drink 2-3 times more water than they eat food. Discover how Mebi Farm applies UF filtration technology to ensure pure water, resulting in dense egg whites and uniform quality."
+    },
+    "blog_20": {
+      "title": "Stir-Fried Eggs with Star Gooseberry Leaves - A Rustic, Refreshing, and Easy-to-Make Dish for Family Meals",
+      "description": "Tips on making a rustic dish of stir-fried star gooseberry leaves combined with smooth Pinky Eggs. Simple, refreshing, and extremely appetizing for your family."
+    },
+    "blog_21": {
+      "title": "Onion Omelet – A Familiar, Easy-to-Make, and Nutritious Dish for Family Meals",
+      "description": "Discover the secret to making a soft, tender onion omelet that never dries out. The perfect combination of Pinky Eggs and sweet, mild onions."
+    },
+    "blog_22": {
+      "title": "How Does Feed Affect Egg Quality?",
+      "description": "Egg quality begins with the hen's diet. Discover the secret behind Mebi Farm's 100% vegetarian poultry feed that produces clean eggs with strong shells and naturally thick whites."
+    },
+    "blog_23": {
+      "title": "How Does the Hen's Health Affect Egg Quality?",
+      "description": "An egg is a biological product that directly reflects the health of the laying hen. At Mebi Farm, healthy hens are the foundation for eggs with rich yolks, dense whites, and thick, sturdy shells."
+    },
+    "blog_24": {
+      "title": "Good Eggs Are Not Just About the Yolk: 4 Factors Creating Egg Consistency",
+      "description": "A beautiful yolk is a plus, but consistency is what determines real quality. Discover the 4 pillars from nutrition to processing techniques that define the Pinky Egg brand."
+    },
+    "blog_25": {
+      "title": "Soft-Boiled vs. Hard-Boiled Eggs: How to Eat Eggs Correctly and Safely?",
+      "description": "Rich, creamy soft-boiled eggs or worry-free hard-boiled ones? Discover how to choose the right cooking style for different individuals and learn the importance of Mebi Farm's closed production loop."
+    },
+    "blog_26": {
+      "title": "Why Do Egg Yolk Colors Vary? Are Darker Yolks Really More Nutritious?",
+      "description": "What determines whether an egg yolk is pale yellow or deep orange? Explore the role of carotenoids in a hen's diet and how Mebi Farm achieves a natural, stable color for Pinky Eggs."
+    },
+    "blog_27": {
+      "title": "Are Chicken Eggs Good for People Managing Blood Sugar Levels?",
+      "description": "Chicken eggs contain virtually no carbohydrates and are rich in high-quality protein. Discover why eggs are a premium choice for blood sugar management and Eat Clean diets."
+    },
+    "blog_28": {
+      "title": "Why Does Regular Egg Consumption Help Improve Sleep and Reduce Stress?",
+      "description": "Chicken eggs contain tryptophan and choline - premium nutrients that soothe the nervous system. Discover how adding eggs to your dinner can naturally enhance your sleep quality."
+    },
+    "blog_29": {
+      "title": "Comparing Protein from Eggs and Various Meats: Which Is the Best Choice?",
+      "description": "Chicken eggs offer highly bioavailable protein with a 97% absorption rate, while chicken meat serves as a concentrated protein source. Explore this detailed comparison to optimize muscle growth and overall health."
+    },
+    "blog_30": {
+      "title": "Pocket 4 Effective Skincare Face Mask Recipes Using Pinky Egg Whites",
+      "description": "Pinky Egg whites, rich in protein and B-complex vitamins, act as a natural cosmetic to tighten pores and brighten skin. Discover 4 easy-to-make DIY mask recipes at home."
+    },
+    "blog_31": {
+      "title": "Pinky Egg Salad for a Light Dinner and Lean Body",
+      "description": "In just 15 minutes, you can have a protein-rich, light, and perfectly eat-clean egg salad. Discover the secrets to boiling perfect eggs and a simple homemade dressing recipe."
+    },
+    "blog_32": {
+      "title": "Egg Yolk vs. Egg White: Which Is More Nutritious?",
+      "description": "Egg yolk or egg white: Which is the best choice for your health? Discover the nutritional differences between the two parts of an egg and how to optimize benefits from Pinky Eggs."
+    },
+    "blog_33": {
+      "title": "How Many Calories Are in a Chicken Egg? Comparing Boiled, Fried, and Steamed Eggs",
+      "description": "Discover the detailed calorie counts in boiled, fried, and steamed chicken eggs, along with secrets to building an egg-based meal plan for effective weight management without sacrificing nutrition."
+    },
+    "blog_34": {
+      "title": "Green Ring Around Hard-Boiled Egg Yolks: Understanding It Correctly for Safe and Nutritious Pinky Egg Consumption",
+      "description": "Demystify the greenish-gray ring that forms around egg yolks after boiling. Learn the chemical causes, safety facts, and tips to boil Pinky Eggs so they stay vibrant yellow and perfectly colored."
+    },
+    "blog_35": {
+      "title": "Eating Eggs for Breakfast Regularly: 6 Positive Benefits Your Body Can Receive After 6 Months",
+      "description": "Is eating eggs in the morning good for you? Discover 6 wonderful benefits of starting your day with Pinky Eggs."
+    },
+    "blog_36": {
+      "title": "Fried Eggs with Piper Lolot Leaves – A Familiar Dish to Naturally Relieve Bone and Joint Soreness",
+      "description": "Fried eggs with piper lolot leaves are not only delicious but also serve as an effective remedy to help reduce bone and joint pain or limb numbness. Discover this recipe using Pinky Eggs now!"
+    },
+    "blog_37": {
+      "title": "How to Make Vietnamese Broken Rice Steamed Egg Meatloaf Just Like the Restaurant",
+      "description": "How do you keep egg meatloaf from drying out or getting air holes? Discover this authentic steamed egg meatloaf recipe using Pinky Eggs for a fragrant, rich, and visually beautiful result."
+    },
+    "blog_38": {
+      "title": "5 Lovely Decor Ideas from Recycled Pinky Egg Shells",
+      "description": "Don't rush to throw away eggshells! Discover 5 ways to recycle Pinky Egg shells into mini plant pots, pastel pink flower vases, or super cute and easy-to-make mushroom miniatures."
+    },
+    "blog_39": {
+      "title": "5 Steps to Make Smooth, Chewy Grilled Eggs Without Cracking Using Pinky Eggs",
+      "description": "Making chewy, fragrant grilled eggs without holes or cracked shells is a secret not everyone knows. Discover how to easily make this authentic Thai-style street food at home."
+    },
+    "blog_40": {
+      "title": "6 Tips to Test and Identify Spoiled Eggs Anyone Can Do",
+      "description": "How can you tell if an egg is fresh or spoiled? Discover 6 incredibly simple home tests like the water test, egg shaking, and candling to protect your family's health."
+    },
+    "blog_41": {
+      "title": "Delicious Potato Omelet for an Afternoon Snack with Pinky Eggs",
+      "description": "With just potatoes, onions, and Pinky Eggs, you can make an authentic Spanish Tortilla Española at home. Soft, rich, fragrant, and incredibly appetizing."
+    },
+    "blog_42": {
+      "title": "How to Make Korean Steamed Eggs with Pinky Egg — Soft, Fluffy, and Odor-Free at Home",
+      "description": "Korean steamed eggs (Gyeran-jjim) is a popular national dish thanks to its fluffy texture. Discover the secrets to making fluffy, odor-free steamed eggs with a sweet kelp broth and Pinky Eggs."
+    },
+    "blog_43": {
+      "title": "7 Tips to Boil Eggs Without Cracking and Peel Super Easily Anyone Can Do",
+      "description": "Eggshells sticking or cracking during boiling will no longer be a worry. Discover 7 simple expert tips to get perfectly boiled, beautiful eggs every time."
+    },
+    "blog_44": {
+      "title": "Soy-Marinated Eggs with Pinky Egg - 4 Super Easy Steps for Authentic Korean Flavor",
+      "description": "Soy-marinated eggs (Mayak Gyeran) featuring soft, jammy yolks soaked in a savory-sweet sauce are highly appetizing with rice. Discover the secret to making odor-free marinated eggs with Pinky Eggs."
+    },
+    "blog_45": {
+      "title": "Are Chicken Eggs Rich in Iron? Benefits of Chicken Eggs for People with Iron Deficiency",
+      "description": "Chicken eggs are a natural and easily absorbable source of iron. Learn about the iron content in eggs and how to combine foods to optimize your body's iron absorption."
+    },
+    "blog_46": {
+      "title": "Pinky Egg Omurice – Authentic Japanese Omelet Rice Anyone Can Make",
+      "description": "Omurice is the perfect combination of ketchup-flavored fried rice wrapped in a soft egg blanket. Discover the secret to making authentic Japanese Omurice with a vibrant golden hue from Pinky Eggs."
+    },
+    "blog_47": {
+      "title": "4 Ways to Store Eggs in the Refrigerator for Long Periods While Keeping Them Fresh – Pro Tips from Mebi Farm",
+      "description": "Storing eggs properly helps preserve their full nutrition and freshness. Discover 4 secrets from Mebi Farm to keep eggs clean, safe, and fresh for up to 45 days in the fridge."
+    },
+    "blog_48": {
+      "title": "Guide to Making Perfect Shrimp Rice Topped with Smooth Pinky Eggs",
+      "description": "Shrimp rice topped with eggs is a beautiful, nutrient-rich dish featuring a smooth blanket of Pinky Eggs blended with sweet, fresh shrimp. Discover 5 simple steps to make it at home."
+    },
+    "blog_49": {
+      "title": "Crispy Scotch Eggs with Soft-Boiled Pinky Eggs in 4 Super Easy Steps",
+      "description": "Switch up your meals with crispy, golden meat-wrapped soft-boiled eggs featuring an irresistibly rich, jammy Pinky Egg yolk. A simple, restaurant-style presentation straight from your home kitchen."
+    },
+    "blog_50": {
+      "title": "Eating Eggs Weekly: The Secret to Reducing Alzheimer's Risk by Nearly 50%",
+      "description": "New research shows that eating at least one egg per week reduces the risk of developing Alzheimer's by 47%. Explore the 'nutritional ecosystem' of eggs that effectively protects the brain."
+    },
+    "blog_51": {
+      "title": "3-Step Secret to Making Authentic, Rich, and Odor-Free Egg Coffee",
+      "description": "Discover how to make authentic Hanoi egg coffee right at home. The secret to whipping smooth, rich egg cream that is completely odor-free when combined with clean Pinky Eggs."
+    },
+    "blog_52": {
+      "title": "5-Step Hot Water Steeping Guide for Perfect Lacoste Eggs",
+      "description": "An incredibly simple method to make Lacoste eggs (hot water steeped) without a stove, yet yielding a silky texture and rich, jammy yolk. The secret to preserving full nutrition with clean Pinky Eggs."
+    },
+    "blog_53": {
+      "title": "Chicken Eggs – The Golden Food for Vision",
+      "description": "Discover the wonderful benefits of Lutein and Zeaxanthin in chicken eggs that effectively protect the retina, prevent cataracts, and combat macular degeneration."
+    },
+    "blog_54": {
+      "title": "Secrets to Selecting Fresh Eggs at the Market - 4 Accurate Tips Anyone Can Use",
+      "description": "Master 4 simple tips: observe the shell, feel the texture, candle under light, and shake gently to pick fresh chicken eggs and avoid stale or chemically bleached ones."
+    },
+    "blog_55": {
+      "title": "5 Facts About Cholesterol in Eggs",
+      "description": "Demystify dietary cholesterol anxieties regarding egg consumption. Discover why dietary cholesterol is not as alarming as you think and how to consume eggs scientifically to safeguard cardiovascular health."
+    },
+    "blog_56": {
+      "title": "When Is the Best Time to Eat Eggs? - The Golden Hours for Maximum Nutrient Absorption",
+      "description": "Eating eggs in the morning aids weight management, while eating them at night promotes better sleep. Discover the ideal timing for your body to fully absorb the protein and vitamins from chicken eggs."
+    },
+    "blog_57": {
+      "title": "Calcium & Vitamin D from Eggs – Strengthen the Bones Every Day",
+      "description": "Discover how clean eggs act as a rare natural source of Vitamin D and K2, playing a vital role in calcium absorption and preventing osteoporosis for all ages."
+    },
+    "blog_58": {
+      "title": "Top 7 Scientific Reasons You Should Eat Clean Eggs Daily",
+      "description": "Explore the outstanding benefits of clean chicken eggs: from muscle building and brain development to vision protection and effective weight management support for the entire family."
+    },
+    "blog_59": {
+      "title": "When Young Children Learn About Clean Eggs - Small Lesson, Deep Meaning",
+      "description": "Beyond nutrition, the story of a clean egg serves as an early life lesson about gratitude, honesty, and environmental awareness tailored for young children."
+    },
+    "blog_60": {
+      "title": "Crafting from Eggshells: Turning Kitchen Waste into Green Innovations",
+      "description": "Don't rush to discard eggshells! Discover 5 ingenious ways to reuse eggshells as fertilizer, mini plant pots, and creative eco-friendly crafts to help protect the environment."
+    },
+    "blog_61": {
+      "title": "5 Signs to Identify Chemically Treated or Stale Eggs – How to Choose Clean Eggs",
+      "description": "How to avoid buying low-quality eggs? Pocket these 5 tips immediately to detect chemically injected eggs and choose the freshest ones."
+    },
+    "blog_62": {
+      "title": "How Many Eggs Should You Eat a Week? The Truth About Eggs You Need to Know",
+      "description": "What is a reasonable egg consumption? Dissect the truth about cholesterol in eggs and get scientific advice on weekly egg dosage for optimal health."
+    },
+    "blog_63": {
+      "title": "Things Not Everyone Knows About Clean Chicken Eggs",
+      "description": "What exactly defines a clean egg? Where to buy safe clean eggs? Learn the truth behind the free-range poultry farming process and scientific standards for evaluating clean eggs."
+    },
+    "blog_64": {
+      "title": "Eggs – The Golden Food for the Health of Pregnant Mothers and Fetuses",
+      "description": "Chicken eggs contain essential proteins, vitamins, and minerals for pregnancy. Discover the nutritional benefits of eggs for fetal development and how to select clean eggs for expectant mothers."
+    },
+    "blog_65": {
+      "title": "Calcium & Vitamin D from Eggs – Benefits for Strong Bones Every Day",
+      "description": "Discover the perfect combination of Calcium and Vitamin D in eggs that helps boost bone density, develop a solid skeletal system, and effectively prevent osteoporosis."
+    },
+    "blog_66": {
+      "title": "Supplementing DHA and Choline from Eggs for Baby's Brain Development",
+      "description": "Chicken eggs contain DHA and Choline, the golden nutrients that enhance brain development and vision in babies. Explore egg nutritional benefits and safe egg selection for your little ones."
+    },
+    "blog_67": {
+      "title": "What Diseases Can Eating Eggs Help Treat and Prevent?",
+      "description": "Explore the benefits of the 'superfood' chicken eggs in protecting cardiovascular health, preventing fatty liver disease, improving vision, and supporting blood sugar control."
+    },
+    "blog_68": {
+      "title": "Eggs – An Important Nutritional Source for Sports Enthusiasts",
+      "description": "Discover why eggs are considered a 'superfood' for gym-goers and athletes: from muscle building to lightning-fast physical recovery."
+    },
+    "blog_69": {
+      "title": "Can You Eat Eggs When Coughing? Do Eggs Cause Phlegm or Worsen a Cough?",
+      "description": "Answering scientific queries: Should you eat chicken eggs when having a cough? Learn the proper ways to prepare eggs to boost nutrition without irritating the throat."
+    },
+    "blog_70": {
+      "title": "Beauty Care with Chicken Eggs – Natural Secrets for Healthy Skin and Hair",
+      "description": "Discover an affordable 'miracle drug' right in your kitchen: How to make skin-whitening and pore-tightening face masks, and nourishing hair packs from clean eggs at home."
+    },
+    "blog_71": {
+      "title": "Clean Chicken Eggs & Weight Loss Diet Menu: A Delicious and Effective Solution!",
+      "description": "Want to lose weight while staying fully nourished? Discover a 3-meal-a-day menu with clean chicken eggs that keeps you full longer, burns fat, and effectively protects your muscles."
+    },
+    "blog_72": {
+      "title": "Long-Term Benefits of Using Clean Eggs – Especially for Children",
+      "description": "Children's immune systems are highly vulnerable. Discover why antibiotic-free clean eggs are a vital choice to support comprehensive brain and physical development in kids."
+    },
+    "blog_73": {
+      "title": "Harmful Effects of Eating Low-Quality Eggs with Antibiotic Residues – More Dangerous Than You Think!",
+      "description": "Don't let contaminated food compromise your health. Learn about the severe impacts of antibiotic residues in eggs on the liver, kidneys, and immune systems of young children."
+    },
+    "blog_74": {
+      "title": "What Kind of Eggs Should Pregnant Mothers Eat?",
+      "description": "Eggs are a 'superfood' for pregnancy, but not all types are safe. Learn how to choose antibiotic-free clean eggs to safeguard the health of both mother and baby."
+    },
+    "blog_75": {
+      "title": "Should You Buy Eggs of Unknown Origin at the Market?",
+      "description": "Are self-proclaimed 'homegrown' eggs truly good? Analyze the hidden risks of bacteria and chemicals when purchasing unlabelled eggs from traditional wet markets."
+    },
+    "blog_76": {
+      "title": "Protecting Family Health with Safe Eggs",
+      "description": "Egg quality directly affects your family's immune system. Discover how to select clean, Omega-3 rich eggs for the sustainable health care of your loved ones."
+    },
+    "blog_77": {
+      "title": "Warning: Risks of Using Chicken Eggs of Unknown Origin",
+      "description": "Contaminated eggs, fake eggs, and antibiotic residues are threatening your family's health. Learn the identification signs and how to prevent Salmonella poisoning."
+    },
+    "blog_78": {
+      "title": "Tips to Store Clean Chicken Eggs Properly – Don't Accidentally Spoil Your Eggs!",
+      "description": "Are you washing eggs before putting them in the fridge? Discover common mistakes and how to keep eggs fresh for up to 45 days while preserving full nutritional value."
+    },
+    "blog_79": {
+      "title": "Why Should You Use Clean Chicken Eggs for Daily Meals?",
+      "description": "Chicken eggs are an indispensable food, but clean eggs are the real 'key' to protecting the immune system. Discover the difference from a farming process free of growth hormones."
+    },
+    "blog_80": {
+      "title": "Pinky Chicken Eggs – The Ideal Companion in Eat Clean and Weight Loss Regimens",
+      "description": "Discover why clean chicken eggs are a 'superfood' for weight loss. Get suggestions for 4 simple, nutritious, and low-calorie Eat Clean menus featuring Pinky Eggs."
+    },
+    "blog_81": {
+      "title": "Common Myths About Chicken Eggs: The Truths You Should Know!",
+      "description": "Are raw eggs more nutritious than cooked ones? Are brown-shelled eggs better than white ones? Debunking 10 classic myths for your safest and most scientific egg consumption."
+    },
+    "blog_82": {
+      "title": "A Compilation of 10 Delicious Egg Dishes – Easy to Make, Never Boring to Eat!",
+      "description": "Diversify your family menu with 10 egg-based recipes: from refreshing tomato egg drop soup and nutritious stir-fried bitter melon to unique meat-wrapped eggs. Fast cooking, full nutrition!"
+    },
+    "blog_83": {
+      "title": "Eating Eggs Every Day: What Happens to Your Body?",
+      "description": "Discover 5 incredible effects of maintaining a habit of eating 1 egg per day: from muscle building and inflammation reduction to cardiovascular protection. Check out the detailed nutritional profile now!"
+    },
+    "blog_84": {
+      "title": "9 Unexpected Benefits of Eating Eggs in the Morning",
+      "description": "Why should you start your day with an egg? From boosting memory and protecting the liver to enhancing skin beauty and supporting weight loss. Explore the 9 most compelling reasons now!"
+    },
+    "blog_85": {
+      "title": "Benefits of Chicken Eggs: A Superfood for Your Health",
+      "description": "Discover why chicken eggs are hailed as a superfood. From vision protection and bone strengthening to brain and cardiovascular support. Find out now!"
+    },
+    "blog_86": {
+      "title": "PINKY Eggs – Small in Size but Mighty in Nutrition",
+      "description": "Explore the essential nutrients packed in every Pinky egg: from Chromium supporting blood sugar control to a complex of 9 essential amino acids aiding muscle recovery and immunity."
+    },
+    "blog_87": {
+      "title": "Good News Discovered for Egg Lovers",
+      "description": "A study from the University of South Australia has challenged the notion that eggs are harmful to the heart. Eating 2 eggs a day can actually help reduce bad cholesterol levels!"
+    },
+    "blog_88": {
+      "title": "Stir-Fried Eggs with Shiitake Mushrooms - A Delicious, Light, and Easy-to-Make Dish at Home",
+      "description": "Stir-fried eggs with shiitake mushrooms is a simple, delicious, and easy-to-prepare meal. Discover how to make soft, rich, and savory stir-fried eggs for your family dinner."
+    },
+    "blog_89": {
+      "title": "Egg Tarts - Crispy Fragrant Crust with Soft, Rich, and Creamy Filling Made Easy",
+      "description": "Egg tarts with a light flaky crust and a soft, rich, creamy egg custard filling. Check out this simple homemade egg tart recipe with a very high success rate."
+    },
+    "blog_90": {
+      "title": "Pinky Egg Soup - A Hot, Light-on-the-Stomach Dish for the Whole Family",
+      "description": "Pinky Egg Soup is a highly nutritious, delicious, and easy-to-cook dish. Discover how to prepare a soft, creamy, and flavorful egg soup for your daily family meals."
+    },
+    "blog_91": {
+      "title": "How to Make Pinky Egg Stir-Fried with Fish Sauce - A Simple yet Extremely Rice-Vanishing Dish",
+      "description": "Pinky Egg stir-fried with fish sauce - a rich, appetizing dish featuring a harmonious savory-sweet sauce glaze that updates your family's daily menu."
+    },
+    "blog_92": {
+      "title": "Pizza Made from Pinky Eggs - A Novel, Nutritious, and Highly Eye-Catching Dish",
+      "description": "Pinky Egg Pizza - an innovative dish with a vibrant golden egg crust base, veggie toppings, and melted cheese. Explore how to make this simple, quick egg pizza at home."
+    },
+    "blog_93": {
+      "title": "Baked Pinky Eggs - A Unique, Rich, and Easy-to-Make Dish at Home",
+      "description": "Baked Pinky Eggs with a soft, chewy texture, light aroma, and an appealing golden egg yolk. Discover this unique and simple baking method to change up your daily menu."
+    }
+  },
+  "common": {
+    "back_button": "Return to the list of articles"
   }
 }
