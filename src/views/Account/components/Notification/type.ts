@@ -11,19 +11,27 @@ export interface NotificationList {
 export interface NotificationItems{
     id: number,
     userId: string,
+    notificationCode?: string,
+    notificationName?: string,
+    notificationType?: string,
+    description?: string,
     title: string,
-    subTitle?: string,
     body: string,
+    shortBody?: string,
     imageUrl?: string,
     createdTime?: string,
     deeplink?: string,
     read?: boolean,
     status?: string,
     sendTime: string,
-    payload?: string
+    payload:{
+        detailedContent?: string
+    }
 }
 
 export interface QueryParams {
+    user_id?: number
+    read?:boolean
     page?: number,
-    page_size?: number,
+    pageSize?: number,
 }

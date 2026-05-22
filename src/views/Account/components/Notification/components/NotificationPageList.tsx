@@ -11,9 +11,10 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
+import { fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
-
+import { formatTimeAgo } from '@/lib/helper';
 
 const NotificationList = () => {
   const [activeTab, setActiveTab] = useState<"all" | "read" | "unread">("all");
@@ -30,10 +31,16 @@ const NotificationList = () => {
   const router = useRouter();
   const PAGE_SIZE = 10
   const dispatch = useDispatch<AppDispatch>()
-  const notificationList = useSelector((state: RootState) => state.notification.notificationList);
+  const auth = useSelector((state: RootState) => state.auth.user);
+  const { notificationList, loading, initialized } = useSelector((state: RootState) => state.notification);
+
+  useEffect(() => {
+    if (auth?.id && !initialized && !loading) {
+      dispatch(fetchNotificationsAsync({ user_id: auth.id, page: 1, pageSize: 10 }));
+    }
+  }, [auth?.id, initialized, loading, dispatch]);
 
   const currentPage = pageByTab[activeTab];
-  const isMobile = useIsMobile();
 
   const tabs = [
     { key: "all", label: "Tất cả" },
@@ -59,15 +66,16 @@ const NotificationList = () => {
 
   const hasMore = visibleNotifications.length < filteredNotifications.length;
 
-  const markAsRead = async(id: number) => {
-    try {
-      const res = await markAsReadNotification(id)
-      if(res.success){
-        dispatch(markAsReadNoti({id}));
-      }
-    } catch (error) {
-      console.error("Failed to mark as read", error);
-    }
+  const markAsRead = (id: number) => {
+    markAsReadNotification(id)
+      .then((res) => {
+        if (res && res.success) {
+          dispatch(markAsReadNoti({ id }));
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to mark as read", error);
+      });
   };
 
   const handleChangeTab = (tabKey: "all" | "read" | "unread") => {
@@ -75,13 +83,17 @@ const NotificationList = () => {
   };
 
   const handleDetail = (item: NotificationItems) => {
-    setIsNavigating(true);
-    markAsRead(item.id);
-    if (item.deeplink) {
-      router.push(item.deeplink);
-    } else {
-      router.push(`/account?tab=notification&id=${item.id}`);
+    if (!item.read) {
+      markAsRead(item.id);
     }
+    setIsNavigating(true);
+    setTimeout(() => {
+      if (item.deeplink) {
+        router.push(item.deeplink);
+      } else {
+        router.push(`/account?tab=notification&id=${item.id}`);
+      }
+    }, 300);
   };
     
   useEffect(() => {
@@ -119,15 +131,14 @@ const NotificationList = () => {
     };
   }, [activeTab, hasMore]);
   
-  if(!notificationList) return <Loader />
+  if (!initialized || loading) {
+    return <Loader />;
+  }
   return (
     <div className='min-h-[50vh] w-full mx-auto py-6 relative'>
       {isNavigating && (
-        <div className="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-50 flex justify-center mt-20">
-          <div className="flex flex-col items-start gap-3">
-            <Loader />
-            <span className="text-sm font-semibold text-[#EB5E25] animate-pulse">Đang tải chi tiết...</span>
-          </div>
+        <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
+          <Loader />
         </div>
       )}
       <div className="border-b  flex gap-4 justify-center z-1">
@@ -187,7 +198,7 @@ const NotificationList = () => {
                   <div className="flex-1 min-w-0 self-center">
                     <div>
                       <p className="text-base text-[#0A0A0A] leading-snug">{item.title ? <strong className="font-bold mr-1">{item.title}</strong> : null}</p>
-                      <p className="text-sm text-[#0A0A0A] leading-snug">{item.body}</p>
+                      <p className="text-sm text-[#0A0A0A] leading-snug">{item.description}</p>
                     </div>
                     <div className='flex gap-2 items-center mt-1'>
                       <Clock
@@ -195,7 +206,7 @@ const NotificationList = () => {
                         className='text-[#EB5E25]'
                       />
                       <span className={`text-xs font-semibold  block ${!item.read ? "text-[#EB5E25]" : "text-gray-500"}`}>
-                        {item.sendTime}
+                        {formatTimeAgo(item.sendTime)}
                       </span>
                     </div>
                   </div>

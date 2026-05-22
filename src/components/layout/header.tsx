@@ -22,8 +22,7 @@ import UserMenu from "../auth/UserMenu";
 import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
 import NotificationMenu from "@/components/layout/notificationMenu";
-import { getListNotification } from "@/views/Account/components/Notification/service/notification.service";
-import { setNotificationList, setLoading, setError } from "@/redux/store/slices/notification/notificationSlice.reducer";
+import { fetchNotificationsAsync } from "@/redux/store/slices/notification/notification.action";
 
 export default function Header() {
   const isMobile = useIsMobile()
@@ -46,6 +45,8 @@ export default function Header() {
   const auth: User = useSelector((state: RootState) => state.auth.user);
   const addressTamp: AddressTamp = useSelector((state:RootState) => state.auth.guestAddress);
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
+  const notificationList = useSelector((state: RootState) => state.notification.notificationList);
+  const notificationLoading = useSelector((state: RootState) => state.notification.loading);
 
   const searchParams = useSearchParams();
   const fromApp = searchParams.get("from_app") === "1";
@@ -85,25 +86,18 @@ export default function Header() {
     }
   };
   const fetchNotification = async () => {
+    if (!auth?.id) return;
+    if (notificationList.length > 0 || notificationLoading) return;
     try {
-      dispatch(setLoading());
-      const params = {
-        page: 1,
-        pageSize: 10
-      };
-      const res = await getListNotification(params);
-      if (res) {
-        dispatch(setNotificationList(res?.data?.items || []));
-      }
+      await dispatch(fetchNotificationsAsync({ user_id: auth.id, page: 1, pageSize: 10 })).unwrap();
     } catch (error) {
-      dispatch(setError(error));
       console.error("Failed to fetch notifications", error);
     }
   };
 
   useEffect(() => {
     fetchNotification();
-  }, []);
+  }, [auth?.id, notificationList.length, notificationLoading]);
 
   const handleSearch = () => {
     if (!value.trim()) return;
@@ -297,7 +291,9 @@ export default function Header() {
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
               />
-              <NotificationMenu />
+              {auth && (
+                <NotificationMenu />
+              )}
             </div>
           </div>
         ) : (
@@ -348,7 +344,9 @@ export default function Header() {
                       height={16}
                     />
                   </Link>
-                  <NotificationMenu />
+                  {auth && (
+                    <NotificationMenu />
+                  )}
                   
                   {
                     // auth ? (

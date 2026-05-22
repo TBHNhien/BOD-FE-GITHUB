@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { NotificationItems } from '../type';
 import { ArrowLeft, Clock, Calendar, Bell, Tag } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -27,10 +27,15 @@ const NotificationDetail = () => {
     const found = notificationList.find((item) => item.id === Number(id));
     if (found) {
       if (!found.read) {
-        dispatch(markAsReadNoti({ id }));
-        markAsReadNotification(Number(id)).catch((error) => {
-          console.error("Failed to mark as read via API", error);
-        });
+        markAsReadNotification(found.id)
+          .then((res) => {
+            if (res && res.success) {
+              dispatch(markAsReadNoti({ id: found.id }));
+            }
+          })
+          .catch((error) => {
+            console.error("Failed to mark as read", error);
+          });
       }
       setNotification(found);
     } else {
@@ -39,17 +44,13 @@ const NotificationDetail = () => {
     setIsLoading(false);
   }, [id, notificationList, dispatch]);
 
-  const formatContent = (content: string) => {
-    if (!content) return '';
-    return content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  };
   if(isLoading) return <Loader/>;
 
   return (
     <div className="container-page min-h-[50vh] md:min-h-[80vh] w-full py-8 px-4 md:px-8 font-sans">
       <div className="mx-auto">
         <button
-          onClick={() => router.back()}
+          onClick={() => router.push('/account?tab=notification')}
           className="flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] hover:text-[#EB5E25] transition-colors duration-200 mb-6 group"
         >
           <ArrowLeft size={18} className="transform group-hover:-translate-x-1 transition-transform duration-200" />
@@ -74,10 +75,10 @@ const NotificationDetail = () => {
                 <h1 className="text-xl md:text-2xl font-bold text-[#0A0A0A] ">
                   {notification.title}
                 </h1>
-                {notification.subTitle && (
+                {notification.body && (
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF8F5] text-[#EB5E25] border border-[#FDDDC9]">
                     <Tag size={12} />
-                    {notification.subTitle}
+                    {notification.body}
                   </span>
                 )}
                 
@@ -108,7 +109,7 @@ const NotificationDetail = () => {
 
             <div className="text-[#737373] ">
               <div
-                dangerouslySetInnerHTML={{ __html: formatContent(notification.body) }}
+                dangerouslySetInnerHTML={{ __html: notification.payload.detailedContent || ""}}
               />
             </div>
           </div>

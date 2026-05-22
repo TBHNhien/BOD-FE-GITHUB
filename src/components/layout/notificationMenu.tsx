@@ -21,6 +21,7 @@ import { Loader } from "../loading/loading";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { useDispatch, useSelector } from 'react-redux';
 import { markAsReadNoti } from "@/redux/store/slices/notification/notificationSlice.reducer";
+import { formatTimeAgo } from "@/lib/helper";
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
@@ -51,24 +52,28 @@ export default function NotificationMenu() {
       )}
     </button>
   )
-  const markAsRead = async (id: number) => {
-    try {
-      const res = await markAsReadNotification(id)
-      if(res.success){
-        dispatch(markAsReadNoti({id}));
-      }
-    } catch (error) {
-      console.error("Failed to mark as read", error);
-    }
+  const markAsRead = (id: number) => {
+    markAsReadNotification(id)
+      .then((res) => {
+        if (res && res.success) {
+          dispatch(markAsReadNoti({ id }));
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to mark as read", error);
+      });
   };
-  const handleDetail = async (item: NotificationItems) => {
-    await markAsRead(item.id);
+  const handleDetail = (item: NotificationItems) => {
+    if (!item.read) {
+      markAsRead(item.id);
+    }
+    setOpen(false);
     if (item.deeplink) {
       router.push(item.deeplink);
     } else {
       router.push(`/account?tab=notification&id=${item.id}`);
     }
-  }
+  };
 
   if(isMobile){
     return(
@@ -110,7 +115,7 @@ export default function NotificationMenu() {
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2 ">
-                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime}</span>
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{formatTimeAgo(item.sendTime)}</span>
                       {!item.read && (
                         <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
                       )}
@@ -168,16 +173,16 @@ export default function NotificationMenu() {
                     onClick={() => handleDetail(item)}
                     className="flex items-start gap-4 p-4 transition-all duration-200 hover:bg-[#F5F5F5] cursor-pointer relative">
                     {/* Center Content */}
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 min-w-0 ">
                       <p className={`text-sm text-[#0A0A0A] ${!item.read ? "font-bold" : "font-normal"}`}>
                         {item.title}
                       </p>
-                      <p className={`text-sm text-[#737373] line-clamp-1 ${!item.read ? "font-medium" : "font-normal"}`}>
-                        {item.body}
+                      <p className={`text-sm text-[#737373] ${!item.read ? "font-medium" : "font-normal"}`}>
+                        {item.shortBody || item.body || '--'}
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2 ">
-                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime}</span>
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{formatTimeAgo(item.sendTime)}</span>
                       {!item.read && (
                         <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
                       )}
