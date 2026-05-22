@@ -22,7 +22,7 @@ import UserMenu from "../auth/UserMenu";
 import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
 import NotificationMenu from "@/components/layout/notificationMenu";
-import { getListNotification } from "@/views/Notification/service/notification.service";
+import { getListNotification } from "@/views/Account/components/Notification/service/notification.service";
 import { setNotificationList, setLoading, setError } from "@/redux/store/slices/notification/notificationSlice.reducer";
 
 export default function Header() {

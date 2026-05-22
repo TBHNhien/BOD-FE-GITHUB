@@ -1,4 +1,4 @@
-import { NotificationItems } from "@/views/Notification/type";
+import { NotificationItems } from "@/views/Account/components/Notification/type";
 import { createSlice } from "@reduxjs/toolkit";
 
 interface NotificationState{

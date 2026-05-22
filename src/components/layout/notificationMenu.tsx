@@ -14,32 +14,14 @@ import {
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { useIsMobile } from "@/hook/useIsMobile";
 import Link from "next/link";
-import { NotificationItems } from "@/views/Notification/type";
+import { NotificationItems } from "@/views/Account/components/Notification/type";
 import { useRouter } from "next/navigation";
-import { markAsRead as markAsReadNotification } from "@/views/Notification/service/notification.service";
+import { markAsRead as markAsReadNotification } from "@/views/Account/components/Notification/service/notification.service";
 import { Loader } from "../loading/loading";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { useDispatch, useSelector } from 'react-redux';
 import { markAsReadNoti } from "@/redux/store/slices/notification/notificationSlice.reducer";
 
-const INITIAL_NOTIFICATIONS: NotificationItems[] = [
-  {
-    id: 1,
-    userId:"USER1",
-    title: "Đơn hàng đang được giao",
-    body: "Đơn hàng **#MBF-0001** đã được bàn giao cho đơn vị vận chuyển và dự kiến sẽ giao đến bạn vào hôm nay.",
-    sendTime: "5 phút trước",
-    read: false,
-  },
-  {
-    id: 2,
-    userId:"USER2",
-    title: "Tặng bạn khuyến mãi",
-    body: "**Mebi Farm tặng bạn**: Mã giảm giá **50K** cho đơn hàng từ 300K. Hạn sử dụng có hạn, mua ngay kẻo lỡ!",
-    sendTime: "2 giờ trước",
-    read: false,
-  },
-];
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -84,7 +66,7 @@ export default function NotificationMenu() {
     if (item.deeplink) {
       router.push(item.deeplink);
     } else {
-      router.push(`/notification/${item.id}`);
+      router.push(`/account?tab=notification&id=${item.id}`);
     }
   }
 
@@ -217,7 +199,7 @@ export default function NotificationMenu() {
           { displayNotifications.length > 0 && (
             <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50 text-center">
               <Link
-                href={"/notification"}
+                href={"/account?tab=notification"}
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-[#EB5E25] hover:text-[#d34e1c] transition-colors inline-flex items-center gap-1 font-nunito hover:underline"
               >

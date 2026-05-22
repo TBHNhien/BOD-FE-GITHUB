@@ -11,7 +11,8 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
-import { markAsRead as markAsReadNotification } from "@/views/Notification/service/notification.service";
+import { markAsRead as markAsReadNotification } from '../service/notification.service';
+import { Loader } from '@/components/loading/loading';
 
 
 const NotificationList = () => {
@@ -24,6 +25,7 @@ const NotificationList = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const loadingRef = useRef(false);
+  const [isNavigating, setIsNavigating] = useState(false);
   const [page, setPage] = useState(1);
   const router = useRouter();
   const PAGE_SIZE = 10
@@ -73,11 +75,12 @@ const NotificationList = () => {
   };
 
   const handleDetail = (item: NotificationItems) => {
+    setIsNavigating(true);
     markAsRead(item.id);
     if (item.deeplink) {
       router.push(item.deeplink);
     } else {
-      router.push(`/notification/${item.id}`);
+      router.push(`/account?tab=notification&id=${item.id}`);
     }
   };
     
@@ -115,9 +118,18 @@ const NotificationList = () => {
       observer.disconnect();
     };
   }, [activeTab, hasMore]);
-
+  
+  if(!notificationList) return <Loader />
   return (
-    <div className='min-h-[70vh] w-full mx-auto py-6 '>
+    <div className='min-h-[50vh] w-full mx-auto py-6 relative'>
+      {isNavigating && (
+        <div className="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-50 flex justify-center mt-20">
+          <div className="flex flex-col items-start gap-3">
+            <Loader />
+            <span className="text-sm font-semibold text-[#EB5E25] animate-pulse">Đang tải chi tiết...</span>
+          </div>
+        </div>
+      )}
       <div className="border-b  flex gap-4 justify-center z-1">
         {tabs.map((tab) => (
           <button
@@ -218,6 +230,7 @@ const NotificationList = () => {
           </span>
         )}
       </div>
+      
     </div>
   )
 }

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { NotificationItems } from '../type';
 import { ArrowLeft, Clock, Calendar, Bell, Tag } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { Loader } from '@/components/loading/loading';
@@ -10,10 +10,12 @@ import { useIsMobile } from '@/hook/useIsMobile';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
-import { markAsRead as markAsReadNotification } from "@/views/Notification/service/notification.service";
+import { markAsRead as markAsReadNotification } from '../service/notification.service';
 
-const NotificationDetail = ({ id }: { id: number }) => {
+const NotificationDetail = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id');
   const dispatch = useDispatch<AppDispatch>();
   const notificationList = useSelector((state: RootState) => state.notification.notificationList);
   const [notification, setNotification] = useState<NotificationItems | null>(null);
@@ -22,11 +24,11 @@ const NotificationDetail = ({ id }: { id: number }) => {
 
   useEffect(() => {
     setIsLoading(true);
-    const found = notificationList.find((item) => item.id === id);
+    const found = notificationList.find((item) => item.id === Number(id));
     if (found) {
       if (!found.read) {
         dispatch(markAsReadNoti({ id }));
-        markAsReadNotification(id).catch((error) => {
+        markAsReadNotification(Number(id)).catch((error) => {
           console.error("Failed to mark as read via API", error);
         });
       }
@@ -41,12 +43,13 @@ const NotificationDetail = ({ id }: { id: number }) => {
     if (!content) return '';
     return content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   };
+  if(isLoading) return <Loader/>;
 
   return (
     <div className="container-page min-h-[50vh] md:min-h-[80vh] w-full py-8 px-4 md:px-8 font-sans">
       <div className="mx-auto">
         <button
-          onClick={() => router.push('/notification')}
+          onClick={() => router.back()}
           className="flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] hover:text-[#EB5E25] transition-colors duration-200 mb-6 group"
         >
           <ArrowLeft size={18} className="transform group-hover:-translate-x-1 transition-transform duration-200" />
