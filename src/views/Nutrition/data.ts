@@ -442,7 +442,7 @@ export const blogMockDataNutrition: BlogItem[] = [
     title: "blogs_nutrition.blog_62.title",
     description: "blogs_nutrition.blog_62.description",
     image: appImages.nutri1Container62,
-    slug: "1-tuan-nen-an-may-qua-trung-su-that-ve-trung-ma-ban-cant-biet",
+    slug: "1-tuan-nen-an-may-qua-trung-su-that-ve-trung-ma-ban-can-biet",
   },
   {
     id: 63,
