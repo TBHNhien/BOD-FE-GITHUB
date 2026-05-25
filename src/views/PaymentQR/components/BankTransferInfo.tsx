@@ -12,7 +12,7 @@ interface BankTransferInfoProps {
 }
 
 const BANK_INFO = {
-  bankName: 'Ngân hàng Vietin Bank chi nhánh 9 TP HCM',
+  bankName: 'Ngân hàng VietinBank chi nhánh 9 TP HCM',
   accountHolder: 'CÔNG TY CỔ PHẦN MEBI FARM',
 }
 
