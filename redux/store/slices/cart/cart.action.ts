@@ -207,6 +207,10 @@ export const createCartAsync = createAsyncThunk<
             thunkAPI.dispatch(setCart(cartData));
             return cartData;
         } catch (error: any) {
+            const firstError = error?.errors?.[0]
+            if (firstError?.code === ERROR_CODE.OUT_OF_STOCK) {
+                return thunkAPI.rejectWithValue("Sản phẩm đã hết hàng");
+            }
             return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message || "Tạo giỏ hàng thất bại");
         } finally {
             thunkAPI.dispatch(setLoading(false));
@@ -292,6 +296,10 @@ export const addOrUpdateCartAsync = createAsyncThunk<
             dispatch(setCart(cartData));
             return cartData;
         } catch (error: any) {
+            const firstError = error?.errors?.[0]
+            if (firstError?.code === ERROR_CODE.OUT_OF_STOCK) {
+                return rejectWithValue("Sản phẩm đã hết hàng");
+            }
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm sản phẩm vào giỏ hàng thất bại");
         } finally {
             dispatch(setLoading(false));
@@ -368,11 +376,16 @@ export const updateCartItemQuantityAsync = createAsyncThunk<
             dispatch(setCart(cartData));
             return cartData;
         } catch (error) {
+            let errorMsg = error?.response?.data?.message || error?.message || "Cập nhật số lượng thất bại";
+            const firstError = error?.errors?.[0]
+            if (firstError?.code === ERROR_CODE.OUT_OF_STOCK) {
+                errorMsg = "Số lượng sản phẩm trong kho không đủ";
+            }
             showCustomToast({
-                message: error?.response?.data?.message || error?.message || "Cập nhật số lượng thất bại",
+                message: errorMsg,
                 type: "error",
             })
-            return rejectWithValue(error?.response?.data?.message || error?.message ||  "Cập nhật số lượng thất bại")
+            return rejectWithValue(errorMsg)
         } finally {
             dispatch(setLoading(false));
         }
@@ -754,6 +767,10 @@ export const cartByBuyNowAsync = createAsyncThunk<
             });
             dispatch(setBuyNowItem(cartData))
         } catch (error) {
+            const firstError = error?.errors?.[0]
+            if (firstError?.code === ERROR_CODE.OUT_OF_STOCK) {
+                return rejectWithValue("Sản phẩm đã hết hàng");
+            }            
             return rejectWithValue(error?.response?.data?.message || error?.message || "Mua nhanh thất bại")
         } 
     }

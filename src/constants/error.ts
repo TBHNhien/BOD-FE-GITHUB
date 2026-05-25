@@ -6,5 +6,6 @@ export const ERROR_CODE = {
   ORDER_NOT_FOUND: 'ORDER_NOT_FOUND',
   PREDICATE_VALIDATOR: 'PredicateValidator',
   FORBIDDEN: 'Forbidden',
-  NOT_FOUND: 'NotFound'
+  NOT_FOUND: 'NotFound',
+  OUT_OF_STOCK: 'OUT_OF_STOCK'
 }
