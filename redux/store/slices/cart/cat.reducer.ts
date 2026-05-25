@@ -20,6 +20,7 @@ const initialState: CartState = {
   finalPrice: 0,
   delivery: null,
   createdAt: "",
+  storeId: null,
   data: {
     products: [],
     bonusProducts: [],
@@ -88,6 +89,7 @@ const cartSlice = createSlice({
             state.finalPrice = 0;
             state.checkoutSource = 'cart';
             state.qrCode = null;
+            state.storeId = null;
         },
         setQrCode: (state, action) => {
             state.qrCode = action.payload;
@@ -111,6 +113,7 @@ const cartSlice = createSlice({
         clearBuyNowItem: (state) => {
             state.cartBuyNow = { ...initialBuyNowState },
             state.checkoutSource = 'cart';
+            state.storeId = null;
         },
         setLoading: (state, action) => {
             state.loading = action.payload;
@@ -120,6 +123,9 @@ const cartSlice = createSlice({
         },
         setMessage: (state, action) => {
             state.message = action.payload
+        },
+        setStoreId: (state, action) => {
+            state.storeId = action.payload;
         }
     }
 })
@@ -134,7 +140,8 @@ export const {
     clearCart,
     setBuyNowItem,
     clearBuyNowItem,
-    setQrCode
+    setQrCode,
+    setStoreId
 } = actions;
 
 export default reducer;
