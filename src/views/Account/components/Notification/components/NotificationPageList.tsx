@@ -134,7 +134,7 @@ const NotificationList = () => {
     return <Loader />;
   }
   return (
-    <div className='min-h-[50vh] w-full mx-auto py-6 relative'>
+    <div className='min-h-[50vh] w-full mx-auto pt-6 relative'>
       {isNavigating && (
         <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
           <Loader />
@@ -174,7 +174,7 @@ const NotificationList = () => {
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="flex flex-col gap-1"
         >
-        <div className="pb-6 w-full max-w-[980px] mx-auto">
+        <div className=" w-full max-w-[980px] mx-auto">
           <div className="flex flex-col">
             {visibleNotifications.length > 0 ? (
               visibleNotifications.map((item) => (
