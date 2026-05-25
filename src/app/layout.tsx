@@ -97,13 +97,13 @@ export default async function RootLayout({
         <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
-        <FirebaseProvider />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
           <LoadingProvider>
             <NextTopLoader color="#EB5E25" height={2} />
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
+                <FirebaseProvider />
                 <AnalyticsProvider />
                 <AppWatcher />
                 <AuthManager />

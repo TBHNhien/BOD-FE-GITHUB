@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Popover,
   PopoverContent,
@@ -22,6 +22,7 @@ import { AppDispatch, RootState } from "@/redux/store/store";
 import { useDispatch, useSelector } from 'react-redux';
 import { markAsReadNoti } from "@/redux/store/slices/notification/notificationSlice.reducer";
 import { formatTimeAgo } from "@/lib/helper";
+import { fetchNotificationCountAsync } from "@/redux/store/slices/notification/notification.action";
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
@@ -29,8 +30,14 @@ export default function NotificationMenu() {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const notificationList = useSelector((state: RootState) => state.notification.notificationList);
-  const unreadCount = useSelector((state: RootState) => state.notification.notificationList.filter(n => !n.read).length);
+  const unreadCount = useSelector((state: RootState) => state.notification.unreadCount);
   const isLoading = useSelector((state: RootState) => state.notification.loading);
+  const userId = useSelector((state: RootState) => state.auth.user?.id);
+
+  useEffect(() => {
+    if (!userId) return;
+    dispatch(fetchNotificationCountAsync(Number(userId)));
+  }, [dispatch, userId]);
 
   const displayNotifications = useMemo(() => {
     return notificationList.slice(0, 10);
@@ -57,6 +64,7 @@ export default function NotificationMenu() {
       .then((res) => {
         if (res && res.success) {
           dispatch(markAsReadNoti({ id }));
+          dispatch(fetchNotificationCountAsync(Number(userId)));
         }
       })
       .catch((error) => {
@@ -115,7 +123,7 @@ export default function NotificationMenu() {
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2 ">
-                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{formatTimeAgo(item.sendTime)}</span>
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime ? formatTimeAgo(item.sendTime) : formatTimeAgo(item.createdTime)}</span>
                       {!item.read && (
                         <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
                       )}
@@ -182,7 +190,7 @@ export default function NotificationMenu() {
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2 ">
-                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{formatTimeAgo(item.sendTime)}</span>
+                      <span className="text-xs leading-normal text-[#0A0A0A] block ">{item.sendTime ? formatTimeAgo(item.sendTime) : formatTimeAgo(item.createdTime)}</span>
                       {!item.read && (
                         <div className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
                       )}

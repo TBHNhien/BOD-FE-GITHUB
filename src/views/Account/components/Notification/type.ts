@@ -35,3 +35,7 @@ export interface QueryParams {
     page?: number,
     pageSize?: number,
 }
+
+export interface CountParam{
+    userId: number
+}

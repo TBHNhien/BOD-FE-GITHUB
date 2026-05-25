@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
-import { fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
+import { fetchNotificationCountAsync, fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
 import { formatTimeAgo } from '@/lib/helper';
@@ -48,9 +48,7 @@ const NotificationList = () => {
     { key: "unread", label: "Chưa đọc" },
   ] as const;
 
-  const unreadCount = useMemo(() => {
-    return notificationList.filter((n) => !n.read).length;
-  }, [notificationList]);
+  const unreadCount = useSelector((state: RootState) => state.notification.unreadCount);
 
   const filteredNotifications = useMemo(() => {
     return notificationList.filter((n) => {
@@ -71,6 +69,7 @@ const NotificationList = () => {
       .then((res) => {
         if (res && res.success) {
           dispatch(markAsReadNoti({ id }));
+          dispatch(fetchNotificationCountAsync(Number(auth?.id)));
         }
       })
       .catch((error) => {

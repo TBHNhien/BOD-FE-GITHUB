@@ -5,14 +5,16 @@ interface NotificationState{
     notificationList: NotificationItems[];
     loading: boolean;
     error: any;
-    initialized: boolean
+    initialized: boolean;
+    unreadCount: number;
 }
 
 const initialState: NotificationState ={
     notificationList: [],
     loading: false,
     error: null,
-    initialized: false
+    initialized: false,
+    unreadCount: 0,
 }
 
 export const notificationSlice = createSlice({
@@ -39,20 +41,16 @@ export const notificationSlice = createSlice({
             state.loading = false;
             state.error = null;
         },
-        markAllAsRead: (state) => {
-            state.notificationList.forEach((n) => {
-                n.read = true;
-            });
-            state.loading = false;
-            state.error = null;
-        },
         setError: (state, action) => {
             state.loading = false;
             state.error = action.payload;
             state.initialized = true;
         },
+        setUnreadCount: (state, action) => {
+            state.unreadCount = action.payload;
+        },
     },
 })
 
-export const {setLoading, setNotificationList, setError, markAsReadNoti, markAllAsRead} = notificationSlice.actions;
+export const {setLoading, setNotificationList, setError, markAsReadNoti, setUnreadCount} = notificationSlice.actions;
 export default notificationSlice.reducer;
