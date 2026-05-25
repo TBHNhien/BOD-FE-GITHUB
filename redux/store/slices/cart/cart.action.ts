@@ -517,7 +517,7 @@ export const applyVoucherAsync = createAsyncThunk<
                 quantity: Number(item.quantity),
             })),
             voucher: {
-                code: res?.data?.promotionCode || nextVoucherCode,
+                code: nextVoucherCode,
                 discount: Number(res?.data?.totalDiscount || 0),
             },
         };
