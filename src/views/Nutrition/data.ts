@@ -393,7 +393,7 @@ export const blogMockDataNutrition: BlogItem[] = [
     title: "blogs_nutrition.blog_55.title",
     description: "blogs_nutrition.blog_55.description",
     image: appImages.nutri1Container55,
-    slug: "5-su-truth-ve-cholesterol-trong-trung",
+    slug: "5-su-that-ve-cholesterol-trong-trung",
   },
   {
     id: 56,
