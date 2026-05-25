@@ -5,5 +5,6 @@ export const ERROR_CODE = {
   PROMOTION_EXPIRED: 'PROMOTION_EXPIRED',
   ORDER_NOT_FOUND: 'ORDER_NOT_FOUND',
   PREDICATE_VALIDATOR: 'PredicateValidator',
-  FORBIDDEN: 'Forbidden'
+  FORBIDDEN: 'Forbidden',
+  NOT_FOUND: 'NotFound'
 }
