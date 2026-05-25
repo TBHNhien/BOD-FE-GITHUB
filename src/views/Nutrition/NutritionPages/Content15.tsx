@@ -3,17 +3,23 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
-import NewsContainer from '@/components/news/NewsContainer'
-import { BlogItem, blogMockDataNutrition } from '../data'
 import { getRandomBlogs } from '@/lib/helper'
+import NewsContainer from '@/components/news/NewsContainer'
+
+import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content15 = () => {
-  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_15')
+  const tMonths = useTranslations('months')
+
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 15);
-    setSuggestedBlogs(randomData);
-  }, []);
+    const randomData = getRandomBlogs(blogMockDataNutrition, 15)
+    setSuggestedBlogs(randomData)
+  }, [])
+
   return (
     <NewsContainer
       bannerImage={appImages.blog36Banner.src}
@@ -25,7 +31,7 @@ const Content15 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            7 yếu tố quyết định chất lượng của một quả trứng
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -37,7 +43,7 @@ const Content15 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 8 27, 2025
+                {tMonths('m8')} 27, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -56,156 +62,121 @@ const Content15 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi chọn trứng, điều người tiêu dùng quan tâm nhất rất đơn giản:
-              trứng có tươi không, có ngon không và chất lượng có ổn định hay
-              không.
+              {t('p_1')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tại Mebi Farm, để tạo ra những quả trứng đạt chất lượng ổn định
-              mỗi ngày, đàn gà được chăm sóc trong một hệ thống kiểm soát chặt
-              chẽ từ đầu đến cuối.
+              {t('p_2')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhờ đó, trứng luôn giữ được những đặc điểm dễ nhận thấy:
+              {t('p_3')}
             </p>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Vỏ trứng chắc, ít nứt vỡ</li>
-              <li>Lòng trắng sánh, không bị loãng</li>
-              <li>Lòng đỏ tròn, màu sắc tự nhiên</li>
-              <li>Chất lượng đồng đều giữa các quả trứng</li>
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Đằng sau những đặc điểm này là nhiều yếu tố được kiểm soát liên
-              tục trong quá trình chăn nuôi.
+              {t('p_4')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Điều gì quyết định chất lượng của một quả trứng?
+              {t('h2_1')}
             </h2>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              1. Gà được nuôi tốt ngay từ giai đoạn đầu
+              {t('h3_1')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trước khi bắt đầu đẻ trứng, gà cần được phát triển trong điều kiện
-              phù hợp để hoàn thiện cơ thể.
+              {t('p_5')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi giai đoạn này được chăm sóc tốt, đàn gà sẽ phát triển đồng
-              đều, bắt đầu đẻ đúng thời điểm và duy trì chất lượng trứng ổn định
-              hơn trong suốt chu kỳ.
+              {t('p_6')}
             </p>
             <Image
               src={appImages.blog36Image1}
-              alt="7 yếu tố quyết định chất lượng của một quả trứng - Hình 1"
+              alt={t('title')}
               className="rounded-md"
-              // height={380}
-              // width={576}
             />
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              2. Sức khỏe đàn gà trong quá trình đẻ
+              {t('h3_2')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một đàn gà khỏe mạnh sẽ ăn tốt, hấp thu dinh dưỡng hiệu quả và duy
-              trì chu kỳ đẻ đều đặn.
+              {t('p_7')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi sức khỏe không ổn định, chất lượng trứng có thể bị ảnh hưởng
-              như vỏ mỏng, lòng trắng loãng hoặc sản lượng giảm.
+              {t('p_8')}
             </p>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              3. Khẩu phần dinh dưỡng
+              {t('h3_3')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Các thành phần của trứng được hình thành từ dưỡng chất mà gà hấp
-              thu mỗi ngày.
+              {t('p_9')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một khẩu phần ăn cân đối sẽ giúp cải thiện độ chắc của vỏ trứng,
-              độ sánh của lòng trắng và cấu trúc của lòng đỏ. Vì vậy, dinh dưỡng
-              luôn là yếu tố được kiểm soát chặt chẽ trong chăn nuôi hiện đại.
+              {t('p_10')}
             </p>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              4. Chất lượng nước uống
+              {t('h3_4')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nước đóng vai trò quan trọng trong quá trình tiêu hóa và trao đổi
-              chất của gà.
+              {t('p_11')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi nguồn nước sạch và ổn định, gà sẽ hấp thu dinh dưỡng tốt hơn,
-              từ đó giúp duy trì chất lượng trứng.
+              {t('p_12')}
             </p>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              5. Môi trường nuôi và mức độ ổn định
+              {t('h3_5')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Môi trường sống ảnh hưởng trực tiếp đến trạng thái sinh lý của gà.
+              {t('p_13')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi nhiệt độ, ánh sáng và không khí được duy trì ổn định, gà sẽ ít
-              bị tác động tiêu cực và duy trì năng suất tốt hơn. Ngược lại, môi
-              trường không ổn định có thể làm giảm chất lượng trứng.
+              {t('p_14')}
             </p>
             <Image
               src={appImages.blog36Image2}
-              alt="7 yếu tố quyết định chất lượng của một quả trứng - Hình 2"
+              alt={t('title')}
               className="rounded-md"
-              // height={380}
-              // width={576}
             />
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              6. Hệ thống an toàn sinh học
+              {t('h3_6')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              An toàn sinh học giúp hạn chế mầm bệnh xâm nhập vào trang trại và
-              bảo vệ sức khỏe đàn gà.
+              {t('p_15')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc kiểm soát người ra vào, vệ sinh khu vực chăn nuôi và quản lý
-              nguồn nước, thức ăn giúp giảm rủi ro bệnh tật và giữ cho đàn gà
-              luôn khỏe mạnh.
+              {t('p_16')}
             </p>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              7. Quy trình thu hoạch và bảo quản
+              {t('h3_7')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sau khi trứng được thu hoạch, cách xử lý và bảo quản có ảnh hưởng
-              lớn đến độ tươi.
+              {t('p_17')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi trứng được thu gom, làm sạch và bảo quản trong điều kiện phù
-              hợp, chất lượng sẽ được giữ ổn định cho đến khi đến tay người tiêu
-              dùng.
+              {t('p_18')}
             </p>
             <Image
               src={appImages.blog36Image3}
-              alt="7 yếu tố quyết định chất lượng của một quả trứng - Hình 3"
+              alt={t('title')}
               className="rounded-md"
-              // height={380}
-              // width={576}
             />
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_2')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chất lượng của một quả trứng không chỉ phụ thuộc vào một yếu tố
-              riêng lẻ mà là kết quả của toàn bộ quá trình chăm sóc và kiểm soát
-              trong chăn nuôi.
+              {t('p_19')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Từ việc nuôi gà, dinh dưỡng, môi trường sống đến quy trình thu
-              hoạch và bảo quản, tất cả đều góp phần tạo nên những quả trứng có
-              chất lượng ổn định.
+              {t('p_20')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tại Mebi Farm, các yếu tố này được kiểm soát đồng bộ trong hệ
-              thống chăn nuôi hiện đại nhằm đảm bảo mỗi quả trứng luôn đạt tiêu
-              chuẩn chất lượng và độ tin cậy cho người sử dụng.
+              {t('p_21')}
             </p>
           </div>
         </div>

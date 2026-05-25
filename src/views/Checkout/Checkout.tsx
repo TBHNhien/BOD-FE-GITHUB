@@ -189,30 +189,6 @@ const Checkout = () => {
     autoAppliedTransportRef.current = false;
   }, [resolvedAddress, typePurchase]);
 
-  useEffect(() => {
-    if (autoAppliedTransportRef.current) 
-      return;
-    if (!resolvedAddress) 
-      return;
-    if (!currentProducts.length) 
-      return;
-    if (!transportData.length) 
-      return;
-    if (currentData?.delivery?.deliveryMethodId) 
-      return;
-
-    const defaultTransport = getDefaultTransport(transportData);
-    if (!defaultTransport) 
-      return;
-
-    autoAppliedTransportRef.current = true;
-    void handleSelectTransport(defaultTransport);
-  }, [
-    resolvedAddress,
-    currentProducts.length,
-    transportData,
-    currentData?.delivery?.deliveryMethodId,
-  ]);
 
   const summary = useMemo(() => {
     const subtotal = currentProducts.reduce((sum, item) => {
@@ -336,10 +312,14 @@ const Checkout = () => {
     }
 
     try {
+      const lat = user ? user?.defaultAddress.lat : addressTamp?.lat
+      const long = user ? user?.defaultAddress.long : addressTamp?.long
       const res = await dispatch(
         applyDeliveryAsync({
           address: resolvedAddress,
           deliveryId: item.id,
+          latitude: lat,
+          longitude: long,
         })
       ).unwrap();
 

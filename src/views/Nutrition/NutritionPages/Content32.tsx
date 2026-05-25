@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
@@ -10,6 +11,8 @@ import { getRandomBlogs } from '@/lib/helper'
 
 const Content32 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_32')
+  const tMonths = useTranslations('months')
 
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 32)
@@ -27,7 +30,7 @@ const Content32 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?
+            {t('title')}
           </h1>
 
           <div className="flex items-center gap-2 md:gap-4">
@@ -40,7 +43,7 @@ const Content32 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 1 06, 2026
+                {tMonths('m1')} 06, 2026
               </span>
             </div>
 
@@ -60,42 +63,32 @@ const Content32 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là một trong những thực phẩm “nhỏ mà có võ”: dễ chế biến,
-              nhanh gọn và phù hợp với nhiều chế độ ăn. Nhưng câu hỏi phổ biến
-              nhất vẫn là: <strong>ăn lòng đỏ hay lòng trắng trứng tốt hơn?</strong>{' '}
-              Thực tế, mỗi phần đều có thế mạnh riêng và lựa chọn tối ưu phụ
-              thuộc vào mục tiêu của bạn – giảm cân, tăng cơ hay bổ sung vi chất.
+              {t.rich('p_1', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là thực phẩm giàu protein, axit béo không bão hòa đơn cùng
-              nhiều vi chất như vitamin D, B12, biotin, riboflavin, selen,
-              i-ốt… Protein phân bổ ở cả lòng trắng và lòng đỏ, trong khi lipid,
-              vitamin và khoáng chất tập trung chủ yếu ở lòng đỏ.
+              {t('p_2')}
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Lòng trắng trứng – “nguồn đạm sạch” của quả trứng
+              {t('h2_1')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nếu bạn đang ưu tiên giảm calo, tăng đạm hoặc muốn bữa ăn nhẹ
-              bụng, lòng trắng là lựa chọn hợp lý.
+              {t('p_3')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lòng trắng gần như không chứa chất béo (khoảng 0,1g/100g), cung
-              cấp khoảng 46 kcal/100g nhưng lại giàu protein với khoảng
-              10,3g/100g – rất phù hợp cho người ăn kiêng hoặc tập luyện.
+              {t('p_4')}
             </p>
           </div>
 
           <div className="flex justify-center ">
             <Image
               src={appImages.nutri1Container32}
-              alt="Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?"
+              alt={t('title')}
               width={576}
               height={324}
               className="rounded-lg"
@@ -104,32 +97,26 @@ const Content32 = () => {
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Lòng đỏ trứng – “kho dinh dưỡng” của quả trứng
+              {t('h2_2')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lòng đỏ thường bị “oan” vì liên quan đến chất béo và cholesterol.
-              Tuy nhiên, đây lại là nơi tập trung nhiều vitamin và khoáng chất
-              quan trọng cho cơ thể.
+              {t('p_5')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lòng đỏ chứa nhiều năng lượng hơn (khoảng 327 kcal/100g) do hàm
-              lượng chất béo cao, đồng thời giàu đạm (13,6g/100g) và vượt trội
-              về khoáng chất như canxi, sắt so với lòng trắng.
+              {t('p_6')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Ngoài ra, lòng đỏ còn là nguồn cung cấp vitamin D tự nhiên hiếm
-              có, cùng lutein và zeaxanthin – những hợp chất hỗ trợ sức khỏe
-              mắt và chức năng não bộ.
+              {t('p_7')}
             </p>
           </div>
 
           <div className="flex justify-center">
             <Image
               src={appImages.nutri2Container32}
-              alt="Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?"
+              alt={t('title')}
               width={576}
               height={324}
               className="rounded-lg"
@@ -138,25 +125,21 @@ const Content32 = () => {
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vậy nên ăn phần nào?
+              {t('h2_3')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Không nhất thiết phải chỉ chọn lòng đỏ hoặc lòng trắng. Mỗi phần
-              đều có lợi thế dinh dưỡng riêng, và cách ăn hợp lý nhất là dựa
-              trên mục tiêu cá nhân.
+              {t('p_8')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nếu bạn đang giảm cân hoặc cần kiểm soát năng lượng, có thể tăng
-              tỉ lệ lòng trắng. Ngược lại, nếu ưu tiên bổ sung vitamin và
-              khoáng chất, đừng bỏ qua lòng đỏ.
+              {t('p_9')}
             </p>
           </div>
           <div className="flex justify-center">
             <Image
               src={appImages.nutri3Container32}
-              alt="Lòng đỏ hay lòng trắng trứng gà bổ dưỡng hơn?"
+              alt={t('title')}
               width={576}
               height={324}
               className="rounded-lg"
@@ -165,13 +148,11 @@ const Content32 = () => {
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Tại sao nên chọn trứng gà Pinky Egg cho dinh dưỡng cơ thể?
+              {t('h2_4')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà Pinky Egg được kiểm soát nghiêm ngặt từ chế độ ăn của
-              gà, môi trường chăn nuôi đến quy trình làm sạch – đóng gói hiện
-              đại, mang lại trải nghiệm ăn ngon và an tâm.
+              {t('p_10')}
             </p>
           </div>
         </div>
