@@ -35,7 +35,6 @@ interface DeliveryPayload {
     deliveryId: number;
     latitude?: string | null;
     longitude?: string | null;
-    storeId?: string | null;
 }
 
 interface Payment { 
@@ -427,12 +426,13 @@ export const applyDeliveryAsync = createAsyncThunk<
     { state: RootState, rejectValue: string }
 >(
     "cart/applyDeliveryAsync",
-    async({ address, deliveryId, latitude, longitude, storeId  }, thunkAPI) => {
+    async({ address, deliveryId, latitude, longitude  }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
             const state = getState();
             const basketId = state.cart.basketId;
+            let storeId: string | null = null;
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
@@ -444,20 +444,23 @@ export const applyDeliveryAsync = createAsyncThunk<
                 storeId = res?.data?.items?.[0]?.id ?? null;
                 if (!storeId) {
                     return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
+                }else{
+                    const payload = {
+                        basketId: isBuyCart ? basketId : basketIdBuyNow,
+                        address,
+                        deliveryMethodId: deliveryId,
+                        latitude: latitude ?? null,
+                        longitude: longitude ?? null,
+                        storeId: storeId
+                    }
+                    await basket.addDelivery(payload);
+                    await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
+                    return {
+                        success: true
+                    }
                 }
-            }
-            const payload = {
-                basketId: isBuyCart ? basketId : basketIdBuyNow,
-                address,
-                deliveryMethodId: deliveryId,
-                latitude: latitude ?? null,
-                longitude: longitude ?? null,
-                storeId: storeId ?? null
-            }
-            await basket.addDelivery(payload);
-            await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
-            return {
-                success: true
+            }else{
+                return rejectWithValue("Vui lòng chọn địa chỉ nhận hàng")
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
