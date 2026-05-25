@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
+import { formatTimeAgo } from '@/lib/helper';
 
 const NotificationDetail = () => {
   const router = useRouter();
@@ -85,22 +86,10 @@ const NotificationDetail = () => {
                 <div className="flex flex-wrap gap-2 items-center mt-2 text-sm text-[#737373]">
                   <div className="flex gap-2 items-center">
                     <Clock size={14} className="text-[#EB5E25]" />
-                    <span>{notification.sendTime}</span>
+                    <span>
+                      {notification.sendTime ? formatTimeAgo(notification.sendTime): formatTimeAgo(notification.createdTime)}
+                    </span>
                   </div>
-                  {notification.createdTime && (
-                    <div className="flex gap-2 items-center">
-                      <Calendar size={14} className="text-[#737373]" />
-                      <span>
-                        {new Date(notification.createdTime).toLocaleDateString("vi-VN", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>

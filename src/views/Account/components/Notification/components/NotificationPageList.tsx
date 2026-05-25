@@ -206,7 +206,7 @@ const NotificationList = () => {
                         className='text-[#EB5E25]'
                       />
                       <span className={`text-xs font-semibold  block ${!item.read ? "text-[#EB5E25]" : "text-gray-500"}`}>
-                        {formatTimeAgo(item.sendTime)}
+                        {item.sendTime ? formatTimeAgo(item.sendTime): formatTimeAgo(item.createdTime)}
                       </span>
                     </div>
                   </div>
