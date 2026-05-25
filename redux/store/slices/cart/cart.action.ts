@@ -33,6 +33,8 @@ interface BasketItemPayload {
 interface DeliveryPayload {
     address: string;
     deliveryId: number;
+    latitude?: string | null;
+    longitude?: string | null;
 }
 
 interface Payment { 
@@ -425,26 +427,41 @@ export const applyDeliveryAsync = createAsyncThunk<
     { state: RootState, rejectValue: string }
 >(
     "cart/applyDeliveryAsync",
-    async({ address, deliveryId }, thunkAPI) => {
+    async({ address, deliveryId, latitude, longitude  }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
             const state = getState();
             const basketId = state.cart.basketId;
+            let storeId: string | null = null;
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
+            const hasLocation = !!latitude && !!longitude && String(latitude).trim() !== "" && String(longitude).trim() !== "";
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
-            const payload = {
-                basketId: isBuyCart ? basketId : basketIdBuyNow,
-                address,
-                deliveryMethodId: deliveryId
-            }
-            await basket.addDelivery(payload);
-            await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
-            return {
-                success: true
+            if(hasLocation){
+                const res = await getStores(String(latitude), String(longitude));
+                storeId = res?.data?.items?.[0]?.id ?? null;
+                if (!storeId) {
+                    return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
+                }else{
+                    const payload = {
+                        basketId: isBuyCart ? basketId : basketIdBuyNow,
+                        address,
+                        deliveryMethodId: deliveryId,
+                        latitude: latitude ?? null,
+                        longitude: longitude ?? null,
+                        storeId: storeId
+                    }
+                    await basket.addDelivery(payload);
+                    await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
+                    return {
+                        success: true
+                    }
+                }
+            }else{
+                return rejectWithValue("Vui lòng chọn địa chỉ nhận hàng")
             }
         } catch (error) {
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm đơn vị vận chuyển thất bại")
@@ -501,7 +518,7 @@ export const applyVoucherAsync = createAsyncThunk<
                 quantity: Number(item.quantity),
             })),
             voucher: {
-                code: res?.data?.promotionCode || nextVoucherCode,
+                code: nextVoucherCode,
                 discount: Number(res?.data?.totalDiscount || 0),
             },
         };
@@ -651,7 +668,8 @@ export const checkOutAsync = createAsyncThunk <
                     createdTime: new Date().toISOString(),
                     expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
-                    deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId
+                    deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
+                    feeId: delivery?.feeId ?? deliveryBuyNow?.feeId
                 },
                 payment: {
                     paymentMethod: mapPaymentMethod(paymentInfo.code),

@@ -14,7 +14,7 @@ const Content1 = () => {
   const searchParams = useSearchParams()
   const locale = useLocale()
   const currentQuery = searchParams.toString()
-  const t = useTranslations('blogs_news.blog_1.content')
+  const t = useTranslations('blogs_news.blog_2.content')
   const back = useTranslations('common')
 
   const handleBackToList = () => {

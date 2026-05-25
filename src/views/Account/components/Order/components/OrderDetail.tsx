@@ -48,6 +48,9 @@ const OrderDetail = (props: Props) => {
     const paymentStatusFromUrl = useMemo(() => {
         return (searchParams.get('status') || '').toUpperCase();
     }, [searchParams]);
+    const orderTab = useMemo(() => {
+        return searchParams.get('orderTab') || '';
+    }, [searchParams]);
     const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
         try {
@@ -225,8 +228,16 @@ const OrderDetail = (props: Props) => {
                 <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
                     {showBackIcon && (
                         <div className='flex items-center gap-5'>
-                            {/* <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}> */}
-                            <button className='w-6 h-6' onClick={() => router.back()}>
+                            <button 
+                                className='w-6 h-6' 
+                                onClick={() => {
+                                    if (orderTab) {
+                                        router.push(`/account?tab=orders&orderTab=${orderTab}`);
+                                    } else {
+                                        router.push('/account?tab=orders');
+                                    }
+                                }}
+                            >
                                 <Image 
                                     src={appImages.backButton}
                                     alt='icon-back'
@@ -345,6 +356,28 @@ const OrderDetail = (props: Props) => {
                         </div> */}
                     </div>
                 </div>
+
+                {order.invoice && (order.invoice.companyName || order.invoice.taxCode || order.invoice.email || order.invoice.address) && (
+                    <div className="flex w-full mb-4 flex-col justify-between px-4 md:flex-row">
+                        <div className="flex h-full min-h-[153px] w-full flex-col justify-between rounded-[8px] border border-[#E5E5E5] overflow-hidden">
+                            <h3 className="text-lg font-bold text-white py-3 px-4 text-center bg-[#EB5E25]">Hóa đơn đỏ</h3>
+                            <div className="flex flex-col gap-2 text-base text-[#0A0A0A] p-4">
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] text-left w-[100px] shrink-0">Tên công ty:</span> <span className='text-right'>{order.invoice.companyName ? order.invoice.companyName : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px] shrink-0">Mã số thuế:</span> <span className='text-right break-all'>{order.invoice.taxCode ? order.invoice.taxCode : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px]">Email:</span> <span className='text-right'>{order.invoice.email ? order.invoice.email : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px]">Địa chỉ:</span> <span className='text-right'>{order.invoice.address ? order.invoice.address : "--"}</span>
+                            </p>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 <div className='w-full p-4'>
                     <div className='w-full rounded-[8px] flex border border-[#E5E5E5] flex-col'>

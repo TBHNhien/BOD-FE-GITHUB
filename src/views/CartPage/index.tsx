@@ -12,8 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
 import VoucherCart from './components/Voucher';
-import { Checkbox } from '@/components/ui/checkbox';
-import { applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyDeliveryAsync, applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
 import SpinLoader from '@/components/loading/SpinLoader';
@@ -22,6 +21,8 @@ import { Coupon } from '@/interface/coupon';
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
 import { removeBuyNowBasketId } from '@/lib/helper';
 import { clearBuyNowItem } from '@/redux/store/slices/cart/cat.reducer';
+import { getDeliveryMethods } from '@/actions/common';
+import { getDefaultTransport } from '@/constants/order';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -48,29 +49,9 @@ const Cart = () => {
     totalPrice, 
   } = useSelector((state: RootState) => state.cart);
 
-  // const [selectedIds, setSelectedIds] = useState<number[]>([]);
-
-  // useEffect(() => {
-  //   if (data?.products && selectedIds.length === 0) {
-  //     setSelectedIds(data.products.map(p => p.id));
-  //   }
-  // }, [data?.products]); 
-
-  // const isAllSelected = data?.products?.length > 0 && selectedIds.length === data?.products?.length;
-
-  // const handleSelectAll = () => {
-  //   if (isAllSelected) {
-  //     setSelectedIds([]);
-  //   } else {
-  //     setSelectedIds(data.products.map(p => p.id));
-  //   }
-  // };
-
-  // const handleSelectItem = (id: number) => {
-  //   setSelectedIds(prev => 
-  //     prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
-  //   );
-  // };
+  const user = useSelector((state: RootState) => state.auth.user);
+  const guestAddress = useSelector((state: RootState) => state.auth.guestAddress)
+  const [isLoadingCheckout, setIsLoadingCheckout] = useState(false)
 
 
   const handleQuantityChange = (productId: number, quantity: number) => {
@@ -112,6 +93,36 @@ const Cart = () => {
       });
     }
   };
+
+  const handleCheckout = async () => {
+    const resolveAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
+    if(resolveAddress){
+      setIsLoadingCheckout(true)
+      try{
+        const transportRes = await getDeliveryMethods();
+        const deliveryMethods = transportRes?.data || [];
+        const defaultTransport = getDefaultTransport(deliveryMethods);
+        if(defaultTransport){
+          const lat = user?.defaultAddress?.lat || guestAddress?.lat || null;
+          const lng = user?.defaultAddress?.long || guestAddress?.long || null
+          await dispatch (
+            applyDeliveryAsync({
+              address: resolveAddress,
+              deliveryId: defaultTransport.id,
+              latitude: lat,
+              longitude: lng,
+            })
+          ).unwrap();
+        }
+        
+      }catch (error){
+        console.log("Error applying delivery on cart page:", error)
+      }finally{
+        setIsLoadingCheckout(false)
+      }
+    }
+    router.push('/checkout')
+  }
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -235,8 +246,9 @@ const Cart = () => {
                   showDeliveryFee={false}
                   paymentText='Mua hàng'
                   summary={summary}
-                  loading={isLoadingVoucher}
+                  loading={isLoadingCheckout || isLoadingVoucher}
                   isCheckout={false}
+                  onCheckout={handleCheckout}
                 />
               </div>
             </div>
