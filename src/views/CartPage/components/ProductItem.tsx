@@ -60,14 +60,15 @@ const ProductItem = (props: Props) => {
     }
 
     return (
+        <div className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 border-b border-[#E5E5E5] last:border-b-0">
         <div
             className={`grid ${
                 showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'
             } items-start gap-6`}
         >
             <div className="flex gap-4">
-                <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0 relative">
-                    <img
+                <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0">
+                    <Image
                         src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
                         alt={item.name || 'product'}
                         width={80}
@@ -144,7 +145,7 @@ const ProductItem = (props: Props) => {
                     </div>
                 </div>
             </div>
-            <div className='grid grid-cols-[120px_84px_32px] gap-4 md:gap-6'>
+            <div className='hidden md:grid grid-cols-[120px_84px_32px] gap-4 md:gap-6'>
                 <div className="hidden md:flex justify-center">
                     {showQuantity ? (
                         <QuantitySelector
@@ -181,6 +182,42 @@ const ProductItem = (props: Props) => {
                     </button>
                 )}
             </div>
+        </div>
+        <div className="flex flex-col gap-3 mt-2">
+            <div className={`grid ${showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'} items-start md:items-center gap-6`}>
+                <div className="flex gap-4 md:items-center items-start">
+
+                    <div className="w-[48px] h-[48px] ml-[30px] rounded-[8px] border border-[#E5E5E5] overflow-hidden flex-shrink-0 bg-white">
+                        <Image
+                            src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
+                            alt="gift"
+                            width={48}
+                            height={48}
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1 flex-1 min-w-0">
+                        <span className="w-fit px-2 py-1 text-sm leading-4 font-medium text-[#EB5E25] bg-[#FFF8F5] rounded-lg">
+                            Quà tặng
+                        </span>
+                        <h3 className="text-sm leading-5">Sữa hộp demo</h3>
+                        <div className="md:hidden flex items-center justify-between mt-1">
+                            <span className="text-[#EB5E25] text-base font-bold">0đ</span>
+                            <span className="text-sm text-[#737373]">x10</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div className='hidden md:grid grid-cols-[120px_84px_32px] gap-4 md:gap-6 items-center'>
+                    <div className="flex justify-center text-sm leading-5">
+                        1
+                    </div>
+                    <div className="flex items-center justify-end text-[#EB5E25] text   -base font-bold">
+                        {formatPrice(0)}
+                    </div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
         </div>
     )
 }

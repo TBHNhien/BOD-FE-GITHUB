@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
 import VoucherCart from './components/Voucher';
+import { Checkbox } from '@/components/ui/checkbox';
 import { applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
@@ -46,6 +47,30 @@ const Cart = () => {
     totalDiscount,
     totalPrice, 
   } = useSelector((state: RootState) => state.cart);
+
+  // const [selectedIds, setSelectedIds] = useState<number[]>([]);
+
+  // useEffect(() => {
+  //   if (data?.products && selectedIds.length === 0) {
+  //     setSelectedIds(data.products.map(p => p.id));
+  //   }
+  // }, [data?.products]); 
+
+  // const isAllSelected = data?.products?.length > 0 && selectedIds.length === data?.products?.length;
+
+  // const handleSelectAll = () => {
+  //   if (isAllSelected) {
+  //     setSelectedIds([]);
+  //   } else {
+  //     setSelectedIds(data.products.map(p => p.id));
+  //   }
+  // };
+
+  // const handleSelectItem = (id: number) => {
+  //   setSelectedIds(prev => 
+  //     prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+  //   );
+  // };
 
 
   const handleQuantityChange = (productId: number, quantity: number) => {
@@ -181,11 +206,14 @@ const Cart = () => {
                     <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                   </div>
                 </div>
-                <div className="flex flex-col px-4 py-3 gap-4">
+                <div className="flex flex-col px-4 py-3">
                   {data?.products?.map((item) => (
                     <ProductItem 
                       key={item.id}
                       item={item}
+                      // showCheckbox
+                      // isSelected={selectedIds.includes(item.id)}
+                      // onSelect={handleSelectItem}
                       onQuantityChange={handleQuantityChange}
                       onDelete={(id) => {
                         setDeleteId(id)

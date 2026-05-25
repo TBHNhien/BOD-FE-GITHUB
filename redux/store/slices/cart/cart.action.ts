@@ -307,6 +307,7 @@ export const getBasketAsync = createAsyncThunk<
         thunkAPI.dispatch(setLoading(true));
 
         try {
+            await checkPromotion({ basketId });
             const res = await basket.getBasket(basketId);
             const cartData = res.data;
 

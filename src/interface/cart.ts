@@ -8,6 +8,13 @@ export interface CartItem {
   isAvailable: boolean
 }
 
+export interface GiftProduct {
+  id: number
+  name: string
+  imageUrl: string
+  quantity: number
+}
+
 export interface CartProduct {
   id: number;
   options: any[];
@@ -24,6 +31,7 @@ export interface CartProduct {
   comboId: number;
   comboName: string;
   comboImage: string;
+  giftProducts?: GiftProduct[];
 }
 
 export interface CartData {
