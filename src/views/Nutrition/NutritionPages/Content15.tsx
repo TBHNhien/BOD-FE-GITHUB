@@ -5,9 +5,10 @@ import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useTranslations } from 'next-intl'
 
-import NewsContainer from '@/components/news/NewsContainer'
-import { BlogItem, blogMockDataNutrition } from '../data'
 import { getRandomBlogs } from '@/lib/helper'
+import NewsContainer from '@/components/news/NewsContainer'
+
+import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content15 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
@@ -69,7 +70,7 @@ const Content15 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_3')}
             </p>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>

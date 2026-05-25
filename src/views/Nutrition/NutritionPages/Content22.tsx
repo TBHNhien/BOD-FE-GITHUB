@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -11,6 +12,9 @@ import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content22 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_22')
+  const tMonths = useTranslations('months')
+
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 22)
     setSuggestedBlogs(randomData)
@@ -26,7 +30,7 @@ const Content22 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Thức ăn ảnh hưởng thế nào đến chất lượng trứng?
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -38,7 +42,7 @@ const Content22 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 3 11, 2026
+                {tMonths('m3')} 11, 2026
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -57,91 +61,71 @@ const Content22 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trong chăn nuôi gà đẻ trứng, thức ăn không chỉ đơn giản là nguồn
-              năng lượng giúp gà duy trì hoạt động hằng ngày. Thực tế,{' '}
-              <span className="font-bold">
-                hầu hết các thành phần cấu tạo của trứng đều đến từ các dưỡng
-                chất mà gà hấp thu từ khẩu phần ăn
-              </span>
-              .
+              {t.rich('p_1', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Mỗi quả trứng được hình thành từ protein, vitamin và khoáng chất
-              được chuyển hóa trong cơ thể gà mái. Vì vậy, chất lượng thức ăn và
-              sự cân đối trong khẩu phần dinh dưỡng có thể ảnh hưởng trực tiếp
-              đến cấu trúc vỏ trứng, độ sánh của lòng trắng cũng như giá trị
-              dinh dưỡng của trứng.
+              {t('p_2')}
             </p>
             <div className="my-2 flex w-full justify-center">
               <Image
                 src={appImages.nutri1Container22}
-                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 1"
+                alt={t('title')}
                 width={576}
                 height={324}
                 className="rounded-lg object-cover"
               />
             </div>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nói cách khác, chất lượng của mỗi quả trứng bắt đầu từ khẩu phần
-              ăn của gà mái đẻ.
+              {t('p_3')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Khẩu phần ăn ảnh hưởng trực tiếp đến những yếu tố nào của
-              trứng?
+              {t('h2_1')}
             </h2>
 
-            <h3 className="text-base font-bold md:text-xl">
-              Độ chắc của vỏ trứng
-            </h3>
+            <h3 className="text-base font-bold md:text-xl">{t('h3_1')}</h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Vỏ trứng được cấu tạo chủ yếu từ canxi cùng với các khoáng vi
-              lượng khác như phốt pho và magie. Nếu khẩu phần ăn thiếu canxi
-              hoặc vitamin D3, vỏ trứng có thể trở nên:
+              {t('p_4')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Mỏng hơn</li>
-              <li>Dễ nứt hoặc dễ vỡ</li>
-              <li>Khó bảo quản trong quá trình vận chuyển</li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
             </ul>
 
-            <h3 className="text-base font-bold md:text-xl">
-              Độ sánh của lòng trắng
-            </h3>
+            <h3 className="text-base font-bold md:text-xl">{t('h3_2')}</h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lòng trắng trứng chứa hàm lượng protein cao, vì vậy{' '}
-              <span className="font-bold">
-                chất lượng protein trong thức ăn sẽ ảnh hưởng trực tiếp đến cấu
-                trúc của lòng trắng
-              </span>
-              . Khi gà được cung cấp đủ protein và axit amin:
+              {t.rich('p_5', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Lòng trắng sẽ đặc và sánh</li>
-              <li>Trứng giữ được độ tươi lâu hơn</li>
-              <li>Cấu trúc trứng ổn định khi chế biến</li>
+              <li>{t('li_4')}</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Kháng sinh và hormone ảnh hưởng gì đến trứng?
+              {t('h2_2')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc lạm dụng kháng sinh và hormone trong chăn nuôi truyền thống
-              có thể gây ra nhiều vấn đề hệ lụy:
+              {t('p_6')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Làm mất cân bằng hệ vi sinh đường ruột của gà</li>
-              <li>Ảnh hưởng đến quá trình hấp thu dinh dưỡng</li>
-              <li>Có nguy cơ để lại dư lượng trong thực phẩm</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
             </ul>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container22}
-                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 2"
+                alt={t('title')}
                 width={576}
                 height={324}
                 className="rounded-lg"
@@ -151,48 +135,38 @@ const Content22 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Protein động vật và khẩu phần ăn chay
+              {t('h2_3')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Xu hướng mới trong ngành chăn nuôi gia cầm hiện nay là{' '}
-              <span className="font-bold">
-                sử dụng khẩu phần ăn chay (plant-based feed)
-              </span>{' '}
-              với nguồn protein từ thực vật như đậu nành, ngũ cốc và các loại
-              hạt.
+              {t.rich('p_7', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri3Container22}
-                alt="Thức ăn ảnh hưởng thế nào đến chất lượng trứng? - Hình 3"
+                alt={t('title')}
                 width={576}
                 height={324}
                 className="rounded-lg"
               />
             </div>
             <p className="mt-2 text-sm leading-5 md:text-base md:leading-6">
-              Khẩu phần ăn chay giúp dễ kiểm soát nguồn nguyên liệu, giảm nguy
-              cơ nhiễm vi sinh và giúp hệ tiêu hóa của gà ổn định hơn.
+              {t('p_8')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_4')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tại <span className="font-bold">Mebi Farm</span>, khẩu phần ăn của
-              gà mái đẻ được xây dựng theo hướng{' '}
-              <span className="font-bold italic">
-                khẩu phần ăn chay hoàn toàn, không sử dụng kháng sinh hay
-                hormone
-              </span>
-              .
+              {t.rich('p_9', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc kết hợp premix dinh dưỡng chuyên biệt giúp đảm bảo trứng
-              sạch, an toàn và giàu dinh dưỡng, mang lại giá trị tốt nhất cho
-              sức khỏe người tiêu dùng.
+              {t('p_10')}
             </p>
           </div>
         </div>

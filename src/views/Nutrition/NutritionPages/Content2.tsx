@@ -119,7 +119,7 @@ const Content2 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_2')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_6', { br: () => <br /> })}
             </p>
             <Image
