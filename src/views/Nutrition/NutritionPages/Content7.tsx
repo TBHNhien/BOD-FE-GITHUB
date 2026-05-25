@@ -84,7 +84,7 @@ const Content7 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_3')}
             </p>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>
@@ -103,35 +103,35 @@ const Content7 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_1')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_5', { br: () => <br /> })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_2')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_6', { br: () => <br /> })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_3')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_7', { br: () => <br /> })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_4')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_8', { br: () => <br /> })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_5')}
             </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
+            <p className="whitespace-pre-line text-sm leading-5 md:text-base md:leading-6">
               {t.rich('p_9', { br: () => <br /> })}
             </p>
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
@@ -154,7 +154,7 @@ const Content7 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               {t('h2_3')}
             </h2>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_6')}</li>
               <li>{t('li_7')}</li>
               <li>{t('li_8')}</li>
