@@ -3,17 +3,22 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 import { getRandomBlogs } from '@/lib/helper'
 
 const Content12 = () => {
-  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_12')
+  const tMonths = useTranslations('months')
+
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 12);
-    setSuggestedBlogs(randomData);
-  }, []);
+    const randomData = getRandomBlogs(blogMockDataNutrition, 12)
+    setSuggestedBlogs(randomData)
+  }, [])
+
   return (
     <NewsContainer
       bannerImage={appImages.image1Blog33.src}
@@ -25,8 +30,7 @@ const Content12 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm
-            được
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -38,7 +42,7 @@ const Content12 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 8 27, 2025
+                {tMonths('m8')} 27, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -57,24 +61,16 @@ const Content12 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bánh flan trứng là món tráng miệng quen thuộc với vị béo nhẹ, mềm
-              mịn và thơm dịu. Tuy nhiên, không ít người gặp tình trạng bánh bị
-              rỗ, lỗ khí hoặc tanh khi tự làm tại nhà.
+              {t('p_1')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chỉ cần nắm đúng vài nguyên tắc cơ bản và chọn nguyên liệu chất
-              lượng như trứng gà Pinky Egg, bạn hoàn toàn có thể tạo ra những
-              chiếc bánh flan{' '}
-              <span className="font-bold">
-                mịn mượt – không rỗ – không tanh
-              </span>
-              , ngon không kém ngoài tiệm
+              {t('p_2')}
             </p>
           </div>
 
           <Image
             src={appImages.image1Blog33}
-            alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 1"
+            alt={t('title')}
             priority
             height={324}
             width={576}
@@ -83,97 +79,95 @@ const Content12 = () => {
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vì sao bánh flan dễ bị rỗ?
+              {t('h2_1')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bánh flan bị rỗ thường do một số nguyên nhân phổ biến:
+              {t('p_3')}
             </p>
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-              <li>Đánh trứng quá mạnh → tạo nhiều bọt khí</li>
-              <li>Nhiệt độ hấp quá cao → bánh sôi bên trong</li>
-              <li>Không lọc hỗn hợp → còn cặn và bọt</li>
-              <li>Hấp không che nắp → nước nhỏ xuống mặt bánh</li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Hiểu rõ những lỗi này sẽ giúp bạn tránh được 90% nguyên nhân làm
-              bánh thất bại.
+              {t('p_4')}
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vì sao nên dùng trứng Pinky Egg để làm flan?
+              {t('h2_2')}
             </h2>
 
             <div>
               <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-                Ít tanh, vị thơm tự nhiên:
+                {t('p_5')}
               </p>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Giúp bánh có mùi dễ chịu, không cần thêm nhiều hương liệu.
+                {t('p_6')}
               </p>
             </div>
 
             <div>
               <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-                Lòng đỏ đậm, béo nhẹ:
+                {t('p_7')}
               </p>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Tạo màu vàng đẹp và kết cấu mịn hơn.
+                {t('p_8')}
               </p>
             </div>
             <div>
               <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-                Chất lượng ổn định:
+                {t('p_9')}
               </p>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Giúp bánh lên form đều, không bị tách lớp.
+                {t('p_10')}
               </p>
             </div>
 
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Chuẩn bị nguyên liệu (Cho 4-5 phần)
+              {t('h2_3')}
             </h2>
 
             <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-              <li>Trứng gà Pinky Egg: 4 quả</li>
-              <li>Sữa tươi không đường: 400 ml</li>
-              <li>Sữa đặc: 80–100 ml</li>
-              <li>Đường: 50 g</li>
-              <li>Nước: 30 ml (làm caramel)</li>
-              <li>Vanili: 1 ống (tùy chọn)</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
             </ul>
             <Image
               src={appImages.image2Blog33}
-              alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 2"
+              alt={t('title')}
               height={383}
               width={576}
               className="rounded-lg"
             />
 
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Cách làm bánh flan trứng mềm mịn
+              {t('h2_4')}
             </h2>
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-                Bước 1: Làm caramel
+                {t('h3_1')}
               </h3>
               <div>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Cho đường và nước vào nồi, đun lửa nhỏ đến khi chuyển màu cánh
-                  gián.
+                  {t('p_11')}
                 </p>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Nhanh tay đổ vào khuôn, tráng đều đáy.{' '}
+                  {t('p_12')}
                 </p>
               </div>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Không khuấy khi đang đun để tránh bị lại đường.
+                {t('p_13')}
               </p>
               <Image
                 src={appImages.image3Blog33}
-                alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 3"
+                alt={t('title')}
                 height={383}
                 width={576}
                 className="rounded-lg"
@@ -182,19 +176,17 @@ const Content12 = () => {
 
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-                Bước 2: Đánh trứng
+                {t('h3_2')}
               </h3>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Đập trứng vào tô, khuấy nhẹ tay cho lòng đỏ và lòng trắng hòa
-                quyện.
+                {t('p_14')}
               </p>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                <span className="italic">Mẹo:</span> Không đánh mạnh để tránh
-                tạo bọt khí gây rỗ bánh.{' '}
+                {t('p_15')}
               </p>
               <Image
                 src={appImages.image4Blog33}
-                alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 4"
+                alt={t('title')}
                 height={324}
                 width={576}
                 className="rounded-lg"
@@ -203,20 +195,19 @@ const Content12 = () => {
 
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-                Bước 3: Pha hỗn hợp sữa
+                {t('h3_3')}
               </h3>
               <div>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Đun ấm sữa tươi (không để sôi), sau đó cho sữa đặc vào khuấy
-                  đều.
+                  {t('p_16')}
                 </p>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Từ từ đổ hỗn hợp sữa vào trứng, vừa đổ vừa khuấy nhẹ.{' '}
+                  {t('p_17')}
                 </p>
               </div>
               <Image
                 src={appImages.image5Blog33}
-                alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 5"
+                alt={t('title')}
                 height={324}
                 width={576}
                 className="rounded-lg"
@@ -225,18 +216,18 @@ const Content12 = () => {
 
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-                Bước 4: Lọc hỗn hợp
+                {t('h3_4')}
               </h3>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Dùng rây lọc 1–2 lần để loại bỏ cặn và bọt.
+                {t('p_18')}
               </p>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Đây là bước quan trọng giúp bánh mịn.{' '}
+                {t('p_19')}
               </p>
 
               <Image
                 src={appImages.image6Blog33}
-                alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 6"
+                alt={t('title')}
                 height={324}
                 width={576}
                 className="rounded-lg"
@@ -245,30 +236,30 @@ const Content12 = () => {
 
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-                Bước 5: Hấp bánh
+                {t('h3_5')}
               </h3>
               <div>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Đổ hỗn hợp vào khuôn đã có caramel.{' '}
+                  {t('p_20')}
                 </p>
                 <p className="text-sm leading-5 md:text-base md:leading-6">
-                  Đậy nắp hoặc phủ khăn lên khuôn.{' '}
+                  {t('p_21')}
                 </p>
               </div>
               <p className="text-sm leading-5 md:text-base md:leading-6">
-                Hấp lửa nhỏ trong 25–30 phút.{' '}
+                {t('p_22')}
               </p>
               <p className="text-sm italic leading-5 md:text-base md:leading-6">
-                Mẹo quan trọng:{' '}
+                {t('p_23')}
               </p>
               <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-                <li>Không để nước sôi mạnh</li>
-                <li>Có thể mở nắp nồi mỗi 10 phút để lau hơi nước</li>
+                <li>{t('li_11')}</li>
+                <li>{t('li_12')}</li>
               </ul>
 
               <Image
                 src={appImages.image7Blog33}
-                alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 7"
+                alt={t('title')}
                 height={324}
                 width={576}
                 className="rounded-lg"
@@ -277,68 +268,62 @@ const Content12 = () => {
 
             <div className="flex flex-col gap-2">
               <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-                Cách kiểm tra bánh chín
+                {t('h2_5')}
               </h2>
               <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-                <li>Dùng tăm xiên vào, nếu không dính là đạt</li>
-                <li>Lắc nhẹ thấy bánh đông, không bị lỏng</li>
+                <li>{t('li_13')}</li>
+                <li>{t('li_14')}</li>
               </ul>
             </div>
 
             <div className="flex flex-col gap-4">
               <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-                Bí quyết để bánh flan không rỗ, không tanh
+                {t('h2_6')}
               </p>
               <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-                <li>Đánh trứng nhẹ tay</li>
-                <li>Luôn lọc hỗn hợp trước khi hấp</li>
-                <li>Hấp lửa nhỏ, đều</li>
-                <li>Che nắp để tránh nước rơi vào bánh</li>
-                <li>Dùng trứng tươi, chất lượng</li>
+                <li>{t('li_15')}</li>
+                <li>{t('li_16')}</li>
+                <li>{t('li_17')}</li>
+                <li>{t('li_18')}</li>
+                <li>{t('li_19')}</li>
               </ul>
             </div>
             <Image
               src={appImages.image8Blog33}
-              alt="Bánh flan trứng mềm mịn, không rỗ – Bí quyết đơn giản ai cũng làm được - Hình 8"
+              alt={t('title')}
               height={324}
               width={576}
               className="rounded-lg"
             />
             <div className="flex flex-col gap-4">
               <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-                Thưởng thức
+                {t('h2_7')}
               </p>
               <div>
-                <p className="text-sm  leading-5 md:text-base md:leading-6">
-                  Để bánh nguội, cho vào tủ lạnh 2–3 tiếng trước khi ăn.
+                <p className="text-sm leading-5 md:text-base md:leading-6">
+                  {t('p_24')}
                 </p>
-                <p className="text-sm  leading-5 md:text-base md:leading-6">
-                  Có thể dùng kèm:
+                <p className="text-sm leading-5 md:text-base md:leading-6">
+                  {t('p_25')}
                 </p>
               </div>
               <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
-                <li>Cà phê (flan cà phê)</li>
-                <li>Sữa đặc</li>
-                <li>Đá bào</li>
+                <li>{t('li_20')}</li>
+                <li>{t('li_21')}</li>
+                <li>{t('li_22')}</li>
               </ul>
             </div>
           </div>
 
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_8')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một chiếc bánh flan ngon không cần kỹ thuật phức tạp, chỉ cần đúng
-              cách và nguyên liệu tốt. Với trứng gà Pinky Egg của{' '}
-              <span className="font-bold">Mebi Farm</span>, bạn sẽ dễ dàng tạo
-              ra món bánh{' '}
-              <span className="font-bold">mềm mịn – thơm béo – không rỗ</span>{' '}
-              ngay tại nhà.
+              {t('p_26')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lưu lại công thức và thử làm ngay để chiêu đãi cả gia đình với món
-              tráng miệng quen thuộc nhưng luôn hấp dẫn này.
+              {t('p_27')}
             </p>
           </div>
         </div>
