@@ -66,7 +66,7 @@ export interface CartState {
   error: string | null;
   message: string | null;
   data: CartData;
-  delivery: DeliveryInfo;
+  delivery: DeliveryInfo | null;
   cartBuyNow?: BuyNowData | null;
   checkoutSource: 'cart'|'buy_now'|null;
   qrCode: string | null;
@@ -77,6 +77,7 @@ export interface DeliveryInfo {
   discount: number;
   deliveryMethodId: number;
   deliveryMethodName: string;
+  feeId?: string | null;
 }
 
 export interface CartStorage {
