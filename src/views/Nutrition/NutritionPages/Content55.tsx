@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content55 = () => {
+  const t = useTranslations('blogs_nutrition.blog_55')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 55)
@@ -26,7 +29,7 @@ const Content55 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            5 Sự Thật Về Cholesterol Trong Trứng
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -38,7 +41,7 @@ const Content55 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 12 30, 2025
+                {tMonths('m12')} 30, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -58,58 +61,51 @@ const Content55 = () => {
           {/* Intro */}
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trong những năm gần đây, câu hỏi{' '}
-              <span className="font-bold">
-                &quot;Ăn trứng có làm tăng cholesterol và gây bệnh tim mạch hay
-                không?&quot;
-              </span>{' '}
-              đã trở thành chủ đề gây tranh luận trong cộng đồng dinh dưỡng.
-              Trứng vốn được xem là thực phẩm giàu protein, vitamin và khoáng
-              chất, nhưng cũng chứa cholesterol — khiến nhiều người lo ngại khi
-              ăn hàng ngày. Vậy thực tế ăn trứng có thật sự gây hại cho tim
-              mạch? Mebi Farm sẽ giúp bạn hiểu rõ hơn qua phân tích dưới đây.
+              {t.rich('p_1', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Sự thật 1 */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Thành phần dinh dưỡng nổi bật trong một quả trứng
+              {t('h2_1')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một quả trứng gà sạch (khoảng 50g) chứa lượng dinh dưỡng rất cân
-              đối:
+              {t('p_2')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                <span className="font-bold">Protein:</span> ~6.3g – giúp xây
-                dựng &amp; phục hồi mô cơ thể
+                {t.rich('li_1', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">Chất béo:</span> ~4.8g (đa phần là
-                chất béo không bão hòa – tốt cho tim mạch)
+                {t.rich('li_2', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">Cholesterol:</span> ~186mg – tập
-                trung chủ yếu ở lòng đỏ
+                {t.rich('li_3', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">Vitamin A, D, B12:</span> tăng cường
-                miễn dịch, tốt cho mắt và da
+                {t.rich('li_4', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">Omega-3:</span> hỗ trợ tim mạch,
-                giảm viêm
+                {t.rich('li_5', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Mặc dù lượng cholesterol trong trứng khá cao,{' '}
-              <span className="font-bold">
-                nhiều nghiên cứu hiện đại cho thấy cholesterol từ thực phẩm
-                không ảnh hưởng trực tiếp đến cholesterol máu ở đa số người khỏe
-                mạnh
-              </span>
-              .
+              {t.rich('p_3', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <div className="flex w-full justify-center">
               <Image
@@ -123,172 +119,123 @@ const Content55 = () => {
 
             {/* Sự thật 2 */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Cholesterol hoạt động như thế nào trong cơ thể?
+              {t('h2_2')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cholesterol là chất béo cần thiết, tham gia vào sản xuất hormone,
-              tổng hợp vitamin D và tạo ra acid mật hỗ trợ tiêu hóa. Trong máu
-              có hai loại chính:
+              {t('p_4')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              <span className="font-bold">
-                LDL – &quot;Cholesterol xấu&quot;:
-              </span>{' '}
-              Khi LDL tăng cao, mảng bám có thể hình thành trong động mạch →
-              tăng nguy cơ bệnh tim mạch.
+              {t.rich('p_5', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              <span className="font-bold">
-                HDL – &quot;Cholesterol tốt&quot;:
-              </span>{' '}
-              Giúp vận chuyển LDL dư thừa về gan để xử lý → bảo vệ tim mạch.
+              {t.rich('p_6', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Điều quan trọng:{' '}
-              <span className="font-bold">
-                Sự cân bằng LDL – HDL mới ảnh hưởng đến sức khỏe
-              </span>
-              , chứ không chỉ lượng cholesterol bạn ăn vào.
+              {t.rich('p_7', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
 
             {/* Sự thật 3 */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Ăn trứng có làm tăng cholesterol không?
+              {t('h2_3')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một nghiên cứu quy mô lớn được công bố trên{' '}
-              <span className="italic">
-                Journal of the American Medical Association (JAMA)
-              </span>{' '}
-              cho thấy:{' '}
-              <span className="font-bold">
-                Tiêu thụ trứng hàng ngày không làm tăng đáng kể mức LDL ở người
-                khỏe mạnh.
-              </span>
+              {t.rich('p_8', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                italic: (chunks) => <span className="italic">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhiều nghiên cứu khác cũng ghi nhận:
+              {t('p_9')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                Trứng có khả năng <span className="font-bold">tăng HDL</span> –
-                loại cholesterol có lợi
+                {t.rich('li_6', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
-              <li>
-                Omega-3 và vitamin D trong trứng hỗ trợ giảm viêm và tốt cho tim
-              </li>
-              <li>
-                Cholesterol trong trứng không chuyển hóa trực tiếp thành
-                cholesterol máu như quan niệm cũ
-              </li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tuy nhiên, một số nhóm đối tượng đặc biệt có thể nhạy cảm hơn với
-              cholesterol từ thực phẩm, bao gồm người mắc tiểu đường, người có
-              tiền sử bệnh tim mạch và người có rối loạn chuyển hóa lipid. Những
-              đối tượng này nên tham khảo tư vấn chuyên gia dinh dưỡng trước khi
-              tăng lượng trứng tiêu thụ.
+              {t('p_10')}
             </p>
 
             {/* Sự thật 4 */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              4. Ăn trứng có làm tăng nguy cơ bệnh tim mạch?
+              {t('h2_4')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Theo hệ thống nghiên cứu của Harvard và nhiều trung tâm y khoa lớn
-              cho thấy rằng,{' '}
-              <span className="font-bold">
-                việc tiêu thụ 1–2 quả trứng mỗi ngày không làm tăng nguy cơ bệnh
-                tim ở người khỏe mạnh.
-              </span>
+              {t.rich('p_11', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nguy cơ tim mạch tăng cao không đến từ trứng, mà đến từ{' '}
-              <span className="font-bold">cách kết hợp thực phẩm</span>. Ví dụ:
+              {t.rich('p_12', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Trứng ăn kèm thịt xông khói, xúc xích, đồ chiên rán → tăng chất
-                béo bão hòa → tăng LDL
-              </li>
-              <li>
-                Chế độ ăn thiếu rau xanh và chất xơ → giảm hiệu quả chuyển hóa
-                lipid
-              </li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
             </ul>
 
             {/* Sự thật 5 */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              5. Ăn trứng sao cho tốt cho cholesterol và tim mạch?
+              {t('h2_5')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Để tiêu thụ trứng một cách khoa học và an toàn, Mebi Farm khuyến
-              nghị:
+              {t('p_13')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                <span className="font-bold italic">
-                  Lựa chọn trứng gà sạch, giàu omega-3:
-                </span>{' '}
-                Những loại trứng này có hàm lượng dinh dưỡng cao, hỗ trợ giảm
-                LDL tự nhiên.
+                {t.rich('li_11', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold italic">
-                  Ưu tiên các phương pháp chế biến lành mạnh:
-                </span>{' '}
-                Luộc, ủ nước, áp chảo ít dầu. Hạn chế chiên ngập dầu hoặc kết
-                hợp với thực phẩm giàu chất béo bão hòa.
+                {t.rich('li_12', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold italic">
-                  Điều chỉnh bữa ăn hợp lý:
-                </span>{' '}
-                Bổ sung thêm rau xanh, chất xơ hòa tan để hỗ trợ đào thải LDL.
+                {t.rich('li_13', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold italic">
-                  Duy trì lối sống lành mạnh:
-                </span>{' '}
-                Tập thể dục thường xuyên giúp cân bằng cholesterol và tăng HDL.
+                {t.rich('li_14', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold italic">
-                  Theo dõi sức khỏe định kỳ:
-                </span>{' '}
-                Đặc biệt cần thiết đối với người có nguy cơ tim mạch hoặc rối
-                loạn lipid máu.
+                {t.rich('li_15', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Theo nhiều nghiên cứu, các nước phát triển tiêu thụ hơn 300 quả
-              trứng/người/năm, trong khi Việt Nam chỉ khoảng 149 quả. Sự chênh
-              lệch này phản ánh thói quen dinh dưỡng và việc người Việt vẫn còn
-              hiểu lầm về giá trị của trứng, đặc biệt liên quan đến cholesterol
-              và tim mạch.
+              {t('p_14')}
             </p>
 
             {/* Kết luận */}
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              6. Kết luận: Ăn trứng mỗi ngày có gây tăng cholesterol không?
+              {t('h2_6')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Câu trả lời là: <span className="font-bold">Không hẳn.</span> Ở
-              hầu hết người khỏe mạnh,{' '}
-              <span className="font-bold">
-                trứng không làm tăng cholesterol máu
-              </span>
-              . Ngược lại, trứng gà sạch còn cung cấp nhiều chất dinh dưỡng tốt
-              cho tim mạch. Điều quan trọng là{' '}
-              <span className="font-bold">
-                cách bạn ăn trứng, loại trứng bạn chọn và bữa ăn đi kèm
-              </span>
-              .
+              {t.rich('p_15', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              <span className="font-bold">Trứng gà sạch Mebi Farm</span> — nguồn
-              thực phẩm giàu dinh dưỡng, an toàn, không tồn dư kháng sinh — là
-              lựa chọn phù hợp cho bữa ăn của mọi gia đình.
+              {t.rich('p_16', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
         </div>

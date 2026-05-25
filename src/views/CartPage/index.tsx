@@ -299,7 +299,7 @@ const Cart = () => {
         onClose={closeVoucherDetailModal}
         onBack={handleBackToVoucherList}
       />
-      <SpinLoader visible={showPageLoader} text='Pinky Egg'/>
+      <SpinLoader visible={showPageLoader || isLoadingCheckout} text='Pinky Egg'/>
     </>
   )   
 }

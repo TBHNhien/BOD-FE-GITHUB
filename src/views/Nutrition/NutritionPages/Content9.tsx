@@ -93,7 +93,7 @@ const Content9 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_1')}
             </h3>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>
@@ -116,12 +116,8 @@ const Content9 = () => {
               {t('h3_2')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <p>
-                {t('p_4')}
-              </p>
-              <p>
-                {t('p_5')}
-              </p>
+              <p>{t('p_4')}</p>
+              <p>{t('p_5')}</p>
             </div>
             <div className="flex w-full justify-center">
               <Image
@@ -136,15 +132,9 @@ const Content9 = () => {
               {t('h3_3')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <p>
-                {t('p_6')}
-              </p>
-              <p>
-                {t('p_7')}
-              </p>
-              <p>
-                {t('p_8')}
-              </p>
+              <p>{t('p_6')}</p>
+              <p>{t('p_7')}</p>
+              <p>{t('p_8')}</p>
             </div>
             <div className="flex w-full justify-center">
               <Image
@@ -159,15 +149,9 @@ const Content9 = () => {
               {t('h3_4')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <p>
-                {t('p_9')}
-              </p>
-              <p>
-                {t('p_10')}
-              </p>
-              <p>
-                {t('p_11')}
-              </p>
+              <p>{t('p_9')}</p>
+              <p>{t('p_10')}</p>
+              <p>{t('p_11')}</p>
             </div>
             <div className="flex w-full justify-center">
               <Image
@@ -182,12 +166,8 @@ const Content9 = () => {
               {t('h3_5')}
             </h3>
             <div className="space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <p>
-                {t('p_12')}
-              </p>
-              <p>
-                {t('p_13')}
-              </p>
+              <p>{t('p_12')}</p>
+              <p>{t('p_13')}</p>
             </div>
             <div className="flex w-full justify-center">
               <Image
@@ -203,18 +183,12 @@ const Content9 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               {t('h2_4')}
             </h2>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                {t('li_12')}
-              </li>
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
+              <li>{t('li_12')}</li>
               <li>{t('li_13')}</li>
-              <li>
-                {t('li_14')}
-              </li>
+              <li>{t('li_14')}</li>
               <li>{t('li_15')}</li>
-              <li>
-                {t('li_16')}
-              </li>
+              <li>{t('li_16')}</li>
             </ul>
           </div>
 

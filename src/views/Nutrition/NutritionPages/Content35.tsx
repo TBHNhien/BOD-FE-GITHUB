@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
@@ -10,14 +11,13 @@ import { getRandomBlogs } from '@/lib/helper'
 
 const Content35 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_35')
+  const tMonths = useTranslations('months')
 
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 35)
     setSuggestedBlogs(randomData)
   }, [])
-
-  const title =
-    'Ăn trứng vào bữa sáng thường xuyên: Sau 6 tháng, cơ thể có thể nhận được 6 lợi ích tích cực'
 
   return (
     <NewsContainer
@@ -31,7 +31,7 @@ const Content35 = () => {
         {/* Header */}
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            {title}
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -43,7 +43,7 @@ const Content35 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 1 28, 2026
+                {tMonths('m1')} 28, 2026
               </span>
             </div>
           
@@ -63,43 +63,32 @@ const Content35 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bữa sáng là thời điểm lý tưởng để bổ sung trứng – một trong những
-              thực phẩm quen thuộc, dễ chế biến nhưng lại sở hữu giá trị dinh
-              dưỡng rất cao. Mỗi quả trứng nhỏ chứa hơn 13 loại vitamin và khoáng
-              chất thiết yếu cùng nguồn protein chất lượng cao, đóng vai trò quan
-              trọng đối với sức khỏe não bộ, tim mạch, xương khớp và làn da.
+              {t('p_1')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Theo nhiều nghiên cứu dinh dưỡng, nếu duy trì thói quen ăn 1–2 quả
-              trứng mỗi ngày vào bữa sáng, sau khoảng 3–6 tháng, cơ thể có thể
-              ghi nhận những thay đổi tích cực rõ rệt, ngay cả khi không bổ sung
-              thêm thực phẩm chức năng.
+              {t('p_2')}
             </p>
           </div>
 
           {/* Section 1 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Cơ bắp săn chắc hơn, giảm mệt mỏi và đau nhức
+              {t('h2_1')}
             </h2>
 
             <p className="text-sm md:text-base">
-              Trứng cung cấp nguồn protein hoàn chỉnh với khả năng hấp thu cao,
-              giúp tái tạo và duy trì khối cơ. Điều này đặc biệt có lợi cho người
-              trung niên, người cao tuổi hoặc người ít vận động.
+              {t('p_3')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc bổ sung protein từ trứng ngay từ buổi sáng giúp cơ thể có đủ
-              năng lượng, hỗ trợ cơ bắp săn chắc và giảm cảm giác uể oải trong
-              ngày.
+              {t('p_4')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri1Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -108,25 +97,21 @@ const Content35 = () => {
           {/* Section 2 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Cải thiện trí nhớ và khả năng tập trung
+              {t('h2_2')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lòng đỏ trứng rất giàu DHA và choline – dưỡng chất quan trọng đối
-              với hoạt động của não bộ và hệ thần kinh, giúp duy trì trí nhớ và
-              khả năng tập trung.
+              {t('p_5')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sau một thời gian ăn trứng đều đặn, nhiều người nhận thấy tinh thần
-              minh mẫn hơn, giảm tình trạng đãng trí, đặc biệt ở người làm việc
-              trí óc và người cao tuổi.
+              {t('p_6')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri2Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -135,23 +120,21 @@ const Content35 = () => {
           {/* Section 3 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Hỗ trợ tim mạch, tăng cholesterol tốt
+              {t('h2_3')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Các nghiên cứu hiện đại cho thấy ăn trứng điều độ không làm tăng
-              cholesterol xấu ở người khỏe mạnh.
+              {t('p_7')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Ngược lại, trứng còn giúp tăng cholesterol tốt (HDL), hỗ trợ bảo vệ
-              tim mạch và giảm nguy cơ xơ vữa động mạch, đột quỵ.
+              {t('p_8')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri3Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -160,23 +143,21 @@ const Content35 = () => {
           {/* Section 4 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              4. Đôi mắt sáng khỏe, giảm mỏi và khô mắt
+              {t('h2_4')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là nguồn cung cấp lutein và zeaxanthin – hai chất chống oxy
-              hóa quan trọng giúp bảo vệ điểm vàng và thủy tinh thể.
+              {t('p_9')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Những người thường xuyên sử dụng thiết bị điện tử nên duy trì ăn
-              trứng vào bữa sáng để hỗ trợ thị lực lâu dài.
+              {t('p_10')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri4Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -185,23 +166,21 @@ const Content35 = () => {
           {/* Section 5 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              5. Da mịn màng, tóc chắc khỏe và chậm lão hóa
+              {t('h2_5')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhờ chứa vitamin nhóm B và các axit amin thiết yếu, trứng giúp nuôi
-              dưỡng làn da và mái tóc từ bên trong.
+              {t('p_11')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Ăn trứng đều đặn có thể giúp da bớt khô ráp, tóc chắc khỏe hơn và
-              làm chậm quá trình lão hóa tự nhiên.
+              {t('p_12')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri5Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -210,23 +189,21 @@ const Content35 = () => {
           {/* Section 6 */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              6. Xương chắc khỏe, hạn chế đau nhức
+              {t('h2_6')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng cung cấp vitamin D, canxi và phốt pho giúp tăng mật độ xương
-              và phòng ngừa loãng xương.
+              {t('p_13')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi kết hợp ăn trứng buổi sáng và tắm nắng nhẹ 10–15 phút mỗi ngày,
-              xương khớp sẽ dẻo dai và khỏe mạnh hơn.
+              {t('p_14')}
             </p>
           </div>
 
           <Image
             src={appImages.nutri6Container35.src}
-            alt={title}
+            alt={t('title')}
             width={576}
             height={324}
             className="rounded-lg"
@@ -235,23 +212,18 @@ const Content35 = () => {
           {/* Tips */}
           <div className="flex flex-col gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Ăn trứng thế nào để tốt cho sức khỏe?
+              {t('h2_7')}
             </h2>
 
             <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6 space-y-2">
-              <li>Người khỏe mạnh: 1–2 quả trứng mỗi ngày</li>
-              <li>Ưu tiên chế biến luộc hoặc hấp</li>
-              <li>
-                Người mỡ máu cao nên ăn 3–4 quả/tuần, ưu tiên lòng trắng
-              </li>
-              <li>
-                Chọn trứng có nguồn gốc rõ ràng như trứng gà Pinky Egg
-              </li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Hai quả trứng mỗi sáng là thói quen đơn giản nhưng có thể mang lại
-              lợi ích lâu dài cho sức khỏe khi kết hợp cùng lối sống lành mạnh.
+              {t('p_15')}
             </p>
           </div>
         </div>

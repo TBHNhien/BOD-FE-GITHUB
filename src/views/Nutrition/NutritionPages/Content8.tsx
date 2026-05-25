@@ -5,19 +5,20 @@ import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { useTranslations } from 'next-intl'
 
-import NewsContainer from '@/components/news/NewsContainer'
-import { BlogItem, blogMockDataNutrition } from '../data'
 import { getRandomBlogs } from '@/lib/helper'
+import NewsContainer from '@/components/news/NewsContainer'
+
+import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content8 = () => {
-  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([]);
+  const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   const t = useTranslations('blogs_nutrition.blog_8')
   const tMonths = useTranslations('months')
 
   useEffect(() => {
-    const randomData = getRandomBlogs(blogMockDataNutrition, 8);
-    setSuggestedBlogs(randomData);
-  }, []);
+    const randomData = getRandomBlogs(blogMockDataNutrition, 8)
+    setSuggestedBlogs(randomData)
+  }, [])
   return (
     <NewsContainer
       bannerImage={appImages.image1Blog29.src}
@@ -83,7 +84,7 @@ const Content8 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               {t('h2_1')}
             </h2>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>
@@ -184,7 +185,7 @@ const Content8 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               {t('h2_3')}
             </h2>
-            <ul className="list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_7')}</li>
               <li>{t('li_8')}</li>
               <li>{t('li_9')}</li>

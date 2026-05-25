@@ -79,7 +79,7 @@ const Content16 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_4')}
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>
@@ -100,7 +100,7 @@ const Content16 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_6')}
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_5')}</li>
               <li>{t('li_6')}</li>
               <li>{t('li_7')}</li>
@@ -153,7 +153,7 @@ const Content16 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_14')}
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_8')}</li>
               <li>{t('li_9')}</li>
               <li>{t('li_10')}</li>
@@ -186,7 +186,7 @@ const Content16 = () => {
             <p className="text-sm leading-5 md:text-base md:leading-6">
               {t('p_18')}
             </p>
-            <ul className="list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_12')}</li>
               <li>{t('li_13')}</li>
               <li>{t('li_14')}</li>

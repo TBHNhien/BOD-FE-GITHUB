@@ -83,6 +83,12 @@ const Footer = () => {
               >
                 Tiếp thị liên kết
               </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/lien-he"
+              >
+                Liên hệ
+              </Link>
             </div>
           </div>
           <div className="flex min-w-[160px] max-w-max flex-col gap-2">
