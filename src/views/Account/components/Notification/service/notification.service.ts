@@ -18,7 +18,7 @@ export const markAsRead = (id: number) => {
     return callApi(url, undefined, 'post');
 }
 
-export const getNotificationCount = (user_id: number) => {
+export const getNotificationCount = () => {
     const url = `${ApiRouters.NOTIFICATION}/count-read`;
-    return callApi(url, { user_id });
+    return callApi(url);
 }

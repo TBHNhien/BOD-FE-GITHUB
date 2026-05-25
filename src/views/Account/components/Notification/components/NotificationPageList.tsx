@@ -69,7 +69,7 @@ const NotificationList = () => {
       .then((res) => {
         if (res && res.success) {
           dispatch(markAsReadNoti({ id }));
-          dispatch(fetchNotificationCountAsync(Number(auth?.id)));
+          dispatch(fetchNotificationCountAsync());
         }
       })
       .catch((error) => {

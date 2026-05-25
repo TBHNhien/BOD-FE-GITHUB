@@ -27,13 +27,13 @@ export const fetchNotificationsAsync = createAsyncThunk<
 
 export const fetchNotificationCountAsync = createAsyncThunk<
     any,
-    number | undefined,
+    void,
     { rejectValue: string }
 >(
     "notification/fetchNotificationCountAsync",
-    async (user_id, thunkAPI) => {
+    async (_, thunkAPI) => {
         try {
-            const res = await getNotificationCount(user_id);
+            const res = await getNotificationCount();
             const unread = res?.data?.unread ?? 0;
             thunkAPI.dispatch(setUnreadCount(unread));
             return unread;

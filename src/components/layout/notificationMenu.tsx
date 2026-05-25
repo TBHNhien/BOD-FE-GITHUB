@@ -36,7 +36,7 @@ export default function NotificationMenu() {
 
   useEffect(() => {
     if (!userId) return;
-    dispatch(fetchNotificationCountAsync(Number(userId)));
+    dispatch(fetchNotificationCountAsync());
   }, [dispatch, userId]);
 
   const displayNotifications = useMemo(() => {
@@ -64,7 +64,7 @@ export default function NotificationMenu() {
       .then((res) => {
         if (res && res.success) {
           dispatch(markAsReadNoti({ id }));
-          dispatch(fetchNotificationCountAsync(Number(userId)));
+          dispatch(fetchNotificationCountAsync());
         }
       })
       .catch((error) => {
