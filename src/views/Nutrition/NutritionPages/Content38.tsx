@@ -75,7 +75,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_1')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_1')}</li>
               <li>{t('li_2')}</li>
               <li>{t('li_3')}</li>
@@ -85,7 +85,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_2')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_5')}</li>
               <li>{t('li_6')}</li>
               <li>{t('li_7')}</li>
@@ -103,7 +103,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_3')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_9')}</li>
               <li>{t('li_10')}</li>
               <li>{t('li_11')}</li>
@@ -130,7 +130,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_4')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_12')}</li>
               <li>{t('li_13')}</li>
               <li>{t('li_14')}</li>
@@ -162,7 +162,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_5')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_17')}</li>
               <li>{t('li_18')}</li>
               <li>{t('li_19')}</li>
@@ -192,7 +192,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_6')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_20')}</li>
               <li>{t('li_21')}</li>
               <li>{t('li_22')}</li>
@@ -220,7 +220,7 @@ const Content38 = () => {
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
               {t('h3_7')}
             </h3>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_24')}</li>
               <li>{t('li_25')}</li>
               <li>{t('li_26')}</li>
@@ -242,7 +242,7 @@ const Content38 = () => {
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
               {t('h2_7')}
             </h2>
-            <ul className="pl-2 list-inside list-disc space-y-2 text-sm leading-5 md:text-base md:leading-6">
+            <ul className="list-inside list-disc pl-2 text-sm leading-5 md:text-base md:leading-6">
               <li>{t('li_28')}</li>
               <li>{t('li_29')}</li>
             </ul>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { appImages } from '@/constants/appInfo'
 
 import { getRandomBlogs } from '@/lib/helper'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content57 = () => {
+  const t = useTranslations('blogs_nutrition.blog_57')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 57)
@@ -26,7 +29,7 @@ const Content57 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Calcium & Vitamin D from Eggs – Strengthen the Bones Every Day
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -38,7 +41,7 @@ const Content57 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 10 29, 2025
+                {tMonths('m10')} 29, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -56,173 +59,60 @@ const Content57 = () => {
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              When mentioning chicken eggs, many people immediately think of
-              protein. However, few realize that eggs – especially{' '}
-              <span className="font-bold">clean eggs</span> – are also one of{' '}
-              <span className="font-bold">
-                the rare natural sources of Vitamin D in food
-              </span>
-              , playing a key role in{' '}
-              <span className="font-bold">
-                calcium absorption and bone health maintenance
-              </span>
-              . So how do eggs support bones and joints? And who should eat eggs
-              regularly to maintain strong bones?
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_1', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              1. Eggs – “Small but Mighty” in Vitamin D supplementation
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Vitamin D is the key to helping your body absorb calcium
-              effectively –{' '}
-              <span className="font-bold">
-                without enough vitamin D, even if you consume a lot of calcium,
-                it is difficult to be effective.
-              </span>
-              Meanwhile,{' '}
-              <span className="font-bold">egg yolks from clean eggs</span> are
-              one of the few natural foods containing Vitamin D:
-            </p>
+            <h2 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h2_1')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_2', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                One egg yolk contains about{' '}
-                <span className="font-bold">18–41 IU of Vitamin D</span>.
-              </li>
-              <li>More easily absorbed compared to synthetic supplements.</li>
-              <li>
-                When combined with a diet sufficient in calcium, eggs help{' '}
-                <span className="font-bold">
-                  prevent osteoporosis, increase bone density, and reduce the
-                  risk of fractures in the elderly
-                </span>
-                .
-              </li>
+              <li>{t.rich('li_1', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t('li_2')}</li>
+              <li>{t.rich('li_3', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
             </ul>
-            <p className="text-sm italic leading-5 md:text-base md:leading-6">
-              <strong>Tip:</strong> Eat the whole egg (not just the white),
-              because vitamin D is mainly concentrated in the yolk.
-            </p>
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">{t.rich('p_3', { bold: (chunks) => <strong>{chunks}</strong> })}</p>
 
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              2. Calcium & Bones – Why Eggs Needs to be Present in Meals?
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Although eggs do not contain as much calcium as milk, they play a
-              role in{' '}
-              <span className="font-bold">
-                supporting more effective calcium absorption
-              </span>{' '}
-              thanks to balanced amounts of vitamin D and phosphorus. In
-              addition, clean eggs also provide:
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_1')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_4', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                <span className="font-bold">Complete protein:</span> Builds bone
-                tissue and regenerates cells.
-              </li>
-              <li>
-                <span className="font-bold">Phosphorus and zinc:</span> Support
-                bone metabolism and digestive enzyme formation.
-              </li>
-              <li>
-                <span className="font-bold">Magical Vitamin K2:</span> Supports
-                the transport of calcium to the right places in the body – such
-                as bones and teeth.
-              </li>
+              <li>{t.rich('li_4', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t.rich('li_5', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t.rich('li_6', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
             </ul>
 
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              3. Who Should Eat Clean Eggs to Support Bone Health?
-            </h3>
-            <p className="text-sm font-bold">
-              Children who are growing in height:
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_2')}</h3>
+            <p className="text-sm font-bold">{t('p_5')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                This is the stage when bones grow the most in length → requiring
-                sufficient calcium, Vitamin D, and protein.
-              </li>
-              <li>
-                Clean eggs help children develop a healthy skeletal system and
-                support natural height growth.
-              </li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
             </ul>
 
-            <p className="text-sm font-bold">
-              Women after childbirth & during menopause:
-            </p>
+            <p className="text-sm font-bold">{t('p_6')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Hormonal changes cause rapid bone density loss.</li>
-              <li>
-                Eating clean eggs provide Vitamin D, helping reduce the risk of
-                osteoporosis and joint pain.
-              </li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
             </ul>
 
-            <p className="text-sm font-bold">Elderly people:</p>
+            <p className="text-sm font-bold">{t('p_7')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Eggs are soft, easy to digest, and simple to prepare → suitable
-                for a weak digestive system.
-              </li>
-              <li>
-                Help prevent{' '}
-                <span className="font-bold">
-                  bone loss, fractures, and joint degeneration
-                </span>
-                .
-              </li>
+              <li>{t('li_11')}</li>
+              <li>{t.rich('li_12', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
             </ul>
 
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              4. How to Eat Eggs for Optimal Bone Nutrition
-            </h3>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_3')}</h3>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                <span className="font-bold">Soft-boil or lightly steamed:</span>{' '}
-                retain Vitamin D and antioxidants.
-              </li>
-              <li>
-                <span className="font-bold">
-                  Pair eggs with calcium-rich foods:
-                </span>{' '}
-                nut milk, dark green vegetables, black sesame, small fish with
-                soft, edible bones.
-              </li>
-              <li>
-                <span className="font-bold">
-                  Should be eaten eggs in the morning or at lunch
-                </span>{' '}
-                for better Vitamin D absorption.
-              </li>
+              <li>{t.rich('li_13', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t.rich('li_14', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t.rich('li_15', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
             </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              <strong>Note:</strong> Avoid over-frying eggs or cooking at high
-              temperatures, as this can destroy Vitamin D and beneficial fats in
-              eggs.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_8', { bold: (chunks) => <strong>{chunks}</strong> })}</p>
 
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              5. Choose Clean Eggs – Preserve Complete Nutrition
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Not all eggs are the same. To ensure a safe intake of Vitamin D
-              and essential minerals, you should always choose{' '}
-              <span className="font-bold">clean eggs</span>:
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_4')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_9', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Chickens raised under natural, sunlit conditions → produce eggs
-                richer in Vitamin D.
-              </li>
-              <li>
-                No antibiotics or hormones → safe for children and the elderly.
-              </li>
-              <li>Nutritionally tested and properly stored.</li>
+              <li>{t('li_16')}</li>
+              <li>{t('li_17')}</li>
+              <li>{t('li_18')}</li>
             </ul>
 
             <div className="flex w-full justify-center">
@@ -235,19 +125,8 @@ const Content57 = () => {
               />
             </div>
 
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Conclusion
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Every clean egg, though small, is a{' '}
-              <span className="font-bold">
-                “superfood” that quietly protects the skeletal system
-              </span>{' '}
-              – especially when paired with a scientific diet. Do not wait until
-              back pain, knee aches or osteoporosis appear to care about your
-              bones and joints health. Add clean eggs to your daily meals
-              starting today!
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_2')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_10', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
         </div>
       </div>

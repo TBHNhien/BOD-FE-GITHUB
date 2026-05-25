@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -11,6 +12,8 @@ import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content47 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_47')
+  const tMonths = useTranslations('months')
 
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 47)
@@ -28,8 +31,7 @@ const Content47 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            4 Cách bảo quản trứng trong tủ lạnh dài ngày mà vẫn tươi ngon –
-            Mẹo chuẩn từ Mebi Farm
+            {t('title')}
           </h1>
 
           <div className="flex items-center gap-2 md:gap-4">
@@ -42,7 +44,7 @@ const Content47 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 12 08, 2025
+                {tMonths('m12')} 08, 2025
               </span>
             </div>
 
@@ -64,43 +66,36 @@ const Content47 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là nguồn thực phẩm quen thuộc trong gian bếp Việt, giàu dinh
-              dưỡng và dễ chế biến. Tuy nhiên, trong điều kiện khí hậu nóng ẩm,
-              trứng rất dễ xuống chất nếu bảo quản không đúng cách.
+              {t('p_1')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bảo quản trứng trong tủ lạnh là phương pháp phổ biến nhất, nhưng
-              liệu bạn đã làm đúng để trứng giữ được độ tươi ngon lâu dài? Hãy
-              cùng Mebi Farm tìm hiểu cách bảo quản trứng trong tủ lạnh chuẩn
-              khoa học giúp trứng luôn sạch, an toàn và tươi lâu nhé.
+              {t('p_2')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Làm sạch vỏ trứng trước khi bảo quản
+              {t('h2_1')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhiều người có thói quen cho trứng vào tủ lạnh ngay sau khi mua
-              về, nhưng điều này khiến vi khuẩn dễ bám và ảnh hưởng đến chất
-              lượng trứng.
+              {t('p_3')}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Cách làm đúng
+              {t('h3_1')}
             </h3>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Loại bỏ những quả nứt, vỡ hoặc có dấu hiệu bất thường.</li>
-              <li>Lau trứng nhẹ nhàng bằng khăn mềm ẩm để sạch bụi bẩn.</li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
             </ul>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri1Container47}
-                alt="4 Cách bảo quản trứng trong tủ lạnh dài ngày mà vẫn tươi ngon – Mẹo chuẩn từ Mebi Farm - Hình 1"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -108,49 +103,34 @@ const Content47 = () => {
             </div>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tuyệt đối không nên rửa trứng trước khi bảo quản lạnh vì lớp màng
-              bảo vệ tự nhiên trên vỏ sẽ bị mất đi, làm trứng dễ nhiễm khuẩn và
-              nhanh hỏng hơn.
+              {t('p_4')}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-lg md:leading-7">
-              Lý do
+              {t('h3_2')}
             </h3>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Mất lớp màng bảo vệ tự nhiên trên vỏ trứng khiến vi khuẩn dễ
-                xâm nhập.
-              </li>
-              <li>
-                Vi khuẩn như Salmonella có thể chui vào bên trong qua các lỗ
-                nhỏ trên vỏ.
-              </li>
-              <li>
-                Sự chênh lệch nhiệt độ có thể hút nước và vi khuẩn vào bên
-                trong trứng.
-              </li>
-              <li>
-                Tăng nguy cơ ngộ độc thực phẩm nếu vi khuẩn phát triển bên
-                trong.
-              </li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc làm sạch đúng cách giúp hạn chế vi khuẩn xâm nhập qua các lỗ
-              khí nhỏ li ti trên vỏ trứng, giữ trứng tươi lâu hơn.
+              {t('p_5')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Xếp trứng vào hộp đựng chuyên dụng
+              {t('h2_2')}
             </h2>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri2Container47}
-                alt="4 Cách bảo quản trứng trong tủ lạnh dài ngày mà vẫn tươi ngon – Mẹo chuẩn từ Mebi Farm - Hình 2"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -158,70 +138,61 @@ const Content47 = () => {
             </div>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng rất dễ bị dập hoặc nứt khi xô lệch trong tủ lạnh. Vì vậy,
-              bạn nên dùng khay hoặc hộp đựng chuyên dụng có nắp để:
+              {t('p_6')}
             </p>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Cố định vị trí từng quả trứng.</li>
-              <li>Hạn chế va đập.</li>
-              <li>Tránh nhiễm khuẩn chéo từ thực phẩm khác.</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Hộp đựng trứng còn giúp không gian tủ lạnh gọn gàng và bảo quản
-              trứng ổn định hơn.
+              {t('p_7')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Xếp trứng đúng chiều để giữ độ tươi lâu hơn
+              {t('h2_3')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nên đặt đầu to của trứng hướng lên trên và đầu nhỏ quay xuống
-              dưới.
+              {t('p_8')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trong đầu to của trứng có một khoang khí nhỏ. Khi đặt đúng chiều,
-              khoang khí giúp giữ lòng đỏ ở vị trí cân bằng và:
+              {t('p_9')}
             </p>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Hạn chế lòng đỏ dính vào vỏ.</li>
-              <li>Giữ cấu trúc bên trong ổn định.</li>
-              <li>Bảo quản trứng được lâu hơn.</li>
+              <li>{t('li_10')}</li>
+              <li>{t('li_11')}</li>
+              <li>{t('li_12')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhiều người thường đặt ngược lại khiến lòng đỏ nhanh bị lệch và
-              trứng dễ hỏng hơn.
+              {t('p_10')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              4. Đặt trứng đúng khu vực trong tủ lạnh
+              {t('h2_4')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhiều gia đình có thói quen để trứng ở khay trên cánh cửa tủ
-              lạnh. Đây là vị trí không tốt vì nhiệt độ thay đổi liên tục mỗi
-              khi mở tủ.
+              {t('p_11')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Vị trí lý tưởng là đặt hộp trứng sâu bên trong ngăn mát, sát phía
-              sau lưng tủ. Đây là khu vực có nhiệt độ ổn định nhất, giúp bảo
-              quản trứng hiệu quả trong nhiều tuần.
+              {t('p_12')}
             </p>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri3Container47}
-                alt="4 Cách bảo quản trứng trong tủ lạnh dài ngày mà vẫn tươi ngon – Mẹo chuẩn từ Mebi Farm - Hình 3"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -231,53 +202,49 @@ const Content47 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              5. Cách nhận biết trứng đã bị hỏng
+              {t('h2_5')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bạn có thể kiểm tra trứng bằng cách thả vào cốc nước lạnh:
+              {t('p_13')}
             </p>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Trứng tươi sẽ chìm hoàn toàn.</li>
-              <li>Trứng cũ sẽ chìm nhưng hơi dựng đứng.</li>
-              <li>Trứng hỏng sẽ nổi lên mặt nước và cần bỏ ngay.</li>
+              <li>{t('li_13')}</li>
+              <li>{t('li_14')}</li>
+              <li>{t('li_15')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nếu khi đập trứng ra bạn thấy:
+              {t('p_14')}
             </p>
 
             <ul className="pl-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Mùi lạ.</li>
-              <li>Lòng trắng quá loãng.</li>
-              <li>Lòng đỏ sẫm màu hoặc bị vỡ.</li>
+              <li>{t('li_16')}</li>
+              <li>{t('li_17')}</li>
+              <li>{t('li_18')}</li>
             </ul>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tuyệt đối không sử dụng để tránh gây hại cho sức khỏe.
+              {t('p_15')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_6')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bảo quản trứng trong tủ lạnh đúng cách sẽ giúp gia đình bạn luôn
-              có nguồn trứng sạch, an toàn và tươi lâu để sử dụng mỗi ngày.
+              {t('p_16')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Với các loại trứng Pinky Egg từ Mebi Farm, việc bảo quản càng trở
-              nên dễ dàng hơn nhờ quy trình sản xuất khép kín và chất lượng
-              vượt trội ngay từ đầu.
+              {t('p_17')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Thời gian bảo quản trứng trong điều kiện thường khoảng 30 ngày và
-              trong ngăn mát tủ lạnh có thể lên đến 45 ngày.
+              {t('p_18')}
             </p>
           </div>
         </div>
