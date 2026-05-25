@@ -22,6 +22,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomerInfoItem from './CustomerInfoItem';
 import ProductOrder from './ProductOrder';
+import Link from 'next/link';
 
 interface Props {
     showBackIcon?: boolean;
@@ -439,6 +440,12 @@ const OrderDetail = (props: Props) => {
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className='w-full p-4 py-5 flex justify-center'>
+                    <Link href='/lien-he' className='text-[#EB5E25] text-sm leading-5 font-medium py-[10px]'>
+                        Liên hệ hỗ trợ
+                    </Link>
                 </div>
             </div>
             <PaymentModal 
