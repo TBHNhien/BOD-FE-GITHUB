@@ -4,7 +4,7 @@ import { CustomerCheckout, PaymentMethodItem } from "@/interface/cart";
 import { RemoveCart, RemoveCartByNow, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
-import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading, setQrCode } from "./cat.reducer";
+import { clearBuyNowItem, clearCart, setBuyNowItem, setCart, setLoading, setQrCode, setStoreId } from "./cat.reducer";
 import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
@@ -445,6 +445,7 @@ export const applyDeliveryAsync = createAsyncThunk<
                 if (!storeId) {
                     return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
                 }else{
+                    dispatch(setStoreId(storeId));
                     const payload = {
                         basketId: isBuyCart ? basketId : basketIdBuyNow,
                         address,
@@ -636,16 +637,9 @@ export const checkOutAsync = createAsyncThunk <
             const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
             const checkoutSource = state.cart.checkoutSource;
             const isBuyCart = checkoutSource === 'cart';
-            const hasLocation = lat != null && long != null && String(lat).trim() !== ""&& String(long).trim() !== "";
             if(!basketId && !basketIdBuyNow)
                 return rejectWithValue("Không tìm thấy giỏ hàng")
-            if(hasLocation) {
-                const res = await getStores(String(lat), String(long));
-                storeId = res?.data?.items?.[0]?.id ?? null;
-                if (!storeId) {
-                    return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
-                }
-            }
+            storeId = state.cart.storeId;
             const payload = {
                 customer: {
                     phone: customer?.phone,
@@ -668,7 +662,9 @@ export const checkOutAsync = createAsyncThunk <
                     expectedDeliveredTime: new Date().toISOString(),
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
-                    feeId: delivery?.feeId ?? deliveryBuyNow?.feeId
+                    feeId: delivery?.feeId ?? deliveryBuyNow?.feeId,
+                    latitude: lat,
+                    longitude: long,
                 },
                 payment: {
                     paymentMethod: mapPaymentMethod(paymentInfo.code),
