@@ -51,9 +51,12 @@ export const loginUser = (data) => {
             dispatch(setAuth({user, token, isRemember}));
             return true;
         } catch(e) {             
-            const errorMsg = e?.errorCode === ERROR_CODE.FORBIDDEN
-              ? 'Tài khoản của bạn đã bị vô hiệu hóa'
-              : 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
+            let errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
+            if (e?.errorCode === ERROR_CODE.FORBIDDEN) {
+                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa';
+            } else if (e?.errorCode === ERROR_CODE.NOT_FOUND) {
+                errorMsg = 'Số điện thoại chưa được đăng ký';
+            }            
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
