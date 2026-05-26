@@ -25,6 +25,8 @@ export interface NotificationItems{
     status?: string,
     sendTime: string,
     payload:{
+        type?: string,
+        code?: string,
         detailedContent?: string
     }
 }
@@ -37,4 +39,16 @@ export interface QueryParams {
 
 export interface CountParam{
     userId: number
+}
+
+export enum DeepLinkType{
+    Home,
+    NewsDetail,
+    OrderDetail,
+    RecurringOrderDetail,
+    ProductDetail,
+    VoucherDetail,
+    PromotionDetail,
+    PointsHistory,
+    Other,
 }

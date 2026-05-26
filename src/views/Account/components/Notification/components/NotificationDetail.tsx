@@ -12,6 +12,8 @@ import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { formatTimeAgo } from '@/lib/helper';
+import Link from 'next/link';
+import { getNotificationLink } from '../helper/notification';
 
 const NotificationDetail = () => {
   const router = useRouter();
@@ -22,6 +24,7 @@ const NotificationDetail = () => {
   const [notification, setNotification] = useState<NotificationItems | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const isMobile = useIsMobile();
+  let hasDeepLink: boolean 
 
   useEffect(() => {
     setIsLoading(true);
@@ -44,7 +47,8 @@ const NotificationDetail = () => {
     }
     setIsLoading(false);
   }, [id, notificationList, dispatch]);
-
+  
+  hasDeepLink = notification?.payload.type !==undefined && notification?.payload.type !== "" ? true : false
   if(isLoading) return <Loader/>;
 
   return (
@@ -65,7 +69,7 @@ const NotificationDetail = () => {
             <div className="flex items-start md:items-center gap-4">
               <div className="relative shrink-0">
                 <Image
-                  src={appImages.logoMebiFarm}
+                  src={notification?.imageUrl ?? appImages.logoMebiFarm}
                   width={isMobile? 60 : 120}
                   height={isMobile? 60 : 120}
                   alt="notification"
@@ -95,7 +99,13 @@ const NotificationDetail = () => {
             </div>
 
             <hr className="border-[#E5E5E5]" />
-
+            {
+              hasDeepLink &&(
+                <Link href={
+                  getNotificationLink(notification.payload.type, notification.payload.code)
+                } className="w-full md:max-w-[200px] self-end text-center px-2 py-3 bg-[#EB5E25] text-white font-semibold rounded-[8px] text-sm transition-colors duration-200">Xem chi tiết</Link>
+              )
+            }
             <div className="text-[#737373] ">
               <div
                 dangerouslySetInnerHTML={{ __html: notification.payload.detailedContent || ""}}

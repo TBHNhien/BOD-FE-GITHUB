@@ -47,6 +47,7 @@ export default function Header() {
   const cartItem = useSelector((state: RootState) => state.cart.data.products);
   const notificationList = useSelector((state: RootState) => state.notification.notificationList);
   const notificationLoading = useSelector((state: RootState) => state.notification.loading);
+  const notificationInitialized = useSelector((state: RootState) => state.notification.initialized);
 
   const searchParams = useSearchParams();
   const fromApp = searchParams.get("from_app") === "1";
@@ -87,9 +88,9 @@ export default function Header() {
   };
   const fetchNotification = async () => {
     if (!auth?.id) return;
-    if (notificationList.length > 0 || notificationLoading) return;
+    if (notificationInitialized || notificationLoading) return;
     try {
-      await dispatch(fetchNotificationsAsync()).unwrap();
+      await dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 })).unwrap();
     } catch (error) {
       console.error("Failed to fetch notifications", error);
     }
@@ -97,7 +98,7 @@ export default function Header() {
 
   useEffect(() => {
     fetchNotification();
-  }, [auth?.id, notificationList.length, notificationLoading]);
+  }, [auth?.id, notificationInitialized, notificationLoading]);
 
   const handleSearch = () => {
     if (!value.trim()) return;

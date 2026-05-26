@@ -23,6 +23,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { markAsReadNoti } from "@/redux/store/slices/notification/notificationSlice.reducer";
 import { formatTimeAgo } from "@/lib/helper";
 import { fetchNotificationCountAsync } from "@/redux/store/slices/notification/notification.action";
+import { getNotificationLink } from "@/views/Account/components/Notification/helper/notification";
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
@@ -76,10 +77,16 @@ export default function NotificationMenu() {
       markAsRead(item.id);
     }
     setOpen(false);
-    if (item.deeplink) {
-      router.push(item.deeplink);
-    } else {
+    if (item.payload.detailedContent && item.payload.detailedContent != "") {
       router.push(`/account?tab=notification&id=${item.id}`);
+    } else {
+      if(item.payload.type === null || item.payload.type === "" || item.payload.type === undefined){
+        router.push(`/account?tab=notification`);
+      }
+      else{
+        const link = getNotificationLink(item.payload.type, item.payload.code);
+        router.push(link);
+      }
     }
   };
 

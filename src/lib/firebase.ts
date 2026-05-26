@@ -77,7 +77,7 @@ export async function listenForegroundMessage(
 
     onMessage(messaging, (payload) => {
         console.log("Foreground message:", payload);
-        dispatch(fetchNotificationsAsync());
+        dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 }));
         dispatch(fetchNotificationCountAsync());
     });
 }

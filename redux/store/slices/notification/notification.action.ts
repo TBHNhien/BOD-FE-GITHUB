@@ -5,17 +5,20 @@ import { setLoading, setNotificationList, setError, setUnreadCount } from "./not
 
 export const fetchNotificationsAsync = createAsyncThunk<
     any,
-    void,
+    QueryParams | undefined,
     { rejectValue: string }
 >(
     "notification/fetchNotificationsAsync",
     async (params, thunkAPI) => {
-        thunkAPI.dispatch(setLoading());
+        if (!params || !params.page || params.page === 1) {
+            thunkAPI.dispatch(setLoading());
+        }
         try {
-            const res = await getListNotification();
+            const res = await getListNotification(params);
             const items = res?.data?.items || [];
-            thunkAPI.dispatch(setNotificationList(items));
-            return items;
+            const page = params?.page || 1;
+            thunkAPI.dispatch(setNotificationList({ items, page }));
+            return { items, page };
         } catch (error: any) {
             thunkAPI.dispatch(setError(error));
             return thunkAPI.rejectWithValue(

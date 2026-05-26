@@ -15,6 +15,7 @@ import { fetchNotificationCountAsync, fetchNotificationsAsync } from '@/redux/st
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
 import { formatTimeAgo } from '@/lib/helper';
+import { getNotificationLink } from '../helper/notification';
 
 const NotificationList = () => {
   const [activeTab, setActiveTab] = useState<"all" | "read" | "unread">("all");
@@ -25,22 +26,38 @@ const NotificationList = () => {
   });
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const loadingRef = useRef(false);
   const [isNavigating, setIsNavigating] = useState(false);
-  const [page, setPage] = useState(1);
   const router = useRouter();
-  const PAGE_SIZE = 10
-  const dispatch = useDispatch<AppDispatch>()
+  const PAGE_SIZE = 10;
+  const dispatch = useDispatch<AppDispatch>();
   const auth = useSelector((state: RootState) => state.auth.user);
-  const { notificationList, loading, initialized } = useSelector((state: RootState) => state.notification);
-
-  useEffect(() => {
-    if (auth?.id && !initialized && !loading) {
-      dispatch(fetchNotificationsAsync());
-    }
-  }, [auth?.id, initialized, loading, dispatch]);
+  const { notificationList, loading, initialized, hasMore } = useSelector((state: RootState) => state.notification);
 
   const currentPage = pageByTab[activeTab];
+
+  useEffect(() => {
+    if (!auth?.id) return;
+
+    const params: any = {
+      page: currentPage,
+      page_size: PAGE_SIZE,
+    };
+
+    if (activeTab === "read") {
+      params.read = true;
+    } else if (activeTab === "unread") {
+      params.read = false;
+    }
+
+    if (currentPage > 1) {
+      setIsLoadingMore(true);
+    }
+    dispatch(fetchNotificationsAsync(params))
+      .unwrap()
+      .finally(() => {
+        setIsLoadingMore(false);
+      });
+  }, [auth?.id, activeTab, currentPage, dispatch]);
 
   const tabs = [
     { key: "all", label: "Tất cả" },
@@ -50,19 +67,7 @@ const NotificationList = () => {
 
   const unreadCount = useSelector((state: RootState) => state.notification.unreadCount);
 
-  const filteredNotifications = useMemo(() => {
-    return notificationList.filter((n) => {
-    if (activeTab === "all") return true;
-    if (activeTab === "read") return n.read;
-    return !n.read;
-  });
-  }, [notificationList, activeTab]);
-  
-  const visibleNotifications = useMemo(() => {
-    return filteredNotifications.slice(0, currentPage * PAGE_SIZE);
-  }, [filteredNotifications, currentPage]);
-
-  const hasMore = visibleNotifications.length < filteredNotifications.length;
+  const visibleNotifications = notificationList;
 
   const markAsRead = (id: number) => {
     markAsReadNotification(id)
@@ -79,6 +84,10 @@ const NotificationList = () => {
 
   const handleChangeTab = (tabKey: "all" | "read" | "unread") => {
     setActiveTab(tabKey);
+    setPageByTab((prev) => ({
+      ...prev,
+      [tabKey]: 1,
+    }));
   };
 
   const handleDetail = (item: NotificationItems) => {
@@ -87,34 +96,32 @@ const NotificationList = () => {
     }
     setIsNavigating(true);
     setTimeout(() => {
-      if (item.deeplink) {
-        router.push(item.deeplink);
-      } else {
+      if (item.payload.detailedContent && item.payload.detailedContent != "") {
         router.push(`/account?tab=notification&id=${item.id}`);
+      } else {
+         if(item.payload.type === null || item.payload.type === "" || item.payload.type === undefined){
+          router.push(`/account?tab=notification`);
+         }
+         else{
+          const link = getNotificationLink(item.payload.type, item.payload.code);
+          router.push(link);
+         }
       }
     }, 300);
   };
     
   useEffect(() => {
     const currentRef = loadMoreRef.current;
-    if (!currentRef || !hasMore) return;
+    if (!currentRef || !hasMore || isLoadingMore || loading) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || loadingRef.current || !hasMore) return;
-
-        loadingRef.current = true;
-        setIsLoadingMore(true);
-
-        setTimeout(() => {
+        if (entry.isIntersecting && !isLoadingMore && !loading && hasMore) {
           setPageByTab((prev) => ({
             ...prev,
             [activeTab]: prev[activeTab] + 1,
           }));
-
-          loadingRef.current = false;
-          setIsLoadingMore(false);
-        }, 500);
+        }
       },
       {
         root: null,
@@ -128,18 +135,13 @@ const NotificationList = () => {
     return () => {
       observer.disconnect();
     };
-  }, [activeTab, hasMore]);
+  }, [activeTab, hasMore, isLoadingMore, loading]);
   
-  if (!initialized || loading) {
-    return <Loader />;
-  }
+  // if (!initialized || loading) {
+  //   return <Loader />;
+  // }
   return (
     <div className='min-h-[50vh] w-full mx-auto pt-6 relative'>
-      {isNavigating && (
-        <div className="absolute inset-4 z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
-          <Loader />
-        </div>
-      )}
       <div className="border-b  flex gap-4 justify-center z-1">
         {tabs.map((tab) => (
           <button
@@ -174,8 +176,13 @@ const NotificationList = () => {
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="flex flex-col gap-1"
         >
-        <div className=" w-full max-w-[980px] mx-auto">
+        <div className=" w-full max-w-[980px] mx-auto relative min-h-[300px]">
           <div className="flex flex-col">
+            {(loading || !initialized) && visibleNotifications.length === 0 && (
+              <div className="flex items-center justify-center py-20 w-full">
+                <Loader />
+              </div>
+            )}
             {visibleNotifications.length > 0 ? (
               visibleNotifications.map((item) => (
                 <div
@@ -185,7 +192,7 @@ const NotificationList = () => {
                   <div className="relative shrink-0">
                     <div className="relative">
                       <Image
-                        src={appImages.logoMebiFarm}
+                        src={item?.imageUrl !== "" ? item.imageUrl : appImages.logoMebiFarm}
                         width={50}
                         height={50}
                         alt='notification'
@@ -228,13 +235,12 @@ const NotificationList = () => {
                 </p>
               </div>
             )}
-          </div>
-          
+          </div> 
         </div>
         </motion.div>
       </AnimatePresence>
       <div ref={loadMoreRef} className="h-8 flex items-center justify-center">
-        {isLoadingMore && (
+        {isLoadingMore && !loading && (
           <span className="text-sm font-semibold text-[#EB5E25]">
             Đang tải thêm...
           </span>

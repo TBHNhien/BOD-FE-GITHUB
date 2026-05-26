@@ -7,6 +7,7 @@ interface NotificationState{
     error: any;
     initialized: boolean;
     unreadCount: number;
+    hasMore: boolean;
 }
 
 const initialState: NotificationState ={
@@ -15,6 +16,7 @@ const initialState: NotificationState ={
     error: null,
     initialized: false,
     unreadCount: 0,
+    hasMore: true,
 }
 
 export const notificationSlice = createSlice({
@@ -27,7 +29,15 @@ export const notificationSlice = createSlice({
             state.initialized =true;
         },
         setNotificationList: (state, action) => {
-            state.notificationList = action.payload;
+            const { items, page } = action.payload;
+            if (page === 1) {
+                state.notificationList = items;
+            } else {
+                const existingIds = new Set(state.notificationList.map(n => n.id));
+                const uniqueNewItems = items.filter((item: NotificationItems) => !existingIds.has(item.id));
+                state.notificationList = [...state.notificationList, ...uniqueNewItems];
+            }
+            state.hasMore = items.length >= 10;
             state.loading = false;
             state.error = null;
             state.initialized = true;
