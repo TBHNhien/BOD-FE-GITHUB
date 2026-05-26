@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content79 = () => {
+  const t = useTranslations('blogs_nutrition.blog_79')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
 
   useEffect(() => {
@@ -28,7 +31,7 @@ const Content79 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Tại Sao Nên Dùng Trứng Gà Sạch Cho Bữa Ăn Hằng Ngày?
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -40,7 +43,7 @@ const Content79 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 09 24, 2025
+                {tMonths('m9')} 24, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -59,111 +62,87 @@ const Content79 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà là một trong những thực phẩm quen thuộc, gần như{' '}
-              <span className="font-bold">
-                không thể thiếu trong bữa ăn của mọi gia đình Việt
-              </span>
-              . Tuy nhiên, trong vô vàn loại trứng được bày bán hiện nay,{' '}
-              <span className="font-bold">trứng gà sạch</span> ngày càng được
-              nhiều người tiêu dùng lựa chọn – và hoàn toàn có lý do cho điều
-              đó!
+              {t.rich('p_1', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              1. Tốt cho sức khỏe – đặc biệt với trẻ nhỏ & người lớn tuổi
+              {t('h3_1')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà sạch được lấy từ những con gà được nuôi dưỡng trong điều
-              kiện tốt, quy trình nuôi đạt chuẩn, đảm bảo{' '}
-              <span className="font-bold">chế độ ăn uống lành mạnh</span>. Nhờ
-              đó, trứng giữ được{' '}
-              <span className="font-bold">hàm lượng dinh dưỡng cao</span>, an
-              toàn với những người có hệ miễn dịch yếu như:
+              {t.rich('p_2', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Trẻ em</li>
-              <li>Phụ nữ mang thai</li>
-              <li>Người cao tuổi</li>
-              <li>Người đang hồi phục sau ốm</li>
+              <li>{t('li_1')}</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Các chất như{' '}
-              <span className="font-bold">
-                protein, choline, vitamin D, B12, sắt và omega-3
-              </span>{' '}
-              trong trứng sạch giúp:
+              {t.rich('p_3', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Hỗ trợ phát triển trí não và chiều cao cho trẻ</li>
-              <li>Tăng cường hệ miễn dịch</li>
-              <li>Giảm mệt mỏi, suy nhược ở người già</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
+              <li>{t('li_7')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              2. Giảm nguy cơ nhiễm khuẩn, chất độc hại
+              {t('h3_2')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Không ít người từng nghe đến tình trạng{' '}
-              <span className="font-bold">nhiễm khuẩn Salmonella</span> do ăn
-              phải trứng kém chất lượng. Đây là một loại vi khuẩn có thể gây đau
-              bụng, tiêu chảy, thậm chí nhập viện nếu không xử lý kịp thời.
+              {t.rich('p_4', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà sạch được kiểm soát nghiêm ngặt từ:
+              {t('p_5')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Môi trường nuôi gà</li>
-              <li>Thức ăn & nước uống</li>
-              <li>Quy trình thu hoạch & đóng gói</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
             </ul>
             <p className="text-sm italic leading-5 md:text-base md:leading-6">
-              Điều này giúp{' '}
-              <span className="font-bold not-italic">
-                hạn chế tối đa nguy cơ nhiễm khuẩn
-              </span>
-              , không lo dư lượng thuốc trừ sâu, thuốc kháng sinh, chất bảo quản
-              độc hại.
+              {t.rich('p_6', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              3. Nguồn dinh dưỡng tự nhiên – không hormone tăng trưởng
+              {t('h3_3')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà sạch{' '}
-              <span className="font-bold">
-                nói không với việc dùng hormone tăng trọng
-              </span>
-              , đảm bảo mỗi quả trứng là{' '}
-              <span className="font-bold">sản phẩm tự nhiên 100%</span>, không
-              bị ép tăng trưởng nhanh hay can thiệp hóa học.
+              {t.rich('p_7', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Ngoài chất lượng vượt trội, lòng đỏ trứng sạch thường có màu{' '}
-              <span className="font-bold">vàng cam sậm</span>, lòng trắng{' '}
-              <span className="font-bold">đặc và dẻo</span> – biểu hiện rõ của{' '}
-              <span className="font-bold">trứng tươi, gà khỏe mạnh</span>.
+              {t.rich('p_8', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Kết luận:
+              {t('h3_4')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Chọn trứng gà sạch không chỉ là lựa chọn an toàn, mà còn là cách
-              bạn{' '}
-              <span className="font-bold">
-                đầu tư cho sức khỏe lâu dài của cả gia đình
-              </span>
-              . Trong thời điểm thực phẩm bẩn tràn lan, hãy là người tiêu dùng
-              thông thái – bắt đầu từ những điều nhỏ nhất trong bữa ăn hằng
-              ngày!
+              {t.rich('p_9', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
         </div>
