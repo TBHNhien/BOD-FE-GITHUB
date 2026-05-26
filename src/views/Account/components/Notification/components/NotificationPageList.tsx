@@ -36,7 +36,7 @@ const NotificationList = () => {
 
   useEffect(() => {
     if (auth?.id && !initialized && !loading) {
-      dispatch(fetchNotificationsAsync({ user_id: auth.id, page: 1, pageSize: 10 }));
+      dispatch(fetchNotificationsAsync());
     }
   }, [auth?.id, initialized, loading, dispatch]);
 

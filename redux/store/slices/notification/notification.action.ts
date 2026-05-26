@@ -5,14 +5,14 @@ import { setLoading, setNotificationList, setError, setUnreadCount } from "./not
 
 export const fetchNotificationsAsync = createAsyncThunk<
     any,
-    QueryParams,
+    void,
     { rejectValue: string }
 >(
     "notification/fetchNotificationsAsync",
     async (params, thunkAPI) => {
         thunkAPI.dispatch(setLoading());
         try {
-            const res = await getListNotification(params);
+            const res = await getListNotification();
             const items = res?.data?.items || [];
             thunkAPI.dispatch(setNotificationList(items));
             return items;

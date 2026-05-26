@@ -30,10 +30,9 @@ export interface NotificationItems{
 }
 
 export interface QueryParams {
-    user_id?: number
     read?:boolean
     page?: number,
-    pageSize?: number,
+    page_size?: number,
 }
 
 export interface CountParam{

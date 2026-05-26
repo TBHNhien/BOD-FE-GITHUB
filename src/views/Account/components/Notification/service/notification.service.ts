@@ -3,9 +3,9 @@ import { CountParam, QueryParams } from "../type";
 import { ApiRouters } from "@/constants/api-routes";
 
 
-export const getListNotification = (params: QueryParams) => {
+export const getListNotification = () => {
     const url = ApiRouters.NOTIFICATION;
-    return callApi(url, params);
+    return callApi(url);
 }
 
 export const getNotificationDetail = (id: number) => {

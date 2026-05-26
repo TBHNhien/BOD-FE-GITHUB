@@ -89,7 +89,7 @@ export default function Header() {
     if (!auth?.id) return;
     if (notificationList.length > 0 || notificationLoading) return;
     try {
-      await dispatch(fetchNotificationsAsync({ user_id: auth.id })).unwrap();
+      await dispatch(fetchNotificationsAsync()).unwrap();
     } catch (error) {
       console.error("Failed to fetch notifications", error);
     }
