@@ -660,5 +660,12 @@ export const blogMockDataNutrition: BlogItem[] = [
     description: "blogs_nutrition.blog_93.description",
     image: appImages.nutri1Container93,
     slug: "trung-nuong-pinky-egg-thom-beo-de-lam",
+  },
+  {
+    id: 94,
+    title: "blogs_nutrition.blog_94.title",
+    description: "blogs_nutrition.blog_94.description",
+    image: appImages.nutri1Container94,
+    slug: "trung-ga-nuong-chen-pinky-egg-thom-ngon-hap-dan",
   }
 ];

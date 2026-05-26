@@ -709,6 +709,9 @@ import nutri2Container93 from "@/public/images/content/nutrition/blog93/containe
 import searchEmpty from "@/public/images/icon/product-list/searchEmpty.png";
 import filterEmpty from "@/public/images/icon/product-list/filterEmpty.png";
 import UpcomingFeatures from "@/public/images/icon/account/UpcomingFeatures.png";
+import nutri1Container94 from "@/public/images/content/nutrition/blog94/container1.webp";
+import nutri2Container94 from "@/public/images/content/nutrition/blog94/container2.webp";
+import nutri3Container94 from "@/public/images/content/nutrition/blog94/container3.webp";
 
 
 
@@ -1434,6 +1437,9 @@ const appImages = {
     searchEmpty,
     filterEmpty,
     UpcomingFeatures,
+    nutri1Container94,
+    nutri2Container94,
+    nutri3Container94,
 
 }
 

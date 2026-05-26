@@ -96,6 +96,7 @@ import Content87 from '@/views/Nutrition/NutritionPages/Content87'
 import Content91 from '@/views/Nutrition/NutritionPages/Content91'
 import Content92 from '@/views/Nutrition/NutritionPages/Content92'
 import Content93 from '@/views/Nutrition/NutritionPages/Content93'
+import Content94 from '@/views/Nutrition/NutritionPages/Content94'
 
 type PageProps = {
   params: {
@@ -1374,6 +1375,22 @@ const routeConfig: Record<string, RouteItem> = {
         'món ăn lạ từ trứng',
         'trứng gà pinky egg',
         'món ăn đơn giản tại nhà',
+      ],
+    },
+  },
+  'trung-ga-nuong-chen-pinky-egg-thom-ngon-hap-dan': {
+    component: Content94,
+    seo: {
+      title: 'Trứng gà nướng chén Pinky Egg - Món ăn vặt nóng hổi, béo thơm cực cuốn',
+      description: 'Trứng gà nướng chén Pinky Egg béo ngậy, thơm lừng và nóng hổi. Tìm hiểu công thức làm món ăn vặt cực cuốn này với trứng sạch Pinky Egg ngay tại nhà.',
+      keywords: [
+        'trứng nướng chén',
+        'trứng gà nướng chén',
+        'cách làm trứng nướng chén',
+        'trứng nướng chén pinky egg',
+        'món ăn vặt từ trứng',
+        'trứng gà pinky egg',
+        'món ngon dễ làm tại nhà',
       ],
     },
   },
