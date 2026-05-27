@@ -1531,6 +1531,33 @@ const TAB_RATING = [
     },
 ] as const;
 
+export const TAB_FAQ = [
+  {
+    key: "all",
+    value: "Tất cả",
+  },
+  {
+    key: "shipping",
+    value: "Giao hàng",
+  },
+  {
+    key: "returns",
+    value: "Đổi trả",
+  },
+  {
+    key: "product",
+    value: "Sản phẩm",
+  },
+  {
+    key: "payment",
+    value: "Thanh toán",
+  },
+  {
+    key: "other",
+    value: "Khác",
+  },
+] as const;
+
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
     banktransfer: bankTransfer.src,

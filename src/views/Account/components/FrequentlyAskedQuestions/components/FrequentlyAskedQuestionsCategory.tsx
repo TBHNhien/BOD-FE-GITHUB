@@ -1,37 +1,10 @@
 "use client";
-import { appImages } from "@/constants/appInfo";
+import { appImages, TAB_FAQ } from "@/constants/appInfo";
 import Image from "next/image";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel } from "swiper/modules";
 import "swiper/css";
-
-export const TAB_FAQ = [
-  {
-    key: "all",
-    value: "Tất cả",
-  },
-  {
-    key: "shipping",
-    value: "Giao hàng",
-  },
-  {
-    key: "returns",
-    value: "Đổi trả",
-  },
-  {
-    key: "product",
-    value: "Sản phẩm",
-  },
-  {
-    key: "payment",
-    value: "Thanh toán",
-  },
-  {
-    key: "other",
-    value: "Khác",
-  },
-] as const;
 
 export type TabKey = (typeof TAB_FAQ)[number]["key"];
 
@@ -49,7 +22,6 @@ export default function FrequentlyAskedQuestionsCategory(props: Props) {
 
   const renderTag = (tab: typeof TAB_FAQ[number]) => {
     const isActive = activeTab === tab.key;
-
     return (
       <button
         key={tab.key}

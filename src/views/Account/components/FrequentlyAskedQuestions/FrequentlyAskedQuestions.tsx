@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { appImages } from '@/constants/appInfo'
+import { appImages, TAB_FAQ } from '@/constants/appInfo'
 import Empty from '@/components/empty/Empty'
 import Image from 'next/image'
-import FrequentlyAskedQuestionsCategory, { TAB_FAQ, TabKey } from './components/FrequentlyAskedQuestionsCategory'
+import FrequentlyAskedQuestionsCategory, { TabKey } from './components/FrequentlyAskedQuestionsCategory'
 
 import { ChevronDown, ExternalLink, Mail, MessagesSquare, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -12,6 +12,8 @@ import Link from 'next/link'
 import { Faq, FaqList, FaqParams } from './types'
 import { getListFaqs } from './services/faqs.service'
 import { useDebounce } from '@/hook/useDebounce'
+import ContactAndSupport from './components/ContactAndSupport'
+import TermsAndConditions from './components/TermsAndConditions'
 
 const categoryMap: Record<string, string> = {
   Shipping: "Giao hàng",
@@ -200,53 +202,8 @@ const FrequentlyAskedQuestions = () => {
                 )
               }
             </div>
-            <div className='flex flex-col w-full gap-4 md:gap-3'>
-              <h3 className='text-base font-bold leading-6 text-[#737373]'>Liên hệ hỗ trợ</h3>
-              <div className='flex flex-col md:flex-row gap-4 md:gap-6 justify-center p-0 md:p-4'>
-                <Link href={'/lien-he'} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
-                  <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><MessagesSquare className='h-6 w-6 text-[#EB5E25]' /></div>
-                  <div className='flex flex-col'>
-                    <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Chat với bộ phận Hỗ trợ</p>
-                    <p className='text-sm text-[#FFF8F5] leading-5'>CSKH 24/7</p>
-                  </div>
-                </Link>
-                <a href='tel:19001234' className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
-                  <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Phone className='h-6 w-6 text-[#EB5E25]' /></div>
-                  <div className='flex flex-col'>
-                    <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Hotline</p>
-                    <p className='text-sm text-[#FFF8F5] leading-5'>1900 1234</p>
-                  </div>
-                </a>
-                <a href={`mailto:${'cskh@pinky.com'}`} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
-                  <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Mail className='h-6 w-6 text-[#EB5E25]' /></div>
-                  <div className='flex flex-col'>
-                    <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Email</p>
-                    <p className='text-sm text-[#FFF8F5] leading-5'>cskh@pinky.com</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className='flex flex-col w-full gap-4 md:gap-3'>
-              <h3 className='text-base font-bold leading-6 text-[#737373]'>Điều khoản & Chính sách</h3>
-              <div className='flex flex-col gap-4'>
-                {/* <div className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
-                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Điều khoản sử dụng</p>
-                  <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>
-                </div> */}
-                <Link href='/privacy' className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
-                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Chính sách bảo mật</p>
-                  <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>
-                </Link>
-                {/* <div className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
-                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Chính sách đổi trả</p>
-                  <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>
-                </div>
-                <div className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
-                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Chính sách giao hàng</p>
-                  <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>
-                </div> */}
-              </div>
-            </div>
+            <ContactAndSupport/>
+            <TermsAndConditions/>
         </div>
       </div>
     </>
