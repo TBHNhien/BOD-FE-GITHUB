@@ -97,6 +97,7 @@ import Content91 from '@/views/Nutrition/NutritionPages/Content91'
 import Content92 from '@/views/Nutrition/NutritionPages/Content92'
 import Content93 from '@/views/Nutrition/NutritionPages/Content93'
 import Content94 from '@/views/Nutrition/NutritionPages/Content94'
+import Content95 from '@/views/Nutrition/NutritionPages/Content95'
 
 type PageProps = {
   params: {
@@ -1391,6 +1392,22 @@ const routeConfig: Record<string, RouteItem> = {
         'món ăn vặt từ trứng',
         'trứng gà pinky egg',
         'món ngon dễ làm tại nhà',
+      ],
+    },
+  },
+  'vi-sao-an-trung-giup-no-lau-hon': {
+    component: Content95,
+    seo: {
+      title: 'Vì sao ăn trứng thường giúp no lâu và ít thèm ăn hơn?',
+      description: 'Tìm hiểu lý do khoa học giúp trứng gà trở thành thực phẩm vàng hỗ trợ cảm giác no lâu, ổn định năng lượng và giảm cảm giác thèm ăn vặt giữa ngày.',
+      keywords: [
+        'ăn trứng no lâu',
+        'giảm thèm ăn bằng trứng',
+        'protein trong trứng',
+        'chất lượng trứng gà',
+        'trứng gà pinky egg',
+        'thực đơn eat clean',
+        'ăn kiêng giảm cân',
       ],
     },
   },
