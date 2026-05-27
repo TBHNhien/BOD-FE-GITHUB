@@ -712,6 +712,8 @@ import UpcomingFeatures from "@/public/images/icon/account/UpcomingFeatures.png"
 import nutri1Container94 from "@/public/images/content/nutrition/blog94/container1.webp";
 import nutri2Container94 from "@/public/images/content/nutrition/blog94/container2.webp";
 import nutri3Container94 from "@/public/images/content/nutrition/blog94/container3.webp";
+import nutri1Container95 from "@/public/images/content/nutrition/blog95/container1.webp";
+import nutri2Container95 from "@/public/images/content/nutrition/blog95/container2.webp";
 
 
 
@@ -1440,6 +1442,8 @@ const appImages = {
     nutri1Container94,
     nutri2Container94,
     nutri3Container94,
+    nutri1Container95,
+    nutri2Container95,
 
 }
 
