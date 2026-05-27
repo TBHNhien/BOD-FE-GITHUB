@@ -38,6 +38,7 @@ export interface OrderDetailInterface {
   createdSource: string
   cancellationReason: any
   posOrder: PosOrder
+  rewardPoints: number
 }
 export interface RecurringOrderDetailInterface {
   items: Item[]
