@@ -73,7 +73,7 @@ const Content95 = () => {
                 src={appImages.nutri1Container95}
                 alt="Vì sao ăn trứng thường giúp no lâu - Hình 1"
                 width={576}
-                height={383}
+                height={380}
                 className="rounded-lg"
                 priority
                 sizes="576px"
@@ -160,7 +160,7 @@ const Content95 = () => {
                 src={appImages.nutri2Container95}
                 alt="Vì sao ăn trứng thường giúp no lâu - Hình 2"
                 width={576}
-                height={383}
+                height={380}
                 className="rounded-lg"
                 sizes="576px"
               />
