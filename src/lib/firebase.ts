@@ -65,20 +65,24 @@ export async function getFcmToken(){
 }
 
 export async function listenForegroundMessage(
-    dispatch: AppDispatch,
-    user_id: number
+  dispatch: AppDispatch,
+  onMessageReceived?: (payload: any) => void
 ) {
-    const supported = await isSupported();
+  const supported = await isSupported();
 
-    if (!supported) 
-        return;
+  if (!supported) return undefined;
 
-    const messaging = getMessaging(app);
+  const messaging = getMessaging(app);
 
-    onMessage(messaging, (payload) => {
-        console.log("Foreground message:", payload);
-        dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 }));
-        dispatch(fetchNotificationCountAsync());
-    });
+  return onMessage(messaging, (payload) => {
+    console.log("Foreground message:", payload);
+
+    dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 }));
+    dispatch(fetchNotificationCountAsync());
+
+    if (onMessageReceived) {
+      onMessageReceived(payload);
+    }
+  });
 }
 

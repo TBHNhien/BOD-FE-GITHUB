@@ -10,7 +10,7 @@ import { NotificationItems } from '../type';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
-import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
+import { markAsReadNoti, setLoading } from '@/redux/store/slices/notification/notificationSlice.reducer';
 import { fetchNotificationCountAsync, fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
@@ -83,6 +83,7 @@ const NotificationList = () => {
   };
 
   const handleChangeTab = (tabKey: "all" | "read" | "unread") => {
+    dispatch(setLoading());
     setActiveTab(tabKey);
     setPageByTab((prev) => ({
       ...prev,
@@ -136,10 +137,6 @@ const NotificationList = () => {
       observer.disconnect();
     };
   }, [activeTab, hasMore, isLoadingMore, loading]);
-  
-  // if (!initialized || loading) {
-  //   return <Loader />;
-  // }
   return (
     <div className='min-h-[50vh] w-full mx-auto pt-6 relative'>
       <div className="border-b  flex gap-4 justify-center z-1">
@@ -178,12 +175,11 @@ const NotificationList = () => {
         >
         <div className=" w-full max-w-[980px] mx-auto relative min-h-[300px]">
           <div className="flex flex-col">
-            {(loading || !initialized) && visibleNotifications.length === 0 && (
-              <div className="flex items-center justify-center py-20 w-full">
+            {!initialized || (loading && !isLoadingMore) ? (
+              <div className="flex items-center justify-center min-h-[300px]">
                 <Loader />
               </div>
-            )}
-            {visibleNotifications.length > 0 ? (
+            ) : visibleNotifications.length > 0 ? (
               visibleNotifications.map((item) => (
                 <div
                   key={item.id}

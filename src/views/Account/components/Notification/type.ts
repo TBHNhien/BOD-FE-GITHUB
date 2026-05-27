@@ -30,6 +30,20 @@ export interface NotificationItems{
         detailedContent?: string
     }
 }
+export interface NotificationPayload {
+    from: string,
+    messageId: string,
+    notification: {
+        title: string,
+        body: string,
+        image: string
+    },
+    data: {
+        type: string,
+        detailedContent: string,
+        code: string
+    }
+}
 
 export interface QueryParams {
     read?:boolean
