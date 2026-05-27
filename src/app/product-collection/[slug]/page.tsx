@@ -132,34 +132,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const res = await getPromotionsDetail(params.slug)
-  const productList = await getProductList(1, 12, undefined, params.slug)
   const data = res.data
+  const productList = await getProductList(1, 10, undefined, params.slug) 
 
-  const giftProducts: any[] = [];
-  
-  data?.specifications?.forEach((spec: PromotionSpecification) => {
-    const isGift = spec.operations?.[0]?.type === 'Gift';
-    if (isGift) {
-      spec.conditions?.forEach((cond: PromotionCondition) => {
-        cond.rules?.forEach((rule: PromotionRule) => {
-          const items = rule.products || rule.comboProducts;
-          if (!items) return;
-          const mappedProducts = items.map((p: PromotionProduct) => {
-            const { productId, ...rest } = p;
-            return {
-              ...rest,
-              id: productId,
-            };
-          });
-          giftProducts.push(...mappedProducts);
-        });
-      });
-    }
-  });
-
-  if (giftProducts.length > 0 && productList?.data?.items) {
-    productList.data.items = [...productList.data.items, ...giftProducts];
-  }
-
-  return <ProductCollection data={data} productList={productList?.data?.items || []} />
+  return <ProductCollection data={data} productList={productList.data.items} />
 }

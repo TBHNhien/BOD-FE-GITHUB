@@ -31,10 +31,10 @@ const ProductOrder = ({ items }: Props) => {
                     >
                         <div className="w-full flex gap-4 min-h-[80px]">
                             <div className="w-[60px] h-[60px] md:w-20 md:h-20 shrink-0 border border-[#E5E5E5] rounded-[8px] overflow-hidden">
-                                <Image
-                                    src={item.imageUrl}
+                                <img
+                                    src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
                                     alt={item.name}
-                                    className="object-contain w-full h-full"
+                                    className="object-contain w-full h-full rounded-[8px]"
                                 />
                             </div>
 
@@ -62,7 +62,7 @@ const ProductOrder = ({ items }: Props) => {
                         </div>
 
 
-                        <div className="w-full flex gap-4 mt-1">
+                        {/* <div className="w-full flex gap-4 mt-1">
                             <div className="w-[48px] h-[48px] ml-[30px] rounded-[8px] border border-[#E5E5E5] overflow-hidden flex-shrink-0 bg-white">
                                 <Image
                                     src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
@@ -89,7 +89,7 @@ const ProductOrder = ({ items }: Props) => {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 );
             })}

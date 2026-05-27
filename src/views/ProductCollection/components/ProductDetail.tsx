@@ -38,18 +38,14 @@ const ProductDetail = (props: Props) => {
   const [isBuyNow, setIsBuyNow] = useState(false);
 
 
-  const notes = data.specifications.reduce((acc: string[], spec: any) => {
+  const notes = data?.specifications?.reduce((acc: string[], spec: any) => {
     spec.operations?.forEach((op: any) => {
       if (op.note) {
         acc.push(op.note);
       }
     });
     return acc;
-  }, []);
-
-
-  console.log('productList',productList);
-  
+  }, []) || [];
 
   const [selectedId, setSelectedId] = useState<number>(productList?.[0]?.id || 1)
   const selectedProduct =
@@ -235,7 +231,7 @@ const ProductDetail = (props: Props) => {
                 <p className="text-lg font-bold leading-7 text-[#EB5E25]">
                   {formatPrice(selectedProduct?.promotion ? selectedProduct.promotion.discountedPrice : selectedProduct?.sellingPrice)}
                 </p>
-                {selectedProduct?.promotion && selectedProduct.promotion.isEnabled && (
+                {selectedProduct?.promotion && selectedProduct.promotion.isEnabled && selectedProduct.promotion.discountPercent > 0 && (
                   <>
                     <p className="text-xs text-[#737373] line-through">
                       {formatPrice(selectedProduct.sellingPrice)}
@@ -248,61 +244,72 @@ const ProductDetail = (props: Props) => {
               </div>
 
               <div className="w-full space-y-4">
-                <div className="h-[40px] w-[120px]">
-                  <QuantitySelector
-                    min={1}
-                    max={99}
-                    value={quantity}
-                    onChange={setQuantity}
-                    disabled={false}
-                  />
-                </div>
+                {selectedProduct?.stockQuantity <= 0 ? (
+                  <div className="flex h-[40px] w-full items-center justify-center rounded-[8px] bg-[#E5E7EB] px-4 py-2">
+                    <span className="text-sm font-medium text-[#737373]">Hết hàng</span>
+                  </div>
+                ) : (
+                  <>
+                    <div className="h-[40px] w-[120px]">
+                      <QuantitySelector
+                        min={1}
+                        max={99}
+                        value={quantity}
+                        onChange={setQuantity}
+                        disabled={false}
+                      />
+                    </div>
 
-                <div className="flex w-full items-center justify-between rounded-[8px] bg-[#F0FDF4] p-3 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),_0_1px_3px_0_rgba(0,0,0,0.1)]">
-                  <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
-                  <span className="text-sm font-bold text-[#0A0A0A]">
-                    {formatPrice((selectedProduct?.promotion ? selectedProduct.promotion.discountedPrice : selectedProduct?.sellingPrice) * quantity)}
-                  </span>
-                </div>
+                    <div className="flex w-full items-center justify-between rounded-[8px] bg-[#F0FDF4] p-3 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),_0_1px_3px_0_rgba(0,0,0,0.1)]">
+                      <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
+                      <span className="text-sm font-bold text-[#0A0A0A]">
+                        {formatPrice((selectedProduct?.promotion ? selectedProduct.promotion.discountedPrice : selectedProduct?.sellingPrice) * quantity)}
+                      </span>
+                    </div>
 
-                <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
-                  <Button
-                    loading={isAddToCart}
-                    disabled={selectedProduct?.stockQuantity <= 0 || isAddToCart}
-                    className={`flex min-h-[40px] w-full flex-[1_1_0%] items-center justify-center rounded-[8px] border border-[#EB5E25] bg-transparent text-sm font-medium text-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-transparent hover:opacity-85 md:min-w-0 ${selectedProduct?.stockQuantity <= 0 ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
-                    onClick={handleAddToCart}
-                  >
-                    Thêm vào giỏ hàng
-                  </Button>
+                    <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
+                      <Button
+                        loading={isAddToCart}
+                        disabled={isAddToCart}
+                        className="flex min-h-[40px] w-full flex-[1_1_0%] items-center justify-center rounded-[8px] border border-[#EB5E25] bg-transparent text-sm font-medium text-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-transparent hover:opacity-85 md:min-w-0 cursor-pointer"
+                        onClick={handleAddToCart}
+                      >
+                        Thêm vào giỏ hàng
+                      </Button>
 
-                  <Button
-                    loading={isBuyNow}
-                    disabled={selectedProduct?.stockQuantity <= 0 || isBuyNow}
-                    className={`flex min-h-[40px] w-full flex-[1_1_0%] items-center justify-center rounded-[8px] border border-[#EB5E25] bg-[#EB5E25] text-sm font-medium text-white shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-[#EB5E25] hover:opacity-90 md:min-w-0 ${selectedProduct?.stockQuantity <= 0 ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
-                    onClick={handleBuyNow}
-                  >
-                    Mua ngay
-                  </Button>
-                </div>
+                      <Button
+                        loading={isBuyNow}
+                        disabled={isBuyNow}
+                        className="flex min-h-[40px] w-full flex-[1_1_0%] items-center justify-center rounded-[8px] border border-[#EB5E25] bg-[#EB5E25] text-sm font-medium text-white shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-[#EB5E25] hover:opacity-90 md:min-w-0 cursor-pointer"
+                        onClick={handleBuyNow}
+                      >
+                        Mua ngay
+                      </Button>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
         </div>
       </div>
+      {
+        data?.description && (
+          <div className="rounded-[8px] bg-[#FFFFFF] p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-6">
+            <div className="flex flex-col gap-2">
+              <h3 className="md:text-lg text-base font-bold md:leading-7 leading-6">
+                Chi tiết chương trình khuyến mãi
+              </h3>
 
-      <div className="rounded-[8px] bg-[#FFFFFF] p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-6">
-        <div className="flex flex-col gap-2">
-          <h3 className="md:text-lg text-base font-bold md:leading-7 leading-6">
-            Chi tiết chương trình khuyến mãi
-          </h3>
-
-          <div className="flex flex-col gap-2">
-            <p className="text-sm leading-5 text-[#737373]">
-              {data.description}
-            </p>
+              <div className="flex flex-col gap-2">
+                <p className="text-sm leading-5 text-[#737373]">
+                  {data.description}
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        )
+      }
     </div>
   )
 }

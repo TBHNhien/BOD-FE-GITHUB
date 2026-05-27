@@ -8,11 +8,23 @@ export interface CartItem {
   isAvailable: boolean
 }
 
+export interface BonusItems {
+  productId: number;
+  quantity: number;
+  slug: string;
+  triggerProductId: string;
+}
+
 export interface GiftProduct {
   id: number
+  productId: number
+  sku: string
   name: string
-  imageUrl: string
+  description: string
+  image: string
+  value: number
   quantity: number
+  isValid: boolean
 }
 
 export interface CartProduct {
@@ -31,7 +43,7 @@ export interface CartProduct {
   comboId: number;
   comboName: string;
   comboImage: string;
-  giftProducts?: GiftProduct[];
+  gifts?: GiftProduct[];
 }
 
 export interface CartData {
