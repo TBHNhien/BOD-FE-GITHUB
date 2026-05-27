@@ -65,6 +65,24 @@ export interface RecurringOrderDetailInterface {
   posOrder: PosOrder
 }
 
+export interface Gift {
+  giftId: number;
+  name: string;
+  quantity: number;
+  value: number;
+  image: string;
+  description: string;
+}
+
+export interface BonusItem {
+  productId: number;
+  quantity: number;
+  name: string;
+  price: number;
+  sku: string;
+  image: string;
+}
+
 export interface Item {
   productId: number
   imageUrl: string
@@ -78,6 +96,8 @@ export interface Item {
   options: any[]
   sku: string
   promotionCode: any
+  gifts?: Gift[]
+  bonusItems?: BonusItem[]
 }
 
 export interface Customer {

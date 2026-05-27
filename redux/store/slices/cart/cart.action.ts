@@ -750,17 +750,26 @@ export const removeVoucherAsync = createAsyncThunk<
             if (!currentBasketId) {
                 return rejectWithValue("Không tìm thấy giỏ hàng");
             }
+            const promoRes = await checkPromotion({
+                basketId: currentBasketId,
+            });
 
             const payload = {
                 products: currentProducts.map((item: any) => ({
                     id: Number(item.id),
                     quantity: Number(item.quantity),
                 })),
-                voucher: null
+                voucher: {
+                    code: "",
+                    discount: 0,
+                    gifts: promoRes?.data?.gifts || [],
+                    bonusItems: promoRes?.data?.bonusItems || []
+                }
             };
 
             const basketResponse = await basket.updateBasket(payload, currentBasketId);
             const data = basketResponse.data;
+            data.products = await attachGiftsToProducts(data.products, promoRes?.data);
 
             if (isCartCheckout) {
                 dispatch(setCart(data));
