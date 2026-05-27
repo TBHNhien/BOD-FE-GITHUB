@@ -103,7 +103,7 @@ const NotificationDetail = () => {
               hasDeepLink &&(
                 <Link href={
                   getNotificationLink(notification.payload.type, notification.payload.code)
-                } className="w-full md:max-w-[200px] self-end text-center px-2 py-3 bg-[#EB5E25] text-white font-semibold rounded-[8px] text-sm transition-colors duration-200">Xem chi tiết</Link>
+                } className="w-full md:max-w-[200px] self-end text-center px-2 py-3 bg-[#EB5E25] text-white font-semibold rounded-[8px] text-sm transition-colors duration-200">Xem chi tiết khuyến mãi</Link>
               )
             }
             <div className="text-[#737373] ">

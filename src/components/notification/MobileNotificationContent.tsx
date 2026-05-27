@@ -4,6 +4,7 @@ import { Inbox } from "lucide-react";
 import { Loader } from "@/components/loading/loading";
 import { formatTimeAgo } from "@/lib/helper";
 import { NotificationItems } from "@/views/Account/components/Notification/type";
+import Link from "next/link";
 
 interface MobileNotificationContentProps {
   displayNotifications: NotificationItems[];
@@ -85,12 +86,13 @@ export default function MobileNotificationContent({
       )}
       {displayNotifications.length > 0 && (
         <div className="px-4 py-3 border-t border-[#E5E5E5] text-center">
-          <button
+          <Link
+            href={"/account?tab=notification"}
             onClick={() => setOpen(false)}
             className="text-sm font-medium text-[#EB5E25] hover:text-[#d34e1c] transition-colors inline-flex items-center gap-1 font-nunito hover:underline"
           >
             Xem tất cả thông báo
-          </button>
+          </Link>
         </div>
       )}
     </>

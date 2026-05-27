@@ -26,7 +26,7 @@ const NotificationList = () => {
   });
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const [isNavigating, setIsNavigating] = useState(false);
+  const [isInitialMount, setIsInitialMount] = useState(true);
   const router = useRouter();
   const PAGE_SIZE = 10;
   const dispatch = useDispatch<AppDispatch>();
@@ -56,6 +56,7 @@ const NotificationList = () => {
       .unwrap()
       .finally(() => {
         setIsLoadingMore(false);
+        setIsInitialMount(false);
       });
   }, [auth?.id, activeTab, currentPage, dispatch]);
 
@@ -84,6 +85,7 @@ const NotificationList = () => {
 
   const handleChangeTab = (tabKey: "all" | "read" | "unread") => {
     dispatch(setLoading());
+    setIsInitialMount(true);
     setActiveTab(tabKey);
     setPageByTab((prev) => ({
       ...prev,
@@ -95,7 +97,6 @@ const NotificationList = () => {
     if (!item.read) {
       markAsRead(item.id);
     }
-    setIsNavigating(true);
     setTimeout(() => {
       if (item.payload.detailedContent && item.payload.detailedContent != "") {
         router.push(`/account?tab=notification&id=${item.id}`);
@@ -175,7 +176,7 @@ const NotificationList = () => {
         >
         <div className=" w-full max-w-[980px] mx-auto relative min-h-[300px]">
           <div className="flex flex-col">
-            {!initialized || (loading && !isLoadingMore) ? (
+            {!initialized || (loading && !isLoadingMore) || (isInitialMount && visibleNotifications.length === 0) ? (
               <div className="flex items-center justify-center min-h-[300px]">
                 <Loader />
               </div>
