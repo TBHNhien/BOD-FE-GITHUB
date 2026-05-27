@@ -49,8 +49,8 @@ const OrderDetail = (props: Props) => {
     const paymentStatusFromUrl = useMemo(() => {
         return (searchParams.get('status') || '').toUpperCase();
     }, [searchParams]);
-    const orderTab = useMemo(() => {
-        return searchParams.get('orderTab') || '';
+    const orderStatus = useMemo(() => {
+        return searchParams.get('status') || '';
     }, [searchParams]);
     const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
@@ -232,8 +232,8 @@ const OrderDetail = (props: Props) => {
                             <button 
                                 className='w-6 h-6' 
                                 onClick={() => {
-                                    if (orderTab) {
-                                        router.push(`/account?tab=orders&orderTab=${orderTab}`);
+                                    if (orderStatus) {
+                                        router.push(`/account?tab=orders&status=${orderStatus}`);
                                     } else {
                                         router.push('/account?tab=orders');
                                     }
