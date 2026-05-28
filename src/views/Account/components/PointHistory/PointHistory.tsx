@@ -4,7 +4,6 @@ import { RootState } from '@/redux/store/store'
 import { useSelector } from 'react-redux'
 
 import EmptyPointState from './components/EmptyPointState'
-import PointHistorySkeleton from './components/PointHistorySkeleton'
 import PointHistoryError from './components/PointHistoryError'
 import PointSummaryCard from './components/PointSummaryCard'
 import PointHistoryTabs from './components/PointHistoryTabs'
@@ -12,6 +11,7 @@ import PointHistoryList from './components/PointHistoryList'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 import { getPointHistories } from './services/pointHistory.service'
 import { PointHistoryItemData, PointHistoryTab, PointSummary } from './types'
+import { Loader } from '@/components/loading/loading'
 
 const PAGE_SIZE = 10
 
@@ -88,7 +88,9 @@ const PointHistory = () => {
             <PointHistoryTabs value={activeTab} onChange={handleChangeTab} />
 
             {isHistoryLoading ? (
-              <PointHistorySkeleton />
+              <div className="flex w-full flex-1 items-center justify-center">
+                <Loader />
+              </div>
             ) : isHistoryError ? (
               <PointHistoryError
                 title="Không thể tải danh sách điểm"
