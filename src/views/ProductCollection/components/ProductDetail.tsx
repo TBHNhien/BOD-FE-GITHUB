@@ -141,18 +141,22 @@ const ProductDetail = (props: Props) => {
                 </h4>
               </div>
               <div className="relative w-full min-w-0 group">
-                <button
-                  onClick={() => swiperInstance?.slidePrev()}
-                  className="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
-                >
-                  <ArrowLeft className="h-4 w-4 text-[#0A0A0A]" />
-                </button>
-                <button
-                  onClick={() => swiperInstance?.slideNext()}
-                  className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
-                >
-                  <ArrowRight className="h-4 w-4 text-[#0A0A0A]" />
-                </button>
+                {productList && productList.length > 3 && (
+                  <>
+                    <button
+                      onClick={() => swiperInstance?.slidePrev()}
+                      className="absolute -left-5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
+                    >
+                      <ArrowLeft className="h-4 w-4 text-[#0A0A0A]" />
+                    </button>
+                    <button
+                      onClick={() => swiperInstance?.slideNext()}
+                      className="absolute -right-5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
+                    >
+                      <ArrowRight className="h-4 w-4 text-[#0A0A0A]" />
+                    </button>
+                  </>
+                )}
 
                 <Swiper
                   onSwiper={setSwiperInstance}
@@ -211,12 +215,12 @@ const ProductDetail = (props: Props) => {
                         </p>
                       </div>
 
-                      <Link href={`/product/${product.slug}`} className="h-[36px] mt-auto flex items-center justify-center gap-1 border-t border-[#FFF8F5] bg-[#FFF8F5] px-3 py-2 text-[#EB5E25]">
+                      {/* <Link href={`/product/${product.slug}`} className="h-[36px] mt-auto flex items-center justify-center gap-1 border-t border-[#FFF8F5] bg-[#FFF8F5] px-3 py-2 text-[#EB5E25]">
                         <span className="text-sm font-medium leading-5">
                           Xem chi tiết sản phẩm
                         </span>
                         <ChevronRight width={16} height={16} />
-                      </Link>
+                      </Link> */}
                     </div>
                   </SwiperSlide>
                 )
