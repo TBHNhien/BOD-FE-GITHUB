@@ -126,6 +126,14 @@ const MediaNews = () => {
     }, 120)
   }
 
+  const isVi = locale === 'vi'
+
+  const localizedImages = {
+    meGauThuy: isVi
+      ? appImages.meGauThuy
+      : appImages.meGauThuyEn || appImages.meGauThuy,
+  }
+
   return (
     <>
       <div
@@ -198,7 +206,7 @@ const MediaNews = () => {
                 >
                   <div className="cursor-pointer lg:h-[80%]">
                     <Image
-                      src={appImages.meGauThuy}
+                      src={localizedImages.meGauThuy}
                       alt={t(heroBlogNews.title)}
                       className="rounded-t-[8px] object-cover"
                       priority
@@ -225,7 +233,7 @@ const MediaNews = () => {
                     <div className="cursor-pointer lg:h-[80%]">
                       <div className="relative aspect-[16/9] w-full">
                         <Image
-                          src={appImages.eggBannerMobile}
+                          src={localizedImages.meGauThuy}
                           alt={t(heroBlogNews.description)}
                           className="rounded-t-[8px] object-cover"
                           priority

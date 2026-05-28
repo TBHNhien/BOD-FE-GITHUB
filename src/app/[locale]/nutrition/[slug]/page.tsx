@@ -1427,7 +1427,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const pageUrl = `${siteConfig.url.base}/news/${params.slug}`
+  const pageUrl = `${siteConfig.url.base}/nutrition/${params.slug}`
   const { title, description, keywords = [], image = siteConfig.ogImage } = config.seo
 
   return {
