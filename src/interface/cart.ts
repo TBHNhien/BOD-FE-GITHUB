@@ -10,21 +10,33 @@ export interface CartItem {
 
 export interface BonusItems {
   productId: number;
-  quantity: number;
+  triggerProductId: number;
   slug: string;
-  triggerProductId: string;
+  quantity: number;
+  selectAll: boolean;
+  selected?: boolean;
+  id?: number;
+  name?: string;
+  description?: string;
+  image?: string;
+  value?: number;
+  isValid?: boolean;
 }
 
 export interface GiftProduct {
-  id: number
-  productId: number
-  sku: string
-  name: string
-  description: string
-  image: string
-  value: number
-  quantity: number
-  isValid: boolean
+  id: number;
+  giftId?: number;
+  productId: number;
+  triggerProductId?: number;
+  sku?: string;
+  name: string;
+  description: string;
+  image: string;
+  value: number;
+  quantity: number;
+  selectAll?: boolean;
+  isValid: boolean;
+  selected?: boolean;
 }
 
 export interface CartProduct {
@@ -44,6 +56,7 @@ export interface CartProduct {
   comboName: string;
   comboImage: string;
   gifts?: GiftProduct[];
+  bonusItems?: BonusItems[];
 }
 
 export interface CartData {

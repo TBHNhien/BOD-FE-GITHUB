@@ -9,8 +9,8 @@ import { FreeMode } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/free-mode'
 import { appImages } from '@/constants/appInfo'
-import { PromotionDetail } from '@/interface/promotion'
-import { ArrowLeft, ArrowRight, Calendar, ChevronRight, Tags } from 'lucide-react'
+import { PromotionDetail, PromotionProduct } from '@/interface/promotion'
+import { ArrowLeft, ArrowRight, Calendar, ChevronRight, Tags, Gift, Check } from 'lucide-react'
 import { formatDate, formatPrice } from '@/lib/helper'
 import { Button } from '@/components/ui/button'
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
@@ -139,23 +139,21 @@ const ProductDetail = (props: Props) => {
                 <h4 className="text-sm font-bold leading-5">
                   Chọn sản phẩm áp dụng ưu đãi
                 </h4>
-                <div className=" items-center gap-2 flex">
-                  <button
-                    onClick={() => swiperInstance.slidePrev()}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-white transition-colors hover:bg-[#E5E5E5]/80 "
-                  >
-                    <ArrowLeft className="h-4 w-4 text-[#0A0A0A]" />
-                  </button>
-                  <button
-                    onClick={() => swiperInstance.slideNext()}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-white transition-colors hover:bg-[#E5E5E5]/80 "
-                  >
-                    <ArrowRight className="h-4 w-4 text-[#0A0A0A]" />
-                    </button>
-                  </div>
               </div>
+              <div className="relative w-full min-w-0 group">
+                <button
+                  onClick={() => swiperInstance?.slidePrev()}
+                  className="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
+                >
+                  <ArrowLeft className="h-4 w-4 text-[#0A0A0A]" />
+                </button>
+                <button
+                  onClick={() => swiperInstance?.slideNext()}
+                  className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E5E5] bg-white shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100 hover:bg-[#E5E5E5]/80 hover:scale-105 cursor-pointer"
+                >
+                  <ArrowRight className="h-4 w-4 text-[#0A0A0A]" />
+                </button>
 
-              <div className="w-full min-w-0">
                 <Swiper
                   onSwiper={setSwiperInstance}
                   modules={[FreeMode]}
