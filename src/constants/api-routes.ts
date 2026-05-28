@@ -40,4 +40,5 @@ export const ApiRouters = {
     FCM_TOKEN: `${BASE_URL}/fcm-tokens`,
     CONTACTS: `${BASE_URL}/contacts`,
     FAQ: `${BASE_URL}/faqs`,
+    NOTIFICATION: `${BASE_URL}/notifications`,
 }
