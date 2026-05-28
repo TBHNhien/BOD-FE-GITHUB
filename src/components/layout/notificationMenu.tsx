@@ -14,6 +14,7 @@ import { fetchNotificationCountAsync } from "@/redux/store/slices/notification/n
 import { getNotificationLink } from "@/views/Account/components/Notification/helper/notification";
 import MobileNotificationContent from "../notification/MobileNotificationContent";
 import DesktopNotificationContent from "../notification/DesktopNotificationContent";
+import TriggerNotification from "../notification/TriggerNotification";
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
@@ -33,23 +34,6 @@ export default function NotificationMenu() {
   const displayNotifications = useMemo(() => {
     return notificationList.slice(0, 10);
   }, [notificationList]);
-
-  const trigger = (
-    <button className="relative w-8 h-8 md:w-10 md:h-10 cursor-pointer outline-none select-none flex items-center justify-center shrink-0 rounded-[8px] border border-[#FDDDC9] bg-[#FFF8F5] transition-all duration-200 shadow-sm">
-      <Image
-        src={appImages.iconBell}
-        alt="icon-bell"
-        width={16}
-        height={16}
-        className="object-contain"
-      />
-      {unreadCount > 0 && (
-        <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">
-          {unreadCount}
-        </span>
-      )}
-    </button>
-  );
 
   const markAsRead = (id: number) => {
     markAsReadNotification(id)
@@ -85,7 +69,7 @@ export default function NotificationMenu() {
   if (isMobile) {
     return (
       <MobileNotificationContent
-        trigger={trigger}
+        trigger={<TriggerNotification unreadCount={unreadCount} />}
         open={open}
         setOpen={setOpen}
         displayNotifications={displayNotifications}
@@ -97,7 +81,7 @@ export default function NotificationMenu() {
 
   return (
     <DesktopNotificationContent
-      trigger={trigger}
+      trigger={<TriggerNotification unreadCount={unreadCount} />}
       open={open}
       setOpen={setOpen}
       displayNotifications={displayNotifications}
