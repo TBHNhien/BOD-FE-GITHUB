@@ -70,7 +70,7 @@ const Content96 = () => {
                 src={appImages.nutri1Container96}
                 alt="Ăn nhiều trứng có nóng không - Hình 1"
                 width={576}
-                height={380}
+                height={383}
                 className="rounded-lg"
                 priority
                 sizes="576px"
@@ -129,7 +129,7 @@ const Content96 = () => {
                 src={appImages.nutri2Container96}
                 alt="Ăn nhiều trứng có nóng không - Hình 2"
                 width={576}
-                height={380}
+                height={383}
                 className="rounded-lg"
                 sizes="576px"
               />
@@ -188,7 +188,7 @@ const Content96 = () => {
                 src={appImages.nutri3Container96}
                 alt="Ăn nhiều trứng có nóng không - Hình 3"
                 width={576}
-                height={380}
+                height={323}
                 className="rounded-lg"
                 sizes="576px"
               />
