@@ -49,8 +49,8 @@ const OrderDetail = (props: Props) => {
     const paymentStatusFromUrl = useMemo(() => {
         return (searchParams.get('status') || '').toUpperCase();
     }, [searchParams]);
-    const orderTab = useMemo(() => {
-        return searchParams.get('orderTab') || '';
+    const orderStatus = useMemo(() => {
+        return searchParams.get('status') || '';
     }, [searchParams]);
     const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
@@ -128,6 +128,7 @@ const OrderDetail = (props: Props) => {
     const voucherDiscount = Number(order?.voucher?.amount || 0);
     const shippingFee = Number(order?.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
+    const rewardPoints = order?.rewardPoints || 0;
     const isGuest = !order?.userId;
 
     const earnedPoint = calculateOrderPoint({
@@ -232,8 +233,8 @@ const OrderDetail = (props: Props) => {
                             <button 
                                 className='w-6 h-6' 
                                 onClick={() => {
-                                    if (orderTab) {
-                                        router.push(`/account?tab=orders&orderTab=${orderTab}`);
+                                    if (orderStatus) {
+                                        router.push(`/account?tab=orders&status=${orderStatus}`);
                                     } else {
                                         router.push('/account?tab=orders');
                                     }
@@ -433,7 +434,7 @@ const OrderDetail = (props: Props) => {
                                                 alt='lllustrations'
                                                 className='w-4 h-4'
                                             />
-                                            <p className='text-sm md:text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                                            <p className='text-sm md:text-base font-bold text-[#EB5E25]'>{rewardPoints} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
                                         </div>
                                     </div>
                                 )}

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content75 = () => {
+  const t = useTranslations('blogs_nutrition.blog_75')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
 
   useEffect(() => {
@@ -28,7 +31,7 @@ const Content75 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Có Nên Mua Trứng Không Rõ Nguồn Gốc Ngoài Chợ?
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -40,7 +43,7 @@ const Content75 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 09 29, 2025
+                {tMonths('m9')} 29, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -59,156 +62,135 @@ const Content75 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là thực phẩm quen thuộc trong mọi căn bếp Việt. Từ bữa sáng
-              nhanh gọn đến các món ngon bổ dưỡng, trứng luôn góp mặt nhờ vào
-              giá trị dinh dưỡng cao và tính tiện lợi. Tuy nhiên,{' '}
-              <span className="font-bold">
-                việc mua trứng không rõ nguồn gốc ngoài chợ
-              </span>{' '}
-              đang đặt ra nhiều câu hỏi về{' '}
-              <span className="font-bold">an toàn thực phẩm</span> và{' '}
-              <span className="font-bold">sức khỏe lâu dài</span> cho người tiêu
-              dùng.
+              {t.rich('p_1', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Vì sao trứng ngoài chợ hấp dẫn người mua?
+              {t('h2_1')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Không thể phủ nhận, trứng bán ngoài chợ dân sinh có những điểm
-              “hấp dẫn”:
+              {t('p_2')}
             </p>
             <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
               <li>
-                <span className="font-bold">Giá rẻ hơn</span> từ 15–30% so với
-                siêu thị hoặc cửa hàng thực phẩm sạch.
+                {t.rich('li_1', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
-              <li>Dễ mua, tiện đường đi chợ mỗi ngày.</li>
-              <li>
-                Một số loại “trứng quê”, “trứng gà ta” được quảng cáo là trứng
-                nhà nuôi, không có tem mác nhưng trông có vẻ tự nhiên.
-              </li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
             </ul>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Tuy nhiên,{' '}
-              <span className="font-bold">liệu rẻ có thực sự tốt?</span>
+              {t.rich('p_3', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Nguy cơ tiềm ẩn từ trứng không rõ nguồn gốc
+              {t('h2_2')}
             </h2>
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Tồn dư kháng sinh & hóa chất
+              {t('h3_1')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nhiều hộ nuôi nhỏ lẻ sử dụng{' '}
-              <span className="font-bold">
-                kháng sinh, tăng trọng hoặc chất kích thích sinh sản
-              </span>{' '}
-              cho gà mái nhưng không tuân thủ thời gian cách ly. Điều này có thể
-              khiến <span className="font-bold">trứng tồn dư hóa chất</span>,
-              ảnh hưởng đến gan, thận, thậm chí gây nguy cơ kháng kháng sinh ở
-              người.
+              {t.rich('p_4', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Nguy cơ nhiễm khuẩn, salmonella
+              {t('h3_2')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng không được kiểm tra vệ sinh thú y có thể nhiễm{' '}
-              <span className="font-bold">vi khuẩn Salmonella</span> – tác nhân
-              gây rối loạn tiêu hóa, tiêu chảy, đặc biệt nguy hiểm với trẻ nhỏ
-              và người lớn tuổi.
+              {t.rich('p_5', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
 
             <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Không kiểm soát được độ tươi
+              {t('h3_3')}
             </h3>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng có thể đã để nhiều ngày,{' '}
-              <span className="font-bold">không được bảo quản đúng cách</span>,
-              hoặc tệ hơn là{' '}
-              <span className="font-bold">
-                bị luộc qua rồi “làm lại” như trứng tươi
-              </span>{' '}
-              để đánh lừa người mua. Rủi ro ngộ độc thực phẩm là có thật.
+              {t.rich('p_6', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Mẹo nhận biết trứng không an toàn
+              {t('h2_3')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nếu bạn vẫn mua trứng ngoài chợ, hãy lưu ý một số dấu hiệu sau:
+              {t('p_7')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                <span className="font-bold">Vỏ trứng có mùi hôi nhẹ</span>, dính
-                hoặc ẩm là dấu hiệu trứng hỏng.
+                {t.rich('li_4', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">Vỏ mỏng, dễ nứt</span>, màu quá
-                trắng hoặc bóng lạ thường có thể là trứng công nghiệp xử lý qua
-                hóa chất.
+                {t.rich('li_5', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                Không có{' '}
-                <span className="font-bold">tem, mã QR, ngày thu hoạch</span> –
-                không thể truy xuất nguồn gốc.
+                {t.rich('li_6', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
-              <li>Người bán không rõ trại nuôi, không có giấy kiểm dịch.</li>
+              <li>{t('li_7')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              4. Vậy có nên mua trứng không rõ nguồn gốc?
+              {t('h2_4')}
             </h2>
             <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-              Câu trả lời ngắn gọn là: KHÔNG NÊN.
+              {t('p_8')}
             </p>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Mặc dù không phải tất cả trứng ngoài chợ đều là &ldquo;trứng
-              bẩn&rdquo;, nhưng{' '}
-              <span className="font-bold">
-                rủi ro quá lớn so với số tiền tiết kiệm được
-              </span>
-              . Một quả trứng chỉ chênh vài trăm đến nghìn đồng, nhưng hậu quả
-              nếu ăn phải trứng kém chất lượng có thể là:
+              {t.rich('p_9', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Ngộ độc cấp tính.</li>
-              <li>Tích lũy độc tố lâu dài gây bệnh mãn tính.</li>
-              <li>Ảnh hưởng tiêu hóa và miễn dịch của trẻ nhỏ.</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              5. Mua trứng ở đâu thì an toàn?
+              {t('h2_5')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bạn nên chọn mua:
+              {t('p_10')}
             </p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
               <li>
-                Trứng có <span className="font-bold">nguồn gốc rõ ràng</span>,
-                có <span className="font-bold">tem nhãn, mã QR</span> truy xuất.
+                {t.rich('li_11', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                Các <span className="font-bold">thương hiệu trứng sạch</span>:
-                đạt tiêu chuẩn VietGAP, GlobalGAP, hữu cơ...
+                {t.rich('li_12', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
               <li>
-                <span className="font-bold">
-                  Siêu thị, cửa hàng thực phẩm sạch
-                </span>
-                , hoặc trại nuôi uy tín có giấy kiểm dịch.
+                {t.rich('li_13', {
+                  bold: (chunks) => <span className="font-bold">{chunks}</span>,
+                })}
               </li>
             </ul>
 
@@ -221,22 +203,19 @@ const Content75 = () => {
                 className="rounded-lg"
               />
               <span className="text-sm italic text-gray-500">
-                Trứng gà sạch Pinky Egg
+                {t('caption_1')}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Lời kết:
+              {t('h2_6')}
             </h2>
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sức khỏe không thể mua lại bằng tiền, và{' '}
-              <span className="font-bold">
-                mỗi bữa ăn là một lần chúng ta lựa chọn giữa an toàn và rủi ro
-              </span>
-              . Hãy là người tiêu dùng thông minh: đừng vì rẻ hơn vài nghìn đồng
-              mà đánh đổi chất lượng và sự an tâm của cả gia đình.
+              {t.rich('p_11', {
+                bold: (chunks) => <span className="font-bold">{chunks}</span>,
+              })}
             </p>
           </div>
         </div>

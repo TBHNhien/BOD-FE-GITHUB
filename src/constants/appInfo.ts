@@ -274,7 +274,7 @@ import sayAbout3 from "@/public/images/content/news/index/sayAbout3.webp";
 
 import blog1Container4 from "@/public/images/content/news/blog1/container4.webp";
 import blog1Container5 from "@/public/images/content/news/blog1/container5.webp";
-import meGauThuy from "@/public/images/content/news/megauthuy.png"
+import meGauThuy from "@/public/images/content/news/megauthuy.webp"
 import bannerBlog1 from "@/public/images/content/news/blog1/bannerBlog1.webp";
 import image1Blog1 from "@/public/images/content/news/blog1/image1Blog1.webp";
 import image2Blog1 from "@/public/images/content/news/blog1/image2Blog1.webp";
@@ -709,6 +709,19 @@ import nutri2Container93 from "@/public/images/content/nutrition/blog93/containe
 import searchEmpty from "@/public/images/icon/product-list/searchEmpty.png";
 import filterEmpty from "@/public/images/icon/product-list/filterEmpty.png";
 import UpcomingFeatures from "@/public/images/icon/account/UpcomingFeatures.png";
+import nutri1Container94 from "@/public/images/content/nutrition/blog94/container1.webp";
+import nutri2Container94 from "@/public/images/content/nutrition/blog94/container2.webp";
+import nutri3Container94 from "@/public/images/content/nutrition/blog94/container3.webp";
+import nutri1Container95 from "@/public/images/content/nutrition/blog95/container1.webp";
+import nutri2Container95 from "@/public/images/content/nutrition/blog95/container2.webp";
+import blog21BannerEn from "@/public/images/content/news/blog21/bannerEn.webp";
+import blog21Container1En from "@/public/images/content/news/blog21/container1en.webp";
+import blog21Container2En from "@/public/images/content/news/blog21/container2en.webp";
+import blog21Container3En from "@/public/images/content/news/blog21/container3en.webp";
+import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
+import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
+import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
+import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
 
 
 
@@ -1434,6 +1447,19 @@ const appImages = {
     searchEmpty,
     filterEmpty,
     UpcomingFeatures,
+    nutri1Container94,
+    nutri2Container94,
+    nutri3Container94,
+    nutri1Container95,
+    nutri2Container95,
+    blog21BannerEn,
+    blog21Container1En,
+    blog21Container2En,
+    blog21Container3En,
+    meGauThuyEn,
+    nutri1Container96,
+    nutri2Container96,
+    nutri3Container96,
 
 }
 
@@ -1519,6 +1545,33 @@ const TAB_RATING = [
         key: "diamond",
         label: "Hạng Kim Cương"
     },
+] as const;
+
+export const TAB_FAQ = [
+  {
+    key: "all",
+    value: "Tất cả",
+  },
+  {
+    key: "shipping",
+    value: "Giao hàng",
+  },
+  {
+    key: "returns",
+    value: "Đổi trả",
+  },
+  {
+    key: "product",
+    value: "Sản phẩm",
+  },
+  {
+    key: "payment",
+    value: "Thanh toán",
+  },
+  {
+    key: "other",
+    value: "Khác",
+  },
 ] as const;
 
 const PAYMENT_ICONS: Record<string, string> = {

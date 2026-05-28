@@ -431,6 +431,7 @@ const Checkout = () => {
     }
 
     setLoadingPayment(true);
+    let isRedirectingExternal = false;
 
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
@@ -448,15 +449,11 @@ const Checkout = () => {
       ).unwrap();
       if (res?.success) {
         if (res.payUrl) {
-          router.push(res.payUrl);
+          isRedirectingExternal = true;
+          window.location.href = res.payUrl;
           return;
         }
         setShowLoader(true)
-        if(user){
-          router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
-          return;
-        } 
-        router.push(`/tracking-order?orderCode=${res.orderCode}`);
       }
     } catch (error: any) {
       console.log(error);
@@ -465,12 +462,12 @@ const Checkout = () => {
         type: 'error',
       });
     } finally {
-      setShowLoader(false)
-      setLoadingPayment(false);
+      if (!isRedirectingExternal) {
+        setShowLoader(false)
+        setLoadingPayment(false);
+      }
     }
   };
-
-
 
   const closeVoucherModal = () => setIsVoucherOpen(false);
   const closeVoucherDetailModal = () => setIsVoucherDetailOpen(false);

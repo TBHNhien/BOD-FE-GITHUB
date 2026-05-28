@@ -24,7 +24,7 @@ interface RecurringOrderListProps {
 const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps) => {
   const router = useRouter()
   const searchParam = useSearchParams()
-  const initialTab = (searchParam.get('recurringOrderTab') as TabKey) || 'All'
+  const initialTab = (searchParam.get('status') as TabKey) || 'All'
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab)
   const [isLoading, setIsLoading] = useState(false);
   const [openPausedOrder, setOpenPausedOrder] = useState(false);
@@ -68,7 +68,7 @@ const RecurringOrderList = ({ searchCode, refreshKey }: RecurringOrderListProps)
   const handleTabChange = (tab: TabKey) => {
     const params = new URLSearchParams(searchParam.toString())
     params.set('tab', 'recurring-order')
-    params.set('recurringOrderTab', tab)
+    params.set('status', tab)
 
     setActiveTab(tab)
     setPagination((prev) => ({

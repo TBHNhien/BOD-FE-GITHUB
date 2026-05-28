@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { appImages } from '@/constants/appInfo'
 
 import { getRandomBlogs } from '@/lib/helper'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content83 = () => {
+  const t = useTranslations('blogs_nutrition.blog_83')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
 
   useEffect(() => {
@@ -29,7 +32,7 @@ const Content83 = () => {
         {/* Tiêu đề & Thông tin chung */}
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Ăn Trứng Mỗi Ngày: Điều Gì Xảy Ra Với Cơ Thể?
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -41,7 +44,7 @@ const Content83 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 09 17, 2025
+                {tMonths('m9')} 17, 2025
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -59,94 +62,43 @@ const Content83 = () => {
 
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng là một trong những thực phẩm bổ dưỡng và dễ chế biến nhất.
-              Tuy nhiên, liệu việc{' '}
-              <span className="font-bold">ăn trứng mỗi ngày</span> có thực sự
-              tốt cho sức khỏe? Dưới đây là những tác động của việc tiêu thụ
-              trứng hàng ngày đến cơ thể – cả mặt tích cực lẫn điều cần lưu ý.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_1', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              1. Tăng Khối Lượng Cơ
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Theo <span className="font-bold">Verywell Health</span>, cơ thể
-              cần protein để xây dựng và duy trì cơ bắp. Trứng là nguồn protein
-              hoàn chỉnh, giàu axit amin thiết yếu, choline, selen và vitamin
-              nhóm B.
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_1')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_2', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Khi kết hợp với chế độ tập luyện sức mạnh, việc ăn trứng – đặc
-                biệt là ăn cả quả – có thể giúp tăng khối lượng cơ hiệu quả.
-              </li>
+              <li>{t('li_1')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              2. Giảm Nguy Cơ Mắc Bệnh Mạn Tính
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng chứa các chất chống oxy hóa như lutein và zeaxanthin, giúp{' '}
-              <span className="font-bold">trung hòa gốc tự do</span> – tác nhân
-              gây tổn thương tế bào và liên quan đến các bệnh như:
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_2')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_3', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Tiểu đường</li>
-              <li>Ung thư</li>
-              <li>Bệnh tim mạch</li>
+              <li>{t('li_2')}</li>
+              <li>{t('li_3')}</li>
+              <li>{t('li_4')}</li>
             </ul>
-            <p className="text-sm italic leading-5 md:text-base md:leading-6">
-              ⇒ Việc bổ sung trứng vào thực đơn có thể hỗ trợ giảm nguy cơ mắc
-              bệnh mạn tính.
-            </p>
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">{t('p_4')}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              3. Giảm Viêm Nhiễm Trong Cơ Thể
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Các dưỡng chất và chất chống oxy hóa trong trứng giúp{' '}
-              <span className="font-bold">giảm dấu hiệu viêm</span>, đặc biệt
-              nếu ăn cả lòng đỏ. Một số nghiên cứu cho thấy những người ăn trứng
-              hàng ngày có chỉ số viêm thấp hơn so với người không ăn.
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_3')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_5', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              4. Hỗ Trợ Quá Trình Giảm Cân
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng có hàm lượng protein cao nhưng lại ít calo, giúp bạn{' '}
-              <span className="font-bold">cảm thấy no lâu hơn</span> và giảm cảm
-              giác thèm ăn.
-            </p>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              ⇒ Một nghiên cứu cho thấy: người ăn trứng vào bữa sáng có lượng
-              hormone ghrelin (gây đói) thấp hơn và tiêu thụ ít calo hơn trong
-              ngày so với người ăn yến mạch.
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_4')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_6', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_7')}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              5. Giảm Nguy Cơ Đột Quỵ
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Một phân tích tổng hợp từ nhiều nghiên cứu cho thấy:{' '}
-              <span className="font-bold">ăn một quả trứng mỗi ngày</span> có
-              thể giúp giảm nguy cơ đột quỵ và đau tim.
-            </p>
-            <p className="text-sm italic leading-5 md:text-base md:leading-6">
-              Tuy nhiên, kết quả vẫn còn tranh cãi – một số nghiên cứu không tìm
-              thấy mối liên hệ rõ ràng giữa việc ăn trứng và bệnh tim.
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_5')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_8', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">{t('p_9')}</p>
 
             <div className="flex w-full justify-center py-4">
               <Image
@@ -160,32 +112,16 @@ const Content83 = () => {
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              6. Vấn Đề Cholesterol
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng có chứa lượng cholesterol cao – khoảng{' '}
-              <span className="font-bold">207mg/quả</span>, tập trung chủ yếu ở
-              lòng đỏ. Tuy nhiên:
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_6')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_10', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Nhiều nghiên cứu{' '}
-                <span className="font-bold">không chứng minh</span> mối liên hệ
-                trực tiếp giữa ăn trứng và tăng cholesterol xấu (LDL).
-              </li>
-              <li>
-                Trứng có thể{' '}
-                <span className="font-bold">tăng cholesterol tốt (HDL)</span>,
-                hỗ trợ bảo vệ tim mạch.
-              </li>
+              <li>{t.rich('li_5', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
+              <li>{t.rich('li_6', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Hồ Sơ Dinh Dưỡng Của Một Quả Trứng Lớn
-            </h2>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_7')}</h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse border border-gray-300 text-sm md:text-base">
                 <thead>
@@ -261,32 +197,22 @@ const Content83 = () => {
           </div>
 
           <div className="flex flex-col gap-2 rounded-xl border-l-4 border-[#EB5E25] bg-[#F8F9FA] p-6 md:gap-4">
-            <h2 className="text-lg font-bold leading-7 md:text-xl">
-              ✅ Kết Luận
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc ăn trứng mỗi ngày có thể mang lại nhiều lợi ích về sức khỏe,
-              đặc biệt là cho:
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-xl">{t('h2_8')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_11')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Người tập luyện thể thao</li>
-              <li>Người đang giảm cân</li>
-              <li>Người muốn cải thiện sức khỏe tim mạch và thị lực</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
             </ul>
-            <p className="mt-2 text-sm italic leading-5 text-gray-600 md:text-base md:leading-6">
-              Tuy nhiên, với những người có bệnh nền liên quan đến tim mạch,
-              cholesterol, nên cẩn trọng và tham khảo chuyên gia dinh dưỡng.
-            </p>
+            <p className="mt-2 text-sm italic leading-5 text-gray-600 md:text-base md:leading-6">{t('p_12')}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
-            <p className="text-sm font-bold leading-5 md:text-base md:leading-6">
-              Gợi ý: Để hấp thu tối đa dinh dưỡng từ trứng, hãy:
-            </p>
+            <p className="text-sm font-bold leading-5 md:text-base md:leading-6">{t('p_13')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>Ưu tiên trứng luộc hoặc ốp la ít dầu.</li>
-              <li>Hạn chế chiên trứng với nhiều bơ hoặc dầu mỡ.</li>
-              <li>Chọn trứng sạch, có nguồn gốc rõ ràng.</li>
+              <li>{t('li_10')}</li>
+              <li>{t('li_11')}</li>
+              <li>{t('li_12')}</li>
             </ul>
           </div>
         </div>
