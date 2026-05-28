@@ -94,7 +94,7 @@ const VoucherCart = (props: Props) => {
                     </Button>
                 </div>
             </Form>
-            {voucher !== null && (
+            {voucher?.code && (
                 <div className='pt-1 pb-3 px-4'>
                     <div className='h-[40px] w-full rounded-[8px] flex gap-3 border border-[#BBF7D0] items-center bg-[#F0FDF4] py-2 px-4 cursor-pointer hover:opacity-85 transition-colors'>
                         <div className='flex-1'>

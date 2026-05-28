@@ -1,4 +1,4 @@
-import { BuyNowData, CartState } from "@/interface/cart";
+import { BonusItems, BuyNowData, CartState, GiftProduct } from "@/interface/cart";
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialBuyNowState: BuyNowData = {
@@ -47,7 +47,32 @@ const cartSlice = createSlice({
             state.totalDiscount = payload.totalDiscount;
             state.finalPrice = payload.finalPrice;
             state.delivery = payload.delivery;
-            state.data.products = payload.products || [];
+
+            const products = payload.products || [];
+            const gifts = payload.voucher?.gifts || [];
+            const bonusItems = payload.voucher?.bonusItems || [];
+
+            state.data.products = products.map((product: any) => {
+                const matchedBonusItems = bonusItems.filter((bonus: BonusItems) => Number(bonus.triggerProductId) === product.id);
+                const enrichedBonusItems = matchedBonusItems.map((bonus: BonusItems) => {
+                    let giftImage = bonus.image;
+                    if (giftImage && !giftImage.startsWith("http") && !giftImage.startsWith("/")) {
+                        const baseUrl = process.env.NEXT_PUBLIC_FILE_URL;
+                        giftImage = baseUrl ? `${baseUrl}/${giftImage}` : giftImage;
+                    }
+                    return {
+                        ...bonus,
+                        image: giftImage
+                    };
+                });
+
+                return {
+                    ...product,
+                    gifts: gifts.filter((gift: GiftProduct) => Number(gift.triggerProductId) === product.id),
+                    bonusItems: enrichedBonusItems
+                };
+            });
+
             state.data.bonusProducts = payload.bonusProducts || [];
             state.data.voucher = payload.voucher || null;
             state.data.delivery = payload.delivery || null;
@@ -100,7 +125,32 @@ const cartSlice = createSlice({
                 state.cartBuyNow = { ...initialBuyNowState };
             }
             state.cartBuyNow.basketId = payload.basketId;
-            state.cartBuyNow.products = payload.products;
+
+            const products = payload.products || [];
+            const gifts = payload.voucher?.gifts || [];
+            const bonusItems = payload.voucher?.bonusItems || [];
+
+            state.cartBuyNow.products = products.map((product: any) => {
+                const matchedBonusItems = bonusItems.filter((bonus: BonusItems) => Number(bonus.triggerProductId) === product.id);
+                const enrichedBonusItems = matchedBonusItems.map((bonus: BonusItems) => {
+                    let giftImage = bonus.image;
+                    if (giftImage && !giftImage.startsWith("http") && !giftImage.startsWith("/")) {
+                        const baseUrl = process.env.NEXT_PUBLIC_FILE_URL || "";
+                        giftImage = baseUrl ? `${baseUrl}/${giftImage}` : giftImage;
+                    }
+                    return {
+                        ...bonus,
+                        image: giftImage
+                    };
+                });
+
+                return {
+                    ...product,
+                    gifts: gifts.filter((gift: GiftProduct) => Number(gift.triggerProductId) === product.id),
+                    bonusItems: enrichedBonusItems
+                };
+            });
+
             state.cartBuyNow.bonusProducts = payload.bonusProducts || [];
             state.cartBuyNow.voucher = payload.voucher || null;
             state.cartBuyNow.delivery = payload.delivery || null;
