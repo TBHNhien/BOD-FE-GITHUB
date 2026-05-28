@@ -79,6 +79,28 @@ const ProductItem = (props: Props) => {
         onQuantityChange(item.id, value)
     }
 
+    const handleToggleGift = (gift: GiftProduct | BonusItems) => {
+        const giftId = gift.id;
+        if (giftId === undefined || gift.isValid === false) return;
+        const isSelected = selectedGiftIds.includes(giftId);
+        const isRadio = gift.selectAll === false;
+
+        let newSelected: number[];
+        if (isRadio) {
+            if (!isSelected) {
+                newSelected = [giftId];
+            } else return;
+        } else {
+            if (isSelected) {
+                newSelected = selectedGiftIds.filter(id => id !== giftId);
+            } else {
+                newSelected = [...selectedGiftIds, giftId];
+            }
+        }
+        setSelectedGiftIds(newSelected);
+        onChangeGiftSelection?.(gift.triggerProductId || item.id, newSelected);
+    }
+
     let combinedGifts = [
         ...(item.gifts || []),
         ...(item.bonusItems || [])
@@ -232,23 +254,7 @@ const ProductItem = (props: Props) => {
                                         ? (gift.isValid === false ? 'border-[#D4D4D4] bg-[#D4D4D4] text-[#A3A3A3]' : 'border-[#EB5E25] bg-[#EB5E25] text-white shadow-sm')
                                         : (gift.isValid === false ? 'border-[#E5E5E5] bg-[#F5F5F5]' : 'border-[#D4D4D4] bg-white hover:border-[#EB5E25]/50')
                                     }`}
-                                    onClick={() => {
-                                      if (gift.isValid === false) return;
-                                      let newSelected: number[];
-                                      if (isRadio) {
-                                        if (!isSelected) {
-                                          newSelected = [gift.id];
-                                        } else return;
-                                      } else {
-                                        if (isSelected) {
-                                          newSelected = selectedGiftIds.filter(id => id !== gift.id);
-                                        } else {
-                                          newSelected = [...selectedGiftIds, gift.id];
-                                        }
-                                      }
-                                      setSelectedGiftIds(newSelected);
-                                      onChangeGiftSelection?.(gift.triggerProductId || item.id, newSelected);
-                                    }}
+                                    onClick={() => handleToggleGift(gift)}
                                   >
                                     {isSelected && (
                                       isRadio ? (
