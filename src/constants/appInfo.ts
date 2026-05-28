@@ -719,6 +719,9 @@ import blog21Container1En from "@/public/images/content/news/blog21/container1en
 import blog21Container2En from "@/public/images/content/news/blog21/container2en.webp";
 import blog21Container3En from "@/public/images/content/news/blog21/container3en.webp";
 import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
+import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
+import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
+import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
 
 
 
@@ -1454,6 +1457,9 @@ const appImages = {
     blog21Container2En,
     blog21Container3En,
     meGauThuyEn,
+    nutri1Container96,
+    nutri2Container96,
+    nutri3Container96,
 
 }
 

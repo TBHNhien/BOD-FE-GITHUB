@@ -98,6 +98,7 @@ import Content92 from '@/views/Nutrition/NutritionPages/Content92'
 import Content93 from '@/views/Nutrition/NutritionPages/Content93'
 import Content94 from '@/views/Nutrition/NutritionPages/Content94'
 import Content95 from '@/views/Nutrition/NutritionPages/Content95'
+import Content96 from '@/views/Nutrition/NutritionPages/Content96'
 
 type PageProps = {
   params: {
@@ -1408,6 +1409,22 @@ const routeConfig: Record<string, RouteItem> = {
         'trứng gà pinky egg',
         'thực đơn eat clean',
         'ăn kiêng giảm cân',
+      ],
+    },
+  },
+  'an-nhieu-trung-co-nong-khong': {
+    component: Content96,
+    seo: {
+      title: 'Ăn nhiều trứng có nóng không? Hiểu đúng để ăn trứng an tâm hơn mỗi ngày',
+      description: '“Ăn nhiều trứng bị nóng” là quan niệm khá quen thuộc. Tìm hiểu cơ chế khoa học thực sự để an tâm bổ sung trứng vào thực đơn cân bằng dinh dưỡng mỗi ngày.',
+      keywords: [
+        'ăn trứng bị nóng',
+        'ăn trứng có nóng không',
+        'ăn nhiều trứng nóng không',
+        'dinh dưỡng trứng gà',
+        'trứng gà pinky egg',
+        'lối sống lành mạnh',
+        'chế độ ăn cân bằng',
       ],
     },
   },
