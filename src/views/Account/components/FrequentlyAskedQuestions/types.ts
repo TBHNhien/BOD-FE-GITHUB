@@ -33,3 +33,11 @@ export interface FaqParams {
   Page?: number;
   PageSize?: number;
 }
+export const categoryMap: Record<string, string> = {
+  Shipping: "Giao hàng",
+  Returns: "Đổi trả",
+  Order: "Đơn hàng",
+  Product: "Sản phẩm",
+  Payment: "Thanh toán",
+  Other: "Khác",
+};
