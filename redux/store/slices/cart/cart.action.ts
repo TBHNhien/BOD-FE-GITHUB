@@ -594,6 +594,9 @@ export const applyVoucherAsync = createAsyncThunk<
             if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
                 return rejectWithValue("Voucher đã hết hạn");
             }
+            if (firstError?.code === ERROR_CODE.VOUCHER_PER_CUSTOMER_LIMIT_EXCEEDED) {
+                return rejectWithValue("Bạn đã đạt giới hạn số lần sử dụng mã giảm giá này.");
+            }
             
             return rejectWithValue(
                 firstError?.message ||
