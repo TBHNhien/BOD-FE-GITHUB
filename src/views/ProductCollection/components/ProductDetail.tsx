@@ -191,7 +191,7 @@ const ProductDetail = (props: Props) => {
                         </>
                       )}
 
-                      <div className="flex items-center gap-3 px-3 pb-2 pt-3 h-[52px]">
+                      <div className="flex items-center gap-3 px-3 pb-2 pt-3 min-h-[64px]">
                         <div className="shrink-0 overflow-hidden rounded-lg border border-[#E5E5E5]">
                          
                           <Image
@@ -204,7 +204,8 @@ const ProductDetail = (props: Props) => {
                           
                         </div>
                         <p
-                          className={`text-sm font-medium ${isSelected ? 'text-[#0A0A0A]' : 'text-[#404040]'}`}
+                          className={`text-sm font-medium line-clamp-2 ${isSelected ? 'text-[#0A0A0A]' : 'text-[#404040]'}`}
+                          title={product.name}
                         >
                           {product.name}
                         </p>
