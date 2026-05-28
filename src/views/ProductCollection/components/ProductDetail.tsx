@@ -115,7 +115,7 @@ const ProductDetail = (props: Props) => {
                 {formatDate(data.from)} - {formatDate(data.to)}
               </span>
             </div>
-            {
+            {/* {
               notes && notes.length > 0 && (
                 <div className="relative mt-3 rounded-lg border border-dashed border-[#0A0A0A] px-4 py-6">
                   <div className="absolute left-[12px] top-[-12px] flex items-center gap-1 bg-white">
@@ -132,7 +132,7 @@ const ProductDetail = (props: Props) => {
                   </ul>
                 </div>
               )
-            }
+            } */}
 
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
