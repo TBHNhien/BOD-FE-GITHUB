@@ -38,7 +38,6 @@ export const ApiRouters = {
     TAX_INFO: `${BASE_URL}/tax-number`,
     STORE_INFO: `${BASE_URL}/stores`,
     FCM_TOKEN: `${BASE_URL}/fcm-tokens`,
-    NOTIFICATION: `${BASE_URL}/notifications`,
-    CONTACTS: `${BASE_URL}/contacts`
-
+    CONTACTS: `${BASE_URL}/contacts`,
+    FAQ: `${BASE_URL}/faqs`,
 }
