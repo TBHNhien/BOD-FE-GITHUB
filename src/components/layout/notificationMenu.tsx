@@ -15,6 +15,7 @@ import { getNotificationLink } from "@/views/Account/components/Notification/hel
 import MobileNotificationContent from "../notification/MobileNotificationContent";
 import DesktopNotificationContent from "../notification/DesktopNotificationContent";
 import TriggerNotification from "../notification/TriggerNotification";
+import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 
 export default function NotificationMenu() {
   const [open, setOpen] = useState(false);
@@ -25,6 +26,7 @@ export default function NotificationMenu() {
   const unreadCount = useSelector((state: RootState) => state.notification.unreadCount);
   const isLoading = useSelector((state: RootState) => state.notification.loading);
   const userId = useSelector((state: RootState) => state.auth.user?.id);
+  const auth = useSelector((state: RootState) => state.auth.user);
 
   useEffect(() => {
     if (!userId) return;
@@ -66,12 +68,26 @@ export default function NotificationMenu() {
     }
   };
 
+  const handleTriggerClick = () => {
+    if(!auth?.id){
+      dispatch(openLogin())
+    }else{
+      setOpen(!open)
+    }
+  }
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (auth?.id) {
+      setOpen(nextOpen);
+    }
+  };
+
   if (isMobile) {
     return (
       <MobileNotificationContent
-        trigger={<TriggerNotification unreadCount={unreadCount} />}
-        open={open}
-        setOpen={setOpen}
+        trigger={<TriggerNotification unreadCount={unreadCount} onClick={handleTriggerClick}/>}
+        open={auth?.id ? open : false}
+        setOpen={handleOpenChange}
         displayNotifications={displayNotifications}
         isLoading={isLoading}
         handleDetail={handleDetail}
@@ -81,9 +97,9 @@ export default function NotificationMenu() {
 
   return (
     <DesktopNotificationContent
-      trigger={<TriggerNotification unreadCount={unreadCount} />}
-      open={open}
-      setOpen={setOpen}
+      trigger={<TriggerNotification unreadCount={unreadCount} onClick={handleTriggerClick} />}
+      open={auth?.id ? open : false}
+      setOpen={handleOpenChange}
       displayNotifications={displayNotifications}
       handleDetail={handleDetail}
     />

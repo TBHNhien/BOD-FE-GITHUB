@@ -22,8 +22,8 @@ const TriggerNotification = React.forwardRef<HTMLButtonElement, TriggerNotificat
           className="object-contain"
         />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full flex items-center justify-center text-white text-xs shadow-sm">
-            {unreadCount > 99 ? "99+" : unreadCount}
+          <span className="absolute -top-2 -right-2 min-w-[14px] h-4 md:h-5 p-1 bg-red-600 rounded-full flex items-center justify-center text-white shadow-sm">
+            <span className="leading-[0px] text-[8px] md:text-[11px]">{unreadCount > 99 ? "99+" : unreadCount}</span>
           </span>
         )}
       </button>
