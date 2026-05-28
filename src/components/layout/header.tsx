@@ -292,9 +292,7 @@ export default function Header() {
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
               />
-              {auth && (
-                <NotificationMenu />
-              )}
+              <NotificationMenu />
             </div>
           </div>
         ) : (
@@ -345,9 +343,7 @@ export default function Header() {
                       height={16}
                     />
                   </Link>
-                  {auth && (
-                    <NotificationMenu />
-                  )}
+                  <NotificationMenu />
                   
                   {
                     // auth ? (
