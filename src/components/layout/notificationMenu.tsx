@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import { useState, useMemo, useEffect } from "react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { appImages } from "@/constants/appInfo";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { useIsMobile } from "@/hook/useIsMobile";
 import { NotificationItems } from "@/views/Account/components/Notification/type";
 import { useRouter } from "next/navigation";
@@ -90,40 +84,24 @@ export default function NotificationMenu() {
 
   if (isMobile) {
     return (
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-
-        <PopoverContent
-          align="end"
-          sideOffset={8}
-          className="!left-3 w-[calc(100vw-24px)] xs:w-[350px] sm:w-[380px] md:w-[410px] rounded-[8px] p-0 shadow-lg border border-[#E5E5E5] bg-white overflow-hidden z-[9999] "
-        >
-          <MobileNotificationContent
-            displayNotifications={displayNotifications}
-            isLoading={isLoading}
-            handleDetail={handleDetail}
-            setOpen={setOpen}
-          />
-        </PopoverContent>
-      </Popover>
+      <MobileNotificationContent
+        trigger={trigger}
+        open={open}
+        setOpen={setOpen}
+        displayNotifications={displayNotifications}
+        isLoading={isLoading}
+        handleDetail={handleDetail}
+      />
     );
   }
 
   return (
-    <HoverCard openDelay={100} closeDelay={200} open={open} onOpenChange={setOpen}>
-      <HoverCardTrigger asChild>{trigger}</HoverCardTrigger>
-
-      <HoverCardContent
-        align="end"
-        sideOffset={8}
-        className="relative w-[450px] rounded-[8px] p-0 shadow-lg -bottom-[10px] -right-[2.4px] md:-right-5 before:absolute before:-top-2 before:right-[30px] before:h-4 before:w-4 before:rotate-45 before:border-l before:border-t before:bg-white z-[9999]"
-      >
-        <DesktopNotificationContent
-          displayNotifications={displayNotifications}
-          handleDetail={handleDetail}
-          setOpen={setOpen}
-        />
-      </HoverCardContent>
-    </HoverCard>
+    <DesktopNotificationContent
+      trigger={trigger}
+      open={open}
+      setOpen={setOpen}
+      displayNotifications={displayNotifications}
+      handleDetail={handleDetail}
+    />
   );
 }
