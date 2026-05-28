@@ -32,6 +32,7 @@ import banner from "@/public/images/content/banner.png";
 import logoIndustry from "@/public/images/content/bo-cong-thuong.png";
 import cartEmpty from "@/public/images/content/cartEmpty.png";
 import myOrderEmpty from "@/public/images/content/myOrderEmpty.png";
+import pointEmpty from "@/public/images/content/pointEmpty.png";
 import discount from "@/public/images/content/discount.png";
 import eggs from "@/public/images/content/eggs.png";
 import googlePlay from "@/public/images/content/google-play.png";
@@ -943,6 +944,7 @@ const appImages = {
     bgSky,
     cartEmpty,
     myOrderEmpty,
+    pointEmpty,
     bannr11,
     bannr14,
     iconShopping,
