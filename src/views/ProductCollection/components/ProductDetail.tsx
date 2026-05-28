@@ -299,11 +299,10 @@ const ProductDetail = (props: Props) => {
                 Chi tiết chương trình khuyến mãi
               </h3>
 
-              <div className="flex flex-col gap-2">
-                <p className="text-sm leading-5 text-[#737373]">
-                  {data.description}
-                </p>
-              </div>
+              <div 
+                className="text-sm leading-5 html-content"
+                dangerouslySetInnerHTML={{ __html: data.description }}
+              />
             </div>
           </div>
         )
