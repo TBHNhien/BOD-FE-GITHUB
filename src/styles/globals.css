@@ -451,3 +451,17 @@ a.btn-white-link:hover svg path {
 .grecaptcha-badge { 
   visibility: hidden; 
 }
+
+.notification-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.notification-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.notification-scroll::-webkit-scrollbar-thumb {
+  background: #cfcfcf;
+  border-radius: 999px;
+}
+.notification-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

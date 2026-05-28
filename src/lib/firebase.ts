@@ -5,6 +5,9 @@ import {
     isSupported,
     onMessage,
 } from "firebase/messaging";
+import { AppDispatch } from "@/redux/store/store";
+import { fetchNotificationsAsync } from "@/redux/store/slices/notification/notification.action";
+import { fetchNotificationCountAsync } from "@/redux/store/slices/notification/notification.action";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
@@ -17,7 +20,6 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-
 export async function requestNotificationPermission() {
     const supported = await isSupported();
 
@@ -62,16 +64,17 @@ export async function getFcmToken(){
     return token
 }
 
-export async function listenForegroundMessage() {
-    const supported = await isSupported();
+export async function listenForegroundMessage(
+  dispatch: AppDispatch,
+) {
+  const supported = await isSupported();
+  if (!supported) return undefined;
+  const messaging = getMessaging(app);
 
-    if (!supported) 
-        return;
-
-    const messaging = getMessaging(app);
-
-    onMessage(messaging, (payload) => {
-        console.log("Foreground message:", payload);
-    });
+  return onMessage(messaging, (payload) => {
+    console.log("Foreground message:", payload);
+    dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 }));
+    dispatch(fetchNotificationCountAsync());
+  });
 }
 
