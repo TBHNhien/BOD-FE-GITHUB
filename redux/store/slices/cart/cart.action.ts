@@ -683,6 +683,7 @@ export const checkOutAsync = createAsyncThunk <
         dispatch(setLoading(true));
         try {
             const state = getState();
+            const user = state.auth.user;
             let storeId: string | null = null;
             const { basketId, createdAt, delivery } = state.cart;
             const deliveryBuyNow = state.cart.cartBuyNow?.delivery;
@@ -694,10 +695,10 @@ export const checkOutAsync = createAsyncThunk <
             storeId = state.cart.storeId;
             const payload = {
                 customer: {
-                    phone: customer?.phone,
-                    fullname: customer?.fullName,
+                    phone: user?.phone || customer.phone,
+                    fullname: user?.fullName || customer.fullName,
                     address: address,
-                    email: customer?.email
+                    email: user?.email || customer.email
                 },
                 invoice: {
                     address: customer.companyAddress,
@@ -731,19 +732,19 @@ export const checkOutAsync = createAsyncThunk <
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
-            const payUrl = res?.data?.payment?.payUrl;
+            // const payUrl = res?.data?.payment?.payUrl;
 
-            if (!payUrl) {
-                if (isBuyCart) {
-                    await dispatch(clearCart());
-                    await dispatch(clearBuyNowItem());
-                    RemoveCart();
-                    RemoveCartByNow();
-                } else {
-                    await dispatch(clearBuyNowItem());
-                    RemoveCartByNow();
-                }
-            }
+            // if (!payUrl) {
+            //     if (isBuyCart) {
+            //         await dispatch(clearCart());
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCart();
+            //         RemoveCartByNow();
+            //     } else {
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCartByNow();
+            //     }
+            // }
             const qrCodeUrl = res?.data?.payment?.qrCodeUrl || null;
             dispatch(setQrCode(qrCodeUrl));
             return {

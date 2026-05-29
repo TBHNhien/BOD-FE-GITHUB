@@ -11,24 +11,85 @@ firebase.initializeApp({
 });
 
 const messaging = firebase.messaging();
+const getNotificationPath = (data={}) => {
+  if (data.type === undefined || data.type === null) return "/";
 
-messaging.onBackgroundMessage((payload) => {
-    const url = payload?.fcmOptions?.link || payload?.data?.url || payload?.data?.link || "/";
-    self.registration.showNotification(
-        payload.notification?.title || "Notification",
-        {
-            body: payload.notification?.body,
-            icon: "/favicon.ico",
-            data: {
-                url,
-            }
-        }
+  switch (data.type) {
+    case "Home":
+      return "/";
+    case "NewsDetail":
+      return "/news/";
+    case "OrderDetail":
+      return "/account?tab=orders&orderCode=";
+    case "RecurringOrderDetail":
+      return "/account?tab=recurring-order&orderId=";
+    case "ProductDetail":
+      return "/product/";
+    case "VoucherDetail":
+      return "/account?tab=voucher";
+    case "PromotionDetail":
+      return "/product-collection/";
+    case "PointsHistory":
+      return "/account?tab=points";
+    // case DeepLinkType.Other:
+    // case "/":
+    default:
+      return "/";
+  }
+};
+
+const getNotificationLink = (data={}) => {
+  const basePath = getNotificationPath(data);
+  if (!data.code) {
+    return basePath;
+  }
+
+  if (basePath === "/") {
+    return basePath;
+  }
+
+  if (basePath.endsWith("=") || basePath.endsWith("/")) {
+    return `${basePath}${data.code}`;
+  }
+  return basePath.includes("?") ? `${basePath}&code=${data.code}` : `${basePath}/${data.code}`;
+};
+
+// messaging.onBackgroundMessage((payload) => {
+//   const url = payload?.fcmOptions?.link || payload?.data?.url || payload?.data?.link || "/";   
+//   self.registration.showNotification(
+//     payload.notification?.title || "Notification",
+//     {
+//       body: payload.notification?.body,
+//       icon: "/favicon.ico",
+//       data: {
+//         url,
+//       }
+//     }
+//   );
+// });
+self.addEventListener('push', (event) => {
+    const payload = event.data ? event.data.json() : {};
+    const title = payload.notification?.title || "Thông báo mới";
+
+    const notificationOptions = {
+        body: payload.notification?.body || "",
+        icon: "/favicon.ico",
+        image: payload.notification?.image || null, 
+        data: {
+            type: payload.data?.type || null,
+            code: payload.data?.code || null,
+            detailedContent: payload.data?.detailedContent || null
+        } 
+    };
+    event.waitUntil(
+        self.registration.showNotification(title, notificationOptions)
     );
 });
 
-self.addEventListener("notificationClick", (event) => {
+self.addEventListener("notificationclick", (event) => {
     event.notification.close();
-    const url = event.notification.data?.url || "/";
+    const data = event.notification.data || {}
+    const url = getNotificationLink(data);
     event.waitUntil(
         clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
             for (const client of clientList) {

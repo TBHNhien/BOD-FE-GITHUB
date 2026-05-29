@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper as SwiperType } from 'swiper'
@@ -11,7 +11,7 @@ import 'swiper/css/free-mode'
 import { appImages } from '@/constants/appInfo'
 import { PromotionDetail, PromotionProduct } from '@/interface/promotion'
 import { ArrowLeft, ArrowRight, Calendar, ChevronRight, Tags, Gift, Check } from 'lucide-react'
-import { formatDate, formatPrice } from '@/lib/helper'
+import { animateFlyToCart, formatDate, formatPrice } from '@/lib/helper'
 import { Button } from '@/components/ui/button'
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import PromotionDescription from './PromotionDescription'
@@ -36,6 +36,7 @@ const ProductDetail = (props: Props) => {
   const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
   const router = useRouter();
   const [isBuyNow, setIsBuyNow] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
 
   const notes = data?.specifications?.reduce((acc: string[], spec: any) => {
@@ -62,11 +63,15 @@ const ProductDetail = (props: Props) => {
     
     const isOutOfStock = selectedProduct.stockQuantity <= 0;
     if (isOutOfStock) return;
+    const cartRef = (window as any).__cartRef;
 
     try {
       await dispatch(addOrUpdateCartAsync({ productId: selectedProduct.id, quantity })).unwrap();
 
       showCustomToast({ message: 'Thêm giỏ hàng thành công', type: 'success' });
+      if (imgRef.current && cartRef?.current) {
+        animateFlyToCart(imgRef.current, cartRef.current);
+      }
     } catch (error: any) {
       showCustomToast({
         message: error || 'Thêm giỏ hàng thất bại',
@@ -100,6 +105,7 @@ const ProductDetail = (props: Props) => {
       <div className="rounded-[8px] bg-[#FFFFFF] p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-6">
         <div className="flex flex-col md:gap-8 gap-4 lg:flex-row">
           <img
+            ref={imgRef}
             src={data.images.destopUrl[0]}
             alt="img-product"
             className="w-full rounded-[8px] object-cover lg:h-[500px] lg:w-[500px]"

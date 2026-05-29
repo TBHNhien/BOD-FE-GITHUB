@@ -6,15 +6,15 @@ import OTPInput from '@/components/ui/otp-input'
 import { formatVnPhoneToE164 } from '@/lib/utils'
 
 interface Props {
-  phone: string
-  error?: string
-  onVerify: (otp: string) => void
-  onResend?: () => void
-  onSwitchLogin?: () => void
-  onBack?: () => void
-  onClearError?: () => void
+    phone: string
+    error?: string
+    onVerify: (otp: string) => void
+    onResend?: () => Promise<void> | void
+    onSwitchLogin?: () => void
+    onBack?: () => void
+    onClearError?: () => void
+    resendLoading?: boolean
 }
-
 export default function ForgotPasswordOtpStep({
   phone,
   error,
@@ -22,7 +22,8 @@ export default function ForgotPasswordOtpStep({
   onResend,
   onSwitchLogin,
   onBack,
-  onClearError 
+  onClearError,
+  resendLoading = false,
 }: Props) {
   const [otp, setOtp] = useState('')
   const [timeLeft, setTimeLeft] = useState(59)
@@ -41,9 +42,18 @@ export default function ForgotPasswordOtpStep({
     onClearError?.();
   }
 
-  const handleResend = () => {
-    setTimeLeft(59)
-    onResend?.()
+  const handleResend = async () => {
+    if (resendLoading) 
+      return
+
+    try {
+      await onResend?.()
+      setTimeLeft(59)
+      setOtp('')
+      onClearError?.()
+    } catch(e) {
+      console.log(e)
+    }
   }
 
   const handleSubmit = () => {
@@ -85,8 +95,13 @@ export default function ForgotPasswordOtpStep({
               </span>
             </>
           ) : (
-            <button onClick={handleResend} className="font-bold text-[#EB5E25]">
-              Gửi lại mã
+           <button
+              type="button"
+              onClick={handleResend}
+              disabled={resendLoading}
+              className="font-bold text-[#EB5E25] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {resendLoading ? 'Đang gửi...' : 'Gửi lại mã'}
             </button>
           )}
         </p>
