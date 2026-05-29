@@ -16,6 +16,24 @@ import { markAsRead as markAsReadNotification } from '../service/notification.se
 import { Loader } from '@/components/loading/loading';
 import { formatTimeAgo } from '@/lib/helper';
 import { getNotificationLink } from '../helper/notification';
+import BackToTop from '@/components/common/BackToTop';
+const NotificationSkeleton = () => {
+  return (
+    <div className="flex items-start gap-3 px-4 py-3 border-b border-[#E5E5E5] animate-pulse">
+      <div className="relative shrink-0">
+        <div className="w-[50px] h-[50px] bg-gray-200 rounded-lg" />
+      </div>
+      <div className="flex-1 min-w-0 self-center">
+        <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
+        <div className="h-3 bg-gray-200 rounded w-3/4 mb-1" />
+        <div className="flex gap-2 items-center mt-2">
+          <div className="w-3.5 h-3.5 bg-gray-200 rounded-full" />
+          <div className="h-3 bg-gray-200 rounded w-16" />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const NotificationList = () => {
   const [activeTab, setActiveTab] = useState<"all" | "read" | "unread">("all");
@@ -181,44 +199,71 @@ const NotificationList = () => {
                 <Loader />
               </div>
             ) : visibleNotifications.length > 0 ? (
-              visibleNotifications.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => handleDetail(item)}
-                  className={`flex items-start gap-3 px-4 py-3 transition-all duration-200 cursor-pointer relative hover:bg-[#FFF8F5] border-b border-[#E5E5E5]`}>
-                  <div className="relative shrink-0">
-                    <div className="relative">
-                      <Image
-                        src={item?.imageUrl !== "" ? item.imageUrl : appImages.logoMebiFarm}
-                        width={50}
-                        height={50}
-                        alt='notification'
-                        className="rounded-lg"
-                      />
-                    </div>
-                  </div>
+              <>
+                <AnimatePresence initial={false}>
+                  {visibleNotifications.map((item) => (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div
+                        onClick={() => handleDetail(item)}
+                        className={`flex items-start max-h-[90px] gap-3 px-4 py-3 transition-all duration-200 cursor-pointer relative hover:bg-[#FFF8F5] border-b border-[#E5E5E5]`}
+                      >
+                        <div className="relative shrink-0">
+                          <div className="relative h-[50px] rounded-lg overflow-hidden">
+                            <Image
+                              src={item?.imageUrl !== "" ? item.imageUrl : appImages.logoMebiFarm}
+                              width={50}
+                              height={50}
+                              alt='notification'
+                              className="rounded-lg object-cover"
+                            />
+                          </div>
+                        </div>
 
-                  <div className="flex-1 min-w-0 self-center">
-                    <div>
-                      <p className="text-base text-[#0A0A0A] leading-snug">{item.title ? <strong className="font-bold mr-1">{item.title}</strong> : null}</p>
-                      <p className="text-sm text-[#0A0A0A] leading-snug">{item.description}</p>
-                    </div>
-                    <div className='flex gap-2 items-center mt-1'>
-                      <Clock
-                        size={13}
-                        className='text-[#EB5E25]'
-                      />
-                      <span className={`text-xs font-semibold  block ${!item.read ? "text-[#EB5E25]" : "text-gray-500"}`}>
-                        {item.sendTime ? formatTimeAgo(item.sendTime): formatTimeAgo(item.createdTime)}
-                      </span>
-                    </div>
-                  </div>
+                        <div className="flex-1 min-w-0 self-center">
+                          <div>
+                            <p className="text-base text-[#0A0A0A] leading-snug">{item.title ? <strong className="font-bold mr-1">{item.title}</strong> : null}</p>
+                            <p className="text-sm text-[#0A0A0A] leading-snug">{item.description}</p>
+                          </div>
+                          <div className='flex gap-2 items-center mt-1'>
+                            <Clock
+                              size={13}
+                              className='text-[#EB5E25]'
+                            />
+                            <span className={`text-xs font-semibold  block ${!item.read ? "text-[#EB5E25]" : "text-gray-500"}`}>
+                              {item.sendTime ? formatTimeAgo(item.sendTime): formatTimeAgo(item.createdTime)}
+                            </span>
+                          </div>
+                        </div>
 
-                  {!item.read && (
-                    <div className="w-2 h-2 rounded-full bg-[#EB5E25] shrink-0 shadow-sm" />
+                        {!item.read && (
+                          <div className="w-2 h-2 rounded-full bg-[#EB5E25] shrink-0 shadow-sm" />
+                        )}
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+                <AnimatePresence>
+                  {isLoadingMore && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className="overflow-hidden flex flex-col"
+                    >
+                      {[1, 2, 3].map((i) => (
+                        <NotificationSkeleton key={`skeleton-${i}`} />
+                      ))}
+                    </motion.div>
                   )}
-                </div>
-              ))
+                </AnimatePresence>
+              </>
             ) : (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <div className="w-16 h-16 rounded-full bg-[#FFF8F5] border border-[#FDDDC9] flex items-center justify-center text-[#EB5E25] mb-4 shadow-sm">
@@ -236,14 +281,8 @@ const NotificationList = () => {
         </div>
         </motion.div>
       </AnimatePresence>
-      <div ref={loadMoreRef} className="h-8 flex items-center justify-center">
-        {isLoadingMore && !loading && (
-          <span className="text-sm font-semibold text-[#EB5E25]">
-            Đang tải thêm...
-          </span>
-        )}
-      </div>
-      
+      <div ref={loadMoreRef} className="h-4" />
+      <BackToTop />
     </div>
   )
 }
