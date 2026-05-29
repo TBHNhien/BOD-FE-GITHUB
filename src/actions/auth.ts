@@ -86,6 +86,15 @@ class AuthenticationApi {
         const url = `${ApiRouters.COOKIE}`;
         return await callApi(url, undefined, 'delete');
     }
+    fcmToken = async(payload: {
+        deviceId: string,
+        deviceName: string,
+        phoneNumber: string,
+        token: string
+    }) => {
+        const url = `${ApiRouters.FCM_TOKEN}`;
+        return await callApi(url, payload, 'post');
+    }
 }
 const authenticationapi = new AuthenticationApi();
 export default authenticationapi;

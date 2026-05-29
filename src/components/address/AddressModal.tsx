@@ -343,7 +343,7 @@ export default function AddressModal(props: Props) {
         } catch (error: any) {
             if (error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR) {
                 showCustomToast({
-                    message: error?.errors?.[0]?.message,
+                    message: "Số lượng địa tối đa 5 địa chỉ.",
                     type: "error",
                 });
             } else {

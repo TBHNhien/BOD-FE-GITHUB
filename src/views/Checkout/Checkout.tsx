@@ -12,7 +12,6 @@ import AddressModal from '@/components/address/AddressModal';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
-import PaymentModal from '@/components/modal/paymentModal';
 import PaymentMethodList from '@/components/payment/PaymentMethodList';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import Transport from '@/components/transport/Transport';
@@ -78,9 +77,6 @@ const Checkout = () => {
   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [urlLink, setUrlLink] = useState('');
-  const [orderCode, setOrderCode] = useState('');
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
@@ -193,30 +189,6 @@ const Checkout = () => {
     autoAppliedTransportRef.current = false;
   }, [resolvedAddress, typePurchase]);
 
-  useEffect(() => {
-    if (autoAppliedTransportRef.current) 
-      return;
-    if (!resolvedAddress) 
-      return;
-    if (!currentProducts.length) 
-      return;
-    if (!transportData.length) 
-      return;
-    if (currentData?.delivery?.deliveryMethodId) 
-      return;
-
-    const defaultTransport = getDefaultTransport(transportData);
-    if (!defaultTransport) 
-      return;
-
-    autoAppliedTransportRef.current = true;
-    void handleSelectTransport(defaultTransport);
-  }, [
-    resolvedAddress,
-    currentProducts.length,
-    transportData,
-    currentData?.delivery?.deliveryMethodId,
-  ]);
 
   const summary = useMemo(() => {
     const subtotal = currentProducts.reduce((sum, item) => {
@@ -340,10 +312,14 @@ const Checkout = () => {
     }
 
     try {
+      const lat = user ? user?.defaultAddress.lat : addressTamp?.lat
+      const long = user ? user?.defaultAddress.long : addressTamp?.long
       const res = await dispatch(
         applyDeliveryAsync({
           address: resolvedAddress,
           deliveryId: item.id,
+          latitude: lat,
+          longitude: long,
         })
       ).unwrap();
 
@@ -414,6 +390,8 @@ const Checkout = () => {
   };
 
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
+    if (loadingPayment || loading) return;
+
     const nextData = !formValues.isTaxCodeVerified
       ? await reCheckInvoiceInfo(formValues)
       : formValues;
@@ -453,6 +431,7 @@ const Checkout = () => {
     }
 
     setLoadingPayment(true);
+    let isRedirectingExternal = false;
 
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
@@ -469,16 +448,12 @@ const Checkout = () => {
         })
       ).unwrap();
       if (res?.success) {
-        setShowLoader(true)
-        if(user){
-          router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+        if (res.payUrl) {
+          isRedirectingExternal = true;
+          window.location.href = res.payUrl;
           return;
-        } 
-        router.push(`/tracking-order?orderCode=${res.orderCode}`);
-        
-        // setShowPaymentModal(true);
-        // setUrlLink(res.urlCode || '');
-        // setOrderCode(res.orderCode || '');
+        }
+        setShowLoader(true)
       }
     } catch (error: any) {
       console.log(error);
@@ -487,42 +462,11 @@ const Checkout = () => {
         type: 'error',
       });
     } finally {
-      setShowLoader(false)
-      setLoadingPayment(false);
+      if (!isRedirectingExternal) {
+        setShowLoader(false)
+        setLoadingPayment(false);
+      }
     }
-  };
-
-  const handlePaymentAsync = async () => {
-    await form.handleSubmit(async () => {
-      if (!resolvedAddress) {
-        showCustomToast({
-          message: 'Vui lòng thêm địa chỉ',
-          type: 'error',
-        });
-        return;
-      }
-
-      if (!selectedTransport) {
-        showCustomToast({
-          message: 'Vui lòng chọn đơn vị vận chuyển',
-          type: 'error',
-        });
-        return;
-      }
-
-      const paymentMethod = paymentData.find((item) => item.code?.toUpperCase() === selectedPayment?.toUpperCase());
-
-      if (!paymentMethod) {
-        showCustomToast({
-          message: 'Vui lòng chọn hình thức thanh toán',
-          type: 'error',
-        });
-        return;
-      }
-      const price = isBuyNow ? cartBuyNow.finalPrice : finalPrice;
-      setUrlLink(`https://img.vietqr.io/image/ICB-112807788888-compact2.png?amount=${price}&addInfo=Thanh+toan+don+hang+Mebifarm&accountName=CONG+TY+CO+PHAN+MEBI+FARM`);
-      setShowPaymentModal(true);
-    })();
   };
 
   const closeVoucherModal = () => setIsVoucherOpen(false);
@@ -759,7 +703,7 @@ const Checkout = () => {
                       loading={loadingPayment}
                       isCheckout
                       summary={summary}
-                      onCheckout={handlePaymentAsync}
+                      onCheckout={form.handleSubmit(onSubmitCheckout)}
                     />
                   </div>
                 </div>
@@ -822,7 +766,7 @@ const Checkout = () => {
                     loading={loadingPayment}
                     isCheckout
                     summary={summary}
-                    onCheckout={handlePaymentAsync}
+                    onCheckout={form.handleSubmit(onSubmitCheckout)}
                   />
                 </div>
               </div>
@@ -830,7 +774,7 @@ const Checkout = () => {
           </div>
         </form>
       </Form>
-      <SpinLoader visible={showLoader} text="Mebifarm" />
+      <SpinLoader visible={showLoader || loadingPayment} text="Mebifarm" />
       <Transport
         isOpen={openTransport}
         methods={transportData}
@@ -863,13 +807,6 @@ const Checkout = () => {
         onBack={handleBackToVoucherList}
       />
 
-      <PaymentModal
-        isOpen={showPaymentModal}
-        loading={loadingPayment}
-        urlLink={urlLink}
-        onPayment={form.handleSubmit(onSubmitCheckout)}
-        onClose={() => setShowPaymentModal(false)}
-      />
     </>
   );
 };

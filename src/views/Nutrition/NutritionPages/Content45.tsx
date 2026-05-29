@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { useTranslations } from 'next-intl'
 
 import { getRandomBlogs } from '@/lib/helper'
 import NewsContainer from '@/components/news/NewsContainer'
@@ -11,6 +12,9 @@ import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content45 = () => {
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
+  const t = useTranslations('blogs_nutrition.blog_45')
+  const tMonths = useTranslations('months')
+
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 45)
     setSuggestedBlogs(randomData)
@@ -27,7 +31,7 @@ const Content45 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Trứng gà có giàu sắt không? Lợi ích của trứng gà đối với người thiếu sắt
+            {t('title')}
           </h1>
 
           <div className="flex items-center gap-2 md:gap-4">
@@ -40,7 +44,7 @@ const Content45 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 12 17, 2025
+                {tMonths('m12')} 17, 2025
               </span>
             </div>
 
@@ -62,44 +66,35 @@ const Content45 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sắt thường gợi nhắc đến thịt đỏ hay các loại rau xanh đậm, nhưng
-              thực tế trứng gà cũng là một nguồn cung cấp tự nhiên, dễ tìm, dễ
-              chế biến và phù hợp với hầu hết mọi gia đình.
+              {t('p_1')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Việc bổ sung trứng gà đúng cách mỗi ngày có thể giúp hỗ trợ nhu
-              cầu sắt và duy trì năng lượng cho cơ thể.
+              {t('p_2')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vì sao sắt quan trọng với cơ thể?
+              {t('h2_1')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Sắt là khoáng chất thiết yếu, cần được bổ sung đều đặn thông qua
-              chế độ ăn uống hằng ngày. Khoáng chất này tham gia vào nhiều chức
-              năng quan trọng như vận chuyển oxy trong máu, dự trữ oxy trong cơ
-              bắp, hỗ trợ sản xuất năng lượng và tăng cường hệ miễn dịch.
+              {t('p_3')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Ngoài ra, sắt còn đóng vai trò trong quá trình tăng trưởng và góp
-              phần duy trì sức khỏe tinh thần ổn định.
+              {t('p_4')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi cơ thể không được cung cấp đủ sắt, bạn có thể cảm thấy mệt
-              mỏi kéo dài, suy nhược, chóng mặt, tay chân lạnh hoặc khó tập
-              trung trong sinh hoạt hằng ngày.
+              {t('p_5')}
             </p>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri1Container45}
-                alt="Trứng gà có bao nhiêu sắt? Bí quyết bổ sung sắt tự nhiên mỗi ngày - Hình 1"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -109,75 +104,61 @@ const Content45 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Trứng gà chứa bao nhiêu sắt?
+              {t('h2_2')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Theo các nghiên cứu dinh dưỡng, một khẩu phần gồm 2 quả trứng gà
-              khoảng 60g mỗi quả cung cấp khoảng 1,7mg sắt.
+              {t('p_6')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Lượng này tương đương khoảng 14% nhu cầu sắt khuyến nghị cho
-              người trưởng thành và gần 18% đối với trẻ em từ 9 đến 13 tuổi.
+              {t('p_7')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Phần lớn lượng sắt trong trứng tập trung ở lòng đỏ, nơi chứa
-              nhiều dưỡng chất quan trọng.
+              {t('p_8')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà đặc biệt ở chỗ chứa cả hai dạng sắt là sắt heme và sắt
-              non-heme, giúp trở thành thực phẩm bổ sung sắt linh hoạt trong
-              chế độ ăn hằng ngày.
+              {t('p_9')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Khả năng hấp thu sắt từ trứng gà
+              {t('h2_3')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khoảng 3 đến 4% lượng sắt trong trứng được cơ thể hấp thu, đây là
-              mức phổ biến đối với nhiều thực phẩm chứa sắt.
+              {t('p_10')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Nguyên nhân là do lòng đỏ trứng chứa một hợp chất tự nhiên làm
-              giảm phần nào khả năng hấp thu sắt. Tuy nhiên điều này không làm
-              giảm giá trị dinh dưỡng của trứng.
+              {t('p_11')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bạn hoàn toàn có thể tăng khả năng hấp thu sắt từ trứng bằng cách
-              kết hợp trứng với thực phẩm giàu vitamin C như cà chua, ớt
-              chuông, rau xanh hoặc nước cam.
+              {t('p_12')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Đối tượng nên được bổ sung trứng gà mỗi ngày
+              {t('h2_4')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng gà là lựa chọn phù hợp cho nhiều đối tượng như người thường
-              xuyên mệt mỏi, người ăn uống không đều, phụ nữ, trẻ em trong độ
-              tuổi phát triển hoặc những người muốn duy trì chế độ ăn cân bằng.
+              {t('p_13')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Với ưu điểm dễ chế biến, giá trị dinh dưỡng cao và dễ kết hợp
-              cùng nhiều thực phẩm khác, trứng gà giúp bổ sung sắt một cách tự
-              nhiên, an toàn và tiện lợi.
+              {t('p_14')}
             </p>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri2Container45}
-                alt="Trứng gà có bao nhiêu sắt? Bí quyết bổ sung sắt tự nhiên mỗi ngày - Hình 2"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -187,50 +168,39 @@ const Content45 = () => {
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Trứng gà – thực phẩm bổ sung sắt dễ áp dụng mỗi ngày
+              {t('h2_5')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bên cạnh sắt, trứng gà còn cung cấp protein chất lượng cao,
-              omega-3, chất chống oxy hóa cùng nhiều vitamin và khoáng chất
-              thiết yếu.
+              {t('p_15')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi được sử dụng trong chế độ ăn đa dạng, kết hợp với rau xanh,
-              trái cây và ngũ cốc nguyên hạt, trứng gà không chỉ hỗ trợ bổ sung
-              sắt mà còn góp phần nâng cao sức khỏe tổng thể cho cả gia đình.
+              {t('p_16')}
             </p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
+              {t('h2_6')}
             </h2>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Bổ sung sắt đúng cách mỗi ngày không cần quá phức tạp. Chỉ với
-              trứng gà chất lượng, dễ chế biến và giàu dưỡng chất, cả gia đình
-              đã có thể chủ động chăm sóc sức khỏe một cách tự nhiên và bền
-              vững.
+              {t('p_17')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Đặc biệt, việc lựa chọn trứng có nguồn gốc rõ ràng, được kiểm
-              soát chất lượng nghiêm ngặt sẽ giúp tối ưu giá trị dinh dưỡng và
-              sự an tâm khi sử dụng lâu dài.
+              {t('p_18')}
             </p>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Pinky Egg của Mebi Farm được tuyển chọn kỹ lưỡng, sản xuất theo
-              quy trình an toàn, giữ trọn giá trị dinh dưỡng tự nhiên của trứng
-              gà từ sắt, protein đến các vi chất thiết yếu.
+              {t('p_19')}
             </p>
 
             <div className="flex w-full justify-center overflow-hidden rounded-lg">
               <Image
                 src={appImages.nutri3Container45}
-                alt="Trứng gà có bao nhiêu sắt? Bí quyết bổ sung sắt tự nhiên mỗi ngày - Hình 3"
+                alt={t('title')}
                 priority
                 width={576}
                 height={324}
@@ -238,9 +208,7 @@ const Content45 = () => {
             </div>
 
             <p className="text-sm leading-5 md:text-base md:leading-6">
-              Hãy để Pinky Egg – Mebi Farm đồng hành cùng bữa ăn mỗi ngày, giúp
-              bạn chăm sóc sức khỏe cho cả gia đình một cách đơn giản, an toàn
-              và bền vững.
+              {t('p_20')}
             </p>
           </div>
         </div>

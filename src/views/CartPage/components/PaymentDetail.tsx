@@ -98,6 +98,7 @@ const PaymentDetail = (props: Props) => {
 
                 {isCheckout ? (
                     <Button
+                        type="button"
                         className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] h-[32px] md:h-[40px] px-4 text-xs font-normal text-[#FAFAFA] shadow-sm hover:bg-[#EB5E25]'
                         disabled={loading}
                         loading={loading}
@@ -109,10 +110,9 @@ const PaymentDetail = (props: Props) => {
                     <Button
                         className='btn-hover-glow flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#EB5E25] h-[32px] md:h-[40px] py-2 text-xs font-normal text-[#FAFAFA] shadow-sm hover:bg-[#EB5E25]'
                         disabled={loading}
+                        onClick={onCheckout}
                     >
-                        <Link href='/checkout' className='w-full'>
                         {paymentText}
-                        </Link>
                     </Button>
                 )}
 

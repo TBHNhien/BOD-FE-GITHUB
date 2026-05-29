@@ -29,6 +29,11 @@ class BasketAPI {
         const url = `${ApiRouters.PAYMENTS.CHECKOUT}`;
         return await callApi(url, payload, "post");
     }
+    paymentStatus = async(orderCode: string, token: string) => {
+        const url = `${ApiRouters.PAYMENTS.STATUS}/${orderCode}`;
+
+        return await callApi(url, {token}, "get");
+    }
 }
 
 const basket = new BasketAPI();

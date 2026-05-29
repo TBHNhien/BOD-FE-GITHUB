@@ -94,6 +94,11 @@ import Content85 from '@/views/Nutrition/NutritionPages/Content85'
 import Content86 from '@/views/Nutrition/NutritionPages/Content86'
 import Content87 from '@/views/Nutrition/NutritionPages/Content87'
 import Content91 from '@/views/Nutrition/NutritionPages/Content91'
+import Content92 from '@/views/Nutrition/NutritionPages/Content92'
+import Content93 from '@/views/Nutrition/NutritionPages/Content93'
+import Content94 from '@/views/Nutrition/NutritionPages/Content94'
+import Content95 from '@/views/Nutrition/NutritionPages/Content95'
+import Content96 from '@/views/Nutrition/NutritionPages/Content96'
 
 type PageProps = {
   params: {
@@ -1345,6 +1350,84 @@ const routeConfig: Record<string, RouteItem> = {
       ],
     },
   },
+  'cach-lam-pizza-trung-pinky-egg-don-gian-tai-nha': {
+    component: Content92,
+    seo: {
+      title: 'Pizza làm từ trứng Pinky Egg - Món ăn mới lạ, đủ chất và cực bắt mắt',
+      description: 'Pizza trứng Pinky Egg - món ăn sáng tạo với nền trứng vàng óng, topping rau củ và phô mai tan chảy. Khám phá cách làm pizza trứng đơn giản, nhanh gọn tại nhà.',
+      keywords: [
+        'pizza trứng',
+        'cách làm pizza trứng',
+        'pizza trứng pinky egg',
+        'món ăn mới lạ từ trứng',
+        'trứng gà pinky egg',
+        'món ăn đơn giản tại nhà',
+      ],
+    },
+  },
+  'trung-nuong-pinky-egg-thom-beo-de-lam': {
+    component: Content93,
+    seo: {
+      title: 'Trứng nướng Pinky Egg - Món ăn lạ miệng, thơm béo và dễ làm tại nhà',
+      description: 'Trứng nướng Pinky Egg với kết cấu dẻo mềm, thơm nhẹ và lòng đỏ vàng ươm hấp dẫn. Khám phá cách làm trứng nướng độc đáo, đơn giản tại nhà để đổi vị thực đơn hằng ngày.',
+      keywords: [
+        'trứng nướng',
+        'cách làm trứng nướng',
+        'trứng nướng pinky egg',
+        'món ăn lạ từ trứng',
+        'trứng gà pinky egg',
+        'món ăn đơn giản tại nhà',
+      ],
+    },
+  },
+  'trung-ga-nuong-chen-pinky-egg-thom-ngon-hap-dan': {
+    component: Content94,
+    seo: {
+      title: 'Trứng gà nướng chén Pinky Egg - Món ăn vặt nóng hổi, béo thơm cực cuốn',
+      description: 'Trứng gà nướng chén Pinky Egg béo ngậy, thơm lừng và nóng hổi. Tìm hiểu công thức làm món ăn vặt cực cuốn này với trứng sạch Pinky Egg ngay tại nhà.',
+      keywords: [
+        'trứng nướng chén',
+        'trứng gà nướng chén',
+        'cách làm trứng nướng chén',
+        'trứng nướng chén pinky egg',
+        'món ăn vặt từ trứng',
+        'trứng gà pinky egg',
+        'món ngon dễ làm tại nhà',
+      ],
+    },
+  },
+  'vi-sao-an-trung-giup-no-lau-hon': {
+    component: Content95,
+    seo: {
+      title: 'Vì sao ăn trứng thường giúp no lâu và ít thèm ăn hơn?',
+      description: 'Tìm hiểu lý do khoa học giúp trứng gà trở thành thực phẩm vàng hỗ trợ cảm giác no lâu, ổn định năng lượng và giảm cảm giác thèm ăn vặt giữa ngày.',
+      keywords: [
+        'ăn trứng no lâu',
+        'giảm thèm ăn bằng trứng',
+        'protein trong trứng',
+        'chất lượng trứng gà',
+        'trứng gà pinky egg',
+        'thực đơn eat clean',
+        'ăn kiêng giảm cân',
+      ],
+    },
+  },
+  'an-nhieu-trung-co-nong-khong': {
+    component: Content96,
+    seo: {
+      title: 'Ăn nhiều trứng có nóng không? Hiểu đúng để ăn trứng an tâm hơn mỗi ngày',
+      description: '“Ăn nhiều trứng bị nóng” là quan niệm khá quen thuộc. Tìm hiểu cơ chế khoa học thực sự để an tâm bổ sung trứng vào thực đơn cân bằng dinh dưỡng mỗi ngày.',
+      keywords: [
+        'ăn trứng bị nóng',
+        'ăn trứng có nóng không',
+        'ăn nhiều trứng nóng không',
+        'dinh dưỡng trứng gà',
+        'trứng gà pinky egg',
+        'lối sống lành mạnh',
+        'chế độ ăn cân bằng',
+      ],
+    },
+  },
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -1361,7 +1444,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const pageUrl = `${siteConfig.url.base}/news/${params.slug}`
+  const pageUrl = `${siteConfig.url.base}/nutrition/${params.slug}`
   const { title, description, keywords = [], image = siteConfig.ogImage } = config.seo
 
   return {
