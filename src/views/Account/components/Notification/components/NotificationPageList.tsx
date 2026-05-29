@@ -16,6 +16,7 @@ import { markAsRead as markAsReadNotification } from '../service/notification.se
 import { Loader } from '@/components/loading/loading';
 import { formatTimeAgo } from '@/lib/helper';
 import { getNotificationLink } from '../helper/notification';
+import BackToTop from '@/components/common/BackToTop';
 const NotificationSkeleton = () => {
   return (
     <div className="flex items-start gap-3 px-4 py-3 border-b border-[#E5E5E5] animate-pulse">
@@ -281,7 +282,7 @@ const NotificationList = () => {
         </motion.div>
       </AnimatePresence>
       <div ref={loadMoreRef} className="h-4" />
-      
+      <BackToTop />
     </div>
   )
 }
