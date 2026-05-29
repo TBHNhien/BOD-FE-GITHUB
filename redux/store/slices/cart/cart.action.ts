@@ -731,19 +731,19 @@ export const checkOutAsync = createAsyncThunk <
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
-            const payUrl = res?.data?.payment?.payUrl;
+            // const payUrl = res?.data?.payment?.payUrl;
 
-            if (!payUrl) {
-                if (isBuyCart) {
-                    await dispatch(clearCart());
-                    await dispatch(clearBuyNowItem());
-                    RemoveCart();
-                    RemoveCartByNow();
-                } else {
-                    await dispatch(clearBuyNowItem());
-                    RemoveCartByNow();
-                }
-            }
+            // if (!payUrl) {
+            //     if (isBuyCart) {
+            //         await dispatch(clearCart());
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCart();
+            //         RemoveCartByNow();
+            //     } else {
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCartByNow();
+            //     }
+            // }
             const qrCodeUrl = res?.data?.payment?.qrCodeUrl || null;
             dispatch(setQrCode(qrCodeUrl));
             return {
