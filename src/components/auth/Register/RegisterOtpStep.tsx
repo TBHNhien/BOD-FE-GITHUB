@@ -8,20 +8,24 @@ import { useEffect, useState } from "react"
 interface Props {
     phone: string
     onVerify: (otp: string) => void
-    onResend?: () => void
+    onResend?: () => Promise<void> | void
     onSwitchLogin?: () => void
     error?: string
     onClearError?: () => void
+    resendLoading?: boolean
 }
 
-export default function RegisterOtpStep({
-    phone,
-    onVerify,
-    onResend,
-    onSwitchLogin,
-    error,
-    onClearError
-}: Props) {
+export default function RegisterOtpStep(props: Props) {
+    const {
+        phone,
+        onVerify,
+        onResend,
+        onSwitchLogin,
+        error,
+        resendLoading = false,
+        onClearError
+    } = props;
+
     const [otp, setOtp] = useState("")
     const [timeLeft, setTimeLeft] = useState(59)
     const [focus, setFocus] = useState(true)
@@ -89,8 +93,13 @@ export default function RegisterOtpStep({
                             </span>
                         </>
                     ) : (
-                        <button onClick={handleResend} className="font-bold text-[#EB5E25]">
-                            Gửi lại mã
+                        <button
+                            type="button"
+                            onClick={handleResend}
+                            disabled={resendLoading}
+                            className="font-bold text-[#EB5E25] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {resendLoading ? "Đang gửi..." : "Gửi lại mã"}
                         </button>
                     )}
                 </p>
