@@ -443,8 +443,8 @@ const OrderDetail = (props: Props) => {
                     </div>
                 </div>
 
-                <div className='w-full p-4 py-5 flex justify-center'>
-                    <Link href='/lien-he' className='text-[#EB5E25] text-sm leading-5 font-medium py-[10px]'>
+                <div className='w-full p-4 py-5'>
+                    <Link href='/lien-he' className='flex w-full justify-center rounded-[8px] border border-[#EB5E25] text-[#EB5E25] text-sm leading-5 font-medium py-[10px]'>
                         Liên hệ hỗ trợ
                     </Link>
                 </div>
