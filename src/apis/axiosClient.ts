@@ -57,74 +57,32 @@ axiosClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     const { response } = error;
+    if (response?.status === 401) {
+      return Promise.reject(response.data);
+    }
 
     if (response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
-        return new Promise(function (resolve, reject) {
+        return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
-        })
-          .then((token: string) => {
-            originalRequest.headers["Authorization"] = "Bearer " + token;
-            return axiosClient(originalRequest);
-          })
-          .catch((err) => {
-            return Promise.reject(err);
-          });
+        }).then((token: string) => {
+          originalRequest.headers.Authorization = `Bearer ${token}`;
+          return axiosClient(originalRequest);
+        });
       }
-
       originalRequest._retry = true;
       isRefreshing = true;
-
-      const getRefreshToken = () => {
-        const cookieToken = Cookies.get(MEBI_REFRESH_TOKEN);
-        if(cookieToken) return cookieToken;
-        if (typeof window !== 'undefined') {
-          const sessionToken = sessionStorage.getItem(MEBI_REFRESH_TOKEN);
-          return sessionToken || null;
-        }
-        return null;
-      }
-
-      const refreshToken = getRefreshToken();
-
-      if (!refreshToken) {
+      try {
+        throw response.data;
+      } catch (err) {
+        processQueue(err, null);
         Cookies.remove(MEBI_ACCESS_TOKEN);
         Cookies.remove(MEBI_REFRESH_TOKEN);
-        // getDispatch()(logOut(null))
-        return Promise.reject(error);
+        return Promise.reject(err);
+      } finally {
+        isRefreshing = false;
       }
-
-      // try {
-      //   const { data } = await axios.post(`${baseURL}/api/auth/token/refresh/`, {
-      //     refresh: refreshToken,
-      //   }, {
-      //     headers: {
-      //       "Content-Type": "application/json",
-      //       Accept: "application/json",
-      //     }
-      //   });
-
-      //   const newAccessToken = data.access;
-      //   Cookies.set(MEBI_ACCESS_TOKEN, newAccessToken, {
-      //     expires: 7,
-      //     path: "/",
-      //     secure: true,
-      //     sameSite: "Lax",
-      //   });
-
-      //   processQueue(null, newAccessToken);
-      //   originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-      //   return axiosClient(originalRequest);
-      // } catch (err) {
-      //   processQueue(err, null);
-      //   Cookies.remove(MEBI_ACCESS_TOKEN);
-      //   Cookies.remove(MEBI_REFRESH_TOKEN);
-      //   return Promise.reject(err);
-      // } finally {
-      //   isRefreshing = false;
-      // }
     }
-
     return Promise.reject(response ? response.data : "No response");
   }
 );

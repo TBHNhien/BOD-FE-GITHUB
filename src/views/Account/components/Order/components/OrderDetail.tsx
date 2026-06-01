@@ -22,6 +22,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomerInfoItem from './CustomerInfoItem';
 import ProductOrder from './ProductOrder';
+import Link from 'next/link';
 
 interface Props {
     showBackIcon?: boolean;
@@ -47,6 +48,9 @@ const OrderDetail = (props: Props) => {
     const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
     const paymentStatusFromUrl = useMemo(() => {
         return (searchParams.get('status') || '').toUpperCase();
+    }, [searchParams]);
+    const orderStatus = useMemo(() => {
+        return searchParams.get('status') || '';
     }, [searchParams]);
     const trackedPurchaseRef = useRef<string | null>(null);
     const handleCopy = async (code) => {
@@ -124,6 +128,7 @@ const OrderDetail = (props: Props) => {
     const voucherDiscount = Number(order?.voucher?.amount || 0);
     const shippingFee = Number(order?.shipping?.amount || 0);
     const finalTotal = subtotal - voucherDiscount + shippingFee;
+    const rewardPoints = order?.rewardPoints || 0;
     const isGuest = !order?.userId;
 
     const earnedPoint = calculateOrderPoint({
@@ -225,8 +230,16 @@ const OrderDetail = (props: Props) => {
                 <div className='w-full p-4 flex flex-col md:flex-row justify-between border-b border-[#E5E5E5]'>
                     {showBackIcon && (
                         <div className='flex items-center gap-5'>
-                            {/* <button className='w-6 h-6' onClick={() => router.push('/account?tab=orders')}> */}
-                            <button className='w-6 h-6' onClick={() => router.back()}>
+                            <button 
+                                className='w-6 h-6' 
+                                onClick={() => {
+                                    if (orderStatus) {
+                                        router.push(`/account?tab=orders&status=${orderStatus}`);
+                                    } else {
+                                        router.push('/account?tab=orders');
+                                    }
+                                }}
+                            >
                                 <Image 
                                     src={appImages.backButton}
                                     alt='icon-back'
@@ -317,14 +330,14 @@ const OrderDetail = (props: Props) => {
                     )
                 }
 
-                <div className='w-full flex flex-col md:flex-row gap-4 p-4 justify-between'>
-                    <div className='w-full md:w-[50%] rounded-[12px] min-h-[177px] p-4 md:p-5 flex flex-col justify-between border border-[#E5E5E5] h-full'>
+                <div className='w-full flex flex-col md:flex-row items-stretch gap-4 p-4 justify-between'>
+                    <div className='w-full gap-3 md:w-[50%] flex-1 rounded-[12px] p-4 md:p-5 flex flex-col justify-start border border-[#E5E5E5]'>
                         <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
                         <CustomerInfoItem icon={appImages.userCart} text={order.shipping.fullName} />
                         <CustomerInfoItem icon={appImages.phoneCart} text={formatPhoneNumber(order.shipping.phone)} />
                         <CustomerInfoItem icon={appImages.mapCart} text={order.shipping.address} />
                     </div>
-                    <div className='w-full md:w-[50%] rounded-[12px] p-4 md:p-5 md:min-h-[177px] flex flex-col gap-3 border border-[#E5E5E5] h-full'>
+                    <div className='w-full md:w-[50%] flex-1 rounded-[12px] p-4 md:p-5 flex flex-col gap-3 border border-[#E5E5E5]'>
                         <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thanh toán</h3>
                         <div className='flex items-center gap-3'>
                             <div className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] rounded-[8px] shrink-0 bg-white">
@@ -345,6 +358,28 @@ const OrderDetail = (props: Props) => {
                         </div> */}
                     </div>
                 </div>
+
+                {order.invoice && (order.invoice.companyName || order.invoice.taxCode || order.invoice.email || order.invoice.address) && (
+                    <div className="flex w-full mb-4 flex-col justify-between px-4 md:flex-row">
+                        <div className="flex h-full min-h-[153px] w-full flex-col justify-between rounded-[8px] border border-[#E5E5E5] overflow-hidden">
+                            <h3 className="text-lg font-bold text-white py-3 px-4 text-center bg-[#EB5E25]">Hóa đơn đỏ</h3>
+                            <div className="flex flex-col gap-2 text-base text-[#0A0A0A] p-4">
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] text-left w-[100px] shrink-0">Tên công ty:</span> <span className='text-right'>{order.invoice.companyName ? order.invoice.companyName : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px] shrink-0">Mã số thuế:</span> <span className='text-right break-all'>{order.invoice.taxCode ? order.invoice.taxCode : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px]">Email:</span> <span className='text-right'>{order.invoice.email ? order.invoice.email : "--"}</span>
+                            </p>
+                            <p className='flex justify-between'>
+                                <span className="text-[#737373] w-[100px]">Địa chỉ:</span> <span className='text-right'>{order.invoice.address ? order.invoice.address : "--"}</span>
+                            </p>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 <div className='w-full p-4'>
                     <div className='w-full rounded-[8px] flex border border-[#E5E5E5] flex-col'>
@@ -399,13 +434,19 @@ const OrderDetail = (props: Props) => {
                                                 alt='lllustrations'
                                                 className='w-4 h-4'
                                             />
-                                            <p className='text-sm md:text-base font-bold text-[#EB5E25]'>{earnedPoint} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
+                                            <p className='text-sm md:text-base font-bold text-[#EB5E25]'>{rewardPoints} <span className='text-sm font-normal text-[#737373]'>điểm</span></p>
                                         </div>
                                     </div>
                                 )}
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className='w-full p-4 py-5'>
+                    <Link href='/lien-he' className='flex w-full justify-center rounded-[8px] border border-[#EB5E25] text-[#EB5E25] text-sm leading-5 font-medium py-[10px]'>
+                        Liên hệ hỗ trợ
+                    </Link>
                 </div>
             </div>
             <PaymentModal 

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { appImages } from '@/constants/appInfo'
 
 import { getRandomBlogs } from '@/lib/helper'
@@ -10,6 +11,8 @@ import NewsContainer from '@/components/news/NewsContainer'
 import { BlogItem, blogMockDataNutrition } from '../data'
 
 const Content91 = () => {
+  const t = useTranslations('blogs_nutrition.blog_91')
+  const tMonths = useTranslations('months')
   const [suggestedBlogs, setSuggestedBlogs] = useState<BlogItem[]>([])
   useEffect(() => {
     const randomData = getRandomBlogs(blogMockDataNutrition, 91)
@@ -26,8 +29,7 @@ const Content91 = () => {
       <div className="flex flex-col">
         <div className="flex flex-col gap-2 border-b border-[#EB5E25] px-3 py-4 md:gap-4 md:p-8">
           <h1 className="text-xl font-[700] leading-7 md:text-[32px] md:font-extrabold md:leading-10">
-            Cách làm trứng chiên nước mắm Pinky Egg - Món ngon đơn giản nhưng
-            cực hao cơm
+            {t('title')}
           </h1>
           <div className="flex items-center gap-2 md:gap-4">
             <div className="flex items-center gap-1">
@@ -39,7 +41,7 @@ const Content91 = () => {
                 className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
               />
               <span className="text-xs text-[#737373] md:text-sm">
-                Tháng 05 18, 2026
+                {tMonths('m5')} 18, 2026
               </span>
             </div>
             <div className="flex items-center gap-1">
@@ -58,130 +60,81 @@ const Content91 = () => {
         <div className="flex flex-col gap-4 p-4 text-justify md:gap-8 md:p-8">
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Intro */}
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Có những ngày chỉ cần một món ăn đơn giản nhưng đủ đậm đà là đã
-              khiến bữa cơm trở nên ngon miệng hơn rất nhiều. Trứng chiên nước
-              mắm là món quen thuộc được nhiều gia đình yêu thích nhờ cách làm
-              nhanh gọn, nguyên liệu đơn giản nhưng hương vị lại vô cùng bắt
-              cơm.
-            </p>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Những quả trứng vàng óng được chiên nhẹ bên ngoài, sau đó áo đều
-              trong lớp sốt nước mắm mặn ngọt hài hòa, thơm nhẹ mùi tỏi và hành
-              lá khiến món ăn vừa bắt mắt vừa hấp dẫn.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_1')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_2')}</p>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri1Container91}
                 alt="Cách làm trứng chiên nước mắm Pinky Egg - Hình 1"
                 width={576}
                 height={324}
+                priority
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khi sử dụng trứng gà{' '}
-              <span className="font-bold">
-                Pinky Egg - trứng sạch từ Mebi Farm
-              </span>
-              , món ăn càng ngon hơn nhờ lòng đỏ đậm màu tự nhiên, vị béo thanh
-              nhẹ và kết cấu mềm mịn, giúp trứng sau khi chế biến vẫn giữ được
-              độ ngon mà không bị khô.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_3', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Vì sao Pinky Egg */}
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Vì sao trứng chiên nước mắm &ldquo;hợp&rdquo; Pinky Egg?
-            </h2>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_1')}</h2>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Lòng đỏ đậm màu tự nhiên, giúp món ăn lên màu vàng óng đẹp mắt
-              </li>
-              <li>Vị béo thanh nhẹ, kết hợp hài hòa cùng nước mắm đậm đà</li>
-              <li>Trứng tươi, không tanh, phù hợp cho món chiên và rim sốt</li>
-              <li>Kết cấu mềm mịn, không bị khô hay bở khi áo sốt</li>
+              <li>{t.rich('li_1', { bold: (chunks) => <strong>{chunks}</strong> })}</li>
+              <li>{t.rich('li_2', { bold: (chunks) => <strong>{chunks}</strong> })}</li>
+              <li>{t.rich('li_3', { bold: (chunks) => <strong>{chunks}</strong> })}</li>
+              <li>{t.rich('li_4', { bold: (chunks) => <strong>{chunks}</strong> })}</li>
             </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Với những món ăn đơn giản như trứng chiên nước mắm, nguyên liệu
-              tươi và ổn định sẽ giúp món ăn hấp dẫn hơn rõ rệt.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_4')}</p>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Nguyên liệu */}
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Nguyên liệu cho món trứng chiên nước mắm Pinky Egg
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              (Khẩu phần: 2-3 người)
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_2')}</h2>
+            <p className="text-sm italic leading-5 md:text-base md:leading-6">{t('p_5')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>6-8 quả trứng gà Pinky Egg</li>
-              <li>2 muỗng nước mắm ngon</li>
-              <li>1 muỗng đường</li>
-              <li>1/2 muỗng tiêu</li>
-              <li>2 tép tỏi băm</li>
-              <li>1 quả ớt băm nhỏ</li>
-              <li>Hành lá tùy khẩu vị</li>
+              <li>{t('li_5')}</li>
+              <li>{t('li_6')}</li>
+              <li>{t('li_7')}</li>
+              <li>{t('li_8')}</li>
+              <li>{t('li_9')}</li>
+              <li>{t('li_10')}</li>
+              <li>{t('li_11')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Cách làm */}
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Cách làm trứng chiên nước mắm Pinky Egg
-            </h2>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_3')}</h2>
 
             {/* Bước 1 */}
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Bước 1: Luộc trứng
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho trứng Pinky Egg vào nồi nước và luộc khoảng{' '}
-              <span className="font-bold">6-8 phút</span>. Đây là khoảng thời
-              gian phù hợp để lòng đỏ đạt độ dẻo ngon vừa phải. Sau khi luộc
-              xong, vớt trứng ra và bóc vỏ nhẹ nhàng.
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_1')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_6')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_7')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_8')}</p>
 
             {/* Bước 2 */}
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Bước 2: Chiên trứng
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Làm nóng chảo với một ít dầu ăn. Cho trứng đã bóc vỏ vào chiên
-              trên <span className="font-bold">lửa vừa</span> đến khi bề mặt{' '}
-              <span className="font-bold">vàng nhẹ và hơi xém đều các mặt</span>
-              . Không cần chiên quá lâu để giữ phần trứng bên trong mềm hơn.
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_2')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_9')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_10')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_11')}</p>
 
             {/* Bước 3 */}
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Bước 3: Làm sốt nước mắm
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Phi thơm tỏi và ớt băm. Cho vào chảo:
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_3')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_12')}</p>
             <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>2 muỗng nước mắm</li>
-              <li>1 muỗng đường</li>
+              <li>{t('li_12')}</li>
+              <li>{t('li_13')}</li>
             </ul>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Khuấy đều đến khi hỗn hợp tan hoàn toàn và{' '}
-              <span className="font-bold">hơi sánh lại</span>. Phần sốt nên có
-              vị mặn ngọt hài hòa, thơm nhẹ và không quá gắt.
-            </p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_13')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_14')}</p>
 
             {/* Bước 4 */}
-            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">
-              Bước 4: Áo trứng và hoàn thành
-            </h3>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Cho trứng đã chiên vào chảo sốt. Đảo đều nhẹ tay để phần sốt áo
-              quanh bề mặt trứng. Rắc thêm hành lá rồi tắt bếp. Món ăn ngon nhất
-              khi <span className="font-bold">dùng nóng cùng cơm trắng</span>.
-            </p>
+            <h3 className="text-base font-bold leading-6 md:text-xl md:leading-7">{t('h3_4')}</h3>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_15')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_16')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_17')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_18')}</p>
             <div className="flex w-full justify-center">
               <Image
                 src={appImages.nutri2Container91}
@@ -189,45 +142,27 @@ const Content91 = () => {
                 width={576}
                 height={324}
                 className="rounded-lg"
+                sizes="576px"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Mẹo nhỏ */}
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Mẹo nhỏ để món ăn ngon hơn
-            </h2>
-            <ul className="ml-2 list-inside list-disc text-sm leading-5 md:text-base md:leading-6">
-              <li>
-                Chiên trứng sau khi luộc giúp bề mặt vàng óng và thấm sốt ngon
-                hơn
-              </li>
-              <li>Không chiên quá lâu để tránh trứng bị khô</li>
-              <li>Có thể điều chỉnh lượng ớt tùy khẩu vị</li>
-              <li>Dùng trứng tươi giúp món ăn mềm và thơm hơn</li>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_4')}</h2>
+            <ul className="ml-2 list-inside list-disc text-left text-sm leading-5 md:text-base md:leading-6">
+              <li>{t('li_14')}</li>
+              <li>{t('li_15')}</li>
+              <li>{t('li_16')}</li>
+              <li>{t('li_17')}</li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2 md:gap-4">
             {/* Kết luận */}
-            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">
-              Kết luận
-            </h2>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Trứng chiên nước mắm là món ăn đơn giản nhưng luôn có sức hút
-              riêng nhờ hương vị đậm đà, thơm ngon và cực kỳ bắt cơm. Chỉ với
-              vài nguyên liệu quen thuộc cùng cách làm nhanh gọn, bạn đã có thể
-              chuẩn bị một món ăn hấp dẫn cho những ngày không có nhiều thời
-              gian vào bếp.
-            </p>
-            <p className="text-sm leading-5 md:text-base md:leading-6">
-              Thử ngay{' '}
-              <span className="font-bold">Pinky Egg của Mebi Farm</span> - với
-              lòng đỏ đậm màu tự nhiên, vị béo thanh nhẹ và độ tươi ổn định -
-              giúp món ăn thêm ngon mắt và tròn vị hơn trong từng bữa ăn thường
-              ngày.
-            </p>
+            <h2 className="text-lg font-bold leading-7 md:text-2xl md:leading-8">{t('h2_5')}</h2>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t('p_19')}</p>
+            <p className="text-sm leading-5 md:text-base md:leading-6">{t.rich('p_20', { bold: (chunks) => <span className="font-bold">{chunks}</span> })}</p>
           </div>
         </div>
       </div>

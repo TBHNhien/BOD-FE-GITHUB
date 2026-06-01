@@ -30,6 +30,11 @@ const authOptions: AuthOptions = {
     FacebookProvider({
       clientId: process.env.FACEBOOK_APP_ID!,
       clientSecret: process.env.FACEBOOK_APP_SECRET!,
+      authorization: {
+        params: {
+          scope: 'email public_profile',
+        },
+      },
     }),
   ],
   pages: {
@@ -79,4 +84,3 @@ const authOptions: AuthOptions = {
 const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
-

@@ -6,8 +6,9 @@ import { ReactNode } from 'react';
 import BannerNews from './components/BannerNews';
 import { useAppWebView } from '@/hook/useAppWebView';
 import { Button } from '../ui/button';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Skeleton } from '../ui/skeleton';
 interface Props {
     bannerImage: string
     bannerTitle: string
@@ -17,6 +18,20 @@ interface Props {
     data?: any[]
 }
 
+const RelatedArticleSkeleton = () => (
+    <div className='p-4 border border-[#E5E5E5] flex gap-2 rounded-[8px] w-full max-w-[368px]'>
+        <Skeleton className='w-[110px] h-[62px] rounded-[8px] shrink-0' />
+        <div className='flex-1 pl-3 flex flex-col gap-2 justify-center w-52'>
+            <Skeleton className='h-3.5 w-full' />
+            <Skeleton className='h-3.5 w-[80%]' />
+            <Skeleton className='h-3.5 w-[60%]' />
+        </div>
+        <div className='w-[10%] flex items-center justify-center'>
+            <Skeleton className='w-4 h-4 rounded-full' />
+        </div>
+    </div>
+);
+
 const NewsContainer = (props: Props) => {
     const {
         bannerImage,
@@ -24,7 +39,7 @@ const NewsContainer = (props: Props) => {
         bannerTime,
         bannerRole, 
         children,
-        data
+        data,
     } = props;
     const { isAppWebView } = useAppWebView();
     const router = useRouter();
@@ -34,6 +49,8 @@ const NewsContainer = (props: Props) => {
     const pathname = usePathname();
     const segments = pathname.split('/').filter(Boolean);
     const urlPath = segments[1];
+    const isLoadingRelated = !data || data.length === 0;
+    const t = useTranslations('')
 
     const buildItemHref = (slug: string) => {
         const pathname = `/${locale}/${urlPath}/${slug}`;
@@ -59,53 +76,6 @@ const NewsContainer = (props: Props) => {
                     <div>
                         {children}
                     </div>
-                    {/* <div className='min-h-[456px] flex flex-col gap-3 w-full p-4'>
-                        <div className='flex gap-3'>
-                            <h3 className='font-bold text-base text-[#737373]'>Chia sẻ: </h3>
-                            <div className='flex gap-2'>
-                                <a href="">
-                                    <Image 
-                                        src={appImages.facebook}
-                                        alt='icon-fb'
-                                        width={24}
-                                        height={24}
-                                    />
-                                </a>
-                                <a href="">
-                                    <Image 
-                                        src={appImages.google}
-                                        alt='icon-fb'
-                                        width={24}
-                                        height={24}
-                                    />
-                                </a>
-                                <a href="">
-                                    <Image 
-                                        src={appImages.tiktok}
-                                        alt='icon-fb'
-                                        width={24}
-                                        height={24}
-                                    />
-                                </a>
-                            </div>
-                        </div>
-                        <div className='flex gap-3 items-center'>
-                            <div className='w-6 h-6 flex items-center justify-center'>
-                                <Image 
-                                    src={appImages.tag}
-                                    alt='icon-fb'
-                                />
-                            </div>
-                            <h3 className='font-bold text-base text-[#737373]'>Tag: </h3>
-                            <TagSelector 
-                                tags={CommentTags}
-                                textDefault='text-[#0A0A0A]'
-                            />
-                        </div>
-                        <div className='mt-3'>
-                            <LeadForm />
-                        </div>
-                    </div> */}
                 </div>
                 <div className='lg:max-w-[400px]'>
                     <div className='bg-white w-full rounded-[8px] flex flex-col'>
@@ -113,7 +83,11 @@ const NewsContainer = (props: Props) => {
                             <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
-                            {data.map((item) => (
+                        {isLoadingRelated
+                            ? Array.from({ length: 5 }).map((_, i) => (
+                                <RelatedArticleSkeleton key={i} />
+                            ))
+                            : data.map((item) => (
                                 <Link
                                     href={buildItemHref(item.slug)}
                                     className='p-4  border border-[#E5E5E5] cursor-pointer flex gap-2 rounded-[8px] transition-transform duration-200 hover:scale-[1.02]'
@@ -124,12 +98,13 @@ const NewsContainer = (props: Props) => {
                                             src={item.image}
                                             alt='img-related'
                                             width={110}
-                                            height={73}
+                                            height={62}
                                             className='rounded-[8px] h-full object-cover'
+                                            sizes="110px"
                                         />
                                     </div>
                                     <div className='w-[50%] pl-3    '>
-                                        <p className='text-sm line-clamp-3 text-[#0A0A0A] font-bold hover:text-[#EB5E25]'>{item.title}</p>
+                                        <p className='text-sm line-clamp-3 text-[#0A0A0A] font-bold hover:text-[#EB5E25]'>{t(item.title)}</p>
                                     </div>
                                     <div className='w-[10%] flex items-center justify-center'>
                                         <Image 

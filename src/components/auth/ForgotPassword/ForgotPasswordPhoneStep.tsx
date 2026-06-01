@@ -96,7 +96,7 @@ export default function ForgotPasswordPhoneStep(props: Props) {
                   </FormControl>
                   {
                     error ? (
-                      <p className="text-sm text-[#DC2626] leading-5 font-normal">Có lỗi vui lòng thử lại sau!</p>
+                      <p className="text-sm text-[#DC2626] leading-5 font-normal">{error}</p>
                     ) : (
                       <FormMessage className="font-normal leading-5 text-[#DC2626]" />
                     )

@@ -151,7 +151,7 @@ const OrderList = () => {
     }
   };
   useEffect(() => {
-    const tab = searchParam.get("orderTab") as TabKey | null;
+    const tab = searchParam.get("status") as TabKey | null;
 
     const nextTab: TabKey =
       tab && TAB_TO_API_STATUS[tab] !== undefined ? tab : 'all';
@@ -160,7 +160,7 @@ const OrderList = () => {
   }, [searchParam]);
 
   useEffect(() => {
-    const tab = searchParam.get("orderTab") as TabKey | null;
+    const tab = searchParam.get("status") as TabKey | null;
     const currentTab: TabKey =
       tab && TAB_TO_API_STATUS[tab] !== undefined ? tab : 'all';
     
@@ -215,7 +215,7 @@ const OrderList = () => {
   const handleTabChange = (tab: TabKey) => {
     const params = new URLSearchParams(searchParam.toString());
     params.set('tab', 'orders');
-    params.set('orderTab', tab);
+    params.set('status', tab);
 
     setPagination((prev) => ({
       ...prev,
@@ -349,7 +349,7 @@ const OrderList = () => {
                         <button
                           className="items-center gap-2 hidden md:flex"
                           onClick={() =>
-                            router.push(`/account?tab=orders&orderCode=${order.code}`)
+                            router.push(`/account?tab=orders&status=${activeTab}&orderCode=${order.code}`)
                           }
                         >
                           <p className="text-xs font-medium text-[#EB5E25]">Xem chi tiết</p>
@@ -365,7 +365,7 @@ const OrderList = () => {
                       <div className="w-full flex items-center gap-3 p-2 mt-2"
                         onClick={() => {
                           if(isMobile)
-                            router.push(`/account?tab=orders&orderCode=${order.code}`)
+                            router.push(`/account?tab=orders&status=${activeTab}&orderCode=${order.code}`)
                         }}
                       >
                         <div className="w-[80px] h-[80px] shrink-0">

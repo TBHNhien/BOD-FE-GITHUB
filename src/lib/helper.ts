@@ -718,6 +718,22 @@ export const formatSoldQuantity = (quantity: number): string => {
   return quantity.toString();
 };
 
+export function getOrCreateDeviceId() {
+  if(typeof window === "undefined")
+    return null;
+
+  const cookieName = "device_id";
+  const existing = document.cookie.split("; ").find((row) => row.startsWith(`${cookieName}=`))?.split("=")[1];
+
+  if(existing)
+    return existing
+
+  const deviceId = crypto.randomUUID();
+  document.cookie = `${cookieName}=${deviceId}; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax; Secure`;
+
+  return deviceId;
+}
+
 export const getRandomBlogs = (
   data: BlogItem[],
   excludeId?: number,
@@ -728,6 +744,53 @@ export const getRandomBlogs = (
     .filter((item) => item.id !== excludeId)
     .sort(() => Math.sin(seed + Math.random()) - 0.5)
     .slice(0, 5);
+};
+
+export const formatTimeAgo = (
+  dateInput?: string | Date | null
+): string => {
+  if (!dateInput) return "";
+
+  const date = new Date(dateInput);
+
+  if (isNaN(date.getTime())) {
+    return "";
+  }
+
+  const now = new Date();
+
+  const diffMs = now.getTime() - date.getTime();
+
+  const seconds = Math.floor(diffMs / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+
+  if (seconds < 60) {
+    return "Vừa xong";
+  }
+
+  if (minutes < 60) {
+    return `${minutes} phút trước`;
+  }
+
+  if (hours < 24) {
+    return `${hours} giờ trước`;
+  }
+
+  if (days < 7) {
+    return `${days} ngày trước`;
+  }
+
+  const pad = (num: number) => String(num).padStart(2, "0");
+
+  const hh = pad(date.getHours());
+  const mm = pad(date.getMinutes());
+  const dd = pad(date.getDate());
+  const MM = pad(date.getMonth() + 1);
+  const yyyy = date.getFullYear();
+
+  return `${hh}:${mm} ${dd}/${MM}/${yyyy}`;
 };
 
 export const getImageUrl = (url?: string | null) => {

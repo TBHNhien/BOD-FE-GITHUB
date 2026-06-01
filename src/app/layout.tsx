@@ -15,15 +15,15 @@ import Providers from './providers'
 
 const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScript'), { ssr: false })
 
+import IOSInputZoom from '@/components/common/IOSInputZoom'
 import CookieConsent from '@/components/cookieConsent/CookieConsent'
-import _document from '@/components/document/document'
+import { default as _document, default as DocumentScripts } from '@/components/document/document'
+import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
+import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
 import { ToastProvider } from '@/components/toast/ToastProvider'
 import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
-import IOSInputZoom from '@/components/common/IOSInputZoom'
-import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
-import Script from 'next/script'
-import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
+import FirebaseProvider from '@/components/provider/FirebaseProvider'
 
 
 interface RootLayoutProps {
@@ -93,10 +93,7 @@ export default async function RootLayout({
       <body
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
-        <Script
-          src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
-          strategy="afterInteractive"
-        />
+        <DocumentScripts />
         <GoogleAnalytics />
         <ToastContainer />
         <IOSInputZoom />
@@ -106,6 +103,7 @@ export default async function RootLayout({
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
+                <FirebaseProvider />
                 <AnalyticsProvider />
                 <AppWatcher />
                 <AuthManager />

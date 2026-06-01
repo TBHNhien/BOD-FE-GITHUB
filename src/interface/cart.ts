@@ -8,6 +8,37 @@ export interface CartItem {
   isAvailable: boolean
 }
 
+export interface BonusItems {
+  productId: number;
+  triggerProductId: number;
+  slug: string;
+  quantity: number;
+  selectAll: boolean;
+  selected?: boolean;
+  id?: number;
+  name?: string;
+  description?: string;
+  image?: string;
+  value?: number;
+  isValid?: boolean;
+}
+
+export interface GiftProduct {
+  id: number;
+  giftId?: number;
+  productId: number;
+  triggerProductId?: number;
+  sku?: string;
+  name: string;
+  description: string;
+  image: string;
+  value: number;
+  quantity: number;
+  selectAll?: boolean;
+  isValid: boolean;
+  selected?: boolean;
+}
+
 export interface CartProduct {
   id: number;
   options: any[];
@@ -24,6 +55,8 @@ export interface CartProduct {
   comboId: number;
   comboName: string;
   comboImage: string;
+  gifts?: GiftProduct[];
+  bonusItems?: BonusItems[];
 }
 
 export interface CartData {
@@ -66,9 +99,11 @@ export interface CartState {
   error: string | null;
   message: string | null;
   data: CartData;
-  delivery: DeliveryInfo;
+  delivery: DeliveryInfo | null;
   cartBuyNow?: BuyNowData | null;
   checkoutSource: 'cart'|'buy_now'|null;
+  qrCode: string | null;
+  storeId: string | null;
 }
 
 export interface DeliveryInfo {
@@ -76,6 +111,7 @@ export interface DeliveryInfo {
   discount: number;
   deliveryMethodId: number;
   deliveryMethodName: string;
+  feeId?: string | null;
 }
 
 export interface CartStorage {
