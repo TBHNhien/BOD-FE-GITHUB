@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
 import VoucherCart from './components/Voucher';
-import { applyDeliveryAsync, applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyDeliveryAsync, applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync, updateGiftSelectionAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
 import SpinLoader from '@/components/loading/SpinLoader';
@@ -57,6 +57,23 @@ const Cart = () => {
   const handleQuantityChange = (productId: number, quantity: number) => {
     dispatch(updateCartItemQuantityAsync({ productId, quantity }));
   };
+
+  const handleChangGift = (productId: number, selectedGiftIds: number[]) => {
+    dispatch(updateGiftSelectionAsync({ productId, selectedGiftIds }))
+      .unwrap()
+      .then(() => {
+        showCustomToast({
+          message: "Cập nhật quà tặng thành công",
+          type: "success",
+        });
+      })
+      .catch((err) => {
+        showCustomToast({
+          message: err || "Cập nhật quà tặng thất bại",
+          type: "error",
+        });
+      });
+  }
 
   const subtotal = Number(totalPrice ?? 0); 
   const productDiscount = Number(totalDiscount ?? 0);
@@ -217,16 +234,20 @@ const Cart = () => {
                     <h3 className="hidden md:block text-base text-[#737373] text-right">Thành tiền</h3>
                   </div>
                 </div>
-                <div className="flex flex-col px-4 py-3 gap-4">
+                <div className="flex flex-col px-4 py-3">
                   {data?.products?.map((item) => (
                     <ProductItem 
                       key={item.id}
                       item={item}
+                      // showCheckbox
+                      // isSelected={selectedIds.includes(item.id)}
+                      // onSelect={handleSelectItem}
                       onQuantityChange={handleQuantityChange}
                       onDelete={(id) => {
                         setDeleteId(id)
                         setOpenModal(true)
                       }}
+                      onChangeGiftSelection={handleChangGift}
                     />
                   ))}
                 </div>

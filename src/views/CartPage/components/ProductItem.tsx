@@ -1,14 +1,18 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import { appImages } from '@/constants/appInfo'
-import { CartProduct } from '@/interface/cart'
+import { BonusItems, CartProduct, GiftProduct } from '@/interface/cart'
 import { formatPrice } from '@/lib/helper'
 import Image from 'next/image'
+import { Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 interface Props {
   item: CartProduct
   onQuantityChange: (id: number, quantity: number) => void
+  onChangeGiftSelection?: (productId: number, selectedGiftIds: number[]) => void
   onDelete?: (id: number) => void
   showQuantity?: boolean
   showDelete?: boolean
@@ -51,15 +55,65 @@ const ProductItem = (props: Props) => {
         isCheckoutPage = false,
         onQuantityChange,
         onDelete,
+        onChangeGiftSelection,
     } = props;
     const { quantity, basePrice, unitFinalPrice, hasDiscount, discountPercent, lineTotal, stockQuantity } = getItemPricing(item)
     const isOutOfStock = stockQuantity <= 0;
+
+    const [selectedGiftIds, setSelectedGiftIds] = useState<number[]>([]);
+    const [isGiftsExpanded, setIsGiftsExpanded] = useState(false);
+
+    useEffect(() => {
+        const giftSelectedIds = item.gifts
+            ?.filter((g: GiftProduct) => g.selected === true)
+            ?.map((g: GiftProduct) => g.id) || [];
+            
+        const bonusSelectedIds = item.bonusItems
+            ?.filter((b: BonusItems) => b.selected === true)
+            ?.map((b: BonusItems) => b.id) || [];
+            
+        setSelectedGiftIds([...giftSelectedIds, ...bonusSelectedIds]);
+    }, [item.gifts, item.bonusItems]);
 
     const handleChange = (value: number) => {
         onQuantityChange(item.id, value)
     }
 
+    const handleToggleGift = (gift: GiftProduct | BonusItems) => {
+        const giftId = gift.id;
+        if (giftId === undefined || gift.isValid === false) return;
+        const isSelected = selectedGiftIds.includes(giftId);
+        const isRadio = gift.selectAll === false;
+
+        let newSelected: number[];
+        if (isRadio) {
+            if (!isSelected) {
+                newSelected = [giftId];
+            } else return;
+        } else {
+            if (isSelected) {
+                newSelected = selectedGiftIds.filter(id => id !== giftId);
+            } else {
+                newSelected = [...selectedGiftIds, giftId];
+            }
+        }
+        setSelectedGiftIds(newSelected);
+        onChangeGiftSelection?.(gift.triggerProductId || item.id, newSelected);
+    }
+
+    let combinedGifts = [
+        ...(item.gifts || []),
+        ...(item.bonusItems || [])
+    ];
+
+    if (isCheckoutPage) {
+      combinedGifts = combinedGifts.filter((gift: any) => 
+        gift.selected === true
+      );
+    }
+
     return (
+        <div className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 border-b border-[#E5E5E5] last:border-b-0">
         <div
             className={`grid ${
                 showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'
@@ -67,7 +121,7 @@ const ProductItem = (props: Props) => {
         >
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0 relative">
-                    <img
+                    <Image
                         src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
                         alt={item.name || 'product'}
                         width={80}
@@ -144,7 +198,7 @@ const ProductItem = (props: Props) => {
                     </div>
                 </div>
             </div>
-            <div className='grid grid-cols-[120px_84px_32px] gap-4 md:gap-6'>
+            <div className='hidden md:grid grid-cols-[120px_84px_32px] gap-4 md:gap-6'>
                 <div className="hidden md:flex justify-center">
                     {showQuantity ? (
                         <QuantitySelector
@@ -181,6 +235,108 @@ const ProductItem = (props: Props) => {
                     </button>
                 )}
             </div>
+        </div>
+        {combinedGifts.length > 0 && (
+            <div className="relative flex flex-col gap-4 border border-[#EB5E25]/10 bg-[#FFFDFC]/40 p-4 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.01)] mt-2">
+                <div className="flex flex-col gap-4">
+                  {(() => {
+                    const giftElements = combinedGifts.map((gift: any) => {
+                      const isSelected = selectedGiftIds.includes(gift.id);
+                      const isRadio = gift.selectAll === false;
+
+                      return (
+                        <div key={gift.id} className={`grid ${showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'} items-start md:items-center gap-6 ${gift.isValid === false ? 'opacity-40 select-none' : ''}`}>
+                            <div className="flex gap-4 md:items-center items-start">
+                                {!isCheckoutPage && (
+                                  <div
+                                    className={`flex h-5 w-5 mt-0.5 md:mt-0 shrink-0 items-center justify-center border ${gift.isValid === false ? 'border-[#E5E5E5] bg-[#F5F5F5] cursor-not-allowed' : 'cursor-pointer'} ${isRadio ? 'rounded-full' : 'rounded-[4px]'} ${
+                                      isSelected
+                                        ? (gift.isValid === false ? 'border-[#D4D4D4] bg-[#D4D4D4] text-[#A3A3A3]' : 'border-[#EB5E25] bg-[#EB5E25] text-white shadow-sm')
+                                        : (gift.isValid === false ? 'border-[#E5E5E5] bg-[#F5F5F5]' : 'border-[#D4D4D4] bg-white hover:border-[#EB5E25]/50')
+                                    }`}
+                                    onClick={() => handleToggleGift(gift)}
+                                  >
+                                    {isSelected && (
+                                      isRadio ? (
+                                        <div className="w-2 h-2 rounded-full bg-white" />
+                                      ) : (
+                                        <Check className="h-3.5 w-3.5 stroke-[3px]" />
+                                      )
+                                    )}
+                                  </div>
+                                )}
+                                
+                                <div className={`w-[48px] h-[48px] rounded-[8px] border border-[#E5E5E5] overflow-hidden flex-shrink-0 bg-white ${isCheckoutPage ? 'ml-[30px]' : ''}`}>
+                                    <Image
+                                        src={gift.image}  
+                                        alt={gift.name || "gift"}
+                                        width={48}
+                                        height={48}
+                                    />
+                                </div>
+                                <div className="flex flex-col gap-1 flex-1 min-w-0 pr-16 md:pr-0">
+                                    <span className="w-fit px-2 py-0.5 text-xs font-medium text-[#EB5E25] bg-[#FFF0E9] rounded">
+                                        Quà tặng
+                                    </span>
+                                    <h3 className="text-sm leading-5 font-medium text-[#0A0A0A]">{gift?.name || "--"}</h3>
+                                    <div className="md:hidden flex items-center justify-between mt-1">
+                                        <span className="text-[#EB5E25] text-base font-bold">0đ</span>
+                                        <span className="text-sm text-[#737373]">x{gift.quantity}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className='hidden md:grid grid-cols-[120px_84px_32px] gap-4 md:gap-6 items-center'>
+                                <div className="flex justify-center text-sm leading-5 text-[#404040]">
+                                    {gift.quantity}
+                                </div>
+                                <div className="flex items-center justify-end text-[#EB5E25] text-base font-bold">
+                                    {formatPrice(0)}
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                      );
+                    });
+
+                    return (
+                      <>
+                        {giftElements.length > 0 && giftElements[0]}
+                        <AnimatePresence initial={false}>
+                          {isGiftsExpanded && giftElements.length > 1 && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="flex flex-col gap-4 overflow-hidden"
+                            >
+                              {giftElements.slice(1)}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    );
+                  })()}
+                </div>
+
+                {combinedGifts.length > 1 && (
+                  <div className="flex justify-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsGiftsExpanded(!isGiftsExpanded)}
+                      className="flex items-center gap-1 text-sm font-medium text-[#EB5E25] hover:underline cursor-pointer"
+                    >
+                      {isGiftsExpanded ? (
+                        <>Thu gọn <ChevronUp className="w-4 h-4" /></>
+                      ) : (
+                        <>Xem thêm ({combinedGifts.length - 1} quà tặng) <ChevronDown className="w-4 h-4" /></>
+                      )}
+                    </button>
+                  </div>
+                )}
+            </div>
+        )}
         </div>
     )
 }

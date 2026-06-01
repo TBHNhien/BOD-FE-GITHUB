@@ -18,10 +18,11 @@ type ProductParams = {
 
 interface Props {
   data: PromotionDetail
+  productList?: any
 }
 
 const Index = (props: Props) => {
-  const { data } = props
+  const { data, productList } = props
   console.log(data)
   const PAGE_SIZE = 12
   const [products, setProducts] = useState<ProductInterface[]>([])
@@ -104,10 +105,10 @@ const Index = (props: Props) => {
           <Breadcrumb />
 
           <section id="product-collection">
-            <ProductDetail data={data} />
+            <ProductDetail data={data} productList={productList} />
           </section>
 
-          <section id="product" className="py-4 pt-2 lg:py-6">
+          {/* <section id="product" className="py-4 pt-2 lg:py-6">
             <ProductCard
               // title={data.name}
               showSeeMore
@@ -117,7 +118,7 @@ const Index = (props: Props) => {
               hasMore={hasMore}
               isLoading={loading}
             />
-          </section>
+          </section> */}
         </div>
       </div>
 

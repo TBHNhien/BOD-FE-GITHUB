@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import ProductCollection from '@/views/ProductCollection'
 import { getPromotionsDetail } from '@/actions/promotion'
 import { siteConfig } from '@/config/site'
+import { getProductList } from '@/actions/product'
+import { PromotionCondition, PromotionProduct, PromotionRule, PromotionSpecification } from '@/interface/promotion'
 
 type PageProps = {
   params: {
@@ -131,6 +133,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProductDetailPage({ params }: PageProps) {
   const res = await getPromotionsDetail(params.slug)
   const data = res.data
+  const productList = await getProductList(1, 10, undefined, params.slug) 
 
-  return <ProductCollection data={data} />
+  return <ProductCollection data={data} productList={productList.data.items} />
 }

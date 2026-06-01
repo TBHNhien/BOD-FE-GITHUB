@@ -22,6 +22,23 @@ const Content21 = () => {
     router.push(listUrl)
   }
 
+  const isVi = locale === 'vi'
+
+  const localizedImages = {
+    banner: isVi
+      ? appImages.blog21Banner
+      : appImages.blog21BannerEn || appImages.blog21Banner,
+    container1: isVi
+      ? appImages.blog21Container1
+      : appImages.blog21Container1En || appImages.blog21Container1,
+    container2: isVi
+      ? appImages.blog21Container2
+      : appImages.blog21Container2En || appImages.blog21Container2,
+    container3: isVi
+      ? appImages.blog21Container3
+      : appImages.blog21Container3En || appImages.blog21Container3,
+  }
+
   return (
     <div
       className={`flex flex-col ${isAppWebView ? 'mb-[100px]' : 'mt-[64px] lg:mt-[100px]'}`}
@@ -40,10 +57,10 @@ const Content21 = () => {
           />
         </Button>
         <Image
-          src={appImages.blog21Banner}
+          src={localizedImages.banner}
           alt={t('title')}
           priority
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
           fill
         />
       </div>
@@ -63,10 +80,10 @@ const Content21 = () => {
       <div className="relative w-full">
         <div className="relative aspect-[16/9] w-full overflow-hidden">
           <Image
-            src={appImages.blog21Container1}
+            src={localizedImages.container1}
             alt={t('title')}
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
             className="object-cover"
           />
         </div>
@@ -76,7 +93,7 @@ const Content21 = () => {
             src={appImages.blog21line}
             alt={t('title')}
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
             className="object-contain"
           />
         </div>
@@ -125,12 +142,12 @@ const Content21 = () => {
         <div className="flex w-full justify-center">
           <div className="relative isolate overflow-hidden lg:rounded-3xl">
             <Image
-              src={appImages.blog21Container2}
+              src={localizedImages.container2}
               alt={t('title')}
               className="h-auto"
               width={900}
               height={400}
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
             />
           </div>
         </div>
@@ -168,7 +185,7 @@ const Content21 = () => {
         {/* image 4 */}
         <div className="relative flex w-full justify-center overflow-hidden">
           <Image
-            src={appImages.blog21Container3}
+            src={localizedImages.container3}
             alt={t('title')}
             className="h-auto"
             width={420}

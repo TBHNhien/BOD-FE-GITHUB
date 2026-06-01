@@ -454,11 +454,6 @@ const Checkout = () => {
           return;
         }
         setShowLoader(true)
-        if(user){
-          router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
-          return;
-        } 
-        router.push(`/tracking-order?orderCode=${res.orderCode}`);
       }
     } catch (error: any) {
       console.log(error);
@@ -473,8 +468,6 @@ const Checkout = () => {
       }
     }
   };
-
-
 
   const closeVoucherModal = () => setIsVoucherOpen(false);
   const closeVoucherDetailModal = () => setIsVoucherDetailOpen(false);

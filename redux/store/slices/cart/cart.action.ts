@@ -1,6 +1,6 @@
 import basket from "@/actions/basket";
 import { User } from "@/interface/auth";
-import { CustomerCheckout, PaymentMethodItem } from "@/interface/cart";
+import { BonusItems, CartProduct, CustomerCheckout, GiftProduct, PaymentMethodItem } from "@/interface/cart";
 import { RemoveCart, RemoveCartByNow, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
@@ -9,6 +9,7 @@ import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
 import { getStores } from "@/actions/common";
+import { getProductDetail } from "@/actions/product";
 
 interface CartPayload {
     productId: number;
@@ -250,7 +251,6 @@ export const addItemToCartAsync = createAsyncThunk<
                 { products: nextProducts },
                 basketId
             );
-
             const cartData = res.data;
             dispatch(setCart(cartData));
 
@@ -301,7 +301,12 @@ export const addOrUpdateCartAsync = createAsyncThunk<
                 productId,
                 quantity
             );
-            res = await basket.updateBasket({ products: nextProducts }, basketId);
+            const prevVoucher = state.cart.data?.voucher || null;
+            const updatePayload = prevVoucher 
+                ? { products: nextProducts, voucher: prevVoucher } 
+                : { products: nextProducts };
+
+            res = await basket.updateBasket(updatePayload, basketId);
             const cartData = res.data;
             dispatch(setCart(cartData));
             return cartData;
@@ -323,22 +328,23 @@ export const addOrUpdateCartAsync = createAsyncThunk<
 export const getBasketAsync = createAsyncThunk<
     any,
     string,
-    { rejectValue: string }
+    { state: RootState; rejectValue: string }
 >(
     "cart/getBasketAsync",
     async (basketId, thunkAPI) => {
-        thunkAPI.dispatch(setLoading(true));
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        dispatch(setLoading(true));
 
         try {
             const res = await basket.getBasket(basketId);
             const cartData = res.data;
-
-            thunkAPI.dispatch(setCart(cartData));
+            
+            dispatch(setCart(cartData));
             return cartData;
         } catch (error: any) {
-            return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
+            return rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
         } finally {
-            thunkAPI.dispatch(setLoading(false));
+            dispatch(setLoading(false));
         }
     }
 );
@@ -383,8 +389,11 @@ export const updateCartItemQuantityAsync = createAsyncThunk<
                 return rejectWithValue("Không tìm thấy giỏ hàng");
 
             const nextProducts = buildNextProductsForUpdateQuantity(prevProducts, productId, quantity);
-
-            const res = await basket.updateBasket({ products: nextProducts}, basketId);
+            const prevVoucher = state.cart.data?.voucher || null;
+            const updatePayload = prevVoucher 
+                ? { products: nextProducts, voucher: prevVoucher } 
+                : { products: nextProducts };
+            const res = await basket.updateBasket(updatePayload, basketId);
             const cartData = res.data;
             dispatch(setCart(cartData));
             return cartData;
@@ -436,7 +445,12 @@ export const removeCartItemAsync = createAsyncThunk<
                     deletedBasket: true
                 }
             }
-            const res = await basket.updateBasket({ products: nextProducts }, basketId);
+            const prevVoucher = state.cart.data?.voucher || null;
+            const updatePayload = prevVoucher 
+                ? { products: nextProducts, voucher: prevVoucher } 
+                : { products: nextProducts };
+
+            const res = await basket.updateBasket(updatePayload, basketId);
             const cartData = res.data;
             dispatch(setCart(cartData));
 
@@ -538,7 +552,6 @@ export const applyVoucherAsync = createAsyncThunk<
                 basketId: currentBasketId,
                 phoneNumber: phone,
             };
-
         const res = await checkPromotion(checkPromotionPayload);
 
         const updatePayload = {
@@ -549,6 +562,8 @@ export const applyVoucherAsync = createAsyncThunk<
             voucher: {
                 code: nextVoucherCode,
                 discount: Number(res?.data?.totalDiscount || 0),
+                gifts: currentVoucher?.gifts || [],
+                bonusItems: currentVoucher?.bonusItems || [],
             },
         };
 
@@ -558,7 +573,6 @@ export const applyVoucherAsync = createAsyncThunk<
         );
 
         const data = basketResponse.data;
-
         if (isCartCheckout) {
             dispatch(setCart(data));
         } else {
@@ -579,6 +593,9 @@ export const applyVoucherAsync = createAsyncThunk<
             }
             if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
                 return rejectWithValue("Voucher đã hết hạn");
+            }
+            if (firstError?.code === ERROR_CODE.VOUCHER_PER_CUSTOMER_LIMIT_EXCEEDED) {
+                return rejectWithValue("Bạn đã đạt giới hạn số lần sử dụng mã giảm giá này.");
             }
             
             return rejectWithValue(
@@ -612,6 +629,7 @@ export const removeVoucherAsync = createAsyncThunk<
             const isCartCheckout = checkoutSource === "cart";
 
             const currentProducts = isCartCheckout ? state.cart.data?.products || [] : state.cart.cartBuyNow?.products || [];
+            const currentVoucher = isCartCheckout ? state.cart.data?.voucher || null : state.cart.cartBuyNow?.voucher || null;
 
             const currentBasketId = isCartCheckout ? basketId : basketIdBuyNow;
 
@@ -624,7 +642,12 @@ export const removeVoucherAsync = createAsyncThunk<
                     id: Number(item.id),
                     quantity: Number(item.quantity),
                 })),
-                voucher: null
+                voucher: {
+                    code: "",
+                    discount: 0,
+                    gifts: currentVoucher?.gifts || [],
+                    bonusItems: currentVoucher?.bonusItems || []
+                }
             };
 
             const basketResponse = await basket.updateBasket(payload, currentBasketId);
@@ -660,6 +683,7 @@ export const checkOutAsync = createAsyncThunk <
         dispatch(setLoading(true));
         try {
             const state = getState();
+            const user = state.auth.user;
             let storeId: string | null = null;
             const { basketId, createdAt, delivery } = state.cart;
             const deliveryBuyNow = state.cart.cartBuyNow?.delivery;
@@ -671,10 +695,10 @@ export const checkOutAsync = createAsyncThunk <
             storeId = state.cart.storeId;
             const payload = {
                 customer: {
-                    phone: customer?.phone,
-                    fullname: customer?.fullName,
+                    phone: user?.phone || customer.phone,
+                    fullname: user?.fullName || customer.fullName,
                     address: address,
-                    email: customer?.email
+                    email: user?.email || customer.email
                 },
                 invoice: {
                     address: customer.companyAddress,
@@ -708,19 +732,19 @@ export const checkOutAsync = createAsyncThunk <
                 getAccessories: false
             }
             const res = await basket.checkout(payload, isBuyCart ? basketId : basketIdBuyNow);
-            const payUrl = res?.data?.payment?.payUrl;
+            // const payUrl = res?.data?.payment?.payUrl;
 
-            if (!payUrl) {
-                if (isBuyCart) {
-                    await dispatch(clearCart());
-                    await dispatch(clearBuyNowItem());
-                    RemoveCart();
-                    RemoveCartByNow();
-                } else {
-                    await dispatch(clearBuyNowItem());
-                    RemoveCartByNow();
-                }
-            }
+            // if (!payUrl) {
+            //     if (isBuyCart) {
+            //         await dispatch(clearCart());
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCart();
+            //         RemoveCartByNow();
+            //     } else {
+            //         await dispatch(clearBuyNowItem());
+            //         RemoveCartByNow();
+            //     }
+            // }
             const qrCodeUrl = res?.data?.payment?.qrCodeUrl || null;
             dispatch(setQrCode(qrCodeUrl));
             return {
@@ -802,6 +826,112 @@ export const cartByBuyNowAsync = createAsyncThunk<
     }
 )
 
+export const updateGiftSelectionAsync = createAsyncThunk<
+    any,
+    { productId: number, selectedGiftIds: number[] },
+    { state: RootState, rejectValue: string }
+>(
+    "cart/updateGiftSelectionAsync",
+    async({ productId, selectedGiftIds }, thunkAPI) => {
+        const { dispatch, getState, rejectWithValue } = thunkAPI;
+        dispatch(setLoading(true));
+        try {
+            const state = getState();
 
+            const basketId = state.cart.basketId;
+            const basketIdBuyNow = state.cart.cartBuyNow?.basketId;
+            const checkoutSource = state.cart.checkoutSource;
+            const isCartCheckout = checkoutSource === "cart";
 
+            const currentData = isCartCheckout ? state.cart.data : state.cart.cartBuyNow;
 
+            const currentProducts = currentData?.products || [];
+            const currentVoucher = currentData?.voucher || null;
+            const currentBasketId = isCartCheckout ? basketId : basketIdBuyNow;
+
+            if (!currentBasketId) {
+                return rejectWithValue("Không tìm thấy giỏ hàng");
+            }
+
+            const updatePayload = {
+                products: currentProducts.map((item: any) => ({
+                    id: Number(item.id),
+                    quantity: Number(item.quantity),
+                })),
+                voucher: {
+                    code: currentVoucher?.code || "",
+                    discount: Number(currentVoucher?.discount || 0),
+                    gifts: currentVoucher?.gifts?.map((gift: GiftProduct) => {
+                        const giftParentId = gift.triggerProductId || 0;
+                        const isTargetProduct = giftParentId === productId;
+                        let isSelected = false;
+                        if (isTargetProduct) {
+                            const currentGiftId = gift.giftId || gift.id || 0;
+                            isSelected = selectedGiftIds.includes(currentGiftId);
+                        } else {
+                            isSelected = !!gift.selected;
+                        }
+
+                        return {
+                            id: gift.id,
+                            giftId: gift.giftId || gift.id,
+                            productId: gift.productId,
+                            triggerProductId: giftParentId,
+                            value: Number(gift.value || 0),
+                            name: gift.name || "",
+                            description: gift.description || "",
+                            image: gift.image || "",
+                            quantity: Number(gift.quantity || 1),
+                            selectAll: gift.selectAll,
+                            isValid: gift.isValid,
+                            selected: isSelected,
+                        };
+                    }) || [],
+                    bonusItems: currentVoucher?.bonusItems?.map((bonus: BonusItems) => {
+                        const bonusParentId = Number(bonus.triggerProductId || bonus.productId || 0);
+                        const isTargetProduct = bonusParentId === Number(productId);
+                        let isSelected = false;
+                        if (isTargetProduct) {
+                            const currentBonusId = Number(bonus.id || bonus.productId || 0);
+                            isSelected = selectedGiftIds.map(Number).includes(currentBonusId);
+                        } else {
+                            isSelected = bonus.selected !== undefined ? !!bonus.selected : true;
+                        }
+
+                        return {
+                            productId: bonus.productId,
+                            triggerProductId: bonusParentId,
+                            slug: bonus.slug || "",
+                            quantity: Number(bonus.quantity || 1),
+                            selectAll: bonus.selectAll,
+                            selected: isSelected,
+                            id: bonus.id || bonus.productId,
+                            name: bonus.name || "",
+                            description: bonus.description || "",
+                            image: bonus.image || "",
+                            value: Number(bonus.value || 0),
+                            isValid: bonus.isValid
+                        };
+                    }) || [],
+                },
+            };
+
+            const basketResponse = await basket.updateBasket(
+                updatePayload,
+                currentBasketId
+            );
+            const data = basketResponse.data;
+            if (isCartCheckout) {
+                dispatch(setCart(data));
+            } else {
+                dispatch(setBuyNowItem(data));
+            }
+
+            return data;
+        } catch (error: any) {
+            return rejectWithValue(error?.response?.data?.message || error?.message || "Cập nhật quà tặng thất bại");
+        } finally {
+            dispatch(setLoading(false));
+        }
+    }
+);

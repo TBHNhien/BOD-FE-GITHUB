@@ -170,6 +170,17 @@ const News = () => {
     router.push(listUrl)
   }
 
+  const isVi = locale === 'vi'
+
+  const localizedImages = {
+    meGauThuy: isVi
+      ? appImages.meGauThuy
+      : appImages.meGauThuyEn || appImages.meGauThuy,
+    meGauThuyMb: isVi
+      ? appImages.blog21Banner
+      : appImages.blog21BannerEn || appImages.blog21Banner,
+  }
+
   return (
     <>
       <div
@@ -245,7 +256,7 @@ const News = () => {
                   >
                     <div className="cursor-pointer md:h-[80%]">
                       <Image
-                        src={appImages.meGauThuy}
+                        src={localizedImages.meGauThuy}
                         alt="img-news-main"
                         className="rounded-[8px] object-cover"
                       />
@@ -271,7 +282,7 @@ const News = () => {
                       <div className="cursor-pointer lg:h-[80%]">
                         <div className="relative aspect-[16/9] w-full">
                           <Image
-                            src={appImages.eggBannerMobile}
+                            src={localizedImages.meGauThuyMb}
                             alt="img-news-main"
                             className="rounded-t-[8px] object-cover"
                             priority
