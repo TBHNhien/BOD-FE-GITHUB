@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import { appImages } from '@/constants/appInfo'
 import { BonusItems, CartProduct, GiftProduct } from '@/interface/cart'
-import { formatPrice } from '@/lib/helper'
-import Image from 'next/image'
+import { formatPrice, getImageUrl } from '@/lib/helper'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 interface Props {
   item: CartProduct
@@ -122,7 +122,7 @@ const ProductItem = (props: Props) => {
             <div className="flex gap-4">
                 <div className="w-[80px] h-[80px] rounded-[8px] border overflow-hidden flex-shrink-0 relative">
                     <Image
-                        src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
+                        src={getImageUrl(item.imageUrl)}
                         alt={item.name || 'product'}
                         width={80}
                         height={80}
