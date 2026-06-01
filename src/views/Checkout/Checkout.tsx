@@ -59,7 +59,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
+  const { data, cartBuyNow, loading, finalPrice , storeId} = useSelector((state: RootState) => state.cart);
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -80,6 +80,7 @@ const Checkout = () => {
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
+  const lastAppliedAddressRef = useRef<string>('');
   const autoAppliedTransportRef = useRef(false);
   const trackedCheckoutRef = useRef<string | null>(null);
 
@@ -188,6 +189,36 @@ const Checkout = () => {
   useEffect(() => {
     autoAppliedTransportRef.current = false;
   }, [resolvedAddress, typePurchase]);
+
+  useEffect(() => {
+    if (autoAppliedTransportRef.current) return;
+    if (!resolvedAddress) return;
+    if (!currentProducts.length) return;
+    if (!transportData.length) return;
+    
+    const addressChanged =
+      lastAppliedAddressRef.current &&
+      lastAppliedAddressRef.current !== resolvedAddress;
+    const hasDelivery = !!currentData?.delivery?.deliveryMethodId;
+    const hasStore = !!storeId;
+    if (hasDelivery && hasStore && !addressChanged) {
+      lastAppliedAddressRef.current = resolvedAddress;
+      return;
+    }
+    const defaultTransport = selectedTransport || getDefaultTransport(transportData);
+    if (!defaultTransport) return;
+
+    autoAppliedTransportRef.current = true;
+    lastAppliedAddressRef.current = resolvedAddress;
+    void handleSelectTransport(defaultTransport);
+  }, [
+    resolvedAddress,
+    currentProducts.length,
+    transportData,
+    currentData?.delivery?.deliveryMethodId,
+    selectedTransport,
+    storeId
+  ]);
 
 
   const summary = useMemo(() => {
@@ -312,8 +343,8 @@ const Checkout = () => {
     }
 
     try {
-      const lat = user ? user?.defaultAddress.lat : addressTamp?.lat
-      const long = user ? user?.defaultAddress.long : addressTamp?.long
+      const lat = user?.defaultAddress?.lat || addressTamp?.lat;
+      const long = user?.defaultAddress?.long || addressTamp?.long;
       const res = await dispatch(
         applyDeliveryAsync({
           address: resolvedAddress,
@@ -326,9 +357,12 @@ const Checkout = () => {
       if (res?.success) {
         setSelectedTransport(item);
         setOpenTransport(false);
+      } else {
+        autoAppliedTransportRef.current = false;
       }
     } catch (error) {
       console.log(error);
+      autoAppliedTransportRef.current = false;
       showCustomToast({
         message: 'Áp dụng đơn vị vận chuyển thất bại',
         type: 'error',
