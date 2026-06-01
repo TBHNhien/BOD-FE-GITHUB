@@ -729,3 +729,12 @@ export const getRandomBlogs = (
     .sort(() => Math.sin(seed + Math.random()) - 0.5)
     .slice(0, 5);
 };
+
+export const getImageUrl = (url?: string | null) => {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return url;
+  }
+  const baseUrl = process.env.NEXT_PUBLIC_FILE_URL || "";
+  return `${baseUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`;
+};
