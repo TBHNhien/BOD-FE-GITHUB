@@ -77,7 +77,7 @@ export default function Header() {
 
     try {
       setIsLoadingSearch(true);
-      const res = await getProductList(1, 5, undefined, undefined, keyword);
+      const res = await getProductList(1, 5, undefined, undefined, undefined, keyword);
       if (res) {
         setValueSearch(res?.data?.items || []);
         setIsOpenSearch(true);
