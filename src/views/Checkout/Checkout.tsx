@@ -331,9 +331,12 @@ const Checkout = () => {
   };
 
   const handleSelectTransport = async (item: TransportItem) => {
-    if (!resolvedAddress) {
+    const latitude = user ? user?.defaultAddress?.lat : addressTamp?.lat;
+    const longitude = user ? user?.defaultAddress?.long : addressTamp?.long;
+
+    if (!resolvedAddress || !latitude || !longitude) {
       showCustomToast({
-        message: 'Vui lòng thêm địa chỉ nhận hàng',
+        message: 'Vui lòng chọn địa chỉ nhận hàng',
         type: 'error',
       });
       return;
@@ -344,6 +347,8 @@ const Checkout = () => {
         applyDeliveryAsync({
           address: resolvedAddress,
           deliveryId: item.id,
+          latitude,
+          longitude,
         })
       ).unwrap();
 
@@ -351,10 +356,10 @@ const Checkout = () => {
         setSelectedTransport(item);
         setOpenTransport(false);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
       showCustomToast({
-        message: 'Áp dụng đơn vị vận chuyển thất bại',
+        message: error || 'Áp dụng đơn vị vận chuyển thất bại',
         type: 'error',
       });
     }
