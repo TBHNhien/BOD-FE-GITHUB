@@ -41,72 +41,84 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
       <h2 className="text-lg font-bold text-[#EB5E25] mb-3">
         {tab.value}
       </h2>
-      <div className='bg-[#FFFFFF] flex flex-col rounded-[8px] p-4'>
-        <AnimatePresence initial={false}>
-          {items.map((item, index) => {
-            const isFirst = index === 0
-            const isLast = index === items.length - 1
-            return (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                key={item.id}
-                transition={{ duration: 0.25 }}
-                className="w-full overflow-hidden hover:bg-[#FFF8F5] transition-colors duration-300"
-              >
-                <div
-                  onClick={() => toggleFaq(item.id)}
-                  className={`flex w-full cursor-pointer flex-col ${
-                    isFirst ? "pt-0" : "pt-4"
-                  } ${
-                    isLast ? "pb-0 border-none" : "pb-4 border-b border-[#E5E5E5]"
-                  }`}
+      <div className='bg-[#FFFFFF] flex flex-col rounded-[8px] p-4 min-h-[60px] justify-center'>
+        {items.length > 0 ? (
+          <AnimatePresence initial={false}>
+            {items.map((item,index) => {
+              const isLast = index === items.length - 1
+              return (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  key={item.id}
+                  transition={{ duration: 0.25 }}
+                  className={`w-full overflow-hidden`}
                 >
-                  <div className="flex flex-row justify-between items-center w-full">
-                    <div className="flex flex-col">
-                      <p className="text-sm font-bold text-[#0A0A0A]">
-                        {item.question}
-                      </p>
-                    </div>
+                  <div
+                    onClick={() => toggleFaq(item.id)}
+                    className={`flex w-full cursor-pointer gap-1 flex-col p-3 rounded-[8px] transition-colors duration-300 hover:bg-[#FFF8F5] ${openFaq === item.id ? "bg-[#FFF8F5]" : ""}`}
+                  >
+                    <div className="flex flex-row  justify-between items-center w-full">
+                      <div className="flex flex-col">
+                        <p className="text-sm font-bold text-[#0A0A0A]">
+                          {item.question}
+                        </p>
+                      </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        toggleFaq(item.id)
-                      }}
-                      className="flex items-center justify-center shrink-0"
-                    >
-                      <ChevronDown
-                        className={`h-6 w-6 transition-all duration-300 ${
-                          openFaq === item.id ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  </div>
-                  <AnimatePresence initial={false}>
-                    {openFaq === item.id && (
-                      <motion.div
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggleFaq(item.id)
+                        }}
+                        className="flex items-center justify-center shrink-0"
                       >
-                        <p
-                          className="text-sm pt-3"
-                          dangerouslySetInnerHTML={{ __html: item.answer || "" }}
+                        <ChevronDown
+                          className={`h-6 w-6 transition-all duration-300 ${
+                            openFaq === item.id ? "rotate-180" : ""
+                          }`}
                         />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            )
-          })}
-        </AnimatePresence>
+                      </button>
+                    </div>
+                    <AnimatePresence initial={false}>
+                      {openFaq === item.id && (
+                        <motion.div
+                          key="content"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
+                          className="overflow-hidden"
+                        >
+                          <p
+                            className="text-sm"
+                            dangerouslySetInnerHTML={{ __html: item.answer || "" }}
+                          />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                  {!isLast &&
+                    <hr className='h-[1px] bg-[#E5E5E5] my-2' />
+                  }
+                  
+                </motion.div>
+              )
+            })}
+          </AnimatePresence>
+        ) : (
+          <div className="flex justify-center items-center py-2">
+            {loadingCategory ? (
+              <div className="text-sm text-gray-400 animate-pulse flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#EB5E25] animate-ping" />
+                Đang tải câu hỏi...
+              </div>
+            ) : (
+              <div className="h-6" />
+            )}
+          </div>
+        )}
       </div>
       {hasMore ? (
         <div className="flex justify-center mt-3">

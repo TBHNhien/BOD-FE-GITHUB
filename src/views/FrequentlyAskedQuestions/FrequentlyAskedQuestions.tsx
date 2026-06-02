@@ -150,9 +150,9 @@ const FrequentlyAskedQuestions = () => {
     } else {
       setFaqData(null)
 
-      TAB_FAQ.forEach((tab) => {
-        fetchFaqByCategory(tab.key, 1, false)
-      })
+      if (TAB_FAQ[0]) {
+        fetchFaqByCategory(TAB_FAQ[0].key, 1, false)
+      }
     }
   }, [keyword, currentPage])
 
@@ -166,6 +166,11 @@ const FrequentlyAskedQuestions = () => {
 
   const handleTabChange = (tab: TabKey) => {
     setActiveTab(tab)
+
+    if (!faqByCategory[tab]) {
+      fetchFaqByCategory(tab, 1, false)
+    }
+
     const firstTabKey = (availableKeys[0] || TAB_FAQ[0]?.key || "shipping") as TabKey
     if (tab === firstTabKey) {
       window.scrollTo({
@@ -186,27 +191,31 @@ const FrequentlyAskedQuestions = () => {
 
     const handleScroll = () => {
       const firstTabKey = (availableKeys[0] || TAB_FAQ[0]?.key || "shipping") as TabKey
-      const tabs = TAB_FAQ.filter((tab) => tab.key !== firstTabKey)
 
       let currentTab: TabKey = firstTabKey
 
       if (window.scrollY <= 50) {
         setActiveTab(firstTabKey)
-        return
       }
 
-      for (const tab of tabs) {
+      for (const tab of TAB_FAQ) {
         const section = sectionRefs.current[tab.key]
         if (!section) continue
 
         const rect = section.getBoundingClientRect()
 
-        if (rect.top <= 140) {
+        if (!faqByCategory[tab.key] && rect.top <= window.innerHeight + 100) {
+          fetchFaqByCategory(tab.key, 1, false)
+        }
+
+        if (tab.key !== firstTabKey && rect.top <= window.innerHeight - 100) {
           currentTab = tab.key as TabKey
         }
       }
 
-      setActiveTab(currentTab)
+      if (window.scrollY > 50) {
+        setActiveTab(currentTab)
+      }
     }
 
     handleScroll()
@@ -239,7 +248,7 @@ const FrequentlyAskedQuestions = () => {
   }
 
   const isInitialLoading = keyword === ""
-    ? Object.keys(faqByCategory).length === 0 || TAB_FAQ.some(t => !faqByCategory[t.key])
+    ? !faqByCategory[TAB_FAQ[0]?.key || "shipping"] || faqByCategory[TAB_FAQ[0]?.key || "shipping"]?.loading
     : !faqData && loading;
   return (
     <div className='relative bg-[#FFF8F5]'>
@@ -260,9 +269,9 @@ const FrequentlyAskedQuestions = () => {
                 height={1080} 
                 className='block md:hidden w-full min-h-[232px]'/>
               <div className='absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-[52px] top-[24px] w-full md:top-[50px] xl:top-[107px] max-w-[290px] md:max-w-[645px] flex flex-col gap-4 text-center md:text-start'>
-                <div className='flex flex-col'>
+                <div className='flex flex-col items-center md:items-start'>
                   <h1 className='text-sm md:text-3xl font-bold md:font-extrabold text-[#FFFFFF]'>GIẢI ĐÁP THẮC MẮC</h1>
-                  <p className='text-xs md:text-xl text-[#FFFFFF]'>Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp thắc mắc của bạn</p>
+                  <p className='text-xs md:text-xl text-[#FFFFFF] max-w-[230px] md:max-w-[645px]'>Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp thắc mắc của bạn</p>
                 </div>
                 <FaqSearch value={searchValue} onChange={setSearchValue} onSearchOnEnter={handleSearchOnEnter}/>
               </div>

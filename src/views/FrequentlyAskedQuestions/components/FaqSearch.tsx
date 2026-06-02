@@ -18,15 +18,9 @@ const FaqSearch: React.FC<FaqSearchProps> = ({
 }) => {
   return (
     <div
-      className="relative flex h-[32px] md:h-[40px] w-full items-center rounded-[8px] border border-[#E5E5E5] bg-white px-[2px] 
-      transition-all focus-within:border-[#EB5E25] focus-within:ring-[3px] focus-within:ring-[#FDDDC9] md:rounded-[8px]"
+      className="relative flex h-[32px] md:h-[40px] max-w-[537px] w-full items-center rounded-[8px] border border-[#E5E5E5] bg-white px-[2px]"
     >
       <div className='flex items-center pl-2 md:pl-3 w-full'>
-        <Image
-          src={appImages.iconSearch}
-          alt="search"
-          className="w-3 h-3 md:w-4 md:h-4 opacity-60 shrink-0 "
-        />
         <input
           type="text"
           value={value}
@@ -37,7 +31,7 @@ const FaqSearch: React.FC<FaqSearchProps> = ({
             }
           }}
           placeholder={placeholder}
-          className="ml-2 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400 md:leading-5 
+          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400 md:leading-5 
           md:text-[#0A0A0A] md:placeholder:text-[#737373]"
         />
       </div>
