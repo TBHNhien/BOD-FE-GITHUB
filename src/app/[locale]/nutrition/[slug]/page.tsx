@@ -99,6 +99,7 @@ import Content93 from '@/views/Nutrition/NutritionPages/Content93'
 import Content94 from '@/views/Nutrition/NutritionPages/Content94'
 import Content95 from '@/views/Nutrition/NutritionPages/Content95'
 import Content96 from '@/views/Nutrition/NutritionPages/Content96'
+import DynamicBlogDetail from '@/views/News/BlogPages/DynamicBlogDetail'
 
 type PageProps = {
   params: {
@@ -1501,7 +1502,11 @@ export default async function MediaNews({ params }: PageProps) {
   const config = routeConfig[params.slug]
 
   if (!config) {
-    notFound()
+    return (
+      <ArticleGestureBack>
+        <DynamicBlogDetail slug={params.slug} blogType="Nutrition" />
+      </ArticleGestureBack>
+    )
   }
 
   const Component = config.component

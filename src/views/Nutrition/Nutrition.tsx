@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
+import { UnifiedBlogItem } from '@/interface/blog'
+import { useGetBlogsQuery } from '@/services/blog'
 import {
   AnimatePresence,
   motion,
@@ -21,7 +23,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import SpinLoader from '@/components/loading/SpinLoader'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 
-import { blogMockDataNutrition } from './data'
+import { getUnifiedBlogsNutrition } from './data'
 
 const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -48,32 +50,41 @@ const BlogCard = ({
   href,
   t,
 }: {
-  blog: (typeof blogMockDataNutrition)[0]
+  blog: UnifiedBlogItem
   href: string
-  t: (key: string) => string
-}) => (
-  <Link href={href} className="block w-full">
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
-      <div className="relative aspect-[16/9] w-full flex-none">
-        <Image
-          src={blog.image}
-          alt={t(blog.title)}
-          fill
-          sizes="(max-width: 445px) 100vw, 354px"
-          className="object-cover"
-        />
+  t: any
+}) => {
+  const displayTitle = blog.title.startsWith('blogs_nutrition.')
+    ? t(blog.title)
+    : blog.title
+  const displayDesc = blog.description.startsWith('blogs_nutrition.')
+    ? t(blog.description)
+    : blog.description
+
+  return (
+    <Link href={href} className="block w-full">
+      <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
+        <div className="relative aspect-[16/9] w-full flex-none">
+          <Image
+            src={blog.image}
+            alt={displayTitle}
+            fill
+            sizes="(max-width: 445px) 100vw, 354px"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col p-4">
+          <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
+            {displayTitle}
+          </h3>
+          <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
+            {displayDesc}
+          </p>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
-          {t(blog.title)}
-        </h3>
-        <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
-          {t(blog.description)}
-        </p>
-      </div>
-    </div>
-  </Link>
-)
+    </Link>
+  )
+}
 const NutritionPages = () => {
   const locale = useLocale()
   const [showLoader, setShowLoader] = useState(false)
@@ -84,19 +95,61 @@ const NutritionPages = () => {
   const [currentPage, setCurrentPage] = useState(
     pageFromQuery ? parseInt(pageFromQuery) : 1
   )
+  const [totalBlogsCount, setTotalBlogsCount] = useState(96)
   const router = useRouter()
   const { isAppWebView } = useAppWebView()
   const t = useTranslations('')
 
-  const heroBlog = blogMockDataNutrition[0]
-  const previewBlogs = blogMockDataNutrition.slice(1, 6)
-  const firstPageGridBlogs = blogMockDataNutrition.slice(6, 12)
-  const remainingBlogs = blogMockDataNutrition.slice(12)
-  const totalPages = 1 + Math.ceil(remainingBlogs.length / 12)
+  const getTrans = (key: string) => {
+    if (!key) return ''
+    return key.startsWith('blogs_nutrition.') ? t(key) : key
+  }
+
+  const getQueryArgs = () => {
+    if (currentPage < 9) {
+      return {
+        BlogType: 'Nutrition' as const,
+        isActive: true,
+        BlogStatus: 'Published' as const,
+        PageSize: 1,
+        Page: 1,
+      }
+    }
+    return {
+      BlogType: 'Nutrition' as const,
+      isActive: true,
+      BlogStatus: 'Published' as const,
+      PageSize: 12,
+      Page: currentPage - 8,
+    }
+  }
+
+  const { data: apiData } = useGetBlogsQuery(getQueryArgs())
+
+  useEffect(() => {
+    if (apiData?.total !== undefined) {
+      setTotalBlogsCount(96 + apiData.total)
+    }
+  }, [apiData?.total])
+
+  const unifiedBlogs = getUnifiedBlogsNutrition(apiData?.items || [], locale)
+
+  const heroBlog = unifiedBlogs[0]
+  const previewBlogs = unifiedBlogs.slice(1, 6)
+  const firstPageGridBlogs = unifiedBlogs.slice(6, 12)
+  const totalApiBlogs = apiData?.total || 0
+  const totalPages = 8 + Math.ceil(totalApiBlogs / 12)
 
   const getCurrentPagedBlogs = () => {
-    const offset = (currentPage - 2) * 12
-    return remainingBlogs.slice(offset, offset + 12)
+    if (currentPage >= 2 && currentPage <= 8) {
+      return unifiedBlogs
+        .filter((b) => b.isStatic)
+        .slice((currentPage - 1) * 12, currentPage * 12)
+    }
+    if (currentPage >= 9) {
+      return unifiedBlogs.filter((b) => !b.isStatic)
+    }
+    return []
   }
 
   const isFirstPage = currentPage === 1
@@ -248,10 +301,10 @@ const NutritionPages = () => {
                     </div>
                     <div className="flex-1 rounded-b-[8px] bg-white p-4">
                       <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
-                        {t(heroBlog.title)}
+                        {getTrans(heroBlog.title)}
                       </h3>
                       <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
-                        {t(heroBlog.description)}
+                        {getTrans(heroBlog.description)}
                       </p>
                     </div>
                   </Link>
@@ -275,10 +328,10 @@ const NutritionPages = () => {
                       </div>
                       <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
                         <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                          {t(heroBlog.title)}
+                          {getTrans(heroBlog.title)}
                         </h3>
                         <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                          {t(heroBlog.description)}
+                          {getTrans(heroBlog.description)}
                         </p>
                       </div>
                     </Link>
@@ -294,7 +347,7 @@ const NutritionPages = () => {
                         <div className="relative aspect-[16/9] w-full lg:w-[46%]">
                           <Image
                             src={blog.image}
-                            alt={t(blog.title)}
+                            alt={getTrans(blog.title)}
                             fill
                             sizes="40vw"
                             className="object-cover"
@@ -302,10 +355,10 @@ const NutritionPages = () => {
                         </div>
                         <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
                           <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                            {t(blog.title)}
+                            {getTrans(blog.title)}
                           </h3>
                           <p className="line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                            {t(blog.description)}
+                            {getTrans(blog.description)}
                           </p>
                         </div>
                       </div>

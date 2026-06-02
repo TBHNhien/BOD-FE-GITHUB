@@ -1,4 +1,5 @@
 import { appImages } from "@/constants/appInfo";
+import { BlogInterface, UnifiedBlogItem } from "@/interface/blog";
 import { StaticImageData } from "next/image";
 
 export interface BlogItem {
@@ -8,6 +9,48 @@ export interface BlogItem {
     image: StaticImageData;
     slug: string;
 }
+
+export const getUnifiedBlogs = (
+    apiItems: BlogInterface[],
+    locale: string
+): UnifiedBlogItem[] => {
+    const unified: UnifiedBlogItem[] = blogMockData.map((mock) => {
+        const matchedApi = apiItems?.find((api) => api.slug === mock.slug);
+        return {
+            id: matchedApi ? matchedApi.id : mock.id,
+            title: mock.title,
+            description: mock.description,
+            image: mock.image,
+            slug: mock.slug,
+            isStatic: true,
+        };
+    });
+
+    if (apiItems && apiItems.length > 0) {
+        apiItems.forEach((apiItem) => {
+            const isAlreadyInMock = blogMockData.some((mock) => mock.slug === apiItem.slug);
+
+            if (!isAlreadyInMock) {
+                const imageUrl = apiItem.blogUrl
+                    ? (apiItem.blogUrl.startsWith('https') || apiItem.blogUrl.startsWith('/')
+                        ? apiItem.blogUrl
+                        : `${process.env.NEXT_PUBLIC_FILE_URL}/${apiItem.blogUrl}`)
+                    : "";
+
+                unified.push({
+                    id: apiItem.id,
+                    title: locale === "vi" ? apiItem.name : apiItem.nameEn,
+                    description: "",
+                    image: imageUrl,
+                    slug: apiItem.slug,
+                    isStatic: false,
+                });
+            }
+        });
+    }
+
+    return unified;
+};
 
 export const blogMockData: BlogItem[] = [
     {

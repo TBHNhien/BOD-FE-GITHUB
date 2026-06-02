@@ -24,6 +24,7 @@ import Content14 from '@/views/News/BlogPages/Content14'
 import Content20 from '@/views/News/BlogPages/Content20'
 import Content4 from '@/views/News/BlogPages/Content4'
 import Content21 from '@/views/News/BlogPages/Content21'
+import DynamicBlogDetail from '@/views/News/BlogPages/DynamicBlogDetail'
 
 type PageProps = {
   params: {
@@ -304,7 +305,11 @@ export default async function MediaNews({ params }: PageProps) {
   const config = routeConfig[params.slug]
 
   if (!config) {
-    notFound()
+    return (
+      <ArticleGestureBack>
+        <DynamicBlogDetail slug={params.slug} blogType="News" />
+      </ArticleGestureBack>
+    )
   }
 
   const Component = config.component
