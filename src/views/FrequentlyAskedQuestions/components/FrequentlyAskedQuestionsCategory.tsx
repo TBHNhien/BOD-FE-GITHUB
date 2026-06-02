@@ -9,16 +9,22 @@ import "swiper/css";
 export type TabKey = (typeof TAB_FAQ)[number]["key"];
 
 interface Props {
-  activeTab: TabKey;
+  activeTab?: TabKey;
   onChange: (tab: TabKey) => void;
+  availableKeys?: string[];
 }
 
 export default function FrequentlyAskedQuestionsCategory(props: Props) {
-  const { activeTab, onChange } = props;
+  const { activeTab, onChange, availableKeys } = props;
 
   const handleClickTag = (tab: TabKey) => {
     onChange(tab);
   };
+
+  const filteredTabs = TAB_FAQ.filter((tab) => {
+    if (!availableKeys) return true;
+    return availableKeys.includes(tab.key);
+  });
 
   const renderTag = (tab: typeof TAB_FAQ[number]) => {
     const isActive = activeTab === tab.key;
@@ -72,7 +78,7 @@ export default function FrequentlyAskedQuestionsCategory(props: Props) {
         },
       }}
     >
-      {TAB_FAQ.map((category) => (
+      {filteredTabs.map((category) => (
         <SwiperSlide key={category.key} style={{ width: "auto" }}>
           {renderTag(category)}
         </SwiperSlide>

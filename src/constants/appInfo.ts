@@ -722,6 +722,8 @@ import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
 import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
 import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
+import bannerfaq from "@/public/images/content/banner-faq.webp"
+import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 
 
 
@@ -1460,7 +1462,8 @@ const appImages = {
     nutri1Container96,
     nutri2Container96,
     nutri3Container96,
-
+    bannerfaq,
+    bannerfaqMb
 }
 
 const appVideo = {
@@ -1548,10 +1551,6 @@ const TAB_RATING = [
 ] as const;
 
 export const TAB_FAQ = [
-  {
-    key: "all",
-    value: "Tất cả",
-  },
   {
     key: "shipping",
     value: "Giao hàng",

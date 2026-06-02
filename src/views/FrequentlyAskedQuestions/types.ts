@@ -14,6 +14,7 @@ export interface FaqList{
   total: number;
   items: Faq[];
 }
+
 export interface Faq {
   id: number;
   question: string;
@@ -36,7 +37,6 @@ export interface FaqParams {
 export const categoryMap: Record<string, string> = {
   Shipping: "Giao hàng",
   Returns: "Đổi trả",
-  Order: "Đơn hàng",
   Product: "Sản phẩm",
   Payment: "Thanh toán",
   Other: "Khác",

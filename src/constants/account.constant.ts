@@ -81,9 +81,9 @@ export const generalMenu: AccountMenuItem[] = [
         tab: ACCOUNT_TABS.NOTIFICATION,
         icon: appImages.Bell,
     },
-    {
-        label: 'Câu hỏi thường gặp',
-        tab: ACCOUNT_TABS.FAQ,
-        icon: appImages.CircleHelp,
-    },
+    // {
+    //     label: 'Câu hỏi thường gặp',
+    //     tab: ACCOUNT_TABS.FAQ,
+    //     icon: appImages.CircleHelp,
+    // },
 ];
