@@ -57,8 +57,10 @@ export default function AddressModal(props: Props) {
         onSuccess,
         addressList = [],
     } = props
+    console.log(editingAddress)
     const dispatch = useDispatch<AppDispatch>();
     const user = useSelector((state: RootState) => state.auth.user);
+    const defaultAddress = isAuth && !editingAddress;
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [isSubmit, setIsSubmit] = useState(false);
     const [wardKeyword, setWardKeyword] = useState("");
@@ -83,7 +85,7 @@ export default function AddressModal(props: Props) {
             ward: "",
             address: "",
             type: "home",
-            isDefault: !isAuth ? true : user?.defaultAddress ? false : true,
+            isDefault: defaultAddress || !isAuth,
         },
     });
     const selectedWard = form.watch("ward");
@@ -127,7 +129,7 @@ export default function AddressModal(props: Props) {
                 ward: "",
                 address: "",
                 type: "home",
-                isDefault: user?.defaultAddress ? false : true,
+                isDefault: defaultAddress || !isAuth,
             });
             setSelectedCityId(null);
             setSelectedLocation(null);
@@ -142,6 +144,16 @@ export default function AddressModal(props: Props) {
             );
 
             setSelectedCityId(matchedProvince?.id ?? null);
+
+            if(editingAddress.lat && editingAddress.long){
+                setSelectedLocation({
+                    lat: String(editingAddress.lat),
+                    long: String(editingAddress.long),
+                    fullAddress: editingAddress.address || editingAddress.fullAddress || "",
+                });
+            }else {
+                setSelectedLocation(null);
+            }
 
             form.reset({
                 name: editingAddress.customerName || "",
@@ -165,11 +177,11 @@ export default function AddressModal(props: Props) {
             ward: "",
             address: "",
             type: "home",
-            isDefault: user?.defaultAddress ? false : true,
+            isDefault: defaultAddress || !isAuth,
         });
         setSelectedCityId(null);
         setSelectedWardId(null);
-    }, [isOpen, editingAddress, user, provinces, normalizedProvince, form]);
+    }, [isOpen, editingAddress, user, provinces, normalizedProvince, form, defaultAddress, isAuth]);
 
     useEffect(() => {
         if (!isOpen || !editingAddress || !isPrefillingEditRef.current) 
@@ -182,89 +194,13 @@ export default function AddressModal(props: Props) {
         isPrefillingEditRef.current = false;
     }, [isOpen, editingAddress, wards, form]);
 
-    // const onSubmit = async (data: AddressFormValues) => {
-    //     setIsSubmit(true);
-    //     try {
-    //         const newAddress = {
-    //             ...(editingAddress || {}),
-    //             fullAddress: data.address,
-    //             address: data.address,
-    //             ward: data.ward,
-    //             province: data.city,
-    //             phone: data.phone,
-    //             isDefault: data.isDefault,
-    //             customerName: data.name,
-    //             addressType: data.type,
-    //             lat: selectedLocation?.lat || "10.801527660573356",
-    //             long: selectedLocation?.long || "106.64133429618474",
-    //         };
-
-    //         let updatedAddressList = [...addressList];
-
-    //         if (data.isDefault) {
-    //             updatedAddressList = updatedAddressList.map((address) => ({
-    //                 ...address,
-    //                 isDefault: false,
-    //             }));
-    //         }
-
-    //         if (editingAddress?.id) {
-    //             updatedAddressList = updatedAddressList.map((address) =>
-    //                 address.id === editingAddress.id ? newAddress : address
-    //             );
-    //         } else {
-    //             updatedAddressList = [...updatedAddressList, newAddress];
-    //         }
-    //         if(!isAuth){
-    //             const payload = {
-    //                 fullAddress: data.address,
-    //                 address: data.address,
-    //                 province: data.city,
-    //                 ward: data.ward,
-    //                 lat: selectedLocation.lat,
-    //                 long: selectedLocation.long
-    //             }
-    //             saveGuestAddressesToStorage(payload);
-    //             dispatch(setGuestAddress(payload));
-    //             showCustomToast({
-    //                 message: "Thêm địa chỉ thành công",
-    //                 type: "success",
-    //             });
-    //             onSuccess?.();
-    //             onClose();
-    //             return;
-    //         }
-    //     const res = await updateAddress(updatedAddressList);
-
-    //     if (res?.success) {
-    //         saveAddressToStorage(data.address);
-    //         dispatch(getProfile());
-    //         showCustomToast({
-    //         message: editingAddress ? "Cập nhật địa chỉ thành công" : "Thêm địa chỉ thành công",
-    //         type: "success",
-    //         });
-    //         onSuccess?.();
-    //         onClose();
-    //     }
-    //     } catch (error: any) {
-    //         console.log(error);
-    //         if(error?.errors?.[0]?.code === ERROR_CODE.PREDICATE_VALIDATOR){
-    //             showCustomToast({
-    //                 message: error?.errors?.[0]?.message,
-    //                 type: "error",
-    //             });
-    //         }else{
-    //             showCustomToast({
-    //                 message: editingAddress ? "Cập nhật địa chỉ thất bại" : "Thêm địa chỉ thất bại",
-    //                 type: "error",
-    //             });
-    //         }
-    //     } finally {
-    //         setIsSubmit(false);
-    //     }
-    // };
     const onSubmit = async (data: AddressFormValues) => {
-        if (!selectedLocation) {
+        const finalLocation = selectedLocation || (editingAddress?.lat && editingAddress?.long? {
+            lat: String(editingAddress.lat),
+            long: String(editingAddress.long),
+            fullAddress: editingAddress.address || editingAddress.fullAddress || "",
+        } : null);
+        if (!finalLocation) {
             form.setError(
                 "address",
                 {
@@ -280,6 +216,7 @@ export default function AddressModal(props: Props) {
         setIsSubmit(true);
 
         try {
+            const isDefaultAddress = defaultAddress ? true : data.isDefault;
             const newAddress = {
                 ...(editingAddress || {}),
                 fullAddress: data.address,
@@ -287,15 +224,15 @@ export default function AddressModal(props: Props) {
                 ward: data.ward,
                 province: data.city,
                 phone: data.phone,
-                isDefault: data.isDefault,
+                isDefault: isDefaultAddress,
                 customerName: data.name,
                 addressType: data.type,
-                lat: selectedLocation.lat,
-                long: selectedLocation.long,
+                lat: finalLocation.lat,
+                long: finalLocation.long,
             };
             let updatedAddressList = [...addressList];
 
-            if (data.isDefault) {
+            if (isDefaultAddress) {
                 updatedAddressList = updatedAddressList.map((address) => ({
                     ...address,
                     isDefault: false,
@@ -315,8 +252,8 @@ export default function AddressModal(props: Props) {
                     address: data.address,
                     province: data.city,
                     ward: data.ward,
-                    lat: selectedLocation.lat,
-                    long: selectedLocation.long
+                    lat: finalLocation.lat,
+                    long: finalLocation.long
                 }
                 saveGuestAddressesToStorage(payload);
                 dispatch(setGuestAddress(payload));
@@ -678,6 +615,8 @@ export default function AddressModal(props: Props) {
                                                                     provinceCode={selectedProvinceCode}
                                                                     wardCode={selectedWardCode}
                                                                     disabled={!selectedCityId || !selectedWard}
+                                                                    lat={selectedLocation?.lat}
+                                                                    lng={selectedLocation?.long}
                                                                     onSelect={({ lat, lng, fullAddress, province, ward }) => {
                                                                         field.onChange(fullAddress);
 
@@ -757,13 +696,25 @@ export default function AddressModal(props: Props) {
                                                         <FormControl>
                                                             <CustomCheckbox
                                                                 checked={field.value}
-                                                                onCheckedChange={field.onChange}
+                                                                onCheckedChange={(checked) => {
+                                                                    if(defaultAddress){
+                                                                        field.onChange(true);
+                                                                        return;
+                                                                    }
+                                                                    field.onChange(checked)
+                                                                }}
                                                             />
                                                         </FormControl>
 
                                                         <label
                                                             className="text-sm text-[#0A0A0A] cursor-pointer !m-0"
-                                                            onClick={() => field.onChange(!field.value)}
+                                                            onClick={() => {
+                                                                if (defaultAddress) {
+                                                                    field.onChange(true);
+                                                                    return;
+                                                                }
+                                                                field.onChange(!field.value);
+                                                            }}
                                                         >
                                                             Đặt làm địa chỉ mặc định
                                                         </label>
