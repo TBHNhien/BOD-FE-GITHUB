@@ -4594,7 +4594,9 @@
     }
   },
   "common": {
-    "back_button": "Quay về danh sách bài viết"
+    "back_button": "Quay về danh sách bài viết",
+    "view_all": "Xem tất cả",
+    "related_posts": "Bài viết liên quan"
   },
   "months": {
     "m1": "Tháng 1",

@@ -51,6 +51,7 @@ const NewsContainer = (props: Props) => {
     const urlPath = segments[1];
     const isLoadingRelated = !data || data.length === 0;
     const t = useTranslations('')
+    const back = useTranslations('common')
 
     const buildItemHref = (slug: string) => {
         const pathname = `/${locale}/${urlPath}/${slug}`;
@@ -80,7 +81,7 @@ const NewsContainer = (props: Props) => {
                 <div className='lg:max-w-[400px]'>
                     <div className='bg-white w-full rounded-[8px] flex flex-col'>
                         <div className='h-[56px] w-full border-b p-4'>
-                            <h2 className='text-base text-[#0A0A0A] font-bold'>Bài viết liên quan</h2>
+                            <h2 className='text-base text-[#0A0A0A] font-bold'>{back('related_posts')}</h2>
                         </div>
                         <div className='w-full p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3'>
                         {isLoadingRelated
@@ -121,7 +122,7 @@ const NewsContainer = (props: Props) => {
                             href={`/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`}
                             className='px-4 pb-4 gap-2 font-medium text-[#EB5E25] flex justify-end hover:opacity-85'
                         >
-                            Xem tất cả
+                            {back('view_all')}
                             <Image 
                                 src={appImages.chevronRightOrange}
                                 alt='icon-chevron'
@@ -142,7 +143,7 @@ const NewsContainer = (props: Props) => {
                 width={16}
                 height={16}
                 />
-                <p className='text-sm font-medium text-[#171717]'>Quay về danh sách bài viết</p>
+                <p className='text-sm font-medium text-[#171717]'>{back('back_button')}</p>
             </Button>            
         </div>
     )
