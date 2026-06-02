@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
 import { useSelector } from 'react-redux'
+import { useLocale } from 'next-intl'
 
 const Footer = () => {
+  const locale = useLocale()
   const auth = useSelector((state: RootState) => state.auth.user)
   const isCollaborator = useSelector(
     (state: RootState) => state.auth.affiliate.status
@@ -65,7 +67,7 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
-                href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
+                href={`/${locale}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
               >
                 Tiêu chuẩn cơ sở
               </Link>
