@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
-import { useGetBlogBySlugQuery, useGetBlogsQuery } from '@/services/blog'
-import { useLocale } from 'next-intl'
+import { getBlogBySlug, getBlogs } from '@/actions/blog'
+import { useLocale, useTranslations } from 'next-intl'
 
-import { getRandomBlogs } from '@/lib/helper'
+import { getRandomBlogs, getBlogImageUrl } from '@/lib/helper'
 import { Skeleton } from '@/components/ui/skeleton'
 import NewsContainer from '@/components/news/NewsContainer'
 
@@ -17,6 +17,7 @@ import { UnifiedBlogItem } from '@/interface/blog'
 interface DynamicBlogDetailProps {
   slug: string
   blogType?: 'News' | 'Nutrition'
+  initialData?: any
 }
 
 const BlogDetailSkeleton = () => (
@@ -53,20 +54,42 @@ const BlogDetailSkeleton = () => (
   </div>
 )
 
-const DynamicBlogDetail = ({ slug, blogType = 'News' }: DynamicBlogDetailProps) => {
+const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlogDetailProps) => {
   const locale = useLocale()
   const isVi = locale === 'vi'
+  const tMonths = useTranslations('months')
 
-  const { data: apiData } = useGetBlogsQuery({
-    BlogStatus: 'Published',
-    BlogType: blogType,
-  })
-
-  const { data: blogDetail, isLoading } = useGetBlogBySlugQuery(slug, {
-    skip: !slug,
-  })
+  const [apiData, setApiData] = useState<any>(null)
+  const [blogDetail, setBlogDetail] = useState<any>(initialData)
+  const [isLoading, setIsLoading] = useState(!initialData)
 
   const [suggestedBlogs, setSuggestedBlogs] = useState<UnifiedBlogItem[]>([])
+
+  useEffect(() => {
+    const fetchBlogDetailAndSuggestions = async () => {
+      if (!slug) return
+      const needsDetailFetch = !initialData || initialData.slug !== slug
+      if (needsDetailFetch) {
+        setIsLoading(true)
+      }
+      try {
+        const [detailRes, blogsRes] = await Promise.all([
+          needsDetailFetch ? getBlogBySlug(slug) : Promise.resolve(initialData),
+          getBlogs({
+            BlogStatus: 'Published',
+            BlogType: blogType,
+          })
+        ])
+        setBlogDetail(detailRes)
+        setApiData(blogsRes)
+      } catch (err) {
+        console.error(err)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    fetchBlogDetailAndSuggestions()
+  }, [slug, blogType, initialData])
 
   useEffect(() => {
     const unified = blogType === 'Nutrition'
@@ -106,21 +129,21 @@ const DynamicBlogDetail = ({ slug, blogType = 'News' }: DynamicBlogDetailProps) 
   const author = blog.createdByName || 'Admin'
 
   const displayDate = blog.publishTime
-    ? new Date(blog.publishTime).toLocaleDateString(
-        locale === 'vi' ? 'vi-VN' : 'en-US',
-        {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
+    ? (() => {
+        const d = new Date(blog.publishTime)
+        const day = d.getDate()
+        const monthKey = `m${d.getMonth() + 1}`
+        const year = d.getFullYear()
+        const monthName = tMonths(monthKey)
+        if (locale === 'vi') {
+          return `${day} ${monthName}, ${year}`
+        } else {
+          return `${monthName} ${day}, ${year}`
         }
-      )
+      })()
     : ''
 
-  const bannerImageUrl = blog.blogUrl
-    ? blog.blogUrl.startsWith('https') || blog.blogUrl.startsWith('/')
-      ? blog.blogUrl
-      : `${process.env.NEXT_PUBLIC_FILE_URL}/${blog.blogUrl}`
-    : appImages.logoMebiFarm.src
+  const bannerImageUrl = getBlogImageUrl(blog.blogUrl, appImages.logoMebiFarm.src)
 
   return (
     <NewsContainer
@@ -146,7 +169,7 @@ const DynamicBlogDetail = ({ slug, blogType = 'News' }: DynamicBlogDetailProps) 
                   height={20}
                   className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
                 />
-                <span className="text-xs text-[#737373] md:text-sm">
+                <span className="text-xs text-[#737373] md:text-sm" suppressHydrationWarning>
                   {displayDate}
                 </span>
               </div>

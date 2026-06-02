@@ -37,6 +37,13 @@ export const formatDate = (dateString: string) => {
   return date.toLocaleDateString('vi-VN');
 };
 
+export const getBlogImageUrl = (url?: string, fallbackUrl: string = ''): string => {
+  if (!url) return fallbackUrl;
+  return url.startsWith('http') || url.startsWith('/')
+    ? url
+    : `${process.env.NEXT_PUBLIC_FILE_URL || ''}/${url}`;
+};
+
 export const formatTime = (dateString?: string) => {
   if (!dateString) 
     return '';

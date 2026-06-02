@@ -1,6 +1,9 @@
+import { cache } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getBlogBySlug } from '@/actions/blog'
 import { siteConfig } from '@/config/site'
+import { getBlogImageUrl } from '@/lib/helper'
 import ArticleGestureBack from '@/components/ArticleGestureBack/ArticleGestureBack'
 
 import Content1 from '@/views/News/BlogPages/Content1'
@@ -31,6 +34,10 @@ type PageProps = {
     slug: string
   }
 }
+
+const getBlogBySlugCached = cache(async (slug: string) => {
+  return await getBlogBySlug(slug)
+})
 
 type RouteItem = {
   component: (props: any) => JSX.Element
@@ -238,6 +245,67 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const config = routeConfig[params.slug]
 
   if (!config) {
+    try {
+      const res = await getBlogBySlugCached(params.slug)
+      if (res) {
+        const title = res.seo?.metaTitle
+        const description = res.seo?.metaDescription
+        
+        const image = getBlogImageUrl(res.blogUrl, siteConfig.ogImage)
+
+        const pageUrl = res.seo?.canonicalUrl || `${siteConfig.url.base}/news/${params.slug}`
+        const isIndexed = res.seo?.isIndexed !== false
+
+        return {
+          title,
+          description,
+          keywords: [
+            'MebiFarm',
+            'Mebi',
+            'tin tức mebifarm',
+            title,
+          ],
+          alternates: {
+            canonical: pageUrl,
+          },
+          robots: {
+            index: isIndexed,
+            follow: true,
+            googleBot: {
+              index: isIndexed,
+              follow: true,
+              'max-image-preview': 'large',
+              'max-snippet': -1,
+              'max-video-preview': -1,
+            },
+          },
+          openGraph: {
+            title: `${title} | MebiFarm`,
+            description,
+            url: pageUrl,
+            siteName: siteConfig.name,
+            type: 'article',
+            images: [
+              {
+                url: image,
+                width: 1200,
+                height: 630,
+                alt: title,
+              },
+            ],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: `${title} | MebiFarm`,
+            description,
+            images: [image],
+          },
+        }
+      }
+    } catch (err) {
+      console.error(err)
+    }
+
     return {
       title: 'Tin tức',
       description: 'Tin tức và bài viết mới nhất từ MebiFarm.',
@@ -305,9 +373,20 @@ export default async function MediaNews({ params }: PageProps) {
   const config = routeConfig[params.slug]
 
   if (!config) {
+    let blogDetail = null
+    try {
+      blogDetail = await getBlogBySlugCached(params.slug)
+    } catch (err) {
+      console.error(err)
+    }
+
+    if (!blogDetail) {
+      notFound()
+    }
+
     return (
       <ArticleGestureBack>
-        <DynamicBlogDetail slug={params.slug} blogType="News" />
+        <DynamicBlogDetail initialData={blogDetail} slug={params.slug} blogType="News" />
       </ArticleGestureBack>
     )
   }

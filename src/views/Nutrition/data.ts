@@ -1,6 +1,7 @@
 import { appImages } from "@/constants/appInfo";
 import { BlogInterface, UnifiedBlogItem } from "@/interface/blog";
 import { StaticImageData } from "next/image";
+import { getBlogImageUrl } from "@/lib/helper";
 
 export interface BlogItem {
   id: number;
@@ -31,11 +32,7 @@ export const getUnifiedBlogsNutrition = (
       const isAlreadyInMock = blogMockDataNutrition.some((mock) => mock.slug === apiItem.slug);
 
       if (!isAlreadyInMock) {
-        const imageUrl = apiItem.blogUrl
-          ? (apiItem.blogUrl.startsWith('https') || apiItem.blogUrl.startsWith('/')
-            ? apiItem.blogUrl
-            : `${process.env.NEXT_PUBLIC_FILE_URL}/${apiItem.blogUrl}`)
-          : "";
+        const imageUrl = getBlogImageUrl(apiItem.blogUrl);
 
         unified.push({
           id: apiItem.id,

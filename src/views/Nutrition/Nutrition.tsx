@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
 import { UnifiedBlogItem } from '@/interface/blog'
-import { useGetBlogsQuery } from '@/services/blog'
+import { getBlogs } from '@/actions/blog'
 import {
   AnimatePresence,
   motion,
@@ -124,7 +124,20 @@ const NutritionPages = () => {
     }
   }
 
-  const { data: apiData } = useGetBlogsQuery(getQueryArgs())
+  const [apiData, setApiData] = useState<any>(null)
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const queryArgs = getQueryArgs()
+        const res = await getBlogs(queryArgs)
+        setApiData(res)
+      } catch (err) {
+        console.error(err)
+      }
+    }
+    fetchBlogs()
+  }, [currentPage])
 
   useEffect(() => {
     if (apiData?.total !== undefined) {
