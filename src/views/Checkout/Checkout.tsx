@@ -60,7 +60,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
+  const { data, cartBuyNow, loading, finalPrice, storeId } = useSelector((state: RootState) => state.cart);
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -84,6 +84,7 @@ const Checkout = () => {
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
+  const lastAppliedAddressRef = useRef<string>('');
   const autoAppliedTransportRef = useRef(false);
   const trackedCheckoutRef = useRef<string | null>(null);
 
@@ -194,28 +195,33 @@ const Checkout = () => {
   }, [resolvedAddress, typePurchase]);
 
   useEffect(() => {
-    if (autoAppliedTransportRef.current) 
+    if (autoAppliedTransportRef.current) return;
+    if (!resolvedAddress) return;
+    if (!currentProducts.length) return;
+    if (!transportData.length) return;
+    
+    const addressChanged =
+      lastAppliedAddressRef.current &&
+      lastAppliedAddressRef.current !== resolvedAddress;
+    const hasDelivery = !!currentData?.delivery?.deliveryMethodId;
+    const hasStore = !!storeId;
+    if (hasDelivery && hasStore && !addressChanged) {
+      lastAppliedAddressRef.current = resolvedAddress;
       return;
-    if (!resolvedAddress) 
-      return;
-    if (!currentProducts.length) 
-      return;
-    if (!transportData.length) 
-      return;
-    if (currentData?.delivery?.deliveryMethodId) 
-      return;
-
-    const defaultTransport = getDefaultTransport(transportData);
-    if (!defaultTransport) 
-      return;
+    }
+    const defaultTransport = selectedTransport || getDefaultTransport(transportData);
+    if (!defaultTransport) return;
 
     autoAppliedTransportRef.current = true;
+    lastAppliedAddressRef.current = resolvedAddress;
     void handleSelectTransport(defaultTransport);
   }, [
     resolvedAddress,
     currentProducts.length,
     transportData,
     currentData?.delivery?.deliveryMethodId,
+    selectedTransport,
+    storeId
   ]);
 
   const summary = useMemo(() => {
