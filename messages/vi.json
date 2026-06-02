@@ -4617,5 +4617,17 @@
     "title_iso_cert": "Chứng Nhận ISO 22000:2018",
     "title_test_result": "Kết Quả Thử Nghiệm",
     "title_packaging_label": "Nhãn Bao Bì Pinky Egg"
+  },
+  "footer": {
+    "companyName": "CÔNG TY CỔ PHẦN MEBI FARM",
+    "address": "Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng",
+    "generalInfo": "Thông tin chung",
+    "mediaNews": "Truyền thông báo chí",
+    "privacyPolicy": "Chính sách bảo mật",
+    "standards": "Tiêu chuẩn cơ sở",
+    "affiliate": "Tiếp thị liên kết",
+    "contact": "Liên hệ",
+    "paymentSupport": "Hỗ trợ thanh toán",
+    "downloadApp": "Tải ứng dụng của Mebi farm"
   }
 }

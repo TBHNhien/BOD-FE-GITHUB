@@ -4617,5 +4617,17 @@
     "title_iso_cert": "ISO 22000:2018 Certification",
     "title_test_result": "Testing Results",
     "title_packaging_label": "Pinky Egg Packaging Labels"
+  },
+  "footer": {
+    "companyName": "MEBI FARM JOINT STOCK COMPANY",
+    "address": "Address: Hiep Hoa Village, Son My Commune, Lam Dong Province",
+    "generalInfo": "General Information",
+    "mediaNews": "Media & Press",
+    "privacyPolicy": "Privacy Policy",
+    "standards": "Basic Standards",
+    "affiliate": "Affiliate Program",
+    "contact": "Contact",
+    "paymentSupport": "Payment Support",
+    "downloadApp": "Download Mebi Farm App"
   }
 }
