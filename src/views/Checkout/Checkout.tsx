@@ -59,7 +59,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const { data, cartBuyNow, loading, finalPrice } = useSelector((state: RootState) => state.cart);
+  const { data, cartBuyNow, loading, finalPrice , storeId} = useSelector((state: RootState) => state.cart);
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -80,6 +80,7 @@ const Checkout = () => {
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
+  const lastAppliedAddressRef = useRef<string>('');
   const autoAppliedTransportRef = useRef(false);
   const trackedCheckoutRef = useRef<string | null>(null);
 
@@ -188,6 +189,36 @@ const Checkout = () => {
   useEffect(() => {
     autoAppliedTransportRef.current = false;
   }, [resolvedAddress, typePurchase]);
+
+  useEffect(() => {
+    if (autoAppliedTransportRef.current) return;
+    if (!resolvedAddress) return;
+    if (!currentProducts.length) return;
+    if (!transportData.length) return;
+    
+    const addressChanged =
+      lastAppliedAddressRef.current &&
+      lastAppliedAddressRef.current !== resolvedAddress;
+    const hasDelivery = !!currentData?.delivery?.deliveryMethodId;
+    const hasStore = !!storeId;
+    if (hasDelivery && hasStore && !addressChanged) {
+      lastAppliedAddressRef.current = resolvedAddress;
+      return;
+    }
+    const defaultTransport = selectedTransport || getDefaultTransport(transportData);
+    if (!defaultTransport) return;
+
+    autoAppliedTransportRef.current = true;
+    lastAppliedAddressRef.current = resolvedAddress;
+    void handleSelectTransport(defaultTransport);
+  }, [
+    resolvedAddress,
+    currentProducts.length,
+    transportData,
+    currentData?.delivery?.deliveryMethodId,
+    selectedTransport,
+    storeId
+  ]);
 
 
   const summary = useMemo(() => {
@@ -303,23 +334,24 @@ const Checkout = () => {
   };
 
   const handleSelectTransport = async (item: TransportItem) => {
-    if (!resolvedAddress) {
+    const latitude = user ? user?.defaultAddress?.lat : addressTamp?.lat;
+    const longitude = user ? user?.defaultAddress?.long : addressTamp?.long;
+
+    if (!resolvedAddress || !latitude || !longitude) {
       showCustomToast({
-        message: 'Vui lòng thêm địa chỉ nhận hàng',
+        message: 'Vui lòng chọn địa chỉ nhận hàng',
         type: 'error',
       });
       return;
     }
 
     try {
-      const lat = user ? user?.defaultAddress.lat : addressTamp?.lat
-      const long = user ? user?.defaultAddress.long : addressTamp?.long
       const res = await dispatch(
         applyDeliveryAsync({
           address: resolvedAddress,
           deliveryId: item.id,
-          latitude: lat,
-          longitude: long,
+          latitude,
+          longitude,
         })
       ).unwrap();
 
@@ -327,10 +359,10 @@ const Checkout = () => {
         setSelectedTransport(item);
         setOpenTransport(false);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
       showCustomToast({
-        message: 'Áp dụng đơn vị vận chuyển thất bại',
+        message: error || 'Áp dụng đơn vị vận chuyển thất bại',
         type: 'error',
       });
     }
@@ -392,9 +424,19 @@ const Checkout = () => {
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
     if (loadingPayment || loading) return;
 
-    const nextData = !formValues.isTaxCodeVerified
-      ? await reCheckInvoiceInfo(formValues)
-      : formValues;
+    const outOfStockItem = data?.products?.find((item: any) => {
+      return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
+    });
+
+    if(outOfStockItem){
+      showCustomToast({
+        message: `Sản phẩm "${outOfStockItem.name}" hiện đã hết hàng. Vui lòng xoá sản phẩm khỏi giỏ hàng trước khi mua.`,
+        type: "error",
+      })
+      return;
+    }
+
+    const nextData = !formValues.isTaxCodeVerified ? await reCheckInvoiceInfo(formValues) : formValues;
 
     if (!nextData) return;
 

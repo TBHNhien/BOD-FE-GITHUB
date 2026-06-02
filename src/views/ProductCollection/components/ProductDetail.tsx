@@ -111,7 +111,7 @@ const ProductDetail = (props: Props) => {
             className="w-full rounded-[8px] object-cover lg:h-[500px] lg:w-[500px]"
           />
           <div className="flex min-w-0 flex-1 flex-col rounded-lg gap-4">
-            <h3 className="text-lg font-bold leading-7 text-[#030712]">
+            <h3 className="text-lg font-bold leading-7 text-[#030712] line-clamp-2" title={data.name}>
               {data.name}
             </h3>
 

@@ -112,6 +112,16 @@ const Cart = () => {
   };
 
   const handleCheckout = async () => {
+    const outOfStockItem = data?.products?.find((item: any) => {
+      return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
+    });
+    if (outOfStockItem) {
+      showCustomToast({
+        message: `Sản phẩm "${outOfStockItem.name}" hiện đã hết hàng. Vui lòng xoá sản phẩm khỏi giỏ hàng trước khi mua.`,
+        type: "error",
+      });
+      return;
+    }
     const resolveAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
     if(resolveAddress){
       setIsLoadingCheckout(true)
