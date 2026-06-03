@@ -1062,28 +1062,6 @@ export const updateGiftSelectionAsync = createAsyncThunk<
                     isValid: bonus.isValid
                 };
             });
-            console.log("vao roi")
-            const targetGiftPayload = mappedGiftPayload.filter(
-                (gift) => Number(gift.triggerProductId) === Number(productId)
-            );
-
-            const targetBonusGiftPayload = mappedBonusItemsPayload
-                .filter((bonus) => Number(bonus.triggerProductId) === Number(productId))
-                .map((bonus) => ({
-                    id: bonus.id,
-                    giftId: bonus.id,
-                    productId: bonus.productId,
-                    triggerProductId: bonus.triggerProductId,
-                    value: bonus.value,
-                    name: bonus.name,
-                    description: bonus.description,
-                    image: bonus.image,
-                    quantity: bonus.quantity,
-                    selectAll: bonus.selectAll,
-                    isValid: bonus.isValid,
-                    selected: bonus.selected,
-                }));
-            console.log({targetBonusGiftPayload})
 
             const updatePayload = {
                 products: currentProducts.map((item: any) => ({
@@ -1094,7 +1072,7 @@ export const updateGiftSelectionAsync = createAsyncThunk<
                 voucher: {
                     code: currentVoucher?.code || "",
                     discount: Number(currentVoucher?.discount || 0),
-                    gifts: [...targetGiftPayload, ...targetBonusGiftPayload],
+                    gifts: mappedGiftPayload,
                     bonusItems: mappedBonusItemsPayload,
                 },
             };
