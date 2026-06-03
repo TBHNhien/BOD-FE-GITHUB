@@ -132,6 +132,9 @@ const MediaNews = () => {
     meGauThuy: isVi
       ? appImages.meGauThuy
       : appImages.meGauThuyEn || appImages.meGauThuy,
+    meGauThuyMb: isVi
+      ? appImages.blog21Banner
+      : appImages.blog21BannerEn || appImages.blog21Banner,
   }
 
   return (
@@ -233,7 +236,7 @@ const MediaNews = () => {
                     <div className="cursor-pointer lg:h-[80%]">
                       <div className="relative aspect-[16/9] w-full">
                         <Image
-                          src={localizedImages.meGauThuy}
+                          src={localizedImages.meGauThuyMb}
                           alt={t(heroBlogNews.description)}
                           className="rounded-t-[8px] object-cover"
                           priority

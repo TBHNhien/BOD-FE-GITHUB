@@ -792,3 +792,12 @@ export const formatTimeAgo = (
 
   return `${hh}:${mm} ${dd}/${MM}/${yyyy}`;
 };
+
+export const getImageUrl = (url?: string | null) => {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return url;
+  }
+  const baseUrl = process.env.NEXT_PUBLIC_FILE_URL || "";
+  return `${baseUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`;
+};
