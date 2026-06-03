@@ -3,7 +3,8 @@ import ProductCollection from '@/views/ProductCollection'
 import { getPromotionsDetail } from '@/actions/promotion'
 import { siteConfig } from '@/config/site'
 import { getProductList } from '@/actions/product'
-import { PromotionCondition, PromotionProduct, PromotionRule, PromotionSpecification } from '@/interface/promotion'
+import { PromotionCondition, PromotionOperation, PromotionProduct, PromotionRule, PromotionSpecification } from '@/interface/promotion'
+import { ProductInterface } from '@/interface/product'
 
 type PageProps = {
   params: {
@@ -135,5 +136,49 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const data = res.data
   const productList = await getProductList(1, 10, undefined, params.slug) 
 
-  return <ProductCollection data={data} productList={productList.data.items} />
+  const items = productList?.data?.items || []
+
+  const updatedItems = items.map((item: ProductInterface) => {
+    const giftProducts = []
+    let selectAll = true
+
+    data?.specifications?.forEach((spec: PromotionSpecification) => {
+      let isMatched = false
+
+      spec.conditions?.forEach((cond: PromotionCondition) => {
+        cond.rules?.forEach((rule: PromotionRule) => {
+          if (rule.comboProducts && Array.isArray(rule.comboProducts)) {
+            if (rule.comboProducts.some((p: PromotionProduct) => p.slug === item.slug)) {
+              isMatched = true
+            }
+          }
+
+          if (rule.products && Array.isArray(rule.products)) {
+            if (rule.products.some((p: PromotionProduct) => p.slug === item.slug)) {
+              isMatched = true
+            }
+          }
+        })
+      })
+
+      if (isMatched) {
+        spec.operations?.forEach((op: PromotionOperation) => {
+          if (op.giftProducts && Array.isArray(op.giftProducts)) {
+            giftProducts.push(...op.giftProducts)
+          }
+          if (op.selectAll === false) {
+            selectAll = false
+          }
+        })
+      }
+    })
+
+    return {
+      ...item,
+      giftProducts: giftProducts.length > 0 ? giftProducts : undefined,
+      selectAll: giftProducts.length > 0 ? selectAll : undefined,
+    }
+  })
+
+  return <ProductCollection data={data} productList={updatedItems} />
 }

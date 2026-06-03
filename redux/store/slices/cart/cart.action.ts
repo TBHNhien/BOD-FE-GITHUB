@@ -13,13 +13,15 @@ import { getProductDetail } from "@/actions/product";
 
 interface CartPayload {
     productId: number;
-    quantity: number;
+    quantity: number
+    addedFromPromotionPageId?: number | null;
 }
 
 interface CartByBuyNowPayload {
-    productId,
+    productId: number;
     quantity: number;
     data: any;
+    addedFromPromotionPageId?: number | null;
 }
 
 interface RemoveCartItemPayload {
@@ -29,6 +31,7 @@ interface RemoveCartItemPayload {
 interface BasketItemPayload {
   id: number;
   quantity: number;
+  addedFromPromotionPageId?: number | null;
 }
 
 interface DeliveryPayload {
@@ -65,7 +68,8 @@ interface VoucherBasket{
 export const toBasketPayloadItems = (products: any = []): BasketItemPayload[] => {
     return products.map((item) => ({
         id: item.id,
-        quantity: item.quantity
+        quantity: item.quantity,
+        addedFromPromotionPageId: item.addedFromPromotionPageId || null
     }))
 }
 
@@ -75,15 +79,21 @@ export const toBasketPayloadItems = (products: any = []): BasketItemPayload[] =>
  * @param productId 
  * @param quantity 
  * @returns 
+ * border
  */
-export const buildNextProductsForAdd = (prevProd: any[] = [], productId: number, quantity: number): BasketItemPayload[] => {
+export const buildNextProductsForAdd = (
+    prevProd: any[] = [],
+    productId: number,
+    quantity: number,
+    addedFromPromotionPageId?: number | null
+): BasketItemPayload[] => {
     const normalized = toBasketPayloadItems(prevProd);
     const existed = normalized.find((item) => item.id === productId);
     if(existed){
         return normalized.map((item) => item.id === productId ? { ...item, quantity: item.quantity + quantity } : item)
     }
 
-    return [...normalized, { id: productId, quantity}]
+    return [...normalized, { id: productId, quantity, addedFromPromotionPageId: addedFromPromotionPageId || null }]
 }
 
 /**
@@ -113,7 +123,8 @@ export const buildNextProductsForRemove = (prevProducts: any[] = [], productId: 
     const targetId = Number(productId);
     return prevProducts.map((item) => ({
         id: Number(item.id),
-        quantity: Number(item.quantity)
+        quantity: Number(item.quantity),
+        addedFromPromotionPageId: item.addedFromPromotionPageId || null
     })).filter((item) => item.id !== targetId);
 };
 
@@ -184,7 +195,7 @@ export const createCartAsync = createAsyncThunk<
     { rejectValue: string }
 >(
     "cart/createCartAsync",
-    async ({ productId, quantity }, thunkAPI) => {
+    async ({ productId, quantity, addedFromPromotionPageId }, thunkAPI) => {
         thunkAPI.dispatch(setLoading(true));
 
         try {
@@ -193,6 +204,7 @@ export const createCartAsync = createAsyncThunk<
                     {
                         id: productId,
                         quantity,
+                        addedFromPromotionPageId: addedFromPromotionPageId || null,
                     },
                 ],
             };
@@ -228,7 +240,7 @@ export const addItemToCartAsync = createAsyncThunk<
     { state: RootState; rejectValue: string }
 >(
     "cart/addItemToCartAsync",
-    async ({ productId, quantity }, thunkAPI) => {
+    async ({ productId, quantity, addedFromPromotionPageId }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
 
@@ -244,7 +256,8 @@ export const addItemToCartAsync = createAsyncThunk<
             const nextProducts = buildNextProductsForAdd(
                 prevProducts,
                 productId,
-                quantity
+                quantity,
+                addedFromPromotionPageId
             );
 
             const res = await basket.updateBasket(
@@ -276,7 +289,7 @@ export const addOrUpdateCartAsync = createAsyncThunk<
     { state: RootState; rejectValue: string }
 >(
     "cart/addOrUpdateCartAsync",
-    async ({ productId, quantity }, thunkAPI) => {
+    async ({ productId, quantity, addedFromPromotionPageId }, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
         try {
@@ -286,7 +299,7 @@ export const addOrUpdateCartAsync = createAsyncThunk<
             let res;
             if (!basketId) {
                 res = await basket.createBasket({
-                    products: [{ id: productId, quantity }],
+                    products: [{ id: productId, quantity, addedFromPromotionPageId: addedFromPromotionPageId || null }],
                 });
                 const cartData = res.data;
                 saveCartToStorage({
@@ -299,7 +312,8 @@ export const addOrUpdateCartAsync = createAsyncThunk<
             const nextProducts = buildNextProductsForAdd(
                 prevProducts,
                 productId,
-                quantity
+                quantity,
+                addedFromPromotionPageId
             );
             const prevVoucher = state.cart.data?.voucher || null;
             const updatePayload = prevVoucher 
@@ -558,6 +572,7 @@ export const applyVoucherAsync = createAsyncThunk<
             products: currentProducts.map((item: any) => ({
                 id: Number(item.id),
                 quantity: Number(item.quantity),
+                addedFromPromotionPageId: item.addedFromPromotionPageId || null,
             })),
             voucher: {
                 code: nextVoucherCode,
@@ -641,6 +656,7 @@ export const removeVoucherAsync = createAsyncThunk<
                 products: currentProducts.map((item: any) => ({
                     id: Number(item.id),
                     quantity: Number(item.quantity),
+                    addedFromPromotionPageId: item.addedFromPromotionPageId || null,
                 })),
                 voucher: {
                     code: "",
@@ -798,12 +814,12 @@ export const cartByBuyNowAsync = createAsyncThunk<
     { state: RootState, rejectValue: string }
 >(
     "cart/cartByBuyNowAsync",
-    async({productId,  quantity, data  }, thunkAPI) => {
+    async({productId,  quantity, data, addedFromPromotionPageId  }, thunkAPI) => {
         const { dispatch, rejectWithValue } = thunkAPI;
         try {
             let res: any;
             res = await basket.createBasket({
-                products: [{ id: productId, quantity }],
+                products: [{ id: productId, quantity, addedFromPromotionPageId: addedFromPromotionPageId || null }],
             });
             const cartData = res.data;
                 
@@ -856,6 +872,7 @@ export const updateGiftSelectionAsync = createAsyncThunk<
                 products: currentProducts.map((item: any) => ({
                     id: Number(item.id),
                     quantity: Number(item.quantity),
+                    addedFromPromotionPageId: item.addedFromPromotionPageId || null,
                 })),
                 voucher: {
                     code: currentVoucher?.code || "",

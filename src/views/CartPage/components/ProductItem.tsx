@@ -261,21 +261,17 @@ const ProductItem = (props: Props) => {
                     <div key={gift.id} className={`grid ${showQuantity ? 'md:grid-cols-[1fr_284px]' : 'md:grid-cols-[1fr_284px]'} items-start md:items-center gap-6 ${gift.isValid === false ? 'opacity-40 select-none' : ''}`}>
                         <div className="flex gap-4 md:items-center items-start">
                             {!isCheckoutPage && (
-                              <div
-                                className={`flex h-5 w-5 mt-0.5 md:mt-0 shrink-0 items-center justify-center border ${gift.isValid === false ? 'border-[#E5E5E5] bg-[#F5F5F5] cursor-not-allowed' : 'cursor-pointer'} ${isRadio ? 'rounded-full' : 'rounded-[4px]'} ${
-                                  isSelected
-                                    ? (gift.isValid === false ? 'border-[#D4D4D4] bg-[#D4D4D4] text-[#A3A3A3]' : 'border-[#EB5E25] bg-[#EB5E25] text-white shadow-sm')
-                                    : (gift.isValid === false ? 'border-[#E5E5E5] bg-[#F5F5F5]' : 'border-[#D4D4D4] bg-white hover:border-[#EB5E25]/50')
-                                }`}
-                                onClick={() => handleToggleGift(gift)}
+                              <div 
+                                onClick={() => handleToggleGift(gift)} 
+                                className={`flex mt-0.5 md:mt-0 shrink-0 items-center justify-center 
+                                    ${gift.isValid === false ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                               >
-                                {isSelected && (
-                                  isRadio ? (
-                                    <div className="w-2 h-2 rounded-full bg-white" />
-                                  ) : (
-                                    <Check className="h-3.5 w-3.5 stroke-[3px]" />
-                                  )
-                                )}
+                                <input
+                                  type={isRadio ? 'radio' : 'checkbox'}
+                                  checked={isSelected}
+                                  readOnly
+                                  className="h-4 w-4 shrink-0 accent-[#EB5E25] pointer-events-none"
+                                />
                               </div>
                             )}
                             

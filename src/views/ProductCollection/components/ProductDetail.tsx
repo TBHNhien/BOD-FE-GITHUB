@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper as SwiperType } from 'swiper'
@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button'
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import PromotionDescription from './PromotionDescription'
 import { useDispatch, useSelector } from 'react-redux'
-import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action'
+import { addOrUpdateCartAsync, cartByBuyNowAsync, updateGiftSelectionAsync } from '@/redux/store/slices/cart/cart.action'
 import { AppDispatch, RootState } from '@/redux/store/store'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { useRouter } from 'next/navigation'
@@ -52,11 +52,42 @@ const ProductDetail = (props: Props) => {
   const selectedProduct =
     productList.find((p) => p.id === selectedId) || productList[0]
   
-  console.log("selectedProduct", selectedProduct)
+  const isRadio = selectedProduct?.selectAll === false
     
   
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null)
   const [quantity, setQuantity] = useState(1)
+
+  const [selectedGiftNames, setSelectedGiftNames] = useState<string[]>([])
+
+  useEffect(() => {
+    if (!selectedProduct?.giftProducts || selectedProduct.giftProducts.length === 0) {
+      setSelectedGiftNames([])
+      return
+    }
+
+    const selectAll = selectedProduct.selectAll !== false
+
+    if (selectAll) {
+      setSelectedGiftNames(selectedProduct.giftProducts.map((g: any) => g.name))
+    } else {
+      setSelectedGiftNames([selectedProduct.giftProducts[0].name])
+    }
+  }, [selectedId, selectedProduct])
+
+  const handleToggleGift = (giftName: string) => {
+    const selectAll = selectedProduct?.selectAll !== false
+
+    if (selectAll) {
+      if (selectedGiftNames.includes(giftName)) {
+        setSelectedGiftNames(selectedGiftNames.filter((name) => name !== giftName))
+      } else {
+        setSelectedGiftNames([...selectedGiftNames, giftName])
+      }
+    } else {
+      setSelectedGiftNames([giftName])
+    }
+  }
 
   const handleAddToCart = useCallback(async () => {
     if (!selectedProduct) return;
@@ -66,7 +97,23 @@ const ProductDetail = (props: Props) => {
     const cartRef = (window as any).__cartRef;
 
     try {
-      await dispatch(addOrUpdateCartAsync({ productId: selectedProduct.id, quantity })).unwrap();
+      await dispatch(addOrUpdateCartAsync({ 
+        productId: selectedProduct.id, 
+        quantity,
+        addedFromPromotionPageId: data?.id || null
+      })).unwrap();
+
+      if (selectedProduct?.giftProducts && selectedProduct.giftProducts.length > 0) {
+        const selectedGiftIds = selectedProduct.giftProducts
+          .filter((gift: any) => selectedGiftNames.includes(gift.name))
+          .map((gift: any) => gift.giftId || gift.productId || gift.id)
+          .filter(Boolean);
+
+        await dispatch(updateGiftSelectionAsync({
+          productId: selectedProduct.id,
+          selectedGiftIds
+        })).unwrap();
+      }
 
       showCustomToast({ message: 'Thêm giỏ hàng thành công', type: 'success' });
       if (imgRef.current && cartRef?.current) {
@@ -78,7 +125,7 @@ const ProductDetail = (props: Props) => {
         type: 'error',
       });
     }
-  }, [dispatch, selectedProduct, quantity]);
+  }, [dispatch, selectedProduct, quantity, data, selectedGiftNames]);
 
   const handleBuyNow = useCallback(async () => {
     if (!selectedProduct) return;
@@ -88,7 +135,25 @@ const ProductDetail = (props: Props) => {
 
     try {
       setIsBuyNow(true);
-      await dispatch(cartByBuyNowAsync({ productId: selectedProduct.id, quantity, data: selectedProduct })).unwrap();
+      await dispatch(cartByBuyNowAsync({ 
+        productId: selectedProduct.id, 
+        quantity, 
+        data: selectedProduct,
+        addedFromPromotionPageId: data?.id || null
+      })).unwrap();
+
+      if (selectedProduct?.giftProducts && selectedProduct.giftProducts.length > 0) {
+        const selectedGiftIds = selectedProduct.giftProducts
+          .filter((gift: any) => selectedGiftNames.includes(gift.name))
+          .map((gift: any) => gift.giftId || gift.productId || gift.id)
+          .filter(Boolean);
+
+        await dispatch(updateGiftSelectionAsync({
+          productId: selectedProduct.id,
+          selectedGiftIds
+        })).unwrap();
+      }
+
       router.push("/checkout?type=buy_now");
     } catch (error: any) {
       showCustomToast({
@@ -98,16 +163,16 @@ const ProductDetail = (props: Props) => {
     } finally {
       setIsBuyNow(false);
     }
-  }, [dispatch, router, selectedProduct, quantity]);
+  }, [dispatch, router, selectedProduct, quantity, data, selectedGiftNames]);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-[8px] bg-[#FFFFFF] p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-6">
         <div className="flex flex-col md:gap-8 gap-4 lg:flex-row">
           <img
-            ref={imgRef}
-            src={data.images.destopUrl[0]}
-            alt="img-product"
+              ref={imgRef}
+              src={data.images.destopUrl[0]}
+              alt="img-product"
             className="w-full rounded-[8px] object-cover lg:h-[500px] lg:w-[500px]"
           />
           <div className="flex min-w-0 flex-1 flex-col rounded-lg gap-4">
@@ -234,6 +299,57 @@ const ProductDetail = (props: Props) => {
               </Swiper>
             </div>
             </div>
+
+            {selectedProduct?.giftProducts && selectedProduct.giftProducts.length > 0 && (
+              <div className="flex flex-col gap-2 rounded-xl border border-[#EB5E25]/10 bg-[#FFFDFC] p-3">
+                <div className="flex items-center gap-1.5 text-sm font-bold text-[#EA580C]">
+                  <Gift className="h-4 w-4" />
+                  <span>Quà tặng kèm theo</span>
+                </div>
+                <div className="flex flex-col gap-2 mt-1">
+                  {selectedProduct.giftProducts.map((gift: any, index: number) => {
+                    const isSelected = selectedGiftNames.includes(gift.name)
+                    return (
+                      <div
+                        key={index}
+                        onClick={() => handleToggleGift(gift.name)}
+                        className={`flex items-center gap-3 rounded-lg bg-white p-3 border transition-all duration-300 cursor-pointer select-none ${
+                          isSelected ? 'border-[#EB5E25] shadow-sm' : 'border-[#F5F5F5]'
+                        }`}
+                      >
+                        <input
+                          type={isRadio ? 'radio' : 'checkbox'}
+                          checked={isSelected}
+                          readOnly
+                          className="h-4 w-4 shrink-0 accent-[#EB5E25] cursor-pointer pointer-events-none"
+                        />
+
+                        <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md border border-[#E5E5E5] bg-white relative">
+                          <Image
+                            src={gift.image?.desktopUrl}
+                            alt={gift.name}
+                            width={40}
+                            height={40}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col min-w-0">
+                          <span className="text-[10px] font-semibold text-[#EA580C] bg-[#FFF0E9] px-1.5 py-0.5 rounded-lg w-fit uppercase">
+                            Quà tặng
+                          </span>
+                          <p className="text-xs font-medium text-[#404040] line-clamp-1 mt-0.5" title={gift.name}>
+                            {gift.name}
+                          </p>
+                        </div>
+                        <span className="text-xs font-bold text-[#EA580C] shrink-0">
+                          x{gift.quantity || 1}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">

@@ -21,6 +21,8 @@ export interface ProductInterface {
   updatedAt: string
   documentIds: any[]
   categories: Category[]
+  giftProducts?: any[]
+  selectAll?: boolean
 }
 
 export interface Image {
