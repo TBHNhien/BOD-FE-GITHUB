@@ -51,12 +51,26 @@ export interface CartProduct {
   totalDiscount: number;
   totalPrice: number;
   productType: string;
-  promotion: any | null;
+  promotion: CartProductPromotion | null;
+  addedFromPromotionPageId?: number | null;
+  isAvailable?: boolean;
+  isActive?: boolean;
   comboId: number;
   comboName: string;
   comboImage: string;
   gifts?: GiftProduct[];
   bonusItems?: BonusItems[];
+}
+
+export interface CartProductPromotion {
+  promotionId: number;
+  promotionName: string;
+  discountedPrice: number;
+  discountPercent: number;
+  isEnabled: boolean;
+  slug?: string;
+  imageUrl?: string;
+  image?: string;
 }
 
 export interface CartData {
