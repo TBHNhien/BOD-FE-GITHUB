@@ -168,7 +168,6 @@ const FrequentlyAskedQuestions = () => {
       }))
     }
   }
-  
 
   const handlePageChangeSearch = (page: number) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -190,16 +189,6 @@ const FrequentlyAskedQuestions = () => {
       }
     })
   }
-
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      const originalScrollRestoration = window.history.scrollRestoration
-      window.history.scrollRestoration = 'manual'
-      return () => {
-        window.history.scrollRestoration = originalScrollRestoration
-      }
-    }
-  }, [])
 
   useEffect(() => {
     fetchCategory()

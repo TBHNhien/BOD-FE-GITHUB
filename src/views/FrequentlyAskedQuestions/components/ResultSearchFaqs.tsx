@@ -6,7 +6,7 @@ import { AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
-import { escapeHTML, highlightHTML, sortDataByPriority } from '../helper/helper'
+import { escapeHTML, highlightHTML } from '../helper/helper'
 
 interface Props {
     faqList: FaqList | null
@@ -20,9 +20,7 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
     if (!faqList || !faqList.items) {
         return null
     }
-    const sortData = sortDataByPriority(faqList.items)
-
-    if(sortData.length === 0) {
+    if(faqList.items.length === 0) {
         return (
             <div className="flex flex-col gap-4 p-4 w-full justify-center items-center bg-[#FBFBFA] rounded-[8px] shadow-sm">
                 <Image priority src={appImages.searchEmpty} alt="Không tìm thấy" width={120} height={120} />
@@ -48,8 +46,8 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
   return (
     <div className='flex flex-col p-4 bg-[#FFFFFF] rounded-[8px]'>
         <AnimatePresence initial={false}>
-            {sortData.map((item,index) => {
-                const isLast = index === sortData.length - 1;
+            {faqList.items.map((item,index) => {
+                const isLast = index === faqList.items.length - 1;
                 return (  
                     <motion.div
                         initial={{ height: 0, opacity: 0 }}
