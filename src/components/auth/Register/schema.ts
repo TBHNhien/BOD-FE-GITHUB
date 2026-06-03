@@ -8,11 +8,13 @@ export const registerSchema = z
             .email("Email không hợp lệ"),
         fullName: z
             .string()
+            .trim()
+            .min(1, "Họ và tên không được bỏ trống")
             .min(2, "Họ và tên ít nhất 2 ký tự")
             .max(100, "Họ và tên tối đa 100 ký tự"),
         password: z
            .string()
-            .min(6, "Mật khẩu ít nhất 6 ký tự")
+            .min(7, "Mật khẩu ít nhất 7 ký tự")
             .max(16, "Mật khẩu tối đa 16 ký tự")
             .regex(/^[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/, "Mật khẩu không được chứa ký tự không hợp lệ")
             .regex(/^\S+$/, "Mật khẩu không được chứa khoảng trắng")
