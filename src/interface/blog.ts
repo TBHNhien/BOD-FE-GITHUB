@@ -13,6 +13,7 @@ export interface BlogInterface {
   publishTime: string | null;
   isActive: boolean;
   createdTime: string;
+  description: string;
 }
 
 export interface BlogQueryParams {

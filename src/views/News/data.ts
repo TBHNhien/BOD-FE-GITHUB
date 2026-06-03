@@ -37,7 +37,7 @@ export const getUnifiedBlogs = (
                 unified.push({
                     id: apiItem.id,
                     title: locale === "vi" ? apiItem.name : apiItem.nameEn,
-                    description: "",
+                    description: apiItem.description,
                     image: imageUrl,
                     slug: apiItem.slug,
                     isStatic: false,
