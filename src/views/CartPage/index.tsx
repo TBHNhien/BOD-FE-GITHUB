@@ -3,6 +3,7 @@ import Breadcrumb from '@/components/layout/breadcrumb';
 import DeleteModal from '@/components/modal/deleteModal';
 import { appImages } from '@/constants/appInfo';
 import { mockCartItems } from '@/constants/data';
+import { CartProduct } from '@/interface/cart';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import Image from 'next/image';
@@ -11,8 +12,9 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import PaymentDetail from './components/PaymentDetail';
 import ProductItem from './components/ProductItem';
+import PromotionGroupItem from './components/PromotionGroupItem';
 import VoucherCart from './components/Voucher';
-import { applyDeliveryAsync, applyVoucherAsync, removeCartItemAsync, removeVoucherAsync, updateCartItemQuantityAsync, updateGiftSelectionAsync } from '@/redux/store/slices/cart/cart.action';
+import { applyDeliveryAsync, applyVoucherAsync, removeCartItemAsync, removePromotionFromCartAsync, removeVoucherAsync, updateCartItemQuantityAsync, updateGiftSelectionAsync } from '@/redux/store/slices/cart/cart.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { useRouter } from 'next/navigation';
 import SpinLoader from '@/components/loading/SpinLoader';
@@ -23,6 +25,7 @@ import { removeBuyNowBasketId } from '@/lib/helper';
 import { clearBuyNowItem } from '@/redux/store/slices/cart/cat.reducer';
 import { getDeliveryMethods } from '@/actions/common';
 import { getDefaultTransport } from '@/constants/order';
+import { groupCartItemsByPromotion } from './cartItem.helper';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -36,6 +39,8 @@ const Cart = () => {
 
   const [openModal, setOpenModal] = useState(false)
   const [deleteId, setDeleteId] = useState(null)
+  const [openRemovePromotionModal, setOpenRemovePromotionModal] = useState(false)
+  const [selectedPromotionItems, setSelectedPromotionItems] = useState<CartProduct[]>([])
   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [showPageLoader, setShowPageLoader] = useState(true);
 
@@ -81,6 +86,7 @@ const Cart = () => {
   const voucherDiscount = Number(data?.voucher?.discount ?? 0);
 
   const deliveryFee = Number(data?.delivery?.fee ?? 0);
+  const groupedCartItems = groupCartItemsByPromotion(data?.products || []);
 
   const total = Math.max(subtotal - productDiscount - voucherDiscount + deliveryFee,0);
 
@@ -149,6 +155,38 @@ const Cart = () => {
       }
     }
     router.push('/checkout')
+  }
+
+  const handleOpenRemovePromotionModal = (items: CartProduct[]) => {
+    setSelectedPromotionItems(items)
+    setOpenRemovePromotionModal(true)
+  }
+
+  const handleRemovePromotion = async () => {
+    if (!selectedPromotionItems.length) {
+      return
+    }
+
+    try {
+      await dispatch(
+        removePromotionFromCartAsync({
+          productIds: selectedPromotionItems.map((item) => item.id),
+        })
+      ).unwrap()
+
+      showCustomToast({
+        message: "Đã xoá combo khỏi giỏ hàng",
+        type: "success",
+      });
+    } catch (error: any) {
+      showCustomToast({
+        message: error || "Xoá combo khỏi giỏ hàng thất bại",
+        type: "error",
+      });
+    } finally {
+      setOpenRemovePromotionModal(false)
+      setSelectedPromotionItems([])
+    }
   }
 
   useEffect(() => {
@@ -245,21 +283,36 @@ const Cart = () => {
                   </div>
                 </div>
                 <div className="flex flex-col px-4 py-3">
-                  {data?.products?.map((item) => (
-                    <ProductItem 
-                      key={item.id}
-                      item={item}
-                      // showCheckbox
-                      // isSelected={selectedIds.includes(item.id)}
-                      // onSelect={handleSelectItem}
-                      onQuantityChange={handleQuantityChange}
-                      onDelete={(id) => {
-                        setDeleteId(id)
-                        setOpenModal(true)
-                      }}
-                      onChangeGiftSelection={handleChangGift}
-                    />
-                  ))}
+                  {groupedCartItems.map((entry) => {
+                    if (entry.type === 'promotion') {
+                      return (
+                        <PromotionGroupItem
+                          key={entry.key}
+                          items={entry.items}
+                          onQuantityChange={handleQuantityChange}
+                          onRemovePromotion={handleOpenRemovePromotionModal}
+                          onDelete={(id) => {
+                            setDeleteId(id)
+                            setOpenModal(true)
+                          }}
+                          onChangeGiftSelection={handleChangGift}
+                        />
+                      );
+                    }
+
+                    return (
+                      <ProductItem 
+                        key={entry.key}
+                        item={entry.item}
+                        onQuantityChange={handleQuantityChange}
+                        onDelete={(id) => {
+                          setDeleteId(id)
+                          setOpenModal(true)
+                        }}
+                        onChangeGiftSelection={handleChangGift}
+                      />
+                    );
+                  })}
                 </div>
               </div>
               <div className='w-full  md:max-w-[400px] mt-3 flex flex-col gap-4 md:gap-6'>
@@ -309,6 +362,18 @@ const Cart = () => {
           handleDeleteItem();
           setOpenModal(false)
         }}
+      />
+      <DeleteModal
+        isOpen={openRemovePromotionModal}
+        title="Bỏ ưu đãi combo này?"
+        description={"Combo này đang giúp bạn nhận mức giá ưu đãi tốt hơn.\nNếu tiếp tục, sản phẩm sẽ được giữ lại với giá bán thông thường."}
+        textCancel="Không"
+        textConfirm="Có"
+        onClose={() => {
+          setOpenRemovePromotionModal(false)
+          setSelectedPromotionItems([])
+        }}
+        onConfirm={handleRemovePromotion}
       />
       <VoucherModal 
         isOpen={isVoucherOpen}

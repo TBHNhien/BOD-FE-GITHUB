@@ -8,7 +8,7 @@ export interface ProductInterface {
   sellingPrice: number
   originalPrice: number
   discount: number
-  promotion: any
+  promotion: ProductPromotion
   stockQuantity: number
   stockThreshold: number
   soldQuantity: number
@@ -23,6 +23,17 @@ export interface ProductInterface {
   categories: Category[]
   giftProducts?: any[]
   selectAll?: boolean
+}
+
+export interface Promotion {
+  promotionId: number
+  promotionName: string
+  discountedPrice: number
+  discountPercent: number
+  isEnabled: boolean
+  isSelectable: boolean
+  startAt: string
+  endAt: string
 }
 
 export interface Image {
@@ -42,15 +53,6 @@ export interface ProductDocument {
     id: number
     fullName: string | null
   }
-}
-
-export interface Promotion {
-  promotionId: number
-  promotionName: string
-  discountedPrice: number
-  discountPercent: number
-  isEnabled: boolean
-  isSelectable: boolean
 }
 
 export interface ProductDetailInterface {
@@ -114,6 +116,8 @@ export interface ProductPromotion {
   discountPercent: number
   isEnabled: boolean
   isSelectable: boolean
+  startAt: string
+  endAt: string
 }
 
 export interface NutritionInfo {
