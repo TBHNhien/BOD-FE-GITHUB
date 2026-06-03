@@ -82,6 +82,7 @@ const DynamicBlogDetail = ({
           getBlogs({
             BlogStatus: 'Published',
             BlogType: blogType,
+            IsActive: true,
           }),
         ])
         setBlogDetail(detailRes)
