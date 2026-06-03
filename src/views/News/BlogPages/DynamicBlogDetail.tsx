@@ -2,17 +2,17 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { appImages } from '@/constants/appInfo'
 import { getBlogBySlug, getBlogs } from '@/actions/blog'
+import { appImages } from '@/constants/appInfo'
+import { UnifiedBlogItem } from '@/interface/blog'
+import { getUnifiedBlogsNutrition } from '@/views/Nutrition/data'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { getRandomBlogs, getBlogImageUrl } from '@/lib/helper'
+import { getBlogImageUrl, getRandomBlogs } from '@/lib/helper'
 import { Skeleton } from '@/components/ui/skeleton'
 import NewsContainer from '@/components/news/NewsContainer'
 
 import { getUnifiedBlogs as getUnifiedBlogsNews } from '../data'
-import { getUnifiedBlogsNutrition } from '@/views/Nutrition/data'
-import { UnifiedBlogItem } from '@/interface/blog'
 
 interface DynamicBlogDetailProps {
   slug: string
@@ -54,7 +54,11 @@ const BlogDetailSkeleton = () => (
   </div>
 )
 
-const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlogDetailProps) => {
+const DynamicBlogDetail = ({
+  slug,
+  blogType = 'News',
+  initialData,
+}: DynamicBlogDetailProps) => {
   const locale = useLocale()
   const isVi = locale === 'vi'
   const tMonths = useTranslations('months')
@@ -78,7 +82,7 @@ const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlog
           getBlogs({
             BlogStatus: 'Published',
             BlogType: blogType,
-          })
+          }),
         ])
         setBlogDetail(detailRes)
         setApiData(blogsRes)
@@ -92,9 +96,10 @@ const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlog
   }, [slug, blogType, initialData])
 
   useEffect(() => {
-    const unified = blogType === 'Nutrition'
-      ? getUnifiedBlogsNutrition(apiData?.items || [], locale)
-      : getUnifiedBlogsNews(apiData?.items || [], locale)
+    const unified =
+      blogType === 'Nutrition'
+        ? getUnifiedBlogsNutrition(apiData?.items || [], locale)
+        : getUnifiedBlogsNews(apiData?.items || [], locale)
     const currentId = blogDetail?.id || 0
     const randomData = getRandomBlogs(unified, currentId) as UnifiedBlogItem[]
     setSuggestedBlogs(randomData)
@@ -143,7 +148,10 @@ const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlog
       })()
     : ''
 
-  const bannerImageUrl = getBlogImageUrl(blog.blogUrl, appImages.logoMebiFarm.src)
+  const bannerImageUrl = getBlogImageUrl(
+    blog.blogUrl,
+    appImages.logoMebiFarm.src
+  )
 
   return (
     <NewsContainer
@@ -169,7 +177,10 @@ const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlog
                   height={20}
                   className="h-[14px] w-[14px] md:h-[20px] md:w-[20px]"
                 />
-                <span className="text-xs text-[#737373] md:text-sm" suppressHydrationWarning>
+                <span
+                  className="text-xs text-[#737373] md:text-sm"
+                  suppressHydrationWarning
+                >
                   {displayDate}
                 </span>
               </div>
@@ -194,11 +205,11 @@ const DynamicBlogDetail = ({ slug, blogType = 'News', initialData }: DynamicBlog
                      md:leading-[1.7]
                      [&>*:first-child]:mt-0
                      [&>*:last-child]:mb-0 [&_blockquote]:mb-[14px] [&_blockquote]:ml-0 [&_blockquote]:mr-0 [&_blockquote]:mt-[14px] [&_blockquote]:rounded-[4px] [&_blockquote]:border-l-[4px] [&_blockquote]:border-l-[#eb5e25] [&_blockquote]:bg-[#fff8f5] [&_blockquote]:px-[14px]
-                     [&_blockquote]:py-[10px] [&_blockquote]:italic [&_blockquote]:text-[#374151] [&_h2]:mb-[12px] [&_h2]:ml-0 [&_h2]:mr-0 [&_h2]:mt-0 [&_h2]:text-[18px] [&_h2]:font-bold [&_h2]:leading-[1.35]
-                     [&_h2]:text-[#0f172a] md:[&_h2]:text-2xl md:[&_h2]:leading-8 [&_h2_strong]:font-bold [&_h3]:mb-[8px]
-                     [&_h3]:ml-0 [&_h3]:mr-0 [&_h3]:mt-[18px] [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:leading-[1.4] [&_h3]:text-[#0f172a]
-                     md:[&_h3]:text-xl md:[&_h3]:leading-7 [&_h3_strong]:font-bold [&_figure]:!mx-auto [&_img]:block [&_img]:!mx-auto [&_img]:max-w-[576px] [&_img]:!w-full [&_img]:h-auto [&_img]:overflow-hidden [&_img]:rounded-lg [&_li::marker]:text-[1em] [&_li::marker]:text-current [&_li]:mx-0
-                     [&_li]:my-[1px] [&_li]:pl-[2px] [&_li_p]:m-0 [&_ol]:mb-[8px]
+                     [&_blockquote]:py-[10px] [&_blockquote]:italic [&_blockquote]:text-[#374151] [&_figure]:!mx-auto [&_h2]:mb-[12px] [&_h2]:ml-0 [&_h2]:mr-0 [&_h2]:mt-0 [&_h2]:text-[18px] [&_h2]:font-bold
+                     [&_h2]:leading-[1.35] [&_h2]:text-[#0f172a] md:[&_h2]:text-2xl md:[&_h2]:leading-8 [&_h2_strong]:font-bold
+                     [&_h3]:mb-[8px] [&_h3]:ml-0 [&_h3]:mr-0 [&_h3]:mt-[18px] [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:leading-[1.4]
+                     [&_h3]:text-[#0f172a] md:[&_h3]:text-xl md:[&_h3]:leading-7 [&_h3_strong]:font-bold [&_img]:!mx-auto [&_img]:!my-4 [&_img]:block [&_img]:h-auto [&_img]:!w-full [&_img]:max-w-[576px] [&_img]:overflow-hidden [&_img]:rounded-lg [&_li::marker]:text-[1em] [&_li::marker]:text-current [&_li]:mx-0
+                     [&_li]:pl-[2px] [&_li_p]:m-0 [&_ol]:mb-[8px]
                      [&_ol]:ml-0 [&_ol]:mr-0 [&_ol]:mt-0
                      [&_ol]:list-outside [&_ol]:list-decimal [&_ol]:pl-[22px] [&_p]:mb-[10px] [&_p]:ml-0 [&_p]:mr-0 [&_p]:mt-0 [&_ul]:mb-[12px] [&_ul]:ml-0 [&_ul]:mr-0 [&_ul]:mt-0 [&_ul]:list-outside
                      [&_ul]:list-disc [&_ul]:pl-[22px]"
