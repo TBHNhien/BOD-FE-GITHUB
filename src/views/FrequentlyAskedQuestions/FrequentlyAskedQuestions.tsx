@@ -1,15 +1,15 @@
 "use client"
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { appImages, TAB_FAQ } from '@/constants/appInfo'
+import { appImages } from '@/constants/appInfo'
 import Empty from '@/components/empty/Empty'
-import FrequentlyAskedQuestionsCategory, { TabKey } from './components/FrequentlyAskedQuestionsCategory'
+import FrequentlyAskedQuestionsCategory from './components/FrequentlyAskedQuestionsCategory'
 import { ChevronDown, ChevronUp, ExternalLink, Mail, MessagesSquare, Phone } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Loader } from '@/components/loading/loading'
 import Link from 'next/link'
-import { Faq, FaqList, FaqParams } from './types'
-import { getListFaqs } from './services/faqs.service'
+import { Faq, FaqList, FaqParams, categoryMap } from './types'
+import { getCategory, getListFaqs } from './services/faqs.service'
 import FaqSearch from './components/FaqSearch'
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store'
 import Breadcrumb from '@/components/layout/breadcrumb'
@@ -18,30 +18,68 @@ import ResultSearchFaqs from './components/ResultSearchFaqs'
 import FaqCategoryGroup from './components/FaqCategoryGroup'
 import BackToTop from '@/components/common/BackToTop'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
+import { Skeleton } from '@/components/ui/skeleton'
+
 const PAGE_SIZE = 5
+
+const FaqTabsSkeleton = () => {
+  return (
+    <div className="flex gap-2 w-full overflow-hidden py-1">
+      {[120, 160, 100, 140, 150].map((width, index) => (
+        <Skeleton
+          key={index}
+          className="h-[32px] rounded-[8px] shrink-0"
+          style={{ width: `${width}px` }}
+        />
+      ))}
+    </div>
+  )
+}
+
+const FaqGroupSkeleton = ({ showTitle = true }: { showTitle?: boolean }) => {
+  return (
+    <div className="flex flex-col gap-3">
+      {showTitle && <Skeleton className="h-6 w-48" />}
+      <div className="bg-white flex flex-col rounded-[8px] p-4 gap-2">
+        {[1, 2, 3, 4, 5].map((_, index) => (
+          <div key={index} className="w-full">
+            <div className="flex w-full justify-between items-center py-3">
+              <Skeleton className="h-5 w-[60%] md:w-[40%]" />
+              <Skeleton className="h-6 w-6 rounded-full shrink-0" />
+            </div>
+            {index !== 4 && <hr className="h-[1px] bg-[#E5E5E5] my-1" />}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const FrequentlyAskedQuestions = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [faqData, setFaqData] = useState<FaqList>(null)
   const [searchValue, setSearchValue] = useState("")
-  const [activeTab, setActiveTab] = useState<TabKey>("shipping")
+  const [activeTab, setActiveTab] = useState<string>("")
   const [faqByCategory, setFaqByCategory] = useState<
     Record<string, { items: Faq[]; page: number; total: number; loading: boolean }>
   >({})
+  const [categoryData, setCategoryData] = useState<string[]>([])
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({})
   const searchParams = useSearchParams()
   const router = useRouter()
   const keyword = searchParams.get("keyword") || ""
   const pageFromQuery = searchParams.get("page")
   const currentPage = pageFromQuery ? parseInt(pageFromQuery) : 1
+  const isFirstRender = useRef(true)
 
-  const availableKeys = useMemo(() => {
-    return TAB_FAQ.filter((tab) => {
-      const categoryData = faqByCategory[tab.key];
-      if (!categoryData) return true;
-      return categoryData.total > 0;
-    }).map((tab) => tab.key);
-  }, [faqByCategory]);
+  const faqTabs = useMemo(() => {
+    return categoryData.map((cat) => ({
+      key: cat.toLowerCase(),
+      value: categoryMap[cat] || cat,
+      apiCategory: cat,
+    }))
+  }, [categoryData])
 
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   useEffect(() => {
@@ -54,6 +92,18 @@ const FrequentlyAskedQuestions = () => {
   useEffect(() => {
     setSearchValue(keyword)
   }, [keyword])
+
+  const fetchCategory = async() =>{
+    setLoading(true)
+    try {
+      const response = await getCategory()
+      setCategoryData(response?.data || [])
+    } catch (error) {
+      console.error("Error fetching category:", error)
+    }finally{
+      setLoading(false)
+    }
+  }
 
   const fetchFaqData = async (params: FaqParams ) => {
     setLoading(true)
@@ -83,12 +133,12 @@ const FrequentlyAskedQuestions = () => {
     }))
 
     try {
-      const normalizedCategory =
-        categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1).toLowerCase()
+      const targetTab = faqTabs.find((t) => t.key === categoryKey)
+      const apiCategory = targetTab ? targetTab.apiCategory : categoryKey
 
       const response = await getListFaqs({
         IsActive: true,
-        FaqsCategory: normalizedCategory,
+        FaqsCategory: apiCategory,
         Page: pageNumber,
         PageSize: PAGE_SIZE,
       })
@@ -118,6 +168,7 @@ const FrequentlyAskedQuestions = () => {
       }))
     }
   }
+  
 
   const handlePageChangeSearch = (page: number) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -141,6 +192,20 @@ const FrequentlyAskedQuestions = () => {
   }
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      const originalScrollRestoration = window.history.scrollRestoration
+      window.history.scrollRestoration = 'manual'
+      return () => {
+        window.history.scrollRestoration = originalScrollRestoration
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchCategory()
+  }, [])
+
+  useEffect(() => {
     if (keyword) {
       fetchFaqData({
         Keyword: keyword,
@@ -150,13 +215,18 @@ const FrequentlyAskedQuestions = () => {
     } else {
       setFaqData(null)
 
-      if (TAB_FAQ[0]) {
-        fetchFaqByCategory(TAB_FAQ[0].key, 1, false)
+      if (faqTabs[0]) {
+        fetchFaqByCategory(faqTabs[0].key, 1, false)
+        setActiveTab((prev) => prev || faqTabs[0].key)
       }
     }
-  }, [keyword, currentPage])
+  }, [keyword, currentPage, faqTabs])
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     const timer = setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 100);
@@ -164,14 +234,14 @@ const FrequentlyAskedQuestions = () => {
     return () => clearTimeout(timer);
   }, [currentPage]);
 
-  const handleTabChange = (tab: TabKey) => {
+  const handleTabChange = (tab: string) => {
     setActiveTab(tab)
 
     if (!faqByCategory[tab]) {
       fetchFaqByCategory(tab, 1, false)
     }
 
-    const firstTabKey = (availableKeys[0] || TAB_FAQ[0]?.key || "shipping") as TabKey
+    const firstTabKey = faqTabs[0]?.key || ""
     if (tab === firstTabKey) {
       window.scrollTo({
         top: 0,
@@ -190,15 +260,16 @@ const FrequentlyAskedQuestions = () => {
     if (keyword) return
 
     const handleScroll = () => {
-      const firstTabKey = (availableKeys[0] || TAB_FAQ[0]?.key || "shipping") as TabKey
+      const firstTabKey = faqTabs[0]?.key || ""
+      if (!firstTabKey) return
 
-      let currentTab: TabKey = firstTabKey
+      let currentTab: string = firstTabKey
 
       if (window.scrollY <= 50) {
         setActiveTab(firstTabKey)
       }
 
-      for (const tab of TAB_FAQ) {
+      for (const tab of faqTabs) {
         const section = sectionRefs.current[tab.key]
         if (!section) continue
 
@@ -209,7 +280,7 @@ const FrequentlyAskedQuestions = () => {
         }
 
         if (tab.key !== firstTabKey && rect.top <= window.innerHeight - 100) {
-          currentTab = tab.key as TabKey
+          currentTab = tab.key
         }
       }
 
@@ -225,7 +296,7 @@ const FrequentlyAskedQuestions = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [keyword, faqByCategory, availableKeys])
+  }, [keyword, faqByCategory, faqTabs])
 
   const handleSearchOnEnter = (value: string) => {
     const params = new URLSearchParams();
@@ -248,7 +319,7 @@ const FrequentlyAskedQuestions = () => {
   }
 
   const isInitialLoading = keyword === ""
-    ? !faqByCategory[TAB_FAQ[0]?.key || "shipping"] || faqByCategory[TAB_FAQ[0]?.key || "shipping"]?.loading
+    ? (categoryData.length === 0 && loading) || (faqTabs[0] && (!faqByCategory[faqTabs[0].key] || faqByCategory[faqTabs[0].key]?.loading))
     : !faqData && loading;
   return (
     <div className='relative bg-[#FFF8F5]'>
@@ -259,12 +330,14 @@ const FrequentlyAskedQuestions = () => {
               <Image 
                 src={appImages.bannerfaq} 
                 alt='banner-faq' 
+                priority
                 width={1920} 
                 height={1080} 
                 className='hidden md:block w-full'/>
               <Image 
                 src={appImages.bannerfaqMb} 
                 alt='banner-faq' 
+                priority
                 width={1920} 
                 height={1080} 
                 className='block md:hidden w-full min-h-[232px]'/>
@@ -277,9 +350,25 @@ const FrequentlyAskedQuestions = () => {
               </div>
             </div>
             {isInitialLoading ? (
-              <div className="flex w-full  justify-center min-h-[300px]">
-                <Loader />
-              </div>
+              keyword !== "" ? (
+                <div className="flex flex-col gap-4 w-full">
+                  <Skeleton className="h-5 w-48 mb-2" />
+                  <FaqGroupSkeleton showTitle={false} />
+                </div>
+              ) : (
+                <>
+                  <div className="flex flex-col gap-4 w-full">
+                    <FaqTabsSkeleton />
+                  </div>
+                  <div className="relative flex flex-col gap-4 md:gap-3 w-full">
+                    <div className="flex flex-col gap-6">
+                      <FaqGroupSkeleton />
+                      <FaqGroupSkeleton />
+                      <FaqGroupSkeleton />
+                    </div>
+                  </div>
+                </>
+              )
             ) : keyword !== "" ? (
               <div className='relative flex flex-col gap-4 w-full'>
                 {loading && (
@@ -311,34 +400,25 @@ const FrequentlyAskedQuestions = () => {
             ):(
               <>
                 <div className='flex flex-col gap-4 w-full'> 
-                  <FrequentlyAskedQuestionsCategory activeTab={activeTab} onChange={handleTabChange} availableKeys={availableKeys} />
+                  <FrequentlyAskedQuestionsCategory activeTab={activeTab} onChange={handleTabChange} tabs={faqTabs} />
                 </div>
                 <div className='relative flex flex-col gap-4 md:gap-3 w-full'>
-                  {loading && (
-                    <div className="absolute inset-x-0 bottom-0 top-[30px] z-10 rounded-[8px] bg-white/60 backdrop-blur-[1px] flex  justify-center">
-                      <Loader />
-                    </div>
-                  )}
                   {
-                    faqData && faqData.items && faqData.items.length === 0 ? (
+                    categoryData.length === 0 ? (
                       <div className="flex flex-1 flex-col items-center justify-center bg-white">
                         <Empty
                           image={appImages.UpcomingFeatures}
-                          title="Không tìm thấy câu trả lời"
+                          title="Không tìm thấy câu trả hỏi"
                         />
                       </div>
                     ):(
                       <div className='flex flex-col gap-4'>    
-                        {TAB_FAQ.map((tab) => {
+                        {faqTabs.map((tab) => {
                           const categoryData = faqByCategory[tab.key]
                           const items = categoryData?.items || []
                           const loadingCategory = categoryData?.loading
                           const page = categoryData?.page || 1
                           const total = categoryData?.total || 0
-
-                          if (categoryData && categoryData.total === 0) {
-                            return null
-                          }
                           return (
                             <FaqCategoryGroup
                               key={tab.key}

@@ -1567,6 +1567,10 @@ export const TAB_FAQ = [
     key: "payment",
     value: "Thanh toán",
   },
+  { 
+    key: "collaborator",
+    value: "Cộng tác viên",
+  },
   {
     key: "other",
     value: "Khác",

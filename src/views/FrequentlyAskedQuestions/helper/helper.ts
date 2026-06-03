@@ -1,3 +1,5 @@
+import { Faq } from "../types";
+
 export const escapeHTML = (text: string) => {
   return text
     .replace(/&/g, '&amp;')
@@ -48,3 +50,7 @@ export const highlightHTML = (html: string, search: string) => {
     return `<span class="text-[#EB5E25] font-bold">${word}</span>`;
   });
 };
+
+export const sortDataByPriority = (data: Faq[]) => {
+  return data.sort((a,b)=>b.priority - a.priority);
+}

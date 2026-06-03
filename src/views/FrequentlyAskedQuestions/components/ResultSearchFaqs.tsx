@@ -6,7 +6,7 @@ import { AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
-import { escapeHTML, highlightHTML } from '../helper/helper'
+import { escapeHTML, highlightHTML, sortDataByPriority } from '../helper/helper'
 
 interface Props {
     faqList: FaqList | null
@@ -20,8 +20,9 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
     if (!faqList || !faqList.items) {
         return null
     }
+    const sortData = sortDataByPriority(faqList.items)
 
-    if(faqList.items.length === 0) {
+    if(sortData.length === 0) {
         return (
             <div className="flex flex-col gap-4 p-4 w-full justify-center items-center bg-[#FBFBFA] rounded-[8px] shadow-sm">
                 <Image priority src={appImages.searchEmpty} alt="Không tìm thấy" width={120} height={120} />
@@ -47,8 +48,8 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
   return (
     <div className='flex flex-col p-4 bg-[#FFFFFF] rounded-[8px]'>
         <AnimatePresence initial={false}>
-            {faqList.items.map((item,index) => {
-                const isLast = index === faqList.items.length - 1;
+            {sortData.map((item,index) => {
+                const isLast = index === sortData.length - 1;
                 return (  
                     <motion.div
                         initial={{ height: 0, opacity: 0 }}
@@ -56,12 +57,13 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
                         exit={{ height: 0, opacity: 0 }}
                         key={item.id}
                         transition={{ duration: 0.25 }}
-                        className="w-full overflow-hidden hover:bg-[#FFF8F5] transition-colors duration-300 "
+                        className="w-full overflow-hidden  "
                     >
                         <div
                             onClick={() => toggleFaq(item.id)}
-                            className={`flex w-full cursor-pointer flex-col py-4
-                                ${isLast ? "border-none" : "border-b border-[#E5E5E5]"}`}
+                            className={`flex w-full cursor-pointer flex-col p-3 rounded-md md:hover:bg-[#FFF8F5] transition-colors duration-300 
+                                ${openFaq === item.id ? "bg-[#FFF8F5]" : ""}
+                                `}
                         >
                             <div className="flex flex-row justify-between items-center w-full">
                                 <div className="flex flex-col">
@@ -105,6 +107,9 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
                                 )}
                             </AnimatePresence>
                         </div>
+                        {!isLast &&
+                            <hr className='h-[1px] bg-[#E5E5E5] my-2' />
+                        }
                     </motion.div>
             )
         })}

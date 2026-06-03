@@ -3,6 +3,7 @@ export type FaqCategory =
   | "Returns"
   | "Product"
   | "Payment"
+  | "Collaborator"
   | "Other";
 
 export interface FaqList{
@@ -20,11 +21,9 @@ export interface Faq {
   question: string;
   answer: string;
   faqsCategory: FaqCategory;
-  sortOrder: number;
+  priority: number;
   isActive: boolean;
-  sourceContactId: number | null;
-  createdAt: string;
-  updatedAt: string;
+  createdTime: string;
 }
 
 export interface FaqParams {
@@ -39,5 +38,7 @@ export const categoryMap: Record<string, string> = {
   Returns: "Đổi trả",
   Product: "Sản phẩm",
   Payment: "Thanh toán",
+  Collaborator: "Cộng tác viên",
   Other: "Khác",
 };
+

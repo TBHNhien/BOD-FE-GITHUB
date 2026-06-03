@@ -57,7 +57,7 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
                 >
                   <div
                     onClick={() => toggleFaq(item.id)}
-                    className={`flex w-full cursor-pointer gap-1 flex-col p-3 rounded-[8px] transition-colors duration-300 hover:bg-[#FFF8F5] ${openFaq === item.id ? "bg-[#FFF8F5]" : ""}`}
+                    className={`flex w-full cursor-pointer gap-1 flex-col p-3 rounded-[8px] transition-colors duration-300 md:hover:bg-[#FFF8F5] ${openFaq === item.id ? "bg-[#FFF8F5]" : ""}`}
                   >
                     <div className="flex flex-row  justify-between items-center w-full">
                       <div className="flex flex-col">
