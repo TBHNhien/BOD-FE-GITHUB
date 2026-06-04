@@ -3,7 +3,7 @@ import { appImages } from '@/constants/appInfo'
 
 export default function EmptyPointState() {
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 p-4">
+    <div className="flex w-full min-h-[300px] flex-col items-center justify-center gap-4 p-4">
       <Image
         src={appImages.pointEmpty}
         alt="pointEmpty"

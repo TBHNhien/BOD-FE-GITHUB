@@ -89,7 +89,7 @@ const PointHistory = () => {
             <PointHistoryTabs activeTab={activeTab} onChange={handleChangeTab} />
 
             {isHistoryLoading ? (
-              <div className="flex w-full flex-1 min-h-[500px] items-center justify-center">
+              <div className="flex w-full flex-1 min-h-[300px] items-center justify-center">
                 <Loader />
               </div>
             ) : isHistoryError ? (
@@ -99,7 +99,7 @@ const PointHistory = () => {
                 onRetry={() => fetchHistories(activeTab, page)}
               />
             ) : (histories?.items && histories.items.length > 0) ? (
-              <div className='flex flex-col w-full justify-between gap-4 min-h-[500px] transition-all duration-200' >
+              <div className='flex flex-col w-full justify-between gap-4 min-h-[300px] transition-all duration-200' >
                 <PointHistoryList items={histories.items} />
 
                 <PaginationCustom

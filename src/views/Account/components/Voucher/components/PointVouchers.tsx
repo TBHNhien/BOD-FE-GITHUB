@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { Coupon } from '@/interface/coupon'
@@ -18,9 +19,22 @@ interface Props {
 
 const PointVouchers = ({ data, loading, handleExchange }: Props) => {
   const user = useSelector((state: RootState) => state.auth.user)
-  
+  const freePoint = user?.rank?.freePoint || 0
+
+  const sortedData = useMemo(() => {
+    return [...data].sort((a, b) => {
+      const canExchangeA = (a.pointRequired || 0) <= freePoint
+      const canExchangeB = (b.pointRequired || 0) <= freePoint
+
+      if (canExchangeA && !canExchangeB) return -1
+      if (!canExchangeA && canExchangeB) return 1
+
+      return (a.pointRequired || 0) - (b.pointRequired || 0)
+    })
+  }, [data, freePoint])
+
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
+    <div className="flex flex-col gap-4 md:gap-6 min-h-[500px]">
       <div className="flex items-center justify-between rounded-md border border-[#E5E5E5] bg-white px-4 py-2 shadow-sm md:p-4">
         <h3 className="text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-7">
           Điểm hiện có
@@ -42,21 +56,25 @@ const PointVouchers = ({ data, loading, handleExchange }: Props) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 md:gap-4">
-        {loading ? (
+      <div className="relative flex flex-col gap-2 md:gap-4">
+        {loading ?  (
           <div className="flex flex-1 items-center justify-center">
             <Loader />
           </div>
-        ) : data.length > 0 ? (
-          data.map((voucher) => (
-            <div key={voucher.couponId}>
-              <VoucherCard
-                data={voucher}
-                type='point'
-                handleExchange={() => handleExchange(voucher.couponId)}
-              />
-            </div>
-          ))
+        ) : sortedData.length > 0 ? (
+          sortedData.map((voucher) => {
+            const isPointInsufficient = (voucher.pointRequired || 0) > freePoint
+            return (
+              <div key={voucher.couponId}>
+                <VoucherCard
+                  data={voucher}
+                  type='point'
+                  isPointInsufficient={isPointInsufficient}
+                  handleExchange={() => handleExchange(voucher.couponId)}
+                />
+              </div>
+            )
+          })
         ) : (
           <div className="flex h-full flex-col items-center">
             <Image
@@ -67,11 +85,10 @@ const PointVouchers = ({ data, loading, handleExchange }: Props) => {
             />
             <div className="mt-3 flex flex-col items-center">
               <p className="text-base font-normal text-[#0A0A0A]">
-                {/* Không có điểm để đổi */}
-                Tính năng này sắp được ra mắt
+                Không có điểm để đổi
               </p>
               <span className="text-sm font-normal text-[#737373]">
-                {/* Hiện tại bạn chưa có ưu đãi đổi điểm nào */}
+                Hiện tại bạn chưa có ưu đãi đổi điểm nào
               </span>
             </div>
           </div>

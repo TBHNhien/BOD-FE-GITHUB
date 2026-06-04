@@ -8,8 +8,11 @@ import DiscountVouchers from './components/DiscountVouchers'
 import PointVouchers from './components/PointVouchers'
 import { VOUCHER_STATUS, VOUCHER_TABS, VoucherTab } from './types'
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal'
-import { toast } from 'react-toastify'
+import { showCustomToast } from '@/components/toast/CustomToast'
+import { ERROR_CODE } from '@/constants/error'
+import PaginationCustom from '@/components/pagination/PaginationCustom'
 
+const PAGE_SIZE = 5
 const Voucher = () => {
   const [activeTab, setActiveTab] = useState<VoucherTab>(VOUCHER_TABS.DISCOUNT)
   const [discountVouchers, setDiscountVouchers] = useState<Coupon[]>([])
@@ -17,26 +20,47 @@ const Voucher = () => {
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
   const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
   const [exchangeLoading, setExchangeLoading] = useState(false);
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPage] = useState(0)
   let voucherCode = ""
 
   useEffect(() => {
     const fetchListCoupon = async () => {
+      const start = Date.now();
       setLoading(true)
       try {
-        const res = await getListCoupon(1, 5, activeTab, VOUCHER_STATUS.ACTIVE)
+        const res = await getListCoupon(page, PAGE_SIZE, activeTab, VOUCHER_STATUS.ACTIVE)
         if (res.success) {
           const items: Coupon[] = res?.data?.items || []
           setDiscountVouchers(items)
+          setTotalPage(res?.data?.totalPage || 0)
         }
       } catch (error) {
         console.log(error)
         setDiscountVouchers([])
       } finally {
-        setLoading(false)
+        const elapsed = Date.now() - start
+        const delay = Math.max(0, 300 - elapsed)
+        setTimeout(() => {
+          setLoading(false)
+        }, delay);
       }
     }
     fetchListCoupon()
+  }, [activeTab, page])
+
+  useEffect(() => {
+    setPage(1)
   }, [activeTab])
+  useEffect (() =>{
+    const timer = setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    }, 0);
+    return ()=> clearTimeout(timer)
+  }, [page])
 
   const handleOpenCondition = (coupon: Coupon) => {
     setSelectedCoupon(coupon);
@@ -55,12 +79,31 @@ const Voucher = () => {
       setExchangeLoading(true);
       const res = await exchangeVoucher(id);
       if (res.success) {
-        toast.success("Đổi voucher thành công");
+        showCustomToast({
+          message:"Đổi voucher thành công",
+          type:"success"
+        })
       }
-    } catch (error) {
-      toast.error("Đổi voucher thất bại");
+    } catch (error:any) {
+      if(error?.errors[0]?.code === ERROR_CODE.EXCHANGE_ALREADY_USED){
+        showCustomToast({
+          message:"Bạn đã đổi voucher này trước đó",
+          type:"error"
+        })
+      }else if(error?.errors[0]?.code === ERROR_CODE.INSUFFICIENT_POINTS){
+          showCustomToast({
+            message:"Không đủ điểm để đổi voucher",
+            type:"error"
+          })
+      }
+      else{
+        showCustomToast({
+          message:"Đổi voucher thất bại",
+          type:"error"
+        })
+      }
     } finally {
-      setExchangeLoading(false);
+        setExchangeLoading(false);
     }
   }
 
@@ -162,11 +205,18 @@ const Voucher = () => {
             ) : (
               <PointVouchers 
                 data={discountVouchers} 
-                loading={loading} 
+                loading={loading}
                 handleExchange={handleExchange}/>
             )}
           </motion.div>
         </AnimatePresence>
+        {totalPages > 1 && (
+          <PaginationCustom
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={(newPage) => setPage(newPage)}
+          />
+        )}
       </div>
     </div>
     <VoucherDetailModal
