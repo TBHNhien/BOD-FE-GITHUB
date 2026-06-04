@@ -6,20 +6,20 @@ import { useSelector } from 'react-redux'
 import EmptyPointState from './components/EmptyPointState'
 import PointHistoryError from './components/PointHistoryError'
 import PointSummaryCard from './components/PointSummaryCard'
-import PointHistoryTabs from './components/PointHistoryTabs'
+import PointHistoryTabs, { TabKey } from './components/PointHistoryTabs'
 import PointHistoryList from './components/PointHistoryList'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 import { getPointHistories } from './services/pointHistory.service'
-import { PointHistoryItemData, PointHistoryTab, PointSummary } from './types'
+import { PointHistoryListResponse, PointSummary } from './types'
 import { Loader } from '@/components/loading/loading'
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 5
 
 const PointHistory = () => {
   const user: User = useSelector((state: RootState) => state.auth.user)
-  const [activeTab, setActiveTab] = useState<PointHistoryTab>('earned')
+  const [activeTab, setActiveTab] = useState<TabKey>('All')
 
-  const [histories, setHistories] = useState<PointHistoryItemData[]>([])
+  const [histories, setHistories] = useState<PointHistoryListResponse | null>(null)
   const [isHistoryLoading, setIsHistoryLoading] = useState(true)
   const [isHistoryError, setIsHistoryError] = useState(false)
 
@@ -27,17 +27,17 @@ const PointHistory = () => {
   const [totalPage, setTotalPage] = useState(1)
 
   const summary: PointSummary = {
-    totalPoint: user?.rank?.freePoint ?? 0,
-    expiringPoint: user?.rank?.point ?? 0,
+    totalPoint: user?.rank?.freePoint ?? 0, // Sẽ update sau
+    expiringPoint: user?.rank?.freePoint ?? 0,
     expiredAt: user?.rank?.downRankDate ?? '',
   }
 
-  const handleChangeTab = (tab: PointHistoryTab) => {
+  const handleChangeTab = (tab: TabKey) => {
     setActiveTab(tab)
     setPage(1)
   }
 
-  const fetchHistories = async (type: PointHistoryTab, currentPage: number) => {
+  const fetchHistories = async (type: TabKey, currentPage: number) => {
     try {
       setIsHistoryLoading(true)
       setIsHistoryError(false)
@@ -48,7 +48,7 @@ const PointHistory = () => {
         throw new Error(response.message || 'Get point histories failed')
       }
 
-      setHistories(response.data.items)
+      setHistories(response.data)
       setTotalPage(response.data.totalPage)
     } catch {
       setIsHistoryError(true)
@@ -58,18 +58,19 @@ const PointHistory = () => {
   }
 
   useEffect(() => {
+    
     fetchHistories(activeTab, page)
   }, [activeTab, page])
+  useEffect(()=>{
+    const timer = setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    },0)
+    return ()=> clearTimeout(timer)
 
-  const emptyTitle =
-    activeTab === 'earned'
-      ? 'Chưa có điểm nào được nhận'
-      : 'Chưa sử dụng điểm nào'
-
-  const emptyDescription =
-    activeTab === 'earned'
-      ? 'Hiện tại bạn chưa có điểm thưởng nào'
-      : 'Hiện tại bạn chưa sử dụng điểm thưởng nào'
+  },[page])
 
   return (
     <>
@@ -85,10 +86,10 @@ const PointHistory = () => {
           <PointSummaryCard data={summary} />
 
           <div className="flex w-full flex-col items-center justify-center gap-4">
-            <PointHistoryTabs value={activeTab} onChange={handleChangeTab} />
+            <PointHistoryTabs activeTab={activeTab} onChange={handleChangeTab} />
 
             {isHistoryLoading ? (
-              <div className="flex w-full flex-1 items-center justify-center">
+              <div className="flex w-full flex-1 min-h-[500px] items-center justify-center">
                 <Loader />
               </div>
             ) : isHistoryError ? (
@@ -97,21 +98,18 @@ const PointHistory = () => {
                 description="Vui lòng thử lại sau."
                 onRetry={() => fetchHistories(activeTab, page)}
               />
-            ) : histories.length > 0 ? (
-              <>
-                <PointHistoryList items={histories} />
+            ) : (histories?.items && histories.items.length > 0) ? (
+              <div className='flex flex-col w-full justify-between gap-4 min-h-[500px] transition-all duration-200' >
+                <PointHistoryList items={histories.items} />
 
                 <PaginationCustom
                   currentPage={page}
                   totalPages={totalPage}
                   onPageChange={setPage}
                 />
-              </>
+              </div>
             ) : (
-              <EmptyPointState
-                title={emptyTitle}
-                description={emptyDescription}
-              />
+              <EmptyPointState/>
             )}
           </div>
         </div>

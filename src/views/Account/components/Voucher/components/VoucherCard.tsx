@@ -14,6 +14,7 @@ interface VoucherCardProps {
   isMinimumOrderNotMet?: boolean
   onClickCoupon?: (coupon: Coupon) => void
   type?: 'discount' | 'point'
+  handleExchange?: (id: number) => void
 }
 
 const VoucherCard = ({
@@ -25,6 +26,7 @@ const VoucherCard = ({
   type = 'discount',
   onClickCoupon,
   isMinimumOrderNotMet = false,
+  handleExchange,
 }: VoucherCardProps) => {
 
   const handleCardClick = () => {
@@ -68,6 +70,14 @@ const VoucherCard = ({
                   Đơn từ {formatPrice(data?.minimumOrderAmount)}
                 </p>
               </div>
+              {type !== 'discount' && (
+                <button
+                  onClick={() => handleExchange(data.couponId)}
+                  className='border border-[#EB5E25] px-4 py-2 rounded-md text-sm font-medium text-[#EB5E25]'
+                >
+                  Đổi
+                </button>
+              )}
               {!isMinimumOrderNotMet && (
                 <Checkbox
                   checked={isSelected}

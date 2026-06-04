@@ -13,9 +13,10 @@ import VoucherCard from './VoucherCard'
 interface Props {
   data: Coupon[]
   loading: boolean
+  handleExchange: (id: number) => void
 }
 
-const PointVouchers = ({ data, loading }: Props) => {
+const PointVouchers = ({ data, loading, handleExchange }: Props) => {
   const user = useSelector((state: RootState) => state.auth.user)
   
   return (
@@ -52,6 +53,7 @@ const PointVouchers = ({ data, loading }: Props) => {
               <VoucherCard
                 data={voucher}
                 type='point'
+                handleExchange={() => handleExchange(voucher.couponId)}
               />
             </div>
           ))

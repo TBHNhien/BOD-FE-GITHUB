@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { getListCoupon } from '@/actions/promotion'
+import { exchangeVoucher, getListCoupon } from '@/actions/promotion'
 import { Coupon } from '@/interface/coupon'
 import { AnimatePresence, motion } from 'framer-motion'
 import DiscountVouchers from './components/DiscountVouchers'
 import PointVouchers from './components/PointVouchers'
 import { VOUCHER_STATUS, VOUCHER_TABS, VoucherTab } from './types'
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal'
+import { toast } from 'react-toastify'
 
 const Voucher = () => {
   const [activeTab, setActiveTab] = useState<VoucherTab>(VOUCHER_TABS.DISCOUNT)
@@ -15,6 +16,8 @@ const Voucher = () => {
   const [loading, setLoading] = useState(false)
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null);
   const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
+  const [exchangeLoading, setExchangeLoading] = useState(false);
+  let voucherCode = ""
 
   useEffect(() => {
     const fetchListCoupon = async () => {
@@ -47,6 +50,19 @@ const Voucher = () => {
   const handleBackToVoucherList = () => {
     setIsVoucherDetailOpen(false);
   };
+  const handleExchange = async (id: number) => {
+    try {
+      setExchangeLoading(true);
+      const res = await exchangeVoucher(id);
+      if (res.success) {
+        toast.success("Đổi voucher thành công");
+      }
+    } catch (error) {
+      toast.error("Đổi voucher thất bại");
+    } finally {
+      setExchangeLoading(false);
+    }
+  }
 
   return (
     <>
@@ -144,7 +160,10 @@ const Voucher = () => {
                 loading={loading} 
                 onOpenCondition={handleOpenCondition} />
             ) : (
-              <PointVouchers data={discountVouchers} loading={loading} />
+              <PointVouchers 
+                data={discountVouchers} 
+                loading={loading} 
+                handleExchange={handleExchange}/>
             )}
           </motion.div>
         </AnimatePresence>

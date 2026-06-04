@@ -724,6 +724,7 @@ import nutri1Container96 from "@/public/images/content/nutrition/blog96/containe
 import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
 
+import Illustrations from "@/public/images/icon/illustrations.png";
 
 
 const color = "#FF8500";
@@ -1463,6 +1464,8 @@ const appImages = {
     nutri2Container96,
     nutri3Container96,
 
+    Illustrations,
+
 }
 
 const appVideo = {
@@ -1575,6 +1578,21 @@ export const TAB_FAQ = [
     value: "Khác",
   },
 ] as const;
+
+export const TAB_POINT_HISTORY = [
+    {
+        key: "All",
+        label: "Tất cả"
+    },
+     {
+        key: "OrderCompleted",
+        label: "Điểm thưởng",
+    },
+    {
+        key: "ExchangeCoupon",
+        label: "Điểm đã dùng",
+    }    
+] as const
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
