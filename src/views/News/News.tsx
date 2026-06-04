@@ -19,10 +19,10 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
 import SpinLoader from '@/components/loading/SpinLoader'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 
+import { BlogCardSkeleton } from '@/components/news/components/BlogSkeletons'
 import { getUnifiedBlogs } from './data'
 
 const unionVariants: Variants = {
@@ -33,17 +33,6 @@ const unionVariants: Variants = {
     transition: { duration: 0.9, ease: 'easeOut' },
   },
 }
-
-const BlogCardSkeleton = () => (
-  <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md">
-    <Skeleton className="aspect-[16/9] w-full rounded-none" />
-    <div className="flex flex-1 flex-col gap-2 p-4">
-      <Skeleton className="h-5 w-3/4" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-2/3" />
-    </div>
-  </div>
-)
 
 const BlogCard = ({
   blog,
@@ -110,7 +99,7 @@ const News = () => {
     if (currentPage < 3) {
       return {
         BlogType: 'News' as const,
-        isActive: true,
+        IsActive: true,
         BlogStatus: 'Published' as const,
         PageSize: 1,
         Page: 1,
@@ -118,7 +107,7 @@ const News = () => {
     }
     return {
       BlogType: 'News' as const,
-      isActive: true,
+      IsActive: true,
       BlogStatus: 'Published' as const,
       PageSize: 12,
       Page: currentPage - 2,

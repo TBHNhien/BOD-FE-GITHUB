@@ -2,8 +2,12 @@ import { siteConfig } from '@/config/site'
 import NutritionPages from '@/views/Nutrition/Nutrition'
 import type { Metadata } from 'next'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const pageUrl = `${siteConfig.url.base}/nutrition`
+type Props = {
+  params: { locale: string }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const pageUrl = `${siteConfig.url.base}/${params.locale}/nutrition`
 
   const title = 'Dinh Dưỡng'
   const description = 'Cập nhật các kiến thức dinh dưỡng bổ ích, chế độ ăn uống khoa học và thông tin sức khỏe từ MebiFarm.'
