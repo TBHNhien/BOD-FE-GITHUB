@@ -15,7 +15,7 @@ interface Props {
 const DiscountVouchers = ({ data, loading, onOpenCondition }: Props) => {
 
   return (
-    <div className="flex flex-col gap-2 md:gap-6">
+    <div className="flex flex-col gap-2 md:gap-6 min-h-[500px]">
       {loading ? (
         <div className="flex flex-1 items-center justify-center">
           <Loader />

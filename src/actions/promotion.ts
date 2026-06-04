@@ -40,9 +40,18 @@ const getListCoupon = async (page: number, size: number, type: string, status: s
     const url = `${ApiRouters.COUPON}?${params.toString()}`;
     return callApi(url);
 };
+
+const exchangeVoucher = async(id: number) => {
+    const url = ApiRouters.REWARDS_EXCHANGES;
+    const payload = {
+        couponId: id
+    }
+    return await callApi(url, payload, 'post')
+}
 export { 
     getListPromotions,
     getPromotionsDetail,
     checkPromotion,
-    getListCoupon
+    getListCoupon,
+    exchangeVoucher
 };

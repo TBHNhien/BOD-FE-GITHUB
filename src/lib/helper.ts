@@ -56,7 +56,7 @@ export const formatDateTime = (dateString?: string | null, isDateFirst: boolean 
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
     if (!isDateFirst) {
-      return `${hours}:${minutes} ${day}/${month}/${year}`;
+      return `${hours}:${minutes} - ${day}/${month}/${year}`;
     }
     return `${day}/${month}/${year}, ${hours}:${minutes}`;
   } catch {
