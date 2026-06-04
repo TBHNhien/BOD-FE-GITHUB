@@ -12,7 +12,6 @@ import AddressModal from '@/components/address/AddressModal';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
-import PaymentModal from '@/components/modal/paymentModal';
 import PaymentMethodList from '@/components/payment/PaymentMethodList';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import Transport from '@/components/transport/Transport';
@@ -60,7 +59,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const { data, cartBuyNow, loading, finalPrice, storeId } = useSelector((state: RootState) => state.cart);
+  const { data, cartBuyNow, loading, finalPrice , storeId} = useSelector((state: RootState) => state.cart);
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -78,9 +77,6 @@ const Checkout = () => {
   const [isLoadingVoucher, setIsLoadingVoucher] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [urlLink, setUrlLink] = useState('');
-  const [orderCode, setOrderCode] = useState('');
   const [orderNote, setOrderNote] = useState('');
   const [showLoader, setShowLoader] = useState(false);
 
@@ -223,6 +219,7 @@ const Checkout = () => {
     selectedTransport,
     storeId
   ]);
+
 
   const summary = useMemo(() => {
     const subtotal = currentProducts.reduce((sum, item) => {
@@ -427,9 +424,21 @@ const Checkout = () => {
   };
 
   const onSubmitCheckout = async (formValues: CheckoutCustomerFormValues) => {
-    const nextData = !formValues.isTaxCodeVerified
-      ? await reCheckInvoiceInfo(formValues)
-      : formValues;
+    if (loadingPayment || loading) return;
+
+    const outOfStockItem = data?.products?.find((item: any) => {
+      return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
+    });
+
+    if(outOfStockItem){
+      showCustomToast({
+        message: `Sản phẩm "${outOfStockItem.name}" hiện đã hết hàng. Vui lòng xoá sản phẩm khỏi giỏ hàng trước khi mua.`,
+        type: "error",
+      })
+      return;
+    }
+
+    const nextData = !formValues.isTaxCodeVerified ? await reCheckInvoiceInfo(formValues) : formValues;
 
     if (!nextData) return;
 
@@ -466,6 +475,7 @@ const Checkout = () => {
     }
 
     setLoadingPayment(true);
+    let isRedirectingExternal = false;
 
     try {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
@@ -482,16 +492,12 @@ const Checkout = () => {
         })
       ).unwrap();
       if (res?.success) {
-        setShowLoader(true)
-        if(user){
-          router.push(`/account?tab=orders&orderCode=${res.orderCode}`);
+        if (res.payUrl) {
+          isRedirectingExternal = true;
+          window.location.href = res.payUrl;
           return;
-        } 
-        router.push(`/tracking-order?orderCode=${res.orderCode}`);
-        
-        // setShowPaymentModal(true);
-        // setUrlLink(res.urlCode || '');
-        // setOrderCode(res.orderCode || '');
+        }
+        setShowLoader(true)
       }
     } catch (error: any) {
       console.log(error);
@@ -500,42 +506,11 @@ const Checkout = () => {
         type: 'error',
       });
     } finally {
-      setShowLoader(false)
-      setLoadingPayment(false);
+      if (!isRedirectingExternal) {
+        setShowLoader(false)
+        setLoadingPayment(false);
+      }
     }
-  };
-
-  const handlePaymentAsync = async () => {
-    await form.handleSubmit(async () => {
-      if (!resolvedAddress) {
-        showCustomToast({
-          message: 'Vui lòng thêm địa chỉ',
-          type: 'error',
-        });
-        return;
-      }
-
-      if (!selectedTransport) {
-        showCustomToast({
-          message: 'Vui lòng chọn đơn vị vận chuyển',
-          type: 'error',
-        });
-        return;
-      }
-
-      const paymentMethod = paymentData.find((item) => item.code?.toUpperCase() === selectedPayment?.toUpperCase());
-
-      if (!paymentMethod) {
-        showCustomToast({
-          message: 'Vui lòng chọn hình thức thanh toán',
-          type: 'error',
-        });
-        return;
-      }
-      const price = isBuyNow ? cartBuyNow.finalPrice : finalPrice;
-      setUrlLink(`https://img.vietqr.io/image/ICB-112807788888-compact2.png?amount=${price}&addInfo=Thanh+toan+don+hang+Mebifarm&accountName=CONG+TY+CO+PHAN+MEBI+FARM`);
-      setShowPaymentModal(true);
-    })();
   };
 
   const closeVoucherModal = () => setIsVoucherOpen(false);
@@ -772,7 +747,7 @@ const Checkout = () => {
                       loading={loadingPayment}
                       isCheckout
                       summary={summary}
-                      onCheckout={handlePaymentAsync}
+                      onCheckout={form.handleSubmit(onSubmitCheckout)}
                     />
                   </div>
                 </div>
@@ -835,7 +810,7 @@ const Checkout = () => {
                     loading={loadingPayment}
                     isCheckout
                     summary={summary}
-                    onCheckout={handlePaymentAsync}
+                    onCheckout={form.handleSubmit(onSubmitCheckout)}
                   />
                 </div>
               </div>
@@ -843,7 +818,7 @@ const Checkout = () => {
           </div>
         </form>
       </Form>
-      <SpinLoader visible={showLoader} text="Mebifarm" />
+      <SpinLoader visible={showLoader || loadingPayment} text="Mebifarm" />
       <Transport
         isOpen={openTransport}
         methods={transportData}
@@ -876,13 +851,6 @@ const Checkout = () => {
         onBack={handleBackToVoucherList}
       />
 
-      <PaymentModal
-        isOpen={showPaymentModal}
-        loading={loadingPayment}
-        urlLink={urlLink}
-        onPayment={form.handleSubmit(onSubmitCheckout)}
-        onClose={() => setShowPaymentModal(false)}
-      />
     </>
   );
 };
