@@ -253,9 +253,7 @@ const OrderList = () => {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
       const paymentMethod = payment.paymentMethod;
       const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
-      // window.location.href = res?.payload.payUrl
-      setUrlLink(res?.payload?.qrCodeUrl)
-      setShowPaymentModal(true)
+      window.location.href = res?.payload.payUrl
     } catch (error) {
       console.log(error)
     } finally{
