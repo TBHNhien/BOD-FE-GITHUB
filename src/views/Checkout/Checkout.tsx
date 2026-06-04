@@ -334,35 +334,37 @@ const Checkout = () => {
   };
 
   const handleSelectTransport = async (item: TransportItem) => {
-    const latitude = user ? user?.defaultAddress?.lat : addressTamp?.lat;
-    const longitude = user ? user?.defaultAddress?.long : addressTamp?.long;
-
-    if (!resolvedAddress || !latitude || !longitude) {
+    if (!resolvedAddress) {
       showCustomToast({
-        message: 'Vui lòng chọn địa chỉ nhận hàng',
+        message: 'Vui lòng thêm địa chỉ nhận hàng',
         type: 'error',
       });
       return;
     }
 
     try {
+      const lat = user?.defaultAddress?.lat || addressTamp?.lat;
+      const long = user?.defaultAddress?.long || addressTamp?.long;
       const res = await dispatch(
         applyDeliveryAsync({
           address: resolvedAddress,
           deliveryId: item.id,
-          latitude,
-          longitude,
+          latitude: lat,
+          longitude: long,
         })
       ).unwrap();
 
       if (res?.success) {
         setSelectedTransport(item);
         setOpenTransport(false);
+      } else {
+        autoAppliedTransportRef.current = false;
       }
-    } catch (error: any) {
+    } catch (error) {
       console.log(error);
+      autoAppliedTransportRef.current = false;
       showCustomToast({
-        message: error || 'Áp dụng đơn vị vận chuyển thất bại',
+        message: 'Áp dụng đơn vị vận chuyển thất bại',
         type: 'error',
       });
     }
