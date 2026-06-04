@@ -39,6 +39,7 @@ export interface PromotionOperation {
     type: string;
     products?: PromotionProduct[];
     giftProducts?: PromotionProduct[];
+    selectAll?: boolean;
     note: string;
 }
 

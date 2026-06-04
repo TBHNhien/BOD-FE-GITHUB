@@ -93,8 +93,9 @@ const ProductList = (props: Props) => {
                 PAGE_SIZE,
                 categoryApiParam,
                 undefined,
-                keyword,
-                productTag
+                undefined,
+                productTag,
+                keyword
             );
             const items = res?.data?.items ?? [];
             const totalItems = res?.data?.total ?? 0;

@@ -41,6 +41,8 @@ interface AddressMapProps {
   wardCode?: string | null;
   disabled?: boolean;
   height?: number | string;
+  lat?: string;
+  lng?: string;
   onSelect: (payload: SelectLocationPayload) => void;
   onReverseInvalid?: (message: string) => void;
 }
@@ -79,6 +81,8 @@ export default function AddressMap(props: AddressMapProps) {
     ward,
     provinceCode,
     wardCode,
+    lat,
+    lng,
     disabled = false,
     height = "180px",
     onSelect,
@@ -104,6 +108,24 @@ export default function AddressMap(props: AddressMapProps) {
   const mapStyleUrl = useMemo(() => {
     return `https://maps.vietmap.vn/maps/styles/tm/style.json?apikey=${process.env.NEXT_PUBLIC_VIETMAP_API_KEY}`;
   }, []);
+  useEffect(() => {
+    const nextLat = getNumber(lat);
+    const nextLng = getNumber(lng);
+
+    if(nextLat === null || nextLng === null)
+      return;
+    if(!mapInstanceRef.current || !markerRef.current)
+      return;
+    setPosition({
+      lat: nextLat,
+      lng: nextLng
+    });
+    markerRef.current.setLngLat([nextLng, nextLat]);
+    mapInstanceRef.current.flyTo({
+      center: [nextLng, nextLat],
+      zoom: 17
+    })
+  }, [lat, lng])
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);

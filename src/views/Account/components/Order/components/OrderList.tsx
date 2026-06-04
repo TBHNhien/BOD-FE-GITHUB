@@ -9,7 +9,7 @@ import { mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS, UNPAID } from '@/co
 import { useDebounce } from '@/hook/useDebounce';
 import { useIsMobile } from '@/hook/useIsMobile';
 import { OrderDetailInterface, OrderListInterface, Payment } from '@/interface/order';
-import { formatPrice, getPaymentDeadline, saveOrderToStorage } from '@/lib/helper';
+import { formatPrice, getImageUrl, getPaymentDeadline, saveOrderToStorage } from '@/lib/helper';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch } from '@/redux/store/store';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -253,9 +253,7 @@ const OrderList = () => {
       const baseUrl = `${window.location.origin}/account?tab=orders`;
       const paymentMethod = payment.paymentMethod;
       const res = await dispatch(paymentAsync({baseUrl, paymentMethod, orderCode}));
-      // window.location.href = res?.payload.payUrl
-      setUrlLink(res?.payload?.qrCodeUrl)
-      setShowPaymentModal(true)
+      window.location.href = res?.payload.payUrl
     } catch (error) {
       console.log(error)
     } finally{
@@ -370,7 +368,7 @@ const OrderList = () => {
                       >
                         <div className="w-[80px] h-[80px] shrink-0">
                           <img
-                            src={`${process.env.NEXT_PUBLIC_FILE_URL}/${firstItem.imageUrl}`}
+                            src={getImageUrl(firstItem.imageUrl)}
                             alt={firstItem.name}
                             className="object-contain w-full h-full rounded-[8px]"
                           />
@@ -406,7 +404,7 @@ const OrderList = () => {
                                 >
                                   <div className="w-[80px] h-[80px] shrink-0">
                                     <img
-                                      src={`${process.env.NEXT_PUBLIC_FILE_URL}/${subItem.imageUrl}`}
+                                      src={getImageUrl(subItem.imageUrl)}
                                       alt={subItem.name}
                                       className="object-contain w-full h-full rounded-[8px]"
                                     />

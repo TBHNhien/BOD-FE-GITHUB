@@ -1,139 +1,121 @@
-import type { Metadata } from 'next'
-import ProductCollection from '@/views/ProductCollection'
+import { getProductList } from '@/actions/product'
 import { getPromotionsDetail } from '@/actions/promotion'
 import { siteConfig } from '@/config/site'
-import { getProductList } from '@/actions/product'
-import { PromotionCondition, PromotionProduct, PromotionRule, PromotionSpecification } from '@/interface/promotion'
+import ProductCollection from '@/views/ProductCollection'
+import type { Metadata } from 'next'
 
 type PageProps = {
   params: {
     slug: string
   }
 }
+const DEFAULT_KEYWORDS = [
+  'MebiFarm',
+  'Mebi',
+  'Pinky Egg',
+  'trứng sạch',
+  'nông sản sạch',
+  'collection mebifarm',
+  'khuyến mãi mebifarm',
+]
 
-const formatSlug = (slug: string) => {
-  if (!slug) 
-    return 'Collection'
+const formatSlug = (slug?: string) => {
+  if (!slug) return 'Collection'
 
   return decodeURIComponent(slug)
     .replace(/-/g, ' ')
     .replace(/\b\w/g, (char) => char.toUpperCase())
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const slug = params.slug
-  const slugLabel = formatSlug(slug)
+const buildCollectionMetadata = ({
+  slug,
+  name,
+  description,
+  image,
+}: {
+  slug: string
+  name?: string
+  description?: string
+  image?: string
+}): Metadata => {
+  const collectionName = name || formatSlug(slug)
+  const title = `${collectionName} | Collection MebiFarm`
+  const metaDescription =
+    description ||
+    `Khám phá bộ sưu tập ${collectionName} tại MebiFarm với các sản phẩm trứng sạch, nông sản chất lượng và ưu đãi hấp dẫn.`
   const pageUrl = `${siteConfig.url.base}/collection/${slug}`
+  const ogImage = image || siteConfig.ogImage
 
-  try {
-    const res = await getPromotionsDetail(slug)
-    const data = res?.data
-
-    const collectionName = data?.name || slugLabel
-    const collectionDescription = data?.description || `Khám phá bộ sưu tập ${collectionName} tại MebiFarm với các sản phẩm trứng sạch, nông sản chất lượng và ưu đãi hấp dẫn.`
-
-    const image = data?.image || siteConfig.ogImage
-
-    return {
-      title: `${collectionName} | Collection MebiFarm`,
-      description: collectionDescription,
-      keywords: [
-        'MebiFarm',
-        'Mebi',
-        'Pinky Egg',
-        'trứng sạch',
-        'nông sản sạch',
-        'collection mebifarm',
-        'khuyến mãi mebifarm',
-        collectionName,
-        slug,
-      ],
-      alternates: {
-        canonical: pageUrl,
-      },
-      robots: {
+  return {
+    title,
+    description: metaDescription,
+    keywords: [...DEFAULT_KEYWORDS, collectionName, slug],
+    alternates: {
+      canonical: pageUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
         index: true,
         follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          'max-image-preview': 'large',
-          'max-snippet': -1,
-          'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
+    openGraph: {
+      title,
+      description: metaDescription,
+      url: pageUrl,
+      siteName: siteConfig.name,
+      type: 'website',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: collectionName,
         },
-      },
-      openGraph: {
-        title: `${collectionName} | Collection MebiFarm`,
-        description: collectionDescription,
-        url: pageUrl,
-        siteName: siteConfig.name,
-        type: 'website',
-        images: [
-          {
-            url: image,
-            width: 1200,
-            height: 630,
-            alt: collectionName,
-          },
-        ],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${collectionName} | Collection MebiFarm`,
-        description: collectionDescription,
-        images: [image],
-      },
-    }
-  } catch {
-    return {
-      title: `${slugLabel} | Collection MebiFarm`,
-      description: `Khám phá collection ${slugLabel} tại MebiFarm với các sản phẩm trứng sạch, nông sản chất lượng và ưu đãi hấp dẫn.`,
-      keywords: [
-        'MebiFarm',
-        'Mebi',
-        'Pinky Egg',
-        'trứng sạch',
-        'nông nghiệp',
-        'collection',
-        slug,
-        slugLabel,
       ],
-      alternates: {
-        canonical: pageUrl,
-      },
-      robots: {
-        index: true,
-        follow: true,
-      },
-      openGraph: {
-        title: `${slugLabel} | Collection MebiFarm`,
-        description: `Khám phá collection ${slugLabel} tại MebiFarm với các sản phẩm trứng sạch, nông sản chất lượng và ưu đãi hấp dẫn.`,
-        url: pageUrl,
-        siteName: siteConfig.name,
-        type: 'website',
-        images: [
-          {
-            url: siteConfig.ogImage,
-            width: 1200,
-            height: 630,
-            alt: slugLabel,
-          },
-        ],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${slugLabel} | Collection MebiFarm`,
-        description: `Khám phá collection ${slugLabel} tại MebiFarm với các sản phẩm trứng sạch, nông sản chất lượng và ưu đãi hấp dẫn.`,
-        images: [siteConfig.ogImage],
-      },
-    }
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: metaDescription,
+      images: [ogImage],
+    },
   }
 }
 
-export default async function ProductDetailPage({ params }: PageProps) {
-  const res = await getPromotionsDetail(params.slug)
-  const data = res.data
-  const productList = await getProductList(1, 10, undefined, params.slug) 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  try {
+    const res = await getPromotionsDetail(params.slug)
+    const data = res?.data
 
-  return <ProductCollection data={data} productList={productList.data.items} />
+    return buildCollectionMetadata({
+      slug: params.slug,
+      name: data?.name,
+      description: data?.description,
+      image: data?.image,
+    })
+  } catch {
+    return buildCollectionMetadata({
+      slug: params.slug,
+    })
+  }
+}
+
+export default async function ProductCollectionPage({ params }: PageProps) {
+  const [promotionRes, productListRes] = await Promise.all([
+    getPromotionsDetail(params.slug),
+    getProductList(1, 10, undefined, params.slug),
+  ])
+
+  return (
+    <ProductCollection
+      data={promotionRes?.data}
+      productList={productListRes?.data?.items || []}
+    />
+  )
 }

@@ -1,0 +1,18 @@
+{/* {
+              notes && notes.length > 0 && (
+                <div className="relative mt-3 rounded-lg border border-dashed border-[#0A0A0A] px-4 py-6">
+                  <div className="absolute left-[12px] top-[-12px] flex items-center gap-1 bg-white">
+                    <Tags className="h-6 w-6 text-[#EB5E25]" />
+                    <h4 className="text-base font-bold uppercase text-[#EA580C]">
+                      Ưu đãi hấp dẫn
+                    </h4>
+                  </div>
+
+                  <ul className="list-disc space-y-2 pl-6 text-sm leading-5 text-[#404040]">
+                    {notes?.map((note: string, index: number) => (
+                      <li key={index}>{note}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            } */}
