@@ -200,13 +200,6 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-center justify-center gap-4 text-sm">
-          <Image
-            src={appImages.logoIndustry}
-            alt="bo-cong-thuong"
-            width={158}
-            height={45.88}
-            className="order-1 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
-          />
           <p className="order-2 text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
         </div>
       </div>

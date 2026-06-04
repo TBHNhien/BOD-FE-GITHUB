@@ -1,7 +1,7 @@
 'use client';
 
 import { RecurringOrderItem } from '@/views/Account/components/RecurringOrder/type';
-import { calculateDiscountPercent, formatPrice } from '@/lib/helper';
+import { calculateDiscountPercent, formatPrice, getImageUrl } from '@/lib/helper';
 import React from 'react';
 import { Item } from '@/interface/order';
 import Image from 'next/image';
@@ -32,7 +32,7 @@ const ProductOrder = ({ items }: Props) => {
                         <div className="w-full flex gap-4 min-h-[80px]">
                             <div className="w-[60px] h-[60px] md:w-20 md:h-20 shrink-0 border border-[#E5E5E5] rounded-[8px] overflow-hidden">
                                 <img
-                                    src={`${process.env.NEXT_PUBLIC_FILE_URL}/${item.imageUrl}`}
+                                    src={getImageUrl(item.imageUrl)}
                                     alt={item.name}
                                     className="object-contain w-full h-full rounded-[8px]"
                                 />

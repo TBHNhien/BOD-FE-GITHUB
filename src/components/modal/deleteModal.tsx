@@ -33,7 +33,7 @@ export default function DeleteModal({ isOpen, title, description, textConfirm, t
             <div className="bg-white rounded-[12px] w-[512px] shadow-lg p-6 flex flex-col gap-6 mx-2 md:mx-0">
                 <div className="flex flex-col gap-2">
                     <h2 className="text-lg font-semibold text-[#0A0A0A]">{title || "Xác nhận xoá sản phẩm?"}</h2>
-                    <p className="text-sm font-normal text-[#737373]">{description || "Bạn có chắc chắn muốn xoá sản phẩm này không?"}</p>
+                    <p className="whitespace-pre-line text-sm font-normal text-[#737373]">{description || "Bạn có chắc chắn muốn xoá sản phẩm này không?"}</p>
                 </div>
                 <div className="flex justify-end gap-3">
                     <button

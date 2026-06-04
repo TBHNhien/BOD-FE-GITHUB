@@ -63,7 +63,7 @@ export const formatDateTime = (dateString?: string | null, isDateFirst: boolean 
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
     if (!isDateFirst) {
-      return `${hours}:${minutes} ${day}/${month}/${year}`;
+      return `${hours}:${minutes} - ${day}/${month}/${year}`;
     }
     return `${day}/${month}/${year}, ${hours}:${minutes}`;
   } catch {
@@ -798,4 +798,13 @@ export const formatTimeAgo = (
   const yyyy = date.getFullYear();
 
   return `${hh}:${mm} ${dd}/${MM}/${yyyy}`;
+};
+
+export const getImageUrl = (url?: string | null) => {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return url;
+  }
+  const baseUrl = process.env.NEXT_PUBLIC_FILE_URL || "";
+  return `${baseUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`;
 };
