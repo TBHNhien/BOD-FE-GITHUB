@@ -42,7 +42,9 @@ import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
+import PromotionGroupItem from '../CartPage/components/PromotionGroupItem';
 import VoucherCart from '../CartPage/components/Voucher';
+import { groupCartItemsByPromotion } from '../CartPage/cartItem.helper';
 import CustomerInfoForm from './component/CustomerInfoForm';
 import {
   CheckoutCustomerFormValues,
@@ -133,6 +135,7 @@ const Checkout = () => {
 
   const currentProducts = currentData?.products ?? [];
   const currentVoucher = currentData?.voucher ?? null;
+  const groupedCheckoutItems = useMemo(() => groupCartItemsByPromotion(currentProducts),[currentProducts]);
 
   const guestAddress = useMemo<AddressTamp | null>(() => {
     if (user) 
@@ -598,16 +601,31 @@ const Checkout = () => {
                     </div>
 
                     <div className="flex flex-col gap-4 px-3 py-4">
-                      {currentProducts.map((item: any) => (
-                        <ProductItem
-                          key={item.id}
-                          item={item}
-                          showDelete={false}
-                          showQuantity={false}
-                          onQuantityChange={handleQuantityChange}
-                          isCheckoutPage
-                        />
-                      ))}
+                      {groupedCheckoutItems.map((entry) => {
+                        if (entry.type === 'promotion') {
+                          return (
+                            <PromotionGroupItem
+                              key={entry.key}
+                              items={entry.items}
+                              showDelete={false}
+                              showQuantity={false}
+                              onQuantityChange={handleQuantityChange}
+                              isCheckoutPage
+                            />
+                          );
+                        }
+
+                        return (
+                          <ProductItem
+                            key={entry.key}
+                            item={entry.item}
+                            showDelete={false}
+                            showQuantity={false}
+                            onQuantityChange={handleQuantityChange}
+                            isCheckoutPage
+                          />
+                        );
+                      })}
                     </div>
                   </div>
 
