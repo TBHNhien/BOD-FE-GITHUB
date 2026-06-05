@@ -64,7 +64,7 @@ const RecurringOrders = () => {
     setLoadingProducts(true)
 
     try {
-      const res = await getProductListSlug(page, PAGE_SIZE)
+      const res = await getProductListSlug(page, PAGE_SIZE, undefined, undefined, undefined, undefined, undefined, 'Single')
       const items = res?.data?.items ?? []
 
       if (items.length < PAGE_SIZE) {
