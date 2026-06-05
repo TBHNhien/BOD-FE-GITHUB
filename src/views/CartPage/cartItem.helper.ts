@@ -57,6 +57,8 @@ export const getPromotionSlug = (item: CartProduct) => {
 }
 
 export const getPromotionGroupKey = (item: CartProduct) => {
+    if (item.showPromotionGroup !== true) 
+        return ''
     const promotionId = item.promotion?.promotionId
     const promotionSlug = item.promotion?.slug
 

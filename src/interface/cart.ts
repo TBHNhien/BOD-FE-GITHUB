@@ -55,6 +55,7 @@ export interface CartProduct {
   addedFromPromotionPageId?: number | null;
   isAvailable?: boolean;
   isActive?: boolean;
+  showPromotionGroup?: boolean;
   comboId: number;
   comboName: string;
   comboImage: string;
