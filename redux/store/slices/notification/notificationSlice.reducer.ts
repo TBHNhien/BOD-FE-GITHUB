@@ -27,6 +27,7 @@ export const notificationSlice = createSlice({
             state.loading = true;
             state.error = null;
             state.initialized =true;
+            state.hasMore = true;
         },
         setNotificationList: (state, action) => {
             const { items, page } = action.payload;
@@ -55,6 +56,7 @@ export const notificationSlice = createSlice({
             state.loading = false;
             state.error = action.payload;
             state.initialized = true;
+            state.hasMore = false;
         },
         setUnreadCount: (state, action) => {
             state.unreadCount = action.payload;

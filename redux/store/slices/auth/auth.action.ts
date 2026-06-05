@@ -207,7 +207,7 @@ export const register = (payload: UserRegister) => {
             dispatch(setOtpSuccess())
             return res
         }catch(e){
-            const errorMsg = e?.response?.data?.message || e?.message || "Đăng ký thất bại"
+            const errorMsg = e?.errors[0]?.message || e?.message || "Đăng ký thất bại"
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
