@@ -12,7 +12,6 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import RegisterCompleteStep from "./Register/RegisterCompleteStep"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
-import RegisterOtpStep from "./Register/RegisterOtpStep"
 import { showCustomToast } from "../toast/CustomToast"
 
 interface Props {
@@ -25,74 +24,42 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
 
-  const [step, setStep] = useState<"phone" | "otp" | "complete">("phone")
+  const [step, setStep] = useState<"phone" | "complete">("phone")
   const [phone, setPhone] = useState("")
   const [verificationToken, setVerificationToken] = useState("")
-
   const [phoneError, setPhoneError] = useState<any>(undefined)
-  const [otpError, setOtpError] = useState<any>(undefined)
-  const [registerError, setRegisterError] = useState(undefined)
-  const [resendLoading, setResendLoading] = useState(false)
-  const [resendCount, setResendCount] = useState(0);
+  const [registerError, setRegisterError] = useState<any>(undefined)
 
-  const handleSendOtp = async (phoneNumber: string) => {
+  const handleSendOtp = async (phone: string) => {
     try {
-      await dispatch(sendOtp(phoneNumber))
+      await dispatch(sendOtp(phone))
 
-      setPhone(phoneNumber)
-      setStep("otp")
-    } catch (error) {
-      setPhoneError(error)
-    }
-  }
-
-  const handleResendOtp = async() => {
-    if(!phone || resendLoading)
-      return;
-    try {
-      setResendLoading(true);
-      setOtpError(undefined);
-      await dispatch(sendOtp(phone));
-      setResendCount((prev) => prev + 1);
-      showCustomToast({
-        message: "Đã gửi lại mã OTP",
-        type: "success",
-      })
-    } catch (error) {
-      setOtpError(error)
-    } finally{
-      setResendLoading(false)
-    }
-  }
-
-  const handleVerifyOtp = async (otpCode: string) => {
-    try {
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
-          otpCode,
+          otpCode: "1111",
           purpose: "Register",
         })
       )
 
       const { verificationToken, userExists } = result
 
-      if (userExists) {
-        dispatch(openLogin())
-        return
-      }
-
+      setPhone(phone)
       setVerificationToken(verificationToken)
-      setStep("complete")
+
+      if (!userExists) {
+        setStep("complete")
+      } else {
+        dispatch(openLogin())
+      }
     } catch (error) {
-      setOtpError(error)
+      setPhoneError(error)
     }
   }
 
   const handleRegister = async (data: UserRegister) => {
     try {
       const result = await dispatch(register(data))
-
       if (result.success) {
         showCustomToast({ message: "Đăng ký thành công", type: "success" })
         dispatch(openLogin())
@@ -108,10 +75,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       setPhone("")
       setVerificationToken("")
       setPhoneError(undefined)
-      setOtpError(undefined)
       setRegisterError(undefined)
-      setResendLoading(false)
-      setResendCount(0)
     }
   }, [isOpen])
 
@@ -143,48 +107,36 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
 
               <div className="p-6 overflow-y-auto flex-1 [scrollbar-width:none]">
                 <div className="flex justify-center">
-                  <Image
-                    src={appImages.logoMebiFarm}
-                    alt="Mebi Farm"
-                    width={64}
-                    height={64}
-                  />
-                </div>
+                <Image
+                  src={appImages.logoMebiFarm}
+                  alt="Mebi Farm"
+                  width={64}
+                  height={64}
+                />
+              </div>
 
-                <Separator className="mt-4 mb-[15px]" />
+              <Separator className="mt-4 mb-[15px]" />
 
-                {step === "phone" && (
-                  <RegisterPhoneStep
-                    loading={loading}
-                    onSubmit={handleSendOtp}
-                    onSwitchLogin={onSwitchLogin}
-                    error={phoneError}
-                    onClearError={() => setPhoneError(undefined)}
-                  />
-                )}
+              {step === "phone" && (
+                <RegisterPhoneStep
+                  loading={loading}
+                  onSubmit={(phone) => handleSendOtp(phone)}
+                  onSwitchLogin={onSwitchLogin}
+                  error={phoneError}
+                  onClearError={() => setPhoneError(undefined)}
+                />
+              )}
 
-                {step === "otp" && (
-                  <RegisterOtpStep
-                    phone={phone}
-                    onVerify={(otp) => handleVerifyOtp(otp)}
-                    onResend={handleResendOtp}
-                    resendLoading={resendLoading}
-                    onSwitchLogin={onSwitchLogin}
-                    error={otpError}
-                    onClearError={() => setOtpError(undefined)}
-                  />
-                )}
-
-                {step === "complete" && (
-                  <RegisterCompleteStep
-                    phone={phone}
-                    token={verificationToken}
-                    onSubmit={handleRegister}
-                    error={registerError}
-                    onClearError={() => setRegisterError(undefined)}
-                    onSwitchLogin={onSwitchLogin}
-                  />
-                )}
+              {step === "complete" && (
+                <RegisterCompleteStep
+                  phone={phone}
+                  token={verificationToken}
+                  onSubmit={handleRegister}
+                  error={registerError}
+                  onClearError={() => setRegisterError(undefined)}
+                  onSwitchLogin={onSwitchLogin}
+                />
+              )}
               </div>
             </div>
           </motion.div>
