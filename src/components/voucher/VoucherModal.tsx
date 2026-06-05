@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { getListCoupon } from '@/actions/promotion'
+import { exchangeVoucher, getListCoupon } from '@/actions/promotion'
 import { appImages } from '@/constants/appInfo'
 import { Coupon } from '@/interface/coupon'
 import { RootState } from '@/redux/store/store'
@@ -14,6 +14,8 @@ import { useSelector } from 'react-redux'
 import { formatPriceShort } from '@/lib/helper'
 
 import { Loader } from '../loading/loading'
+import { showCustomToast } from '../toast/CustomToast'
+import { ERROR_CODE } from '@/constants/error'
 
 interface Props {
   isOpen: boolean
@@ -24,72 +26,81 @@ interface Props {
   orderAmountForMinimumOrder: number
 }
 
-type TabType = 'voucher' | 'point'
+type TabType = 'Discount' | 'PointExchange'
+
+const PAGE_SIZE = 10
 
 export default function VoucherModal(props: Props) {
   const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } =
     props
   const { orderAmountForMinimumOrder } = props
   const basketId = useSelector((state: RootState) => state.cart.basketId)
+  const auth = useSelector((state: RootState) => state.auth.user)
+  const freePoint = auth?.rank?.freePoint || 0
 
-  const [activeTab, setActiveTab] = useState<TabType>('voucher')
+  const [activeTab, setActiveTab] = useState<TabType>('Discount')
   const [selectedCode, setSelectedCode] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [exchangeLoading, setExchangeLoading] = useState(false);
+
   const [couponList, setCouponList] = useState<Coupon[]>([])
-  const [pagination] = useState({
-    page: 1,
-    size: 10,
-  })
+  const [page, setPage] = useState(1)
+  const [totalPage, setTotalPage] = useState(1)
+  const [loadingMore, setLoadingMore] = useState(false)
+
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
+  const loadMoreRef = useRef<HTMLDivElement | null>(null)
 
   const tabs: { key: TabType; label: string }[] = [
-    { key: 'voucher', label: 'Mã giảm giá' },
-    { key: 'point', label: 'Đổi điểm' },
+    { key: 'Discount', label: 'Mã giảm giá' },
+    { key: 'PointExchange', label: 'Đổi điểm' },
   ]
 
-  const fetchListCoupon = async () => {
-    setLoading(true)
+  const fetchListCoupon = async (currentPage = 1, isLoadMore = false, type?: TabType) => {
+    if (isLoadMore && loadingMore) return
+    if (type === 'PointExchange' && !auth) {
+      setCouponList([])
+      return
+    }
     try {
+      if (isLoadMore) {
+        setLoadingMore(true)
+      } else {
+        setLoading(true)
+      }
       const res = await getListCoupon(
-        pagination.page,
-        pagination.size,
-        'Discount',
+        currentPage,
+        PAGE_SIZE,
+        type,
         VOUCHER_STATUS.ACTIVE,
         basketId
       )
-      setCouponList(res?.data?.items || [])
+      const items = res?.data?.items || []
+      setCouponList((prev) =>
+        isLoadMore ? [...prev, ...items] : items
+      )
+      setPage(currentPage)
+      setTotalPage(res?.data?.totalPage || 1)
     } catch (error) {
       console.log(error)
-      setCouponList([])
     } finally {
       setLoading(false)
+      setLoadingMore(false)
     }
   }
-
-  const getCouponLabel = (coupon: Coupon) => {
-    if (coupon.type === 'DirectDiscount') {
-      return `Giảm ${formatPriceShort(coupon.discountAmount)}`
-    }
-
-    if (coupon.type === 'RewardPointExchange') {
-      return `${coupon.pointRequired} điểm`
-    }
-
-    return ''
-  }
-
-  const voucherList = useMemo(
-    () => couponList.filter((coupon) => coupon.type === 'DirectDiscount'),
-    [couponList]
-  )
-
-  const pointList = useMemo(
-    () => couponList.filter((coupon) => coupon.type === 'RewardPointExchange'),
-    [couponList]
-  )
-
-  const displayList = activeTab === 'voucher' ? voucherList : pointList
 
   const sortedDisplayList = useMemo(() => {
+    if (activeTab === 'PointExchange') {
+      return [...couponList].sort((a, b) => {
+        const canExchangeA = (a.pointRequired || 0) <= freePoint
+        const canExchangeB = (b.pointRequired || 0) <= freePoint
+
+        if (canExchangeA && !canExchangeB) return -1
+        if (!canExchangeA && canExchangeB) return 1
+
+        return (a.pointRequired || 0) - (b.pointRequired || 0)
+      })
+    }
     const activeNormalized = (appliedCouponCode ?? '').trim().toLowerCase()
 
     const isAppliedActive = (coupon: Coupon) =>
@@ -105,18 +116,89 @@ export default function VoucherModal(props: Props) {
       return 2
     }
 
-    return [...displayList].sort((a, b) => {
+    return [...couponList].sort((a, b) => {
       const diff = sortRank(a) - sortRank(b)
       if (diff !== 0) return diff
       return a.couponId - b.couponId
     })
-  }, [displayList, orderAmountForMinimumOrder, appliedCouponCode])
+  }, [couponList, orderAmountForMinimumOrder, appliedCouponCode, freePoint])
+
+  const handleExchange = async (id: number) => {
+      try {
+        setExchangeLoading(true);
+        const res = await exchangeVoucher(id);
+        if (res.success) {
+          showCustomToast({
+            message:"Đổi voucher thành công",
+            type:"success"
+          })
+        }
+      } catch (error:any) {
+        if(error?.errors[0]?.code === ERROR_CODE.EXCHANGE_ALREADY_USED){
+          showCustomToast({
+            message:"Bạn đã đổi voucher này trước đó",
+            type:"error"
+          })
+        }else if(error?.errors[0]?.code === ERROR_CODE.INSUFFICIENT_POINTS){
+          showCustomToast({
+            message:"Không đủ điểm để đổi voucher",
+            type:"error"
+          })
+        }else{
+          showCustomToast({
+            message:"Đổi voucher thất bại",
+            type:"error"
+          })
+        }
+      } finally {
+        setExchangeLoading(false);
+      }
+    }
 
   useEffect(() => {
     if (!isOpen) return
+
     setSelectedCode(appliedCouponCode || null)
-    fetchListCoupon()
-  }, [isOpen, appliedCouponCode])
+    setPage(1)
+    setTotalPage(1)
+    setCouponList([])
+
+    fetchListCoupon(1, false, activeTab)
+  }, [isOpen, appliedCouponCode, activeTab, basketId, auth])
+
+  useEffect(() => {
+    if (!isOpen) return
+    if (loading) return
+    if (page >= totalPage) return
+    if (activeTab === 'PointExchange' && !auth) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const target = entries[0]
+
+        if (target.isIntersecting && !loadingMore && page < totalPage) {
+          fetchListCoupon(page + 1, true, activeTab)
+        }
+      },
+      {
+        root: scrollContainerRef.current,
+        threshold: 0.1,
+        rootMargin: '120px',
+      }
+    )
+
+    const current = loadMoreRef.current
+
+    if (current) {
+      observer.observe(current)
+    }
+
+    return () => {
+      if (current) {
+        observer.unobserve(current)
+      }
+    }
+  }, [isOpen, loading, loadingMore, page, totalPage, activeTab])
 
   return (
     <>
@@ -196,8 +278,28 @@ export default function VoucherModal(props: Props) {
                     })}
                   </div>
                 </div>
-
-                <div className="flex min-h-0 flex-1 flex-col p-4 md:p-6">
+                <div className=' h-full p-4 flex flex-col gap-4 overflow-y-auto notification-scroll'>
+                  {activeTab === 'PointExchange'  && auth && (
+                    <div className="flex justify-between items-center p-4 border border-[#0CA74D] bg-[#EEFCF3] rounded-[8px] shadow-sm">
+                      <p className="text-base font-normal text-[#000000]">
+                        Điểm hiện có
+                      </p>
+                      <div className='flex items-center gap-2'>
+                        <Image
+                          src={appImages.lllustrations}
+                          alt="lllustrations"
+                          width={20}
+                          height={20}
+                          className='object-contain shrink-0'
+                        />
+                        <p className="text-base font-bold text-[#0A0A0A]">
+                          {freePoint} <span className='text-[#737373]'>điểm</span>
+                        </p>
+                      </div>
+                      
+                    </div>
+                  )}
+                <div className="flex min-h-0 flex-1 flex-col">
                   {loading ? (
                     <div className="flex flex-1 items-center justify-center">
                       <Loader />
@@ -208,72 +310,122 @@ export default function VoucherModal(props: Props) {
                         key={activeTab}
                         initial={{
                           opacity: 0,
-                          x: activeTab === 'voucher' ? -12 : 12,
+                          x: activeTab === 'Discount' ? -12 : 12,
                         }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{
                           opacity: 0,
-                          x: activeTab === 'voucher' ? 12 : -12,
+                          x: activeTab === 'PointExchange' ? 12 : -12,
                         }}
                         transition={{ duration: 0.22 }}
-                        className="min-h-0 flex-1"
+                        className="min-h-0 flex-1 "
                       >
-                        {sortedDisplayList.length > 0 ? (
-                          <div className="h-full overflow-y-auto pr-1">
-                            <div className="space-y-3">
-                              {sortedDisplayList.map((coupon) => {
-                                const isMinimumOrderNotMet =
-                                  orderAmountForMinimumOrder <
-                                  (coupon.minimumOrderAmount || 0)
-                                return (
-                                  <div key={coupon.couponId}>
-                                    <VoucherCard
-                                      data={coupon}
-                                      onOpenCondition={onOpenCondition}
-                                      hasCheckbox={true}
-                                      hasConditionButton={true}
-                                      isSelected={selectedCode === coupon.code}
-                                      isMinimumOrderNotMet={
-                                        isMinimumOrderNotMet
-                                      }
-                                      onClickCoupon={(c) => {
-                                        if (isMinimumOrderNotMet) return
-                                        setSelectedCode(c.code)
-                                        onClickCoupon(c.code)
-                                      }}
-                                    />
-                                  </div>
-                                )
-                              })}
+                        {activeTab === 'Discount' ? (
+                          sortedDisplayList.length > 0 ? (
+                            <div 
+                              ref={scrollContainerRef}
+                              className="h-full">
+                              <div className="space-y-3">
+                                {sortedDisplayList.map((coupon) => {
+                                  const isMinimumOrderNotMet =
+                                    orderAmountForMinimumOrder <
+                                    (coupon.minimumOrderAmount || 0)
+                                  return (
+                                    <div key={coupon.couponId}>
+                                      <VoucherCard
+                                        data={coupon}
+                                        onOpenCondition={onOpenCondition}
+                                        hasCheckbox={true}
+                                        hasConditionButton={true}
+                                        isSelected={selectedCode === coupon.code}
+                                        isMinimumOrderNotMet={
+                                          isMinimumOrderNotMet
+                                        }
+                                        onClickCoupon={(c) => {
+                                          if (isMinimumOrderNotMet) return
+                                          setSelectedCode(c.code)
+                                          onClickCoupon(c.code)
+                                        }}
+                                      />
+                                    </div>
+                                  )
+                                })}
+                              </div>
+                              <div className="h-5 flex justify-center py-3">
+                                {loadingMore && <Loader />}
+                              </div>
+                              <div ref={loadMoreRef} className="h-px" />
                             </div>
-                          </div>
+                          ) : (
+                            <div className="flex h-full flex-col items-center">
+                              <Image
+                                src={appImages.cartEmpty}
+                                width={102}
+                                height={102}
+                                alt="icon-empty"
+                              />
+                              <div className="mt-3 flex flex-col items-center">
+                                <p className="text-base font-normal text-[#0A0A0A]">
+                                  Không có mã giảm giá
+                                </p>
+                              </div>
+                            </div>
+                          )
                         ) : (
-                          <div className="flex h-full flex-col items-center">
-                            <Image
-                              src={appImages.cartEmpty}
-                              width={102}
-                              height={102}
-                              alt="icon-empty"
-                            />
-                            <div className="mt-3 flex flex-col items-center">
-                              <p className="text-base font-normal text-[#0A0A0A]">
-                                {/* {activeTab === 'voucher'? 'Không có mã giảm giá' : 'Không có điểm để đổi'} */}
-                                {activeTab === 'voucher'
-                                  ? 'Không có mã giảm giá'
-                                  : 'Tính năng này sắp được ra mắt'}
-                              </p>
-                              <span className="text-sm font-normal text-[#737373]">
-                                {/* {activeTab === 'voucher' ? 'Hiện tại bạn chưa có mã giảm giá nào' : 'Hiện tại bạn chưa có ưu đãi đổi điểm nào'} */}
-                                {activeTab === 'voucher'
-                                  ? 'Hiện tại bạn chưa có mã giảm giá nào'
-                                  : ''}
-                              </span>
+                          !auth ? (
+                            <div className="flex h-full items-center justify-center text-[#737373]">
+                              Vui lòng đăng nhập để sử dụng tính năng này
                             </div>
-                          </div>
+                          ) : sortedDisplayList.length > 0 ? (
+                            <div 
+                              ref={scrollContainerRef}
+                              className=" relative h-full ">
+                              {exchangeLoading && (
+                                <div className='absolute top-0 left-0 z-10 h-full w-full bg-white/70 backdrop-blur-sm flex items-center justify-center'>
+                                  <Loader />
+                                </div>
+                              )}
+                              <div className="space-y-3">
+                                {sortedDisplayList.map((coupon) => {
+                                  const isPointInsufficient = (coupon.pointRequired || 0) > freePoint
+                                  return (
+                                    <div key={coupon.couponId}>
+                                      <VoucherCard
+                                        data={coupon}
+                                        type='point'
+                                        isPointInsufficient={isPointInsufficient}
+                                        handleExchange={(id) => handleExchange(coupon.couponId)}
+                                      />
+                                    </div>
+                                  )
+                                })}
+                              </div>
+                             
+                               <div className="h-5 flex justify-center py-3">
+                                {loadingMore && <Loader />}
+                              </div>
+                              <div ref={loadMoreRef} className="h-px" />
+                            </div>
+                          ) : (
+                            <div className="flex h-full flex-col items-center">
+                              <Image
+                                src={appImages.cartEmpty}
+                                width={102}
+                                height={102}
+                                alt="icon-empty"
+                              />
+                              <div className="mt-3 flex flex-col items-center">
+                                <p className="text-base font-normal text-[#0A0A0A]">
+                                  Không có voucher để đổi
+                                </p>
+                              </div>
+                            </div>
+                          )
                         )}
                       </motion.div>
                     </AnimatePresence>
                   )}
+                </div>
                 </div>
               </motion.div>
             </motion.div>
