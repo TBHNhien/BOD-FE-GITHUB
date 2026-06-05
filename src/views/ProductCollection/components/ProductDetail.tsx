@@ -3,6 +3,7 @@
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { Button } from '@/components/ui/button'
+import { appImages } from '@/constants/appInfo'
 import { CartProduct } from '@/interface/cart'
 import { ProductInterface } from '@/interface/product'
 import { PromotionDetail } from '@/interface/promotion'
@@ -108,6 +109,7 @@ export default function ProductDetail(props: Props) {
   const hasDiscount = !!(activePromotion?.isEnabled && activePromotion.discountPercent > 0)
   const hasGifts = gifts.length > 0
   const isProductInCart = !!cartProduct
+  const promotionImageSrc = data.images?.destopUrl?.[0] || appImages.egg1.src
 
   useEffect(() => {
     const nextHasGifts = Boolean(selectedProduct?.giftProducts?.length)
@@ -243,8 +245,8 @@ export default function ProductDetail(props: Props) {
         <div className="flex flex-col gap-4 md:gap-8 lg:flex-row">
           <img
             ref={imageRef}
-            src={data.images?.destopUrl?.[0]}
-            alt={data.name}
+            src={promotionImageSrc}
+            alt={data.name || 'promotion'}
             className="w-full rounded-[8px] object-cover lg:h-[500px] lg:w-[500px]"
           />
 

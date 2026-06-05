@@ -1,6 +1,7 @@
 import { Gift } from 'lucide-react'
 import Image from 'next/image'
 import { Skeleton } from '@/components/ui/skeleton'
+import { appImages } from '@/constants/appInfo'
 
 interface Props {
   gifts: any[]
@@ -76,8 +77,8 @@ export default function ProductGiftList(props: Props) {
 
                                     <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-[#E5E5E5] bg-white">
                                         <Image
-                                            src={gift.image?.desktopUrl}
-                                            alt={gift.name}
+                                            src={gift.image?.desktopUrl || appImages.egg1}
+                                            alt={gift.name || 'gift'}
                                             width={40}
                                             height={40}
                                             className="h-full w-full object-contain"

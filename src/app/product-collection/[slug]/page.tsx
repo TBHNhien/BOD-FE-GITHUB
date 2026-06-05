@@ -1,6 +1,7 @@
 import { getProductList } from '@/actions/product'
 import { getPromotionsDetail } from '@/actions/promotion'
 import { siteConfig } from '@/config/site'
+import { PromotionDetail } from '@/interface/promotion'
 import ProductCollection from '@/views/ProductCollection'
 import type { Metadata } from 'next'
 
@@ -88,6 +89,26 @@ const buildCollectionMetadata = ({
   }
 }
 
+const buildFallbackPromotionDetail = (slug: string, partial?: Partial<PromotionDetail>): PromotionDetail => {
+  const collectionName = partial?.name || formatSlug(slug)
+
+  return {
+    id: partial?.id || 0,
+    name: collectionName,
+    code: partial?.code || '',
+    slug,
+    description: partial?.description || '',
+    images: {
+      destopUrl: partial?.images?.destopUrl || [],
+      mobileUrl: partial?.images?.mobileUrl || [],
+    },
+    from: partial?.from || '',
+    to: partial?.to || '',
+    status: partial?.status || '',
+    specifications: partial?.specifications || [],
+  }
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   try {
     const res = await getPromotionsDetail(params.slug)
@@ -107,15 +128,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ProductCollectionPage({ params }: PageProps) {
-  const [promotionRes, productListRes] = await Promise.all([
+  const [promotionResult, productListResult] = await Promise.allSettled([
     getPromotionsDetail(params.slug),
     getProductList(1, 10, undefined, params.slug),
   ])
 
+  const promotionData = promotionResult.status === 'fulfilled' ? buildFallbackPromotionDetail(params.slug, promotionResult.value?.data) : buildFallbackPromotionDetail(params.slug)
+
+  const productList = productListResult.status === 'fulfilled' ? productListResult.value?.data?.items || [] : []
+
   return (
     <ProductCollection
-      data={promotionRes?.data}
-      productList={productListRes?.data?.items || []}
+      data={promotionData}
+      productList={productList}
     />
   )
 }
