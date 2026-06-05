@@ -222,6 +222,7 @@ export default function RegisterCompleteStep({
                                 )
                             }
                         </FormItem>
+                        
                     )}
                 />
                 <PasswordRules password={form.watch("password") || ""} />

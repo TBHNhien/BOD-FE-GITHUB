@@ -3,10 +3,8 @@ import Link from 'next/link'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
 import { useSelector } from 'react-redux'
-import { useLocale } from 'next-intl'
 
 const Footer = () => {
-  const locale = useLocale()
   const auth = useSelector((state: RootState) => state.auth.user)
   const isCollaborator = useSelector(
     (state: RootState) => state.auth.affiliate.status
@@ -67,7 +65,7 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
-                href={`/${locale}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
+                href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
               >
                 Tiêu chuẩn cơ sở
               </Link>
@@ -208,13 +206,6 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-center justify-center gap-4 text-sm">
-          <Image
-            src={appImages.logoIndustry}
-            alt="bo-cong-thuong"
-            width={158}
-            height={45.88}
-            className="order-1 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
-          />
           <p className="order-2 text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
         </div>
       </div>

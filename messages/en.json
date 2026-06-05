@@ -4609,13 +4609,5 @@
     "m10": "October",
     "m11": "November",
     "m12": "December"
-  },
-  "product_announcement": {
-    "title_tccs": "Product Self-Announcement",
-    "title_business_cert": "Business Registration Certificate",
-    "title_decision_cert": "Decision on Issuing Certificate",
-    "title_iso_cert": "ISO 22000:2018 Certification",
-    "title_test_result": "Testing Results",
-    "title_packaging_label": "Pinky Egg Packaging Labels"
   }
 }

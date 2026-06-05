@@ -32,6 +32,7 @@ import banner from "@/public/images/content/banner.png";
 import logoIndustry from "@/public/images/content/bo-cong-thuong.png";
 import cartEmpty from "@/public/images/content/cartEmpty.png";
 import myOrderEmpty from "@/public/images/content/myOrderEmpty.png";
+import pointEmpty from "@/public/images/content/pointEmpty.png";
 import discount from "@/public/images/content/discount.png";
 import eggs from "@/public/images/content/eggs.png";
 import googlePlay from "@/public/images/content/google-play.png";
@@ -725,6 +726,7 @@ import nutri3Container96 from "@/public/images/content/nutrition/blog96/containe
 import bannerfaq from "@/public/images/content/banner-faq.webp"
 import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 
+import Illustrations from "@/public/images/icon/illustrations.png";
 
 
 const color = "#FF8500";
@@ -953,6 +955,7 @@ const appImages = {
     bgSky,
     cartEmpty,
     myOrderEmpty,
+    pointEmpty,
     bannr11,
     bannr14,
     iconShopping,
@@ -1463,7 +1466,9 @@ const appImages = {
     nutri2Container96,
     nutri3Container96,
     bannerfaq,
-    bannerfaqMb
+    bannerfaqMb,
+    Illustrations,
+
 }
 
 const appVideo = {
@@ -1576,6 +1581,21 @@ export const TAB_FAQ = [
     value: "Khác",
   },
 ] as const;
+
+export const TAB_POINT_HISTORY = [
+    {
+        key: "All",
+        label: "Tất cả"
+    },
+     {
+        key: "OrderCompleted",
+        label: "Điểm thưởng",
+    },
+    {
+        key: "ExchangeCoupon",
+        label: "Điểm đã dùng",
+    }    
+] as const
 
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,

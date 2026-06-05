@@ -1,10 +1,8 @@
 import { appImages } from '@/constants/appInfo'
 import Image from 'next/image'
 import React from 'react'
-import { useTranslations } from 'next-intl'
 
 const ProductAnnouncement = () => {
-    const t = useTranslations('product_announcement')
     return (
         <div className='flex flex-col gap-4 md:gap-8 md:pb-8 pb-4 mt-[64px] lg:mt-[100px] text-justify'>
             <div className="relative w-full aspect-[16/9] overflow-hidden">
@@ -19,7 +17,7 @@ const ProductAnnouncement = () => {
             <div className='container-page gap-4 flex flex-col justify-center items-center'>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_tccs')}
+                        Bản Tự Công Bố Sản Phẩm
                     </h1>
                     <div className='w-full flex flex-col md:flex-row gap-4 md:gap-2 md:justify-between'>
                         <div className='md:w-[50%]'>
@@ -58,7 +56,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_business_cert')}
+                        Giấy Chứng Nhận Đăng Ký Doanh Nghiệp
                     </h1>
                     <Image 
                         src={appImages.tccs6}
@@ -67,7 +65,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_decision_cert')}
+                        Quyết Định Về Việc Cấp Giấy Chứng Nhận
                     </h1>
                     <div className='w-full flex flex-col md:flex-row gap-3 md:justify-between'>
                         <div className='md:w-[50%]'>
@@ -86,7 +84,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_iso_cert')}
+                        Chứng Nhận ISO 22000:2018
                     </h1>
                     <Image 
                         src={appImages.tccs9}
@@ -95,7 +93,7 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_test_result')}
+                        Kết Quả Thử Nghiệm
                     </h1>
                     <div className='w-full flex flex-col md:flex-row gap-4 md:justify-between'>
                         <div className='md:w-[50%]'>
@@ -134,9 +132,9 @@ const ProductAnnouncement = () => {
                 </div>
                 <div className='w-full md:w-[800px] bg-[#FFF8F5] md:pt-8 p-4 flex gap-4 flex-col items-center border border-[#FDB78C] rounded-2xl'>
                     <h1 className="text-2xl text-center md:text-4xl leading-9 md:leading-10 font-bold bg-gradient-to-b from-[#FF804D] to-[#FF4900] bg-clip-text text-transparent md:mb-3">
-                        {t('title_packaging_label')}
+                        Nhãn Bao Bì Pinky Egg
                     </h1>
-                    <div className='grid grid-cols-1 md:grid-cols-3 gap-x-2 gap-y-4'>
+                    <div className='grid grid-cols-1 md:grid-cols-3 gap-2'>
                         <Image 
                             src={appImages.tccs15}
                             alt='tccs-1'
