@@ -10,6 +10,9 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
 import { clearCart, setBuyNowItem, setCart, setLoading, setQrCode, setStoreId } from "./cat.reducer";
 
+const inFlightBasketRequests = new Set<string>();
+const inFlightBuyNowBasketRequests = new Set<string>();
+
 interface CartPayload {
     productId: number;
     quantity: number
@@ -443,6 +446,7 @@ export const getBasketAsync = createAsyncThunk<
     async (basketId, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
+        inFlightBasketRequests.add(basketId);
 
         try {
             const res = await basket.getBasket(basketId);
@@ -453,8 +457,14 @@ export const getBasketAsync = createAsyncThunk<
         } catch (error: any) {
             return rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
         } finally {
+            inFlightBasketRequests.delete(basketId);
             dispatch(setLoading(false));
         }
+    },
+    {
+        condition: (basketId) => {
+            return !inFlightBasketRequests.has(basketId);
+        },
     }
 );
 
@@ -466,6 +476,7 @@ export const getBuyNowBasketAsync = createAsyncThunk<
     "cart/getBuyNowBasketAsync",
     async (basketId, thunkAPI) => {
         thunkAPI.dispatch(setLoading(true));
+        inFlightBuyNowBasketRequests.add(basketId);
         try {
             const res = await basket.getBasket(basketId);
             const cartData = res.data;
@@ -474,8 +485,14 @@ export const getBuyNowBasketAsync = createAsyncThunk<
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
         } finally {
+            inFlightBuyNowBasketRequests.delete(basketId);
             thunkAPI.dispatch(setLoading(false));
         }
+    },
+    {
+        condition: (basketId) => {
+            return !inFlightBuyNowBasketRequests.has(basketId);
+        },
     }
 );
 
