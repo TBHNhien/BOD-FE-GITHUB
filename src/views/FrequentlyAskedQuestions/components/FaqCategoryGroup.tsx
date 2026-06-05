@@ -1,3 +1,4 @@
+'use client'
 import React, { forwardRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp } from 'lucide-react'
@@ -9,8 +10,9 @@ interface Props {
   page: number
   total: number
   loadingCategory?: boolean
+  loadingMoreCategory?: boolean
   openFaq: number | null
-  toggleFaq: (id: number) => void
+  toggleFaq: (id: number, categoryKey?: string) => void
   fetchFaqByCategory: (categoryKey: string, pageNumber: number, isLoadMore: boolean) => void
   handleCollapseCategory: (categoryKey: string) => void
 }
@@ -24,6 +26,7 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
     page,
     total,
     loadingCategory,
+    loadingMoreCategory,
     openFaq,
     toggleFaq,
     fetchFaqByCategory,
@@ -56,7 +59,7 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
                   className={`w-full overflow-hidden`}
                 >
                   <div
-                    onClick={() => toggleFaq(item.id)}
+                    onClick={() => toggleFaq(item.id, tab.key)}
                     className={`flex w-full cursor-pointer gap-1 flex-col p-3 rounded-[8px] transition-colors duration-300 md:hover:bg-[#FFF8F5] ${openFaq === item.id ? "bg-[#FFF8F5]" : ""}`}
                   >
                     <div className="flex flex-row  justify-between items-center w-full">
@@ -70,7 +73,7 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation()
-                          toggleFaq(item.id)
+                          toggleFaq(item.id, tab.key)
                         }}
                         className="flex items-center justify-center shrink-0"
                       >
@@ -124,13 +127,13 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
         <div className="flex justify-center mt-3">
           <button
             type="button"
-            disabled={loadingCategory}
+            disabled={loadingCategory || loadingMoreCategory}
             onClick={() =>
               fetchFaqByCategory(tab.key, page + 1, true)
             }
             className="text-sm font-medium text-[#EB5E25] disabled:opacity-60 flex items-center gap-2"
           >
-            {loadingCategory ? "Đang tải..." : "Xem thêm"}
+            {loadingMoreCategory ? "Đang tải..." : "Xem thêm"}
             <ChevronDown className="h-6 w-6" />
           </button>
         </div>

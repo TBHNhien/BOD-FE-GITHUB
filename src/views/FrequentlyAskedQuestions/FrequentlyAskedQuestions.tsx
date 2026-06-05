@@ -62,7 +62,7 @@ const FrequentlyAskedQuestions = () => {
   const [searchValue, setSearchValue] = useState("")
   const [activeTab, setActiveTab] = useState<string>("")
   const [faqByCategory, setFaqByCategory] = useState<
-    Record<string, { items: Faq[]; page: number; total: number; loading: boolean }>
+    Record<string, { items: Faq[]; page: number; total: number; loading: boolean; loadingMore: boolean }>
   >({})
   const [categoryData, setCategoryData] = useState<string[]>([])
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({})
@@ -72,6 +72,7 @@ const FrequentlyAskedQuestions = () => {
   const pageFromQuery = searchParams.get("page")
   const currentPage = pageFromQuery ? parseInt(pageFromQuery) : 1
   const isFirstRender = useRef(true)
+  const fetchingTabsRef = useRef<Record<string, boolean>>({})
 
   const faqTabs = useMemo(() => {
     return categoryData.map((cat) => ({
@@ -122,13 +123,19 @@ const FrequentlyAskedQuestions = () => {
     pageNumber = 1,
     isLoadMore = false
   ) => {
+    if (!isLoadMore) {
+      if (fetchingTabsRef.current[categoryKey]) return
+      fetchingTabsRef.current[categoryKey] = true
+    }
+
     setFaqByCategory((prev) => ({
       ...prev,
       [categoryKey]: {
         items: prev[categoryKey]?.items || [],
         page: prev[categoryKey]?.page || 1,
         total: prev[categoryKey]?.total || 0,
-        loading: true,
+        loading: !isLoadMore,
+        loadingMore: isLoadMore,
       },
     }))
 
@@ -154,16 +161,19 @@ const FrequentlyAskedQuestions = () => {
           page: pageNumber,
           total: data?.total || 0,
           loading: false,
+          loadingMore: false,
         },
       }))
     } catch (error) {
       console.error("Error fetching FAQ category:", error)
+      fetchingTabsRef.current[categoryKey] = false
 
       setFaqByCategory((prev) => ({
         ...prev,
         [categoryKey]: {
           ...prev[categoryKey],
           loading: false,
+          loadingMore: false,
         },
       }))
     }
@@ -203,6 +213,7 @@ const FrequentlyAskedQuestions = () => {
       })
     } else {
       setFaqData(null)
+      fetchingTabsRef.current = {}
 
       if (faqTabs[0]) {
         fetchFaqByCategory(faqTabs[0].key, 1, false)
@@ -252,29 +263,15 @@ const FrequentlyAskedQuestions = () => {
       const firstTabKey = faqTabs[0]?.key || ""
       if (!firstTabKey) return
 
-      let currentTab: string = firstTabKey
-
-      if (window.scrollY <= 50) {
-        setActiveTab(firstTabKey)
-      }
-
       for (const tab of faqTabs) {
         const section = sectionRefs.current[tab.key]
         if (!section) continue
 
         const rect = section.getBoundingClientRect()
 
-        if (!faqByCategory[tab.key] && rect.top <= window.innerHeight + 100) {
+        if (!faqByCategory[tab.key] && !fetchingTabsRef.current[tab.key] && rect.top <= window.innerHeight + 100) {
           fetchFaqByCategory(tab.key, 1, false)
         }
-
-        if (tab.key !== firstTabKey && rect.top <= window.innerHeight - 100) {
-          currentTab = tab.key
-        }
-      }
-
-      if (window.scrollY > 50) {
-        setActiveTab(currentTab)
       }
     }
 
@@ -299,11 +296,14 @@ const FrequentlyAskedQuestions = () => {
     }
   };
 
-  const toggleFaq = (id: number) => {
+  const toggleFaq = (id: number, categoryKey?: string) => {
     if (openFaq === id) {
       setOpenFaq(null)
     } else {
       setOpenFaq(id)
+      if (categoryKey) {
+        setActiveTab(categoryKey)
+      }
     }
   }
 
@@ -406,6 +406,7 @@ const FrequentlyAskedQuestions = () => {
                           const categoryData = faqByCategory[tab.key]
                           const items = categoryData?.items || []
                           const loadingCategory = categoryData?.loading
+                          const loadingMoreCategory = categoryData?.loadingMore
                           const page = categoryData?.page || 1
                           const total = categoryData?.total || 0
                           return (
@@ -416,6 +417,7 @@ const FrequentlyAskedQuestions = () => {
                               page={page}
                               total={total}
                               loadingCategory={loadingCategory}
+                              loadingMoreCategory={loadingMoreCategory}
                               openFaq={openFaq}
                               toggleFaq={toggleFaq}
                               fetchFaqByCategory={fetchFaqByCategory}

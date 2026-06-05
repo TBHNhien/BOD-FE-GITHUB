@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import { categoryMap, FaqList } from '../types'
 import { motion } from 'framer-motion'
@@ -27,7 +28,7 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
                 <div className='flex flex-col gap-4 max-w-[550px] items-center'>
                     <div className="flex flex-col gap-2 items-center">
                         <h2 className="text-base text-center font-bold text-[#0A0A0A]">
-                            Không tìm thấy kết quả nào cho từ khoá trên
+                            Rất tiếc, chúng tôi không tìm thấy kết quả nào phù hợp với từ khóa của bạn
                         </h2>
                         <p className="text-sm text-center text-[#737373] leading-6">
                             Bạn hãy kiểm tra chính tả hoặc tìm bằng một từ hoặc cụm từ khác nhé.
