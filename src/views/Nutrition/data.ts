@@ -681,5 +681,26 @@ export const blogMockDataNutrition: BlogItem[] = [
     description: "blogs_nutrition.blog_96.description",
     image: appImages.nutri1Container96,
     slug: "an-nhieu-trung-co-nong-khong",
+  },
+  {
+    id: 97,
+    title: "blogs_nutrition.blog_97.title",
+    description: "blogs_nutrition.blog_97.description",
+    image: appImages.nutri1Container97,
+    slug: "co-nen-an-trung-vao-buoi-toi",
+  },
+  {
+    id: 98,
+    title: "blogs_nutrition.blog_98.title",
+    description: "blogs_nutrition.blog_98.description",
+    image: appImages.nutri1Container98,
+    slug: "8-dieu-thu-vi-ve-trung",
+  },
+  {
+    id: 99,
+    title: "blogs_nutrition.blog_99.title",
+    description: "blogs_nutrition.blog_99.description",
+    image: appImages.nutri1Container99,
+    slug: "cach-lam-kem-trung-thom-beo-min-muot-tai-nha",
   }
 ];
