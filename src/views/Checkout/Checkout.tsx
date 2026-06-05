@@ -367,7 +367,7 @@ const Checkout = () => {
       console.log(error);
       autoAppliedTransportRef.current = false;
       showCustomToast({
-        message: 'Áp dụng đơn vị vận chuyển thất bại',
+        message: error,
         type: 'error',
       });
     }
