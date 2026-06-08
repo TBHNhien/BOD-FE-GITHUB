@@ -119,6 +119,7 @@ export interface CartState {
   checkoutSource: 'cart'|'buy_now'|null;
   qrCode: string | null;
   storeId: string | null;
+  storeInfo: StoreInfo | null;
 }
 
 export interface DeliveryInfo {
@@ -127,6 +128,12 @@ export interface DeliveryInfo {
   deliveryMethodId: number;
   deliveryMethodName: string;
   feeId?: string | null;
+}
+
+export interface StoreInfo {
+  storeName: string;
+  openTime: string | null;
+  closeTime: string | null;
 }
 
 export interface CartStorage {
@@ -145,6 +152,7 @@ export interface PaymentMethodItem {
 
 export interface CustomerCheckout {
   orderNote: string;
+  expectedDeliveredTime?: string | null;
   fullName?: string;
   phone?: string;
   email?: string;
