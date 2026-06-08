@@ -463,7 +463,7 @@ const Checkout = () => {
             return currentValue;
           }
 
-          return nextDeliveryTimeOptions[0]?.value || '';
+          return '';
         });
       } else {
         autoAppliedTransportRef.current = false;
