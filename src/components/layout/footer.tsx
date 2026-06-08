@@ -65,6 +65,12 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
+                href="/terms-of-service"
+              >
+                Điều khoản dịch vụ
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
                 href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
               >
                 Tiêu chuẩn cơ sở
