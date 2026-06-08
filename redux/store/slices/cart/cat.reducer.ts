@@ -1,4 +1,4 @@
-import { BonusItems, BuyNowData, CartState, GiftProduct } from "@/interface/cart";
+import { BonusItems, BuyNowData, CartState, GiftProduct, StoreInfo } from "@/interface/cart";
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialBuyNowState: BuyNowData = {
@@ -34,6 +34,7 @@ const initialState: CartState = {
   error: null,
   message: null,
   qrCode: null,
+  storeInfo: null,
 };
 
 const cartSlice = createSlice({
@@ -115,6 +116,7 @@ const cartSlice = createSlice({
             state.checkoutSource = 'cart';
             state.qrCode = null;
             state.storeId = null;
+            state.storeInfo = null;
         },
         setQrCode: (state, action) => {
             state.qrCode = action.payload;
@@ -164,6 +166,7 @@ const cartSlice = createSlice({
             state.cartBuyNow = { ...initialBuyNowState },
             state.checkoutSource = 'cart';
             state.storeId = null;
+            state.storeInfo = null;
         },
         setLoading: (state, action) => {
             state.loading = action.payload;
@@ -176,6 +179,9 @@ const cartSlice = createSlice({
         },
         setStoreId: (state, action) => {
             state.storeId = action.payload;
+        },
+        setStoreInfo: (state, action: { payload: StoreInfo | null }) => {
+            state.storeInfo = action.payload;
         }
     }
 })
@@ -191,7 +197,8 @@ export const {
     setBuyNowItem,
     clearBuyNowItem,
     setQrCode,
-    setStoreId
+    setStoreId,
+    setStoreInfo
 } = actions;
 
 export default reducer;
