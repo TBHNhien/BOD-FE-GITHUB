@@ -452,42 +452,44 @@ const PersonalInformation = () => {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem className="flex flex-col gap-2 space-y-0">
-                  <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
-                    Mật khẩu
-                  </FormLabel>
-                  <div className="flex items-center gap-3">
-                    <FormControl>
-                      <div className="relative flex-1">
-                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
-                          <KeyRound className="h-4 w-4" />
+            {auth?.isHavePassword && (
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col gap-2 space-y-0">
+                    <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
+                      Mật khẩu
+                    </FormLabel>
+                    <div className="flex items-center gap-3">
+                      <FormControl>
+                        <div className="relative flex-1">
+                          <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                            <KeyRound className="h-4 w-4" />
+                          </div>
+                          <Input
+                            {...field}
+                            disabled
+                            type="password"
+                            placeholder="***********"
+                            className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
+                          />
                         </div>
-                        <Input
-                          {...field}
-                          disabled
-                          type="password"
-                          placeholder="***********"
-                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
-                        />
-                      </div>
-                    </FormControl>
+                      </FormControl>
 
-                    <button
-                      type="button"
-                      onClick={handleShowModalChangePassword}
-                      className="whitespace-nowrap text-sm font-normal text-[#EB5E25] hover:underline"
-                    >
-                      Đổi mật khẩu
-                    </button>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                      <button
+                        type="button"
+                        onClick={handleShowModalChangePassword}
+                        className="whitespace-nowrap text-sm font-normal text-[#EB5E25] hover:underline"
+                      >
+                        Đổi mật khẩu
+                      </button>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <div className="flex justify-center">
               <Button

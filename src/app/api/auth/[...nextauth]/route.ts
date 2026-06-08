@@ -6,6 +6,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 
 interface CustomJWT extends JWT {
   accessToken?: string;
+  refreshToken?: string;
   idToken?: string;
   provider?: string;
   id?: string;
@@ -47,6 +48,7 @@ const authOptions: AuthOptions = {
     async jwt({ token, account, user }) {
       if (account && account.access_token) {
         token.accessToken = account.access_token;
+        token.refreshToken = account.refresh_token;
         token.idToken = account.id_token;
         token.provider = account.provider;
       }
@@ -67,6 +69,9 @@ const authOptions: AuthOptions = {
           image: '',
         };
         (session as any).accessToken = '';
+        (session as any).refreshToken = '';
+        (session as any).idToken = '';
+        (session as any).provider = '';
       } else if (session.user) {
         session.user.id = token.id as string;
         session.user.email = token.email as string;
@@ -74,8 +79,9 @@ const authOptions: AuthOptions = {
         session.user.image = token.image as string;
       }
       (session as any).accessToken = token.accessToken;
-      (session as any).idToken = (token as CustomJWT).idToken;
-      (session as any).provider = (token as CustomJWT).provider;
+      (session as any).refreshToken = token.refreshToken;
+      (session as any).idToken = token.idToken;
+      (session as any).provider = token.provider;
       return session;
     },
   },

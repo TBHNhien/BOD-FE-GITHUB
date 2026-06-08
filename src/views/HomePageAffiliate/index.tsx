@@ -16,12 +16,16 @@ import { AffiliateFormValues } from './types/types';
 import { registerCollaborators } from '@/redux/store/slices/auth/auth.action';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import RegisterModal from '@/components/auth/RegistrerModal';
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 
 export default function AffiliateMain() {
   const user: User = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+  const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm();
   useEffect(() => {
     setCrumb({
       name: "Tiếp thị liên kết",
@@ -53,18 +57,20 @@ export default function AffiliateMain() {
   }, [user, methods]);
 
   const onSubmit = async(data: AffiliateFormValues) => {
-    try {
-      const submitData = {
-        ...data,
-        fullName: user?.fullName || ''
-      };
-      const res = await dispatch(registerCollaborators(submitData));
-      if(res){
-        router.push('/affiliate-program/congratulations')
+    checkPhoneConfirmed(async () => {
+      try {
+        const submitData = {
+          ...data,
+          fullName: user?.fullName || ''
+        };
+        const res = await dispatch(registerCollaborators(submitData));
+        if(res){
+          router.push('/affiliate-program/congratulations')
+        }
+      } catch (error) {
+        showCustomToast({ message: error, type: 'error' });
       }
-    } catch (error) {
-      showCustomToast({ message: error, type: 'error' });
-    }    
+    });
   };
 
   const onError = () => {
@@ -122,7 +128,19 @@ export default function AffiliateMain() {
             </FormProvider>
           </div>
         </div>
-      </div>        
+      </div>
+      {isRegisterOpen && (
+        <RegisterModal
+          isOpen={isRegisterOpen}
+          onClose={() => setIsRegisterOpen(false)}
+          onSwitchLogin={(phoneVal) => {
+            setIsRegisterOpen(false)
+            dispatch(openLogin(phoneVal))
+          }}
+          title="Liên kết số điện thoại"
+          hideFooter={true}
+        />
+      )}
     </div>
   );
 }

@@ -22,7 +22,7 @@ const authManager = () => {
             />
             <RegisterModal 
                 isOpen={isOpen && authType === REGISTER}
-                onSwitchLogin={() => dispatch(openLogin())}
+                onSwitchLogin={(phoneVal) => dispatch(openLogin(phoneVal))}
                 onClose={() => dispatch(closeAuthModal())}
             />
             <ForgotPasswordModal 

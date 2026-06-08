@@ -6,6 +6,7 @@ import { AppDispatch, RootState } from "../../store";
 import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
 import { ERROR_CODE } from "@/constants/error";
 import { createAsyncThunk } from "@reduxjs/toolkit";
+import { SSO_PROVIDERS } from "./type";
 
 interface FCMToken {
     deviceID: string;
@@ -57,6 +58,34 @@ export const loginUser = (data) => {
             } else if (e?.errorCode === ERROR_CODE.NOT_FOUND) {
                 errorMsg = 'Số điện thoại chưa được đăng ký';
             }            
+            dispatch(setAuthFail(errorMsg));
+            return Promise.reject(errorMsg);
+        }
+    }
+}
+export const loginSSO = (data: { provider: string; accessToken?: string; idToken?: string }) => {
+    return async (dispatch: AppDispatch) => {
+        dispatch(setLoading())
+        try {
+            let response;
+            if (data.provider === SSO_PROVIDERS.GOOGLE) {
+                response = await authenticationapi.googleLogin({ idToken: data.idToken });
+            } else if (data.provider === SSO_PROVIDERS.FACEBOOK) {
+                response = await authenticationapi.facebookLogin({ accessToken: data.accessToken });
+            } else {
+                throw new Error("Provider không hỗ trợ");
+            }
+            const dataResponse: UserInterface = response.data;
+            const { id, ...restUser } = dataResponse.user;
+            const user = {...restUser};
+            const token = {
+                access: dataResponse.accessToken,
+                refresh: dataResponse.refreshToken
+            }
+            dispatch(setAuth({user, token, isRemember: true}));
+            return true;
+        } catch(e: any) {             
+            const errorMsg = e?.message || 'Đăng nhập SSO thất bại!';
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
@@ -176,11 +205,22 @@ export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpo
             const verificationToken = dataResponse.verificationToken
             const userExists = dataResponse.userExists
 
+            if (dataResponse.accessToken) {
+                dispatch(setAuth({
+                    user: dataResponse.user,
+                    token: {
+                        access: dataResponse.accessToken,
+                        refresh: dataResponse.refreshToken,
+                    }
+                }))
+            }
+
             dispatch(setOtpSuccess())
 
             return {
                 verificationToken,
-                userExists
+                userExists,
+                isLinked: !!dataResponse.accessToken
             }
 
         } catch (error: any) {

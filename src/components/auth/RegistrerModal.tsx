@@ -13,39 +13,68 @@ import { useDispatch, useSelector } from "react-redux"
 import RegisterCompleteStep from "./Register/RegisterCompleteStep"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
 import { showCustomToast } from "../toast/CustomToast"
+import authenticationapi from "@/actions/auth"
+import { AUTH_PURPOSE } from "@/constants/auth"
+import { SSO_PROVIDERS } from "@/redux/store/slices/auth/type"
 
 interface Props {
   isOpen: boolean
-  onSwitchLogin: () => void
+  onSwitchLogin: (phone?: string) => void
   onClose: () => void
+  title?: string
+  hideFooter?: boolean
 }
 
-export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props) {
+export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, hideFooter }: Props) {
   const dispatch = useDispatch<AppDispatch>()
-  const { loading } = useSelector((state: RootState) => state.auth)
+  const { loading, user } = useSelector((state: RootState) => state.auth)
 
-  const [step, setStep] = useState<"phone" | "complete">("phone")
+  const [step, setStep] = useState<"phone" | "complete" | "exists-warning">("phone")
   const [phone, setPhone] = useState("")
   const [verificationToken, setVerificationToken] = useState("")
   const [phoneError, setPhoneError] = useState<any>(undefined)
   const [registerError, setRegisterError] = useState<any>(undefined)
+  const [isCheckingPhone, setIsCheckingPhone] = useState(false)
+  const [warningType, setWarningType] = useState<"provider" | "no_provider">("provider")
+  
+  const getPurpose = () => {
+    let purpose: string = AUTH_PURPOSE.REGISTER
+    if (user) {
+      const providers = user.userOAuths || user.ssoProviders
+      if (providers && Array.isArray(providers)) {
+        const oauths = providers.map(p => p.toLowerCase())
+        if (oauths.includes(SSO_PROVIDERS.GOOGLE.toLowerCase())) {
+          purpose = AUTH_PURPOSE.GOOGLE_REGISTER
+        } else if (oauths.includes(SSO_PROVIDERS.FACEBOOK.toLowerCase())) {
+          purpose = AUTH_PURPOSE.FACEBOOK_REGISTER
+        }
+      }
+    }
+    return purpose
+  }
 
-  const handleSendOtp = async (phone: string) => {
+  const proceedSendOtp = async (phoneVal: string, purposeVal: string) => {
     try {
-      await dispatch(sendOtp(phone))
+      await dispatch(sendOtp(phoneVal, purposeVal))
 
       const result = await dispatch(
         verifyOtp({
-          phoneNumber: phone,
+          phoneNumber: phoneVal,
           otpCode: "1111",
-          purpose: "Register",
+          purpose: purposeVal,
         })
       )
 
-      const { verificationToken, userExists } = result
+      const { verificationToken, userExists, isLinked } = result
 
-      setPhone(phone)
+      setPhone(phoneVal)
       setVerificationToken(verificationToken)
+
+      if (isLinked) {
+        showCustomToast({ message: "Liên kết số điện thoại thành công", type: "success" })
+        onClose()
+        return
+      }
 
       if (!userExists) {
         setStep("complete")
@@ -54,6 +83,52 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       }
     } catch (error) {
       setPhoneError(error)
+      setStep("phone")
+    }
+  }
+
+  const handleSendOtp = async (phoneVal: string) => {
+    setIsCheckingPhone(true)
+    setPhoneError(undefined)
+    try {
+      setPhone(phoneVal)
+      const purpose = getPurpose()
+
+      if (purpose === AUTH_PURPOSE.REGISTER) {
+        await proceedSendOtp(phoneVal, purpose)
+      } else {
+        const response = await authenticationapi.checkPhone({ 
+          phoneNumber: phoneVal, 
+          purpose 
+        })
+        const resData = response.data
+        const isExistPhone = resData?.isExistPhone
+        const isHaveProvider = resData?.isHaveProvider
+
+        if (isExistPhone) {
+          setWarningType(isHaveProvider ? "provider" : "no_provider")
+          setStep("exists-warning")
+        } else {
+          await proceedSendOtp(phoneVal, purpose)
+        }
+      }
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
+      setPhoneError(errorMsg)
+    } finally {
+      setIsCheckingPhone(false)
+    }
+  }
+
+  const handleConfirmLinkPhone = async () => {
+    setIsCheckingPhone(true)
+    try {
+      const purpose = getPurpose()
+      await proceedSendOtp(phone, purpose)
+    } catch (error) {
+      
+    } finally {
+      setIsCheckingPhone(false)
     }
   }
 
@@ -76,6 +151,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       setVerificationToken("")
       setPhoneError(undefined)
       setRegisterError(undefined)
+      setIsCheckingPhone(false)
     }
   }, [isOpen])
 
@@ -84,7 +160,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="fixed inset-0 bg-black/40 z-[100] bg-[rgba(0,0,0,0.5)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -92,7 +168,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center py-4"
+            className="fixed inset-0 z-[110] flex items-center justify-center py-4"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -117,15 +193,62 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
 
               <Separator className="mt-4 mb-[15px]" />
 
-              {step === "phone" && (
-                <RegisterPhoneStep
-                  loading={loading}
-                  onSubmit={(phone) => handleSendOtp(phone)}
-                  onSwitchLogin={onSwitchLogin}
-                  error={phoneError}
-                  onClearError={() => setPhoneError(undefined)}
-                />
-              )}
+                {step === "phone" && (
+                  <RegisterPhoneStep
+                    loading={loading || isCheckingPhone}
+                    onSubmit={(phone) => handleSendOtp(phone)}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
+                    error={phoneError}
+                    onClearError={() => setPhoneError(undefined)}
+                    title={title}
+                    hideFooter={hideFooter}
+                  />
+                )}
+
+                {step === "exists-warning" && (
+                  <div className="flex flex-col items-center text-center p-4">
+                    <h3 className="text-lg font-bold text-[#0A0A0A] mb-3">
+                      Số điện thoại đã tồn tại
+                    </h3>
+                    
+                    <p className="text-sm text-[#737373] leading-5 mb-6">
+                      {warningType === "provider" ? (
+                        <>
+                          Số điện thoại <strong className="font-bold text-[#0A0A0A]">{phone}</strong> đã được sử dụng bởi một tài khoản khác. Bạn có muốn dùng số điện thoại khác hoặc đăng nhập bằng tài khoản liên kết với số điện thoại này?
+                        </>
+                      ) : (
+                        <>
+                          Số điện thoại <strong className="font-bold text-[#0A0A0A]">{phone}</strong> đã được sử dụng bởi một tài khoản khác. Bạn có muốn đăng nhập bằng tài khoản này hoặc liên kết nó với tài khoản hiện tại của bạn?
+                        </>
+                      )}
+                    </p>
+
+                    <div className="flex flex-col gap-3 w-full">
+                      {warningType === "provider" ? (
+                        <button
+                          onClick={() => setStep("phone")}
+                          className="w-full h-10 border border-[#EB5E25] text-[#EB5E25] font-medium rounded-[8px] text-sm hover:bg-[#FFF8F5]"
+                        >
+                          Dùng số điện thoại khác
+                        </button>
+                      ) : (
+                        <button
+                          onClick={handleConfirmLinkPhone}
+                          className="w-full h-10 border border-[#EB5E25] text-[#EB5E25] font-medium rounded-[8px] text-sm hover:bg-[#FFF8F5]"
+                        >
+                          Liên kết với tài khoản này
+                        </button>
+                      )}
+
+                      <button
+                        onClick={() => onSwitchLogin(phone)}
+                        className="w-full h-10 bg-[#EB5E25] text-white font-medium rounded-[8px] text-sm hover:opacity-90"
+                      >
+                        Đăng nhập với số điện thoại này
+                      </button>
+                    </div>
+                  </div>
+                )}
 
               {step === "complete" && (
                 <RegisterCompleteStep
@@ -134,7 +257,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                   onSubmit={handleRegister}
                   error={registerError}
                   onClearError={() => setRegisterError(undefined)}
-                  onSwitchLogin={onSwitchLogin}
+                  onSwitchLogin={() => onSwitchLogin(phone)}
                 />
               )}
               </div>

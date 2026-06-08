@@ -9,6 +9,9 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getDeliveryMethods, getPayments } from '@/actions/common';
 import AddressModal from '@/components/address/AddressModal';
+import RegisterModal from '@/components/auth/RegistrerModal';
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
@@ -62,6 +65,7 @@ const Checkout = () => {
 
   const user = useSelector((state: RootState) => state.auth.user);
   const { data, cartBuyNow, loading, finalPrice , storeId} = useSelector((state: RootState) => state.cart);
+  const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm();
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -516,6 +520,16 @@ const Checkout = () => {
     }
   };
 
+  const handleCheckout = () => {
+    if (user) {
+      checkPhoneConfirmed(() => {
+        form.handleSubmit(onSubmitCheckout)();
+      });
+    } else {
+      form.handleSubmit(onSubmitCheckout)();
+    }
+  };
+
   const closeVoucherModal = () => setIsVoucherOpen(false);
   const closeVoucherDetailModal = () => setIsVoucherDetailOpen(false);
 
@@ -765,7 +779,7 @@ const Checkout = () => {
                       loading={loadingPayment}
                       isCheckout
                       summary={summary}
-                      onCheckout={form.handleSubmit(onSubmitCheckout)}
+                      onCheckout={handleCheckout}
                     />
                   </div>
                 </div>
@@ -828,7 +842,7 @@ const Checkout = () => {
                     loading={loadingPayment}
                     isCheckout
                     summary={summary}
-                    onCheckout={form.handleSubmit(onSubmitCheckout)}
+                    onCheckout={handleCheckout}
                   />
                 </div>
               </div>
@@ -849,6 +863,19 @@ const Checkout = () => {
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
       />
+
+      {isRegisterOpen && (
+        <RegisterModal
+          isOpen={isRegisterOpen}
+          onClose={() => setIsRegisterOpen(false)}
+          onSwitchLogin={(phoneVal) => {
+            setIsRegisterOpen(false)
+            dispatch(openLogin(phoneVal))
+          }}
+          title="Liên kết số điện thoại"
+          hideFooter={true}
+        />
+      )}
 
       <VoucherModal
         isOpen={isVoucherOpen}
