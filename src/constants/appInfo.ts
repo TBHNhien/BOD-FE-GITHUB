@@ -110,6 +110,7 @@ import chevronRight from "@/public/images/icon/chevron-right.png";
 import chevronRightOrange from "@/public/images/icon/chevronRight.png";
 import iconGlobe from "@/public/images/icon/globe.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
+import iconClockGrey from "@/public/images/icon/icon-clock-grey.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
@@ -746,6 +747,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconClockGrey,
     bannerTCCS,
     iconListFilter,
     QrCodeApp,
