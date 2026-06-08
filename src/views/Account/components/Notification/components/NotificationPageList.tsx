@@ -1,7 +1,7 @@
 "use client";
 
 import React, { use, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Bell, Clock } from 'lucide-react';
+import { Check, Bell, Clock, CheckCheck, MoreVertical } from 'lucide-react';
 import { useIsMobile } from '@/hook/useIsMobile';
 import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
@@ -10,11 +10,11 @@ import { NotificationItems } from '../type';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
-import { markAsReadNoti, setLoading } from '@/redux/store/slices/notification/notificationSlice.reducer';
+import { markAsReadNoti, markAllAsReadNoti, setLoading } from '@/redux/store/slices/notification/notificationSlice.reducer';
 import { fetchNotificationCountAsync, fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
-import { formatTimeAgo } from '@/lib/helper';
+import { formatTimeAgo, getImageUrl } from '@/lib/helper';
 import { getNotificationLink } from '../helper/notification';
 import BackToTop from '@/components/common/BackToTop';
 const NotificationSkeleton = () => {
@@ -45,6 +45,8 @@ const NotificationList = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [isInitialMount, setIsInitialMount] = useState(true);
+  const [showMenu, setShowMenu] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
   const PAGE_SIZE = 10;
   const dispatch = useDispatch<AppDispatch>();
@@ -52,6 +54,24 @@ const NotificationList = () => {
   const { notificationList, loading, initialized, hasMore } = useSelector((state: RootState) => state.notification);
 
   const currentPage = pageByTab[activeTab];
+
+  useEffect(() => {
+    if (auth?.id) {
+      dispatch(fetchNotificationCountAsync());
+    }
+  }, [auth?.id, dispatch]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setShowMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     if (!auth?.id) return;
@@ -98,6 +118,18 @@ const NotificationList = () => {
       })
       .catch((error) => {
         console.error("Failed to mark as read", error);
+      });
+  };
+
+  const handleMarkAllAsRead = () => {
+    markAsReadNotification()
+      .then((res) => {
+        if (res && res.success) {
+          dispatch(markAllAsReadNoti());
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to mark all as read", error);
       });
   };
 
@@ -158,7 +190,7 @@ const NotificationList = () => {
   }, [activeTab, hasMore, isLoadingMore, loading]);
   return (
     <div className='min-h-[50vh] w-full mx-auto pt-6 relative'>
-      <div className="border-b  flex gap-4 justify-center z-1">
+      <div className="border-b flex gap-2 md:gap-4 justify-center relative z-1">
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -170,7 +202,9 @@ const NotificationList = () => {
             {tab.label}
 
             {(tab.key === "all" || tab.key === "unread") && unreadCount > 0 && (
-              <span className="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#EB5E25]" />
+              <span className="absolute top-[-2px] right-[-2px] min-w-[16px] h-4 rounded-full bg-[#EB5E25] text-white text-[9px] font-bold flex items-center justify-center px-1 leading-none">
+                {unreadCount >= 9 ? "9+" : unreadCount}
+              </span>
             )}
 
             {activeTab === tab.key && (
@@ -182,6 +216,44 @@ const NotificationList = () => {
             )}
           </button>
         ))}
+
+        <button
+          onClick={handleMarkAllAsRead}
+          disabled={unreadCount === 0}
+          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 items-center gap-1.5 text-xs md:text-sm transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+          title="Đánh dấu tất cả là đã đọc"
+        >
+          <CheckCheck size={18} className={`${unreadCount === 0 ? 'text-[#737373]' : 'text-[#EB5E25]'}`} />
+          <span className={`${unreadCount === 0 ? 'text-[#737373]' : 'text-[#0A0A0A]'}`}>Đọc tất cả</span>
+        </button>
+
+        <div ref={menuRef} className="md:hidden absolute right-1.5 top-1/2 -translate-y-1/2 z-10">
+          <button
+            onClick={() => setShowMenu((prev) => !prev)}
+            className="w-5 h-5 flex items-center justify-center rounded-full text-[#737373] md:hover:text-[#EB5E25] transition-colors md:hover:bg-gray-100 cursor-pointer"
+            title="Tùy chọn"
+          >
+            <MoreVertical size={16} />
+          </button>
+          
+          {showMenu && (
+            <div className="absolute right-0 mt-1 w-44 bg-white border border-[#E5E5E5] rounded-md shadow-lg py-1 z-50">
+              <button
+                onClick={() => {
+                  if (unreadCount > 0) {
+                    handleMarkAllAsRead();
+                    setShowMenu(false);
+                  }
+                }}
+                disabled={unreadCount === 0}
+                className="w-full text-left px-4 py-2 text-xs font-semibold text-[#0A0A0A] disabled:text-[#737373] hover:bg-gray-50 hover:text-[#EB5E25] disabled:hover:bg-transparent disabled:hover:text-[#737373] disabled:opacity-50 transition-colors flex items-center gap-2 disabled:cursor-not-allowed"
+              >
+                <CheckCheck size={16} className={unreadCount === 0 ? "text-[#737373]" : "text-[#EB5E25]"} />
+                <span>Đọc tất cả</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
       <AnimatePresence mode="wait">
         <motion.div
@@ -215,8 +287,8 @@ const NotificationList = () => {
                       >
                         <div className="relative shrink-0">
                           <div className="relative h-[50px] rounded-lg overflow-hidden">
-                            <Image
-                              src={item?.imageUrl !== "" ? item.imageUrl : appImages.logoMebiFarm}
+                            <img
+                              src={item?.imageUrl ? getImageUrl(item?.imageUrl) : appImages.logoMebiFarm.src}
                               width={50}
                               height={50}
                               alt='notification'
@@ -227,8 +299,8 @@ const NotificationList = () => {
 
                         <div className="flex-1 min-w-0 self-center">
                           <div>
-                            <p className="text-base text-[#0A0A0A] leading-snug">{item.title ? <strong className="font-bold mr-1">{item.title}</strong> : null}</p>
-                            <p className="text-sm text-[#0A0A0A] leading-snug">{item.description}</p>
+                            <p className={`text-base leading-snug line-clamp-1 md:line-clamp-none ${item.read ? 'text-[#737373]' : 'text-[#0A0A0A]'}`}>{item.title ? <strong className="font-bold mr-1">{item.title}</strong> : null}</p>
+                            <p className={`text-sm leading-snug line-clamp-1 md:line-clamp-none ${item.read ? 'text-[#737373]' : 'text-[#0A0A0A]'}`}>{item.description}</p>
                           </div>
                           <div className='flex gap-2 items-center mt-1'>
                             <Clock

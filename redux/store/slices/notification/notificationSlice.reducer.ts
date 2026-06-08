@@ -52,6 +52,14 @@ export const notificationSlice = createSlice({
             state.loading = false;
             state.error = null;
         },
+        markAllAsReadNoti: (state) => {
+            state.notificationList.forEach((notification) => {
+                notification.read = true;
+            });
+            state.unreadCount = 0;
+            state.loading = false;
+            state.error = null;
+        },
         setError: (state, action) => {
             state.loading = false;
             state.error = action.payload;
@@ -64,5 +72,5 @@ export const notificationSlice = createSlice({
     },
 })
 
-export const {setLoading, setNotificationList, setError, markAsReadNoti, setUnreadCount} = notificationSlice.actions;
+export const {setLoading, setNotificationList, setError, markAsReadNoti, markAllAsReadNoti, setUnreadCount} = notificationSlice.actions;
 export default notificationSlice.reducer;
