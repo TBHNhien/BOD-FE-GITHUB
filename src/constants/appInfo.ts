@@ -724,6 +724,8 @@ import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
 import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
 import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
+import bannerfaq from "@/public/images/content/banner-faq.webp"
+import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 import nutri1Container97 from "@/public/images/content/nutrition/blog97/container1.webp";
 import nutri2Container97 from "@/public/images/content/nutrition/blog97/container2.webp";
 import nutri1Container98 from "@/public/images/content/nutrition/blog98/container1.webp";
@@ -1474,6 +1476,8 @@ const appImages = {
     nutri1Container96,
     nutri2Container96,
     nutri3Container96,
+    bannerfaq,
+    bannerfaqMb,
     nutri1Container97,
     nutri2Container97,
     nutri1Container98,
@@ -1573,30 +1577,30 @@ const TAB_RATING = [
 ] as const;
 
 export const TAB_FAQ = [
-    {
-        key: "all",
-        value: "Tất cả",
-    },
-    {
-        key: "shipping",
-        value: "Giao hàng",
-    },
-    {
-        key: "returns",
-        value: "Đổi trả",
-    },
-    {
-        key: "product",
-        value: "Sản phẩm",
-    },
-    {
-        key: "payment",
-        value: "Thanh toán",
-    },
-    {
-        key: "other",
-        value: "Khác",
-    },
+  {
+    key: "shipping",
+    value: "Giao hàng",
+  },
+  {
+    key: "returns",
+    value: "Đổi trả",
+  },
+  {
+    key: "product",
+    value: "Sản phẩm",
+  },
+  {
+    key: "payment",
+    value: "Thanh toán",
+  },
+  { 
+    key: "collaborator",
+    value: "Cộng tác viên",
+  },
+  {
+    key: "other",
+    value: "Khác",
+  },
 ] as const;
 
 export const TAB_POINT_HISTORY = [
