@@ -20,7 +20,7 @@ import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
-import RegisterModal from "@/components/auth/RegistrerModal";
+import VerifyPhoneModal from "@/components/auth/VerifyPhoneModal";
 import { useRequirePhoneConfirm } from "@/hook/useRequirePhoneConfirm";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -764,15 +764,13 @@ export default function AddressModal(props: Props) {
                 </>
             )}
             {isRegisterOpen && (
-                <RegisterModal
+                <VerifyPhoneModal
                     isOpen={isRegisterOpen}
                     onClose={() => setIsRegisterOpen(false)}
                     onSwitchLogin={(phoneVal) => {
                         setIsRegisterOpen(false)
                         dispatch(openLogin(phoneVal))
                     }}
-                    title="Liên kết số điện thoại"
-                    hideFooter={true}
                 />
             )}
         </AnimatePresence>

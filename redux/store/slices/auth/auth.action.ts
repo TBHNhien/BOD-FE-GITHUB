@@ -7,6 +7,7 @@ import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSucce
 import { ERROR_CODE } from "@/constants/error";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { SSO_PROVIDERS } from "./type";
+import { openVerifyPhone } from "./authModal.reducer";
 
 interface FCMToken {
     deviceID: string;
@@ -83,6 +84,12 @@ export const loginSSO = (data: { provider: string; accessToken?: string; idToken
                 refresh: dataResponse.refreshToken
             }
             dispatch(setAuth({user, token, isRemember: true}));
+
+            const isConfirmed = !!(user?.phoneNumberConfirmed || user?.phone);
+            if (!isConfirmed) {
+                dispatch(openVerifyPhone());
+            }
+            
             return true;
         } catch(e: any) {             
             const errorMsg = e?.message || 'Đăng nhập SSO thất bại!';

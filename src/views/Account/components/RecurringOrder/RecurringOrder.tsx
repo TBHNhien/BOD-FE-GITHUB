@@ -20,7 +20,7 @@ import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { createRecurringOrder, getStoreInfo, getTaxInfo } from './services/recurringOrder.service'
-import RegisterModal from '@/components/auth/RegistrerModal'
+import VerifyPhoneModal from '@/components/auth/VerifyPhoneModal'
 import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
 import { useDispatch } from 'react-redux'
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer'
@@ -383,15 +383,13 @@ const RecurringOrders = () => {
         />
       )}
       {isRegisterOpen && (
-        <RegisterModal
+        <VerifyPhoneModal
           isOpen={isRegisterOpen}
           onClose={() => setIsRegisterOpen(false)}
           onSwitchLogin={(phoneVal) => {
             setIsRegisterOpen(false)
             dispatch(openLogin(phoneVal))
           }}
-          title="Liên kết số điện thoại"
-          hideFooter={true}
         />
       )}
     </>

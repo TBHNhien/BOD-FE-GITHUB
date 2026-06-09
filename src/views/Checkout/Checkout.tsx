@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getDeliveryMethods, getPayments } from '@/actions/common';
 import AddressModal from '@/components/address/AddressModal';
-import RegisterModal from '@/components/auth/RegistrerModal';
+import VerifyPhoneModal from '@/components/auth/VerifyPhoneModal';
 import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
 import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
 import Breadcrumb from '@/components/layout/breadcrumb';
@@ -1123,15 +1123,13 @@ const Checkout = () => {
       />
 
       {isRegisterOpen && (
-        <RegisterModal
+        <VerifyPhoneModal
           isOpen={isRegisterOpen}
           onClose={() => setIsRegisterOpen(false)}
           onSwitchLogin={(phoneVal) => {
             setIsRegisterOpen(false)
             dispatch(openLogin(phoneVal))
           }}
-          title="Liên kết số điện thoại"
-          hideFooter={true}
         />
       )}
       <StoreModal
