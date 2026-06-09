@@ -25,7 +25,7 @@ const ResultSearchFaqs = ({faqList, openFaq, toggleFaq, keyword}:Props) => {
         return (
             <div className="flex flex-col gap-4 p-4 w-full justify-center items-center bg-[#FBFBFA] rounded-[8px] shadow-sm">
                 <Image priority src={appImages.searchEmpty} alt="Không tìm thấy" width={120} height={120} />
-                <div className='flex flex-col gap-4 max-w-[550px] items-center'>
+                <div className='flex flex-col gap-4 max-w-[560px] items-center'>
                     <div className="flex flex-col gap-2 items-center">
                         <h2 className="text-base text-center font-bold text-[#0A0A0A]">
                             Rất tiếc, chúng tôi không tìm thấy kết quả nào phù hợp với từ khóa của bạn
