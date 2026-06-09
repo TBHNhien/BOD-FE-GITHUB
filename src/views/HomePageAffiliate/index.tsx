@@ -64,7 +64,7 @@ export default function AffiliateMain() {
       }
     } catch (error) {
       showCustomToast({ message: error, type: 'error' });
-    }    
+    }  
   };
 
   const onError = () => {
@@ -122,7 +122,7 @@ export default function AffiliateMain() {
             </FormProvider>
           </div>
         </div>
-      </div>        
+      </div>    
     </div>
   );
 }

@@ -4,22 +4,42 @@ import { getBasketId, getBuyNowBasketId, getOrCreateDeviceId } from '@/lib/helpe
 import Cookies from "js-cookie";
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { getProfile, updateToken } from '../store/slices/auth/auth.action';
+import { getProfile, updateToken, loginSSO } from '../store/slices/auth/auth.action';
 import { getBasketAsync, getBuyNowBasketAsync } from '../store/slices/cart/cart.action';
 import { AppDispatch } from '../store/store';
 import { APP_VERSION } from '@/lib/version';
 import { getDeviceInfo } from '@/lib/device-info';
 import { getFcmToken } from '@/lib/firebase';
+import { useSession } from 'next-auth/react';
 
 export default function AppWatcher () {
     const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
     const basketId = getBasketId()
     const buyNowBasketId = getBuyNowBasketId()
     const dispatch = useDispatch<AppDispatch>();
+    const { data: session, status } = useSession();
 
     useEffect(() => {
         console.log("version: " + APP_VERSION);
     },[])
+
+    useEffect(() => {
+        const handleSSOLogin = async () => {
+            if (status === 'authenticated' && !access_token && session?.provider) {
+                try {
+                    await dispatch(loginSSO({
+                        provider: session.provider,
+                        accessToken: session.accessToken,
+                        idToken: session.idToken
+                    }));
+                } catch (error) {
+                    console.log('SSO Login failed:', error);
+                }
+            }
+        };
+
+        handleSSOLogin();
+    }, [session, status, access_token, dispatch]);
     
     useEffect(() => {
         const syncProfileAndFCM = async () => {

@@ -736,7 +736,8 @@ import nutri2Container99 from "@/public/images/content/nutrition/blog99/containe
 import nutri3Container99 from "@/public/images/content/nutrition/blog99/container3.webp";
 
 import Illustrations from "@/public/images/icon/illustrations.png";
-
+import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
+import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -1487,7 +1488,8 @@ const appImages = {
     nutri3Container99,
 
     Illustrations,
-
+    iconLoginFacebook,
+    iconLoginGoogle,
 }
 
 const appVideo = {

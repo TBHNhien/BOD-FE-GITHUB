@@ -14,7 +14,7 @@ import { getCustomerRefFromUser } from "@/lib/analytics/customer-ref";
 import { trackLogin } from "@/lib/analytics/ecommerce";
 import { getProfile, loginUser, updateCookie } from "@/redux/store/slices/auth/auth.action";
 import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
-import { AppDispatch, store } from "@/redux/store/store";
+import { AppDispatch, RootState, store } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, XCircle } from "lucide-react";
@@ -22,9 +22,10 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { z } from "zod";
 import { Button } from "../ui/button";
+import { signIn } from "next-auth/react";
 
 const loginSchema = z.object({
   phone: z
@@ -47,6 +48,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   const [isLoading, setIsLoading] = useState(false)
   const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
+  const tempPhone = useSelector((state: RootState) => state.authModal.tempPhone);
   const router = useRouter();
   const searchParams = useSearchParams();
   const form = useForm<LoginFormData>({
@@ -95,16 +97,19 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
         form.reset()
         setMsgError("")
       }else {
+        if (tempPhone) {
+          form.setValue("phone", tempPhone)
+        }
         form.setFocus("phone");
       }
-  }, [isOpen, form])
+  }, [isOpen, form, tempPhone])
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="fixed inset-0 bg-black/40 z-[100] bg-[rgba(0,0,0,0.5)]"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -113,7 +118,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-[110] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -264,6 +269,34 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                   </Button>
                 </form>
               </Form>
+
+              <div className="flex items-center my-4">
+                <div className="flex-1 border-t border-[#E5E5E5]"></div>
+                <span className="px-4 text-sm text-[#737373] font-nunito">Hoặc</span>
+                <div className="flex-1 border-t border-[#E5E5E5]"></div>
+              </div>
+
+              <div className="flex gap-3 mb-5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full h-10 border-[#E5E5E5]  font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4]"
+                  onClick={() => signIn("google")}
+                >
+                  <Image src={appImages.iconLoginGoogle} alt="Google" width={24} height={24} className="mr-2" />
+                  Google
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full h-10 border-[#E5E5E5]  font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4]"
+                  onClick={() => signIn("facebook")}
+                >
+                  <Image src={appImages.iconLoginFacebook} alt="Facebook" width={24} height={24} className="mr-2" />
+                  Facebook
+                </Button>
+              </div>
+
 
               <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5 leading-5">
                 Chưa có tài khoản?{" "}
