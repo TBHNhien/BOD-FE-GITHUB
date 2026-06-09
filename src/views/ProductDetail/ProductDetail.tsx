@@ -11,6 +11,7 @@ import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
 import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
@@ -35,6 +36,7 @@ const ProductDetail = (props: Props) => {
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
+    const { checkPhoneConfirmed } = useRequirePhoneConfirm();
     const PAGE_SIZE = 12;
 
     const [relatedProducts, setRelatedProducts] = useState<ProductInterface[]>([]);
@@ -184,22 +186,24 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {
-        try {
-            setIsBuyNow(true);
-            setShowPageLoader(true);
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            await dispatch(cartByBuyNowAsync({ productId: id, quantity, data })).unwrap();
-            router.push("/checkout?type=buy_now");
-        } catch (error: any) {
-            showCustomToast({
-                message: error || "Mua ngay thất bại",
-                type: "error",
-            });
-        } finally {
-            setIsBuyNow(false);
-            setShowPageLoader(false);
-        }
-    }, [auth, dispatch, router, data]);
+        checkPhoneConfirmed(async () => {
+            try {
+                setIsBuyNow(true);
+                setShowPageLoader(true);
+                await new Promise((resolve) => setTimeout(resolve, 1000));
+                await dispatch(cartByBuyNowAsync({ productId: id, quantity, data })).unwrap();
+                router.push("/checkout?type=buy_now");
+            } catch (error: any) {
+                showCustomToast({
+                    message: error || "Mua ngay thất bại",
+                    type: "error",
+                });
+            } finally {
+                setIsBuyNow(false);
+                setShowPageLoader(false);
+            }
+        });
+    }, [auth, dispatch, router, data, checkPhoneConfirmed]);
 
     // const handleSeeMore = useCallback(async () => {
     //     if (loading || !hasMore) 

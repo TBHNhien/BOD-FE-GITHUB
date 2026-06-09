@@ -13,6 +13,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { AddressItem } from './types'
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
 
 const DeliveryAddress = () => {
   const dispatch = useDispatch<AppDispatch>()
@@ -23,6 +24,7 @@ const DeliveryAddress = () => {
   const loading = useSelector((state: RootState) => state.address.loading)
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
   const [editingAddress, setEditingAddress] = useState<AddressItem | null>(null)
+  const { checkPhoneConfirmed } = useRequirePhoneConfirm()
 
   const fetchedUserIdRef = useRef<number | string | null>(null)
 
@@ -45,13 +47,17 @@ const DeliveryAddress = () => {
   }, [userCode, fetchAddressList])
 
   const handleOpenCreateModal = () => {
-    setEditingAddress(null)
-    setOpenAddressModal(true)
+    checkPhoneConfirmed(() => {
+      setEditingAddress(null)
+      setOpenAddressModal(true)
+    })
   }
 
   const handleOpenEditModal = (address: AddressItem) => {
-    setEditingAddress(address)
-    setOpenAddressModal(true)
+    checkPhoneConfirmed(() => {
+      setEditingAddress(address)
+      setOpenAddressModal(true)
+    })
   }
 
   const handleCloseAddressModal = () => {

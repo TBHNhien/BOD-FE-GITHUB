@@ -26,10 +26,12 @@ import { clearBuyNowItem } from '@/redux/store/slices/cart/cat.reducer';
 import { getDeliveryMethods } from '@/actions/common';
 import { getDefaultTransport } from '@/constants/order';
 import { groupCartItemsByPromotion } from './cartItem.helper';
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   const dispatch = useDispatch<AppDispatch>()
+  const { checkPhoneConfirmed } = useRequirePhoneConfirm()
   useEffect(() => {
     setCrumb({
       name: "Giỏ hàng",
@@ -118,43 +120,45 @@ const Cart = () => {
   };
 
   const handleCheckout = async () => {
-    const outOfStockItem = data?.products?.find((item: any) => {
-      return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
-    });
-    if (outOfStockItem) {
-      showCustomToast({
-        message: `Sản phẩm "${outOfStockItem.name}" hiện đã hết hàng. Vui lòng xoá sản phẩm khỏi giỏ hàng trước khi mua.`,
-        type: "error",
+    checkPhoneConfirmed(async () => {
+      const outOfStockItem = data?.products?.find((item: any) => {
+        return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
       });
-      return;
-    }
-    const resolveAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
-    if(resolveAddress){
-      setIsLoadingCheckout(true)
-      try{
-        const transportRes = await getDeliveryMethods();
-        const deliveryMethods = transportRes?.data || [];
-        const defaultTransport = getDefaultTransport(deliveryMethods);
-        if(defaultTransport){
-          const lat = user?.defaultAddress?.lat || guestAddress?.lat || null;
-          const lng = user?.defaultAddress?.long || guestAddress?.long || null
-          await dispatch (
-            applyDeliveryAsync({
-              address: resolveAddress,
-              deliveryId: defaultTransport.id,
-              latitude: lat,
-              longitude: lng,
-            })
-          ).unwrap();
-        }
-        
-      }catch (error){
-        console.log("Error applying delivery on cart page:", error)
-      }finally{
-        setIsLoadingCheckout(false)
+      if (outOfStockItem) {
+        showCustomToast({
+          message: `Sản phẩm "${outOfStockItem.name}" hiện đã hết hàng. Vui lòng xoá sản phẩm khỏi giỏ hàng trước khi mua.`,
+          type: "error",
+        });
+        return;
       }
-    }
-    router.push('/checkout')
+      const resolveAddress = user?.defaultAddress?.fullAddress || guestAddress?.fullAddress || guestAddress?.address || '';
+      if(resolveAddress){
+        setIsLoadingCheckout(true)
+        try{
+          const transportRes = await getDeliveryMethods();
+          const deliveryMethods = transportRes?.data || [];
+          const defaultTransport = getDefaultTransport(deliveryMethods);
+          if(defaultTransport){
+            const lat = user?.defaultAddress?.lat || guestAddress?.lat || null;
+            const lng = user?.defaultAddress?.long || guestAddress?.long || null
+            await dispatch (
+              applyDeliveryAsync({
+                address: resolveAddress,
+                deliveryId: defaultTransport.id,
+                latitude: lat,
+                longitude: lng,
+              })
+            ).unwrap();
+          }
+          
+        }catch (error){
+          console.log("Error applying delivery on cart page:", error)
+        }finally{
+          setIsLoadingCheckout(false)
+        }
+      }
+      router.push('/checkout')
+    });
   }
 
   const handleOpenRemovePromotionModal = (items: CartProduct[]) => {

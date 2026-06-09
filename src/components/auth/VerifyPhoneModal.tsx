@@ -27,7 +27,7 @@ export default function VerifyPhoneModal({
   isOpen,
   onClose, 
   onSwitchLogin, 
-  title = "Liên kết số điện thoại" }: VerifyPhoneModalProps) {
+  title = "Xác thực số điện thoại" }: VerifyPhoneModalProps) {
     
   const dispatch = useDispatch<AppDispatch>()
   const { loading, user } = useSelector((state: RootState) => state.auth)
@@ -69,7 +69,7 @@ export default function VerifyPhoneModal({
       const { isLinked } = result
 
       if (isLinked) {
-        showCustomToast({ message: "Liên kết số điện thoại thành công", type: "success" })
+        showCustomToast({ message: "Xác thực số điện thoại thành công", type: "success" })
         onClose()
       }
     } catch (error) {

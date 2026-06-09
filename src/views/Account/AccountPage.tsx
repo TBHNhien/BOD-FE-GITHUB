@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/layout/breadcrumb';
 import { ACCOUNT_TABS, accountMenu, generalMenu } from '@/constants/account.constant';
 import { appImages } from '@/constants/appInfo';
 import { useAccountTab } from '@/hook/useAccountTab';
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
 
 import { User } from '@/interface/auth';
 import { logOut } from '@/redux/store/slices/auth/authSlice.reducer';
@@ -31,6 +32,7 @@ const AccountPage = () => {
     const currentTab = useAccountTab();
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
+    const { checkPhoneConfirmed } = useRequirePhoneConfirm();
 
     const onLogOut = async () => {
         dispatch(logOut(null));
@@ -60,6 +62,12 @@ const AccountPage = () => {
             pathname: '#',
         });
     }, [currentTab, setCrumb]);
+
+    useEffect(() => {
+        if (currentTab && user) {
+            checkPhoneConfirmed();
+        }
+    }, [checkPhoneConfirmed, currentTab, user]);
 
     return (
         <div className="w-full bg-[#FFF8F5] py-3">
