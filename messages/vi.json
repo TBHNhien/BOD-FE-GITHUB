@@ -4778,5 +4778,26 @@
     "m10": "Tháng 10",
     "m11": "Tháng 11",
     "m12": "Tháng 12"
+  },
+  "product_announcement": {
+    "title_tccs": "Bản Tự Công Bố Sản Phẩm",
+    "title_business_cert": "Giấy Chứng Nhận Đăng Ký Doanh Nghiệp",
+    "title_decision_cert": "Quyết Định Về Việc Cấp Giấy Chứng Nhận",
+    "title_iso_cert": "Chứng Nhận ISO 22000:2018",
+    "title_test_result": "Kết Quả Thử Nghiệm",
+    "title_packaging_label": "Nhãn Bao Bì Pinky Egg"
+  },
+  "footer": {
+    "companyName": "CÔNG TY CỔ PHẦN MEBI FARM",
+    "address": "Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng",
+    "generalInfo": "Thông tin chung",
+    "mediaNews": "Truyền thông báo chí",
+    "privacyPolicy": "Chính sách bảo mật",
+    "standards": "Tiêu chuẩn cơ sở",
+    "affiliate": "Tiếp thị liên kết",
+    "contact": "Liên hệ",
+    "paymentSupport": "Hỗ trợ thanh toán",
+    "downloadApp": "Tải ứng dụng của Mebi farm",
+    "termsOfService": "Điều khoản dịch vụ"
   }
 }
