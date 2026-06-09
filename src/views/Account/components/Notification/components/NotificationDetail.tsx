@@ -11,7 +11,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti } from '@/redux/store/slices/notification/notificationSlice.reducer';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
-import { formatTimeAgo } from '@/lib/helper';
+import { fetchNotificationCountAsync } from '@/redux/store/slices/notification/notification.action';
+import { formatTimeAgo, getImageUrl } from '@/lib/helper';
 import Link from 'next/link';
 import { getNotificationLink } from '../helper/notification';
 
@@ -35,6 +36,7 @@ const NotificationDetail = () => {
           .then((res) => {
             if (res && res.success) {
               dispatch(markAsReadNoti({ id: found.id }));
+              dispatch(fetchNotificationCountAsync());
             }
           })
           .catch((error) => {
@@ -68,12 +70,16 @@ const NotificationDetail = () => {
           <div className="bg-white rounded-lg border border-[#E5E5E5] p-6 md:p-8 shadow-sm flex flex-col gap-6">
             <div className="flex items-start md:items-center gap-4">
               <div className="relative shrink-0">
-                <Image
-                  src={notification?.imageUrl ?? appImages.logoMebiFarm}
+                <img
+                  src={notification.imageUrl ?  getImageUrl(notification?.imageUrl) : appImages.logoMebiFarm.src} 
                   width={isMobile? 60 : 120}
                   height={isMobile? 60 : 120}
                   alt="notification"
                   className="rounded-xl "
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = appImages.logoMebiFarm.src;
+                  }}
                 />
               </div>
               <div className="flex-1">
