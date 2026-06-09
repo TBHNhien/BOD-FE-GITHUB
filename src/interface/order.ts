@@ -117,6 +117,9 @@ export interface Shipping {
   expectedDeliveredTime: string
   amount: number
   deliveryMethodId: number
+  deliveryMethodName?: string
+  deliveryMethodCode?: string
+  deliveryMethodIcon?: string
 }
 
 export interface Payment {
