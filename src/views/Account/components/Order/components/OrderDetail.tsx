@@ -345,7 +345,7 @@ const OrderDetail = (props: Props) => {
                                 </div>
                                 <div className='flex flex-col gap-2'>
                                     <p className='text-base font-medium text-[#EB5E25]'>
-                                        Thời gian giao hàng mong muốn
+                                        Hẹn giờ giao hàng
                                     </p>
                                     <p className='text-base text-[#737373]'>
                                         {formatDateTime(order.shipping.expectedDeliveredTime, false)}
