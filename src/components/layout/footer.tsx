@@ -91,6 +91,12 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
+                href="/faq"
+              >
+                Câu hỏi thường gặp
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
                 href="/lien-he"
               >
                 Liên hệ
