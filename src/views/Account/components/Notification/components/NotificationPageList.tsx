@@ -11,12 +11,13 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { markAsReadNoti, markAllAsReadNoti, setLoading } from '@/redux/store/slices/notification/notificationSlice.reducer';
-import { fetchNotificationCountAsync, fetchNotificationsAsync } from '@/redux/store/slices/notification/notification.action';
+import { fetchNotificationCountAsync, fetchNotificationsAsync, markAllAsReadAsync } from '@/redux/store/slices/notification/notification.action';
 import { markAsRead as markAsReadNotification } from '../service/notification.service';
 import { Loader } from '@/components/loading/loading';
 import { formatTimeAgo, getImageUrl } from '@/lib/helper';
 import { getNotificationLink } from '../helper/notification';
 import BackToTop from '@/components/common/BackToTop';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 const NotificationSkeleton = () => {
   return (
     <div className="flex items-start gap-3 px-4 py-3 border-b border-[#E5E5E5] animate-pulse">
@@ -45,13 +46,11 @@ const NotificationList = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [isInitialMount, setIsInitialMount] = useState(true);
-  const [showMenu, setShowMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
   const PAGE_SIZE = 10;
   const dispatch = useDispatch<AppDispatch>();
   const auth = useSelector((state: RootState) => state.auth.user);
-  const { notificationList, loading, initialized, hasMore } = useSelector((state: RootState) => state.notification);
+  const { notificationList, loading, initialized, hasMore, refreshKey } = useSelector((state: RootState) => state.notification);
 
   const currentPage = pageByTab[activeTab];
 
@@ -61,31 +60,45 @@ const NotificationList = () => {
     }
   }, [auth?.id, dispatch]);
 
+    const getNotificationParams = (
+    tab: "all" | "read" | "unread",
+    page = 1
+  ) => {
+    const params: any = {
+      page,
+      page_size: PAGE_SIZE,
+    };
+
+    if (tab === "read") {
+      params.read = true;
+    } else if (tab === "unread") {
+      params.read = false;
+    }
+    console.log("params", params);
+
+    return params;
+  };
+  
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setShowMenu(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+    if (!auth?.id) return;
+    if (refreshKey === 0) return;
+
+    setPageByTab((prev) => ({
+      ...prev,
+      [activeTab]: 1,
+    }));
+
+    dispatch(fetchNotificationsAsync(getNotificationParams(activeTab, 1)))
+      .unwrap()
+      .finally(() => {
+        setIsInitialMount(false);
+      });
+  }, [refreshKey]);
 
   useEffect(() => {
     if (!auth?.id) return;
 
-    const params: any = {
-      page: currentPage,
-      page_size: PAGE_SIZE,
-    };
-
-    if (activeTab === "read") {
-      params.read = true;
-    } else if (activeTab === "unread") {
-      params.read = false;
-    }
+    const params = getNotificationParams(activeTab, currentPage);
 
     if (currentPage > 1) {
       setIsLoadingMore(true);
@@ -122,11 +135,14 @@ const NotificationList = () => {
   };
 
   const handleMarkAllAsRead = () => {
-    markAsReadNotification()
-      .then((res) => {
-        if (res && res.success) {
-          dispatch(markAllAsReadNoti());
-        }
+    dispatch(markAllAsReadAsync())
+      .unwrap()
+      .then(() => {
+        dispatch(fetchNotificationsAsync({
+          page: currentPage,
+          page_size: PAGE_SIZE,
+          read: activeTab === "read" ? true : activeTab === "unread" ? false : undefined,
+        }));
       })
       .catch((error) => {
         console.error("Failed to mark all as read", error);
@@ -134,6 +150,7 @@ const NotificationList = () => {
   };
 
   const handleChangeTab = (tabKey: "all" | "read" | "unread") => {
+    if (tabKey === activeTab) return;
     dispatch(setLoading());
     setIsInitialMount(true);
     setActiveTab(tabKey);
@@ -227,32 +244,40 @@ const NotificationList = () => {
           <span className={`${unreadCount === 0 ? 'text-[#737373]' : 'text-[#0A0A0A]'}`}>Đọc tất cả</span>
         </button>
 
-        <div ref={menuRef} className="md:hidden absolute right-1.5 top-1/2 -translate-y-1/2 z-10">
-          <button
-            onClick={() => setShowMenu((prev) => !prev)}
-            className="w-5 h-5 flex items-center justify-center rounded-full text-[#737373] md:hover:text-[#EB5E25] transition-colors md:hover:bg-gray-100 cursor-pointer"
-            title="Tùy chọn"
-          >
-            <MoreVertical size={16} />
-          </button>
-          
-          {showMenu && (
-            <div className="absolute right-0 mt-1 w-44 bg-white border border-[#E5E5E5] rounded-md shadow-lg py-1 z-50">
+        <div className="md:hidden absolute right-1.5 top-1/2 -translate-y-1/2 z-10">
+          <Popover>
+            <PopoverTrigger asChild>
+              <button
+                className="w-5 h-5 flex items-center justify-center rounded-full text-[#0A0A0A] transition-colors hover:bg-gray-100 cursor-pointer"
+                title="Tùy chọn"
+              >
+                <MoreVertical size={16} />
+              </button>
+            </PopoverTrigger>
+
+            <PopoverContent
+              align="end"
+              side="bottom"
+              sideOffset={6}
+              className="w-44 p-0 bg-white border border-[#E5E5E5] rounded-md shadow-lg z-50"
+            >
               <button
                 onClick={() => {
                   if (unreadCount > 0) {
                     handleMarkAllAsRead();
-                    setShowMenu(false);
                   }
                 }}
                 disabled={unreadCount === 0}
                 className="w-full text-left px-4 py-2 text-xs font-semibold text-[#0A0A0A] disabled:text-[#737373] hover:bg-gray-50 hover:text-[#EB5E25] disabled:hover:bg-transparent disabled:hover:text-[#737373] disabled:opacity-50 transition-colors flex items-center gap-2 disabled:cursor-not-allowed"
               >
-                <CheckCheck size={16} className={unreadCount === 0 ? "text-[#737373]" : "text-[#EB5E25]"} />
+                <CheckCheck
+                  size={16}
+                  className={unreadCount === 0 ? "text-[#737373]" : "text-[#EB5E25]"}
+                />
                 <span>Đọc tất cả</span>
               </button>
-            </div>
-          )}
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
       <AnimatePresence mode="wait">
@@ -293,6 +318,10 @@ const NotificationList = () => {
                               height={50}
                               alt='notification'
                               className="rounded-lg object-cover"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = appImages.logoMebiFarm.src;
+                              }}
                             />
                           </div>
                         </div>

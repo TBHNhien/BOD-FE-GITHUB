@@ -76,6 +76,10 @@ const NotificationDetail = () => {
                   height={isMobile? 60 : 120}
                   alt="notification"
                   className="rounded-xl "
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = appImages.logoMebiFarm.src;
+                  }}
                 />
               </div>
               <div className="flex-1">
