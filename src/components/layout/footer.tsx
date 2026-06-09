@@ -3,12 +3,30 @@ import Link from 'next/link'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
 import { useSelector } from 'react-redux'
+import { useRouter } from 'next/navigation'
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
 
 const Footer = () => {
+  const router = useRouter()
+  const { checkPhoneConfirmed } = useRequirePhoneConfirm()
   const auth = useSelector((state: RootState) => state.auth.user)
   const isCollaborator = useSelector(
     (state: RootState) => state.auth.affiliate.status
   )
+
+  const handleAffiliateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (auth) {
+      e.preventDefault()
+      checkPhoneConfirmed(() => {
+        const destination = isCollaborator === 'Pending'
+          ? '/affiliate-program/congratulations'
+          : isCollaborator === 'Inactive'
+            ? '/affiliate'
+            : '/affiliate-program/register'
+        router.push(destination)
+      })
+    }
+  }
   return (
     <footer className="w-full bg-[#EB5E25] text-white">
       <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col gap-3 px-3 py-10 sm:px-0 lg:items-center lg:!gap-4">
@@ -86,6 +104,7 @@ const Footer = () => {
                         ? '/affiliate'
                         : '/affiliate-program/register'
                 }
+                onClick={handleAffiliateClick}
               >
                 Tiếp thị liên kết
               </Link>

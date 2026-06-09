@@ -23,10 +23,12 @@ import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
 import NotificationMenu from "@/components/layout/notificationMenu";
 import { fetchNotificationsAsync } from "@/redux/store/slices/notification/notification.action";
+import { useRequirePhoneConfirm } from "@/hook/useRequirePhoneConfirm";
 
 export default function Header() {
   const isMobile = useIsMobile()
   const dispatch = useDispatch<AppDispatch>();
+  const { checkPhoneConfirmed } = useRequirePhoneConfirm();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
   const isAffiliateProgram = pathName.includes("/affiliate-program");
@@ -146,19 +148,18 @@ export default function Header() {
   }, [debounce]);
 
   const handleShowAddressModal = () => {
-    // if(!auth){
-    //   dispatch(openLogin())
-    // } else {
-    //   setOpenAddressModal(true)
-    // }
-    setOpenAddressModal(true)
+    checkPhoneConfirmed(() => {
+      setOpenAddressModal(true)
+    })
   }
 
   const handleShowUpdateAddressModal = () => {
     if(!auth){
       setOpenAddressModal(true)
     } else {
-      setOpenUpdateAddressModal(true)
+      checkPhoneConfirmed(() => {
+        setOpenUpdateAddressModal(true)
+      })
     }
   }
 
