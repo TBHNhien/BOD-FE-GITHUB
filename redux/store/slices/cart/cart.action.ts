@@ -908,7 +908,7 @@ export const checkOutAsync = createAsyncThunk <
                     address,
                     email: customer?.email,
                     createdTime: new Date().toISOString(),
-                    expectedDeliveredTime: customer?.expectedDeliveredTime || '',
+                    expectedDeliveredTime: customer?.expectedDeliveredTime || null,
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
                     feeId: delivery?.feeId ?? deliveryBuyNow?.feeId,
