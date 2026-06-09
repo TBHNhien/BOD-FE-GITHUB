@@ -12,11 +12,20 @@ import AddressModal from '@/components/address/AddressModal';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
+import StoreModal from '@/components/modal/storeModal';
 import PaymentMethodList from '@/components/payment/PaymentMethodList';
 import { showCustomToast } from '@/components/toast/CustomToast';
 import Transport from '@/components/transport/Transport';
 import { Form } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
+} from '@/components/ui/select';
 import VoucherDetailModal from '@/components/voucher/VoucherDetailModal';
 import VoucherModal from '@/components/voucher/VoucherModal';
 import { appImages } from '@/constants/appInfo';
@@ -40,18 +49,29 @@ import {
 } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
+import { getTaxInfo } from '../Account/components/RecurringOrder/services/recurringOrder.service';
+import { TaxInfo } from '../Account/components/RecurringOrder/type';
+import { groupCartItemsByPromotion } from '../CartPage/cartItem.helper';
 import PaymentDetail from '../CartPage/components/PaymentDetail';
 import ProductItem from '../CartPage/components/ProductItem';
 import PromotionGroupItem from '../CartPage/components/PromotionGroupItem';
 import VoucherCart from '../CartPage/components/Voucher';
-import { groupCartItemsByPromotion } from '../CartPage/cartItem.helper';
 import CustomerInfoForm from './component/CustomerInfoForm';
+import {
+  buildDeliveryTimeOptions,
+  buildExpectedDeliveredTime,
+  DELIVERY_TIME_DEFAULT_VALUE,
+  isCurrentTimeWithinStoreRange,
+} from './helper';
 import {
   CheckoutCustomerFormValues,
   checkoutCustomerSchema,
 } from './schema';
-import { getTaxInfo } from '../Account/components/RecurringOrder/services/recurringOrder.service';
-import { TaxInfo } from '../Account/components/RecurringOrder/type';
+
+type DeliveryTimeOption = {
+  value: string;
+  label: string;
+};
 
 const Checkout = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -61,7 +81,7 @@ const Checkout = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const { data, cartBuyNow, loading, finalPrice , storeId} = useSelector((state: RootState) => state.cart);
+  const { data, cartBuyNow, loading, finalPrice , storeId, storeInfo } = useSelector((state: RootState) => state.cart);
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -71,6 +91,7 @@ const Checkout = () => {
   const [typePurchase, setTypePurchase] = useState<'cart' | 'buy_now'>('cart');
 
   const [openModal, setOpenModal] = useState(false);
+  const [openStoreModal, setOpenStoreModal] = useState(false);
   const [openTransport, setOpenTransport] = useState(false);
   const [isVoucherOpen, setIsVoucherOpen] = useState(false);
   const [isVoucherDetailOpen, setIsVoucherDetailOpen] = useState(false);
@@ -80,11 +101,25 @@ const Checkout = () => {
   const [loadingPayment, setLoadingPayment] = useState(false);
 
   const [orderNote, setOrderNote] = useState('');
+  const [deliveryTime, setDeliveryTime] = useState('');
+  const [deliveryTimeOptions, setDeliveryTimeOptions] = useState<
+    DeliveryTimeOption[]
+  >([]);
+  const [isDeliveryStoreOpen, setIsDeliveryStoreOpen] = useState(true);
+  const [isDesktopDeliveryTimeOpen, setIsDesktopDeliveryTimeOpen] = useState(false);
+  const [isMobileDeliveryTimeOpen, setIsMobileDeliveryTimeOpen] = useState(false);
   const [showLoader, setShowLoader] = useState(false);
+  const [deliveryStoreInfo, setDeliveryStoreInfo] = useState({
+    storeName: '',
+    openTime: '',
+    closeTime: '',
+  });
 
   const lastAppliedAddressRef = useRef<string>('');
   const autoAppliedTransportRef = useRef(false);
   const trackedCheckoutRef = useRef<string | null>(null);
+  const desktopDeliveryTimeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileDeliveryTimeTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const isBuyNow = searchParams.get('type') === OrderType;
   const customerRef = useMemo(() => getCustomerRefFromUser(user), [user]);
@@ -188,6 +223,21 @@ const Checkout = () => {
       setSelectedTransport(matchedTransport);
     }
   }, [currentData?.delivery, transportData]);
+
+  useEffect(() => {
+    if (!storeInfo) return;
+
+    const nextDeliveryTimeOptions = buildDeliveryTimeOptions(storeInfo.openTime, storeInfo.closeTime);
+
+    setDeliveryStoreInfo({storeName: storeInfo.storeName || '', openTime: storeInfo.openTime || '', closeTime: storeInfo.closeTime || ''});
+    setDeliveryTimeOptions(nextDeliveryTimeOptions);
+    setIsDeliveryStoreOpen(isCurrentTimeWithinStoreRange(storeInfo.openTime, storeInfo.closeTime));
+    setDeliveryTime((currentValue) => {
+      if (currentValue && nextDeliveryTimeOptions.some((option) => option.value === currentValue)) 
+        return currentValue;
+      return '';
+    });
+  }, [storeInfo]);
 
   useEffect(() => {
     autoAppliedTransportRef.current = false;
@@ -336,6 +386,36 @@ const Checkout = () => {
     setOpenTransport(true);
   };
 
+  const handleOpenDeliveryTimeSelect = (open: boolean, setOpenState: (open: boolean) => void) => {
+    if (!open) {
+      setOpenState(false);
+      return;
+    }
+    if (!resolvedAddress) {
+      showCustomToast({
+        message: 'Vui lòng nhập địa chỉ nhận hàng trước khi chọn giờ giao hàng.',
+        type: 'error',
+      });
+      return;
+    }
+
+    setOpenState(true);
+  };
+
+  const openDeliveryTimeDropdown = useCallback(() => {
+    setOpenStoreModal(false);
+    setIsDesktopDeliveryTimeOpen(false);
+    setIsMobileDeliveryTimeOpen(false);
+    window.requestAnimationFrame(() => {
+      const desktopTrigger = desktopDeliveryTimeTriggerRef.current;
+      const mobileTrigger = mobileDeliveryTimeTriggerRef.current;
+      const triggerRef = desktopTrigger?.offsetParent !== null ? desktopDeliveryTimeTriggerRef : mobileTrigger?.offsetParent !== null ? mobileDeliveryTimeTriggerRef : desktopDeliveryTimeTriggerRef
+
+      triggerRef.current?.focus();
+      triggerRef.current?.click();
+    })
+  }, [])
+
   const handleSelectTransport = async (item: TransportItem) => {
     if (!resolvedAddress) {
       showCustomToast({
@@ -356,10 +436,35 @@ const Checkout = () => {
           longitude: long,
         })
       ).unwrap();
-
       if (res?.success) {
+        const deliveryIsOpen = isCurrentTimeWithinStoreRange(
+          res.openTime,
+          res.closeTime
+        );
+        const nextDeliveryTimeOptions = buildDeliveryTimeOptions(
+          res.openTime,
+          res.closeTime
+        );
+
         setSelectedTransport(item);
         setOpenTransport(false);
+        setIsDeliveryStoreOpen(deliveryIsOpen);
+        setDeliveryStoreInfo({
+          storeName: res.storeName || '',
+          openTime: res.openTime || '',
+          closeTime: res.closeTime || '',
+        });
+
+        setDeliveryTimeOptions(nextDeliveryTimeOptions);
+        setDeliveryTime((currentValue) => {
+          if (
+            nextDeliveryTimeOptions.some((option) => option.value === currentValue)
+          ) {
+            return currentValue;
+          }
+
+          return '';
+        });
       } else {
         autoAppliedTransportRef.current = false;
       }
@@ -367,7 +472,7 @@ const Checkout = () => {
       console.log(error);
       autoAppliedTransportRef.current = false;
       showCustomToast({
-        message: 'Áp dụng đơn vị vận chuyển thất bại',
+        message: error,
         type: 'error',
       });
     }
@@ -448,6 +553,10 @@ const Checkout = () => {
     const submitData = {
       ...nextData,
       orderNote,
+      expectedDeliveredTime: buildExpectedDeliveredTime(
+        deliveryTime,
+        !isDeliveryStoreOpen
+      ),
     };
     if (!resolvedAddress) {
       showCustomToast({
@@ -462,6 +571,11 @@ const Checkout = () => {
         message: 'Vui lòng chọn đơn vị vận chuyển',
         type: 'error',
       });
+      return;
+    }
+
+    if (!isDeliveryStoreOpen && !deliveryTime) {
+      setOpenStoreModal(true);
       return;
     }
 
@@ -736,25 +850,94 @@ const Checkout = () => {
                   <div className="md:hidden w-full flex flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Ghi chú đơn hàng
+                        Thông tin đặt hàng
                       </h3>
                     </div>
 
                     <div className="px-4 py-3">
                       <div className="relative">
+                        <Image
+                          src={appImages.NotebookPen}
+                          alt="icon-note"
+                          width={16}
+                          height={16}
+                          className="absolute left-3 top-1/2 z-10 -translate-y-1/2 opacity-60 pointer-events-none"
+                        />
                         <Input
                           value={orderNote}
                           onChange={(e) => setOrderNote(e.target.value)}
                           placeholder="Nhập ghi chú"
                           className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
                         />
-                        <Image
-                          src={appImages.NotebookPen}
-                          alt="icon-note"
-                          width={16}
-                          height={16}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"
-                        />
+                      </div>
+                    </div>
+
+                    <div className="px-4 pb-3">
+                      <div className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-[#0A0A0A]">
+                          Hẹn giờ giao hàng
+                        </label>
+
+                        <div className="relative">
+                          <Image
+                            src={appImages.iconClockGrey}
+                            alt="icon-note"
+                            width={16}
+                            height={16}
+                            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 opacity-60 pointer-events-none"
+                          />
+
+                          <Select
+                            value={deliveryTime}
+                            onValueChange={(value) => {
+                              setDeliveryTime(
+                                value === DELIVERY_TIME_DEFAULT_VALUE ? '' : value
+                              );
+                            }}
+                            open={isDesktopDeliveryTimeOpen}
+                            onOpenChange={(open) =>
+                              handleOpenDeliveryTimeSelect(open, setIsDesktopDeliveryTimeOpen)
+                            }
+                          >
+                            <SelectTrigger
+                              ref={desktopDeliveryTimeTriggerRef}
+                              className="h-10 rounded-[8px] border-[#E5E5E5] pl-10 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25] text-sm text-[#0A0A0A]"
+                            >
+                              <SelectValue
+                                placeholder={
+                                  isDeliveryStoreOpen
+                                    ? 'Chọn khung giờ giao hàng'
+                                    : 'Chọn khung giờ giao hàng cho ngày mai'
+                                }
+                              />
+                            </SelectTrigger>
+                            <SelectContent
+                              side="bottom"
+                              align="start"
+                              sideOffset={6}
+                              avoidCollisions={false}
+                              className="max-h-[220px]"
+                            >
+                              <SelectViewport className="max-h-[220px] overflow-y-auto">
+                                <SelectItem
+                                  value={DELIVERY_TIME_DEFAULT_VALUE}
+                                  className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                                >
+                                  Mặc định
+                                </SelectItem>
+                                {deliveryTimeOptions.map((option) => (
+                                  <SelectItem
+                                    key={option.value}
+                                    value={option.value}
+                                    className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                                  >
+                                    {option.label}
+                                  </SelectItem>
+                                ))}
+                              </SelectViewport>
+                            </SelectContent>
+                          </Select>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -792,25 +975,100 @@ const Checkout = () => {
                   <div className="flex w-full flex-col bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)] rounded-[8px]">
                     <div className="w-full border-b flex items-center p-4">
                       <h3 className="text-base font-bold text-[#0A0A0A]">
-                        Ghi chú đơn hàng
+                        Thông tin đặt hàng
                       </h3>
                     </div>
 
                     <div className="px-4 py-3">
-                      <div className="relative">
-                        <Input
-                          value={orderNote}
-                          onChange={(e) => setOrderNote(e.target.value)}
-                          placeholder="Nhập ghi chú"
-                          className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
-                        />
-                        <Image
-                          src={appImages.NotebookPen}
-                          alt="icon-note"
-                          width={16}
-                          height={16}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60"
-                        />
+                      <div className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-[#0A0A0A]">
+                          Ghi chú
+                        </label>
+
+                        <div className="relative">
+                          <Image
+                            src={appImages.NotebookPen}
+                            alt="icon-note"
+                            width={16}
+                            height={16}
+                            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 opacity-60 pointer-events-none"
+                          />
+                          <Input
+                            value={orderNote}
+                            onChange={(e) => setOrderNote(e.target.value)}
+                            placeholder="Nhập ghi chú"
+                            className="pl-10 h-10 rounded-[8px] border-[#E5E5E5] text-sm placeholder:text-[#737373] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="px-4 pb-3">
+                      <div className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-[#0A0A0A]">
+                          Hẹn giờ giao hàng
+                        </label>
+
+                        <div className="relative">
+                          <Image
+                            src={appImages.iconClockGrey}
+                            alt="icon-note"
+                            width={16}
+                            height={16}
+                            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 opacity-60 pointer-events-none"
+                          />
+
+                          <Select
+                            value={deliveryTime}
+                            onValueChange={(value) => {
+                              setDeliveryTime(
+                                value === DELIVERY_TIME_DEFAULT_VALUE ? '' : value
+                              );
+                            }}
+                            open={isMobileDeliveryTimeOpen}
+                            onOpenChange={(open) =>
+                              handleOpenDeliveryTimeSelect(open, setIsMobileDeliveryTimeOpen)
+                            }
+                          >
+                            <SelectTrigger
+                              ref={mobileDeliveryTimeTriggerRef}
+                              className="h-10 rounded-[8px] border-[#E5E5E5] pl-10 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] !ring-0 !ring-offset-0 data-[state=open]:!ring-1 ring-[#EB5E25] text-sm text-[#0A0A0A]"
+                            >
+                              <SelectValue
+                                placeholder={
+                                  isDeliveryStoreOpen
+                                    ? 'Chọn khung giờ giao hàng'
+                                    : 'Chọn khung giờ giao hàng cho ngày mai'
+                                }
+                              />
+                            </SelectTrigger>
+                            <SelectContent
+                              side="bottom"
+                              align="start"
+                              sideOffset={6}
+                              avoidCollisions={false}
+                              className="max-h-[220px]"
+                            >
+                              <SelectViewport className="max-h-[220px] overflow-y-auto">
+                                <SelectItem
+                                  value={DELIVERY_TIME_DEFAULT_VALUE}
+                                  className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                                >
+                                  Mặc định
+                                </SelectItem>
+                                {deliveryTimeOptions.map((option) => (
+                                  <SelectItem
+                                    key={option.value}
+                                    value={option.value}
+                                    className="cursor-pointer focus:bg-[#FFF8F5] focus:text-[#0A0A0A]"
+                                  >
+                                    {option.label}
+                                  </SelectItem>
+                                ))}
+                              </SelectViewport>
+                            </SelectContent>
+                          </Select>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -848,6 +1106,15 @@ const Checkout = () => {
       <AddressModal
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
+      />
+
+      <StoreModal
+        isOpen={openStoreModal}
+        onClose={() => setOpenStoreModal(false)}
+        onChooseTime={openDeliveryTimeDropdown}
+        storeName={deliveryStoreInfo.storeName}
+        openTime={deliveryStoreInfo.openTime}
+        closeTime={deliveryStoreInfo.closeTime}
       />
 
       <VoucherModal

@@ -117,7 +117,7 @@ export default function ProductPromotionSlider(props: Props) {
                                     <div className="flex min-h-[64px] items-center gap-3 px-3 pb-2 pt-3">
                                         <div className="shrink-0 overflow-hidden rounded-lg border border-[#E5E5E5]">
                                             <Image
-                                                src={product.image?.desktopUrl}
+                                                src={product.image?.desktopUrl || product.defaultImageUrl || appImages.egg1}
                                                 alt={product.name || 'product'}
                                                 width={32}
                                                 height={32}

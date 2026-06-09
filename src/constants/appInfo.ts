@@ -110,6 +110,7 @@ import chevronRight from "@/public/images/icon/chevron-right.png";
 import chevronRightOrange from "@/public/images/icon/chevronRight.png";
 import iconGlobe from "@/public/images/icon/globe.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
+import iconClockGrey from "@/public/images/icon/icon-clock-grey.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
@@ -725,6 +726,14 @@ import nutri2Container96 from "@/public/images/content/nutrition/blog96/containe
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
 import bannerfaq from "@/public/images/content/banner-faq.webp"
 import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
+import nutri1Container97 from "@/public/images/content/nutrition/blog97/container1.webp";
+import nutri2Container97 from "@/public/images/content/nutrition/blog97/container2.webp";
+import nutri1Container98 from "@/public/images/content/nutrition/blog98/container1.webp";
+import nutri2Container98 from "@/public/images/content/nutrition/blog98/container2.webp";
+import nutri3Container98 from "@/public/images/content/nutrition/blog98/container3.webp";
+import nutri1Container99 from "@/public/images/content/nutrition/blog99/container1.webp";
+import nutri2Container99 from "@/public/images/content/nutrition/blog99/container2.webp";
+import nutri3Container99 from "@/public/images/content/nutrition/blog99/container3.webp";
 
 import Illustrations from "@/public/images/icon/illustrations.png";
 
@@ -739,6 +748,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconClockGrey,
     bannerTCCS,
     iconListFilter,
     QrCodeApp,
@@ -1467,6 +1477,15 @@ const appImages = {
     nutri3Container96,
     bannerfaq,
     bannerfaqMb,
+    nutri1Container97,
+    nutri2Container97,
+    nutri1Container98,
+    nutri2Container98,
+    nutri3Container98,
+    nutri1Container99,
+    nutri2Container99,
+    nutri3Container99,
+
     Illustrations,
 
 }
@@ -1587,14 +1606,14 @@ export const TAB_POINT_HISTORY = [
         key: "All",
         label: "Tất cả"
     },
-     {
+    {
         key: "OrderCompleted",
         label: "Điểm thưởng",
     },
     {
         key: "ExchangeCoupon",
         label: "Điểm đã dùng",
-    }    
+    }
 ] as const
 
 const PAYMENT_ICONS: Record<string, string> = {

@@ -52,7 +52,8 @@ const getProductListSlug = async (
     promotionSlug?: string,
     keyword?: string,
     productTag?: ProductTag,
-    name?: string
+    name?: string,
+    productType?: string
 ) => {
     const params = new URLSearchParams({
         Page: String(page),
@@ -79,6 +80,10 @@ const getProductListSlug = async (
 
     if (productTag) {
         params.append("ProductTag", productTag);
+    }
+
+    if(productType?.trim()) {
+        params.append("ProductType", productType.trim());
     }
 
     const url = `${ApiRouters.PRODUCT}?${params.toString()}`;
