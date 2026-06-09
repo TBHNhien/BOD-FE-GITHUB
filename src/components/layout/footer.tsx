@@ -92,6 +92,12 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
+                href="/terms-of-service"
+              >
+                {getTranslation('termsOfService')}
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
                 href={`/${currentLocale}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
               >
                 {getTranslation('standards')}

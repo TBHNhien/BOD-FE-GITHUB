@@ -155,7 +155,7 @@ const UpdateAddressModal = ({ isOpen, onClose }: Props) => {
                     <X size={16} />
                   </button>
                 </div>
-                <div className="flex-1 overflow-y-auto">
+                <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   <div className="flex flex-col gap-4">
                     {addressList.map((address) => (
                       <AddressCard

@@ -234,7 +234,7 @@ const ProductDetail = (props: Props) => {
                                 isBuyNow={isBuyNow}
                                 onAddToCart={handleAddToCart}
                                 onBuyNow={handleBuyNow}
-                                urlDeclaration={defaultDocument.url}
+                                urlDeclaration={defaultDocument?.url}
                             />
                         </div>
                     </section>  

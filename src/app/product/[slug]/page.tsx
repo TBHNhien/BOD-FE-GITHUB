@@ -14,6 +14,20 @@ const getProductDetailCached = cache(async (slug: string) => {
   return await getProductDetail(slug)
 })
 
+const getProductDetailWithRetry = async (slug: string, retries = 1) => {
+  let lastError: unknown
+
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      return await getProductDetailCached(slug)
+    } catch (error) {
+      lastError = error
+    }
+  }
+
+  throw lastError
+}
+
 const formatText = (value?: string | null) => value?.trim() || ''
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -21,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${siteConfig.url.base}/product/${slug}`
 
   try {
-    const res = await getProductDetailCached(slug)
+    const res = await getProductDetailWithRetry(slug)
     const data = res?.data
 
     const productName = formatText(data?.basicInfo?.name)
@@ -130,7 +144,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function Home({ params }: PageProps) {
-  const res = await getProductDetailCached(params.slug)
+  const res = await getProductDetailWithRetry(params.slug)
   const data = res.data
 
   return <ProductDetail data={data} />

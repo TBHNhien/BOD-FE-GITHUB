@@ -110,6 +110,7 @@ import chevronRight from "@/public/images/icon/chevron-right.png";
 import chevronRightOrange from "@/public/images/icon/chevronRight.png";
 import iconGlobe from "@/public/images/icon/globe.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
+import iconClockGrey from "@/public/images/icon/icon-clock-grey.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
@@ -723,6 +724,14 @@ import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
 import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
 import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
+import nutri1Container97 from "@/public/images/content/nutrition/blog97/container1.webp";
+import nutri2Container97 from "@/public/images/content/nutrition/blog97/container2.webp";
+import nutri1Container98 from "@/public/images/content/nutrition/blog98/container1.webp";
+import nutri2Container98 from "@/public/images/content/nutrition/blog98/container2.webp";
+import nutri3Container98 from "@/public/images/content/nutrition/blog98/container3.webp";
+import nutri1Container99 from "@/public/images/content/nutrition/blog99/container1.webp";
+import nutri2Container99 from "@/public/images/content/nutrition/blog99/container2.webp";
+import nutri3Container99 from "@/public/images/content/nutrition/blog99/container3.webp";
 
 import Illustrations from "@/public/images/icon/illustrations.png";
 
@@ -737,6 +746,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconClockGrey,
     bannerTCCS,
     iconListFilter,
     QrCodeApp,
@@ -1463,6 +1473,14 @@ const appImages = {
     nutri1Container96,
     nutri2Container96,
     nutri3Container96,
+    nutri1Container97,
+    nutri2Container97,
+    nutri1Container98,
+    nutri2Container98,
+    nutri3Container98,
+    nutri1Container99,
+    nutri2Container99,
+    nutri3Container99,
 
     Illustrations,
 
@@ -1553,30 +1571,30 @@ const TAB_RATING = [
 ] as const;
 
 export const TAB_FAQ = [
-  {
-    key: "all",
-    value: "Tất cả",
-  },
-  {
-    key: "shipping",
-    value: "Giao hàng",
-  },
-  {
-    key: "returns",
-    value: "Đổi trả",
-  },
-  {
-    key: "product",
-    value: "Sản phẩm",
-  },
-  {
-    key: "payment",
-    value: "Thanh toán",
-  },
-  {
-    key: "other",
-    value: "Khác",
-  },
+    {
+        key: "all",
+        value: "Tất cả",
+    },
+    {
+        key: "shipping",
+        value: "Giao hàng",
+    },
+    {
+        key: "returns",
+        value: "Đổi trả",
+    },
+    {
+        key: "product",
+        value: "Sản phẩm",
+    },
+    {
+        key: "payment",
+        value: "Thanh toán",
+    },
+    {
+        key: "other",
+        value: "Khác",
+    },
 ] as const;
 
 export const TAB_POINT_HISTORY = [
@@ -1584,14 +1602,14 @@ export const TAB_POINT_HISTORY = [
         key: "All",
         label: "Tất cả"
     },
-     {
+    {
         key: "OrderCompleted",
         label: "Điểm thưởng",
     },
     {
         key: "ExchangeCoupon",
         label: "Điểm đã dùng",
-    }    
+    }
 ] as const
 
 const PAYMENT_ICONS: Record<string, string> = {

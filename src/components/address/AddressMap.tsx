@@ -210,6 +210,7 @@ export default function AddressMap(props: AddressMapProps) {
             const wardBoundary = data.boundaries?.find(
               (item: any) => Number(item.type) === 2
             );
+            skipNextSearchRef.current = true;
             onSelectRef.current({
               lat: data.lat ?? lat,
               lng: data.lng ?? lng,
@@ -265,6 +266,7 @@ export default function AddressMap(props: AddressMapProps) {
       setSuggestions([]);
       setOpenDropdown(false);
       setEmptyMessage("");
+      setLoading(false);
       return;
     }
 
@@ -274,6 +276,7 @@ export default function AddressMap(props: AddressMapProps) {
       setSuggestions([]);
       setOpenDropdown(false);
       setEmptyMessage("");
+      setLoading(false);
       return;
     }
 
@@ -283,6 +286,7 @@ export default function AddressMap(props: AddressMapProps) {
         `Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}`
       );
       setOpenDropdown(true);
+      setLoading(false);
       return;
     }
 
@@ -291,14 +295,16 @@ export default function AddressMap(props: AddressMapProps) {
       return;
     }
 
+    setSuggestions([]);
+    setOpenDropdown(true);
+    setLoading(true);
+
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
     }
 
     debounceRef.current = setTimeout(async () => {
       try {
-        setLoading(true);
-
         const query = [trimmedValue, ward, province]
           .filter(Boolean)
           .join(", ");
@@ -329,7 +335,6 @@ export default function AddressMap(props: AddressMapProps) {
         const items = rawItems.map(normalizeSuggestion);
 
         setSuggestions(items);
-        setOpenDropdown(true);
         setEmptyMessage(
           items.length === 0
             ? `Không tìm thấy địa chỉ với Tỉnh/Thành ${province || ""}${
@@ -341,7 +346,6 @@ export default function AddressMap(props: AddressMapProps) {
         console.error("Autocomplete error:", error);
         setSuggestions([]);
         setEmptyMessage("Không thể tìm địa chỉ. Vui lòng thử lại.");
-        setOpenDropdown(true);
       } finally {
         setLoading(false);
       }
@@ -447,10 +451,6 @@ export default function AddressMap(props: AddressMapProps) {
   return (
     <div className="w-full" ref={dropdownRef}>
       <div className="relative mt-2">
-        {loading && value?.trim().length >= 2 && !disabled && (
-          <div className="mb-2 text-sm text-gray-500">Đang tìm địa chỉ...</div>
-        )}
-
         <AnimatePresence>
           {openDropdown && (
             <motion.div
@@ -460,7 +460,12 @@ export default function AddressMap(props: AddressMapProps) {
               transition={{ duration: 0.18, ease: "easeOut" }}
               className="absolute left-0 right-0 top-0 z-50 max-h-72 overflow-auto rounded-[8px] border border-[#E5E5E5] bg-white shadow-lg"
             >
-              {suggestions.length === 0 ? (
+              {loading && value?.trim().length >= 2 && !disabled ? (
+                <div className="px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-[#EB5E25]" />
+                  Đang tìm địa chỉ...
+                </div>
+              ) : suggestions.length === 0 ? (
                 <div className="px-4 py-3 text-sm text-gray-500">
                   {emptyMessage || "Không có kết quả"}
                 </div>
@@ -470,6 +475,7 @@ export default function AddressMap(props: AddressMapProps) {
                     key={`${item.ref_id}-${index}`}
                     type="button"
                     whileTap={{ scale: 0.995 }}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleSelectSuggestion(item)}
                     className="block w-full border-b border-[#E5E5E5] px-4 py-3 text-left hover:opacity-85"
                   >

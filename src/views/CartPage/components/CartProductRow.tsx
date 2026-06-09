@@ -116,6 +116,7 @@ export default function CartProductRow(props: Props) {
                                         max={Math.max(stockQuantity, 1)}
                                         value={quantity}
                                         onChange={onQuantityChange}
+                                        commitMode="blur"
                                         onDecreaseAtMin={() => onDelete?.(item.id)}
                                         disableDecreaseAtMin={false}
                                         disabled={isOutOfStock}
@@ -153,6 +154,7 @@ export default function CartProductRow(props: Props) {
                             max={Math.max(stockQuantity, 1)}
                             value={quantity}
                             onChange={onQuantityChange}
+                            commitMode="blur"
                             onDecreaseAtMin={() => onDelete?.(item.id)}
                             disableDecreaseAtMin={false}
                             disabled={isOutOfStock}

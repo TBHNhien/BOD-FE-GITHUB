@@ -3,6 +3,7 @@
 import QuantitySelector from '@/components/quantityComponent/QuantityComponent'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { Button } from '@/components/ui/button'
+import { appImages } from '@/constants/appInfo'
 import { CartProduct } from '@/interface/cart'
 import { ProductInterface } from '@/interface/product'
 import { PromotionDetail } from '@/interface/promotion'
@@ -15,7 +16,7 @@ import {
 } from '@/redux/store/slices/cart/cart.action'
 import { AppDispatch, RootState } from '@/redux/store/store'
 import { motion } from 'framer-motion'
-import { Calendar } from 'lucide-react'
+import { Calendar, Tags } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -108,6 +109,7 @@ export default function ProductDetail(props: Props) {
   const hasDiscount = !!(activePromotion?.isEnabled && activePromotion.discountPercent > 0)
   const hasGifts = gifts.length > 0
   const isProductInCart = !!cartProduct
+  const promotionImageSrc = data.images?.destopUrl?.[0] || appImages.egg1.src
 
   useEffect(() => {
     const nextHasGifts = Boolean(selectedProduct?.giftProducts?.length)
@@ -237,14 +239,23 @@ export default function ProductDetail(props: Props) {
     }
   }, [dispatch, router, selectedProduct, quantity, data.id, syncGiftSelectionIfNeeded])
 
+  const notes = data?.specifications?.reduce((acc: string[], spec: any) => {
+    spec.operations?.forEach((op: any) => {
+      if (op.note) {
+        acc.push(op.note);
+      }
+    });
+    return acc;
+  }, []) || [];
+
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-[8px] bg-white p-4 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),0_1px_3px_0_rgba(0,0,0,0.1)] md:p-6">
         <div className="flex flex-col gap-4 md:gap-8 lg:flex-row">
           <img
             ref={imageRef}
-            src={data.images?.destopUrl?.[0]}
-            alt={data.name}
+            src={promotionImageSrc}
+            alt={data.name || 'promotion'}
             className="w-full rounded-[8px] object-cover lg:h-[500px] lg:w-[500px]"
           />
 
@@ -262,6 +273,23 @@ export default function ProductDetail(props: Props) {
                 {formatDate(data.from)} - {formatDate(data.to)}
               </span>
             </div>
+
+            {notes && notes.length > 0 && (
+              <div className="relative mt-3 rounded-lg border border-dashed border-[#0A0A0A] px-4 py-6">
+                <div className="absolute left-[12px] top-[-12px] flex items-center gap-1 bg-white px-2">
+                  <Tags className="h-6 w-6 text-[#EB5E25]" />
+                  <h4 className="text-base font-bold uppercase text-[#EA580C]">
+                    Ưu đãi hấp dẫn
+                  </h4>
+                </div>
+
+                <ul className="list-disc space-y-2 pl-6 text-sm leading-5 text-[#404040]">
+                  {notes?.map((note: string, index: number) => (
+                    <li key={index}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <ProductPromotionSlider
               products={productList}

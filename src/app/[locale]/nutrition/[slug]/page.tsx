@@ -99,6 +99,9 @@ import Content93 from '@/views/Nutrition/NutritionPages/Content93'
 import Content94 from '@/views/Nutrition/NutritionPages/Content94'
 import Content95 from '@/views/Nutrition/NutritionPages/Content95'
 import Content96 from '@/views/Nutrition/NutritionPages/Content96'
+import Content97 from '@/views/Nutrition/NutritionPages/Content97'
+import Content98 from '@/views/Nutrition/NutritionPages/Content98'
+import Content99 from '@/views/Nutrition/NutritionPages/Content99'
 
 type PageProps = {
   params: {
@@ -1425,6 +1428,52 @@ const routeConfig: Record<string, RouteItem> = {
         'trứng gà pinky egg',
         'lối sống lành mạnh',
         'chế độ ăn cân bằng',
+      ],
+    },
+  },
+  'co-nen-an-trung-vao-buoi-toi': {
+    component: Content97,
+    seo: {
+      title: 'Có nên ăn trứng vào buổi tối không? Hiểu đúng để không lo ngại không cần thiết',
+      description: 'Nhiều người e ngại ăn trứng vào buổi tối vì sợ đầy bụng, khó tiêu hoặc tăng cân. Cùng tìm hiểu góc nhìn khoa học để sử dụng trứng gà an toàn, tốt cho giấc ngủ.',
+      keywords: [
+        'ăn trứng buổi tối',
+        'ăn trứng vào ban đêm',
+        'ăn trứng có tốt không',
+        'dinh dưỡng trứng gà',
+        'trứng gà pinky egg',
+        'ăn trứng có béo không',
+        'chế độ ăn tối nhẹ nhàng',
+      ],
+    },
+  },
+  '8-dieu-thu-vi-ve-trung': {
+    component: Content98,
+    seo: {
+      title: '8 Điều Thú Vị Về Quả Trứng Mà Có Thể Bạn Chưa Biết',
+      description: 'Tuy trứng là thực phẩm rất quen thuộc nhưng đằng sau nó lại có những sự thật thú vị về sinh học, dinh dưỡng và hóa học mà không phải ai cũng biết.',
+      keywords: [
+        'sự thật về quả trứng',
+        '8 điều thú vị về trứng',
+        'mẹo bóc vỏ trứng',
+        'viền xanh lòng đỏ trứng',
+        'thí nghiệm trứng trong suốt',
+        'màu vỏ trứng gà',
+      ],
+    },
+  },
+  'cach-lam-kem-trung-thom-beo-min-muot-tai-nha': {
+    component: Content99,
+    seo: {
+      title: 'Cách Làm Kem Trứng Tại Nhà Thơm Béo, Mịn Mượt Đơn Giản Với Pinky Egg',
+      description: 'Hướng dẫn cách làm kem trứng béo mịn tại nhà cực đơn giản với trứng Pinky Egg sạch để ăn kèm bánh mì, bánh quy hoặc pha cà phê trứng hấp dẫn.',
+      keywords: [
+        'cách làm kem trứng',
+        'kem trứng tại nhà',
+        'cà phê kem trứng',
+        'bánh mì kem trứng',
+        'công thức kem trứng',
+        'trứng gà pinky egg',
       ],
     },
   },
