@@ -106,7 +106,7 @@ const NewsContainer = (props: Props) => {
                                     </div>
                                     <div className='w-[50%] pl-3    '>
                                         <p className='text-sm line-clamp-3 text-[#0A0A0A] font-bold hover:text-[#EB5E25]'>
-                                            {item.isStatic ? t(item.title) : item.title}
+                                            {item.isStatic ? item.title : t(item.title)}
                                         </p>
                                     </div>
                                     <div className='w-[10%] flex items-center justify-center'>
