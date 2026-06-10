@@ -26,6 +26,7 @@ const RatingRegulations = () => {
     const nextRankRequiredPoint = nextRank?.requiredPoint ?? currentPoint;
     const pointToLevelup = user?.rank?.pointToLevelup ?? 0;
     const freePoint = user?.rank?.freePoint ?? 0;
+    const accumulationPoint = user?.rank?.accumulationPoint ?? 0;
     const point = user?.rank?.point ?? 0;
     const downRankDate = user?.rank?.downRankDate;
 
@@ -72,7 +73,7 @@ const RatingRegulations = () => {
             </div>
             <div className='pt-4 px-4'>
                 <div className='rounded-full w-fit flex gap-1 items-center justify-center py-2 px-4 border border-[#FBBF24] bg-[#FEF3C7]'>
-                    <span className='text-base font-bold text-[#D97706]'>{freePoint}</span>
+                    <span className='text-base font-bold text-[#D97706]'>{accumulationPoint}</span>
                     <Image 
                         src={appImages.lllustrations}
                         alt='lllustrations'
@@ -119,7 +120,7 @@ const RatingRegulations = () => {
                         <div className='px-4 my-2'>
                             <ScoreRange value={progressValue} max={progressMax} />
                         </div>
-                        <p className='text-[#737373] text-xs px-4 font-normal'>{point} điểm sẽ hết hạn vào ngày {formatDate(downRankDate)}</p>
+                        <p className='text-[#737373] text-xs px-4 font-normal'>{accumulationPoint} điểm sẽ hết hạn vào ngày {formatDate(downRankDate)}</p>
                         {/* <Button
                             className='flex bg-transparent hover:bg-transparent !py-0 justify-end'
                         >

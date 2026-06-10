@@ -17,7 +17,6 @@ interface FCMToken {
 
 const attachRankToUser = (user: User, rankData?: Rank | null): User => {
   if (!rankData) return user;
-
   return {
     ...user,
     rank: {
@@ -29,6 +28,7 @@ const attachRankToUser = (user: User, rankData?: Rank | null): User => {
       userId: rankData.userId ?? null,
       userPhone: rankData.userPhone ?? "",
       point: rankData.point ?? 0,
+      accumulationPoint: user.rank.accumulationPoint ?? 0
     },
   };
 };

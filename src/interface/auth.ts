@@ -66,6 +66,7 @@ export interface Rank {
   userId?: number | null
   userPhone?: string
   point?: number
+  accumulationPoint?: number
 }
 
 export interface RankDetail {
