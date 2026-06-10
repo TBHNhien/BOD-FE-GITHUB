@@ -20,7 +20,7 @@ type CartGift = GiftProduct | BonusItems
 
 interface Props {
   item: CartProduct
-  onQuantityChange: (id: number, quantity: number) => void
+  onQuantityChange?: (id: number, quantity: number) => void
   onChangeGiftSelection?: (productId: number, selectedGiftIds: number[]) => void
   onDelete?: (id: number) => void
   showQuantity?: boolean
@@ -90,7 +90,7 @@ export default function ProductItem(props: Props) {
   }, [gifts, item.id])
 
   const handleQuantityChange = (quantity: number) => {
-    onQuantityChange(item.id, quantity)
+    onQuantityChange?.(item.id, quantity)
   }
 
   const handleToggleGift = (gift: CartGift) => {

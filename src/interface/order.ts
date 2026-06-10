@@ -99,6 +99,11 @@ export interface Item {
   promotionCode: any
   gifts?: Gift[]
   bonusItems?: BonusItem[]
+  showPromotionGroup?: boolean
+  comboId?: number
+  comboName?: string
+  comboImage?: string
+  promotion?: any
 }
 
 export interface Customer {
