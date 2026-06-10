@@ -134,7 +134,7 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
             className="text-sm font-medium text-[#EB5E25] disabled:opacity-60 flex items-center gap-2"
           >
             {loadingMoreCategory ? "Đang tải..." : "Xem thêm"}
-            <ChevronDown className="h-6 w-6" />
+            <ChevronDown className="h-4 w-4" />
           </button>
         </div>
       ) : (
