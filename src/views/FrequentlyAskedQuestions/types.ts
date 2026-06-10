@@ -39,6 +39,6 @@ export const categoryMap: Record<string, string> = {
   Product: "Sản phẩm",
   Payment: "Thanh toán",
   Collaborator: "Cộng tác viên",
-  Other: "Khác",
+  Other: "Câu hỏi khác",
 };
 

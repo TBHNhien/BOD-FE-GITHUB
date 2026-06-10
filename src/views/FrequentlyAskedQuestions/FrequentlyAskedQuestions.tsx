@@ -241,15 +241,6 @@ const FrequentlyAskedQuestions = () => {
       fetchFaqByCategory(tab, 1, false)
     }
 
-    const firstTabKey = faqTabs[0]?.key || ""
-    if (tab === firstTabKey) {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-      return;
-    }
-
     sectionRefs.current[tab]?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -434,24 +425,24 @@ const FrequentlyAskedQuestions = () => {
                 </div>
               </>
             )}
-            <div className='flex flex-col w-full gap-4 md:gap-3'>
+            <div className='flex flex-col w-full gap-4 bg-[#FFFFFF] rounded-[8px] shadow-sm p-4 md:gap-3'>
               <h3 className='text-base font-bold leading-6 text-[#737373]'>Liên hệ hỗ trợ</h3>
               <div className='flex flex-col md:flex-row gap-4 md:gap-6 justify-center p-0 md:p-4'>
-                <Link href={'/lien-he'} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
+                <Link href={'/lien-he'} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
                   <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><MessagesSquare className='h-6 w-6 text-[#EB5E25]' /></div>
                   <div className='flex flex-col'>
                     <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Chat với bộ phận Hỗ trợ</p>
                     <p className='text-sm text-[#FFF8F5] leading-5'>CSKH 24/7</p>
                   </div>
                 </Link>
-                <a href='tel:19001234' className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
+                <a href='tel:19001234' className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
                   <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Phone className='h-6 w-6 text-[#EB5E25]' /></div>
                   <div className='flex flex-col'>
                     <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Hotline</p>
                     <p className='text-sm text-[#FFF8F5] leading-5'>1900 1234</p>
                   </div>
                 </a>
-                <a href={`mailto:${'cskh@pinky.com'}`} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(88.1deg,_#EB5E25_0.24%,_#FDB78C_99.76%)]'>
+                <a href={`mailto:${'cskh@pinky.com'}`} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
                   <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Mail className='h-6 w-6 text-[#EB5E25]' /></div>
                   <div className='flex flex-col'>
                     <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Email</p>
@@ -460,13 +451,13 @@ const FrequentlyAskedQuestions = () => {
                 </a>
               </div>
             </div>
-            <div className='flex flex-col w-full gap-4 md:gap-3'>
+            <div className='flex flex-col w-full gap-4 md:gap-3 bg-[#FFFFFF] rounded-[8px] shadow-sm p-4'>
               <h3 className='text-base font-bold leading-6 text-[#737373]'>Điều khoản & Chính sách</h3>
               <div className='flex flex-col gap-4'>
-                {/* <div className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
-                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Điều khoản sử dụng</p>
+                <Link href='/terms-of-service' className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
+                  <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Điều khoản dịch vụ</p>
                   <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>
-                </div> */}
+                </Link>
                 <Link href='/privacy' className='flex items-center gap-3 cursor-pointer justify-between rounded-[8px] p-4 hover:bg-[#FFF8F5]'>
                   <p className='text-sm leading-5 text-[##0A0A0A] font-bold'>Chính sách bảo mật</p>
                   <ExternalLink className='w-6 h-6 text-[#0A0A0A] shrink-0'/>

@@ -1599,7 +1599,7 @@ export const TAB_FAQ = [
   },
   {
     key: "other",
-    value: "Khác",
+    value: "Câu hỏi khác",
   },
 ] as const;
 
