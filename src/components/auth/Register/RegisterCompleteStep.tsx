@@ -82,7 +82,7 @@ export default function RegisterCompleteStep({
                     render={({ field }) => (
                         <FormItem className="">
                             <label className="block h-[14px] text-sm font-medium leading-[14px]">
-                                Email<span className="text-red-500">*</span>
+                                Email
                             </label>
                             <FormControl>
                                 <div className="relative">

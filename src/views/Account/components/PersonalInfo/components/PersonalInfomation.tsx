@@ -27,6 +27,7 @@ import {
 import { appImages } from '@/constants/appInfo'
 import { User } from '@/interface/auth'
 import {
+  checkIsGoogleUser,
   convertDateTimeToDate,
   convertDateToDateTime,
   convertGenderToSex,
@@ -35,7 +36,7 @@ import {
   maskPhoneNumber,
 } from '@/lib/helper'
 import { cn } from '@/lib/utils'
-import { openChangePassword } from '@/redux/store/slices/auth/authModal.reducer'
+import { openChangePassword, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
 import { updateInformation } from '@/redux/store/slices/auth/authSlice.reducer'
 import { RootState } from '@/redux/store/store'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -56,6 +57,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import authenticationapi from '@/actions/auth'
 import { PersonalInfoForm, personalInfoSchema } from './personalInfoSchema'
+import { UpdateProfilePayload } from '../types/profile'
 
 const ALLOWED_IMAGE_TYPES = [
   'image/png',
@@ -70,6 +72,9 @@ const MIN_BIRTH_DATE = new Date('1900-01-01')
 const PersonalInformation = () => {
   const dispatch = useDispatch()
   const auth: User = useSelector((state: RootState) => state.auth.user)
+  
+  const isGoogleUser = useMemo(() => checkIsGoogleUser(auth), [auth])
+  
 
   const [previewAvatar, setPreviewAvatar] = useState('')
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
@@ -163,31 +168,26 @@ const PersonalInformation = () => {
   const onSubmit = useCallback(
     async (data: PersonalInfoForm) => {
       try {
-        const payload = {
+        const payload: UpdateProfilePayload = {
           avatar: data.avatarUrl,
           fullName: data.fullName,
           sex: convertGenderToSex(data.gender),
           dateOfBirth: convertDateToDateTime(data.birthDate),
-          email: data.email,
           phone: data.phone,
+          email: data.email,
         }
+
 
         const result = await authenticationapi.updateProfile(payload)
 
         const updatedUser = {
-          code: result.userCode,
+          ...auth,
           avatar: result.avatar,
           fullName: result.fullName,
           sex: result.sex,
           phone: result.phone,
           email: result.email,
-          userName: result.userName,
           dateOfBirth: result.dateOfBirth,
-          isActivated: result.isActivated,
-          defaultAddress: auth?.defaultAddress,
-          defaultPaymentMethod: auth?.defaultPaymentMethod,
-          rank: result.rank,
-          isHavePassword: auth.isHavePassword,
         }
 
         dispatch(updateInformation(updatedUser))
@@ -407,18 +407,30 @@ const PersonalInformation = () => {
                   <FormLabel className="text-sm font-medium leading-[100%] text-[#0A0A0A]">
                     Số điện thoại
                   </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
-                        <Phone className="h-4 w-4" />
+                  <div className="flex items-center gap-3">
+                    <FormControl>
+                      <div className="relative flex-1">
+                        <div className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#737373]">
+                          <Phone className="h-4 w-4" />
+                        </div>
+                        <Input
+                          value={maskPhoneNumber(field.value)}
+                          disabled
+                          placeholder="Chưa liên kết số điện thoại"
+                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
+                        />
                       </div>
-                      <Input
-                        value={maskPhoneNumber(field.value)}
-                        disabled
-                        className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
-                      />
-                    </div>
-                  </FormControl>
+                    </FormControl>
+                    {!field.value && (
+                      <button
+                        type="button"
+                        onClick={() => dispatch(openVerifyPhone())}
+                        className="whitespace-nowrap text-sm font-normal text-[#EB5E25] hover:underline"
+                      >
+                        Liên kết ngay
+                      </button>
+                    )}
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -439,11 +451,15 @@ const PersonalInformation = () => {
                           <Mail className="h-4 w-4" />
                         </div>
                         <Input
+                          {...field}
+                          value={isGoogleUser ? maskEmail(field.value) : field.value}
                           type="email"
-                          value={maskEmail(field.value)}
-                          disabled
-                          placeholder="khachhang@gmail.com"
-                          className="flex h-10 w-full rounded-lg border border-[#E5E5E5] bg-[#F4F4F5] px-4 py-2 pl-10 text-sm text-[#737373] placeholder:text-[#A3A3A3] disabled:cursor-not-allowed"
+                          disabled={isGoogleUser}
+                          placeholder="Nhập email của bạn"
+                          className={cn(
+                            "flex h-10 w-full rounded-lg border border-[#E5E5E5] px-4 py-2 pl-10 text-sm placeholder:text-[#A3A3A3] focus-visible:border-[#EB5E25] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB5E25]",
+                            isGoogleUser ? "bg-[#F4F4F5] text-[#737373] cursor-not-allowed" : "bg-white"
+                          )}
                         />
                       </div>
                     </FormControl>
