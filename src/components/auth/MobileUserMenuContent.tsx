@@ -78,12 +78,12 @@ const sections = [
     {
         title: "Thông tin chung",
         items: [
-            {
-                label: "Câu hỏi thường gặp",
-                href: "/account?tab=faq",
-                icon: appImages.CircleHelp,
-                tabKey: "faq",
-            },
+            // {
+            //     label: "Câu hỏi thường gặp",
+            //     href: "/account?tab=faq",
+            //     icon: appImages.CircleHelp,
+            //     tabKey: "faq",
+            // },
             {
                 label: "Thông báo",
                 href: "/account?tab=notification",

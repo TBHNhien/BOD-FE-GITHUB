@@ -110,6 +110,7 @@ import chevronRight from "@/public/images/icon/chevron-right.png";
 import chevronRightOrange from "@/public/images/icon/chevronRight.png";
 import iconGlobe from "@/public/images/icon/globe.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
+import iconClockGrey from "@/public/images/icon/icon-clock-grey.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
@@ -723,6 +724,8 @@ import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
 import nutri1Container96 from "@/public/images/content/nutrition/blog96/container1.webp";
 import nutri2Container96 from "@/public/images/content/nutrition/blog96/container2.webp";
 import nutri3Container96 from "@/public/images/content/nutrition/blog96/container3.webp";
+import bannerfaq from "@/public/images/content/banner-faq.webp"
+import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 import nutri1Container97 from "@/public/images/content/nutrition/blog97/container1.webp";
 import nutri2Container97 from "@/public/images/content/nutrition/blog97/container2.webp";
 import nutri1Container98 from "@/public/images/content/nutrition/blog98/container1.webp";
@@ -733,7 +736,8 @@ import nutri2Container99 from "@/public/images/content/nutrition/blog99/containe
 import nutri3Container99 from "@/public/images/content/nutrition/blog99/container3.webp";
 
 import Illustrations from "@/public/images/icon/illustrations.png";
-
+import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
+import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -745,6 +749,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconClockGrey,
     bannerTCCS,
     iconListFilter,
     QrCodeApp,
@@ -1471,6 +1476,8 @@ const appImages = {
     nutri1Container96,
     nutri2Container96,
     nutri3Container96,
+    bannerfaq,
+    bannerfaqMb,
     nutri1Container97,
     nutri2Container97,
     nutri1Container98,
@@ -1481,7 +1488,8 @@ const appImages = {
     nutri3Container99,
 
     Illustrations,
-
+    iconLoginFacebook,
+    iconLoginGoogle,
 }
 
 const appVideo = {
@@ -1569,30 +1577,30 @@ const TAB_RATING = [
 ] as const;
 
 export const TAB_FAQ = [
-    {
-        key: "all",
-        value: "Tất cả",
-    },
-    {
-        key: "shipping",
-        value: "Giao hàng",
-    },
-    {
-        key: "returns",
-        value: "Đổi trả",
-    },
-    {
-        key: "product",
-        value: "Sản phẩm",
-    },
-    {
-        key: "payment",
-        value: "Thanh toán",
-    },
-    {
-        key: "other",
-        value: "Khác",
-    },
+  {
+    key: "shipping",
+    value: "Giao hàng",
+  },
+  {
+    key: "returns",
+    value: "Đổi trả",
+  },
+  {
+    key: "product",
+    value: "Sản phẩm",
+  },
+  {
+    key: "payment",
+    value: "Thanh toán",
+  },
+  { 
+    key: "collaborator",
+    value: "Cộng tác viên",
+  },
+  {
+    key: "other",
+    value: "Câu hỏi khác",
+  },
 ] as const;
 
 export const TAB_POINT_HISTORY = [

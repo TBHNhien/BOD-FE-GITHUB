@@ -40,6 +40,9 @@ export interface User {
   phoneNumberConfirmed?: boolean
   createdStoreId?: number | null
   roles?: string[]
+  isHavePassword?: boolean
+  userOAuths?: string[]
+  ssoProviders?: string[]
   statistics?: UserStatistics
   defaultAddress?: DefaultAddress
   defaultPaymentMethod?: DefaultPaymentMethod
@@ -63,6 +66,7 @@ export interface Rank {
   userId?: number | null
   userPhone?: string
   point?: number
+  accumulationPoint?: number
 }
 
 export interface RankDetail {

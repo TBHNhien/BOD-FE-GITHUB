@@ -21,9 +21,15 @@ import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { createRecurringOrder, getTaxInfo } from './services/recurringOrder.service'
+import VerifyPhoneModal from '@/components/auth/VerifyPhoneModal'
+import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
+import { useDispatch } from 'react-redux'
+import { openLogin } from '@/redux/store/slices/auth/authModal.reducer'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
+  const dispatch = useDispatch()
+  const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm()
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
   const [listOrders, setListOrders] = useState([])
   const [loading, setLoading] = useState(false)
@@ -161,10 +167,12 @@ const RecurringOrders = () => {
   }, [listItem])
 
   const handleOpenCreateModal = () => {
-    if (productList.length === 0) {
-      setLoadingProducts(true)
-    }
-    setIsOpenCreateModal(true)
+    checkPhoneConfirmed(() => {
+      if (productList.length === 0) {
+        setLoadingProducts(true)
+      }
+      setIsOpenCreateModal(true)
+    })
   }
 
   const handleLoadMore = () => {
@@ -479,6 +487,16 @@ const RecurringOrders = () => {
         selectedMethod={selectedTransport}
         onSelect={handleSelectTransport}
       />
+      {isRegisterOpen && (
+        <VerifyPhoneModal
+          isOpen={isRegisterOpen}
+          onClose={() => setIsRegisterOpen(false)}
+          onSwitchLogin={(phoneVal) => {
+            setIsRegisterOpen(false)
+            dispatch(openLogin(phoneVal))
+          }}
+        />
+      )}
     </>
   )
 }

@@ -24,7 +24,6 @@ import RecurringOrders from './components/RecurringOrder/RecurringOrder';
 import Subscription from './components/Subscription/Subscription';
 import PointHistory from './components/PointHistory/PointHistory';
 import Notification from './components/Notification/Notification';
-import FrequentlyAskedQuestions from './components/FrequentlyAskedQuestions/FrequentlyAskedQuestions';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -54,7 +53,7 @@ const AccountPage = () => {
             [ACCOUNT_TABS.POINTS]: 'Lịch sử điểm thưởng',
             [ACCOUNT_TABS.VOUCHER]: 'Voucher',
             [ACCOUNT_TABS.NOTIFICATION]: 'Thông báo',
-            [ACCOUNT_TABS.FAQ]: 'Câu hỏi thường gặp',
+            // [ACCOUNT_TABS.FAQ]: 'Câu hỏi thường gặp',
         };
         setCrumb({
             name: breadcrumbMap[currentTab],
@@ -141,7 +140,7 @@ const AccountPage = () => {
                         {currentTab === ACCOUNT_TABS.POINTS && <PointHistory />}
                         {currentTab === ACCOUNT_TABS.VOUCHER && <Voucher />}
                         {currentTab === ACCOUNT_TABS.NOTIFICATION && <Notification />}
-                        {currentTab === ACCOUNT_TABS.FAQ && <FrequentlyAskedQuestions />}
+                        {/* {currentTab === ACCOUNT_TABS.FAQ && } */}
                     </main>
                 </div>
             </div>

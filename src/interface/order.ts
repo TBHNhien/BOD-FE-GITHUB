@@ -99,6 +99,11 @@ export interface Item {
   promotionCode: any
   gifts?: Gift[]
   bonusItems?: BonusItem[]
+  showPromotionGroup?: boolean
+  comboId?: number
+  comboName?: string
+  comboImage?: string
+  promotion?: any
 }
 
 export interface Customer {
@@ -117,6 +122,9 @@ export interface Shipping {
   expectedDeliveredTime: string
   amount: number
   deliveryMethodId: number
+  deliveryMethodName?: string
+  deliveryMethodCode?: string
+  deliveryMethodIcon?: string
 }
 
 export interface Payment {

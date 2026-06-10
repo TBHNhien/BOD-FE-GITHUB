@@ -8,6 +8,7 @@ import {
 import { AppDispatch } from "@/redux/store/store";
 import { fetchNotificationsAsync } from "@/redux/store/slices/notification/notification.action";
 import { fetchNotificationCountAsync } from "@/redux/store/slices/notification/notification.action";
+import { notifyNewNotification } from "@/redux/store/slices/notification/notificationSlice.reducer";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
@@ -73,7 +74,7 @@ export async function listenForegroundMessage(
 
   return onMessage(messaging, (payload) => {
     console.log("Foreground message:", payload);
-    dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 }));
+    dispatch(notifyNewNotification());
     dispatch(fetchNotificationCountAsync());
   });
 }

@@ -13,14 +13,17 @@ import { useDispatch, useSelector } from "react-redux"
 import RegisterCompleteStep from "./Register/RegisterCompleteStep"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
 import { showCustomToast } from "../toast/CustomToast"
+import { AUTH_PURPOSE } from "@/constants/auth"
 
 interface Props {
   isOpen: boolean
-  onSwitchLogin: () => void
+  onSwitchLogin: (phone?: string) => void
   onClose: () => void
+  title?: string
+  hideFooter?: boolean
 }
 
-export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props) {
+export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, hideFooter }: Props) {
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
 
@@ -31,14 +34,16 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
   const [registerError, setRegisterError] = useState<any>(undefined)
 
   const handleSendOtp = async (phone: string) => {
+    setPhoneError(undefined)
     try {
-      await dispatch(sendOtp(phone))
+      const purpose = AUTH_PURPOSE.REGISTER
+      await dispatch(sendOtp(phone, purpose))
 
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
           otpCode: "1111",
-          purpose: "Register",
+          purpose,
         })
       )
 
@@ -52,8 +57,10 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       } else {
         dispatch(openLogin())
       }
-    } catch (error) {
-      setPhoneError(error)
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
+      setPhoneError(errorMsg)
+      setStep("phone")
     }
   }
 
@@ -84,7 +91,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="fixed inset-0 bg-black/40 z-[100] bg-[rgba(0,0,0,0.5)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -92,7 +99,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center py-4"
+            className="fixed inset-0 z-[110] flex items-center justify-center py-4"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -107,36 +114,38 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
 
               <div className="p-6 overflow-y-auto flex-1 [scrollbar-width:none]">
                 <div className="flex justify-center">
-                <Image
-                  src={appImages.logoMebiFarm}
-                  alt="Mebi Farm"
-                  width={64}
-                  height={64}
-                />
-              </div>
+                  <Image
+                    src={appImages.logoMebiFarm}
+                    alt="Mebi Farm"
+                    width={64}
+                    height={64}
+                  />
+                </div>
 
-              <Separator className="mt-4 mb-[15px]" />
+                <Separator className="mt-4 mb-[15px]" />
 
-              {step === "phone" && (
-                <RegisterPhoneStep
-                  loading={loading}
-                  onSubmit={(phone) => handleSendOtp(phone)}
-                  onSwitchLogin={onSwitchLogin}
-                  error={phoneError}
-                  onClearError={() => setPhoneError(undefined)}
-                />
-              )}
+                {step === "phone" && (
+                  <RegisterPhoneStep
+                    loading={loading}
+                    onSubmit={(phone) => handleSendOtp(phone)}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
+                    error={phoneError}
+                    onClearError={() => setPhoneError(undefined)}
+                    title={title}
+                    hideFooter={hideFooter}
+                  />
+                )}
 
-              {step === "complete" && (
-                <RegisterCompleteStep
-                  phone={phone}
-                  token={verificationToken}
-                  onSubmit={handleRegister}
-                  error={registerError}
-                  onClearError={() => setRegisterError(undefined)}
-                  onSwitchLogin={onSwitchLogin}
-                />
-              )}
+                {step === "complete" && (
+                  <RegisterCompleteStep
+                    phone={phone}
+                    token={verificationToken}
+                    onSubmit={handleRegister}
+                    error={registerError}
+                    onClearError={() => setRegisterError(undefined)}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
+                  />
+                )}
               </div>
             </div>
           </motion.div>

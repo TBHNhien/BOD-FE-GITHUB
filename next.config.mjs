@@ -43,6 +43,12 @@ const nextConfig = {
         protocol: "https",
         hostname: "api-mebifarm.mebisoft.vn",
       },
+      {
+        protocol: 'https',
+        hostname: 'platform-lookaside.fbsbx.com',
+        port: '',
+        pathname: '/**',
+      },
     ]
   }
 }
