@@ -187,7 +187,7 @@ const PersonalInformation = () => {
           defaultAddress: auth?.defaultAddress,
           defaultPaymentMethod: auth?.defaultPaymentMethod,
           rank: result.rank,
-          isHavePassword: auth.isHavePassword,
+          isHavePassword: auth?.isHavePassword || false,
         }
 
         dispatch(updateInformation(updatedUser))
