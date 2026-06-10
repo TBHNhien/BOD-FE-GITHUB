@@ -1,10 +1,13 @@
 'use client'
 
-import Image from "next/image"
-import { appImages } from "@/constants/appInfo"
-import { Button } from "@/components/ui/button"
-import { useLocale } from 'next-intl';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { appImages } from '@/constants/appInfo'
+import { useLocale } from 'next-intl'
+
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 
 interface BannerNewsProps {
   image: string
@@ -15,62 +18,57 @@ interface BannerNewsProps {
 }
 
 const BannerNews = ({ image, title, time, role, urlPath }: BannerNewsProps) => {
-    const router = useRouter();
-    const searchParams = useSearchParams();
-    const locale = useLocale();
-    const currentQuery = searchParams.toString();
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const locale = useLocale()
+  const currentQuery = searchParams.toString()
+  const [isLoaded, setIsLoaded] = useState(false)
 
-    const handleBackToList = () => {
-        sessionStorage.setItem('news_list_back_loading', '1');
-        const listUrl = `/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`;
-        router.push(listUrl);
-    };    
-    return (
-        <div className="relative w-full aspect-[16/9] overflow-hidden md:hidden">
-            <Button
-                onClick={handleBackToList}
-                className='md:hidden absolute top-4 p-[10px] left-4 flex items-center justify-center z-20 rounded-full border border-[#E5E5E5] bg-white/50 hover:bg-white'
-            >
-                <Image 
-                    src={appImages.iconBack}
-                    alt='icon-back'
-                    width={20}
-                    height={20}
-                    // className="object-cover"         
-                />
-            </Button>        
-            <Image
-                src={image}
-                alt={title}
-                fill
-                priority
-                className="object-cover"
-            />
-            <div className="absolute bottom-0 w-full h-[144px] bg-gradient-to-t flex flex-col items-center justify-center gap-3 px-[148px] py-3  to-transparent">
-                <h1 className="text-white leading-10 text-4xl font-bold">{title}</h1>
-                <div className="flex gap-2"> 
-                    {/* <div className="flex items-center gap-2">
-                        <Image
-                        src={appImages.iconCalendar}
-                        alt="time"
-                        width={24}
-                        height={24}
-                        />
-                        <span className="text-base text-white font-normal leading-6">{time}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Image
-                            src={appImages.iconUserWhite}
-                            alt="role"
-                            width={24}
-                            height={24}
-                        />
-                        <span className="text-base text-white font-normal leading-6">{role}</span>
-                    </div> */}
-                </div>
-            </div>
-        </div>
-    )
+  useEffect(() => {
+    setIsLoaded(false)
+  }, [image])
+
+  const handleBackToList = () => {
+    sessionStorage.setItem('news_list_back_loading', '1')
+    const listUrl = `/${locale}/${urlPath}${currentQuery ? `?${currentQuery}` : ''}`
+    router.push(listUrl)
+  }
+  const imageRef = (node: HTMLImageElement | null) => {
+    if (node && node.complete) {
+      setIsLoaded(true)
+    }
+  }
+
+  return (
+    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E5E5E5] md:hidden">
+      <Button
+        onClick={handleBackToList}
+        className="absolute left-4 top-4 z-20 flex items-center justify-center rounded-full border border-[#E5E5E5] bg-white/50 p-[10px] hover:bg-white md:hidden"
+      >
+        <Image
+          src={appImages.iconBack}
+          alt="icon-back"
+          width={20}
+          height={20}
+          // className="object-cover"
+        />
+      </Button>
+      {!isLoaded && (
+        <Skeleton className="absolute inset-0 h-full w-full animate-pulse bg-[#E5E5E5]" />
+      )}
+      <Image
+        ref={imageRef}
+        src={image}
+        alt={title}
+        fill
+        priority
+        className={`object-cover transition-opacity duration-300 ${
+          isLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
+        onLoad={() => setIsLoaded(true)}
+      />
+    </div>
+  )
 }
 
 export default BannerNews

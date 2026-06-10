@@ -4,24 +4,24 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { getBlogs } from '@/actions/blog'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-  Variants,
-} from 'framer-motion'
+import { UnifiedBlogItem } from '@/interface/blog'
+import { motion, useScroll, useTransform, Variants } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
 import SpinLoader from '@/components/loading/SpinLoader'
+import {
+  BlogCardSkeleton,
+  HeroCardSkeleton,
+  PreviewCardSkeleton,
+} from '@/components/news/components/BlogSkeletons'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
 
-import { blogMockDataNutrition } from './data'
+import { getUnifiedBlogsNutrition } from './data'
 
 const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -32,53 +32,48 @@ const unionVariants: Variants = {
   },
 }
 
-const BlogCardSkeleton = () => (
-  <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md">
-    <Skeleton className="aspect-[16/9] w-full rounded-none" />
-    <div className="flex flex-1 flex-col gap-2 p-4">
-      <Skeleton className="h-5 w-3/4" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-2/3" />
-    </div>
-  </div>
-)
-
 const BlogCard = ({
   blog,
   href,
   t,
 }: {
-  blog: (typeof blogMockDataNutrition)[0]
+  blog: UnifiedBlogItem
   href: string
-  t: (key: string) => string
-}) => (
-  <Link href={href} className="block w-full">
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
-      <div className="relative aspect-[16/9] w-full flex-none">
-        <Image
-          src={blog.image}
-          alt={t(blog.title)}
-          fill
-          sizes="(max-width: 445px) 100vw, 354px"
-          className="object-cover"
-        />
+  t: any
+}) => {
+  const displayTitle = blog.title
+  const displayDesc = blog.description
+
+  return (
+    <Link href={href} className="block w-full">
+      <div className="flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] bg-white shadow-md md:transform-gpu md:transition-all md:duration-300 md:ease-out md:hover:scale-[1.03] md:hover:shadow-md">
+        <div className="relative aspect-[16/9] w-full flex-none">
+          <Image
+            src={blog.image}
+            alt={displayTitle}
+            fill
+            sizes="(max-width: 445px) 100vw, 354px"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col p-4">
+          <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
+            {displayTitle}
+          </h3>
+          <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
+            {displayDesc}
+          </p>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-1 text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:hover:text-[#EB5E25]">
-          {t(blog.title)}
-        </h3>
-        <p className="mt-2 line-clamp-2 text-xs leading-4 text-[#737373] xs:line-clamp-3 xs:leading-5">
-          {t(blog.description)}
-        </p>
-      </div>
-    </div>
-  </Link>
-)
+    </Link>
+  )
+}
+
 const NutritionPages = () => {
   const locale = useLocale()
   const [showLoader, setShowLoader] = useState(false)
   const [pageReady, setPageReady] = useState(false)
-  const [isPageLoading, setIsPageLoading] = useState(false)
+  const [isPageLoading, setIsPageLoading] = useState(true)
   const searchParams = useSearchParams()
   const pageFromQuery = searchParams.get('page')
   const [currentPage, setCurrentPage] = useState(
@@ -88,15 +83,52 @@ const NutritionPages = () => {
   const { isAppWebView } = useAppWebView()
   const t = useTranslations('')
 
-  const heroBlog = blogMockDataNutrition[0]
-  const previewBlogs = blogMockDataNutrition.slice(1, 6)
-  const firstPageGridBlogs = blogMockDataNutrition.slice(6, 12)
-  const remainingBlogs = blogMockDataNutrition.slice(12)
-  const totalPages = 1 + Math.ceil(remainingBlogs.length / 12)
+  const getQueryArgs = () => {
+    return {
+      BlogType: 'Nutrition' as const,
+      IsActive: true,
+      BlogStatus: 'Published' as const,
+      PageSize: 12,
+      Page: currentPage,
+    }
+  }
+
+  const [apiData, setApiData] = useState<any>(null)
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      setIsPageLoading(true)
+      const startTime = Date.now()
+      try {
+        const queryArgs = getQueryArgs()
+        const res = await getBlogs(queryArgs)
+
+        const duration = Date.now() - startTime
+        const delay = Math.max(0, 400 - duration)
+        if (delay > 0) {
+          await new Promise((resolve) => setTimeout(resolve, delay))
+        }
+
+        setApiData(res)
+      } catch (err) {
+        console.error(err)
+      } finally {
+        setIsPageLoading(false)
+      }
+    }
+    fetchBlogs()
+  }, [currentPage])
+
+  const unifiedBlogs = getUnifiedBlogsNutrition(apiData?.items || [], locale)
+
+  const heroBlog = unifiedBlogs[0]
+  const previewBlogs = unifiedBlogs.slice(1, 6)
+  const firstPageGridBlogs = unifiedBlogs.slice(6, 12)
+  const totalApiBlogs = apiData?.total || 0
+  const totalPages = Math.ceil(totalApiBlogs / 12) || 1
 
   const getCurrentPagedBlogs = () => {
-    const offset = (currentPage - 2) * 12
-    return remainingBlogs.slice(offset, offset + 12)
+    return unifiedBlogs
   }
 
   const isFirstPage = currentPage === 1
@@ -109,9 +141,11 @@ const NutritionPages = () => {
   })
   const unionY = useTransform(scrollYProgress, [0, 1], [0, 550])
   const unionOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
   useEffect(() => {
     setHasMounted(true)
   }, [])
+
   useEffect(() => {
     if (typeof window === 'undefined') return
 
@@ -140,6 +174,7 @@ const NutritionPages = () => {
     const pathname = `/${locale}/nutrition/${slug}`
     return currentQuery ? `${pathname}?${currentQuery}` : pathname
   }
+
   const handlePageChange = (page: number) => {
     setIsPageLoading(true)
     setCurrentPage(page)
@@ -156,10 +191,10 @@ const NutritionPages = () => {
           const offsetPosition = elementPosition + window.scrollY + yOffset
           window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
         }
-        setTimeout(() => setIsPageLoading(false), 400)
       })
     })
   }
+
   const handleBackToList = () => {
     sessionStorage.setItem('news_list_back_loading', '1')
     const listUrl = `/${locale}/media-news${currentQuery ? `?${currentQuery}` : ''}`
@@ -230,119 +265,163 @@ const NutritionPages = () => {
 
         <div ref={moreRef} className="invisible h-0 w-0" id="scroll-anchor" />
 
-        {isFirstPage && (
-          <>
-            <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
-              <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
-                <div className="hidden w-full transform-gpu pb-2 duration-300 hover:scale-[1.01] md:w-[58.4%] lg:block">
-                  <Link
-                    href={buildHref(heroBlog.slug)}
-                    className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
-                  >
-                    <div className="cursor-pointer md:h-[80%]">
-                      <Image
-                        src={appImages.friedEggs}
-                        alt="img-news-main"
-                        className="rounded-[8px] object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 rounded-b-[8px] bg-white p-4">
-                      <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
-                        {t(heroBlog.title)}
-                      </h3>
-                      <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
-                        {t(heroBlog.description)}
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-
-                <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
-                  <div className="col-span-1 block lg:hidden">
-                    <Link
-                      href={buildHref(heroBlog.slug)}
-                      className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md"
-                    >
-                      <div className="relative aspect-[16/9] w-full">
-                        <Image
-                          src={appImages.friedEggsMobile}
-                          alt="img-news-main"
-                          className="rounded-t-[8px] object-cover"
-                          priority
-                          fill
-                          sizes="40vw"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                        <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                          {t(heroBlog.title)}
-                        </h3>
-                        <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                          {t(heroBlog.description)}
-                        </p>
-                      </div>
-                    </Link>
+        {isPageLoading ? (
+          isFirstPage ? (
+            <>
+              <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
+                <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
+                  <div className="hidden w-full lg:block lg:w-[58.4%]">
+                    <HeroCardSkeleton />
                   </div>
-
-                  {previewBlogs.map((blog) => (
-                    <Link
-                      key={blog.id}
-                      href={buildHref(blog.slug)}
-                      className="block w-full"
-                    >
-                      <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-md">
-                        <div className="relative aspect-[16/9] w-full lg:w-[46%]">
-                          <Image
-                            src={blog.image}
-                            alt={t(blog.title)}
-                            fill
-                            sizes="40vw"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
-                          <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                            {t(blog.title)}
-                          </h3>
-                          <p className="line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                            {t(blog.description)}
-                          </p>
-                        </div>
-                      </div>
-                    </Link>
+                  <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                    <div className="col-span-1 block lg:hidden">
+                      <BlogCardSkeleton />
+                    </div>
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                  </div>
+                </div>
+              </div>
+              <div className="blog-container mt-4 lg:mt-8">
+                <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <BlogCardSkeleton key={i} />
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="blog-container mt-4 lg:mt-8">
+            </>
+          ) : (
+            <div className="blog-container mt-4 pb-4 md:pb-10 lg:mt-12 lg:pb-20">
               <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
-                {firstPageGridBlogs.map((blog) => (
-                  <BlogCard
-                    key={blog.id}
-                    blog={blog}
-                    href={buildHref(blog.slug)}
-                    t={t}
-                  />
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <BlogCardSkeleton key={i} />
                 ))}
               </div>
             </div>
-          </>
-        )}
+          )
+        ) : (
+          <>
+            {unifiedBlogs.length === 0 && (
+              <div className="flex h-[300px] w-full items-center justify-center font-medium text-[#737373]">
+                Không có bài viết nào.
+              </div>
+            )}
 
-        <div
-          className={cn(
-            'blog-container pb-4 md:pb-10 lg:pb-20',
-            isFirstPage ? 'mt-4 lg:mt-8' : 'mt-4 lg:mt-12'
-          )}
-        >
-          {!isFirstPage && (
-            <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
-              {isPageLoading
-                ? Array.from({ length: 12 }).map((_, i) => (
-                    <BlogCardSkeleton key={i} />
-                  ))
-                : getCurrentPagedBlogs().map((blog) => (
+            {isFirstPage && unifiedBlogs.length > 0 && (
+              <>
+                <div className="flex w-full items-center justify-center pt-4 md:pt-10 lg:pt-20">
+                  <div className="blog-container flex flex-col gap-4 md:flex-row lg:gap-10">
+                    <div className="hidden w-full transform-gpu pb-2 duration-300 hover:scale-[1.01] md:w-[58.4%] lg:block">
+                      <Link
+                        href={buildHref(heroBlog.slug)}
+                        className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md md:h-[736px]"
+                      >
+                        <div className="relative aspect-square cursor-pointer md:h-[80%]">
+                          <Image
+                            src={heroBlog.image}
+                            alt="img-news-main"
+                            fill
+                            className="rounded-[8px] object-cover"
+                          />
+                        </div>
+                        <div className="flex-1 rounded-b-[8px] bg-white p-4">
+                          <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
+                            {heroBlog.title}
+                          </h3>
+                          <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
+                            {heroBlog.description}
+                          </p>
+                        </div>
+                      </Link>
+                    </div>
+
+                    <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                      <div className="col-span-1 block lg:hidden">
+                        <Link
+                          href={buildHref(heroBlog.slug)}
+                          className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-md"
+                        >
+                          <div className="relative aspect-[16/9] w-full">
+                            <Image
+                              src={heroBlog.image}
+                              alt="img-news-main"
+                              className="rounded-t-[8px] object-cover"
+                              priority
+                              fill
+                              sizes="40vw"
+                            />
+                          </div>
+                          <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
+                            <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
+                              {heroBlog.title}
+                            </h3>
+                            <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                              {heroBlog.description}
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+
+                      {previewBlogs.map((blog) => (
+                        <Link
+                          key={blog.id}
+                          href={buildHref(blog.slug)}
+                          className="block w-full"
+                        >
+                          <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-md lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-md">
+                            <div className="relative aspect-[16/9] w-full lg:w-[46%]">
+                              <Image
+                                src={blog.image}
+                                alt={blog.title}
+                                fill
+                                sizes="40vw"
+                                className="object-cover"
+                              />
+                            </div>
+                            <div className="flex w-full flex-col gap-1 p-4 lg:w-[54%]">
+                              <h3 className="truncate text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                                {blog.title}
+                              </h3>
+                              <p className="line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
+                                {blog.description}
+                              </p>
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {firstPageGridBlogs.length > 0 && (
+                  <div className="blog-container mt-4 lg:mt-8">
+                    <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+                      {firstPageGridBlogs.map((blog) => (
+                        <BlogCard
+                          key={blog.id}
+                          blog={blog}
+                          href={buildHref(blog.slug)}
+                          t={t}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+            <div
+              className={cn(
+                'blog-container pb-4 md:pb-10 lg:pb-20',
+                isFirstPage ? 'mt-4 lg:mt-8' : 'mt-4 lg:mt-12'
+              )}
+            >
+              {!isFirstPage && (
+                <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+                  {getCurrentPagedBlogs().map((blog) => (
                     <BlogCard
                       key={blog.id}
                       blog={blog}
@@ -350,18 +429,22 @@ const NutritionPages = () => {
                       t={t}
                     />
                   ))}
+                </div>
+              )}
+              {totalPages > 1 && (
+                <div className="mt-4 flex w-full justify-center">
+                  <div className="flex w-full max-w-max items-center justify-center">
+                    <PaginationCustom
+                      currentPage={currentPage}
+                      totalPages={totalPages}
+                      onPageChange={handlePageChange}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-          <div className="mt-4 flex w-full justify-center">
-            <div className="flex w-full max-w-max items-center justify-center">
-              <PaginationCustom
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-              />
-            </div>
-          </div>
-        </div>
+          </>
+        )}
       </div>
       <SpinLoader visible={showLoader} text="Mebifarm" />
     </>
