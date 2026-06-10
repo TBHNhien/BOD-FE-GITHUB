@@ -31,7 +31,6 @@ const RecurringOrders = () => {
   const dispatch = useDispatch()
   const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm()
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
-  const [listOrders, setListOrders] = useState([])
   const [loading, setLoading] = useState(false)
   const [loadingProducts, setLoadingProducts] = useState(false)
   const [productList, setProductList] = useState<ProductInterface[]>([])
@@ -49,7 +48,7 @@ const RecurringOrders = () => {
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
   const [openTransport, setOpenTransport] = useState(false);
-  const [deliveryMethods, setDeliveryMethods] = useState<any[]>([]);
+  const [deliveryMethods, setDeliveryMethods] = useState<TransportItem[]>([]);
   const [loadingCalculateFee, setLoadingCalculateFee] = useState(false);
   const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);

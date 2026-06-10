@@ -15,7 +15,7 @@ import RecurringPickProductStep from './RecurringPickProductStep'
 import RecurringProductDetail from './RecurringProductDetail'
 import RecurringConfirmStep from './RecurringConfirmStep'
 import { InformationRecurringOrderFormValues } from '../schema'
-import { PaymentMethodItem } from '@/interface/cart'
+import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import { User } from '@/interface/auth'
 import { useSelector } from 'react-redux'
 import { RootState } from '@/redux/store/store'
@@ -31,9 +31,9 @@ interface Props {
   hasMore?: boolean
   paymentData?: PaymentMethodItem[];
   selectedPayment?: string;
-  selectedTransport?: any;
+  selectedTransport?: TransportItem | null;
   onChangeSelectedPayment?: (paymentCode: string) => void;
-  onChangeSelectedTransport?: (transport: any) => void;
+  onChangeSelectedTransport?: (transport: TransportItem) => void;
   onClose: (shouldConfirm?: boolean) => void
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
@@ -45,8 +45,8 @@ interface Props {
   onChangeRecurringInfo?: (info: InformationRecurringOrderFormValues) => void
   onSubmitOrder: (payload: CreateRecurringOrderFormValues) => void
   onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
-  deliveryMethods: any[];
-  onChangeDeliveryMethods: (methods: any[]) => void;
+  deliveryMethods: TransportItem[];
+  onChangeDeliveryMethods: (methods: TransportItem[]) => void;
   loadingCalculateFee: boolean;
   onChangeLoadingCalculateFee: (loading: boolean) => void;
   openTransport: boolean;

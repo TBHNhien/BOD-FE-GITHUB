@@ -16,7 +16,7 @@ import {
 import RecurringAddressForm from './RecurringAddressForm'
 import RecurringScheduleForm from './RecurringScheduleForm'
 import PaymentMethodList from '@/components/payment/PaymentMethodList'
-import { PaymentMethodItem } from '@/interface/cart'
+import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import Image from 'next/image'
 import { formatPrice, getTransportIcon } from '@/lib/helper'
 import { TaxInfo } from '../type'
@@ -26,7 +26,7 @@ interface RecurringInformationStepProps {
   initialData?: InformationRecurringOrderFormValues | null
   paymentData?: PaymentMethodItem[];
   selectedPayment?: string;
-  selectedTransport?: any;
+  selectedTransport?: TransportItem | null;
   onChangeSelectedPayment?: (paymentCode: string) => void;
   onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
   selectedLocation: { lat: string; long: string; fullAddress: string } | null
