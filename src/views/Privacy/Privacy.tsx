@@ -52,7 +52,7 @@ const Privacy = () => {
                             Mebifarm tự hào phục vụ quý khách hàng tại:
                         </p>
                         <ul className="list-disc space-y-1  text-sm md:text-base text-[#000000] pl-8 md:pl-12">
-                            <li><strong>Thành phố Hồ Chí Minh</strong>: Giao hàng tận nơi trong khu vực nội thành và các quận/huyện lân cận.</li>
+                            <li><strong>Thành phố Hồ Chí Minh</strong>: Giao hàng tận nơi trong khu vực nội thành Thành phố Hồ Chí Minh.</li>
                             <li><strong>Các tỉnh/thành thuộc khu vực hỗ trợ vận chuyển</strong>: Vui lòng kiểm tra thông tin chi tiết trên Website/App khi đặt hàng.</li>
                         </ul>
                         <p className="text-[13px] md:text-[15px] italic text-[#EB5E25] pl-2 md:pl-4">
