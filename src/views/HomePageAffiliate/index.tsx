@@ -16,20 +16,21 @@ import { AffiliateFormValues } from './types/types';
 import { registerCollaborators } from '@/redux/store/slices/auth/auth.action';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
-import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 
 export default function AffiliateMain() {
   const user: User = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
-  const { checkPhoneConfirmed } = useRequirePhoneConfirm();
+  const isPhoneConfirmed = usePhoneConfirmed();
 
   useEffect(() => {
-    if (user) {
-      checkPhoneConfirmed();
+    if (user && !isPhoneConfirmed) {
+      dispatch(openVerifyPhone());
     }
-  }, [checkPhoneConfirmed, user]);
+  }, [isPhoneConfirmed, user, dispatch]);
   useEffect(() => {
     setCrumb({
       name: "Tiếp thị liên kết",
@@ -61,20 +62,23 @@ export default function AffiliateMain() {
   }, [user, methods]);
 
   const onSubmit = async(data: AffiliateFormValues) => {
-    checkPhoneConfirmed(async () => {
-      try {
-        const submitData = {
-          ...data,
-          fullName: user?.fullName || ''
-        };
-        const res = await dispatch(registerCollaborators(submitData));
-        if(res){
-          router.push('/affiliate-program/congratulations')
-        }
-      } catch (error) {
-        showCustomToast({ message: error, type: 'error' });
-      }  
-    });
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone());
+      return;
+    }
+
+    try {
+      const submitData = {
+        ...data,
+        fullName: user?.fullName || ''
+      };
+      const res = await dispatch(registerCollaborators(submitData));
+      if(res){
+        router.push('/affiliate-program/congratulations')
+      }
+    } catch (error) {
+      showCustomToast({ message: error, type: 'error' });
+    }  
   };
 
   const onError = () => {

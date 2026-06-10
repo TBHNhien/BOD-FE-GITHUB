@@ -5,10 +5,11 @@ import Breadcrumb from '@/components/layout/breadcrumb';
 import { ACCOUNT_TABS, accountMenu, generalMenu } from '@/constants/account.constant';
 import { appImages } from '@/constants/appInfo';
 import { useAccountTab } from '@/hook/useAccountTab';
-import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
 
 import { User } from '@/interface/auth';
 import { logOut } from '@/redux/store/slices/auth/authSlice.reducer';
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { signOut } from 'next-auth/react';
@@ -32,7 +33,7 @@ const AccountPage = () => {
     const currentTab = useAccountTab();
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
-    const { checkPhoneConfirmed } = useRequirePhoneConfirm();
+    const isPhoneConfirmed = usePhoneConfirmed();
 
     const onLogOut = async () => {
         dispatch(logOut(null));
@@ -64,10 +65,10 @@ const AccountPage = () => {
     }, [currentTab, setCrumb]);
 
     useEffect(() => {
-        if (currentTab && user) {
-            checkPhoneConfirmed();
+        if (currentTab && user && !isPhoneConfirmed) {
+            dispatch(openVerifyPhone());
         }
-    }, [checkPhoneConfirmed, currentTab, user]);
+    }, [isPhoneConfirmed, currentTab, user, dispatch]);
 
     return (
         <div className="w-full bg-[#FFF8F5] py-3">

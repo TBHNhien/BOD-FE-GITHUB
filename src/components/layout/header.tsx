@@ -7,7 +7,7 @@ import { useIsMobile } from "@/hook/useIsMobile";
 import { AddressTamp, User } from "@/interface/auth";
 import { ProductInterface } from "@/interface/product";
 import { logoutUser } from "@/redux/store/slices/auth/auth.action";
-import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
+import { openLogin, openVerifyPhone } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState } from "@/redux/store/store";
 import { ShoppingCart } from "lucide-react";
 import { signOut } from "next-auth/react";
@@ -23,12 +23,12 @@ import { Button } from "../ui/button";
 import ResultSearch from "./ResultSearch";
 import NotificationMenu from "@/components/layout/notificationMenu";
 import { fetchNotificationsAsync } from "@/redux/store/slices/notification/notification.action";
-import { useRequirePhoneConfirm } from "@/hook/useRequirePhoneConfirm";
+import { usePhoneConfirmed } from "@/hook/usePhoneConfirmed";
 
 export default function Header() {
   const isMobile = useIsMobile()
   const dispatch = useDispatch<AppDispatch>();
-  const { checkPhoneConfirmed } = useRequirePhoneConfirm();
+  const isPhoneConfirmed = usePhoneConfirmed();
   const pathName = usePathname();
   const isAffiliatePage = pathName.includes("/affiliate");
   const isAffiliateProgram = pathName.includes("/affiliate-program");
@@ -148,18 +148,22 @@ export default function Header() {
   }, [debounce]);
 
   const handleShowAddressModal = () => {
-    checkPhoneConfirmed(() => {
+    if (isPhoneConfirmed) {
       setOpenAddressModal(true)
-    })
+    } else {
+      dispatch(openVerifyPhone())
+    }
   }
 
   const handleShowUpdateAddressModal = () => {
     if(!auth){
       setOpenAddressModal(true)
     } else {
-      checkPhoneConfirmed(() => {
+      if (isPhoneConfirmed) {
         setOpenUpdateAddressModal(true)
-      })
+      } else {
+        dispatch(openVerifyPhone())
+      }
     }
   }
 

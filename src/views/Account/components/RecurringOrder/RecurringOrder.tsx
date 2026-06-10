@@ -20,14 +20,14 @@ import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { createRecurringOrder, getStoreInfo, getTaxInfo } from './services/recurringOrder.service'
-import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
 import { useDispatch } from 'react-redux'
-import { openLogin } from '@/redux/store/slices/auth/authModal.reducer'
+import { openLogin, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
   const dispatch = useDispatch()
-  const { checkPhoneConfirmed } = useRequirePhoneConfirm()
+  const isPhoneConfirmed = usePhoneConfirmed()
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
   const [listOrders, setListOrders] = useState([])
   const [loading, setLoading] = useState(false)
@@ -163,12 +163,14 @@ const RecurringOrders = () => {
   }, [listItem])
 
   const handleOpenCreateModal = () => {
-    checkPhoneConfirmed(() => {
-      if (productList.length === 0) {
-        setLoadingProducts(true)
-      }
-      setIsOpenCreateModal(true)
-    })
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone())
+      return
+    }
+    if (productList.length === 0) {
+      setLoadingProducts(true)
+    }
+    setIsOpenCreateModal(true)
   }
 
   const handleLoadMore = () => {

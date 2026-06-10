@@ -9,8 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { getDeliveryMethods, getPayments } from '@/actions/common';
 import AddressModal from '@/components/address/AddressModal';
-import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm';
-import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
+import { openLogin, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 import Breadcrumb from '@/components/layout/breadcrumb';
 import { Loader } from '@/components/loading/loading';
 import SpinLoader from '@/components/loading/SpinLoader';
@@ -84,7 +84,7 @@ const Checkout = () => {
 
   const user = useSelector((state: RootState) => state.auth.user);
   const { data, cartBuyNow, loading, finalPrice , storeId, storeInfo } = useSelector((state: RootState) => state.cart);
-  const { checkPhoneConfirmed } = useRequirePhoneConfirm();
+  const isPhoneConfirmed = usePhoneConfirmed();
   const addressTamp: AddressTamp = useSelector((state: RootState) => state.auth.guestAddress);
 
   const [paymentData, setPaymentData] = useState<PaymentMethodItem[]>([]);
@@ -634,12 +634,10 @@ const Checkout = () => {
   };
 
   const handleCheckout = () => {
-    if (user) {
-      checkPhoneConfirmed(() => {
-        form.handleSubmit(onSubmitCheckout)();
-      });
-    } else {
+    if (isPhoneConfirmed) {
       form.handleSubmit(onSubmitCheckout)();
+    } else {
+      dispatch(openVerifyPhone());
     }
   };
 
