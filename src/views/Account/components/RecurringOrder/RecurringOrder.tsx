@@ -9,17 +9,18 @@ import { Plus } from 'lucide-react'
 import { useDebounce } from '@/hook/useDebounce'
 
 import CreateRecurringOrderModal from './components/CreateRecurringOrderModal'
+import Transport from '@/components/transport/Transport'
 import { CreateRecurringOrderFormValues, RecurringItemInterface, TaxInfo } from './type'
 import DeleteModal from '@/components/modal/deleteModal'
 import { InformationRecurringOrderFormValues } from './schema'
 import { PaymentMethodItem, TransportItem } from '@/interface/cart'
-import { getDeliveryMethods, getDeliveryMethodsCalculateFee, getPayments } from '@/actions/common'
+import { getDeliveryMethods, getDeliveryMethodsCalculateFee, getPayments, getStores } from '@/actions/common'
 import RecurringOrderList from './components/RecurringOrderList'
 import { useSearchParams } from 'next/navigation'
 import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
-import { createRecurringOrder, getStoreInfo, getTaxInfo } from './services/recurringOrder.service'
+import { createRecurringOrder, getTaxInfo } from './services/recurringOrder.service'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
@@ -41,6 +42,10 @@ const RecurringOrders = () => {
   const [transportData, setTransportData] = useState<TransportItem[]>([]);
   const [selectedPayment, setSelectedPayment] = useState('');
   const [selectedTransport, setSelectedTransport] = useState<TransportItem | null>(null);
+  const [openTransport, setOpenTransport] = useState(false);
+  const [deliveryMethods, setDeliveryMethods] = useState<any[]>([]);
+  const [loadingCalculateFee, setLoadingCalculateFee] = useState(false);
+  const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const orderId = searchParams.get('orderId');
@@ -119,7 +124,7 @@ const RecurringOrders = () => {
       try {
         const [paymentRes, transportRes] = await Promise.all([
           getPayments(),
-          getDeliveryMethodsCalculateFee(),
+          getDeliveryMethods(),
         ]);
 
         const paymentMethods: PaymentMethodItem[] = paymentRes?.data || [];
@@ -127,15 +132,13 @@ const RecurringOrders = () => {
 
         setPaymentData(paymentMethods);
         setTransportData(deliveryMethods);
+
         const activeMethods = paymentMethods.filter((item) => item.isActive);
         const defaultMethod =
           activeMethods.find((item) => item.isDefault)?.code?.toLowerCase() ||
           activeMethods[0]?.code?.toLowerCase() ||
           '';
 
-        const defaultTransport = deliveryMethods.find((item) => item.isDefault) || null;
-
-        setSelectedTransport(defaultTransport);
         setSelectedPayment(defaultMethod);
       } catch (error) {
         console.log(error);
@@ -212,12 +215,124 @@ const RecurringOrders = () => {
 
   }
 
+  const handleGetTaxInfo = async (taxCode: string) => {
+    try {
+      const res = await getTaxInfo(taxCode.trim())
+
+      if (res?.success && res?.data) {
+        return res.data
+      }
+    } catch (error) {
+      showCustomToast({ message: 'Không tìm thấy thông tin mã số thuế của bạn. Vui lòng kiểm tra lại.', type: 'error' })
+    }
+
+    return null
+  }
+
+  const handleGetStoreInfo = useCallback(async ( lat: string, lng: string) => {
+    try {
+      const res = await getStores(lat, lng)
+      if (res?.success && res?.data) {
+        const storeId = res?.data?.items?.[0]?.id ?? null;
+
+        return storeId
+      }
+    } catch (error) {
+      showCustomToast({ message: 'Không tìm thấy thông tin cửa hàng.', type: 'error' })
+    }
+    return null
+  }, [])
+
+  const calculateDeliveryFee = useCallback(async (location: {
+    lat: string
+    long: string
+    fullAddress: string
+  }) => {
+    if (!location?.lat || !location?.long || !location?.fullAddress) return
+    if (!listItem.length) return
+
+    try {
+      setLoadingCalculateFee(true)
+
+      const storeId = await handleGetStoreInfo(location.lat, location.long)
+
+      if (!storeId) {
+        setSelectedStoreId(null)
+        setDeliveryMethods([])
+        setSelectedTransport(null)
+        showCustomToast({
+          message: 'Không tìm thấy cửa hàng phù hợp với địa chỉ đã chọn.',
+          type: 'error',
+        })
+        return
+      }
+
+      setSelectedStoreId(storeId)
+
+      const res = await getDeliveryMethodsCalculateFee({
+        address: location.fullAddress,
+        basketId: null,
+        items: listItem.map((item) => ({
+          productId: item.id,
+          quantity: item.quantity,
+        })),
+        latitude: location.lat,
+        longitude: location.long,
+        storeId,
+      })
+
+      if (res?.success && res?.data) {
+        const methods = res.data
+        setDeliveryMethods(methods)
+
+        const defaultTransport =
+          methods.find((item: any) => item.isDefault) ||
+          methods[0] ||
+          null
+
+        setSelectedTransport(defaultTransport)
+      } else {
+        setSelectedStoreId(null)
+        setDeliveryMethods([])
+        setSelectedTransport(null)
+        showCustomToast({
+          message: res?.message || 'Không thể tính phí vận chuyển. Vui lòng thử lại.',
+          type: 'error',
+        })
+      }
+    } catch (error) {
+      setSelectedStoreId(null)
+      setDeliveryMethods([])
+      setSelectedTransport(null)
+      showCustomToast({
+        message: 'Không thể tính phí vận chuyển. Vui lòng thử lại.',
+        type: 'error',
+      })
+      console.error('Error calculating delivery fee:', error)
+    } finally {
+      setLoadingCalculateFee(false)
+    }
+  }, [listItem, handleGetStoreInfo])
+
+  const handleSelectTransport = (item: TransportItem) => {
+    const matched = deliveryMethods.find((m) => m.code === item.code);
+    const transportWithFee = matched ? { ...item, fee: matched.fee } : { ...item, fee: 0 };
+    setSelectedTransport(transportWithFee);
+    setOpenTransport(false);
+  };
+
   const resetModalData = () => {
     setListItem([])
     setRecurringInfo(null)
     setProductList([])
     setCurrentPage(1)
     setHasMore(true)
+    handleBackDetailProduct()
+    setSelectedTransport(null)
+    setOpenTransport(false)
+    setDeliveryMethods([])
+    setLoadingCalculateFee(false)
+    setSelectedStoreId(null)
     handleBackDetailProduct()
   }
 
@@ -251,33 +366,7 @@ const RecurringOrders = () => {
     }
   }
 
-  const handleGetTaxInfo = async (taxCode: string) => {
-    try {
-      const res = await getTaxInfo(taxCode.trim())
 
-      if (res?.success && res?.data) {
-        return res.data
-      }
-    } catch (error) {
-      showCustomToast({ message: 'Không tìm thấy thông tin mã số thuế của bạn. Vui lòng kiểm tra lại.', type: 'error' })
-    }
-
-    return null
-  }
-
-  const handleGetStoreInfo = async (page: number, pageSize: number, lat: number, lng: number) => {
-    try {
-      const res = await getStoreInfo(page, pageSize, lat, lng)
-      if (res?.success && res?.data) {
-        const storeId = res.data.items[0].id
-
-        return storeId
-      }
-    } catch (error) {
-      showCustomToast({ message: 'Không tìm thấy thông tin cửa hàng.', type: 'error' })
-    }
-    return null
-  }
 
   if (orderId) {
     return <RecurringOrderDetail selectedTransport={selectedTransport} />;
@@ -354,9 +443,18 @@ const RecurringOrders = () => {
           selectedPayment={selectedPayment}
           onChangeSelectedPayment={setSelectedPayment}
           selectedTransport={selectedTransport}
+          onChangeSelectedTransport={setSelectedTransport}
           onSubmitOrder={handleSubmitOrder}
           onGetTaxInfo={handleGetTaxInfo}
-          onGetStoreInfo={handleGetStoreInfo}
+          deliveryMethods={deliveryMethods}
+          onChangeDeliveryMethods={setDeliveryMethods}
+          loadingCalculateFee={loadingCalculateFee}
+          onChangeLoadingCalculateFee={setLoadingCalculateFee}
+          openTransport={openTransport}
+          setOpenTransport={setOpenTransport}
+          selectedStoreId={selectedStoreId}
+          onChangeSelectedStoreId={setSelectedStoreId}
+          onCalculateDeliveryFee={calculateDeliveryFee}
         />
       )}
       {isCloseModal && (
@@ -374,6 +472,13 @@ const RecurringOrders = () => {
           }}
         />
       )}
+      <Transport
+        isOpen={openTransport}
+        methods={transportData}
+        onClose={() => setOpenTransport(false)}
+        selectedMethod={selectedTransport}
+        onSelect={handleSelectTransport}
+      />
     </>
   )
 }

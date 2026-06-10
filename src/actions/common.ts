@@ -45,9 +45,9 @@ const getDeliveryMethods = async() => {
     return await callApi(url)
 }
 
-const getDeliveryMethodsCalculateFee = async() => {
+const getDeliveryMethodsCalculateFee = async(payload: any) => {
     const url = `${ApiRouters.DELIVERY.CALCULATE_FEE}`;
-    return await callApi(url, {}, 'post')
+    return await callApi(url, payload, 'post')
 }
 
 const getBanners = async() => {

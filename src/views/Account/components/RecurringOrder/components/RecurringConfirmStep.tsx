@@ -88,7 +88,7 @@ const RecurringConfirmStep = ({
                 </div>
               </div>
               <p className="text-xs text-[#0A0A0A]">
-                {formatPrice(30000)}
+                {formatPrice(selectedTransport?.fee || 0)}
               </p>
             </div>
           </div>

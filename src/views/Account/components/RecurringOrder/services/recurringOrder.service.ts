@@ -34,12 +34,3 @@ export const getTaxInfo = (taxNumber: string) => {
     const url = `${ApiRouters.TAX_INFO}/${taxNumber}`;
     return callApi(url);
 }
-export const getStoreInfo = (page: number, pageSize: number, lat: number, lng: number) => {
-    const params = new URLSearchParams();
-    params.set('page', page.toString());
-    params.set('page_size', pageSize.toString());
-    params.set('lat', lat.toString());
-    params.set('lng', lng.toString());
-    const url = `${ApiRouters.STORE_INFO}?${params.toString()}`;
-    return callApi(url);
-}
