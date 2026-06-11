@@ -4,15 +4,21 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { getBlogs } from '@/actions/blog'
 import { appImages, appVideo } from '@/constants/appInfo'
 import { useAppWebView } from '@/hook/useAppWebView'
+import { UnifiedBlogItem } from '@/interface/blog'
 import { motion, useScroll, useTransform, Variants } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 
 import SpinLoader from '@/components/loading/SpinLoader'
 
+import {
+  HeroCardSkeleton,
+  PreviewCardSkeleton,
+} from '@/components/news/components/BlogSkeletons'
 import { blogMockData } from '../News/data'
-import { blogMockDataNutrition } from '../Nutrition/data'
+import { getUnifiedBlogsNutrition } from '../Nutrition/data'
 
 const unionVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -32,10 +38,34 @@ const MediaNews = () => {
   const t = useTranslations('')
   const { isAppWebView } = useAppWebView()
 
+  const [nutritionBlogs, setNutritionBlogs] = useState<UnifiedBlogItem[]>([])
+  const [loadingNutrition, setLoadingNutrition] = useState(true)
+
+  useEffect(() => {
+    const fetchNutritionBlogs = async () => {
+      try {
+        const res = await getBlogs({
+          BlogType: 'Nutrition',
+          IsActive: true,
+          BlogStatus: 'Published',
+          PageSize: 6,
+          Page: 1,
+        })
+        const unified = getUnifiedBlogsNutrition(res?.items || [], locale)
+        setNutritionBlogs(unified)
+      } catch (err) {
+        console.error(err)
+      } finally {
+        setLoadingNutrition(false)
+      }
+    }
+    fetchNutritionBlogs()
+  }, [locale])
+
   const heroBlogNews = blogMockData[0]
-  const heroBlogNutrition = blogMockDataNutrition[0]
+  const heroBlogNutrition = nutritionBlogs[0]
   const previewBlogs = blogMockData.slice(1, 6)
-  const previewBlogsNutrition = blogMockDataNutrition.slice(1, 6)
+  const previewBlogsNutrition = nutritionBlogs.slice(1, 6)
 
   const moreRef = useRef<HTMLDivElement | null>(null)
 
@@ -304,88 +334,114 @@ const MediaNews = () => {
           </div>
           <div className="flex w-full items-center justify-center">
             <div className="blog-container flex flex-col items-center gap-4 lg:flex-row lg:gap-10">
-              <div className="hidden w-full transform-gpu duration-300 ease-out hover:scale-[1.01] lg:block lg:w-[58.4%]">
-                <Link
-                  href={buildHrefNutrition(heroBlogNutrition.slug)}
-                  className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
-                >
-                  <div className="cursor-pointer lg:h-[80%]">
-                    <Image
-                      src={appImages.friedEggs}
-                      alt={t(heroBlogNutrition.title)}
-                      className="rounded-t-[8px] object-cover"
-                    />
+              {loadingNutrition ? (
+                <>
+                  <div className="hidden w-full lg:block lg:w-[58.4%]">
+                    <HeroCardSkeleton />
                   </div>
-
-                  <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
-                    <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
-                      {t(heroBlogNutrition.title)}
-                    </h3>
-                    <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
-                      {t(heroBlogNutrition.description)}
-                    </p>
+                  <div className="flex w-full flex-col gap-6 lg:w-[41.6%]">
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
+                    <PreviewCardSkeleton />
                   </div>
-                </Link>
-              </div>
-
-              <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
-                <div className="col-span-1 block lg:hidden">
-                  <Link
-                    href={buildHrefNutrition(heroBlogNutrition.slug)}
-                    className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
-                  >
-                    <div className="cursor-pointer lg:h-[80%]">
-                      <div className="relative aspect-[16/9] w-full">
-                        <Image
-                          src={appImages.friedEggsMobile}
-                          alt={t(heroBlogNutrition.title)}
-                          className="rounded-t-[8px] object-cover"
-                          fill
-                          sizes="40vw"
-                          quality={50}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-1 flex-col rounded-b-[8px] bg-white p-4">
-                      <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
-                        {t(heroBlogNutrition.title)}
-                      </h3>
-                      <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
-                        {t(heroBlogNutrition.description)}
-                      </p>
-                    </div>
-                  </Link>
+                </>
+              ) : nutritionBlogs.length === 0 ? (
+                <div className="flex h-[300px] w-full items-center justify-center font-medium text-[#737373]">
+                  {t('header.no_blogs') || 'Không có bài viết nào.'}
                 </div>
-                {previewBlogsNutrition.map((blog) => (
-                  <Link
-                    key={blog.id}
-                    href={buildHrefNutrition(blog.slug)}
-                    className="block w-full"
-                  >
-                    <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
-                      <div className="relative aspect-[16/9] w-full lg:w-[46%]">
-                        <Image
-                          src={blog.image}
-                          alt={t(blog.title)}
-                          fill
-                          sizes="40vw"
-                          className="object-cover"
-                        />
-                      </div>
+              ) : (
+                <>
+                  {heroBlogNutrition && (
+                    <div className="hidden w-full transform-gpu duration-300 ease-out hover:scale-[1.01] lg:block lg:w-[58.4%]">
+                      <Link
+                        href={buildHrefNutrition(heroBlogNutrition.slug)}
+                        className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
+                      >
+                        <div className="relative aspect-square w-full cursor-pointer lg:h-[80%]">
+                          <Image
+                            src={heroBlogNutrition.image}
+                            alt={heroBlogNutrition.title}
+                            className="rounded-t-[8px] object-cover"
+                            fill
+                          />
+                        </div>
 
-                      <div className="w-full p-4 lg:w-[54%]">
-                        <h3 className="ttext-sm truncate font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
-                          {t(blog.title)}
-                        </h3>
-                        <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
-                          {t(blog.description)}
-                        </p>
-                      </div>
+                        <div className="flex flex-1 flex-col gap-1 rounded-b-[8px] bg-white p-4">
+                          <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] hover:text-[#EB5E25] lg:text-2xl lg:leading-8">
+                            {heroBlogNutrition.title}
+                          </h3>
+                          <p className="text-xs font-normal leading-4 text-[#737373] lg:text-sm lg:leading-5">
+                            {heroBlogNutrition.description}
+                          </p>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
-                ))}
-              </div>
+                  )}
+
+                  <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 lg:flex lg:w-[41.6%] lg:flex-col lg:gap-6">
+                    {heroBlogNutrition && (
+                      <div className="col-span-1 block lg:hidden">
+                        <Link
+                          href={buildHrefNutrition(heroBlogNutrition.slug)}
+                          className="flex flex-col rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[736px]"
+                        >
+                          <div className="cursor-pointer lg:h-[80%]">
+                            <div className="relative aspect-[16/9] w-full">
+                              <Image
+                                src={heroBlogNutrition.image}
+                                alt={heroBlogNutrition.title}
+                                className="rounded-t-[8px] object-cover"
+                                fill
+                                sizes="40vw"
+                                quality={50}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex flex-1 flex-col rounded-b-[8px] bg-white p-4">
+                            <h3 className="line-clamp-1 cursor-pointer text-sm font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8">
+                              {heroBlogNutrition.title}
+                            </h3>
+                            <p className="line-clamp-4 text-xs leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5 lg:line-clamp-4">
+                              {heroBlogNutrition.description}
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    )}
+                    {previewBlogsNutrition.map((blog) => (
+                      <Link
+                        key={blog.id}
+                        href={buildHrefNutrition(blog.slug)}
+                        className="block w-full"
+                      >
+                        <div className="flex w-full flex-col overflow-hidden rounded-[8px] border border-[#DEE4ED] shadow-lg lg:h-[128px] lg:transform-gpu lg:flex-row lg:transition-all lg:duration-300 lg:ease-out lg:hover:scale-[1.03] lg:hover:shadow-lg">
+                          <div className="relative aspect-[16/9] w-full lg:w-[46%]">
+                            <Image
+                              src={blog.image}
+                              alt={blog.title}
+                              fill
+                              sizes="40vw"
+                              className="object-cover"
+                            />
+                          </div>
+
+                          <div className="w-full p-4 lg:w-[54%]">
+                            <h3 className="ttext-sm truncate font-bold leading-5 text-[#0A0A0A] md:text-xl md:leading-8 lg:text-sm lg:leading-5 lg:hover:text-[#EB5E25]">
+                              {blog.title}
+                            </h3>
+                            <p className="y-1 line-clamp-2 text-xs font-normal leading-4 text-[#737373] xs:line-clamp-3 md:text-sm md:leading-5">
+                              {blog.description}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

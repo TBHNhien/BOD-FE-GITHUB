@@ -34,14 +34,21 @@ export function middleware(request: NextRequest) {
 
   const isLocalePage =
     pathname === "/about" ||
+    pathname.startsWith("/about/") ||
     pathname.startsWith("/vi/about") ||
     pathname.startsWith("/en/about") ||
     pathname === "/media-news" ||
+    pathname.startsWith("/media-news/") ||
     pathname === "/news" ||
+    pathname.startsWith("/news/") ||
     pathname.startsWith("/vi/media-news") ||
     pathname.startsWith("/vi/news") ||
     pathname.startsWith("/en/news") ||
-    pathname.startsWith("/en/media-news");
+    pathname.startsWith("/en/media-news") ||
+    pathname === "/nutrition" ||
+    pathname.startsWith("/nutrition/") ||
+    pathname.startsWith("/vi/nutrition") ||
+    pathname.startsWith("/en/nutrition");
 
   if (!isLocalePage) {
     return NextResponse.next();

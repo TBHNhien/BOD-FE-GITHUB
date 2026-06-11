@@ -9,6 +9,7 @@ import { CartStorage } from '@/interface/cart';
 import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
 import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
+import { BlogItem } from '@/views/News/data';
 import { User } from '@/interface/auth';
 import { SSO_PROVIDERS } from '@/redux/store/slices/auth/type';
 
@@ -36,6 +37,13 @@ export const formatDate = (dateString: string) => {
   const date = new Date(dateString);
 
   return date.toLocaleDateString('vi-VN');
+};
+
+export const getBlogImageUrl = (url?: string, fallbackUrl: string = ''): string => {
+  if (!url) return fallbackUrl;
+  return url.startsWith('http') || url.startsWith('/')
+    ? url
+    : `${process.env.NEXT_PUBLIC_FILE_URL || ''}/${url}`;
 };
 
 export const formatTime = (dateString?: string) => {

@@ -4763,7 +4763,9 @@
     }
   },
   "common": {
-    "back_button": "Return to the list of articles"
+    "back_button": "Return to the list of articles",
+    "view_all": "View all",
+    "related_posts": "Related articles"
   },
   "months": {
     "m1": "January",
