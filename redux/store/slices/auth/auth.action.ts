@@ -54,7 +54,7 @@ export const loginUser = (data) => {
             return true;
         } catch(e) {             
             let errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
-            if (e?.errorCode === ERROR_CODE.FORBIDDEN) {
+            if (e?.errorCode === ERROR_CODE.FORBIDDEN || e?.errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
                 errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa';
             } else if (e?.errorCode === ERROR_CODE.NOT_FOUND) {
                 errorMsg = 'Số điện thoại chưa được đăng ký';
@@ -122,7 +122,11 @@ export const sendOtp = (phone: string, purpose: string = "Register") => {
                 dispatch(setOtpSuccess())
                 return response.data
             } catch (error: any) {
-                const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+                const errorCode =  error?.errorCode
+                let errorMsg = "Không thể gửi mã OTP"
+                if (errorCode === ERROR_CODE.PHONE_EXISTS) {
+                    errorMsg = "Số điện thoại đã được đăng ký. Vui lòng đăng nhập hoặc sử dụng số khác."
+                }
                 dispatch(setAuthFail(errorMsg))
                 return Promise.reject(errorMsg)
             }

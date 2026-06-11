@@ -15,6 +15,7 @@ import RegisterPhoneStep from "./Register/RegisterPhoneStep"
 import { showCustomToast } from "../toast/CustomToast"
 import { AUTH_PURPOSE } from "@/constants/auth"
 
+
 interface Props {
   isOpen: boolean
   onSwitchLogin: (phone?: string) => void
@@ -58,8 +59,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, h
         dispatch(openLogin())
       }
     } catch (error: any) {
-      const errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
-      setPhoneError(errorMsg)
+      setPhoneError(error)
       setStep("phone")
     }
   }
