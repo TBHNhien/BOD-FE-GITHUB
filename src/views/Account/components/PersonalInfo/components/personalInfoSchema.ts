@@ -21,7 +21,7 @@ export const personalInfoSchema = z.object({
       return age >= 16
     }, 'Bạn phải đủ 16 tuổi.'),
   phone: z.string(),
-  email: z.string().email('Email không hợp lệ.'),
+  email: z.string().email('Email không hợp lệ.').optional().or(z.literal('')),
   password: z.string(),
 })
 

@@ -10,6 +10,8 @@ import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
 import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
 import { BlogItem } from '@/views/News/data';
+import { User } from '@/interface/auth';
+import { SSO_PROVIDERS } from '@/redux/store/slices/auth/type';
 
 export function infoTotalTable(
   page: number,
@@ -807,4 +809,15 @@ export const getImageUrl = (url?: string | null) => {
   }
   const baseUrl = process.env.NEXT_PUBLIC_FILE_URL || "";
   return `${baseUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`;
+};
+
+export const checkIsGoogleUser = (user?: User | null): boolean => {
+  if (!user) return false
+  const isGoogleSSO = user.ssoProviders?.some(
+    (provider) => provider.toLowerCase() === SSO_PROVIDERS.GOOGLE
+  )
+  const isGoogleOAuth = user.userOAuths?.some(
+    (provider) => provider.toLowerCase() === SSO_PROVIDERS.GOOGLE
+  )
+  return !!(isGoogleSSO || isGoogleOAuth)
 };

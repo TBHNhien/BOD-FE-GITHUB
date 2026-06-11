@@ -4,6 +4,7 @@ export interface UpdateProfilePayload {
   avatar?: string | null,
   dateOfBirth?: string | null,
   sex?: boolean | null,
+  phone?: string | null,
 }
 
 export interface ChangePasswordPayload {
