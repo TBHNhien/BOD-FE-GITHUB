@@ -1,13 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
-import { RootState } from '@/redux/store/store'
-import { useLocale, useTranslations } from 'next-intl'
-import { useSelector, useDispatch } from 'react-redux'
-import { useRouter } from 'next/navigation'
 import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
 import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
+import { RootState } from '@/redux/store/store'
+import { useLocale, useTranslations } from 'next-intl'
+import { useDispatch, useSelector } from 'react-redux'
 
 import viMessages from '../../../messages/vi.json'
 
@@ -28,11 +27,12 @@ const Footer = () => {
       e.stopPropagation()
       e.nativeEvent.stopImmediatePropagation()
       if (isPhoneConfirmed) {
-        const destination = isCollaborator === 'Pending'
-          ? '/affiliate-program/congratulations'
-          : isCollaborator === 'Inactive'
-            ? '/affiliate'
-            : '/affiliate-program/register'
+        const destination =
+          isCollaborator === 'Pending'
+            ? '/affiliate-program/congratulations'
+            : isCollaborator === 'Inactive'
+              ? '/affiliate'
+              : '/affiliate-program/register'
         router.push(destination)
       } else {
         dispatch(openVerifyPhone())
@@ -121,7 +121,7 @@ const Footer = () => {
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
-                href={`/${currentLocale}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
+                href={`/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
               >
                 {getTranslation('standards')}
               </Link>
