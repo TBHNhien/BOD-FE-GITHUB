@@ -127,8 +127,8 @@ export const sendOtp = (phone: string, purpose: string = "Register") => {
             } catch (error: any) {
                 const errorCode =  error?.errorCode
                 let errorMsg = "Không thể gửi mã OTP"
-                if (errorCode === ERROR_CODE.PHONE_EXISTS) {
-                    errorMsg = "Số điện thoại đã được đăng ký. Vui lòng đăng nhập hoặc sử dụng số khác."
+                if (errorCode === ERROR_CODE.AUTH_PHONE_ALREADY_EXISTS) {
+                    errorMsg = "Số điện thoại đã được đăng ký. Vui lòng sử dụng số điện thoại khác."
                 }
                 dispatch(setAuthFail(errorMsg))
                 return Promise.reject(errorMsg)
