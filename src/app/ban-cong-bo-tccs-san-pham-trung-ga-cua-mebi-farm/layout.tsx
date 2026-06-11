@@ -1,7 +1,8 @@
 'use client'
+
 import { useSearchParams } from 'next/navigation'
-import AboutHeader from '@/components/layout/aboutHeader'
-import Footer from '@/components/layout/footer'
+
+import HeaderNavigationWrapper from '@/components/HeaderNavigationWrapper'
 import PageContainer from '@/components/layout/page-container'
 import { usePreventInspect } from '@/hook/usePreventInspect'
 
@@ -18,13 +19,12 @@ export default function MainLayout({
   const isAppWebView = fromApp && (platform === 'android' || platform === 'ios')
   usePreventInspect()
   return (
-    <div className="min-h-screen flex flex-col">
-      {!isAppWebView && <AboutHeader />}
-      <main className="w-full flex-1">
-        <PageContainer>{children}</PageContainer>
-      </main>
-
-      {!isAppWebView && <Footer />}
+    <div className="flex min-h-screen flex-col">
+      <HeaderNavigationWrapper>
+        <main className="w-full flex-1">
+          <PageContainer>{children}</PageContainer>
+        </main>
+      </HeaderNavigationWrapper>
     </div>
   )
 }

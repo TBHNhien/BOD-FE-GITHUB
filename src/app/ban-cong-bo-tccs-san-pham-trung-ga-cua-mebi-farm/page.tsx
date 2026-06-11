@@ -1,9 +1,10 @@
-import { siteConfig } from '@/config/site'
-import ProductAnnouncement from '@/views/ProductAnnouncement/ProductAnnouncement'
 import type { Metadata } from 'next'
+import ProductAnnouncement from '@/views/ProductAnnouncement/ProductAnnouncement'
+
+import { siteConfig } from '@/config/site'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pageUrl = `${siteConfig.url.base}/privacy-policy`
+  const pageUrl = `${siteConfig.url.base}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`
   const title = 'Bản công bố sản phẩm | MebiFarm'
   const description = 'Bản công bố sản phẩm của MebiFarm.'
   return {
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     robots: {
-      index: false, 
+      index: false,
       follow: true,
     },
 
