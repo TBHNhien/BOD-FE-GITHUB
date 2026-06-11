@@ -12,6 +12,7 @@ import InvalidPaymentPage from './components/InvalidPaymentPage'
 import TokenExpiredPage from './components/TokenExpiredPage'
 import { clearBuyNowItem, clearCart } from '@/redux/store/slices/cart/cat.reducer'
 import { RemoveCart, RemoveCartByNow } from '@/lib/helper'
+import { usePreventInspect } from '@/hook/usePreventInspect'
 
 export default function PaymentQR() {
   const router = useRouter()
@@ -20,6 +21,7 @@ export default function PaymentQR() {
   const basketId = useSelector((state: RootState) => state.cart.basketId);
   const dispatch = useDispatch<AppDispatch>()
 
+  usePreventInspect();
   useEffect(() => {
     if(user && basketId){
       dispatch(clearCart());
