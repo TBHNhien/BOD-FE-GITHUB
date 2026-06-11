@@ -3,6 +3,7 @@ import { useSearchParams } from 'next/navigation'
 import AboutHeader from '@/components/layout/aboutHeader'
 import Footer from '@/components/layout/footer'
 import PageContainer from '@/components/layout/page-container'
+import { usePreventInspect } from '@/hook/usePreventInspect'
 
 export default function MainLayout({
   children,
@@ -15,7 +16,7 @@ export default function MainLayout({
   const platform = searchParams.get('platform')
 
   const isAppWebView = fromApp && (platform === 'android' || platform === 'ios')
-
+  usePreventInspect()
   return (
     <div className="min-h-screen flex flex-col">
       {!isAppWebView && <AboutHeader />}
