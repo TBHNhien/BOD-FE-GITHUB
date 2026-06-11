@@ -20,8 +20,6 @@ import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
-import VerifyPhoneModal from "@/components/auth/VerifyPhoneModal";
-import { useRequirePhoneConfirm } from "@/hook/useRequirePhoneConfirm";
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -63,7 +61,6 @@ export default function AddressModal(props: Props) {
     console.log(editingAddress)
     const dispatch = useDispatch<AppDispatch>();
     const user = useSelector((state: RootState) => state.auth.user);
-    const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm();
     const defaultAddress = isAuth && !editingAddress;
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [isSubmit, setIsSubmit] = useState(false);
@@ -301,13 +298,7 @@ export default function AddressModal(props: Props) {
     };
 
     const handleSaveAddress = () => {
-        if (isAuth) {
-            checkPhoneConfirmed(() => {
-                form.handleSubmit(onSubmit)();
-            });
-        } else {
-            form.handleSubmit(onSubmit)();
-        }
+        form.handleSubmit(onSubmit)();
     };
 
     return (
@@ -763,16 +754,7 @@ export default function AddressModal(props: Props) {
                     </motion.div>
                 </>
             )}
-            {isRegisterOpen && (
-                <VerifyPhoneModal
-                    isOpen={isRegisterOpen}
-                    onClose={() => setIsRegisterOpen(false)}
-                    onSwitchLogin={(phoneVal) => {
-                        setIsRegisterOpen(false)
-                        dispatch(openLogin(phoneVal))
-                    }}
-                />
-            )}
+
         </AnimatePresence>
     );
 }

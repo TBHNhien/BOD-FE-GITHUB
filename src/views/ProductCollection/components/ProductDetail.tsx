@@ -14,6 +14,8 @@ import {
   updateCartItemQuantityAsync,
   updateGiftSelectionAsync,
 } from '@/redux/store/slices/cart/cart.action'
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
 import { AppDispatch, RootState } from '@/redux/store/store'
 import { motion } from 'framer-motion'
 import { Calendar, Tags } from 'lucide-react'
@@ -50,6 +52,7 @@ export default function ProductDetail(props: Props) {
   const { data, productList = [] } = props;
   const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
+  const isPhoneConfirmed = usePhoneConfirmed()
 
   const imageRef = useRef<HTMLImageElement | null>(null)
   const giftLoadingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -214,6 +217,11 @@ export default function ProductDetail(props: Props) {
   const handleBuyNow = useCallback(async () => {
     if (!selectedProduct || selectedProduct.stockQuantity <= 0) return
 
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone())
+      return
+    }
+
     try {
       setIsBuyNow(true)
 
@@ -237,7 +245,7 @@ export default function ProductDetail(props: Props) {
     } finally {
       setIsBuyNow(false)
     }
-  }, [dispatch, router, selectedProduct, quantity, data.id, syncGiftSelectionIfNeeded])
+  }, [dispatch, router, selectedProduct, quantity, data.id, syncGiftSelectionIfNeeded, isPhoneConfirmed])
 
   const notes = data?.specifications?.reduce((acc: string[], spec: any) => {
     spec.operations?.forEach((op: any) => {

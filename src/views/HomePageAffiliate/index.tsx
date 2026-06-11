@@ -16,12 +16,21 @@ import { AffiliateFormValues } from './types/types';
 import { registerCollaborators } from '@/redux/store/slices/auth/auth.action';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 
 export default function AffiliateMain() {
   const user: User = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+  const isPhoneConfirmed = usePhoneConfirmed();
+
+  useEffect(() => {
+    if (user && !isPhoneConfirmed) {
+      dispatch(openVerifyPhone());
+    }
+  }, [isPhoneConfirmed, user, dispatch]);
   useEffect(() => {
     setCrumb({
       name: "Tiếp thị liên kết",
@@ -53,6 +62,11 @@ export default function AffiliateMain() {
   }, [user, methods]);
 
   const onSubmit = async(data: AffiliateFormValues) => {
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone());
+      return;
+    }
+
     try {
       const submitData = {
         ...data,

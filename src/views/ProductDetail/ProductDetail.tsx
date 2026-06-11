@@ -4,13 +4,14 @@ import Breadcrumb from '@/components/layout/breadcrumb';
 import ProductGallery from '@/components/productGallery/ProductGallery';
 import ProductCard from '@/components/products/ProductCard';
 import { ProductDetailInterface, ProductInterface } from '@/interface/product';
-import { openLogin } from '@/redux/store/slices/auth/authModal.reducer';
+import { openLogin, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
 import ProductInfo from './Components/ProductInfo';
 import { animateFlyToCart } from '@/lib/helper';
 import { showCustomToast } from '@/components/toast/CustomToast';
@@ -35,6 +36,7 @@ const ProductDetail = (props: Props) => {
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
+    const isPhoneConfirmed = usePhoneConfirmed();
     const PAGE_SIZE = 12;
 
     const [relatedProducts, setRelatedProducts] = useState<ProductInterface[]>([]);
@@ -184,6 +186,11 @@ const ProductDetail = (props: Props) => {
     ]);
 
     const handleBuyNow = useCallback(async (id: number, quantity: number) => {
+        if (!isPhoneConfirmed) {
+            dispatch(openVerifyPhone());
+            return;
+        }
+
         try {
             setIsBuyNow(true);
             setShowPageLoader(true);
@@ -199,7 +206,7 @@ const ProductDetail = (props: Props) => {
             setIsBuyNow(false);
             setShowPageLoader(false);
         }
-    }, [auth, dispatch, router, data]);
+    }, [auth, dispatch, router, data, isPhoneConfirmed]);
 
     // const handleSeeMore = useCallback(async () => {
     //     if (loading || !hasMore) 

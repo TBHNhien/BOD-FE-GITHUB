@@ -4,11 +4,17 @@ import { usePathname } from 'next/navigation'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
 import { useLocale, useTranslations } from 'next-intl'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { useRouter } from 'next/navigation'
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
 
 import viMessages from '../../../messages/vi.json'
 
 const Footer = () => {
+  const router = useRouter()
+  const dispatch = useDispatch()
+  const isPhoneConfirmed = usePhoneConfirmed()
   const locale = useLocale()
   const pathname = usePathname()
   const auth = useSelector((state: RootState) => state.auth.user)
@@ -16,6 +22,23 @@ const Footer = () => {
     (state: RootState) => state.auth.affiliate.status
   )
 
+  const handleAffiliateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (auth) {
+      e.preventDefault()
+      e.stopPropagation()
+      e.nativeEvent.stopImmediatePropagation()
+      if (isPhoneConfirmed) {
+        const destination = isCollaborator === 'Pending'
+          ? '/affiliate-program/congratulations'
+          : isCollaborator === 'Inactive'
+            ? '/affiliate'
+            : '/affiliate-program/register'
+        router.push(destination)
+      } else {
+        dispatch(openVerifyPhone())
+      }
+    }
+  }
   const isStaticPage =
     pathname.startsWith('/en/') ||
     pathname.startsWith('/vi/') ||
@@ -113,6 +136,7 @@ const Footer = () => {
                         ? '/affiliate'
                         : '/affiliate-program/register'
                 }
+                onClick={handleAffiliateClick}
               >
                 {getTranslation('affiliate')}
               </Link>

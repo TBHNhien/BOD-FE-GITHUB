@@ -20,16 +20,16 @@ import { useSearchParams } from 'next/navigation'
 import RecurringOrderDetail from './components/RecurringOrderDetail'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
 import { createRecurringOrder, getTaxInfo } from './services/recurringOrder.service'
 import VerifyPhoneModal from '@/components/auth/VerifyPhoneModal'
-import { useRequirePhoneConfirm } from '@/hook/useRequirePhoneConfirm'
 import { useDispatch } from 'react-redux'
-import { openLogin } from '@/redux/store/slices/auth/authModal.reducer'
+import { openLogin, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
 
 const RecurringOrders = () => {
   const searchParams = useSearchParams();
   const dispatch = useDispatch()
-  const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm()
+  const isPhoneConfirmed = usePhoneConfirmed()
   const [isOpenCreateModal, setIsOpenCreateModal] = useState(false)
   const [loading, setLoading] = useState(false)
   const [loadingProducts, setLoadingProducts] = useState(false)
@@ -166,12 +166,14 @@ const RecurringOrders = () => {
   }, [listItem])
 
   const handleOpenCreateModal = () => {
-    checkPhoneConfirmed(() => {
-      if (productList.length === 0) {
-        setLoadingProducts(true)
-      }
-      setIsOpenCreateModal(true)
-    })
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone())
+      return
+    }
+    if (productList.length === 0) {
+      setLoadingProducts(true)
+    }
+    setIsOpenCreateModal(true)
   }
 
   const handleLoadMore = () => {
@@ -486,16 +488,6 @@ const RecurringOrders = () => {
         selectedMethod={selectedTransport}
         onSelect={handleSelectTransport}
       />
-      {isRegisterOpen && (
-        <VerifyPhoneModal
-          isOpen={isRegisterOpen}
-          onClose={() => setIsRegisterOpen(false)}
-          onSwitchLogin={(phoneVal) => {
-            setIsRegisterOpen(false)
-            dispatch(openLogin(phoneVal))
-          }}
-        />
-      )}
     </>
   )
 }

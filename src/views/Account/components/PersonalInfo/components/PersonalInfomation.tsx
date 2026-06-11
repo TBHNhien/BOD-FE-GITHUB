@@ -39,6 +39,7 @@ import { cn } from '@/lib/utils'
 import { openChangePassword, openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer'
 import { updateInformation } from '@/redux/store/slices/auth/authSlice.reducer'
 import { RootState } from '@/redux/store/store'
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format, isValid, parse } from 'date-fns'
 import { vi } from 'date-fns/locale'
@@ -72,6 +73,7 @@ const MIN_BIRTH_DATE = new Date('1900-01-01')
 const PersonalInformation = () => {
   const dispatch = useDispatch()
   const auth: User = useSelector((state: RootState) => state.auth.user)
+  const isPhoneConfirmed = usePhoneConfirmed()
   
   const isGoogleUser = useMemo(() => checkIsGoogleUser(auth), [auth])
   
@@ -167,6 +169,10 @@ const PersonalInformation = () => {
 
   const onSubmit = useCallback(
     async (data: PersonalInfoForm) => {
+      if (!isPhoneConfirmed) {
+        dispatch(openVerifyPhone())
+        return
+      }
       try {
         const payload: UpdateProfilePayload = {
           avatar: data.avatarUrl,
@@ -208,7 +214,7 @@ const PersonalInformation = () => {
         })
       }
     },
-    [auth?.defaultAddress, auth?.defaultPaymentMethod, dispatch, form, getErrorMessage]
+    [auth?.defaultAddress, auth?.defaultPaymentMethod, dispatch, form, getErrorMessage, isPhoneConfirmed]
   )
 
   const avatarSrc = previewAvatar || auth?.avatar || appImages.userDefault.src

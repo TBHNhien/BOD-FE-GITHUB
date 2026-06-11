@@ -26,10 +26,13 @@ import { clearBuyNowItem } from '@/redux/store/slices/cart/cat.reducer';
 import { getDeliveryMethods } from '@/actions/common';
 import { getDefaultTransport } from '@/constants/order';
 import { groupCartItemsByPromotion } from './cartItem.helper';
+import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
+import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
 
 const Cart = () => {
   const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
   const dispatch = useDispatch<AppDispatch>()
+  const isPhoneConfirmed = usePhoneConfirmed()
   useEffect(() => {
     setCrumb({
       name: "Giỏ hàng",
@@ -118,6 +121,11 @@ const Cart = () => {
   };
 
   const handleCheckout = async () => {
+    if (!isPhoneConfirmed) {
+      dispatch(openVerifyPhone());
+      return;
+    }
+
     const outOfStockItem = data?.products?.find((item: any) => {
       return item?.stockQuantity <= 0 || item?.isOutOfStock || item?.outOfStock;
     });

@@ -17,7 +17,7 @@ import { closeAuthModal } from "@/redux/store/slices/auth/authModal.reducer";
 import { AppDispatch, RootState, store } from "@/redux/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { Eye, EyeOff, XCircle } from "lucide-react";
+import { Eye, EyeOff, XCircle, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -26,6 +26,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { z } from "zod";
 import { Button } from "../ui/button";
 import { signIn } from "next-auth/react";
+import { SSO_PROVIDERS } from "@/redux/store/slices/auth/type";
 
 const loginSchema = z.object({
   phone: z
@@ -46,6 +47,8 @@ interface Props {
 export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitchForgotPassword }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false)
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
+  const [isFacebookLoading, setIsFacebookLoading] = useState(false)
   const [msgError, setMsgError] = useState("");
   const dispatch = useDispatch<AppDispatch>();
   const tempPhone = useSelector((state: RootState) => state.authModal.tempPhone);
@@ -60,6 +63,26 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
   });
   const phone = form.watch("phone");
   const password = form.watch("password");
+
+  const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true)
+    try {
+      await signIn(SSO_PROVIDERS.GOOGLE)
+    } catch (error) {
+      console.error(error)
+      setIsGoogleLoading(false)
+    }
+  }
+
+  const handleFacebookSignIn = async () => {
+    setIsFacebookLoading(true)
+    try {
+      await signIn(SSO_PROVIDERS.FACEBOOK)
+    } catch (error) {
+      console.error(error)
+      setIsFacebookLoading(false)
+    }
+  }
 
   const onSubmit = async (data: LoginFormData) => {
     setIsLoading(true)
@@ -96,6 +119,8 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
       if (!isOpen) {
         form.reset()
         setMsgError("")
+        setIsGoogleLoading(false)
+        setIsFacebookLoading(false)
       }else {
         if (tempPhone) {
           form.setValue("phone", tempPhone)
@@ -280,19 +305,41 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full h-10 border-[#E5E5E5]  font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4]"
-                  onClick={() => signIn("google")}
+                  disabled={isLoading || isGoogleLoading || isFacebookLoading}
+                  className="w-full h-10 border-[#E5E5E5] font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4] flex items-center justify-center"
+                  onClick={handleGoogleSignIn}
                 >
-                  <Image src={appImages.iconLoginGoogle} alt="Google" width={24} height={24} className="mr-2" />
+                  {isGoogleLoading ? (
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#EB5E25]" />
+                  ) : (
+                    <Image
+                      src={appImages.iconLoginGoogle}
+                      alt="Google"
+                      width={24}
+                      height={24}
+                      className="mr-2"
+                    />
+                  )}
                   Google
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full h-10 border-[#E5E5E5]  font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4]"
-                  onClick={() => signIn("facebook")}
+                  disabled={isLoading || isGoogleLoading || isFacebookLoading}
+                  className="w-full h-10 border-[#E5E5E5] font-medium cursor-pointer hover:bg-transparent hover:text-[#0A0A0A] hover:border-[#D4D4D4] flex items-center justify-center"
+                  onClick={handleFacebookSignIn}
                 >
-                  <Image src={appImages.iconLoginFacebook} alt="Facebook" width={24} height={24} className="mr-2" />
+                  {isFacebookLoading ? (
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#EB5E25]" />
+                  ) : (
+                    <Image
+                      src={appImages.iconLoginFacebook}
+                      alt="Facebook"
+                      width={24}
+                      height={24}
+                      className="mr-2"
+                    />
+                  )}
                   Facebook
                 </Button>
               </div>
