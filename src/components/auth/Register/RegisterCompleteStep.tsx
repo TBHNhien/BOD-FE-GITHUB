@@ -115,7 +115,7 @@ export default function RegisterCompleteStep({
                                 <div className="relative">
                                     <div className="absolute left-3 top-3.5 h-4 w-4 z-10">
                                         <Image
-                                            src={appImages.iconMailSignIn}
+                                            src={appImages.iconUser}
                                             alt="icon-phone"
                                         />
                                     </div>
