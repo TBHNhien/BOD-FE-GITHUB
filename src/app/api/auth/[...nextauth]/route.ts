@@ -39,7 +39,8 @@ const authOptions: AuthOptions = {
     }),
   ],
   pages: {
-    signIn: "/auth/signin",
+    signIn: "/",
+    error: "/",
   },
   session: {
     strategy: "jwt", 
