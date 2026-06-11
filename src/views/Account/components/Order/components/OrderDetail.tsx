@@ -254,7 +254,7 @@ const OrderDetail = (props: Props) => {
                                     alt='icon-calendar'
                                 />
                             </div>
-                            <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping.createdTime)}</span>
+                            <span className='text-lg font-normal text-[#737373]'>{formatDate(order.shipping?.createdTime || order.createdTime)}</span>
                         </div>
                         <span className='text-[#D4D4D8] hidden md:block md:order-2'>|</span>
                         <div className='flex items-center gap-2 order-1 md:order-3 mt-3 md:mt-0'>
@@ -308,7 +308,7 @@ const OrderDetail = (props: Props) => {
                 <div className='w-full p-4'>
                     <OrderTimeline
                         status={mapOrderStatus(order.status)}
-                        createdTime={order.shipping.createdTime}
+                        createdTime={order.shipping?.createdTime || order.createdTime}
                         histories={order?.histories || []}
                     />
                 </div>
@@ -328,6 +328,7 @@ const OrderDetail = (props: Props) => {
                     )
                 }
 
+                {order.shipping && (
                 <div className='w-full p-4 pb-0'>
                     <div
                         className='w-full border border-[#E5E5E5] rounded-[12px] p-4 md:p-5 flex flex-col justify-start gap-3'
@@ -355,13 +356,14 @@ const OrderDetail = (props: Props) => {
                         )}
                     </div>
                 </div>
+                )}
 
                 <div className='w-full flex flex-col md:flex-row items-stretch gap-4 p-4 justify-between'>
                     <div className='w-full gap-3 md:w-[50%] flex-1 rounded-[12px] p-4 md:p-5 flex flex-col justify-start border border-[#E5E5E5]'>
                         <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thông tin khách hàng</h3>
-                        <CustomerInfoItem icon={appImages.userCart} text={order.shipping.fullName} />
-                        <CustomerInfoItem icon={appImages.phoneCart} text={formatPhoneNumber(order.shipping.phone)} />
-                        <CustomerInfoItem icon={appImages.mapCart} text={order.shipping.address} />
+                        <CustomerInfoItem icon={appImages.userCart} text={order.shipping?.fullName || order.customer?.fullName || ''} />
+                        <CustomerInfoItem icon={appImages.phoneCart} text={formatPhoneNumber(order.shipping?.phone || order.customer?.phone || '')} />
+                        <CustomerInfoItem icon={appImages.mapCart} text={order.shipping?.address || order.customer?.address || ''} />
                     </div>
                     <div className='w-full md:w-[50%] flex-1 rounded-[12px] p-4 md:p-5 flex flex-col gap-3 border border-[#E5E5E5]'>
                         <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thanh toán</h3>
