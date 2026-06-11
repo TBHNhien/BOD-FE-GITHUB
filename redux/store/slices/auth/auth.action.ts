@@ -55,9 +55,9 @@ export const loginUser = (data) => {
         } catch(e) {             
             let errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
             if (e?.errorCode === ERROR_CODE.FORBIDDEN || e?.errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
-                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa';
+                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa.';
             } else if (e?.errorCode === ERROR_CODE.NOT_FOUND) {
-                errorMsg = 'Số điện thoại chưa được đăng ký';
+                errorMsg = 'Số điện thoại chưa được đăng ký.';
             }            
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
@@ -92,7 +92,10 @@ export const loginSSO = (data: { provider: string; accessToken?: string; idToken
             
             return true;
         } catch(e: any) {             
-            const errorMsg = e?.message || 'Đăng nhập SSO thất bại!';
+            let errorMsg = 'Đăng nhập thất bại!';
+            if (e?.errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
+                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa.';
+            }
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
