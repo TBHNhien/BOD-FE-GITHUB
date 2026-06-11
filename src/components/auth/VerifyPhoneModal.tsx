@@ -104,7 +104,7 @@ export default function VerifyPhoneModal({
       const errorCode = error?.errorCode || error?.response?.data?.errorCode
       let errorMsg = ""
       if (errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
-        errorMsg = "Tài khoản của này đã bị vô hiệu hóa"
+        errorMsg = "Tài khoản của bạn đã bị vô hiệu hóa."
       } else {
         errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
       }
