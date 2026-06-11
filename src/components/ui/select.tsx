@@ -122,6 +122,7 @@ const SelectContent = React.forwardRef<
   </SelectPrimitive.Portal>
 ))
 SelectContent.displayName = SelectPrimitive.Content.displayName
+const SelectViewport = SelectPrimitive.Viewport
 
 const SelectLabel = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Label>,
@@ -176,6 +177,7 @@ export {
   SelectValue,
   SelectTrigger,
   SelectContent,
+  SelectViewport,
   SelectLabel,
   SelectItem,
   SelectSeparator,

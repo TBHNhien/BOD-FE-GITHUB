@@ -20,7 +20,7 @@ type CartGift = GiftProduct | BonusItems
 
 interface Props {
   item: CartProduct
-  onQuantityChange: (id: number, quantity: number) => void
+  onQuantityChange?: (id: number, quantity: number) => void
   onChangeGiftSelection?: (productId: number, selectedGiftIds: number[]) => void
   onDelete?: (id: number) => void
   showQuantity?: boolean
@@ -50,6 +50,7 @@ export default function ProductItem(props: Props) {
   }, [item, isCheckoutPage])
 
   const isPromo = isPromotionCartItem(item, gifts)
+  const shouldShowPromotionHeader = item.showPromotionGroup === true && isPromo
   const promotionSlug = getPromotionSlug(item)
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export default function ProductItem(props: Props) {
   }, [gifts, item.id])
 
   const handleQuantityChange = (quantity: number) => {
-    onQuantityChange(item.id, quantity)
+    onQuantityChange?.(item.id, quantity)
   }
 
   const handleToggleGift = (gift: CartGift) => {
@@ -161,6 +162,14 @@ export default function ProductItem(props: Props) {
   if (hidePromotionHeader) {
     return (
       <div className="flex flex-col gap-4">
+        {productContent}
+      </div>
+    )
+  }
+
+  if (!shouldShowPromotionHeader) {
+    return (
+      <div className="flex flex-col gap-4 border-b border-[#E5E5E5] py-4 first:pt-0 last:border-b-0 last:pb-0">
         {productContent}
       </div>
     )

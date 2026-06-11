@@ -1,14 +1,41 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { APP_LINKS, appImages } from '@/constants/appInfo'
 import { RootState } from '@/redux/store/store'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSelector } from 'react-redux'
 
+import viMessages from '../../../messages/vi.json'
+
 const Footer = () => {
+  const locale = useLocale()
+  const pathname = usePathname()
   const auth = useSelector((state: RootState) => state.auth.user)
   const isCollaborator = useSelector(
     (state: RootState) => state.auth.affiliate.status
   )
+
+  const isStaticPage =
+    pathname.startsWith('/en/') ||
+    pathname.startsWith('/vi/') ||
+    [
+      '/about',
+      '/media-news',
+      '/news',
+      '/nutrition',
+      '/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm',
+    ].some((path) => pathname === path || pathname.startsWith(path + '/'))
+
+  const shouldTranslate = isStaticPage && locale === 'en'
+  const currentLocale = shouldTranslate ? 'en' : 'vi'
+  const t = useTranslations('footer')
+  const viFooter = viMessages.footer as Record<string, string>
+
+  const getTranslation = (key: string) => {
+    return shouldTranslate ? t(key) : viFooter[key]
+  }
+
   return (
     <footer className="w-full bg-[#EB5E25] text-white">
       <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col gap-3 px-3 py-10 sm:px-0 lg:items-center lg:!gap-4">
@@ -22,14 +49,14 @@ const Footer = () => {
           />
         </div>
 
-        <div className="flex w-full justify-between sm:px-4 flex-col gap-6 lg:flex-row lg:items-start lg:gap-3 xl1300:gap-6 items-start ">
+        <div className="flex w-full flex-col items-start justify-between gap-6 sm:px-4 lg:flex-row lg:items-start lg:gap-3 xl1300:gap-6 ">
           <div className="flex w-full flex-col gap-2 leading-[22px] lg:max-w-[221px]">
             <h4 className="text-sm font-bold text-white">
-              CÔNG TY CỔ PHẦN MEBI FARM
+              {getTranslation('companyName')}
             </h4>
             <div className="flex flex-col gap-1">
               <p className="text-sm font-normal text-white">
-                Địa chỉ: Thôn Hiệp Hòa, Xã Sơn Mỹ, Tỉnh Lâm Đồng
+                {getTranslation('address')}
               </p>
               <p className="text-sm font-normal text-white">
                 Hotline: <a href="tel:1900588874">1900 588 874</a>
@@ -48,26 +75,32 @@ const Footer = () => {
 
           <div className="flex min-w-[134px] max-w-max flex-col gap-2 leading-[22px] lg:items-center">
             <h4 className="text-sm font-bold uppercase text-white">
-              Thông tin chung
+              {getTranslation('generalInfo')}
             </h4>
             <div className="flex flex-col gap-1">
               <Link
                 className="inline-block text-sm font-normal text-white"
-                href="/media-news"
+                href={`/${currentLocale}/media-news`}
               >
-                Truyền thông báo chí
+                {getTranslation('mediaNews')}
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
                 href="/privacy"
               >
-                Chính sách bảo mật
+                {getTranslation('privacyPolicy')}
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
-                href="/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm"
+                href="/terms-of-service"
               >
-                Tiêu chuẩn cơ sở
+                {getTranslation('termsOfService')}
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
+                href={`/${currentLocale}/ban-cong-bo-tccs-san-pham-trung-ga-cua-mebi-farm`}
+              >
+                {getTranslation('standards')}
               </Link>
               <Link
                 className="text-sm font-normal text-white"
@@ -81,19 +114,25 @@ const Footer = () => {
                         : '/affiliate-program/register'
                 }
               >
-                Tiếp thị liên kết
+                {getTranslation('affiliate')}
+              </Link>
+              <Link
+                className="inline-block text-sm font-normal text-white"
+                href="/faq"
+              >
+                {getTranslation('faq')}
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"
                 href="/lien-he"
               >
-                Liên hệ
+                {getTranslation('contact')}
               </Link>
             </div>
           </div>
           <div className="flex min-w-[160px] max-w-max flex-col gap-2">
             <h4 className="text-sm font-bold uppercase leading-[22px]">
-              Hỗ trợ thanh toán
+              {getTranslation('paymentSupport')}
             </h4>
             <div className="flex gap-2">
               <Image src={appImages.visa} alt="visa" width={48} height={33} />
@@ -111,7 +150,7 @@ const Footer = () => {
             <div className="flex gap-4">
               <div className="order-1 hidden flex-col gap-2 lg:flex">
                 <h4 className="text-sm font-bold uppercase leading-[22px]">
-                  Tải ứng dụng của Mebi farm
+                  {getTranslation('downloadApp')}
                 </h4>
                 <div className="flex flex-col gap-2">
                   <a
@@ -155,7 +194,7 @@ const Footer = () => {
         </div>
         <div className="flex w-full flex-col gap-2 px-0 sm:px-3 lg:hidden">
           <h4 className="text-sm font-bold uppercase">
-            Tải ứng dụng của Mebi farm
+            {getTranslation('downloadApp')}
           </h4>
           <div className="flex gap-3">
             <a
@@ -200,7 +239,16 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-center justify-center gap-4 text-sm">
-          <p className="order-2 text-xs">© 2025 Allrights reserved www.mebifarm.vn</p>
+          {/* <Image
+            src={appImages.logoIndustry}
+            alt="bo-cong-thuong"
+            width={158}
+            height={45.88}
+            className="order-1 w-[150px] object-contain md:h-[45.88px] md:w-[158px]"
+          /> */}
+          <p className="order-2 text-xs">
+            © 2025 All rights reserved www.mebifarm.vn
+          </p>
         </div>
       </div>
     </footer>

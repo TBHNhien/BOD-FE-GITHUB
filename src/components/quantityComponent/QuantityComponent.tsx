@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 // import "./style.css";
 import { showCustomToast } from "../toast/CustomToast";
@@ -13,6 +13,7 @@ interface Props {
   onDecreaseAtMin?: () => void;
   disableDecreaseAtMin?: boolean;
   disabled?: boolean;
+  commitMode?: "change" | "blur";
 }
 
 export default function QuantitySelector({
@@ -23,16 +24,33 @@ export default function QuantitySelector({
   onDecreaseAtMin,
   disableDecreaseAtMin = true,
   disabled = false,
+  commitMode = "change",
 }: Props) {
+    const [draftValue, setDraftValue] = useState<string>(String(value));
+
+    useEffect(() => {
+        setDraftValue(String(value));
+    }, [value]);
+
     const clampValue = (num: number) => {
         if (Number.isNaN(num)) 
             return min;
         return Math.min(Math.max(num, min), max);
     };
 
+    const syncDraft = (nextValue: number) => {
+        setDraftValue(String(nextValue));
+    };
+
+    const commitValue = (nextValue: number) => {
+        const clampedValue = clampValue(nextValue);
+        syncDraft(clampedValue);
+        onChange(clampedValue);
+    };
+
     const decrease = () => {
         if (value > min) {
-        onChange(value - 1);
+            commitValue(value - 1);
             return;
         }
 
@@ -42,7 +60,7 @@ export default function QuantitySelector({
 
     const increase = () => {
         if (value < max) {
-            onChange(value + 1);
+            commitValue(value + 1);
         } else {
             showCustomToast({
                 message: `Số lượng tối đa là ${max}`,
@@ -53,9 +71,9 @@ export default function QuantitySelector({
 
     const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
         const rawValue = e.target.value;
+        setDraftValue(rawValue);
 
         if (rawValue === "") {
-            onChange(0);
             return;
         }
 
@@ -63,27 +81,54 @@ export default function QuantitySelector({
 
         if (Number.isNaN(numericValue)) 
             return;
+
+        if (commitMode === "blur") {
+            return;
+        }
+
         if (numericValue > max) {
             showCustomToast({
                 message: `Số lượng còn lại của sản phẩm này là ${max}`,
                 type: "error",
             });
 
-            onChange(max);
+            commitValue(max);
             return;
         }
-        onChange(clampValue(numericValue));
+
+        commitValue(numericValue);
     };
 
     const handleBlur = () => {
-        if (!value || value < min) {
-            onChange(min);
+        const trimmedValue = draftValue.trim();
+
+        if (trimmedValue === "") {
+            syncDraft(value);
             return;
         }
 
-        if (value > max) {
-            onChange(max);
+        const numericValue = Number(trimmedValue);
+
+        if (Number.isNaN(numericValue)) {
+            syncDraft(value);
+            return;
         }
+
+        if (numericValue > max) {
+            showCustomToast({
+                message: `Số lượng còn lại của sản phẩm này là ${max}`,
+                type: "error",
+            });
+        }
+
+        const clampedValue = clampValue(numericValue);
+
+        if (commitMode === "blur") {
+            commitValue(clampedValue);
+            return;
+        }
+
+        syncDraft(clampedValue);
     };
 
     return (
@@ -99,7 +144,7 @@ export default function QuantitySelector({
 
             <input
                 type="number"
-                value={value === 0 ? "" : value}
+                value={draftValue}
                 min={min}
                 max={max}
                 onChange={handleInput}

@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { getListNotification, getNotificationCount } from "@/views/Account/components/Notification/service/notification.service";
+import { getListNotification, getNotificationCount, markAsRead } from "@/views/Account/components/Notification/service/notification.service";
 import { QueryParams } from "@/views/Account/components/Notification/type";
-import { setLoading, setNotificationList, setError, setUnreadCount } from "./notificationSlice.reducer";
+import { setLoading, setNotificationList, setError, setUnreadCount, markAllAsReadNoti } from "./notificationSlice.reducer";
 
 export const fetchNotificationsAsync = createAsyncThunk<
     any,
@@ -43,6 +43,33 @@ export const fetchNotificationCountAsync = createAsyncThunk<
         } catch (error: any) {
             return thunkAPI.rejectWithValue(
                 error?.response?.data?.message || error?.message || "Lấy số thông báo thất bại"
+            );
+        }
+    }
+);
+
+export const markAllAsReadAsync = createAsyncThunk<
+    any,
+    void,
+    { rejectValue: string }>
+    (
+    "notification/markAllAsReadAsync",
+    async (_, thunkAPI) => {
+        try {
+            const res = await markAsRead();
+
+            if (!res?.success) {
+                return thunkAPI.rejectWithValue(
+                    res?.message || "Lỗi khi đánh dấu tất cả đã đọc"
+                );
+            }
+
+            thunkAPI.dispatch(markAllAsReadNoti());
+
+            return res.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(
+                error?.response?.data?.message || error?.message || "Lỗi khi đánh dấu tất cả đã đọc"
             );
         }
     }

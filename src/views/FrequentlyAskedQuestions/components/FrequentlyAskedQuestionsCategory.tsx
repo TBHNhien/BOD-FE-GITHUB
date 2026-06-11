@@ -1,26 +1,30 @@
 "use client";
-import { appImages, TAB_FAQ } from "@/constants/appInfo";
+import { appImages } from "@/constants/appInfo";
 import Image from "next/image";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel } from "swiper/modules";
 import "swiper/css";
 
-export type TabKey = (typeof TAB_FAQ)[number]["key"];
+interface TabItem {
+  key: string;
+  value: string;
+}
 
 interface Props {
-  activeTab: TabKey;
-  onChange: (tab: TabKey) => void;
+  activeTab?: string;
+  onChange: (tab: string) => void;
+  tabs: TabItem[];
 }
 
 export default function FrequentlyAskedQuestionsCategory(props: Props) {
-  const { activeTab, onChange } = props;
+  const { activeTab, onChange, tabs } = props;
 
-  const handleClickTag = (tab: TabKey) => {
+  const handleClickTag = (tab: string) => {
     onChange(tab);
   };
 
-  const renderTag = (tab: typeof TAB_FAQ[number]) => {
+  const renderTag = (tab: TabItem) => {
     const isActive = activeTab === tab.key;
     return (
       <button
@@ -30,7 +34,7 @@ export default function FrequentlyAskedQuestionsCategory(props: Props) {
         ${
           isActive
             ? "border-[#EB5E25] text-[#EB5E25] bg-white"
-            : "border-[#E5E5E5] bg-white text-[#737373] hover:border-[#EB5E25]"
+            : "border-[#E5E5E5] bg-white text-[#737373] md:hover:border-[#EB5E25]"
         }`}
       >
         {isActive && (
@@ -72,7 +76,7 @@ export default function FrequentlyAskedQuestionsCategory(props: Props) {
         },
       }}
     >
-      {TAB_FAQ.map((category) => (
+      {tabs.map((category) => (
         <SwiperSlide key={category.key} style={{ width: "auto" }}>
           {renderTag(category)}
         </SwiperSlide>

@@ -6,3 +6,7 @@ export const getListFaqs = async (params?: FaqParams) => {
   const url = ApiRouters.FAQ
   return callApi(url,params)
 }
+export const getCategory  = async() =>{
+  const url = `${ApiRouters.FAQ}/categories`
+  return callApi(url)
+}

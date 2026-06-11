@@ -18,7 +18,6 @@ import { Separator } from '@/components/ui/separator'
 
 import { showCustomToast } from '../toast/CustomToast'
 import ForgotPasswordCompleteStep from './ForgotPassword/ForgotPasswordCompleteStep'
-import ForgotPasswordOtpStep from './ForgotPassword/ForgotPasswordOtpStep'
 import ForgotPasswordPhoneStep from './ForgotPassword/ForgotPasswordPhoneStep'
 
 interface Props {
@@ -27,92 +26,53 @@ interface Props {
   onClose: () => void
 }
 
-export default function ForgotPasswordModal(props: Props) {
-  const {
-    isOpen,
-    onClose,
-    onSwitchLogin,
-  } = props;
+export default function ForgotPasswordModal({
+  isOpen,
+  onClose,
+  onSwitchLogin,
+}: Props) {
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
-
-  const [loadingPhone, setLoadingPhone] = useState(false)
-  const [resendLoading, setResendLoading] = useState(false)
-
-  const [step, setStep] = useState<'phone' | 'otp' | 'complete'>('phone')
+  const [loadingPhone, setLoadingPhone] = useState(false);
+  const [step, setStep] = useState<'phone' | 'complete'>('phone')
   const [phone, setPhone] = useState('')
   const [verificationToken, setVerificationToken] = useState('')
-
   const [phoneError, setPhoneError] = useState<any>(undefined)
-  const [otpError, setOtpError] = useState<any>(undefined)
   const [newPasswordError, setNewPasswordError] = useState<any>(undefined)
 
-  const handleSendOtp = async (phoneNumber: string) => {
+  const handleSendOtp = async (phone: string) => {
     setLoadingPhone(true)
-
     try {
-      await dispatch(sendOtp(phoneNumber, 'ResetPassword'))
-
-      setPhone(phoneNumber)
-      setStep('otp')
-    } catch (error) {
-      setPhoneError(error)
-    } finally {
-      setLoadingPhone(false)
-    }
-  }
-
-  const handleVerifyOtp = async (otpCode: string) => {
-    try {
+      await dispatch(sendOtp(phone, 'ResetPassword'))
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
-          otpCode,
+          otpCode: '1111',
           purpose: 'ResetPassword',
         })
       )
 
       const { verificationToken, userExists } = result
-
-      if (!userExists) {
+      setPhone(phone)
+      setVerificationToken(verificationToken)
+      if (userExists) {
+        setStep('complete')
+      } else {
         showCustomToast({
           message: 'Số điện thoại chưa được đăng ký',
           type: 'error',
         })
-        return
       }
-
-      setVerificationToken(verificationToken)
-      setStep('complete')
     } catch (error) {
-      setOtpError(error)
-    }
-  }
-
-  const handleResendOtp = async () => {
-    if (!phone || resendLoading) return
-
-    setResendLoading(true)
-
-    try {
-      await dispatch(sendOtp(phone, 'ResetPassword'))
-
-      setOtpError(undefined)
-      showCustomToast({
-        message: 'Đã gửi lại mã OTP',
-        type: 'success',
-      })
-    } catch (error) {
-      setOtpError(error)
-    } finally {
-      setResendLoading(false)
+      setPhoneError(error)
+    } finally{
+      setLoadingPhone(false)
     }
   }
 
   const handleForgotPassword = async (data: UserForgotPassword) => {
     try {
       const result = await dispatch(forgotPassword(data))
-
       if (result.success) {
         showCustomToast({
           message: 'Khôi phục mật khẩu thành công',
@@ -131,10 +91,7 @@ export default function ForgotPasswordModal(props: Props) {
       setPhone('')
       setVerificationToken('')
       setPhoneError(undefined)
-      setOtpError(undefined)
       setNewPasswordError(undefined)
-      setLoadingPhone(false)
-      setResendLoading(false)
     }
   }, [isOpen])
 
@@ -143,7 +100,7 @@ export default function ForgotPasswordModal(props: Props) {
       {isOpen && (
         <>
           <motion.div
-            className="bg-black/40 fixed inset-0 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="bg-black/40 fixed inset-0 z-[100] bg-[rgba(0,0,0,0.5)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,7 +108,7 @@ export default function ForgotPasswordModal(props: Props) {
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-[110] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -178,23 +135,10 @@ export default function ForgotPasswordModal(props: Props) {
               {step === 'phone' && (
                 <ForgotPasswordPhoneStep
                   loading={loadingPhone}
-                  onSubmit={handleSendOtp}
+                  onSubmit={(phone) => handleSendOtp(phone)}
                   onSwitchLogin={onSwitchLogin}
                   error={phoneError}
                   onClearError={() => setPhoneError(undefined)}
-                />
-              )}
-
-              {step === 'otp' && (
-                <ForgotPasswordOtpStep
-                  phone={phone}
-                  error={otpError}
-                  onVerify={handleVerifyOtp}
-                  onResend={handleResendOtp}
-                  onBack={() => setStep('phone')}
-                  onSwitchLogin={onSwitchLogin}
-                  onClearError={() => setOtpError(undefined)}
-                  resendLoading={resendLoading}
                 />
               )}
 

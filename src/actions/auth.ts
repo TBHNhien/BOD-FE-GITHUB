@@ -7,6 +7,18 @@ class AuthenticationApi {
         const url = `${ApiRouters.AUTHENTICATION}/login`;
         return await callApi(url, data, 'post');
     }
+    googleLogin = async(data: any) => {
+        const url = `${ApiRouters.LOGIN_GOOGLE}`;
+        return await callApi(url, data, 'post');
+    }
+    facebookLogin = async(data: any) => {
+        const url = `${ApiRouters.LOGIN_FACEBOOK}`;
+        return await callApi(url, data, 'post');
+    }
+    checkPhone = async(data: any) => {
+        const url = `${ApiRouters.CHECK_PHONE}`;
+        return await callApi(url, data, 'post');
+    }
     sendOTP = async(data: any) => {
         const url = `${ApiRouters.AUTHENTICATION}/send-otp`;
         return await callApi(url, data, 'post')

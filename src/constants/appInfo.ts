@@ -110,6 +110,7 @@ import chevronRight from "@/public/images/icon/chevron-right.png";
 import chevronRightOrange from "@/public/images/icon/chevronRight.png";
 import iconGlobe from "@/public/images/icon/globe.png";
 import iconClock from "@/public/images/icon/icon-clock.png";
+import iconClockGrey from "@/public/images/icon/icon-clock-grey.png";
 import iconDelivery from "@/public/images/icon/icon-delivery.png";
 import iconGift from "@/public/images/icon/icon-gift.png";
 import iconPhoneLogin from "@/public/images/icon/icon-phone-number.png";
@@ -437,9 +438,11 @@ import blog21Container1En from "@/public/images/content/news/blog21/container1en
 import blog21Container2En from "@/public/images/content/news/blog21/container2en.webp";
 import blog21Container3En from "@/public/images/content/news/blog21/container3en.webp";
 import meGauThuyEn from "@/public/images/content/news/megauthuyen.webp"
-
+import bannerfaq from "@/public/images/content/banner-faq.webp"
+import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 import Illustrations from "@/public/images/icon/illustrations.png";
-
+import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
+import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -451,6 +454,7 @@ const appImages = {
     grab,
     xanhSM,
     lllustrations,
+    iconClockGrey,
     bannerTCCS,
     iconListFilter,
     QrCodeApp,
@@ -895,8 +899,11 @@ const appImages = {
     blog21Container2En,
     blog21Container3En,
     meGauThuyEn,
+    bannerfaq,
+    bannerfaqMb,
     Illustrations,
-
+    iconLoginFacebook,
+    iconLoginGoogle,
 }
 
 const appVideo = {
@@ -985,10 +992,6 @@ const TAB_RATING = [
 
 export const TAB_FAQ = [
     {
-        key: "all",
-        value: "Tất cả",
-    },
-    {
         key: "shipping",
         value: "Giao hàng",
     },
@@ -1005,8 +1008,12 @@ export const TAB_FAQ = [
         value: "Thanh toán",
     },
     {
+        key: "collaborator",
+        value: "Cộng tác viên",
+    },
+    {
         key: "other",
-        value: "Khác",
+        value: "Câu hỏi khác",
     },
 ] as const;
 

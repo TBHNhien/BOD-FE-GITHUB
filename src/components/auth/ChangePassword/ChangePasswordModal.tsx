@@ -89,7 +89,7 @@ export default function ChangePasswordModal({
       {isOpen && (
         <>
           <motion.div
-            className="bg-black/40 fixed inset-0 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="bg-black/40 fixed inset-0 z-[100] bg-[rgba(0,0,0,0.5)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -97,7 +97,7 @@ export default function ChangePasswordModal({
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-[110] flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}

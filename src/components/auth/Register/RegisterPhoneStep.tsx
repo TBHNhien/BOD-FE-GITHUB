@@ -30,10 +30,12 @@ interface Props {
   loading: boolean
   error?: string
   onClearError?: () => void
+  title?: string
+  hideFooter?: boolean
 }
 
 export default function RegisterPhoneStep(props:Props) {
-    const { onSubmit, onSwitchLogin, loading, error, onClearError } = props;
+    const { onSubmit, onSwitchLogin, loading, error, onClearError, title = "Đăng ký", hideFooter = false } = props;
     const [msgError, setMsgError] = useState("")
 
     const form = useForm<FormData>({
@@ -60,7 +62,7 @@ export default function RegisterPhoneStep(props:Props) {
     return (
         <>
             <h2 className="text-center text-lg font-bold mb-4">
-                Đăng ký
+                {title}
             </h2>
 
             <Form {...form}>
@@ -140,34 +142,39 @@ export default function RegisterPhoneStep(props:Props) {
                 </Button>
                 </form>
             </Form>
-            <p className="text-center text-sm text-[#0A0A0A] mt-5">
-                Đã có tài khoản?{" "}
-                <span
-                    className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85"
-                    onClick={onSwitchLogin}
-                >
-                    Đăng nhập
-                </span>
-            </p>
+            
+            {!hideFooter && (
+                <>
+                    <p className="text-center text-sm text-[#0A0A0A] mt-5">
+                        Đã có tài khoản?{" "}
+                        <span
+                            className="text-[#EB5E25] font-medium cursor-pointer hover:opacity-85"
+                            onClick={onSwitchLogin}
+                        >
+                            Đăng nhập
+                        </span>
+                    </p>
 
-            <p className="mt-3 text-center text-xs text-[#737373]">
-                Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
-                <a
-                    href="/privacy"
-                    target="_blank"
-                    className="text-[#3B82F6]"
-                >
-                    Điều khoản dịch vụ
-                </a>{" "}
-                    &{" "}
-                <a
-                    href="/privacy"
-                    target="_blank"
-                    className="text-[#3B82F6]"
-                >
-                    Chính sách bảo mật
-                </a>
-            </p>
+                <p className="mt-3 text-center text-xs text-[#737373]">
+                    Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
+                    <a
+                        href="/privacy"
+                        target="_blank"
+                        className="text-[#3B82F6]"
+                    >
+                        Điều khoản dịch vụ
+                    </a>{" "}
+                        &{" "}
+                    <a
+                        href="/privacy"
+                        target="_blank"
+                        className="text-[#3B82F6]"
+                    >
+                        Chính sách bảo mật
+                    </a>
+                </p>
+                </>
+            )}
         </>
     )
 }

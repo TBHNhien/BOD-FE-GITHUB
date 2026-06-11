@@ -12,87 +12,61 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import RegisterCompleteStep from "./Register/RegisterCompleteStep"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
-import RegisterOtpStep from "./Register/RegisterOtpStep"
 import { showCustomToast } from "../toast/CustomToast"
+import { AUTH_PURPOSE } from "@/constants/auth"
 
 interface Props {
   isOpen: boolean
-  onSwitchLogin: () => void
+  onSwitchLogin: (phone?: string) => void
   onClose: () => void
+  title?: string
+  hideFooter?: boolean
 }
 
-export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props) {
+export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, hideFooter }: Props) {
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
 
-  const [step, setStep] = useState<"phone" | "otp" | "complete">("phone")
+  const [step, setStep] = useState<"phone" | "complete">("phone")
   const [phone, setPhone] = useState("")
   const [verificationToken, setVerificationToken] = useState("")
-
   const [phoneError, setPhoneError] = useState<any>(undefined)
-  const [otpError, setOtpError] = useState<any>(undefined)
-  const [registerError, setRegisterError] = useState(undefined)
-  const [resendLoading, setResendLoading] = useState(false)
-  const [resendCount, setResendCount] = useState(0);
+  const [registerError, setRegisterError] = useState<any>(undefined)
 
-  const handleSendOtp = async (phoneNumber: string) => {
+  const handleSendOtp = async (phone: string) => {
+    setPhoneError(undefined)
     try {
-      await dispatch(sendOtp(phoneNumber))
+      const purpose = AUTH_PURPOSE.REGISTER
+      await dispatch(sendOtp(phone, purpose))
 
-      setPhone(phoneNumber)
-      setStep("otp")
-    } catch (error) {
-      setPhoneError(error)
-    }
-  }
-
-  const handleResendOtp = async() => {
-    if(!phone || resendLoading)
-      return;
-    try {
-      setResendLoading(true);
-      setOtpError(undefined);
-      await dispatch(sendOtp(phone));
-      setResendCount((prev) => prev + 1);
-      showCustomToast({
-        message: "Đã gửi lại mã OTP",
-        type: "success",
-      })
-    } catch (error) {
-      setOtpError(error)
-    } finally{
-      setResendLoading(false)
-    }
-  }
-
-  const handleVerifyOtp = async (otpCode: string) => {
-    try {
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
-          otpCode,
-          purpose: "Register",
+          otpCode: "1111",
+          purpose,
         })
       )
 
       const { verificationToken, userExists } = result
 
-      if (userExists) {
-        dispatch(openLogin())
-        return
-      }
-
+      setPhone(phone)
       setVerificationToken(verificationToken)
-      setStep("complete")
-    } catch (error) {
-      setOtpError(error)
+
+      if (!userExists) {
+        setStep("complete")
+      } else {
+        dispatch(openLogin())
+      }
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
+      setPhoneError(errorMsg)
+      setStep("phone")
     }
   }
 
   const handleRegister = async (data: UserRegister) => {
     try {
       const result = await dispatch(register(data))
-
       if (result.success) {
         showCustomToast({ message: "Đăng ký thành công", type: "success" })
         dispatch(openLogin())
@@ -108,10 +82,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       setPhone("")
       setVerificationToken("")
       setPhoneError(undefined)
-      setOtpError(undefined)
       setRegisterError(undefined)
-      setResendLoading(false)
-      setResendCount(0)
     }
   }, [isOpen])
 
@@ -120,7 +91,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 bg-black/40 z-40 bg-[rgba(0,0,0,0.5)]"
+            className="fixed inset-0 bg-black/40 z-[100] bg-[rgba(0,0,0,0.5)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -128,7 +99,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
           />
 
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center py-4"
+            className="fixed inset-0 z-[110] flex items-center justify-center py-4"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -156,22 +127,12 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                 {step === "phone" && (
                   <RegisterPhoneStep
                     loading={loading}
-                    onSubmit={handleSendOtp}
-                    onSwitchLogin={onSwitchLogin}
+                    onSubmit={(phone) => handleSendOtp(phone)}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
                     error={phoneError}
                     onClearError={() => setPhoneError(undefined)}
-                  />
-                )}
-
-                {step === "otp" && (
-                  <RegisterOtpStep
-                    phone={phone}
-                    onVerify={(otp) => handleVerifyOtp(otp)}
-                    onResend={handleResendOtp}
-                    resendLoading={resendLoading}
-                    onSwitchLogin={onSwitchLogin}
-                    error={otpError}
-                    onClearError={() => setOtpError(undefined)}
+                    title={title}
+                    hideFooter={hideFooter}
                   />
                 )}
 
@@ -182,7 +143,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                     onSubmit={handleRegister}
                     error={registerError}
                     onClearError={() => setRegisterError(undefined)}
-                    onSwitchLogin={onSwitchLogin}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
                   />
                 )}
               </div>

@@ -8,7 +8,10 @@ import { RemoveCart, saveCartToSessionStorage, saveCartToStorage } from "@/lib/h
 import { getCartGiftSelectionId } from "@/views/CartPage/cartItem.helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
-import { clearCart, setBuyNowItem, setCart, setLoading, setQrCode, setStoreId } from "./cat.reducer";
+import { clearCart, setBuyNowItem, setCart, setLoading, setQrCode, setStoreId, setStoreInfo } from "./cat.reducer";
+
+const inFlightBasketRequests = new Set<string>();
+const inFlightBuyNowBasketRequests = new Set<string>();
 
 interface CartPayload {
     productId: number;
@@ -443,6 +446,7 @@ export const getBasketAsync = createAsyncThunk<
     async (basketId, thunkAPI) => {
         const { dispatch, getState, rejectWithValue } = thunkAPI;
         dispatch(setLoading(true));
+        inFlightBasketRequests.add(basketId);
 
         try {
             const res = await basket.getBasket(basketId);
@@ -453,8 +457,14 @@ export const getBasketAsync = createAsyncThunk<
         } catch (error: any) {
             return rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
         } finally {
+            inFlightBasketRequests.delete(basketId);
             dispatch(setLoading(false));
         }
+    },
+    {
+        condition: (basketId) => {
+            return !inFlightBasketRequests.has(basketId);
+        },
     }
 );
 
@@ -466,6 +476,7 @@ export const getBuyNowBasketAsync = createAsyncThunk<
     "cart/getBuyNowBasketAsync",
     async (basketId, thunkAPI) => {
         thunkAPI.dispatch(setLoading(true));
+        inFlightBuyNowBasketRequests.add(basketId);
         try {
             const res = await basket.getBasket(basketId);
             const cartData = res.data;
@@ -474,8 +485,14 @@ export const getBuyNowBasketAsync = createAsyncThunk<
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message ||"Lấy giỏ hàng thất bại");
         } finally {
+            inFlightBuyNowBasketRequests.delete(basketId);
             thunkAPI.dispatch(setLoading(false));
         }
+    },
+    {
+        condition: (basketId) => {
+            return !inFlightBuyNowBasketRequests.has(basketId);
+        },
     }
 );
 
@@ -650,10 +667,19 @@ export const applyDeliveryAsync = createAsyncThunk<
             if(hasLocation){
                 const res = await getStores(String(latitude), String(longitude));
                 storeId = res?.data?.items?.[0]?.id ?? null;
+                const openTime = res?.data?.items?.[0]?.openTime ?? null;
+                const closeTime = res?.data?.items?.[0]?.closeTime ?? null;
+                const storeName = res?.data?.items?.[0]?.name ?? '';
+
                 if (!storeId) {
                     return rejectWithValue("Không tìm thấy cửa hàng phù hợp với địa chỉ giao hàng");
                 }else{
                     dispatch(setStoreId(storeId));
+                    dispatch(setStoreInfo({
+                        storeName,
+                        openTime,
+                        closeTime,
+                    }));
                     const payload = {
                         basketId: isBuyCart ? basketId : basketIdBuyNow,
                         address,
@@ -665,7 +691,10 @@ export const applyDeliveryAsync = createAsyncThunk<
                     await basket.addDelivery(payload);
                     await dispatch(isBuyCart ? getBasketAsync(basketId) : getBuyNowBasketAsync(basketIdBuyNow));
                     return {
-                        success: true
+                        success: true,
+                        openTime,
+                        closeTime,
+                        storeName
                     }
                 }
             }else{
@@ -879,7 +908,7 @@ export const checkOutAsync = createAsyncThunk <
                     address,
                     email: customer?.email,
                     createdTime: new Date().toISOString(),
-                    expectedDeliveredTime: new Date().toISOString(),
+                    expectedDeliveredTime: customer?.expectedDeliveredTime || null,
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
                     feeId: delivery?.feeId ?? deliveryBuyNow?.feeId,
@@ -915,6 +944,9 @@ export const checkOutAsync = createAsyncThunk <
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
                 const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
+            }
+            if (firstError?.code === ERROR_CODE.EXPECTED_DELIVERY_TIME_PAST) {
+                return rejectWithValue("Thời gian giao hàng dự kiến phải ở tương lai.");
             }
             return rejectWithValue(error?.response?.data?.message || error?.message || error?.errors?.[0]?.code)
         } finally{

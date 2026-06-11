@@ -20,6 +20,9 @@ import { SelectViewport } from "@radix-ui/react-select";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
+import VerifyPhoneModal from "@/components/auth/VerifyPhoneModal";
+import { useRequirePhoneConfirm } from "@/hook/useRequirePhoneConfirm";
+import { openLogin } from "@/redux/store/slices/auth/authModal.reducer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
@@ -60,6 +63,7 @@ export default function AddressModal(props: Props) {
     console.log(editingAddress)
     const dispatch = useDispatch<AppDispatch>();
     const user = useSelector((state: RootState) => state.auth.user);
+    const { isRegisterOpen, setIsRegisterOpen, checkPhoneConfirmed } = useRequirePhoneConfirm();
     const defaultAddress = isAuth && !editingAddress;
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
     const [isSubmit, setIsSubmit] = useState(false);
@@ -295,6 +299,17 @@ export default function AddressModal(props: Props) {
             setIsSubmit(false);
         }
     };
+
+    const handleSaveAddress = () => {
+        if (isAuth) {
+            checkPhoneConfirmed(() => {
+                form.handleSubmit(onSubmit)();
+            });
+        } else {
+            form.handleSubmit(onSubmit)();
+        }
+    };
+
     return (
         <AnimatePresence>
             {isOpen && (
@@ -327,7 +342,7 @@ export default function AddressModal(props: Props) {
                                     <X size={24} />
                                 </button>
                             </div>
-                            <div className="flex-1 overflow-y-auto px-6">
+                            <div className="flex-1 overflow-y-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                                 <Form {...form}>
                                     <form
                                         onSubmit={form.handleSubmit(onSubmit)}
@@ -736,8 +751,8 @@ export default function AddressModal(props: Props) {
                                         Hủy
                                     </button>
                                     <button
-                                        type="submit"
-                                        onClick={form.handleSubmit(onSubmit)}
+                                        type="button"
+                                        onClick={handleSaveAddress}
                                         className="h-10 px-5 rounded-[8px] bg-[#EB5E25] text-sm text-white"
                                     >
                                         Lưu địa chỉ
@@ -747,6 +762,16 @@ export default function AddressModal(props: Props) {
                         </div>
                     </motion.div>
                 </>
+            )}
+            {isRegisterOpen && (
+                <VerifyPhoneModal
+                    isOpen={isRegisterOpen}
+                    onClose={() => setIsRegisterOpen(false)}
+                    onSwitchLogin={(phoneVal) => {
+                        setIsRegisterOpen(false)
+                        dispatch(openLogin(phoneVal))
+                    }}
+                />
             )}
         </AnimatePresence>
     );

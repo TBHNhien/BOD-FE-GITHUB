@@ -8,14 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { appImages } from '@/constants/appInfo';
 import { ERROR_CODE } from '@/constants/error';
-import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
+import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, ORDER_STATUS_UI, TAB_TO_API_STATUS, UNPAID } from '@/constants/order';
 import { Histories, OrderDetailInterface, Payment } from '@/interface/order';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackEvent } from '@/lib/analytics/tracker';
 import { calculateOrderPoint, formatDate, formatDateTime, formatPhoneNumber, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
-import { AlertCircle, Info, XCircle } from 'lucide-react';
+import { AlertCircle, ChevronRight, Info, Truck, XCircle } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -327,6 +327,34 @@ const OrderDetail = (props: Props) => {
                         </div>
                     )
                 }
+
+                <div className='w-full p-4 pb-0'>
+                    <div
+                        className='w-full border border-[#E5E5E5] rounded-[12px] p-4 md:p-5 flex flex-col justify-start gap-3'
+                    >
+                        <div className='flex items-center justify-between'>
+                            <h3 className='font-bold text-sm md:text-lg text-[#0A0A0A]'>Thông tin vận chuyển</h3>
+                        </div>
+                        <p className='text-base text-[#737373]'>
+                            Đơn vị vận chuyển: {order.shipping.deliveryMethodName}
+                        </p>
+                        {order.shipping.expectedDeliveredTime && (
+                            <div className='flex items-start gap-3 '>
+                                <div className='text-[#EB5E25] shrink-0'>
+                                    <Truck size={24} className='stroke-[1.5]' />
+                                </div>
+                                <div className='flex flex-col gap-2'>
+                                    <p className='text-base font-medium text-[#EB5E25]'>
+                                        Hẹn giờ giao hàng
+                                    </p>
+                                    <p className='text-base text-[#737373]'>
+                                        {formatDateTime(order.shipping.expectedDeliveredTime, false)}
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
 
                 <div className='w-full flex flex-col md:flex-row items-stretch gap-4 p-4 justify-between'>
                     <div className='w-full gap-3 md:w-[50%] flex-1 rounded-[12px] p-4 md:p-5 flex flex-col justify-start border border-[#E5E5E5]'>
