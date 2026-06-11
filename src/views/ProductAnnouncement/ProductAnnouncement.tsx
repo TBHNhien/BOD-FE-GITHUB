@@ -4,7 +4,7 @@ import React from 'react'
 
 const ProductAnnouncement = () => {
     return (
-        <div className='flex flex-col gap-4 md:gap-8 md:pb-8 pb-4 mt-[64px] lg:mt-[100px] text-justify'>
+        <div className='flex flex-col gap-4 md:gap-8 md:pb-8 pb-4 text-justify'>
             <div className="relative w-full aspect-[16/9] overflow-hidden">
                 <Image
                     src={appImages.bannerTCCS}
