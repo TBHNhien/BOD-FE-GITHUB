@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { PaymentMethodItem } from '@/interface/cart'
+import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import ProductItem from '@/views/CartPage/components/ProductItem'
 import { Info, Mail, MapPin, Phone, User } from 'lucide-react'
 
@@ -18,7 +18,7 @@ interface RecurringConfirmStepProps {
   totalPrice: number
   paymentData?: PaymentMethodItem[]
   selectedPayment?: string
-  selectedTransport?: any
+  selectedTransport?: TransportItem
 }
 
 const RecurringConfirmStep = ({
@@ -88,7 +88,7 @@ const RecurringConfirmStep = ({
                 </div>
               </div>
               <p className="text-xs text-[#0A0A0A]">
-                {formatPrice(30000)}
+                {formatPrice(selectedTransport?.fee || 0)}
               </p>
             </div>
           </div>
