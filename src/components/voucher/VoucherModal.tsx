@@ -278,7 +278,9 @@ export default function VoucherModal(props: Props) {
                     })}
                   </div>
                 </div>
-                <div className=' h-full p-4 flex flex-col gap-4 overflow-y-auto notification-scroll'>
+                <div
+                  ref={scrollContainerRef}
+                  className=' h-full p-4 flex flex-col gap-4 overflow-y-auto notification-scroll'>
                   {activeTab === 'PointExchange'  && auth && (
                     <div className="flex justify-between items-center p-4 border border-[#0CA74D] bg-[#EEFCF3] rounded-[8px] shadow-sm">
                       <p className="text-base font-normal text-[#000000]">
@@ -322,9 +324,7 @@ export default function VoucherModal(props: Props) {
                       >
                         {activeTab === 'Discount' ? (
                           sortedDisplayList.length > 0 ? (
-                            <div 
-                              ref={scrollContainerRef}
-                              className="h-full">
+                            <div className="h-full">
                               <div className="space-y-3">
                                 {sortedDisplayList.map((coupon) => {
                                   const isMinimumOrderNotMet =
@@ -377,9 +377,7 @@ export default function VoucherModal(props: Props) {
                               Vui lòng đăng nhập để sử dụng tính năng này
                             </div>
                           ) : sortedDisplayList.length > 0 ? (
-                            <div 
-                              ref={scrollContainerRef}
-                              className=" relative h-full ">
+                            <div className=" relative h-full ">
                               {exchangeLoading && (
                                 <div className='absolute top-0 left-0 z-10 h-full w-full bg-white/70 backdrop-blur-sm flex items-center justify-center'>
                                   <Loader />

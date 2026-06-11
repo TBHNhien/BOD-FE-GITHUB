@@ -144,7 +144,7 @@ const Footer = () => {
                 className="inline-block text-sm font-normal text-white"
                 href="/faq"
               >
-                Câu hỏi thường gặp
+                {getTranslation('faq')}
               </Link>
               <Link
                 className="inline-block text-sm font-normal text-white"

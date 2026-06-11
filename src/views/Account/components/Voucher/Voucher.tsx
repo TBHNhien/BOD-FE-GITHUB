@@ -11,6 +11,9 @@ import VoucherDetailModal from '@/components/voucher/VoucherDetailModal'
 import { showCustomToast } from '@/components/toast/CustomToast'
 import { ERROR_CODE } from '@/constants/error'
 import PaginationCustom from '@/components/pagination/PaginationCustom'
+import { useDispatch } from 'react-redux'
+import { AppDispatch } from '@/redux/store/store'
+import { getProfile } from '@/redux/store/slices/auth/auth.action'
 
 const PAGE_SIZE = 5
 const Voucher = () => {
@@ -22,6 +25,7 @@ const Voucher = () => {
   const [exchangeLoading, setExchangeLoading] = useState(false);
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPage] = useState(0)
+  const dispatch = useDispatch<AppDispatch>();
   let voucherCode = ""
 
   useEffect(() => {
@@ -83,6 +87,7 @@ const Voucher = () => {
           message:"Đổi voucher thành công",
           type:"success"
         })
+        dispatch(getProfile())
       }
     } catch (error:any) {
       if(error?.errors[0]?.code === ERROR_CODE.EXCHANGE_ALREADY_USED){

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { RecurringOrderEnum } from '@/constants/order'
 import { ProductDetailInterface, ProductInterface } from '@/interface/product'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -15,7 +15,7 @@ import RecurringPickProductStep from './RecurringPickProductStep'
 import RecurringProductDetail from './RecurringProductDetail'
 import RecurringConfirmStep from './RecurringConfirmStep'
 import { InformationRecurringOrderFormValues } from '../schema'
-import { PaymentMethodItem } from '@/interface/cart'
+import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import { User } from '@/interface/auth'
 import { useSelector } from 'react-redux'
 import { RootState } from '@/redux/store/store'
@@ -31,8 +31,9 @@ interface Props {
   hasMore?: boolean
   paymentData?: PaymentMethodItem[];
   selectedPayment?: string;
-  selectedTransport?: any;
+  selectedTransport?: TransportItem | null;
   onChangeSelectedPayment?: (paymentCode: string) => void;
+  onChangeSelectedTransport?: (transport: TransportItem) => void;
   onClose: (shouldConfirm?: boolean) => void
   onLoadMoreProducts?: () => void
   onChangeQuantity?: (item: ProductInterface, quantity: number) => void
@@ -44,7 +45,15 @@ interface Props {
   onChangeRecurringInfo?: (info: InformationRecurringOrderFormValues) => void
   onSubmitOrder: (payload: CreateRecurringOrderFormValues) => void
   onGetTaxInfo?: (taxCode: string) => Promise<TaxInfo | null>;
-  onGetStoreInfo?: (page: number, pageSize: number, lat: number, lng: number) => Promise<number | null>;
+  deliveryMethods: TransportItem[];
+  onChangeDeliveryMethods: (methods: TransportItem[]) => void;
+  loadingCalculateFee: boolean;
+  onChangeLoadingCalculateFee: (loading: boolean) => void;
+  openTransport: boolean;
+  setOpenTransport: (open: boolean) => void;
+  selectedStoreId: number | null;
+  onChangeSelectedStoreId: (storeId: number | null) => void;
+  onCalculateDeliveryFee: (location: { lat: string; long: string; fullAddress: string }) => Promise<void>;
 }
 
 const CreateRecurringOrderModal = ({
@@ -69,9 +78,18 @@ const CreateRecurringOrderModal = ({
   selectedPayment = '',
   selectedTransport,
   onChangeSelectedPayment,
+  onChangeSelectedTransport,
   onSubmitOrder,
   onGetTaxInfo,
-  onGetStoreInfo,
+  deliveryMethods,
+  onChangeDeliveryMethods,
+  loadingCalculateFee,
+  onChangeLoadingCalculateFee,
+  openTransport,
+  setOpenTransport,
+  selectedStoreId,
+  onChangeSelectedStoreId,
+  onCalculateDeliveryFee,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -93,8 +111,105 @@ const CreateRecurringOrderModal = ({
     if (!isOpen) {
       setCurrentStep(RecurringOrderEnum.PICK_UP)
       setSelectedLocation(null)
+      onChangeSelectedStoreId(null)
+      onChangeDeliveryMethods([])
+      onChangeLoadingCalculateFee(false)
+      setOpenTransport(false)
     }
   }, [isOpen])
+
+  const handleGoToInformationStep = async () => {
+    setCurrentStep(RecurringOrderEnum.INFORMATION);
+  }
+
+  const handleGoToConfirmStep = async (data: InformationRecurringOrderFormValues) => {
+    if (loadingCalculateFee) {
+      showCustomToast({
+        message: 'Đang tính phí vận chuyển, vui lòng chờ.',
+        type: 'error',
+      })
+      return
+    }
+
+    if (!selectedLocation) {
+      showCustomToast({
+        message: 'Vui lòng chọn địa chỉ nhận hàng.',
+        type: 'error',
+      })
+      return
+    }
+
+    if (!selectedStoreId || !selectedTransport) {
+      showCustomToast({
+        message: 'Vui lòng chọn đơn vị vận chuyển.',
+        type: 'error',
+      })
+      return
+    }
+
+    onChangeRecurringInfo?.(data)
+    setCurrentStep(RecurringOrderEnum.CONFIRMATION)
+  }
+
+  useEffect(() => {
+    const calculateDeliveryFeeWhenEnterInfoStep = async () => {
+      if (currentStep !== RecurringOrderEnum.INFORMATION) return
+      if (!selectedListItem.length) return
+
+      const defaultLocation =
+        user?.defaultAddress?.lat && user?.defaultAddress?.long
+          ? {
+            lat: user.defaultAddress.lat,
+            long: user.defaultAddress.long,
+            fullAddress: user.defaultAddress.fullAddress,
+          }
+          : null
+
+      if (!defaultLocation) return
+
+      setSelectedLocation(defaultLocation)
+      await onCalculateDeliveryFee(defaultLocation)
+    }
+
+    calculateDeliveryFeeWhenEnterInfoStep()
+  }, [currentStep, onCalculateDeliveryFee])
+
+  const handleChangeLocation = async (location: {
+    lat: string
+    long: string
+    fullAddress: string
+  } | null) => {
+    setSelectedLocation(location)
+
+    if (!location) {
+      onChangeSelectedStoreId(null)
+      onChangeDeliveryMethods([])
+      onChangeSelectedTransport?.(null)
+      return
+    }
+
+    await onCalculateDeliveryFee(location)
+  }
+
+  const handleOpenTransport = useCallback(() => {
+    if (!selectedLocation) {
+      showCustomToast({
+        message: 'Vui lòng nhập địa chỉ nhận hàng trước khi chọn đơn vị vận chuyển.',
+        type: 'error',
+      })
+      return
+    }
+
+    if (!deliveryMethods.length) {
+      showCustomToast({
+        message: 'Không thể tính phí vận chuyển. Vui lòng thử lại.',
+        type: 'error',
+      })
+      return
+    }
+
+    setOpenTransport(true)
+  }, [selectedLocation, deliveryMethods, setOpenTransport])
 
   const handleClose = () => {
     if (isSubmitting || isResolvingStore) return
@@ -146,28 +261,10 @@ const CreateRecurringOrderModal = ({
     }
   }
 
-  const resolveSubmitLocation = () => {
-    if (selectedLocation) {
-      return selectedLocation
-    }
-
-    if (user?.defaultAddress?.lat && user?.defaultAddress?.long) {
-      return {
-        lat: user.defaultAddress.lat,
-        long: user.defaultAddress.long,
-        fullAddress: user.defaultAddress.fullAddress,
-      }
-    }
-
-    return null
-  }
-
   const handleSubmitRecurringOrder = async () => {
     if (!recurringInfo) return
 
-    const location = resolveSubmitLocation()
-
-    if (!location) {
+    if (!selectedLocation) {
       showCustomToast({
         message: 'Vui lòng chọn địa chỉ nhận hàng trước khi đặt đơn.',
         type: 'error',
@@ -175,22 +272,25 @@ const CreateRecurringOrderModal = ({
       return
     }
 
-    const lat = Number(location.lat)
-    const lng = Number(location.long)
+    if (!selectedStoreId) {
+      showCustomToast({
+        message: 'Chưa xác định được cửa hàng giao hàng.',
+        type: 'error',
+      })
+      return
+    }
+
+    if (!selectedTransport) {
+      showCustomToast({
+        message: 'Vui lòng chọn đơn vị vận chuyển.',
+        type: 'error',
+      })
+      return
+    }
 
     try {
       setIsResolvingStore(true)
-      const storeId = await onGetStoreInfo(1, 1, lat, lng)
-
-      if (!storeId) {
-        showCustomToast({
-          message: 'Không tìm thấy cửa hàng phù hợp với địa chỉ đã chọn.',
-          type: 'error',
-        })
-        return
-      }
-
-      await onSubmitOrder(buildPayload(recurringInfo, storeId))
+      await onSubmitOrder(buildPayload(recurringInfo, selectedStoreId))
     } finally {
       setIsResolvingStore(false)
     }
@@ -287,17 +387,16 @@ const CreateRecurringOrderModal = ({
                       >
                         <RecurringInformationStep
                           initialData={recurringInfo}
-                          onNextStep={(data) => {
-                            onChangeRecurringInfo?.(data)
-                            setCurrentStep(2)
-                          }}
+                          onNextStep={(data) => handleGoToConfirmStep(data)}
                           onGetTaxInfo={onGetTaxInfo}
                           paymentData={paymentData}
                           selectedPayment={selectedPayment}
                           selectedTransport={selectedTransport}
                           onChangeSelectedPayment={onChangeSelectedPayment}
                           selectedLocation={selectedLocation}
-                          setSelectedLocation={setSelectedLocation}
+                          setSelectedLocation={handleChangeLocation}
+                          handleOpenTransport={handleOpenTransport}
+                          loadingCalculateFee={loadingCalculateFee}
                         />
                       </motion.div>
                     )}
@@ -345,9 +444,7 @@ const CreateRecurringOrderModal = ({
                       <button
                         className="h-10 rounded-lg bg-[#EB5E25] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                         disabled={!totalPrice}
-                        onClick={() =>
-                          setCurrentStep(RecurringOrderEnum.INFORMATION)
-                        }
+                        onClick={handleGoToInformationStep}
                       >
                         Tiếp tục
                       </button>
@@ -368,7 +465,7 @@ const CreateRecurringOrderModal = ({
                           Tạm tính
                         </span>
                         <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice)}
+                          {formatPrice(totalPrice + (selectedTransport?.fee || 0))}
                         </span>
                       </div>
                       <button
@@ -396,7 +493,7 @@ const CreateRecurringOrderModal = ({
                           Tạm tính
                         </span>
                         <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice + 30000)}
+                          {formatPrice(totalPrice + (selectedTransport?.fee || 0))}
                         </span>
                       </div>
                       <button

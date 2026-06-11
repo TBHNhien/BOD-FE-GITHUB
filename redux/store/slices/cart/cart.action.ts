@@ -908,7 +908,7 @@ export const checkOutAsync = createAsyncThunk <
                     address,
                     email: customer?.email,
                     createdTime: new Date().toISOString(),
-                    expectedDeliveredTime: customer?.expectedDeliveredTime || '',
+                    expectedDeliveredTime: customer?.expectedDeliveredTime || null,
                     amount: delivery?.amount ?? deliveryBuyNow?.amount,
                     deliveryMethodId: delivery?.deliveryMethodId ?? deliveryBuyNow?.deliveryMethodId,
                     feeId: delivery?.feeId ?? deliveryBuyNow?.feeId,
@@ -944,6 +944,9 @@ export const checkOutAsync = createAsyncThunk <
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
                 const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
+            }
+            if (firstError?.code === ERROR_CODE.EXPECTED_DELIVERY_TIME_PAST) {
+                return rejectWithValue("Thời gian giao hàng dự kiến phải ở tương lai.");
             }
             return rejectWithValue(error?.response?.data?.message || error?.message || error?.errors?.[0]?.code)
         } finally{

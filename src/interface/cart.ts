@@ -171,4 +171,8 @@ export interface TransportItem {
   icon: string;
   isDefault: boolean;
   isActive: boolean;
+  fee?: number;
+  feeId?: string;
+  expectedDeliveryDays?: number;
+  description?: string;
 }

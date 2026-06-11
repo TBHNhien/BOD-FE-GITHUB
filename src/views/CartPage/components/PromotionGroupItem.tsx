@@ -13,7 +13,7 @@ import {
 
 interface Props {
   items: CartProduct[]
-  onQuantityChange: (id: number, quantity: number) => void
+  onQuantityChange?: (id: number, quantity: number) => void
   onChangeGiftSelection?: (productId: number, selectedGiftIds: number[]) => void
   onDelete?: (id: number) => void
   onRemovePromotion?: (items: CartProduct[]) => void
