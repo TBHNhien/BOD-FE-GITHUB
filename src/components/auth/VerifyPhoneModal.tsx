@@ -15,6 +15,7 @@ import { showCustomToast } from "../toast/CustomToast"
 import authenticationapi from "@/actions/auth"
 import { AUTH_PURPOSE } from "@/constants/auth"
 import { SSO_PROVIDERS } from "@/redux/store/slices/auth/type"
+import { ERROR_CODE } from "@/constants/error"
 
 interface VerifyPhoneModalProps {
   isOpen: boolean
@@ -100,7 +101,13 @@ export default function VerifyPhoneModal({
         await proceedSendOtp(phone, purpose)
       }
     } catch (error: any) {
-      const errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
+      const errorCode = error?.errorCode || error?.response?.data?.errorCode
+      let errorMsg = ""
+      if (errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
+        errorMsg = "Tài khoản của này đã bị vô hiệu hóa"
+      } else {
+        errorMsg = error?.response?.data?.message || error?.message || "Kiểm tra số điện thoại thất bại"
+      }
       setPhoneError(errorMsg)
     } finally {
       setIsCheckingPhone(false)
