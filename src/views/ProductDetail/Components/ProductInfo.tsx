@@ -297,9 +297,12 @@ const ProductInfo = (props: Props) => {
                         <p className="font-bold text-[#0A0A0A] font-nunito text-sm">
                             Mô tả:
                         </p>
-                        <p className="font-normal text-[#737373] font-nunito text-sm">
-                            {productDetail.basicInfo.description}
-                        </p>
+                        <div
+                            className="font-normal text-[#737373] font-nunito text-sm html-content"
+                            dangerouslySetInnerHTML={{
+                                __html: productDetail.basicInfo.description,
+                            }}
+                        />
                     </div>
                 </div>
 
