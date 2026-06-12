@@ -19,9 +19,11 @@ interface Props {
   isOpen: boolean
   onSwitchLogin: () => void
   onClose: () => void
+  title?: string
+  hideFooter?: boolean
 }
 
-export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props) {
+export default function RegisterModal({ isOpen, onClose, title, hideFooter, onSwitchLogin }: Props) {
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
 
@@ -160,6 +162,8 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin }: Props)
                     onSwitchLogin={onSwitchLogin}
                     error={phoneError}
                     onClearError={() => setPhoneError(undefined)}
+                    title={title}
+                    hideFooter={hideFooter}
                   />
                 )}
 

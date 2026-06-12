@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import OTPInput from '@/components/ui/otp-input'
+import { formatCountdown } from '@/lib/helper'
 import { formatVnPhoneToE164 } from '@/lib/utils'
+import { useEffect, useState } from 'react'
 
 interface Props {
     phone: string
@@ -26,7 +27,7 @@ export default function ForgotPasswordOtpStep({
   resendLoading = false,
 }: Props) {
   const [otp, setOtp] = useState('')
-  const [timeLeft, setTimeLeft] = useState(59)
+  const [timeLeft, setTimeLeft] = useState(90)
 
   useEffect(() => {
     if (timeLeft <= 0) return
@@ -48,7 +49,7 @@ export default function ForgotPasswordOtpStep({
 
     try {
       await onResend?.()
-      setTimeLeft(59)
+      setTimeLeft(90)
       setOtp('')
       onClearError?.()
     } catch(e) {
@@ -91,7 +92,7 @@ export default function ForgotPasswordOtpStep({
             <>
               <span className="font-medium text-[#EB5E25]">Gửi lại mã</span>
               <span className="font-normal text-[#737373]">
-                {' (0:' + String(timeLeft).padStart(2, '0') + ')'}{' '}
+                {` (${formatCountdown(timeLeft)}) `}
               </span>
             </>
           ) : (
