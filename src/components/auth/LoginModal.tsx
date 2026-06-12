@@ -301,7 +301,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                 <div className="flex-1 border-t border-[#E5E5E5]"></div>
               </div>
 
-              {/* <div className="flex gap-3 mb-5">
+              <div className="flex gap-3 mb-5">
                 <Button
                   type="button"
                   variant="outline"
@@ -335,14 +335,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
                     <Image
                       src={appImages.iconLoginFacebook}
                       alt="Facebook"
-                      width={24}env
+                      width={24}
                       height={24}
                       className="mr-2"
                     />
                   )}
                   Facebook
                 </Button>
-              </div> */}
+              </div>
 
 
               <p className="text-center text-sm text-[#0A0A0A] font-nunito font-normal mt-5 leading-5">
