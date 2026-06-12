@@ -117,7 +117,7 @@ const OrderList = () => {
         status?.trim() || undefined
       );
 
-      const summaryRes = await orderApi.getOrderSummary();
+      const summaryRes = await orderApi.getOrderSummary(undefined, keyword);
       const summaryData = summaryRes?.data;
       if(summaryData){
         setCounts({

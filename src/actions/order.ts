@@ -21,10 +21,13 @@ class OrderAPI {
         const url = `${ApiRouters.ORDERS}?${params.toString()}`;
         return await callApi(url);
     }
-    getOrderSummary = async(recurring_order_id?:string) => {
+    getOrderSummary = async(recurring_order_id?: string, keyword?: string) => {
         const params = new URLSearchParams();
         if(recurring_order_id?.trim()){
             params.append("recurring_order_id", recurring_order_id.trim());
+        }
+        if(keyword?.trim()){
+            params.append("keyword", keyword.trim());
         }
         const url = `${ApiRouters.ORDERS}/summary?${params.toString()}`;
         return await callApi(url)

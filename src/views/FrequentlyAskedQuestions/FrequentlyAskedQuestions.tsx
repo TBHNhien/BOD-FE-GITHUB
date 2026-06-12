@@ -435,18 +435,18 @@ const FrequentlyAskedQuestions = () => {
                     <p className='text-sm text-[#FFF8F5] leading-5'>CSKH 24/7</p>
                   </div>
                 </Link>
-                <a href='tel:19001234' className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
+                <a href='tel:1900 588 874' className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
                   <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Phone className='h-6 w-6 text-[#EB5E25]' /></div>
                   <div className='flex flex-col'>
                     <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Hotline</p>
-                    <p className='text-sm text-[#FFF8F5] leading-5'>1900 1234</p>
+                    <p className='text-sm text-[#FFF8F5] leading-5'>1900 588 874</p>
                   </div>
                 </a>
-                <a href={`mailto:${'cskh@pinky.com'}`} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
+                <a href={`mailto:${'info@mebifarm.vn'}`} className='flex flex-1 md:max-w-[274px] flex-row cursor-pointer rounded-[12px] p-3 items-center gap-2 bg-[linear-gradient(91.33deg,#EB5E25_-0.31%,#FC985A_105.2%)]'>
                   <div className='p-3 rounded-[8px] bg-[#FFF8F5]'><Mail className='h-6 w-6 text-[#EB5E25]' /></div>
                   <div className='flex flex-col'>
                     <p className='text-base font-bold leading-6 text-[#FFF8F5]'>Liên hệ qua Email</p>
-                    <p className='text-sm text-[#FFF8F5] leading-5'>cskh@pinky.com</p>
+                    <p className='text-sm text-[#FFF8F5] leading-5'>info@mebifarm.vn</p>
                   </div>
                 </a>
               </div>
