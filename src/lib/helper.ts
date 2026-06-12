@@ -12,6 +12,7 @@ import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
 import { BlogItem } from '@/views/News/data';
 import { User } from '@/interface/auth';
 import { SSO_PROVIDERS } from '@/redux/store/slices/auth/type';
+import { ERROR_CODE } from '@/constants/error';
 
 export function infoTotalTable(
   page: number,
@@ -856,3 +857,62 @@ export const formatCountdown = (seconds: number) => {
 
   return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`
 }
+
+export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy ra, vui lòng thử lại.'): string => {
+  const errorCode = 
+    error?.errorCode || 
+    error?.response?.data?.errorCode || 
+    error?.errors?.[0]?.code || 
+    error?.response?.data?.errors?.[0]?.code;
+
+  if (!errorCode) {
+    return fallbackMessage;
+  }
+
+  switch (errorCode) {
+    case ERROR_CODE.AUTH_INVALID_CREDENTIALS:
+      return 'Mật khẩu hiện tại không chính xác.';
+    case ERROR_CODE.AUTH_PASSWORD_CHANGE_FAILED:
+      return 'Đổi mật khẩu thất bại, vui lòng thử lại.';
+    case ERROR_CODE.PREDICATE_VALIDATOR:
+      return 'Số lượng địa chỉ tối đa 5 địa chỉ.';
+    case ERROR_CODE.AUTH_ACCOUNT_DISABLED:
+      return 'Tài khoản của bạn đã bị vô hiệu hóa.';
+    case ERROR_CODE.AUTH_PHONE_ALREADY_EXISTS:
+      return 'Số điện thoại đã được đăng ký. Vui lòng sử dụng số điện thoại khác.';
+    case ERROR_CODE.AUTH_OTP_INVALID:
+      return 'Mã OTP không hợp lệ. Vui lòng thử lại.';
+    case ERROR_CODE.PROMOTION_EXPIRED:
+      return 'Mã giảm giá đã hết hạn.';
+    case ERROR_CODE.ORDER_NOT_FOUND:
+      return 'Không tìm thấy đơn hàng.';
+    case ERROR_CODE.OUT_OF_STOCK:
+      return 'Sản phẩm đã hết hàng.';
+    case ERROR_CODE.PRODUCT_NOT_AVAILABLE:
+      return 'Sản phẩm không khả dụng.';
+    case ERROR_CODE.VOUCHER_PER_CUSTOMER_LIMIT_EXCEEDED:
+      return 'Bạn đã đạt giới hạn sử dụng mã giảm giá này.';
+    case ERROR_CODE.EXCHANGE_ALREADY_USED:
+      return 'Mã đổi quà đã được sử dụng.';
+    case ERROR_CODE.INSUFFICIENT_POINTS:
+      return 'Không đủ điểm tích lũy.';
+    case ERROR_CODE.EXPECTED_DELIVERY_TIME_PAST:
+      return 'Thời gian giao hàng dự kiến không hợp lệ.';
+    case ERROR_CODE.SSO_PHONE_ALREADY_LINKED:
+      return 'Số điện thoại đã được liên kết với một tài khoản khác.';
+    case ERROR_CODE.AUTH_OTP_RATE_LIMITED:
+      return 'Bạn đã yêu cầu gửi mã OTP quá nhiều lần. Vui lòng thử lại sau.';
+    case ERROR_CODE.SSO_SESSION_INVALID:
+      return 'Phiên đăng nhập mạng xã hội không hợp lệ hoặc đã hết hạn.';
+    case ERROR_CODE.AUTH_OTP_EXPIRED:
+      return 'Mã OTP đã hết hạn.';
+    case ERROR_CODE.AUTH_OTP_MAX_ATTEMPTS:
+      return 'Bạn đã nhập sai mã OTP quá 3 lần.';
+    case ERROR_CODE.AUTH_OTP_NOT_SENT:
+      return 'Mã OTP không tìm thấy hoặc đã hết hạn.';
+    case ERROR_CODE.AUTH_PASSWORD_RESET_FAILED:
+      return 'Mật khẩu mới phải khác mật khẩu cũ.';
+    default:
+      return fallbackMessage;
+  }
+};

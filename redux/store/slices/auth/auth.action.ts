@@ -4,10 +4,10 @@ import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRe
 import Cookies from "js-cookie";
 import { AppDispatch, RootState } from "../../store";
 import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSuccess } from "./authSlice.reducer";
-import { ERROR_CODE } from "@/constants/error";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { SSO_PROVIDERS } from "./type";
 import { openVerifyPhone } from "./authModal.reducer";
+import { getErrorMessage } from "@/lib/helper";
 
 interface FCMToken {
     deviceID: string;
@@ -53,12 +53,7 @@ export const loginUser = (data) => {
             dispatch(setAuth({user, token, isRemember}));
             return true;
         } catch(e) {             
-            let errorMsg = 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
-            if (e?.errorCode === ERROR_CODE.FORBIDDEN || e?.errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
-                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa.';
-            } else if (e?.errorCode === ERROR_CODE.NOT_FOUND) {
-                errorMsg = 'Số điện thoại chưa được đăng ký.';
-            }            
+            const errorMsg = getErrorMessage(e, 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!');
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
@@ -92,10 +87,7 @@ export const loginSSO = (data: { provider: string; accessToken?: string; idToken
             
             return true;
         } catch(e: any) {             
-            let errorMsg = 'Đăng nhập thất bại!';
-            if (e?.errorCode === ERROR_CODE.AUTH_ACCOUNT_DISABLED) {
-                errorMsg = 'Tài khoản của bạn đã bị vô hiệu hóa.';
-            }
+            const errorMsg = getErrorMessage(e, 'Đăng nhập thất bại!');
             dispatch(setAuthFail(errorMsg));
             return Promise.reject(errorMsg);
         }
@@ -125,11 +117,7 @@ export const sendOtp = (phone: string, purpose: string = "Register") => {
                 dispatch(setOtpSuccess())
                 return response.data
             } catch (error: any) {
-                const errorCode =  error?.errorCode
-                let errorMsg = "Không thể gửi mã OTP"
-                if (errorCode === ERROR_CODE.AUTH_PHONE_ALREADY_EXISTS) {
-                    errorMsg = "Số điện thoại đã được đăng ký. Vui lòng sử dụng số điện thoại khác."
-                }
+                const errorMsg = getErrorMessage(error, "Không thể gửi mã OTP")
                 dispatch(setAuthFail(errorMsg))
                 return Promise.reject(errorMsg)
             }
@@ -238,7 +226,7 @@ export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpo
             }
 
         } catch (error: any) {
-            const errorMsg = error?.response?.data?.message || error?.message || "Xác thực OTP thất bại"
+            const errorMsg = getErrorMessage(error, "Xác thực OTP thất bại")
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
@@ -261,7 +249,7 @@ export const register = (payload: UserRegister) => {
             dispatch(setOtpSuccess())
             return res
         }catch(e){
-            const errorMsg = e?.errors[0]?.message || e?.message || "Đăng ký thất bại"
+            const errorMsg = getErrorMessage(e, "Đăng ký thất bại")
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
@@ -282,7 +270,7 @@ export const forgotPassword = (payload: UserForgotPassword) => {
             dispatch(setOtpSuccess())
             return res
         } catch(e) {
-            const errorMsg = e?.response?.data?.message || e?.message || "Khôi phục mật khẩu thất bại"
+            const errorMsg = getErrorMessage(e, "Khôi phục mật khẩu thất bại.")
             dispatch(setAuthFail(errorMsg))
             return Promise.reject(errorMsg)
         }
