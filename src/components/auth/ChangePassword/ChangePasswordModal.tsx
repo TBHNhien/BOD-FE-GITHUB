@@ -3,6 +3,7 @@
 import authenticationapi from '@/actions/auth'
 import PasswordRules from '@/components/input/PasswordRules'
 import { showCustomToast } from '@/components/toast/CustomToast'
+import { getErrorMessage } from '@/lib/helper'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -75,8 +76,9 @@ export default function ChangePasswordModal({
       })
       dispatch(closeAuthModal())
     } catch (error) {
-      showCustomToast({
-        message: error.message || 'Có lỗi xảy ra khi đổi mật khẩu',
+      const message = getErrorMessage(error)
+      showCustomToast({ 
+        message: message,
         type: 'error',
       })
     } finally {
