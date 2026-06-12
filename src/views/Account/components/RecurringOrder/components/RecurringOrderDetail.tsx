@@ -430,15 +430,17 @@ const RecurringOrderDetail = ({
                       Tổng tiền hàng
                     </p>
                     <span className="text-base font-normal text-[#0A0A0A]">
-                      {formatPrice(subtotal)}
+                      {formatPrice(order.totalAmount)}
                     </span>
                   </div>
                   <div className="flex w-full justify-between">
                     <p className="text-base font-normal text-[#0A0A0A]">
                       Phí vận chuyển
                     </p>
-                    <span className="text-base font-normal text-[#0A0A0A]">
-                      {formatPrice(shippingFee)}
+                    <span className={`text-base font-normal ${order.exceedLimit ? 'shrink-0 text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
+                      {
+                        order.exceedLimit ? "Thỏa thuận sau" : formatPrice(order.estimatedDeliveryFee)
+                      }
                     </span>
                   </div>
                 </div>

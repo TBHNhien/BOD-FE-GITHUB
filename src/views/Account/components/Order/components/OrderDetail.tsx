@@ -130,6 +130,7 @@ const OrderDetail = (props: Props) => {
     const finalTotal = subtotal - voucherDiscount + shippingFee;
     const rewardPoints = order?.rewardPoints || 0;
     const isGuest = !order?.userId;
+    const isExceedLimit = order?.shipping?.exceedLimit || false;
 
     const earnedPoint = calculateOrderPoint({
         total: subtotal,
@@ -446,7 +447,11 @@ const OrderDetail = (props: Props) => {
                                     )}
                                     <div className='w-full flex justify-between py-1'>
                                         <p className='text-sm md:text-lg font-normal text-[#0A0A0A]'>Phí vận chuyển</p>
-                                        <span className='text-sm md:text-lg font-normal text-[#0A0A0A]'>{formatPrice(shippingFee)}</span>
+                                        <span className={`text-sm md:text-lg font-normal text-[#0A0A0A] ${isExceedLimit ? 'italic text-[#EA580C] ' : ''}`}>
+                                            {
+                                                isExceedLimit ? 'Thỏa thuận sau' : formatPrice(shippingFee)
+                                            }
+                                        </span>
                                     </div>
                                 {/* </div> */}
                                 <div className='w-full flex items-end justify-between py-1'>

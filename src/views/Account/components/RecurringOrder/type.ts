@@ -96,6 +96,8 @@ export interface RecurringPersonInfo {
   fullName: string | null
   address: string | null
   email: string | null
+  latitude?: string | number | null
+  longitude?: string | number | null
 }
 
 export interface CreateRecurringOrderFormValues {
@@ -143,6 +145,8 @@ export interface RecurringOrderDetails {
   createdTime: string;
   invoice: Invoice | null;
   deliveryMethodId: number | null;
+  estimatedDeliveryFee: number | null;
+  exceedLimit: boolean;
 }
 
 export interface ScheduleConfig {
