@@ -2,6 +2,7 @@
 
 import { Separator } from "@/components/ui/separator"
 import { appImages } from "@/constants/appInfo"
+import { AUTH_PURPOSE } from "@/constants/auth"
 import { UserRegister } from "@/interface/auth"
 import { register, sendOtp, verifyOtp } from "@/redux/store/slices/auth/auth.action"
 import { openLogin } from "@/redux/store/slices/auth/authModal.reducer"
@@ -10,11 +11,10 @@ import { AnimatePresence, motion } from "framer-motion"
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import RegisterCompleteStep from "./Register/RegisterCompleteStep"
-import RegisterPhoneStep from "./Register/RegisterPhoneStep"
 import { showCustomToast } from "../toast/CustomToast"
-import { AUTH_PURPOSE } from "@/constants/auth"
-
+import RegisterCompleteStep from "./Register/RegisterCompleteStep"
+import RegisterOtpStep from "./Register/RegisterOtpStep"
+import RegisterPhoneStep from "./Register/RegisterPhoneStep"
 
 interface Props {
   isOpen: boolean
@@ -24,33 +24,53 @@ interface Props {
   hideFooter?: boolean
 }
 
-export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, hideFooter }: Props) {
+export default function RegisterModal(props: Props) {
+  const {
+    isOpen,
+    onClose,
+    onSwitchLogin,
+    title,
+    hideFooter,
+  } = props;
   const dispatch = useDispatch<AppDispatch>()
   const { loading } = useSelector((state: RootState) => state.auth)
-
-  const [step, setStep] = useState<"phone" | "complete">("phone")
+  const [step, setStep] = useState<"phone" | "otp" | "complete">("phone")
   const [phone, setPhone] = useState("")
   const [verificationToken, setVerificationToken] = useState("")
-  const [phoneError, setPhoneError] = useState<any>(undefined)
-  const [registerError, setRegisterError] = useState<any>(undefined)
 
-  const handleSendOtp = async (phone: string) => {
+  const [phoneError, setPhoneError] = useState<any>(undefined)
+  const [otpError, setOtpError] = useState<any>(undefined)
+  const [registerError, setRegisterError] = useState<any>(undefined)
+  const [resendLoading, setResendLoading] = useState(false)
+
+  const handleSendOtp = async (phoneNumber: string) => {
     setPhoneError(undefined)
     try {
       const purpose = AUTH_PURPOSE.REGISTER
-      await dispatch(sendOtp(phone, purpose))
+      await dispatch(sendOtp(phoneNumber, purpose))
+      setPhone(phoneNumber)
+      setStep("otp")
+    } catch (error: any) {
+      setPhoneError(error)
+      setStep("phone")
+    }
+  }
+
+  const handleVerifyOtp = async (otpCode: string) => {
+    setOtpError(undefined)
+    try {
+      const purpose = AUTH_PURPOSE.REGISTER
 
       const result = await dispatch(
         verifyOtp({
           phoneNumber: phone,
-          otpCode: "1111",
+          otpCode,
           purpose,
         })
       )
 
       const { verificationToken, userExists } = result
 
-      setPhone(phone)
       setVerificationToken(verificationToken)
 
       if (!userExists) {
@@ -59,19 +79,43 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, h
         dispatch(openLogin())
       }
     } catch (error: any) {
-      setPhoneError(error)
-      setStep("phone")
+      setOtpError(error)
+    }
+  }
+
+  const handleResendOtp = async () => {
+    if (!phone || resendLoading) return
+
+    setResendLoading(true)
+    setOtpError(undefined)
+
+    try {
+      const purpose = AUTH_PURPOSE.REGISTER
+
+      await dispatch(sendOtp(phone, purpose))
+
+      showCustomToast({
+        message: "Đã gửi lại mã OTP",
+        type: "success",
+      })
+    } catch (error: any) {
+      setOtpError(error)
+    } finally {
+      setResendLoading(false)
     }
   }
 
   const handleRegister = async (data: UserRegister) => {
+    setRegisterError(undefined)
+
     try {
       const result = await dispatch(register(data))
+
       if (result.success) {
         showCustomToast({ message: "Đăng ký thành công", type: "success" })
         dispatch(openLogin())
       }
-    } catch (error) {
+    } catch (error: any) {
       setRegisterError(error)
     }
   }
@@ -82,7 +126,9 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, h
       setPhone("")
       setVerificationToken("")
       setPhoneError(undefined)
+      setOtpError(undefined)
       setRegisterError(undefined)
+      setResendLoading(false)
     }
   }, [isOpen])
 
@@ -127,12 +173,24 @@ export default function RegisterModal({ isOpen, onClose, onSwitchLogin, title, h
                 {step === "phone" && (
                   <RegisterPhoneStep
                     loading={loading}
-                    onSubmit={(phone) => handleSendOtp(phone)}
+                    onSubmit={handleSendOtp}
                     onSwitchLogin={() => onSwitchLogin(phone)}
                     error={phoneError}
                     onClearError={() => setPhoneError(undefined)}
                     title={title}
                     hideFooter={hideFooter}
+                  />
+                )}
+
+                {step === "otp" && (
+                  <RegisterOtpStep
+                    phone={phone}
+                    onVerify={handleVerifyOtp}
+                    onResend={handleResendOtp}
+                    resendLoading={resendLoading}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
+                    error={otpError}
+                    onClearError={() => setOtpError(undefined)}
                   />
                 )}
 

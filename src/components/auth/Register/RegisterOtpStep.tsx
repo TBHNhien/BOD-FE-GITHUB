@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import OTPInput from "@/components/ui/otp-input"
+import { formatCountdown } from "@/lib/helper"
 import { formatVnPhoneToE164 } from "@/lib/utils"
 import { useEffect, useState } from "react"
 
@@ -27,7 +28,7 @@ export default function RegisterOtpStep(props: Props) {
     } = props;
 
     const [otp, setOtp] = useState("")
-    const [timeLeft, setTimeLeft] = useState(59)
+    const [timeLeft, setTimeLeft] = useState(90)
     const [focus, setFocus] = useState(true)
 
     useEffect(() => {
@@ -41,7 +42,7 @@ export default function RegisterOtpStep(props: Props) {
     }, [timeLeft])
 
     const handleResend = () => {
-        setTimeLeft(59)
+        setTimeLeft(90)
         setOtp("")
         setFocus(false)
         setTimeout(() => setFocus(true), 0) 
@@ -89,7 +90,7 @@ export default function RegisterOtpStep(props: Props) {
                         <>
                             <span className="font-medium text-[#EB5E25]">Gửi lại mã</span>
                             <span className="font-normal text-[#737373]">
-                                {' (0:' + String(timeLeft).padStart(2, '0') + ')'}{' '}
+                                {` (${formatCountdown(timeLeft)}) `}
                             </span>
                         </>
                     ) : (
