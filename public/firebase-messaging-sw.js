@@ -1,13 +1,24 @@
 importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js");
 
+// dev
+// firebase.initializeApp({
+//   apiKey: 'AIzaSyA2sFZNteJBhOOjuYFtQyDiyFhgBEbp1IM',
+//   authDomain: 'mebifarm-4fec1.firebaseapp.com',
+//   projectId: 'mebifarm-4fec1',
+//   storageBucket: 'mebifarm-4fec1.firebasestorage.app',
+//   messagingSenderId: '1088897763277',
+//   appId: '1:1088897763277:web:73b8f5c202a59dcbfca684',
+// });
+
+// prod
 firebase.initializeApp({
-    apiKey: 'AIzaSyA2sFZNteJBhOOjuYFtQyDiyFhgBEbp1IM',
-    authDomain: 'mebifarm-4fec1.firebaseapp.com',
-    projectId: 'mebifarm-4fec1',
-    storageBucket: 'mebifarm-4fec1.firebasestorage.app',
-    messagingSenderId: '1088897763277',
-    appId: '1:1088897763277:web:73b8f5c202a59dcbfca684',
+  apiKey: 'AIzaSyBaP_HlVcG3UhSG2CVrxFwIZh7rLrWGAAw',
+  authDomain: 'mebifarm-production.firebaseapp.com',
+  projectId: 'mebifarm-production',
+  storageBucket: 'mebifarm-production.firebasestorage.app',
+  messagingSenderId: '938392484994',
+  appId: '1:938392484994:web:855ef0af29f5b2c372c89b',
 });
 
 const messaging = firebase.messaging();

@@ -88,19 +88,19 @@ export default function Header() {
       setIsLoadingSearch(false);
     }
   };
-  // const fetchNotification = async () => {
-  //   if (!auth?.id) return;
-  //   if (notificationInitialized || notificationLoading) return;
-  //   try {
-  //     await dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 })).unwrap();
-  //   } catch (error) {
-  //     console.error("Failed to fetch notifications", error);
-  //   }
-  // };
+  const fetchNotification = async () => {
+    if (!auth?.id) return;
+    if (notificationInitialized || notificationLoading) return;
+    try {
+      await dispatch(fetchNotificationsAsync({ page: 1, page_size: 10 })).unwrap();
+    } catch (error) {
+      console.error("Failed to fetch notifications", error);
+    }
+  };
 
-  // useEffect(() => {
-  //   fetchNotification();
-  // }, [auth?.id, notificationInitialized, notificationLoading]);
+  useEffect(() => {
+    fetchNotification();
+  }, [auth?.id, notificationInitialized, notificationLoading]);
 
   const handleSearch = () => {
     if (!value.trim()) return;
@@ -297,7 +297,7 @@ export default function Header() {
                 onSearchValueChange={handleSearchValueChange}
                 onSearchOnEnter={handleSearchOnEnter}
               />
-              {/* <NotificationMenu /> */}
+              <NotificationMenu />
             </div>
           </div>
         ) : (
@@ -348,7 +348,7 @@ export default function Header() {
                       height={16}
                     />
                   </Link>
-                  {/* <NotificationMenu /> */}
+                  <NotificationMenu />
                   
                   {
                     // auth ? (
