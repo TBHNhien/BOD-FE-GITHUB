@@ -6,7 +6,7 @@ import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/c
 import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
-import { appImages, PAYMENT_ICONS, TRANSPORT } from '@/constants/appInfo';
+import { appImages, PAYMENT_ICONS, PAYMENT_METHOD_CODES, TRANSPORT } from '@/constants/appInfo';
 import { Coupon } from '@/interface/coupon';
 import { initialState } from '@/redux/store/slices/auth/authSlice.reducer';
 import { BlogItem } from '@/views/News/data';
@@ -594,6 +594,34 @@ export const getPaymentIcon = (code?: string) => {
   if (!code) 
     return appImages.codPayment.src;
   return PAYMENT_ICONS[code.toLowerCase()] || appImages.codPayment.src;
+};
+
+export const getPaymentMethodName = (code?: string): string => {
+  if (!code) return 'Chưa thanh toán';
+  const c = code.toLowerCase();
+  switch (c) {
+    case PAYMENT_METHOD_CODES.COD:
+      return 'Thanh toán khi nhận hàng (COD)';
+    case PAYMENT_METHOD_CODES.BANK_TRANSFER:
+      return 'Chuyển khoản ngân hàng';
+    case PAYMENT_METHOD_CODES.MOMO:
+      return 'Ví MoMo';
+    case PAYMENT_METHOD_CODES.ZALO_PAY:
+      return 'Ví ZaloPay';
+    case PAYMENT_METHOD_CODES.SHOPEE_PAY:
+      return 'Ví ShopeePay';
+    case PAYMENT_METHOD_CODES.ATM:
+      return 'Thanh toán qua thẻ ATM';
+    case 'credit_card':
+    case PAYMENT_METHOD_CODES.CREDIT_CARD:
+      return 'Thẻ tín dụng / Thẻ ghi nợ';
+    case PAYMENT_METHOD_CODES.AIRPAY:
+      return 'Ví AirPay';
+    case PAYMENT_METHOD_CODES.MOCA:
+      return 'Ví Moca';
+    default:
+      return code;
+  }
 };
 
 export const getTransportIcon = (code?: string) => {

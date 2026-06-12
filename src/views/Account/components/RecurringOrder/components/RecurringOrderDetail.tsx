@@ -6,7 +6,7 @@ import { ORDER_STATUS_UI, OrderEnum, TAB_TO_API_STATUS, getFinalOrderCode, mapOr
 import { ChevronDown, ChevronRight, Info, InfoIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { formatDate, formatPrice, getPaymentIcon, getTransportIcon } from '@/lib/helper'
+import { formatDate, formatPrice, getPaymentIcon, getPaymentMethodName, getTransportIcon } from '@/lib/helper'
 import { showCustomToast } from '@/components/toast/CustomToast'
 
 import CustomerInfoItem from '../../Order/components/CustomerInfoItem'
@@ -335,7 +335,7 @@ const RecurringOrderDetail = ({
                 />
               </div>
               <p className="text-base font-normal text-[#0A0A0A]">
-                {order.paymentMethod === "BankTransfer" ? "Chuyển khoản ngân hàng" : order.paymentMethod}
+                {getPaymentMethodName(order.paymentMethod)}
               </p>
             </div>
             <h3 className="text-lg font-bold text-[#0A0A0A]">Vận chuyển</h3>

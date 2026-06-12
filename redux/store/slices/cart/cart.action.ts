@@ -3,6 +3,7 @@ import { getStores } from "@/actions/common";
 import { checkPromotion } from "@/actions/promotion";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
+import { PAYMENT_METHOD_CODES } from "@/constants/appInfo";
 import { BonusItems, CartProduct, CustomerCheckout, GiftProduct, PaymentMethodItem, Voucher } from "@/interface/cart";
 import { RemoveCart, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { getCartGiftSelectionId } from "@/views/CartPage/cartItem.helper";
@@ -260,24 +261,24 @@ export enum PaymentMethodEnumFE {
 
 const mapPaymentMethod = (code: string): number => {
     switch (code.toLowerCase()) {
-        case "cod":
+        case PAYMENT_METHOD_CODES.COD:
             return PaymentMethodEnumFE.COD;
-        case "atm":
+        case PAYMENT_METHOD_CODES.ATM:
             return PaymentMethodEnumFE.ATM;
-        case "momo":
+        case PAYMENT_METHOD_CODES.MOMO:
             return PaymentMethodEnumFE.MOMO;
-        case "zalopay":
+        case PAYMENT_METHOD_CODES.ZALO_PAY:
             return PaymentMethodEnumFE.ZALOPAY;
         case "credit_card":
-        case "creditcard":
+        case PAYMENT_METHOD_CODES.CREDIT_CARD:
             return PaymentMethodEnumFE.CREDIT_CARD;
-        case "airpay":
+        case PAYMENT_METHOD_CODES.AIRPAY:
             return PaymentMethodEnumFE.AIRPAY;
-        case "moca":
+        case PAYMENT_METHOD_CODES.MOCA:
             return PaymentMethodEnumFE.MOCA;
-        case "shopeepay":
+        case PAYMENT_METHOD_CODES.SHOPEE_PAY:
             return PaymentMethodEnumFE.SHOPEEPAY;
-        case "banktransfer":
+        case PAYMENT_METHOD_CODES.BANK_TRANSFER:
             return PaymentMethodEnumFE.BANKTRANSFER
         default:
             throw new Error("Unsupported payment method");
@@ -320,7 +321,7 @@ export const createCartAsync = createAsyncThunk<
                 return thunkAPI.rejectWithValue("Sản phẩm đã hết hàng");
             }
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
+                const message = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return thunkAPI.rejectWithValue(message);
             }
             return thunkAPI.rejectWithValue(error?.response?.data?.message || error?.message || "Tạo giỏ hàng thất bại");
@@ -370,7 +371,7 @@ export const addItemToCartAsync = createAsyncThunk<
                 return rejectWithValue("Sản phẩm đã hết hàng");
             }
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
+                const message = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
             }
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm sản phẩm vào giỏ hàng thất bại");
@@ -427,7 +428,7 @@ export const addOrUpdateCartAsync = createAsyncThunk<
                 return rejectWithValue("Sản phẩm đã hết hàng");
             }
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
+                const message = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
             }
             return rejectWithValue(error?.response?.data?.message || error?.message || "Thêm sản phẩm vào giỏ hàng thất bại");
@@ -529,7 +530,7 @@ export const updateCartItemQuantityAsync = createAsyncThunk<
                 errorMsg = "Số lượng sản phẩm trong kho không đủ";
             }
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                errorMsg = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh.";
+                errorMsg = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh.";
             }
             showCustomToast({
                 message: errorMsg,
@@ -942,7 +943,7 @@ export const checkOutAsync = createAsyncThunk <
                 return rejectWithValue("Sản phẩm đã hết hàng");
             }
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
+                const message = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
             }
             if (firstError?.code === ERROR_CODE.EXPECTED_DELIVERY_TIME_PAST) {
@@ -1007,7 +1008,7 @@ export const cartByBuyNowAsync = createAsyncThunk<
                 return rejectWithValue("Sản phẩm đã hết hàng");
             }            
             if (firstError?.code === ERROR_CODE.PRODUCT_NOT_AVAILABLE) {
-                const message = "Sản phẩm" + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
+                const message = "Sản phẩm " + error?.message + " hiện không khả dụng hoặc đã ngừng kinh doanh."
                 return rejectWithValue(message);
             }
             return rejectWithValue(error?.response?.data?.message || error?.message || "Mua nhanh thất bại")
