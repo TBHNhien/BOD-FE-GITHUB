@@ -10,6 +10,7 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import RegisterPhoneStep from "./Register/RegisterPhoneStep"
+import RegisterOtpStep from "./Register/RegisterOtpStep"
 import VerifyPhoneWarningStep from "./VerifyPhoneNumber/VerifyPhoneWarningStep"
 import { showCustomToast } from "../toast/CustomToast"
 import authenticationapi from "@/actions/auth"
@@ -33,11 +34,13 @@ export default function VerifyPhoneModal({
   const dispatch = useDispatch<AppDispatch>()
   const { loading, user } = useSelector((state: RootState) => state.auth)
 
-  const [step, setStep] = useState<"phone" | "exists-warning">("phone")
+  const [step, setStep] = useState<"phone" | "otp" | "exists-warning">("phone")
   const [phone, setPhone] = useState("")
   const [phoneError, setPhoneError] = useState<any>(undefined)
+  const [otpError, setOtpError] = useState<any>(undefined)
   const [isCheckingPhone, setIsCheckingPhone] = useState(false)
   const [warningType, setWarningType] = useState<"provider" | "no_provider">("provider")
+  const [resendLoading, setResendLoading] = useState(false)
 
   const getPurpose = () => {
     let purpose: string = AUTH_PURPOSE.REGISTER
@@ -58,24 +61,52 @@ export default function VerifyPhoneModal({
   const proceedSendOtp = async (phoneVal: string, purposeVal: string) => {
     try {
       await dispatch(sendOtp(phoneVal, purposeVal))
+      setPhone(phoneVal)
+      setStep("otp")
+    } catch (error) {
+      setPhoneError(error)
+      setStep("phone")
+    }
+  }
 
+  const handleVerifyOtp = async (otpCode: string) => {
+    try {
+      setOtpError(undefined)
+      const purposeVal = getPurpose()
       const result = await dispatch(
         verifyOtp({
-          phoneNumber: phoneVal,
-          otpCode: "1111",
+          phoneNumber: phone,
+          otpCode,
           purpose: purposeVal,
         })
       )
-
       const { isLinked } = result
-
       if (isLinked) {
         showCustomToast({ message: "Xác thực số điện thoại thành công", type: "success" })
         onClose()
       }
-    } catch (error) {
-      setPhoneError(error)
-      setStep("phone")
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || error?.message || "Xác thực OTP thất bại"
+      setOtpError(errorMsg)
+    }
+  }
+
+  const handleResendOtp = async () => {
+    if (!phone || resendLoading) return
+    try {
+      setResendLoading(true)
+      setOtpError(undefined)
+      const purposeVal = getPurpose()
+      await dispatch(sendOtp(phone, purposeVal))
+      showCustomToast({
+        message: "Đã gửi lại mã OTP",
+        type: "success",
+      })
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+      setOtpError(errorMsg)
+    } finally {
+      setResendLoading(false)
     }
   }
 
@@ -131,7 +162,9 @@ export default function VerifyPhoneModal({
       setStep("phone")
       setPhone("")
       setPhoneError(undefined)
+      setOtpError(undefined)
       setIsCheckingPhone(false)
+      setResendLoading(false)
     }
   }, [isOpen])
 
@@ -180,6 +213,20 @@ export default function VerifyPhoneModal({
                     onSwitchLogin={() => onSwitchLogin(phone)}
                     error={phoneError}
                     onClearError={() => setPhoneError(undefined)}
+                    title={title}
+                    hideFooter={true}
+                  />
+                )}
+
+                {step === "otp" && (
+                  <RegisterOtpStep
+                    phone={phone}
+                    onVerify={handleVerifyOtp}
+                    onResend={handleResendOtp}
+                    resendLoading={resendLoading}
+                    onSwitchLogin={() => onSwitchLogin(phone)}
+                    error={otpError}
+                    onClearError={() => setOtpError(undefined)}
                     title={title}
                     hideFooter={true}
                   />
