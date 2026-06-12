@@ -601,7 +601,7 @@ export const getPaymentMethodName = (code?: string): string => {
   const c = code.toLowerCase();
   switch (c) {
     case PAYMENT_METHOD_CODES.COD:
-      return 'Thanh toán khi nhận hàng (COD)';
+      return 'Tiền mặt';
     case PAYMENT_METHOD_CODES.BANK_TRANSFER:
       return 'Chuyển khoản ngân hàng';
     case PAYMENT_METHOD_CODES.MOMO:
