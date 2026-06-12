@@ -1032,6 +1032,18 @@ export const TAB_POINT_HISTORY = [
     }
 ] as const
 
+const PAYMENT_METHOD_CODES = {
+  COD: 'cod',
+  BANK_TRANSFER: 'banktransfer',
+  MOMO: 'momo',
+  ZALO_PAY: 'zalopay',
+  SHOPEE_PAY: 'shopeepay',
+  ATM: 'atm',
+  CREDIT_CARD: 'creditcard',
+  AIRPAY: 'airpay',
+  MOCA: 'moca',
+} as const;
+
 const PAYMENT_ICONS: Record<string, string> = {
     cod: codPayment.src,
     banktransfer: bankTransfer.src,
@@ -1057,6 +1069,7 @@ export {
     appVideo,
     color,
     PAYMENT_ICONS,
+    PAYMENT_METHOD_CODES,
     TAGS,
     TRANSPORT,
     TAB_CONFIG,

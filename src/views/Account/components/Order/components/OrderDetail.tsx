@@ -12,7 +12,7 @@ import { getFinalOrderCode, getPurchaseEventName, mapOrderStatus, ORDER_STATUS_U
 import { Histories, OrderDetailInterface, Payment } from '@/interface/order';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackEvent } from '@/lib/analytics/tracker';
-import { calculateOrderPoint, formatDate, formatDateTime, formatPhoneNumber, formatPrice, getPaymentDeadline, getPaymentIcon, saveOrderToStorage } from '@/lib/helper';
+import { calculateOrderPoint, formatDate, formatDateTime, formatPhoneNumber, formatPrice, getPaymentDeadline, getPaymentIcon, getPaymentMethodName, saveOrderToStorage } from '@/lib/helper';
 import { paymentAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { AlertCircle, ChevronRight, Info, Truck, XCircle } from 'lucide-react';
@@ -378,8 +378,9 @@ const OrderDetail = (props: Props) => {
                                     />
                                 </div>
                             </div>
-                            {/* <p className='text-base text-[#0A0A0A] font-normal'>{order.payment.paymentMethod} - Chuyển khoản ngân hàng</p> */}
-                            <p className='text-base text-[#0A0A0A] font-normal'>Chuyển khoản ngân hàng</p>
+                            <p className='text-base text-[#0A0A0A] font-normal'>
+                                {getPaymentMethodName(order.payment?.paymentMethod)}
+                            </p>
                         </div>
                         {/* <div className='flex items-center gap-1 bg-[#EEFCF3] font-normal text-[#028037] w-[293px] text-base rounded-[12px] justify-center p-3'>
                         Giới thiệu bởi: <span className='font-bold'>CTV Nguyễn Văn Tuấn</span>
