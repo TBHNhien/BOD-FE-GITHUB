@@ -11,7 +11,8 @@
     "cart": "Mebi Farm Shop",
     "language": "Language",
     "newsblog": "News",
-    "see_all": "See all"
+    "see_all": "See all",
+    "no_blogs": "No blogs found."
   },
   "about": {
     "banner_title": "From Green Farms to Healthy Food",
