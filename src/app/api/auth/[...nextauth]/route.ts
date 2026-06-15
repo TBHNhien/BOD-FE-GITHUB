@@ -31,6 +31,27 @@ const authOptions: AuthOptions = {
     FacebookProvider({
       clientId: process.env.FACEBOOK_APP_ID!,
       clientSecret: process.env.FACEBOOK_APP_SECRET!,
+      token: {
+        url: process.env.FACEBOOK_ACCESS_TOKEN_URL || "https://graph.facebook.com/oauth/access_token",
+        async request(context) {
+          const tokenUrl = process.env.FACEBOOK_ACCESS_TOKEN_URL || "https://graph.facebook.com/oauth/access_token";
+          const response = await fetch(tokenUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: new URLSearchParams({
+              client_id: context.provider.clientId!,
+              client_secret: context.provider.clientSecret!,
+              code: context.params.code!,
+              grant_type: "authorization_code",
+              redirect_uri: context.provider.callbackUrl!,
+            }),
+          });
+          const tokens = await response.json();
+          return { tokens };
+        },
+      },
       authorization: {
         params: {
           scope: 'email public_profile',
