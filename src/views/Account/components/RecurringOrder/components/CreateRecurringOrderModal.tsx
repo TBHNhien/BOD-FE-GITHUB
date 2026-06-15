@@ -54,6 +54,7 @@ interface Props {
   selectedStoreId: number | null;
   onChangeSelectedStoreId: (storeId: number | null) => void;
   onCalculateDeliveryFee: (location: { lat: string; long: string; fullAddress: string }) => Promise<void>;
+  exceedLimitMessage?: string | null;
 }
 
 const CreateRecurringOrderModal = ({
@@ -90,6 +91,7 @@ const CreateRecurringOrderModal = ({
   selectedStoreId,
   onChangeSelectedStoreId,
   onCalculateDeliveryFee,
+  exceedLimitMessage,
 }: Props) => {
   const [currentStep, setCurrentStep] = useState(RecurringOrderEnum.PICK_UP)
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -246,6 +248,8 @@ const CreateRecurringOrderModal = ({
         fullName: info.fullName,
         address: info.address,
         email: info.email,
+        latitude: selectedLocation?.lat || null,
+        longitude: selectedLocation?.long || null,
       },
       invoice: {
         companyName: info.isRedInvoice ? info?.companyName || null : null,
@@ -397,6 +401,7 @@ const CreateRecurringOrderModal = ({
                           setSelectedLocation={handleChangeLocation}
                           handleOpenTransport={handleOpenTransport}
                           loadingCalculateFee={loadingCalculateFee}
+                          exceedLimitMessage={exceedLimitMessage}
                         />
                       </motion.div>
                     )}
@@ -416,6 +421,7 @@ const CreateRecurringOrderModal = ({
                           paymentData={paymentData}
                           selectedPayment={selectedPayment}
                           selectedTransport={selectedTransport}
+                          exceedLimitMessage={exceedLimitMessage}
                         />
                       </motion.div>
                     )}
@@ -465,7 +471,7 @@ const CreateRecurringOrderModal = ({
                           Tạm tính
                         </span>
                         <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice + (selectedTransport?.fee || 0))}
+                          {formatPrice(totalPrice + (exceedLimitMessage ? 0 : (selectedTransport?.fee || 0)))}
                         </span>
                       </div>
                       <button
@@ -493,7 +499,7 @@ const CreateRecurringOrderModal = ({
                           Tạm tính
                         </span>
                         <span className="text-lg font-bold text-[#EB5E25] leading-7">
-                          {formatPrice(totalPrice + (selectedTransport?.fee || 0))}
+                          {formatPrice(totalPrice + (exceedLimitMessage ? 0 : (selectedTransport?.fee || 0)))}
                         </span>
                       </div>
                       <button

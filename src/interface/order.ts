@@ -125,6 +125,7 @@ export interface Shipping {
   deliveryMethodName?: string
   deliveryMethodCode?: string
   deliveryMethodIcon?: string
+  exceedLimit?: boolean
 }
 
 export interface Payment {

@@ -53,6 +53,7 @@ const RecurringOrders = () => {
   const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [exceedLimitMessage, setExceedLimitMessage] = useState<string | null>(null);
   const orderId = searchParams.get('orderId');
   
   const [value, setValue] = useState('');
@@ -300,6 +301,11 @@ const RecurringOrders = () => {
           null
 
         setSelectedTransport(defaultTransport)
+        if (defaultTransport.exceedLimit) {
+          setExceedLimitMessage('Đơn hàng cồng kềnh/quá tải (tối đa 30kg, 50x40x50cm). Phí vận chuyển sẽ được thỏa thuận sau.')
+        } else {
+          setExceedLimitMessage(null)
+        }
       } else {
         setSelectedStoreId(null)
         setDeliveryMethods([])
@@ -342,6 +348,7 @@ const RecurringOrders = () => {
     setDeliveryMethods([])
     setLoadingCalculateFee(false)
     setSelectedStoreId(null)
+    setExceedLimitMessage(null)
     handleBackDetailProduct()
   }
 
@@ -464,6 +471,7 @@ const RecurringOrders = () => {
           selectedStoreId={selectedStoreId}
           onChangeSelectedStoreId={setSelectedStoreId}
           onCalculateDeliveryFee={calculateDeliveryFee}
+          exceedLimitMessage={exceedLimitMessage}
         />
       )}
       {isCloseModal && (
