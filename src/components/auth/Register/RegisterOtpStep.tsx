@@ -14,6 +14,8 @@ interface Props {
     error?: string
     onClearError?: () => void
     resendLoading?: boolean
+    title?: string
+    hideFooter?: boolean
 }
 
 export default function RegisterOtpStep(props: Props) {
@@ -24,7 +26,9 @@ export default function RegisterOtpStep(props: Props) {
         onSwitchLogin,
         error,
         resendLoading = false,
-        onClearError
+        onClearError,
+        title = "Đăng ký",
+        hideFooter = false
     } = props;
 
     const [otp, setOtp] = useState("")
@@ -65,9 +69,9 @@ export default function RegisterOtpStep(props: Props) {
     return (
         <div className="flex flex-col items-center gap-4">
             <h2 className="text-center text-lg font-bold leading-7 text-[#0A0A0A] pb-[6px]">
-                Đăng ký
+                {title}
             </h2>
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-4 w-full">
                 <div>
                     <p className="text-center text-sm font-normal leading-5 text-[#737373]">
                         Mã xác thực đã được gửi đến số điện thoại
@@ -112,27 +116,33 @@ export default function RegisterOtpStep(props: Props) {
                     Tiếp Tục
                 </Button>
 
-                <p className="text-center text-sm ">
-                    Đã có tài khoản?{" "}
-                    <span
-                        className="text-[#EB5E25] font-medium cursor-pointer"
-                        onClick={onSwitchLogin}
-                    >
-                        Đăng nhập
-                    </span>
-                </p>
+                {!hideFooter && (
+                    <>
+                        <p className="text-center text-sm ">
+                            Đã có tài khoản?{" "}
+                            <span
+                                className="text-[#EB5E25] font-medium cursor-pointer"
+                                onClick={onSwitchLogin}
+                            >
+                                Đăng nhập
+                            </span>
+                        </p>
+                    </>
+                )}
             </div>
 
-            <p className="text-center text-xs text-[#737373]">
-                Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
-                <a href="/privacy" target="_blank" className="text-[#3B82F6]">
-                    Điều khoản dịch vụ
-                </a>{" "}
-                &{" "}
-                <a href="/privacy" target="_blank" className="text-[#3B82F6]">
-                    Chính sách bảo mật
-                </a>
-            </p>
+            {!hideFooter && (
+                <p className="text-center text-xs text-[#737373]">
+                    Bằng việc đăng kí, bạn đã đồng ý với Mebifarm về{" "}
+                    <a href="/privacy" target="_blank" className="text-[#3B82F6]">
+                        Điều khoản dịch vụ
+                    </a>{" "}
+                    &{" "}
+                    <a href="/privacy" target="_blank" className="text-[#3B82F6]">
+                        Chính sách bảo mật
+                    </a>
+                </p>
+            )}
 
         </div>
     )

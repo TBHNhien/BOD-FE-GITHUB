@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { PaymentMethodItem, TransportItem } from '@/interface/cart'
 import ProductItem from '@/views/CartPage/components/ProductItem'
-import { Info, Mail, MapPin, Phone, User } from 'lucide-react'
+import { AlertTriangle, Info, Mail, MapPin, Phone, User } from 'lucide-react'
 
 import { formatPrice, getTransportIcon } from '@/lib/helper'
 import PaymentMethodList from '@/components/payment/PaymentMethodList'
@@ -19,6 +19,7 @@ interface RecurringConfirmStepProps {
   paymentData?: PaymentMethodItem[]
   selectedPayment?: string
   selectedTransport?: TransportItem
+  exceedLimitMessage?: string | null
 }
 
 const RecurringConfirmStep = ({
@@ -28,15 +29,13 @@ const RecurringConfirmStep = ({
   paymentData = [],
   selectedPayment,
   selectedTransport,
+  exceedLimitMessage,
 }: RecurringConfirmStepProps) => {
   if (!recurringInfo) return null
 
   const scheduleText = `${recurringInfo.interval} ${recurringInfo.frequency === FrequencyEnum.Weekly ? 'tuần' : recurringInfo.frequency === FrequencyEnum.Monthly ? 'tháng' : 'ngày'}`
   const timeText = `${String(recurringInfo.theseHours).padStart(2, '0')}:${String(recurringInfo.theseMinutes).padStart(2, '0')}`
 
-  console.log('selectedListItem', selectedListItem)
-  console.log('totalPrice', totalPrice)
-  console.log('recurringInfo', recurringInfo)
 
   return (
     <div className="flex flex-col gap-4">
@@ -44,6 +43,7 @@ const RecurringConfirmStep = ({
         selectedListItem={selectedListItem}
         totalPrice={totalPrice}
         selectedTransport={selectedTransport}
+        exceedLimitMessage={exceedLimitMessage}
       />
 
       <div className="flex w-full flex-col rounded-[8px] bg-white shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
@@ -87,10 +87,18 @@ const RecurringConfirmStep = ({
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-[#0A0A0A]">
-                {formatPrice(selectedTransport?.fee || 0)}
+              <p className={`text-xs ${exceedLimitMessage ? 'text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
+                {exceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(selectedTransport?.fee || 0)}
               </p>
             </div>
+          </div>
+        )}
+        {exceedLimitMessage && (
+          <div className="mx-4 mb-3 flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
+            <AlertTriangle className="shrink-0 text-[#EB5E25]" size={16} />
+            <p className="text-sm font-medium leading-relaxed text-[#404040]">
+              {exceedLimitMessage}
+            </p>
           </div>
         )}
       </div>

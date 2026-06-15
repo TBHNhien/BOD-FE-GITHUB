@@ -94,8 +94,8 @@ const FaqCategoryGroup = forwardRef<HTMLDivElement, Props>((props, ref) => {
                           transition={{ duration: 0.3, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <p
-                            className="text-sm"
+                          <div
+                            className="text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-1"
                             dangerouslySetInnerHTML={{ __html: item.answer || "" }}
                           />
                         </motion.div>

@@ -39,7 +39,6 @@ const RecurringScheduleForm = ({ form }: RecurringScheduleFormProps) => {
   const theseMinutes = form.watch('theseMinutes')
   const note = form.watch('note')
 
-  console.log('form:', form.getValues())
 
   return (
     <div className="flex flex-col gap-4">

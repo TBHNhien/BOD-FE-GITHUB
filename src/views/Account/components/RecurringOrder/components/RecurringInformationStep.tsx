@@ -4,7 +4,7 @@ import CustomerInfoForm from '@/views/Checkout/component/CustomerInfoForm'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useSelector } from 'react-redux'
-import { MapPin } from 'lucide-react'
+import { MapPin, AlertTriangle } from 'lucide-react'
 
 import { Form } from '@/components/ui/form'
 import { showCustomToast } from '@/components/toast/CustomToast'
@@ -33,6 +33,7 @@ interface RecurringInformationStepProps {
   setSelectedLocation: (val: { lat: string; long: string; fullAddress: string } | null) => void
   handleOpenTransport: () => void
   loadingCalculateFee?: boolean
+  exceedLimitMessage?: string | null
 }
 
 const RecurringInformationStep = ({
@@ -46,7 +47,8 @@ const RecurringInformationStep = ({
   selectedLocation,
   setSelectedLocation,
   handleOpenTransport,
-  loadingCalculateFee
+  loadingCalculateFee,
+  exceedLimitMessage
 }: RecurringInformationStepProps) => {
   const user = useSelector((state: RootState) => state.auth.user)
   const defaultAddress = user?.defaultAddress
@@ -299,8 +301,8 @@ const RecurringInformationStep = ({
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs text-[#0A0A0A]">
-                    {formatPrice(selectedTransport?.fee || 0)}
+                  <p className={`text-xs ${exceedLimitMessage ? 'text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
+                    {exceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(selectedTransport?.fee || 0)}
                   </p>
                 </div>
               </div>
@@ -313,6 +315,14 @@ const RecurringInformationStep = ({
                 >
                   {selectedLocation ? 'Vui lòng chọn đơn vị vận chuyển' : 'Vui lòng nhập địa chỉ nhận hàng'}
                 </button>
+              </div>
+            )}
+            {exceedLimitMessage && (
+              <div className="mx-4 mb-3 flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
+                <AlertTriangle className="shrink-0 text-[#EB5E25]" size={16} />
+                <p className="text-sm font-medium leading-relaxed text-[#404040]">
+                  {exceedLimitMessage}
+                </p>
               </div>
             )}
           </div>

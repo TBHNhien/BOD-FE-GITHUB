@@ -25,6 +25,7 @@ const attachRankToUser = (user: User, rankData?: Rank | null): User => {
       pointToLevelup: rankData.pointToLevelup ?? 0,
       downRankDate: rankData.downRankDate ?? null,
       freePoint: rankData.freePoint ?? 0,
+      expiringPoint: rankData.expiringPoint ?? 0,
       userId: rankData.userId ?? null,
       userPhone: rankData.userPhone ?? "",
       point: rankData.point ?? 0,
