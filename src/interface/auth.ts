@@ -63,6 +63,7 @@ export interface Rank {
   pointToLevelup?: number
   downRankDate?: string | null
   freePoint?: number
+  expiringPoint?: number
   userId?: number | null
   userPhone?: string
   point?: number

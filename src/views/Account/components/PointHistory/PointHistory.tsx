@@ -27,8 +27,8 @@ const PointHistory = () => {
   const [totalPage, setTotalPage] = useState(1)
 
   const summary: PointSummary = {
-    totalPoint: user?.rank?.freePoint ?? 0, // Sẽ update sau
-    expiringPoint: user?.rank?.freePoint ?? 0,
+    totalPoint: user?.rank?.freePoint ?? 0,
+    expiringPoint: user?.rank?.expiringPoint ?? 0,
     expiredAt: user?.rank?.downRankDate ?? '',
   }
 
