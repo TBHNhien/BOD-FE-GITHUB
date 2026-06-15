@@ -439,7 +439,7 @@ const RecurringOrderDetail = ({
                     </p>
                     <span className={`text-base font-normal ${order.exceedLimit ? 'shrink-0 text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
                       {
-                        order.exceedLimit ? "Thỏa thuận sau" : formatPrice(order.estimatedDeliveryFee)
+                        order.exceedLimit ? "Thỏa thuận" : formatPrice(order.estimatedDeliveryFee)
                       }
                     </span>
                   </div>

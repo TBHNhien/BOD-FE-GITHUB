@@ -86,7 +86,7 @@ const PaymentDetail = (props: Props) => {
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
                         <span className={`text-base font-normal ${isExceedLimitMessage ? 'shrink-0 text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
-                        {isExceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(summary.deliveryFee || 0)}
+                        {isExceedLimitMessage ? 'Thỏa thuận' : formatPrice(summary.deliveryFee || 0)}
                         </span>
                     </div>
                 )}

@@ -88,7 +88,7 @@ const RecurringConfirmStep = ({
                 </div>
               </div>
               <p className={`text-xs ${exceedLimitMessage ? 'text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
-                {exceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(selectedTransport?.fee || 0)}
+                {exceedLimitMessage ? 'Thỏa thuận' : formatPrice(selectedTransport?.fee || 0)}
               </p>
             </div>
           </div>

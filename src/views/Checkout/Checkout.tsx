@@ -846,7 +846,7 @@ const Checkout = () => {
                               </div>
                             </div>
                             <span className={`text-xs ${currentData.delivery.exceedLimit ? 'shrink-0 text-[#EA580C] italic ml-2 text-right' : 'text-[#0A0A0A] ml-2 text-right'}`}>
-                              {currentData.delivery.exceedLimit ? 'Thỏa thuận sau' : formatPrice(currentData?.delivery?.amount || 0)}
+                              {currentData.delivery.exceedLimit ? 'Thỏa thuận' : formatPrice(currentData?.delivery?.amount || 0)}
                             </span>
                           </div>
                           {currentData.delivery.exceedLimit && (
