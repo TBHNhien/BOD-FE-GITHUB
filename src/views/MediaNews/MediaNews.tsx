@@ -12,11 +12,11 @@ import { motion, useScroll, useTransform, Variants } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 
 import SpinLoader from '@/components/loading/SpinLoader'
-
 import {
   HeroCardSkeleton,
   PreviewCardSkeleton,
 } from '@/components/news/components/BlogSkeletons'
+
 import { blogMockData } from '../News/data'
 import { getUnifiedBlogsNutrition } from '../Nutrition/data'
 
@@ -349,7 +349,7 @@ const MediaNews = () => {
                 </>
               ) : nutritionBlogs.length === 0 ? (
                 <div className="flex h-[300px] w-full items-center justify-center font-medium text-[#737373]">
-                  {t('header.no_blogs') || 'Không có bài viết nào.'}
+                  {t('header.no_blogs')}
                 </div>
               ) : (
                 <>
