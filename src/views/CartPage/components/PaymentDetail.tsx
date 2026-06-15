@@ -14,6 +14,7 @@ interface Props {
   loading?: boolean
   onCheckout?: () => void
   showDeliveryFee?: boolean
+  isExceedLimitMessage?: boolean
   summary: {
     subtotal: number
     productDiscount?: number
@@ -29,6 +30,7 @@ const PaymentDetail = (props: Props) => {
     isCheckout,
     loading,
     showDeliveryFee = true,
+    isExceedLimitMessage,
     onCheckout,
   } = props
 
@@ -80,11 +82,11 @@ const PaymentDetail = (props: Props) => {
                     </div>
                 ) : null}
 
-                {summary.deliveryFee !== 0 && showDeliveryFee && (
+                {(summary.deliveryFee !== 0 || isExceedLimitMessage) && showDeliveryFee && (
                     <div className='flex justify-between'>
                         <h3 className='text-base font-normal text-[#737373]'>Phí vận chuyển</h3>
-                        <span className='text-base font-normal text-[#0A0A0A]'>
-                        {formatPrice(summary.deliveryFee || 0)}
+                        <span className={`text-base font-normal ${isExceedLimitMessage ? 'shrink-0 text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
+                        {isExceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(summary.deliveryFee || 0)}
                         </span>
                     </div>
                 )}

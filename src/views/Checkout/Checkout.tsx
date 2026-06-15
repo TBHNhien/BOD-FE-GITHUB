@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
+import { AlertTriangle } from 'lucide-react';
 
 import { getDeliveryMethods, getPayments } from '@/actions/common';
 import AddressModal from '@/components/address/AddressModal';
@@ -824,27 +825,38 @@ const Checkout = () => {
                           </div>
                         </div>
                       ) : selectedTransport ? (
-                        <div className="w-full flex justify-between h-[56px] border rounded-[8px] border-[#E5E5E5] py-2 px-4">
-                          <div className="flex gap-3">
-                            <Image
-                              src={getTransportIcon(selectedTransport.code)}
-                              alt="icon-transport"
-                              width={40}
-                              height={40}
-                            />
-                            <div className="flex flex-col">
-                              <h3 className="text-sm font-normal text-[#0A0A0A]">
-                                {currentData?.delivery?.deliveryMethodName ||
-                                  `${selectedTransport.name} (Tiêu chuẩn)`}
-                              </h3>
-                              <p className="text-xs font-normal text-[#737373]">
-                                Thời gian: <span>Dự kiến giao 1 ngày</span>
+                        <div className="flex flex-col gap-3">
+                          <div className="w-full flex justify-between min-h-[56px] h-auto border rounded-[8px] border-[#E5E5E5] py-2 px-4 items-center">
+                            <div className="flex gap-3 items-center">
+                              <Image
+                                src={getTransportIcon(selectedTransport.code)}
+                                alt="icon-transport"
+                                width={40}
+                                height={40}
+                                className="shrink-0 object-contain"
+                              />
+                              <div className="flex flex-col">
+                                <h3 className="text-sm font-normal text-[#0A0A0A] leading-tight">
+                                  {currentData?.delivery?.deliveryMethodName ||
+                                    `${selectedTransport.name} (Tiêu chuẩn)`}
+                                </h3>
+                                <p className="text-xs font-normal text-[#737373]">
+                                  Thời gian: <span>Dự kiến giao 1 ngày</span>
+                                </p>
+                              </div>
+                            </div>
+                            <span className={`text-xs ${currentData.delivery.exceedLimit ? 'shrink-0 text-[#EA580C] italic ml-2 text-right' : 'text-[#0A0A0A] ml-2 text-right'}`}>
+                              {currentData.delivery.exceedLimit ? 'Thỏa thuận sau' : formatPrice(currentData?.delivery?.amount || 0)}
+                            </span>
+                          </div>
+                          {currentData.delivery.exceedLimit && (
+                            <div className="flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
+                              <AlertTriangle className="shrink-0 text-[#EB5E25]" size={16} />
+                              <p className="text-sm font-medium leading-relaxed text-[#404040]">
+                                Đơn hàng vượt quá giới hạn vận chuyển. Đơn sẽ được book xe riêng, phí vận chuyển sẽ được thỏa thuận sau.
                               </p>
                             </div>
-                          </div>
-                          <p className="text-xs text-[#0A0A0A]">
-                            {formatPrice(currentData?.delivery?.amount || 0)}
-                          </p>
+                          )}
                         </div>
                       ) : (
                         <button
