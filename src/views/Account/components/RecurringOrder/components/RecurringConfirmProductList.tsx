@@ -40,7 +40,7 @@ const RecurringConfirmProductList = ({
         <div className="flex items-center justify-between pt-4">
           <h3 className="text-base font-normal text-[#737373]">Phí vận chuyển</h3>
           <span className={`text-base font-normal ${exceedLimitMessage ? 'shrink-0 text-[#EA580C] italic' : 'text-[#0A0A0A]'}`}>
-            {exceedLimitMessage ? 'Thỏa thuận sau' : formatPrice(selectedTransport?.fee || 0)}
+            {exceedLimitMessage ? 'Thỏa thuận' : formatPrice(selectedTransport?.fee || 0)}
           </span>
         </div>
 

@@ -450,7 +450,7 @@ const OrderDetail = (props: Props) => {
                                         <p className='text-sm md:text-lg font-normal text-[#0A0A0A]'>Phí vận chuyển</p>
                                         <span className={`text-sm md:text-lg font-normal text-[#0A0A0A] ${isExceedLimit ? 'italic text-[#EA580C] ' : ''}`}>
                                             {
-                                                isExceedLimit ? 'Thỏa thuận sau' : formatPrice(shippingFee)
+                                                isExceedLimit ? 'Thỏa thuận' : formatPrice(shippingFee)
                                             }
                                         </span>
                                     </div>
