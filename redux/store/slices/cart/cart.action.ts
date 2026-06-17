@@ -5,7 +5,7 @@ import { showCustomToast } from "@/components/toast/CustomToast";
 import { ERROR_CODE } from "@/constants/error";
 import { PAYMENT_METHOD_CODES } from "@/constants/appInfo";
 import { BonusItems, CartProduct, CustomerCheckout, GiftProduct, PaymentMethodItem, Voucher } from "@/interface/cart";
-import { RemoveCart, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
+import { getErrorMessage, RemoveCart, saveCartToSessionStorage, saveCartToStorage } from "@/lib/helper";
 import { getCartGiftSelectionId } from "@/views/CartPage/cartItem.helper";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { RootState } from "../../store";
@@ -783,23 +783,7 @@ export const applyVoucherAsync = createAsyncThunk<
             success: true
         };
         } catch (error: any) {
-            const firstError = error?.errors?.[0];
-            if (firstError?.code === ERROR_CODE.CODE_UNAVAILABLE) {
-                return rejectWithValue("Mã giảm giá không hợp lệ. Vui lòng thử lại.");
-            }
-            if (firstError?.code === ERROR_CODE.PROMOTION_EXPIRED) {
-                return rejectWithValue("Voucher đã hết hạn");
-            }
-            if (firstError?.code === ERROR_CODE.VOUCHER_PER_CUSTOMER_LIMIT_EXCEEDED) {
-                return rejectWithValue("Bạn đã đạt giới hạn số lần sử dụng mã giảm giá này.");
-            }
-            
-            return rejectWithValue(
-                firstError?.message ||
-                // error?.response?.data?.message ||
-                // error?.message ||
-                "Áp dụng voucher thất bại"
-            );
+            return rejectWithValue(getErrorMessage(error, "Áp dụng voucher thất bại."));
         } finally {
             dispatch(setLoading(false));
         }
