@@ -18,7 +18,7 @@ const Footer = () => {
   const pathname = usePathname()
   const auth = useSelector((state: RootState) => state.auth.user)
   const isCollaborator = useSelector(
-    (state: RootState) => state.auth.affiliate.status
+    (state: RootState) => state.auth.affiliate?.status
   )
 
   const handleAffiliateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
