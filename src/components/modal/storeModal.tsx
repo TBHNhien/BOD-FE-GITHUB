@@ -1,5 +1,8 @@
 'use client'
+import { appImages } from '@/constants/appInfo'
 import { AnimatePresence, motion } from 'framer-motion'
+import Image from 'next/image'
+import { Separator } from '@/components/ui/separator'
 
 interface Props {
   isOpen: boolean
@@ -23,40 +26,55 @@ export default function StoreModal(props: Props) {
             {isOpen && (
                 <>
                     <motion.div
-                        className="bg-black/40 fixed inset-0 z-40 bg-[rgba(0,0,0,0.5)]"
+                        className="bg-black/40 fixed inset-0 z-[100] bg-[rgba(0,0,0,0.5)]"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
                         onClick={onClose}
                     />
 
                     <motion.div
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        className="fixed inset-0 z-[110] flex items-center justify-center"
                         initial={{ opacity: 0, y: 16, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 16, scale: 0.96 }}
                         transition={{ duration: 0.18 }}
                     >
-                        <div className="w-full max-w-[90%] md:max-w-[550px] overflow-hidden rounded-[20px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-                            <div className="px-6 pb-6 pt-8 text-center">
-                                <h2 className="text-[24px] font-bold leading-[1.35] text-[#161A20] md:text-[28px]">
-                                   Cửa hàng hiện đang ngoài giờ phục vụ
-                                </h2>
-
-                                <p className="mt-3 text-[15px] leading-6 text-[#6B7280]">
-                                    Cửa hàng {storeName || 'Mebifarm'} nhận đơn từ {formatTime(openTime)} - {formatTime(closeTime)} hằng ngày. Vui lòng chọn khung giờ giao hàng trong thời gian hoạt động để hoàn tất đặt hàng.
-                                </p>
+                        <div className="relative bg-white rounded-[8px] w-[90%] md:w-[450px] p-6">
+                            <button
+                                className="absolute right-4 top-4 text-gray-600 w-4 h-4"
+                                onClick={onClose}
+                            >
+                                ✕
+                            </button>
+                            <div className="flex justify-center">
+                                <Image
+                                    src={appImages.logoMebiFarm}
+                                    alt="Mebi Farm"
+                                    width={64}
+                                    height={64}
+                                />
                             </div>
 
-                            <div className="border-t w-full border-[#E5E7EB]">
-                                <button
-                                    type="button"
-                                    onClick={onChooseTime}
-                                    className="w-full h-[58px] bg-[#EB5E25] text-[17px] font-bold text-white transition hover:opacity-85"
-                                >
-                                    Chọn giờ giao hàng
-                                </button>
-                            </div>
+                            <Separator className="my-4 h-[2px]" />
+
+                            <h2 className="text-center text-lg font-bold mb-4 leading-7 text-[#0A0A0A]">
+                               Cửa hàng hiện đang ngoài giờ phục vụ
+                            </h2>
+
+                            <p className="text-center text-sm text-[#737373] mb-4 leading-5">
+                                Cửa hàng {storeName || 'Mebifarm'} nhận đơn từ {formatTime(openTime)} - {formatTime(closeTime)} hằng ngày.
+                                 <br /> Vui lòng chọn khung giờ giao hàng trong thời gian hoạt động để hoàn tất đặt hàng.
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={onChooseTime}
+                                className="w-full h-8 md:h-10 bg-[#EB5E25] hover:bg-[#EB5E25] cursor-pointer hover:opacity-85 text-[#FAFAFA] font-medium text-xs md:text-sm rounded-[8px] transition"
+                            >
+                                Chọn giờ giao hàng
+                            </button>
                         </div>
                     </motion.div>
                 </>
