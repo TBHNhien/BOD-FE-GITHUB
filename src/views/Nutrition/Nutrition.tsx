@@ -306,7 +306,7 @@ const NutritionPages = () => {
           <>
             {unifiedBlogs.length === 0 && (
               <div className="flex h-[300px] w-full items-center justify-center font-medium text-[#737373]">
-                Không có bài viết nào.
+                {t('header.no_blogs')}
               </div>
             )}
 
