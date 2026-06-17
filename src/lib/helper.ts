@@ -912,6 +912,10 @@ export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy r
       return 'Mã OTP không tìm thấy hoặc đã hết hạn.';
     case ERROR_CODE.AUTH_PASSWORD_RESET_FAILED:
       return 'Mật khẩu mới phải khác mật khẩu cũ.';
+    case ERROR_CODE.COUPON_NOT_FOUND:
+      return 'Không tìm thấy mã giảm giá.';
+    case ERROR_CODE.CODE_UNAVAILABLE:
+      return 'Mã giảm giá không hợp lệ. Vui lòng thử lại.';
     default:
       return fallbackMessage;
   }
