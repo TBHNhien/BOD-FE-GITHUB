@@ -444,6 +444,10 @@ import Illustrations from "@/public/images/icon/illustrations.png";
 import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
 import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
 
+import collaboratorEmpty from "@/public/images/content/affiliate/collaboratorEmpty.png"
+import starRanking from "@/public/images/content/affiliate/starRanking.png"
+import User from "@/public/images/icon/account/User.png";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -608,6 +612,7 @@ const appImages = {
     iconDelivery,
     iconPoint,
     CircleUser,
+    User,
     LogOut,
     ShoppingCart,
     CreditCard,
@@ -904,6 +909,8 @@ const appImages = {
     Illustrations,
     iconLoginFacebook,
     iconLoginGoogle,
+    collaboratorEmpty,
+    starRanking,
 }
 
 const appVideo = {

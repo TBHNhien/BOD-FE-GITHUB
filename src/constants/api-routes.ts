@@ -46,5 +46,5 @@ export const ApiRouters = {
     NOTIFICATION: `${BASE_URL}/notifications`,
     BLOG: `${BASE_URL}/blogs`,
     POINT_HISTORIES: `${BASE_URL}/point-histories`,
-    REWARDS_EXCHANGES: `${BASE_URL}/rewards/exchanges`
+    REWARDS_EXCHANGES: `${BASE_URL}/rewards/exchanges`,
 }

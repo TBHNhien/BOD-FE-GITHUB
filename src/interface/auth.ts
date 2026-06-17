@@ -48,6 +48,22 @@ export interface User {
   defaultPaymentMethod?: DefaultPaymentMethod
 }
 
+export interface AffiliateInfo {
+  id?: number;
+  fullName?: string;
+  email?: string;
+  phoneNumber?: string;
+  status: string;
+  agreedToTerms?: boolean;
+  registeredAt?: string;
+  approvedAt?: string | null;
+  acceptedAt?: string | null;
+  rejectedAt?: string | null;
+  rejectReason?: string | null;
+  contractUrl?: string | null;
+  socialChannels?: SocialChannels;
+}
+
 export interface AddressTamp {
   address: string
   fullAddress: string

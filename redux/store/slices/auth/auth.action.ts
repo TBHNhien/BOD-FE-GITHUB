@@ -190,7 +190,7 @@ export const getProfileCollaborators = () => {
     return async (dispatch: AppDispatch) => {
         try {
             const res = await authenticationapi.collaboratorsProfile();
-            dispatch(setAffiliateUser(res.data.status));
+            dispatch(setAffiliateUser(res.data));
             return res.data;
         } catch (error: any) {
             dispatch(setAffiliateUser(''));

@@ -1,13 +1,11 @@
-import { AddressTamp, User } from "@/interface/auth";
+import { AddressTamp, AffiliateInfo, User } from "@/interface/auth";
 import { removeTokenAuth, setTokenAuth } from "@/lib/helper";
 import { createSlice } from "@reduxjs/toolkit";
 
 
 interface AuthState {
     user: User;
-    affiliate: {
-        status: string;
-    };
+    affiliate: AffiliateInfo | null;
     guestAddress: AddressTamp,
     status: boolean;
     errors: any;
@@ -16,9 +14,7 @@ interface AuthState {
 
 export const initialState: AuthState = {
     user: null,
-    affiliate: {
-        status: '',
-    },
+    affiliate: null,
     guestAddress: {
         address: '',
         fullAddress: '',
@@ -44,12 +40,12 @@ export const authSlice = createSlice({
             state.user = action.payload.user;
             state.loading = false;
             state.status = true;
-            state.affiliate.status = '';
+            state.affiliate = null;
             state.errors = '';
             setTokenAuth(action.payload.token);
         },
         setAffiliateUser: (state, action) => {
-            state.affiliate.status = action.payload;
+            state.affiliate = action.payload;
         },
         setGuestAddress: (state, action) => {
             state.guestAddress = {
@@ -74,6 +70,7 @@ export const authSlice = createSlice({
             state.status = false;
             state.loading = false;
             state.errors = '';
+            state.affiliate = null;
             removeTokenAuth();
         },
         setOtpSuccess: (state) => {
