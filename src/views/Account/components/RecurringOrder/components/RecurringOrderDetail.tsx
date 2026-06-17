@@ -32,12 +32,12 @@ import Link from 'next/link'
 
 interface RecurringOrderDetailProps {
   showBackIcon?: boolean
-  selectedTransport?: TransportItem | null
+  transport?: TransportItem[]
 }
 
 const RecurringOrderDetail = ({
   showBackIcon = true,
-  selectedTransport
+  transport
 }: RecurringOrderDetailProps) => {
   const router = useRouter()
   const searchParams = useSearchParams();
@@ -49,6 +49,10 @@ const RecurringOrderDetail = ({
   const [order, setOrder] = useState<RecurringOrderDetails | undefined>(undefined)
   const [generatedOrders, setGeneratedOrders] = useState<OrderListInterface | undefined>(undefined)
   const [openCancelOrder, setOpenCancelOrder] = useState(false);
+
+  const activeMethods = useMemo(() => {
+    return transport?.find((item) => item.id === order?.deliveryMethodId);
+  }, [transport, order?.deliveryMethodId])
 
   const [pagination, setPagination] = useState({
     page: 1, 
@@ -343,7 +347,7 @@ const RecurringOrderDetail = ({
               <div className="relative h-6 w-6">
                 <Image
                   src={getTransportIcon(
-                    selectedTransport?.code || ''
+                    activeMethods?.code || ''
                   )}
                   alt="icon-payment"
                   fill
@@ -351,7 +355,7 @@ const RecurringOrderDetail = ({
                 />
               </div>
               <p className="text-base font-normal text-[#0A0A0A]">
-                {selectedTransport?.name ? selectedTransport?.name : "--"}
+                {activeMethods?.name ? activeMethods?.name : "--"}
               </p>
             </div>
           </div>
