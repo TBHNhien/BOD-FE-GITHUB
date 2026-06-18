@@ -20,6 +20,7 @@ import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import { default as _document, default as DocumentScripts } from '@/components/document/document'
 import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
 import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
+import GlobalPopup from '@/components/modal/GlobalPopup'
 import { ToastProvider } from '@/components/toast/ToastProvider'
 import AuthManager from '@/redux/auth/authManager'
 import AppWatcher from '@/redux/auth/authWatcher'
@@ -110,6 +111,7 @@ export default async function RootLayout({
                 <ToastProvider />
                 <CookieScript />
                 <CookieConsent />
+                <GlobalPopup />
                 {children}
               </CookiesProvider>
             </Providers>

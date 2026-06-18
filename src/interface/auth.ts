@@ -50,6 +50,7 @@ export interface User {
 
 export interface AffiliateInfo {
   id?: number;
+  code?: string;
   fullName?: string;
   email?: string;
   phoneNumber?: string;
