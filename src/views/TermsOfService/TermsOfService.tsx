@@ -143,8 +143,8 @@ const TermsOfService = () => {
                                         <th className="bg-[#E85D33] text-white p-3 border border-gray-200 w-[20%] uppercase text-left">Hạng</th>
                                         <th className="text-[#E85D33] p-3 border border-gray-200 w-[20%] uppercase font-bold text-center">Bạc</th>
                                         <th className="text-[#E85D33] p-3 border border-gray-200 w-[20%] uppercase font-bold text-center">Vàng</th>
-                                        <th className="text-[#E85D33] p-3 border border-gray-200 w-[20%] uppercase font-bold text-center">Kim cương</th>
                                         <th className="text-[#E85D33] p-3 border border-gray-200 w-[20%] uppercase font-bold text-center">Bạch kim</th>
+                                        <th className="text-[#E85D33] p-3 border border-gray-200 w-[20%] uppercase font-bold text-center">Kim cương</th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-[#000000]">

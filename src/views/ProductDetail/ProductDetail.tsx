@@ -19,6 +19,7 @@ import SpinLoader from '@/components/loading/SpinLoader';
 import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackViewProduct, trackAddToCart } from '@/lib/analytics/ecommerce';
 import { buildProductTrackingPayload } from '@/lib/analytics/builders/product';
+import ProductAffiliateCard from '@/components/products/ProductAffiliateCard';
 
 interface Props{
     data: ProductDetailInterface;
@@ -33,6 +34,9 @@ const ProductDetail = (props: Props) => {
     const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const auth = useSelector((state: RootState) => state.auth.user);
+    const affiliate = useSelector((state: RootState) => state.auth.affiliate);
+    const isCollaborator = affiliate?.status === "Active";
+    const codeCollaborator = affiliate?.code;
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
@@ -247,16 +251,26 @@ const ProductDetail = (props: Props) => {
                     </section>  
                     {( !hasFetched || loading || relatedProducts.length > 0) && (
                         <section className='mt-5' ref={sectionRef} id="product-eggs">
-                            <ProductCard 
-                                title='Sản phẩm liên quan'
-                                data={relatedProducts}
-                                totalProduct={total}
-                                isLoading={loading}
-                                // showSeeMore
-                                // hasMore={hasMore}
-                                // onSeeMore={handleSeeMore}
-                                // showTag
-                            />
+                            {isCollaborator ? (
+                                <ProductAffiliateCard
+                                    title="Sản phẩm liên quan"
+                                    isLoading={loading}
+                                    data={relatedProducts}
+                                    codeCollaborator={codeCollaborator}
+                                />
+                            ) : (
+                                <ProductCard 
+                                    title='Sản phẩm liên quan'
+                                    data={relatedProducts}
+                                    totalProduct={total}
+                                    isLoading={loading}
+                                    // showSeeMore
+                                    // hasMore={hasMore}
+                                    // onSeeMore={handleSeeMore}
+                                    // showTag
+                                />
+                            )}
+
                         </section>
                     )}
                 </div>

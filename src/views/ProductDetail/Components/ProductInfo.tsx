@@ -2,7 +2,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Share2 } from "lucide-react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store/store";
 import QuantitySelector from "@/components/quantityComponent/QuantityComponent";
 import { Button } from "@/components/ui/button";
 import { appImages } from "@/constants/appInfo";
@@ -10,6 +12,7 @@ import { ProductDetailInterface } from "@/interface/product";
 import { formatPrice, formatSoldQuantity } from "@/lib/helper";
 import ProductBenefits from "./ProductBenefits";
 import { showCustomToast } from "@/components/toast/CustomToast";
+import ShareModal from "@/components/modal/ShareModal";
 
 interface Props {
     productDetail: ProductDetailInterface;
@@ -41,6 +44,11 @@ const ProductInfo = (props: Props) => {
     const [outOfStock, setOutOfStock] = useState(false);
     const [expandedAll, setExpandedAll] = useState(false);
     const [quantity, setQuantity] = useState(initialQuantity || 1);
+    const [isCommissionExpanded, setIsCommissionExpanded] = useState(false);
+    const affiliate = useSelector((state: RootState) => state.auth.affiliate);
+    const isCollaborator = affiliate?.status === "Active";
+    const codeCollaborator = affiliate?.code
+    const [isOpenShareModal, setIsOpenShareModal] = useState(false);
 
     const {
         sellingPrice,
@@ -70,6 +78,11 @@ const ProductInfo = (props: Props) => {
 
         return sellingPrice;
     }, [sellingPrice, discountPrice, promotion, isRecurringMode]);
+
+
+    const handleOpenShareModal = async () => {
+        setIsOpenShareModal(true);
+    };
 
     const totalPrice = useMemo(() => {
         if (quantity <= 0) return 0;
@@ -205,68 +218,162 @@ const ProductInfo = (props: Props) => {
                     )}
                 </div>
 
-                <div className="w-full mt-4 space-y-4">
-                    <div className="w-[120px] h-[40px] md:w-[22%]">
-                        <QuantitySelector
-                            min={1}
-                            max={outOfStock ? 1 : stockQuantity}
-                            value={outOfStock ? 1 : quantity}
-                            onChange={handleChangeQuantity}
-                            disabled={outOfStock}
-                        />
-                    </div>
+                {isCollaborator && (
+                    <div className="mt-4 flex flex-col gap-4">
+                        <div className="w-full border border-[#E5E5E5] rounded-lg overflow-hidden bg-white shadow-sm">
+                            <button
+                                type="button"
+                                onClick={() => setIsCommissionExpanded((prev) => !prev)}
+                                className="w-full flex justify-between items-center px-4 py-3 bg-[#FFF8F5] hover:bg-[#FFF8F5]/90 transition"
+                            >
+                                <span className="font-bold text-base leading-6 text-[#EB5E25]">
+                                    Phân tích tỷ lệ hoa hồng
+                                </span>
+                                <ChevronDown
+                                    size={16}
+                                    className={`text-[#EB5E25] transition-transform duration-300 ${
+                                        isCommissionExpanded ? "rotate-180" : ""}`}
+                                />
+                            </button>
 
-                {!outOfStock && (
-                    <div className="flex justify-between items-center w-full bg-[#F0FDF4] rounded-[8px] p-3 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),_0_1px_3px_0_rgba(0,0,0,0.1)]">
-                        <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
-                        <span className="text-sm font-bold text-[#0A0A0A]">
-                            {formatPrice(totalPrice)}
-                        </span>
+                            <div className="p-4 border-t border-[#E5E5E5]">
+                                <div className="grid grid-cols-2 gap-3 md:gap-4">
+                                    <div className="bg-[#F0FDF4] border border-[#22C55E] rounded-lg py-3 px-2 text-center flex flex-col justify-center items-center">
+                                        <span className="text-sm leading-5 text-[#737373]">
+                                            Ước tính
+                                        </span>
+                                        <span className="font-bold text-2xl leading-8 text-[#16A34A] flex items-baseline">
+                                            --
+                                        </span>
+                                    </div>
+
+                                    <div className="bg-[#FEF2F2] border border-[#F87171] rounded-lg py-3 px-2 text-center flex flex-col justify-center items-center">
+                                        <span className="text-sm leading-5 text-[#737373]">
+                                            % Hoa hồng
+                                        </span>
+                                        <span className="font-bold text-2xl leading-8 text-[#EF4444]">
+                                            --
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <motion.div
+                                initial={false}
+                                animate={{
+                                    height: isCommissionExpanded ? "auto" : 0,
+                                }}
+                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                                className="overflow-hidden"
+                            >
+                                <div className="px-4 pb-4 flex flex-col gap-4">
+                                    <div className="pt-4 border-t border-[#E5E5E5]/60 flex flex-col gap-2">
+                                        <div className="flex justify-between items-center text-sm leading-5">
+                                            <span className="text-[#737373] font-normal">
+                                                Hoa hồng sản phẩm:
+                                            </span>
+                                            <span className="text-[#737373] font-bold">
+                                                --
+                                            </span>
+                                        </div>
+
+                                        <div className="flex justify-between items-center text-sm leading-5">
+                                            <span className="text-[#737373] font-normal">
+                                                Hoa hồng theo cấp bậc:
+                                            </span>
+                                            <span className="text-[#737373] font-bold">
+                                                --
+                                            </span>
+                                        </div>
+
+                                        <div className="flex justify-between items-center text-sm leading-5">
+                                            <span className="text-[#EF4444] font-bold">
+                                                Tổng % hoa hồng nhận được:
+                                            </span>
+                                            <span className="text-[#EF4444] font-bold">
+                                                --
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        </div>
+
+                        <Button
+                            type="button"
+                            onClick={handleOpenShareModal}
+                            className="w-full min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center justify-c  enter border border-[#EB5E25] rounded-lg hover:opacity-90 text-white text-sm gap-2"
+                        >
+                            <Share2 size={16} />
+                            Chia sẻ ngay
+                        </Button>
                     </div>
                 )}
 
-                {isRecurringMode ? (
-                    <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
-                        <Button
-                            loading={isLoading}
-                            disabled={isLoading}
-                            className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
-                            onClick={onBack}
-                        >
-                            Quay lại
-                        </Button>
+                {!isCollaborator && (
+                    <div className="w-full mt-4 space-y-4">
+                        <div className="w-[120px] h-[40px] md:w-[22%]">
+                            <QuantitySelector
+                                min={1}
+                                max={outOfStock ? 1 : stockQuantity}
+                                value={outOfStock ? 1 : quantity}
+                                onChange={handleChangeQuantity}
+                                disabled={outOfStock}
+                            />
+                        </div>
 
-                        <Button
-                            loading={isBuyNow}
-                            disabled={isBuyNow || maxQuantity <= 0}
-                            className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
-                            onClick={()=> onAddToList && onAddToList(productDetail, quantity)}
-                        >
-                            Thêm vào giỏ hàng
-                        </Button>
-                    </div>   
-                ) : (
-                    <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
-                        <Button
-                            loading={!outOfStock && isLoading}
-                            disabled={outOfStock || isLoading || maxQuantity <= 0}
-                            className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border rounded-[8px] text-sm font-medium border-[#EB5E25] hover:opacity-85 text-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
-                            onClick={!outOfStock ? handleAddToCart : undefined}
-                        >
-                            Thêm vào giỏ hàng
-                        </Button>
+                        {!outOfStock && (
+                            <div className="flex justify-between items-center w-full bg-[#F0FDF4] rounded-[8px] p-3 shadow-[0_1px_2px_-1px_rgba(0,0,0,0.1),_0_1px_3px_0_rgba(0,0,0,0.1)]">
+                                <p className="text-sm font-normal text-[#737373]">Tạm tính</p>
+                                <span className="text-sm font-bold text-[#0A0A0A]">
+                                    {formatPrice(totalPrice)}
+                                </span>
+                            </div>
+                        )}
 
-                        <Button
-                            loading={!outOfStock && isBuyNow}
-                            disabled={outOfStock || isBuyNow || maxQuantity <= 0}
-                            className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] flex items-center font-nunito justify-center border rounded-[8px] text-white text-sm font-medium bg-[#EB5E25] hover:bg-[#EB5E25] border-[#EB5E25] hover:opacity-90 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
-                            onClick={!outOfStock ? handleBuyNow : undefined}
-                        >
-                            Mua ngay
-                        </Button>
+                        {isRecurringMode ? (
+                            <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
+                                <Button
+                                    loading={isLoading}
+                                    disabled={isLoading}
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-85 text-[#EB5E25] text-sm font-medium"
+                                    onClick={onBack}
+                                >
+                                    Quay lại
+                                </Button>
+
+                                <Button
+                                    loading={isBuyNow}
+                                    disabled={isBuyNow || maxQuantity <= 0}
+                                    className="flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-[#EB5E25] hover:bg-[#EB5E25] flex items-center font-nunito cursor-pointer justify-center border border-[#EB5E25] rounded-[8px] hover:opacity-90 text-white text-sm font-medium"
+                                    onClick={()=> onAddToList && onAddToList(productDetail, quantity)}
+                                >
+                                    Thêm vào giỏ hàng
+                                </Button>
+                            </div>   
+                        ) : (
+                            <div className="flex w-full flex-col-reverse gap-4 md:w-auto md:flex-row md:gap-4">
+                                <Button
+                                    loading={!outOfStock && isLoading}
+                                    disabled={outOfStock || isLoading || maxQuantity <= 0}
+                                    className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] bg-transparent hover:bg-transparent flex items-center font-nunito justify-center border rounded-[8px] text-sm font-medium border-[#EB5E25] hover:opacity-85 text-[#EB5E25] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+                                    onClick={!outOfStock ? handleAddToCart : undefined}
+                                >
+                                    Thêm vào giỏ hàng
+                                </Button>
+
+                                <Button
+                                    loading={!outOfStock && isBuyNow}
+                                    disabled={outOfStock || isBuyNow || maxQuantity <= 0}
+                                    className={`flex-[1_1_0%] w-full md:min-w-0 min-h-[40px] flex items-center font-nunito justify-center border rounded-[8px] text-white text-sm font-medium bg-[#EB5E25] hover:bg-[#EB5E25] border-[#EB5E25] hover:opacity-90 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] ${outOfStock ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                                    onClick={!outOfStock ? handleBuyNow : undefined}
+                                >
+                                    Mua ngay
+                                </Button>
+                            </div>
+                        )}
                     </div>
                 )}
-                </div>
 
                 <hr className="bg-[#E5E5E5] w-full h-[1px] my-4" />
 
@@ -298,7 +405,7 @@ const ProductInfo = (props: Props) => {
                             Mô tả:
                         </p>
                         <div
-                            className="font-normal text-[#737373] font-nunito text-sm html-content"
+                            className="font-normal text-[#737373] text-sm rich-text"
                             dangerouslySetInnerHTML={{
                                 __html: productDetail.basicInfo.description,
                             }}
@@ -399,6 +506,12 @@ const ProductInfo = (props: Props) => {
                     </span>
                 </Button>
             </div>
+            <ShareModal
+                isOpen={isOpenShareModal}
+                onClose={() => setIsOpenShareModal(false)}
+                productSlug={productDetail.slug}
+                codeCollaborator={codeCollaborator}
+            />
         </div>
     );
 };

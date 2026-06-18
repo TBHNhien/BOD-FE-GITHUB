@@ -385,7 +385,7 @@ const RecurringOrders = () => {
 
 
   if (orderId) {
-    return <RecurringOrderDetail selectedTransport={selectedTransport} />;
+    return <RecurringOrderDetail transport={transportData} />;
   }
 
   return (

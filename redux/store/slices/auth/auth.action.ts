@@ -220,7 +220,7 @@ export const getProfileCollaborators = () => {
     return async (dispatch: AppDispatch) => {
         try {
             const res = await authenticationapi.collaboratorsProfile();
-            dispatch(setAffiliateUser(res.data.status));
+            dispatch(setAffiliateUser(res.data));
             if (res.data.status) {
                 Cookies.set('affiliate_status', res.data.status, { expires: 7 });
             } else {

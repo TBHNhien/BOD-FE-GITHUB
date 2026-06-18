@@ -930,6 +930,10 @@ export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy r
       return 'Bạn không có quyền xem hợp đồng này. Vui lòng đăng nhập bằng tài khoản phù hợp.';
     case ERROR_CODE.COLLABORATOR_NOT_REGISTERED:
       return 'Bạn cần phải đăng ký trở thành cộng tác viên của MebiFarm trước.';
+    case ERROR_CODE.COUPON_NOT_FOUND:
+      return 'Không tìm thấy mã giảm giá.';
+    case ERROR_CODE.CODE_UNAVAILABLE:
+      return 'Mã giảm giá không hợp lệ. Vui lòng thử lại.';
     default:
       return fallbackMessage;
   }
