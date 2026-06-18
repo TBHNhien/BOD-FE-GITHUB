@@ -1,5 +1,5 @@
 import authenticationapi from "@/actions/auth";
-import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
+import { AFFILIATE_STATUS, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
 import Cookies from "js-cookie";
 import { AppDispatch, RootState } from "../../store";
@@ -7,7 +7,8 @@ import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSucce
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { SSO_PROVIDERS } from "./type";
 import { openVerifyPhone } from "./authModal.reducer";
-import { getErrorMessage } from "@/lib/helper";
+import { getErrorMessage, setAffiliateStatus, removeAffiliateStatus } from "@/lib/helper";
+import { COLLABORATOR_STATUS } from "@/constants/account.constant";
 
 interface FCMToken {
     deviceID: string;
@@ -149,9 +150,9 @@ export const registerCollaborators = (data: any) => {
                 agreedToTerms: data.agreeTerms
             }
             const res = await authenticationapi.registerCollaborators(payload);
-            if (res.success) {
-                dispatch(setAffiliateUser('Pending'));
-                Cookies.set('affiliate_status', 'Pending', { expires: 7 });
+             if (res.success) {
+                dispatch(setAffiliateUser(COLLABORATOR_STATUS.PENDING));
+                setAffiliateStatus(COLLABORATOR_STATUS.PENDING);
             }
             return res.success;
         } catch (error: any) {
@@ -222,14 +223,14 @@ export const getProfileCollaborators = () => {
             const res = await authenticationapi.collaboratorsProfile();
             dispatch(setAffiliateUser(res.data));
             if (res.data.status) {
-                Cookies.set('affiliate_status', res.data.status, { expires: 7 });
+                setAffiliateStatus(res.data.status);
             } else {
-                Cookies.remove('affiliate_status');
+                removeAffiliateStatus();
             }
             return res.data;
         } catch (error: any) {
             dispatch(setAffiliateUser(''));
-            Cookies.remove('affiliate_status');
+            removeAffiliateStatus();
             return null;
         }
     };
@@ -384,7 +385,7 @@ export const logoutUser = () => {
       console.error("Logout API error:", e);
     }
     dispatch(logOut(null));
-    Cookies.remove('affiliate_status');
+    removeAffiliateStatus();
   };
 };
 

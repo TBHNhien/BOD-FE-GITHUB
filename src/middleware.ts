@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { MEBI_ACCESS_TOKEN } from "./constants/cookies";
+import { AFFILIATE_STATUS, MEBI_ACCESS_TOKEN } from "./constants/cookies";
 import { COLLABORATOR_STATUS } from "./constants/account.constant";
 
 const locales = ["vi", "en"];
@@ -18,7 +18,7 @@ export function middleware(request: NextRequest) {
   const isContractPage = pathname.includes("/affiliate-program/contract");
 
   const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
-  const affiliateStatus = request.cookies.get("affiliate_status")?.value;
+  const affiliateStatus = request.cookies.get(AFFILIATE_STATUS)?.value;
 
   if (isContractPage) {
     const searchParams = request.nextUrl.searchParams;

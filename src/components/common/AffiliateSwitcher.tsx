@@ -6,19 +6,25 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store/store";
 import { COLLABORATOR_STATUS } from "@/constants/account.constant";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 export default function AffiliateSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
 
   const user = useSelector((state: RootState) => state.auth.user);
-  const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate.status);
+  const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate?.status);
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const isAffiliatePage = pathname === "/affiliate";
 
   const showSwitcher = isAffiliatePage || (user && affiliateStatus === COLLABORATOR_STATUS.ACTIVE);
 
-  if (!showSwitcher) return null;
+  if (!mounted || !showSwitcher) return null;
 
   const handleToggle = () => {
     if (isAffiliatePage) {

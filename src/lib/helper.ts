@@ -2,7 +2,7 @@ import { addMonths, format, isAfter, isBefore, min, parseISO, startOfDay } from 
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
-import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { AFFILIATE_STATUS, COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
@@ -374,7 +374,6 @@ export const removeTokenAuth = () => {
   Cookies.remove(MEBI_ACCESS_TOKEN);
   Cookies.remove(MEBI_REFRESH_TOKEN);
 }
-
 export const setCurrencyCookie = (code: string) => {
   Cookies.set(CURRENCY, code, {
     expires: 30,
@@ -382,7 +381,20 @@ export const setCurrencyCookie = (code: string) => {
     secure: true,
     sameSite: "Lax",
   });
-}
+};
+
+export const setAffiliateStatus = (status: string) => {
+  Cookies.set(AFFILIATE_STATUS, status, {
+    expires: 7,
+    path: "/",
+    secure: true,
+    sameSite: "Lax",
+  });
+};
+
+export const removeAffiliateStatus = () => {
+  Cookies.remove(AFFILIATE_STATUS, { path: "/" });
+};
 
 export const saveCommentUserInfo = (data: CustomerComment, remember: boolean) => {
   if (typeof window === "undefined") 

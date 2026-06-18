@@ -33,9 +33,14 @@ type ProductParams = {
 const ProductDetail = (props: Props) => {
     const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const auth = useSelector((state: RootState) => state.auth.user);
     const affiliate = useSelector((state: RootState) => state.auth.affiliate);
-    const isCollaborator = affiliate?.status === "Active";
+    const isCollaborator = mounted && affiliate?.status === "Active";
     const codeCollaborator = affiliate?.code;
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();

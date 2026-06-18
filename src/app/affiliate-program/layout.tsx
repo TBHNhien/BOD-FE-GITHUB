@@ -15,7 +15,7 @@ export default function MainLayout({
 }) {
   const router = useRouter()
   const pathname = usePathname()
-  const status = useSelector((state: RootState) => state.auth.affiliate.status)
+  const status = useSelector((state: RootState) => state.auth.affiliate?.status)
   const user = useSelector((state: RootState) => state.auth.user)
 
   useEffect(() => {

@@ -14,7 +14,7 @@ export default function MainLayout({
   children: React.ReactNode
 }) {
   const router = useRouter()
-  const status = useSelector((state: RootState) => state.auth.affiliate.status)
+  const status = useSelector((state: RootState) => state.auth.affiliate?.status)
   const user = useSelector((state: RootState) => state.auth.user)
 
   useEffect(() => {
