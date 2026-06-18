@@ -26,6 +26,7 @@ import RecurringOrders from './components/RecurringOrder/RecurringOrder';
 import Subscription from './components/Subscription/Subscription';
 import PointHistory from './components/PointHistory/PointHistory';
 import Notification from './components/Notification/Notification';
+import CollaboratorPage from './components/Collaborator/CollaboratorPage';
 
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -47,6 +48,7 @@ const AccountPage = () => {
     useEffect(() => {
         const breadcrumbMap = {
             [ACCOUNT_TABS.INFORMATION]: 'Thông tin cá nhân',
+            [ACCOUNT_TABS.COLLABORATOR_OVERVIEW]: 'Tổng quan',
             [ACCOUNT_TABS.ADDRESS]: 'Địa chỉ nhận hàng',
             [ACCOUNT_TABS.ORDERS]: 'Đơn hàng của tôi',
             // [ACCOUNT_TABS.PAYMENT]: 'Quản lý thanh toán',
@@ -72,7 +74,7 @@ const AccountPage = () => {
 
     return (
         <div className="w-full bg-[#FFF8F5] py-3">
-            <div className="container-page flex flex-col gap-2 py-3">
+            <div className="container-page flex flex-col gap-2 py-3 xl1440:px-0">
                 <Breadcrumb />
 
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
@@ -106,6 +108,7 @@ const AccountPage = () => {
                                                 tab={item.tab}
                                                 href={`/account?tab=${item.tab}`}
                                                 icon={item.icon}
+                                                childrenItems={item.children}
                                             />
                                         ))}
                                     </div>
@@ -140,6 +143,7 @@ const AccountPage = () => {
 
                     <main className="min-w-0 flex-1 rounded-[8px] bg-white shadow-sm">
                         {currentTab === ACCOUNT_TABS.INFORMATION && <PersonalInfomation />}
+                        {currentTab == ACCOUNT_TABS.COLLABORATOR_OVERVIEW && <CollaboratorPage />}
                         {currentTab === ACCOUNT_TABS.ADDRESS && <DeliveryAddress />}
                         {currentTab === ACCOUNT_TABS.ORDERS && <Order />}
                         {currentTab === ACCOUNT_TABS.RECURRING_ORDER && <RecurringOrders />}

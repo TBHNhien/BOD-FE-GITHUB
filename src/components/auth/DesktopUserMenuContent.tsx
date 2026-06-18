@@ -28,6 +28,12 @@ const accountItems = [
     tabKey: "information",
   },
   {
+    label: "Cộng tác viên",
+    href: "/account?tab=collaborator-overview",
+    icon: appImages.User,
+    tabKey: "collaborator",
+  },
+  {
     label: "Địa chỉ nhận hàng",
     href: "/account?tab=address",
     icon: appImages.iconMapPin,

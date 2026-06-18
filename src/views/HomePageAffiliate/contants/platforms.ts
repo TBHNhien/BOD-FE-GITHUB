@@ -5,6 +5,7 @@ export interface Platform {
     name: string;
     color: string;
     icon: React.ReactNode;
+    links?: Array<{ id: number; url: string }>;
 }
 
 export const PLATFORMS: Platform[] = [

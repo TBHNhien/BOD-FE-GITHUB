@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store/store";
 
 import { appImages } from "@/constants/appInfo";
 import MobileUserMenuItem from "./MobileUserMenuItem";
@@ -24,6 +26,12 @@ const sections = [
                 href: "/account?tab=information",
                 icon: appImages.CircleUser,
                 tabKey: "information",
+            },
+            {
+                label: "Cộng tác viên",
+                href: "/account?tab=collaborator-overview",
+                icon: appImages.User,
+                tabKey: "collaborator",
             },
             {
                 label: "Địa chỉ nhận hàng",

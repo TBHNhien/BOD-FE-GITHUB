@@ -453,6 +453,10 @@ import FileSpreadsheet from "@/public/images/content/affiliate/FileSpreadsheet.p
 import LinkAff from "@/public/images/content/affiliate/LinkAff.png"
 import bgPopup from "@/public/images/content/popup/background-popup.webp";
 
+import collaboratorEmpty from "@/public/images/content/affiliate/collaboratorEmpty.png"
+import starRanking from "@/public/images/content/affiliate/starRanking.png"
+import User from "@/public/images/icon/account/User.png";
+
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
 const tvcVideo = "/video/tvc-mebi.mp4";
@@ -621,6 +625,7 @@ const appImages = {
     iconDelivery,
     iconPoint,
     CircleUser,
+    User,
     LogOut,
     ShoppingCart,
     CreditCard,
@@ -921,7 +926,9 @@ const appImages = {
     userAff,
     NotAccess,
     FileSpreadsheet,
-    LinkAff
+    LinkAff,
+    collaboratorEmpty,
+    starRanking,
 }
 
 const appVideo = {

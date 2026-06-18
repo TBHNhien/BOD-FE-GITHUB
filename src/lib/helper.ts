@@ -950,3 +950,24 @@ export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy r
       return fallbackMessage;
   }
 };
+
+export const getFileName = (url?: string, fallbackName: string = 'Hop_dong_CTV.pdf'): string => {
+  if (!url) return fallbackName;
+  const parts = url.split('/');
+  return parts[parts.length - 1] || fallbackName;
+};
+
+export const getDeadlineString = (
+  baseDate?: string | Date | null,
+  hoursToAdd: number = 24
+): string => {
+  if (!baseDate) return '';
+  try {
+    const baseTime = new Date(baseDate).getTime();
+    if (isNaN(baseTime)) return '';
+    const deadline = new Date(baseTime + hoursToAdd * 60 * 60 * 1000);
+    return formatDateTime(deadline.toISOString(), true).replace(',', '');
+  } catch {
+    return '';
+  }
+};
