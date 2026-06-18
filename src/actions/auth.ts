@@ -47,6 +47,18 @@ class AuthenticationApi {
         const url = `${ApiRouters.COLLABORATORS}/registration-otp`;
         return await callApi(url, data, 'post');
     }
+    verifyOtpCollaborator = async(data: any) => {
+        const url = `${ApiRouters.COLLABORATORS}/verify-email`;
+        return await callApi(url, data, 'post');
+    }
+    acceptContract = async() => {
+        const url = `${ApiRouters.COLLABORATORS}/contract/accept`;
+        return await callApi(url, undefined, 'post');
+    }
+    rejectContract = async(data: {reason: string}) => {
+        const url = `${ApiRouters.COLLABORATORS}/contract/reject`;
+        return await callApi(url, data, 'post');
+    }
     addLinkCollaborators = async(data: any) => {
         const url = `${ApiRouters.COLLABORATORS}/social-links`;
         return await callApi(url, data, 'post');
@@ -58,6 +70,10 @@ class AuthenticationApi {
     collaboratorsProfile = async() => {
         const url = `${ApiRouters.COLLABORATORS}/profile`;
         return await callApi(url)
+    }
+    collaboratorsContract = async(data: {token: string}) => {
+        const url = `${ApiRouters.COLLABORATORS}/contract/check`;
+        return await callApi(url, data, 'post')
     }
     updateProfile = async (data: UpdateProfilePayload) => {
       const url = ApiRouters.USER

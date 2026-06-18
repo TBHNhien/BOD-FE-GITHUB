@@ -78,9 +78,8 @@ export default function AddLinkModal(props: AddLinkModalProps) {
                 onConfirm(mappedLinks);
                 showCustomToast({ message: "Thêm liên kết thành công", type: "success"})
             }
-        } catch (error) {
-            console.log(error)
-            showCustomToast({ message: "Có lỗi xảy ra. Vui lòng thử lại.", type: "error"})
+        } catch (error: any) {
+            showCustomToast({ message: error, type: "error"})
         }
     }
 

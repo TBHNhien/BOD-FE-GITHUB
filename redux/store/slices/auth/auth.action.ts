@@ -1,5 +1,5 @@
 import authenticationapi from "@/actions/auth";
-import { MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
+import { AFFILIATE_STATUS, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
 import { GetRanksResponse, Rank, User, UserForgotPassword, UserInterface, UserRegister } from "@/interface/auth";
 import Cookies from "js-cookie";
 import { AppDispatch, RootState } from "../../store";
@@ -7,7 +7,8 @@ import { logOut, setAffiliateUser, setAuth, setAuthFail, setLoading, setOtpSucce
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { SSO_PROVIDERS } from "./type";
 import { openVerifyPhone } from "./authModal.reducer";
-import { getErrorMessage } from "@/lib/helper";
+import { getErrorMessage, setAffiliateStatus, removeAffiliateStatus } from "@/lib/helper";
+import { COLLABORATOR_STATUS } from "@/constants/account.constant";
 
 interface FCMToken {
     deviceID: string;
@@ -133,26 +134,45 @@ export const registerMailCollaborators = (email: string) => {
             }
             const res = await authenticationapi.sendOtpEmail(payload);
             return res.success;
-        } catch (error) {
-            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+        } catch (error: any) {
+            const errorMsg = getErrorMessage(error, "Không thể gửi mã OTP")
             return Promise.reject(errorMsg)
         }
     }
 }
 
 export const registerCollaborators = (data: any) => {
-    return async() => {
+    return async (dispatch: AppDispatch) => {
         try {
             const payload = {
                 fullName: data.fullName,
                 contactEmail: data.email,
-                otpCode: data.otp,
                 agreedToTerms: data.agreeTerms
             }
             const res = await authenticationapi.registerCollaborators(payload);
+             if (res.success) {
+                dispatch(setAffiliateUser(COLLABORATOR_STATUS.PENDING));
+                setAffiliateStatus(COLLABORATOR_STATUS.PENDING);
+            }
             return res.success;
-        } catch (error) {
-            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+        } catch (error: any) {
+            const errorMsg = getErrorMessage(error, "Không thể đăng ký cộng tác viên")
+            return Promise.reject(errorMsg)
+        }
+    }
+}
+
+export const verifyOtpCollaborator = (data: {email: string, otpCode: string}) => {
+    return async() => {
+        try {
+            const payload = {
+                email: data.email,
+                otpCode: data.otpCode,
+            }
+            const res = await authenticationapi.verifyOtpCollaborator(payload);
+            return res.success;
+        } catch (error: any) {
+            const errorMsg = getErrorMessage(error, "Không thể xác thực mã OTP")
             return Promise.reject(errorMsg)
         }
     }
@@ -167,8 +187,8 @@ export const addLink = (platform: string, url: string) => {
             }
             const res = await authenticationapi.addLinkCollaborators(payload);
             return res.data;
-        }catch(error){
-            const errorMsg = error?.response?.data?.message || error?.message || "Không thể gửi mã OTP"
+        }catch(error: any){
+            const errorMsg = getErrorMessage(error, 'Liên kết đã tồn tại')
             return Promise.reject(errorMsg)
         }
     }
@@ -186,18 +206,60 @@ export const deleteLink = (id: number) => {
     }
 }
 
+export const getCollaboratorsContract = (token: string) => {
+    return async () => {
+        try {
+            const res = await authenticationapi.collaboratorsContract({token});
+            return res;
+        } catch (error: any) {
+            return Promise.reject(error);
+        }
+    }
+}
+
 export const getProfileCollaborators = () => {
     return async (dispatch: AppDispatch) => {
         try {
             const res = await authenticationapi.collaboratorsProfile();
             dispatch(setAffiliateUser(res.data));
+            if (res.data.status) {
+                setAffiliateStatus(res.data.status);
+            } else {
+                removeAffiliateStatus();
+            }
             return res.data;
         } catch (error: any) {
             dispatch(setAffiliateUser(''));
+            removeAffiliateStatus();
             return null;
         }
     };
 };
+
+export const acceptContract = () => {
+  return async () => {
+    try {
+      const res = await authenticationapi.acceptContract();
+      return res.success;
+    } catch (error: any) {
+      const errorMsg = getErrorMessage(error, "Lỗi khi xác nhận hợp đồng");
+      return Promise.reject(errorMsg);
+    }
+  };
+};
+
+export const rejectContract = (reason: string) => {
+  return async () => {
+    try {
+      const res = await authenticationapi.rejectContract({ reason });
+      return res.success;
+    } catch (error: any) {
+      const errorMsg = getErrorMessage(error, "Lỗi khi từ chối hợp đồng");
+      return Promise.reject(errorMsg);
+    }
+  };
+};
+
 export const verifyOtp = (payload: { phoneNumber: string, otpCode: string, purpose: string}) => {
     return async (dispatch: AppDispatch) => {
         dispatch(setLoading())
@@ -323,6 +385,7 @@ export const logoutUser = () => {
       console.error("Logout API error:", e);
     }
     dispatch(logOut(null));
+    removeAffiliateStatus();
   };
 };
 

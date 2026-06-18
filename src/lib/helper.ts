@@ -2,7 +2,7 @@ import { addMonths, format, isAfter, isBefore, min, parseISO, startOfDay } from 
 import Cookies from "js-cookie";
 
 import { OptionType } from '@/components/ui/react-select/select';
-import { COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
+import { AFFILIATE_STATUS, COOKIE_NET, CURRENCY, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from '@/constants/cookies';
 import { CustomerComment } from '@/interface/customer';
 import { COMMENT_STORAGE_KEY, GUEST_ADDRESS_STORAGE_KEY } from '@/constants/type';
 import { CartStorage } from '@/interface/cart';
@@ -374,7 +374,6 @@ export const removeTokenAuth = () => {
   Cookies.remove(MEBI_ACCESS_TOKEN);
   Cookies.remove(MEBI_REFRESH_TOKEN);
 }
-
 export const setCurrencyCookie = (code: string) => {
   Cookies.set(CURRENCY, code, {
     expires: 30,
@@ -382,7 +381,20 @@ export const setCurrencyCookie = (code: string) => {
     secure: true,
     sameSite: "Lax",
   });
-}
+};
+
+export const setAffiliateStatus = (status: string) => {
+  Cookies.set(AFFILIATE_STATUS, status, {
+    expires: 7,
+    path: "/",
+    secure: true,
+    sameSite: "Lax",
+  });
+};
+
+export const removeAffiliateStatus = () => {
+  Cookies.remove(AFFILIATE_STATUS, { path: "/" });
+};
 
 export const saveCommentUserInfo = (data: CustomerComment, remember: boolean) => {
   if (typeof window === "undefined") 
@@ -912,6 +924,24 @@ export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy r
       return 'Mã OTP không tìm thấy hoặc đã hết hạn.';
     case ERROR_CODE.AUTH_PASSWORD_RESET_FAILED:
       return 'Mật khẩu mới phải khác mật khẩu cũ.';
+    case ERROR_CODE.COLLABORATOR_NOT_FOUND:
+      return 'Thêm ít nhất một nền tảng quảng bá của bạn';
+    case ERROR_CODE.FIELD_DUPLICATE:
+      return 'Liên kết đã tồn tại.';
+    case ERROR_CODE.SOCIAL_LINK_LIMIT:
+      return 'Mỗi nền tảng chỉ có tối đa một liên kết.';
+    case ERROR_CODE.EMAIL_ALREADY_USED:
+      return 'Email đã tồn tại.';
+    case ERROR_CODE.OTP_NOT_SENT:
+      return 'OTP chưa được gửi. Vui lòng gửi lại OTP.';
+    case ERROR_CODE.OTP_INVALID:
+      return 'Mã OTP không hợp lệ. Vui lòng thử lại.';
+    case ERROR_CODE.INVALID_TOKEN:
+      return 'Liên kết truy cập không hợp lệ, đã hết hạn hoặc không còn hiệu lực.';
+    case ERROR_CODE.ACCESS_DENIED:
+      return 'Bạn không có quyền xem hợp đồng này. Vui lòng đăng nhập bằng tài khoản phù hợp.';
+    case ERROR_CODE.COLLABORATOR_NOT_REGISTERED:
+      return 'Bạn cần phải đăng ký trở thành cộng tác viên của MebiFarm trước.';
     case ERROR_CODE.COUPON_NOT_FOUND:
       return 'Không tìm thấy mã giảm giá.';
     case ERROR_CODE.CODE_UNAVAILABLE:

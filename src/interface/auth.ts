@@ -177,6 +177,16 @@ export interface CollaboratorsInterface {
   socialChannels: SocialChannels
 }
 
+export interface ContractInfo  {
+  contractNumber: string
+  signedDate: string
+  fullName: string
+  phoneNumber: string
+  email: string
+  collaboratorCode: string
+  referralCode?: string
+}
+
 export interface SocialChannels {
   facebook: any[]
   youtube: Youtube[]

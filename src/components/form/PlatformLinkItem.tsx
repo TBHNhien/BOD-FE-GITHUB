@@ -19,6 +19,7 @@ interface PlatformLinkItemProps {
     children?: React.ReactNode
     isMaxLinks?: boolean
     onMaxLinksReached?: () => void
+    disabled?: boolean
 }
 
 export default function PlatformLinkItem({
@@ -29,10 +30,12 @@ export default function PlatformLinkItem({
     children,
     isMaxLinks,
     onMaxLinksReached,
+    disabled,
 }: PlatformLinkItemProps) {
     const [modalOpen, setModalOpen] = useState(false)
 
     const handleAddClick = () => {
+        if (disabled) return
         if (isMaxLinks && onMaxLinksReached) {
             onMaxLinksReached()
             return
@@ -59,8 +62,13 @@ export default function PlatformLinkItem({
 
                 <button
                     type="button"
+                    disabled={isMaxLinks || disabled}
                     onClick={handleAddClick}
-                    className="text-[#EB5E25] text-sm sm:text-sm font-medium hover:opacity-80 flex items-center gap-1 shrink-0"
+                    className={`flex items-center gap-1 text-sm font-medium shrink-0 transition-opacity duration-200
+                        ${(isMaxLinks || disabled) 
+                            ? 'text-[#EB5E25] opacity-45 cursor-not-allowed' 
+                            : 'text-[#EB5E25] hover:opacity-80'
+                        }`}
                 >
                     <Image
                         src={appImages.iconPlus.src}

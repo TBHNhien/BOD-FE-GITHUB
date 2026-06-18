@@ -41,12 +41,17 @@ const ProductInfo = (props: Props) => {
         initialQuantity
     } = props;
 
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const [outOfStock, setOutOfStock] = useState(false);
     const [expandedAll, setExpandedAll] = useState(false);
     const [quantity, setQuantity] = useState(initialQuantity || 1);
     const [isCommissionExpanded, setIsCommissionExpanded] = useState(false);
     const affiliate = useSelector((state: RootState) => state.auth.affiliate);
-    const isCollaborator = affiliate?.status === "Active";
+    const isCollaborator = mounted && affiliate?.status === "Active";
     const codeCollaborator = affiliate?.code
     const [isOpenShareModal, setIsOpenShareModal] = useState(false);
 

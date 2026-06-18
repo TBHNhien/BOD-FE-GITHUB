@@ -5,6 +5,7 @@ export interface SocialLinkItem {
 
 export interface AffiliateFormValues {
   fullName: string
+  phoneNumber?: string
   email: string
   otp: string
   links: SocialLinkItem[]
@@ -22,6 +23,7 @@ export interface VerifyEmailOtpPayload {
 
 export interface AffiliateRegistrationPayload {
   fullName: string
+  phoneNumber: string
   email: string
   verificationToken: string
   links: SocialLinkItem[]

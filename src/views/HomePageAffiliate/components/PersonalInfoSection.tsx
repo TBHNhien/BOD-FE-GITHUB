@@ -6,47 +6,87 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { AffiliateFormValues } from '../types/types';
-import authenticationapi from '@/actions/auth';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@/redux/store/store';
-import { registerMailCollaborators } from '@/redux/store/slices/auth/auth.action';
+import { getProfileCollaborators, registerMailCollaborators, verifyOtpCollaborator } from '@/redux/store/slices/auth/auth.action';
 import { showCustomToast } from '@/components/toast/CustomToast';
+import { ERROR_CODE } from '@/constants/error';
+import { Check } from 'lucide-react';
+import { ROUTE_PATHS } from '@/constants/route-paths';
 
-export default function PersonalInfoSection() {
-    const { register, watch, formState: { errors }, trigger, clearErrors } = useFormContext<AffiliateFormValues>();
+interface PersonalInfoSectionProps {
+    otpVerified: boolean;
+    setOtpVerified: (verified: boolean) => void;
+}
+
+export default function PersonalInfoSection({ otpVerified, setOtpVerified }: PersonalInfoSectionProps) {
+    const { register, watch, setValue, formState: { errors, isSubmitting }, trigger, clearErrors } = useFormContext<AffiliateFormValues>();
     const dispatch = useDispatch<AppDispatch>();
     const fullName = watch('fullName') || '';
     const agreeTermsValue = watch('agreeTerms') || false;
     const [countdown, setCountdown] = useState(0);
     const [isVerifying, setIsVerifying] = useState(false);
-    const [otpVerified, setOtpVerified] = useState(false);
     const [otpExpired, setOtpExpired] = useState(false);
 
     const emailValue = watch('email');
+    const phoneNumber = watch('phoneNumber') || '';
     const otpValue = watch('otp');
+
+    const [prevEmail, setPrevEmail] = useState(emailValue);
+    useEffect(() => {
+        if (emailValue !== prevEmail) {
+            setPrevEmail(emailValue);
+            setOtpVerified(false);
+            setOtpExpired(false);
+            setValue('otp', '');
+        }
+    }, [emailValue, prevEmail, setValue, setOtpVerified]);
+
+    useEffect(() => {
+        const verifyOTPInput = async () => {
+            if (otpValue && otpValue.length === 4 && !otpVerified && emailValue) {
+                try {
+                    const res = await dispatch(verifyOtpCollaborator({ email: emailValue, otpCode: otpValue }));
+                    if (res) {
+                        setOtpVerified(true);
+                        setOtpExpired(false);
+                        clearErrors('otp');
+                        showCustomToast({ message: "Xác thực email thành công", type: 'success' });
+                    }
+                } catch (error: any) {
+                    setOtpVerified(false);
+                    showCustomToast({ message: error || "Xác thực mã OTP thất bại", type: 'error' });
+                }
+            }
+        };
+
+        verifyOTPInput();
+    }, [otpValue, emailValue, otpVerified, dispatch, setOtpVerified, clearErrors]);
 
     const handleSendOTP = async () => {
         try {
             const isEmailValid = await trigger('email');
-            if (!isEmailValid) 
+            if (!isEmailValid)
                 return;
-            if(!emailValue)
+            if (!emailValue)
                 return;
             setIsVerifying(true);
             setOtpVerified(false);
             setOtpExpired(false);
-            setCountdown(60);
             const res = await dispatch(registerMailCollaborators(emailValue));
-            if(res) {
-                showCustomToast({ message: "Gửi mã otp thành công", type: 'success'})
+            if (res) {
+                setCountdown(90);
+                showCustomToast({ message: "Gửi mã otp thành công", type: 'success' });
             }
-        } catch (error) {
-            showCustomToast({ message: error, type: 'error'})
+        } catch (error: any) {
+            showCustomToast({ message: error, type: 'error' });
+        } finally {
+            setIsVerifying(false);
         }
     };
 
     useEffect(() => {
-        if (countdown <= 0) 
+        if (countdown <= 0)
             return;
 
         const timer = setInterval(() => {
@@ -55,12 +95,6 @@ export default function PersonalInfoSection() {
 
         return () => clearInterval(timer);
     }, [countdown]);
-
-    const formatCountdown = (s: number) => {
-        const min = Math.floor(s / 60);
-        const sec = s % 60;
-        return `${min}:${sec.toString().padStart(2, '0')}`;
-    };
 
     const emailError = errors.email?.message as string | undefined;
     const otpError = otpExpired
@@ -79,59 +113,90 @@ export default function PersonalInfoSection() {
 
     return (
         <>
-            {/* <section>
-                <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
-                    Nhập họ và tên<span className="text-red-500">*</span>
-                </h3>
-                <div className="relative">
-                    <div className={`flex items-center border rounded-lg px-3 py-2.5 transition-colors ${errors.fullName ? 'border-red-500 bg-red-50' : 'border-gray-300 focus-within:border-[#EB5E25]'}`}>
-                        <Image src={appImages.Usericon.src} alt="user" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
-                        <input
-                            {...register('fullName')}
-                            type="text"
-                            placeholder="Nhập họ và tên"
-                            maxLength={50}
-                            className="flex-1 text-sm sm:text-sm outline-none bg-transparent"
-                        />
-                        <span className="text-sm text-gray-400 ml-2 flex-shrink-0">{fullName.length}/50</span>
+            <section className='flex flex-col gap-4'>
+                <div className='flex flex-col md:flex-row gap-4'>
+                    <div className="w-full">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
+                            Tên tài khoản <span className="text-red-500">*</span>
+                        </h3>
+                        <div className="flex items-center focus-within:border-[#EB5E25] transition-colors ">
+                            <div className={`flex items-center flex-1 rounded-lg px-3 py-2.5 transition-colors border border-[#E5E5E5]`}>
+                                <Image src={appImages.user.src} alt="mail" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
+                                <input
+                                    {...register('fullName')}
+                                    value={fullName || ''}
+                                    type="text"
+                                    placeholder="Nhập tên tài khoản"
+                                    disabled={isSubmitting}
+                                    className="flex-1 text-[#0A0A0A] text-sm sm:text-sm outline-none bg-transparent disabled:cursor-not-allowed disabled:opacity-50"
+                                />
+                            </div>
+                        </div>
+                        {errors.fullName && (
+                            <span className="text-[#EB5E25] text-xs mt-1 block">
+                                {errors.fullName?.message as string}
+                            </span>
+                        )}
                     </div>
-                    {errors.fullName && (
+                    <div className="w-full">
+                        <h3 className="text-sm sm:text-base font-bold text-[#0A0A0A] mb-2">
+                            Số điện thoại<span className="text-red-500">*</span>
+                        </h3>
+                        <div className="flex items-center w-full focus-within:border-[#EB5E25] transition-colors">
+                            <div className="flex items-center flex-1 rounded-lg px-2 sm:px-3 py-2 sm:py-2.5 transition-colors border border-[#E5E5E5] bg-[#FAFAFA] min-w-0 cursor-not-allowed">
+                                <Image src={appImages.iconPhoneLogin.src} alt="phone" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
+                                <input
+                                    {...register('phoneNumber')}
+                                    value={phoneNumber || ''}
+                                    type="text"
+                                    placeholder="Nhập số điện thoại"
+                                    disabled
+                                    className="flex-1 text-[#737373] text-xs sm:text-sm outline-none bg-transparent min-w-0 cursor-not-allowed"
+                                />
+                            </div>
+                            <div className='pl-2 sm:pl-4 pr-0 py-2 flex flex-row items-center gap-1 sm:gap-2 flex-shrink-0'>
+                                <Check width={14} height={14} className='text-[#65A30D] sm:w-4 sm:h-4 flex-shrink-0' />
+                                <span className='text-xs sm:text-sm text-[#65A30D] font-medium whitespace-nowrap'>Đã xác thực</span>
+                            </div>
+                        </div>
+                        {errors.phoneNumber && (
+                            <span className="text-[#EB5E25] text-xs mt-1 block">
+                                {errors.phoneNumber?.message as string}
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div className="w-full">
+                    <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
+                        Email cộng tác viên<span className="text-red-500">*</span>
+                    </h3>
+                    <div className="flex items-center w-full focus-within:border-[#EB5E25] transition-colors gap-1.5 sm:gap-2">
+                        <div className="flex items-center flex-1 border rounded-lg px-2 sm:px-3 py-2 sm:py-2.5 transition-colors min-w-0">
+                            <Image src={appImages.Mailicon.src} alt="mail" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
+                            <input
+                                {...register('email')}
+                                value={emailValue || ''}
+                                type="email"
+                                placeholder="Nhập Email liên hệ"
+                                disabled={isSubmitting}
+                                className="flex-1 text-[#0A0A0A] text-xs sm:text-sm outline-none bg-transparent min-w-0 disabled:cursor-not-allowed disabled:opacity-50"
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            onClick={handleSendOTP}
+                            disabled={!emailValue || isVerifying || countdown > 0 || isSubmitting}
+                            className="text-[#EB5E25] text-xs sm:text-sm font-medium disabled:cursor-not-allowed disabled:text-[#FFB294] whitespace-nowrap flex-shrink-0"
+                        >
+                            {countdown > 0 ? `Gửi mã (${countdown})` : isVerifying ? 'Đang gửi...' : 'Gửi mã'}
+                        </button>
+                    </div>
+                    {emailError && (
                         <span className="text-[#EB5E25] text-xs mt-1 block">
-                            {(errors.fullName as any).message}
+                            {emailError}
                         </span>
                     )}
                 </div>
-            </section> */}
-
-            <section>
-                <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
-                    Email liên hệ<span className="text-red-500">*</span>
-                </h3>
-                <div className="flex items-center focus-within:border-[#EB5E25] transition-colors">
-                    <div className={`flex items-center flex-1 border rounded-lg px-3 py-2.5 transition-colors ${emailError ? 'border-red-500 bg-red-50' : 'border-gray-300'}`}>
-                        <Image src={appImages.Mailicon.src} alt="mail" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
-                        <input
-                            {...register('email')}
-                            type="email"
-                            placeholder="Nhập Email liên hệ"
-                            className="flex-1 text-[#737373] text-sm sm:text-sm outline-none bg-transparent"
-                        />
-                    </div>
-                    <div className="border border-transparent self-stretch" />
-                    <button
-                        type="button"
-                        onClick={handleSendOTP}
-                        disabled={!emailValue || countdown > 0}
-                        className="text-[#EB5E25] text-sm sm:text-sm font-semibold disabled:text-gray-400 disabled:cursor-not-allowed hover:opacity-80 whitespace-nowrap px-3 sm:px-4 py-2.5"
-                    >
-                        {countdown > 0 ? `Gửi mã (${formatCountdown(countdown)})` : 'Gửi mã'}
-                    </button>
-                </div>
-                {emailError && (
-                    <span className="text-[#EB5E25] text-sm mt-1 block">
-                        {emailError}
-                    </span>
-                )}
                 <div className="flex items-start gap-1.5 mt-2">
                     <Image src={appImages.iconInfo.src} alt="shield" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
                     <p className="text-sm text-gray-500 leading-none">
@@ -148,13 +213,13 @@ export default function PersonalInfoSection() {
                     <Image src={appImages.Shieldicon.src} alt="shield" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
                     <input
                         {...register('otp')}
-                        type="text"
+                        type="number"
                         placeholder="Nhập mã xác minh Email"
-                        className="flex-1 text-[#737373] text-sm sm:text-sm outline-none bg-transparent"
-                        maxLength={6}
+                        disabled={isSubmitting}
+                        className="flex-1 text-[#737373] text-sm sm:text-sm outline-none bg-transparent disabled:cursor-not-allowed"
                     />
                     {otpVerified && (
-                        <Image src={appImages.iconCheck.src} alt="check" width={20} height={20} className="w-5 h-5 flex-shrink-0" style={{ filter: 'brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%)' }} />
+                        <Check width={16} height={16} className='text-[#65A30D]' />
                     )}
                 </div>
                 {otpError && (
@@ -168,8 +233,10 @@ export default function PersonalInfoSection() {
                 <input
                     type="checkbox"
                     {...agreeTermsRegister}
+                    checked={agreeTermsValue}
                     id="agreeTerms"
-                    className="appearance-none w-5 h-5 min-w-[20px] border-2 border-gray-300 rounded cursor-pointer checked:bg-[#EB5E25] checked:border-[#EB5E25] transition-colors mt-0.5"
+                    disabled={isSubmitting}
+                    className="appearance-none w-5 h-5 min-w-[20px] border-2 border-gray-300 rounded cursor-pointer checked:bg-[#EB5E25] checked:border-[#EB5E25] transition-colors mt-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{
                         backgroundImage: `url(${appImages.iconCheck.src})`,
                         backgroundSize: '14px',
@@ -178,8 +245,8 @@ export default function PersonalInfoSection() {
                     }}
                 />
                 <label htmlFor="agreeTerms" className="text-sm sm:text-sm text-[#0A0A0A] !py-0.5 cursor-pointer">
-                    Tôi cam kết mọi thông tin đã cung cấp là chính xác và trung thực, đồng thời đồng ý tuân thủ{' '}
-                    <Link href="#" className="text-[#EB5E25] no-underline hover:opacity-80">
+                    Tôi cam kết mọi thông tin đã cung cấp là chính xác và trung thực, đồng ý tuân thủ{' '}
+                    <Link href={ROUTE_PATHS.PRIVACY} className="text-[#EB5E25] no-underline hover:opacity-80">
                         Các điều khoản chương trình tiếp thị liên kết
                     </Link>{' '}
                     của Mebifarm.

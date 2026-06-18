@@ -3,12 +3,21 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
-import { POPUP_STORAGE_KEY } from '@/constants/type'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { AFFILIATE_MODAL_CLOSED, POPUP_STORAGE_KEY } from '@/constants/type'
+import { useSelector } from 'react-redux'
+import { RootState } from '@/redux/store/store'
+import { COLLABORATOR_STATUS } from '@/constants/account.constant'
 
 export default function GlobalPopup() {
   const [isOpen, setIsOpen] = useState(false)
+
+  const user = useSelector((state: RootState) => state.auth.user)
+  const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate?.status)
+  const isAffiliateModalClosed = useSelector((state: RootState) => state.auth.isAffiliateModalClosed)
+  
+  const isActiveAffiliate = user && affiliateStatus === COLLABORATOR_STATUS.ACTIVE
 
   useEffect(() => {
     if (typeof window === 'undefined') 
@@ -18,13 +27,32 @@ export default function GlobalPopup() {
     if (hasSeenPopup) 
       return
 
-    const timer = window.setTimeout(() => {
+    let timer: number | undefined;
+
+    if (isActiveAffiliate) {
+      const isAffiliatePopupClosedSession = window.sessionStorage.getItem(AFFILIATE_MODAL_CLOSED) === 'true'
+      
+      if (isAffiliateModalClosed || isAffiliatePopupClosedSession) {
+        const delay = isAffiliateModalClosed ? 3000 : 8000
+        timer = window.setTimeout(() => {
+          window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
+          setIsOpen(true)
+        }, delay)
+      }
+      return () => {
+        if (timer) window.clearTimeout(timer)
+      }
+    }
+
+    timer = window.setTimeout(() => {
       window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
       setIsOpen(true)
     }, 8000)
 
-    return () => window.clearTimeout(timer)
-  }, [])
+    return () => {
+      if (timer) window.clearTimeout(timer)
+    }
+  }, [isActiveAffiliate, isAffiliateModalClosed])
 
   useEffect(() => {
     if (typeof document === 'undefined') 

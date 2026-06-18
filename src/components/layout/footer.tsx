@@ -9,6 +9,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useDispatch, useSelector } from 'react-redux'
 
 import viMessages from '../../../messages/vi.json'
+import { COLLABORATOR_STATUS } from '@/constants/account.constant'
+import { ROUTE_PATHS } from '@/constants/route-paths'
 
 const Footer = () => {
   const router = useRouter()
@@ -28,11 +30,15 @@ const Footer = () => {
       e.nativeEvent.stopImmediatePropagation()
       if (isPhoneConfirmed) {
         const destination =
-          isCollaborator === 'Pending'
-            ? '/affiliate-program/congratulations'
-            : isCollaborator === 'Inactive'
-              ? '/affiliate'
-              : '/affiliate-program/register'
+          isCollaborator === COLLABORATOR_STATUS.PENDING
+            ? ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
+            : (isCollaborator == COLLABORATOR_STATUS.REJECTED || isCollaborator === COLLABORATOR_STATUS.INACTIVE)
+              ? ROUTE_PATHS.ACCOUNT_TAB_COLLABORATOR_OVERVIEW
+              : (isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === "")
+                ? ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER
+                : isCollaborator === COLLABORATOR_STATUS.ACTIVE
+                  ? ROUTE_PATHS.AFFILIATE
+                  : ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
         router.push(destination)
       } else {
         dispatch(openVerifyPhone())
@@ -129,12 +135,14 @@ const Footer = () => {
                 className="text-sm font-normal text-white"
                 href={
                   !auth
-                    ? '/affiliate-program'
-                    : isCollaborator === 'Pending'
-                      ? '/affiliate-program/congratulations'
-                      : isCollaborator === 'Inactive'
-                        ? '/affiliate'
-                        : '/affiliate-program/register'
+                    ? ROUTE_PATHS.AFFILIATE_PROGRAM
+                      : isCollaborator === COLLABORATOR_STATUS.INACTIVE || isCollaborator == COLLABORATOR_STATUS.REJECTED
+                        ? ROUTE_PATHS.ACCOUNT_TAB_COLLABORATOR_OVERVIEW
+                        : isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === ""
+                          ? ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER
+                          : isCollaborator === COLLABORATOR_STATUS.ACTIVE
+                            ? ROUTE_PATHS.AFFILIATE
+                            : ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
                 }
                 onClick={handleAffiliateClick}
               >
