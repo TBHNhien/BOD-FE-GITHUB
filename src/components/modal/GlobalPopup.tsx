@@ -141,9 +141,9 @@ export default function GlobalPopup() {
                     <h3 className="max-w-[320px] text-center text-sm font-normal leading-5 text-[#737373] md:text-sm md:leading-normal">
                       Tải ứng dụng Mebi Farm để nhận ưu đãi độc quyền, tích điểm đổi quà và mua sắm tiện lợi hơn
                     </h3>
-                    <div className="flex w-full max-w-[300px] items-center gap-3 md:max-w-[330px]">
+                    <div className="relative flex w-full max-w-[300px] items-center gap-3 after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:z-10 after:w-1/4 after:animate-cta-shine after:bg-gradient-to-r after:from-transparent after:via-white/30 after:to-transparent after:[animation-delay:1s] md:max-w-[330px] motion-reduce:after:hidden">
                       <a
-                        className="block min-w-0 flex-1 cursor-pointer"
+                        className="relative block min-w-0 flex-1 cursor-pointer overflow-hidden rounded-[7px]"
                         href="https://apps.apple.com/vn/app/mebifarm/id6759996714"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -157,7 +157,7 @@ export default function GlobalPopup() {
                         />
                       </a>
                       <a
-                        className="block min-w-0 flex-1 cursor-pointer"
+                        className="relative block min-w-0 flex-1 cursor-pointer overflow-hidden rounded-[7px]"
                         href="https://play.google.com/store/apps/details?id=com.mebisoft.mebifarm&hl=vi"
                         target="_blank"
                         rel="noopener noreferrer"
