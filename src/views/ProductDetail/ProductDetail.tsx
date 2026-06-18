@@ -8,7 +8,7 @@ import { openLogin, openVerifyPhone } from '@/redux/store/slices/auth/authModal.
 import { addOrUpdateCartAsync, cartByBuyNowAsync } from '@/redux/store/slices/cart/cart.action';
 import { AppDispatch, RootState } from '@/redux/store/store';
 import { useBreadcrumbStore } from '@/zustand/breadcrumb/store';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
@@ -20,6 +20,7 @@ import { getCustomerRefFromUser } from '@/lib/analytics/customer-ref';
 import { trackViewProduct, trackAddToCart } from '@/lib/analytics/ecommerce';
 import { buildProductTrackingPayload } from '@/lib/analytics/builders/product';
 import ProductAffiliateCard from '@/components/products/ProductAffiliateCard';
+import { COLLABORATOR_STATUS } from '@/constants/account.constant';
 
 interface Props{
     data: ProductDetailInterface;
@@ -33,14 +34,11 @@ type ProductParams = {
 const ProductDetail = (props: Props) => {
     const { data } = props; 
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
+    const searchParams = useSearchParams();
+    const isCollaboratorUrl = searchParams.get("collaborators");
     const auth = useSelector((state: RootState) => state.auth.user);
     const affiliate = useSelector((state: RootState) => state.auth.affiliate);
-    const isCollaborator = mounted && affiliate?.status === "Active";
+    const isCollaborator = affiliate?.status === COLLABORATOR_STATUS.ACTIVE && isCollaboratorUrl;
     const codeCollaborator = affiliate?.code;
     const { loading: isAddToCart } = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch<AppDispatch>();

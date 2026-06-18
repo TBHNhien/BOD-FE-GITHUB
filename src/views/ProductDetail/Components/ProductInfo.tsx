@@ -13,6 +13,8 @@ import { formatPrice, formatSoldQuantity } from "@/lib/helper";
 import ProductBenefits from "./ProductBenefits";
 import { showCustomToast } from "@/components/toast/CustomToast";
 import ShareModal from "@/components/modal/ShareModal";
+import { useSearchParams } from "next/navigation";
+import { COLLABORATOR_STATUS } from "@/constants/account.constant";
 
 interface Props {
     productDetail: ProductDetailInterface;
@@ -41,17 +43,14 @@ const ProductInfo = (props: Props) => {
         initialQuantity
     } = props;
 
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
+    const searchParams = useSearchParams()
+    const isCollaboratorUrl = searchParams.get("collaborators")
     const [outOfStock, setOutOfStock] = useState(false);
     const [expandedAll, setExpandedAll] = useState(false);
     const [quantity, setQuantity] = useState(initialQuantity || 1);
     const [isCommissionExpanded, setIsCommissionExpanded] = useState(false);
     const affiliate = useSelector((state: RootState) => state.auth.affiliate);
-    const isCollaborator = mounted && affiliate?.status === "Active";
+    const isCollaborator = isCollaboratorUrl && affiliate?.status === COLLABORATOR_STATUS.ACTIVE; 
     const codeCollaborator = affiliate?.code
     const [isOpenShareModal, setIsOpenShareModal] = useState(false);
 
