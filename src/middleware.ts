@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { AFFILIATE_STATUS, MEBI_ACCESS_TOKEN } from "./constants/cookies";
 import { COLLABORATOR_STATUS } from "./constants/account.constant";
-
+import { ROUTE_PATHS } from "./constants/route-paths";
 const locales = ["vi", "en"];
 const defaultLocale = "vi";
 
@@ -11,11 +11,11 @@ export function middleware(request: NextRequest) {
 
   const isCartPage = pathname.startsWith("/cart");
   const isCheckOutPage = pathname.startsWith("/checkout");
-  const isAccountPage = pathname.startsWith("/account");
-  const isAffiliatePage = pathname.startsWith("/affiliate") && !pathname.startsWith("/affiliate-program");
-  const isCongratulationAffiliate = pathname.includes("/affiliate-program/congratulations");
-  const isRegisterAffiliate = pathname.includes("/affiliate-program/register");
-  const isContractPage = pathname.includes("/affiliate-program/contract");
+  const isAccountPage = pathname.startsWith(ROUTE_PATHS.ACCOUNT);
+  const isAffiliatePage = pathname.startsWith(ROUTE_PATHS.AFFILIATE) && !pathname.startsWith(ROUTE_PATHS.AFFILIATE_PROGRAM);
+  const isCongratulationAffiliate = pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS);
+  const isRegisterAffiliate = pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER);
+  const isContractPage = pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_CONTRACT);
 
   const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
   const affiliateStatus = request.cookies.get(AFFILIATE_STATUS)?.value;
@@ -35,7 +35,7 @@ export function middleware(request: NextRequest) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();
-      url.pathname = isCongratulationAffiliate || isRegisterAffiliate ? "/affiliate-program" : "/";
+      url.pathname = isCongratulationAffiliate || isRegisterAffiliate ? ROUTE_PATHS.AFFILIATE_PROGRAM : "/";
       return NextResponse.redirect(url);
     }
   }
@@ -44,11 +44,11 @@ export function middleware(request: NextRequest) {
     if (isRegisterAffiliate) {
       if (affiliateStatus === COLLABORATOR_STATUS.PENDING || affiliateStatus === COLLABORATOR_STATUS.APPROVED) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate-program/congratulations";
+        url.pathname = ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS;
         return NextResponse.redirect(url);
       } else if (affiliateStatus === COLLABORATOR_STATUS.ACTIVE) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate";
+        url.pathname = ROUTE_PATHS.AFFILIATE;
         return NextResponse.redirect(url);
       }
     }
@@ -56,11 +56,11 @@ export function middleware(request: NextRequest) {
     if (isCongratulationAffiliate) {
       if (affiliateStatus === COLLABORATOR_STATUS.DRAFT || !affiliateStatus) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate-program/register";
+        url.pathname = ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER;
         return NextResponse.redirect(url);
       } else if (affiliateStatus === COLLABORATOR_STATUS.ACTIVE) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate";
+        url.pathname = ROUTE_PATHS.AFFILIATE;
         return NextResponse.redirect(url);
       }
     }
@@ -68,11 +68,11 @@ export function middleware(request: NextRequest) {
     if (isAffiliatePage) {
       if (affiliateStatus === COLLABORATOR_STATUS.PENDING || affiliateStatus === COLLABORATOR_STATUS.APPROVED) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate-program/congratulations";
+        url.pathname = ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS;
         return NextResponse.redirect(url);
       } else if (affiliateStatus === COLLABORATOR_STATUS.DRAFT || !affiliateStatus) {
         const url = request.nextUrl.clone();
-        url.pathname = "/affiliate-program/register";
+        url.pathname = ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER;
         return NextResponse.redirect(url);
       }
     }

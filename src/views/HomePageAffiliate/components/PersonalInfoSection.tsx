@@ -12,6 +12,7 @@ import { getProfileCollaborators, registerMailCollaborators, verifyOtpCollaborat
 import { showCustomToast } from '@/components/toast/CustomToast';
 import { ERROR_CODE } from '@/constants/error';
 import { Check } from 'lucide-react';
+import { ROUTE_PATHS } from '@/constants/route-paths';
 
 interface PersonalInfoSectionProps {
     otpVerified: boolean;
@@ -245,7 +246,7 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
                 />
                 <label htmlFor="agreeTerms" className="text-sm sm:text-sm text-[#0A0A0A] !py-0.5 cursor-pointer">
                     Tôi cam kết mọi thông tin đã cung cấp là chính xác và trung thực, đồng ý tuân thủ{' '}
-                    <Link href="/privacy" className="text-[#EB5E25] no-underline hover:opacity-80">
+                    <Link href={ROUTE_PATHS.PRIVACY} className="text-[#EB5E25] no-underline hover:opacity-80">
                         Các điều khoản chương trình tiếp thị liên kết
                     </Link>{' '}
                     của Mebifarm.

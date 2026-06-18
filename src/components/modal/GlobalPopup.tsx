@@ -5,10 +5,18 @@ import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { POPUP_STORAGE_KEY } from '@/constants/type'
+import { AFFILIATE_MODAL_CLOSED, POPUP_STORAGE_KEY } from '@/constants/type'
+import { useSelector } from 'react-redux'
+import { RootState } from '@/redux/store/store'
+import { COLLABORATOR_STATUS } from '@/constants/account.constant'
 
 export default function GlobalPopup() {
   const [isOpen, setIsOpen] = useState(false)
+
+  const user = useSelector((state: RootState) => state.auth.user)
+  const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate?.status)
+  
+  const isActiveAffiliate = user && affiliateStatus === COLLABORATOR_STATUS.ACTIVE
 
   useEffect(() => {
     if (typeof window === 'undefined') 
@@ -18,13 +26,28 @@ export default function GlobalPopup() {
     if (hasSeenPopup) 
       return
 
+    if (isActiveAffiliate) {
+      const isAffiliatePopupClosed = window.sessionStorage.getItem(AFFILIATE_MODAL_CLOSED) === 'true'
+      
+      if (!isAffiliatePopupClosed) {
+        const handleAffiliateClose = () => {
+          const timer = window.setTimeout(() => {
+            window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
+            setIsOpen(true)
+          }, 3000) 
+        }
+        window.addEventListener('affiliate-modal-closed', handleAffiliateClose)
+        return () => window.removeEventListener('affiliate-modal-closed', handleAffiliateClose)
+      }
+    }
+
     const timer = window.setTimeout(() => {
       window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
       setIsOpen(true)
     }, 8000)
 
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [isActiveAffiliate])
 
   useEffect(() => {
     if (typeof document === 'undefined') 

@@ -102,12 +102,6 @@ export default function LoginModal({ isOpen, onClose, onSwitchRegister, onSwitch
 
       dispatch(closeAuthModal());
 
-      const affiliateStatus = store.getState().auth.affiliate.status;
-      if (affiliateStatus === 'Active') {
-        router.push('/affiliate');
-        return;
-      }
-
       if (redirect) {
         router.push(redirect);
         return;

@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import { usePhoneConfirmed } from '@/hook/usePhoneConfirmed';
 import { openVerifyPhone } from '@/redux/store/slices/auth/authModal.reducer';
+import { ROUTE_PATHS } from '@/constants/route-paths';
 
 export default function AffiliateMain() {
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -87,7 +88,7 @@ export default function AffiliateMain() {
       };
       const res = await dispatch(registerCollaborators(submitData));
       if (res) {
-        router.push('/affiliate-program/congratulations')
+        router.push(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS)
       }
     } catch (error: any) {
       showCustomToast({ message: error || "Đăng ký thất bại", type: 'error' });

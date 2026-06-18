@@ -18,6 +18,7 @@ import { MEBI_ACCESS_TOKEN } from '@/constants/cookies';
 import { ERROR_CODE } from '@/constants/error';
 import { getErrorMessage } from '@/lib/helper';
 import ErrorModal from './Component.tsx/ErrorModal';
+import { ROUTE_PATHS } from '@/constants/route-paths';
 
 const AffiliateContract = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
@@ -97,7 +98,7 @@ const AffiliateContract = () => {
             if (success) {
                 showCustomToast({ message: "Xác nhận hợp đồng thành công", type: 'success' });
                 dispatch(getProfileCollaborators());
-                router.push('/affiliate');
+                router.push(ROUTE_PATHS.AFFILIATE);
             }
         } catch (err: any) {
             console.error(err);
@@ -117,7 +118,7 @@ const AffiliateContract = () => {
                 setRejectReason('');
                 showCustomToast({ message: "Từ chối hợp đồng thành công", type: 'success' });
                 dispatch(getProfileCollaborators());
-                router.push('/');
+                router.push(ROUTE_PATHS.HOME);
             }
         } catch (err: any) {
             console.error(err);
@@ -176,7 +177,7 @@ const AffiliateContract = () => {
             await dispatch(logoutUser());
             dispatch(openLogin());
         } else {
-            router.push('/');
+            router.push(ROUTE_PATHS.HOME);
         }
         setError(null);
     }, [activeError, dispatch, router]);

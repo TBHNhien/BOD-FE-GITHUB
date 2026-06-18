@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import viMessages from '../../../messages/vi.json'
 import { COLLABORATOR_STATUS } from '@/constants/account.constant'
+import { ROUTE_PATHS } from '@/constants/route-paths'
 
 const Footer = () => {
   const router = useRouter()
@@ -30,14 +31,14 @@ const Footer = () => {
       if (isPhoneConfirmed) {
         const destination =
           isCollaborator === COLLABORATOR_STATUS.PENDING
-            ? '/affiliate-program/congratulations'
+            ? ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
             : (isCollaborator == COLLABORATOR_STATUS.REJECTED || isCollaborator === COLLABORATOR_STATUS.INACTIVE)
-              ? '/account?tab=collaborator-overview'
+              ? ROUTE_PATHS.ACCOUNT_TAB_COLLABORATOR_OVERVIEW
               : (isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === "")
-                ? '/affiliate-program/register'
+                ? ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER
                 : isCollaborator === COLLABORATOR_STATUS.ACTIVE
-                  ? '/affiliate'
-                  : '/affiliate-program/congratulations'
+                  ? ROUTE_PATHS.AFFILIATE
+                  : ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
         router.push(destination)
       } else {
         dispatch(openVerifyPhone())
@@ -134,14 +135,14 @@ const Footer = () => {
                 className="text-sm font-normal text-white"
                 href={
                   !auth
-                    ? '/affiliate-program'
+                    ? ROUTE_PATHS.AFFILIATE_PROGRAM
                       : isCollaborator === COLLABORATOR_STATUS.INACTIVE || isCollaborator == COLLABORATOR_STATUS.REJECTED
-                        ? '/account?tab=collaborator-overview'
+                        ? ROUTE_PATHS.ACCOUNT_TAB_COLLABORATOR_OVERVIEW
                         : isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === ""
-                          ? '/affiliate-program/register'
+                          ? ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER
                           : isCollaborator === COLLABORATOR_STATUS.ACTIVE
-                            ? '/affiliate'
-                            : '/affiliate-program/congratulations'
+                            ? ROUTE_PATHS.AFFILIATE
+                            : ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS
                 }
                 onClick={handleAffiliateClick}
               >

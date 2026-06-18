@@ -14,7 +14,7 @@ import { getBanners } from "@/actions/common";
 import { BannerInterface } from "@/interface/banner";
 import { getApprovedBanners } from "@/lib/banner";
 import BackToTop from "@/components/common/BackToTop";
-import AffiliateSwitcher from "@/components/common/AffiliateSwitcher";
+import AffiliateModal from "@/components/modal/AffiliateModal";
 
 export default function HomePage() {
   const [promotions, setPromotions] = useState<PromotionInterface[]>([]);
@@ -171,7 +171,7 @@ export default function HomePage() {
 
       <SpinLoader visible={showLoader} text="Mebifarm" />
       <BackToTop />
-      <AffiliateSwitcher />
+      <AffiliateModal />
     </>
   );
 }
