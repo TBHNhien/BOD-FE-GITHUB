@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { getProfile, updateToken, loginSSO, updateCookie } from '../store/slices/auth/auth.action';
 import { getBasketAsync, getBuyNowBasketAsync } from '../store/slices/cart/cart.action';
-import { AppDispatch, store } from '../store/store';
+import { AppDispatch } from '../store/store';
 import { APP_VERSION } from '@/lib/version';
 import { getDeviceInfo } from '@/lib/device-info';
 import { getFcmToken } from '@/lib/firebase';

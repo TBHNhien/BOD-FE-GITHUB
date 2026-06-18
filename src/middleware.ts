@@ -35,7 +35,7 @@ export function middleware(request: NextRequest) {
     const token = request.cookies.get(MEBI_ACCESS_TOKEN)?.value;
     if(!token){
       const url = request.nextUrl.clone();
-      url.pathname = isCongratulationAffiliate || isRegisterAffiliate ? ROUTE_PATHS.AFFILIATE_PROGRAM : "/";
+      url.pathname = isCongratulationAffiliate || isRegisterAffiliate ? ROUTE_PATHS.AFFILIATE_PROGRAM : ROUTE_PATHS.HOME;
       return NextResponse.redirect(url);
     }
   }
