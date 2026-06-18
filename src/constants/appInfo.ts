@@ -388,6 +388,9 @@ import image13Blog11 from "@/public/images/content/news/blog11/image13Blog11.web
 import image14Blog11 from "@/public/images/content/news/blog11/image14Blog11.webp";
 import QrCodeApp from "@/public/images/content/qrcode-app-store.png";
 import bgMarkMobile from "@/public/images/content/about/bg-mask-mobile.webp"
+import wrapperApp from "@/public/images/content/popup/wrapper-mbf.png";
+import appStoreDark from "@/public/images/content/popup/app-store-dark.png";
+import googlePlayDark from "@/public/images/content/popup/google-play-dark.png";
 
 import bannerTCCS from "@/public/images/content/tccs/banner-tccs.webp";
 import tccs1 from "@/public/images/content/tccs/tccs-1.webp";
@@ -443,6 +446,7 @@ import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 import Illustrations from "@/public/images/icon/illustrations.png";
 import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
 import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
+import bgPopup from "@/public/images/content/popup/background-popup.webp";
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -488,6 +492,7 @@ const appImages = {
     gold,
     silver,
     gift,
+    bgPopup,
     iconBuilding,
     iconHash,
     platinum,
@@ -503,6 +508,8 @@ const appImages = {
     momo,
     codPayment,
     bankTransfer,
+    appStoreDark,
+    googlePlayDark,
     iconFileSearch,
     circleHelpOrange,
     NotebookPen,
@@ -559,6 +566,7 @@ const appImages = {
     iconMinus,
     iconPlus,
     iconX,
+    wrapperApp,
     chevronRight,
     iconGlobe,
     iconXsocial,

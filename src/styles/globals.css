@@ -553,3 +553,22 @@ a.btn-white-link:hover svg path {
 .rich-text a:hover {
   text-decoration: underline !important;
 }
+.popup-left {
+  width: 48%;
+  background: #f8f8f8;
+  padding: 48px;
+  position: relative;
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+}
+
+.popup-left::after {
+  content: "";
+  position: absolute;
+  top: -5%;
+  right: 6px;
+  width: 3px;
+  height: 110%;
+  background: #EB5E25;
+  transform: rotate(5deg);
+  transform-origin: center;
+}
