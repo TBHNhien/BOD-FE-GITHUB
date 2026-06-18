@@ -466,6 +466,93 @@ a.btn-white-link:hover svg path {
   background: #a8a8a8;
 }
 
+.rich-text {
+  line-height: 1.6;
+}
+
+.rich-text ul {
+  list-style-type: disc !important;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem !important;
+}
+
+.rich-text ol {
+  list-style-type: decimal !important;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem !important;
+}
+
+.rich-text li {
+  margin-bottom: 0.25rem;
+  display: list-item !important;
+}
+
+.rich-text hr {
+  border: 0 !important;
+  border-top: 1px solid #E5E5E5 !important;
+  margin: 1rem 0 !important;
+  height: 1px !important;
+  display: block !important;
+}
+
+.rich-text h1,
+.rich-text h2,
+.rich-text h3,
+.rich-text h4,
+.rich-text h5,
+.rich-text h6 {
+  font-weight: bold !important;
+  color: #0A0A0A !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text h1 {
+  font-size: 1.125rem !important;
+}
+
+.rich-text h2 {
+  font-size: 1rem !important;
+}
+
+.rich-text h3 {
+  font-size: 0.875rem !important;
+}
+
+.rich-text strong,
+.rich-text b {
+  font-weight: bold !important;
+  color: #0A0A0A !important;
+}
+
+.rich-text blockquote {
+  border-left: 4px solid #EB5E25 !important;
+  padding: 0.5rem 0.75rem !important;
+  margin: 0.75rem 0 !important;
+  font-style: italic !important;
+  color: #404040 !important;
+  background-color: #FFF8F5 !important;
+  border-radius: 4px !important;
+}
+
+.rich-text img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  margin: 1rem auto !important;
+  display: block !important;
+}
+
+.rich-text a {
+  color: #EB5E25 !important;
+  text-decoration: none !important;
+}
+
+.rich-text a:hover {
+  text-decoration: underline !important;
+}
 .popup-left {
   width: 48%;
   background: #f8f8f8;
