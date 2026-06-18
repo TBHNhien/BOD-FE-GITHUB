@@ -58,13 +58,6 @@ const MenuItem = (props: MenuItemProps) => {
         }
     );
 
-    const groupClassName = clsx(
-        'flex w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left transition-colors',
-        {
-            'text-[#171717] hover:bg-[#F5F5F5]': !isGroupActive,
-            'text-[#171717]': isGroupActive,
-        }
-    );
 
         if (hasChildren) {
         return (
@@ -72,7 +65,10 @@ const MenuItem = (props: MenuItemProps) => {
                 <button
                     type="button"
                     onClick={() => setOpen((prev) => !prev)}
-                    className={groupClassName}
+                    className={`flex w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left transition-colors 
+                        ${isGroupActive
+                        ? 'text-[#171717]'
+                        : 'text-[#171717] hover:bg-[#F5F5F5]'}`}
                 >
                     <Image
                         src={icon}
@@ -87,10 +83,7 @@ const MenuItem = (props: MenuItemProps) => {
 
                     <ChevronDown
                         size={16}
-                        className={clsx(
-                            'transition-transform duration-200',
-                            open && 'rotate-180'
-                        )}
+                        className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
                     />
                 </button>
 
@@ -110,15 +103,11 @@ const MenuItem = (props: MenuItemProps) => {
                                     <Link
                                         key={child.tab}
                                         href={`/account?tab=${child.tab}`}
-                                        className={clsx(
-                                            'block rounded-[6px] px-3 py-2 text-sm transition-colors',
-                                            {
-                                                'bg-[#FFF1EB] font-semibold text-[#EB5E25]':
-                                                    childActive,
-                                                'text-[#525252] hover:bg-[#F5F5F5]':
-                                                    !childActive,
-                                            }
-                                        )}
+                                        className={`block rounded-[6px] px-3 py-2 text-sm transition-colors ${
+                                            childActive
+                                                ? 'bg-[#FFF1EB] font-semibold text-[#EB5E25]'
+                                                : 'text-[#525252] hover:bg-[#F5F5F5]'
+                                        }`}
                                     >
                                         {child.label}
                                     </Link>
