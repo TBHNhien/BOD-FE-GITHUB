@@ -40,7 +40,7 @@ const SocialPlatformsSection = ({
 
   return (
     <div className="w-full">
-      <div className="flex w-full items-center gap-2 p-4">
+      <div className="flex w-full items-center gap-2 px-4 py-3">
         <h2 className="text-sm font-bold leading-5 text-[#0A0A0A] md:text-base md:leading-6">
           Nền tảng liên kết
         </h2>
@@ -91,7 +91,7 @@ const SocialPlatformsSection = ({
                         <Link
                           key={link.id}
                           href={link.url}
-                          className="text-sm font-medium text-[#3B82F6] underline leading-5"
+                          className="text-sm font-medium text-[#3B82F6] underline leading-5 truncate"
                         >
                           {link.url}
                         </Link>

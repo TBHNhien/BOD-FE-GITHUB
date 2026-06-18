@@ -1,25 +1,18 @@
-import React from 'react'
-import { getMonthRangeString } from '../helper'
-import Image from 'next/image'
 import { appImages } from '@/constants/appInfo'
+import { AffiliateInfo } from '@/interface/auth'
+import Image from 'next/image'
 
 interface CollaboratorRankInfoProps {
-  data?: any
+  data?: AffiliateInfo | null
 }
 
 const CollaboratorRankInfo = ({ data }: CollaboratorRankInfoProps) => {
-  // const currentRankName = data?.currentRankName || data?.rank?.currentRank?.name || 'Cộng tác viên'
-  // const currentCommission = data?.currentCommission || (data?.commissionRate ? `${data.commissionRate}%` : '5%')
-  // const monthlyOutput = data?.monthlyOutput ?? 185
-  // const targetOutput = data?.targetOutput ?? 300
-  // const nextRankName = data?.nextRankName || data?.rank?.nextRank?.name || 'Đại lý cấp 1'
-  // const monthRange = data?.monthRange || getMonthRangeString()
   const currentRankName = 'Cộng tác viên'
   const currentCommission = '0%'
-  const monthlyOutput = data?.monthlyOutput ?? 0
-  const targetOutput = data?.targetOutput ?? 0
+  const monthlyOutput =  0
+  const targetOutput = 0
   const nextRankName = 'Đại lý cấp 1'
-  const monthRange = data?.monthRange || getMonthRangeString()
+  const monthRange =  "01/06/2024 - 30/06/2024"
 
   const needed = Math.max(0, targetOutput - monthlyOutput)
   const percentage = Math.min(100, Math.round((monthlyOutput / targetOutput) * 100)) || 0

@@ -31,7 +31,6 @@ import CollaboratorPage from './components/Collaborator/CollaboratorPage';
 const AccountPage = () => {
     const setCrumb = useBreadcrumbStore((state) => state.setCrumb);
     const user: User = useSelector((state: RootState) => state.auth.user);
-    const affiliateInfo = useSelector((state: RootState) => state.auth.affiliate);
     const currentTab = useAccountTab();
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();

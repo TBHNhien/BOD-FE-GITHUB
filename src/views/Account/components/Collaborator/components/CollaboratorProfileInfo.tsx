@@ -3,25 +3,22 @@ import { Check, Copy, FileText } from 'lucide-react'
 import Link from 'next/link'
 
 import { showCustomToast } from '@/components/toast/CustomToast'
-import { formatDate } from '@/lib/helper'
+import { formatDate, getFileName } from '@/lib/helper'
 import { getStatusLabel } from '../helper'
+import { AffiliateInfo } from '@/interface/auth'
 
 interface CollaboratorProfileInfoProps {
-  data?: any
+  data?: AffiliateInfo | null
 }
 
 const CollaboratorProfileInfo = ({ data }: CollaboratorProfileInfoProps) => {
   const [copied, setCopied] = useState(false)
 
-  const affiliateId = data?.id || "--"
-  const email = data?.email || 'affiliate.quan@gmail.com'
-  const referralCode = data?.referralCode || data?.code || 'HUY001'
-
-
-  const status = data?.status || 'Active'
-
-  const contractName = data?.contractName || 'Hop_dong_CTV_tam_thoi_KH0001.pdf'
-  const contractSize = data?.contractSize || '245 KB'
+  const affiliateId = data?.id
+  const email = data?.email 
+  const referralCode = data?.code
+  const status = data?.status
+  const contractSize = '245 KB'
   const contractUrl = data?.contractUrl || '#'
 
   const handleCopy = async () => {
@@ -40,8 +37,6 @@ const CollaboratorProfileInfo = ({ data }: CollaboratorProfileInfoProps) => {
       })
     }
   }
-
-
 
   return (
     <div className="mt-4 w-full rounded-lg bg-white shadow-md">
@@ -124,7 +119,7 @@ const CollaboratorProfileInfo = ({ data }: CollaboratorProfileInfoProps) => {
               <FileText className="h-[18px] w-[18px] text-[#FF4D4F]" />
               <div className="flex min-w-0 flex-col leading-4 text-xs">
                 <span className="truncate">
-                  {contractName}
+                  {getFileName(contractUrl)}
                 </span>
                 <span className="">
                   PDF • {contractSize}

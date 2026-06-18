@@ -1,24 +1,23 @@
-import { BadgeDollarSign, FileBarChart, Percent, CreditCard } from 'lucide-react'
+import { AffiliateInfo } from '@/interface/auth'
+import { formatPrice } from '@/lib/helper'
+import { BadgeDollarSign, CreditCard, FileBarChart, Percent } from 'lucide-react'
 
 interface CollaboratorStatsProps {
-  data?: any
+  data?: AffiliateInfo | null
 }
 
 const CollaboratorStats = ({ data }: CollaboratorStatsProps) => {
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('vi-VN').format(value) + 'đ'
-  }
 
-  const accumulatedCommission = data?.accumulatedCommission || data?.totalCommission || data?.totalAccumulatedCommission || 0
-  const totalOrders = data?.totalOrders || data?.ordersCount || 0
-  const withdrawnCommission = data?.withdrawnCommission || data?.totalWithdrawn || data?.withdrawn || 0
-  const commissionRate = data?.commissionRate || data?.commissionPercentage || data?.ratio || data?.rankCommission || 0
+  const accumulatedCommission =  0
+  const totalOrders = 0
+  const withdrawnCommission =  0
+  const commissionRate =  0
 
   const stats = [
     {
       label: 'Tổng hoa hồng tích lũy',
-      value: formatCurrency(accumulatedCommission),
-      icon: <BadgeDollarSign className="w-6 h-6 text-[#EB5E25]" />,
+      value: formatPrice(accumulatedCommission),
+      icon: <BadgeDollarSign className="w-6 h-6 text-[#8d7f79]" />,
       bgColor: 'bg-[#FFF4ED]',
     },
     {
@@ -29,7 +28,7 @@ const CollaboratorStats = ({ data }: CollaboratorStatsProps) => {
     },
     {
       label: 'Tổng hoa hồng đã rút',
-      value: formatCurrency(withdrawnCommission),
+      value: formatPrice(withdrawnCommission),
       icon: <Percent className="w-6 h-6 text-[#10B981]" />,
       bgColor: 'bg-[#ECFDF5]',
     },

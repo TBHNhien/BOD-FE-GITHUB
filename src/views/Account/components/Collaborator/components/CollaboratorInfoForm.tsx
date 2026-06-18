@@ -16,16 +16,22 @@ import { Input } from '@/components/ui/input'
 import { formatDateTime, maskEmail, getFileName, getDeadlineString } from '@/lib/helper'
 import { COLLABORATOR_STATUS } from '@/constants/account.constant'
 import { CollaboratorInfoFormValues } from '../type'
+import { AffiliateInfo } from '@/interface/auth'
+import { useTargetCountdown } from '@/hook/useTargetCountdown'
 
 interface CollaboratorInfoFormProps {
-  data: any
+  data: AffiliateInfo | null
 }
 
 const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
-  const user = useSelector((state: RootState) => state.auth.user)
   const affiliate = useSelector((state: RootState) => state.auth.affiliate)
 
   const statusCollaborator = (data?.status || affiliate?.status || '').toUpperCase()
+  const deadlineDate = data?.approvedAt 
+    ? new Date(new Date(data.approvedAt).getTime() + 24 * 60 * 60 * 1000)
+    : null
+
+  const timeLeft = useTargetCountdown(deadlineDate, statusCollaborator === COLLABORATOR_STATUS.APPROVED.toUpperCase())
 
   const form = useForm<CollaboratorInfoFormValues>({
     defaultValues: {
@@ -41,22 +47,15 @@ const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
 
   useEffect(() => {
     reset({
-      fullName: data?.fullName || user?.fullName || '',
-      phone: user?.phone || '',
-      email: data?.email
-        ? maskEmail(data.email)
-        : user?.email
-          ? maskEmail(user.email)
-          : '',
-      createdTime: data?.registeredAt
-        ? formatDateTime(data.registeredAt, true).replace(',', '')
-        : '',
-      reason: data?.reason || data?.rejectReason || data?.note || 'Thông tin đăng ký chưa đầy đủ hoặc chưa phù hợp với tiêu chí xét duyệt.',
+      fullName: data?.fullName || '',
+      phone: data?.phoneNumber || '',
+      email: maskEmail(data.email),
+      createdTime: data?.registeredAt ? formatDateTime(data.registeredAt, true) : '',
+      reason: data?.rejectReason || '',
     })
-  }, [data, user, reset])
+  }, [data, reset])
 
   const [copied, setCopied] = useState(false)
-  const [timeLeft, setTimeLeft] = useState('')
 
   const handleCopyCode = () => {
     const code = data?.code
@@ -66,39 +65,6 @@ const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
       setTimeout(() => setCopied(false), 2000)
     }
   }
-
-  useEffect(() => {
-    if (statusCollaborator !== 'APPROVED' || !data?.approvedAt) return
-
-    const calculateTimeLeft = () => {
-      const approvedTime = new Date(data.approvedAt).getTime()
-      const deadline = approvedTime + 24 * 60 * 60 * 1000 
-      const now = new Date().getTime()
-      const diff = deadline - now
-
-      if (diff <= 0) {
-        setTimeLeft('Đã hết hạn')
-        return
-      }
-
-      const totalMinutes = Math.floor(diff / (1000 * 60))
-      const hours = Math.floor(totalMinutes / 60)
-      const minutes = totalMinutes % 60
-
-      if (hours > 0) {
-        setTimeLeft(`(Còn ${hours} giờ ${minutes} phút)`)
-      } else {
-        setTimeLeft(`(Còn ${minutes} phút)`)
-      }
-    }
-
-    calculateTimeLeft()
-    const timer = setInterval(calculateTimeLeft, 60000)
-
-    return () => clearInterval(timer)
-  }, [data?.approvedAt, statusCollaborator])
-
-
 
 
   return (
@@ -140,7 +106,7 @@ const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
                     <Phone className="h-4 w-4 text-[#737373]" />
                   </div>
                   <Input
-                    value={data?.phoneNumber || user?.phone || ''}
+                    value={data?.phoneNumber || ''}
                     disabled
                     className="h-10 rounded-[8px] border-[#E5E5E5] pl-9 text-[#0A0A0A] disabled:bg-white"
                   />
@@ -156,7 +122,7 @@ const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
                     <Mail className="h-4 w-4 text-[#737373]" />
                   </div>
                   <Input
-                    value={data?.email || user?.email || ''}
+                    value={data?.email || ''}
                     disabled
                     className="h-10 rounded-[8px] border-[#E5E5E5] pl-9 text-[#0A0A0A] disabled:bg-white"
                   />
@@ -361,7 +327,7 @@ const CollaboratorInfoForm = ({ data }: CollaboratorInfoFormProps) => {
           )}
         </div>
         {statusCollaborator === COLLABORATOR_STATUS.REJECTED.toUpperCase() && (
-          <div className="mt-8 flex justify-center">
+          <div className="mt-4 flex justify-center">
             <Link
               href="/affiliate-program/register"
               className="btn-hover-glow shadow-xs flex cursor-pointer items-center justify-center 

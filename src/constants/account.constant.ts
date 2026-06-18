@@ -5,8 +5,6 @@ export const ACCOUNT_TABS = {
     INFORMATION: 'information',
     COLLABORATOR: 'collaborator',
     COLLABORATOR_OVERVIEW: 'collaborator-overview',
-    COLLABORATOR_COMMISSION_HISTORY: 'collaborator-commission-history',
-    COLLABORATOR_WITHDRAW_HISTORY: 'collaborator-withdraw-history',
     ADDRESS: 'address',
     ORDERS: 'orders',
     RECURRING_ORDER: 'recurring-order',
@@ -46,15 +44,7 @@ export const accountMenu: AccountMenuItem[] = [
             {
                 label: 'Tổng quan',
                 tab: ACCOUNT_TABS.COLLABORATOR_OVERVIEW,
-            },
-            {
-                label: 'Lịch sử hoa hồng',
-                tab: ACCOUNT_TABS.COLLABORATOR_COMMISSION_HISTORY,
-            },
-            {
-                label: 'Lịch sử rút hoa hồng',
-                tab: ACCOUNT_TABS.COLLABORATOR_WITHDRAW_HISTORY,
-            },
+            }
         ],
     },
     {

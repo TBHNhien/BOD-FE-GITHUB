@@ -7,14 +7,14 @@ import Link from 'next/link'
 
 const CollaboratorRegisterBanner = () => {
   return (
-    <div className="md:gap-[100px] flex flex-col items-center gap-[18px] rounded-[8px] bg-[#FFFFFF] p-4 md:p-[18px] shadow-sm md:flex-row">
+    <div className="lg:gap-[100px] flex flex-col items-center gap-[18px] rounded-[8px] bg-[#FFFFFF] p-4 md:p-[18px] lg:flex-row">
       <Image
         src={appImages.collaboratorEmpty}
         alt="Collaborator Empty"
         width={400}
         height={250}
       />
-      <div className="flex w-auto flex-col justify-between md:max-w-[305px] gap-8">
+      <div className="flex w-auto flex-col justify-between lg:max-w-[305px] gap-8">
         <div className="flex flex-col gap-2">
           <h3 className="text-base font-bold text-[#0A0A0A] md:text-lg md:leading-7">
             Kiếm thêm thu nhập cùng MebiFarm

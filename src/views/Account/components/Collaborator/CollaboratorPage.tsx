@@ -29,9 +29,6 @@ const CollaboratorPage = () => {
       )
     : []
 
-  console.log("===>>>affiliateInfo",affiliateInfo);
-  console.log("===>>>platforms",platforms);
-  console.log("===>>>badge", badge);
 
   if (loading || affiliateInfo === null) {
     return (
