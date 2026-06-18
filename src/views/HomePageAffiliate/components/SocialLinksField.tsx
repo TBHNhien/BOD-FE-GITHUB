@@ -12,12 +12,11 @@ import { addLinkUrlSchema } from '@/views/HomePageAffiliate/schemas';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@/redux/store/store';
 import { deleteLink, getProfileCollaborators } from '@/redux/store/slices/auth/auth.action';
-import { CollaboratorsInterface } from '@/interface/auth';
 import { mapSocialChannelsToLinks } from '@/lib/mapSocialChannelsToLinks';
 
 export default function SocialLinksField() {
     const dispatch = useDispatch<AppDispatch>();
-    const { control, register, formState: { errors } } = useFormContext<AffiliateFormValues>();
+    const { control, register, formState: { errors, isSubmitting } } = useFormContext<AffiliateFormValues>();
     const { fields, append, remove, replace } = useFieldArray({
         control,
         name: 'links',
@@ -36,7 +35,7 @@ export default function SocialLinksField() {
         fetchProfileCollaborator();
     }, [])
 
-    const isMaxLinks = fields.length >= 10;
+    const isGlobalMaxLinks = fields.length >= 4;
 
     const validateLink = (url: string): string | null => {
         const result = addLinkUrlSchema.safeParse(url);
@@ -72,16 +71,23 @@ export default function SocialLinksField() {
             <div className="space-y-0">
                 {PLATFORMS.map((platform) => {
                     const platformFields = fields.map((f, i) => ({ ...f, originalIndex: i })).filter(f => (f as any).platform === platform.id);
+                    const isPlatformMax = platformFields.length >= 1 || isGlobalMaxLinks;
 
                     return (
                         <PlatformLinkItem
                             key={platform.id}
                             icon={platform.icon}
                             name={platform.name}
-                            isMaxLinks={isMaxLinks}
-                            onMaxLinksReached={() => showCustomToast({ message: 'Chỉ được thêm đối đa 10 liên kết', type: 'error' })}
+                            isMaxLinks={isPlatformMax}
+                            onMaxLinksReached={() => showCustomToast({ 
+                                message: isGlobalMaxLinks 
+                                    ? 'Chỉ được thêm tối đa 4 liên kết' 
+                                    : 'Mỗi nền tảng chỉ được thêm tối đa 1 liên kết', 
+                                type: 'error' 
+                            })}
                             onAdd={(mappedLinks) => replace(mappedLinks)}
                             validate={validateLink}
+                            disabled={isSubmitting}
                         >
 
                             {platformFields.length > 0 && (
@@ -106,8 +112,9 @@ export default function SocialLinksField() {
                                                 <input type="hidden" {...register(`links.${index}.url` as const)} />
                                                 <button
                                                     type="button"
+                                                    disabled={isSubmitting}
                                                     onClick={() => handleRemove(index, linkId)}
-                                                    className="flex-shrink-0 p-1 rounded-md transition-colors"
+                                                    className="flex-shrink-0 p-1 rounded-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                                 >
                                                     <Image
                                                         src={appImages.iconTrash.src}

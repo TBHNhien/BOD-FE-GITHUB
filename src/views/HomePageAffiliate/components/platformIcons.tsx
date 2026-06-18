@@ -21,22 +21,22 @@ export const PLATFORM_ICONS = {
         width={24} 
         height={24} 
     />,
-    x: <Image 
-        src={appImages.iconXsocial.src} 
-        alt="x" 
-        width={24} 
-        height={24} 
-    />,
+    // x: <Image 
+    //     src={appImages.iconXsocial.src} 
+    //     alt="x" 
+    //     width={24} 
+    //     height={24} 
+    // />,
     tiktok: <Image 
         src={appImages.iconTiktok.src} 
         alt="tiktok" 
         width={24}
         height={24}
     />,
-    other: <Image 
-        src={appImages.iconGlobe.src} 
-        alt="other" 
-        width={24} 
-        height={24} 
-    />,
+    // other: <Image 
+    //     src={appImages.iconGlobe.src} 
+    //     alt="other" 
+    //     width={24} 
+    //     height={24} 
+    // />,
 };

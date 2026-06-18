@@ -45,6 +45,12 @@ export const affiliateFormSchema = z.object({
     .trim()
     .min(1, 'Vui lòng nhập họ và tên')
     .max(50, 'Tối đa 50 ký tự'),
+  phoneNumber: z
+    .string()
+    .trim()
+    .min(1, 'Vui lòng nhập số điện thoại')
+    .max(11, 'Tối đa 11 ký tự')
+    .regex(/^(03|05|07|08|09)\d{8}$/, 'Số điện thoại không hợp lệ'),
   email: z
     .string()
     .trim()

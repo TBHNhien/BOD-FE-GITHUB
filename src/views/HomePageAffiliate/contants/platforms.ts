@@ -26,22 +26,22 @@ export const PLATFORMS: Platform[] = [
         color: '#E4405F',
         icon: PLATFORM_ICONS.instagram,
     },
-    {
-        id: 'x',
-        name: 'X',
-        color: '#000000',
-        icon: PLATFORM_ICONS.x,
-    },
+    // {
+    //     id: 'x',
+    //     name: 'X',
+    //     color: '#000000',
+    //     icon: PLATFORM_ICONS.x,
+    // },
     {
         id: 'tiktok',
         name: 'Tiktok',
         color: '#000000',
         icon: PLATFORM_ICONS.tiktok,
     },
-    {
-        id: 'other',
-        name: 'Other',
-        color: '#6B7280',
-        icon: PLATFORM_ICONS.other,
-    },
+    // {
+    //     id: 'other',
+    //     name: 'Other',
+    //     color: '#6B7280',
+    //     icon: PLATFORM_ICONS.other,
+    // },
 ];

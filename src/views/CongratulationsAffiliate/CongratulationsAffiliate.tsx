@@ -54,21 +54,19 @@ const CongratulationsAffiliate = () => {
                             .
                         </p>
 
-                        <Link
-                            href="/"
-                            className="mt-6 mb-4 flex h-[44px] min-w-[180px] items-center justify-center rounded-[8px] bg-[#EB5E25] px-5 text-base font-medium text-[#FAFAFA] shadow-xs md:h-[36px] md:min-w-[131px] md:px-4 md:text-sm"
-                        >
-                            Về lại trang chủ
-                        </Link>
-
                         <p className="w-full max-w-[408px] text-center text-base font-normal text-[#737373] break-words md:text-sm">
-                            Nếu bạn không nhận được phản hồi trong vòng 10 ngày làm việc, vui lòng liên hệ với Pinky Market
-                            Team.{' '}
+                            Nếu bạn không nhận được phản hồi trong vòng 10 ngày làm việc, vui lòng liên hệ với {' '}
                             <a href="#" className="text-[#EB5E25] break-words">
-                                Pinky Market Team
+                                Mebi farm
                             </a>
                             .
                         </p>
+                        <Link
+                            href="/account?tab=collaborator-overview"
+                            className="mt-6 mb-4 flex h-[44px] min-w-[180px] items-center justify-center rounded-[8px] bg-[#EB5E25] px-5 text-base font-medium text-[#FAFAFA] shadow-xs md:h-[36px] md:min-w-[131px] md:px-4 md:text-sm"
+                        >
+                            Xem tổng quan
+                        </Link>
                     </div>
                 </div>
             </div>

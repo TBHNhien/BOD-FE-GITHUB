@@ -443,6 +443,11 @@ import bannerfaqMb from "@/public/images/content/bannerFaq_mb.webp"
 import Illustrations from "@/public/images/icon/illustrations.png";
 import iconLoginFacebook from "@/public/images/icon/login/iconFacebook.png";
 import iconLoginGoogle from "@/public/images/icon/login/iconGoogle.png";
+import user from "@/public/images/content/affiliate/user.png"
+import userAff from "@/public/images/content/affiliate/userAff.png"
+import NotAccess from "@/public/images/content/affiliate/NotAccess.png"
+import FileSpreadsheet from "@/public/images/content/affiliate/FileSpreadsheet.png"
+import LinkAff from "@/public/images/content/affiliate/LinkAff.png"
 
 const color = "#FF8500";
 const SkyVideo = "/video/sky.mp4";
@@ -904,6 +909,11 @@ const appImages = {
     Illustrations,
     iconLoginFacebook,
     iconLoginGoogle,
+    user,
+    userAff,
+    NotAccess,
+    FileSpreadsheet,
+    LinkAff
 }
 
 const appVideo = {

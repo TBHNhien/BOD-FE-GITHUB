@@ -87,3 +87,36 @@ export const generalMenu: AccountMenuItem[] = [
     //     icon: appImages.CircleHelp,
     // },
 ];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const COLLABORATOR_STATUS = {
+  DRAFT: 'Draft',
+  PENDING: 'Pending',
+  ACTIVE: 'Active',
+  INACTIVE: 'Inactive',
+  REJECTED: 'Rejected',
+  APPROVED: 'Approved',
+} as const

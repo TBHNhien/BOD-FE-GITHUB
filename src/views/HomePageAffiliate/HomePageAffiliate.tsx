@@ -14,6 +14,7 @@ import PromotionSection from "@/components/promotion/PromotionSection";
 import { BannerInterface } from "@/interface/banner";
 import { getBanners } from "@/actions/common";
 import { getApprovedBanners } from "@/lib/banner";
+import AffiliateSwitcher from "@/components/common/AffiliateSwitcher";
 
 export default function HomePageAffiliate() {
   const user: User = useSelector((state: RootState) => state.auth.user);
@@ -161,6 +162,7 @@ export default function HomePageAffiliate() {
         </div>
       </main>
       <SpinLoader visible={showLoader} text="Mebifarm" />
+      <AffiliateSwitcher />
     </>
   );
 }

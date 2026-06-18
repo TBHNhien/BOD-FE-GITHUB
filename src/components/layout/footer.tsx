@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useDispatch, useSelector } from 'react-redux'
 
 import viMessages from '../../../messages/vi.json'
+import { COLLABORATOR_STATUS } from '@/constants/account.constant'
 
 const Footer = () => {
   const router = useRouter()
@@ -28,11 +29,15 @@ const Footer = () => {
       e.nativeEvent.stopImmediatePropagation()
       if (isPhoneConfirmed) {
         const destination =
-          isCollaborator === 'Pending'
+          isCollaborator === COLLABORATOR_STATUS.PENDING
             ? '/affiliate-program/congratulations'
-            : isCollaborator === 'Inactive'
-              ? '/affiliate'
-              : '/affiliate-program/register'
+            : (isCollaborator == COLLABORATOR_STATUS.REJECTED || isCollaborator === COLLABORATOR_STATUS.INACTIVE)
+              ? '/account?tab=collaborator-overview'
+              : (isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === "")
+                ? '/affiliate-program/register'
+                : isCollaborator === COLLABORATOR_STATUS.ACTIVE
+                  ? '/affiliate'
+                  : '/affiliate-program/congratulations'
         router.push(destination)
       } else {
         dispatch(openVerifyPhone())
@@ -130,11 +135,13 @@ const Footer = () => {
                 href={
                   !auth
                     ? '/affiliate-program'
-                    : isCollaborator === 'Pending'
-                      ? '/affiliate-program/congratulations'
-                      : isCollaborator === 'Inactive'
-                        ? '/affiliate'
-                        : '/affiliate-program/register'
+                      : isCollaborator === COLLABORATOR_STATUS.INACTIVE || isCollaborator == COLLABORATOR_STATUS.REJECTED
+                        ? '/account?tab=collaborator-overview'
+                        : isCollaborator === COLLABORATOR_STATUS.DRAFT || isCollaborator === ""
+                          ? '/affiliate-program/register'
+                          : isCollaborator === COLLABORATOR_STATUS.ACTIVE
+                            ? '/affiliate'
+                            : '/affiliate-program/congratulations'
                 }
                 onClick={handleAffiliateClick}
               >
