@@ -148,6 +148,10 @@ module.exports = {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
+        'cta-shine': {
+          '0%': { transform: 'translateX(-100%) skewX(-15deg)' },
+          '100%': { transform: 'translateX(500%) skewX(-15deg)' },
+        },
         'eggTilt': {
           "0%": { transform: "rotate(12deg)" },
           "50%": { transform: "rotate(0deg)" },  
@@ -172,6 +176,7 @@ module.exports = {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'shimmer': "shimmer 1.5s infinite linear",
+        'cta-shine': 'cta-shine 5s ease-in-out infinite',
         "spin-slow": "spin 20s linear infinite",
         "egg-tilt": "eggTilt 2.5s ease-in-out infinite",
         "fade-up": "fadeUp 2.8s cubic-bezier(0.22,1,0.36,1) forwards"
