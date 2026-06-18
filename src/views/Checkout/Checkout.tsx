@@ -845,11 +845,11 @@ const Checkout = () => {
                                 </p>
                               </div>
                             </div>
-                            <span className={`text-xs ${currentData.delivery.exceedLimit ? 'shrink-0 text-[#EA580C] italic ml-2 text-right' : 'text-[#0A0A0A] ml-2 text-right'}`}>
-                              {currentData.delivery.exceedLimit ? 'Thỏa thuận' : formatPrice(currentData?.delivery?.amount || 0)}
+                            <span className={`text-xs ${currentData?.delivery?.exceedLimit ? 'shrink-0 text-[#EA580C] italic ml-2 text-right' : 'text-[#0A0A0A] ml-2 text-right'}`}>
+                              {currentData?.delivery?.exceedLimit ? 'Thỏa thuận' : formatPrice(currentData?.delivery?.amount || 0)}
                             </span>
                           </div>
-                          {currentData.delivery.exceedLimit && (
+                          {currentData?.delivery?.exceedLimit && (
                             <div className="flex items-center gap-2 rounded-[8px] border border-[#FFEDD5] bg-[#FFF8F5] p-3">
                               <AlertTriangle className="shrink-0 text-[#EB5E25]" size={16} />
                               <p className="text-sm font-medium leading-relaxed text-[#404040]">
