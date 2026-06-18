@@ -5,8 +5,9 @@ import Image from 'next/image';
 import { appImages } from '@/constants/appInfo';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AFFILIATE_MODAL_CLOSED, POPUP_AFFILIATE } from '@/constants/type';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store/store';
+import { setAffiliateModalClosed } from '@/redux/store/slices/auth/authSlice.reducer';
 import { useRouter } from 'next/navigation';
 import { COLLABORATOR_STATUS } from '@/constants/account.constant';
 import { ROUTE_PATHS } from '@/constants/route-paths';
@@ -14,6 +15,7 @@ import { ROUTE_PATHS } from '@/constants/route-paths';
 export default function AffiliateModal() {
     const [isOpen, setIsOpen] = useState(false);
     const router = useRouter();
+    const dispatch = useDispatch();
     
     const user = useSelector((state: RootState) => state.auth.user);
     const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate?.status);
@@ -62,6 +64,7 @@ export default function AffiliateModal() {
         if (typeof window !== 'undefined') {
             window.sessionStorage.setItem(AFFILIATE_MODAL_CLOSED, 'true');
         }
+        dispatch(setAffiliateModalClosed(true));
         router.push(ROUTE_PATHS.AFFILIATE);
     };
 
@@ -69,8 +72,8 @@ export default function AffiliateModal() {
         setIsOpen(false);
         if (typeof window !== 'undefined') {
             window.sessionStorage.setItem(AFFILIATE_MODAL_CLOSED, 'true');
-            window.dispatchEvent(new Event(AFFILIATE_MODAL_CLOSED));
         }
+        dispatch(setAffiliateModalClosed(true));
     };
 
     return (

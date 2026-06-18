@@ -15,6 +15,7 @@ export default function GlobalPopup() {
 
   const user = useSelector((state: RootState) => state.auth.user)
   const affiliateStatus = useSelector((state: RootState) => state.auth.affiliate?.status)
+  const isAffiliateModalClosed = useSelector((state: RootState) => state.auth.isAffiliateModalClosed)
   
   const isActiveAffiliate = user && affiliateStatus === COLLABORATOR_STATUS.ACTIVE
 
@@ -26,28 +27,32 @@ export default function GlobalPopup() {
     if (hasSeenPopup) 
       return
 
+    let timer: number | undefined;
+
     if (isActiveAffiliate) {
-      const isAffiliatePopupClosed = window.sessionStorage.getItem(AFFILIATE_MODAL_CLOSED) === 'true'
+      const isAffiliatePopupClosedSession = window.sessionStorage.getItem(AFFILIATE_MODAL_CLOSED) === 'true'
       
-      if (!isAffiliatePopupClosed) {
-        const handleAffiliateClose = () => {
-          const timer = window.setTimeout(() => {
-            window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
-            setIsOpen(true)
-          }, 3000) 
-        }
-        window.addEventListener('affiliate-modal-closed', handleAffiliateClose)
-        return () => window.removeEventListener('affiliate-modal-closed', handleAffiliateClose)
+      if (isAffiliateModalClosed || isAffiliatePopupClosedSession) {
+        const delay = isAffiliateModalClosed ? 3000 : 8000
+        timer = window.setTimeout(() => {
+          window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
+          setIsOpen(true)
+        }, delay)
+      }
+      return () => {
+        if (timer) window.clearTimeout(timer)
       }
     }
 
-    const timer = window.setTimeout(() => {
+    timer = window.setTimeout(() => {
       window.sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
       setIsOpen(true)
     }, 8000)
 
-    return () => window.clearTimeout(timer)
-  }, [isActiveAffiliate])
+    return () => {
+      if (timer) window.clearTimeout(timer)
+    }
+  }, [isActiveAffiliate, isAffiliateModalClosed])
 
   useEffect(() => {
     if (typeof document === 'undefined') 

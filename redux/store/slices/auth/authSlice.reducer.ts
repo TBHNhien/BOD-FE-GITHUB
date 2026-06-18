@@ -10,6 +10,7 @@ interface AuthState {
     status: boolean;
     errors: any;
     loading: boolean;
+    isAffiliateModalClosed: boolean;
 }
 
 export const initialState: AuthState = {
@@ -26,6 +27,7 @@ export const initialState: AuthState = {
     errors: null,
     loading: false,
     status: false,
+    isAffiliateModalClosed: false,
 }
 
 export const authSlice = createSlice({
@@ -42,6 +44,7 @@ export const authSlice = createSlice({
             state.status = true;
             state.affiliate = null;
             state.errors = '';
+            state.isAffiliateModalClosed = false;
             setTokenAuth(action.payload.token);
         },
         setAffiliateUser: (state, action) => {
@@ -71,11 +74,15 @@ export const authSlice = createSlice({
             state.loading = false;
             state.errors = '';
             state.affiliate = null;
+            state.isAffiliateModalClosed = false;
             removeTokenAuth();
         },
         setOtpSuccess: (state) => {
             state.loading = false;
             state.errors = null;
+        },
+        setAffiliateModalClosed: (state, action) => {
+            state.isAffiliateModalClosed = action.payload;
         }
     }
 })
@@ -90,5 +97,6 @@ export const {
     setOtpSuccess,
     setAffiliateUser,
     setGuestAddress,
+    setAffiliateModalClosed,
 } = actions;
 export default reducer;
