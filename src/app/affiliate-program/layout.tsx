@@ -7,6 +7,7 @@ import { RootState } from '@/redux/store/store'
 import { useRouter, usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { COLLABORATOR_STATUS } from '@/constants/account.constant'
+import { ROUTE_PATHS } from '@/constants/route-paths'
 
 export default function MainLayout({
   children,
@@ -22,16 +23,16 @@ export default function MainLayout({
     if (!user) return
 
     if (status === COLLABORATOR_STATUS.PENDING || status === COLLABORATOR_STATUS.APPROVED) {
-      if (pathname.includes('/affiliate-program/register')) {
-        router.replace('/affiliate-program/congratulations')
+      if (pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER)) {
+        router.replace(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS)
       }
     } else if (status === COLLABORATOR_STATUS.ACTIVE) {
-      if (pathname.includes('/affiliate-program/register') || pathname.includes('/affiliate-program/congratulations')) {
-        router.replace('/affiliate')
+      if (pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER) || pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS)) {
+        router.replace(ROUTE_PATHS.AFFILIATE)
       }
     } else if (status === COLLABORATOR_STATUS.DRAFT || status === '') {
-      if (pathname.includes('/affiliate-program/congratulations')) {
-        router.replace('/affiliate-program/register')
+      if (pathname.includes(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS)) {
+        router.replace(ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER)
       }
     }
   }, [status, user, pathname, router])

@@ -25,7 +25,7 @@ export function middleware(request: NextRequest) {
     const hasToken = searchParams.has("token") || Array.from(searchParams.keys()).length > 0;
     if (!hasToken) {
       const url = request.nextUrl.clone();
-      url.pathname = "/";
+      url.pathname = ROUTE_PATHS.HOME;
       url.search = "";
       return NextResponse.redirect(url);
     }

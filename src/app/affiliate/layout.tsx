@@ -7,6 +7,7 @@ import { RootState } from '@/redux/store/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { COLLABORATOR_STATUS } from '@/constants/account.constant'
+import { ROUTE_PATHS } from '@/constants/route-paths'
 
 export default function MainLayout({
   children,
@@ -21,9 +22,9 @@ export default function MainLayout({
     if (!user) return
 
     if (status === COLLABORATOR_STATUS.PENDING || status === COLLABORATOR_STATUS.APPROVED) {
-      router.replace('/affiliate-program/congratulations')
+      router.replace(ROUTE_PATHS.AFFILIATE_PROGRAM_CONGRATULATIONS)
     } else if (status === COLLABORATOR_STATUS.DRAFT || status === '') {
-      router.replace('/affiliate-program/register')
+      router.replace(ROUTE_PATHS.AFFILIATE_PROGRAM_REGISTER)
     }
   }, [status, user, router])
 

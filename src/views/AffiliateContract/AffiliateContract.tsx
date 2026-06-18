@@ -132,7 +132,7 @@ const AffiliateContract = () => {
 
     useEffect(() => {
         if (!token) {
-            router.push('/');
+            router.push(ROUTE_PATHS.HOME);
         }
     }, [token, router]);
 
