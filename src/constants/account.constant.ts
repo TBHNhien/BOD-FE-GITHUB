@@ -88,30 +88,6 @@ export const generalMenu: AccountMenuItem[] = [
     // },
 ];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const COLLABORATOR_STATUS = {
   DRAFT: 'Draft',
   PENDING: 'Pending',
