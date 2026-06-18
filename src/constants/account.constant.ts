@@ -3,6 +3,8 @@ import { appImages } from './appInfo';
 
 export const ACCOUNT_TABS = {
     INFORMATION: 'information',
+    COLLABORATOR: 'collaborator',
+    COLLABORATOR_OVERVIEW: 'collaborator-overview',
     ADDRESS: 'address',
     ORDERS: 'orders',
     RECURRING_ORDER: 'recurring-order',
@@ -24,7 +26,8 @@ export const VALID_ACCOUNT_TABS: AccountTab[] = Object.values(ACCOUNT_TABS);
 export type AccountMenuItem = {
     label: string;
     tab: AccountTab;
-    icon: StaticImageData | string;
+    icon?: StaticImageData | string;
+    children?: AccountMenuItem[];
 };
 
 export const accountMenu: AccountMenuItem[] = [
@@ -32,6 +35,17 @@ export const accountMenu: AccountMenuItem[] = [
         label: 'Thông tin cá nhân',
         tab: ACCOUNT_TABS.INFORMATION,
         icon: appImages.CircleUser,
+    },
+    {
+        label: 'Cộng tác viên',
+        tab: ACCOUNT_TABS.COLLABORATOR,
+        icon: appImages.User,
+        children: [
+            {
+                label: 'Tổng quan',
+                tab: ACCOUNT_TABS.COLLABORATOR_OVERVIEW,
+            }
+        ],
     },
     {
         label: 'Địa chỉ nhận hàng',
@@ -87,3 +101,12 @@ export const generalMenu: AccountMenuItem[] = [
     //     icon: appImages.CircleHelp,
     // },
 ];
+
+export const COLLABORATOR_STATUS = {
+  DRAFT: 'Draft',
+  PENDING: 'Pending',
+  ACTIVE: 'Active',
+  INACTIVE: 'Inactive',
+  REJECTED: 'Rejected',
+  APPROVED: 'Approved',
+} as const

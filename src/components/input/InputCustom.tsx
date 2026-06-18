@@ -15,6 +15,8 @@ interface Props {
   iconSrc?: string | StaticImageData;
   maxLength?: number;
   rightElement?: ReactNode;
+  disabled?: boolean;
+  readOnly?: boolean;
 };
 
 
@@ -31,6 +33,8 @@ export const InputCustom = (props: Props) => {
         iconSrc,
         maxLength,
         rightElement,
+        disabled = false,
+        readOnly = false,
     } = props;
     return (
         <FormItem>
@@ -45,17 +49,21 @@ export const InputCustom = (props: Props) => {
                         value={value || ''}
                         onChange={onChange}
                         onBlur={onBlur}
+                        disabled={disabled}
+                        readOnly={readOnly}
                         placeholder={placeholder}
                         maxLength={maxLength}
-                        className={`pl-10 ${rightElement ? 'pr-24' : ''} h-10 sm:h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25]`}
+                        className={`pl-10 ${rightElement ? 'pr-24' : ''} h-10 sm:h-12 rounded-[8px] border-[#D4D4D4] focus-visible:ring-[#EB5E25] focus-visible:border-[#EB5E25] ${disabled ? 'bg-[#F4F4F5] text-[#737373] cursor-not-allowed' : ''}`}
                     />
-                    <Image
-                        src={iconSrc}
-                        alt={iconAlt}
-                        width={16}
-                        height={16}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 opacity-60"
-                    />
+                    {iconSrc && (
+                        <Image
+                            src={iconSrc}
+                            alt={iconAlt}
+                            width={16}
+                            height={16}
+                            className="absolute left-4 top-1/2 -translate-y-1/2 opacity-60"
+                        />
+                    )}
                     {rightElement}
                 </div>
             </FormControl>

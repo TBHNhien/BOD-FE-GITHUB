@@ -55,6 +55,7 @@ export interface AffiliateInfo {
   email?: string;
   phoneNumber?: string;
   status: string;
+  emailConfirmed?: boolean;
   agreedToTerms?: boolean;
   registeredAt?: string;
   approvedAt?: string | null;
