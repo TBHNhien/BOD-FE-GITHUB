@@ -5,11 +5,12 @@ import Image from 'next/image'
 import { exchangeVoucher, getListCoupon } from '@/actions/promotion'
 import { appImages } from '@/constants/appInfo'
 import { Coupon } from '@/interface/coupon'
-import { RootState } from '@/redux/store/store'
+import { AppDispatch, RootState } from '@/redux/store/store'
 import VoucherCard from '@/views/Account/components/Voucher/components/VoucherCard'
 import { VOUCHER_STATUS } from '@/views/Account/components/Voucher/types'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { getProfile } from '@/redux/store/slices/auth/auth.action'
 
 import { formatPriceShort } from '@/lib/helper'
 
@@ -34,6 +35,7 @@ export default function VoucherModal(props: Props) {
   const { isOpen, onClose, onClickCoupon, onOpenCondition, appliedCouponCode } =
     props
   const { orderAmountForMinimumOrder } = props
+  const dispatch = useDispatch<AppDispatch>()
   const basketId = useSelector((state: RootState) => state.cart.basketId)
   const auth = useSelector((state: RootState) => state.auth.user)
   const freePoint = auth?.rank?.freePoint || 0
@@ -65,7 +67,7 @@ export default function VoucherModal(props: Props) {
     try {
       if (isLoadMore) {
         setLoadingMore(true)
-      } else {
+      } else if (!exchangeLoading) {
         setLoading(true)
       }
       const res = await getListCoupon(
@@ -84,7 +86,9 @@ export default function VoucherModal(props: Props) {
     } catch (error) {
       console.log(error)
     } finally {
-      setLoading(false)
+      if (!exchangeLoading) {
+        setLoading(false)
+      }
       setLoadingMore(false)
     }
   }
@@ -126,12 +130,18 @@ export default function VoucherModal(props: Props) {
   const handleExchange = async (id: number) => {
       try {
         setExchangeLoading(true);
+        const exchangedCoupon = couponList.find((c) => c.couponId === id)
         const res = await exchangeVoucher(id);
         if (res.success) {
           showCustomToast({
             message:"Đổi voucher thành công",
             type:"success"
           })
+          await dispatch(getProfile())
+          await fetchListCoupon(1, false, activeTab)
+          if (exchangedCoupon) {
+            onClickCoupon(exchangedCoupon.code)
+          }
         }
       } catch (error:any) {
         if(error?.errors[0]?.code === ERROR_CODE.EXCHANGE_ALREADY_USED){
@@ -164,7 +174,7 @@ export default function VoucherModal(props: Props) {
     setCouponList([])
 
     fetchListCoupon(1, false, activeTab)
-  }, [isOpen, appliedCouponCode, activeTab, basketId, auth])
+  }, [isOpen, appliedCouponCode, activeTab, basketId, auth?.id])
 
   useEffect(() => {
     if (!isOpen) return
