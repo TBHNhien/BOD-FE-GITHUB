@@ -12,6 +12,7 @@ import NextTopLoader from 'nextjs-toploader'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Providers from './providers'
+import { Suspense } from 'react'
 
 const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScript'), { ssr: false })
 
@@ -111,7 +112,9 @@ export default async function RootLayout({
                 <ToastProvider />
                 <CookieScript />
                 <CookieConsent />
-                <GlobalPopup />
+                <Suspense fallback={null}>
+                  <GlobalPopup />
+                </Suspense>
                 {children}
               </CookiesProvider>
             </Providers>
