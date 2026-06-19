@@ -116,8 +116,8 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
             <section className='flex flex-col gap-4'>
                 <div className='flex flex-col md:flex-row gap-4'>
                     <div className="w-full">
-                        <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
-                            Tên tài khoản <span className="text-red-500">*</span>
+                        <h3 className="text-sm font-bold text-[#0A0A0A] mb-2">
+                            Tên tài khoản<span className="text-[#EF4444]">*</span>
                         </h3>
                         <div className="flex items-center focus-within:border-[#EB5E25] transition-colors ">
                             <div className={`flex items-center flex-1 rounded-lg px-3 py-2.5 transition-colors border border-[#E5E5E5]`}>
@@ -139,8 +139,8 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
                         )}
                     </div>
                     <div className="w-full">
-                        <h3 className="text-sm sm:text-base font-bold text-[#0A0A0A] mb-2">
-                            Số điện thoại<span className="text-red-500">*</span>
+                        <h3 className="text-sm font-bold text-[#0A0A0A] mb-2">
+                            Số điện thoại<span className="text-[#EF4444]">*</span>
                         </h3>
                         <div className="flex items-center w-full focus-within:border-[#EB5E25] transition-colors">
                             <div className="flex items-center flex-1 rounded-lg px-2 sm:px-3 py-2 sm:py-2.5 transition-colors border border-[#E5E5E5] bg-[#FAFAFA] min-w-0 cursor-not-allowed">
@@ -167,8 +167,8 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
                     </div>
                 </div>
                 <div className="w-full">
-                    <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
-                        Email cộng tác viên<span className="text-red-500">*</span>
+                    <h3 className="text-sm font-bold text-[#0A0A0A] mb-2">
+                        Email cộng tác viên<span className="text-[#EF4444]">*</span>
                     </h3>
                     <div className="flex items-center w-full focus-within:border-[#EB5E25] transition-colors gap-1.5 sm:gap-2">
                         <div className="flex items-center flex-1 border rounded-lg px-2 sm:px-3 py-2 sm:py-2.5 transition-colors min-w-0">
@@ -199,15 +199,15 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
                 </div>
                 <div className="flex items-start gap-1.5 mt-2">
                     <Image src={appImages.iconInfo.src} alt="shield" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />
-                    <p className="text-sm text-gray-500 leading-none">
+                    <p className="text-sm text-[#737373]">
                         Khuyến nghị sử dụng email Google (Gmail) để đảm bảo nhận thu đầy đủ và ổn định. Nếu sử dụng các dịch vụ email khác, hãy vui lòng liên hệ tới bộ phận chăm sóc khách hàng trong trường hợp không nhận được thư hoặc thư bị chặn.
                     </p>
                 </div>
             </section>
 
             <section>
-                <h3 className="text-sm sm:text-base font-bold text-gray-800 mb-2">
-                    Mã xác minh Email<span className="text-red-500">*</span>
+                <h3 className="text-sm  font-bold text-[#0A0A0A] mb-2">
+                    Mã xác minh Email<span className="text-[#EF4444]">*</span>
                 </h3>
                 <div className={`flex items-center border rounded-lg px-3 py-2.5 transition-colors ${otpError ? 'border-red-500 bg-red-50' : otpVerified ? 'border-green-500' : 'border-gray-300 focus-within:border-[#EB5E25]'}`}>
                     <Image src={appImages.Shieldicon.src} alt="shield" width={16} height={16} className="!w-4 !h-4 mr-2 flex-shrink-0 opacity-40" />

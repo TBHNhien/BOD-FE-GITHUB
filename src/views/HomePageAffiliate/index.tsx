@@ -114,23 +114,24 @@ export default function AffiliateMain() {
       <div className='container-page py-3 flex flex-col gap-3'>
         <Breadcrumb />
         <div className='bg-[#FFFFFF] rounded-[8px] shadow-sm'>
-          <h2 className="text-sm sm:text-[16px] font-bold border-b text-gray-800 !p-4 sm:!p-4">Đăng ký tiếp thị liên kết</h2>
+          <h2 className="text-sm sm:text-[16px] font-bold border-b text-[#0A0A0A] !p-4 sm:!p-4">Đăng ký tiếp thị liên kết</h2>
           <div className='!p-4 sm:!p-4 xs:!pt-0'>
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit, onError)} className="space-y-4">
                 <section className="gap-4">
-                  <h3 className="text-sm sm:text-base font-bold text-gray-800 !pb-2">
+                  <h3 className="text-sm sm:text-base font-bold text-[#0A0A0A] !pb-2">
                     Chọn nền tảng quảng bá của bạn<span className="text-red-500">*</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-500 !mb-4">
-                    Vui lòng liên kết
-                    <span className="text-[#DC2626]"> ít nhất một nền tảng</span> mà bạn dự định sử dụng để quảng bá sản phẩm nhằm hoàn tất trước xét duyệt đăng ký Affiliate. Càng liên kết nhiều nền tảng phù hợp, cơ hội được phê duyệt của bạn càng cao.{' '}
-                    <Link
+                  <p className="text-xs sm:text-sm text-[#737373] !mb-4">
+                    Để hoàn tất đăng ký Affiliate, vui lòng liên kết
+                    <span className="font-bold text-[#EB5E25]"> ít nhất 01 nền tảng quảng bá</span> mà bạn sử dụng.
+                    <span className="font-bold text-[#EB5E25]"> Liên kết càng nhiều nền tảng, cơ hội được phê duyệt càng cao.</span> Mỗi nền tảng chỉ hỗ trợ 01 liên kết.{' '}
+                    {/* <Link
                       href="#"
                       className="text-[#EB5E25] underline hover:opacity-80"
                     >
                       Tìm hiểu thêm.
-                    </Link>
+                    </Link> */}
                   </p>
 
                   <div className="border border-gray-200 shadow-sm rounded-[8px] !p-3 sm:!p-4 !py-0 sm:!py-0">
