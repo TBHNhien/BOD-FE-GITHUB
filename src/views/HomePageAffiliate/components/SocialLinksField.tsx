@@ -55,12 +55,12 @@ export default function SocialLinksField() {
             }
             remove(index);
             showCustomToast({
-                message: 'Đã xoá liên kết',
+                message: 'Xóa liên kết thành công.',
                 type: 'success',
             });
         } catch (error) {
             showCustomToast({
-                message: 'Xoá thất bại',
+                message: 'Xoá liên kết thất bại',
                 type: 'error',
             });
         }
