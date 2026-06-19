@@ -50,6 +50,7 @@ export default function PersonalInfoSection({ otpVerified, setOtpVerified }: Per
                     if (res) {
                         setOtpVerified(true);
                         setOtpExpired(false);
+                        setCountdown(0);
                         clearErrors('otp');
                         showCustomToast({ message: "Xác thực email thành công", type: 'success' });
                     }
