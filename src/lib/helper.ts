@@ -883,7 +883,7 @@ export const getErrorMessage = (error: any, fallbackMessage = 'Có lỗi xảy r
 
   switch (errorCode) {
     case ERROR_CODE.AUTH_INVALID_CREDENTIALS:
-      return 'Mật khẩu hiện tại không chính xác.';
+      return 'Số điện thoại hoặc mật khẩu không hợp lệ. Vui lòng nhập lại!';
     case ERROR_CODE.AUTH_PASSWORD_CHANGE_FAILED:
       return 'Đổi mật khẩu thất bại, vui lòng thử lại.';
     case ERROR_CODE.PREDICATE_VALIDATOR:
