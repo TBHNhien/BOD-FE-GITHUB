@@ -9,8 +9,10 @@ import { AFFILIATE_MODAL_CLOSED, POPUP_STORAGE_KEY } from '@/constants/type'
 import { useSelector } from 'react-redux'
 import { RootState } from '@/redux/store/store'
 import { COLLABORATOR_STATUS } from '@/constants/account.constant'
+import { useAppWebView } from '@/hook/useAppWebView'
 
 export default function GlobalPopup() {
+  const { isAppWebView } = useAppWebView()
   const [isOpen, setIsOpen] = useState(false)
 
   const user = useSelector((state: RootState) => state.auth.user)
@@ -20,6 +22,7 @@ export default function GlobalPopup() {
   const isActiveAffiliate = user && affiliateStatus === COLLABORATOR_STATUS.ACTIVE
 
   useEffect(() => {
+    if (isAppWebView) return
     if (typeof window === 'undefined') 
       return
 
@@ -52,9 +55,10 @@ export default function GlobalPopup() {
     return () => {
       if (timer) window.clearTimeout(timer)
     }
-  }, [isActiveAffiliate, isAffiliateModalClosed])
+  }, [isActiveAffiliate, isAffiliateModalClosed, isAppWebView])
 
   useEffect(() => {
+    if (isAppWebView) return
     if (typeof document === 'undefined') 
       return
 
@@ -77,11 +81,13 @@ export default function GlobalPopup() {
       body.style.overscrollBehavior = previousBodyOverscroll
       documentElement.style.overscrollBehavior = previousHtmlOverscroll
     }
-  }, [isOpen])
+  }, [isOpen, isAppWebView])
 
   const handleClose = () => {
     setIsOpen(false)
   }
+
+  if (isAppWebView) return null
 
   return (
     <AnimatePresence>
