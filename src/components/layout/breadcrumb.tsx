@@ -1,47 +1,47 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import {
   selectBreadcrumb,
   useBreadcrumbStore,
 } from '@/zustand/breadcrumb/store'
-import { useTranslations } from 'next-intl'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { Icons } from '../icons'
 
 const Breadcrumb = () => {
   const { crumb } = useBreadcrumbStore(selectBreadcrumb)
-  const pathname = usePathname()
-  const isMortalityPage = pathname.includes('mortality')
-  const t = useTranslations("common")
-  // const t = useTranslations('Breadcrumb')
+
   return (
-    <div
-      className={`${isMortalityPage ? 'mortality-bg' : ''} flex flex-col gap-0.5`}
-    >
-      <div className="flex items-center gap-2 text-xs leading-5 text-[#767676]">
-        <Link href="/" className="hover:text-inherit">
-          {t("home")}
+    <div className="flex flex-col gap-0.5 w-full">
+      <div className="flex items-center gap-2 text-xs leading-5 w-full overflow-hidden">
+        <Link href="/" className="text-sm text-[#737373] hover:text-black shrink-0">
+          Trang chủ
         </Link>
-        <Icons.chevronRight size={14} />
-        <Link href={`${crumb.pathname}`} className="hover:text-inherit">
-          {crumb.name}
-        </Link>
-        {pathname.split('/').length > 2 && (
+
+        <Icons.chevronRight size={15} className="text-[#737373] shrink-0"/>
+
+        {crumb.childName ? (
           <>
-            {crumb.subName && ( <Icons.chevronRight size={14} /> )}
-            <Link href={crumb.subPathName ?? ''} className="hover:text-inherit">
-              {crumb.subName}
+            <Link
+              href={crumb.pathname}
+              className="text-sm text-[#737373] hover:text-black truncate shrink min-w-0"
+            >
+              {crumb.name}
             </Link>
+
+            <Icons.chevronRight size={14} className="shrink-0" />
+
+            <span className="text-sm font-semibold text-[#0A0A0A] truncate shrink min-w-0">
+              {crumb.childName}
+            </span>
           </>
+        ) : (
+          <span className="text-sm font-semibold text-[#0A0A0A] truncate shrink min-w-0">
+            {crumb.name}
+          </span>
         )}
-        {crumb.childName && (
-          <>
-            <Icons.chevronRight size={14} />
-            <span  className="hover:text-inherit">{crumb.childName}</span>
-          </>
-        )}
+
       </div>
     </div>
   )

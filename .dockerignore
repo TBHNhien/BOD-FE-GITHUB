@@ -1,3 +1,5 @@
+node_modules/
+.next/
 .vscode/
 .idea/
 .git
@@ -10,9 +12,9 @@
 .env.prod
 .dockerignore
 .vscode
-deploy/
 Dockerfile
 nginx-Dockerfile
 docker-compose.*.yml
 
 yarn.lock
+package-lock.json

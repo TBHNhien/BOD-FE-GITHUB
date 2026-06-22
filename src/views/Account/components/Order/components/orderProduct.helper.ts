@@ -1,0 +1,58 @@
+import { Item } from '@/interface/order';
+import { CartProduct } from '@/interface/cart';
+
+export const mapOrderItemToCartProduct = (item: Item): CartProduct => {
+  return {
+    id: item.productId,
+    name: item.name,
+    imageUrl: item.imageUrl,
+    quantity: item.quantity,
+    discount: item.discount,
+    price: item.price,
+    stockQuantity: item.quantity,
+    totalDiscount: item.discount * item.quantity,
+    totalPrice: item.price * item.quantity,
+    productType: item.type || 'Simple',
+    options: item.options || [],
+    promotion: item.promotion ? {
+      promotionId: item.promotion.promotionId,
+      promotionName: item.promotion.promotionName,
+      discountedPrice: item.price - item.discount,
+      discountPercent: item.promotion.discountPercent || 0,
+      isEnabled: true,
+      slug: item.promotion.slug,
+      imageUrl: item.promotion.imageUrl,
+      image: item.promotion.image,
+    } : null,
+    showPromotionGroup: item.showPromotionGroup ?? (!!item.promotion || !!item.comboId || !!item.comboName),
+    comboId: item.comboId ?? 0,
+    comboName: item.comboName ?? '',
+    comboImage: item.comboImage ?? '',
+    gifts: item.gifts?.map(g => ({
+      id: g.giftId,
+      giftId: g.giftId,
+      productId: g.giftId,
+      triggerProductId: item.productId,
+      name: g.name,
+      description: g.description || '',
+      image: g.image,
+      value: g.value || 0,
+      quantity: g.quantity || 1,
+      isValid: true,
+      selected: true,
+    })),
+    bonusItems: item.bonusItems?.map(b => ({
+      productId: b.productId,
+      triggerProductId: item.productId,
+      slug: b.sku,
+      quantity: b.quantity || 1,
+      selectAll: true,
+      selected: true,
+      id: b.productId,
+      name: b.name,
+      image: b.image,
+      value: b.price || 0,
+      isValid: true,
+    })),
+  };
+};
