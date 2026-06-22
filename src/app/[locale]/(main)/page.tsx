@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // const slug = [data?.meta.slug];
   return {
     title: "",
-    description: 'TripMego',
+    description: 'MEBIPHA',
     keywords: "",
   };
 }
