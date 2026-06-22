@@ -14,7 +14,8 @@ export const createAxiosServerSide = () => {
     paramsSerializer: (params) => queryString.stringify(params),
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-Client": "WebApp"
     }
   });
 
