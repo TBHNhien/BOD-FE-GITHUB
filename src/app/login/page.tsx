@@ -11,7 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
   // const slug = [data?.meta.slug];
   return {
     title: "",
+<<<<<<< HEAD:src/app/[locale]/(main)/page.tsx
+    description: 'MEBIPHA',
+=======
     description: 'MebiFarm',
+>>>>>>> origin/develop:src/app/login/page.tsx
     keywords: "",
   };
 }
