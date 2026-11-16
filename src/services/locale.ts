@@ -6,9 +6,14 @@ import { LOCALE_COOKIE } from '@/constants/cookies'
 const defaultLocale = 'en'
 
 export async function getCurrentLocale() {
-  return (cookies().get(LOCALE_COOKIE)?.value as string) || defaultLocale
+  const cookieStore = await cookies()
+  const locale = cookieStore.get(LOCALE_COOKIE)?.value
+  return locale === 'en' || locale === 'vn' || locale === 'de'
+    ? locale
+    : defaultLocale
 }
 
 export async function setLocale(locale: string) {
-  cookies().set(LOCALE_COOKIE, locale)
+  const cookieStore = await cookies()
+  cookieStore.set(LOCALE_COOKIE, locale)
 }

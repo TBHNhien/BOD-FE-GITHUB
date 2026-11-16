@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-import { BreadcrumbActions, BreadcrumbState } from './type'
 
 const initState: BreadcrumbState = {
   crumb: {

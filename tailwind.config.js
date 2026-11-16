@@ -43,28 +43,18 @@ module.exports = {
         ipadProLarge: '1024px', // iPad Pro 12.9"
         lg: '992px',        // Laptop small
         xl: '1200px',       // Desktop
-        xl1280: '1250px',
-        xl1300: '1300px',
+        xl1226: '1226px',
         xl1440: '1440px',   // Mac
         '2xl': '1600px',    // Big desktop
-        '3xl': '1920px'
       },
       fontFamily: {
-        nunito: ['"Nunito Sans"', ...fontFamily.sans],
         poppins: ["Poppins", ...fontFamily.sans],
         kanit: ['Kanit', ...fontFamily.sans],
         acumin: ['"Acumin Pro Bold"', 'sans-serif'],
-        bebas: ['Bebas', ...fontFamily.sans],
-        calistoga: ['Calistoga', ...fontFamily.sans],
-        avo: ['Avo', ...fontFamily.sans],
-        oleoScript: ['OleoScript', ...fontFamily.sans],
-        phudu: ['Phudu', ...fontFamily.sans],
-        pollerOne: ['PollerOne', ...fontFamily.sans],
       },
       fontWeight: {
         bold: 700,
       },
-
       colors: {
         green: {
           69: '#9CEE69',
@@ -144,29 +134,6 @@ module.exports = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
-        'shimmer': {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
-        'cta-shine': {
-          '0%': { transform: 'translateX(-100%) skewX(-15deg)' },
-          '100%': { transform: 'translateX(500%) skewX(-15deg)' },
-        },
-        'eggTilt': {
-          "0%": { transform: "rotate(12deg)" },
-          "50%": { transform: "rotate(0deg)" },  
-          "100%": { transform: "rotate(12deg)" }
-        },
-        fadeUp: {
-          "0%": {
-            opacity: "0",
-            transform: "translateY(40px)"
-          },
-          "100%": {
-            opacity: "1",
-            transform: "translateY(0)"
-          }
-        }
       },
        backgroundImage: {
         'calendar-bg': "url('/materials/body/img_background_calendar@2x.jpg')",
@@ -175,11 +142,6 @@ module.exports = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'shimmer': "shimmer 1.5s infinite linear",
-        'cta-shine': 'cta-shine 5s ease-in-out infinite',
-        "spin-slow": "spin 20s linear infinite",
-        "egg-tilt": "eggTilt 2.5s ease-in-out infinite",
-        "fade-up": "fadeUp 2.8s cubic-bezier(0.22,1,0.36,1) forwards"
       },
     },
   },

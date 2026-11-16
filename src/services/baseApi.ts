@@ -6,7 +6,5 @@ export const baseApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ['Common'],
   endpoints: () => ({}),
-  keepUnusedDataFor: 7200,
-  refetchOnFocus: true,
-  refetchOnReconnect: true,
+  keepUnusedDataFor: 7200, 
 });

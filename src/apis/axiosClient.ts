@@ -1,4 +1,4 @@
-import { CURRENCY, LOCALE_COOKIE, MEBI_ACCESS_TOKEN, MEBI_REFRESH_TOKEN } from "@/constants/cookies";
+import { CURRENCY, LOCALE_COOKIE, TRAVELER_ACCESS_TOKEN, TRAVELER_REFRESH_TOKEN } from "@/constants/cookies";
 import axios from "axios";
 import Cookies from "js-cookie";
 import queryString from "query-string";
@@ -7,19 +7,17 @@ const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 const axiosClient = axios.create({
   baseURL,
-  withCredentials: true,
   paramsSerializer: (params) => queryString.stringify(params),
 })
 
 axiosClient.interceptors.request.use(async (config: any) => {
-  const access_token = Cookies.get(MEBI_ACCESS_TOKEN);
+  const access_token = Cookies.get(TRAVELER_ACCESS_TOKEN);
   const currency = Cookies.get(CURRENCY) || "USD";
   const lang = Cookies.get(LOCALE_COOKIE) || "en";
   config.headers = {
     Accept: "application/json",
     "Accept-Language": lang,
-    "X-Client": "WebApp",
-    // "x-currency": currency,
+    "x-currency": currency,
     "Content-Type": "application/json",
     ...config.headers,
   };
@@ -57,32 +55,74 @@ axiosClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     const { response } = error;
-    if (response?.status === 401) {
-      return Promise.reject(response.data);
-    }
 
     if (response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
-        return new Promise((resolve, reject) => {
+        return new Promise(function (resolve, reject) {
           failedQueue.push({ resolve, reject });
-        }).then((token: string) => {
-          originalRequest.headers.Authorization = `Bearer ${token}`;
-          return axiosClient(originalRequest);
-        });
+        })
+          .then((token: string) => {
+            originalRequest.headers["Authorization"] = "Bearer " + token;
+            return axiosClient(originalRequest);
+          })
+          .catch((err) => {
+            return Promise.reject(err);
+          });
       }
+
       originalRequest._retry = true;
       isRefreshing = true;
+
+      const getRefreshToken = () => {
+        const cookieToken = Cookies.get(TRAVELER_REFRESH_TOKEN);
+        if(cookieToken) return cookieToken;
+        if (typeof window !== 'undefined') {
+          const sessionToken = sessionStorage.getItem(TRAVELER_REFRESH_TOKEN);
+          return sessionToken || null;
+        }
+        return null;
+      }
+
+      const refreshToken = getRefreshToken();
+
+      if (!refreshToken) {
+        Cookies.remove(TRAVELER_ACCESS_TOKEN);
+        Cookies.remove(TRAVELER_REFRESH_TOKEN);
+        // getDispatch()(logOut(null))
+        return Promise.reject(error);
+      }
+
       try {
-        throw response.data;
+        const { data } = await axios.post(`${baseURL}/api/auth/token/refresh/`, {
+          refresh: refreshToken,
+        }, {
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          }
+        });
+
+        const newAccessToken = data.access;
+        Cookies.set(TRAVELER_ACCESS_TOKEN, newAccessToken, {
+          expires: 7,
+          path: "/",
+          secure: true,
+          sameSite: "Lax",
+        });
+
+        processQueue(null, newAccessToken);
+        originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+        return axiosClient(originalRequest);
       } catch (err) {
         processQueue(err, null);
-        Cookies.remove(MEBI_ACCESS_TOKEN);
-        Cookies.remove(MEBI_REFRESH_TOKEN);
+        Cookies.remove(TRAVELER_ACCESS_TOKEN);
+        Cookies.remove(TRAVELER_REFRESH_TOKEN);
         return Promise.reject(err);
       } finally {
         isRefreshing = false;
       }
     }
+
     return Promise.reject(response ? response.data : "No response");
   }
 );

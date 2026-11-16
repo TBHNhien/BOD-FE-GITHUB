@@ -1,4 +1,4 @@
-export interface CrumbItem {
+interface CrumbItem {
   name: string
   pathname: string
   subName?: string
@@ -6,10 +6,10 @@ export interface CrumbItem {
   childName?: string
 }
 
-export type BreadcrumbState = {
+type BreadcrumbState = {
   crumb: CrumbItem
 }
 
-export type BreadcrumbActions = {
+type BreadcrumbActions = {
   setCrumb: (crumb: CrumbItem) => void
 }

@@ -14,10 +14,7 @@ interface SelectProps
   isLoading?: boolean
 }
 
-const Select = React.forwardRef<
-  React.ElementRef<typeof SelectPrimitive.Root>,
-  SelectProps
->(({ isLoading, children, ...props }, ref) => (
+const Select = ({ isLoading, children, ...props }: SelectProps) => (
   <SelectPrimitive.Root {...props}>
     {isLoading ? (
       <div className="relative">
@@ -28,7 +25,7 @@ const Select = React.forwardRef<
       children
     )}
   </SelectPrimitive.Root>
-))
+)
 
 Select.displayName = 'Select'
 
@@ -122,7 +119,6 @@ const SelectContent = React.forwardRef<
   </SelectPrimitive.Portal>
 ))
 SelectContent.displayName = SelectPrimitive.Content.displayName
-const SelectViewport = SelectPrimitive.Viewport
 
 const SelectLabel = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Label>,
@@ -177,7 +173,6 @@ export {
   SelectValue,
   SelectTrigger,
   SelectContent,
-  SelectViewport,
   SelectLabel,
   SelectItem,
   SelectSeparator,

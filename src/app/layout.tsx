@@ -3,41 +3,25 @@ import { LoadingProvider } from '@/context/LoadingContext'
 import { cn } from '@/lib/utils'
 import '@/styles/globals.css'
 import '@cyntler/react-doc-viewer/dist/index.css'
-import type { Metadata, Viewport } from 'next'
+import 'leaflet/dist/leaflet.css'
+import type { Metadata } from 'next'
 import { CookiesProvider } from 'next-client-cookies/server'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
-import dynamic from 'next/dynamic'
+import { getLocale, getMessages } from 'next-intl/server'
 import NextTopLoader from 'nextjs-toploader'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Providers from './providers'
-import { Suspense } from 'react'
 
-const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScript'), { ssr: false })
+import CookieScript from '@/components/cookieConsent/CookieScript'
 
-import IOSInputZoom from '@/components/common/IOSInputZoom'
 import CookieConsent from '@/components/cookieConsent/CookieConsent'
-import { default as _document, default as DocumentScripts } from '@/components/document/document'
-import AnalyticsProvider from '@/components/provider/AnalyticsProvider'
-import GoogleAnalytics from '@/components/provider/GoogleAnalytics'
-import GlobalPopup from '@/components/modal/GlobalPopup'
+import _document from '@/components/document/document'
 import { ToastProvider } from '@/components/toast/ToastProvider'
-import AuthManager from '@/redux/auth/authManager'
-import AppWatcher from '@/redux/auth/authWatcher'
-import FirebaseProvider from '@/components/provider/FirebaseProvider'
 
 
 interface RootLayoutProps {
   children: React.ReactNode
-  params: { locale: string }
-}
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 }
 
 export const metadata: Metadata = {
@@ -76,45 +60,36 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: '@_rdev7',
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: '/ico_windfarm.svg',
   },
 }
 export default async function RootLayout({
   children,
-  params: { locale },
 }: RootLayoutProps) {
+  const locale = await getLocale()
   const messages = await getMessages({ locale })
-  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <head />
+      {/* Browser extensions such as ColorZilla add body attributes before hydration. */}
       <body
+        suppressHydrationWarning
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
-        <DocumentScripts />
-        <GoogleAnalytics />
         <ToastContainer />
-        <IOSInputZoom />
         <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
           <LoadingProvider>
-            <NextTopLoader color="#EB5E25" height={2} />
+            <NextTopLoader color="#9CEE69" height={4} />
             <Providers>
               <CookiesProvider>
                 {/* <AppWatcher /> */}
-                <FirebaseProvider />
-                <AnalyticsProvider />
-                <AppWatcher />
-                <AuthManager />
+                {/* <AuthManager /> */}
                 <ToastProvider />
                 <CookieScript />
                 <CookieConsent />
-                <Suspense fallback={null}>
-                  <GlobalPopup />
-                </Suspense>
                 {children}
               </CookiesProvider>
             </Providers>

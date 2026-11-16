@@ -32,7 +32,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             'flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 text-sm  ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-gray-ed disabled:opacity-50',
             startIcon ? 'pl-10' : '',
             endIcon ? 'pr-10' : '',
-            type === 'password' ? '[&::-ms-reveal]:hidden [&::-webkit-credentials-auto-fill-button]:hidden' : '',
             className
           )}
           ref={ref}
