@@ -1,23 +1,14 @@
-import HomePage from '@/views/HomePage';
-import { Metadata } from 'next';
+import type { Metadata } from 'next'
 
+import { siteConfig } from '@/config/site'
+import HomePage from '@/views/HomePage'
 
-export async function generateMetadata(): Promise<Metadata> {
-  // const cookieStore = cookies();
-  // const lang = cookieStore.get(LOCALE_COOKIE)?.value || 'en';
-  // const res = await getHomepageData(lang);
-  // const data = res.items[0];
-  // const title = data?.title;
-  // const slug = [data?.meta.slug];
-  return {
-    title: "",
-    description: 'TripMego',
-    keywords: "",
-  };
+export const metadata: Metadata = {
+  title: { absolute: siteConfig.name },
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
 }
 
 export default async function Home() {
-  return (
-    <HomePage />
-  );
+  return <HomePage />
 }

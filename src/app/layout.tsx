@@ -7,14 +7,13 @@ import 'leaflet/dist/leaflet.css'
 import type { Metadata } from 'next'
 import { CookiesProvider } from 'next-client-cookies/server'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
-import dynamic from 'next/dynamic'
+import { getLocale, getMessages } from 'next-intl/server'
 import NextTopLoader from 'nextjs-toploader'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Providers from './providers'
 
-const CookieScript = dynamic(() => import('@/components/cookieConsent/CookieScript'), { ssr: false })
+import CookieScript from '@/components/cookieConsent/CookieScript'
 
 import CookieConsent from '@/components/cookieConsent/CookieConsent'
 import _document from '@/components/document/document'
@@ -23,7 +22,6 @@ import { ToastProvider } from '@/components/toast/ToastProvider'
 
 interface RootLayoutProps {
   children: React.ReactNode
-  params: { locale: string }
 }
 
 export const metadata: Metadata = {
@@ -62,7 +60,6 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: '@_rdev7',
   },
   icons: {
     icon: '/ico_windfarm.svg',
@@ -70,14 +67,16 @@ export const metadata: Metadata = {
 }
 export default async function RootLayout({
   children,
-  params: { locale },
 }: RootLayoutProps) {
+  const locale = await getLocale()
   const messages = await getMessages({ locale })
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <head />
+      {/* Browser extensions such as ColorZilla add body attributes before hydration. */}
       <body
+        suppressHydrationWarning
         className={cn(`min-h-screen bg-background font-poppins antialiased`)}
       >
         <ToastContainer />

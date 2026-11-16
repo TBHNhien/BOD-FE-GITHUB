@@ -2,7 +2,8 @@ import { injectDispatch } from '@/lib/storeInjector';
 import { configureStore } from '@reduxjs/toolkit';
 
 export const store = configureStore({
-  reducer:{}
+  // Keep a valid root reducer while no feature slices are registered.
+  reducer: (state = {}) => state,
   // reducer: {
    
   //   [baseApi.reducerPath]: baseApi.reducer,

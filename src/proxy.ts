@@ -6,7 +6,7 @@ const PUBLIC_FILE = /\.(.*)$/i
 const LOCALES = ['en', 'vn']
 const DEFAULT_LOCALE = 'en'
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname  } = request.nextUrl;
 
   if(PUBLIC_FILE.test( pathname ) || pathname.startsWith('/api')) {

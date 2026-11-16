@@ -19,8 +19,9 @@ export async function fetchSever(
       },
   isJsonType: boolean = true
 ) {
-  const token = cookies().get(USER_TOKEN)
-  const locale = cookies().get(LOCALE_COOKIE) ?? 'en'
+  const cookieStore = await cookies()
+  const token = cookieStore.get(USER_TOKEN)
+  const locale = cookieStore.get(LOCALE_COOKIE)?.value ?? 'en'
   const myHeaders = new Headers()
 
   if (isJsonType) {
@@ -30,7 +31,7 @@ export async function fetchSever(
   if (token?.value) {
     myHeaders.append('Authorization', `Bearer ${token.value}`)
   }
-  const response = await fetch(addLanguageParam(url, locale.toString()), {
+  const response = await fetch(addLanguageParam(url, locale), {
     headers: myHeaders,
     ...options,
     cache: 'no-cache',

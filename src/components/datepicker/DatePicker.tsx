@@ -50,7 +50,7 @@ export function DatePicker({
           mode="single"
           selected={date}
           onSelect={handleDateChange}
-          initialFocus
+          autoFocus
           className=""
         />
       </PopoverContent>
