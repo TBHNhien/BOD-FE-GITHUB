@@ -1,0 +1,9 @@
+strictDepBuilds: true
+
+allowBuilds:
+  '@firebase/util': true
+  canvas: true
+  core-js: true
+  protobufjs: true
+  sharp: true
+  unrs-resolver: true

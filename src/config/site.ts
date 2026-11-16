@@ -2,15 +2,6 @@ import { SiteConfig } from '@/types'
 import { env } from '@/env.mjs'
 
 export const siteConfig: SiteConfig = {
-<<<<<<< HEAD
-  name: 'MEBIPHA',
-  author: 'MEBIPHA',
-  description: 'MEBIPHA .',
-  keywords: ['Next.js', 'React', 'Tailwind CSS', 'Radix UI', 'shadcn/ui'],
-  url: {
-    base: env.NEXT_PUBLIC_APP_URL,
-    author: 'MEBIPHA',
-=======
   name: 'MebiFarm',
   author: 'MebiFarm',
 
@@ -31,7 +22,6 @@ export const siteConfig: SiteConfig = {
   url: {
     base: env.NEXT_PUBLIC_APP_URL,
     author: env.NEXT_PUBLIC_APP_URL,
->>>>>>> origin/develop
   },
 
   ogImage:'https://mebifarm.vn/wp-content/uploads/2025/08/cropped-favicon-192x192.png'

@@ -1,6 +1,13 @@
 # MEBIPHA
 
-## Use Node 20.12.2 & pnpm
+## Use Node 20.12.2 & pnpm 12.10.1
+
+Install the pnpm version pinned in `package.json`:
+
+```bash
+npm install -g pnpm@12.10.1
+pnpm --version
+```
 
 Copy `.env.example` to `.env.local`
 
@@ -9,12 +16,17 @@ cp .env.example .env.local
 ```
 
 ```bash
-pnpm i
+pnpm install --frozen-lockfile
 ```
 
 ```bash
 pnpm dev
 ```
+
+Dependency build permissions are shared in `pnpm-workspace.yaml` and used by
+local installs and Docker builds. When adding a dependency with an unapproved
+build script, run `pnpm approve-builds`, review the packages to allow, and commit
+the updated `pnpm-workspace.yaml` with the dependency changes.
 
 ## Features
 
