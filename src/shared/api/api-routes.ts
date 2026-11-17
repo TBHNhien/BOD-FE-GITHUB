@@ -1,0 +1,28 @@
+export const ApiRouters = {
+  AUTH: {
+    LOGIN: "/api/auth/login",
+    LOGOUT: "/api/auth/logout",
+    REFRESH: "/api/auth/refresh",
+    ME: "/api/auth/me",
+    SWITCH_ROLE: "/api/auth/switch-role",
+  },
+  LOCALE: {
+    SET: "/api/locale",
+  },
+  DASHBOARD: {
+    OVERVIEW: "/api/mock/dashboard",
+  },
+  PROJECTS: {
+    ROOT: "/api/mock/projects",
+    DETAIL: (id: string) => `/api/mock/projects/${id}`,
+  },
+  PRODUCTS: {
+    ROOT: "/api/mock/products",
+  },
+  AI_AGENTS: {
+    ROOT: "/api/mock/ai-agents",
+  },
+  PARTNERS: {
+    ROOT: "/api/mock/partners",
+  },
+} as const;

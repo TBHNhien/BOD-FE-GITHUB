@@ -1,0 +1,20 @@
+export const PATHS = {
+  HOME: "/",
+  AUTH: {
+    LOGIN: "/login",
+  },
+  PROJECTS: {
+    ROOT: "/projects",
+    CREATE: "/projects/create",
+    DETAIL: (id: string) => `/projects/${id}`,
+  },
+  PRODUCTS: {
+    ROOT: "/products",
+  },
+  AI_AGENTS: {
+    ROOT: "/ai-agents",
+  },
+  PARTNERS: {
+    ROOT: "/partners",
+  },
+} as const;

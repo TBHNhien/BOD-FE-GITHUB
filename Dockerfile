@@ -1,20 +1,36 @@
-FROM node:24
+FROM node:24-alpine AS base
+RUN npm install -g pnpm@10.10.0
 
-# install pnpm
-RUN npm install -g pnpm@12.10.1
-
+FROM base AS deps
 WORKDIR /app
-
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-COPY . ./
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
 
-ARG NEXT_PUBLIC_APP_URL
-ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_APP_ENV=production
+ARG NEXT_PUBLIC_APP_URL=https://mebisoft.example
+ARG NEXT_PUBLIC_API_URL=/api/mock
+
+ENV NEXT_PUBLIC_APP_ENV=$NEXT_PUBLIC_APP_ENV
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV DOCKER_BUILD=1
 
-RUN pnpm build
+RUN pnpm run build
 
-CMD ["pnpm", "run", "start"]
+FROM node:24-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3008
+ENV HOSTNAME="0.0.0.0"
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
+EXPOSE 3008
+CMD ["node", "server.js"]

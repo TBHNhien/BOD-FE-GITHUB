@@ -1,20 +1,19 @@
-import * as React from 'react'
-import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { AppButton } from "@/shared/components";
+import { PATHS } from "@/shared/config/paths";
 
-export const metadata: Metadata = {
-  title: 'Not Found',
-}
-
-export default function NotFound() {
+export default function NotFoundPage() {
   return (
-    <main>
-      <section className="bg-white">
-        <div className="layout text-black flex min-h-screen flex-col items-center justify-center text-center">
-          <h1 className="mt-8 text-4xl md:text-6xl">Page Not Found</h1>
-          <Link href="/">Back to home</Link>
-        </div>
-      </section>
-    </main>
-  )
+    <div className="bg-background flex min-h-dvh flex-col items-center justify-center p-6 text-center">
+      <p className="text-brand text-6xl font-extrabold">404</p>
+      <h1 className="text-foreground mt-3 text-xl font-bold">Không tìm thấy trang yêu cầu</h1>
+      <p className="text-muted-foreground mt-1 max-w-md text-sm">
+        Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển trong hệ thống Mebisoft OS.
+      </p>
+      <Link href={PATHS.HOME} className="mt-6">
+        <AppButton leftIcon={<ArrowLeft className="size-4" />}>Về trang Tổng quan</AppButton>
+      </Link>
+    </div>
+  );
 }

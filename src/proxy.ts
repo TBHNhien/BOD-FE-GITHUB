@@ -1,37 +1,37 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-import { LOCALE_COOKIE } from './constants/cookies'
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME } from "@/shared/auth/auth.types";
+import { PATHS } from "@/shared/config/paths";
 
-const PUBLIC_FILE = /\.(.*)$/i
-const LOCALES = ['en', 'vn']
-const DEFAULT_LOCALE = 'en'
+const PUBLIC_PATHS = [PATHS.AUTH.LOGIN];
 
 export function proxy(request: NextRequest) {
-  const { pathname  } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
-  if(PUBLIC_FILE.test( pathname ) || pathname.startsWith('/api')) {
-    return NextResponse.next()
+  if (pathname.startsWith("/api/") || pathname.startsWith("/_next/") || pathname.includes(".")) {
+    return NextResponse.next();
   }
 
-  const pathnameIsMissingLocale = LOCALES.every(
-    (locale) => !pathname.startsWith(`/${locale}`)
+  const hasSession = Boolean(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+  const isPublicPath = PUBLIC_PATHS.some(
+    (publicPath) => pathname === publicPath || pathname.startsWith(`${publicPath}/`),
   );
 
-  if(pathnameIsMissingLocale) {
-    const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
-    const detectedLocale = LOCALES.includes(cookieLocale || '') 
-      ? cookieLocale 
-      : DEFAULT_LOCALE;
-
-    const url = request.nextUrl.clone();
-    url.pathname = `/${detectedLocale}${pathname}`;
-    return NextResponse.redirect(url);
+  if (!hasSession && !isPublicPath) {
+    const loginUrl = new URL(PATHS.AUTH.LOGIN, request.url);
+    if (pathname !== PATHS.HOME) {
+      loginUrl.searchParams.set("redirect", pathname);
+    }
+    return NextResponse.redirect(loginUrl);
   }
+
+  if (hasSession && isPublicPath) {
+    return NextResponse.redirect(new URL(PATHS.HOME, request.url));
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next|favicon.ico|manifest.json|images|api).*)',
-  ],
-}
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+};
