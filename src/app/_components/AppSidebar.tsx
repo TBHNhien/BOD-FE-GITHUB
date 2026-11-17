@@ -1,28 +1,35 @@
 "use client";
 
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Bot,
+  Check,
   FolderKanban,
   Globe,
   Handshake,
   LogOut,
+  Moon,
   MoreVertical,
   Package,
   ShieldCheck,
+  Sun,
   TrendingUp,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { APP_NAVIGATION, type NavigationItem } from "@/app/_config/navigation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
 import type { AuthUser, DemoRoleKey } from "@/shared/auth/auth.types";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { toast } from "@/shared/components";
+import { BrandMark, ThemeToggle, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -32,7 +39,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
+import { SidebarToggleButton } from "./SidebarToggleButton";
 
 const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   chart: TrendingUp,
@@ -42,15 +51,39 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   handshake: Handshake,
 };
 
+const isTypingTarget = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+const MaybeTooltip = ({
+  enabled,
+  label,
+  children,
+}: {
+  enabled: boolean;
+  label: string;
+  children: ReactNode;
+}) => {
+  if (!enabled) return <>{children}</>;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
+  );
+};
+
 interface AppSidebarContentProps {
+  collapsed?: boolean;
   onNavigate?: () => void;
 }
 
-export const AppSidebarContent = ({ onNavigate }: AppSidebarContentProps) => {
+export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarContentProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
   const locale = useLocale();
+  const { resolvedTheme, setTheme } = useTheme();
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const tAuth = useTranslations("auth");
@@ -95,83 +128,213 @@ export const AppSidebarContent = ({ onNavigate }: AppSidebarContentProps) => {
   };
 
   const roleLabel = user?.roleKey === "viewer" ? tNav("viewerRole") : tNav("userRole");
+  const isDark = resolvedTheme === "dark";
 
   return (
-    <div className="bg-sidebar flex h-full flex-col justify-between px-4 py-5">
-      <div className="space-y-7">
-        <Link href={PATHS.HOME} onClick={onNavigate} className="block px-2 focus:outline-none">
-          <div className="text-brand text-[26px] leading-none font-extrabold tracking-tight">
-            Mebisoft
+    <div
+      className={cn(
+        "bg-sidebar flex h-full flex-col justify-between py-5",
+        collapsed ? "items-center px-2.5" : "px-4",
+      )}
+    >
+      <div className={cn("space-y-6", collapsed && "flex flex-col items-center")}>
+        {collapsed ? (
+          <MaybeTooltip enabled label={`Mebisoft — ${tCommon("brandSubtitle")}`}>
+            <Link
+              href={PATHS.HOME}
+              onClick={onNavigate}
+              aria-label="Mebisoft"
+              className="focus-visible:ring-ring/50 inline-flex rounded-xl p-0.5 transition-transform outline-none hover:-translate-y-0.5 focus-visible:ring-2"
+            >
+              <Image
+                src="/mebisoft-icon.svg"
+                alt="Mebisoft"
+                width={40}
+                height={40}
+                priority
+                className="size-10 select-none"
+              />
+            </Link>
+          </MaybeTooltip>
+        ) : (
+          <Link
+            href={PATHS.HOME}
+            onClick={onNavigate}
+            className="focus-visible:ring-ring/50 block w-fit rounded-xl py-1 outline-none focus-visible:ring-2"
+          >
+            <BrandMark width={148} height={38} />
+            <p className="text-muted-foreground mt-1.5 w-fit text-xs font-medium tracking-[-0.02em] whitespace-nowrap">
+              {tCommon("brandSubtitle")}
+            </p>
+          </Link>
+        )}
+
+        <nav
+          aria-label={tNav("sectionOperations")}
+          className={cn(!collapsed && "w-full [contain:inline-size]")}
+        >
+          {!collapsed && (
+            <div className="text-muted-foreground mb-2 px-3 text-xs font-bold tracking-[0.08em] uppercase">
+              {tNav("sectionOperations")}
+            </div>
+          )}
+
+          <div className="space-y-2 py-0.5">
+            {visibleItems.map((item) => {
+              const Icon = NAV_ICON_MAP[item.iconName];
+              const active = isRouteActive(item.href);
+              const itemLabel = tNav(item.labelKey);
+
+              return (
+                <MaybeTooltip key={item.key} enabled={collapsed} label={itemLabel}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-label={collapsed ? itemLabel : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "focus-visible:ring-ring/50 group relative flex items-center rounded-full text-sm font-medium transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]",
+                      collapsed
+                        ? "mx-auto size-10 justify-center p-0"
+                        : "gap-2.5 py-1.5 pr-3.5 pl-1.5",
+                      active
+                        ? "-translate-y-px bg-linear-to-r from-[#d12d00] to-[#b02200] font-semibold text-white shadow-[0_4px_12px_-2px_rgba(201,42,0,0.32),0_1px_2px_rgba(28,25,23,0.1)] ring-1 ring-white/25 ring-inset"
+                        : "border-border/85 bg-background/55 text-sidebar-foreground hover:border-primary/30 hover:bg-brand-soft hover:text-primary border shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:-translate-y-px",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-full transition duration-200",
+                        active
+                          ? "bg-white/20 text-white"
+                          : "bg-muted/80 text-muted-foreground group-hover:bg-card group-hover:text-primary group-hover:shadow-2xs",
+                      )}
+                    >
+                      <Icon className="size-4" />
+                    </span>
+                    {!collapsed && <span className="leading-snug">{itemLabel}</span>}
+                  </Link>
+                </MaybeTooltip>
+              );
+            })}
           </div>
-          <p className="text-muted-foreground mt-1.5 text-[10.5px] font-medium tracking-wide">
-            {tCommon("brandSubtitle")}
-          </p>
-        </Link>
-
-        <nav className="space-y-1">
-          {visibleItems.map((item) => {
-            const Icon = NAV_ICON_MAP[item.iconName];
-            const active = isRouteActive(item.href);
-
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={onNavigate}
-                className={cn(
-                  "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-brand-soft text-brand font-semibold"
-                    : "text-sidebar-foreground hover:bg-muted/70 hover:text-foreground",
-                )}
-              >
-                <Icon
-                  className={cn(
-                    "size-4.5 shrink-0",
-                    active ? "text-brand" : "text-muted-foreground",
-                  )}
-                />
-                <span>{tNav(item.labelKey)}</span>
-              </Link>
-            );
-          })}
         </nav>
       </div>
 
-      <div className="space-y-4">
-        <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/40">
-          <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-            <span className="size-2 rounded-full bg-emerald-500" />
-            <span>{tNav("systemStable")}</span>
-          </div>
-          <div className="mt-1.5 text-2xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-300">
-            99,98%
-          </div>
-          <p className="mt-0.5 text-[11px] text-emerald-700/75 dark:text-emerald-400/80">
-            {tNav("uptimeWindow")}
-          </p>
-        </div>
+      <div
+        className={cn(
+          "space-y-3.5",
+          collapsed ? "flex flex-col items-center" : "w-full [contain:inline-size]",
+        )}
+      >
+        {collapsed ? (
+          <>
+            <MaybeTooltip enabled label={`99,98% • ${tNav("systemStable")}`}>
+              <div className="border-sidebar-border bg-background/60 flex size-9 items-center justify-center rounded-full border">
+                <span className="bg-success size-2.5 rounded-full ring-3 ring-emerald-500/20" />
+              </div>
+            </MaybeTooltip>
 
-        <div className="border-sidebar-border flex items-center justify-between gap-2.5 border-t pt-3.5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold">
-              {user?.initials ?? "TT"}
+            <MaybeTooltip enabled label={tCommon("language")}>
+              <button
+                type="button"
+                onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
+                aria-label={tCommon("language")}
+                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border font-mono text-xs font-bold uppercase transition-colors"
+              >
+                {locale}
+              </button>
+            </MaybeTooltip>
+
+            <MaybeTooltip enabled label={isDark ? tCommon("lightMode") : tCommon("darkMode")}>
+              <button
+                type="button"
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                aria-label={isDark ? tCommon("lightMode") : tCommon("darkMode")}
+                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
+              >
+                {isDark ? (
+                  <Moon className="size-4 text-amber-300" />
+                ) : (
+                  <Sun className="text-primary size-4" />
+                )}
+              </button>
+            </MaybeTooltip>
+          </>
+        ) : (
+          <>
+            <div className="border-sidebar-border bg-background/60 rounded-2xl border p-3.5">
+              <div className="text-success flex items-center gap-2 text-xs font-semibold">
+                <span className="bg-success size-2 rounded-full ring-3 ring-emerald-500/15" />
+                <span>{tNav("systemStable")}</span>
+              </div>
+              <div className="text-foreground mt-1 text-xl font-bold tracking-tight tabular-nums">
+                99,98%
+              </div>
+              <p className="text-muted-foreground mt-0.5 text-xs">{tNav("uptimeWindow")}</p>
             </div>
-            <div className="min-w-0">
-              <p className="text-foreground truncate text-xs font-semibold">
-                {user?.fullName ?? "Trương Ngọc Thịnh"}
-              </p>
-              <p className="text-muted-foreground truncate text-[11px]">{roleLabel}</p>
+
+            <div className="border-sidebar-border flex items-center justify-between border-t pt-3">
+              <span className="text-muted-foreground text-xs font-medium">{tCommon("theme")}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
+                  title={tCommon("language")}
+                  aria-label={tCommon("language")}
+                  className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors"
+                >
+                  <Globe className="size-3.5" />
+                  <span className="font-mono uppercase">{locale}</span>
+                </button>
+                <ThemeToggle />
+              </div>
             </div>
-          </div>
+          </>
+        )}
+
+        <div
+          className={cn(
+            "border-sidebar-border flex items-center border-t pt-3",
+            collapsed ? "justify-center" : "justify-between gap-2.5",
+          )}
+        >
+          {!collapsed && (
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="from-primary to-brand text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br text-xs font-bold shadow-2xs">
+                {user?.initials ?? "TT"}
+              </div>
+              <div className="min-w-0">
+                <p className="text-foreground truncate text-xs font-semibold">
+                  {user?.fullName ?? "Trương Ngọc Thịnh"}
+                </p>
+                <p className="text-muted-foreground truncate text-xs">{roleLabel}</p>
+              </div>
+            </div>
+          )}
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label="Account menu">
-                <MoreVertical className="text-muted-foreground size-4" />
-              </Button>
+              {collapsed ? (
+                <button
+                  type="button"
+                  aria-label="Account menu"
+                  className="from-primary to-brand text-primary-foreground focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-linear-to-br text-xs font-bold shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
+                >
+                  {user?.initials ?? "TT"}
+                </button>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="icon-lg"
+                  className="rounded-full"
+                  aria-label="Account menu"
+                >
+                  <MoreVertical className="text-muted-foreground size-4" />
+                </Button>
+              )}
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" side="top" className="w-60">
+            <DropdownMenuContent align="end" side={collapsed ? "right" : "top"} className="w-60">
               <DropdownMenuLabel className="text-muted-foreground flex items-center gap-1.5 text-xs">
                 <ShieldCheck className="text-primary size-3.5" />
                 {tCommon("switchRoleDemo")}
@@ -179,45 +342,22 @@ export const AppSidebarContent = ({ onNavigate }: AppSidebarContentProps) => {
               <DropdownMenuItem
                 onClick={() => void handleSwitchRole("bod")}
                 className={cn(
-                  "cursor-pointer text-xs",
+                  "cursor-pointer justify-between text-xs",
                   user?.roleKey === "bod" && "text-primary font-semibold",
                 )}
               >
-                {tCommon("roleBod")}
+                <span>{tCommon("roleBod")}</span>
+                {user?.roleKey === "bod" && <Check className="text-primary size-3.5" />}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => void handleSwitchRole("viewer")}
                 className={cn(
-                  "cursor-pointer text-xs",
+                  "cursor-pointer justify-between text-xs",
                   user?.roleKey === "viewer" && "text-primary font-semibold",
                 )}
               >
-                {tCommon("roleViewer")}
-              </DropdownMenuItem>
-
-              <DropdownMenuSeparator />
-
-              <DropdownMenuLabel className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                <Globe className="size-3.5" />
-                {tCommon("language")}
-              </DropdownMenuLabel>
-              <DropdownMenuItem
-                onClick={() => void handleSwitchLocale("vi")}
-                className={cn(
-                  "cursor-pointer text-xs",
-                  locale === "vi" && "text-primary font-semibold",
-                )}
-              >
-                🇻🇳 {tCommon("vi")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => void handleSwitchLocale("en")}
-                className={cn(
-                  "cursor-pointer text-xs",
-                  locale === "en" && "text-primary font-semibold",
-                )}
-              >
-                🇺🇸 {tCommon("en")}
+                <span>{tCommon("roleViewer")}</span>
+                {user?.roleKey === "viewer" && <Check className="text-primary size-3.5" />}
               </DropdownMenuItem>
 
               <DropdownMenuSeparator />
@@ -238,10 +378,85 @@ export const AppSidebarContent = ({ onNavigate }: AppSidebarContentProps) => {
   );
 };
 
-export const AppSidebar = () => (
-  <aside className="border-sidebar-border bg-sidebar hidden w-60 shrink-0 border-r lg:block">
-    <div className="sticky top-0 h-dvh">
-      <AppSidebarContent />
-    </div>
-  </aside>
-);
+export const AppSidebar = () => {
+  const collapsed = useSidebarStore((s) => s.collapsed);
+  const hidden = useSidebarStore((s) => s.hidden);
+  const peeking = useSidebarStore((s) => s.peeking);
+  const toggleCollapsed = useSidebarStore((s) => s.toggleCollapsed);
+  const showSidebar = useSidebarStore((s) => s.showSidebar);
+  const setCollapsed = useSidebarStore((s) => s.setCollapsed);
+  const setPeeking = useSidebarStore((s) => s.setPeeking);
+
+  const closeTimerRef = useRef<number>(0);
+
+  const beginPeek = useCallback(() => {
+    window.clearTimeout(closeTimerRef.current);
+    setPeeking(true);
+  }, [setPeeking]);
+
+  const endPeek = useCallback(() => {
+    window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => setPeeking(false), 160);
+  }, [setPeeking]);
+
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "b") return;
+      if (e.shiftKey || e.altKey || e.repeat || e.isComposing || e.defaultPrevented) return;
+      if (isTypingTarget(e.target)) return;
+      e.preventDefault();
+      toggleCollapsed();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [toggleCollapsed]);
+
+  if (hidden) {
+    return (
+      <>
+        <div
+          className="fixed inset-y-0 left-0 z-40 hidden w-3 lg:block"
+          onMouseEnter={beginPeek}
+          onMouseLeave={endPeek}
+        />
+        {peeking && (
+          <aside
+            onMouseEnter={beginPeek}
+            onMouseLeave={endPeek}
+            className={cn(
+              "border-sidebar-border bg-sidebar fixed top-2 bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
+              collapsed ? "w-18" : "w-fit",
+            )}
+          >
+            <SidebarToggleButton
+              collapsed={collapsed}
+              onToggle={() => {
+                showSidebar();
+                if (collapsed) setCollapsed(false);
+              }}
+            />
+            <div className="h-full overflow-hidden rounded-2xl">
+              <AppSidebarContent collapsed={collapsed} onNavigate={() => setPeeking(false)} />
+            </div>
+          </aside>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <aside
+      className={cn(
+        "border-sidebar-border bg-sidebar relative hidden shrink-0 border-r lg:block",
+        collapsed ? "w-18" : "w-fit",
+      )}
+    >
+      <div className="sticky top-0 h-dvh">
+        <SidebarToggleButton collapsed={collapsed} onToggle={toggleCollapsed} />
+        <AppSidebarContent collapsed={collapsed} />
+      </div>
+    </aside>
+  );
+};

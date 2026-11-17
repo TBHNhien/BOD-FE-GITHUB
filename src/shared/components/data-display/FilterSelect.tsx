@@ -31,24 +31,33 @@ export const FilterSelect = ({
   allLabel = "Tất cả",
   showAllOption = true,
   className,
-}: FilterSelectProps) => (
-  <div className={cn(label ? "space-y-1.5" : undefined, className)}>
-    {Boolean(label) && <Label className="text-muted-foreground text-xs font-medium">{label}</Label>}
-    <Select
-      value={value || (showAllOption ? ALL_OPTION_VALUE : "")}
-      onValueChange={(next) => onChange(next === ALL_OPTION_VALUE ? "" : next)}
-    >
-      <SelectTrigger className="bg-background h-9 w-full">
-        <SelectValue placeholder={placeholder} />
-      </SelectTrigger>
-      <SelectContent>
-        {showAllOption && <SelectItem value={ALL_OPTION_VALUE}>{allLabel}</SelectItem>}
-        {options.map((opt) => (
-          <SelectItem key={opt.value} value={opt.value}>
-            {opt.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  </div>
-);
+}: FilterSelectProps) => {
+  const hasLabel = Boolean(label);
+
+  return (
+    <div className={cn(hasLabel ? "space-y-2" : undefined, className)}>
+      {hasLabel && <Label className="text-foreground text-xs font-semibold">{label}</Label>}
+      <Select
+        value={value || (showAllOption ? ALL_OPTION_VALUE : "")}
+        onValueChange={(next) => onChange(next === ALL_OPTION_VALUE ? "" : next)}
+      >
+        <SelectTrigger
+          className={cn(
+            "hover:border-foreground/25 w-full",
+            hasLabel ? "bg-background/70 focus-visible:bg-card h-10" : "bg-background h-9",
+          )}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          {showAllOption && <SelectItem value={ALL_OPTION_VALUE}>{allLabel}</SelectItem>}
+          {options.map((opt) => (
+            <SelectItem key={opt.value} value={opt.value}>
+              {opt.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+};

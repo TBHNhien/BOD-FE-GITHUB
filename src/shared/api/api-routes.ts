@@ -25,4 +25,8 @@ export const ApiRouters = {
   PARTNERS: {
     ROOT: "/api/mock/partners",
   },
+  NOTIFICATIONS: {
+    ROOT: "/api/mock/notifications",
+    MARK_READ: "/api/mock/notifications/read",
+  },
 } as const;

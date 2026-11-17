@@ -1,4 +1,17 @@
+export type {
+  NotificationCategory,
+  NotificationItem as MockNotification,
+} from "@/shared/types/notification.type";
+
 export type ProjectStatus = "on_track" | "watching" | "almost_done" | "completed";
+
+export type ProjectArchitecture =
+  | "modular_monolith"
+  | "microservices"
+  | "multi_tenant_saas"
+  | "event_driven"
+  | "data_platform"
+  | "ai_agent_platform";
 
 export interface MockProjectRecord {
   id: string;
@@ -7,15 +20,21 @@ export interface MockProjectRecord {
   businessUnit: string;
   domain: string;
   pmName: string;
+  architecture: ProjectArchitecture;
+  techStack: string;
+  objective: string;
+  usage: string;
+  headcount: number;
+  manMonths: number;
   contractValue: number;
   costBudget: number;
-  manMonths: number;
+  actualCost: number;
   progress: number;
   status: ProjectStatus;
   startDate: string;
   endDate: string;
-  techStack: string;
-  description: string;
+  reusableAssets: string[];
+  lessonsLearned: string;
   updatedAt: string;
 }
 

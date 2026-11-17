@@ -19,14 +19,15 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
   const yCeiling = Math.ceil(maxVal * 1.18);
 
   const chartWidth = 640;
-  const chartHeight = 195;
-  const padLeft = 38;
-  const padRight = 20;
+  const chartHeight = 205;
+  const padLeft = 42;
+  const padRight = 18;
   const padTop = 14;
   const padBottom = 28;
   const plotW = chartWidth - padLeft - padRight;
   const plotH = chartHeight - padTop - padBottom;
   const stepX = plotW / Math.max(1, finance.monthlySeries.length);
+  const baselineY = padTop + plotH;
 
   const toY = (val: number) => padTop + plotH - (val / yCeiling) * plotH;
 
@@ -38,60 +39,75 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
   }));
 
   const polylineAttr = pnlPoints.map((pt) => `${pt.x},${pt.y}`).join(" ");
+  const areaPath =
+    pnlPoints.length > 0
+      ? `M ${pnlPoints[0].x} ${baselineY} ` +
+        pnlPoints.map((pt) => `L ${pt.x} ${pt.y}`).join(" ") +
+        ` L ${pnlPoints[pnlPoints.length - 1].x} ${baselineY} Z`
+      : "";
   const gridTicks = [0, 0.33, 0.66, 1];
 
   return (
-    <div className="border-border bg-card rounded-2xl border p-5 shadow-2xs lg:col-span-8">
+    <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs lg:col-span-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-foreground text-base font-bold">{t("title")}</h2>
+          <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
           <p className="text-muted-foreground mt-0.5 text-xs">{t("subtitle")}</p>
         </div>
 
         <div className="text-muted-foreground flex items-center gap-4 text-xs font-medium">
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-primary size-2.5 rounded-full" />
+            <span className="bg-primary size-2.5 rounded-xs" />
             {t("revenue")}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-warning size-2.5 rounded-full" />
+            <span className="bg-warning/75 size-2.5 rounded-xs" />
             {t("cost")}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-brand size-2.5 rounded-full" />
+            <span className="bg-success size-2.5 rounded-full" />
             {t("pnl")}
           </span>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="border-border/70 bg-muted/20 rounded-xl border p-3.5">
-          <p className="text-muted-foreground text-xs">{t("revenue")}</p>
-          <p className="text-foreground mt-1 text-2xl font-extrabold">
+      <div className="border-border divide-border mt-5 grid grid-cols-1 items-end divide-y border-y py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="pb-3.5 sm:pr-5 sm:pb-0">
+          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+            <span className="bg-primary size-2 rounded-xs" />
+            {t("revenue")}
+          </p>
+          <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
             {formatBillionVnd(finance.revenueBillion)}
           </p>
-          <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-600">
+          <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
             <ArrowUpRight className="size-3.5" />
             {t("vsLastPeriod", { value: finance.revenueGrowth })}
           </p>
         </div>
 
-        <div className="border-border/70 bg-muted/20 rounded-xl border p-3.5">
-          <p className="text-muted-foreground text-xs">{t("cost")}</p>
-          <p className="text-foreground mt-1 text-2xl font-extrabold">
+        <div className="py-3.5 sm:px-5 sm:py-0">
+          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+            <span className="bg-warning/75 size-2 rounded-xs" />
+            {t("cost")}
+          </p>
+          <p className="text-foreground/85 mt-1.5 text-xl font-semibold tracking-tight tabular-nums">
             {formatBillionVnd(finance.costBillion)}
           </p>
-          <p className="text-muted-foreground mt-1 text-xs">
+          <p className="text-muted-foreground mt-1 text-xs tabular-nums">
             {t("percentOfRevenue", { value: finance.costShare })}
           </p>
         </div>
 
-        <div className="border-border/70 bg-muted/20 rounded-xl border p-3.5">
-          <p className="text-muted-foreground text-xs">{t("pnl")}</p>
-          <p className="text-foreground mt-1 text-2xl font-extrabold">
+        <div className="pt-3.5 sm:pt-0 sm:pl-5">
+          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+            <span className="bg-success size-2 rounded-full" />
+            {t("pnl")}
+          </p>
+          <p className="text-primary mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
             {formatBillionVnd(finance.pnlBillion)}
           </p>
-          <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-600">
+          <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
             <ArrowUpRight className="size-3.5" />
             {t("vsLastPeriod", { value: finance.pnlGrowth })}
           </p>
@@ -105,9 +121,16 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
           role="img"
           aria-label={t("title")}
         >
+          <defs>
+            <linearGradient id="pnlAreaWash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--success)" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="var(--success)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
           {gridTicks.map((ratio, idx) => {
             const y = padTop + plotH * (1 - ratio);
-            const tickVal = formatDecimal(yCeiling * ratio);
+            const tickVal = ratio === 0 ? "0" : `${formatDecimal(yCeiling * ratio)}`;
             return (
               <g key={idx}>
                 <line
@@ -117,13 +140,13 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                   y2={y}
                   stroke="currentColor"
                   className="text-border"
-                  strokeDasharray="3 3"
+                  strokeDasharray={ratio === 0 ? undefined : "3 3"}
                 />
                 <text
                   x={padLeft - 8}
-                  y={y + 4}
+                  y={y + 3.5}
                   textAnchor="end"
-                  className="fill-muted-foreground text-[10px]"
+                  className="fill-muted-foreground text-[10px] tabular-nums"
                 >
                   {tickVal}
                 </text>
@@ -131,13 +154,15 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
             );
           })}
 
+          {Boolean(areaPath) && <path d={areaPath} fill="url(#pnlAreaWash)" />}
+
           {finance.monthlySeries.map((item, idx) => {
             const centerX = padLeft + stepX * idx + stepX / 2;
             const barWidth = 14;
             const revY = toY(item.revenue);
-            const revH = padTop + plotH - revY;
+            const revH = baselineY - revY;
             const costY = toY(item.cost);
-            const costH = padTop + plotH - costY;
+            const costH = baselineY - costY;
 
             return (
               <g key={item.label}>
@@ -147,7 +172,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                   width={barWidth}
                   height={Math.max(2, revH)}
                   rx={4}
-                  className="fill-primary"
+                  fill="var(--primary)"
                 />
                 <rect
                   x={centerX + 2}
@@ -155,11 +180,12 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                   width={barWidth}
                   height={Math.max(2, costH)}
                   rx={4}
-                  className="fill-warning/80"
+                  fill="var(--warning)"
+                  fillOpacity={0.72}
                 />
                 <text
                   x={centerX}
-                  y={chartHeight - 8}
+                  y={chartHeight - 7}
                   textAnchor="middle"
                   className="fill-muted-foreground text-[11px] font-medium"
                 >
@@ -169,7 +195,14 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
             );
           })}
 
-          <polyline fill="none" points={polylineAttr} strokeWidth={2.5} className="stroke-brand" />
+          <polyline
+            fill="none"
+            points={polylineAttr}
+            stroke="var(--success)"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
 
           {pnlPoints.map((pt) => (
             <circle
@@ -177,12 +210,13 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
               cx={pt.x}
               cy={pt.y}
               r={4.5}
+              fill="var(--card)"
+              stroke="var(--success)"
               strokeWidth={2}
-              className="fill-card stroke-brand"
             />
           ))}
         </svg>
       </div>
-    </div>
+    </section>
   );
 };

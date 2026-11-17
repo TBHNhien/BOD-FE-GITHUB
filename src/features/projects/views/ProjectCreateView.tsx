@@ -11,11 +11,11 @@ import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectFormFields } from "../components/ProjectFormFields";
-import { PROJECT_STATUS } from "../constants/project.constants";
 import { projectKeys } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { createProject } from "../services/project.service";
 import { buildProjectAutofillValues } from "../utils/project.autofill";
+import { PROJECT_FORM_DEFAULTS } from "../utils/project.form";
 
 export const ProjectCreateView = () => {
   const router = useRouter();
@@ -25,22 +25,7 @@ export const ProjectCreateView = () => {
 
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectSchema),
-    defaultValues: {
-      code: "",
-      name: "",
-      businessUnit: "Product Lab",
-      domain: "Đa ngành B2B",
-      pmName: "",
-      contractValue: 3.5,
-      costBudget: 2.1,
-      manMonths: 24,
-      progress: 0,
-      status: PROJECT_STATUS.ON_TRACK,
-      startDate: "2026-07-01",
-      endDate: "2026-12-31",
-      techStack: "Next.js, TanStack Query, shadcn/ui, MebiOS",
-      description: "",
-    },
+    defaultValues: PROJECT_FORM_DEFAULTS,
   });
 
   const { submitForm, isPending } = useFormAction({
@@ -98,7 +83,6 @@ export const ProjectCreateView = () => {
             e.preventDefault();
             submitForm();
           }}
-          className="border-border bg-card rounded-2xl border p-6 shadow-2xs"
         >
           <ProjectFormFields mode="create" />
         </form>

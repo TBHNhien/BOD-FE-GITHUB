@@ -79,18 +79,18 @@ export const AiAgentListView = () => {
           {items.map((agent) => (
             <div
               key={agent.id}
-              className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-2xs"
+              className="border-border bg-card hover:border-primary/35 flex flex-col justify-between rounded-2xl border p-5 shadow-2xs transition-colors"
             >
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="text-primary flex size-11 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60">
+                    <div className="bg-brand-soft text-primary flex size-11 items-center justify-center rounded-xl">
                       <Bot className="size-5.5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-foreground font-bold">{agent.name}</h3>
-                        <span className="text-muted-foreground font-mono text-[11px]">
+                        <span className="text-muted-foreground font-mono text-xs">
                           {agent.code}
                         </span>
                       </div>
@@ -102,7 +102,7 @@ export const AiAgentListView = () => {
                   </StatusBadge>
                 </div>
 
-                <div className="bg-muted/40 mt-3.5 rounded-xl p-3 text-xs">
+                <div className="border-border/70 mt-3.5 border-t pt-3 text-xs leading-relaxed">
                   <span className="text-foreground font-semibold">{t("personaLabel")} </span>
                   <span className="text-muted-foreground">{agent.persona}</span>
                 </div>
@@ -111,16 +111,16 @@ export const AiAgentListView = () => {
                   {agent.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="border-border bg-background text-foreground inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium"
+                      className="bg-muted text-foreground inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium"
                     >
-                      <Sparkles className="text-brand size-3" />
+                      <Sparkles className="text-primary size-3" />
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs">
+              <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs tabular-nums">
                 <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
                   <Cpu className="text-primary size-3.5" />
                   {agent.protocol}
@@ -133,7 +133,7 @@ export const AiAgentListView = () => {
                   <span>
                     {t("tasksLabel")} <strong>{formatNumber(agent.monthlyTasks)}</strong>
                   </span>
-                  <span className="font-semibold text-emerald-600">
+                  <span className="text-success font-semibold">
                     {t("hoursSaved", { hours: formatNumber(agent.hoursSaved) })}
                   </span>
                 </div>

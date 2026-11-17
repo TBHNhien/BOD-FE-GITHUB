@@ -10,7 +10,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Agent Rules — Mebisoft BOD Dashboard (`bod-dashboard`)
 
-Authoritative coding rules for this repository — every developer and AI agent (Claude Code, Cursor, Codex, Amp, Copilot, Antigravity, Kiro) must follow them. ESLint 9 + Husky enforce the structural subset automatically; rules marked _(ESLint)_ fail the build when violated.
+Authoritative coding rules for this repository — every developer and AI agent (Claude Code, Cursor, Codex, Amp, Copilot, Antigravity, Kiro) must follow them. ESLint 9 + Husky + Impeccable Design Detector enforce the structural and visual subset automatically; rules marked _(ESLint)_ or _(Design Lock)_ fail verification when violated.
+
+## MANDATORY STEP 0 — Strict FE Design System & Token Lock _(READ FIRST)_
+
+Before creating, editing, or styling ANY frontend component, view, layout, or CSS file, **every AI agent MUST first read**:
+
+1. [`docs/architecture/02-design-system-fe.md`](docs/architecture/02-design-system-fe.md) — authoritative Vietnamese specification for every font family, font size, font weight, line-height, letter-spacing (`tracking`), card grid `gap`, internal `padding`/`margin`, `border-radius`, shadow, and Fire-element color token.
+2. [`DESIGN.md`](DESIGN.md) & [`.impeccable/design.json`](.impeccable/design.json) — machine-readable design system enforced by the Impeccable detector.
+3. [`src/shared/components/index.ts`](src/shared/components/index.ts) & [`src/app/globals.css`](src/app/globals.css) — existing shared components and CSS variables.
+
+**Strict Non-Negotiable Mandates:**
+
+- **DO NOT invent new visual values or ad-hoc components.** Agents are strictly forbidden from improvising arbitrary font sizes (`text-[13px]`, `text-[15px]`, `<12px` prose), arbitrary weights/tracking, arbitrary card paddings/margins/gaps, raw hex colors, cold `slate-*`/`gray-*`/`sky-*` classes, nested bordered cards, or duplicate feature-local UI wrappers when `@/shared/components` already covers the pattern. _(Design Lock)_
+- **Reuse 100% of the shared visual grammar** (`Be Vietnam Pro` + `JetBrains Mono` + `tabular-nums`, the 7-step type scale `12px–30px`, `p-6`/`p-5`/`px-5 py-4` card paddings, `gap-5`/`gap-4` card grids, `space-y-7`/`space-y-6` vertical cadence, `rounded-2xl` cards, and `rounded-full` macOS shell capsules).
+- **Single narrow exception:** Custom layout or component styling is permitted **ONLY** when a screen has a genuinely distinct domain requirement that no shared component or standard layout pattern covers (e.g., a specialized data visualization or custom interactive canvas) — and even then, it MUST still consume the exact typography, spacing, radius, and color tokens from `globals.css` and `02-design-system-fe.md`.
 
 Path alias: `@/` = `src/`.
 
@@ -65,6 +79,12 @@ Import paths:
 - Policy codes `<Resource>.<Action>` are strongly typed via `POLICY_CATALOG` (`@/shared/config/policies`). Never gate by role name.
 - Enforce at all three UI layers: Sidebar menu (`APP_NAVIGATION` using `Menu.*`), Route (`<PolicyGuard>`), and mutating CTAs (`<Can>` / `usePermissions`, registered in `CTA_GATED_POLICIES`).
 - **Detail = Update form**: Clicking a record opens its pre-filled update form directly (`/projects/[id]`). Users with `Read` but without `Update` still open the detail view in **read-only mode** (`useForm({ disabled: !canUpdate })` + hide Save button).
+
+## Brand Identity, Headings & Anti-Truncation
+
+- **Never truncate logos, taglines, or titles**: Brand logos (`BrandMark`), brand taglines/subtitles (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả` / `Transparent • Professional • Effective`), navigation labels, KPI card titles, and page/section headings (`h1`–`h4`) MUST NEVER use `truncate`, `text-ellipsis`, `line-clamp-1`, or clipping `overflow-hidden`.
+- Size containers (such as `AppSidebar` and mobile navigation drawers) wide enough to render the complete Vietnamese and English brand identity on a single clean line at default zoom, and allow natural multi-line wrapping (`leading-snug`, `text-wrap: balance`) at narrow viewports or high zoom levels instead of cutting off characters with `...`.
+- **Global Notification Bell across all screens**: The executive notification control (`NotificationBell` in `@/shared/components`) MUST persist across every authenticated screen — mounted automatically inside `<Page>` (desktop `>=1024px`) and `MobileTopbar` (`<1024px`). Never hardcode a page-local notification button on one screen while omitting it on others.
 
 ## Internationalization (`next-intl`) & Vietnamese Quality
 

@@ -95,6 +95,8 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     contractValue: Number(body.contractValue ?? existing.contractValue),
     costBudget: Number(body.costBudget ?? existing.costBudget),
     manMonths: Number(body.manMonths ?? existing.manMonths),
+    headcount: Number(body.headcount ?? existing.headcount),
+    actualCost: Number(body.actualCost ?? existing.actualCost),
     progress: Number(body.progress ?? existing.progress),
     updatedAt: new Date().toISOString().slice(0, 10),
   };

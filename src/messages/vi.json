@@ -39,12 +39,16 @@
     "language": "Ngôn ngữ",
     "vi": "Tiếng Việt",
     "en": "English",
+    "theme": "Giao diện",
+    "lightMode": "Chế độ sáng",
+    "darkMode": "Chế độ tối",
     "logout": "Đăng xuất",
     "switchRoleDemo": "Đổi quyền Demo",
     "roleBod": "Ban điều hành (Toàn quyền)",
     "roleViewer": "Chuyên viên (Chỉ xem - Read-only)"
   },
   "nav": {
+    "sectionOperations": "ĐIỀU HÀNH",
     "overview": "Tổng quan",
     "projects": "Dự án",
     "products": "Sản phẩm",
@@ -53,7 +57,19 @@
     "systemStable": "Hệ thống ổn định",
     "uptimeWindow": "Uptime trong 30 ngày",
     "userRole": "Ban điều hành",
-    "viewerRole": "Chuyên viên phân tích"
+    "viewerRole": "Chuyên viên phân tích",
+    "collapseSidebar": "Thu gọn thanh bên",
+    "expandSidebar": "Mở rộng thanh bên",
+    "hideSidebar": "Ẩn thanh bên",
+    "showSidebar": "Hiện thanh bên"
+  },
+  "notifications": {
+    "title": "Thông báo điều hành",
+    "titleWithUnread": "Thông báo ({count} chưa đọc)",
+    "markAllRead": "Đánh dấu đã đọc",
+    "tabAll": "Tất cả ({count})",
+    "tabUnread": "Chưa đọc ({count})",
+    "emptyUnread": "Bạn đã xem hết tất cả thông báo chưa đọc."
   },
   "auth": {
     "title": "Đăng nhập Mebisoft OS",
@@ -149,12 +165,26 @@
       "milestones": "Lịch sử nghiệm thu"
     },
     "financeSummary": {
-      "revenue": "Giá trị hợp đồng (Doanh thu)",
-      "costBudget": "Ngân sách chi phí dự kiến",
-      "pnl": "Lợi nhuận dự án (PnL)",
-      "margin": "Biên lợi nhuận: {value}%",
-      "effortRate": "Định mức nguồn lực",
-      "costPerManMonth": "~{value} triệu / man-month"
+      "revenue": "Doanh thu",
+      "pnl": "Lợi nhuận (PnL)",
+      "margin": "Biên lợi nhuận kế hoạch: {value}%",
+      "revenueNote": "Giá trị hợp đồng",
+      "cost": "Chi phí dự toán",
+      "costActualNote": "Thực tế {value} · {percent}% dự toán",
+      "timeline": "Thời gian triển khai",
+      "timelineValue": "{months} tháng",
+      "timelineRange": "{from} → {to}",
+      "pnlForecast": "Dự báo khi hoàn thành: {value}",
+      "resources": "Nguồn lực",
+      "resourcesValue": "{headcount} nhân sự",
+      "resourcesNote": "{manMonths} MM · ≈ {cost} triệu / MM",
+      "burnTitle": "Tốc độ giải ngân chi phí",
+      "burnProgress": "Tiến độ",
+      "burnCost": "Chi phí đã dùng",
+      "burnWarning": "Chi phí đã dùng {cost}% dự toán trong khi tiến độ mới {progress}% — nguy cơ vượt ngân sách.",
+      "burnOk": "Tốc độ giải ngân chi phí đang khớp tiến độ.",
+      "previewPnl": "PnL kế hoạch",
+      "previewCostUsed": "Đã chi"
     },
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
@@ -170,15 +200,27 @@
       "businessUnit": "Đơn vị phụ trách (BU)",
       "domain": "Lĩnh vực triển khai",
       "pmName": "Giám đốc dự án (PM)",
-      "contractValue": "Giá trị hợp đồng (tỷ VNĐ)",
-      "costBudget": "Ngân sách chi phí (tỷ VNĐ)",
-      "manMonths": "Nguồn lực (Man-month)",
+      "contractValue": "Doanh thu hợp đồng (tỷ VNĐ)",
+      "costBudget": "Chi phí dự toán (tỷ VNĐ)",
+      "manMonths": "Tổng công (man-month)",
       "progress": "Tiến độ hoàn thành (%)",
       "status": "Trạng thái vận hành",
       "startDate": "Ngày khởi động",
       "endDate": "Ngày nghiệm thu dự kiến",
-      "techStack": "Kiến trúc & Tech stack",
-      "description": "Mục tiêu & phạm vi chuyển đổi SaaS"
+      "techStack": "Công nghệ (tech stack)",
+      "actualCost": "Chi phí thực tế luỹ kế (tỷ VNĐ)",
+      "headcount": "Số nhân sự",
+      "architecture": "Kiến trúc hệ thống",
+      "objective": "Mục tiêu dự án",
+      "usage": "Công dụng / giá trị mang lại",
+      "reusableAssets": "Tài sản tái sử dụng",
+      "lessonsLearned": "Kinh nghiệm & bài học",
+      "project": "Dự án",
+      "revenuePnl": "Doanh thu / PnL",
+      "resources": "Nhân lực",
+      "timeline": "Thời gian triển khai",
+      "pmShort": "PM",
+      "progressShort": "Tiến độ"
     },
     "status": {
       "on_track": "Đúng tiến độ",
@@ -193,6 +235,42 @@
       "minValue": "Giá trị tối thiểu (tỷ)",
       "startFrom": "Từ ngày",
       "startTo": "Đến ngày"
+    },
+    "architecture": {
+      "modular_monolith": "Modular Monolith",
+      "microservices": "Microservices",
+      "multi_tenant_saas": "SaaS đa tenant",
+      "event_driven": "Event-driven / IoT",
+      "data_platform": "Nền tảng dữ liệu",
+      "ai_agent_platform": "Nền tảng AI Agent"
+    },
+    "sections": {
+      "generalTitle": "Thông tin chung",
+      "generalDescription": "Định danh, đơn vị phụ trách và tình trạng triển khai.",
+      "profileTitle": "Thông tin dự án",
+      "profileDescription": "Kỹ thuật, mục tiêu – công dụng và nguồn lực man-month.",
+      "groupTech": "Kỹ thuật",
+      "groupGoal": "Mục tiêu & công dụng",
+      "groupPeople": "Nguồn lực",
+      "financeTitle": "Tài chính dự án",
+      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
+      "assetsTitle": "Tài sản & kinh nghiệm cho SaaS",
+      "assetsDescription": "Module, quy trình và bài học đóng gói được từ dự án — tiền đề phát triển sản phẩm SaaS."
+    },
+    "hints": {
+      "manMonthsSuggest": "Gợi ý: {headcount} nhân sự × {months} tháng ≈ {value} MM",
+      "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
+      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
+      "reusableAssetsPlaceholder": "VD: Engine phân quyền đa tenant",
+      "reusableAssetsHelper": "Nhấn Enter để thêm từng tài sản; Backspace để xoá tài sản cuối.",
+      "lessonsPlaceholder": "Điều gì làm tốt, điều gì cần tránh khi triển khai dự án sau?",
+      "noAssets": "Chưa ghi nhận tài sản"
+    },
+    "listMeta": {
+      "headcount": "{value} nhân sự",
+      "manMonths": "{value} MM",
+      "duration": "{value} tháng",
+      "pnl": "PnL {value}"
     }
   },
   "products": {

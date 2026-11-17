@@ -40,12 +40,12 @@ export const PartnerListView = () => {
           {items.map((ptn) => (
             <div
               key={ptn.id}
-              className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-2xs"
+              className="border-border bg-card hover:border-primary/35 flex flex-col justify-between rounded-2xl border p-5 shadow-2xs transition-colors"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="bg-muted text-primary flex size-11 items-center justify-center rounded-xl text-sm font-extrabold">
+                    <div className="bg-brand-soft text-primary flex size-11 items-center justify-center rounded-xl text-sm font-extrabold">
                       {ptn.shortTag}
                     </div>
                     <div>
@@ -78,7 +78,7 @@ export const PartnerListView = () => {
                   <Network className="text-primary size-3.5" />
                   {t("ecosystemLink")}
                 </span>
-                <span className="text-primary rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold dark:bg-emerald-950/60">
+                <span className="bg-brand-soft text-accent-foreground rounded-full px-2.5 py-0.5 font-semibold tabular-nums">
                   {t("projectsCount", { count: ptn.connectedProjects })}
                 </span>
               </div>

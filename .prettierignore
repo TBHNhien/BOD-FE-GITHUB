@@ -1,5 +1,9 @@
 dist
 node_modules
 .next
+.agent
+.cursor
+.github
+.impeccable
 package.json
 pnpm-lock.yaml

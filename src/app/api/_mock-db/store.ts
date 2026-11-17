@@ -1,11 +1,24 @@
-import { INITIAL_AI_AGENTS, INITIAL_PARTNERS, INITIAL_PRODUCTS, INITIAL_PROJECTS } from "./seeds";
-import type { MockAiAgent, MockPartner, MockProjectRecord, MockSaasProduct } from "./types";
+import {
+  INITIAL_AI_AGENTS,
+  INITIAL_NOTIFICATIONS,
+  INITIAL_PARTNERS,
+  INITIAL_PRODUCTS,
+  INITIAL_PROJECTS,
+} from "./seeds";
+import type {
+  MockAiAgent,
+  MockNotification,
+  MockPartner,
+  MockProjectRecord,
+  MockSaasProduct,
+} from "./types";
 
 interface MockDbShape {
   projects: MockProjectRecord[];
   products: MockSaasProduct[];
   aiAgents: MockAiAgent[];
   partners: MockPartner[];
+  notifications: MockNotification[];
 }
 
 const globalForMockDb = globalThis as unknown as {
@@ -19,7 +32,10 @@ export const getMockDb = (): MockDbShape => {
       products: structuredClone(INITIAL_PRODUCTS),
       aiAgents: structuredClone(INITIAL_AI_AGENTS),
       partners: structuredClone(INITIAL_PARTNERS),
+      notifications: structuredClone(INITIAL_NOTIFICATIONS),
     };
+  } else if (!globalForMockDb.__mebiMockDb.notifications) {
+    globalForMockDb.__mebiMockDb.notifications = structuredClone(INITIAL_NOTIFICATIONS);
   }
   return globalForMockDb.__mebiMockDb;
 };

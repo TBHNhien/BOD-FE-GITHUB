@@ -155,7 +155,16 @@ const eslintConfig = defineConfig([
     },
   },
   ...featureIsolationConfigs,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    ".agent/**",
+    ".cursor/**",
+    ".github/**",
+    ".impeccable/**",
+  ]),
 ]);
 
 export default eslintConfig;

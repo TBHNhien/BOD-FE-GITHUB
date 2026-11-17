@@ -21,12 +21,13 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { ProjectFinanceTab, ProjectMilestonesTab } from "../components/ProjectExtraTabs";
+import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
+import { ProjectMilestonesTab } from "../components/ProjectMilestonesTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
-import { PROJECT_STATUS } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { updateProject } from "../services/project.service";
+import { PROJECT_FORM_DEFAULTS, toProjectFormValues } from "../utils/project.form";
 
 const DETAIL_TABS = ["info", "finance", "milestones"] as const;
 
@@ -53,42 +54,12 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectSchema),
     disabled: !canUpdate,
-    defaultValues: {
-      code: "",
-      name: "",
-      businessUnit: "Product Lab",
-      domain: "Đa ngành B2B",
-      pmName: "",
-      contractValue: 0,
-      costBudget: 0,
-      manMonths: 1,
-      progress: 0,
-      status: PROJECT_STATUS.ON_TRACK,
-      startDate: "",
-      endDate: "",
-      techStack: "",
-      description: "",
-    },
+    defaultValues: PROJECT_FORM_DEFAULTS,
   });
 
   useEffect(() => {
     if (query.data) {
-      form.reset({
-        code: query.data.code,
-        name: query.data.name,
-        businessUnit: query.data.businessUnit,
-        domain: query.data.domain,
-        pmName: query.data.pmName,
-        contractValue: query.data.contractValue,
-        costBudget: query.data.costBudget,
-        manMonths: query.data.manMonths,
-        progress: query.data.progress,
-        status: query.data.status,
-        startDate: query.data.startDate,
-        endDate: query.data.endDate,
-        techStack: query.data.techStack,
-        description: query.data.description,
-      });
+      form.reset(toProjectFormValues(query.data));
     }
   }, [form, query.data]);
 
@@ -171,7 +142,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                     e.preventDefault();
                     if (canUpdate) submitForm();
                   }}
-                  className="border-border bg-card rounded-2xl border p-6 shadow-2xs"
                 >
                   <ProjectFormFields mode="edit" />
                 </form>

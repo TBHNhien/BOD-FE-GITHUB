@@ -31,6 +31,7 @@ export const useProjectListController = () => {
   const tProjects = useTranslations("projects");
   const tFields = useTranslations("projects.fields");
   const tStatus = useTranslations("projects.status");
+  const tMeta = useTranslations("projects.listMeta");
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
@@ -109,6 +110,7 @@ export const useProjectListController = () => {
       buildProjectColumns({
         tFields: (k) => tFields(k as "code"),
         tStatus: (st) => tStatus(st),
+        tMeta: (key, values) => tMeta(key, values),
         canDelete: can("Project.Delete"),
         onEdit: (record) => router.push(PATHS.PROJECTS.DETAIL(record.id)),
         onDelete: (record) => {
@@ -122,7 +124,7 @@ export const useProjectListController = () => {
           });
         },
       }),
-    [can, confirmDestructive, queryClient, router, tFields, tProjects, tStatus],
+    [can, confirmDestructive, queryClient, router, tFields, tMeta, tProjects, tStatus],
   );
 
   const handleQuickStatusChange = useCallback(

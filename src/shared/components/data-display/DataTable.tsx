@@ -54,14 +54,26 @@ export const DataTable = <TData extends RowData>({
           {table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
+              tabIndex={onRowClick ? 0 : undefined}
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+              onKeyDown={
+                onRowClick
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onRowClick(row.original);
+                      }
+                    }
+                  : undefined
+              }
               className={cn(
                 "transition-colors",
-                Boolean(onRowClick) && "hover:bg-muted/50 cursor-pointer",
+                Boolean(onRowClick) &&
+                  "hover:bg-muted/50 focus-visible:bg-muted/60 cursor-pointer outline-none",
               )}
             >
               {row.getAllCells().map((cell) => (
-                <TableCell key={cell.id} className="px-4 py-3.5 text-sm">
+                <TableCell key={cell.id} className="px-4 py-3.5 text-sm tabular-nums">
                   <table.FlexRender cell={cell} />
                 </TableCell>
               ))}

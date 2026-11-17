@@ -21,15 +21,27 @@ export const FilterInput = ({
   onChange,
   containerClassName,
   className,
+  type,
   ...rest
-}: FilterInputProps) => (
-  <div className={cn("space-y-1.5", containerClassName)}>
-    {Boolean(label) && <Label className="text-muted-foreground text-xs font-medium">{label}</Label>}
-    <Input
-      {...rest}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={cn("bg-background h-9", className)}
-    />
-  </div>
-);
+}: FilterInputProps) => {
+  const hasLabel = Boolean(label);
+  const isNumericOrDate = type === "number" || type === "date";
+
+  return (
+    <div className={cn(hasLabel ? "space-y-2" : undefined, containerClassName)}>
+      {hasLabel && <Label className="text-foreground text-xs font-semibold">{label}</Label>}
+      <Input
+        {...rest}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={cn(
+          "hover:border-foreground/25",
+          hasLabel ? "bg-background/70 focus-visible:bg-card h-10" : "bg-background h-9",
+          isNumericOrDate && "tabular-nums",
+          className,
+        )}
+      />
+    </div>
+  );
+};

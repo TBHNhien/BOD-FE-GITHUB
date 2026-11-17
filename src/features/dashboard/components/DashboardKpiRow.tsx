@@ -2,7 +2,6 @@
 
 import { Bot, FolderKanban, Handshake, Package } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { StatusBadge } from "@/shared/components";
 import { formatNumber } from "@/shared/utils/format.utils";
 import type { DashboardOverviewData } from "../types/dashboard.type";
 
@@ -45,27 +44,31 @@ export const DashboardKpiRow = ({ kpis }: DashboardKpiRowProps) => {
       {items.map((item) => {
         const Icon = item.icon;
         return (
-          <div
+          <article
             key={item.key}
-            className="border-border bg-card flex items-start gap-3.5 rounded-2xl border p-5 shadow-2xs transition-shadow hover:shadow-sm"
+            className="border-border bg-card hover:border-primary/30 flex items-start gap-3.5 rounded-2xl border px-5 py-4 shadow-2xs transition-colors duration-150"
           >
-            <div className="bg-brand-soft text-brand flex size-12 shrink-0 items-center justify-center rounded-xl">
-              <Icon className="size-5.5" />
+            <div className="bg-brand-soft text-primary mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full">
+              <Icon className="size-4.5" />
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-muted-foreground truncate text-xs font-medium">{item.label}</p>
-                <StatusBadge tone="success" className="px-2 py-0 text-[11px]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-muted-foreground text-xs leading-snug font-medium">
+                  {item.label}
+                </p>
+                <span className="text-success shrink-0 text-xs font-semibold tabular-nums">
                   {item.metric.badge}
-                </StatusBadge>
+                </span>
               </div>
-              <div className="text-foreground mt-1 text-3xl font-extrabold tracking-tight">
+              <div className="text-foreground mt-1 text-2xl font-bold tracking-tight tabular-nums">
                 {formatNumber(item.metric.value)}
               </div>
-              <p className="text-muted-foreground mt-1 truncate text-xs">{item.metric.subtext}</p>
+              <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
+                {item.metric.subtext}
+              </p>
             </div>
-          </div>
+          </article>
         );
       })}
     </div>
