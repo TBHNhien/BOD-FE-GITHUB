@@ -1,0 +1,232 @@
+{
+  "common": {
+    "brandSubtitle": "Transparent • Professional • Effective",
+    "searchPlaceholder": "Quick search by code or name...",
+    "filter": "Filters",
+    "filterWithCount": "Filters ({count})",
+    "clearFilter": "Clear all",
+    "applyFilter": "Apply",
+    "create": "Create new",
+    "save": "Save changes",
+    "createSubmit": "Create",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Go back",
+    "edit": "Edit",
+    "delete": "Delete",
+    "retry": "Retry",
+    "autofill": "Quick Fill (Local)",
+    "exportExcel": "Export report",
+    "exportPreparing": "Preparing project portfolio export...",
+    "loading": "Loading data...",
+    "emptyTitle": "No records found",
+    "emptyDescription": "No items match your current search or filter criteria.",
+    "errorTitle": "Unable to load data",
+    "errorDescription": "An error occurred while reaching the server. Please try again.",
+    "forbiddenTitle": "Access Denied",
+    "forbiddenDescription": "Your account does not have permission to view this resource. Please contact your administrator.",
+    "confirmDeleteTitle": "Confirm deletion",
+    "confirmDeleteDescription": "This action cannot be undone. Are you sure you want to proceed?",
+    "confirmOk": "Delete permanently",
+    "readOnlyBanner": "Read-only mode — Your account has view permission only and cannot modify this record.",
+    "showingRange": "Showing {from}–{to} of {total} records",
+    "rowsPerPage": "{size} / page",
+    "previous": "Previous",
+    "next": "Next",
+    "all": "All",
+    "viewTable": "Table",
+    "viewKanban": "Kanban",
+    "language": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "logout": "Sign out",
+    "switchRoleDemo": "Switch Demo Role",
+    "roleBod": "Executive Board (Full Access)",
+    "roleViewer": "Analyst (Read-only)"
+  },
+  "nav": {
+    "overview": "Overview",
+    "projects": "Projects",
+    "products": "SaaS Products",
+    "aiAgents": "AI Agents",
+    "partners": "Partners",
+    "systemStable": "System Operational",
+    "uptimeWindow": "30-day uptime",
+    "userRole": "Executive Board",
+    "viewerRole": "Business Analyst"
+  },
+  "auth": {
+    "title": "Sign in to Mebisoft OS",
+    "subtitle": "Enterprise SaaS portfolio & autonomous AI Agent orchestration platform",
+    "email": "Work email",
+    "password": "Password",
+    "loginButton": "Sign in",
+    "demoHint": "Executive demo credentials are pre-filled (session stored in HttpOnly Cookie).",
+    "loginSuccess": "Signed in successfully!",
+    "logoutSuccess": "Signed out successfully."
+  },
+  "dashboard": {
+    "title": "Executive Operations Report",
+    "subtitle": "Operational performance summary through 30/06/2026",
+    "periodMonth": "Month",
+    "periodQuarter": "Quarter",
+    "periodYear": "Year",
+    "kpi": {
+      "activeProjects": "Active Projects",
+      "saasProducts": "SaaS Products",
+      "activeAgents": "Active AI Agents",
+      "ecosystemPartners": "Ecosystem Partners"
+    },
+    "finance": {
+      "title": "Financial Performance",
+      "subtitle": "Monthly revenue, cost, and net profit (PnL)",
+      "revenue": "Revenue",
+      "cost": "Cost",
+      "pnl": "PnL",
+      "vsLastPeriod": "{value} vs prior period",
+      "percentOfRevenue": "{value} of revenue"
+    },
+    "margin": {
+      "title": "Profit Margin",
+      "subtitle": "Actual vs annual target",
+      "netMargin": "Net margin",
+      "annualTarget": "Annual target",
+      "exceededPoints": "+{points} pts above target",
+      "grossProfit": "Gross profit",
+      "operatingCost": "Operating cost",
+      "netProfit": "Net profit"
+    },
+    "portfolio": {
+      "title": "Priority Project Portfolio",
+      "subtitle": "Top 4 high-value strategic initiatives",
+      "viewAll": "View all {count} projects",
+      "colProject": "PROJECT / UNIT",
+      "colValue": "VALUE",
+      "colProgress": "PROGRESS",
+      "colStatus": "STATUS",
+      "totalPipeline": "Total pipeline",
+      "acceptedValue": "Accepted value",
+      "risksPending": "Pending risks"
+    },
+    "productPerf": {
+      "title": "Product Performance",
+      "subtitle": "ARR & customer growth",
+      "customersCount": "{count} customers"
+    },
+    "agentLive": {
+      "title": "AI Agents",
+      "subtitle": "Monthly orchestration efficiency",
+      "completionRate": "Completion rate",
+      "running": "Running",
+      "training": "Training",
+      "needsAttention": "Needs action",
+      "tasksProcessed": "{count} tasks processed",
+      "hoursSaved": "{hours} hours saved"
+    },
+    "topPartners": {
+      "title": "Featured Partners",
+      "subtitle": "{count} connected organizations",
+      "manage": "Manage",
+      "projectsCount": "{count} projects",
+      "coverageTitle": "Ecosystem Coverage",
+      "coverageIndustries": "{current} / {total} target industries",
+      "coverageGrowth": "+2 new industries YTD"
+    }
+  },
+  "projects": {
+    "title": "Project Portfolio",
+    "subtitle": "Standardize project deliveries into reusable SaaS product assets",
+    "createTitle": "Create New Project",
+    "detailTitle": "Update Project: {code}",
+    "createButton": "New project",
+    "createdSuccess": "Project created successfully!",
+    "updatedSuccess": "Project updated successfully!",
+    "deletedSuccess": "Project removed from portfolio.",
+    "progressLabel": "Progress: {progress}%",
+    "tabs": {
+      "info": "General Info",
+      "finance": "Finance & PnL",
+      "milestones": "Acceptance History"
+    },
+    "financeSummary": {
+      "revenue": "Contract Value (Revenue)",
+      "costBudget": "Estimated Cost Budget",
+      "pnl": "Project Profit (PnL)",
+      "margin": "Profit margin: {value}%",
+      "effortRate": "Resource Allocation",
+      "costPerManMonth": "~{value}M / man-month"
+    },
+    "milestonesSummary": {
+      "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
+      "step2": "MVP Delivery & MebiOS Agent Integration",
+      "step3": "Final Acceptance & SaaS Product Asset Packaging",
+      "timelineLabel": "Target date: {date}",
+      "done": "Completed",
+      "inProgress": "In progress"
+    },
+    "fields": {
+      "code": "Project code",
+      "name": "Project name",
+      "businessUnit": "Business Unit (BU)",
+      "domain": "Industry domain",
+      "pmName": "Project Manager (PM)",
+      "contractValue": "Contract value (B VND)",
+      "costBudget": "Cost budget (B VND)",
+      "manMonths": "Effort (Man-months)",
+      "progress": "Completion (%)",
+      "status": "Operational status",
+      "startDate": "Start date",
+      "endDate": "Target acceptance date",
+      "techStack": "Architecture & Tech stack",
+      "description": "Objectives & SaaS standardization scope"
+    },
+    "status": {
+      "on_track": "On track",
+      "watching": "Needs attention",
+      "almost_done": "Near completion",
+      "completed": "Accepted"
+    },
+    "filters": {
+      "status": "Status",
+      "businessUnit": "Business Unit",
+      "domain": "Domain",
+      "minValue": "Min value (B VND)",
+      "startFrom": "Start from",
+      "startTo": "Start to"
+    }
+  },
+  "products": {
+    "title": "SaaS Product Portfolio",
+    "subtitle": "Standardized multi-tenant SaaS products across Common & Application layers",
+    "layerPlaceholder": "Architecture layer",
+    "layerCommon": "Common Layer (Platform)",
+    "layerApplication": "Application Layer (Domain)",
+    "tenantsUnit": "tenants",
+    "coreInfra": "Core Infra"
+  },
+  "aiAgents": {
+    "title": "AI Agent Orchestration (MebiOS)",
+    "subtitle": "Manage agent personas, skills, knowledge bases, and cross-org protocols",
+    "protocolPlaceholder": "MebiOS Protocol",
+    "protocolOrgToOrg": "Org-to-Org (Cross-Enterprise)",
+    "protocolCloudIot": "Cloud-IoT (Factory)",
+    "personaLabel": "Persona:",
+    "completionLabel": "Completion:",
+    "tasksLabel": "Tasks:",
+    "hoursSaved": "-{hours} hrs",
+    "status": {
+      "running": "LIVE • Running",
+      "training": "Training",
+      "attention": "Needs attention"
+    }
+  },
+  "partners": {
+    "title": "Partner Ecosystem",
+    "subtitle": "Enterprise network connected via MebiOS autonomous orchestration",
+    "industryLabel": "Industry:",
+    "ecosystemLink": "Ecosystem link",
+    "projectsCount": "{count} projects",
+    "mebiOsConnected": "MebiOS Org-to-Org",
+    "standard": "Standard"
+  }
+}

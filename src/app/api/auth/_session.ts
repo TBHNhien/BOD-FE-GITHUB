@@ -1,0 +1,55 @@
+import type { AuthUser, DemoRoleKey } from "@/shared/auth/auth.types";
+import type { PolicyCode } from "@/shared/config/policies";
+
+const VIEWER_POLICIES: PolicyCode[] = [
+  "Menu.Dashboard",
+  "Menu.Project",
+  "Menu.Product",
+  "Menu.AiAgent",
+  "Menu.Partner",
+  "Dashboard.Read",
+  "Project.ReadAll",
+  "Project.Read",
+  "Product.ReadAll",
+  "Product.Read",
+  "AiAgent.ReadAll",
+  "AiAgent.Read",
+  "Partner.ReadAll",
+  "Partner.Read",
+];
+
+const BOD_POLICIES: PolicyCode[] = [
+  ...VIEWER_POLICIES,
+  "Project.Create",
+  "Project.Update",
+  "Project.Delete",
+  "Project.Export",
+  "Product.Update",
+  "AiAgent.Update",
+  "Partner.Create",
+  "Partner.Update",
+];
+
+export const buildDemoUser = (roleKey: DemoRoleKey): AuthUser => {
+  if (roleKey === "viewer") {
+    return {
+      id: "usr-02",
+      fullName: "Nguyễn Minh Khoa",
+      initials: "MK",
+      email: "khoa.nguyen@mebisoft.vn",
+      roleKey: "viewer",
+      isSuperAdmin: false,
+      allowedPolicyCodes: VIEWER_POLICIES,
+    };
+  }
+
+  return {
+    id: "usr-01",
+    fullName: "Trương Ngọc Thịnh",
+    initials: "TT",
+    email: "thinh.truong@mebisoft.vn",
+    roleKey: "bod",
+    isSuperAdmin: true,
+    allowedPolicyCodes: BOD_POLICIES,
+  };
+};

@@ -1,0 +1,6 @@
+---
+description: Authoritative project coding rules for Mebisoft BOD Dashboard (bod-dashboard)
+alwaysApply: true
+---
+
+Read and strictly follow `AGENTS.md` at the repository root for all architecture, UI component reuse, form validation, TanStack Query, Zustand, URL state (`nuqs`), Policy RBAC, and ESLint rules.

@@ -1,102 +1,37 @@
-import { siteConfig } from '@/config/site'
-import { LoadingProvider } from '@/context/LoadingContext'
-import { cn } from '@/lib/utils'
-import '@/styles/globals.css'
-import '@cyntler/react-doc-viewer/dist/index.css'
-import 'leaflet/dist/leaflet.css'
-import type { Metadata } from 'next'
-import { CookiesProvider } from 'next-client-cookies/server'
-import { NextIntlClientProvider } from 'next-intl'
-import { getLocale, getMessages } from 'next-intl/server'
-import NextTopLoader from 'nextjs-toploader'
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
-import Providers from './providers'
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { AppProviders } from "./_providers/AppProviders";
+import "./globals.css";
 
-import CookieScript from '@/components/cookieConsent/CookieScript'
-
-import CookieConsent from '@/components/cookieConsent/CookieConsent'
-import _document from '@/components/document/document'
-import { ToastProvider } from '@/components/toast/ToastProvider'
-
-
-interface RootLayoutProps {
-  children: React.ReactNode
-}
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url.base),
-  title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: [
-    {
-      name: siteConfig.author,
-      url: siteConfig.url.author,
-    },
-  ],
-  creator: siteConfig.author,
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url.base,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
-  },
-  icons: {
-    icon: '/ico_windfarm.svg',
-  },
-}
+  title: "Mebisoft OS — Quản trị Sản phẩm SaaS & Điều phối AI Agent",
+  description:
+    "Hệ thống Báo cáo Điều hành BOD, Quản lý Dự án, Danh mục Sản phẩm SaaS và Điều phối AI Agent trên nền tảng MebiOS.",
+};
+
 export default async function RootLayout({
   children,
-}: RootLayoutProps) {
-  const locale = await getLocale()
-  const messages = await getMessages({ locale })
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head />
-      {/* Browser extensions such as ColorZilla add body attributes before hydration. */}
-      <body
-        suppressHydrationWarning
-        className={cn(`min-h-screen bg-background font-poppins antialiased`)}
-      >
-        <ToastContainer />
-        <NextIntlClientProvider messages={messages} locale={locale} key={locale}>
-          <LoadingProvider>
-            <NextTopLoader color="#9CEE69" height={4} />
-            <Providers>
-              <CookiesProvider>
-                {/* <AppWatcher /> */}
-                {/* <AuthManager /> */}
-                <ToastProvider />
-                <CookieScript />
-                <CookieConsent />
-                {children}
-              </CookiesProvider>
-            </Providers>
-          </LoadingProvider>
+    <html lang={locale} suppressHydrationWarning className={inter.variable}>
+      <body className="bg-background text-foreground min-h-dvh font-sans antialiased">
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <AppProviders>{children}</AppProviders>
         </NextIntlClientProvider>
-        <_document />
       </body>
     </html>
-  )
+  );
 }

@@ -1,0 +1,43 @@
+export const POLICY_CATALOG = {
+  Menu: ["Dashboard", "Project", "Product", "AiAgent", "Partner"] as const,
+  Dashboard: ["Read"] as const,
+  Project: ["ReadAll", "Read", "Create", "Update", "Delete", "Export"] as const,
+  Product: ["ReadAll", "Read", "Update"] as const,
+  AiAgent: ["ReadAll", "Read", "Update"] as const,
+  Partner: ["ReadAll", "Read", "Create", "Update"] as const,
+} as const;
+
+export type PolicyResource = keyof typeof POLICY_CATALOG;
+
+export type PolicyCode = {
+  [R in PolicyResource]: `${R}.${(typeof POLICY_CATALOG)[R][number]}`;
+}[PolicyResource];
+
+export const MENU_POLICY_KEYS = {
+  DASHBOARD: "Menu.Dashboard",
+  PROJECT: "Menu.Project",
+  PRODUCT: "Menu.Product",
+  AI_AGENT: "Menu.AiAgent",
+  PARTNER: "Menu.Partner",
+} as const satisfies Record<string, Extract<PolicyCode, `Menu.${string}`>>;
+
+export type MenuPolicyCode = (typeof MENU_POLICY_KEYS)[keyof typeof MENU_POLICY_KEYS];
+
+export const menuPolicies = (key: MenuPolicyCode): PolicyCode[] => [key];
+
+export const buildPolicy = <R extends PolicyResource, A extends (typeof POLICY_CATALOG)[R][number]>(
+  resource: R,
+  action: A,
+): `${R}.${A}` => `${resource}.${action}`;
+
+export const readPolicies = (resource: Exclude<PolicyResource, "Menu">): PolicyCode[] => {
+  const actions = POLICY_CATALOG[resource] as readonly string[];
+  const result: PolicyCode[] = [];
+  if (actions.includes("ReadAll")) {
+    result.push(`${resource}.ReadAll` as PolicyCode);
+  }
+  if (actions.includes("Read")) {
+    result.push(`${resource}.Read` as PolicyCode);
+  }
+  return result;
+};

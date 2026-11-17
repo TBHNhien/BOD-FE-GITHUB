@@ -1,5 +1,0 @@
-const FETCH_HEADER = 'FETCH_HEADER';
-
-export {
-    FETCH_HEADER
-}

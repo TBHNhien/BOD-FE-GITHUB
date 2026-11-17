@@ -1,12 +1,17 @@
-import { getRequestConfig } from 'next-intl/server'
-
-import { getCurrentLocale } from '@/services/locale'
+import { cookies } from "next/headers";
+import { getRequestConfig } from "next-intl/server";
+import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME } from "./config";
 
 export default getRequestConfig(async () => {
-  const locale = await getCurrentLocale()
+  const cookieStore = await cookies();
+  const rawLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
+  const locale = isAppLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+
+  const messagesModule =
+    locale === "en" ? await import("../messages/en.json") : await import("../messages/vi.json");
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
-  }
-})
+    messages: messagesModule.default,
+  };
+});

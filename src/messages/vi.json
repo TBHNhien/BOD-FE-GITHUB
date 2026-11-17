@@ -1,0 +1,232 @@
+{
+  "common": {
+    "brandSubtitle": "Minh Bạch • Chuyên Nghiệp • Hiệu Quả",
+    "searchPlaceholder": "Tìm kiếm nhanh theo mã hoặc tên...",
+    "filter": "Bộ lọc",
+    "filterWithCount": "Bộ lọc ({count})",
+    "clearFilter": "Xoá lọc",
+    "applyFilter": "Áp dụng",
+    "create": "Thêm mới",
+    "save": "Lưu thay đổi",
+    "createSubmit": "Tạo mới",
+    "cancel": "Huỷ",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "edit": "Chỉnh sửa",
+    "delete": "Xoá",
+    "retry": "Thử lại",
+    "autofill": "Điền nhanh (Local)",
+    "exportExcel": "Xuất báo cáo",
+    "exportPreparing": "Đang chuẩn bị tệp báo cáo danh mục dự án...",
+    "loading": "Đang tải dữ liệu...",
+    "emptyTitle": "Chưa có dữ liệu",
+    "emptyDescription": "Không tìm thấy bản ghi phù hợp với điều kiện lọc hiện tại.",
+    "errorTitle": "Không thể tải dữ liệu",
+    "errorDescription": "Đã xảy ra sự cố khi kết nối máy chủ. Vui lòng thử lại sau.",
+    "forbiddenTitle": "Bạn không có quyền truy cập",
+    "forbiddenDescription": "Tài khoản của bạn chưa được cấp quyền xem dữ liệu này. Vui lòng liên hệ quản trị viên hệ thống.",
+    "confirmDeleteTitle": "Xác nhận xoá bản ghi",
+    "confirmDeleteDescription": "Thao tác này không thể hoàn tác. Bạn có chắc chắn muốn tiếp tục?",
+    "confirmOk": "Xoá vĩnh viễn",
+    "readOnlyBanner": "Chế độ chỉ xem — Tài khoản của bạn chỉ có quyền đọc, không có quyền chỉnh sửa bản ghi này.",
+    "showingRange": "Hiển thị {from}–{to} trên tổng {total} bản ghi",
+    "rowsPerPage": "{size} / trang",
+    "previous": "Trước",
+    "next": "Sau",
+    "all": "Tất cả",
+    "viewTable": "Bảng",
+    "viewKanban": "Kanban",
+    "language": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "logout": "Đăng xuất",
+    "switchRoleDemo": "Đổi quyền Demo",
+    "roleBod": "Ban điều hành (Toàn quyền)",
+    "roleViewer": "Chuyên viên (Chỉ xem - Read-only)"
+  },
+  "nav": {
+    "overview": "Tổng quan",
+    "projects": "Dự án",
+    "products": "Sản phẩm",
+    "aiAgents": "AI Agent",
+    "partners": "Đối tác",
+    "systemStable": "Hệ thống ổn định",
+    "uptimeWindow": "Uptime trong 30 ngày",
+    "userRole": "Ban điều hành",
+    "viewerRole": "Chuyên viên phân tích"
+  },
+  "auth": {
+    "title": "Đăng nhập Mebisoft OS",
+    "subtitle": "Hệ điều hành quản trị doanh nghiệp, sản phẩm SaaS và điều phối AI Agent",
+    "email": "Email công việc",
+    "password": "Mật khẩu",
+    "loginButton": "Đăng nhập hệ thống",
+    "demoHint": "Tài khoản điều hành mẫu đã được điền sẵn (lưu phiên qua HttpOnly Cookie).",
+    "loginSuccess": "Đăng nhập thành công!",
+    "logoutSuccess": "Đã đăng xuất khỏi hệ thống."
+  },
+  "dashboard": {
+    "title": "Báo Cáo Điều Hành",
+    "subtitle": "Tổng quan hiệu quả vận hành đến ngày 30/06/2026",
+    "periodMonth": "Tháng",
+    "periodQuarter": "Quý",
+    "periodYear": "Năm",
+    "kpi": {
+      "activeProjects": "Dự án đang chạy",
+      "saasProducts": "Sản phẩm SaaS",
+      "activeAgents": "AI Agent hoạt động",
+      "ecosystemPartners": "Đối tác hệ sinh thái"
+    },
+    "finance": {
+      "title": "Hiệu quả tài chính",
+      "subtitle": "Doanh thu, chi phí và lợi nhuận theo tháng",
+      "revenue": "Doanh thu",
+      "cost": "Chi phí",
+      "pnl": "PnL",
+      "vsLastPeriod": "{value} so với cùng kỳ",
+      "percentOfRevenue": "{value} doanh thu"
+    },
+    "margin": {
+      "title": "Biên lợi nhuận",
+      "subtitle": "Thực tế so với mục tiêu",
+      "netMargin": "Net margin",
+      "annualTarget": "Mục tiêu năm",
+      "exceededPoints": "Vượt {points} điểm %",
+      "grossProfit": "Lợi nhuận gộp",
+      "operatingCost": "Chi phí vận hành",
+      "netProfit": "Lợi nhuận ròng"
+    },
+    "portfolio": {
+      "title": "Danh mục dự án",
+      "subtitle": "4 dự án có giá trị và mức độ ưu tiên cao",
+      "viewAll": "Xem tất cả {count} dự án",
+      "colProject": "DỰ ÁN / ĐƠN VỊ",
+      "colValue": "GIÁ TRỊ",
+      "colProgress": "TIẾN ĐỘ",
+      "colStatus": "TRẠNG THÁI",
+      "totalPipeline": "Tổng pipeline",
+      "acceptedValue": "Đã nghiệm thu",
+      "risksPending": "Rủi ro cần xử lý"
+    },
+    "productPerf": {
+      "title": "Hiệu quả sản phẩm",
+      "subtitle": "ARR và tăng trưởng khách hàng",
+      "customersCount": "{count} khách hàng"
+    },
+    "agentLive": {
+      "title": "AI Agent",
+      "subtitle": "Hiệu suất vận hành tháng này",
+      "completionRate": "Tỷ lệ hoàn thành",
+      "running": "Đang hoạt động",
+      "training": "Đang huấn luyện",
+      "needsAttention": "Cần xử lý",
+      "tasksProcessed": "{count} tác vụ đã xử lý",
+      "hoursSaved": "Tiết kiệm {hours} giờ"
+    },
+    "topPartners": {
+      "title": "Đối tác nổi bật",
+      "subtitle": "{count} đối tác trong hệ sinh thái",
+      "manage": "Quản lý",
+      "projectsCount": "{count} dự án",
+      "coverageTitle": "Độ phủ hệ sinh thái",
+      "coverageIndustries": "{current} / {total} ngành mục tiêu",
+      "coverageGrowth": "+2 ngành mới so với đầu năm"
+    }
+  },
+  "projects": {
+    "title": "Quản lý Dự án",
+    "subtitle": "Chuẩn hoá tài sản dự án trọng điểm làm tiền đề nhân rộng sản phẩm SaaS",
+    "createTitle": "Khởi tạo Dự án mới",
+    "detailTitle": "Cập nhật Dự án: {code}",
+    "createButton": "Tạo dự án",
+    "createdSuccess": "Khởi tạo dự án thành công!",
+    "updatedSuccess": "Cập nhật thông tin dự án thành công!",
+    "deletedSuccess": "Đã xoá dự án khỏi danh mục.",
+    "progressLabel": "Tiến độ: {progress}%",
+    "tabs": {
+      "info": "Thông tin chung",
+      "finance": "Tài chính & PnL",
+      "milestones": "Lịch sử nghiệm thu"
+    },
+    "financeSummary": {
+      "revenue": "Giá trị hợp đồng (Doanh thu)",
+      "costBudget": "Ngân sách chi phí dự kiến",
+      "pnl": "Lợi nhuận dự án (PnL)",
+      "margin": "Biên lợi nhuận: {value}%",
+      "effortRate": "Định mức nguồn lực",
+      "costPerManMonth": "~{value} triệu / man-month"
+    },
+    "milestonesSummary": {
+      "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
+      "step2": "Hoàn thành phiên bản MVP & Tích hợp MebiOS Agent",
+      "step3": "Nghiệm thu tổng thể & Đóng gói thành tài sản sản phẩm SaaS",
+      "timelineLabel": "Mốc thời gian: {date}",
+      "done": "Hoàn tất",
+      "inProgress": "Đang triển khai"
+    },
+    "fields": {
+      "code": "Mã dự án",
+      "name": "Tên dự án",
+      "businessUnit": "Đơn vị phụ trách (BU)",
+      "domain": "Lĩnh vực triển khai",
+      "pmName": "Giám đốc dự án (PM)",
+      "contractValue": "Giá trị hợp đồng (tỷ VNĐ)",
+      "costBudget": "Ngân sách chi phí (tỷ VNĐ)",
+      "manMonths": "Nguồn lực (Man-month)",
+      "progress": "Tiến độ hoàn thành (%)",
+      "status": "Trạng thái vận hành",
+      "startDate": "Ngày khởi động",
+      "endDate": "Ngày nghiệm thu dự kiến",
+      "techStack": "Kiến trúc & Tech stack",
+      "description": "Mục tiêu & phạm vi chuyển đổi SaaS"
+    },
+    "status": {
+      "on_track": "Đúng tiến độ",
+      "watching": "Cần theo dõi",
+      "almost_done": "Sắp hoàn tất",
+      "completed": "Đã nghiệm thu"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "businessUnit": "Đơn vị (BU)",
+      "domain": "Lĩnh vực",
+      "minValue": "Giá trị tối thiểu (tỷ)",
+      "startFrom": "Từ ngày",
+      "startTo": "Đến ngày"
+    }
+  },
+  "products": {
+    "title": "Danh mục Sản phẩm SaaS",
+    "subtitle": "Hệ thống sản phẩm chuẩn hoá theo kiến trúc Lớp Common & Lớp Application",
+    "layerPlaceholder": "Kiến trúc tầng",
+    "layerCommon": "Lớp Common (Nền tảng)",
+    "layerApplication": "Lớp Application (Nghiệp vụ)",
+    "tenantsUnit": "tenants",
+    "coreInfra": "Hạ tầng lõi"
+  },
+  "aiAgents": {
+    "title": "Điều phối AI Agent (MebiOS)",
+    "subtitle": "Quản trị định nghĩa Agent, kỹ năng, tri thức và giao thức phối hợp liên doanh nghiệp",
+    "protocolPlaceholder": "Giao thức MebiOS",
+    "protocolOrgToOrg": "Org-to-Org (Liên doanh nghiệp)",
+    "protocolCloudIot": "Cloud-IoT (Nhà máy)",
+    "personaLabel": "Persona:",
+    "completionLabel": "Hoàn thành:",
+    "tasksLabel": "Tác vụ:",
+    "hoursSaved": "-{hours} giờ",
+    "status": {
+      "running": "LIVE • Đang hoạt động",
+      "training": "Đang huấn luyện",
+      "attention": "Cần xử lý"
+    }
+  },
+  "partners": {
+    "title": "Hệ sinh thái Đối tác",
+    "subtitle": "Mạng lưới doanh nghiệp kết nối trên nền tảng điều phối MebiOS",
+    "industryLabel": "Lĩnh vực:",
+    "ecosystemLink": "Liên kết hệ sinh thái",
+    "projectsCount": "{count} dự án",
+    "mebiOsConnected": "MebiOS Org-to-Org",
+    "standard": "Tiêu chuẩn"
+  }
+}
