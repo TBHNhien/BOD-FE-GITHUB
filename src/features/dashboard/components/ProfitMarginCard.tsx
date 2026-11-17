@@ -16,22 +16,44 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
   const clamped = Math.min(100, Math.max(0, margin.netMarginPercent));
   const strokeOffset = circumference * (1 - clamped / 100);
 
+  const targetClamped = Math.min(100, Math.max(0, margin.annualTargetPercent));
+  const targetAngleRad = (targetClamped / 100) * 2 * Math.PI;
+  const tickInnerR = radius - 9;
+  const tickOuterR = radius + 9;
+  const tickX1 = 64 + tickInnerR * Math.cos(targetAngleRad);
+  const tickY1 = 64 + tickInnerR * Math.sin(targetAngleRad);
+  const tickX2 = 64 + tickOuterR * Math.cos(targetAngleRad);
+  const tickY2 = 64 + tickOuterR * Math.sin(targetAngleRad);
+
   return (
-    <div className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-2xs lg:col-span-4">
+    <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs lg:col-span-4">
       <div>
-        <h2 className="text-foreground text-base font-bold">{t("title")}</h2>
+        <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
         <p className="text-muted-foreground mt-0.5 text-xs">{t("subtitle")}</p>
       </div>
 
-      <div className="my-5 flex items-center justify-center gap-6">
-        <div className="relative flex size-34 items-center justify-center">
-          <svg viewBox="0 0 128 128" className="size-34 -rotate-90">
+      <div className="my-6 flex items-center justify-center gap-6">
+        <div className="relative flex size-36 shrink-0 items-center justify-center">
+          <svg
+            width={144}
+            height={144}
+            viewBox="0 0 128 128"
+            className="size-36 -rotate-90"
+            role="img"
+            aria-label={t("title")}
+          >
+            <defs>
+              <linearGradient id="fireMarginGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--primary)" />
+                <stop offset="100%" stopColor="var(--warning)" />
+              </linearGradient>
+            </defs>
             <circle
               cx="64"
               cy="64"
               r={radius}
               fill="none"
-              strokeWidth="13"
+              strokeWidth="12"
               className="stroke-muted"
             />
             <circle
@@ -39,27 +61,37 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
               cy="64"
               r={radius}
               fill="none"
-              strokeWidth="13"
+              strokeWidth="12"
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={strokeOffset}
-              className="stroke-primary transition-all duration-500"
+              stroke="url(#fireMarginGradient)"
+              className="transition-all duration-300"
+            />
+            <line
+              x1={tickX1}
+              y1={tickY1}
+              x2={tickX2}
+              y2={tickY2}
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="stroke-foreground/65"
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-foreground text-xl font-extrabold">
+            <span className="text-foreground text-2xl font-extrabold tracking-[-0.03em] tabular-nums">
               {formatDecimal(margin.netMarginPercent)}%
             </span>
-            <span className="text-muted-foreground text-[11px]">{t("netMargin")}</span>
+            <span className="text-muted-foreground text-xs">{t("netMargin")}</span>
           </div>
         </div>
 
         <div className="space-y-1">
-          <p className="text-muted-foreground text-xs">{t("annualTarget")}</p>
-          <p className="text-foreground text-2xl font-extrabold">
+          <p className="text-muted-foreground text-xs font-medium">{t("annualTarget")}</p>
+          <p className="text-foreground/85 text-lg font-semibold tracking-tight tabular-nums">
             {formatDecimal(margin.annualTargetPercent)}%
           </p>
-          <p className="text-xs font-semibold text-emerald-600">
+          <p className="text-success text-xs font-semibold tabular-nums">
             {t("exceededPoints", { points: formatDecimal(margin.exceededPoints) })}
           </p>
         </div>
@@ -68,23 +100,23 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
       <div className="border-border space-y-2.5 border-t pt-4 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">{t("grossProfit")}</span>
-          <span className="text-foreground font-semibold">
+          <span className="text-foreground/85 font-medium tabular-nums">
             {formatBillionVnd(margin.grossProfitBillion)}
           </span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">{t("operatingCost")}</span>
-          <span className="text-foreground font-semibold">
+          <span className="text-foreground/85 font-medium tabular-nums">
             {formatBillionVnd(margin.operatingCostBillion)}
           </span>
         </div>
-        <div className="border-border flex items-center justify-between border-t border-dashed pt-2">
-          <span className="text-foreground font-medium">{t("netProfit")}</span>
-          <span className="text-primary font-bold">
+        <div className="border-border flex items-center justify-between border-t border-dashed pt-2.5 text-sm">
+          <span className="text-foreground font-semibold">{t("netProfit")}</span>
+          <span className="text-primary font-extrabold tabular-nums">
             {formatBillionVnd(margin.netProfitBillion)}
           </span>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

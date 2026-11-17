@@ -70,12 +70,12 @@ export const ProductListView = () => {
           {items.map((prd) => (
             <div
               key={prd.id}
-              className="border-border bg-card hover:border-primary/40 flex flex-col justify-between rounded-2xl border p-5 shadow-2xs transition-all hover:shadow-sm"
+              className="border-border bg-card hover:border-primary/35 flex flex-col justify-between rounded-2xl border p-5 shadow-2xs transition-colors"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="bg-brand-soft text-brand flex size-10 items-center justify-center rounded-xl">
+                    <div className="bg-brand-soft text-primary flex size-10 items-center justify-center rounded-xl">
                       <Package className="size-5" />
                     </div>
                     <div>
@@ -93,7 +93,7 @@ export const ProductListView = () => {
                 </p>
               </div>
 
-              <div className="border-border mt-5 flex items-center justify-between border-t pt-3.5 text-xs">
+              <div className="border-border mt-5 flex items-center justify-between border-t pt-3.5 text-xs tabular-nums">
                 <div className="text-muted-foreground inline-flex items-center gap-1.5">
                   <Users className="text-primary size-3.5" />
                   <span className="text-foreground font-semibold">{prd.customers}</span>
@@ -105,7 +105,7 @@ export const ProductListView = () => {
                   <span className="text-foreground font-bold">
                     {prd.arrBillion > 0 ? formatBillionVnd(prd.arrBillion) : t("coreInfra")}
                   </span>
-                  <span className="font-semibold text-emerald-600">+{prd.growthPercent}%</span>
+                  <span className="text-success font-semibold">+{prd.growthPercent}%</span>
                 </div>
               </div>
             </div>

@@ -26,94 +26,100 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
   const tStatus = useTranslations("projects.status");
 
   return (
-    <div className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-2xs xl:col-span-6">
-      <div>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-foreground text-base font-bold">{t("title")}</h2>
-            <p className="text-muted-foreground mt-0.5 text-xs">{t("subtitle")}</p>
+    <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
+          <p className="text-muted-foreground mt-0.5 text-xs">{t("subtitle")}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-5 text-xs">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-muted-foreground">{t("totalPipeline")}:</span>
+            <span className="text-foreground text-sm font-bold tabular-nums">
+              {formatBillionVnd(portfolio.pipelineBillion)}
+            </span>
           </div>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-muted-foreground">{t("acceptedValue")}:</span>
+            <span className="text-foreground/85 text-sm font-semibold tabular-nums">
+              {formatBillionVnd(portfolio.acceptedBillion)}
+            </span>
+          </div>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-muted-foreground">{t("risksPending")}:</span>
+            <span className="text-primary text-sm font-bold tabular-nums">
+              {String(portfolio.pendingRisks).padStart(2, "0")}
+            </span>
+          </div>
+
           <Link
             href={PATHS.PROJECTS.ROOT}
-            className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-semibold transition-colors"
+            className="border-border hover:border-primary/35 hover:text-primary text-foreground inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors"
           >
             {t("viewAll", { count: portfolio.totalCount })}
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
+      </div>
 
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[460px] text-left text-sm">
-            <thead>
-              <tr className="border-border text-muted-foreground border-b text-[11px] font-semibold tracking-wider uppercase">
-                <th className="pb-2.5">{t("colProject")}</th>
-                <th className="pb-2.5">{t("colValue")}</th>
-                <th className="pb-2.5">{t("colProgress")}</th>
-                <th className="pb-2.5 text-right">{t("colStatus")}</th>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left text-sm">
+          <thead>
+            <tr className="border-border text-muted-foreground border-b text-xs font-semibold tracking-wider uppercase">
+              <th className="pb-3">{t("colProject")}</th>
+              <th className="pb-3">{t("colValue")}</th>
+              <th className="pb-3">{t("colProgress")}</th>
+              <th className="pb-3 text-right">{t("colStatus")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-border/70 divide-y">
+            {portfolio.items.map((item) => (
+              <tr
+                key={item.id}
+                tabIndex={0}
+                onClick={() => router.push(PATHS.PROJECTS.DETAIL(item.id))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    router.push(PATHS.PROJECTS.DETAIL(item.id));
+                  }
+                }}
+                className="hover:bg-muted/45 focus-visible:bg-muted/55 cursor-pointer transition-colors outline-none"
+              >
+                <td className="py-3.5 pr-4">
+                  <div className="text-foreground font-semibold">{item.name}</div>
+                  <div className="text-muted-foreground text-xs">{item.businessUnit}</div>
+                </td>
+                <td className="text-foreground py-3.5 pr-4 font-semibold tabular-nums">
+                  {formatBillionVnd(item.valueBillion)}
+                </td>
+                <td className="py-3.5 pr-4">
+                  <div className="flex items-center gap-2.5">
+                    <svg viewBox="0 0 100 6" className="h-1.5 w-28 overflow-hidden rounded-full">
+                      <rect width="100" height="6" rx="3" className="fill-muted" />
+                      <rect
+                        width={Math.min(100, Math.max(0, item.progress))}
+                        height="6"
+                        rx="3"
+                        className={item.status === "watching" ? "fill-warning" : "fill-primary"}
+                      />
+                    </svg>
+                    <span className="text-muted-foreground text-xs font-medium tabular-nums">
+                      {item.progress}%
+                    </span>
+                  </div>
+                </td>
+                <td className="py-3.5 text-right">
+                  <StatusBadge tone={STATUS_TONE_MAP[item.status]}>
+                    {tStatus(item.status)}
+                  </StatusBadge>
+                </td>
               </tr>
-            </thead>
-            <tbody className="divide-border/70 divide-y">
-              {portfolio.items.map((item) => (
-                <tr
-                  key={item.id}
-                  onClick={() => router.push(PATHS.PROJECTS.DETAIL(item.id))}
-                  className="hover:bg-muted/40 cursor-pointer transition-colors"
-                >
-                  <td className="py-3 pr-3">
-                    <div className="text-foreground font-semibold">{item.name}</div>
-                    <div className="text-muted-foreground text-xs">{item.businessUnit}</div>
-                  </td>
-                  <td className="text-foreground py-3 pr-3 font-semibold">
-                    {formatBillionVnd(item.valueBillion)}
-                  </td>
-                  <td className="py-3 pr-3">
-                    <div className="flex items-center gap-2">
-                      <svg viewBox="0 0 100 6" className="h-1.5 w-20 overflow-hidden rounded-full">
-                        <rect width="100" height="6" rx="3" className="fill-muted" />
-                        <rect
-                          width={Math.min(100, Math.max(0, item.progress))}
-                          height="6"
-                          rx="3"
-                          className={item.status === "watching" ? "fill-warning" : "fill-primary"}
-                        />
-                      </svg>
-                      <span className="text-muted-foreground text-xs font-medium">
-                        {item.progress}%
-                      </span>
-                    </div>
-                  </td>
-                  <td className="py-3 text-right">
-                    <StatusBadge tone={STATUS_TONE_MAP[item.status]}>
-                      {tStatus(item.status)}
-                    </StatusBadge>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
-
-      <div className="bg-muted/40 mt-4 grid grid-cols-3 gap-3 rounded-xl p-3.5">
-        <div>
-          <p className="text-muted-foreground text-[11px]">{t("totalPipeline")}</p>
-          <p className="text-foreground mt-0.5 text-base font-extrabold">
-            {formatBillionVnd(portfolio.pipelineBillion)}
-          </p>
-        </div>
-        <div>
-          <p className="text-muted-foreground text-[11px]">{t("acceptedValue")}</p>
-          <p className="text-foreground mt-0.5 text-base font-extrabold">
-            {formatBillionVnd(portfolio.acceptedBillion)}
-          </p>
-        </div>
-        <div>
-          <p className="text-muted-foreground text-[11px]">{t("risksPending")}</p>
-          <p className="text-brand mt-0.5 text-base font-extrabold">
-            {String(portfolio.pendingRisks).padStart(2, "0")}
-          </p>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 };

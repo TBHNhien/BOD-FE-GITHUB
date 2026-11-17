@@ -28,7 +28,7 @@ export const ProjectFilterFields = ({ layout, values, onChange }: ProjectFilterF
   const isStacked = layout === "stacked";
 
   return (
-    <div className={isStacked ? "space-y-4" : "flex flex-wrap items-center gap-2.5"}>
+    <div className={isStacked ? "space-y-5" : "flex flex-wrap items-center gap-2.5"}>
       <FilterSelect
         label={isStacked ? tFilters("status") : undefined}
         value={values.status}
@@ -70,7 +70,7 @@ export const ProjectFilterFields = ({ layout, values, onChange }: ProjectFilterF
             onChange={(minValue) => onChange({ ...values, minValue })}
           />
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3">
             <FilterInput
               label={tFilters("startFrom")}
               type="date"

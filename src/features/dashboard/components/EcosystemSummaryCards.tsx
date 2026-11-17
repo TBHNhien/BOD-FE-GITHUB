@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Package } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
@@ -14,7 +14,7 @@ interface EcosystemSummaryCardsProps {
   partners: DashboardOverviewData["featuredPartners"];
 }
 
-const PRODUCT_BAR_COLORS = ["bg-brand", "bg-warning", "bg-primary"] as const;
+const PRODUCT_BAR_COLORS = ["bg-primary", "bg-warning", "bg-success"] as const;
 
 export const EcosystemSummaryCards = ({
   products,
@@ -27,131 +27,144 @@ export const EcosystemSummaryCards = ({
 
   return (
     <>
-      <div className="flex flex-col gap-4 xl:col-span-3">
-        <div className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
-          <div className="flex items-start justify-between">
+      <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
+        <div>
+          <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-foreground text-base font-bold">{tProd("title")}</h2>
+              <h2 className="text-foreground text-base font-bold tracking-tight">
+                {tProd("title")}
+              </h2>
               <p className="text-muted-foreground mt-0.5 text-xs">{tProd("subtitle")}</p>
             </div>
-            <div className="bg-brand-soft text-brand flex size-8 items-center justify-center rounded-lg">
-              <Package className="size-4" />
-            </div>
+            <Link
+              href={PATHS.PRODUCTS.ROOT}
+              aria-label={tProd("title")}
+              className="text-muted-foreground hover:text-primary inline-flex size-8 items-center justify-center rounded-full transition-colors"
+            >
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
 
-          <div className="mt-4 space-y-3.5">
+          <div className="divide-border/70 mt-4 divide-y">
             {products.map((prd, idx) => (
-              <div key={prd.id} className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+              <div
+                key={prd.id}
+                className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+              >
+                <div className="flex items-center gap-3">
                   <span
                     className={`h-7 w-1 rounded-full ${PRODUCT_BAR_COLORS[idx % PRODUCT_BAR_COLORS.length]}`}
                   />
                   <div>
                     <Link
                       href={PATHS.PRODUCTS.ROOT}
-                      className="text-foreground hover:text-primary text-sm font-semibold"
+                      className="text-foreground hover:text-primary text-sm font-semibold transition-colors"
                     >
                       {prd.name}
                     </Link>
-                    <p className="text-muted-foreground text-[11px]">
+                    <p className="text-muted-foreground text-xs tabular-nums">
                       {tProd("customersCount", { count: prd.customers })}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-foreground text-sm font-bold">
+                <div className="text-right tabular-nums">
+                  <p className="text-foreground text-base font-bold">
                     {formatBillionVnd(prd.arrBillion)}
                   </p>
-                  <p className="text-[11px] font-semibold text-emerald-600">
-                    +{prd.growthPercent}%
-                  </p>
+                  <p className="text-success text-xs font-medium">+{prd.growthPercent}%</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="border-border bg-card flex-1 rounded-2xl border p-5 shadow-2xs">
-          <div className="flex items-start justify-between">
+      <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
+        <div>
+          <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-foreground text-base font-bold">{tAgent("title")}</h2>
+              <h2 className="text-foreground text-base font-bold tracking-tight">
+                {tAgent("title")}
+              </h2>
               <p className="text-muted-foreground mt-0.5 text-xs">{tAgent("subtitle")}</p>
             </div>
-            <StatusBadge tone="success" dot className="text-[10px] font-bold">
+            <StatusBadge tone="success" dot className="text-xs font-bold">
               LIVE
             </StatusBadge>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 items-center gap-3">
+          <div className="mt-5 flex items-center justify-between gap-4">
             <div>
-              <p className="text-primary text-3xl font-extrabold">
+              <p className="text-primary text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
                 {formatDecimal(agentPerf.completionRate)}%
               </p>
-              <p className="text-muted-foreground mt-0.5 text-[11px]">{tAgent("completionRate")}</p>
+              <p className="text-muted-foreground mt-1 text-xs">{tAgent("completionRate")}</p>
             </div>
 
-            <div className="space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
+            <div className="min-w-[140px] space-y-2 text-xs tabular-nums">
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">{tAgent("running")}</span>
-                <span className="text-foreground font-bold">{agentPerf.running}</span>
+                <span className="text-foreground font-semibold">{agentPerf.running}</span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">{tAgent("training")}</span>
-                <span className="text-foreground font-bold">{agentPerf.training}</span>
+                <span className="text-foreground/80 font-medium">{agentPerf.training}</span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">{tAgent("needsAttention")}</span>
-                <span className="text-brand font-bold">{agentPerf.needsAttention}</span>
+                <span className="text-primary font-bold">{agentPerf.needsAttention}</span>
               </div>
             </div>
-          </div>
-
-          <div className="border-border mt-4 flex items-center justify-between border-t pt-3 text-[11px]">
-            <span className="text-muted-foreground">
-              {tAgent("tasksProcessed", {
-                count: formatNumber(agentPerf.tasksProcessed),
-              })}
-            </span>
-            <span className="text-primary font-semibold">
-              {tAgent("hoursSaved", { hours: formatNumber(agentPerf.hoursSaved) })}
-            </span>
           </div>
         </div>
-      </div>
 
-      <div className="border-border bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-2xs xl:col-span-3">
+        <div className="border-border mt-5 flex items-center justify-between border-t pt-3.5 text-xs tabular-nums">
+          <span className="text-muted-foreground">
+            {tAgent("tasksProcessed", {
+              count: formatNumber(agentPerf.tasksProcessed),
+            })}
+          </span>
+          <span className="text-success font-semibold">
+            {tAgent("hoursSaved", { hours: formatNumber(agentPerf.hoursSaved) })}
+          </span>
+        </div>
+      </section>
+
+      <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
         <div>
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-foreground text-base font-bold">{tPartner("title")}</h2>
+              <h2 className="text-foreground text-base font-bold tracking-tight">
+                {tPartner("title")}
+              </h2>
               <p className="text-muted-foreground mt-0.5 text-xs">
                 {tPartner("subtitle", { count: partners.totalPartners })}
               </p>
             </div>
             <Link
               href={PATHS.PARTNERS.ROOT}
-              className="text-primary text-xs font-semibold hover:underline"
+              className="text-primary hover:text-primary/80 text-xs font-semibold transition-colors"
             >
               {tPartner("manage")}
             </Link>
           </div>
 
-          <div className="mt-4 space-y-3">
+          <div className="divide-border/70 mt-4 divide-y">
             {partners.items.map((ptn) => (
               <div
                 key={ptn.id}
-                className="border-border/60 flex items-center justify-between gap-2 rounded-xl border p-2.5"
+                className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="bg-muted text-primary flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold">
+                  <div className="bg-brand-soft text-primary flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
                     {ptn.shortTag}
                   </div>
                   <div>
                     <p className="text-foreground text-xs font-semibold">{ptn.name}</p>
-                    <p className="text-muted-foreground text-[11px]">{ptn.tier}</p>
+                    <p className="text-muted-foreground text-xs">{ptn.tier}</p>
                   </div>
                 </div>
-                <span className="bg-muted text-foreground rounded-full px-2.5 py-0.5 text-[11px] font-medium">
+                <span className="text-muted-foreground text-xs font-medium tabular-nums">
                   {tPartner("projectsCount", { count: ptn.connectedProjects })}
                 </span>
               </div>
@@ -159,34 +172,33 @@ export const EcosystemSummaryCards = ({
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+        <div className="border-border mt-4 border-t pt-3.5">
           <div className="flex items-center justify-between">
-            <div>
-              <p className="text-muted-foreground text-[11px]">{tPartner("coverageTitle")}</p>
-              <p className="text-foreground mt-0.5 text-xs font-bold">
-                {tPartner("coverageIndustries", {
-                  current: partners.coveredIndustries,
-                  total: partners.targetIndustries,
-                })}
-              </p>
-            </div>
-            <span className="text-primary text-base font-extrabold">
+            <span className="text-muted-foreground text-xs">
+              {tPartner("coverageTitle")} ({partners.coveredIndustries}/{partners.targetIndustries})
+            </span>
+            <span className="text-foreground text-sm font-bold tabular-nums">
               {partners.coveragePercent}%
             </span>
           </div>
 
-          <svg viewBox="0 0 100 6" className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full">
+          <svg viewBox="0 0 100 6" className="mt-2 h-1.5 w-full overflow-hidden rounded-full">
+            <defs>
+              <linearGradient id="ecosystemBarGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--primary)" />
+                <stop offset="100%" stopColor="var(--warning)" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="6" rx="3" className="fill-muted" />
             <rect
-              width="100"
+              width={partners.coveragePercent}
               height="6"
               rx="3"
-              className="fill-emerald-200/70 dark:fill-emerald-950"
+              fill="url(#ecosystemBarGradient)"
             />
-            <rect width={partners.coveragePercent} height="6" rx="3" className="fill-primary" />
           </svg>
-          <p className="text-muted-foreground mt-1.5 text-[11px]">{tPartner("coverageGrowth")}</p>
         </div>
-      </div>
+      </section>
     </>
   );
 };

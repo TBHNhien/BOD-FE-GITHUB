@@ -24,6 +24,16 @@ export const formatCurrency = (value: number | null | undefined): string => {
   return viCurrencyFormatter.format(value);
 };
 
+export const formatSignedBillionVnd = (
+  valueInBillion: number | null | undefined,
+  unitLabel = "tỷ",
+): string => {
+  const value = valueInBillion ?? 0;
+  if (Number.isNaN(value) || value === 0) return `0,0 ${unitLabel}`;
+  const sign = value > 0 ? "+" : "−";
+  return `${sign}${viDecimalFormatter.format(Math.abs(value))} ${unitLabel}`;
+};
+
 export const formatBillionVnd = (
   valueInBillion: number | null | undefined,
   unitLabel = "tỷ",

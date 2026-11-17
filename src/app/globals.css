@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
@@ -53,99 +53,182 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --tracking-hero: var(--letter-spacing-hero);
+  --tracking-heading: var(--letter-spacing-heading);
+  --tracking-brand: var(--letter-spacing-brand);
+  --tracking-caps: var(--letter-spacing-caps);
 }
 
 :root {
-  --background: #f8faf9;
-  --foreground: #0f172a;
+  /* Typography Scale & Rhythm */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --letter-spacing-hero: -0.03em;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-brand: -0.02em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-caps: 0.08em;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* Spatial System (4px Grid) */
+  --space-page-mobile: 1rem;
+  --space-page-tablet: 1.5rem;
+  --space-page-desktop: 1.75rem;
+  --space-zone-gap: 1.75rem;
+  --space-page-stack: 1.5rem;
+  --space-card-gap: 1.25rem;
+  --space-grid-gap: 1rem;
+  --space-control-gap: 0.625rem;
+  --space-card-padding: 1.5rem;
+  --space-card-padding-md: 1.25rem;
+  --space-card-padding-sm: 0.875rem;
+  --space-sidebar-x: 1rem;
+  --space-sidebar-y: 1.25rem;
+
+  /* Elevation & Motion */
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-pill-active: 0 4px 12px -2px rgba(201, 42, 0, 0.32), 0 1px 2px rgba(28, 25, 23, 0.1);
+  --shadow-popover: 0 12px 32px -4px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.06);
+  --ease-macos: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+
+  /* Color System — Fire Element (Mệnh Hỏa) Executive Palette */
+  --background: #faf8f5;
+  --foreground: #1c1917;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1c1917;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #147a56;
+  --popover-foreground: #1c1917;
+  --primary: #c92a00;
   --primary-foreground: #ffffff;
-  --brand: #ea580c;
+  --brand: #b45309;
   --brand-foreground: #ffffff;
-  --brand-soft: #fff4ed;
-  --warning: #f59e0b;
+  --brand-soft: #fff2ec;
+  --warning: #d97706;
   --warning-soft: #fef3c7;
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1e293b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #dc2626;
-  --border: #e5e7eb;
-  --input: #e2e8f0;
-  --ring: #147a56;
-  --chart-1: #147a56;
-  --chart-2: #f59e0b;
-  --chart-3: #ea580c;
-  --chart-4: #0284c7;
-  --chart-5: #6366f1;
-  --radius: 0.625rem;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --secondary: #f2ede7;
+  --secondary-foreground: #292524;
+  --muted: #f2ede7;
+  --muted-foreground: #635c55;
+  --accent: #fff2ec;
+  --accent-foreground: #9e2100;
+  --destructive: #b91c1c;
+  --border: #e7e1da;
+  --input: #dfd8cf;
+  --ring: #c92a00;
+  --chart-1: #c92a00;
+  --chart-2: #d97706;
+  --chart-3: #047857;
+  --chart-4: #be123c;
+  --chart-5: #7c3aed;
+  --radius: 0.75rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #334155;
-  --sidebar-primary: #ea580c;
+  --sidebar-foreground: #44403c;
+  --sidebar-primary: #c92a00;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff4ed;
-  --sidebar-accent-foreground: #ea580c;
-  --sidebar-border: #eef2f6;
-  --sidebar-ring: #147a56;
+  --sidebar-accent: #fff2ec;
+  --sidebar-accent-foreground: #9e2100;
+  --sidebar-border: #ece6df;
+  --sidebar-ring: #c92a00;
 }
 
 .dark {
-  --background: #0b1120;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --card-foreground: #f8fafc;
-  --popover: #111827;
-  --popover-foreground: #f8fafc;
-  --primary: #10b981;
-  --primary-foreground: #052e16;
-  --brand: #fb923c;
-  --brand-foreground: #ffffff;
-  --brand-soft: #2e190d;
+  --background: #12100e;
+  --foreground: #fafaf9;
+  --card: #1a1714;
+  --card-foreground: #fafaf9;
+  --popover: #1a1714;
+  --popover-foreground: #fafaf9;
+  --primary: #fb923c;
+  --primary-foreground: #1c1917;
+  --brand: #fbbf24;
+  --brand-foreground: #1c1917;
+  --brand-soft: #2b180c;
   --warning: #fbbf24;
-  --warning-soft: #3b2a0a;
-  --success: #22c55e;
-  --success-soft: #052e16;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #10b981;
-  --chart-1: #10b981;
+  --warning-soft: #362508;
+  --success: #34d399;
+  --success-soft: #062c1e;
+  --secondary: #26221e;
+  --secondary-foreground: #fafaf9;
+  --muted: #26221e;
+  --muted-foreground: #a8a29e;
+  --accent: #2b180c;
+  --accent-foreground: #fdba74;
+  --destructive: #f87171;
+  --border: #2c2723;
+  --input: #2c2723;
+  --ring: #fb923c;
+  --chart-1: #fb923c;
   --chart-2: #fbbf24;
-  --chart-3: #fb923c;
-  --chart-4: #38bdf8;
-  --chart-5: #818cf8;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #cbd5e1;
+  --chart-3: #34d399;
+  --chart-4: #fb7185;
+  --chart-5: #a78bfa;
+  --sidebar: #161311;
+  --sidebar-foreground: #d6d3d1;
   --sidebar-primary: #fb923c;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #2e190d;
-  --sidebar-accent-foreground: #fb923c;
-  --sidebar-border: #1e293b;
-  --sidebar-ring: #10b981;
+  --sidebar-primary-foreground: #1c1917;
+  --sidebar-accent: #241f1b;
+  --sidebar-accent-foreground: #fdba74;
+  --sidebar-border: #292420;
+  --sidebar-ring: #fb923c;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 28%, transparent) transparent;
   }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 18%, transparent);
+    color: var(--foreground);
+  }
+
+  html {
+    @apply font-sans;
+    text-underline-offset: 3px;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
   }
-  html {
-    @apply font-sans;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 120ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 120ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

@@ -1,4 +1,10 @@
-import type { MockAiAgent, MockPartner, MockProjectRecord, MockSaasProduct } from "./types";
+import type {
+  MockAiAgent,
+  MockNotification,
+  MockPartner,
+  MockProjectRecord,
+  MockSaasProduct,
+} from "./types";
 
 export const INITIAL_PROJECTS: MockProjectRecord[] = [
   {
@@ -13,12 +19,23 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 48,
     progress: 82,
     status: "on_track",
-    startDate: "2026-01-10",
-    endDate: "2026-08-30",
+    startDate: "2026-05-04",
+    endDate: "2027-01-15",
     techStack: "Next.js, NestJS, PostgreSQL, Kafka, MebiOS",
-    description:
-      "Chuẩn hoá quy trình chuỗi cung ứng thiết bị điện mặt trời & quản trị đại lý cấp 1.",
-    updatedAt: "2026-06-28",
+    objective: "Chuẩn hoá quy trình chuỗi cung ứng thiết bị điện mặt trời & quản trị đại lý cấp 1.",
+    architecture: "modular_monolith",
+    headcount: 6,
+    actualCost: 4.3,
+    usage:
+      "Đại lý cấp 1 đặt hàng, theo dõi công nợ và bảo hành thiết bị trên một cổng duy nhất; nhà máy chủ động kế hoạch sản xuất.",
+    reusableAssets: [
+      "Module quản lý đại lý đa cấp",
+      "Engine công nợ & hạn mức tín dụng",
+      "Cổng bảo hành theo số serial",
+    ],
+    lessonsLearned:
+      "Chốt sớm danh mục mã thiết bị với khách hàng giúp giảm 30% công sửa dữ liệu khi go-live.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-02",
@@ -32,11 +49,23 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 36,
     progress: 68,
     status: "on_track",
-    startDate: "2026-02-01",
-    endDate: "2026-09-15",
+    startDate: "2026-06-01",
+    endDate: "2027-02-15",
     techStack: "Next.js, TanStack Query, shadcn/ui, Go, ClickHouse",
-    description: "Nền tảng quản trị bán hàng đa tenant, tích hợp AI chấm điểm cơ hội tự động.",
-    updatedAt: "2026-06-29",
+    objective: "Nền tảng quản trị bán hàng đa tenant, tích hợp AI chấm điểm cơ hội tự động.",
+    architecture: "multi_tenant_saas",
+    headcount: 4,
+    actualCost: 2.1,
+    usage:
+      "Đội bán hàng quản lý cơ hội tập trung; AI gợi ý cơ hội ưu tiên giúp tăng tỷ lệ chốt đơn.",
+    reusableAssets: [
+      "Engine phân quyền đa tenant",
+      "Module chấm điểm cơ hội bằng AI",
+      "Bộ trường tuỳ chỉnh động",
+    ],
+    lessonsLearned:
+      "Thiết kế tenant isolation ngay từ đầu tránh phải tách dữ liệu khi mở rộng khách hàng.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-03",
@@ -50,12 +79,20 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 42,
     progress: 54,
     status: "watching",
-    startDate: "2026-01-20",
-    endDate: "2026-10-01",
+    startDate: "2026-04-20",
+    endDate: "2026-12-30",
     techStack: "Python, MebiOS IoT Protocol, Next.js, TimescaleDB",
-    description:
+    objective:
       "Điều phối dây chuyền sản xuất bằng AI Agent kết nối trực tiếp cảm biến IoT nhà máy.",
-    updatedAt: "2026-06-25",
+    architecture: "event_driven",
+    headcount: 5,
+    actualCost: 3.3,
+    usage:
+      "Quản đốc theo dõi trạng thái dây chuyền thời gian thực; AI Agent cảnh báo sớm sự cố thiết bị.",
+    reusableAssets: ["Connector cảm biến IoT chuẩn MQTT", "Bộ luật cảnh báo bảo trì dự đoán"],
+    lessonsLearned:
+      "Khảo sát hạ tầng mạng nhà máy chưa kỹ khiến giai đoạn tích hợp cảm biến kéo dài hơn kế hoạch.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-04",
@@ -69,12 +106,20 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 24,
     progress: 91,
     status: "almost_done",
-    startDate: "2026-01-05",
-    endDate: "2026-07-15",
+    startDate: "2026-05-05",
+    endDate: "2026-12-05",
     techStack: "Next.js, Redis, PostgreSQL, MebiCDP",
-    description:
+    objective:
       "Đồng bộ tồn kho, đơn hàng đa kênh và chăm sóc hội viên tự động cho chuỗi 120 cửa hàng.",
-    updatedAt: "2026-06-30",
+    architecture: "microservices",
+    headcount: 4,
+    actualCost: 2.1,
+    usage:
+      "Chuỗi cửa hàng đồng bộ tồn kho và đơn hàng đa kênh; hội viên nhận ưu đãi cá nhân hoá tự động.",
+    reusableAssets: ["Module đồng bộ tồn kho đa kênh", "Engine tích điểm hội viên"],
+    lessonsLearned:
+      "Chuẩn hoá API đối tác sàn TMĐT thành adapter riêng giúp thêm kênh mới chỉ trong 1 tuần.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-05",
@@ -88,12 +133,20 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 28,
     progress: 76,
     status: "on_track",
-    startDate: "2026-02-15",
-    endDate: "2026-08-20",
+    startDate: "2026-06-15",
+    endDate: "2027-01-20",
     techStack: "Next.js, ClickHouse, Kafka, Zalo ZNS",
-    description:
+    objective:
       "Hợp nhất dữ liệu khách lưu trú 360 độ và tự động hoá chiến dịch giữ chân khách hàng.",
-    updatedAt: "2026-06-27",
+    architecture: "data_platform",
+    headcount: 4,
+    actualCost: 2,
+    usage:
+      "Khách sạn có hồ sơ khách lưu trú 360 độ để chạy chiến dịch giữ chân và upsell dịch vụ spa.",
+    reusableAssets: ["Bộ hợp nhất định danh khách hàng", "Mẫu chiến dịch tự động hoá"],
+    lessonsLearned:
+      "Cần thoả thuận quyền sử dụng dữ liệu cá nhân với khách hàng trước khi thu thập.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-06",
@@ -110,8 +163,20 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     startDate: "2025-11-01",
     endDate: "2026-05-30",
     techStack: "Next.js, Go, MinIO, eSign HSM",
-    description: "Quản lý vòng đời hợp đồng số, ký số tập trung và đối soát điều khoản bằng AI.",
-    updatedAt: "2026-06-02",
+    objective: "Quản lý vòng đời hợp đồng số, ký số tập trung và đối soát điều khoản bằng AI.",
+    architecture: "modular_monolith",
+    headcount: 3,
+    actualCost: 2,
+    usage:
+      "Pháp chế quản lý vòng đời hợp đồng, ký số tập trung và được AI cảnh báo điều khoản rủi ro.",
+    reusableAssets: [
+      "Module ký số tập trung",
+      "Bộ đối soát điều khoản bằng AI",
+      "Kho mẫu hợp đồng",
+    ],
+    lessonsLearned:
+      "Đóng gói module ký số thành dịch vụ độc lập đã được tái sử dụng ngay cho MebiHR.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-07",
@@ -125,11 +190,18 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 34,
     progress: 63,
     status: "on_track",
-    startDate: "2026-03-01",
-    endDate: "2026-10-15",
+    startDate: "2026-07-01",
+    endDate: "2027-03-15",
     techStack: "FreeSWITCH, WebRTC, MebiOS Voice Agent, Next.js",
-    description: "Tổng đài đa kênh kết hợp Voice AI nhắc lịch tái khám và phân loại cuộc gọi khẩn.",
-    updatedAt: "2026-06-29",
+    objective: "Tổng đài đa kênh kết hợp Voice AI nhắc lịch tái khám và phân loại cuộc gọi khẩn.",
+    architecture: "ai_agent_platform",
+    headcount: 4,
+    actualCost: 2.4,
+    usage: "Phòng khám tự động nhắc lịch tái khám bằng Voice AI và ưu tiên cuộc gọi khẩn cấp.",
+    reusableAssets: ["Voice Agent nhắc lịch", "Bộ phân loại cuộc gọi khẩn"],
+    lessonsLearned:
+      "Kịch bản hội thoại cần được bác sĩ duyệt trước khi chạy thật để tránh sai lệch chuyên môn.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-08",
@@ -143,12 +215,20 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 38,
     progress: 47,
     status: "watching",
-    startDate: "2026-03-15",
-    endDate: "2026-11-30",
+    startDate: "2026-05-15",
+    endDate: "2027-01-30",
     techStack: "dbt, ClickHouse, Apache Airflow, Next.js",
-    description:
+    objective:
       "Kho dữ liệu tập trung phân tích chi phí đội xe và tối ưu tuyến giao vận thời gian thực.",
-    updatedAt: "2026-06-24",
+    architecture: "data_platform",
+    headcount: 5,
+    actualCost: 2.6,
+    usage:
+      "Doanh nghiệp vận tải phân tích chi phí đội xe và tối ưu tuyến giao hàng theo thời gian thực.",
+    reusableAssets: ["Mô hình dữ liệu logistics chuẩn", "Bộ pipeline dbt chi phí vận tải"],
+    lessonsLearned:
+      "Dữ liệu GPS đầu vào thiếu chuẩn hoá làm chậm tiến độ; cần đặt tiêu chí chất lượng dữ liệu từ hợp đồng.",
+    updatedAt: "2026-11-10",
   },
   {
     id: "prj-09",
@@ -162,11 +242,18 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     manMonths: 26,
     progress: 88,
     status: "almost_done",
-    startDate: "2026-01-18",
-    endDate: "2026-07-25",
+    startDate: "2026-04-18",
+    endDate: "2026-12-25",
     techStack: "Next.js, NestJS, PostgreSQL, MebiOS HR Persona",
-    description: "Hệ thống đánh giá OKR/KPI tự động và trợ lý AI phỏng vấn sơ loại ứng viên.",
-    updatedAt: "2026-06-30",
+    objective: "Hệ thống đánh giá OKR/KPI tự động và trợ lý AI phỏng vấn sơ loại ứng viên.",
+    architecture: "multi_tenant_saas",
+    headcount: 3,
+    actualCost: 2.1,
+    usage:
+      "Phòng nhân sự đánh giá OKR/KPI tự động; trợ lý AI phỏng vấn sơ loại giúp rút ngắn thời gian tuyển dụng.",
+    reusableAssets: ["Engine OKR/KPI cấu hình được", "Trợ lý AI phỏng vấn sơ loại"],
+    lessonsLearned: "Tái sử dụng module ký số từ dự án hợp đồng giúp tiết kiệm khoảng 4 man-month.",
+    updatedAt: "2026-11-10",
   },
 ];
 
@@ -403,5 +490,167 @@ export const INITIAL_PARTNERS: MockPartner[] = [
     connectedProjects: 4,
     mebiOsConnected: false,
     contactEmail: "it@lotushospitality.vn",
+  },
+];
+
+export const INITIAL_NOTIFICATIONS: MockNotification[] = [
+  {
+    id: "ntf-01",
+    category: "project",
+    titleVi: "Cảnh báo tiến độ dự án Smart Factory AI",
+    titleEn: "Schedule alert on Smart Factory AI",
+    messageVi:
+      "Hạng mục tích hợp cảm biến IoT phân xưởng 2 chậm 4 ngày, đề xuất điều chuyển thêm 2 kỹ sư từ AI Center.",
+    messageEn:
+      "Workshop 2 IoT sensor integration is 4 days behind schedule; AI Center requested 2 additional engineers.",
+    unitVi: "AI Center",
+    unitEn: "AI Center",
+    timeAgoVi: "12 phút trước",
+    timeAgoEn: "12m ago",
+    targetHref: "/projects/prj-03",
+    isRead: false,
+  },
+  {
+    id: "ntf-02",
+    category: "finance",
+    titleVi: "Biên lợi nhuận ròng vượt mục tiêu Quý II",
+    titleEn: "Q2 net profit margin exceeded target",
+    messageVi:
+      "Net margin đạt 35,8% (+3,8 điểm % so với kế hoạch năm), lợi nhuận ròng lũy kế chạm mốc 17,4 tỷ VNĐ.",
+    messageEn:
+      "Net margin reached 35.8% (+3.8 pts above annual target), cumulative net profit hit 17.4B VND.",
+    unitVi: "Khối Tài chính",
+    unitEn: "Finance Office",
+    timeAgoVi: "35 phút trước",
+    timeAgoEn: "35m ago",
+    targetHref: "/",
+    isRead: false,
+  },
+  {
+    id: "ntf-03",
+    category: "project",
+    titleVi: "Nghiệm thu giai đoạn 3 dự án DAT Solar ERP",
+    titleEn: "Phase 3 sign-off for DAT Solar ERP",
+    messageVi:
+      "Biên bản nghiệm thu đợt 3 trị giá 4,2 tỷ VNĐ đã được đối tác DAT Group ký số xác nhận trên hệ thống.",
+    messageEn:
+      "Phase 3 acceptance certificate worth 4.2B VND has been digitally signed by DAT Group.",
+    unitVi: "Khối Enterprise",
+    unitEn: "Enterprise Unit",
+    timeAgoVi: "1 giờ trước",
+    timeAgoEn: "1h ago",
+    targetHref: "/projects/prj-01",
+    isRead: false,
+  },
+  {
+    id: "ntf-04",
+    category: "agent",
+    titleVi: "2 AI Agent cần rà soát kịch bản phản hồi",
+    titleEn: "2 AI Agents need workflow review",
+    messageVi:
+      "Agent đối soát chuỗi cung ứng liên doanh nghiệp ghi nhận tỷ lệ chuyển tiếp thủ công tăng lên 6,4%.",
+    messageEn:
+      "Cross-org supply chain reconciliation agent logged a 6.4% manual escalation rate today.",
+    unitVi: "MebiOS Core",
+    unitEn: "MebiOS Core",
+    timeAgoVi: "2 giờ trước",
+    timeAgoEn: "2h ago",
+    targetHref: "/ai-agents",
+    isRead: false,
+  },
+  {
+    id: "ntf-05",
+    category: "product",
+    titleVi: "MebiCRM 3.0 cán mốc 186 doanh nghiệp thuê bao",
+    titleEn: "MebiCRM 3.0 reached 186 active tenants",
+    messageVi:
+      "Doanh thu định kỳ hàng năm (ARR) đạt 12,8 tỷ VNĐ (+22% so với quý trước), dẫn đầu nhóm Application Layer.",
+    messageEn:
+      "Annual recurring revenue hit 12.8B VND (+22% QoQ), leading the Application Layer portfolio.",
+    unitVi: "Product Lab",
+    unitEn: "Product Lab",
+    timeAgoVi: "4 giờ trước",
+    timeAgoEn: "4h ago",
+    targetHref: "/products",
+    isRead: false,
+  },
+  {
+    id: "ntf-06",
+    category: "partner",
+    titleVi: "Techcombank hoàn tất kết nối giao thức MebiOS",
+    titleEn: "Techcombank completed MebiOS protocol link",
+    messageVi:
+      "Luồng đối soát thanh toán tự động Org-to-Org đã vận hành ổn định 100% trên môi trường Production.",
+    messageEn: "Automated Org-to-Org payment reconciliation stream is now 100% live in production.",
+    unitVi: "Khối Đối tác",
+    unitEn: "Partner Ecosystem",
+    timeAgoVi: "Hôm qua",
+    timeAgoEn: "Yesterday",
+    targetHref: "/partners",
+    isRead: true,
+  },
+  {
+    id: "ntf-07",
+    category: "project",
+    titleVi: "Omni Retail Hub đạt 91% khối lượng triển khai",
+    titleEn: "Omni Retail Hub reached 91% completion",
+    messageVi:
+      "Toàn bộ phân hệ đồng bộ tồn kho đa kênh đã vượt qua kiểm thử tải cao, dự kiến bàn giao sớm 10 ngày.",
+    messageEn:
+      "Omnichannel inventory sync passed peak load testing; final handover projected 10 days early.",
+    unitVi: "Digital Commerce",
+    unitEn: "Digital Commerce",
+    timeAgoVi: "Hôm qua",
+    timeAgoEn: "Yesterday",
+    targetHref: "/projects",
+    isRead: true,
+  },
+  {
+    id: "ntf-08",
+    category: "agent",
+    titleVi: "Hệ thống AI Agent tiết kiệm 2.840 giờ nhân sự",
+    titleEn: "AI Agents saved 2,840 staff hours this month",
+    messageVi:
+      "36 AI Agent đang hoạt động đã xử lý thành công 124.680 tác vụ tự động với tỷ lệ hoàn thành 94,2%.",
+    messageEn:
+      "36 active AI Agents autonomously processed 124,680 tasks at a 94.2% completion rate.",
+    unitVi: "MebiOS Analytics",
+    unitEn: "MebiOS Analytics",
+    timeAgoVi: "2 ngày trước",
+    timeAgoEn: "2d ago",
+    targetHref: "/ai-agents",
+    isRead: true,
+  },
+  {
+    id: "ntf-09",
+    category: "product",
+    titleVi: "MebiCommerce tăng trưởng +31% doanh thu định kỳ",
+    titleEn: "MebiCommerce grew +31% in recurring revenue",
+    messageVi:
+      "14 chuỗi bán lẻ vừa nâng cấp từ gói dùng thử lên gói thương mại Enterprise đa chi nhánh.",
+    messageEn:
+      "14 retail chains upgraded from trial workspaces to multi-branch Enterprise subscriptions.",
+    unitVi: "Product Lab",
+    unitEn: "Product Lab",
+    timeAgoVi: "3 ngày trước",
+    timeAgoEn: "3d ago",
+    targetHref: "/products",
+    isRead: true,
+  },
+  {
+    id: "ntf-10",
+    category: "partner",
+    titleVi: "Mở rộng độ phủ hệ sinh thái lên 7/10 ngành mục tiêu",
+    titleEn: "Ecosystem coverage expanded to 7/10 target industries",
+    messageVi:
+      "Ký kết thành công thoả thuận hợp tác tích hợp với Saigon Express Logistics và Lotus Hospitality.",
+    messageEn:
+      "Signed strategic integration partnerships with Saigon Express Logistics and Lotus Hospitality.",
+    unitVi: "Ban Chiến lược",
+    unitEn: "Strategy Board",
+    timeAgoVi: "4 ngày trước",
+    timeAgoEn: "4d ago",
+    targetHref: "/partners",
+    isRead: true,
   },
 ];

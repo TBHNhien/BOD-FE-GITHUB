@@ -1,10 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Bell, Calendar } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
-import { AppButton, ErrorState, Page, PageLoading } from "@/shared/components";
+import { ErrorState, Page, PageLoading } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { DashboardKpiRow } from "../components/DashboardKpiRow";
 import { EcosystemSummaryCards } from "../components/EcosystemSummaryCards";
@@ -36,16 +36,21 @@ export const DashboardView = () => {
 
   const headerActions = (
     <div className="flex flex-wrap items-center gap-2.5">
-      <div className="border-border bg-card inline-flex h-9 items-center rounded-xl border p-1">
+      <div
+        role="group"
+        aria-label="Report period"
+        className="border-border bg-card inline-flex h-9 items-center rounded-full border p-1 shadow-2xs"
+      >
         {periodOptions.map((opt) => {
           const active = period === opt.value;
           return (
             <button
               key={opt.value}
               type="button"
+              aria-pressed={active}
               onClick={() => void setPeriod(opt.value)}
               className={cn(
-                "cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold transition-all",
+                "cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-150",
                 active
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground",
@@ -57,22 +62,10 @@ export const DashboardView = () => {
         })}
       </div>
 
-      <div className="border-border bg-card text-foreground inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-medium">
-        <Calendar className="text-muted-foreground size-3.5" />
+      <div className="border-border bg-card text-foreground inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium tabular-nums shadow-2xs">
+        <Calendar className="text-primary size-3.5" />
         <span>{query.data?.dateRangeLabel ?? "01/01/2026 – 30/06/2026"}</span>
       </div>
-
-      <AppButton
-        variant="outline"
-        size="icon"
-        className="relative rounded-xl"
-        aria-label="Notifications"
-      >
-        <Bell className="size-4" />
-        <span className="bg-brand text-brand-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full text-[10px] font-bold">
-          3
-        </span>
-      </AppButton>
     </div>
   );
 
@@ -83,16 +76,17 @@ export const DashboardView = () => {
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(query.data) && (
-        <div className="space-y-5">
-          <DashboardKpiRow kpis={query.data!.kpis} />
-
+        <div className="space-y-7">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <FinancialPerformanceCard finance={query.data!.finance} />
             <ProfitMarginCard margin={query.data!.margin} />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-            <PriorityPortfolioCard portfolio={query.data!.priorityProjects} />
+          <DashboardKpiRow kpis={query.data!.kpis} />
+
+          <PriorityPortfolioCard portfolio={query.data!.priorityProjects} />
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <EcosystemSummaryCards
               products={query.data!.productPerformance}
               agentPerf={query.data!.agentPerformance}

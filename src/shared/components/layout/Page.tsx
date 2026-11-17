@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import { NotificationBell } from "./NotificationBell";
+import { SidebarRevealButton } from "./SidebarRevealButton";
 
 export interface BreadcrumbItem {
   label: string;
@@ -37,12 +39,21 @@ export const Page = ({ title, subtitle, breadcrumb, actions, children }: PagePro
       </nav>
     )}
 
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="space-y-1">
-        <h1 className="text-foreground text-2xl font-bold tracking-tight">{title}</h1>
-        {Boolean(subtitle) && <p className="text-muted-foreground text-sm">{subtitle}</p>}
+    <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex items-start gap-3">
+        <SidebarRevealButton />
+        <div className="space-y-1">
+          <h1 className="text-foreground text-2xl font-bold tracking-[-0.025em]">{title}</h1>
+          {Boolean(subtitle) && (
+            <p className="text-muted-foreground max-w-[68ch] text-sm">{subtitle}</p>
+          )}
+        </div>
       </div>
-      {Boolean(actions) && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        {actions}
+        <NotificationBell className="hidden lg:block" />
+      </div>
     </header>
 
     <div>{children}</div>

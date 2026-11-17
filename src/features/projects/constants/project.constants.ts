@@ -14,6 +14,25 @@ export const PROJECT_STATUS_LIST: readonly ProjectStatus[] = [
   PROJECT_STATUS.COMPLETED,
 ];
 
+export const PROJECT_ARCHITECTURE = {
+  MODULAR_MONOLITH: "modular_monolith",
+  MICROSERVICES: "microservices",
+  MULTI_TENANT_SAAS: "multi_tenant_saas",
+  EVENT_DRIVEN: "event_driven",
+  DATA_PLATFORM: "data_platform",
+  AI_AGENT_PLATFORM: "ai_agent_platform",
+} as const;
+
+export type ProjectArchitecture = (typeof PROJECT_ARCHITECTURE)[keyof typeof PROJECT_ARCHITECTURE];
+
+export const PROJECT_ARCHITECTURE_LIST: readonly ProjectArchitecture[] =
+  Object.values(PROJECT_ARCHITECTURE);
+
+/** Chi phí đã dùng (% dự toán) vượt tiến độ quá ngưỡng này thì cảnh báo nguy cơ vượt ngân sách. */
+export const COST_BURN_TOLERANCE_PERCENT = 10;
+
+export const MAX_REUSABLE_ASSETS = 20;
+
 export const BUSINESS_UNIT_OPTIONS = [
   { value: "Khối Enterprise", label: "Khối Enterprise" },
   { value: "Product Lab", label: "Product Lab" },

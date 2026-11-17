@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T16:58:00+07:00",
+  "title": "Design System: Mebisoft BOD Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "brand-logo-vermilion": {
+        "role": "primary",
+        "displayName": "Brand Logo Vermilion",
+        "canonical": "#fd3f00",
+        "tonalRamp": ["#4a1000", "#6e1900", "#9e2100", "#c92a00", "#fd3f00", "#ff7849", "#ffc2ab", "#fff2ec"]
+      },
+      "primary-cinnabar": {
+        "role": "primary",
+        "displayName": "Primary Cinnabar",
+        "canonical": "#c92a00",
+        "tonalRamp": ["#3d0d00", "#661700", "#9e2100", "#c92a00", "#e84518", "#fb923c", "#fed7aa", "#fff2ec"]
+      },
+      "brand-amber-bronze": {
+        "role": "secondary",
+        "displayName": "Brand Amber Bronze",
+        "canonical": "#b45309",
+        "tonalRamp": ["#362508", "#5c3306", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fde68a", "#fef3c7"]
+      },
+      "success-deep-jade": {
+        "role": "tertiary",
+        "displayName": "Success Deep Jade",
+        "canonical": "#047857",
+        "tonalRamp": ["#052e16", "#064e3b", "#065f46", "#047857", "#059669", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "canvas-warm-alabaster": {
+        "role": "neutral",
+        "displayName": "Canvas Warm Alabaster",
+        "canonical": "#faf8f5",
+        "tonalRamp": ["#12100e", "#1c1917", "#292524", "#44403c", "#635c55", "#a8a29e", "#e7e1da", "#faf8f5"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Hero Metric Display",
+        "purpose": "Top-level executive North Star numbers (Revenue, PnL, AI Completion) with tabular-nums."
+      },
+      "headline": {
+        "displayName": "Page Headline & Scale KPI",
+        "purpose": "Page h1 titles, radial gauge center percentage, and 4-card scale counters."
+      },
+      "title": {
+        "displayName": "Card Section Title",
+        "purpose": "Card h2/h3 titles and primary ARR figures."
+      },
+      "body": {
+        "displayName": "Standard UI Body",
+        "purpose": "Page subtitles, navigation pills, table cells, form inputs, and action buttons."
+      },
+      "label": {
+        "displayName": "Metadata & Badge Floor",
+        "purpose": "12px minimum floor for captions, badges, timestamps, breadcrumbs, and uppercase headers."
+      },
+      "code": {
+        "displayName": "Monospace Identifier",
+        "purpose": "Project codes, AI Agent codes, and locale tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 2px rgba(28, 25, 23, 0.04)",
+        "purpose": "Resting contact shadow for executive cards and header capsules."
+      },
+      {
+        "name": "shadow-pill-active",
+        "value": "0 4px 12px -2px rgba(201, 42, 0, 0.32), 0 1px 2px rgba(28, 25, 23, 0.1)",
+        "purpose": "Tactile warm lift under active macOS navigation pill."
+      },
+      {
+        "name": "shadow-popover",
+        "value": "0 12px 32px -4px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.06)",
+        "purpose": "Floating elevation for notification popover, dropdown menus, and edge-peek sidebar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-macos",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Smooth exponential ease-out for macOS pills, theme socket knob, and sidebar transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary CTA button in Cinnabar Red-Orange with tactile active press.",
+      "html": "<button class=\"ds-btn-primary\">Tạo dự án</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; background: #c92a00; color: #ffffff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.88; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(201, 42, 0, 0.35); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "macOS Navigation Capsule (Active)",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "description": "40px concentric pill housing a 28px icon circle inset 6px from the arc.",
+      "html": "<a class=\"ds-nav-pill\" href=\"#\"><span class=\"ds-nav-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/></svg></span><span>Tổng quan</span></a>",
+      "css": ".ds-nav-pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 6px 14px 6px 6px; border-radius: 9999px; background: linear-gradient(90deg, #d12d00, #b02200); color: #ffffff; text-decoration: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25), 0 4px 12px -2px rgba(201,42,0,0.32); transition: transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-nav-pill:active { transform: scale(0.985); } .ds-nav-icon { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(255,255,255,0.2); }"
+    },
+    {
+      "name": "Status Badge (Success)",
+      "kind": "chip",
+      "description": "WCAG AA pill badge for operational status.",
+      "html": "<span class=\"ds-badge\"><span class=\"ds-dot\"></span>Đúng tiến độ</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; font-weight: 500; } .ds-dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "description": "Debounced toolbar search field with warm stone border and primary caret.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Tìm kiếm nhanh theo mã hoặc tên...\" />",
+      "css": ".ds-input { height: 36px; width: 260px; padding: 4px 12px; border-radius: 10px; border: 1px solid #dfd8cf; background: #faf8f5; color: #1c1917; caret-color: #c92a00; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #635c55; } .ds-input:focus { outline: none; border-color: #c92a00; box-shadow: 0 0 0 3px rgba(201, 42, 0, 0.2); }"
+    },
+    {
+      "name": "Executive Report Card",
+      "kind": "card",
+      "refersTo": "card-executive",
+      "description": "Pure white report container over warm alabaster ground with hairline internal dividers.",
+      "html": "<section class=\"ds-card\"><div class=\"ds-card-title\">Hiệu quả tài chính</div><div class=\"ds-card-metric\">48,6 tỷ</div><div class=\"ds-card-delta\">+18,4% so với cùng kỳ</div></section>",
+      "css": ".ds-card { padding: 24px; border-radius: 16px; border: 1px solid #e7e1da; background: #ffffff; color: #1c1917; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04); font-family: 'Be Vietnam Pro', sans-serif; } .ds-card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; } .ds-card-metric { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-card-delta { margin-top: 4px; font-size: 12px; font-weight: 600; color: #047857; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Tactile Command Room",
+    "overview": "Mebisoft BOD Dashboard combines executive financial clarity with tactile macOS hardware precision and a Fire-element (Mệnh Hỏa) chromatic discipline. Surfaces rest on warm alabaster paper rather than sterile blue-gray, letting crisp white report cards and fiery cinnabar focal points guide an executive's eye to bottom-line numbers within three seconds.",
+    "keyCharacteristics": [
+      "Warm Fire-compatible palette anchored by Cinnabar Red-Orange, Amber Bronze, and Deep Jade (Mộc sinh Hỏa) on warm stone neutrals.",
+      "Strictly tiered numerical hierarchy (30px Hero -> 24px Scale -> 20px/18px Supporting -> 14px Table -> 12px Floor) with tabular-nums everywhere.",
+      "Concentric macOS capsule controls (40px outer pill housing a 28px icon circle inset 6px from the edge).",
+      "Zero nested cards: internal groupings use 1px warm sand hairlines instead of boxes inside boxes."
+    ],
+    "rules": [
+      {
+        "name": "The 10% Fire Rule",
+        "body": "Warm neutrals carry 85–90% of every screen; Cinnabar and Amber appear only on primary CTAs, active selections, and bottom-line focal metrics so emphasis stays unmistakable.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Cold-Slate Rule",
+        "body": "Never introduce Tailwind slate-*, gray-*, or sky-* utilities into features; all neutrals and badges must use semantic tokens or warm stone-* / orange-* / amber-* / emerald-* ramps.",
+        "section": "colors"
+      },
+      {
+        "name": "The 12px Floor Rule",
+        "body": "Never render readable prose, <p> captions, or UI labels below 12px (text-xs); 10px–11px is permitted solely inside circular badge counters (9+) and SVG axis ticks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Anti-Truncation Rule",
+        "body": "Brand logos, brand taglines, navigation labels, KPI titles, and headings (h1–h4) must never use truncate, text-ellipsis, or line-clamp-1.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every currency value, percentage, KPI count, progress label, date range, and table cell must apply tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Nested-Cards Rule",
+        "body": "Never place a bordered or shadowed card inside another card. Group internal metrics and lists with 1px hairlines and whitespace.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do read DESIGN.md, docs/architecture/02-design-system-fe.md, and @/shared/components before writing or modifying any UI code.",
+      "Do use only the defined typography scale (12px, 14px, 16px, 18px, 20px, 24px, 30px), spacing scale (p-4/5/6, gap-2.5/4/5, space-y-6/7), and CSS color tokens (bg-primary, text-success, text-muted-foreground).",
+      "Do keep <NotificationBell /> present on every screen via <Page> and MobileTopbar, and preserve full untruncated logos, taglines, and headings."
+    ],
+    "donts": [
+      "Don't invent arbitrary font sizes (text-[13px], text-[15px], text-[11px] on prose), arbitrary paddings/margins, or raw hex colors when an established token exists.",
+      "Don't nest bordered cards inside cards, add eyebrows/kickers above headings, use colored border-left > 1px, or use Unicode flag/emoji glyphs as UI icons.",
+      "Don't create feature-local buttons, inputs, tables, filter bars, or badges when @/shared/components already owns the pattern—deviate only when a surface has a documented, genuinely distinct requirement."
+    ]
+  }
+}

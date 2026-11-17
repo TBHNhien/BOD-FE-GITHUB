@@ -1,4 +1,7 @@
 export { Page, type BreadcrumbItem, type PageProps } from "./layout/Page";
+export { BrandMark } from "./layout/BrandMark";
+export { ThemeToggle } from "./layout/ThemeToggle";
+export { NotificationBell } from "./layout/NotificationBell";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./layout/AppTabs";
 
 export { AppButton, type AppButtonProps } from "./data-display/AppButton";
@@ -29,6 +32,8 @@ export { TextareaField, type TextareaFieldProps } from "./form/TextareaField";
 export { SelectField, type SelectFieldProps, type SelectOption } from "./form/SelectField";
 export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerField";
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
+export { TagsField, type TagsFieldProps } from "./form/TagsField";
+export { FormSection, type FormSectionProps } from "./form/FormSection";
 
 export { EmptyState } from "./feedback/EmptyState";
 export { ErrorState } from "./feedback/ErrorState";

@@ -1,5 +1,6 @@
-import type { ProjectStatus } from "../constants/project.constants";
+import type { ProjectArchitecture, ProjectStatus } from "../constants/project.constants";
 
+/** Đơn vị tiền: tỷ VNĐ. */
 export interface ProjectRecord {
   id: string;
   code: string;
@@ -7,15 +8,21 @@ export interface ProjectRecord {
   businessUnit: string;
   domain: string;
   pmName: string;
+  architecture: ProjectArchitecture;
+  techStack: string;
+  objective: string;
+  usage: string;
+  headcount: number;
+  manMonths: number;
   contractValue: number;
   costBudget: number;
-  manMonths: number;
+  actualCost: number;
   progress: number;
   status: ProjectStatus;
   startDate: string;
   endDate: string;
-  techStack: string;
-  description: string;
+  reusableAssets: string[];
+  lessonsLearned: string;
   updatedAt: string;
 }
 

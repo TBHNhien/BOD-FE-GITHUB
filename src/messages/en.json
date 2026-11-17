@@ -39,12 +39,16 @@
     "language": "Language",
     "vi": "Tiếng Việt",
     "en": "English",
+    "theme": "Appearance",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
     "logout": "Sign out",
     "switchRoleDemo": "Switch Demo Role",
     "roleBod": "Executive Board (Full Access)",
     "roleViewer": "Analyst (Read-only)"
   },
   "nav": {
+    "sectionOperations": "OPERATIONS",
     "overview": "Overview",
     "projects": "Projects",
     "products": "SaaS Products",
@@ -53,7 +57,19 @@
     "systemStable": "System Operational",
     "uptimeWindow": "30-day uptime",
     "userRole": "Executive Board",
-    "viewerRole": "Business Analyst"
+    "viewerRole": "Business Analyst",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "hideSidebar": "Hide sidebar",
+    "showSidebar": "Show sidebar"
+  },
+  "notifications": {
+    "title": "Executive Notifications",
+    "titleWithUnread": "Notifications ({count} unread)",
+    "markAllRead": "Mark all read",
+    "tabAll": "All ({count})",
+    "tabUnread": "Unread ({count})",
+    "emptyUnread": "You have read all unread executive alerts."
   },
   "auth": {
     "title": "Sign in to Mebisoft OS",
@@ -149,12 +165,26 @@
       "milestones": "Acceptance History"
     },
     "financeSummary": {
-      "revenue": "Contract Value (Revenue)",
-      "costBudget": "Estimated Cost Budget",
-      "pnl": "Project Profit (PnL)",
-      "margin": "Profit margin: {value}%",
-      "effortRate": "Resource Allocation",
-      "costPerManMonth": "~{value}M / man-month"
+      "revenue": "Revenue",
+      "pnl": "Profit (PnL)",
+      "margin": "Planned margin: {value}%",
+      "revenueNote": "Contract value",
+      "cost": "Budgeted cost",
+      "costActualNote": "Actual {value} · {percent}% of budget",
+      "timeline": "Delivery timeline",
+      "timelineValue": "{months} months",
+      "timelineRange": "{from} → {to}",
+      "pnlForecast": "Forecast at completion: {value}",
+      "resources": "Resources",
+      "resourcesValue": "{headcount} people",
+      "resourcesNote": "{manMonths} MM · ≈ {cost} million / MM",
+      "burnTitle": "Cost burn rate",
+      "burnProgress": "Progress",
+      "burnCost": "Cost used",
+      "burnWarning": "{cost}% of the budget is spent while progress is only {progress}% — risk of overrun.",
+      "burnOk": "Cost burn is in line with progress.",
+      "previewPnl": "Planned PnL",
+      "previewCostUsed": "Spent"
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -170,15 +200,27 @@
       "businessUnit": "Business Unit (BU)",
       "domain": "Industry domain",
       "pmName": "Project Manager (PM)",
-      "contractValue": "Contract value (B VND)",
-      "costBudget": "Cost budget (B VND)",
-      "manMonths": "Effort (Man-months)",
+      "contractValue": "Contract revenue (billion VND)",
+      "costBudget": "Budgeted cost (billion VND)",
+      "manMonths": "Total effort (man-months)",
       "progress": "Completion (%)",
       "status": "Operational status",
       "startDate": "Start date",
       "endDate": "Target acceptance date",
-      "techStack": "Architecture & Tech stack",
-      "description": "Objectives & SaaS standardization scope"
+      "techStack": "Technology (tech stack)",
+      "actualCost": "Actual cost to date (billion VND)",
+      "headcount": "Headcount",
+      "architecture": "System architecture",
+      "objective": "Project objective",
+      "usage": "Use case / delivered value",
+      "reusableAssets": "Reusable assets",
+      "lessonsLearned": "Lessons learned",
+      "project": "Project",
+      "revenuePnl": "Revenue / PnL",
+      "resources": "Resources",
+      "timeline": "Timeline",
+      "pmShort": "PM",
+      "progressShort": "Progress"
     },
     "status": {
       "on_track": "On track",
@@ -193,6 +235,42 @@
       "minValue": "Min value (B VND)",
       "startFrom": "Start from",
       "startTo": "Start to"
+    },
+    "architecture": {
+      "modular_monolith": "Modular Monolith",
+      "microservices": "Microservices",
+      "multi_tenant_saas": "Multi-tenant SaaS",
+      "event_driven": "Event-driven / IoT",
+      "data_platform": "Data platform",
+      "ai_agent_platform": "AI Agent platform"
+    },
+    "sections": {
+      "generalTitle": "General information",
+      "generalDescription": "Identity, owning unit and delivery status.",
+      "profileTitle": "Project profile",
+      "profileDescription": "Technology, objective – use case and man-month resources.",
+      "groupTech": "Technology",
+      "groupGoal": "Objective & use case",
+      "groupPeople": "Resources",
+      "financeTitle": "Project finance",
+      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
+      "assetsTitle": "Assets & experience for SaaS",
+      "assetsDescription": "Modules, processes and lessons packaged from the project — the foundation for SaaS products."
+    },
+    "hints": {
+      "manMonthsSuggest": "Suggested: {headcount} people × {months} months ≈ {value} MM",
+      "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
+      "usagePlaceholder": "Which problem does the system solve for users, and how well?",
+      "reusableAssetsPlaceholder": "e.g. Multi-tenant permission engine",
+      "reusableAssetsHelper": "Press Enter to add each asset; Backspace removes the last one.",
+      "lessonsPlaceholder": "What went well, and what should the next project avoid?",
+      "noAssets": "No assets recorded"
+    },
+    "listMeta": {
+      "headcount": "{value} people",
+      "manMonths": "{value} MM",
+      "duration": "{value} months",
+      "pnl": "PnL {value}"
     }
   },
   "products": {
