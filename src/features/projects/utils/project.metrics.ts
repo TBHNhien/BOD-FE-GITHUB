@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { COST_BURN_TOLERANCE_PERCENT } from "../constants/project.constants";
+import { COST_BURN_TOLERANCE_PERCENT, PROJECT_STATUS } from "../constants/project.constants";
 import type { ProjectRecord } from "../types/project.type";
 
 export type ProjectMetricsInput = Pick<
@@ -63,3 +63,15 @@ export const computeProjectMetrics = (input: ProjectMetricsInput): ProjectMetric
 
 export const getPnlToneClass = (value: number): string =>
   value < 0 ? "text-destructive" : "text-success";
+
+export type ProjectScheduleState =
+  { kind: "done" } | { kind: "remaining"; days: number } | { kind: "overdue"; days: number };
+
+export const getProjectScheduleState = (
+  project: Pick<ProjectRecord, "endDate" | "status">,
+): ProjectScheduleState => {
+  if (project.status === PROJECT_STATUS.COMPLETED) return { kind: "done" };
+  const daysLeft = dayjs(project.endDate).diff(dayjs().startOf("day"), "day");
+  if (daysLeft < 0) return { kind: "overdue", days: Math.abs(daysLeft) };
+  return { kind: "remaining", days: daysLeft };
+};

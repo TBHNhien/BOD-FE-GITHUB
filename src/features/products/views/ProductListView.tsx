@@ -46,7 +46,7 @@ export const ProductListView = () => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<DataCardSkeleton count={6} />}
+        loadingFallback={<DataCardSkeleton count={6} columns={3} />}
         toolbar={
           <FilterToolbar
             searchValue={params.q}

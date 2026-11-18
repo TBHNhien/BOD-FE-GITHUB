@@ -33,7 +33,7 @@ export const PartnerListView = () => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<DataCardSkeleton count={6} />}
+        loadingFallback={<DataCardSkeleton count={6} columns={3} />}
         toolbar={<FilterToolbar searchValue={q} onSearchChange={(val) => void setQ(val)} />}
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">

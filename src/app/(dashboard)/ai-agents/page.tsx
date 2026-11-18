@@ -5,9 +5,11 @@ import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function AiAgentsPage() {
+  const fallback = <PageLoading variant="cards" withHeader />;
+
   return (
-    <PolicyGuard policies={[buildPolicy("AiAgent", "ReadAll")]}>
-      <Suspense fallback={<PageLoading />}>
+    <PolicyGuard policies={[buildPolicy("AiAgent", "ReadAll")]} loadingFallback={fallback}>
+      <Suspense fallback={fallback}>
         <AiAgentListView />
       </Suspense>
     </PolicyGuard>

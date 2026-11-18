@@ -57,15 +57,15 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
 
         <div className="text-muted-foreground flex items-center gap-4 text-xs font-medium">
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-primary size-2.5 rounded-xs" />
+            <span className="size-2.5 rounded-xs bg-(--chart-1)" />
             {t("revenue")}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-warning/75 size-2.5 rounded-xs" />
+            <span className="size-2.5 rounded-xs bg-(--chart-2)" />
             {t("cost")}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="bg-success size-2.5 rounded-full" />
+            <span className="size-2.5 rounded-full bg-(--chart-3)" />
             {t("pnl")}
           </span>
         </div>
@@ -74,7 +74,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
       <div className="border-border divide-border mt-5 grid grid-cols-1 items-end divide-y border-y py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="pb-3.5 sm:pr-5 sm:pb-0">
           <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="bg-primary size-2 rounded-xs" />
+            <span className="size-2 rounded-xs bg-(--chart-1)" />
             {t("revenue")}
           </p>
           <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
@@ -88,7 +88,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
 
         <div className="py-3.5 sm:px-5 sm:py-0">
           <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="bg-warning/75 size-2 rounded-xs" />
+            <span className="size-2 rounded-xs bg-(--chart-2)" />
             {t("cost")}
           </p>
           <p className="text-foreground/85 mt-1.5 text-xl font-semibold tracking-tight tabular-nums">
@@ -101,10 +101,10 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
 
         <div className="pt-3.5 sm:pt-0 sm:pl-5">
           <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="bg-success size-2 rounded-full" />
+            <span className="size-2 rounded-full bg-(--chart-3)" />
             {t("pnl")}
           </p>
-          <p className="text-primary mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
+          <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
             {formatBillionVnd(finance.pnlBillion)}
           </p>
           <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
@@ -122,9 +122,13 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
           aria-label={t("title")}
         >
           <defs>
+            <linearGradient id="revenueBarGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#24b378" />
+              <stop offset="100%" stopColor="var(--primary)" />
+            </linearGradient>
             <linearGradient id="pnlAreaWash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--success)" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="var(--success)" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--chart-3)" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="var(--chart-3)" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -144,9 +148,9 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                 />
                 <text
                   x={padLeft - 8}
-                  y={y + 3.5}
+                  y={y + 4}
                   textAnchor="end"
-                  className="fill-muted-foreground text-[10px] tabular-nums"
+                  className="fill-muted-foreground text-xs tabular-nums"
                 >
                   {tickVal}
                 </text>
@@ -172,7 +176,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                   width={barWidth}
                   height={Math.max(2, revH)}
                   rx={4}
-                  fill="var(--primary)"
+                  fill="url(#revenueBarGradient)"
                 />
                 <rect
                   x={centerX + 2}
@@ -180,14 +184,13 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
                   width={barWidth}
                   height={Math.max(2, costH)}
                   rx={4}
-                  fill="var(--warning)"
-                  fillOpacity={0.72}
+                  fill="#ffd17e"
                 />
                 <text
                   x={centerX}
-                  y={chartHeight - 7}
+                  y={chartHeight - 6}
                   textAnchor="middle"
-                  className="fill-muted-foreground text-[11px] font-medium"
+                  className="fill-muted-foreground text-xs font-medium"
                 >
                   {item.label}
                 </text>
@@ -198,7 +201,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
           <polyline
             fill="none"
             points={polylineAttr}
-            stroke="var(--success)"
+            stroke="var(--chart-3)"
             strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -211,7 +214,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
               cy={pt.y}
               r={4.5}
               fill="var(--card)"
-              stroke="var(--success)"
+              stroke="var(--chart-3)"
               strokeWidth={2}
             />
           ))}

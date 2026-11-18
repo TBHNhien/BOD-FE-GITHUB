@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T16:58:00+07:00",
+  "generatedAt": "2026-11-18T08:40:00+07:00",
   "title": "Design System: Mebisoft BOD Dashboard",
   "extensions": {
     "colorMeta": {
@@ -8,31 +8,31 @@
         "role": "primary",
         "displayName": "Brand Logo Vermilion",
         "canonical": "#fd3f00",
-        "tonalRamp": ["#4a1000", "#6e1900", "#9e2100", "#c92a00", "#fd3f00", "#ff7849", "#ffc2ab", "#fff2ec"]
+        "tonalRamp": ["#4a1000", "#8c2200", "#c9380b", "#ec6f2d", "#fd3f00", "#ff7849", "#ffc2ab", "#fff0ea"]
       },
-      "primary-cinnabar": {
+      "primary-emerald-jade": {
         "role": "primary",
-        "displayName": "Primary Cinnabar",
-        "canonical": "#c92a00",
-        "tonalRamp": ["#3d0d00", "#661700", "#9e2100", "#c92a00", "#e84518", "#fb923c", "#fed7aa", "#fff2ec"]
+        "displayName": "Primary Emerald Jade",
+        "canonical": "#0c8253",
+        "tonalRamp": ["#062e1c", "#084c30", "#096e46", "#0c8253", "#18a36b", "#3cc089", "#a7e8cb", "#eaf6ef"]
       },
-      "brand-amber-bronze": {
+      "brand-coral-orange": {
         "role": "secondary",
-        "displayName": "Brand Amber Bronze",
-        "canonical": "#b45309",
-        "tonalRamp": ["#362508", "#5c3306", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fde68a", "#fef3c7"]
+        "displayName": "Brand Coral Orange",
+        "canonical": "#ec6f2d",
+        "tonalRamp": ["#3b1206", "#7a2c10", "#c2461c", "#ec6f2d", "#fb6b3d", "#ff7849", "#ffd2bf", "#fff0ea"]
       },
-      "success-deep-jade": {
+      "warning-golden-amber": {
         "role": "tertiary",
-        "displayName": "Success Deep Jade",
-        "canonical": "#047857",
-        "tonalRamp": ["#052e16", "#064e3b", "#065f46", "#047857", "#059669", "#34d399", "#a7f3d0", "#ecfdf5"]
+        "displayName": "Warning Golden Amber",
+        "canonical": "#e09112",
+        "tonalRamp": ["#332509", "#694106", "#b56d0b", "#e09112", "#f4b942", "#ffd17e", "#fde68a", "#fff5df"]
       },
-      "canvas-warm-alabaster": {
+      "canvas-sage-alabaster": {
         "role": "neutral",
-        "displayName": "Canvas Warm Alabaster",
-        "canonical": "#faf8f5",
-        "tonalRamp": ["#12100e", "#1c1917", "#292524", "#44403c", "#635c55", "#a8a29e", "#e7e1da", "#faf8f5"]
+        "displayName": "Canvas Sage Alabaster",
+        "canonical": "#f4f7f5",
+        "tonalRamp": ["#0f1713", "#17251e", "#26362e", "#3d4f46", "#54655c", "#9cb0a5", "#e1e8e3", "#f4f7f5"]
       }
     },
     "typographyMeta": {
@@ -64,17 +64,17 @@
     "shadows": [
       {
         "name": "shadow-card",
-        "value": "0 1px 2px rgba(28, 25, 23, 0.04)",
+        "value": "0 2px 10px rgba(23, 37, 30, 0.03)",
         "purpose": "Resting contact shadow for executive cards and header capsules."
       },
       {
         "name": "shadow-pill-active",
-        "value": "0 4px 12px -2px rgba(201, 42, 0, 0.32), 0 1px 2px rgba(28, 25, 23, 0.1)",
-        "purpose": "Tactile warm lift under active macOS navigation pill."
+        "value": "0 4px 12px -2px rgba(12, 130, 83, 0.2), 0 1px 2px rgba(23, 37, 30, 0.05)",
+        "purpose": "Soft emerald lift under active controls."
       },
       {
         "name": "shadow-popover",
-        "value": "0 12px 32px -4px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.06)",
+        "value": "0 12px 32px -4px rgba(23, 37, 30, 0.12), 0 2px 6px rgba(23, 37, 30, 0.05)",
         "purpose": "Floating elevation for notification popover, dropdown menus, and edge-peek sidebar."
       }
     ],
@@ -97,64 +97,45 @@
       "name": "Primary Action Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary CTA button in Cinnabar Red-Orange with tactile active press.",
+      "description": "Primary CTA button in Fresh Emerald Jade with tactile active press.",
       "html": "<button class=\"ds-btn-primary\">Tạo dự án</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; background: #c92a00; color: #ffffff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.88; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(201, 42, 0, 0.35); } .ds-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid transparent; background: #0c8253; color: #ffffff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.88; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(12, 130, 83, 0.32); } .ds-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "macOS Navigation Capsule (Active)",
       "kind": "nav",
       "refersTo": "nav-pill-active",
-      "description": "40px concentric pill housing a 28px icon circle inset 6px from the arc.",
-      "html": "<a class=\"ds-nav-pill\" href=\"#\"><span class=\"ds-nav-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/></svg></span><span>Tổng quan</span></a>",
-      "css": ".ds-nav-pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 6px 14px 6px 6px; border-radius: 9999px; background: linear-gradient(90deg, #d12d00, #b02200); color: #ffffff; text-decoration: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25), 0 4px 12px -2px rgba(201,42,0,0.32); transition: transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-nav-pill:active { transform: scale(0.985); } .ds-nav-icon { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(255,255,255,0.2); }"
-    },
-    {
-      "name": "Status Badge (Success)",
-      "kind": "chip",
-      "description": "WCAG AA pill badge for operational status.",
-      "html": "<span class=\"ds-badge\"><span class=\"ds-dot\"></span>Đúng tiến độ</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; font-weight: 500; } .ds-dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; }"
-    },
-    {
-      "name": "Search Input",
-      "kind": "input",
-      "description": "Debounced toolbar search field with warm stone border and primary caret.",
-      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Tìm kiếm nhanh theo mã hoặc tên...\" />",
-      "css": ".ds-input { height: 36px; width: 260px; padding: 4px 12px; border-radius: 10px; border: 1px solid #dfd8cf; background: #faf8f5; color: #1c1917; caret-color: #c92a00; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #635c55; } .ds-input:focus { outline: none; border-color: #c92a00; box-shadow: 0 0 0 3px rgba(201, 42, 0, 0.2); }"
+      "description": "40px airy mint capsule housing a concentric 28px Fresh Emerald icon circle.",
+      "html": "<a class=\"ds-nav-pill\" href=\"#\"><span class=\"ds-nav-icon\"></span><span>Tổng quan</span></a>",
+      "css": ".ds-nav-pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 6px 14px 6px 6px; border-radius: 9999px; background: #e7f6ee; border: 1px solid rgba(12,130,83,0.25); color: #096e46; text-decoration: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; } .ds-nav-icon { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 9999px; background: #0c8253; color: #ffffff; }"
     },
     {
       "name": "Executive Report Card",
       "kind": "card",
       "refersTo": "card-executive",
-      "description": "Pure white report container over warm alabaster ground with hairline internal dividers.",
+      "description": "Pure white report container over soft sage-alabaster ground.",
       "html": "<section class=\"ds-card\"><div class=\"ds-card-title\">Hiệu quả tài chính</div><div class=\"ds-card-metric\">48,6 tỷ</div><div class=\"ds-card-delta\">+18,4% so với cùng kỳ</div></section>",
-      "css": ".ds-card { padding: 24px; border-radius: 16px; border: 1px solid #e7e1da; background: #ffffff; color: #1c1917; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04); font-family: 'Be Vietnam Pro', sans-serif; } .ds-card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; } .ds-card-metric { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-card-delta { margin-top: 4px; font-size: 12px; font-weight: 600; color: #047857; }"
+      "css": ".ds-card { padding: 24px; border-radius: 16px; border: 1px solid #e1e8e3; background: #ffffff; color: #17251e; box-shadow: 0 2px 10px rgba(23, 37, 30, 0.03); font-family: 'Be Vietnam Pro', sans-serif; } .ds-card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; } .ds-card-metric { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-card-delta { margin-top: 4px; font-size: 12px; font-weight: 600; color: #0c8253; }"
     }
   ],
   "narrative": {
-    "northStar": "The Warm Tactile Command Room",
-    "overview": "Mebisoft BOD Dashboard combines executive financial clarity with tactile macOS hardware precision and a Fire-element (Mệnh Hỏa) chromatic discipline. Surfaces rest on warm alabaster paper rather than sterile blue-gray, letting crisp white report cards and fiery cinnabar focal points guide an executive's eye to bottom-line numbers within three seconds.",
+    "northStar": "The Fresh Emerald Command Room",
+    "overview": "Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive identity with tactile macOS capsule precision and strict WCAG AA contrast calibration.",
     "keyCharacteristics": [
-      "Warm Fire-compatible palette anchored by Cinnabar Red-Orange, Amber Bronze, and Deep Jade (Mộc sinh Hỏa) on warm stone neutrals.",
-      "Strictly tiered numerical hierarchy (30px Hero -> 24px Scale -> 20px/18px Supporting -> 14px Table -> 12px Floor) with tabular-nums everywhere.",
-      "Concentric macOS capsule controls (40px outer pill housing a 28px icon circle inset 6px from the edge).",
-      "Zero nested cards: internal groupings use 1px warm sand hairlines instead of boxes inside boxes."
+      "Fresh, airy Emerald Jade (#0c8253 UI / #18a36b data bars — softened from dark #076b42 while maintaining 4.85:1 AA contrast with white text).",
+      "Harmonious Mebisoft Coral-Orange (#cf4317) and Golden Amber (#f5b84b) accents for PnL, costs, and alerts.",
+      "Soft Mint (#e7f6ee) active sidebar capsules housing a concentric 28px Fresh Emerald icon circle.",
+      "Zero nested cards and layout-matched skeletons across all screens."
     ],
     "rules": [
       {
-        "name": "The 10% Fire Rule",
-        "body": "Warm neutrals carry 85–90% of every screen; Cinnabar and Amber appear only on primary CTAs, active selections, and bottom-line focal metrics so emphasis stays unmistakable.",
-        "section": "colors"
-      },
-      {
-        "name": "The No-Cold-Slate Rule",
-        "body": "Never introduce Tailwind slate-*, gray-*, or sky-* utilities into features; all neutrals and badges must use semantic tokens or warm stone-* / orange-* / amber-* / emerald-* ramps.",
+        "name": "The Fresh-Not-Heavy Green Rule",
+        "body": "Keep interactive Emerald at #0c8253 (4.85:1 AA) and use #e7f6ee soft mint capsules for navigation active states and #18a36b -> #3cc089 gradients for data bars so green never feels dark or oppressive.",
         "section": "colors"
       },
       {
         "name": "The 12px Floor Rule",
-        "body": "Never render readable prose, <p> captions, or UI labels below 12px (text-xs); 10px–11px is permitted solely inside circular badge counters (9+) and SVG axis ticks.",
+        "body": "Never render readable prose, <p> captions, or UI labels below 12px (text-xs); 10px–11px is permitted solely inside SVG chart axis ticks.",
         "section": "typography"
       },
       {
@@ -175,13 +156,11 @@
     ],
     "dos": [
       "Do read DESIGN.md, docs/architecture/02-design-system-fe.md, and @/shared/components before writing or modifying any UI code.",
-      "Do use only the defined typography scale (12px, 14px, 16px, 18px, 20px, 24px, 30px), spacing scale (p-4/5/6, gap-2.5/4/5, space-y-6/7), and CSS color tokens (bg-primary, text-success, text-muted-foreground).",
-      "Do keep <NotificationBell /> present on every screen via <Page> and MobileTopbar, and preserve full untruncated logos, taglines, and headings."
+      "Do use only the defined typography scale (12px–30px), spacing scale, and semantic CSS color tokens."
     ],
     "donts": [
-      "Don't invent arbitrary font sizes (text-[13px], text-[15px], text-[11px] on prose), arbitrary paddings/margins, or raw hex colors when an established token exists.",
-      "Don't nest bordered cards inside cards, add eyebrows/kickers above headings, use colored border-left > 1px, or use Unicode flag/emoji glyphs as UI icons.",
-      "Don't create feature-local buttons, inputs, tables, filter bars, or badges when @/shared/components already owns the pattern—deviate only when a surface has a documented, genuinely distinct requirement."
+      "Don't invent arbitrary font sizes, arbitrary paddings/margins, or uncalibrated low-contrast hex colors.",
+      "Don't nest bordered cards inside cards, add eyebrows above headings, or use emoji glyphs as UI icons."
     ]
   }
 }

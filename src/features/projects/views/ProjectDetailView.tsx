@@ -11,9 +11,9 @@ import { FormProvider, useForm } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  DetailFormSkeleton,
   ErrorState,
   Page,
-  PageLoading,
   Tabs,
   TabsContent,
   TabsList,
@@ -22,6 +22,7 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
+import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectMilestonesTab } from "../components/ProjectMilestonesTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { projectKeys, projectQueries } from "../queries/project.queries";
@@ -72,14 +73,14 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  const pageTitle = query.data
-    ? tProjects("detailTitle", { code: query.data.code })
-    : tProjects("title");
+  const pageSubtitle = query.data
+    ? tProjects("detailSubtitle", { code: query.data.code, pm: query.data.pmName })
+    : tProjects("subtitle");
 
   return (
     <Page
-      title={pageTitle}
-      subtitle={query.data?.name ?? tProjects("subtitle")}
+      title={query.data?.name ?? tProjects("title")}
+      subtitle={pageSubtitle}
       breadcrumb={[
         { label: tProjects("title"), href: PATHS.PROJECTS.ROOT },
         { label: query.data?.code ?? id },
@@ -112,18 +113,20 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
         </>
       }
     >
-      {query.isLoading && <PageLoading />}
+      {query.isLoading && <DetailFormSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(query.data) && (
         <div className="space-y-4">
           {!canUpdate && (
-            <div className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
+            <div className="border-primary/25 bg-accent/70 text-accent-foreground flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium">
               <Eye className="size-4 shrink-0" />
               <span>{tCommon("readOnlyBanner")}</span>
             </div>
           )}
+
+          <ProjectHealthStrip project={query.data!} />
 
           <Tabs
             value={activeTab}

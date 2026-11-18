@@ -55,7 +55,7 @@ export const ThemeToggle = ({ className }: ThemeToggleProps) => {
       <span
         aria-hidden="true"
         className={cn(
-          "bg-card border-border/80 flex size-6 items-center justify-center rounded-full border shadow-[0_1px_3px_rgba(28,25,23,0.16)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-stone-800",
+          "bg-card border-border/80 dark:bg-secondary flex size-6 items-center justify-center rounded-full border shadow-[0_1px_3px_rgba(23,37,30,0.16)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
           isDark ? "translate-x-7" : "translate-x-0",
         )}
       >

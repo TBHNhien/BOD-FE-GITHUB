@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -13,6 +12,7 @@ import { PROJECT_STATUS_TONE } from "../configs/project.columns";
 import { PROJECT_STATUS_LIST, type ProjectStatus } from "../constants/project.constants";
 import type { ProjectRecord } from "../types/project.type";
 import { computeProjectMetrics, getPnlToneClass } from "../utils/project.metrics";
+import { ProjectHealthBar } from "./ProjectHealthBar";
 
 interface ProjectKanbanBoardProps {
   items: ProjectRecord[];
@@ -58,7 +58,8 @@ export const ProjectKanbanBoard = ({
             <div className="space-y-3">
               {columnItems.map((project) => {
                 const nextStatus = NEXT_STATUS_MAP[project.status];
-                const { plannedPnl } = computeProjectMetrics(project);
+                const { plannedPnl, costUsedPercent, isCostOverrun } =
+                  computeProjectMetrics(project);
 
                 return (
                   <div
@@ -86,7 +87,27 @@ export const ProjectKanbanBoard = ({
                     <p className="text-muted-foreground mt-0.5 text-xs">
                       {project.businessUnit} • PM: {project.pmName}
                     </p>
-                    <p className="text-muted-foreground mt-1.5 text-xs tabular-nums">
+                    <div className="mt-3 space-y-1.5">
+                      <div className="flex items-baseline justify-between text-xs tabular-nums">
+                        <span className="text-foreground font-semibold">
+                          {tProjects("progressLabel", { progress: project.progress })}
+                        </span>
+                        <span
+                          className={cn(
+                            isCostOverrun ? "text-warning font-semibold" : "text-muted-foreground",
+                          )}
+                        >
+                          {tMeta("costShort", { value: Math.round(costUsedPercent) })}
+                        </span>
+                      </div>
+                      <ProjectHealthBar
+                        progress={project.progress}
+                        costUsedPercent={costUsedPercent}
+                        isCostOverrun={isCostOverrun}
+                      />
+                    </div>
+
+                    <p className="text-muted-foreground mt-2.5 text-xs tabular-nums">
                       <span className={cn("font-semibold", getPnlToneClass(plannedPnl))}>
                         {tMeta("pnl", { value: formatSignedBillionVnd(plannedPnl) })}
                       </span>
@@ -96,12 +117,8 @@ export const ProjectKanbanBoard = ({
                       {tMeta("manMonths", { value: formatDecimal(project.manMonths) })}
                     </p>
 
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                        {tProjects("progressLabel", { progress: project.progress })}
-                      </span>
-
-                      {Boolean(canUpdate && nextStatus) && (
+                    {Boolean(canUpdate && nextStatus) && (
+                      <div className="border-border/70 mt-3 border-t pt-2.5">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -110,13 +127,12 @@ export const ProjectKanbanBoard = ({
                               onQuickStatusChange(project, nextStatus);
                             }
                           }}
-                          className="bg-muted text-foreground hover:bg-primary hover:text-primary-foreground inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium transition-colors"
+                          className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:ring-ring/50 cursor-pointer rounded-sm text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]"
                         >
-                          {nextStatus ? tStatus(nextStatus) : ""}
-                          <ArrowRight className="size-3" />
+                          {nextStatus && tProjects("kanbanMove", { status: tStatus(nextStatus) })}
                         </button>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 );
               })}

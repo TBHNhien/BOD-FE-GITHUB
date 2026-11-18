@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Bot,
+  BrainCircuit,
   Check,
   FolderKanban,
   Globe,
@@ -47,8 +47,19 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   chart: TrendingUp,
   folder: FolderKanban,
   box: Package,
-  bot: Bot,
+  bot: BrainCircuit,
   handshake: Handshake,
+};
+
+const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
+  chart:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  folder:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  box: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  bot: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  handshake:
+    "bg-[#fff9eb] text-[#efbe61] group-hover:bg-card group-hover:text-[#e9a727] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ffd17e]",
 };
 
 const isTypingTarget = (target: EventTarget | null): boolean =>
@@ -173,12 +184,6 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
           aria-label={tNav("sectionOperations")}
           className={cn(!collapsed && "w-full [contain:inline-size]")}
         >
-          {!collapsed && (
-            <div className="text-muted-foreground mb-2 px-3 text-xs font-bold tracking-[0.08em] uppercase">
-              {tNav("sectionOperations")}
-            </div>
-          )}
-
           <div className="space-y-2 py-0.5">
             {visibleItems.map((item) => {
               const Icon = NAV_ICON_MAP[item.iconName];
@@ -193,21 +198,21 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                     aria-label={collapsed ? itemLabel : undefined}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "focus-visible:ring-ring/50 group relative flex items-center rounded-full text-sm font-medium transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]",
+                      "focus-visible:ring-ring/50 group relative flex items-center rounded-full border text-sm font-semibold transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]",
                       collapsed
                         ? "mx-auto size-10 justify-center p-0"
                         : "gap-2.5 py-1.5 pr-3.5 pl-1.5",
                       active
-                        ? "-translate-y-px bg-linear-to-r from-[#d12d00] to-[#b02200] font-semibold text-white shadow-[0_4px_12px_-2px_rgba(201,42,0,0.32),0_1px_2px_rgba(28,25,23,0.1)] ring-1 ring-white/25 ring-inset"
-                        : "border-border/85 bg-background/55 text-sidebar-foreground hover:border-primary/30 hover:bg-brand-soft hover:text-primary border shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:-translate-y-px",
+                        ? "-translate-y-px border-[#ffd8c7] bg-[#fff5f0] text-[#f53d00] shadow-[0_3px_10px_-2px_rgba(245,61,0,0.14),0_1px_2px_rgba(23,37,30,0.04)] dark:border-[#5c2c1d] dark:bg-[#2b1a14] dark:text-[#ff7849]"
+                        : "border-border/85 bg-background/55 text-[#526259] shadow-[0_1px_2px_rgba(23,37,30,0.03)] hover:-translate-y-px hover:border-[#ffd8c7] hover:bg-[#fff7f3] hover:text-[#f53d00] dark:bg-white/[0.03] dark:text-[#b4c6bc] dark:hover:border-[#5c2c1d] dark:hover:bg-[#2b1a14]/70 dark:hover:text-[#ff7849]",
                     )}
                   >
                     <span
                       className={cn(
                         "flex size-7 shrink-0 items-center justify-center rounded-full transition duration-200",
                         active
-                          ? "bg-white/20 text-white"
-                          : "bg-muted/80 text-muted-foreground group-hover:bg-card group-hover:text-primary group-hover:shadow-2xs",
+                          ? "bg-[#ffe8de] text-[#f53d00] ring-1 ring-[#ffd2be]/80 ring-inset dark:bg-[#3d231a] dark:text-[#ff7849] dark:ring-white/10"
+                          : NAV_IDLE_ICON_TONE[item.iconName],
                       )}
                     >
                       <Icon className="size-4" />
@@ -263,12 +268,12 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
           </>
         ) : (
           <>
-            <div className="border-sidebar-border bg-background/60 rounded-2xl border p-3.5">
-              <div className="text-success flex items-center gap-2 text-xs font-semibold">
-                <span className="bg-success size-2 rounded-full ring-3 ring-emerald-500/15" />
+            <div className="border-primary/20 rounded-2xl border bg-linear-to-br from-[#f6fcf9] to-[#ebf7f0] p-3.5 dark:from-emerald-950/35 dark:to-emerald-950/15">
+              <div className="text-primary flex items-center gap-2 text-xs font-semibold">
+                <span className="bg-success size-2 rounded-full ring-3 ring-emerald-500/20" />
                 <span>{tNav("systemStable")}</span>
               </div>
-              <div className="text-foreground mt-1 text-xl font-bold tracking-tight tabular-nums">
+              <div className="text-primary mt-1 text-xl font-bold tracking-tight tabular-nums">
                 99,98%
               </div>
               <p className="text-muted-foreground mt-0.5 text-xs">{tNav("uptimeWindow")}</p>
@@ -301,7 +306,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
         >
           {!collapsed && (
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="from-primary to-brand text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br text-xs font-bold shadow-2xs">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs">
                 {user?.initials ?? "TT"}
               </div>
               <div className="min-w-0">
@@ -319,7 +324,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                 <button
                   type="button"
                   aria-label="Account menu"
-                  className="from-primary to-brand text-primary-foreground focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-linear-to-br text-xs font-bold shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
+                  className="focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
                 >
                   {user?.initials ?? "TT"}
                 </button>

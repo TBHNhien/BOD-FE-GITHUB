@@ -3,10 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Bot, CheckCheck, FolderKanban, Handshake, Package, TrendingUp } from "lucide-react";
+import {
+  Bell,
+  BrainCircuit,
+  CheckCheck,
+  FolderKanban,
+  Handshake,
+  Package,
+  TrendingUp,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
+import { NotificationListSkeleton } from "@/shared/components/feedback/Skeletons";
 import type {
   NotificationCategory,
   NotificationListPayload,
@@ -32,7 +41,7 @@ const notificationQueryOptions = () =>
 const CATEGORY_ICON: Record<NotificationCategory, typeof TrendingUp> = {
   finance: TrendingUp,
   project: FolderKanban,
-  agent: Bot,
+  agent: BrainCircuit,
   product: Package,
   partner: Handshake,
 };
@@ -124,13 +133,13 @@ export const NotificationBell = ({ className }: { className?: string }) => {
         <Bell
           className={cn(
             "size-4 transition-transform duration-200 group-hover:rotate-6",
-            unreadCount > 0 && "text-primary",
+            unreadCount > 0 && "text-foreground",
           )}
         />
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="bg-primary text-primary-foreground ring-card absolute -top-1 -right-1 flex min-h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums ring-2"
+            className="ring-card absolute -top-1.5 -right-1.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#f26a3d] px-1 text-xs leading-none font-bold text-white tabular-nums ring-2"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
@@ -184,11 +193,14 @@ export const NotificationBell = ({ className }: { className?: string }) => {
           </div>
 
           <div className="divide-border/70 min-h-0 flex-1 divide-y overflow-y-auto overscroll-contain">
-            {visibleItems.length === 0 ? (
+            {query.isLoading && <NotificationListSkeleton rows={4} />}
+            {!query.isLoading && visibleItems.length === 0 && (
               <p className="text-muted-foreground px-4 py-10 text-center text-xs">
                 {t("emptyUnread")}
               </p>
-            ) : (
+            )}
+            {!query.isLoading &&
+              visibleItems.length > 0 &&
               visibleItems.map((ntf) => {
                 const CategoryIcon = CATEGORY_ICON[ntf.category];
                 const title = isEn ? ntf.titleEn : ntf.titleVi;
@@ -245,8 +257,7 @@ export const NotificationBell = ({ className }: { className?: string }) => {
                     </span>
                   </button>
                 );
-              })
-            )}
+              })}
           </div>
         </section>
       )}

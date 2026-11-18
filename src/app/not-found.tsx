@@ -6,7 +6,7 @@ import { PATHS } from "@/shared/config/paths";
 export default function NotFoundPage() {
   return (
     <div className="bg-background flex min-h-dvh flex-col items-center justify-center p-6 text-center">
-      <p className="text-brand text-6xl font-extrabold">404</p>
+      <p className="text-primary text-6xl font-extrabold">404</p>
       <h1 className="text-foreground mt-3 text-xl font-bold">Không tìm thấy trang yêu cầu</h1>
       <p className="text-muted-foreground mt-1 max-w-md text-sm">
         Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển trong hệ thống Mebisoft OS.

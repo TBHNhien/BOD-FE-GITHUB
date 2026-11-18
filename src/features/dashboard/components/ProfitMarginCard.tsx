@@ -43,9 +43,9 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
             aria-label={t("title")}
           >
             <defs>
-              <linearGradient id="fireMarginGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="var(--primary)" />
-                <stop offset="100%" stopColor="var(--warning)" />
+              <linearGradient id="emeraldMarginGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#28b87d" />
+                <stop offset="100%" stopColor="var(--primary)" />
               </linearGradient>
             </defs>
             <circle
@@ -65,7 +65,7 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={strokeOffset}
-              stroke="url(#fireMarginGradient)"
+              stroke="url(#emeraldMarginGradient)"
               className="transition-all duration-300"
             />
             <line

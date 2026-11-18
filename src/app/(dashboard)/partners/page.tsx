@@ -5,9 +5,11 @@ import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function PartnersPage() {
+  const fallback = <PageLoading variant="cards" withHeader />;
+
   return (
-    <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]}>
-      <Suspense fallback={<PageLoading />}>
+    <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
+      <Suspense fallback={fallback}>
         <PartnerListView />
       </Suspense>
     </PolicyGuard>

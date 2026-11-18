@@ -153,7 +153,6 @@
     "title": "Project Portfolio",
     "subtitle": "Standardize project deliveries into reusable SaaS product assets",
     "createTitle": "Create New Project",
-    "detailTitle": "Update Project: {code}",
     "createButton": "New project",
     "createdSuccess": "Project created successfully!",
     "updatedSuccess": "Project updated successfully!",
@@ -175,16 +174,10 @@
       "timelineValue": "{months} months",
       "timelineRange": "{from} → {to}",
       "pnlForecast": "Forecast at completion: {value}",
-      "resources": "Resources",
-      "resourcesValue": "{headcount} people",
-      "resourcesNote": "{manMonths} MM · ≈ {cost} million / MM",
-      "burnTitle": "Cost burn rate",
-      "burnProgress": "Progress",
-      "burnCost": "Cost used",
-      "burnWarning": "{cost}% of the budget is spent while progress is only {progress}% — risk of overrun.",
-      "burnOk": "Cost burn is in line with progress.",
       "previewPnl": "Planned PnL",
-      "previewCostUsed": "Spent"
+      "previewCostUsed": "Spent",
+      "costPerManMonth": "≈ {value} million / man-month",
+      "effortNote": "{headcount} people, {manMonths} man-months"
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -216,11 +209,13 @@
       "reusableAssets": "Reusable assets",
       "lessonsLearned": "Lessons learned",
       "project": "Project",
-      "revenuePnl": "Revenue / PnL",
       "resources": "Resources",
       "timeline": "Timeline",
       "pmShort": "PM",
-      "progressShort": "Progress"
+      "progressCost": "Progress / cost",
+      "statusShort": "Status",
+      "revenueShort": "Revenue",
+      "timelineShort": "Timeline"
     },
     "status": {
       "on_track": "On track",
@@ -270,8 +265,24 @@
       "headcount": "{value} people",
       "manMonths": "{value} MM",
       "duration": "{value} months",
-      "pnl": "PnL {value}"
-    }
+      "pnl": "PnL {value}",
+      "costShort": "Spent {value}%"
+    },
+    "health": {
+      "progress": "Progress {value}%",
+      "costUsed": "{value}% of budget spent",
+      "ariaLabel": "Progress {progress}%, {cost}% of budget spent",
+      "legend": "The fill is progress; the vertical mark is budget spent. A mark far ahead of the fill signals a cost overrun.",
+      "overrunWarning": "Spending is ahead of progress. At this burn rate, PnL at completion falls from {planned} to {forecast}.",
+      "status": "Status",
+      "schedule": "Deadline",
+      "remaining": "{days} days left",
+      "overdue": "{days} days overdue",
+      "done": "Accepted",
+      "pnlForecast": "Forecast PnL"
+    },
+    "detailSubtitle": "Code {code}, project director {pm}",
+    "kanbanMove": "Move to {status}"
   },
   "products": {
     "title": "SaaS Product Portfolio",
