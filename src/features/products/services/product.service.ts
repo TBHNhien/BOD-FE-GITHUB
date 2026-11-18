@@ -1,7 +1,28 @@
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { RequestOptions } from "@/shared/types/api.type";
-import type { ProductFilterParams, SaasProductItem } from "../types/product.type";
+import type {
+  ProductFilterParams,
+  ProductListResult,
+  ProductOwnerOptionsResult,
+  ProductRecord,
+  ProductUpsertPayload,
+} from "../types/product.type";
 
 export const getProducts = (params: ProductFilterParams, options?: RequestOptions) =>
-  callApi<SaasProductItem[]>(ApiRouters.PRODUCTS.ROOT, params, "get", options);
+  callApi<ProductListResult>(ApiRouters.PRODUCTS.ROOT, params, "get", options);
+
+export const getProductById = (id: string | number, options?: RequestOptions) =>
+  callApi<ProductRecord>(ApiRouters.PRODUCTS.DETAIL(id), undefined, "get", options);
+
+export const createProduct = (payload: ProductUpsertPayload) =>
+  callApi<null>(ApiRouters.PRODUCTS.ROOT, payload, "post");
+
+export const updateProduct = (id: string | number, payload: ProductUpsertPayload) =>
+  callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), payload, "put");
+
+export const deleteProduct = (id: string | number) =>
+  callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), undefined, "delete");
+
+export const getProductOwnerOptions = (options?: RequestOptions) =>
+  callApi<ProductOwnerOptionsResult>(ApiRouters.USERS.OPTIONS, undefined, "get", options);

@@ -279,12 +279,66 @@
   },
   "products": {
     "title": "SaaS Product Portfolio",
-    "subtitle": "Standardized multi-tenant SaaS products across Common & Application layers",
-    "layerPlaceholder": "Architecture layer",
-    "layerCommon": "Common Layer (Platform)",
-    "layerApplication": "Application Layer (Domain)",
-    "tenantsUnit": "tenants",
-    "coreInfra": "Core Infra"
+    "subtitle": "Manage software products, pricing models, product owners, and live demo environments",
+    "createTitle": "Create New Product",
+    "createButton": "New product",
+    "detailSubtitle": "Product code {code}",
+    "createdSuccess": "Product created successfully!",
+    "updatedSuccess": "Product updated successfully!",
+    "deletedSuccess": "Product removed from portfolio.",
+    "openDemo": "Open Demo",
+    "fields": {
+      "code": "Product code",
+      "name": "Product name",
+      "status": "Operational status",
+      "pricingModel": "Pricing model",
+      "ownerUserId": "Product owner",
+      "demoUrl": "Demo URL",
+      "description": "Description",
+      "productCol": "Product",
+      "pricingModelShort": "Pricing",
+      "ownerShort": "Owner",
+      "demoShort": "Live Demo",
+      "updatedAtShort": "Updated",
+      "statusShort": "Status",
+      "createdAt": "Created on",
+      "lastModifiedAt": "Last updated"
+    },
+    "filters": {
+      "status": "Status",
+      "pricingModel": "Pricing model",
+      "ownerUserId": "Product owner",
+      "ownerIdPlaceholder": "Enter owner user ID"
+    },
+    "status": {
+      "Active": "Active",
+      "Development": "In development",
+      "Beta": "Beta",
+      "Inactive": "Inactive"
+    },
+    "pricing": {
+      "Subscription": "Subscription",
+      "UsageBased": "Usage-based",
+      "License": "Perpetual license",
+      "Freemium": "Freemium",
+      "Enterprise": "Enterprise contract"
+    },
+    "sections": {
+      "generalTitle": "Identity & classification",
+      "generalDescription": "Unique product code, commercial title, status, pricing model, and product owner.",
+      "detailsTitle": "Description & demo environment",
+      "detailsDescription": "Core value proposition summary and live demo environment link."
+    },
+    "hints": {
+      "codePlaceholder": "e.g. PROD-001",
+      "namePlaceholder": "e.g. Mebisoft Project Management Cloud",
+      "demoUrlPlaceholder": "https://demo.mebisoft.vn",
+      "demoUrlHelper": "Leave empty if no demo URL is available (must start with http:// or https://).",
+      "descriptionPlaceholder": "Summarize the business problem and target customer segment...",
+      "ownerIdPlaceholder": "Leave empty or enter a positive integer user ID",
+      "notSet": "Not set",
+      "noOwner": "Unassigned"
+    }
   },
   "aiAgents": {
     "title": "AI Agent Orchestration (MebiOS)",

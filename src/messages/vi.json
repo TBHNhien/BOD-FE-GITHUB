@@ -279,12 +279,66 @@
   },
   "products": {
     "title": "Danh mục Sản phẩm SaaS",
-    "subtitle": "Hệ thống sản phẩm chuẩn hoá theo kiến trúc Lớp Common & Lớp Application",
-    "layerPlaceholder": "Kiến trúc tầng",
-    "layerCommon": "Lớp Common (Nền tảng)",
-    "layerApplication": "Lớp Application (Nghiệp vụ)",
-    "tenantsUnit": "tenants",
-    "coreInfra": "Hạ tầng lõi"
+    "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
+    "createTitle": "Khởi tạo Sản phẩm mới",
+    "createButton": "Tạo sản phẩm",
+    "detailSubtitle": "Mã định danh {code}",
+    "createdSuccess": "Khởi tạo sản phẩm thành công!",
+    "updatedSuccess": "Cập nhật thông tin sản phẩm thành công!",
+    "deletedSuccess": "Đã xoá sản phẩm khỏi danh mục.",
+    "openDemo": "Mở bản Demo",
+    "fields": {
+      "code": "Mã sản phẩm",
+      "name": "Tên sản phẩm",
+      "status": "Trạng thái vận hành",
+      "pricingModel": "Mô hình định giá",
+      "ownerUserId": "Người phụ trách",
+      "demoUrl": "Đường dẫn Demo (URL)",
+      "description": "Mô tả sản phẩm",
+      "productCol": "Sản phẩm",
+      "pricingModelShort": "Định giá",
+      "ownerShort": "Phụ trách",
+      "demoShort": "Bản Demo",
+      "updatedAtShort": "Cập nhật",
+      "statusShort": "Trạng thái",
+      "createdAt": "Ngày khởi tạo",
+      "lastModifiedAt": "Cập nhật gần nhất"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "pricingModel": "Mô hình định giá",
+      "ownerUserId": "Người phụ trách",
+      "ownerIdPlaceholder": "Nhập ID người phụ trách"
+    },
+    "status": {
+      "Active": "Đang hoạt động",
+      "Development": "Đang phát triển",
+      "Beta": "Bản thử nghiệm (Beta)",
+      "Inactive": "Tạm ngưng"
+    },
+    "pricing": {
+      "Subscription": "Thuê bao định kỳ (Subscription)",
+      "UsageBased": "Theo mức sử dụng (Usage-based)",
+      "License": "Cấp phép trọn gói (License)",
+      "Freemium": "Cơ bản miễn phí (Freemium)",
+      "Enterprise": "Hợp đồng doanh nghiệp (Enterprise)"
+    },
+    "sections": {
+      "generalTitle": "Thông tin định danh & phân loại",
+      "generalDescription": "Mã sản phẩm duy nhất, tên thương mại, trạng thái, mô hình định giá và người phụ trách.",
+      "detailsTitle": "Mô tả & Liên kết bản chạy thử",
+      "detailsDescription": "Tóm tắt giá trị cốt lõi của sản phẩm và đường dẫn truy cập môi trường Demo."
+    },
+    "hints": {
+      "codePlaceholder": "VD: PROD-001",
+      "namePlaceholder": "VD: Phần mềm Quản lý Dự án Mebisoft",
+      "demoUrlPlaceholder": "https://demo.mebisoft.vn",
+      "demoUrlHelper": "Để trống nếu chưa có môi trường chạy thử (bắt buộc bắt đầu bằng http:// hoặc https://).",
+      "descriptionPlaceholder": "Mô tả ngắn gọn bài toán nghiệp vụ và nhóm khách hàng mục tiêu của sản phẩm...",
+      "ownerIdPlaceholder": "Để trống hoặc nhập ID người dùng (số nguyên dương)",
+      "notSet": "Chưa thiết lập",
+      "noOwner": "Chưa gán người phụ trách"
+    }
   },
   "aiAgents": {
     "title": "Điều phối AI Agent (MebiOS)",

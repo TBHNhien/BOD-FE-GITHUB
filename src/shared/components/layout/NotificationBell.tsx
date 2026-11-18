@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
+import { TruncatedText } from "@/shared/components/data-display/TruncatedText";
 import { NotificationListSkeleton } from "@/shared/components/feedback/Skeletons";
 import type {
   NotificationCategory,
@@ -248,9 +249,12 @@ export const NotificationBell = ({ className }: { className?: string }) => {
                           />
                         )}
                       </span>
-                      <span className="text-muted-foreground mt-1 line-clamp-2 block text-xs leading-relaxed">
-                        {message}
-                      </span>
+                      <TruncatedText
+                        as="span"
+                        lines={2}
+                        text={message}
+                        className="text-muted-foreground mt-1 block text-xs leading-relaxed"
+                      />
                       <span className="text-muted-foreground mt-1.5 block text-xs">
                         {timeAgo} • {unit}
                       </span>

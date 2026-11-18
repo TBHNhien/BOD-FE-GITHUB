@@ -139,9 +139,14 @@
         "section": "typography"
       },
       {
-        "name": "The Anti-Truncation Rule",
-        "body": "Brand logos, brand taglines, navigation labels, KPI titles, and headings (h1–h4) must never use truncate, text-ellipsis, or line-clamp-1.",
+        "name": "The Anti-Truncation & Ellipsis Hover Disclosure Rule",
+        "body": "Brand logos, brand taglines, navigation labels, KPI titles, and headings (h1–h4) must never use truncate, text-ellipsis, or line-clamp-1. Whenever secondary descriptions or metadata must clamp with '...' due to limited space, wrap them in TruncatedText (@/shared/components) so hovering reveals 100% of the full content in a tooltip.",
         "section": "typography"
+      },
+      {
+        "name": "The Desktop Table, Mobile Card & Sticky Actions Rule",
+        "body": "Standard CRUD list screens render DataTable ONLY on Desktop/Tablet (>=768px) with default pageSize = 10 ([10, 20, 50]); stacked cards (md:hidden) are reserved exclusively for <768px mobile viewports, and the trailing id='actions' (...) column is always pinned sticky right-0 so row actions never scroll off-screen.",
+        "section": "layout"
       },
       {
         "name": "The Tabular Numerals Rule",

@@ -10,6 +10,8 @@ export const PATHS = {
   },
   PRODUCTS: {
     ROOT: "/products",
+    CREATE: "/products/create",
+    DETAIL: (id: string | number) => `/products/${id}`,
   },
   AI_AGENTS: {
     ROOT: "/ai-agents",

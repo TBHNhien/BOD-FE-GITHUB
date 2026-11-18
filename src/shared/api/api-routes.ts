@@ -10,6 +10,9 @@ export const ApiRouters = {
   LOCALE: {
     SET: "/api/locale",
   },
+  USERS: {
+    OPTIONS: "/api/users/options",
+  },
   DASHBOARD: {
     OVERVIEW: "/api/mock/dashboard",
   },
@@ -21,7 +24,8 @@ export const ApiRouters = {
     LOOKUPS: "/api/mock/projects/lookups",
   },
   PRODUCTS: {
-    ROOT: "/api/mock/products",
+    ROOT: "/api/products",
+    DETAIL: (id: string | number) => `/api/products/${id}`,
   },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
@@ -35,12 +39,19 @@ export const ApiRouters = {
   },
 } as const;
 
-/** Đường dẫn gốc trên Backend .NET API (ghép với BACKEND_API_URL theo FE_AUTH_GUIDE.md). */
+/** Đường dẫn gốc trên Backend .NET API (ghép với BACKEND_API_URL). */
 export const BackendApiPaths = {
   AUTH: {
     LOGIN: "/auth/login",
     ME: "/auth/me",
     REFRESH_TOKEN: "/auth/refresh-token",
     LOGOUT: "/auth/logout",
+  },
+  USERS: {
+    ROOT: "/users",
+  },
+  PRODUCTS: {
+    ROOT: "/api/products",
+    DETAIL: (id: string | number) => `/api/products/${id}`,
   },
 } as const;
