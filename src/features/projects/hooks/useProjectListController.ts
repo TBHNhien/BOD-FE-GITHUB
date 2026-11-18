@@ -18,7 +18,6 @@ import { useProjectSearchParams } from "./useProjectSearchParams";
 
 const EMPTY_DRAFT: ProjectFilterDraft = {
   status: "",
-  businessUnit: "",
   domain: "",
   minValue: "",
   from: "",
@@ -45,7 +44,6 @@ export const useProjectListController = () => {
     () => ({
       q: params.q || undefined,
       status: params.status || undefined,
-      businessUnit: params.businessUnit || undefined,
       domain: params.domain || undefined,
       minValue: params.minValue > 0 ? params.minValue : undefined,
       from: params.from,
@@ -61,7 +59,6 @@ export const useProjectListController = () => {
   const openFilterDrawer = useCallback(() => {
     setDraft({
       status: params.status,
-      businessUnit: params.businessUnit,
       domain: params.domain,
       minValue: params.minValue > 0 ? String(params.minValue) : "",
       from: params.from ?? "",
@@ -74,7 +71,6 @@ export const useProjectListController = () => {
     const parsedMin = Number(draft.minValue || "0");
     void setParams({
       status: draft.status,
-      businessUnit: draft.businessUnit,
       domain: draft.domain,
       minValue: parsedMin > 0 ? parsedMin : 0,
       from: draft.from || null,
@@ -87,7 +83,6 @@ export const useProjectListController = () => {
     setDraft(EMPTY_DRAFT);
     void setParams({
       status: "",
-      businessUnit: "",
       domain: "",
       minValue: 0,
       from: null,
@@ -97,12 +92,7 @@ export const useProjectListController = () => {
   }, [setParams]);
 
   const hasActiveDraft = Boolean(
-    draft.status ||
-    draft.businessUnit ||
-    draft.domain ||
-    Number(draft.minValue || "0") > 0 ||
-    draft.from ||
-    draft.to,
+    draft.status || draft.domain || Number(draft.minValue || "0") > 0 || draft.from || draft.to,
   );
 
   const columns = useMemo(

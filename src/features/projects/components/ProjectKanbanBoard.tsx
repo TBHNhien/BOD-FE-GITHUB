@@ -85,7 +85,7 @@ export const ProjectKanbanBoard = ({
 
                     <h4 className="text-foreground mt-1.5 text-sm font-semibold">{project.name}</h4>
                     <p className="text-muted-foreground mt-0.5 text-xs">
-                      {project.businessUnit} • PM: {project.pmName}
+                      {project.domain} • PM: {project.pmName}
                     </p>
                     <div className="mt-3 space-y-1.5">
                       <div className="flex items-baseline justify-between text-xs tabular-nums">

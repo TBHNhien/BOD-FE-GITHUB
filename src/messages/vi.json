@@ -119,7 +119,7 @@
       "title": "Danh mục dự án",
       "subtitle": "4 dự án có giá trị và mức độ ưu tiên cao",
       "viewAll": "Xem tất cả {count} dự án",
-      "colProject": "DỰ ÁN / ĐƠN VỊ",
+      "colProject": "DỰ ÁN / LĨNH VỰC",
       "colValue": "GIÁ TRỊ",
       "colProgress": "TIẾN ĐỘ",
       "colStatus": "TRẠNG THÁI",
@@ -193,7 +193,6 @@
     "fields": {
       "code": "Mã dự án",
       "name": "Tên dự án",
-      "businessUnit": "Đơn vị phụ trách (BU)",
       "domain": "Lĩnh vực triển khai",
       "pmName": "Giám đốc dự án (PM)",
       "contractValue": "Doanh thu hợp đồng (tỷ VNĐ)",
@@ -209,8 +208,6 @@
       "architecture": "Kiến trúc hệ thống",
       "objective": "Mục tiêu dự án",
       "usage": "Công dụng / giá trị mang lại",
-      "reusableAssets": "Tài sản tái sử dụng",
-      "lessonsLearned": "Kinh nghiệm & bài học",
       "project": "Dự án",
       "resources": "Nhân lực",
       "timeline": "Thời gian triển khai",
@@ -228,7 +225,6 @@
     },
     "filters": {
       "status": "Trạng thái",
-      "businessUnit": "Đơn vị (BU)",
       "domain": "Lĩnh vực",
       "minValue": "Giá trị tối thiểu (tỷ)",
       "startFrom": "Từ ngày",
@@ -244,25 +240,19 @@
     },
     "sections": {
       "generalTitle": "Thông tin chung",
-      "generalDescription": "Định danh, đơn vị phụ trách và tình trạng triển khai.",
+      "generalDescription": "Định danh, lĩnh vực triển khai và tình trạng vận hành.",
       "profileTitle": "Thông tin dự án",
       "profileDescription": "Kỹ thuật, mục tiêu – công dụng và nguồn lực man-month.",
       "groupTech": "Kỹ thuật",
       "groupGoal": "Mục tiêu & công dụng",
       "groupPeople": "Nguồn lực",
       "financeTitle": "Tài chính dự án",
-      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
-      "assetsTitle": "Tài sản & kinh nghiệm cho SaaS",
-      "assetsDescription": "Module, quy trình và bài học đóng gói được từ dự án — tiền đề phát triển sản phẩm SaaS."
+      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL)."
     },
     "hints": {
       "manMonthsSuggest": "Gợi ý: {headcount} nhân sự × {months} tháng ≈ {value} MM",
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
-      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
-      "reusableAssetsPlaceholder": "VD: Engine phân quyền đa tenant",
-      "reusableAssetsHelper": "Nhấn Enter để thêm từng tài sản; Backspace để xoá tài sản cuối.",
-      "lessonsPlaceholder": "Điều gì làm tốt, điều gì cần tránh khi triển khai dự án sau?",
-      "noAssets": "Chưa ghi nhận tài sản"
+      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?"
     },
     "listMeta": {
       "headcount": "{value} nhân sự",

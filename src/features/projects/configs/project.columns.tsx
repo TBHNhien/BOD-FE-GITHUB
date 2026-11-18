@@ -52,9 +52,7 @@ export const buildProjectColumns = ({
         <div className="max-w-48 min-w-44 space-y-0.5 whitespace-normal">
           <div className="text-primary font-mono text-xs font-semibold">{row.original.code}</div>
           <div className="text-foreground font-semibold">{row.original.name}</div>
-          <div className="text-muted-foreground text-xs">
-            {row.original.businessUnit} • {row.original.domain}
-          </div>
+          <div className="text-muted-foreground text-xs">{row.original.domain}</div>
         </div>
       ),
     }),

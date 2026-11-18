@@ -210,19 +210,18 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
 
 - **Query Parameters (`GetProjectsQuery`):**
 
-| Tham số        | Kiểu        | Mặc định      | Mô tả & Quy tắc xử lý tại BE                                                                                     |
-| :------------- | :---------- | :------------ | :--------------------------------------------------------------------------------------------------------------- |
-| `q`            | `string?`   | `null`        | Tìm kiếm không phân biệt hoa/thường (`ILIKE`) trên `code`, `name`, `pmName`.                                     |
-| `status`       | `string?`   | `null`        | `on_track` \| `watching` \| `almost_done` \| `completed` (hỗ trợ truyền lặp `?status=on_track&status=watching`). |
-| `businessUnit` | `string?`   | `null`        | Lọc theo mã/tên Đơn vị phụ trách (VD: `Product Lab`, `Khối Enterprise`, `AI Center`, `Digital Commerce`).        |
-| `domain`       | `string?`   | `null`        | Lọc theo Lĩnh vực triển khai.                                                                                    |
-| `minValue`     | `decimal?`  | `null`        | Lọc dự án có `contract_value >= minValue` (đơn vị: tỷ VNĐ).                                                      |
-| `from`         | `DateOnly?` | `null`        | Định dạng `yyyy-MM-dd` — lọc `start_date >= from`.                                                               |
-| `to`           | `DateOnly?` | `null`        | Định dạng `yyyy-MM-dd` — lọc `start_date <= to`.                                                                 |
-| `sortBy`       | `string?`   | `"updatedAt"` | Cho phép: `updatedAt` \| `contractValue` \| `progress` \| `startDate` \| `endDate` \| `code`.                    |
-| `sortDir`      | `string?`   | `"desc"`      | `asc` \| `desc`. Luôn kèm `.ThenByDescending(p => p.Id)` để phân trang ổn định tuyệt đối.                        |
-| `page`         | `int`       | `1`           | Trang hiện tại (`>= 1`).                                                                                         |
-| `pageSize`     | `int`       | `10`          | Số bản ghi mỗi trang (`1..200`, chuẩn hóa qua `PageRequest.From(page, pageSize)`).                               |
+| Tham số    | Kiểu        | Mặc định      | Mô tả & Quy tắc xử lý tại BE                                                                                     |
+| :--------- | :---------- | :------------ | :--------------------------------------------------------------------------------------------------------------- |
+| `q`        | `string?`   | `null`        | Tìm kiếm không phân biệt hoa/thường (`ILIKE`) trên `code`, `name`, `pmName`.                                     |
+| `status`   | `string?`   | `null`        | `on_track` \| `watching` \| `almost_done` \| `completed` (hỗ trợ truyền lặp `?status=on_track&status=watching`). |
+| `domain`   | `string?`   | `null`        | Lọc theo Lĩnh vực triển khai.                                                                                    |
+| `minValue` | `decimal?`  | `null`        | Lọc dự án có `contract_value >= minValue` (đơn vị: tỷ VNĐ).                                                      |
+| `from`     | `DateOnly?` | `null`        | Định dạng `yyyy-MM-dd` — lọc `start_date >= from`.                                                               |
+| `to`       | `DateOnly?` | `null`        | Định dạng `yyyy-MM-dd` — lọc `start_date <= to`.                                                                 |
+| `sortBy`   | `string?`   | `"updatedAt"` | Cho phép: `updatedAt` \| `contractValue` \| `progress` \| `startDate` \| `endDate` \| `code`.                    |
+| `sortDir`  | `string?`   | `"desc"`      | `asc` \| `desc`. Luôn kèm `.ThenByDescending(p => p.Id)` để phân trang ổn định tuyệt đối.                        |
+| `page`     | `int`       | `1`           | Trang hiện tại (`>= 1`).                                                                                         |
+| `pageSize` | `int`       | `10`          | Số bản ghi mỗi trang (`1..200`, chuẩn hóa qua `PageRequest.From(page, pageSize)`).                               |
 
 - **Success Response (`200 OK` — `AppResponse<ProjectListResultDto>`):**
 
@@ -238,7 +237,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
         "id": "0196ed52-3c10-7a11-9b20-1144aabb0001",
         "code": "DAT-SOLAR-ERP",
         "name": "Hệ thống Quản trị Năng lượng DAT Solar ERP",
-        "businessUnit": "Khối Enterprise",
         "domain": "Năng lượng & Công nghiệp",
         "pmName": "Lê Hoàng Nam",
         "architecture": "modular_monolith",
@@ -254,8 +252,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
         "status": "on_track",
         "startDate": "2026-01-15",
         "endDate": "2026-09-30",
-        "reusableAssets": ["MebiAuth Core", "Inventory Ledger Engine"],
-        "lessonsLearned": "Chuẩn hoá hợp đồng dữ liệu kho ngay từ Sprint 1 giúp giảm 30% thời gian tích hợp.",
         "updatedAt": "2026-06-28T09:30:00Z"
       }
     ],
@@ -290,7 +286,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
     "id": "0196ed52-3c10-7a11-9b20-1144aabb0001",
     "code": "DAT-SOLAR-ERP",
     "name": "Hệ thống Quản trị Năng lượng DAT Solar ERP",
-    "businessUnit": "Khối Enterprise",
     "domain": "Năng lượng & Công nghiệp",
     "pmName": "Lê Hoàng Nam",
     "architecture": "modular_monolith",
@@ -306,8 +301,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
     "status": "on_track",
     "startDate": "2026-01-15",
     "endDate": "2026-09-30",
-    "reusableAssets": ["MebiAuth Core", "Inventory Ledger Engine"],
-    "lessonsLearned": "Chuẩn hoá hợp đồng dữ liệu kho ngay từ Sprint 1.",
     "milestones": [
       {
         "id": "ms-1",
@@ -349,7 +342,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
 {
   "code": "MEBI-CRM-40",
   "name": "Nền tảng MebiCRM Đa Ngành 4.0",
-  "businessUnit": "Product Lab",
   "domain": "Đa ngành B2B",
   "pmName": "Trần Quốc Bảo",
   "architecture": "multi_tenant_saas",
@@ -364,9 +356,7 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
   "progress": 0,
   "status": "on_track",
   "startDate": "2026-07-01",
-  "endDate": "2027-01-15",
-  "reusableAssets": ["MebiAuth SSO", "OmniChannel Inbox SDK"],
-  "lessonsLearned": ""
+  "endDate": "2027-01-15"
 }
 ```
 
@@ -376,7 +366,7 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
 | :------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `code`                     | Bắt buộc (chỉ ở `Create`), `Trim().ToUpperInvariant()`, độ dài `3..50`, khớp Regex `^[A-Z0-9_-]+$`, **duy nhất trên toàn bộ dự án chưa xoá mềm (`!IsDeleted`)**. |
 | `name`                     | Bắt buộc, `Trim()`, độ dài `3..200` ký tự.                                                                                                                       |
-| `businessUnit`, `domain`   | Bắt buộc, thuộc danh mục hợp lệ trong DB.                                                                                                                        |
+| `domain`                   | Bắt buộc, thuộc danh mục lĩnh vực triển khai hợp lệ trong DB.                                                                                                    |
 | `pmName`                   | Bắt buộc, `Trim()`, độ dài `3..120` ký tự (hoặc liên kết `pmEmployeeId` khi đồng bộ bảng `Employees`).                                                           |
 | `architecture`             | Bắt buộc, thuộc enum: `modular_monolith` \| `microservices` \| `multi_tenant_saas` \| `event_driven` \| `data_platform` \| `ai_agent_platform`.                  |
 | `techStack`                | Bắt buộc, độ dài `3..500` ký tự.                                                                                                                                 |
@@ -388,8 +378,6 @@ Tuân thủ nghiêm ngặt quy tắc REST của `recruitment-system/api/README.m
 | `progress`                 | Số nguyên `0..100`.                                                                                                                                              |
 | `status`                   | Thuộc enum: `on_track` \| `watching` \| `almost_done` \| `completed`.                                                                                            |
 | `startDate`, `endDate`     | `DateOnly` hợp lệ (`yyyy-MM-dd`) và bắt buộc **`endDate >= startDate`**.                                                                                         |
-| `reusableAssets`           | Mảng chuỗi tối đa `20` phần tử, mỗi phần tử `1..100` ký tự (loại trùng không phân biệt hoa thường).                                                              |
-| `lessonsLearned`           | Chuỗi tuỳ chọn, tối đa `4000` ký tự.                                                                                                                             |
 
 - **Ví dụ Response lỗi trùng Mã dự án hoặc sai Ngày (`400 ValidationProblemDetails`):**
 
@@ -455,11 +443,11 @@ _(Nếu `status == "completed"` và không truyền `progress`, BE tự động 
 
 #### 7) `GET /api/projects/export-excel` — Xuất Báo cáo Excel Danh mục Dự án
 
-- **Query Parameters:** Nhận **y hệt bộ lọc** của `GET /api/projects` (`q`, `status`, `businessUnit`, `domain`, `minValue`, `from`, `to`, `sortBy`, `sortDir`); bỏ qua `page` và `pageSize` để xuất toàn bộ tập kết quả khớp điều kiện lọc (chỉ lấy `!IsDeleted`).
+- **Query Parameters:** Nhận **y hệt bộ lọc** của `GET /api/projects` (`q`, `status`, `domain`, `minValue`, `from`, `to`, `sortBy`, `sortDir`); bỏ qua `page` và `pageSize` để xuất toàn bộ tập kết quả khớp điều kiện lọc (chỉ lấy `!IsDeleted`).
 - **Response:**
   - Trả trực tiếp luồng file nhị phân `.xlsx` (**không bọc `AppResponse`**), `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
   - Header `Content-Disposition: attachment; filename="DanhMucDuAn_Mebisoft.xlsx"` (đã mở `WithExposedHeaders("Content-Disposition")` trong cấu hình CORS như `recruitment-system/api`).
-  - Các cột chuẩn trên Sheet: `STT`, `Mã dự án`, `Tên dự án`, `Đơn vị (BU)`, `Lĩnh vực`, `Giám đốc dự án (PM)`, `Kiến trúc`, `Nhân sự`, `Man-Months`, `Giá trị HĐ (tỷ VNĐ)`, `Dự toán chi phí (tỷ VNĐ)`, `Chi phí thực tế (tỷ VNĐ)`, `PnL Kế hoạch (tỷ VNĐ)`, `Tiến độ (%)`, `Trạng thái`, `Ngày khởi động`, `Ngày nghiệm thu`.
+  - Các cột chuẩn trên Sheet: `STT`, `Mã dự án`, `Tên dự án`, `Lĩnh vực`, `Giám đốc dự án (PM)`, `Kiến trúc`, `Nhân sự`, `Man-Months`, `Giá trị HĐ (tỷ VNĐ)`, `Dự toán chi phí (tỷ VNĐ)`, `Chi phí thực tế (tỷ VNĐ)`, `PnL Kế hoạch (tỷ VNĐ)`, `Tiến độ (%)`, `Trạng thái`, `Ngày khởi động`, `Ngày nghiệm thu`.
 
 ---
 
@@ -474,12 +462,6 @@ _(Nếu `status == "completed"` và không truyền `progress`, BE tự động 
   "message": "OK",
   "traceId": "00-...",
   "data": {
-    "businessUnits": [
-      { "code": "ENTERPRISE", "name": "Khối Enterprise" },
-      { "code": "PRODUCT_LAB", "name": "Product Lab" },
-      { "code": "AI_CENTER", "name": "AI Center" },
-      { "code": "DIGITAL_COMMERCE", "name": "Digital Commerce" }
-    ],
     "domains": [
       { "code": "ENERGY_IND", "name": "Năng lượng & Công nghiệp" },
       { "code": "B2B_MULTI", "name": "Đa ngành B2B" }
@@ -501,9 +483,8 @@ _(Nếu `status == "completed"` và không truyền `progress`, BE tự động 
 - **Bảng `projects`:**
   - `id` (`uuid`, PK — ưu tiên UUIDv7 `Guid.CreateVersion7()` trên .NET 10 để index B-Tree tuần tự).
   - `code` (`varchar(50)`, NOT NULL) — gắn **Partial Unique Index**: `CREATE UNIQUE INDEX ux_projects_code_active ON projects (UPPER(code)) WHERE is_deleted = false;` (cho phép tạo lại mã cũ nếu dự án cũ đã bị xoá mềm!).
-  - `name` (`varchar(200)`, NOT NULL), `business_unit` (`varchar(100)`), `domain` (`varchar(120)`), `pm_name` (`varchar(120)`), `pm_employee_id` (`uuid`, nullable FK).
-  - `architecture` (`varchar(50)`), `tech_stack` (`varchar(500)`), `objective` (`text`), `usage` (`text`), `lessons_learned` (`text`).
-  - `reusable_assets` (`jsonb` hoặc `text[]`, NOT NULL default `'[]'`).
+  - `name` (`varchar(200)`, NOT NULL), `domain` (`varchar(120)`), `pm_name` (`varchar(120)`), `pm_employee_id` (`uuid`, nullable FK).
+  - `architecture` (`varchar(50)`), `tech_stack` (`varchar(500)`), `objective` (`text`), `usage` (`text`).
   - `headcount` (`int`, NOT NULL), `man_months` (`numeric(10,2)`, NOT NULL).
   - `contract_value` (`numeric(14,2)`), `cost_budget` (`numeric(14,2)`), `actual_cost` (`numeric(14,2)`) — **bắt buộc dùng `numeric`/`decimal`, tuyệt đối không dùng `float`/`double` cho số liệu tiền tệ**.
   - `progress` (`smallint`, `CHECK (progress BETWEEN 0 AND 100)`), `status` (`varchar(30)`, index).

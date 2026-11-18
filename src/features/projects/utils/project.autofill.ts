@@ -7,18 +7,11 @@ import {
   uniqueSuffix,
 } from "@/shared/utils/autofill.utils";
 import {
-  BUSINESS_UNIT_OPTIONS,
   DOMAIN_OPTIONS,
   PROJECT_ARCHITECTURE_LIST,
   PROJECT_STATUS,
   TECH_STACK_PRESETS,
 } from "../constants/project.constants";
-
-const REUSABLE_ASSET_SETS = [
-  ["Engine phân quyền đa tenant", "Bộ báo cáo BI chuẩn"],
-  ["Module quản lý kho", "Cổng tích hợp Zalo ZNS"],
-  ["Workflow phê duyệt cấu hình được", "Bộ connector ERP"],
-] as const satisfies readonly (readonly string[])[];
 import type { ProjectFormValues } from "../schemas/project.schema";
 
 const PROJECT_THEMES = [
@@ -43,7 +36,6 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
   return {
     code: `MEBI-${suffix}`,
     name: `${theme} ${suffix.slice(0, 2)}`,
-    businessUnit: getRandomItem(BUSINESS_UNIT_OPTIONS).value,
     domain: getRandomItem(DOMAIN_OPTIONS).value,
     pmName: fullName,
     architecture: getRandomItem(PROJECT_ARCHITECTURE_LIST),
@@ -61,7 +53,5 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     status: PROJECT_STATUS.ON_TRACK,
     startDate: start.format(URL_DATE_FORMAT),
     endDate: start.add(durationMonths, "month").format(URL_DATE_FORMAT),
-    reusableAssets: [...getRandomItem(REUSABLE_ASSET_SETS)],
-    lessonsLearned: "",
   };
 };

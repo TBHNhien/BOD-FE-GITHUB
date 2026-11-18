@@ -1,6 +1,5 @@
 "use client";
 
-import { ProjectAssetsSection } from "./form/ProjectAssetsSection";
 import { ProjectFinanceSection } from "./form/ProjectFinanceSection";
 import { ProjectGeneralSection } from "./form/ProjectGeneralSection";
 import { ProjectProfileSection } from "./form/ProjectProfileSection";
@@ -11,6 +10,5 @@ export const ProjectFormFields = ({ mode }: { mode: ProjectFormMode }) => (
     <ProjectGeneralSection mode={mode} />
     <ProjectProfileSection />
     <ProjectFinanceSection mode={mode} />
-    <ProjectAssetsSection />
   </div>
 );
