@@ -74,16 +74,19 @@ export const ProductListView = () => {
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-brand-soft text-primary flex size-10 items-center justify-center rounded-xl">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
                       <Package className="size-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-foreground font-bold">{prd.name}</h3>
                       <p className="text-muted-foreground text-xs">{prd.category}</p>
                     </div>
                   </div>
-                  <StatusBadge tone={prd.layer === "Common Layer" ? "info" : "success"}>
+                  <StatusBadge
+                    className="shrink-0 whitespace-nowrap"
+                    tone={prd.layer === "Common Layer" ? "info" : "success"}
+                  >
                     {prd.layer}
                   </StatusBadge>
                 </div>
