@@ -2,6 +2,7 @@
 
 > **Nguồn luật chuẩn cho cả Developer & AI Agent:** [`AGENTS.md`](../../AGENTS.md).
 > **Quy chuẩn Thiết kế Giao diện Chi tiết (Font, Size, Weight, Tracking, Gap, Padding, Màu sắc):** [`02-design-system-fe.md`](./02-design-system-fe.md) & [`DESIGN.md`](../../DESIGN.md).
+> **Kiến trúc Chuẩn hóa Backend & API Contract (Auth + Dự án):** [`03-backend-api-contract.md`](./03-backend-api-contract.md).
 > **Nhật ký các bước lệnh đã chạy để dựng dự án:** [`SETUP_STEPS.md`](../../SETUP_STEPS.md).
 
 ## 1. Tech Stack Cốt lõi

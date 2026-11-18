@@ -24,10 +24,11 @@ import { useTheme } from "next-themes";
 import { APP_NAVIGATION, type NavigationItem } from "@/app/_config/navigation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
+import { prepareForLogout } from "@/shared/api/http-client";
 import type { AuthUser, DemoRoleKey } from "@/shared/auth/auth.types";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { BrandMark, ThemeToggle, toast } from "@/shared/components";
+import { BrandMark, Skeleton, ThemeToggle, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Button } from "@/shared/ui/button";
@@ -130,15 +131,46 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   };
 
   const handleLogout = async () => {
-    await callApi(ApiRouters.AUTH.LOGOUT, undefined, "post");
+    await prepareForLogout();
+    let serverRevoked = true;
+    let logoutMessage = "";
+
+    try {
+      const res = await callApi<{ serverRevoked?: boolean }>(
+        ApiRouters.AUTH.LOGOUT,
+        undefined,
+        "post",
+      );
+      logoutMessage = res.message;
+      if (!res.result || res.data?.serverRevoked === false) {
+        serverRevoked = false;
+      }
+    } catch {
+      serverRevoked = false;
+    }
+
     clearAuth();
     queryClient.clear();
-    toast.success(tAuth("logoutSuccess"));
-    router.push(PATHS.AUTH.LOGIN);
+
+    if (serverRevoked) {
+      toast.success(tAuth("logoutSuccess"));
+    } else {
+      toast.warning(logoutMessage || tAuth("logoutUnconfirmed"));
+    }
+
+    router.replace(PATHS.AUTH.LOGIN);
     router.refresh();
   };
 
-  const roleLabel = user?.roleKey === "viewer" ? tNav("viewerRole") : tNav("userRole");
+  const resolveRoleLabel = (): string => {
+    if (user?.roleName) return user.roleName;
+    if (user?.roleKey === "viewer") return tNav("viewerRole");
+    return tNav("userRole");
+  };
+
+  const roleLabel = resolveRoleLabel();
+  const displayInitials = user?.initials ?? "MB";
+  const isMockSession = user?.authSource === "mock";
   const isDark = resolvedTheme === "dark";
 
   return (
@@ -306,14 +338,34 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
         >
           {!collapsed && (
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs">
-                {user?.initials ?? "TT"}
-              </div>
+              {user?.avatarUrl ? (
+                <Image
+                  src={user.avatarUrl}
+                  alt={user.fullName}
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="size-9 shrink-0 rounded-full object-cover shadow-2xs"
+                />
+              ) : (
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs">
+                  {displayInitials}
+                </div>
+              )}
               <div className="min-w-0">
-                <p className="text-foreground truncate text-xs font-semibold">
-                  {user?.fullName ?? "Trương Ngọc Thịnh"}
-                </p>
-                <p className="text-muted-foreground truncate text-xs">{roleLabel}</p>
+                {user ? (
+                  <>
+                    <p className="text-foreground truncate text-xs font-semibold">
+                      {user.fullName}
+                    </p>
+                    <p className="text-muted-foreground truncate text-xs">{roleLabel}</p>
+                  </>
+                ) : (
+                  <div className="space-y-1.5 py-0.5">
+                    <Skeleton className="h-3.5 w-28" />
+                    <Skeleton className="h-3 w-20" />
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -324,9 +376,20 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                 <button
                   type="button"
                   aria-label="Account menu"
-                  className="focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
+                  className="focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
                 >
-                  {user?.initials ?? "TT"}
+                  {user?.avatarUrl ? (
+                    <Image
+                      src={user.avatarUrl}
+                      alt={user.fullName}
+                      width={36}
+                      height={36}
+                      unoptimized
+                      className="size-9 rounded-full object-cover"
+                    />
+                  ) : (
+                    displayInitials
+                  )}
                 </button>
               ) : (
                 <Button
@@ -340,32 +403,50 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" side={collapsed ? "right" : "top"} className="w-60">
-              <DropdownMenuLabel className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                <ShieldCheck className="text-primary size-3.5" />
-                {tCommon("switchRoleDemo")}
-              </DropdownMenuLabel>
-              <DropdownMenuItem
-                onClick={() => void handleSwitchRole("bod")}
-                className={cn(
-                  "cursor-pointer justify-between text-xs",
-                  user?.roleKey === "bod" && "text-primary font-semibold",
-                )}
-              >
-                <span>{tCommon("roleBod")}</span>
-                {user?.roleKey === "bod" && <Check className="text-primary size-3.5" />}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => void handleSwitchRole("viewer")}
-                className={cn(
-                  "cursor-pointer justify-between text-xs",
-                  user?.roleKey === "viewer" && "text-primary font-semibold",
-                )}
-              >
-                <span>{tCommon("roleViewer")}</span>
-                {user?.roleKey === "viewer" && <Check className="text-primary size-3.5" />}
-              </DropdownMenuItem>
+              {user && (
+                <>
+                  <div className="px-2 py-1.5">
+                    <p className="text-foreground truncate text-xs font-semibold">
+                      {user.fullName}
+                    </p>
+                    {user.email && (
+                      <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+                    )}
+                  </div>
+                  <DropdownMenuSeparator />
+                </>
+              )}
 
-              <DropdownMenuSeparator />
+              {isMockSession && (
+                <>
+                  <DropdownMenuLabel className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                    <ShieldCheck className="text-primary size-3.5" />
+                    {tCommon("switchRoleDemo")}
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem
+                    onClick={() => void handleSwitchRole("bod")}
+                    className={cn(
+                      "cursor-pointer justify-between text-xs",
+                      user?.roleKey === "bod" && "text-primary font-semibold",
+                    )}
+                  >
+                    <span>{tCommon("roleBod")}</span>
+                    {user?.roleKey === "bod" && <Check className="text-primary size-3.5" />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => void handleSwitchRole("viewer")}
+                    className={cn(
+                      "cursor-pointer justify-between text-xs",
+                      user?.roleKey === "viewer" && "text-primary font-semibold",
+                    )}
+                  >
+                    <span>{tCommon("roleViewer")}</span>
+                    {user?.roleKey === "viewer" && <Check className="text-primary size-3.5" />}
+                  </DropdownMenuItem>
+
+                  <DropdownMenuSeparator />
+                </>
+              )}
 
               <DropdownMenuItem
                 variant="destructive"

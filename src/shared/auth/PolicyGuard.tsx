@@ -1,9 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ApiRouters } from "@/shared/api/api-routes";
+import { callApi } from "@/shared/api/handle-api";
 import { ErrorState } from "@/shared/components/feedback/ErrorState";
 import { PageLoading } from "@/shared/components/feedback/Skeletons";
+import { PATHS } from "@/shared/config/paths";
 import type { PolicyCode } from "@/shared/config/policies";
+import type { AuthUser } from "./auth.types";
 import { useAuthStore } from "./use-auth-store";
 import { usePermissions } from "./use-permissions";
 
@@ -14,8 +18,41 @@ interface PolicyGuardProps {
 }
 
 export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuardProps) => {
+  const user = useAuthStore((s) => s.user);
   const isInitialized = useAuthStore((s) => s.isInitialized);
+  const authError = useAuthStore((s) => s.authError);
+  const setLoading = useAuthStore((s) => s.setLoading);
+  const setUser = useAuthStore((s) => s.setUser);
+  const setAuthError = useAuthStore((s) => s.setAuthError);
+  const clearAuth = useAuthStore((s) => s.clearAuth);
   const { canAny } = usePermissions();
+
+  const handleRetrySession = async () => {
+    setLoading();
+    try {
+      const res = await callApi<AuthUser>(ApiRouters.AUTH.ME);
+      if (res.result && res.data) {
+        setUser(res.data);
+        return;
+      }
+      if (res.statusCode === 401 || res.statusCode === 403) {
+        clearAuth();
+        if (typeof window !== "undefined") {
+          window.location.assign(PATHS.AUTH.LOGIN);
+        }
+        return;
+      }
+      setAuthError({
+        statusCode: res.statusCode || 503,
+        message: res.message,
+      });
+    } catch {
+      setAuthError({
+        statusCode: 503,
+        message: "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.",
+      });
+    }
+  };
 
   if (!policies || policies.length === 0) {
     return <>{children}</>;
@@ -23,6 +60,10 @@ export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuard
 
   if (!isInitialized) {
     return <>{loadingFallback ?? <PageLoading withHeader />}</>;
+  }
+
+  if (!user && authError) {
+    return <ErrorState error={authError} onRetry={() => void handleRetrySession()} />;
   }
 
   if (!canAny(policies)) {

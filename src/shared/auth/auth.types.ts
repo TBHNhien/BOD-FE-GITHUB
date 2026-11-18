@@ -1,15 +1,19 @@
-import type { PolicyCode } from "@/shared/config/policies";
-
 export type DemoRoleKey = "bod" | "viewer";
+
+export type AuthSource = "backend" | "mock";
 
 export interface AuthUser {
   id: string;
+  username?: string;
   fullName: string;
   initials: string;
   email: string;
-  roleKey: DemoRoleKey;
+  avatarUrl?: string | null;
+  roleName?: string;
+  roleKey?: DemoRoleKey;
   isSuperAdmin: boolean;
-  allowedPolicyCodes: PolicyCode[];
+  allowedPolicyCodes: string[];
+  authSource: AuthSource;
 }
 
 export const SESSION_COOKIE_NAME = "mebi_access_token";

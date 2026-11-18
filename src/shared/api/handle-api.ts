@@ -23,6 +23,24 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isApiResponseShape = <T>(value: unknown): value is ApiResponse<T> =>
   isRecord(value) && typeof value.result === "boolean" && typeof value.message === "string";
 
+interface ProblemDetailsPayload {
+  status?: number;
+  title?: string;
+  detail?: string;
+  Message?: string;
+  errors?: unknown;
+  errorCode?: string;
+  traceId?: string;
+}
+
+const isProblemDetailsShape = (value: unknown): value is ProblemDetailsPayload =>
+  isRecord(value) &&
+  !("result" in value) &&
+  (typeof value.title === "string" ||
+    typeof value.detail === "string" ||
+    typeof value.Message === "string" ||
+    typeof value.status === "number");
+
 export const callApi = async <T>(
   url: string,
   payload?: unknown,
@@ -51,6 +69,27 @@ export const callApi = async <T>(
       toast.error(parsed.message || "Bạn không có quyền thực hiện thao tác này.");
     }
     return parsed;
+  }
+
+  if (!response.ok && isProblemDetailsShape(parsed)) {
+    const statusCode = parsed.status ?? response.status;
+    const problemMessage =
+      parsed.detail || parsed.Message || parsed.title || `Lỗi máy chủ (${statusCode})`;
+    const normalizedProblem: ApiResponse<T> = {
+      result: false,
+      data: null as T,
+      message: problemMessage,
+      errors: parsed.errors,
+      statusCode,
+      errorCode: statusCode === 403 ? "FORBIDDEN" : parsed.errorCode,
+      traceId: typeof parsed.traceId === "string" ? parsed.traceId : undefined,
+    };
+
+    if (statusCode === 403 && method !== "get") {
+      toast.error(normalizedProblem.message);
+    }
+
+    return normalizedProblem;
   }
 
   const fallbackResponse: ApiResponse<T> = {
