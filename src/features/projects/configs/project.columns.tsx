@@ -12,6 +12,7 @@ import {
   formatDecimal,
   formatSignedBillionVnd,
 } from "@/shared/utils/format.utils";
+import { ProjectHealthBar } from "../components/ProjectHealthBar";
 import type { ProjectStatus } from "../constants/project.constants";
 import type { ProjectRecord } from "../types/project.type";
 import { computeProjectMetrics, getPnlToneClass } from "../utils/project.metrics";
@@ -25,7 +26,7 @@ export const PROJECT_STATUS_TONE: Record<ProjectStatus, StatusTone> = {
   completed: "neutral",
 };
 
-export type ProjectListMetaKey = "headcount" | "manMonths" | "duration" | "pnl";
+export type ProjectListMetaKey = "headcount" | "manMonths" | "duration" | "pnl" | "costShort";
 
 interface BuildProjectColumnsOptions {
   tFields: (key: string) => string;
@@ -48,7 +49,7 @@ export const buildProjectColumns = ({
     columnHelper.accessor("name", {
       header: () => tFields("project"),
       cell: ({ row }) => (
-        <div className="max-w-52 min-w-44 space-y-0.5 whitespace-normal">
+        <div className="max-w-48 min-w-44 space-y-0.5 whitespace-normal">
           <div className="text-primary font-mono text-xs font-semibold">{row.original.code}</div>
           <div className="text-foreground font-semibold">{row.original.name}</div>
           <div className="text-muted-foreground text-xs">
@@ -60,11 +61,13 @@ export const buildProjectColumns = ({
     columnHelper.accessor("pmName", {
       header: () => tFields("pmShort"),
       cell: ({ getValue }) => (
-        <span className="text-foreground block max-w-36 whitespace-normal">{getValue()}</span>
+        <span className="text-foreground block max-w-36 min-w-28 whitespace-normal">
+          {getValue()}
+        </span>
       ),
     }),
     columnHelper.accessor("contractValue", {
-      header: () => tFields("revenuePnl"),
+      header: () => tFields("revenueShort"),
       cell: ({ row }) => {
         const { plannedPnl } = computeProjectMetrics(row.original);
         return (
@@ -93,7 +96,7 @@ export const buildProjectColumns = ({
       ),
     }),
     columnHelper.accessor("endDate", {
-      header: () => tFields("timeline"),
+      header: () => tFields("timelineShort"),
       cell: ({ row }) => {
         const { durationMonths } = computeProjectMetrics(row.original);
         return (
@@ -110,26 +113,32 @@ export const buildProjectColumns = ({
       },
     }),
     columnHelper.accessor("progress", {
-      header: () => tFields("progressShort"),
-      cell: ({ row }) => (
-        <div className="flex items-center gap-2">
-          <svg viewBox="0 0 100 6" className="h-1.5 w-16 overflow-hidden rounded-full">
-            <rect width="100" height="6" rx="3" className="fill-muted" />
-            <rect
-              width={Math.min(100, Math.max(0, row.original.progress))}
-              height="6"
-              rx="3"
-              className={row.original.status === "watching" ? "fill-warning" : "fill-primary"}
+      header: () => tFields("progressCost"),
+      cell: ({ row }) => {
+        const { costUsedPercent, isCostOverrun } = computeProjectMetrics(row.original);
+        return (
+          <div className="w-24 space-y-1.5">
+            <div className="flex items-baseline justify-between text-xs tabular-nums">
+              <span className="text-foreground font-semibold">{row.original.progress}%</span>
+              <span
+                className={cn(
+                  isCostOverrun ? "text-warning font-semibold" : "text-muted-foreground",
+                )}
+              >
+                {tMeta("costShort", { value: Math.round(costUsedPercent) })}
+              </span>
+            </div>
+            <ProjectHealthBar
+              progress={row.original.progress}
+              costUsedPercent={costUsedPercent}
+              isCostOverrun={isCostOverrun}
             />
-          </svg>
-          <span className="text-muted-foreground text-xs font-medium">
-            {row.original.progress}%
-          </span>
-        </div>
-      ),
+          </div>
+        );
+      },
     }),
     columnHelper.accessor("status", {
-      header: () => tFields("status"),
+      header: () => tFields("statusShort"),
       cell: ({ getValue }) => {
         const status = getValue();
         return (

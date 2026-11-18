@@ -10,10 +10,11 @@ interface ProjectDetailPageProps {
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { id } = await params;
+  const fallback = <PageLoading variant="detail" withHeader />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Project", "Read")]}>
-      <Suspense fallback={<PageLoading />}>
+    <PolicyGuard policies={[buildPolicy("Project", "Read")]} loadingFallback={fallback}>
+      <Suspense fallback={fallback}>
         <ProjectDetailView id={id} />
       </Suspense>
     </PolicyGuard>

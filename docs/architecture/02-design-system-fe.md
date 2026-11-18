@@ -80,33 +80,36 @@ Mọi khoảng cách trong hệ thống đều bội số của `4px` (ngoại t
   - Trong `FormSection`: Nhãn (`text-sm font-medium text-foreground`) cách ô nhập `space-y-1.5` (`6px`), các hàng/cột cách nhau `gap-4` (`16px`).
   - Cặp ô Từ ngày – Đến ngày trong Drawer dùng `grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3` kèm `tabular-nums` để không bao giờ tràn ngang trên màn hình hẹp.
 
-### 3.5. Hình học Sidebar kiểu macOS (`Concentric Pill Geometry`)
+### 3.5. Hình học Viên thuốc iOS/macOS & Màu sắc Sidebar (`Concentric Pill Geometry`)
 
 - **Chế độ mở đầy đủ (`Expanded`)**:
   - Độ rộng `<aside>`: `w-fit`, padding ngoài `px-4 py-5` (`16px` trái = `16px` phải đối xứng tuyệt đối theo chiều dài dòng `Minh Bạch • Chuyên Nghiệp • Hiệu Quả`).
   - Khối `<nav>` và khối chân Sidebar bắt buộc gắn `w-full [contain:inline-size]` để không bao giờ đẩy phình độ rộng của slogan.
-  - **Viên thuốc Menu (`Nav Pill`)**: Cao `40px` (`py-1.5 pl-1.5 pr-3.5 gap-2.5 rounded-full`), bên trong chứa vòng tròn icon đồng tâm `28px` (`size-7 rounded-full`) cách mép trái đúng `6px` (`pl-1.5`) để hai cung tròn chia sẻ chung một tâm (`6 + 14 = 20px`). Khoảng cách dọc giữa các viên thuốc là `space-y-2` (`8px`).
+  - **Viên thuốc Menu (`Nav Pill` chuẩn iOS/macOS)**: Cao `40px` (`py-1.5 pl-1.5 pr-3.5 gap-2.5 rounded-full border`), bên trong chứa vòng tròn icon đồng tâm `28px` (`size-7 rounded-full`) cách mép trái đúng `6px` (`pl-1.5`), khoảng cách dọc `space-y-2` (`8px`):
+    - **Đang chọn (`Active`)**: Viền cam đào dịu `#ffd8c7`, nền đào phớt `#fff5f0`, vòng icon `#ffe8de`, chữ & icon cam đỏ tươi `#f53d00` (`font-semibold`).
+    - **Chưa chọn (`Idle`)**: Viền mảnh `border-border/85` trên nền `bg-background/55` (hover sang `#fff7f3` viền `#ffd8c7`), chữ xám-lục đậm `#526259`, vòng icon cam phấn `#f19768` / vàng phấn `#efbe61`.
 - **Chế độ thu gọn (`Collapsed Icon Rail` — `Ctrl+B`)**:
-  - Độ rộng `<aside>`: `w-18` (`72px`), `px-2.5 py-5`, hiển thị logo vuông `mebisoft-icon.svg` (`size-10`) và các nút tròn `size-10 rounded-full` kèm Tooltip bên phải.
+  - Độ rộng `<aside>`: `w-18` (`72px`), `px-2.5 py-5`, hiển thị logo vuông `mebisoft-icon.svg` (`size-10`) và các nút tròn `size-10 rounded-full border` kèm Tooltip bên phải.
 
 ---
 
-## 4. Hệ thống Màu sắc Hợp Mệnh Hỏa & Độ tương phản WCAG AA
+## 4. Hệ thống Màu sắc Emerald Jade & Cam Mebisoft (Chuẩn WCAG AA)
 
-Mọi màu sắc phải gọi qua **semantic token** (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `text-primary`, `bg-brand-soft`, `text-success`, `bg-warning`, `border-border`) — **cấm dùng màu lạnh `slate-*`, `gray-*`, `sky-*` hoặc gõ cứng mã hex trong component**:
+Bảng màu bám sát thiết kế gốc `design-dashboard` và đã được tinh chỉnh bằng **Impeccable Contrast Audit** (làm sáng dịu sắc xanh rừng đậm `#076b42` sang **Xanh Ngọc Tươi `#0c8253`** kết hợp dải chuyển sắc `#18a36b → #3cc089`, đồng thời nâng độ rõ của chữ phụ `#839087` lên `#54655c` để đạt chuẩn tương phản WCAG AA `>=4.5:1` trên mọi nền):
 
-| Token                   | Light Mode (Chủ đạo)            | Dark Mode (Hỗ trợ đầy đủ)         | Độ tương phản & Quy tắc dùng                                                                                                                                                      |
-| :---------------------- | :------------------------------ | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Logo gốc Mebisoft**   | `#FD3F00` (Đỏ Chu Sa gốc)       | `#FD3F00`                         | Chỉ dùng trong tài sản vector chính thức (`mebisoft-logo.svg`, `mebisoft-icon.svg`).                                                                                              |
-| `--background`          | `#faf8f5` (Trắng ngà ấm)        | `#12100e` (Than đá ấm)            | Nền tổng thể của trang.                                                                                                                                                           |
-| `--card` / `--sidebar`  | `#ffffff` (Trắng tinh)          | `#1a1714` / `#161311`             | Bề mặt Card, Bảng, Popover, Sidebar.                                                                                                                                              |
-| `--foreground`          | `#1c1917` (`17.1:1`)            | `#fafaf9` (`17.8:1`)              | Chữ chính, tiêu đề, con số tiêu chuẩn.                                                                                                                                            |
-| `--muted-foreground`    | `#635c55` (`>=5.7:1`)           | `#a8a29e` (`>=6.8:1`)             | Chữ phụ, nhãn mô tả, placeholder (đạt chuẩn AA trên cả nền `muted`).                                                                                                              |
-| `--primary`             | `#c92a00` (`5.50:1` với `#fff`) | `#fb923c` (`7.8:1` với `#1c1917`) | Nút CTA chính, số lợi nhuận trọng tâm, tab/kỳ đang chọn, badge đếm thông báo.                                                                                                     |
-| `--brand` / `--warning` | `#b45309` / `#d97706`           | `#fbbf24`                         | Điểm nhấn Vàng Đồng / Hổ Phách cho cột chi phí đối chiếu, dải chuyển sắc Gauge, cảnh báo.                                                                                         |
-| `--brand-soft`          | `#fff2ec`                       | `#2b180c`                         | Nền nhạt cho icon tròn, hover menu viên thuốc, dòng thông báo chưa đọc.                                                                                                           |
-| `--success`             | `#047857` (`5.48:1` trên trắng) | `#34d399` (`8.9:1` trên tối)      | Xanh Ngọc (_Mộc sinh Hỏa_) cho tăng trưởng dương (`+18,4%`), đường PnL, trạng thái `LIVE` / `Đúng tiến độ`. **Cấm dùng `text-emerald-600` trần** vì chỉ đạt `3.77:1` (< `4.5:1`). |
-| `--border`              | `#e7e1da`                       | `#2c2723`                         | Viền mảnh `1px` của Card, Input và đường phân cách `divide-border`.                                                                                                               |
+| Token                       | Light Mode (Chủ đạo)               | Dark Mode (Hỗ trợ đầy đủ)          | Độ tương phản & Quy tắc dùng                                                                                                  |
+| :-------------------------- | :--------------------------------- | :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| **Logo gốc Mebisoft**       | `#FD3F00` (Cam Đỏ thương hiệu)     | `#FD3F00`                          | Dành riêng cho tài sản vector thương hiệu chính thức (`mebisoft-logo.svg`, `mebisoft-icon.svg`).                              |
+| `--background`              | `#f4f7f5` (Trắng sương bạc hà)     | `#0f1713` (Đen rừng sâu)           | Nền tổng thể của trang, nhẹ mắt và tách bạch với Card trắng.                                                                  |
+| `--card` / `--sidebar`      | `#ffffff` (Trắng tinh)             | `#16211c` / `#131d18`              | Bề mặt Card, Bảng, Popover, Sidebar.                                                                                          |
+| `--foreground`              | `#17251e` (`15.91:1`)              | `#f2f7f4` (`15.28:1`)              | Chữ chính, tiêu đề, con số tiêu chuẩn.                                                                                        |
+| `--muted-foreground`        | `#54655c` (`6.19:1` trên trắng)    | `#9cb0a5` (`7.23:1` trên tối)      | Chữ phụ, nhãn mô tả, placeholder (tinh chỉnh từ `#839087` để đạt chuẩn AA `>=5.4:1` trên cả nền `muted`).                     |
+| `--primary`                 | `#0c8253` (`4.85:1` với `#fff`)    | `#34d399` (`8.92:1` với `#0c1f17`) | Xanh Ngọc Tươi (dịu & sáng hơn `#076b42` gốc): Nút CTA chính, kỳ `Năm`, tiến độ, AI `94,2%`, vòng tròn icon menu đang chọn.   |
+| `--accent` / `--brand-soft` | `#eaf6ef` (`5.65:1` với `#096e46`) | `#16382a` / `#143326`              | Nền xanh bạc hà dịu nhẹ đúng bản thiết kế cho viên thuốc Sidebar đang chọn (`Tổng quan`), icon box trang con, badge `+18,4%`. |
+| `--brand` / `--chart-3`     | `#ec6f2d` / `#fb6b3d` / `#f26a3d`  | `#ff7849`                          | Cam tươi nguyên bản từ file thiết kế (icon SVG `#ec6f2d`, đường `PnL` `#fb6b3d`, badge chuông `#f26a3d`).                     |
+| `--warning` / `--chart-2`   | `#e09112` / biểu đồ `#ffd17e`      | `#f4b942` / `#ffd17e`              | Vàng tươi nguyên bản cho cột `Chi phí` (`#ffb340` / `#ffd17e`) và trạng thái `Cần theo dõi` (`#fff5df`).                      |
+| `--success`                 | `#0c8253` (`4.85:1` trên trắng)    | `#34d399` (`8.61:1` trên tối)      | Xanh Ngọc cho tăng trưởng dương (`+18,4%`), trạng thái `LIVE` / `Đúng tiến độ`, `99,98%` Uptime.                              |
+| `--border`                  | `#e1e8e3`                          | `#26362e`                          | Viền mảnh `1px` của Card, Input và đường phân cách `divide-border`.                                                           |
 
 ---
 
@@ -116,6 +119,9 @@ Mọi màu sắc phải gọi qua **semantic token** (`bg-background`, `bg-card`
 2. **Bảo toàn 100% Logo, Slogan & Tiêu đề (`Anti-Truncation`)**: Tuyệt đối không đặt `truncate`, `text-ellipsis`, `line-clamp-1` lên `BrandMark`, slogan `Minh Bạch • Chuyên Nghiệp • Hiệu Quả`, nhãn menu Sidebar, tên chỉ số KPI hay bất kỳ thẻ `h1`–`h4` nào.
 3. **Chuông Thông Báo Xuyên Suốt (`Global Notification Bell`)**: `NotificationBell` bắt buộc đi theo qua **tất cả các màn hình** thông qua `<Page>` (Desktop) và `MobileTopbar` (Mobile). Không tự vẽ nút chuông cục bộ ở từng màn.
 4. **Cấm Eyebrow / Kicker trên đỉnh Heading & Cấm Emoji làm Icon**: Không đặt dòng chữ in hoa nhỏ phía trên `<h1>`; không dùng emoji cờ/biểu tượng (`🇻🇳`, `🇺🇸`, `🔥`...) thay cho icon SVG của `lucide-react`.
-5. **Tái sử dụng trước — Ngoại lệ phải có lý do xác đáng**:
-   - Mọi màn hình mới bắt buộc dựng từ bộ khung chuẩn trong `@/shared/components`: `<Page>`, `FilterToolbar`, `FilterDrawer`, `DataListView`, `DataTable`, `DataPagination`, `ViewModeToggle`, `StatusBadge`, `AppButton`, `AppSearchInput`, `InputField`, `MoneyField`, `SelectField`, `DatePickerField`, `TextareaField`, `SwitchField`, `EmptyState`, `ErrorState`.
+5. **Khung tải dữ liệu khớp bố cục (`Zero-CLS Skeleton Loading`)**:
+   - Mọi màn hình gọi API (`query.isLoading`) và route `Suspense` / `loading.tsx` bắt buộc hiển thị **Skeleton khớp đúng hình học thật của màn hình đó** từ `@/shared/components`: `DashboardSkeleton` (4 vùng Dashboard), `TableSkeleton` (bảng dữ liệu + phân trang), `KanbanSkeleton` (4 cột Kanban), `DataCardSkeleton` (`columns={2 | 3 | 4}`), `DetailFormSkeleton` (thanh sức khoẻ + tab + form), `NotificationListSkeleton` (chuông thông báo).
+   - **Cấm dùng vòng xoay `Spinner` treo giữa màn trắng** và **cấm dùng chung một skeleton lệch số cột** gây giật bố cục (`CLS`) khi BE trả dữ liệu về. Hiệu ứng ánh sáng quét ngang dùng `.ds-skeleton` (`--skeleton-base` → `--skeleton-highlight` tông đá ấm, tự tắt chuyển động khi bật `prefers-reduced-motion`).
+6. **Tái sử dụng trước — Ngoại lệ phải có lý do xác đáng**:
+   - Mọi màn hình mới bắt buộc dựng từ bộ khung chuẩn trong `@/shared/components`: `<Page>`, `FilterToolbar`, `FilterDrawer`, `DataListView`, `DataTable`, `DataPagination`, `ViewModeToggle`, `StatusBadge`, `AppButton`, `AppSearchInput`, `InputField`, `MoneyField`, `SelectField`, `DatePickerField`, `TextareaField`, `SwitchField`, `EmptyState`, `ErrorState`, `DashboardSkeleton`, `TableSkeleton`, `KanbanSkeleton`, `DataCardSkeleton`, `DetailFormSkeleton`.
    - **Chỉ được phép viết giao diện/style riêng** khi màn hình đó có cấu trúc trực quan đặc thù không tồn tại trong phần chung (ví dụ: sơ đồ biểu đồ SVG chuyên biệt, bảng điều phối thời gian thực riêng biệt) — và kể cả khi viết riêng vẫn **phải tuân thủ 100%** bảng Font, Size, Weight, Tracking, Gap, Padding và Color Token tại tài liệu này.

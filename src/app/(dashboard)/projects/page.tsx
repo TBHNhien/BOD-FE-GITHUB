@@ -5,9 +5,11 @@ import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function ProjectsPage() {
+  const fallback = <PageLoading variant="table" withHeader />;
+
   return (
-    <PolicyGuard policies={[buildPolicy("Project", "ReadAll")]}>
-      <Suspense fallback={<PageLoading />}>
+    <PolicyGuard policies={[buildPolicy("Project", "ReadAll")]} loadingFallback={fallback}>
+      <Suspense fallback={fallback}>
         <ProjectListView />
       </Suspense>
     </PolicyGuard>

@@ -37,7 +37,20 @@ export { FormSection, type FormSectionProps } from "./form/FormSection";
 
 export { EmptyState } from "./feedback/EmptyState";
 export { ErrorState } from "./feedback/ErrorState";
-export { TableSkeleton, DataCardSkeleton, PageLoading } from "./feedback/Skeletons";
+export { Skeleton } from "@/shared/ui/skeleton";
+export { DashboardSkeleton } from "./feedback/DashboardSkeleton";
+export {
+  TableSkeleton,
+  KanbanSkeleton,
+  DataCardSkeleton,
+  DetailFormSkeleton,
+  NotificationListSkeleton,
+  PageLoading,
+  type TableSkeletonProps,
+  type KanbanSkeletonProps,
+  type DataCardSkeletonProps,
+  type PageLoadingVariant,
+} from "./feedback/Skeletons";
 export {
   ConfirmProvider,
   useConfirm,

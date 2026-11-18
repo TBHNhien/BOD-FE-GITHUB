@@ -11,7 +11,9 @@ import {
   DataTable,
   FilterDrawer,
   FilterToolbar,
+  KanbanSkeleton,
   Page,
+  TableSkeleton,
   toast,
   ViewModeToggle,
   type ListViewMode,
@@ -76,6 +78,7 @@ export const ProjectListView = () => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
+        loadingFallback={params.view === "kanban" ? <KanbanSkeleton /> : <TableSkeleton rows={6} />}
         emptyAction={
           <Can policy="Project.Create">
             <AppButton

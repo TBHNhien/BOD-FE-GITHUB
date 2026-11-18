@@ -9,10 +9,11 @@ import { usePermissions } from "./use-permissions";
 
 interface PolicyGuardProps {
   policies?: readonly PolicyCode[];
+  loadingFallback?: ReactNode;
   children: ReactNode;
 }
 
-export const PolicyGuard = ({ policies, children }: PolicyGuardProps) => {
+export const PolicyGuard = ({ policies, loadingFallback, children }: PolicyGuardProps) => {
   const isInitialized = useAuthStore((s) => s.isInitialized);
   const { canAny } = usePermissions();
 
@@ -21,7 +22,7 @@ export const PolicyGuard = ({ policies, children }: PolicyGuardProps) => {
   }
 
   if (!isInitialized) {
-    return <PageLoading />;
+    return <>{loadingFallback ?? <PageLoading withHeader />}</>;
   }
 
   if (!canAny(policies)) {

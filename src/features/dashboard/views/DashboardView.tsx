@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Calendar } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
-import { ErrorState, Page, PageLoading } from "@/shared/components";
+import { DashboardSkeleton, ErrorState, Page, Skeleton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { DashboardKpiRow } from "../components/DashboardKpiRow";
 import { EcosystemSummaryCards } from "../components/EcosystemSummaryCards";
@@ -64,14 +64,18 @@ export const DashboardView = () => {
 
       <div className="border-border bg-card text-foreground inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium tabular-nums shadow-2xs">
         <Calendar className="text-primary size-3.5" />
-        <span>{query.data?.dateRangeLabel ?? "01/01/2026 – 30/06/2026"}</span>
+        {query.isLoading && !query.data ? (
+          <Skeleton className="h-3.5 w-32 rounded-full" />
+        ) : (
+          <span>{query.data?.dateRangeLabel ?? "01/01/2026 – 30/06/2026"}</span>
+        )}
       </div>
     </div>
   );
 
   return (
     <Page title={t("title")} subtitle={t("subtitle")} actions={headerActions}>
-      {query.isLoading && <PageLoading />}
+      {query.isLoading && <DashboardSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}

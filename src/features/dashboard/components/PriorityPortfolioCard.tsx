@@ -48,7 +48,7 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-muted-foreground">{t("risksPending")}:</span>
-            <span className="text-primary text-sm font-bold tabular-nums">
+            <span className="text-sm font-bold text-[#d84f20] tabular-nums dark:text-[#ff7849]">
               {String(portfolio.pendingRisks).padStart(2, "0")}
             </span>
           </div>
@@ -97,12 +97,28 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
                 <td className="py-3.5 pr-4">
                   <div className="flex items-center gap-2.5">
                     <svg viewBox="0 0 100 6" className="h-1.5 w-28 overflow-hidden rounded-full">
+                      <defs>
+                        <linearGradient
+                          id={`portfolioProg-${item.id}`}
+                          x1="0%"
+                          y1="0%"
+                          x2="100%"
+                          y2="0%"
+                        >
+                          <stop offset="0%" stopColor="var(--primary)" />
+                          <stop offset="100%" stopColor="#3cc089" />
+                        </linearGradient>
+                      </defs>
                       <rect width="100" height="6" rx="3" className="fill-muted" />
                       <rect
                         width={Math.min(100, Math.max(0, item.progress))}
                         height="6"
                         rx="3"
-                        className={item.status === "watching" ? "fill-warning" : "fill-primary"}
+                        fill={
+                          item.status === "watching"
+                            ? "var(--warning)"
+                            : `url(#portfolioProg-${item.id})`
+                        }
                       />
                     </svg>
                     <span className="text-muted-foreground text-xs font-medium tabular-nums">

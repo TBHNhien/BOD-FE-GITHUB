@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Bot, Cpu, Sparkles } from "lucide-react";
+import { BrainCircuit, Cpu, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, useQueryStates } from "nuqs";
 import {
@@ -55,7 +55,7 @@ export const AiAgentListView = () => {
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<DataCardSkeleton count={4} />}
+        loadingFallback={<DataCardSkeleton count={4} columns={2} showTags />}
         toolbar={
           <FilterToolbar
             searchValue={params.q}
@@ -84,8 +84,8 @@ export const AiAgentListView = () => {
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="bg-brand-soft text-primary flex size-11 items-center justify-center rounded-xl">
-                      <Bot className="size-5.5" />
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-[#f2efff] text-[#ec6f2d] dark:bg-violet-950/45 dark:text-[#ff9b73]">
+                      <BrainCircuit className="size-5.5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">

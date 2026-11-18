@@ -14,7 +14,8 @@ interface EcosystemSummaryCardsProps {
   partners: DashboardOverviewData["featuredPartners"];
 }
 
-const PRODUCT_BAR_COLORS = ["bg-primary", "bg-warning", "bg-success"] as const;
+const PRODUCT_BAR_COLORS = ["bg-[#ff7849]", "bg-[#f4b942]", "bg-[#169b62]"] as const;
+const PARTNER_AVATAR_COLORS = ["bg-[#0c8253]", "bg-[#4285f4]", "bg-[#d8212a]"] as const;
 
 export const EcosystemSummaryCards = ({
   products,
@@ -112,7 +113,9 @@ export const EcosystemSummaryCards = ({
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">{tAgent("needsAttention")}</span>
-                <span className="text-primary font-bold">{agentPerf.needsAttention}</span>
+                <span className="font-bold text-[#d84f20] dark:text-[#ff7849]">
+                  {agentPerf.needsAttention}
+                </span>
               </div>
             </div>
           </div>
@@ -150,13 +153,15 @@ export const EcosystemSummaryCards = ({
           </div>
 
           <div className="divide-border/70 mt-4 divide-y">
-            {partners.items.map((ptn) => (
+            {partners.items.map((ptn, idx) => (
               <div
                 key={ptn.id}
                 className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="bg-brand-soft text-primary flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+                  <div
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white ${PARTNER_AVATAR_COLORS[idx % PARTNER_AVATAR_COLORS.length]}`}
+                  >
                     {ptn.shortTag}
                   </div>
                   <div>
@@ -186,7 +191,7 @@ export const EcosystemSummaryCards = ({
             <defs>
               <linearGradient id="ecosystemBarGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="var(--primary)" />
-                <stop offset="100%" stopColor="var(--warning)" />
+                <stop offset="100%" stopColor="#3cc089" />
               </linearGradient>
             </defs>
             <rect width="100" height="6" rx="3" className="fill-muted" />

@@ -5,9 +5,11 @@ import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
 export default function DashboardPage() {
+  const fallback = <PageLoading variant="dashboard" withHeader />;
+
   return (
-    <PolicyGuard policies={[buildPolicy("Dashboard", "Read")]}>
-      <Suspense fallback={<PageLoading />}>
+    <PolicyGuard policies={[buildPolicy("Dashboard", "Read")]} loadingFallback={fallback}>
+      <Suspense fallback={fallback}>
         <DashboardView />
       </Suspense>
     </PolicyGuard>
