@@ -5,6 +5,7 @@ export interface ApiResponse<T> {
   errors?: unknown;
   statusCode: number;
   errorCode?: string;
+  traceId?: string;
 }
 
 export interface ServerFieldError {

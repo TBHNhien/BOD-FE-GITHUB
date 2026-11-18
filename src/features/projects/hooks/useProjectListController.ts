@@ -11,7 +11,7 @@ import { PATHS } from "@/shared/config/paths";
 import { buildProjectColumns } from "../configs/project.columns";
 import type { ProjectStatus } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
-import { deleteProject, updateProject } from "../services/project.service";
+import { deleteProject, updateProjectStatus } from "../services/project.service";
 import { useProjectUiStore } from "../stores/useProjectUiStore";
 import type { ProjectFilterDraft, ProjectRecord } from "../types/project.type";
 import { useProjectSearchParams } from "./useProjectSearchParams";
@@ -129,9 +129,9 @@ export const useProjectListController = () => {
 
   const handleQuickStatusChange = useCallback(
     async (project: ProjectRecord, nextStatus: ProjectStatus) => {
-      const res = await updateProject(project.id, {
-        ...project,
+      const res = await updateProjectStatus(project.id, {
         status: nextStatus,
+        progress: nextStatus === "completed" ? 100 : undefined,
       });
       if (handleApiResponse(res, { successMessage: tProjects("updatedSuccess") })) {
         await queryClient.invalidateQueries({ queryKey: projectKeys.all });

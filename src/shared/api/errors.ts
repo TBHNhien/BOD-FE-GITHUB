@@ -43,6 +43,26 @@ const isServerFieldErrorItem = (item: unknown): item is ServerFieldError =>
   typeof (item as Record<string, unknown>).message === "string";
 
 export const extractServerFieldErrors = (errors: unknown): ServerFieldError[] => {
-  if (!Array.isArray(errors)) return [];
-  return errors.filter(isServerFieldErrorItem);
+  if (Array.isArray(errors)) {
+    return errors.filter(isServerFieldErrorItem);
+  }
+
+  // Hỗ trợ chuẩn RFC 7807 ValidationProblemDetails từ .NET Backend: { "Code": ["..."], "EndDate": ["..."] }
+  if (typeof errors === "object" && errors !== null) {
+    const result: ServerFieldError[] = [];
+    for (const [field, rawMessages] of Object.entries(errors as Record<string, unknown>)) {
+      if (Array.isArray(rawMessages)) {
+        for (const msg of rawMessages) {
+          if (typeof msg === "string" && msg.trim().length > 0) {
+            result.push({ field, message: msg });
+          }
+        }
+      } else if (typeof rawMessages === "string" && rawMessages.trim().length > 0) {
+        result.push({ field, message: rawMessages });
+      }
+    }
+    return result;
+  }
+
+  return [];
 };
