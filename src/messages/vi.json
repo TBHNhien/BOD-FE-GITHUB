@@ -75,11 +75,14 @@
     "title": "Đăng nhập Mebisoft OS",
     "subtitle": "Hệ điều hành quản trị doanh nghiệp, sản phẩm SaaS và điều phối AI Agent",
     "email": "Email công việc",
+    "emailPlaceholder": "ten.ban@mebisoft.vn",
     "password": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu tài khoản BOD",
     "loginButton": "Đăng nhập hệ thống",
     "demoHint": "Tài khoản điều hành mẫu đã được điền sẵn (lưu phiên qua HttpOnly Cookie).",
     "loginSuccess": "Đăng nhập thành công!",
-    "logoutSuccess": "Đã đăng xuất khỏi hệ thống."
+    "logoutSuccess": "Đã đăng xuất khỏi hệ thống.",
+    "logoutUnconfirmed": "Đã xoá phiên trên trình duyệt, nhưng chưa xác nhận được thu hồi phiên trên máy chủ."
   },
   "dashboard": {
     "title": "Báo Cáo Điều Hành",

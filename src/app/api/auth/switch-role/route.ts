@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { ROLE_COOKIE_NAME, type DemoRoleKey } from "@/shared/auth/auth.types";
-import { ENV } from "@/shared/config/env";
+import { getServerEnv } from "@/shared/config/env";
+import { isHttpsRequest } from "../_backend-auth";
 import { buildDemoUser } from "../_session";
 
 interface SwitchRolePayload {
@@ -9,6 +10,19 @@ interface SwitchRolePayload {
 }
 
 export async function POST(request: Request) {
+  if (getServerEnv().IS_BACKEND_AUTH) {
+    return NextResponse.json(
+      {
+        result: false,
+        data: null,
+        message: "Chức năng đổi quyền Demo đã tắt khi sử dụng xác thực Backend thật.",
+        statusCode: 403,
+        errorCode: "FORBIDDEN",
+      },
+      { status: 403 },
+    );
+  }
+
   let body: SwitchRolePayload = {};
   try {
     body = (await request.json()) as SwitchRolePayload;
@@ -17,7 +31,7 @@ export async function POST(request: Request) {
   }
 
   const roleKey: DemoRoleKey = body.roleKey === "viewer" ? "viewer" : "bod";
-  const isHttps = request.headers.get("x-forwarded-proto") === "https" || ENV.IS_PROD;
+  const isHttps = isHttpsRequest(request);
   const cookieStore = await cookies();
   cookieStore.set(ROLE_COOKIE_NAME, roleKey, {
     httpOnly: true,

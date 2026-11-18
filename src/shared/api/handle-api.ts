@@ -27,6 +27,7 @@ interface ProblemDetailsPayload {
   status?: number;
   title?: string;
   detail?: string;
+  Message?: string;
   errors?: unknown;
   errorCode?: string;
   traceId?: string;
@@ -37,6 +38,7 @@ const isProblemDetailsShape = (value: unknown): value is ProblemDetailsPayload =
   !("result" in value) &&
   (typeof value.title === "string" ||
     typeof value.detail === "string" ||
+    typeof value.Message === "string" ||
     typeof value.status === "number");
 
 export const callApi = async <T>(
@@ -71,7 +73,8 @@ export const callApi = async <T>(
 
   if (!response.ok && isProblemDetailsShape(parsed)) {
     const statusCode = parsed.status ?? response.status;
-    const problemMessage = parsed.detail || parsed.title || `Lỗi máy chủ (${statusCode})`;
+    const problemMessage =
+      parsed.detail || parsed.Message || parsed.title || `Lỗi máy chủ (${statusCode})`;
     const normalizedProblem: ApiResponse<T> = {
       result: false,
       data: null as T,

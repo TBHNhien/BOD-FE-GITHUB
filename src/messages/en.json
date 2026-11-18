@@ -75,11 +75,14 @@
     "title": "Sign in to Mebisoft OS",
     "subtitle": "Enterprise SaaS portfolio & autonomous AI Agent orchestration platform",
     "email": "Work email",
+    "emailPlaceholder": "you@mebisoft.vn",
     "password": "Password",
+    "passwordPlaceholder": "Enter your BOD account password",
     "loginButton": "Sign in",
     "demoHint": "Executive demo credentials are pre-filled (session stored in HttpOnly Cookie).",
     "loginSuccess": "Signed in successfully!",
-    "logoutSuccess": "Signed out successfully."
+    "logoutSuccess": "Signed out successfully.",
+    "logoutUnconfirmed": "Local session cleared, but server token revocation could not be confirmed."
   },
   "dashboard": {
     "title": "Executive Operations Report",

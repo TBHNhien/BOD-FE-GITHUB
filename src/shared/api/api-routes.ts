@@ -1,3 +1,4 @@
+/** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
   AUTH: {
     LOGIN: "/api/auth/login",
@@ -31,5 +32,15 @@ export const ApiRouters = {
   NOTIFICATIONS: {
     ROOT: "/api/mock/notifications",
     MARK_READ: "/api/mock/notifications/read",
+  },
+} as const;
+
+/** Đường dẫn gốc trên Backend .NET API (ghép với BACKEND_API_URL theo FE_AUTH_GUIDE.md). */
+export const BackendApiPaths = {
+  AUTH: {
+    LOGIN: "/auth/login",
+    ME: "/auth/me",
+    REFRESH_TOKEN: "/auth/refresh-token",
+    LOGOUT: "/auth/logout",
   },
 } as const;
