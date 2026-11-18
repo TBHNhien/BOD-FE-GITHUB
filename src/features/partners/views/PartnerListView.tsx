@@ -44,16 +44,17 @@ export const PartnerListView = () => {
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-brand-soft text-primary flex size-11 items-center justify-center rounded-xl text-sm font-extrabold">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="bg-brand-soft text-primary flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold">
                       {ptn.shortTag}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-foreground font-bold">{ptn.name}</h3>
                       <p className="text-muted-foreground text-xs">{ptn.tier}</p>
                     </div>
                   </div>
                   <StatusBadge
+                    className="shrink-0 whitespace-nowrap"
                     tone={ptn.mebiOsConnected ? "success" : "neutral"}
                     dot={ptn.mebiOsConnected}
                   >

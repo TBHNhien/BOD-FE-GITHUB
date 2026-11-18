@@ -1,7 +1,7 @@
 {
   "common": {
     "brandSubtitle": "Minh Bạch • Chuyên Nghiệp • Hiệu Quả",
-    "searchPlaceholder": "Tìm kiếm nhanh theo mã hoặc tên...",
+    "searchPlaceholder": "Tìm kiếm theo mã hoặc tên...",
     "filter": "Bộ lọc",
     "filterWithCount": "Bộ lọc ({count})",
     "clearFilter": "Xoá lọc",
