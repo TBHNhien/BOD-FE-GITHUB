@@ -171,10 +171,10 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
           <Link
             href={PATHS.HOME}
             onClick={onNavigate}
-            className="focus-visible:ring-ring/50 block w-fit rounded-xl py-1 outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring/50 flex w-fit flex-col items-center rounded-xl py-1 outline-none focus-visible:ring-2"
           >
             <BrandMark width={148} height={38} />
-            <p className="text-muted-foreground mt-1.5 w-fit text-xs font-medium tracking-[-0.02em] whitespace-nowrap">
+            <p className="text-muted-foreground mt-1.5 text-xs font-medium tracking-[-0.02em] whitespace-nowrap">
               {tCommon("brandSubtitle")}
             </p>
           </Link>
