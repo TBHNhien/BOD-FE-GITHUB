@@ -28,7 +28,7 @@ import { prepareForLogout } from "@/shared/api/http-client";
 import type { AuthUser, DemoRoleKey } from "@/shared/auth/auth.types";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { BrandMark, Skeleton, ThemeToggle, toast } from "@/shared/components";
+import { BrandMark, Skeleton, ThemeToggle, toast, TruncatedText } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Button } from "@/shared/ui/button";
@@ -355,10 +355,16 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
               <div className="min-w-0">
                 {user ? (
                   <>
-                    <p className="text-foreground truncate text-xs font-semibold">
-                      {user.fullName}
-                    </p>
-                    <p className="text-muted-foreground truncate text-xs">{roleLabel}</p>
+                    <TruncatedText
+                      lines={1}
+                      text={user.fullName}
+                      className="text-foreground text-xs font-semibold"
+                    />
+                    <TruncatedText
+                      lines={1}
+                      text={roleLabel}
+                      className="text-muted-foreground text-xs"
+                    />
                   </>
                 ) : (
                   <div className="space-y-1.5 py-0.5">
@@ -406,11 +412,17 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
               {user && (
                 <>
                   <div className="px-2 py-1.5">
-                    <p className="text-foreground truncate text-xs font-semibold">
-                      {user.fullName}
-                    </p>
+                    <TruncatedText
+                      lines={1}
+                      text={user.fullName}
+                      className="text-foreground text-xs font-semibold"
+                    />
                     {user.email && (
-                      <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+                      <TruncatedText
+                        lines={1}
+                        text={user.email}
+                        className="text-muted-foreground text-xs"
+                      />
                     )}
                   </div>
                   <DropdownMenuSeparator />

@@ -25,6 +25,7 @@ export {
 export { ViewModeToggle, type ListViewMode } from "./data-display/ViewModeToggle";
 export { RowActionsMenu, type RowActionsMenuProps } from "./data-display/RowActionsMenu";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
+export { TruncatedText, type TruncatedTextProps } from "./data-display/TruncatedText";
 
 export { InputField, type InputFieldProps } from "./form/InputField";
 export { MoneyField, type MoneyFieldProps } from "./form/MoneyField";

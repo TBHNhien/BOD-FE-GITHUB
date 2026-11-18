@@ -86,7 +86,7 @@ export async function GET(request: NextRequest) {
       items: db.projects.slice(0, 4).map((p) => ({
         id: p.id,
         name: p.name,
-        businessUnit: p.businessUnit,
+        domain: p.domain,
         valueBillion: p.contractValue,
         progress: p.progress,
         status: p.status,

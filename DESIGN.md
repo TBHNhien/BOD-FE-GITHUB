@@ -159,7 +159,7 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 
 **The 12px Floor Rule.** Never render readable prose, `<p>` captions, or UI labels below `12px` (`text-xs`); `10px`–`11px` is permitted solely inside SVG chart axis ticks.
 
-**The Anti-Truncation Rule.** Brand logos, brand taglines (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả`), navigation labels, KPI titles, and headings (`h1`–`h4`) must never use `truncate`, `text-ellipsis`, or `line-clamp-1`.
+**The Anti-Truncation & Ellipsis Hover Disclosure Rule.** Brand logos, brand taglines (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả`), navigation labels, KPI titles, and headings (`h1`–`h4`) must never use `truncate`, `text-ellipsis`, or `line-clamp-1`. Whenever long secondary descriptions or metadata must show `...` due to limited space, always wrap them in `TruncatedText` (`@/shared/components`) so hovering over truncated text reveals the complete content in a tooltip.
 
 **The Tabular Numerals Rule.** Every currency value, percentage, KPI count, progress label, date range, and table cell must apply `tabular-nums`.
 
@@ -169,6 +169,7 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 - **Between Major Dashboard Reading Zones:** `28px` (`space-y-7`).
 - **Primary Multi-Column Card Grids:** `20px` (`gap-5`); **Dense Item & KPI Grids:** `16px` (`gap-4`).
 - **The No-Nested-Cards Rule:** Never place a bordered or shadowed card inside another card. Group internal metrics and lists with `1px` hairlines (`border-y`, `border-t`, `divide-x`, `divide-y`) and whitespace.
+- **The Desktop Table / Mobile Card Rule:** Standard CRUD list screens render `DataTable` ONLY on Desktop/Tablet (`hidden md:block`, `>=768px`) with default `pageSize = 10` (`[10, 20, 50]`) — never use a desktop Card Grid or `Cards | Table` toggle (`ViewModeToggle` is reserved strictly for `Table | Kanban` status boards). Stacked cards (`space-y-3 md:hidden`) are used exclusively as the responsive `<768px` mobile adaptation of the table, and the trailing `id: "actions"` (`…`) column in `DataTable` is always pinned `sticky right-0` so row actions never clip off-screen when horizontal scrolling occurs.
 
 ## Components
 

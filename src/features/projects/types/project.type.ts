@@ -5,7 +5,6 @@ export interface ProjectRecord {
   id: string;
   code: string;
   name: string;
-  businessUnit: string;
   domain: string;
   pmName: string;
   architecture: ProjectArchitecture;
@@ -21,15 +20,12 @@ export interface ProjectRecord {
   status: ProjectStatus;
   startDate: string;
   endDate: string;
-  reusableAssets: string[];
-  lessonsLearned: string;
   updatedAt: string;
 }
 
 export interface ProjectFilterParams {
   q?: string;
   status?: string;
-  businessUnit?: string;
   domain?: string;
   minValue?: number;
   from?: string;
@@ -40,7 +36,6 @@ export interface ProjectFilterParams {
 
 export interface ProjectFilterDraft {
   status: string;
-  businessUnit: string;
   domain: string;
   minValue: string;
   from: string;

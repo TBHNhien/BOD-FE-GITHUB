@@ -119,7 +119,7 @@
       "title": "Danh mục dự án",
       "subtitle": "4 dự án có giá trị và mức độ ưu tiên cao",
       "viewAll": "Xem tất cả {count} dự án",
-      "colProject": "DỰ ÁN / ĐƠN VỊ",
+      "colProject": "DỰ ÁN / LĨNH VỰC",
       "colValue": "GIÁ TRỊ",
       "colProgress": "TIẾN ĐỘ",
       "colStatus": "TRẠNG THÁI",
@@ -193,7 +193,6 @@
     "fields": {
       "code": "Mã dự án",
       "name": "Tên dự án",
-      "businessUnit": "Đơn vị phụ trách (BU)",
       "domain": "Lĩnh vực triển khai",
       "pmName": "Giám đốc dự án (PM)",
       "contractValue": "Doanh thu hợp đồng (tỷ VNĐ)",
@@ -209,8 +208,6 @@
       "architecture": "Kiến trúc hệ thống",
       "objective": "Mục tiêu dự án",
       "usage": "Công dụng / giá trị mang lại",
-      "reusableAssets": "Tài sản tái sử dụng",
-      "lessonsLearned": "Kinh nghiệm & bài học",
       "project": "Dự án",
       "resources": "Nhân lực",
       "timeline": "Thời gian triển khai",
@@ -228,7 +225,6 @@
     },
     "filters": {
       "status": "Trạng thái",
-      "businessUnit": "Đơn vị (BU)",
       "domain": "Lĩnh vực",
       "minValue": "Giá trị tối thiểu (tỷ)",
       "startFrom": "Từ ngày",
@@ -244,25 +240,19 @@
     },
     "sections": {
       "generalTitle": "Thông tin chung",
-      "generalDescription": "Định danh, đơn vị phụ trách và tình trạng triển khai.",
+      "generalDescription": "Định danh, lĩnh vực triển khai và tình trạng vận hành.",
       "profileTitle": "Thông tin dự án",
       "profileDescription": "Kỹ thuật, mục tiêu – công dụng và nguồn lực man-month.",
       "groupTech": "Kỹ thuật",
       "groupGoal": "Mục tiêu & công dụng",
       "groupPeople": "Nguồn lực",
       "financeTitle": "Tài chính dự án",
-      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
-      "assetsTitle": "Tài sản & kinh nghiệm cho SaaS",
-      "assetsDescription": "Module, quy trình và bài học đóng gói được từ dự án — tiền đề phát triển sản phẩm SaaS."
+      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL)."
     },
     "hints": {
       "manMonthsSuggest": "Gợi ý: {headcount} nhân sự × {months} tháng ≈ {value} MM",
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
-      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
-      "reusableAssetsPlaceholder": "VD: Engine phân quyền đa tenant",
-      "reusableAssetsHelper": "Nhấn Enter để thêm từng tài sản; Backspace để xoá tài sản cuối.",
-      "lessonsPlaceholder": "Điều gì làm tốt, điều gì cần tránh khi triển khai dự án sau?",
-      "noAssets": "Chưa ghi nhận tài sản"
+      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?"
     },
     "listMeta": {
       "headcount": "{value} nhân sự",
@@ -289,12 +279,66 @@
   },
   "products": {
     "title": "Danh mục Sản phẩm SaaS",
-    "subtitle": "Hệ thống sản phẩm chuẩn hoá theo kiến trúc Lớp Common & Lớp Application",
-    "layerPlaceholder": "Kiến trúc tầng",
-    "layerCommon": "Lớp Common (Nền tảng)",
-    "layerApplication": "Lớp Application (Nghiệp vụ)",
-    "tenantsUnit": "tenants",
-    "coreInfra": "Hạ tầng lõi"
+    "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
+    "createTitle": "Khởi tạo Sản phẩm mới",
+    "createButton": "Tạo sản phẩm",
+    "detailSubtitle": "Mã định danh {code}",
+    "createdSuccess": "Khởi tạo sản phẩm thành công!",
+    "updatedSuccess": "Cập nhật thông tin sản phẩm thành công!",
+    "deletedSuccess": "Đã xoá sản phẩm khỏi danh mục.",
+    "openDemo": "Mở bản Demo",
+    "fields": {
+      "code": "Mã sản phẩm",
+      "name": "Tên sản phẩm",
+      "status": "Trạng thái vận hành",
+      "pricingModel": "Mô hình định giá",
+      "ownerUserId": "Người phụ trách",
+      "demoUrl": "Đường dẫn Demo (URL)",
+      "description": "Mô tả sản phẩm",
+      "productCol": "Sản phẩm",
+      "pricingModelShort": "Định giá",
+      "ownerShort": "Phụ trách",
+      "demoShort": "Bản Demo",
+      "updatedAtShort": "Cập nhật",
+      "statusShort": "Trạng thái",
+      "createdAt": "Ngày khởi tạo",
+      "lastModifiedAt": "Cập nhật gần nhất"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "pricingModel": "Mô hình định giá",
+      "ownerUserId": "Người phụ trách",
+      "ownerIdPlaceholder": "Nhập ID người phụ trách"
+    },
+    "status": {
+      "Active": "Đang hoạt động",
+      "Development": "Đang phát triển",
+      "Beta": "Bản thử nghiệm (Beta)",
+      "Inactive": "Tạm ngưng"
+    },
+    "pricing": {
+      "Subscription": "Thuê bao định kỳ (Subscription)",
+      "UsageBased": "Theo mức sử dụng (Usage-based)",
+      "License": "Cấp phép trọn gói (License)",
+      "Freemium": "Cơ bản miễn phí (Freemium)",
+      "Enterprise": "Hợp đồng doanh nghiệp (Enterprise)"
+    },
+    "sections": {
+      "generalTitle": "Thông tin định danh & phân loại",
+      "generalDescription": "Mã sản phẩm duy nhất, tên thương mại, trạng thái, mô hình định giá và người phụ trách.",
+      "detailsTitle": "Mô tả & Liên kết bản chạy thử",
+      "detailsDescription": "Tóm tắt giá trị cốt lõi của sản phẩm và đường dẫn truy cập môi trường Demo."
+    },
+    "hints": {
+      "codePlaceholder": "VD: PROD-001",
+      "namePlaceholder": "VD: Phần mềm Quản lý Dự án Mebisoft",
+      "demoUrlPlaceholder": "https://demo.mebisoft.vn",
+      "demoUrlHelper": "Để trống nếu chưa có môi trường chạy thử (bắt buộc bắt đầu bằng http:// hoặc https://).",
+      "descriptionPlaceholder": "Mô tả ngắn gọn bài toán nghiệp vụ và nhóm khách hàng mục tiêu của sản phẩm...",
+      "ownerIdPlaceholder": "Để trống hoặc nhập ID người dùng (số nguyên dương)",
+      "notSet": "Chưa thiết lập",
+      "noOwner": "Chưa gán người phụ trách"
+    }
   },
   "aiAgents": {
     "title": "Điều phối AI Agent (MebiOS)",

@@ -31,7 +31,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.PRODUCTS.ROOT,
     labelKey: "products",
     iconName: "box",
-    policies: menuPolicies(MENU_POLICY_KEYS.PRODUCT),
+    policies: [...menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll", "Product.Read"],
   },
   {
     key: "ai-agents",

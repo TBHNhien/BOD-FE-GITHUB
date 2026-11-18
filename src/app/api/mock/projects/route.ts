@@ -9,7 +9,6 @@ export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
   const q = (sp.get("q") ?? "").trim().toLowerCase();
   const status = sp.get("status") ?? "";
-  const businessUnit = sp.get("businessUnit") ?? "";
   const domain = sp.get("domain") ?? "";
   const minValue = Number(sp.get("minValue") ?? "0");
   const from = sp.get("from") ?? "";
@@ -28,7 +27,6 @@ export async function GET(request: NextRequest) {
       return false;
     }
     if (status && item.status !== status) return false;
-    if (businessUnit && item.businessUnit !== businessUnit) return false;
     if (domain && item.domain !== domain) return false;
     if (minValue > 0 && item.contractValue < minValue) return false;
     if (from && item.startDate < from) return false;
@@ -94,7 +92,6 @@ export async function POST(request: NextRequest) {
     id: `prj-${Date.now()}`,
     code: normalizedCode,
     name: (body.name ?? "").trim(),
-    businessUnit: body.businessUnit ?? "Product Lab",
     domain: body.domain ?? "Đa ngành B2B",
     pmName: (body.pmName ?? "").trim(),
     architecture: body.architecture ?? "modular_monolith",
@@ -110,8 +107,6 @@ export async function POST(request: NextRequest) {
     status: (body.status as ProjectStatus | undefined) ?? "on_track",
     startDate: body.startDate ?? "2026-07-01",
     endDate: body.endDate ?? "2026-12-31",
-    reusableAssets: body.reusableAssets ?? [],
-    lessonsLearned: body.lessonsLearned ?? "",
     updatedAt: new Date().toISOString().slice(0, 10),
   };
 

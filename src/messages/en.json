@@ -119,7 +119,7 @@
       "title": "Priority Project Portfolio",
       "subtitle": "Top 4 high-value strategic initiatives",
       "viewAll": "View all {count} projects",
-      "colProject": "PROJECT / UNIT",
+      "colProject": "PROJECT / DOMAIN",
       "colValue": "VALUE",
       "colProgress": "PROGRESS",
       "colStatus": "STATUS",
@@ -193,7 +193,6 @@
     "fields": {
       "code": "Project code",
       "name": "Project name",
-      "businessUnit": "Business Unit (BU)",
       "domain": "Industry domain",
       "pmName": "Project Manager (PM)",
       "contractValue": "Contract revenue (billion VND)",
@@ -209,8 +208,6 @@
       "architecture": "System architecture",
       "objective": "Project objective",
       "usage": "Use case / delivered value",
-      "reusableAssets": "Reusable assets",
-      "lessonsLearned": "Lessons learned",
       "project": "Project",
       "resources": "Resources",
       "timeline": "Timeline",
@@ -228,7 +225,6 @@
     },
     "filters": {
       "status": "Status",
-      "businessUnit": "Business Unit",
       "domain": "Domain",
       "minValue": "Min value (B VND)",
       "startFrom": "Start from",
@@ -244,25 +240,19 @@
     },
     "sections": {
       "generalTitle": "General information",
-      "generalDescription": "Identity, owning unit and delivery status.",
+      "generalDescription": "Identity, industry domain and delivery status.",
       "profileTitle": "Project profile",
       "profileDescription": "Technology, objective – use case and man-month resources.",
       "groupTech": "Technology",
       "groupGoal": "Objective & use case",
       "groupPeople": "Resources",
       "financeTitle": "Project finance",
-      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
-      "assetsTitle": "Assets & experience for SaaS",
-      "assetsDescription": "Modules, processes and lessons packaged from the project — the foundation for SaaS products."
+      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL)."
     },
     "hints": {
       "manMonthsSuggest": "Suggested: {headcount} people × {months} months ≈ {value} MM",
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
-      "usagePlaceholder": "Which problem does the system solve for users, and how well?",
-      "reusableAssetsPlaceholder": "e.g. Multi-tenant permission engine",
-      "reusableAssetsHelper": "Press Enter to add each asset; Backspace removes the last one.",
-      "lessonsPlaceholder": "What went well, and what should the next project avoid?",
-      "noAssets": "No assets recorded"
+      "usagePlaceholder": "Which problem does the system solve for users, and how well?"
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -289,12 +279,66 @@
   },
   "products": {
     "title": "SaaS Product Portfolio",
-    "subtitle": "Standardized multi-tenant SaaS products across Common & Application layers",
-    "layerPlaceholder": "Architecture layer",
-    "layerCommon": "Common Layer (Platform)",
-    "layerApplication": "Application Layer (Domain)",
-    "tenantsUnit": "tenants",
-    "coreInfra": "Core Infra"
+    "subtitle": "Manage software products, pricing models, product owners, and live demo environments",
+    "createTitle": "Create New Product",
+    "createButton": "New product",
+    "detailSubtitle": "Product code {code}",
+    "createdSuccess": "Product created successfully!",
+    "updatedSuccess": "Product updated successfully!",
+    "deletedSuccess": "Product removed from portfolio.",
+    "openDemo": "Open Demo",
+    "fields": {
+      "code": "Product code",
+      "name": "Product name",
+      "status": "Operational status",
+      "pricingModel": "Pricing model",
+      "ownerUserId": "Product owner",
+      "demoUrl": "Demo URL",
+      "description": "Description",
+      "productCol": "Product",
+      "pricingModelShort": "Pricing",
+      "ownerShort": "Owner",
+      "demoShort": "Live Demo",
+      "updatedAtShort": "Updated",
+      "statusShort": "Status",
+      "createdAt": "Created on",
+      "lastModifiedAt": "Last updated"
+    },
+    "filters": {
+      "status": "Status",
+      "pricingModel": "Pricing model",
+      "ownerUserId": "Product owner",
+      "ownerIdPlaceholder": "Enter owner user ID"
+    },
+    "status": {
+      "Active": "Active",
+      "Development": "In development",
+      "Beta": "Beta",
+      "Inactive": "Inactive"
+    },
+    "pricing": {
+      "Subscription": "Subscription",
+      "UsageBased": "Usage-based",
+      "License": "Perpetual license",
+      "Freemium": "Freemium",
+      "Enterprise": "Enterprise contract"
+    },
+    "sections": {
+      "generalTitle": "Identity & classification",
+      "generalDescription": "Unique product code, commercial title, status, pricing model, and product owner.",
+      "detailsTitle": "Description & demo environment",
+      "detailsDescription": "Core value proposition summary and live demo environment link."
+    },
+    "hints": {
+      "codePlaceholder": "e.g. PROD-001",
+      "namePlaceholder": "e.g. Mebisoft Project Management Cloud",
+      "demoUrlPlaceholder": "https://demo.mebisoft.vn",
+      "demoUrlHelper": "Leave empty if no demo URL is available (must start with http:// or https://).",
+      "descriptionPlaceholder": "Summarize the business problem and target customer segment...",
+      "ownerIdPlaceholder": "Leave empty or enter a positive integer user ID",
+      "notSet": "Not set",
+      "noOwner": "Unassigned"
+    }
   },
   "aiAgents": {
     "title": "AI Agent Orchestration (MebiOS)",

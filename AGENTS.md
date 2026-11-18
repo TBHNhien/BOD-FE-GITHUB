@@ -53,6 +53,8 @@ Import paths:
 - Page chrome: `Page` (`title`, `subtitle`, `breadcrumb`, `actions`) — mandatory for every screen inside `(dashboard)/layout.tsx`; standalone screens (`(auth)/login`, `not-found.tsx`) do NOT wrap `<Page>`.
 - Inside `src/features/**`, NEVER import raw primitives from `@/shared/ui/*` _(ESLint)_ — always import from `@/shared/components`.
 - Data display & feedback: `DataListView`, `DataTable` (TanStack Table v9 `useTable`), `DataPagination`, `FilterToolbar`, `FilterDrawer`, `ViewModeToggle`, `RowActionsMenu`, `StatusBadge`, `AppButton`, `AppSearchInput`, `EmptyState`, `ErrorState`, `TableSkeleton`, `DataCardSkeleton`, `PageLoading`, `ConfirmProvider` (`useConfirm`), `toast`.
+- **Desktop `DataTable` / Responsive Mobile Card Rule _(Design Lock)_**: Standard CRUD list screens (e.g. `Products`, `Projects`, `Partners`, …) MUST render **`DataTable` ONLY** on Desktop & Tablet (`hidden md:block`, `>=768px`) with default `pageSize = 10` (matching `DataPagination`'s `[10, 20, 50]` selector). **Never** render a multi-column Card Grid on desktop or add a `Cards | Table` switcher (`ViewModeToggle` is reserved strictly for status-pipeline `Table | Kanban` workflows like `Projects`). Stacked item cards (`space-y-3 md:hidden`) are used **exclusively for Responsive Mobile (`<768px`)** so mobile users read records cleanly without horizontal table scrolling.
+- **Sticky Right Row-Actions Column Rule _(Design Lock)_**: Every `DataTable` row-actions column (`…` / `RowActionsMenu`) MUST use `id: "actions"` as the trailing column so `DataTable` automatically pins it `sticky right-0` with an opaque row-matched surface and scroll divider shadow — ensuring the `…` action menu never scrolls off-screen when viewport width shrinks.
 
 ## Forms & Validation
 
@@ -80,9 +82,10 @@ Import paths:
 - Enforce at all three UI layers: Sidebar menu (`APP_NAVIGATION` using `Menu.*`), Route (`<PolicyGuard>`), and mutating CTAs (`<Can>` / `usePermissions`, registered in `CTA_GATED_POLICIES`).
 - **Detail = Update form**: Clicking a record opens its pre-filled update form directly (`/projects/[id]`). Users with `Read` but without `Update` still open the detail view in **read-only mode** (`useForm({ disabled: !canUpdate })` + hide Save button).
 
-## Brand Identity, Headings & Anti-Truncation
+## Brand Identity, Headings, Anti-Truncation & Ellipsis Hover Disclosure
 
 - **Never truncate logos, taglines, or titles**: Brand logos (`BrandMark`), brand taglines/subtitles (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả` / `Transparent • Professional • Effective`), navigation labels, KPI card titles, and page/section headings (`h1`–`h4`) MUST NEVER use `truncate`, `text-ellipsis`, `line-clamp-1`, or clipping `overflow-hidden`.
+- **Ellipsis Hover Disclosure Rule _(Design Lock)_**: Whenever secondary body text, descriptions, notification previews, or metadata in table cells/mobile cards must be clamped (`...`) due to space constraints, NEVER use raw `line-clamp-*` or `truncate` alone. ALWAYS use **`TruncatedText`** (`@/shared/components`, `lines={1 | 2 | 3}`), which detects actual DOM overflow and reveals 100% of the full text inside an accessible `Tooltip` on hover/focus.
 - Size containers (such as `AppSidebar` and mobile navigation drawers) wide enough to render the complete Vietnamese and English brand identity on a single clean line at default zoom, and allow natural multi-line wrapping (`leading-snug`, `text-wrap: balance`) at narrow viewports or high zoom levels instead of cutting off characters with `...`.
 - **Global Notification Bell across all screens**: The executive notification control (`NotificationBell` in `@/shared/components`) MUST persist across every authenticated screen — mounted automatically inside `<Page>` (desktop `>=1024px`) and `MobileTopbar` (`<1024px`). Never hardcode a page-local notification button on one screen while omitting it on others.
 

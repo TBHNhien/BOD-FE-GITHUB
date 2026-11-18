@@ -89,7 +89,7 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
               >
                 <td className="py-3.5 pr-4">
                   <div className="text-foreground font-semibold">{item.name}</div>
-                  <div className="text-muted-foreground text-xs">{item.businessUnit}</div>
+                  <div className="text-muted-foreground text-xs">{item.domain}</div>
                 </td>
                 <td className="text-foreground py-3.5 pr-4 font-semibold tabular-nums">
                   {formatBillionVnd(item.valueBillion)}

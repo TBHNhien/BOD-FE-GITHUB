@@ -11,7 +11,6 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     id: "prj-01",
     code: "DAT-SOLAR-ERP",
     name: "DAT Solar ERP",
-    businessUnit: "Khối Enterprise",
     domain: "Năng lượng & Công nghiệp",
     pmName: "Lê Hoàng Nam",
     contractValue: 8.4,
@@ -28,20 +27,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 4.3,
     usage:
       "Đại lý cấp 1 đặt hàng, theo dõi công nợ và bảo hành thiết bị trên một cổng duy nhất; nhà máy chủ động kế hoạch sản xuất.",
-    reusableAssets: [
-      "Module quản lý đại lý đa cấp",
-      "Engine công nợ & hạn mức tín dụng",
-      "Cổng bảo hành theo số serial",
-    ],
-    lessonsLearned:
-      "Chốt sớm danh mục mã thiết bị với khách hàng giúp giảm 30% công sửa dữ liệu khi go-live.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-02",
     code: "MEBI-CRM-30",
     name: "MebiCRM 3.0",
-    businessUnit: "Product Lab",
     domain: "Đa ngành B2B",
     pmName: "Trần Minh Tuấn",
     contractValue: 5.2,
@@ -58,20 +49,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2.1,
     usage:
       "Đội bán hàng quản lý cơ hội tập trung; AI gợi ý cơ hội ưu tiên giúp tăng tỷ lệ chốt đơn.",
-    reusableAssets: [
-      "Engine phân quyền đa tenant",
-      "Module chấm điểm cơ hội bằng AI",
-      "Bộ trường tuỳ chỉnh động",
-    ],
-    lessonsLearned:
-      "Thiết kế tenant isolation ngay từ đầu tránh phải tách dữ liệu khi mở rộng khách hàng.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-03",
     code: "SMART-FACTORY-AI",
     name: "Smart Factory AI",
-    businessUnit: "AI Center",
     domain: "Sản xuất & Dệt may",
     pmName: "Phạm Quốc Khoa",
     contractValue: 6.8,
@@ -89,16 +72,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 3.3,
     usage:
       "Quản đốc theo dõi trạng thái dây chuyền thời gian thực; AI Agent cảnh báo sớm sự cố thiết bị.",
-    reusableAssets: ["Connector cảm biến IoT chuẩn MQTT", "Bộ luật cảnh báo bảo trì dự đoán"],
-    lessonsLearned:
-      "Khảo sát hạ tầng mạng nhà máy chưa kỹ khiến giai đoạn tích hợp cảm biến kéo dài hơn kế hoạch.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-04",
     code: "OMNI-RETAIL-HUB",
     name: "Omni Retail Hub",
-    businessUnit: "Digital Commerce",
     domain: "Bán lẻ & Chuỗi cửa hàng",
     pmName: "Nguyễn Thanh Hương",
     contractValue: 3.9,
@@ -116,16 +95,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2.1,
     usage:
       "Chuỗi cửa hàng đồng bộ tồn kho và đơn hàng đa kênh; hội viên nhận ưu đãi cá nhân hoá tự động.",
-    reusableAssets: ["Module đồng bộ tồn kho đa kênh", "Engine tích điểm hội viên"],
-    lessonsLearned:
-      "Chuẩn hoá API đối tác sàn TMĐT thành adapter riêng giúp thêm kênh mới chỉ trong 1 tuần.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-05",
     code: "MEBI-CDP-HOSP",
     name: "MebiCDP Hospitality",
-    businessUnit: "Digital Commerce",
     domain: "Khách sạn & Spa",
     pmName: "Võ Bảo Linh",
     contractValue: 4.5,
@@ -143,16 +118,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2,
     usage:
       "Khách sạn có hồ sơ khách lưu trú 360 độ để chạy chiến dịch giữ chân và upsell dịch vụ spa.",
-    reusableAssets: ["Bộ hợp nhất định danh khách hàng", "Mẫu chiến dịch tự động hoá"],
-    lessonsLearned:
-      "Cần thoả thuận quyền sử dụng dữ liệu cá nhân với khách hàng trước khi thu thập.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-06",
     code: "LEGAL-SMART-CONTRACT",
     name: "Smart Contract Vault",
-    businessUnit: "Khối Enterprise",
     domain: "Tài chính & Pháp lý",
     pmName: "Đặng Đức Hùng",
     contractValue: 3.6,
@@ -169,20 +140,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2,
     usage:
       "Pháp chế quản lý vòng đời hợp đồng, ký số tập trung và được AI cảnh báo điều khoản rủi ro.",
-    reusableAssets: [
-      "Module ký số tập trung",
-      "Bộ đối soát điều khoản bằng AI",
-      "Kho mẫu hợp đồng",
-    ],
-    lessonsLearned:
-      "Đóng gói module ký số thành dịch vụ độc lập đã được tái sử dụng ngay cho MebiHR.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-07",
     code: "AI-CALL-CENTER",
     name: "Omni Call Center AI",
-    businessUnit: "AI Center",
     domain: "Phòng khám & Y tế",
     pmName: "Hoàng Ngọc Châu",
     contractValue: 5.8,
@@ -198,16 +161,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     headcount: 4,
     actualCost: 2.4,
     usage: "Phòng khám tự động nhắc lịch tái khám bằng Voice AI và ưu tiên cuộc gọi khẩn cấp.",
-    reusableAssets: ["Voice Agent nhắc lịch", "Bộ phân loại cuộc gọi khẩn"],
-    lessonsLearned:
-      "Kịch bản hội thoại cần được bác sĩ duyệt trước khi chạy thật để tránh sai lệch chuyên môn.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-08",
     code: "DWH-LOGISTICS-PRO",
     name: "Logistics Data Warehouse",
-    businessUnit: "Khối Enterprise",
     domain: "Logistics",
     pmName: "Bùi Gia Tuấn",
     contractValue: 6.2,
@@ -225,16 +184,12 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2.6,
     usage:
       "Doanh nghiệp vận tải phân tích chi phí đội xe và tối ưu tuyến giao hàng theo thời gian thực.",
-    reusableAssets: ["Mô hình dữ liệu logistics chuẩn", "Bộ pipeline dbt chi phí vận tải"],
-    lessonsLearned:
-      "Dữ liệu GPS đầu vào thiếu chuẩn hoá làm chậm tiến độ; cần đặt tiêu chí chất lượng dữ liệu từ hợp đồng.",
     updatedAt: "2026-11-10",
   },
   {
     id: "prj-09",
     code: "MEBI-HR-KPI",
     name: "MebiHR & KPI Cloud",
-    businessUnit: "Product Lab",
     domain: "Giáo dục & Trường học",
     pmName: "Nguyễn Minh Trang",
     contractValue: 4.2,
@@ -251,8 +206,6 @@ export const INITIAL_PROJECTS: MockProjectRecord[] = [
     actualCost: 2.1,
     usage:
       "Phòng nhân sự đánh giá OKR/KPI tự động; trợ lý AI phỏng vấn sơ loại giúp rút ngắn thời gian tuyển dụng.",
-    reusableAssets: ["Engine OKR/KPI cấu hình được", "Trợ lý AI phỏng vấn sơ loại"],
-    lessonsLearned: "Tái sử dụng module ký số từ dự án hợp đồng giúp tiết kiệm khoảng 4 man-month.",
     updatedAt: "2026-11-10",
   },
 ];

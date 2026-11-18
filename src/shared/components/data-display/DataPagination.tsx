@@ -23,17 +23,20 @@ export const DataPagination = ({
   onPageSizeChange,
 }: DataPaginationProps) => {
   const t = useTranslations("common");
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
-  const to = Math.min(total, page * pageSize);
+  const safePageSize = (PAGE_SIZE_OPTIONS as readonly number[]).includes(pageSize)
+    ? pageSize
+    : PAGE_SIZE_OPTIONS[0];
+  const totalPages = Math.max(1, Math.ceil(total / safePageSize));
+  const from = total === 0 ? 0 : (page - 1) * safePageSize + 1;
+  const to = Math.min(total, page * safePageSize);
 
   return (
-    <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 tabular-nums sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground text-xs">{t("showingRange", { from, to, total })}</p>
 
       <div className="flex items-center gap-2">
         {Boolean(onPageSizeChange) && (
-          <Select value={String(pageSize)} onValueChange={(v) => onPageSizeChange?.(Number(v))}>
+          <Select value={String(safePageSize)} onValueChange={(v) => onPageSizeChange?.(Number(v))}>
             <SelectTrigger className="h-8 w-28 text-xs">
               <SelectValue />
             </SelectTrigger>

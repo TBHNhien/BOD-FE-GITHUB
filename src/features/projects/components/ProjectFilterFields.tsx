@@ -2,11 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { FilterInput, FilterSelect } from "@/shared/components";
-import {
-  BUSINESS_UNIT_OPTIONS,
-  DOMAIN_OPTIONS,
-  PROJECT_STATUS_LIST,
-} from "../constants/project.constants";
+import { DOMAIN_OPTIONS, PROJECT_STATUS_LIST } from "../constants/project.constants";
 import type { ProjectFilterDraft } from "../types/project.type";
 
 interface ProjectFilterFieldsProps {
@@ -40,26 +36,17 @@ export const ProjectFilterFields = ({ layout, values, onChange }: ProjectFilterF
       />
 
       <FilterSelect
-        label={isStacked ? tFilters("businessUnit") : undefined}
-        value={values.businessUnit}
-        onChange={(businessUnit) => onChange({ ...values, businessUnit })}
-        options={BUSINESS_UNIT_OPTIONS}
-        placeholder={tFilters("businessUnit")}
+        label={isStacked ? tFilters("domain") : undefined}
+        value={values.domain}
+        onChange={(domain) => onChange({ ...values, domain })}
+        options={DOMAIN_OPTIONS}
+        placeholder={tFilters("domain")}
         allLabel={tCommon("all")}
-        className={isStacked ? undefined : "w-44"}
+        className={isStacked ? undefined : "w-52"}
       />
 
       {isStacked && (
         <>
-          <FilterSelect
-            label={tFilters("domain")}
-            value={values.domain}
-            onChange={(domain) => onChange({ ...values, domain })}
-            options={DOMAIN_OPTIONS}
-            placeholder={tFilters("domain")}
-            allLabel={tCommon("all")}
-          />
-
           <FilterInput
             label={tFilters("minValue")}
             type="number"

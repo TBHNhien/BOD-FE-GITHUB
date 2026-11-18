@@ -31,15 +31,6 @@ export const PROJECT_ARCHITECTURE_LIST: readonly ProjectArchitecture[] =
 /** Chi phí đã dùng (% dự toán) vượt tiến độ quá ngưỡng này thì cảnh báo nguy cơ vượt ngân sách. */
 export const COST_BURN_TOLERANCE_PERCENT = 10;
 
-export const MAX_REUSABLE_ASSETS = 20;
-
-export const BUSINESS_UNIT_OPTIONS = [
-  { value: "Khối Enterprise", label: "Khối Enterprise" },
-  { value: "Product Lab", label: "Product Lab" },
-  { value: "AI Center", label: "AI Center" },
-  { value: "Digital Commerce", label: "Digital Commerce" },
-] as const;
-
 export const DOMAIN_OPTIONS = [
   { value: "Năng lượng & Công nghiệp", label: "Năng lượng & Công nghiệp" },
   { value: "Đa ngành B2B", label: "Đa ngành B2B" },

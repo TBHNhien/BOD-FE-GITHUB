@@ -16,7 +16,7 @@ export interface MonthlyFinanceItem {
 export interface PriorityProjectSummary {
   id: string;
   name: string;
-  businessUnit: string;
+  domain: string;
   valueBillion: number;
   progress: number;
   status: "on_track" | "watching" | "almost_done" | "completed";

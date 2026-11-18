@@ -17,7 +17,6 @@ export interface MockProjectRecord {
   id: string;
   code: string;
   name: string;
-  businessUnit: string;
   domain: string;
   pmName: string;
   architecture: ProjectArchitecture;
@@ -33,8 +32,6 @@ export interface MockProjectRecord {
   status: ProjectStatus;
   startDate: string;
   endDate: string;
-  reusableAssets: string[];
-  lessonsLearned: string;
   updatedAt: string;
 }
 

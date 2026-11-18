@@ -5,7 +5,6 @@ import type { ProjectRecord } from "../types/project.type";
 export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   code: "",
   name: "",
-  businessUnit: "",
   domain: "",
   pmName: "",
   architecture: PROJECT_ARCHITECTURE.MODULAR_MONOLITH,
@@ -21,14 +20,11 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   status: PROJECT_STATUS.ON_TRACK,
   startDate: "",
   endDate: "",
-  reusableAssets: [],
-  lessonsLearned: "",
 };
 
 export const toProjectFormValues = (record: ProjectRecord): ProjectFormValues => ({
   code: record.code,
   name: record.name,
-  businessUnit: record.businessUnit,
   domain: record.domain,
   pmName: record.pmName,
   architecture: record.architecture,
@@ -44,6 +40,4 @@ export const toProjectFormValues = (record: ProjectRecord): ProjectFormValues =>
   status: record.status,
   startDate: record.startDate,
   endDate: record.endDate,
-  reusableAssets: record.reusableAssets,
-  lessonsLearned: record.lessonsLearned,
 });
