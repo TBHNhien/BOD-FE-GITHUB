@@ -43,3 +43,15 @@ export const formatBillionVnd = (
   }
   return `${viDecimalFormatter.format(valueInBillion)} ${unitLabel}`;
 };
+
+const BILLION = 1_000_000_000;
+const MILLION = 1_000_000;
+
+/** VND thô từ BE (số nguyên đồng) → "X,X tỷ" / "X,X triệu" / "X đ". */
+export const formatVndCurrency = (amount: number | null | undefined): string => {
+  if (amount === null || amount === undefined || Number.isNaN(amount)) return "0 đ";
+  const abs = Math.abs(amount);
+  if (abs >= BILLION) return `${viDecimalFormatter.format(amount / BILLION)} tỷ`;
+  if (abs >= MILLION) return `${viDecimalFormatter.format(amount / MILLION)} triệu`;
+  return `${viNumberFormatter.format(amount)} đ`;
+};

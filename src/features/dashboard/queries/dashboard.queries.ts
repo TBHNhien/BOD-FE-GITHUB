@@ -1,18 +1,27 @@
 import { queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
-import { getDashboardOverview } from "../services/dashboard.service";
-import type { DashboardPeriod } from "../types/dashboard.type";
+import { getExecutiveOverview, getExecutivePortfolio } from "../services/dashboard.service";
+import type { ExecutiveDashboardFilterParams } from "../types/dashboard.type";
 
 export const dashboardKeys = {
   all: ["dashboard"] as const,
-  overview: (period: DashboardPeriod) => [...dashboardKeys.all, "overview", period] as const,
+  overview: (params: ExecutiveDashboardFilterParams) =>
+    [...dashboardKeys.all, "overview", params] as const,
+  portfolio: (params: ExecutiveDashboardFilterParams) =>
+    [...dashboardKeys.all, "portfolio", params] as const,
 };
 
 export const dashboardQueries = {
-  overview: (period: DashboardPeriod) =>
+  overview: (params: ExecutiveDashboardFilterParams) =>
     queryOptions({
-      queryKey: dashboardKeys.overview(period),
+      queryKey: dashboardKeys.overview(params),
       queryFn: async ({ signal }) =>
-        unwrapApiResult(await getDashboardOverview(period, { signal })),
+        unwrapApiResult(await getExecutiveOverview(params, { signal })),
+    }),
+  portfolio: (params: ExecutiveDashboardFilterParams) =>
+    queryOptions({
+      queryKey: dashboardKeys.portfolio(params),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getExecutivePortfolio(params, { signal })),
     }),
 };

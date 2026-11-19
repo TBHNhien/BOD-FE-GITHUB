@@ -94,7 +94,14 @@
       "activeProjects": "Active Projects",
       "saasProducts": "SaaS Products",
       "activeAgents": "Active AI Agents",
-      "ecosystemPartners": "Ecosystem Partners"
+      "ecosystemPartners": "Ecosystem Partners",
+      "projectsUnit": "projects",
+      "projectsOnSchedule": "{count} on schedule",
+      "productsRevenueGenerating": "{count} products with linked projects",
+      "partnersUnit": "partners",
+      "partnersNewInPeriod": "{count} new partners this period",
+      "comingSoon": "Coming soon",
+      "agentsComingSoonHint": "In development"
     },
     "finance": {
       "title": "Financial Performance",
@@ -140,7 +147,9 @@
       "training": "Training",
       "needsAttention": "Needs action",
       "tasksProcessed": "{count} tasks processed",
-      "hoursSaved": "{hours} hours saved"
+      "hoursSaved": "{hours} hours saved",
+      "comingSoon": "Coming soon",
+      "comingSoonDescription": "The AI Agent orchestration module is in development and launching soon."
     },
     "topPartners": {
       "title": "Featured Partners",

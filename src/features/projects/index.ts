@@ -1,6 +1,7 @@
 export { ProjectListView } from "./views/ProjectListView";
 export { ProjectCreateView } from "./views/ProjectCreateView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
+export type { ProjectLifecycleStatus, ProjectScheduleStatus } from "./constants/project.constants";
 export type {
   LatestFinanceSummary,
   ProjectConfiguration,

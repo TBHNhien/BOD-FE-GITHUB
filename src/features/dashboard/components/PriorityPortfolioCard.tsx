@@ -6,24 +6,33 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge, type StatusTone } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatBillionVnd } from "@/shared/utils/format.utils";
-import type { DashboardOverviewData, PriorityProjectSummary } from "../types/dashboard.type";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
+import type { ProjectScheduleStatus } from "@/features/projects";
+import type { ExecutivePortfolioData } from "../types/dashboard.type";
 
-const STATUS_TONE_MAP: Record<PriorityProjectSummary["status"], StatusTone> = {
-  on_track: "success",
-  watching: "warning",
-  almost_done: "info",
-  completed: "neutral",
+const SCHEDULE_TONE_MAP: Record<ProjectScheduleStatus, StatusTone> = {
+  ON_TRACK: "success",
+  AT_RISK: "warning",
+  DELAYED: "danger",
+  NOT_ASSESSED: "neutral",
+};
+
+const progressFill = (schedule: ProjectScheduleStatus, gradientId: string): string => {
+  if (schedule === "AT_RISK") return "var(--warning)";
+  if (schedule === "DELAYED") return "var(--destructive)";
+  if (schedule === "NOT_ASSESSED") return "var(--muted-foreground)";
+  return `url(#${gradientId})`;
 };
 
 interface PriorityPortfolioCardProps {
-  portfolio: DashboardOverviewData["priorityProjects"];
+  summary: ExecutivePortfolioData["summary"];
+  projects: ExecutivePortfolioData["projects"];
 }
 
-export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps) => {
+export const PriorityPortfolioCard = ({ summary, projects }: PriorityPortfolioCardProps) => {
   const router = useRouter();
   const t = useTranslations("dashboard.portfolio");
-  const tStatus = useTranslations("projects.status");
+  const tSchedule = useTranslations("projects.schedule");
 
   return (
     <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs">
@@ -37,19 +46,19 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
           <div className="flex items-baseline gap-1.5">
             <span className="text-muted-foreground">{t("totalPipeline")}:</span>
             <span className="text-foreground text-sm font-bold tabular-nums">
-              {formatBillionVnd(portfolio.pipelineBillion)}
+              {formatVndCurrency(summary.totalPipelineRevenue)}
             </span>
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-muted-foreground">{t("acceptedValue")}:</span>
             <span className="text-foreground/85 text-sm font-semibold tabular-nums">
-              {formatBillionVnd(portfolio.acceptedBillion)}
+              {formatVndCurrency(summary.acceptedRevenue)}
             </span>
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-muted-foreground">{t("risksPending")}:</span>
             <span className="text-sm font-bold text-[#d84f20] tabular-nums dark:text-[#ff7849]">
-              {String(portfolio.pendingRisks).padStart(2, "0")}
+              {String(summary.highRiskCount).padStart(2, "0")}
             </span>
           </div>
 
@@ -57,7 +66,7 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
             href={PATHS.PROJECTS.ROOT}
             className="border-border hover:border-primary/35 hover:text-primary text-foreground inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors"
           >
-            {t("viewAll", { count: portfolio.totalCount })}
+            {t("viewAll", { count: summary.totalProjectCount })}
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -74,7 +83,7 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
             </tr>
           </thead>
           <tbody className="divide-border/70 divide-y">
-            {portfolio.items.map((item) => (
+            {projects.map((item) => (
               <tr
                 key={item.id}
                 tabIndex={0}
@@ -89,10 +98,10 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
               >
                 <td className="py-3.5 pr-4">
                   <div className="text-foreground font-semibold">{item.name}</div>
-                  <div className="text-muted-foreground text-xs">{item.domain}</div>
+                  <div className="text-muted-foreground text-xs">{item.industryName}</div>
                 </td>
                 <td className="text-foreground py-3.5 pr-4 font-semibold tabular-nums">
-                  {formatBillionVnd(item.valueBillion)}
+                  {formatVndCurrency(item.contractRevenue)}
                 </td>
                 <td className="py-3.5 pr-4">
                   <div className="flex items-center gap-2.5">
@@ -111,24 +120,20 @@ export const PriorityPortfolioCard = ({ portfolio }: PriorityPortfolioCardProps)
                       </defs>
                       <rect width="100" height="6" rx="3" className="fill-muted" />
                       <rect
-                        width={Math.min(100, Math.max(0, item.progress))}
+                        width={Math.min(100, Math.max(0, item.progressPercent))}
                         height="6"
                         rx="3"
-                        fill={
-                          item.status === "watching"
-                            ? "var(--warning)"
-                            : `url(#portfolioProg-${item.id})`
-                        }
+                        fill={progressFill(item.scheduleStatus, `portfolioProg-${item.id}`)}
                       />
                     </svg>
                     <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                      {item.progress}%
+                      {item.progressPercent}%
                     </span>
                   </div>
                 </td>
                 <td className="py-3.5 text-right">
-                  <StatusBadge tone={STATUS_TONE_MAP[item.status]}>
-                    {tStatus(item.status)}
+                  <StatusBadge tone={SCHEDULE_TONE_MAP[item.scheduleStatus]}>
+                    {tSchedule(item.scheduleStatus)}
                   </StatusBadge>
                 </td>
               </tr>
