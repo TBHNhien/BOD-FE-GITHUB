@@ -160,11 +160,13 @@
     "createdSuccess": "Project created successfully!",
     "updatedSuccess": "Project updated successfully!",
     "deletedSuccess": "Project removed from portfolio.",
+    "financeSaved": "Finance snapshot recorded.",
+    "progressSaved": "Progress report recorded.",
     "progressLabel": "Progress: {progress}%",
     "tabs": {
       "info": "General Info",
       "finance": "Finance & PnL",
-      "milestones": "Acceptance History"
+      "progress": "Progress History"
     },
     "financeSummary": {
       "revenue": "Revenue",
@@ -180,7 +182,17 @@
       "previewPnl": "Planned PnL",
       "previewCostUsed": "Spent",
       "costPerManMonth": "≈ {value} million / man-month",
-      "effortNote": "{headcount} people, {manMonths} man-months"
+      "effortNote": "{headcount} people, {manMonths} man-months",
+      "emptyTitle": "No finance data yet",
+      "emptyDescription": "This project has no revenue and cost snapshot.",
+      "historyTitle": "Snapshot history",
+      "currencyNote": "Figures in billion VND",
+      "actual": "Actual cost to date (billion VND)",
+      "forecast": "Forecast PnL (billion VND)",
+      "notes": "Notes",
+      "save": "Record snapshot",
+      "saveTitle": "Update finance",
+      "saveDescription": "Each save appends a new snapshot. Earlier snapshots stay unchanged."
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -208,6 +220,15 @@
       "architecture": "System architecture",
       "objective": "Project objective",
       "usage": "Use case / delivered value",
+      "description": "Description",
+      "manager": "Project director",
+      "industries": "Industry",
+      "businessValue": "Delivered value",
+      "plannedEndDate": "Planned end date",
+      "plannedAcceptanceDate": "Planned acceptance date",
+      "progressMethod": "Progress method",
+      "delayWarningDays": "Delay warning (days)",
+      "notificationEnabled": "Notifications",
       "project": "Project",
       "resources": "Resources",
       "timeline": "Timeline",
@@ -221,12 +242,28 @@
       "on_track": "On track",
       "watching": "Needs attention",
       "almost_done": "Near completion",
-      "completed": "Accepted"
+      "completed": "Accepted",
+      "PLANNED": "Not started",
+      "IN_PROGRESS": "In delivery",
+      "ON_HOLD": "On hold",
+      "ACCEPTED": "Accepted",
+      "CANCELLED": "Cancelled"
+    },
+    "schedule": {
+      "NOT_ASSESSED": "Not assessed",
+      "ON_TRACK": "On track",
+      "AT_RISK": "Needs attention",
+      "DELAYED": "Delayed"
     },
     "filters": {
-      "status": "Status",
+      "status": "Lifecycle status",
+      "schedule": "Schedule",
+      "industry": "Industry",
+      "manager": "Project director",
       "domain": "Domain",
       "minValue": "Min value (B VND)",
+      "minRevenue": "Revenue from (B VND)",
+      "maxRevenue": "Revenue to (B VND)",
       "startFrom": "Start from",
       "startTo": "Start to"
     },
@@ -247,12 +284,18 @@
       "groupGoal": "Objective & use case",
       "groupPeople": "Resources",
       "financeTitle": "Project finance",
-      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL)."
+      "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
+      "planTitle": "Schedule and settings",
+      "planDescription": "Acceptance date, progress method and delay warning.",
+      "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
     "hints": {
       "manMonthsSuggest": "Suggested: {headcount} people × {months} months ≈ {value} MM",
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
-      "usagePlaceholder": "Which problem does the system solve for users, and how well?"
+      "usagePlaceholder": "Which problem does the system solve for users, and how well?",
+      "descriptionPlaceholder": "Short summary of scope and delivery context.",
+      "noManager": "Unassigned",
+      "noIndustries": "No industry catalog yet."
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -272,7 +315,28 @@
       "remaining": "{days} days left",
       "overdue": "{days} days overdue",
       "done": "Accepted",
+      "unset": "No acceptance date",
+      "costUnknown": "No cost figures yet",
       "pnlForecast": "Forecast PnL"
+    },
+    "progressHistory": {
+      "percent": "{value}%",
+      "percentLabel": "Progress percent",
+      "scheduleLabel": "Schedule status",
+      "summary": "Summary",
+      "blockers": "Blockers",
+      "empty": "No progress reports yet.",
+      "save": "Record progress",
+      "saveTitle": "Progress report",
+      "saveDescription": "A report updates percent and schedule status. It does not change the project lifecycle."
+    },
+    "progressMethod": {
+      "MANUAL": "Manual entry"
+    },
+    "links": {
+      "products": "Linked products",
+      "partners": "Linked partners",
+      "empty": "No links yet."
     },
     "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}"

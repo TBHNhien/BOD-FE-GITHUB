@@ -21,6 +21,7 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { ProjectFilterFields } from "../components/ProjectFilterFields";
 import { ProjectKanbanBoard } from "../components/ProjectKanbanBoard";
+import { ProjectMobileCards } from "../components/ProjectMobileCards";
 import { useProjectListController } from "../hooks/useProjectListController";
 
 export const ProjectListView = () => {
@@ -35,7 +36,15 @@ export const ProjectListView = () => {
     query,
     items,
     columns,
+    kanbanColumns,
+    statusCounts,
+    kanbanLoading,
+    kanbanError,
+    kanbanEmpty,
+    refetchKanban,
     canUpdate,
+    canDelete,
+    requestDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draft,
@@ -74,10 +83,10 @@ export const ProjectListView = () => {
       }
     >
       <DataListView
-        loading={query.isLoading}
-        error={query.error}
-        isEmpty={items.length === 0}
-        onRetry={() => void query.refetch()}
+        loading={params.view === "kanban" ? kanbanLoading : query.isLoading}
+        error={params.view === "kanban" ? kanbanError : query.error}
+        isEmpty={params.view === "kanban" ? kanbanEmpty : items.length === 0}
+        onRetry={() => void (params.view === "kanban" ? refetchKanban() : query.refetch())}
         loadingFallback={params.view === "kanban" ? <KanbanSkeleton /> : <TableSkeleton rows={6} />}
         emptyAction={
           <Can policy="Project.Create">
@@ -116,15 +125,26 @@ export const ProjectListView = () => {
         }
       >
         {params.view === "table" ? (
-          <DataTable
-            data={items}
-            columns={columns}
-            getRowId={(row) => row.id}
-            onRowClick={(row) => router.push(PATHS.PROJECTS.DETAIL(row.id))}
-          />
+          <>
+            <div className="hidden md:block">
+              <DataTable
+                data={items}
+                columns={columns}
+                getRowId={(row) => String(row.id)}
+                onRowClick={(row) => router.push(PATHS.PROJECTS.DETAIL(row.id))}
+              />
+            </div>
+            <ProjectMobileCards
+              items={items}
+              canDelete={canDelete}
+              onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
+              onDelete={requestDelete}
+            />
+          </>
         ) : (
           <ProjectKanbanBoard
-            items={items}
+            columns={kanbanColumns}
+            counts={statusCounts}
             canUpdate={canUpdate}
             onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
             onQuickStatusChange={(project, nextStatus) =>
@@ -141,7 +161,7 @@ export const ProjectListView = () => {
         onClear={clearFilterDraft}
         onApply={applyFilterDraft}
       >
-        <ProjectFilterFields layout="stacked" values={draft} onChange={setDraft} />
+        <ProjectFilterFields values={draft} onChange={setDraft} />
       </FilterDrawer>
     </Page>
   );

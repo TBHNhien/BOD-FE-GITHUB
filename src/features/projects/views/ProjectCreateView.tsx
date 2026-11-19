@@ -15,7 +15,11 @@ import { projectKeys } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { createProject } from "../services/project.service";
 import { buildProjectAutofillValues } from "../utils/project.autofill";
-import { PROJECT_FORM_DEFAULTS } from "../utils/project.form";
+import {
+  PROJECT_FORM_DEFAULTS,
+  PROJECT_FORM_FIELD_MAP,
+  toProjectUpsert,
+} from "../utils/project.form";
 
 export const ProjectCreateView = () => {
   const router = useRouter();
@@ -30,7 +34,8 @@ export const ProjectCreateView = () => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: createProject,
+    action: (values) => createProject(toProjectUpsert(values)),
+    fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("createdSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });

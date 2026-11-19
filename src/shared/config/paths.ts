@@ -6,7 +6,7 @@ export const PATHS = {
   PROJECTS: {
     ROOT: "/projects",
     CREATE: "/projects/create",
-    DETAIL: (id: string) => `/projects/${id}`,
+    DETAIL: (id: string | number) => `/projects/${id}`,
   },
   PRODUCTS: {
     ROOT: "/products",

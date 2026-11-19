@@ -1,18 +1,55 @@
-export const PROJECT_STATUS = {
-  ON_TRACK: "on_track",
-  WATCHING: "watching",
-  ALMOST_DONE: "almost_done",
-  COMPLETED: "completed",
+export const PROJECT_LIFECYCLE = {
+  PLANNED: "PLANNED",
+  IN_PROGRESS: "IN_PROGRESS",
+  ON_HOLD: "ON_HOLD",
+  ACCEPTED: "ACCEPTED",
+  CANCELLED: "CANCELLED",
 } as const;
 
-export type ProjectStatus = (typeof PROJECT_STATUS)[keyof typeof PROJECT_STATUS];
+export type ProjectLifecycleStatus = (typeof PROJECT_LIFECYCLE)[keyof typeof PROJECT_LIFECYCLE];
 
-export const PROJECT_STATUS_LIST: readonly ProjectStatus[] = [
-  PROJECT_STATUS.ON_TRACK,
-  PROJECT_STATUS.WATCHING,
-  PROJECT_STATUS.ALMOST_DONE,
-  PROJECT_STATUS.COMPLETED,
+export const PROJECT_LIFECYCLE_LIST: readonly ProjectLifecycleStatus[] = [
+  PROJECT_LIFECYCLE.PLANNED,
+  PROJECT_LIFECYCLE.IN_PROGRESS,
+  PROJECT_LIFECYCLE.ON_HOLD,
+  PROJECT_LIFECYCLE.ACCEPTED,
+  PROJECT_LIFECYCLE.CANCELLED,
 ];
+
+export const PROJECT_SCHEDULE = {
+  NOT_ASSESSED: "NOT_ASSESSED",
+  ON_TRACK: "ON_TRACK",
+  AT_RISK: "AT_RISK",
+  DELAYED: "DELAYED",
+} as const;
+
+export type ProjectScheduleStatus = (typeof PROJECT_SCHEDULE)[keyof typeof PROJECT_SCHEDULE];
+
+export const PROJECT_SCHEDULE_LIST: readonly ProjectScheduleStatus[] = [
+  PROJECT_SCHEDULE.NOT_ASSESSED,
+  PROJECT_SCHEDULE.ON_TRACK,
+  PROJECT_SCHEDULE.AT_RISK,
+  PROJECT_SCHEDULE.DELAYED,
+];
+
+export const NEXT_LIFECYCLE: Record<ProjectLifecycleStatus, ProjectLifecycleStatus | null> = {
+  PLANNED: PROJECT_LIFECYCLE.IN_PROGRESS,
+  IN_PROGRESS: PROJECT_LIFECYCLE.ACCEPTED,
+  ON_HOLD: PROJECT_LIFECYCLE.IN_PROGRESS,
+  ACCEPTED: null,
+  CANCELLED: null,
+};
+
+export const LIFECYCLE_COUNT_KEY = {
+  PLANNED: "planned",
+  IN_PROGRESS: "inProgress",
+  ON_HOLD: "onHold",
+  ACCEPTED: "accepted",
+  CANCELLED: "cancelled",
+} as const satisfies Record<
+  ProjectLifecycleStatus,
+  "planned" | "inProgress" | "onHold" | "accepted" | "cancelled"
+>;
 
 export const PROJECT_ARCHITECTURE = {
   MODULAR_MONOLITH: "modular_monolith",
@@ -28,20 +65,12 @@ export type ProjectArchitecture = (typeof PROJECT_ARCHITECTURE)[keyof typeof PRO
 export const PROJECT_ARCHITECTURE_LIST: readonly ProjectArchitecture[] =
   Object.values(PROJECT_ARCHITECTURE);
 
+export const PROJECT_PROGRESS_METHOD = {
+  MANUAL: "MANUAL",
+} as const;
+
 /** Chi phí đã dùng (% dự toán) vượt tiến độ quá ngưỡng này thì cảnh báo nguy cơ vượt ngân sách. */
 export const COST_BURN_TOLERANCE_PERCENT = 10;
-
-export const DOMAIN_OPTIONS = [
-  { value: "Năng lượng & Công nghiệp", label: "Năng lượng & Công nghiệp" },
-  { value: "Đa ngành B2B", label: "Đa ngành B2B" },
-  { value: "Sản xuất & Dệt may", label: "Sản xuất & Dệt may" },
-  { value: "Bán lẻ & Chuỗi cửa hàng", label: "Bán lẻ & Chuỗi cửa hàng" },
-  { value: "Khách sạn & Spa", label: "Khách sạn & Spa" },
-  { value: "Phòng khám & Y tế", label: "Phòng khám & Y tế" },
-  { value: "Tài chính & Pháp lý", label: "Tài chính & Pháp lý" },
-  { value: "Logistics", label: "Logistics" },
-  { value: "Giáo dục & Trường học", label: "Giáo dục & Trường học" },
-] as const;
 
 export const TECH_STACK_PRESETS = [
   "Next.js, TanStack Query, shadcn/ui, NestJS, PostgreSQL",
@@ -49,3 +78,12 @@ export const TECH_STACK_PRESETS = [
   "Python, MebiOS Agent Protocol, FastAPI, TimescaleDB",
   "Next.js, WebRTC, FreeSWITCH, Redis, PostgreSQL",
 ] as const;
+
+export const isLifecycleStatus = (value: string): value is ProjectLifecycleStatus =>
+  (PROJECT_LIFECYCLE_LIST as readonly string[]).includes(value);
+
+export const isScheduleStatus = (value: string): value is ProjectScheduleStatus =>
+  (PROJECT_SCHEDULE_LIST as readonly string[]).includes(value);
+
+export const isArchitecture = (value: string): value is ProjectArchitecture =>
+  (PROJECT_ARCHITECTURE_LIST as readonly string[]).includes(value);

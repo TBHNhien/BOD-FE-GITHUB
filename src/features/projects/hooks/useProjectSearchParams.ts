@@ -1,14 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  parseAsFloat,
-  parseAsInteger,
-  parseAsString,
-  parseAsStringLiteral,
-  useQueryStates,
-} from "nuqs";
+import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { parseAsUrlDate } from "@/shared/utils/url-parsers";
+import { vndStringToBillion } from "@/shared/utils/vnd-money";
 
 const VIEW_MODES = ["table", "kanban"] as const;
 
@@ -18,10 +13,18 @@ export const projectSearchParsers = {
   pageSize: parseAsInteger.withDefault(10),
   view: parseAsStringLiteral(VIEW_MODES).withDefault("table"),
   status: parseAsString.withDefault(""),
-  domain: parseAsString.withDefault(""),
-  minValue: parseAsFloat.withDefault(0),
+  schedule: parseAsString.withDefault(""),
+  industry: parseAsString.withDefault(""),
+  manager: parseAsString.withDefault(""),
   from: parseAsUrlDate,
   to: parseAsUrlDate,
+  minRevenue: parseAsString.withDefault(""),
+  maxRevenue: parseAsString.withDefault(""),
+};
+
+const hasRevenue = (raw: string): boolean => {
+  if (!raw) return false;
+  return vndStringToBillion(raw) !== null;
 };
 
 export const useProjectSearchParams = () => {
@@ -40,11 +43,14 @@ export const useProjectSearchParams = () => {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (rawParams.status) count += 1;
-    if (rawParams.domain) count += 1;
-    if (rawParams.minValue > 0) count += 1;
+    if (rawParams.schedule) count += 1;
+    if (rawParams.industry) count += 1;
+    if (rawParams.manager) count += 1;
     if (rawParams.from || rawParams.to) count += 1;
+    if (hasRevenue(rawParams.minRevenue)) count += 1;
+    if (hasRevenue(rawParams.maxRevenue)) count += 1;
     return count;
-  }, [rawParams.domain, rawParams.from, rawParams.minValue, rawParams.status, rawParams.to]);
+  }, [rawParams]);
 
   return {
     params: {
