@@ -118,6 +118,8 @@
       "netMargin": "Net margin",
       "annualTarget": "Annual target",
       "exceededPoints": "+{points} pts above target",
+      "belowTargetPoints": "{points} pts below target",
+      "onTarget": "On target",
       "grossProfit": "Gross profit",
       "operatingCost": "Operating cost",
       "netProfit": "Net profit"

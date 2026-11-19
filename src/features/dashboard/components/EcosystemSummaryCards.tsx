@@ -5,7 +5,8 @@ import { ArrowRight, BrainCircuit } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { cn } from "@/shared/utils/cn";
+import { formatDecimal, formatSignedPercent, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { ExecutivePortfolioData } from "../types/dashboard.type";
 
 interface EcosystemSummaryCardsProps {
@@ -82,8 +83,17 @@ export const EcosystemSummaryCards = ({
                   <p className="text-foreground text-base font-bold">
                     {formatVndCurrency(prd.arr)}
                   </p>
-                  <p className="text-success text-xs font-medium">
-                    +{formatDecimal(prd.growthPercent)}%
+                  <p
+                    className={cn(
+                      "text-xs font-medium",
+                      prd.growthPercent > 0
+                        ? "text-success"
+                        : prd.growthPercent < 0
+                          ? "text-destructive"
+                          : "text-muted-foreground",
+                    )}
+                  >
+                    {formatSignedPercent(prd.growthPercent)}
                   </p>
                 </div>
               </div>

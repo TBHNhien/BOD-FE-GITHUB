@@ -118,6 +118,8 @@
       "netMargin": "Net margin",
       "annualTarget": "Mục tiêu năm",
       "exceededPoints": "Vượt {points} điểm %",
+      "belowTargetPoints": "Dưới mục tiêu {points} điểm %",
+      "onTarget": "Đạt mục tiêu năm",
       "grossProfit": "Lợi nhuận gộp",
       "operatingCost": "Chi phí vận hành",
       "netProfit": "Lợi nhuận ròng"

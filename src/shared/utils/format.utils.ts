@@ -24,6 +24,17 @@ export const formatCurrency = (value: number | null | undefined): string => {
   return viCurrencyFormatter.format(value);
 };
 
+export const formatSignedPercent = (
+  value: number | null | undefined,
+  fallback = "0,0%",
+): string => {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return fallback;
+  }
+  const sign = value >= 0 ? "+" : "−";
+  return `${sign}${viDecimalFormatter.format(Math.abs(value))}%`;
+};
+
 export const formatSignedBillionVnd = (
   valueInBillion: number | null | undefined,
   unitLabel = "tỷ",
