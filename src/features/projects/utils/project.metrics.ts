@@ -1,31 +1,9 @@
 import dayjs from "dayjs";
-import { COST_BURN_TOLERANCE_PERCENT, PROJECT_STATUS } from "../constants/project.constants";
-import type { ProjectRecord } from "../types/project.type";
+import { COST_BURN_TOLERANCE_PERCENT, PROJECT_LIFECYCLE } from "../constants/project.constants";
+import type { LatestFinanceSummary, ProjectListItem } from "../types/project.type";
+import { vndRatioPercent, vndStringToBillion } from "@/shared/utils/vnd-money";
 
-export type ProjectMetricsInput = Pick<
-  ProjectRecord,
-  | "contractValue"
-  | "costBudget"
-  | "actualCost"
-  | "headcount"
-  | "manMonths"
-  | "progress"
-  | "startDate"
-  | "endDate"
->;
-
-export interface ProjectMetrics {
-  plannedPnl: number;
-  plannedMarginPercent: number;
-  /** Chi phí dự báo khi hoàn thành = chi phí thực tế ÷ tiến độ (EAC theo tốc độ giải ngân hiện tại). */
-  forecastCost: number;
-  forecastPnl: number;
-  costUsedPercent: number;
-  isCostOverrun: boolean;
-  durationMonths: number;
-  suggestedManMonths: number;
-  costPerManMonthMillion: number;
-}
+export const EM_DASH = "—";
 
 const roundOne = (value: number): number => Math.round(value * 10) / 10;
 
@@ -36,42 +14,96 @@ export const getDurationMonths = (startDate: string, endDate: string): number =>
   return roundOne(end.diff(start, "month", true));
 };
 
-export const computeProjectMetrics = (input: ProjectMetricsInput): ProjectMetrics => {
-  const { contractValue, costBudget, actualCost, headcount, manMonths, progress } = input;
+export interface ProjectFigures {
+  revenueBillion: number | null;
+  budgetBillion: number | null;
+  actualBillion: number | null;
+  plannedPnlBillion: number | null;
+  forecastPnlBillion: number | null;
+  marginPercent: number | null;
+  budgetUsagePercent: number | null;
+  isCostOverrun: boolean;
+  durationMonths: number;
+  costPerManMonthMillion: number | null;
+}
 
-  const plannedPnl = roundOne(contractValue - costBudget);
-  const plannedMarginPercent = contractValue > 0 ? (plannedPnl / contractValue) * 100 : 0;
+const acceptanceDateOf = (
+  project: Pick<ProjectListItem, "plannedAcceptanceDate" | "plannedEndDate">,
+): string => project.plannedAcceptanceDate || project.plannedEndDate || "";
 
-  const forecastCost = progress > 0 ? actualCost / (progress / 100) : costBudget;
-  const forecastPnl = roundOne(contractValue - forecastCost);
-
-  const costUsedPercent = costBudget > 0 ? (actualCost / costBudget) * 100 : 0;
-  const durationMonths = getDurationMonths(input.startDate, input.endDate);
+export const readProjectFigures = (
+  project: Pick<
+    ProjectListItem,
+    | "latestFinance"
+    | "progressPercent"
+    | "estimatedManMonths"
+    | "startDate"
+    | "plannedAcceptanceDate"
+    | "plannedEndDate"
+  >,
+): ProjectFigures => {
+  const finance = project.latestFinance;
+  const revenueBillion = vndStringToBillion(finance?.contractRevenue);
+  const budgetBillion = vndStringToBillion(finance?.budgetCost);
+  const actualBillion = vndStringToBillion(finance?.actualCostCumulative);
+  const plannedPnlBillion = vndStringToBillion(finance?.plannedPnL);
+  const forecastPnlBillion = vndStringToBillion(finance?.forecastPnL);
+  const marginPercent =
+    finance && revenueBillion !== null && revenueBillion > 0
+      ? vndRatioPercent(finance.plannedPnL, finance.contractRevenue)
+      : null;
+  const budgetUsagePercent = finance?.budgetUsagePercent ?? null;
+  const durationMonths = getDurationMonths(project.startDate, acceptanceDateOf(project));
+  const costPerManMonthMillion =
+    budgetBillion !== null && project.estimatedManMonths > 0
+      ? (budgetBillion / project.estimatedManMonths) * 1000
+      : null;
 
   return {
-    plannedPnl,
-    plannedMarginPercent,
-    forecastCost: roundOne(forecastCost),
-    forecastPnl,
-    costUsedPercent,
-    isCostOverrun: costUsedPercent - progress > COST_BURN_TOLERANCE_PERCENT,
+    revenueBillion,
+    budgetBillion,
+    actualBillion,
+    plannedPnlBillion,
+    forecastPnlBillion,
+    marginPercent,
+    budgetUsagePercent,
+    isCostOverrun:
+      budgetUsagePercent !== null &&
+      budgetUsagePercent - project.progressPercent > COST_BURN_TOLERANCE_PERCENT,
     durationMonths,
-    suggestedManMonths: roundOne(headcount * durationMonths),
-    costPerManMonthMillion: manMonths > 0 ? (costBudget / manMonths) * 1000 : 0,
+    costPerManMonthMillion,
   };
 };
 
-export const getPnlToneClass = (value: number): string =>
-  value < 0 ? "text-destructive" : "text-success";
+export const getPnlToneClass = (value: number | null): string => {
+  if (value === null) return "text-muted-foreground";
+  return value < 0 ? "text-destructive" : "text-success";
+};
 
 export type ProjectScheduleState =
-  { kind: "done" } | { kind: "remaining"; days: number } | { kind: "overdue"; days: number };
+  | { kind: "done" }
+  | { kind: "unset" }
+  | { kind: "remaining"; days: number }
+  | { kind: "overdue"; days: number };
 
 export const getProjectScheduleState = (
-  project: Pick<ProjectRecord, "endDate" | "status">,
+  project: Pick<ProjectListItem, "status" | "plannedAcceptanceDate">,
 ): ProjectScheduleState => {
-  if (project.status === PROJECT_STATUS.COMPLETED) return { kind: "done" };
-  const daysLeft = dayjs(project.endDate).diff(dayjs().startOf("day"), "day");
+  if (
+    project.status === PROJECT_LIFECYCLE.ACCEPTED ||
+    project.status === PROJECT_LIFECYCLE.CANCELLED
+  ) {
+    return { kind: "done" };
+  }
+  if (!project.plannedAcceptanceDate) return { kind: "unset" };
+  const daysLeft = dayjs(project.plannedAcceptanceDate).diff(dayjs().startOf("day"), "day");
   if (daysLeft < 0) return { kind: "overdue", days: Math.abs(daysLeft) };
   return { kind: "remaining", days: daysLeft };
 };
+
+export const industryLabel = (industries: ProjectListItem["industries"]): string =>
+  industries.length > 0 ? industries.map((industry) => industry.name).join(", ") : EM_DASH;
+
+export const hasFinance = (
+  finance: LatestFinanceSummary | null | undefined,
+): finance is LatestFinanceSummary => finance !== null && finance !== undefined;

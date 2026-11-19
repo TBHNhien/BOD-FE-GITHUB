@@ -160,11 +160,13 @@
     "createdSuccess": "Khởi tạo dự án thành công!",
     "updatedSuccess": "Cập nhật thông tin dự án thành công!",
     "deletedSuccess": "Đã xoá dự án khỏi danh mục.",
+    "financeSaved": "Đã ghi nhận bản chụp tài chính.",
+    "progressSaved": "Đã ghi nhận báo cáo tiến độ.",
     "progressLabel": "Tiến độ: {progress}%",
     "tabs": {
       "info": "Thông tin chung",
       "finance": "Tài chính & PnL",
-      "milestones": "Lịch sử nghiệm thu"
+      "progress": "Lịch sử tiến độ"
     },
     "financeSummary": {
       "revenue": "Doanh thu",
@@ -180,7 +182,17 @@
       "previewPnl": "PnL kế hoạch",
       "previewCostUsed": "Đã chi",
       "costPerManMonth": "≈ {value} triệu / man-month",
-      "effortNote": "{headcount} nhân sự, {manMonths} man-month"
+      "effortNote": "{headcount} nhân sự, {manMonths} man-month",
+      "emptyTitle": "Chưa có dữ liệu tài chính",
+      "emptyDescription": "Dự án chưa có bản chụp doanh thu và chi phí.",
+      "historyTitle": "Lịch sử bản chụp",
+      "currencyNote": "Đơn vị tỷ đồng",
+      "actual": "Chi phí thực tế luỹ kế (tỷ VNĐ)",
+      "forecast": "PnL dự báo (tỷ VNĐ)",
+      "notes": "Ghi chú",
+      "save": "Ghi nhận bản chụp",
+      "saveTitle": "Cập nhật tài chính",
+      "saveDescription": "Mỗi lần lưu tạo một bản chụp mới. Bản cũ được giữ nguyên."
     },
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
@@ -208,6 +220,15 @@
       "architecture": "Kiến trúc hệ thống",
       "objective": "Mục tiêu dự án",
       "usage": "Công dụng / giá trị mang lại",
+      "description": "Mô tả",
+      "manager": "Giám đốc dự án",
+      "industries": "Lĩnh vực triển khai",
+      "businessValue": "Giá trị mang lại",
+      "plannedEndDate": "Ngày kết thúc dự kiến",
+      "plannedAcceptanceDate": "Ngày nghiệm thu dự kiến",
+      "progressMethod": "Phương thức tiến độ",
+      "delayWarningDays": "Cảnh báo trễ (ngày)",
+      "notificationEnabled": "Bật thông báo",
       "project": "Dự án",
       "resources": "Nhân lực",
       "timeline": "Thời gian triển khai",
@@ -221,12 +242,28 @@
       "on_track": "Đúng tiến độ",
       "watching": "Cần theo dõi",
       "almost_done": "Sắp hoàn tất",
-      "completed": "Đã nghiệm thu"
+      "completed": "Đã nghiệm thu",
+      "PLANNED": "Chưa triển khai",
+      "IN_PROGRESS": "Đang triển khai",
+      "ON_HOLD": "Tạm dừng",
+      "ACCEPTED": "Đã nghiệm thu",
+      "CANCELLED": "Đã hủy"
+    },
+    "schedule": {
+      "NOT_ASSESSED": "Chưa đánh giá",
+      "ON_TRACK": "Đúng tiến độ",
+      "AT_RISK": "Cần theo dõi",
+      "DELAYED": "Trễ tiến độ"
     },
     "filters": {
-      "status": "Trạng thái",
+      "status": "Trạng thái vòng đời",
+      "schedule": "Tiến độ",
+      "industry": "Lĩnh vực",
+      "manager": "Giám đốc dự án",
       "domain": "Lĩnh vực",
       "minValue": "Giá trị tối thiểu (tỷ)",
+      "minRevenue": "Doanh thu từ (tỷ)",
+      "maxRevenue": "Doanh thu đến (tỷ)",
       "startFrom": "Từ ngày",
       "startTo": "Đến ngày"
     },
@@ -247,12 +284,18 @@
       "groupGoal": "Mục tiêu & công dụng",
       "groupPeople": "Nguồn lực",
       "financeTitle": "Tài chính dự án",
-      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL)."
+      "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
+      "planTitle": "Lịch trình và cấu hình",
+      "planDescription": "Ngày nghiệm thu, phương thức cập nhật tiến độ và cảnh báo trễ.",
+      "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
     "hints": {
       "manMonthsSuggest": "Gợi ý: {headcount} nhân sự × {months} tháng ≈ {value} MM",
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
-      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?"
+      "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
+      "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
+      "noManager": "Chưa phân công",
+      "noIndustries": "Chưa có danh mục lĩnh vực."
     },
     "listMeta": {
       "headcount": "{value} nhân sự",
@@ -272,7 +315,28 @@
       "remaining": "Còn {days} ngày",
       "overdue": "Quá hạn {days} ngày",
       "done": "Đã nghiệm thu",
+      "unset": "Chưa chốt hạn",
+      "costUnknown": "Chưa có số liệu chi phí",
       "pnlForecast": "PnL dự báo"
+    },
+    "progressHistory": {
+      "percent": "{value}%",
+      "percentLabel": "Phần trăm tiến độ",
+      "scheduleLabel": "Trạng thái tiến độ",
+      "summary": "Tóm tắt",
+      "blockers": "Vướng mắc",
+      "empty": "Chưa có báo cáo tiến độ.",
+      "save": "Ghi nhận tiến độ",
+      "saveTitle": "Báo cáo tiến độ",
+      "saveDescription": "Báo cáo cập nhật phần trăm và trạng thái tiến độ, không đổi vòng đời dự án."
+    },
+    "progressMethod": {
+      "MANUAL": "Nhập tay"
+    },
+    "links": {
+      "products": "Sản phẩm liên kết",
+      "partners": "Đối tác liên kết",
+      "empty": "Chưa có liên kết."
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}"

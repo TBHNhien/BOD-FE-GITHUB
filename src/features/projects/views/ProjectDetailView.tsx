@@ -22,15 +22,22 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
-import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
-import { ProjectMilestonesTab } from "../components/ProjectMilestonesTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
+import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
+import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
+import { ProjectProgressTab } from "../components/ProjectProgressTab";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { updateProject } from "../services/project.service";
-import { PROJECT_FORM_DEFAULTS, toProjectFormValues } from "../utils/project.form";
+import {
+  PROJECT_FORM_DEFAULTS,
+  PROJECT_FORM_FIELD_MAP,
+  toProjectFormValues,
+  toProjectUpsert,
+} from "../utils/project.form";
+import { EM_DASH } from "../utils/project.metrics";
 
-const DETAIL_TABS = ["info", "finance", "milestones"] as const;
+const DETAIL_TABS = ["info", "finance", "progress"] as const;
 
 export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -66,7 +73,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateProject(id, values),
+    action: (values) => updateProject(id, toProjectUpsert(values)),
+    fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
@@ -74,7 +82,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   });
 
   const pageSubtitle = query.data
-    ? tProjects("detailSubtitle", { code: query.data.code, pm: query.data.pmName })
+    ? tProjects("detailSubtitle", {
+        code: query.data.code,
+        pm: query.data.managerName || EM_DASH,
+      })
     : tProjects("subtitle");
 
   return (
@@ -135,10 +146,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             <TabsList>
               <TabsTrigger value="info">{tTabs("info")}</TabsTrigger>
               <TabsTrigger value="finance">{tTabs("finance")}</TabsTrigger>
-              <TabsTrigger value="milestones">{tTabs("milestones")}</TabsTrigger>
+              <TabsTrigger value="progress">{tTabs("progress")}</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="info" className="mt-4">
+            <TabsContent value="info" className="mt-4 space-y-4">
               <FormProvider {...form}>
                 <form
                   onSubmit={(e) => {
@@ -149,14 +160,15 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                   <ProjectFormFields mode="edit" />
                 </form>
               </FormProvider>
+              <ProjectLinksPanel project={query.data!} />
             </TabsContent>
 
             <TabsContent value="finance" className="mt-4">
-              <ProjectFinanceTab project={query.data!} />
+              <ProjectFinanceTab project={query.data!} canUpdate={canUpdate} />
             </TabsContent>
 
-            <TabsContent value="milestones" className="mt-4">
-              <ProjectMilestonesTab project={query.data!} />
+            <TabsContent value="progress" className="mt-4">
+              <ProjectProgressTab projectId={id} canUpdate={canUpdate} />
             </TabsContent>
           </Tabs>
         </div>

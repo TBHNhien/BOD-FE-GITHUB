@@ -1,29 +1,105 @@
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
-import type { ProjectStatus } from "../constants/project.constants";
-import type { ProjectFormValues } from "../schemas/project.schema";
-import type { ProjectFilterParams, ProjectRecord } from "../types/project.type";
+import type {
+  ProjectCountQuery,
+  ProjectDetail,
+  ProjectFinanceSnapshot,
+  ProjectFinanceWritePayload,
+  ProjectListItem,
+  ProjectListQuery,
+  ProjectLookups,
+  ProjectPartnerLink,
+  ProjectPartnerLinkWriteItem,
+  ProjectProductLink,
+  ProjectProductLinkWriteItem,
+  ProjectProgressReport,
+  ProjectProgressWritePayload,
+  ProjectStatusCounts,
+  ProjectStatusWritePayload,
+  ProjectUpsertPayload,
+} from "../types/project.type";
 
-export interface UpdateProjectStatusPayload {
-  status: ProjectStatus;
-  progress?: number;
-}
+const clampPageSize = (pageSize: number | undefined): number | undefined => {
+  if (pageSize === undefined) return undefined;
+  return Math.min(100, Math.max(1, pageSize));
+};
 
-export const getProjects = (params: ProjectFilterParams, options?: RequestOptions) =>
-  callApi<PaginatedData<ProjectRecord>>(ApiRouters.PROJECTS.ROOT, params, "get", options);
+export const getProjects = (params: ProjectListQuery, options?: RequestOptions) =>
+  callApi<PaginatedData<ProjectListItem>>(
+    ApiRouters.PROJECTS.ROOT,
+    { ...params, pageSize: clampPageSize(params.pageSize) },
+    "get",
+    options,
+  );
 
-export const getProjectById = (id: string, options?: RequestOptions) =>
-  callApi<ProjectRecord>(ApiRouters.PROJECTS.DETAIL(id), undefined, "get", options);
+export const getProjectStatusCounts = (params: ProjectCountQuery, options?: RequestOptions) =>
+  callApi<ProjectStatusCounts>(ApiRouters.PROJECTS.STATUS_COUNTS, params, "get", options);
 
-export const createProject = (payload: ProjectFormValues) =>
-  callApi<ProjectRecord>(ApiRouters.PROJECTS.ROOT, payload, "post");
+export const getProjectLookups = (options?: RequestOptions) =>
+  callApi<ProjectLookups>(ApiRouters.PROJECTS.LOOKUPS, undefined, "get", options);
 
-export const updateProject = (id: string, payload: ProjectFormValues) =>
-  callApi<ProjectRecord>(ApiRouters.PROJECTS.DETAIL(id), payload, "put");
+export const getProjectById = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectDetail>(ApiRouters.PROJECTS.DETAIL(id), undefined, "get", options);
 
-export const updateProjectStatus = (id: string, payload: UpdateProjectStatusPayload) =>
-  callApi<ProjectRecord>(ApiRouters.PROJECTS.STATUS(id), payload, "patch");
+export const createProject = (payload: ProjectUpsertPayload) =>
+  callApi<null>(ApiRouters.PROJECTS.ROOT, payload, "post");
 
-export const deleteProject = (id: string) =>
-  callApi<{ id: string }>(ApiRouters.PROJECTS.DETAIL(id), undefined, "delete");
+export const updateProject = (id: string | number, payload: ProjectUpsertPayload) =>
+  callApi<null>(ApiRouters.PROJECTS.DETAIL(id), payload, "put");
+
+export const updateProjectStatus = (id: string | number, payload: ProjectStatusWritePayload) =>
+  callApi<null>(ApiRouters.PROJECTS.STATUS(id), payload, "patch");
+
+export const deleteProject = (id: string | number) =>
+  callApi<null>(ApiRouters.PROJECTS.DETAIL(id), undefined, "delete");
+
+export const getProjectFinances = (
+  id: string | number,
+  params: { page?: number; pageSize?: number },
+  options?: RequestOptions,
+) =>
+  callApi<PaginatedData<ProjectFinanceSnapshot>>(
+    ApiRouters.PROJECTS.FINANCES(id),
+    { ...params, pageSize: clampPageSize(params.pageSize) },
+    "get",
+    options,
+  );
+
+export const getLatestProjectFinance = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectFinanceSnapshot | null>(
+    ApiRouters.PROJECTS.FINANCE_LATEST(id),
+    undefined,
+    "get",
+    options,
+  );
+
+export const createProjectFinance = (id: string | number, payload: ProjectFinanceWritePayload) =>
+  callApi<ProjectFinanceSnapshot>(ApiRouters.PROJECTS.FINANCES(id), payload, "post");
+
+export const getProgressReports = (
+  id: string | number,
+  params: { page?: number; pageSize?: number },
+  options?: RequestOptions,
+) =>
+  callApi<PaginatedData<ProjectProgressReport>>(
+    ApiRouters.PROJECTS.PROGRESS_REPORTS(id),
+    { ...params, pageSize: clampPageSize(params.pageSize) },
+    "get",
+    options,
+  );
+
+export const createProgressReport = (id: string | number, payload: ProjectProgressWritePayload) =>
+  callApi<ProjectProgressReport>(ApiRouters.PROJECTS.PROGRESS_REPORTS(id), payload, "post");
+
+export const getProjectProducts = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectProductLink[]>(ApiRouters.PROJECTS.PRODUCTS(id), undefined, "get", options);
+
+export const replaceProjectProducts = (id: string | number, items: ProjectProductLinkWriteItem[]) =>
+  callApi<null>(ApiRouters.PROJECTS.PRODUCTS(id), { items }, "put");
+
+export const getProjectPartners = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectPartnerLink[]>(ApiRouters.PROJECTS.PARTNERS(id), undefined, "get", options);
+
+export const replaceProjectPartners = (id: string | number, items: ProjectPartnerLinkWriteItem[]) =>
+  callApi<null>(ApiRouters.PROJECTS.PARTNERS(id), { items }, "put");

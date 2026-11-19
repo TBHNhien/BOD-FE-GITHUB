@@ -1,7 +1,7 @@
 "use client";
 
-import { ProjectFinanceSection } from "./form/ProjectFinanceSection";
 import { ProjectGeneralSection } from "./form/ProjectGeneralSection";
+import { ProjectPlanSection } from "./form/ProjectPlanSection";
 import { ProjectProfileSection } from "./form/ProjectProfileSection";
 import type { ProjectFormMode } from "./form/project-form.types";
 
@@ -9,6 +9,6 @@ export const ProjectFormFields = ({ mode }: { mode: ProjectFormMode }) => (
   <div className="space-y-4">
     <ProjectGeneralSection mode={mode} />
     <ProjectProfileSection />
-    <ProjectFinanceSection mode={mode} />
+    <ProjectPlanSection />
   </div>
 );

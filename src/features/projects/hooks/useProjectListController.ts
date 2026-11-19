@@ -2,26 +2,57 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { billionToVndString, vndStringToBillion } from "@/shared/utils/vnd-money";
 import { buildProjectColumns } from "../configs/project.columns";
-import type { ProjectStatus } from "../constants/project.constants";
+import {
+  isLifecycleStatus,
+  isScheduleStatus,
+  LIFECYCLE_COUNT_KEY,
+  PROJECT_LIFECYCLE_LIST,
+  type ProjectLifecycleStatus,
+} from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { deleteProject, updateProjectStatus } from "../services/project.service";
 import { useProjectUiStore } from "../stores/useProjectUiStore";
-import type { ProjectFilterDraft, ProjectRecord } from "../types/project.type";
+import type {
+  ProjectFilterDraft,
+  ProjectListItem,
+  ProjectStatusCounts,
+} from "../types/project.type";
 import { useProjectSearchParams } from "./useProjectSearchParams";
 
 const EMPTY_DRAFT: ProjectFilterDraft = {
   status: "",
-  domain: "",
-  minValue: "",
+  scheduleStatus: "",
+  industryId: "",
+  managerUserId: "",
   from: "",
   to: "",
+  minRevenue: "",
+  maxRevenue: "",
+};
+
+const positiveId = (raw: string): number | undefined => {
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value <= 0) return undefined;
+  return value;
+};
+
+const revenueParam = (raw: string): string => {
+  const value = Number(raw);
+  if (!raw.trim() || !Number.isFinite(value) || value <= 0) return "";
+  return billionToVndString(value);
+};
+
+const revenueDraft = (raw: string): string => {
+  const billion = vndStringToBillion(raw);
+  return billion === null ? "" : String(billion);
 };
 
 export const useProjectListController = () => {
@@ -30,6 +61,7 @@ export const useProjectListController = () => {
   const tProjects = useTranslations("projects");
   const tFields = useTranslations("projects.fields");
   const tStatus = useTranslations("projects.status");
+  const tSchedule = useTranslations("projects.schedule");
   const tMeta = useTranslations("projects.listMeta");
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
@@ -37,44 +69,81 @@ export const useProjectListController = () => {
   const { params, setParams, activeFilterCount } = useProjectSearchParams();
   const isFilterDrawerOpen = useProjectUiStore((s) => s.isFilterDrawerOpen);
   const setFilterDrawerOpen = useProjectUiStore((s) => s.setFilterDrawerOpen);
-
   const [draft, setDraft] = useState<ProjectFilterDraft>(EMPTY_DRAFT);
 
-  const queryParams = useMemo(
+  const countFilters = useMemo(
     () => ({
       q: params.q || undefined,
-      status: params.status || undefined,
-      domain: params.domain || undefined,
-      minValue: params.minValue > 0 ? params.minValue : undefined,
-      from: params.from,
-      to: params.to,
-      page: params.view === "kanban" ? 1 : params.page,
-      pageSize: params.view === "kanban" ? 50 : params.pageSize,
+      scheduleStatus: isScheduleStatus(params.schedule) ? params.schedule : undefined,
+      managerUserId: positiveId(params.manager),
+      industryId: positiveId(params.industry),
+      fromDate: params.from,
+      toDate: params.to,
     }),
     [params],
   );
 
-  const query = useQuery(projectQueries.list(queryParams));
+  const sharedFilters = useMemo(
+    () => ({
+      ...countFilters,
+      minContractRevenue: params.minRevenue || undefined,
+      maxContractRevenue: params.maxRevenue || undefined,
+    }),
+    [countFilters, params.maxRevenue, params.minRevenue],
+  );
+
+  const tableParams = useMemo(
+    () => ({
+      ...sharedFilters,
+      status: isLifecycleStatus(params.status) ? params.status : undefined,
+      page: params.page,
+      pageSize: Math.min(100, Math.max(1, params.pageSize)),
+    }),
+    [params.page, params.pageSize, params.status, sharedFilters],
+  );
+
+  const isKanban = params.view === "kanban";
+  const query = useQuery({ ...projectQueries.list(tableParams), enabled: !isKanban });
+  const countsQuery = useQuery({ ...projectQueries.counts(countFilters), enabled: isKanban });
+  const columnQueries = useQueries({
+    queries: PROJECT_LIFECYCLE_LIST.map((status) => ({
+      ...projectQueries.list({ ...sharedFilters, status, page: 1, pageSize: 10 }),
+      enabled: isKanban,
+    })),
+  });
+
+  const kanbanColumns = useMemo(() => {
+    const columns = {} as Record<ProjectLifecycleStatus, ProjectListItem[]>;
+    PROJECT_LIFECYCLE_LIST.forEach((status, index) => {
+      columns[status] = columnQueries[index]?.data?.items ?? [];
+    });
+    return columns;
+  }, [columnQueries]);
 
   const openFilterDrawer = useCallback(() => {
     setDraft({
       status: params.status,
-      domain: params.domain,
-      minValue: params.minValue > 0 ? String(params.minValue) : "",
+      scheduleStatus: params.schedule,
+      industryId: params.industry,
+      managerUserId: params.manager,
       from: params.from ?? "",
       to: params.to ?? "",
+      minRevenue: revenueDraft(params.minRevenue),
+      maxRevenue: revenueDraft(params.maxRevenue),
     });
     setFilterDrawerOpen(true);
   }, [params, setFilterDrawerOpen]);
 
   const applyFilterDraft = useCallback(() => {
-    const parsedMin = Number(draft.minValue || "0");
     void setParams({
       status: draft.status,
-      domain: draft.domain,
-      minValue: parsedMin > 0 ? parsedMin : 0,
+      schedule: draft.scheduleStatus,
+      industry: draft.industryId,
+      manager: draft.managerUserId,
       from: draft.from || null,
       to: draft.to || null,
+      minRevenue: revenueParam(draft.minRevenue),
+      maxRevenue: revenueParam(draft.maxRevenue),
       page: 1,
     });
   }, [draft, setParams]);
@@ -83,52 +152,81 @@ export const useProjectListController = () => {
     setDraft(EMPTY_DRAFT);
     void setParams({
       status: "",
-      domain: "",
-      minValue: 0,
+      schedule: "",
+      industry: "",
+      manager: "",
       from: null,
       to: null,
+      minRevenue: "",
+      maxRevenue: "",
       page: 1,
     });
   }, [setParams]);
 
   const hasActiveDraft = Boolean(
-    draft.status || draft.domain || Number(draft.minValue || "0") > 0 || draft.from || draft.to,
+    draft.status ||
+    draft.scheduleStatus ||
+    draft.industryId ||
+    draft.managerUserId ||
+    draft.from ||
+    draft.to ||
+    Number(draft.minRevenue || "0") > 0 ||
+    Number(draft.maxRevenue || "0") > 0,
   );
+
+  const requestDelete = useCallback(
+    (record: ProjectListItem) => {
+      confirmDestructive({
+        onConfirm: async () => {
+          const res = await deleteProject(record.id);
+          if (handleApiResponse(res, { successMessage: tProjects("deletedSuccess") })) {
+            await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+          }
+        },
+      });
+    },
+    [confirmDestructive, queryClient, tProjects],
+  );
+
+  const canDelete = can("Project.Delete");
 
   const columns = useMemo(
     () =>
       buildProjectColumns({
-        tFields: (k) => tFields(k as "code"),
-        tStatus: (st) => tStatus(st),
+        tFields: (key) => tFields(key as "code"),
+        tStatus: (status) => tStatus(status),
+        tSchedule: (status) => tSchedule(status),
         tMeta: (key, values) => tMeta(key, values),
-        canDelete: can("Project.Delete"),
+        canDelete,
         onEdit: (record) => router.push(PATHS.PROJECTS.DETAIL(record.id)),
-        onDelete: (record) => {
-          confirmDestructive({
-            onConfirm: async () => {
-              const res = await deleteProject(record.id);
-              if (handleApiResponse(res, { successMessage: tProjects("deletedSuccess") })) {
-                await queryClient.invalidateQueries({ queryKey: projectKeys.all });
-              }
-            },
-          });
-        },
+        onDelete: requestDelete,
       }),
-    [can, confirmDestructive, queryClient, router, tFields, tMeta, tProjects, tStatus],
+    [canDelete, requestDelete, router, tFields, tMeta, tSchedule, tStatus],
   );
 
   const handleQuickStatusChange = useCallback(
-    async (project: ProjectRecord, nextStatus: ProjectStatus) => {
-      const res = await updateProjectStatus(project.id, {
-        status: nextStatus,
-        progress: nextStatus === "completed" ? 100 : undefined,
-      });
+    async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
+      const res = await updateProjectStatus(project.id, { status: nextStatus });
       if (handleApiResponse(res, { successMessage: tProjects("updatedSuccess") })) {
         await queryClient.invalidateQueries({ queryKey: projectKeys.all });
       }
     },
     [queryClient, tProjects],
   );
+
+  const kanbanError = countsQuery.error ?? columnQueries.find((column) => column.error)?.error;
+  const kanbanLoading = countsQuery.isLoading || columnQueries.some((column) => column.isLoading);
+  const statusCounts: ProjectStatusCounts | undefined = countsQuery.data;
+  const kanbanEmpty = PROJECT_LIFECYCLE_LIST.every(
+    (status) => (statusCounts?.[LIFECYCLE_COUNT_KEY[status]] ?? 0) === 0,
+  );
+
+  const refetchKanban = useCallback(() => {
+    void countsQuery.refetch();
+    for (const column of columnQueries) {
+      void column.refetch();
+    }
+  }, [columnQueries, countsQuery]);
 
   return {
     params,
@@ -137,7 +235,14 @@ export const useProjectListController = () => {
     query,
     items: query.data?.items ?? [],
     columns,
+    kanbanColumns,
+    statusCounts,
+    kanbanLoading,
+    kanbanError,
+    kanbanEmpty,
+    refetchKanban,
     canUpdate: can("Project.Update"),
+    canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draft,
@@ -147,5 +252,6 @@ export const useProjectListController = () => {
     applyFilterDraft,
     clearFilterDraft,
     handleQuickStatusChange,
+    requestDelete,
   };
 };

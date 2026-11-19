@@ -6,12 +6,13 @@ import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatSignedBillionVnd } from "@/shared/utils/format.utils";
-import { PROJECT_STATUS_TONE } from "../configs/project.columns";
-import type { ProjectRecord } from "../types/project.type";
+import { SCHEDULE_TONE } from "../configs/project.columns";
+import type { ProjectDetail } from "../types/project.type";
 import {
-  computeProjectMetrics,
+  EM_DASH,
   getPnlToneClass,
   getProjectScheduleState,
+  readProjectFigures,
   type ProjectScheduleState,
 } from "../utils/project.metrics";
 import { ProjectHealthBar } from "./ProjectHealthBar";
@@ -25,67 +26,77 @@ const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-const SCHEDULE_TONE: Record<ProjectScheduleState["kind"], string> = {
+const SCHEDULE_TEXT: Record<ProjectScheduleState["kind"], string> = {
   done: "text-muted-foreground",
+  unset: "text-muted-foreground",
   remaining: "text-foreground",
   overdue: "text-destructive",
 };
 
-export const ProjectHealthStrip = ({ project }: { project: ProjectRecord }) => {
+export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
   const t = useTranslations("projects.health");
-  const tStatus = useTranslations("projects.status");
-  const metrics = computeProjectMetrics(project);
+  const tSchedule = useTranslations("projects.schedule");
+  const figures = readProjectFigures(project);
   const schedule = getProjectScheduleState(project);
-
   const scheduleLabel =
-    schedule.kind === "done" ? t("done") : t(schedule.kind, { days: schedule.days });
+    schedule.kind === "done" || schedule.kind === "unset"
+      ? t(schedule.kind)
+      : t(schedule.kind, { days: schedule.days });
+  const usageLabel =
+    figures.budgetUsagePercent === null
+      ? t("costUnknown")
+      : t("costUsed", { value: formatDecimal(figures.budgetUsagePercent) });
 
   return (
     <section className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
           <span className="text-foreground font-semibold tabular-nums">
-            {t("progress", { value: project.progress })}
+            {t("progress", { value: project.progressPercent })}
           </span>
           <span
             className={cn(
               "font-medium tabular-nums",
-              metrics.isCostOverrun ? "text-warning" : "text-muted-foreground",
+              figures.isCostOverrun ? "text-warning" : "text-muted-foreground",
             )}
           >
-            {t("costUsed", { value: formatDecimal(metrics.costUsedPercent) })}
+            {usageLabel}
           </span>
         </div>
         <ProjectHealthBar
           size="md"
-          progress={project.progress}
-          costUsedPercent={metrics.costUsedPercent}
-          isCostOverrun={metrics.isCostOverrun}
+          progress={project.progressPercent}
+          costUsedPercent={figures.budgetUsagePercent ?? 0}
+          isCostOverrun={figures.isCostOverrun}
         />
-        {metrics.isCostOverrun && (
-          <p className="text-warning flex items-start gap-1.5 text-xs font-medium">
-            <AlertTriangle className="mt-px size-3.5 shrink-0" />
-            {t("overrunWarning", {
-              planned: formatSignedBillionVnd(metrics.plannedPnl),
-              forecast: formatSignedBillionVnd(metrics.forecastPnl),
-            })}
-          </p>
-        )}
+        {figures.isCostOverrun &&
+          figures.plannedPnlBillion !== null &&
+          figures.forecastPnlBillion !== null && (
+            <p className="text-warning flex items-start gap-1.5 text-xs font-medium">
+              <AlertTriangle className="mt-px size-3.5 shrink-0" />
+              {t("overrunWarning", {
+                planned: formatSignedBillionVnd(figures.plannedPnlBillion),
+                forecast: formatSignedBillionVnd(figures.forecastPnlBillion),
+              })}
+            </p>
+          )}
       </div>
 
       <dl className="divide-border/70 border-border/70 grid grid-cols-3 divide-x border-t pt-4 lg:border-t-0 lg:pt-0">
         <Fact label={t("status")}>
-          <StatusBadge tone={PROJECT_STATUS_TONE[project.status]} className="whitespace-nowrap">
-            {tStatus(project.status)}
+          <StatusBadge tone={SCHEDULE_TONE[project.scheduleStatus]} className="whitespace-nowrap">
+            {tSchedule(project.scheduleStatus)}
           </StatusBadge>
         </Fact>
         <Fact label={t("pnlForecast")}>
-          <span className={getPnlToneClass(metrics.forecastPnl)}>
-            {formatSignedBillionVnd(metrics.forecastPnl)}
+          <span className={getPnlToneClass(figures.forecastPnlBillion)}>
+            {figures.forecastPnlBillion === null
+              ? EM_DASH
+              : formatSignedBillionVnd(figures.forecastPnlBillion)}
           </span>
         </Fact>
         <Fact label={t("schedule")}>
-          <span className={SCHEDULE_TONE[schedule.kind]}>{scheduleLabel}</span>
+          <span className={SCHEDULE_TEXT[schedule.kind]}>{scheduleLabel}</span>
         </Fact>
       </dl>
     </section>
