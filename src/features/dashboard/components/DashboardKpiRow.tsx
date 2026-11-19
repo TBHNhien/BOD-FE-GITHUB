@@ -2,14 +2,20 @@
 
 import { BrainCircuit, FolderKanban, Handshake, Package } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { formatNumber } from "@/shared/utils/format.utils";
-import type { DashboardOverviewData } from "../types/dashboard.type";
+import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
 interface DashboardKpiRowProps {
-  kpis: DashboardOverviewData["kpis"];
+  projectsKpi: ExecutiveOverviewData["projectsKpi"];
+  saasProductsKpi: ExecutiveOverviewData["saasProductsKpi"];
+  partnersKpi: ExecutiveOverviewData["partnersKpi"];
 }
 
-export const DashboardKpiRow = ({ kpis }: DashboardKpiRowProps) => {
+export const DashboardKpiRow = ({
+  projectsKpi,
+  saasProductsKpi,
+  partnersKpi,
+}: DashboardKpiRowProps) => {
   const t = useTranslations("dashboard.kpi");
 
   const items = [
@@ -18,28 +24,40 @@ export const DashboardKpiRow = ({ kpis }: DashboardKpiRowProps) => {
       label: t("activeProjects"),
       icon: FolderKanban,
       iconTone: "bg-[#fff0ea] text-[#ec6f2d] dark:bg-orange-950/45 dark:text-[#ff9b73]",
-      metric: kpis.activeProjects,
+      value: projectsKpi.activeCount,
+      badge: `+${formatNumber(projectsKpi.addedComparedToLastPeriod)} ${t("projectsUnit")}`,
+      subtext: t("projectsOnSchedule", { count: projectsKpi.onScheduleCount }),
+      comingSoon: false,
     },
     {
       key: "products",
       label: t("saasProducts"),
       icon: Package,
       iconTone: "bg-[#fff7df] text-[#ec6f2d] dark:bg-amber-950/45 dark:text-[#ff9b73]",
-      metric: kpis.saasProducts,
+      value: saasProductsKpi.totalCount,
+      badge: `+${formatDecimal(saasProductsKpi.growthPercent)}%`,
+      subtext: t("productsRevenueGenerating", { count: saasProductsKpi.revenueGeneratingCount }),
+      comingSoon: false,
     },
     {
       key: "agents",
       label: t("activeAgents"),
       icon: BrainCircuit,
       iconTone: "bg-[#f2efff] text-[#ec6f2d] dark:bg-violet-950/45 dark:text-[#ff9b73]",
-      metric: kpis.activeAgents,
+      value: null,
+      badge: t("comingSoon"),
+      subtext: t("agentsComingSoonHint"),
+      comingSoon: true,
     },
     {
       key: "partners",
       label: t("ecosystemPartners"),
       icon: Handshake,
       iconTone: "bg-[#edf5ff] text-[#e9a727] dark:bg-blue-950/45 dark:text-[#ffd17e]",
-      metric: kpis.ecosystemPartners,
+      value: partnersKpi.totalCount,
+      badge: `+${formatNumber(partnersKpi.addedComparedToLastPeriod)} ${t("partnersUnit")}`,
+      subtext: t("partnersNewInPeriod", { count: partnersKpi.newInPeriodCount }),
+      comingSoon: false,
     },
   ];
 
@@ -64,15 +82,13 @@ export const DashboardKpiRow = ({ kpis }: DashboardKpiRowProps) => {
                   {item.label}
                 </p>
                 <span className="bg-success-soft text-accent-foreground shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums">
-                  {item.metric.badge}
+                  {item.badge}
                 </span>
               </div>
               <div className="text-foreground mt-1 text-2xl font-bold tracking-tight tabular-nums">
-                {formatNumber(item.metric.value)}
+                {item.comingSoon ? "—" : formatNumber(item.value)}
               </div>
-              <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
-                {item.metric.subtext}
-              </p>
+              <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{item.subtext}</p>
             </div>
           </article>
         );

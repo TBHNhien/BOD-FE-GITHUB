@@ -1,6 +1,7 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
 import { Calendar } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
@@ -12,9 +13,29 @@ import { FinancialPerformanceCard } from "../components/FinancialPerformanceCard
 import { PriorityPortfolioCard } from "../components/PriorityPortfolioCard";
 import { ProfitMarginCard } from "../components/ProfitMarginCard";
 import { dashboardQueries } from "../queries/dashboard.queries";
-import type { DashboardPeriod } from "../types/dashboard.type";
+import {
+  DASHBOARD_PERIOD_TYPE,
+  type DashboardPeriod,
+  type ExecutiveDashboardFilterParams,
+} from "../types/dashboard.type";
 
 const PERIOD_VALUES = ["month", "quarter", "year"] as const;
+
+const buildFilterParams = (period: DashboardPeriod): ExecutiveDashboardFilterParams => {
+  const now = new Date();
+  const year = now.getFullYear();
+  if (period === "month") {
+    return { periodType: DASHBOARD_PERIOD_TYPE.Month, month: now.getMonth() + 1, year };
+  }
+  if (period === "quarter") {
+    return {
+      periodType: DASHBOARD_PERIOD_TYPE.Quarter,
+      quarter: Math.floor(now.getMonth() / 3) + 1,
+      year,
+    };
+  }
+  return { periodType: DASHBOARD_PERIOD_TYPE.Year, year };
+};
 
 export const DashboardView = () => {
   const t = useTranslations("dashboard");
@@ -26,13 +47,27 @@ export const DashboardView = () => {
     }),
   );
 
-  const query = useQuery(dashboardQueries.overview(period));
+  const filterParams = useMemo(() => buildFilterParams(period), [period]);
 
-  const periodOptions: { value: DashboardPeriod; label: string }[] = [
+  const [overviewQuery, portfolioQuery] = useQueries({
+    queries: [dashboardQueries.overview(filterParams), dashboardQueries.portfolio(filterParams)],
+  });
+
+  const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading;
+  const error = overviewQuery.error ?? portfolioQuery.error;
+  const overview = overviewQuery.data;
+  const portfolio = portfolioQuery.data;
+
+  const periodOptions: { value: (typeof PERIOD_VALUES)[number]; label: string }[] = [
     { value: "month", label: t("periodMonth") },
     { value: "quarter", label: t("periodQuarter") },
     { value: "year", label: t("periodYear") },
   ];
+
+  const refetchAll = () => {
+    void overviewQuery.refetch();
+    void portfolioQuery.refetch();
+  };
 
   const headerActions = (
     <div className="flex flex-wrap items-center gap-2.5">
@@ -64,10 +99,10 @@ export const DashboardView = () => {
 
       <div className="border-border bg-card text-foreground inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium tabular-nums shadow-2xs">
         <Calendar className="text-primary size-3.5" />
-        {query.isLoading && !query.data ? (
+        {isLoading && !overview ? (
           <Skeleton className="h-3.5 w-32 rounded-full" />
         ) : (
-          <span>{query.data?.dateRangeLabel ?? "01/01/2026 – 30/06/2026"}</span>
+          <span>{overview?.periodInfo.displayText ?? ""}</span>
         )}
       </div>
     </div>
@@ -75,26 +110,32 @@ export const DashboardView = () => {
 
   return (
     <Page title={t("title")} subtitle={t("subtitle")} actions={headerActions}>
-      {query.isLoading && <DashboardSkeleton />}
-      {!query.isLoading && Boolean(query.error) && (
-        <ErrorState error={query.error} onRetry={() => void query.refetch()} />
-      )}
-      {!query.isLoading && !query.error && Boolean(query.data) && (
+      {isLoading && <DashboardSkeleton />}
+      {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
+      {!isLoading && !error && Boolean(overview) && Boolean(portfolio) && (
         <div className="space-y-7">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <FinancialPerformanceCard finance={query.data!.finance} />
-            <ProfitMarginCard margin={query.data!.margin} />
+            <FinancialPerformanceCard
+              finance={overview!.financialPerformance}
+              monthlyTrend={overview!.monthlyTrend}
+            />
+            <ProfitMarginCard margin={overview!.profitMargin} />
           </div>
 
-          <DashboardKpiRow kpis={query.data!.kpis} />
+          <DashboardKpiRow
+            projectsKpi={overview!.projectsKpi}
+            saasProductsKpi={overview!.saasProductsKpi}
+            partnersKpi={overview!.partnersKpi}
+          />
 
-          <PriorityPortfolioCard portfolio={query.data!.priorityProjects} />
+          <PriorityPortfolioCard summary={portfolio!.summary} projects={portfolio!.projects} />
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <EcosystemSummaryCards
-              products={query.data!.productPerformance}
-              agentPerf={query.data!.agentPerformance}
-              partners={query.data!.featuredPartners}
+              products={portfolio!.saasProducts}
+              partners={portfolio!.featuredPartners}
+              partnerTotal={overview!.partnersKpi.totalCount}
+              coverage={portfolio!.ecosystemCoverage}
             />
           </div>
         </div>

@@ -8,7 +8,7 @@ export default function DashboardPage() {
   const fallback = <PageLoading variant="dashboard" withHeader />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Dashboard", "Read")]} loadingFallback={fallback}>
+    <PolicyGuard policies={[buildPolicy("Dashboard", "ExecutiveRead")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <DashboardView />
       </Suspense>

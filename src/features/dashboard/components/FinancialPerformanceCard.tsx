@@ -2,19 +2,23 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
-import type { DashboardOverviewData } from "../types/dashboard.type";
+import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
 interface FinancialPerformanceCardProps {
-  finance: DashboardOverviewData["finance"];
+  finance: ExecutiveOverviewData["financialPerformance"];
+  monthlyTrend: ExecutiveOverviewData["monthlyTrend"];
 }
 
-export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardProps) => {
+export const FinancialPerformanceCard = ({
+  finance,
+  monthlyTrend,
+}: FinancialPerformanceCardProps) => {
   const t = useTranslations("dashboard.finance");
 
   const maxVal = Math.max(
     1,
-    ...finance.monthlySeries.map((item) => Math.max(item.revenue, item.cost, item.pnl)),
+    ...monthlyTrend.map((item) => Math.max(item.revenue, item.cost, item.pnl)),
   );
   const yCeiling = Math.ceil(maxVal * 1.18);
 
@@ -26,12 +30,12 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
   const padBottom = 28;
   const plotW = chartWidth - padLeft - padRight;
   const plotH = chartHeight - padTop - padBottom;
-  const stepX = plotW / Math.max(1, finance.monthlySeries.length);
+  const stepX = plotW / Math.max(1, monthlyTrend.length);
   const baselineY = padTop + plotH;
 
   const toY = (val: number) => padTop + plotH - (val / yCeiling) * plotH;
 
-  const pnlPoints = finance.monthlySeries.map((item, idx) => ({
+  const pnlPoints = monthlyTrend.map((item, idx) => ({
     x: padLeft + stepX * idx + stepX / 2,
     y: toY(item.pnl),
     value: item.pnl,
@@ -78,11 +82,11 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
             {t("revenue")}
           </p>
           <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
-            {formatBillionVnd(finance.revenueBillion)}
+            {formatVndCurrency(finance.revenue)}
           </p>
           <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
             <ArrowUpRight className="size-3.5" />
-            {t("vsLastPeriod", { value: finance.revenueGrowth })}
+            {t("vsLastPeriod", { value: `+${formatDecimal(finance.revenueGrowthPercent)}%` })}
           </p>
         </div>
 
@@ -92,10 +96,10 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
             {t("cost")}
           </p>
           <p className="text-foreground/85 mt-1.5 text-xl font-semibold tracking-tight tabular-nums">
-            {formatBillionVnd(finance.costBillion)}
+            {formatVndCurrency(finance.cost)}
           </p>
           <p className="text-muted-foreground mt-1 text-xs tabular-nums">
-            {t("percentOfRevenue", { value: finance.costShare })}
+            {t("percentOfRevenue", { value: `${formatDecimal(finance.costRatioPercent)}%` })}
           </p>
         </div>
 
@@ -105,11 +109,11 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
             {t("pnl")}
           </p>
           <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
-            {formatBillionVnd(finance.pnlBillion)}
+            {formatVndCurrency(finance.pnl)}
           </p>
           <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
             <ArrowUpRight className="size-3.5" />
-            {t("vsLastPeriod", { value: finance.pnlGrowth })}
+            {t("vsLastPeriod", { value: `+${formatDecimal(finance.pnlGrowthPercent)}%` })}
           </p>
         </div>
       </div>
@@ -134,7 +138,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
 
           {gridTicks.map((ratio, idx) => {
             const y = padTop + plotH * (1 - ratio);
-            const tickVal = ratio === 0 ? "0" : `${formatDecimal(yCeiling * ratio)}`;
+            const tickVal = ratio === 0 ? "0" : formatVndCurrency(yCeiling * ratio);
             return (
               <g key={idx}>
                 <line
@@ -160,7 +164,7 @@ export const FinancialPerformanceCard = ({ finance }: FinancialPerformanceCardPr
 
           {Boolean(areaPath) && <path d={areaPath} fill="url(#pnlAreaWash)" />}
 
-          {finance.monthlySeries.map((item, idx) => {
+          {monthlyTrend.map((item, idx) => {
             const centerX = padLeft + stepX * idx + stepX / 2;
             const barWidth = 14;
             const revY = toY(item.revenue);

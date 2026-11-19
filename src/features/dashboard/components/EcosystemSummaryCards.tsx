@@ -1,26 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BrainCircuit } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
-import type { DashboardOverviewData } from "../types/dashboard.type";
+import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import type { ExecutivePortfolioData } from "../types/dashboard.type";
 
 interface EcosystemSummaryCardsProps {
-  products: DashboardOverviewData["productPerformance"];
-  agentPerf: DashboardOverviewData["agentPerformance"];
-  partners: DashboardOverviewData["featuredPartners"];
+  products: ExecutivePortfolioData["saasProducts"];
+  partners: ExecutivePortfolioData["featuredPartners"];
+  partnerTotal: number;
+  coverage: ExecutivePortfolioData["ecosystemCoverage"];
 }
 
 const PRODUCT_BAR_COLORS = ["bg-[#ff7849]", "bg-[#f4b942]", "bg-[#169b62]"] as const;
 const PARTNER_AVATAR_COLORS = ["bg-[#0c8253]", "bg-[#4285f4]", "bg-[#d8212a]"] as const;
 
+const partnerTag = (name: string): string =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
+
 export const EcosystemSummaryCards = ({
   products,
-  agentPerf,
   partners,
+  partnerTotal,
+  coverage,
 }: EcosystemSummaryCardsProps) => {
   const tProd = useTranslations("dashboard.productPerf");
   const tAgent = useTranslations("dashboard.agentLive");
@@ -64,15 +74,17 @@ export const EcosystemSummaryCards = ({
                       {prd.name}
                     </Link>
                     <p className="text-muted-foreground text-xs tabular-nums">
-                      {tProd("customersCount", { count: prd.customers })}
+                      {tProd("customersCount", { count: prd.customerCount })}
                     </p>
                   </div>
                 </div>
                 <div className="text-right tabular-nums">
                   <p className="text-foreground text-base font-bold">
-                    {formatBillionVnd(prd.arrBillion)}
+                    {formatVndCurrency(prd.arr)}
                   </p>
-                  <p className="text-success text-xs font-medium">+{prd.growthPercent}%</p>
+                  <p className="text-success text-xs font-medium">
+                    +{formatDecimal(prd.growthPercent)}%
+                  </p>
                 </div>
               </div>
             ))}
@@ -80,57 +92,19 @@ export const EcosystemSummaryCards = ({
         </div>
       </section>
 
-      <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
-        <div>
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h2 className="text-foreground text-base font-bold tracking-tight">
-                {tAgent("title")}
-              </h2>
-              <p className="text-muted-foreground mt-0.5 text-xs">{tAgent("subtitle")}</p>
-            </div>
-            <StatusBadge tone="success" dot className="text-xs font-bold">
-              LIVE
-            </StatusBadge>
-          </div>
-
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <div>
-              <p className="text-primary text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
-                {formatDecimal(agentPerf.completionRate)}%
-              </p>
-              <p className="text-muted-foreground mt-1 text-xs">{tAgent("completionRate")}</p>
-            </div>
-
-            <div className="min-w-[140px] space-y-2 text-xs tabular-nums">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-muted-foreground">{tAgent("running")}</span>
-                <span className="text-foreground font-semibold">{agentPerf.running}</span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-muted-foreground">{tAgent("training")}</span>
-                <span className="text-foreground/80 font-medium">{agentPerf.training}</span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-muted-foreground">{tAgent("needsAttention")}</span>
-                <span className="font-bold text-[#d84f20] dark:text-[#ff7849]">
-                  {agentPerf.needsAttention}
-                </span>
-              </div>
-            </div>
-          </div>
+      <section className="border-border bg-card flex flex-col items-center justify-center rounded-2xl border p-6 text-center shadow-2xs">
+        <div className="bg-accent text-primary flex size-12 items-center justify-center rounded-full">
+          <BrainCircuit className="size-6" />
         </div>
-
-        <div className="border-border mt-5 flex items-center justify-between border-t pt-3.5 text-xs tabular-nums">
-          <span className="text-muted-foreground">
-            {tAgent("tasksProcessed", {
-              count: formatNumber(agentPerf.tasksProcessed),
-            })}
-          </span>
-          <span className="text-success font-semibold">
-            {tAgent("hoursSaved", { hours: formatNumber(agentPerf.hoursSaved) })}
-          </span>
-        </div>
+        <h2 className="text-foreground mt-3 text-base font-bold tracking-tight">
+          {tAgent("title")}
+        </h2>
+        <p className="text-muted-foreground mt-1 max-w-[32ch] text-xs">
+          {tAgent("comingSoonDescription")}
+        </p>
+        <StatusBadge tone="info" className="mt-4 text-xs font-semibold">
+          {tAgent("comingSoon")}
+        </StatusBadge>
       </section>
 
       <section className="border-border bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
@@ -141,7 +115,7 @@ export const EcosystemSummaryCards = ({
                 {tPartner("title")}
               </h2>
               <p className="text-muted-foreground mt-0.5 text-xs">
-                {tPartner("subtitle", { count: partners.totalPartners })}
+                {tPartner("subtitle", { count: partnerTotal })}
               </p>
             </div>
             <Link
@@ -153,7 +127,7 @@ export const EcosystemSummaryCards = ({
           </div>
 
           <div className="divide-border/70 mt-4 divide-y">
-            {partners.items.map((ptn, idx) => (
+            {partners.map((ptn, idx) => (
               <div
                 key={ptn.id}
                 className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
@@ -162,15 +136,15 @@ export const EcosystemSummaryCards = ({
                   <div
                     className={`flex size-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white ${PARTNER_AVATAR_COLORS[idx % PARTNER_AVATAR_COLORS.length]}`}
                   >
-                    {ptn.shortTag}
+                    {partnerTag(ptn.name)}
                   </div>
                   <div>
                     <p className="text-foreground text-xs font-semibold">{ptn.name}</p>
-                    <p className="text-muted-foreground text-xs">{ptn.tier}</p>
+                    <p className="text-muted-foreground text-xs">{ptn.partnerType}</p>
                   </div>
                 </div>
                 <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                  {tPartner("projectsCount", { count: ptn.connectedProjects })}
+                  {tPartner("projectsCount", { count: ptn.linkedProjectCount })}
                 </span>
               </div>
             ))}
@@ -180,10 +154,10 @@ export const EcosystemSummaryCards = ({
         <div className="border-border mt-4 border-t pt-3.5">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground text-xs">
-              {tPartner("coverageTitle")} ({partners.coveredIndustries}/{partners.targetIndustries})
+              {tPartner("coverageTitle")} ({coverage.ratioText})
             </span>
             <span className="text-foreground text-sm font-bold tabular-nums">
-              {partners.coveragePercent}%
+              {formatDecimal(coverage.coveragePercent)}%
             </span>
           </div>
 
@@ -196,7 +170,7 @@ export const EcosystemSummaryCards = ({
             </defs>
             <rect width="100" height="6" rx="3" className="fill-muted" />
             <rect
-              width={partners.coveragePercent}
+              width={Math.min(100, Math.max(0, coverage.coveragePercent))}
               height="6"
               rx="3"
               fill="url(#ecosystemBarGradient)"

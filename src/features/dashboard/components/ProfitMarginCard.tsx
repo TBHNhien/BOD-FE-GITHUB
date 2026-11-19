@@ -1,11 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
-import type { DashboardOverviewData } from "../types/dashboard.type";
+import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
 interface ProfitMarginCardProps {
-  margin: DashboardOverviewData["margin"];
+  margin: ExecutiveOverviewData["profitMargin"];
 }
 
 export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
@@ -16,7 +16,7 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
   const clamped = Math.min(100, Math.max(0, margin.netMarginPercent));
   const strokeOffset = circumference * (1 - clamped / 100);
 
-  const targetClamped = Math.min(100, Math.max(0, margin.annualTargetPercent));
+  const targetClamped = Math.min(100, Math.max(0, margin.annualTargetMarginPercent));
   const targetAngleRad = (targetClamped / 100) * 2 * Math.PI;
   const tickInnerR = radius - 9;
   const tickOuterR = radius + 9;
@@ -89,10 +89,10 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
         <div className="space-y-1">
           <p className="text-muted-foreground text-xs font-medium">{t("annualTarget")}</p>
           <p className="text-foreground/85 text-lg font-semibold tracking-tight tabular-nums">
-            {formatDecimal(margin.annualTargetPercent)}%
+            {formatDecimal(margin.annualTargetMarginPercent)}%
           </p>
           <p className="text-success text-xs font-semibold tabular-nums">
-            {t("exceededPoints", { points: formatDecimal(margin.exceededPoints) })}
+            {t("exceededPoints", { points: formatDecimal(margin.exceedTargetPoints) })}
           </p>
         </div>
       </div>
@@ -101,19 +101,19 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">{t("grossProfit")}</span>
           <span className="text-foreground/85 font-medium tabular-nums">
-            {formatBillionVnd(margin.grossProfitBillion)}
+            {formatVndCurrency(margin.grossProfit)}
           </span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">{t("operatingCost")}</span>
           <span className="text-foreground/85 font-medium tabular-nums">
-            {formatBillionVnd(margin.operatingCostBillion)}
+            {formatVndCurrency(margin.operatingCost)}
           </span>
         </div>
         <div className="border-border flex items-center justify-between border-t border-dashed pt-2.5 text-sm">
           <span className="text-foreground font-semibold">{t("netProfit")}</span>
           <span className="text-primary font-extrabold tabular-nums">
-            {formatBillionVnd(margin.netProfitBillion)}
+            {formatVndCurrency(margin.netProfit)}
           </span>
         </div>
       </div>

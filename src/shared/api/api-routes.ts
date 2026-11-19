@@ -14,7 +14,8 @@ export const ApiRouters = {
     OPTIONS: "/api/users/options",
   },
   DASHBOARD: {
-    OVERVIEW: "/api/mock/dashboard",
+    OVERVIEW: "/api/dashboard/executive/overview",
+    PORTFOLIO: "/api/dashboard/executive/portfolio",
   },
   PROJECTS: {
     ROOT: "/api/projects",
@@ -54,6 +55,10 @@ export const BackendApiPaths = {
   },
   USERS: {
     ROOT: "/users",
+  },
+  DASHBOARD: {
+    OVERVIEW: "/api/v1/dashboard/executive/overview",
+    PORTFOLIO: "/api/v1/dashboard/executive/portfolio",
   },
   PRODUCTS: {
     ROOT: "/api/products",
