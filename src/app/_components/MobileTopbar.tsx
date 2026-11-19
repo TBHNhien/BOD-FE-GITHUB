@@ -20,12 +20,7 @@ export const MobileTopbar = () => {
         <ThemeToggle />
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon-lg"
-              className="rounded-full"
-              aria-label="Open menu"
-            >
+            <Button variant="outline" size="icon" aria-label="Open menu">
               <Menu className="size-4" />
             </Button>
           </SheetTrigger>

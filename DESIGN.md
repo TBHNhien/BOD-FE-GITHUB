@@ -79,16 +79,16 @@ components:
     backgroundColor: "{colors.primary-emerald-jade}"
     textColor: "{colors.surface-pure-white}"
     typography: "{typography.body}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.pill}"
     height: "36px"
-    padding: "0px 14px"
+    padding: "0px 16px"
   button-outline:
     backgroundColor: "{colors.canvas-sage-alabaster}"
     textColor: "{colors.ink-forest-charcoal}"
     typography: "{typography.body}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.pill}"
     height: "36px"
-    padding: "0px 14px"
+    padding: "0px 16px"
   nav-pill-active:
     backgroundColor: "{colors.emerald-mint-soft}"
     textColor: "{colors.emerald-ink-deep}"
@@ -172,6 +172,18 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 - **The Desktop Table / Mobile Card Rule:** Standard CRUD list screens render `DataTable` ONLY on Desktop/Tablet (`hidden md:block`, `>=768px`) with default `pageSize = 10` (`[10, 20, 50]`) — never use a desktop Card Grid or `Cards | Table` toggle (`ViewModeToggle` is reserved strictly for `Table | Kanban` status boards). Stacked cards (`space-y-3 md:hidden`) are used exclusively as the responsive `<768px` mobile adaptation of the table, and the trailing `id: "actions"` (`…`) column in `DataTable` is always pinned `sticky right-0` so row actions never clip off-screen when horizontal scrolling occurs.
 
 ## Components
+
+### Action Buttons — The Capsule Action Rule
+
+A button starts an action in one click. Its shape has to say that before the label does. Apple's Human Interface Guidelines draw this as a capsule: the corner radius is half the height, so the ends are full semicircles and two buttons in the same row share one silhouette.
+
+Mebisoft keeps that geometry and refuses the illustration's coral gradient. The gradient is the documentation backdrop. Color stays on the existing semantic tokens.
+
+- **One radius.** Every push button is `rounded-full` (`pill: 9999px`). Do not put `rounded-lg` back on `Button` or `AppButton`. Navigation capsules and action capsules are the same shape family.
+- **Shape separates role.** Fields hold a value and stay `rounded-lg` (`12px`) at `h-9`. Buttons commit and are capsules at the same `36px` height. In a toolbar the search field and "Bộ lọc" line up, and the eye still finds the action.
+- **Three styles, one height per zone.** Prominent: filled Emerald Jade `#0c8253`, `font-semibold`, white label — one per header ("Tạo dự án"). Bordered: hairline plus canvas fill, `font-medium` ("Xuất báo cáo", Back, Clear). Plain: no chrome, for text actions inside a popover. Icon-only controls (bell, row `…`, sidebar edge) are circles of the neighboring height.
+- **Optical end cap.** At `36px`, horizontal padding is `16px` (`px-4`), with `8px` (`gap-2`) between icon and label. `10px` padding lets the curve eat the label. The label uses `leading-none` inside one `inline-flex items-center` cluster, so the icon shares the letter center instead of a `20px` line box that lifts Vietnamese diacritics above the symbol. Compact pagination is `32px` (`h-8`, `px-3.5`, `text-xs`). Drawer footers and the full-width login submit step up to `40px` (`h-10`, `px-5`). No other height.
+- **Segmented controls** (Bảng | Kanban, Tháng | Quý | Năm) use a `36px` capsule track and capsule segments. They are not a row of rounded rectangles.
 
 ### Inputs / Fields & Filter Drawers
 

@@ -23,7 +23,7 @@ Before creating, editing, or styling ANY frontend component, view, layout, or CS
 **Strict Non-Negotiable Mandates:**
 
 - **DO NOT invent new visual values or ad-hoc components.** Agents are strictly forbidden from improvising arbitrary font sizes (`text-[13px]`, `text-[15px]`, `<12px` prose), arbitrary weights/tracking, arbitrary card paddings/margins/gaps, raw hex colors, cold `slate-*`/`gray-*`/`sky-*` classes, nested bordered cards, or duplicate feature-local UI wrappers when `@/shared/components` already covers the pattern. _(Design Lock)_
-- **Reuse 100% of the shared visual grammar** (`Be Vietnam Pro` + `JetBrains Mono` + `tabular-nums`, the 7-step type scale `12px–30px`, `p-6`/`p-5`/`px-5 py-4` card paddings, `gap-5`/`gap-4` card grids, `space-y-7`/`space-y-6` vertical cadence, `rounded-2xl` cards, and `rounded-full` macOS shell capsules).
+- **Reuse 100% of the shared visual grammar** (`Be Vietnam Pro` + `JetBrains Mono` + `tabular-nums`, the 7-step type scale `12px–30px`, `p-6`/`p-5`/`px-5 py-4` card paddings, `gap-5`/`gap-4` card grids, `space-y-7`/`space-y-6` vertical cadence, `rounded-2xl` cards, and `rounded-full` capsules for both navigation and every action button).
 - **Single narrow exception:** Custom layout or component styling is permitted **ONLY** when a screen has a genuinely distinct domain requirement that no shared component or standard layout pattern covers (e.g., a specialized data visualization or custom interactive canvas) — and even then, it MUST still consume the exact typography, spacing, radius, and color tokens from `globals.css` and `02-design-system-fe.md`.
 
 Path alias: `@/` = `src/`.

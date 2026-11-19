@@ -398,12 +398,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                   )}
                 </button>
               ) : (
-                <Button
-                  variant="ghost"
-                  size="icon-lg"
-                  className="rounded-full"
-                  aria-label="Account menu"
-                >
+                <Button variant="ghost" size="icon" aria-label="Account menu">
                   <MoreVertical className="text-muted-foreground size-4" />
                 </Button>
               )}

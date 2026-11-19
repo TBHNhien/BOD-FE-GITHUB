@@ -61,7 +61,7 @@ export const AppSearchInput = ({
             setDraft("");
             callbackRef.current("");
           }}
-          className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 transition-colors"
+          className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors"
         >
           <X className="size-3.5" />
         </button>

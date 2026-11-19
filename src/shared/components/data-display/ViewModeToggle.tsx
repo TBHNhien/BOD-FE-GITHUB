@@ -15,12 +15,12 @@ export const ViewModeToggle = ({ value, onChange }: ViewModeToggleProps) => {
   const t = useTranslations("common");
 
   return (
-    <div className="border-border bg-muted/50 inline-flex h-9 items-center rounded-lg border p-0.5">
+    <div className="border-border bg-muted/50 inline-flex h-9 items-center rounded-full border p-1">
       <button
         type="button"
         onClick={() => onChange("table")}
         className={cn(
-          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-all",
+          "inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 text-xs leading-none font-semibold transition-all",
           value === "table"
             ? "bg-card text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
@@ -33,7 +33,7 @@ export const ViewModeToggle = ({ value, onChange }: ViewModeToggleProps) => {
         type="button"
         onClick={() => onChange("kanban")}
         className={cn(
-          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-all",
+          "inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 text-xs leading-none font-semibold transition-all",
           value === "kanban"
             ? "bg-card text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",

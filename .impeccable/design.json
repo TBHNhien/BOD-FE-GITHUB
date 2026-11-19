@@ -97,9 +97,17 @@
       "name": "Primary Action Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary CTA button in Fresh Emerald Jade with tactile active press.",
+      "description": "Primary CTA capsule. Corner radius is half the 36px height. Emerald fill only — the Apple HIG coral wash is a backdrop, not the button.",
       "html": "<button class=\"ds-btn-primary\">Tạo dự án</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid transparent; background: #0c8253; color: #ffffff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.88; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(12, 130, 83, 0.32); } .ds-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; gap: 8px; border-radius: 9999px; border: 1px solid transparent; background: #0c8253; color: #ffffff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.88; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(12, 130, 83, 0.32); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Bordered Action Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary capsule for export, back, and clear. Same 36px height as the primary so a header pair shares one silhouette.",
+      "html": "<button class=\"ds-btn-outline\">Xuất báo cáo</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; gap: 8px; border-radius: 9999px; border: 1px solid #e1e8e3; background: #f4f7f5; color: #17251e; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; } .ds-btn-outline:hover { background: #ebf1ed; } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(12, 130, 83, 0.32); }"
     },
     {
       "name": "macOS Navigation Capsule (Active)",
@@ -157,6 +165,11 @@
         "name": "The No-Nested-Cards Rule",
         "body": "Never place a bordered or shadowed card inside another card. Group internal metrics and lists with 1px hairlines and whitespace.",
         "section": "elevation"
+      },
+      {
+        "name": "The Capsule Action Rule",
+        "body": "Every push button is a capsule (rounded-full): 36px regular with 16px horizontal padding, 32px compact, 40px prominent. Fields stay rounded-lg. One filled Emerald primary per header, bordered capsules for secondary actions, circles for icon-only controls. Do not copy the Apple HIG illustration gradient onto the button fill.",
+        "section": "components"
       }
     ],
     "dos": [
