@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { cn } from "@/shared/utils/cn";
+import { formatDecimal, formatSignedPercent, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
 interface FinancialPerformanceCardProps {
@@ -51,6 +52,14 @@ export const FinancialPerformanceCard = ({
       : "";
   const gridTicks = [0, 0.33, 0.66, 1];
 
+  const isRevDown = finance.revenueGrowthPercent < 0;
+  const RevTrendIcon = isRevDown ? ArrowDownRight : ArrowUpRight;
+  const revTone = isRevDown ? "text-destructive" : "text-success";
+
+  const isPnlDown = finance.pnlGrowthPercent < 0;
+  const PnlTrendIcon = isPnlDown ? ArrowDownRight : ArrowUpRight;
+  const pnlTone = isPnlDown ? "text-destructive" : "text-success";
+
   return (
     <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs lg:col-span-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -84,9 +93,14 @@ export const FinancialPerformanceCard = ({
           <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
             {formatVndCurrency(finance.revenue)}
           </p>
-          <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
-            <ArrowUpRight className="size-3.5" />
-            {t("vsLastPeriod", { value: `+${formatDecimal(finance.revenueGrowthPercent)}%` })}
+          <p
+            className={cn(
+              "mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums",
+              revTone,
+            )}
+          >
+            <RevTrendIcon className="size-3.5" />
+            {t("vsLastPeriod", { value: formatSignedPercent(finance.revenueGrowthPercent) })}
           </p>
         </div>
 
@@ -111,9 +125,14 @@ export const FinancialPerformanceCard = ({
           <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
             {formatVndCurrency(finance.pnl)}
           </p>
-          <p className="text-success mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
-            <ArrowUpRight className="size-3.5" />
-            {t("vsLastPeriod", { value: `+${formatDecimal(finance.pnlGrowthPercent)}%` })}
+          <p
+            className={cn(
+              "mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums",
+              pnlTone,
+            )}
+          >
+            <PnlTrendIcon className="size-3.5" />
+            {t("vsLastPeriod", { value: formatSignedPercent(finance.pnlGrowthPercent) })}
           </p>
         </div>
       </div>

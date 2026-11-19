@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
 import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
@@ -10,6 +11,22 @@ interface ProfitMarginCardProps {
 
 export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
   const t = useTranslations("dashboard.margin");
+
+  const isExceeded = margin.exceedTargetPoints > 0;
+  const isBelowTarget = margin.exceedTargetPoints < 0;
+  const isNegativeMargin = margin.netMarginPercent < 0;
+
+  const targetComparisonText = isExceeded
+    ? t("exceededPoints", { points: formatDecimal(margin.exceedTargetPoints) })
+    : isBelowTarget
+      ? t("belowTargetPoints", { points: formatDecimal(margin.exceedTargetPoints) })
+      : t("onTarget");
+
+  const targetComparisonTone = isExceeded
+    ? "text-success"
+    : isBelowTarget
+      ? "text-destructive"
+      : "text-muted-foreground";
 
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
@@ -43,9 +60,12 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
             aria-label={t("title")}
           >
             <defs>
-              <linearGradient id="emeraldMarginGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#28b87d" />
-                <stop offset="100%" stopColor="var(--primary)" />
+              <linearGradient id="marginGaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={isNegativeMargin ? "#ef4444" : "#28b87d"} />
+                <stop
+                  offset="100%"
+                  stopColor={isNegativeMargin ? "var(--destructive)" : "var(--primary)"}
+                />
               </linearGradient>
             </defs>
             <circle
@@ -65,7 +85,7 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={strokeOffset}
-              stroke="url(#emeraldMarginGradient)"
+              stroke="url(#marginGaugeGradient)"
               className="transition-all duration-300"
             />
             <line
@@ -79,7 +99,12 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-foreground text-2xl font-extrabold tracking-[-0.03em] tabular-nums">
+            <span
+              className={cn(
+                "text-2xl font-extrabold tracking-[-0.03em] tabular-nums",
+                isNegativeMargin ? "text-destructive" : "text-foreground",
+              )}
+            >
               {formatDecimal(margin.netMarginPercent)}%
             </span>
             <span className="text-muted-foreground text-xs">{t("netMargin")}</span>
@@ -91,8 +116,8 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
           <p className="text-foreground/85 text-lg font-semibold tracking-tight tabular-nums">
             {formatDecimal(margin.annualTargetMarginPercent)}%
           </p>
-          <p className="text-success text-xs font-semibold tabular-nums">
-            {t("exceededPoints", { points: formatDecimal(margin.exceedTargetPoints) })}
+          <p className={cn("text-xs font-semibold tabular-nums", targetComparisonTone)}>
+            {targetComparisonText}
           </p>
         </div>
       </div>
