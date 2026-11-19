@@ -31,7 +31,7 @@ export const SidebarToggleButton = ({ collapsed, onToggle }: SidebarToggleButton
           aria-label={label}
           aria-expanded={!collapsed}
           aria-keyshortcuts="Control+B Meta+B"
-          className="border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary focus-visible:ring-ring/50 absolute top-6 -right-3.5 z-30 flex size-7 cursor-pointer items-center justify-center rounded-lg border shadow-xs transition-all outline-none focus-visible:ring-2 active:scale-95"
+          className="border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary focus-visible:ring-ring/50 absolute top-6 -right-3.5 z-30 flex size-7 cursor-pointer items-center justify-center rounded-full border shadow-xs transition-all outline-none focus-visible:ring-2 active:scale-95"
         >
           <svg
             viewBox="0 0 24 24"

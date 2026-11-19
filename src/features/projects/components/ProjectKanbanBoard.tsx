@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { StatusBadge } from "@/shared/components";
+import { AppButton, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import {
   formatBillionVnd,
@@ -117,20 +117,21 @@ export const ProjectKanbanBoard = ({
                       {tMeta("manMonths", { value: formatDecimal(project.manMonths) })}
                     </p>
 
-                    {Boolean(canUpdate && nextStatus) && (
+                    {canUpdate && nextStatus && (
                       <div className="border-border/70 mt-3 border-t pt-2.5">
-                        <button
+                        <AppButton
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
+                          variant="outline"
+                          size="sm"
+                          onClick={(event) => {
+                            event.stopPropagation();
                             if (nextStatus) {
                               onQuickStatusChange(project, nextStatus);
                             }
                           }}
-                          className="text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:ring-ring/50 cursor-pointer rounded-sm text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]"
                         >
-                          {nextStatus && tProjects("kanbanMove", { status: tStatus(nextStatus) })}
-                        </button>
+                          {tProjects("kanbanMove", { status: tStatus(nextStatus) })}
+                        </AppButton>
                       </div>
                     )}
                   </div>

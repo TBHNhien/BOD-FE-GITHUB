@@ -80,7 +80,22 @@ Mọi khoảng cách trong hệ thống đều bội số của `4px` (ngoại t
   - Trong `FormSection`: Nhãn (`text-sm font-medium text-foreground`) cách ô nhập `space-y-1.5` (`6px`), các hàng/cột cách nhau `gap-4` (`16px`).
   - Cặp ô Từ ngày – Đến ngày trong Drawer dùng `grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3` kèm `tabular-nums` để không bao giờ tràn ngang trên màn hình hẹp.
 
-### 3.5. Hình học Viên thuốc iOS/macOS & Màu sắc Sidebar (`Concentric Pill Geometry`)
+### 3.5. Nút hành động — Viên thuốc Capsule (`The Capsule Action Rule`)
+
+Apple HIG vẽ nút bấm là **capsule**: bo góc bằng một nửa chiều cao, hai đầu là nửa hình tròn. Ảnh minh hoạ trên trang Buttons dùng nền gradient chỉ để làm nổi control — **không copy gradient đó**. Màu nút vẫn bám token Emerald / viền sage / Crimson đã khoá ở mục 4.
+
+Lý do senior, và là luật cho mọi màn mới:
+
+1. **Một hình học cho mọi nút bấm.** `Button` và `AppButton` luôn `rounded-full`. Cấm đưa `rounded-lg` trở lại primitive. Sidebar, chuông, và CTA header cùng một họ viên thuốc — người dùng không phải học hai ngôn ngữ bo góc.
+2. **Hình tách vai trò, chiều cao thì chung.** Ô nhập / Select giữ `rounded-lg` (`12px`) vì chúng _chứa dữ liệu_. Nút _thực hiện hành động_ là capsule. Trên `FilterToolbar` cả hai cao `h-9` (`36px`) để thẳng hàng, nhưng khác bán kính để mắt tìm thấy nút mà không cần đậm màu hơn.
+3. **Ba kiểu, một cỡ trong cùng một vùng.**
+   - **Prominent** (`variant` mặc định): nền `--primary` `#0c8253`, chữ trắng, `font-semibold`. Một nút mỗi header (`Tạo dự án`, `Lưu`).
+   - **Bordered** (`outline`): viền `1px` `--border`, nền canvas, `font-medium`. Hành động phụ (`Xuất báo cáo`, Quay lại, Xoá bộ lọc).
+   - **Plain**: không khung, dành cho chữ hành động trong popover. Nút chỉ có icon (chuông, `…` cuối dòng, mép sidebar) là hình tròn cùng chiều cao hàng xóm.
+4. **Đệm quang học ở hai đầu capsule, và icon cùng đường giữa với chữ.** Cao `36px` thì padding ngang `16px` (`px-4`), icon cách chữ `8px` (`gap-2`). Padding `10px` làm cung tròn cắt vào nhãn. Nhãn dùng `leading-none`: icon và chữ nằm trong một cụm `inline-flex items-center`, căn theo thân chữ chứ không theo line-box `20px` (line-box đó đẩy dấu tiếng Việt lên và làm icon trông cao hơn chữ). Cỡ gọn cho phân trang: `h-8` (`32px`), `px-3.5`, `text-xs`. Chân `FilterDrawer` và nút Đăng nhập full-width: `h-10` (`40px`), `px-5`. Không thêm bậc cao nào khác.
+5. **Control phân đoạn** (`Bảng | Kanban`, `Tháng | Quý | Năm`) là track capsule cao `36px` chứa các đoạn capsule. Không dựng lại thành hàng chữ nhật bo `12px`.
+
+### 3.6. Hình học Viên thuốc iOS/macOS & Màu sắc Sidebar (`Concentric Pill Geometry`)
 
 - **Chế độ mở đầy đủ (`Expanded`)**:
   - Độ rộng `<aside>`: `w-fit`, padding ngoài `px-4 py-5` (`16px` trái = `16px` phải đối xứng tuyệt đối theo chiều dài dòng `Minh Bạch • Chuyên Nghiệp • Hiệu Quả`).
