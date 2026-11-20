@@ -1,12 +1,7 @@
 import type { cookies } from "next/headers";
 import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE_NAME, type AppLocale } from "@/i18n/config";
 import { BackendApiPaths } from "@/shared/api/api-routes";
-import {
-  REFRESH_COOKIE_NAME,
-  ROLE_COOKIE_NAME,
-  SESSION_COOKIE_NAME,
-  type AuthUser,
-} from "@/shared/auth/auth.types";
+import { REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME, type AuthUser } from "@/shared/auth/auth.types";
 import { ENV, getServerEnv } from "@/shared/config/env";
 import type { ApiResponse } from "@/shared/types/api.type";
 
@@ -148,14 +143,11 @@ export const setBackendAuthCookies = (
     ...baseCookieOptions,
     maxAge: refreshMaxAge,
   });
-
-  cookieStore.delete(ROLE_COOKIE_NAME);
 };
 
 export const clearAuthCookies = (cookieStore: CookieStore): void => {
   cookieStore.delete(SESSION_COOKIE_NAME);
   cookieStore.delete(REFRESH_COOKIE_NAME);
-  cookieStore.delete(ROLE_COOKIE_NAME);
 };
 
 export const computeInitials = (fullName: string): string => {

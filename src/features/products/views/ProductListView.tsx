@@ -29,6 +29,7 @@ export const ProductListView = () => {
     activeFilterCount,
     query,
     ownersData,
+    industryOptions,
     ownersMap,
     canDelete,
     items,
@@ -118,7 +119,12 @@ export const ProductListView = () => {
         onClear={clearFilterDraft}
         onApply={applyFilterDraft}
       >
-        <ProductFilterFields values={draft} ownersData={ownersData} onChange={setDraft} />
+        <ProductFilterFields
+          values={draft}
+          ownersData={ownersData}
+          industryOptions={industryOptions}
+          onChange={setDraft}
+        />
       </FilterDrawer>
     </Page>
   );

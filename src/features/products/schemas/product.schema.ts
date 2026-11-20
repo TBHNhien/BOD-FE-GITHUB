@@ -48,6 +48,9 @@ export const productSchema = z.object({
       "Đường dẫn Demo phải là URL hợp lệ bắt đầu bằng http:// hoặc https://.",
     ),
   description: z.string().trim().max(2000, "Mô tả sản phẩm tối đa 2.000 ký tự."),
+  industryIds: z
+    .array(z.number().int().positive())
+    .refine((ids) => new Set(ids).size === ids.length, "Lĩnh vực bị chọn trùng."),
 });
 
 export type ProductFormValues = z.infer<typeof productSchema>;

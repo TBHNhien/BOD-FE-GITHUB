@@ -1,3 +1,15 @@
+/** Lĩnh vực gắn với sản phẩm (BE trả `[]` khi chưa liên kết, sắp theo id). */
+export interface ProductIndustry {
+  id: number;
+  code: string;
+  name: string;
+}
+
+/** Option của `GET /api/industries` — trả cả lĩnh vực đã ngừng dùng, vẫn được phép chọn. */
+export interface IndustryOption extends ProductIndustry {
+  isActive: boolean;
+}
+
 export interface ProductRecord {
   id: number;
   code: string;
@@ -11,6 +23,7 @@ export interface ProductRecord {
   createdAt: string | null;
   lastModifierId: number | null;
   lastModifiedAt: string | null;
+  industries: ProductIndustry[];
 }
 
 export interface ProductListResult {
@@ -29,6 +42,8 @@ export interface ProductUpsertPayload {
   pricingModel: string | null;
   ownerUserId: number | null;
   demoUrl: string | null;
+  /** Luôn gửi mảng: `[]` gỡ hết liên kết khi PUT; `null` bị BE từ chối (400). */
+  industryIds: number[];
 }
 
 export interface ProductFilterParams {
@@ -38,12 +53,14 @@ export interface ProductFilterParams {
   status?: string;
   pricingModel?: string;
   ownerUserId?: number;
+  industryId?: number;
 }
 
 export interface ProductFilterDraft {
   status: string;
   pricingModel: string;
   ownerUserId: string;
+  industryId: string;
 }
 
 export interface ProductOwnerOption {

@@ -5,7 +5,6 @@ export const ApiRouters = {
     LOGOUT: "/api/auth/logout",
     REFRESH: "/api/auth/refresh",
     ME: "/api/auth/me",
-    SWITCH_ROLE: "/api/auth/switch-role",
   },
   LOCALE: {
     SET: "/api/locale",
@@ -32,6 +31,9 @@ export const ApiRouters = {
   PRODUCTS: {
     ROOT: "/api/products",
     DETAIL: (id: string | number) => `/api/products/${id}`,
+  },
+  INDUSTRIES: {
+    ROOT: "/api/industries",
   },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
@@ -63,6 +65,9 @@ export const BackendApiPaths = {
   PRODUCTS: {
     ROOT: "/api/products",
     DETAIL: (id: string | number) => `/api/products/${id}`,
+  },
+  INDUSTRIES: {
+    ROOT: "/api/industries",
   },
   PROJECTS: {
     ROOT: "/api/projects",

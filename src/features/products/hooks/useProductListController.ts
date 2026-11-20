@@ -19,6 +19,13 @@ const EMPTY_DRAFT: ProductFilterDraft = {
   status: "",
   pricingModel: "",
   ownerUserId: "",
+  industryId: "",
+};
+
+/** URL có thể bị sửa tay: chỉ nhận ID nguyên dương, còn lại coi như không lọc. */
+const parsePositiveId = (raw: string): number | undefined => {
+  const trimmed = raw.trim();
+  return /^[1-9]\d*$/.test(trimmed) ? Number(trimmed) : undefined;
 };
 
 export const useProductListController = () => {
@@ -37,13 +44,8 @@ export const useProductListController = () => {
 
   const [draft, setDraft] = useState<ProductFilterDraft>(EMPTY_DRAFT);
 
-  const parsedOwnerId = useMemo(() => {
-    const raw = params.ownerUserId.trim();
-    if (!raw || !/^[1-9]\d*$/.test(raw)) {
-      return undefined;
-    }
-    return Number(raw);
-  }, [params.ownerUserId]);
+  const parsedOwnerId = useMemo(() => parsePositiveId(params.ownerUserId), [params.ownerUserId]);
+  const parsedIndustryId = useMemo(() => parsePositiveId(params.industryId), [params.industryId]);
 
   const queryParams = useMemo(
     () => ({
@@ -53,6 +55,7 @@ export const useProductListController = () => {
       status: params.status || undefined,
       pricingModel: params.pricingModel || undefined,
       ownerUserId: parsedOwnerId,
+      industryId: parsedIndustryId,
     }),
     [
       params.page,
@@ -61,11 +64,13 @@ export const useProductListController = () => {
       params.search,
       params.status,
       parsedOwnerId,
+      parsedIndustryId,
     ],
   );
 
   const query = useQuery(productQueries.list(queryParams));
   const ownersQuery = useQuery(productQueries.owners());
+  const industriesQuery = useQuery(productQueries.industries());
 
   const ownersMap = useMemo(() => {
     const map = new Map<number, ProductOwnerOption>();
@@ -80,15 +85,23 @@ export const useProductListController = () => {
       status: params.status,
       pricingModel: params.pricingModel,
       ownerUserId: params.ownerUserId,
+      industryId: params.industryId,
     });
     setFilterDrawerOpen(true);
-  }, [params.ownerUserId, params.pricingModel, params.status, setFilterDrawerOpen]);
+  }, [
+    params.industryId,
+    params.ownerUserId,
+    params.pricingModel,
+    params.status,
+    setFilterDrawerOpen,
+  ]);
 
   const applyFilterDraft = useCallback(() => {
     void setParams({
       status: draft.status,
       pricingModel: draft.pricingModel,
       ownerUserId: draft.ownerUserId.trim(),
+      industryId: draft.industryId,
       page: 1,
     });
   }, [draft, setParams]);
@@ -99,11 +112,14 @@ export const useProductListController = () => {
       status: "",
       pricingModel: "",
       ownerUserId: "",
+      industryId: "",
       page: 1,
     });
   }, [setParams]);
 
-  const hasActiveDraft = Boolean(draft.status || draft.pricingModel || draft.ownerUserId.trim());
+  const hasActiveDraft = Boolean(
+    draft.status || draft.pricingModel || draft.ownerUserId.trim() || draft.industryId,
+  );
 
   const handleRequestDelete = useCallback(
     (record: { id: number }) => {
@@ -142,6 +158,7 @@ export const useProductListController = () => {
     activeFilterCount,
     query,
     ownersData: ownersQuery.data,
+    industryOptions: industriesQuery.data ?? [],
     ownersMap,
     canDelete,
     items: query.data?.items ?? [],

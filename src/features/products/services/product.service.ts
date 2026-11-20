@@ -2,6 +2,7 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
+  IndustryOption,
   ProductFilterParams,
   ProductListResult,
   ProductOwnerOptionsResult,
@@ -23,6 +24,9 @@ export const updateProduct = (id: string | number, payload: ProductUpsertPayload
 
 export const deleteProduct = (id: string | number) =>
   callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), undefined, "delete");
+
+export const getIndustryOptions = (options?: RequestOptions) =>
+  callApi<IndustryOption[]>(ApiRouters.INDUSTRIES.ROOT, undefined, "get", options);
 
 export const getProductOwnerOptions = (options?: RequestOptions) =>
   callApi<ProductOwnerOptionsResult>(ApiRouters.USERS.OPTIONS, undefined, "get", options);

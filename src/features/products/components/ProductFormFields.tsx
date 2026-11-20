@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Globe, Package } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
 import {
+  ChipMultiSelectField,
   FormSection,
   InputField,
   SelectField,
@@ -16,6 +18,7 @@ import {
   PRODUCT_PRICING_MODEL_PRESETS,
   PRODUCT_STATUS_PRESETS,
 } from "../constants/product.constants";
+import { productQueries } from "../queries/product.queries";
 import type { ProductFormValues } from "../schemas/product.schema";
 import type { ProductOwnerOptionsResult } from "../types/product.type";
 
@@ -29,6 +32,17 @@ export const ProductFormFields = ({ ownersData }: ProductFormFieldsProps) => {
   const tHints = useTranslations("products.hints");
   const tStatus = useTranslations("products.status");
   const tPricing = useTranslations("products.pricing");
+
+  const industriesQuery = useQuery(productQueries.industries());
+  const industryOptions = useMemo(
+    () =>
+      (industriesQuery.data ?? []).map((industry) => ({
+        value: industry.id,
+        label: industry.name,
+        inactive: !industry.isActive,
+      })),
+    [industriesQuery.data],
+  );
 
   const watchedStatus = useWatch<ProductFormValues, "status">({ name: "status" });
   const watchedPricing = useWatch<ProductFormValues, "pricingModel">({ name: "pricingModel" });
@@ -133,6 +147,16 @@ export const ProductFormFields = ({ ownersData }: ProductFormFieldsProps) => {
             />
           )}
         </div>
+
+        <ChipMultiSelectField<ProductFormValues>
+          name="industryIds"
+          label={tFields("industries")}
+          options={industryOptions}
+          loading={industriesQuery.isLoading}
+          helperText={tHints("industriesHelper")}
+          emptyText={tHints("noIndustries")}
+          inactiveLabel={tHints("industryInactive")}
+        />
       </FormSection>
 
       <FormSection

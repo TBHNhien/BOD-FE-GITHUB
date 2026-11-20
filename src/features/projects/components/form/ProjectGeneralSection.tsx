@@ -3,9 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useFormContext } from "react-hook-form";
 import {
-  AppButton,
+  ChipMultiSelectField,
   FormSection,
   InputField,
   SelectField,
@@ -20,9 +19,6 @@ export const ProjectGeneralSection = ({ mode }: { mode: ProjectFormMode }) => {
   const tFields = useTranslations("projects.fields");
   const tHints = useTranslations("projects.hints");
   const lookups = useQuery(projectQueries.lookups());
-  const { watch, setValue, formState } = useFormContext<ProjectFormValues>();
-  const selectedIds = watch("industryIds");
-  const industryError = formState.errors.industryIds?.message;
 
   const managerOptions = [
     { value: "none", label: tHints("noManager") },
@@ -32,12 +28,10 @@ export const ProjectGeneralSection = ({ mode }: { mode: ProjectFormMode }) => {
     })),
   ];
 
-  const toggleIndustry = (id: number) => {
-    const next = selectedIds.includes(id)
-      ? selectedIds.filter((item) => item !== id)
-      : [...selectedIds, id];
-    setValue("industryIds", next, { shouldDirty: true, shouldValidate: true });
-  };
+  const industryOptions = (lookups.data?.industries ?? []).map((industry) => ({
+    value: industry.id,
+    label: industry.name,
+  }));
 
   return (
     <FormSection
@@ -74,31 +68,13 @@ export const ProjectGeneralSection = ({ mode }: { mode: ProjectFormMode }) => {
           label={tFields("manager")}
           options={managerOptions}
         />
-        <div className="space-y-1.5" data-field="industryIds">
-          <p className="text-foreground text-sm font-medium">{tFields("industries")}</p>
-          <div className="flex flex-wrap gap-2">
-            {(lookups.data?.industries ?? []).map((industry) => {
-              const selected = selectedIds.includes(industry.id);
-              return (
-                <AppButton
-                  key={industry.id}
-                  type="button"
-                  size="sm"
-                  variant={selected ? "default" : "outline"}
-                  onClick={() => toggleIndustry(industry.id)}
-                >
-                  {industry.name}
-                </AppButton>
-              );
-            })}
-          </div>
-          {(lookups.data?.industries.length ?? 0) === 0 && (
-            <p className="text-muted-foreground text-xs">{tHints("noIndustries")}</p>
-          )}
-          {Boolean(industryError) && (
-            <p className="text-destructive text-xs font-medium">{industryError}</p>
-          )}
-        </div>
+        <ChipMultiSelectField<ProjectFormValues>
+          name="industryIds"
+          label={tFields("industries")}
+          options={industryOptions}
+          loading={lookups.isLoading}
+          emptyText={tHints("noIndustries")}
+        />
       </div>
     </FormSection>
   );

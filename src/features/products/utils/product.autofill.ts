@@ -1,4 +1,4 @@
-import { getRandomItem, uniqueSuffix } from "@/shared/utils/autofill.utils";
+import { getRandomItem, getRandomSubset, uniqueSuffix } from "@/shared/utils/autofill.utils";
 import {
   NONE_SELECT_VALUE,
   PRODUCT_PRICING_MODEL_PRESETS,
@@ -21,7 +21,10 @@ const PRODUCT_SAMPLE_DESCRIPTIONS = [
   "Hệ thống quản trị vận hành tập trung giúp Ban điều hành theo dõi hiệu suất và tối ưu chi phí triển khai.",
 ] as const;
 
-export const buildProductAutofillValues = (availableOwnerIds: number[] = []): ProductFormValues => {
+export const buildProductAutofillValues = (
+  availableOwnerIds: number[] = [],
+  availableIndustryIds: number[] = [],
+): ProductFormValues => {
   const suffix = uniqueSuffix();
   const baseName = getRandomItem(PRODUCT_SAMPLE_NAMES);
   const pickedOwner =
@@ -35,5 +38,6 @@ export const buildProductAutofillValues = (availableOwnerIds: number[] = []): Pr
     ownerUserId: pickedOwner,
     demoUrl: `https://demo.mebisoft.vn/${suffix.toLowerCase()}`,
     description: getRandomItem(PRODUCT_SAMPLE_DESCRIPTIONS),
+    industryIds: getRandomSubset(availableIndustryIds, 2),
   };
 };

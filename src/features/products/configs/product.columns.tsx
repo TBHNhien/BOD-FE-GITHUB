@@ -14,6 +14,7 @@ import {
   type KnownPricingModel,
   type KnownProductStatus,
 } from "../constants/product.constants";
+import { ProductIndustryBadges } from "../components/ProductIndustryBadges";
 import type { ProductOwnerOption, ProductRecord } from "../types/product.type";
 
 const columnHelper = createColumnHelper<SharedTableFeatures, ProductRecord>();
@@ -63,7 +64,7 @@ export const buildProductColumns = ({
     columnHelper.accessor("name", {
       header: () => tFields("productCol"),
       cell: ({ row }) => (
-        <div className="max-w-72 min-w-48 space-y-0.5 whitespace-normal">
+        <div className="max-w-72 min-w-44 space-y-0.5 whitespace-normal">
           <div className="text-primary font-mono text-xs font-semibold">{row.original.code}</div>
           <div className="text-foreground font-semibold">{row.original.name}</div>
           {Boolean(row.original.description) && (
@@ -76,6 +77,10 @@ export const buildProductColumns = ({
         </div>
       ),
     }),
+    columnHelper.accessor("industries", {
+      header: () => tFields("industriesShort"),
+      cell: ({ getValue }) => <ProductIndustryBadges industries={getValue()} />,
+    }),
     columnHelper.accessor("pricingModel", {
       header: () => tFields("pricingModelShort"),
       cell: ({ getValue }) => {
@@ -84,7 +89,11 @@ export const buildProductColumns = ({
           return <span className="text-muted-foreground text-xs">—</span>;
         }
         const label = isKnownPricing(val) ? tPricing(val) : val;
-        return <span className="text-foreground font-medium">{label}</span>;
+        return (
+          <span className="text-foreground block max-w-36 min-w-24 font-medium whitespace-normal">
+            {label}
+          </span>
+        );
       },
     }),
     columnHelper.accessor("ownerUserId", {
@@ -99,10 +108,14 @@ export const buildProductColumns = ({
           return <span className="text-foreground font-mono text-xs tabular-nums">#{ownerId}</span>;
         }
         return (
-          <div className="max-w-48 min-w-36 whitespace-normal">
+          <div className="max-w-36 min-w-32 whitespace-normal">
             <div className="text-foreground font-medium">{owner.fullName}</div>
             {Boolean(owner.email) && (
-              <div className="text-muted-foreground text-xs">{owner.email}</div>
+              <TruncatedText
+                text={owner.email}
+                lines={1}
+                className="text-muted-foreground text-xs"
+              />
             )}
           </div>
         );
@@ -121,7 +134,7 @@ export const buildProductColumns = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="text-primary hover:text-primary/80 inline-flex items-center gap-1.5 text-xs font-semibold underline-offset-4 hover:underline"
+            className="text-primary hover:text-primary/80 inline-flex max-w-24 items-center gap-1.5 text-xs font-semibold whitespace-normal underline-offset-4 hover:underline"
           >
             <span>{tActions("openDemo")}</span>
             <ExternalLink className="size-3.5 shrink-0" />

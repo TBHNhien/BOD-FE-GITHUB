@@ -24,6 +24,7 @@ export const ProductCreateView = () => {
   const tCommon = useTranslations("common");
 
   const ownersQuery = useQuery(productQueries.owners());
+  const industriesQuery = useQuery(productQueries.industries());
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -42,7 +43,10 @@ export const ProductCreateView = () => {
 
   const handleAutofill = () => {
     const ownerIds = (ownersQuery.data?.items ?? []).map((u) => u.id);
-    form.reset(buildProductAutofillValues(ownerIds), { keepDefaultValues: false });
+    const industryIds = (industriesQuery.data ?? [])
+      .filter((industry) => industry.isActive)
+      .map((industry) => industry.id);
+    form.reset(buildProductAutofillValues(ownerIds, industryIds), { keepDefaultValues: false });
   };
 
   return (

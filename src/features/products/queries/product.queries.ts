@@ -1,6 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
-import { getProductById, getProductOwnerOptions, getProducts } from "../services/product.service";
+import {
+  getIndustryOptions,
+  getProductById,
+  getProductOwnerOptions,
+  getProducts,
+} from "../services/product.service";
 import type { ProductFilterParams } from "../types/product.type";
 
 export const productKeys = {
@@ -10,6 +15,7 @@ export const productKeys = {
   details: () => [...productKeys.all, "detail"] as const,
   detail: (id: string) => [...productKeys.details(), id] as const,
   owners: () => [...productKeys.all, "owners"] as const,
+  industries: () => ["industries"] as const,
 };
 
 export const productQueries = {
@@ -29,6 +35,13 @@ export const productQueries = {
     queryOptions({
       queryKey: productKeys.owners(),
       queryFn: async ({ signal }) => unwrapApiResult(await getProductOwnerOptions({ signal })),
+      staleTime: 5 * 60 * 1000,
+    }),
+
+  industries: () =>
+    queryOptions({
+      queryKey: productKeys.industries(),
+      queryFn: async ({ signal }) => unwrapApiResult(await getIndustryOptions({ signal })),
       staleTime: 5 * 60 * 1000,
     }),
 };

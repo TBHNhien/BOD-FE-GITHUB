@@ -11,6 +11,7 @@ import {
   type KnownProductStatus,
 } from "../constants/product.constants";
 import type { ProductOwnerOption, ProductRecord } from "../types/product.type";
+import { ProductIndustryBadges } from "./ProductIndustryBadges";
 
 const isKnownStatus = (val: string): val is KnownProductStatus =>
   (PRODUCT_STATUS_PRESETS as readonly string[]).includes(val);
@@ -105,6 +106,8 @@ export const ProductCardGrid = ({
                   className="text-muted-foreground mt-3 text-xs leading-relaxed"
                 />
               )}
+
+              <ProductIndustryBadges industries={prd.industries} className="mt-3" />
             </div>
 
             <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs tabular-nums">

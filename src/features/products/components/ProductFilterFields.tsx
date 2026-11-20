@@ -6,19 +6,30 @@ import {
   PRODUCT_PRICING_MODEL_PRESETS,
   PRODUCT_STATUS_PRESETS,
 } from "../constants/product.constants";
-import type { ProductFilterDraft, ProductOwnerOptionsResult } from "../types/product.type";
+import type {
+  IndustryOption,
+  ProductFilterDraft,
+  ProductOwnerOptionsResult,
+} from "../types/product.type";
 
 interface ProductFilterFieldsProps {
   values: ProductFilterDraft;
   ownersData?: ProductOwnerOptionsResult;
+  industryOptions: readonly IndustryOption[];
   onChange: (next: ProductFilterDraft) => void;
 }
 
-export const ProductFilterFields = ({ values, ownersData, onChange }: ProductFilterFieldsProps) => {
+export const ProductFilterFields = ({
+  values,
+  ownersData,
+  industryOptions,
+  onChange,
+}: ProductFilterFieldsProps) => {
   const tFilters = useTranslations("products.filters");
   const tStatus = useTranslations("products.status");
   const tPricing = useTranslations("products.pricing");
   const tCommon = useTranslations("common");
+  const tHints = useTranslations("products.hints");
 
   const statusOptions = PRODUCT_STATUS_PRESETS.map((status) => ({
     value: status,
@@ -33,6 +44,11 @@ export const ProductFilterFields = ({ values, ownersData, onChange }: ProductFil
   const ownerOptions = (ownersData?.items ?? []).map((owner) => ({
     value: String(owner.id),
     label: owner.email ? `${owner.fullName} (${owner.email})` : owner.fullName,
+  }));
+
+  const industrySelectOptions = industryOptions.map((industry) => ({
+    value: String(industry.id),
+    label: industry.isActive ? industry.name : `${industry.name} (${tHints("industryInactive")})`,
   }));
 
   const canSelectOwner = Boolean(ownersData?.canListUsers && ownerOptions.length > 0);
@@ -54,6 +70,15 @@ export const ProductFilterFields = ({ values, ownersData, onChange }: ProductFil
         onChange={(pricingModel) => onChange({ ...values, pricingModel })}
         options={pricingOptions}
         placeholder={tFilters("pricingModel")}
+        allLabel={tCommon("all")}
+      />
+
+      <FilterSelect
+        label={tFilters("industryId")}
+        value={values.industryId}
+        onChange={(industryId) => onChange({ ...values, industryId })}
+        options={industrySelectOptions}
+        placeholder={tFilters("industryId")}
         allLabel={tCommon("all")}
       />
 
