@@ -11,10 +11,8 @@ import {
   FilterDrawer,
   FilterToolbar,
   Page,
-  SectionTabs,
   TableSkeleton,
 } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { IndustryCardList } from "../components/IndustryCardList";
 import { IndustryFilterFields } from "../components/IndustryFilterFields";
 import { IndustryFormDrawer } from "../components/IndustryFormDrawer";
@@ -23,7 +21,6 @@ import { useIndustryListController } from "../hooks/useIndustryListController";
 /** Danh mục lĩnh vực dùng chung cho Dự án và Sản phẩm — đặt trong mục Dự án. */
 export const IndustryListView = () => {
   const t = useTranslations("industries");
-  const tProjects = useTranslations("projects");
 
   const {
     params,
@@ -56,19 +53,8 @@ export const IndustryListView = () => {
   );
 
   return (
-    <Page
-      title={t("title")}
-      subtitle={t("subtitle")}
-      breadcrumb={[{ label: tProjects("title"), href: PATHS.PROJECTS.ROOT }, { label: t("title") }]}
-      actions={createButton}
-    >
+    <Page title={t("title")} subtitle={t("subtitle")} actions={createButton}>
       <div className="space-y-4">
-        <SectionTabs
-          items={[
-            { href: PATHS.PROJECTS.ROOT, label: t("tabs.projects") },
-            { href: PATHS.PROJECTS.INDUSTRIES, label: t("tabs.industries") },
-          ]}
-        />
         <DataListView
           loading={query.isLoading}
           error={query.error}

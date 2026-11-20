@@ -2,34 +2,30 @@
 
 import { useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useFieldArray, useForm, useWatch } from "react-hook-form";
-import type { PartnerListItem } from "@/features/partners";
 import { AppButton, InputField, SelectField, type SelectOption } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import type { ApiResponse } from "@/shared/types/api.type";
+import { isPartnerRelation, PARTNER_RELATION_LIST } from "../../constants/partner.constants";
 import {
-  isPartnerRelation,
-  PROJECT_PARTNER_RELATION_LIST,
-} from "../../constants/project.constants";
-import { projectKeys } from "../../queries/project.queries";
-import {
-  projectPartnerLinksSchema,
-  type ProjectPartnerLinksFormValues,
-} from "../../schemas/project-partner-links.schema";
-import { replaceProjectPartners } from "../../services/project.service";
-import type { ProjectPartnerLink } from "../../types/project.type";
-import { ProjectPartnerPicker } from "./ProjectPartnerPicker";
+  partnerLinksSchema,
+  type PartnerLinksFormValues,
+} from "../../schemas/partner-links.schema";
+import type { PartnerLink, PartnerLinkWriteItem, PartnerListItem } from "../../types/partner.type";
+import { PartnerPicker } from "./PartnerPicker";
 
-interface ProjectPartnerLinksEditorProps {
-  projectId: string;
-  links: readonly ProjectPartnerLink[];
+export interface PartnerLinksEditorProps {
+  links: readonly PartnerLink[];
   canSearchPartners: boolean;
+  /** Gọi PUT của bản ghi chủ (Dự án/Sản phẩm). PUT thay toàn bộ — `[]` gỡ hết. */
+  save: (items: PartnerLinkWriteItem[]) => Promise<ApiResponse<null>>;
+  onSaved: () => Promise<void> | void;
   onClose: () => void;
 }
 
-const toFormValues = (links: readonly ProjectPartnerLink[]): ProjectPartnerLinksFormValues => ({
+const toFormValues = (links: readonly PartnerLink[]): PartnerLinksFormValues => ({
   items: links.map((link) => ({
     partnerId: link.partnerId,
     partnerCode: link.partnerCode,
@@ -39,34 +35,34 @@ const toFormValues = (links: readonly ProjectPartnerLink[]): ProjectPartnerLinks
   })),
 });
 
-/** PUT thay toàn bộ danh sách — gửi `items: []` khi gỡ hết. */
-const toWriteItems = (values: ProjectPartnerLinksFormValues) =>
+const toWriteItems = (values: PartnerLinksFormValues): PartnerLinkWriteItem[] =>
   values.items.map((item) => ({
     partnerId: item.partnerId,
     relationType: item.relationType.trim(),
     notes: item.notes.trim() || null,
   }));
 
-export const ProjectPartnerLinksEditor = ({
-  projectId,
+/** Thêm/gỡ đối tác, chọn vai trò và ghi chú; dùng chung cho Dự án và Sản phẩm. */
+export const PartnerLinksEditor = ({
   links,
   canSearchPartners,
+  save,
+  onSaved,
   onClose,
-}: ProjectPartnerLinksEditorProps) => {
-  const t = useTranslations("projects.links");
-  const tRelations = useTranslations("projects.partnerRelations");
+}: PartnerLinksEditorProps) => {
+  const t = useTranslations("partners.links");
+  const tRelations = useTranslations("partners.relations");
   const tCommon = useTranslations("common");
-  const queryClient = useQueryClient();
 
-  const form = useForm<ProjectPartnerLinksFormValues>({
-    resolver: zodResolver(projectPartnerLinksSchema),
+  const form = useForm<PartnerLinksFormValues>({
+    resolver: zodResolver(partnerLinksSchema),
     defaultValues: toFormValues(links),
   });
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
   const watchedItems = useWatch({ control: form.control, name: "items" });
 
   const relationOptions = useMemo<SelectOption[]>(() => {
-    const options: SelectOption[] = PROJECT_PARTNER_RELATION_LIST.map((value) => ({
+    const options: SelectOption[] = PARTNER_RELATION_LIST.map((value) => ({
       value,
       label: tRelations(value),
     }));
@@ -79,10 +75,10 @@ export const ProjectPartnerLinksEditor = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => replaceProjectPartners(projectId, toWriteItems(values)),
-    successMessage: t("savedPartners"),
+    action: (values) => save(toWriteItems(values)),
+    successMessage: t("saved"),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true });
+      await onSaved();
       onClose();
     },
   });
@@ -102,6 +98,7 @@ export const ProjectPartnerLinksEditor = ({
       <form
         onSubmit={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           submitForm();
         }}
         className="mt-2 space-y-4"
@@ -124,13 +121,13 @@ export const ProjectPartnerLinksEditor = ({
                     {field.partnerName}
                   </p>
                 </div>
-                <SelectField<ProjectPartnerLinksFormValues>
+                <SelectField<PartnerLinksFormValues>
                   name={`items.${index}.relationType`}
                   label={t("relation")}
                   options={relationOptions}
                   required
                 />
-                <InputField<ProjectPartnerLinksFormValues>
+                <InputField<PartnerLinksFormValues>
                   name={`items.${index}.notes`}
                   label={t("notes")}
                   placeholder={t("notesPlaceholder")}
@@ -154,7 +151,7 @@ export const ProjectPartnerLinksEditor = ({
 
         <div className="border-border/70 border-t pt-4">
           {canSearchPartners ? (
-            <ProjectPartnerPicker onPick={handlePick} disabled={isPending} />
+            <PartnerPicker onPick={handlePick} disabled={isPending} />
           ) : (
             <p className="text-muted-foreground text-xs">{t("noPartnerPermission")}</p>
           )}

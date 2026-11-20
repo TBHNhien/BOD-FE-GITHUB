@@ -13,7 +13,7 @@ const linkSchema = z.object({
 });
 
 /** BE từ chối cặp (đối tác, vai trò) trùng — chặn trước ở form để báo lỗi đúng dòng. */
-export const projectPartnerLinksSchema = z
+export const partnerLinksSchema = z
   .object({ items: z.array(linkSchema) })
   .superRefine((value, ctx) => {
     const seen = new Set<string>();
@@ -23,11 +23,11 @@ export const projectPartnerLinksSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["items", index, "relationType"],
-          message: "Đối tác này đã được gắn với vai trò này trong dự án.",
+          message: "Đối tác này đã được gắn với vai trò này.",
         });
       }
       seen.add(key);
     });
   });
 
-export type ProjectPartnerLinksFormValues = z.infer<typeof projectPartnerLinksSchema>;
+export type PartnerLinksFormValues = z.infer<typeof partnerLinksSchema>;

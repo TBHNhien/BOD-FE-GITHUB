@@ -7,7 +7,6 @@ export const PATHS = {
     ROOT: "/projects",
     CREATE: "/projects/create",
     DETAIL: (id: string | number) => `/projects/${id}`,
-    INDUSTRIES: "/projects/industries",
   },
   PRODUCTS: {
     ROOT: "/products",
@@ -24,6 +23,9 @@ export const PATHS = {
   },
   /** Đường dẫn cũ của menu "AI Agent" — chuyển hướng sang `AI.AGENTS`. */
   LEGACY_AI_AGENTS: "/ai-agents",
+  INDUSTRIES: {
+    ROOT: "/industries",
+  },
   PARTNERS: {
     ROOT: "/partners",
     CREATE: "/partners/create",

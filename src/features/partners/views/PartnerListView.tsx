@@ -36,7 +36,6 @@ export const PartnerListView = () => {
     draft,
     setDraft,
     hasActiveDraft,
-    applyInlineFilter,
     openFilterDrawer,
     applyFilterDraft,
     clearFilterDraft,
@@ -66,14 +65,8 @@ export const PartnerListView = () => {
         toolbar={
           <FilterToolbar
             searchValue={params.q}
+            searchPlaceholder={tPartners("searchPlaceholder")}
             onSearchChange={(q) => void setParams({ q, page: 1 })}
-            inlineFilters={
-              <PartnerFilterFields
-                layout="inline"
-                values={{ partnerType: params.partnerType, status: params.status }}
-                onChange={applyInlineFilter}
-              />
-            }
             activeFilterCount={activeFilterCount}
             onOpenFilter={openFilterDrawer}
           />
@@ -113,7 +106,6 @@ export const PartnerListView = () => {
         onApply={applyFilterDraft}
       >
         <PartnerFilterFields
-          layout="stacked"
           values={draft}
           onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
         />

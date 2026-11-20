@@ -1,5 +1,6 @@
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
+import type { PartnerLinkWriteItem } from "@/features/partners";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
   IndustryOption,
@@ -21,6 +22,10 @@ export const createProduct = (payload: ProductUpsertPayload) =>
 
 export const updateProduct = (id: string | number, payload: ProductUpsertPayload) =>
   callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), payload, "put");
+
+/** PUT thay toàn bộ liên kết đối tác của sản phẩm — `[]` gỡ hết. Không đi kèm PUT sản phẩm. */
+export const replaceProductPartners = (id: string | number, items: PartnerLinkWriteItem[]) =>
+  callApi<null>(ApiRouters.PRODUCTS.PARTNERS(id), { items }, "put");
 
 export const deleteProduct = (id: string | number) =>
   callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), undefined, "delete");

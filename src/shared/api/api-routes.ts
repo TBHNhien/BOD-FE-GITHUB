@@ -31,6 +31,7 @@ export const ApiRouters = {
   PRODUCTS: {
     ROOT: "/api/products",
     DETAIL: (id: string | number) => `/api/products/${id}`,
+    PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
@@ -77,6 +78,7 @@ export const BackendApiPaths = {
   PRODUCTS: {
     ROOT: "/api/products",
     DETAIL: (id: string | number) => `/api/products/${id}`,
+    PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
   },
   INDUSTRIES: {
     ROOT: "/api/industries",

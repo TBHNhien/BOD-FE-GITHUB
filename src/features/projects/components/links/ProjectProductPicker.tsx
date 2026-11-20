@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import type { ProductRecord } from "@/features/products";
+import { LinkOptionPicker } from "@/shared/components";
 import { flattenPages, projectQueries } from "../../queries/project.queries";
-import { LinkOptionPicker } from "./LinkOptionPicker";
 
 interface ProjectProductPickerProps {
   onPick: (product: ProductRecord) => void;

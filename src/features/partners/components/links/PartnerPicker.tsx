@@ -3,21 +3,26 @@
 import { useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import type { PartnerListItem } from "@/features/partners";
-import { flattenPages, projectQueries } from "../../queries/project.queries";
-import { LinkOptionPicker } from "./LinkOptionPicker";
+import { LinkOptionPicker } from "@/shared/components";
+import { partnerQueries } from "../../queries/partner.queries";
+import type { PartnerListItem } from "../../types/partner.type";
 
-interface ProjectPartnerPickerProps {
+interface PartnerPickerProps {
   onPick: (partner: PartnerListItem) => void;
   disabled?: boolean;
 }
 
 /** Tìm đối tác từ `GET /api/partners` (tìm bằng `q`, sắp theo tên, tải tiếp theo trang). */
-export const ProjectPartnerPicker = ({ onPick, disabled }: ProjectPartnerPickerProps) => {
-  const t = useTranslations("projects.links");
+export const PartnerPicker = ({ onPick, disabled }: PartnerPickerProps) => {
+  const t = useTranslations("partners.links");
   const [keyword, setKeyword] = useState("");
-  const query = useInfiniteQuery(projectQueries.partnerOptions(keyword));
-  const partners = flattenPages(query.data?.pages);
+  const query = useInfiniteQuery(partnerQueries.options(keyword));
+  // Dữ liệu có thể dịch trang giữa hai lần tải — bỏ đối tác trùng id.
+  const partners = [
+    ...new Map(
+      (query.data?.pages ?? []).flatMap((page) => page.items).map((item) => [item.id, item]),
+    ).values(),
+  ];
 
   return (
     <LinkOptionPicker

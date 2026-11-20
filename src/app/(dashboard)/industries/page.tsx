@@ -4,7 +4,7 @@ import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
-export default function ProjectIndustriesPage() {
+export default function IndustriesPage() {
   const fallback = <PageLoading variant="table" withHeader />;
 
   return (

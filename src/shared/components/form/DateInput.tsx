@@ -194,7 +194,7 @@ export const DateInput = ({
               <AppButton
                 type="button"
                 size="sm"
-                variant="ghost"
+                variant="outline"
                 disabled={!isWithin(today, minDate, maxDate)}
                 onClick={() => {
                   choose(today);
@@ -206,13 +206,12 @@ export const DateInput = ({
               <AppButton
                 type="button"
                 size="sm"
-                variant="ghost"
+                variant="outline"
                 disabled={!value}
                 onClick={() => {
                   choose("");
                   setOpen(false);
                 }}
-                className="text-muted-foreground"
               >
                 {t("clearDate")}
               </AppButton>

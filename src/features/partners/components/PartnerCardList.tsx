@@ -9,6 +9,7 @@ import {
   resolvePartnerTypeLabel,
 } from "../configs/partner.columns";
 import type { PartnerListItem } from "../types/partner.type";
+import { PartnerUsageSummary } from "./PartnerUsageSummary";
 
 interface PartnerCardListProps {
   items: PartnerListItem[];
@@ -64,6 +65,8 @@ export const PartnerCardList = ({
               />
             </div>
           </div>
+
+          <PartnerUsageSummary partner={partner} className="mt-3 max-w-none" />
 
           <div className="border-border text-muted-foreground mt-3 space-y-1.5 border-t pt-3 text-xs">
             <p className="inline-flex items-center gap-1.5">

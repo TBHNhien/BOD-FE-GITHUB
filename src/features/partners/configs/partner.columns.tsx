@@ -16,6 +16,7 @@ import {
   type PartnerSortBy,
   type SortDirection,
 } from "../constants/partner.constants";
+import { PartnerUsageSummary } from "../components/PartnerUsageSummary";
 import type { PartnerListItem } from "../types/partner.type";
 
 const columnHelper = createColumnHelper<SharedTableFeatures, PartnerListItem>();
@@ -40,7 +41,13 @@ export const resolvePartnerStatusLabel = (value: string, t: PartnerStatusTransla
   isKnownPartnerStatus(value) ? t(value) : value;
 
 type FieldKey =
-  "partnerCol" | "typeShort" | "contactCol" | "createdShort" | "updatedShort" | "statusShort";
+  | "partnerCol"
+  | "typeShort"
+  | "usageCol"
+  | "contactCol"
+  | "createdShort"
+  | "updatedShort"
+  | "statusShort";
 
 interface BuildPartnerColumnsOptions {
   tFields: (key: FieldKey) => string;
@@ -78,7 +85,7 @@ export const buildPartnerColumns = ({
     columnHelper.accessor("name", {
       header: sortHeader("name", tFields("partnerCol")),
       cell: ({ row }) => (
-        <div className="max-w-72 min-w-48 space-y-0.5 whitespace-normal">
+        <div className="max-w-48 min-w-40 space-y-0.5 whitespace-normal">
           <div className="text-primary font-mono text-xs font-semibold">{row.original.code}</div>
           <div className="text-foreground font-semibold">{row.original.name}</div>
           {Boolean(row.original.address) && (
@@ -94,10 +101,15 @@ export const buildPartnerColumns = ({
     columnHelper.accessor("partnerType", {
       header: () => tFields("typeShort"),
       cell: ({ getValue }) => (
-        <span className="text-foreground block max-w-40 font-medium whitespace-normal">
+        <span className="text-foreground block font-medium whitespace-nowrap">
           {resolvePartnerTypeLabel(getValue(), tType)}
         </span>
       ),
+    }),
+    columnHelper.display({
+      id: "usage",
+      header: () => tFields("usageCol"),
+      cell: ({ row }) => <PartnerUsageSummary partner={row.original} />,
     }),
     columnHelper.accessor("contactName", {
       header: () => tFields("contactCol"),
@@ -105,7 +117,7 @@ export const buildPartnerColumns = ({
         const { contactName, email, phone } = row.original;
         if (!contactName && !email && !phone) return <EmptyCell />;
         return (
-          <div className="max-w-48 min-w-36 space-y-0.5 whitespace-normal">
+          <div className="max-w-44 min-w-36 space-y-0.5 whitespace-normal">
             {Boolean(contactName) && (
               <div className="text-foreground font-medium">{contactName}</div>
             )}

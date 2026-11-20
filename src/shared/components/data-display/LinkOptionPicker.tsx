@@ -3,7 +3,10 @@
 import { Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isForbiddenError } from "@/shared/api/errors";
-import { AppButton, AppSearchInput, LoadMoreButton, Skeleton } from "@/shared/components";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { AppButton } from "./AppButton";
+import { AppSearchInput } from "./AppSearchInput";
+import { LoadMoreButton } from "./LoadMoreButton";
 
 export interface LinkOption {
   id: number;
@@ -30,7 +33,7 @@ export interface LinkOptionPickerProps {
   disabled?: boolean;
 }
 
-/** Danh sách chọn có tìm kiếm và "Xem thêm" để gắn sản phẩm/đối tác vào dự án. */
+/** Danh sách chọn có tìm kiếm và "Xem thêm" để gắn sản phẩm/đối tác vào một bản ghi. */
 export const LinkOptionPicker = ({
   title,
   placeholder,
@@ -50,7 +53,6 @@ export const LinkOptionPicker = ({
   disabled,
 }: LinkOptionPickerProps) => {
   const tCommon = useTranslations("common");
-  const tLinks = useTranslations("projects.links");
   const hasInitialError = Boolean(error) && options.length === 0;
 
   return (
@@ -68,7 +70,7 @@ export const LinkOptionPicker = ({
       )}
       {hasInitialError && !isForbiddenError(error) && (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-destructive text-xs font-medium">{tLinks("optionsLoadError")}</p>
+          <p className="text-destructive text-xs font-medium">{tCommon("optionsLoadError")}</p>
           <AppButton
             type="button"
             size="sm"
@@ -99,7 +101,7 @@ export const LinkOptionPicker = ({
                 leftIcon={<Plus className="size-3.5" />}
                 onClick={() => onPick(option.id)}
               >
-                {tLinks("add")}
+                {tCommon("add")}
               </AppButton>
             </li>
           ))}
