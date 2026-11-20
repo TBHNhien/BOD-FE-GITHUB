@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getLatestProjectFinance,
@@ -9,8 +9,11 @@ import {
   getProjects,
   getProjectStatusCounts,
   searchPartnerOptions,
+  searchProductOptions,
 } from "../services/project.service";
 import type { ProjectCountQuery, ProjectListQuery } from "../types/project.type";
+
+export const HISTORY_PAGE_SIZE = 10;
 
 export const projectKeys = {
   all: ["projects"] as const,
@@ -24,6 +27,37 @@ export const projectKeys = {
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
   partnerOptions: (q: string) => [...projectKeys.all, "partner-options", q] as const,
+  productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
+};
+
+interface PageMeta {
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages?: number;
+}
+
+/** Trang kế tiếp khi `page < totalPages` (BE `size` đã được BFF đổi thành `pageSize`). */
+const nextPageOf = (last: PageMeta): number | undefined => {
+  const totalPages =
+    last.totalPages ?? (last.pageSize > 0 ? Math.ceil(last.total / last.pageSize) : 0);
+  return last.page < totalPages ? last.page + 1 : undefined;
+};
+
+/** Gộp các trang đã tải, bỏ dòng trùng `id` khi dữ liệu dịch trang giữa hai lần gọi. */
+export const flattenPages = <T extends { id: number }>(
+  pages: readonly { items: readonly T[] }[] | undefined,
+): T[] => {
+  const seen = new Set<number>();
+  const rows: T[] = [];
+  for (const page of pages ?? []) {
+    for (const item of page.items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      rows.push(item);
+    }
+  }
+  return rows;
 };
 
 export const projectQueries = {
@@ -50,10 +84,18 @@ export const projectQueries = {
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectById(id, { signal })),
     }),
   finances: (id: string) =>
-    queryOptions({
+    infiniteQueryOptions({
       queryKey: projectKeys.finances(id),
-      queryFn: async ({ signal }) =>
-        unwrapApiResult(await getProjectFinances(id, { page: 1, pageSize: 10 }, { signal })),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getProjectFinances(
+            id,
+            { page: pageParam, pageSize: HISTORY_PAGE_SIZE },
+            { signal },
+          ),
+        ),
+      getNextPageParam: nextPageOf,
     }),
   financeLatest: (id: string) =>
     queryOptions({
@@ -61,15 +103,35 @@ export const projectQueries = {
       queryFn: async ({ signal }) => unwrapApiResult(await getLatestProjectFinance(id, { signal })),
     }),
   progress: (id: string) =>
-    queryOptions({
+    infiniteQueryOptions({
       queryKey: projectKeys.progress(id),
-      queryFn: async ({ signal }) =>
-        unwrapApiResult(await getProgressReports(id, { page: 1, pageSize: 10 }, { signal })),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getProgressReports(
+            id,
+            { page: pageParam, pageSize: HISTORY_PAGE_SIZE },
+            { signal },
+          ),
+        ),
+      getNextPageParam: nextPageOf,
     }),
   partnerOptions: (q: string) =>
-    queryOptions({
+    infiniteQueryOptions({
       queryKey: projectKeys.partnerOptions(q),
-      queryFn: async ({ signal }) => unwrapApiResult(await searchPartnerOptions(q, { signal })),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(await searchPartnerOptions(q, pageParam, { signal })),
+      getNextPageParam: nextPageOf,
+      staleTime: 30_000,
+    }),
+  productOptions: (search: string) =>
+    infiniteQueryOptions({
+      queryKey: projectKeys.productOptions(search),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(await searchProductOptions(search, pageParam, { signal })),
+      getNextPageParam: nextPageOf,
       staleTime: 30_000,
     }),
 };

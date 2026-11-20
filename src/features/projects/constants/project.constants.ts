@@ -105,3 +105,20 @@ export const PROJECT_PARTNER_RELATION_LIST: readonly ProjectPartnerRelation[] =
 
 export const isPartnerRelation = (value: string): value is ProjectPartnerRelation =>
   (PROJECT_PARTNER_RELATION_LIST as readonly string[]).includes(value);
+
+/** Gợi ý vai trò sản phẩm trong dự án (`relationType`). BE nhận chuỗi tự do, phân biệt hoa thường. */
+export const PROJECT_PRODUCT_RELATION = {
+  DEVELOPMENT: "DEVELOPMENT",
+  IMPLEMENTATION: "IMPLEMENTATION",
+  INTEGRATION: "INTEGRATION",
+  MAINTENANCE: "MAINTENANCE",
+} as const;
+
+export type ProjectProductRelation =
+  (typeof PROJECT_PRODUCT_RELATION)[keyof typeof PROJECT_PRODUCT_RELATION];
+
+export const PROJECT_PRODUCT_RELATION_LIST: readonly ProjectProductRelation[] =
+  Object.values(PROJECT_PRODUCT_RELATION);
+
+export const isProductRelation = (value: string): value is ProjectProductRelation =>
+  (PROJECT_PRODUCT_RELATION_LIST as readonly string[]).includes(value);

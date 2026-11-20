@@ -96,7 +96,7 @@ export const ProductFilterFields = ({
           label={tFilters("ownerUserId")}
           type="number"
           min={1}
-          step="1"
+          grouping={false}
           placeholder={tFilters("ownerIdPlaceholder")}
           value={values.ownerUserId}
           onChange={(ownerUserId) => onChange({ ...values, ownerUserId })}

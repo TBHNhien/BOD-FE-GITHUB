@@ -66,3 +66,16 @@ export const formatVndCurrency = (amount: number | null | undefined): string => 
   if (abs >= MILLION) return `${viDecimalFormatter.format(amount / MILLION)} triệu`;
   return `${viNumberFormatter.format(amount)} đ`;
 };
+
+const viReadableFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+
+/** Chuỗi VND chuẩn → cách đọc nhanh "20,35 tỷ đồng" / "512 triệu đồng". Dưới 1 triệu trả null. */
+export const formatVndReadable = (canonical: string | null | undefined): string | null => {
+  const value = Number(canonical);
+  if (!canonical || !Number.isFinite(value)) return null;
+  const abs = Math.abs(value);
+  const sign = value < 0 ? "−" : "";
+  if (abs >= BILLION) return `${sign}${viReadableFormatter.format(abs / BILLION)} tỷ đồng`;
+  if (abs >= MILLION) return `${sign}${viReadableFormatter.format(abs / MILLION)} triệu đồng`;
+  return null;
+};

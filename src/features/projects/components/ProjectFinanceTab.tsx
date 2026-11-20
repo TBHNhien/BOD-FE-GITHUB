@@ -1,30 +1,38 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
-import { AppButton, EmptyState, FormSection, MoneyField, TextareaField } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
-import { formatDisplayDate } from "@/shared/utils/date.utils";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
-  formatBillionVnd,
-  formatDecimal,
-  formatSignedBillionVnd,
-} from "@/shared/utils/format.utils";
-import { vndStringToBillion } from "@/shared/utils/vnd-money";
+  AppButton,
+  EmptyState,
+  ErrorState,
+  FormSection,
+  InputField,
+  LoadMoreButton,
+  MoneyField,
+  Skeleton,
+  TextareaField,
+} from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { projectKeys, projectQueries } from "../queries/project.queries";
+import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
+import { formatDecimal } from "@/shared/utils/format.utils";
+import { vndStringToBillion } from "@/shared/utils/vnd-money";
+import { flattenPages, projectKeys, projectQueries } from "../queries/project.queries";
 import {
   FINANCE_FORM_DEFAULTS,
   financeSchema,
+  toFinanceFormValues,
   toFinanceWrite,
   type FinanceFormValues,
 } from "../schemas/project.schema";
 import { createProjectFinance } from "../services/project.service";
-import type { ProjectDetail } from "../types/project.type";
+import type { ProjectDetail, ProjectFinanceSnapshot } from "../types/project.type";
 import { EM_DASH, getPnlToneClass, readProjectFigures } from "../utils/project.metrics";
+import { DEFAULT_CURRENCY, formatProjectMoney } from "../utils/project.money";
 
 const FinanceStatCard = ({
   label,
@@ -64,6 +72,209 @@ const FinanceStatCard = ({
   </div>
 );
 
+const toneOfRaw = (raw: string | null): string => getPnlToneClass(vndStringToBillion(raw));
+
+const SnapshotFigure = ({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) => (
+  <div className="min-w-0">
+    <dt className="text-muted-foreground text-xs font-medium">{label}</dt>
+    <dd className={cn("text-foreground text-sm font-semibold tabular-nums", className)}>{value}</dd>
+  </div>
+);
+
+const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
+  const t = useTranslations("projects.financeSummary");
+  const money = (raw: string | null, signed = false) =>
+    formatProjectMoney(raw, item.currency, { signed }) ?? EM_DASH;
+
+  return (
+    <li className="space-y-3 py-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-foreground text-sm font-semibold tabular-nums">
+          {formatDisplayDateTime(item.recordedAt)}
+        </p>
+        <p className="text-muted-foreground text-xs">
+          {t("recordedBy", { name: item.createdByName || t("unknownAuthor") })}
+        </p>
+      </div>
+      <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+        <SnapshotFigure label={t("contractRevenue")} value={money(item.contractRevenue)} />
+        <SnapshotFigure label={t("cost")} value={money(item.budgetCost)} />
+        <SnapshotFigure label={t("actualShort")} value={money(item.actualCostCumulative)} />
+        <SnapshotFigure
+          label={t("usage")}
+          value={
+            item.budgetUsagePercent === null
+              ? t("usageUnknown")
+              : `${formatDecimal(item.budgetUsagePercent)}%`
+          }
+        />
+        <SnapshotFigure
+          label={t("plannedPnl")}
+          value={money(item.plannedPnL, true)}
+          className={toneOfRaw(item.plannedPnL)}
+        />
+        <SnapshotFigure
+          label={t("forecastPnl")}
+          value={item.forecastPnL === null ? t("noForecast") : money(item.forecastPnL, true)}
+          className={
+            item.forecastPnL === null ? "text-muted-foreground" : toneOfRaw(item.forecastPnL)
+          }
+        />
+        <SnapshotFigure label={t("currency")} value={item.currency} />
+      </dl>
+      <p className="text-muted-foreground text-xs">
+        <span className="text-foreground font-medium">{t("notes")}: </span>
+        {item.notes || EM_DASH}
+      </p>
+    </li>
+  );
+};
+
+const FinanceHistory = ({ projectId }: { projectId: string }) => {
+  const t = useTranslations("projects.financeSummary");
+  const history = useInfiniteQuery(projectQueries.finances(projectId));
+  const rows = flattenPages(history.data?.pages);
+
+  return (
+    <section className="border-border bg-card rounded-2xl border px-5 py-4 shadow-2xs">
+      <h3 className="text-foreground text-base font-semibold">{t("historyTitle")}</h3>
+      {history.isPending && <Skeleton className="mt-3 h-24 w-full rounded-xl" />}
+      {history.isError && rows.length === 0 && (
+        <div className="mt-3">
+          <ErrorState error={history.error} onRetry={() => void history.refetch()} />
+        </div>
+      )}
+      {history.isSuccess && rows.length === 0 && (
+        <p className="text-muted-foreground py-3 text-sm">{t("historyEmpty")}</p>
+      )}
+      {rows.length > 0 && (
+        <ul className="divide-border mt-1 divide-y">
+          {rows.map((item) => (
+            <SnapshotRow key={item.id} item={item} />
+          ))}
+        </ul>
+      )}
+      {rows.length > 0 && (
+        <LoadMoreButton
+          hasMore={history.hasNextPage}
+          isLoading={history.isFetchingNextPage}
+          isError={history.isFetchNextPageError}
+          onLoadMore={() => void history.fetchNextPage()}
+        />
+      )}
+    </section>
+  );
+};
+
+const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
+  const t = useTranslations("projects.financeSummary");
+  const tProjects = useTranslations("projects");
+  const queryClient = useQueryClient();
+  const latest = useQuery(projectQueries.financeLatest(projectId));
+
+  const form = useForm<FinanceFormValues>({
+    resolver: zodResolver(financeSchema),
+    defaultValues: FINANCE_FORM_DEFAULTS,
+  });
+  const currency = useWatch({ control: form.control, name: "currency" }) || DEFAULT_CURRENCY;
+
+  useEffect(() => {
+    if (latest.isSuccess) {
+      form.reset(toFinanceFormValues(latest.data), { keepDirtyValues: true });
+    }
+  }, [form, latest.isSuccess, latest.data]);
+
+  const { submitForm, isPending } = useFormAction({
+    form,
+    action: (values) => createProjectFinance(projectId, toFinanceWrite(values)),
+    successMessage: tProjects("financeSaved"),
+    onSuccess: async (snapshot) => {
+      form.reset(toFinanceFormValues(snapshot));
+      await Promise.all([
+        queryClient.resetQueries({ queryKey: projectKeys.finances(projectId) }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.financeLatest(projectId) }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
+      ]);
+    },
+  });
+
+  return (
+    <FormProvider {...form}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (latest.isSuccess) submitForm();
+        }}
+      >
+        <FormSection title={t("saveTitle")} description={t("saveDescription")}>
+          {latest.isPending && <Skeleton className="h-40 w-full rounded-xl" />}
+          {latest.isError && (
+            <ErrorState
+              error={latest.error}
+              title={t("latestError")}
+              onRetry={() => void latest.refetch()}
+            />
+          )}
+          {latest.isSuccess && (
+            <>
+              {latest.data === null && (
+                <p className="text-muted-foreground text-xs">{t("noSnapshotHint")}</p>
+              )}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <MoneyField<FinanceFormValues>
+                  name="contractRevenue"
+                  label={t("contractRevenue")}
+                  currency={currency}
+                  required
+                />
+                <MoneyField<FinanceFormValues>
+                  name="budgetCost"
+                  label={t("cost")}
+                  currency={currency}
+                  required
+                />
+                <MoneyField<FinanceFormValues>
+                  name="actualCostCumulative"
+                  label={t("actual")}
+                  currency={currency}
+                  required
+                />
+                <MoneyField<FinanceFormValues>
+                  name="forecastPnL"
+                  label={t("forecast")}
+                  allowNegative
+                  currency={currency}
+                  helperText={t("forecastHint")}
+                />
+                <InputField<FinanceFormValues>
+                  name="currency"
+                  label={t("currency")}
+                  maxLength={3}
+                  helperText={t("currencyHint")}
+                  required
+                />
+              </div>
+              <TextareaField<FinanceFormValues> name="notes" label={t("notes")} rows={3} />
+              <AppButton type="submit" loading={isPending}>
+                {t("save")}
+              </AppButton>
+            </>
+          )}
+        </FormSection>
+      </form>
+    </FormProvider>
+  );
+};
+
 export const ProjectFinanceTab = ({
   project,
   canUpdate,
@@ -72,67 +283,39 @@ export const ProjectFinanceTab = ({
   canUpdate: boolean;
 }) => {
   const t = useTranslations("projects.financeSummary");
-  const tProjects = useTranslations("projects");
-  const queryClient = useQueryClient();
+  const projectId = String(project.id);
   const figures = readProjectFigures(project);
-  const history = useQuery(projectQueries.finances(String(project.id)));
-  const latest = useQuery(projectQueries.financeLatest(String(project.id)));
-
-  const form = useForm<FinanceFormValues>({
-    resolver: zodResolver(financeSchema),
-    defaultValues: FINANCE_FORM_DEFAULTS,
-  });
-
-  const { submitForm, isPending } = useFormAction({
-    form,
-    action: (values) => createProjectFinance(project.id, toFinanceWrite(values)),
-    successMessage: tProjects("financeSaved"),
-    onSuccess: async () => {
-      form.reset(FINANCE_FORM_DEFAULTS);
-      await queryClient.invalidateQueries({ queryKey: projectKeys.all });
-    },
-  });
-
-  const revenue =
-    figures.revenueBillion === null ? EM_DASH : formatBillionVnd(figures.revenueBillion);
-  const budget = figures.budgetBillion === null ? EM_DASH : formatBillionVnd(figures.budgetBillion);
-  const actual = figures.actualBillion === null ? EM_DASH : formatBillionVnd(figures.actualBillion);
-  const planned =
-    figures.plannedPnlBillion === null
-      ? EM_DASH
-      : formatSignedBillionVnd(figures.plannedPnlBillion);
-  const forecast =
-    figures.forecastPnlBillion === null
-      ? EM_DASH
-      : formatSignedBillionVnd(figures.forecastPnlBillion);
-  const notesPreview = latest.data?.notes;
+  const finance = project.latestFinance;
+  const currency = finance?.currency ?? DEFAULT_CURRENCY;
+  const money = (raw: string | null | undefined, signed = false) =>
+    formatProjectMoney(raw, currency, { signed }) ?? EM_DASH;
+  const isVnd = currency === DEFAULT_CURRENCY;
 
   return (
     <div className="space-y-4">
-      {project.latestFinance === null ? (
+      {finance === null ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <FinanceStatCard
-            label={t("revenue")}
-            value={revenue}
-            notes={[t("revenueNote"), notesPreview ? notesPreview : t("currencyNote")]}
+            label={t("contractRevenue")}
+            value={money(finance.contractRevenue)}
+            notes={[isVnd ? t("currencyNote") : t("currencyRaw", { currency })]}
           />
           <FinanceStatCard
             label={t("cost")}
-            value={budget}
+            value={money(finance.budgetCost)}
             notes={[
               t("costActualNote", {
-                value: actual,
+                value: money(finance.actualCostCumulative),
                 percent:
-                  figures.budgetUsagePercent === null
-                    ? EM_DASH
-                    : formatDecimal(figures.budgetUsagePercent),
+                  finance.budgetUsagePercent === null
+                    ? t("usageUnknown")
+                    : `${formatDecimal(finance.budgetUsagePercent)}%`,
               }),
-              figures.costPerManMonthMillion === null
-                ? EM_DASH
-                : t("costPerManMonth", { value: formatDecimal(figures.costPerManMonthMillion) }),
-            ]}
+              Boolean(isVnd && figures.costPerManMonthMillion !== null) &&
+                t("costPerManMonth", { value: formatDecimal(figures.costPerManMonthMillion) }),
+            ].filter(Boolean)}
           />
           <FinanceStatCard
             label={t("timeline")}
@@ -150,86 +333,26 @@ export const ProjectFinanceTab = ({
           />
           <FinanceStatCard
             isHero
-            label={t("pnl")}
-            value={planned}
-            valueClassName={getPnlToneClass(figures.plannedPnlBillion)}
+            label={t("plannedPnl")}
+            value={money(finance.plannedPnL, true)}
+            valueClassName={toneOfRaw(finance.plannedPnL)}
             notes={[
               t("margin", {
                 value:
                   figures.marginPercent === null ? EM_DASH : formatDecimal(figures.marginPercent),
               }),
-              t("pnlForecast", { value: forecast }),
+              t("pnlForecast", {
+                value:
+                  finance.forecastPnL === null ? t("noForecast") : money(finance.forecastPnL, true),
+              }),
             ]}
           />
         </div>
       )}
 
-      <section className="border-border bg-card rounded-2xl border px-5 py-4 shadow-2xs">
-        <h3 className="text-foreground text-base font-semibold">{t("historyTitle")}</h3>
-        <div className="divide-border mt-3 divide-y">
-          {(history.data?.items ?? []).map((item) => {
-            const itemRevenue = vndStringToBillion(item.contractRevenue);
-            const itemPnl = vndStringToBillion(item.plannedPnL);
-            return (
-              <div
-                key={item.id}
-                className="flex flex-wrap items-baseline justify-between gap-3 py-3"
-              >
-                <div>
-                  <p className="text-foreground text-sm font-semibold tabular-nums">
-                    {itemRevenue === null ? EM_DASH : formatBillionVnd(itemRevenue)}
-                  </p>
-                  <p className="text-muted-foreground text-xs tabular-nums">
-                    {formatDisplayDate(item.recordedAt)}
-                  </p>
-                </div>
-                <p className={cn("text-sm font-semibold tabular-nums", getPnlToneClass(itemPnl))}>
-                  {itemPnl === null ? EM_DASH : formatSignedBillionVnd(itemPnl)}
-                </p>
-              </div>
-            );
-          })}
-          {(history.data?.items.length ?? 0) === 0 && (
-            <p className="text-muted-foreground py-3 text-sm">{t("emptyDescription")}</p>
-          )}
-        </div>
-      </section>
+      <FinanceHistory projectId={projectId} />
 
-      {canUpdate && (
-        <FormProvider {...form}>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              submitForm();
-            }}
-          >
-            <FormSection title={t("saveTitle")} description={t("saveDescription")}>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <MoneyField<FinanceFormValues>
-                  name="contractRevenue"
-                  label={t("revenue")}
-                  required
-                />
-                <MoneyField<FinanceFormValues> name="budgetCost" label={t("cost")} required />
-                <MoneyField<FinanceFormValues>
-                  name="actualCostCumulative"
-                  label={t("actual")}
-                  required
-                />
-                <MoneyField<FinanceFormValues>
-                  name="forecastPnL"
-                  label={t("forecast")}
-                  min={-9999}
-                />
-              </div>
-              <TextareaField<FinanceFormValues> name="notes" label={t("notes")} rows={3} />
-              <AppButton type="submit" loading={isPending}>
-                {t("save")}
-              </AppButton>
-            </FormSection>
-          </form>
-        </FormProvider>
-      )}
+      {canUpdate && <FinanceWriteForm projectId={projectId} />}
     </div>
   );
 };

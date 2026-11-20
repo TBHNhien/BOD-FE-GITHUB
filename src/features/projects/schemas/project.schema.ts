@@ -1,9 +1,16 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
 import { CODE_PATTERN } from "@/shared/config/input-pattern";
-import { billionToVndString } from "@/shared/utils/vnd-money";
 import { PROJECT_SCHEDULE_LIST } from "../constants/project.constants";
+import {
+  apiMoneyToInput,
+  checkMoneyInput,
+  DEFAULT_CURRENCY,
+  inputMoneyToApi,
+  type MoneyInputIssue,
+} from "../utils/project.money";
 import type {
+  LatestFinanceSummary,
   ProjectDetail,
   ProjectFinanceWritePayload,
   ProjectProgressWritePayload,
@@ -26,18 +33,19 @@ export const projectSchema = z
       .trim()
       .min(3, "Tên dự án tối thiểu 3 ký tự.")
       .max(200, "Tên dự án tối đa 200 ký tự."),
-    description: z.string().trim().max(4000, "Mô tả tối đa 4000 ký tự."),
+    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
     managerUserId: z.string(),
     industryIds: z.array(z.number().int().positive()),
     architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
-    technologyStack: z.string().trim().max(500, "Công nghệ tối đa 500 ký tự."),
-    objective: z.string().trim().max(4000, "Mục tiêu tối đa 4000 ký tự."),
-    businessValue: z.string().trim().max(4000, "Giá trị mang lại tối đa 4000 ký tự."),
+    technologyStack: z.string().trim().max(1000, "Công nghệ tối đa 1000 ký tự."),
+    objective: z.string().trim().max(2000, "Mục tiêu tối đa 2000 ký tự."),
+    businessValue: z.string().trim().max(2000, "Giá trị mang lại tối đa 2000 ký tự."),
     headcount: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
     estimatedManMonths: z.number().min(0, "Man-month không được âm."),
     startDate: z.string().min(1, "Vui lòng chọn ngày khởi động."),
     plannedEndDate: optionalDate,
     plannedAcceptanceDate: optionalDate,
+    actualEndDate: optionalDate,
     progressMethod: z
       .string()
       .trim()
@@ -75,6 +83,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   startDate: "",
   plannedEndDate: "",
   plannedAcceptanceDate: "",
+  actualEndDate: "",
   progressMethod: "MANUAL",
   delayWarningDays: 7,
   notificationEnabled: true,
@@ -95,6 +104,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   StartDate: "startDate",
   PlannedEndDate: "plannedEndDate",
   PlannedAcceptanceDate: "plannedAcceptanceDate",
+  ActualEndDate: "actualEndDate",
   "Configuration.ProgressMethod": "progressMethod",
   "Configuration.DelayWarningDays": "delayWarningDays",
   "Configuration.NotificationEnabled": "notificationEnabled",
@@ -123,6 +133,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   startDate: record.startDate ?? "",
   plannedEndDate: record.plannedEndDate ?? "",
   plannedAcceptanceDate: record.plannedAcceptanceDate ?? "",
+  actualEndDate: record.actualEndDate ?? "",
   progressMethod: record.configuration?.progressMethod || PROJECT_FORM_DEFAULTS.progressMethod,
   delayWarningDays:
     record.configuration?.delayWarningDays ?? PROJECT_FORM_DEFAULTS.delayWarningDays,
@@ -145,7 +156,7 @@ export const toProjectUpsert = (values: ProjectFormValues): ProjectUpsertPayload
   startDate: values.startDate,
   plannedEndDate: emptyToNull(values.plannedEndDate),
   plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
-  actualEndDate: null,
+  actualEndDate: emptyToNull(values.actualEndDate),
   configuration: {
     progressMethod: values.progressMethod.trim(),
     delayWarningDays: values.delayWarningDays,
@@ -153,35 +164,85 @@ export const toProjectUpsert = (values: ProjectFormValues): ProjectUpsertPayload
   },
 });
 
-export const financeSchema = z.object({
-  contractRevenue: z.number().min(0, "Doanh thu không được âm."),
-  budgetCost: z.number().min(0, "Chi phí dự toán không được âm."),
-  actualCostCumulative: z.number().min(0, "Chi phí thực tế không được âm."),
-  forecastPnL: z.number(),
-  notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
-});
+const MONEY_ISSUE_MESSAGE: Record<MoneyInputIssue, string> = {
+  invalid: "Số tiền không hợp lệ.",
+  negative: "Không được âm.",
+  precision: "Tối đa 17 chữ số phần nguyên và 2 chữ số thập phân.",
+};
+
+const REQUIRED_MONEY_FIELDS = ["contractRevenue", "budgetCost", "actualCostCumulative"] as const;
+
+export const financeSchema = z
+  .object({
+    contractRevenue: z.string().trim().min(1, "Vui lòng nhập doanh thu hợp đồng."),
+    budgetCost: z.string().trim().min(1, "Vui lòng nhập chi phí dự toán."),
+    actualCostCumulative: z.string().trim().min(1, "Vui lòng nhập chi phí thực tế lũy kế."),
+    forecastPnL: z.string().trim(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Loại tiền gồm 3 chữ cái, ví dụ VND."),
+    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+  })
+  .superRefine((values, ctx) => {
+    const fields = [
+      ...REQUIRED_MONEY_FIELDS.map((name) => ({ name, allowNegative: false })),
+      { name: "forecastPnL" as const, allowNegative: true },
+    ];
+    for (const { name, allowNegative } of fields) {
+      const input = values[name];
+      if (input.length === 0) continue;
+      const issue = checkMoneyInput(input, allowNegative);
+      if (issue)
+        ctx.addIssue({ code: "custom", message: MONEY_ISSUE_MESSAGE[issue], path: [name] });
+    }
+  });
 
 export type FinanceFormValues = z.infer<typeof financeSchema>;
 
 export const FINANCE_FORM_DEFAULTS: FinanceFormValues = {
-  contractRevenue: 0,
-  budgetCost: 0,
-  actualCostCumulative: 0,
-  forecastPnL: 0,
+  contractRevenue: "",
+  budgetCost: "",
+  actualCostCumulative: "",
+  forecastPnL: "",
+  currency: DEFAULT_CURRENCY,
   notes: "",
 };
 
+/** Điền sẵn từ snapshot mới nhất; ghi chú luôn để trống cho lần ghi mới. */
+export const toFinanceFormValues = (latest: LatestFinanceSummary | null): FinanceFormValues => {
+  if (!latest) return FINANCE_FORM_DEFAULTS;
+  const currency = latest.currency || DEFAULT_CURRENCY;
+  return {
+    contractRevenue: apiMoneyToInput(latest.contractRevenue),
+    budgetCost: apiMoneyToInput(latest.budgetCost),
+    actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
+    forecastPnL: apiMoneyToInput(latest.forecastPnL),
+    currency,
+    notes: "",
+  };
+};
+
+const toApiMoney = (input: string): string => inputMoneyToApi(input) ?? "0";
+
 export const toFinanceWrite = (values: FinanceFormValues): ProjectFinanceWritePayload => ({
-  contractRevenue: billionToVndString(values.contractRevenue),
-  budgetCost: billionToVndString(values.budgetCost),
-  actualCostCumulative: billionToVndString(values.actualCostCumulative),
-  forecastPnL: billionToVndString(values.forecastPnL),
-  currency: "VND",
+  contractRevenue: toApiMoney(values.contractRevenue),
+  budgetCost: toApiMoney(values.budgetCost),
+  actualCostCumulative: toApiMoney(values.actualCostCumulative),
+  forecastPnL: values.forecastPnL.length > 0 ? toApiMoney(values.forecastPnL) : null,
+  currency: values.currency,
   notes: emptyToNull(values.notes),
 });
 
 export const progressSchema = z.object({
-  progressPercent: z.number().min(0, "Tối thiểu 0%.").max(100, "Tối đa 100%."),
+  progressPercent: z
+    .number()
+    .min(0, "Tối thiểu 0%.")
+    .max(100, "Tối đa 100%.")
+    .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, {
+      message: "Tối đa 2 chữ số thập phân.",
+    }),
   scheduleStatus: z.enum(PROJECT_SCHEDULE_LIST, "Vui lòng chọn trạng thái tiến độ."),
   summary: z
     .string()
@@ -199,6 +260,16 @@ export const PROGRESS_FORM_DEFAULTS: ProgressFormValues = {
   summary: "",
   blockers: "",
 };
+
+/** Điền sẵn phần trăm/trạng thái hiện tại; tóm tắt và vướng mắc để trống cho báo cáo mới. */
+export const toProgressFormValues = (
+  project: Pick<ProjectDetail, "progressPercent" | "scheduleStatus">,
+): ProgressFormValues => ({
+  progressPercent: project.progressPercent,
+  scheduleStatus: project.scheduleStatus,
+  summary: "",
+  blockers: "",
+});
 
 export const toProgressWrite = (values: ProgressFormValues): ProjectProgressWritePayload => ({
   progressPercent: Math.round(values.progressPercent * 100) / 100,

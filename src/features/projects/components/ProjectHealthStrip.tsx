@@ -5,8 +5,8 @@ import { AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatSignedBillionVnd } from "@/shared/utils/format.utils";
-import { SCHEDULE_TONE } from "../configs/project.columns";
+import { formatDecimal, formatNumber, formatSignedBillionVnd } from "@/shared/utils/format.utils";
+import { LIFECYCLE_TONE, SCHEDULE_TONE } from "../configs/project.columns";
 import type { ProjectDetail } from "../types/project.type";
 import {
   EM_DASH,
@@ -15,44 +15,72 @@ import {
   readProjectFigures,
   type ProjectScheduleState,
 } from "../utils/project.metrics";
+import { formatProjectMoney } from "../utils/project.money";
 import { ProjectHealthBar } from "./ProjectHealthBar";
 
-const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
+const Fact = ({
+  label,
+  children,
+  footnote,
+}: {
+  label: string;
+  children: ReactNode;
+  footnote?: ReactNode;
+}) => (
   <div className="min-w-0 space-y-1 px-3 py-1 first:pl-0 last:pr-0 sm:px-5">
     <dt className="text-muted-foreground text-xs font-medium">{label}</dt>
     <dd className="text-foreground text-base leading-snug font-semibold tracking-tight tabular-nums sm:text-lg">
       {children}
     </dd>
+    {Boolean(footnote) && <dd className="text-xs font-medium tabular-nums">{footnote}</dd>}
   </div>
 );
 
 const SCHEDULE_TEXT: Record<ProjectScheduleState["kind"], string> = {
   done: "text-muted-foreground",
   unset: "text-muted-foreground",
-  remaining: "text-foreground",
+  today: "text-warning",
+  remaining: "text-muted-foreground",
   overdue: "text-destructive",
 };
 
 export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
   const t = useTranslations("projects.health");
   const tSchedule = useTranslations("projects.schedule");
+  const tStatus = useTranslations("projects.status");
   const figures = readProjectFigures(project);
   const schedule = getProjectScheduleState(project);
-  const scheduleLabel =
-    schedule.kind === "done" || schedule.kind === "unset"
-      ? t(schedule.kind)
-      : t(schedule.kind, { days: schedule.days });
-  const usageLabel =
-    figures.budgetUsagePercent === null
-      ? t("costUnknown")
-      : t("costUsed", { value: formatDecimal(figures.budgetUsagePercent) });
+  const finance = project.latestFinance;
+  const deadlineLabel = (() => {
+    switch (schedule.kind) {
+      case "done":
+        return null;
+      case "unset":
+        return t("deadlineUnset");
+      case "today":
+        return t("deadlineToday");
+      case "remaining":
+        return t("deadlineRemaining", { days: schedule.days });
+      case "overdue":
+        return t("deadlineOverdue", { days: schedule.days });
+    }
+  })();
+  const usageLabel = (() => {
+    if (finance === null) return t("costUnknown");
+    if (figures.budgetUsagePercent === null) return t("costUsageUnknown");
+    return t("costUsed", { value: formatDecimal(figures.budgetUsagePercent) });
+  })();
+  const forecastLabel =
+    !finance || finance.forecastPnL === null
+      ? null
+      : formatProjectMoney(finance.forecastPnL, finance.currency, { signed: true });
 
   return (
     <section className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
           <span className="text-foreground font-semibold tabular-nums">
-            {t("progress", { value: project.progressPercent })}
+            {t("progress", { value: formatNumber(project.progressPercent) })}
           </span>
           <span
             className={cn(
@@ -90,13 +118,20 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
         </Fact>
         <Fact label={t("pnlForecast")}>
           <span className={getPnlToneClass(figures.forecastPnlBillion)}>
-            {figures.forecastPnlBillion === null
-              ? EM_DASH
-              : formatSignedBillionVnd(figures.forecastPnlBillion)}
+            {forecastLabel ?? (finance === null ? EM_DASH : t("noForecast"))}
           </span>
         </Fact>
-        <Fact label={t("schedule")}>
-          <span className={SCHEDULE_TEXT[schedule.kind]}>{scheduleLabel}</span>
+        <Fact
+          label={t("schedule")}
+          footnote={
+            deadlineLabel !== null && (
+              <span className={SCHEDULE_TEXT[schedule.kind]}>{deadlineLabel}</span>
+            )
+          }
+        >
+          <StatusBadge tone={LIFECYCLE_TONE[project.status]} className="whitespace-nowrap">
+            {tStatus(project.status)}
+          </StatusBadge>
         </Fact>
       </dl>
     </section>

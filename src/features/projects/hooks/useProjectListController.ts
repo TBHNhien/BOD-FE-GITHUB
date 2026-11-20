@@ -8,7 +8,7 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { billionToVndString, vndStringToBillion } from "@/shared/utils/vnd-money";
+import { finalizeNumericText } from "@/shared/utils/numeric-text";
 import { buildProjectColumns } from "../configs/project.columns";
 import {
   isLifecycleStatus,
@@ -44,16 +44,13 @@ const positiveId = (raw: string): number | undefined => {
   return value;
 };
 
+/** Ô lọc doanh thu nhập theo đồng (`1.000.000.000`) nên giữ nguyên chuỗi số chuẩn trên URL. */
 const revenueParam = (raw: string): string => {
-  const value = Number(raw);
-  if (!raw.trim() || !Number.isFinite(value) || value <= 0) return "";
-  return billionToVndString(value);
+  const value = finalizeNumericText(raw);
+  return Number(value) > 0 ? value : "";
 };
 
-const revenueDraft = (raw: string): string => {
-  const billion = vndStringToBillion(raw);
-  return billion === null ? "" : String(billion);
-};
+const revenueDraft = (raw: string): string => finalizeNumericText(raw.replace(/.0+$/, ""));
 
 export const useProjectListController = () => {
   const router = useRouter();
