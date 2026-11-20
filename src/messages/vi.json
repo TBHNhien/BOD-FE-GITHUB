@@ -435,11 +435,66 @@
   },
   "partners": {
     "title": "Hệ sinh thái Đối tác",
-    "subtitle": "Mạng lưới doanh nghiệp kết nối trên nền tảng điều phối MebiOS",
-    "industryLabel": "Lĩnh vực:",
-    "ecosystemLink": "Liên kết hệ sinh thái",
-    "projectsCount": "{count} dự án",
-    "mebiOsConnected": "MebiOS Org-to-Org",
-    "standard": "Tiêu chuẩn"
+    "subtitle": "Danh mục khách hàng, đối tác triển khai và nhà cung cấp gắn với các dự án",
+    "createTitle": "Thêm đối tác mới",
+    "createButton": "Thêm đối tác",
+    "detailSubtitle": "Mã đối tác {code}",
+    "createdSuccess": "Đã thêm đối tác.",
+    "updatedSuccess": "Đã lưu thông tin đối tác.",
+    "deletedSuccess": "Đã xoá đối tác khỏi danh mục.",
+    "fields": {
+      "code": "Mã đối tác",
+      "name": "Tên đối tác",
+      "partnerType": "Loại đối tác",
+      "status": "Trạng thái",
+      "contactName": "Người liên hệ",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "address": "Địa chỉ",
+      "notes": "Ghi chú",
+      "createdAt": "Ngày tạo",
+      "updatedAt": "Cập nhật gần nhất",
+      "partnerCol": "Đối tác",
+      "contactCol": "Liên hệ",
+      "typeShort": "Loại",
+      "statusShort": "Trạng thái",
+      "createdShort": "Ngày tạo",
+      "updatedShort": "Cập nhật"
+    },
+    "filters": {
+      "partnerType": "Loại đối tác",
+      "status": "Trạng thái",
+      "allTypes": "Tất cả loại",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "types": {
+      "CUSTOMER": "Khách hàng",
+      "IMPLEMENTATION": "Đối tác triển khai",
+      "TECHNOLOGY": "Đối tác công nghệ",
+      "RESELLER": "Đại lý phân phối",
+      "SUPPLIER": "Nhà cung cấp"
+    },
+    "status": {
+      "ACTIVE": "Đang hợp tác",
+      "PROSPECT": "Tiềm năng",
+      "INACTIVE": "Ngừng hợp tác"
+    },
+    "sections": {
+      "generalTitle": "Thông tin đối tác",
+      "generalDescription": "Mã định danh, tên, loại đối tác và trạng thái hợp tác.",
+      "contactTitle": "Liên hệ & ghi chú",
+      "contactDescription": "Đầu mối liên hệ và những điều cần lưu ý khi làm việc với đối tác."
+    },
+    "hints": {
+      "codePlaceholder": "VD: DAT-SOLAR",
+      "codeHelper": "Mã không được trùng, kể cả với đối tác đã xoá.",
+      "namePlaceholder": "VD: Công ty CP DAT Solar",
+      "contactNamePlaceholder": "VD: Nguyễn Văn A",
+      "emailPlaceholder": "contact@example.com",
+      "phonePlaceholder": "VD: 0900000000",
+      "addressPlaceholder": "VD: TP. Hồ Chí Minh",
+      "notesPlaceholder": "Thông tin cần lưu ý khi làm việc với đối tác...",
+      "noContact": "Chưa có liên hệ"
+    }
   }
 }

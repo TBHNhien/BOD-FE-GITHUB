@@ -1,92 +1,123 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { Mail, Network } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { parseAsString, useQueryState } from "nuqs";
+import { Can } from "@/shared/auth/Can";
 import {
-  DataCardSkeleton,
+  AppButton,
   DataListView,
+  DataPagination,
+  DataTable,
+  FilterDrawer,
   FilterToolbar,
   Page,
-  StatusBadge,
+  TableSkeleton,
 } from "@/shared/components";
-import { partnerQueries } from "../queries/partner.queries";
+import { PATHS } from "@/shared/config/paths";
+import { PartnerCardList } from "../components/PartnerCardList";
+import { PartnerFilterFields } from "../components/PartnerFilterFields";
+import { usePartnerListController } from "../hooks/usePartnerListController";
 
 export const PartnerListView = () => {
-  const t = useTranslations("partners");
-  const [q, setQ] = useQueryState(
-    "q",
-    parseAsString.withDefault("").withOptions({
-      history: "replace",
-      clearOnDefault: true,
-    }),
+  const router = useRouter();
+  const tPartners = useTranslations("partners");
+
+  const {
+    params,
+    setParams,
+    activeFilterCount,
+    query,
+    items,
+    columns,
+    canDelete,
+    isFilterDrawerOpen,
+    setFilterDrawerOpen,
+    draft,
+    setDraft,
+    hasActiveDraft,
+    applyInlineFilter,
+    openFilterDrawer,
+    applyFilterDraft,
+    clearFilterDraft,
+    handleRequestDelete,
+  } = usePartnerListController();
+
+  const createButton = (
+    <Can policy="Partner.Create">
+      <AppButton
+        leftIcon={<Plus className="size-4" />}
+        onClick={() => router.push(PATHS.PARTNERS.CREATE)}
+      >
+        {tPartners("createButton")}
+      </AppButton>
+    </Can>
   );
 
-  const query = useQuery(partnerQueries.list(q || undefined));
-  const items = query.data ?? [];
-
   return (
-    <Page title={t("title")} subtitle={t("subtitle")}>
+    <Page title={tPartners("title")} subtitle={tPartners("subtitle")} actions={createButton}>
       <DataListView
         loading={query.isLoading}
         error={query.error}
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
-        loadingFallback={<DataCardSkeleton count={6} columns={3} />}
-        toolbar={<FilterToolbar searchValue={q} onSearchChange={(val) => void setQ(val)} />}
+        loadingFallback={<TableSkeleton rows={6} />}
+        emptyAction={createButton}
+        toolbar={
+          <FilterToolbar
+            searchValue={params.q}
+            onSearchChange={(q) => void setParams({ q, page: 1 })}
+            inlineFilters={
+              <PartnerFilterFields
+                layout="inline"
+                values={{ partnerType: params.partnerType, status: params.status }}
+                onChange={applyInlineFilter}
+              />
+            }
+            activeFilterCount={activeFilterCount}
+            onOpenFilter={openFilterDrawer}
+          />
+        }
+        pagination={
+          <DataPagination
+            page={params.page}
+            pageSize={params.pageSize}
+            total={query.data?.total ?? 0}
+            onPageChange={(page) => void setParams({ page })}
+            onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
+          />
+        }
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {items.map((ptn) => (
-            <div
-              key={ptn.id}
-              className="border-border bg-card hover:border-primary/35 flex flex-col justify-between rounded-2xl border p-5 shadow-2xs transition-colors"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="bg-brand-soft text-primary flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold">
-                      {ptn.shortTag}
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-foreground font-bold">{ptn.name}</h3>
-                      <p className="text-muted-foreground text-xs">{ptn.tier}</p>
-                    </div>
-                  </div>
-                  <StatusBadge
-                    className="shrink-0 whitespace-nowrap"
-                    tone={ptn.mebiOsConnected ? "success" : "neutral"}
-                    dot={ptn.mebiOsConnected}
-                  >
-                    {ptn.mebiOsConnected ? t("mebiOsConnected") : t("standard")}
-                  </StatusBadge>
-                </div>
-
-                <div className="text-muted-foreground mt-4 space-y-1.5 text-xs">
-                  <p>
-                    {t("industryLabel")}{" "}
-                    <span className="text-foreground font-medium">{ptn.industry}</span>
-                  </p>
-                  <p className="inline-flex items-center gap-1.5">
-                    <Mail className="size-3.5" />
-                    <span>{ptn.contactEmail}</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-border mt-4 flex items-center justify-between border-t pt-3.5 text-xs">
-                <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                  <Network className="text-primary size-3.5" />
-                  {t("ecosystemLink")}
-                </span>
-                <span className="bg-brand-soft text-accent-foreground rounded-full px-2.5 py-0.5 font-semibold tabular-nums">
-                  {t("projectsCount", { count: ptn.connectedProjects })}
-                </span>
-              </div>
-            </div>
-          ))}
+        <div className="hidden md:block">
+          <DataTable
+            data={items}
+            columns={columns}
+            getRowId={(row) => String(row.id)}
+            onRowClick={(row) => router.push(PATHS.PARTNERS.DETAIL(row.id))}
+          />
         </div>
+
+        <PartnerCardList
+          items={items}
+          canDelete={canDelete}
+          onOpenDetail={(partner) => router.push(PATHS.PARTNERS.DETAIL(partner.id))}
+          onDelete={handleRequestDelete}
+        />
       </DataListView>
+
+      <FilterDrawer
+        open={isFilterDrawerOpen}
+        onOpenChange={setFilterDrawerOpen}
+        hasActiveDraft={hasActiveDraft}
+        onClear={clearFilterDraft}
+        onApply={applyFilterDraft}
+      >
+        <PartnerFilterFields
+          layout="stacked"
+          values={draft}
+          onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
+        />
+      </FilterDrawer>
     </Page>
   );
 };

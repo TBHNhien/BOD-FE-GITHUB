@@ -1,0 +1,45 @@
+import { PARTNER_STATUS, PARTNER_TYPE } from "../constants/partner.constants";
+import type { PartnerFormValues } from "../schemas/partner.schema";
+import type { PartnerDetail, PartnerUpsertPayload } from "../types/partner.type";
+
+export const PARTNER_FORM_DEFAULTS: PartnerFormValues = {
+  code: "",
+  name: "",
+  partnerType: PARTNER_TYPE.CUSTOMER,
+  status: PARTNER_STATUS.ACTIVE,
+  contactName: "",
+  email: "",
+  phone: "",
+  address: "",
+  notes: "",
+};
+
+export const toPartnerFormValues = (record: PartnerDetail): PartnerFormValues => ({
+  code: record.code,
+  name: record.name,
+  partnerType: record.partnerType,
+  status: record.status,
+  contactName: record.contactName ?? "",
+  email: record.email ?? "",
+  phone: record.phone ?? "",
+  address: record.address ?? "",
+  notes: record.notes ?? "",
+});
+
+const toNullable = (value: string): string | null => {
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+};
+
+/** PUT thay toàn bộ trường — luôn gửi đủ, trường trống gửi `null`. */
+export const toPartnerUpsertPayload = (values: PartnerFormValues): PartnerUpsertPayload => ({
+  code: values.code.trim(),
+  name: values.name.trim(),
+  partnerType: values.partnerType.trim(),
+  status: values.status.trim(),
+  contactName: toNullable(values.contactName),
+  email: toNullable(values.email),
+  phone: toNullable(values.phone),
+  address: toNullable(values.address),
+  notes: toNullable(values.notes),
+});
