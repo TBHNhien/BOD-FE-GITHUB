@@ -122,6 +122,7 @@ export const usePartnerListController = () => {
     [confirmDestructive, queryClient, tPartners],
   );
 
+  const canUpdate = can("Partner.Update");
   const canDelete = can("Partner.Delete");
 
   const columns = useMemo(
@@ -131,12 +132,14 @@ export const usePartnerListController = () => {
         tType: (value) => tTypes(value),
         tStatus: (value) => tStatus(value),
         sort: { by: params.sortBy, dir: params.sortDir, onToggle: toggleSort },
+        canUpdate,
         canDelete,
         onEdit: (record) => router.push(PATHS.PARTNERS.DETAIL(record.id)),
         onDelete: handleRequestDelete,
       }),
     [
       canDelete,
+      canUpdate,
       handleRequestDelete,
       params.sortBy,
       params.sortDir,
@@ -155,6 +158,7 @@ export const usePartnerListController = () => {
     query,
     items: query.data?.items ?? [],
     columns,
+    canUpdate,
     canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,

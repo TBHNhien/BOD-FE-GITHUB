@@ -22,6 +22,7 @@ const isKnownPricing = (val: string): val is KnownPricingModel =>
 interface ProductCardGridProps {
   items: ProductRecord[];
   ownersMap: ReadonlyMap<number, ProductOwnerOption>;
+  canUpdate: boolean;
   canDelete: boolean;
   onOpenDetail: (product: ProductRecord) => void;
   onDelete: (product: ProductRecord) => void;
@@ -31,6 +32,7 @@ interface ProductCardGridProps {
 export const ProductCardGrid = ({
   items,
   ownersMap,
+  canUpdate,
   canDelete,
   onOpenDetail,
   onDelete,
@@ -94,6 +96,7 @@ export const ProductCardGrid = ({
                   </StatusBadge>
                   <RowActionsMenu
                     onEdit={() => onOpenDetail(prd)}
+                    readOnly={!canUpdate}
                     onDelete={canDelete ? () => onDelete(prd) : undefined}
                   />
                 </div>

@@ -54,6 +54,7 @@ interface BuildPartnerColumnsOptions {
   tType: PartnerTypeTranslator;
   tStatus: PartnerStatusTranslator;
   sort: { by: PartnerSortBy; dir: SortDirection; onToggle: (field: PartnerSortBy) => void };
+  canUpdate: boolean;
   canDelete: boolean;
   onEdit: (record: PartnerListItem) => void;
   onDelete: (record: PartnerListItem) => void;
@@ -66,6 +67,7 @@ export const buildPartnerColumns = ({
   tType,
   tStatus,
   sort,
+  canUpdate,
   canDelete,
   onEdit,
   onDelete,
@@ -153,6 +155,7 @@ export const buildPartnerColumns = ({
       cell: ({ row }) => (
         <RowActionsMenu
           onEdit={() => onEdit(row.original)}
+          readOnly={!canUpdate}
           onDelete={canDelete ? () => onDelete(row.original) : undefined}
         />
       ),

@@ -58,7 +58,8 @@
     "editLinks": "Chỉnh sửa liên kết",
     "noLinks": "Chưa có liên kết.",
     "add": "Thêm",
-    "optionsLoadError": "Không tải được danh mục."
+    "optionsLoadError": "Không tải được danh mục.",
+    "view": "Xem chi tiết"
   },
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
@@ -892,8 +893,7 @@
     },
     "actions": {
       "activate": "Kích hoạt lại",
-      "deactivate": "Ngừng sử dụng",
-      "view": "Xem chi tiết"
+      "deactivate": "Ngừng sử dụng"
     }
   }
 }

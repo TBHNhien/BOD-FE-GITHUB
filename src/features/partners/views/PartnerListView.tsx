@@ -30,6 +30,7 @@ export const PartnerListView = () => {
     query,
     items,
     columns,
+    canUpdate,
     canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
@@ -92,6 +93,7 @@ export const PartnerListView = () => {
 
         <PartnerCardList
           items={items}
+          canUpdate={canUpdate}
           canDelete={canDelete}
           onOpenDetail={(partner) => router.push(PATHS.PARTNERS.DETAIL(partner.id))}
           onDelete={handleRequestDelete}

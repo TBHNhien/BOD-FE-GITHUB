@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import {
@@ -19,7 +19,10 @@ export interface RowActionItem {
 }
 
 export interface RowActionsMenuProps {
+  /** Mở bản ghi. Khi `readOnly`, hiển thị là "Xem chi tiết" (icon mắt) thay cho "Chỉnh sửa". */
   onEdit?: () => void;
+  /** Người dùng không có quyền sửa — mở chi tiết ở chế độ chỉ xem. */
+  readOnly?: boolean;
   /** Thao tác nghiệp vụ thêm, đặt giữa Sửa và Xoá (VD: ngừng sử dụng / kích hoạt lại). */
   extraActions?: readonly RowActionItem[];
   onDelete?: () => void;
@@ -29,6 +32,7 @@ export interface RowActionsMenuProps {
 
 export const RowActionsMenu = ({
   onEdit,
+  readOnly = false,
   extraActions = [],
   onDelete,
   editLabel,
@@ -53,8 +57,8 @@ export const RowActionsMenu = ({
         <DropdownMenuContent align="end" className="min-w-40">
           {Boolean(onEdit) && (
             <DropdownMenuItem onClick={onEdit} className="cursor-pointer gap-2">
-              <Pencil className="size-3.5" />
-              {editLabel ?? t("edit")}
+              {readOnly ? <Eye className="size-3.5" /> : <Pencil className="size-3.5" />}
+              {editLabel ?? (readOnly ? t("view") : t("edit"))}
             </DropdownMenuItem>
           )}
           {extraActions.map((action) => (

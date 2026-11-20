@@ -58,7 +58,8 @@
     "editLinks": "Edit links",
     "noLinks": "No links yet.",
     "add": "Add",
-    "optionsLoadError": "Could not load the catalog."
+    "optionsLoadError": "Could not load the catalog.",
+    "view": "View details"
   },
   "nav": {
     "sectionOperations": "OPERATIONS",
@@ -892,8 +893,7 @@
     },
     "actions": {
       "activate": "Reactivate",
-      "deactivate": "Deactivate",
-      "view": "View details"
+      "deactivate": "Deactivate"
     }
   }
 }

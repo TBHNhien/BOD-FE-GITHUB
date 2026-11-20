@@ -13,6 +13,7 @@ import { PartnerUsageSummary } from "./PartnerUsageSummary";
 
 interface PartnerCardListProps {
   items: PartnerListItem[];
+  canUpdate: boolean;
   canDelete: boolean;
   onOpenDetail: (partner: PartnerListItem) => void;
   onDelete: (partner: PartnerListItem) => void;
@@ -21,6 +22,7 @@ interface PartnerCardListProps {
 /** Danh sách thẻ xếp dọc chỉ dành cho mobile (< 768px). */
 export const PartnerCardList = ({
   items,
+  canUpdate,
   canDelete,
   onOpenDetail,
   onDelete,
@@ -61,6 +63,7 @@ export const PartnerCardList = ({
               </StatusBadge>
               <RowActionsMenu
                 onEdit={() => onOpenDetail(partner)}
+                readOnly={!canUpdate}
                 onDelete={canDelete ? () => onDelete(partner) : undefined}
               />
             </div>

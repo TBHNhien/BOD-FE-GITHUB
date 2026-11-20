@@ -139,6 +139,7 @@ export const ProjectListView = () => {
               </div>
               <ProjectMobileCards
                 items={items}
+                canUpdate={canUpdate}
                 canDelete={canDelete}
                 onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
                 onDelete={requestDelete}
