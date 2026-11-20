@@ -75,7 +75,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
           label={tFilters("minRevenue")}
           type="number"
           min={0}
-          step="0.1"
+          unit="đ"
           placeholder="0"
           value={values.minRevenue}
           onChange={(minRevenue) => onChange({ ...values, minRevenue })}
@@ -84,7 +84,7 @@ export const ProjectFilterFields = ({ values, onChange }: ProjectFilterFieldsPro
           label={tFilters("maxRevenue")}
           type="number"
           min={0}
-          step="0.1"
+          unit="đ"
           placeholder="0"
           value={values.maxRevenue}
           onChange={(maxRevenue) => onChange({ ...values, maxRevenue })}

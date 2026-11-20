@@ -65,9 +65,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     defaultValues: PROJECT_FORM_DEFAULTS,
   });
 
+  // Làm mới dữ liệu (sau khi lưu liên kết, tài chính, tiến độ…) không ghi đè ô người dùng đang sửa.
   useEffect(() => {
     if (query.data) {
-      form.reset(toProjectFormValues(query.data));
+      form.reset(toProjectFormValues(query.data), { keepDirtyValues: true });
     }
   }, [form, query.data]);
 
@@ -77,6 +78,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
+      form.reset(form.getValues());
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
     },
   });
@@ -110,6 +112,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             <AppButton
               type="button"
               loading={isPending}
+              disabled={!query.data}
               leftIcon={<Save className="size-4" />}
               onClick={() => {
                 if (activeTab !== "info") {
@@ -157,7 +160,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                     if (canUpdate) submitForm();
                   }}
                 >
-                  <ProjectFormFields mode="edit" />
+                  <ProjectFormFields mode="edit" project={query.data!} />
                 </form>
               </FormProvider>
               <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />
@@ -168,7 +171,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </TabsContent>
 
             <TabsContent value="progress" className="mt-4">
-              <ProjectProgressTab projectId={id} canUpdate={canUpdate} />
+              <ProjectProgressTab project={query.data!} canUpdate={canUpdate} />
             </TabsContent>
           </Tabs>
         </div>

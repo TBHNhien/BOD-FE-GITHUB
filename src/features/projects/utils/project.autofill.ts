@@ -37,6 +37,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     startDate: start.format(URL_DATE_FORMAT),
     plannedEndDate: start.add(durationMonths, "month").format(URL_DATE_FORMAT),
     plannedAcceptanceDate: start.add(durationMonths, "month").format(URL_DATE_FORMAT),
+    actualEndDate: "",
     progressMethod: "MANUAL",
     delayWarningDays: 7,
     notificationEnabled: true,

@@ -1,4 +1,5 @@
 import type { PartnerListResult } from "@/features/partners";
+import type { ProductListResult } from "@/features/products";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
@@ -105,11 +106,22 @@ export const getProjectPartners = (id: string | number, options?: RequestOptions
 export const replaceProjectPartners = (id: string | number, items: ProjectPartnerLinkWriteItem[]) =>
   callApi<null>(ApiRouters.PROJECTS.PARTNERS(id), { items }, "put");
 
-/** Nguồn chọn đối tác khi gắn vào dự án — cần quyền `Partner.ReadAll`. */
-export const searchPartnerOptions = (q: string, options?: RequestOptions) =>
+export const LINK_OPTION_PAGE_SIZE = 10;
+
+/** Nguồn chọn đối tác khi gắn vào dự án — cần quyền `Partner.ReadAll`, tìm bằng `q`. */
+export const searchPartnerOptions = (q: string, page: number, options?: RequestOptions) =>
   callApi<PartnerListResult>(
     ApiRouters.PARTNERS.ROOT,
-    { q: q || undefined, page: 1, pageSize: 10, sortBy: "name", sortDir: "asc" },
+    { q: q || undefined, page, pageSize: LINK_OPTION_PAGE_SIZE, sortBy: "name", sortDir: "asc" },
+    "get",
+    options,
+  );
+
+/** Nguồn chọn sản phẩm khi gắn vào dự án — cần quyền `Product.ReadAll`, tìm bằng `search`. */
+export const searchProductOptions = (search: string, page: number, options?: RequestOptions) =>
+  callApi<ProductListResult>(
+    ApiRouters.PRODUCTS.ROOT,
+    { search: search || undefined, page, pageSize: LINK_OPTION_PAGE_SIZE },
     "get",
     options,
   );

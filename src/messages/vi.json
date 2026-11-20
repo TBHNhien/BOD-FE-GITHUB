@@ -42,7 +42,14 @@
     "theme": "Giao diện",
     "lightMode": "Chế độ sáng",
     "darkMode": "Chế độ tối",
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "loadMore": "Xem thêm",
+    "loadMoreError": "Không tải được trang tiếp theo.",
+    "moneyReadable": "≈ {value}",
+    "datePlaceholder": "dd/mm/yyyy",
+    "pickDate": "Chọn ngày",
+    "clearDate": "Xoá ngày",
+    "today": "Hôm nay"
   },
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
@@ -193,12 +200,28 @@
       "emptyDescription": "Dự án chưa có bản chụp doanh thu và chi phí.",
       "historyTitle": "Lịch sử bản chụp",
       "currencyNote": "Đơn vị tỷ đồng",
-      "actual": "Chi phí thực tế luỹ kế (tỷ VNĐ)",
-      "forecast": "PnL dự báo (tỷ VNĐ)",
+      "actual": "Chi phí thực tế lũy kế",
+      "forecast": "PnL dự báo",
       "notes": "Ghi chú",
       "save": "Ghi nhận bản chụp",
       "saveTitle": "Cập nhật tài chính",
-      "saveDescription": "Mỗi lần lưu tạo một bản chụp mới. Bản cũ được giữ nguyên."
+      "saveDescription": "Mỗi lần lưu tạo một bản chụp mới. Bản cũ được giữ nguyên.",
+      "contractRevenue": "Doanh thu hợp đồng",
+      "actualShort": "Thực chi lũy kế",
+      "forecastHint": "Để trống nếu chưa có dự báo. Cho phép số âm.",
+      "usage": "Tỷ lệ sử dụng dự toán",
+      "usageUnknown": "Chưa xác định",
+      "plannedPnl": "PnL kế hoạch",
+      "forecastPnl": "PnL dự báo",
+      "noForecast": "Chưa có dự báo",
+      "currency": "Loại tiền",
+      "currencyHint": "Mã 3 chữ cái (VND, USD…). Số tiền nhập theo đơn vị gốc của loại tiền.",
+      "currencyRaw": "Đơn vị {currency}",
+      "unknownAuthor": "Không có thông tin",
+      "recordedBy": "Người ghi: {name}",
+      "historyEmpty": "Chưa có bản chụp tài chính.",
+      "latestError": "Không tải được số liệu tài chính mới nhất",
+      "noSnapshotHint": "Chưa có dữ liệu tài chính. Nhập số liệu để tạo bản chụp đầu tiên."
     },
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
@@ -242,7 +265,9 @@
       "progressCost": "Tiến độ / chi phí",
       "statusShort": "Trạng thái",
       "revenueShort": "Doanh thu",
-      "timelineShort": "Thời gian"
+      "timelineShort": "Thời gian",
+      "actualEndDate": "Ngày kết thúc thực tế",
+      "lifecycleStatus": "Trạng thái dự án"
     },
     "status": {
       "on_track": "Đúng tiến độ",
@@ -267,9 +292,9 @@
       "industry": "Lĩnh vực",
       "manager": "Giám đốc dự án",
       "domain": "Lĩnh vực",
-      "minValue": "Giá trị tối thiểu (tỷ)",
-      "minRevenue": "Doanh thu từ (tỷ)",
-      "maxRevenue": "Doanh thu đến (tỷ)",
+      "minValue": "Giá trị tối thiểu",
+      "minRevenue": "Doanh thu từ",
+      "maxRevenue": "Doanh thu đến",
       "startFrom": "Từ ngày",
       "startTo": "Đến ngày"
     },
@@ -301,7 +326,10 @@
       "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
       "noManager": "Chưa phân công",
-      "noIndustries": "Chưa có danh mục lĩnh vực."
+      "noIndustries": "Chưa có danh mục lĩnh vực.",
+      "industriesLoadError": "Không tải được danh mục lĩnh vực.",
+      "noIndustrySelected": "Chưa chọn lĩnh vực.",
+      "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban."
     },
     "listMeta": {
       "headcount": "{value} nhân sự",
@@ -318,12 +346,14 @@
       "overrunWarning": "Chi phí đang đi trước tiến độ. Nếu giữ tốc độ chi này, PnL khi hoàn thành giảm từ {planned} xuống {forecast}.",
       "status": "Tiến độ theo lịch",
       "schedule": "Trạng thái dự án",
-      "remaining": "Còn {days} ngày",
-      "overdue": "Quá hạn {days} ngày",
-      "done": "Đã nghiệm thu",
-      "unset": "Chưa chốt hạn",
       "costUnknown": "Chưa có số liệu chi phí",
-      "pnlForecast": "PnL dự báo"
+      "pnlForecast": "PnL dự báo",
+      "deadlineRemaining": "Hạn nghiệm thu: còn {days} ngày",
+      "deadlineToday": "Hạn nghiệm thu: đến hạn hôm nay",
+      "deadlineOverdue": "Hạn nghiệm thu: quá hạn {days} ngày",
+      "deadlineUnset": "Chưa có hạn nghiệm thu",
+      "noForecast": "Chưa có dự báo",
+      "costUsageUnknown": "Tỷ lệ sử dụng dự toán: chưa xác định"
     },
     "progressHistory": {
       "percent": "{value}%",
@@ -334,7 +364,9 @@
       "empty": "Chưa có báo cáo tiến độ.",
       "save": "Ghi nhận tiến độ",
       "saveTitle": "Báo cáo tiến độ",
-      "saveDescription": "Báo cáo cập nhật phần trăm và trạng thái tiến độ, không đổi vòng đời dự án."
+      "saveDescription": "Báo cáo cập nhật phần trăm và trạng thái tiến độ, không đổi vòng đời dự án.",
+      "historyTitle": "Lịch sử tiến độ",
+      "unknownAuthor": "Không có thông tin"
     },
     "progressMethod": {
       "MANUAL": "Nhập tay"
@@ -356,7 +388,15 @@
       "noPartnerFound": "Không tìm thấy đối tác phù hợp.",
       "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
       "emptyEditing": "Dự án chưa gắn đối tác nào. Tìm và thêm đối tác bên dưới.",
-      "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết."
+      "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết.",
+      "editProducts": "Chỉnh sửa liên kết",
+      "savedProducts": "Đã lưu sản phẩm liên kết.",
+      "addProductTitle": "Thêm sản phẩm",
+      "searchProductPlaceholder": "Tìm theo mã hoặc tên sản phẩm...",
+      "noProductFound": "Không tìm thấy sản phẩm phù hợp.",
+      "noProductPermission": "Tài khoản chưa có quyền xem danh mục sản phẩm (Product.ReadAll) nên không thể thêm mới. Bạn vẫn có thể đổi vai trò hoặc gỡ các liên kết hiện có.",
+      "emptyEditingProducts": "Chưa có sản phẩm nào. Tìm và thêm sản phẩm ở bên dưới.",
+      "optionsLoadError": "Không tải được danh mục."
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}",
@@ -366,6 +406,12 @@
       "TECHNOLOGY": "Công nghệ",
       "RESELLER": "Phân phối",
       "SUPPLIER": "Nhà cung cấp"
+    },
+    "productRelations": {
+      "DEVELOPMENT": "Phát triển",
+      "IMPLEMENTATION": "Triển khai",
+      "INTEGRATION": "Tích hợp",
+      "MAINTENANCE": "Bảo trì"
     }
   },
   "products": {

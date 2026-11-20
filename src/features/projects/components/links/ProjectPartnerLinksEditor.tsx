@@ -82,7 +82,7 @@ export const ProjectPartnerLinksEditor = ({
     action: (values) => replaceProjectPartners(projectId, toWriteItems(values)),
     successMessage: t("savedPartners"),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId) });
+      await queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true });
       onClose();
     },
   });

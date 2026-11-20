@@ -6,9 +6,10 @@ import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppButton, TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { isPartnerRelation } from "../constants/project.constants";
+import { isPartnerRelation, isProductRelation } from "../constants/project.constants";
 import type { ProjectDetail } from "../types/project.type";
 import { ProjectPartnerLinksEditor } from "./links/ProjectPartnerLinksEditor";
+import { ProjectProductLinksEditor } from "./links/ProjectProductLinksEditor";
 
 interface LinkRow {
   id: number;
@@ -38,6 +39,18 @@ const LinkSection = ({
     </div>
     {children}
   </section>
+);
+
+const EditLinksButton = ({ label, onClick }: { label: string; onClick: () => void }) => (
+  <AppButton
+    type="button"
+    size="sm"
+    variant="outline"
+    leftIcon={<Pencil className="size-3.5" />}
+    onClick={onClick}
+  >
+    {label}
+  </AppButton>
 );
 
 const LinkList = ({ rows }: { rows: LinkRow[] }) => {
@@ -82,40 +95,55 @@ interface ProjectLinksPanelProps {
 export const ProjectLinksPanel = ({ project, canUpdate }: ProjectLinksPanelProps) => {
   const t = useTranslations("projects.links");
   const tRelations = useTranslations("projects.partnerRelations");
+  const tProductRelations = useTranslations("projects.productRelations");
   const { can } = usePermissions();
+  const [isEditingProducts, setEditingProducts] = useState(false);
   const [isEditingPartners, setEditingPartners] = useState(false);
 
+  const products = project.products ?? [];
   const partners = project.partners ?? [];
   const relationLabel = (value: string) => (isPartnerRelation(value) ? tRelations(value) : value);
+  const productRelationLabel = (value: string) =>
+    isProductRelation(value) ? tProductRelations(value) : value;
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <LinkSection title={t("products")}>
-        <LinkList
-          rows={(project.products ?? []).map((item) => ({
-            id: item.productId,
-            code: item.productCode,
-            name: item.productName,
-            relationLabel: item.relationType,
-          }))}
-        />
+      <LinkSection
+        title={t("products")}
+        className={cn(isEditingProducts && "lg:col-span-2")}
+        action={
+          canUpdate &&
+          !isEditingProducts && (
+            <EditLinksButton label={t("editProducts")} onClick={() => setEditingProducts(true)} />
+          )
+        }
+      >
+        {isEditingProducts ? (
+          <ProjectProductLinksEditor
+            projectId={String(project.id)}
+            links={products}
+            canSearchProducts={can("Product.ReadAll")}
+            onClose={() => setEditingProducts(false)}
+          />
+        ) : (
+          <LinkList
+            rows={products.map((item) => ({
+              id: item.productId,
+              code: item.productCode,
+              name: item.productName,
+              relationLabel: productRelationLabel(item.relationType),
+            }))}
+          />
+        )}
       </LinkSection>
 
       <LinkSection
         title={t("partners")}
-        className={cn(isEditingPartners && "lg:order-first lg:col-span-2")}
+        className={cn(isEditingPartners && "lg:col-span-2")}
         action={
           canUpdate &&
           !isEditingPartners && (
-            <AppButton
-              type="button"
-              size="sm"
-              variant="outline"
-              leftIcon={<Pencil className="size-3.5" />}
-              onClick={() => setEditingPartners(true)}
-            >
-              {t("editPartners")}
-            </AppButton>
+            <EditLinksButton label={t("editPartners")} onClick={() => setEditingPartners(true)} />
           )
         }
       >

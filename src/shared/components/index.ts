@@ -25,6 +25,7 @@ export {
 export { ViewModeToggle, type ListViewMode } from "./data-display/ViewModeToggle";
 export { RowActionsMenu, type RowActionsMenuProps } from "./data-display/RowActionsMenu";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
+export { LoadMoreButton, type LoadMoreButtonProps } from "./data-display/LoadMoreButton";
 export {
   SortableHeader,
   type SortableHeaderDirection,
@@ -34,6 +35,8 @@ export { TruncatedText, type TruncatedTextProps } from "./data-display/Truncated
 
 export { InputField, type InputFieldProps } from "./form/InputField";
 export { MoneyField, type MoneyFieldProps } from "./form/MoneyField";
+export { NumericInput, type NumericInputProps } from "./form/NumericInput";
+export { DateInput, type DateInputProps } from "./form/DateInput";
 export { TextareaField, type TextareaFieldProps } from "./form/TextareaField";
 export { SelectField, type SelectFieldProps, type SelectOption } from "./form/SelectField";
 export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerField";

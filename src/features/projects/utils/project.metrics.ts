@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import { COST_BURN_TOLERANCE_PERCENT, PROJECT_LIFECYCLE } from "../constants/project.constants";
 import type { LatestFinanceSummary, ProjectListItem } from "../types/project.type";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import { vndRatioPercent, vndStringToBillion } from "@/shared/utils/vnd-money";
 
 export const EM_DASH = "—";
@@ -83,11 +84,14 @@ export const getPnlToneClass = (value: number | null): string => {
 export type ProjectScheduleState =
   | { kind: "done" }
   | { kind: "unset" }
+  | { kind: "today" }
   | { kind: "remaining"; days: number }
   | { kind: "overdue"; days: number };
 
+/** Đếm ngày tới hạn nghiệm thu theo giờ Việt Nam. Không quyết định `scheduleStatus`. */
 export const getProjectScheduleState = (
   project: Pick<ProjectListItem, "status" | "plannedAcceptanceDate">,
+  today: string = todayInBusinessZone(),
 ): ProjectScheduleState => {
   if (
     project.status === PROJECT_LIFECYCLE.ACCEPTED ||
@@ -96,7 +100,8 @@ export const getProjectScheduleState = (
     return { kind: "done" };
   }
   if (!project.plannedAcceptanceDate) return { kind: "unset" };
-  const daysLeft = dayjs(project.plannedAcceptanceDate).diff(dayjs().startOf("day"), "day");
+  const daysLeft = dayjs(project.plannedAcceptanceDate).diff(dayjs(today), "day");
+  if (daysLeft === 0) return { kind: "today" };
   if (daysLeft < 0) return { kind: "overdue", days: Math.abs(daysLeft) };
   return { kind: "remaining", days: daysLeft };
 };

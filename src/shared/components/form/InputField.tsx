@@ -1,10 +1,18 @@
 "use client";
 
-import type { InputHTMLAttributes } from "react";
-import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
+import { useState, type InputHTMLAttributes } from "react";
+import {
+  Controller,
+  useFormContext,
+  type ControllerRenderProps,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { cn } from "@/shared/utils/cn";
+import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
+import { NumericInput } from "./NumericInput";
 
 export interface InputFieldProps<TValues extends FieldValues> extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -14,16 +22,74 @@ export interface InputFieldProps<TValues extends FieldValues> extends Omit<
   label: string;
   required?: boolean;
   helperText?: string;
+  /** Đơn vị hiển thị ở cuối ô số (VD: `%`, `ngày`). */
+  unit?: string;
 }
+
+/** Số chữ số thập phân suy từ `step` (`"0.5"` → 1, `"0.01"` → 2, mặc định số nguyên). */
+const fractionDigitsOf = (step: InputHTMLAttributes<HTMLInputElement>["step"]): number => {
+  const text = step === undefined ? "" : String(step);
+  const dot = text.indexOf(".");
+  return dot >= 0 ? text.length - dot - 1 : 0;
+};
+
+/**
+ * Ô số dùng chung bộ định dạng vi-VN của `NumericInput`. Khi đang gõ có thể để trống tạm
+ * (giá trị form nhận 0), rời ô sẽ hiển thị lại số thật — không còn `007` hay `1e5`.
+ */
+const NumberFieldInput = <TValues extends FieldValues>({
+  field,
+  step,
+  min,
+  unit,
+  className,
+  ...rest
+}: {
+  field: ControllerRenderProps<TValues, Path<TValues>>;
+  step: InputHTMLAttributes<HTMLInputElement>["step"];
+  min: InputHTMLAttributes<HTMLInputElement>["min"];
+  unit?: string;
+} & Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "value" | "onChange" | "type" | "step" | "min"
+>) => {
+  const [draft, setDraft] = useState<string | null>(null);
+  const fieldValue = typeof field.value === "number" ? field.value : null;
+  const canonical = draft ?? numberToNumericText(fieldValue);
+
+  return (
+    <NumericInput
+      {...rest}
+      name={field.name}
+      inputRef={field.ref}
+      value={canonical}
+      unit={unit}
+      allowNegative={min === undefined || Number(min) < 0}
+      maxFractionDigits={fractionDigitsOf(step)}
+      onValueChange={(next) => {
+        setDraft(next);
+        field.onChange(numericTextToNumber(next) ?? 0);
+      }}
+      onBlur={() => {
+        setDraft(null);
+        field.onBlur();
+      }}
+      className={className}
+    />
+  );
+};
 
 export const InputField = <TValues extends FieldValues>({
   name,
   label,
   required = false,
   helperText,
+  unit,
   disabled,
   type = "text",
   className,
+  step,
+  min,
   ...rest
 }: InputFieldProps<TValues>) => {
   const { control } = useFormContext<TValues>();
@@ -42,26 +108,35 @@ export const InputField = <TValues extends FieldValues>({
               {label}
               {required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
-            <Input
-              {...rest}
-              id={name}
-              name={field.name}
-              ref={field.ref}
-              type={type}
-              disabled={isDisabled}
-              aria-invalid={Boolean(errorMessage)}
-              value={field.value ?? ""}
-              onBlur={field.onBlur}
-              onChange={(e) => {
-                if (type === "number") {
-                  const raw = e.target.value;
-                  field.onChange(raw === "" ? 0 : Number(raw));
-                  return;
-                }
-                field.onChange(e.target.value);
-              }}
-              className={cn("bg-background h-9", className)}
-            />
+            {type === "number" ? (
+              <NumberFieldInput
+                {...rest}
+                id={name}
+                field={field}
+                step={step}
+                min={min}
+                unit={unit}
+                disabled={isDisabled}
+                aria-invalid={Boolean(errorMessage)}
+                className={cn("bg-background h-9", className)}
+              />
+            ) : (
+              <Input
+                {...rest}
+                id={name}
+                name={field.name}
+                ref={field.ref}
+                type={type}
+                step={step}
+                min={min}
+                disabled={isDisabled}
+                aria-invalid={Boolean(errorMessage)}
+                value={field.value ?? ""}
+                onBlur={field.onBlur}
+                onChange={(e) => field.onChange(e.target.value)}
+                className={cn("bg-background h-9", className)}
+              />
+            )}
             {Boolean(helperText && !errorMessage) && (
               <p className="text-muted-foreground text-xs">{helperText}</p>
             )}

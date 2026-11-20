@@ -42,7 +42,14 @@
     "theme": "Appearance",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "loadMore": "Load more",
+    "loadMoreError": "Could not load the next page.",
+    "moneyReadable": "≈ {value}",
+    "datePlaceholder": "dd/mm/yyyy",
+    "pickDate": "Pick a date",
+    "clearDate": "Clear date",
+    "today": "Today"
   },
   "nav": {
     "sectionOperations": "OPERATIONS",
@@ -193,12 +200,28 @@
       "emptyDescription": "This project has no revenue and cost snapshot.",
       "historyTitle": "Snapshot history",
       "currencyNote": "Figures in billion VND",
-      "actual": "Actual cost to date (billion VND)",
-      "forecast": "Forecast PnL (billion VND)",
+      "actual": "Actual cumulative cost",
+      "forecast": "Forecast PnL",
       "notes": "Notes",
       "save": "Record snapshot",
       "saveTitle": "Update finance",
-      "saveDescription": "Each save appends a new snapshot. Earlier snapshots stay unchanged."
+      "saveDescription": "Each save appends a new snapshot. Earlier snapshots stay unchanged.",
+      "contractRevenue": "Contract revenue",
+      "actualShort": "Actual cumulative",
+      "forecastHint": "Leave blank if there is no forecast. Negative values allowed.",
+      "usage": "Budget usage",
+      "usageUnknown": "Undetermined",
+      "plannedPnl": "Planned PnL",
+      "forecastPnl": "Forecast PnL",
+      "noForecast": "No forecast yet",
+      "currency": "Currency",
+      "currencyHint": "3-letter code (VND, USD…). Amounts are entered in the currency's own unit.",
+      "currencyRaw": "Unit {currency}",
+      "unknownAuthor": "Unknown",
+      "recordedBy": "Recorded by: {name}",
+      "historyEmpty": "No financial snapshots yet.",
+      "latestError": "Could not load the latest financial figures",
+      "noSnapshotHint": "No financial data yet. Enter figures to create the first snapshot."
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -242,7 +265,9 @@
       "progressCost": "Progress / cost",
       "statusShort": "Status",
       "revenueShort": "Revenue",
-      "timelineShort": "Timeline"
+      "timelineShort": "Timeline",
+      "actualEndDate": "Actual end date",
+      "lifecycleStatus": "Project status"
     },
     "status": {
       "on_track": "On track",
@@ -267,9 +292,9 @@
       "industry": "Industry",
       "manager": "Project director",
       "domain": "Domain",
-      "minValue": "Min value (B VND)",
-      "minRevenue": "Revenue from (B VND)",
-      "maxRevenue": "Revenue to (B VND)",
+      "minValue": "Minimum value",
+      "minRevenue": "Revenue from",
+      "maxRevenue": "Revenue to",
       "startFrom": "Start from",
       "startTo": "Start to"
     },
@@ -301,7 +326,10 @@
       "usagePlaceholder": "Which problem does the system solve for users, and how well?",
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
       "noManager": "Unassigned",
-      "noIndustries": "No industry catalog yet."
+      "noIndustries": "No industry catalog yet.",
+      "industriesLoadError": "Could not load the industry catalog.",
+      "noIndustrySelected": "No industry selected.",
+      "lifecycleReadOnly": "Change status from the Kanban board."
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -318,12 +346,14 @@
       "overrunWarning": "Spending is ahead of progress. At this burn rate, PnL at completion falls from {planned} to {forecast}.",
       "status": "Schedule status",
       "schedule": "Project status",
-      "remaining": "{days} days left",
-      "overdue": "{days} days overdue",
-      "done": "Accepted",
-      "unset": "No acceptance date",
       "costUnknown": "No cost figures yet",
-      "pnlForecast": "Forecast PnL"
+      "pnlForecast": "Forecast PnL",
+      "deadlineRemaining": "Acceptance due in {days} days",
+      "deadlineToday": "Acceptance due today",
+      "deadlineOverdue": "Acceptance overdue by {days} days",
+      "deadlineUnset": "No acceptance deadline",
+      "noForecast": "No forecast yet",
+      "costUsageUnknown": "Budget usage: undetermined"
     },
     "progressHistory": {
       "percent": "{value}%",
@@ -334,7 +364,9 @@
       "empty": "No progress reports yet.",
       "save": "Record progress",
       "saveTitle": "Progress report",
-      "saveDescription": "A report updates percent and schedule status. It does not change the project lifecycle."
+      "saveDescription": "A report updates percent and schedule status. It does not change the project lifecycle.",
+      "historyTitle": "Progress history",
+      "unknownAuthor": "Unknown"
     },
     "progressMethod": {
       "MANUAL": "Manual entry"
@@ -356,7 +388,15 @@
       "noPartnerFound": "No matching partner.",
       "noPartnerPermission": "Your account cannot view the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
       "emptyEditing": "No partner is linked yet. Search and add one below.",
-      "unsavedHint": "Changes are only stored when you click Save links."
+      "unsavedHint": "Changes are only stored when you click Save links.",
+      "editProducts": "Edit links",
+      "savedProducts": "Linked products saved.",
+      "addProductTitle": "Add product",
+      "searchProductPlaceholder": "Search by product code or name...",
+      "noProductFound": "No matching products.",
+      "noProductPermission": "Your account cannot read the product catalog (Product.ReadAll), so new products cannot be added. You can still change roles or remove existing links.",
+      "emptyEditingProducts": "No products yet. Search and add products below.",
+      "optionsLoadError": "Could not load the catalog."
     },
     "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}",
@@ -366,6 +406,12 @@
       "TECHNOLOGY": "Technology",
       "RESELLER": "Distribution",
       "SUPPLIER": "Supplier"
+    },
+    "productRelations": {
+      "DEVELOPMENT": "Development",
+      "IMPLEMENTATION": "Implementation",
+      "INTEGRATION": "Integration",
+      "MAINTENANCE": "Maintenance"
     }
   },
   "products": {

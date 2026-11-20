@@ -1,59 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import type { PartnerListItem } from "@/features/partners";
-import { AppButton, AppSearchInput } from "@/shared/components";
-import { projectQueries } from "../../queries/project.queries";
+import { flattenPages, projectQueries } from "../../queries/project.queries";
+import { LinkOptionPicker } from "./LinkOptionPicker";
 
 interface ProjectPartnerPickerProps {
   onPick: (partner: PartnerListItem) => void;
   disabled?: boolean;
 }
 
-/** Tìm đối tác từ `GET /api/partners` (10 kết quả, sắp theo tên) để gắn vào dự án. */
+/** Tìm đối tác từ `GET /api/partners` (tìm bằng `q`, sắp theo tên, tải tiếp theo trang). */
 export const ProjectPartnerPicker = ({ onPick, disabled }: ProjectPartnerPickerProps) => {
   const t = useTranslations("projects.links");
   const [keyword, setKeyword] = useState("");
-  const query = useQuery(projectQueries.partnerOptions(keyword));
-  const results = query.data?.items ?? [];
+  const query = useInfiniteQuery(projectQueries.partnerOptions(keyword));
+  const partners = flattenPages(query.data?.pages);
 
   return (
-    <div className="space-y-3">
-      <h4 className="text-foreground text-sm font-semibold">{t("addPartnerTitle")}</h4>
-      <AppSearchInput
-        value={keyword}
-        onDebouncedValueChange={setKeyword}
-        placeholder={t("searchPartnerPlaceholder")}
-        className="w-full"
-      />
-      {!query.isLoading && results.length === 0 && (
-        <p className="text-muted-foreground text-xs">{t("noPartnerFound")}</p>
-      )}
-      {results.length > 0 && (
-        <ul className="divide-border/70 divide-y">
-          {results.map((partner) => (
-            <li key={partner.id} className="flex items-center justify-between gap-3 py-2.5">
-              <div className="min-w-0">
-                <p className="text-primary font-mono text-xs font-semibold">{partner.code}</p>
-                <p className="text-foreground text-sm leading-snug font-medium">{partner.name}</p>
-              </div>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={disabled}
-                leftIcon={<Plus className="size-3.5" />}
-                onClick={() => onPick(partner)}
-              >
-                {t("add")}
-              </AppButton>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <LinkOptionPicker
+      title={t("addPartnerTitle")}
+      placeholder={t("searchPartnerPlaceholder")}
+      emptyText={t("noPartnerFound")}
+      forbiddenText={t("noPartnerPermission")}
+      keyword={keyword}
+      onKeywordChange={setKeyword}
+      options={partners}
+      isPending={query.isPending}
+      error={query.error}
+      onRetry={() => void query.refetch()}
+      hasMore={query.hasNextPage}
+      isFetchingMore={query.isFetchingNextPage}
+      isFetchMoreError={query.isFetchNextPageError}
+      onLoadMore={() => void query.fetchNextPage()}
+      onPick={(id) => {
+        const partner = partners.find((item) => item.id === id);
+        if (partner) onPick(partner);
+      }}
+      disabled={disabled}
+    />
   );
 };

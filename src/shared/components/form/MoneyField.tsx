@@ -1,29 +1,44 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
-import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
+import { formatVndReadable } from "@/shared/utils/format.utils";
+import { NumericInput } from "./NumericInput";
 
 export interface MoneyFieldProps<TValues extends FieldValues> {
+  /** Field chứa số tiền dạng chuỗi chuẩn (`"20350000000"`), rỗng là `""`. */
   name: Path<TValues>;
   label: string;
-  unit?: string;
+  /** Mã tiền tệ ISO; VND hiển thị `đ` và gợi ý đọc nhanh (tỷ/triệu). */
+  currency?: string;
   required?: boolean;
   disabled?: boolean;
-  step?: string;
-  min?: number;
+  allowNegative?: boolean;
+  /** Mặc định: VND 0 (đồng không có phần lẻ), loại tiền khác 2. */
+  maxFractionDigits?: number;
+  placeholder?: string;
+  helperText?: string;
 }
 
+const MAX_MONEY_INTEGER_DIGITS = 17;
+
+/** Ô nhập tiền theo đơn vị gốc, tự định dạng `1.000.000.000` khi gõ. */
 export const MoneyField = <TValues extends FieldValues>({
   name,
   label,
-  unit = "tỷ VNĐ",
+  currency = "VND",
   required = false,
   disabled,
-  step = "0.1",
-  min = 0,
+  allowNegative = false,
+  maxFractionDigits,
+  placeholder,
+  helperText,
 }: MoneyFieldProps<TValues>) => {
+  const t = useTranslations("common");
   const { control } = useFormContext<TValues>();
+  const code = currency.trim().toUpperCase();
+  const isVnd = code === "VND" || code === "";
 
   return (
     <Controller
@@ -32,6 +47,8 @@ export const MoneyField = <TValues extends FieldValues>({
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
         const errorMessage = fieldState.error?.message;
+        const canonical = typeof field.value === "string" ? field.value : "";
+        const readable = isVnd ? formatVndReadable(canonical) : null;
 
         return (
           <div className="space-y-1.5" data-field={name}>
@@ -39,30 +56,32 @@ export const MoneyField = <TValues extends FieldValues>({
               {label}
               {required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
-            <div className="relative">
-              <Input
-                id={name}
-                name={field.name}
-                ref={field.ref}
-                type="number"
-                step={step}
-                min={min}
-                disabled={isDisabled}
-                aria-invalid={Boolean(errorMessage)}
-                value={field.value ?? ""}
-                onBlur={field.onBlur}
-                onChange={(e) => {
-                  const raw = e.target.value;
-                  field.onChange(raw === "" ? 0 : Number(raw));
-                }}
-                className="bg-background h-9 pr-16"
-              />
-              <span className="text-muted-foreground pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium">
-                {unit}
-              </span>
-            </div>
+            <NumericInput
+              id={name}
+              name={field.name}
+              inputRef={field.ref}
+              value={canonical}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={isDisabled}
+              aria-invalid={Boolean(errorMessage)}
+              placeholder={placeholder ?? "0"}
+              unit={isVnd ? "đ" : code}
+              allowNegative={allowNegative}
+              maxFractionDigits={maxFractionDigits ?? (isVnd ? 0 : 2)}
+              maxIntegerDigits={MAX_MONEY_INTEGER_DIGITS}
+              className="bg-background h-9"
+            />
             {Boolean(errorMessage) && (
               <p className="text-destructive text-xs font-medium">{errorMessage}</p>
+            )}
+            {!errorMessage && Boolean(readable) && (
+              <p className="text-muted-foreground text-xs tabular-nums">
+                {t("moneyReadable", { value: readable! })}
+              </p>
+            )}
+            {!errorMessage && Boolean(helperText) && (
+              <p className="text-muted-foreground text-xs">{helperText}</p>
             )}
           </div>
         );
