@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import type { ProjectPartnerLink } from "@/features/projects";
 import { BackendApiPaths } from "@/shared/api/api-routes";
-import { readJson } from "../../_http";
+import { readJson } from "@/app/api/_bff/read-json";
 
 interface RouteContext {
   params: Promise<{ id: string }>;

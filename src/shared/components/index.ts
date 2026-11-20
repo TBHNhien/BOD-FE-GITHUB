@@ -25,6 +25,11 @@ export {
 export { ViewModeToggle, type ListViewMode } from "./data-display/ViewModeToggle";
 export { RowActionsMenu, type RowActionsMenuProps } from "./data-display/RowActionsMenu";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
+export {
+  SortableHeader,
+  type SortableHeaderDirection,
+  type SortableHeaderProps,
+} from "./data-display/SortableHeader";
 export { TruncatedText, type TruncatedTextProps } from "./data-display/TruncatedText";
 
 export { InputField, type InputFieldProps } from "./form/InputField";

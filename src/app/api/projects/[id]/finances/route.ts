@@ -3,7 +3,7 @@ import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import type { ProjectFinanceSnapshot } from "@/features/projects";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 import type { PaginatedData } from "@/shared/types/api.type";
-import { readJson } from "../../_http";
+import { readJson } from "@/app/api/_bff/read-json";
 import { toProjectPage, type BackendPage } from "../../_page";
 
 interface RouteContext {

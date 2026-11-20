@@ -1,4 +1,4 @@
-import type { MockAiAgent, MockNotification, MockPartner } from "./types";
+import type { MockAiAgent, MockNotification } from "./types";
 
 export const INITIAL_AI_AGENTS: MockAiAgent[] = [
   {
@@ -65,75 +65,6 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 12910,
     hoursSaved: 240,
     skills: ["Soát điều khoản SLA", "Kiểm duyệt quyền truy cập dữ liệu", "Cảnh báo vi phạm"],
-  },
-];
-
-export const INITIAL_PARTNERS: MockPartner[] = [
-  {
-    id: "ptn-01",
-    code: "DAT-GROUP",
-    name: "DAT Group",
-    shortTag: "DAT",
-    tier: "Đối tác chiến lược",
-    industry: "Năng lượng & Tự động hoá",
-    connectedProjects: 6,
-    mebiOsConnected: true,
-    contactEmail: "alliance@datgroup.com.vn",
-  },
-  {
-    id: "ptn-02",
-    code: "VIETNIX",
-    name: "Vietnix",
-    shortTag: "VNX",
-    tier: "Hạ tầng công nghệ",
-    industry: "Cloud & Bảo mật mạng",
-    connectedProjects: 4,
-    mebiOsConnected: true,
-    contactEmail: "partner@vietnix.vn",
-  },
-  {
-    id: "ptn-03",
-    code: "MEBI-FARM",
-    name: "Mebi Farm",
-    shortTag: "MBF",
-    tier: "Hệ sinh thái thành viên",
-    industry: "Nông nghiệp công nghệ cao",
-    connectedProjects: 3,
-    mebiOsConnected: true,
-    contactEmail: "ops@mebifarm.vn",
-  },
-  {
-    id: "ptn-04",
-    code: "DAT-TECH",
-    name: "DAT Tech",
-    shortTag: "DTT",
-    tier: "Đối tác tích hợp",
-    industry: "Thiết bị công nghiệp & IoT",
-    connectedProjects: 5,
-    mebiOsConnected: true,
-    contactEmail: "tech@datgroup.com.vn",
-  },
-  {
-    id: "ptn-05",
-    code: "SAIGON-LOG",
-    name: "Saigon Express Logistics",
-    shortTag: "SGL",
-    tier: "Khách hàng Enterprise",
-    industry: "Logistics & Kho vận",
-    connectedProjects: 3,
-    mebiOsConnected: true,
-    contactEmail: "digital@sglogistics.vn",
-  },
-  {
-    id: "ptn-06",
-    code: "LOTUS-HOSP",
-    name: "Lotus Hospitality Group",
-    shortTag: "LHG",
-    tier: "Đối tác ngành dịch vụ",
-    industry: "Khách sạn & Nghỉ dưỡng",
-    connectedProjects: 4,
-    mebiOsConnected: false,
-    contactEmail: "it@lotushospitality.vn",
   },
 ];
 

@@ -4,7 +4,7 @@ export const POLICY_CATALOG = {
   Project: ["ReadAll", "Read", "Create", "Update", "Delete", "Export"] as const,
   Product: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   AiAgent: ["ReadAll", "Read", "Update"] as const,
-  Partner: ["ReadAll", "Read", "Create", "Update"] as const,
+  Partner: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
 } as const;
 
 export type PolicyResource = keyof typeof POLICY_CATALOG;

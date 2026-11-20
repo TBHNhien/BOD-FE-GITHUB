@@ -435,11 +435,66 @@
   },
   "partners": {
     "title": "Partner Ecosystem",
-    "subtitle": "Enterprise network connected via MebiOS autonomous orchestration",
-    "industryLabel": "Industry:",
-    "ecosystemLink": "Ecosystem link",
-    "projectsCount": "{count} projects",
-    "mebiOsConnected": "MebiOS Org-to-Org",
-    "standard": "Standard"
+    "subtitle": "Customers, implementation partners and suppliers linked to projects",
+    "createTitle": "Add a partner",
+    "createButton": "Add partner",
+    "detailSubtitle": "Partner code {code}",
+    "createdSuccess": "Partner added.",
+    "updatedSuccess": "Partner details saved.",
+    "deletedSuccess": "Partner removed from the catalog.",
+    "fields": {
+      "code": "Partner code",
+      "name": "Partner name",
+      "partnerType": "Partner type",
+      "status": "Status",
+      "contactName": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "notes": "Notes",
+      "createdAt": "Created",
+      "updatedAt": "Last updated",
+      "partnerCol": "Partner",
+      "contactCol": "Contact",
+      "typeShort": "Type",
+      "statusShort": "Status",
+      "createdShort": "Created",
+      "updatedShort": "Updated"
+    },
+    "filters": {
+      "partnerType": "Partner type",
+      "status": "Status",
+      "allTypes": "All types",
+      "allStatuses": "All statuses"
+    },
+    "types": {
+      "CUSTOMER": "Customer",
+      "IMPLEMENTATION": "Implementation partner",
+      "TECHNOLOGY": "Technology partner",
+      "RESELLER": "Reseller",
+      "SUPPLIER": "Supplier"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "PROSPECT": "Prospect",
+      "INACTIVE": "Inactive"
+    },
+    "sections": {
+      "generalTitle": "Partner details",
+      "generalDescription": "Identifier, name, partner type and partnership status.",
+      "contactTitle": "Contact & notes",
+      "contactDescription": "Main contact and anything worth knowing when working with this partner."
+    },
+    "hints": {
+      "codePlaceholder": "e.g. DAT-SOLAR",
+      "codeHelper": "Codes must be unique, including deleted partners.",
+      "namePlaceholder": "e.g. DAT Solar JSC",
+      "contactNamePlaceholder": "e.g. John Doe",
+      "emailPlaceholder": "contact@example.com",
+      "phonePlaceholder": "e.g. 0900000000",
+      "addressPlaceholder": "e.g. Ho Chi Minh City",
+      "notesPlaceholder": "Anything worth knowing when working with this partner...",
+      "noContact": "No contact yet"
+    }
   }
 }
