@@ -160,7 +160,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                   <ProjectFormFields mode="edit" />
                 </form>
               </FormProvider>
-              <ProjectLinksPanel project={query.data!} />
+              <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />
             </TabsContent>
 
             <TabsContent value="finance" className="mt-4">

@@ -342,10 +342,31 @@
     "links": {
       "products": "Sản phẩm liên kết",
       "partners": "Đối tác liên kết",
-      "empty": "Chưa có liên kết."
+      "empty": "Chưa có liên kết.",
+      "editPartners": "Chỉnh sửa liên kết",
+      "saveLinks": "Lưu liên kết",
+      "savedPartners": "Đã cập nhật đối tác liên kết.",
+      "relation": "Vai trò trong dự án",
+      "notes": "Ghi chú",
+      "notesPlaceholder": "VD: Đối tác chính, phụ trách triển khai giai đoạn 1",
+      "removeLink": "Gỡ {name} khỏi dự án",
+      "addPartnerTitle": "Thêm đối tác",
+      "searchPartnerPlaceholder": "Tìm đối tác theo mã hoặc tên...",
+      "add": "Thêm",
+      "noPartnerFound": "Không tìm thấy đối tác phù hợp.",
+      "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
+      "emptyEditing": "Dự án chưa gắn đối tác nào. Tìm và thêm đối tác bên dưới.",
+      "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết."
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
-    "kanbanMove": "Chuyển sang {status}"
+    "kanbanMove": "Chuyển sang {status}",
+    "partnerRelations": {
+      "CUSTOMER": "Khách hàng",
+      "IMPLEMENTATION": "Triển khai",
+      "TECHNOLOGY": "Công nghệ",
+      "RESELLER": "Phân phối",
+      "SUPPLIER": "Nhà cung cấp"
+    }
   },
   "products": {
     "title": "Danh mục Sản phẩm SaaS",
