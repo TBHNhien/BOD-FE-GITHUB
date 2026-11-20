@@ -42,10 +42,7 @@
     "theme": "Giao diện",
     "lightMode": "Chế độ sáng",
     "darkMode": "Chế độ tối",
-    "logout": "Đăng xuất",
-    "switchRoleDemo": "Đổi quyền Demo",
-    "roleBod": "Ban điều hành (Toàn quyền)",
-    "roleViewer": "Chuyên viên (Chỉ xem - Read-only)"
+    "logout": "Đăng xuất"
   },
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
@@ -57,7 +54,6 @@
     "systemStable": "Hệ thống ổn định",
     "uptimeWindow": "Uptime trong 30 ngày",
     "userRole": "Ban điều hành",
-    "viewerRole": "Chuyên viên phân tích",
     "collapseSidebar": "Thu gọn thanh bên",
     "expandSidebar": "Mở rộng thanh bên",
     "hideSidebar": "Ẩn thanh bên",
@@ -79,7 +75,6 @@
     "password": "Mật khẩu",
     "passwordPlaceholder": "Nhập mật khẩu tài khoản BOD",
     "loginButton": "Đăng nhập hệ thống",
-    "demoHint": "Tài khoản điều hành mẫu đã được điền sẵn (lưu phiên qua HttpOnly Cookie).",
     "loginSuccess": "Đăng nhập thành công!",
     "logoutSuccess": "Đã đăng xuất khỏi hệ thống.",
     "logoutUnconfirmed": "Đã xoá phiên trên trình duyệt, nhưng chưa xác nhận được thu hồi phiên trên máy chủ."
@@ -321,8 +316,8 @@
       "ariaLabel": "Tiến độ {progress}%, đã chi {cost}% dự toán",
       "legend": "Phần tô là tiến độ, vạch đứng là phần dự toán đã chi. Vạch vượt xa phần tô là dấu hiệu đội chi phí.",
       "overrunWarning": "Chi phí đang đi trước tiến độ. Nếu giữ tốc độ chi này, PnL khi hoàn thành giảm từ {planned} xuống {forecast}.",
-      "status": "Trạng thái",
-      "schedule": "Thời hạn",
+      "status": "Tiến độ theo lịch",
+      "schedule": "Trạng thái dự án",
       "remaining": "Còn {days} ngày",
       "overdue": "Quá hạn {days} ngày",
       "done": "Đã nghiệm thu",
@@ -377,13 +372,16 @@
       "updatedAtShort": "Cập nhật",
       "statusShort": "Trạng thái",
       "createdAt": "Ngày khởi tạo",
-      "lastModifiedAt": "Cập nhật gần nhất"
+      "lastModifiedAt": "Cập nhật gần nhất",
+      "industries": "Lĩnh vực áp dụng",
+      "industriesShort": "Lĩnh vực"
     },
     "filters": {
       "status": "Trạng thái",
       "pricingModel": "Mô hình định giá",
       "ownerUserId": "Người phụ trách",
-      "ownerIdPlaceholder": "Nhập ID người phụ trách"
+      "ownerIdPlaceholder": "Nhập ID người phụ trách",
+      "industryId": "Lĩnh vực"
     },
     "status": {
       "Active": "Đang hoạt động",
@@ -412,7 +410,11 @@
       "descriptionPlaceholder": "Mô tả ngắn gọn bài toán nghiệp vụ và nhóm khách hàng mục tiêu của sản phẩm...",
       "ownerIdPlaceholder": "Để trống hoặc nhập ID người dùng (số nguyên dương)",
       "notSet": "Chưa thiết lập",
-      "noOwner": "Chưa gán người phụ trách"
+      "noOwner": "Chưa gán người phụ trách",
+      "industriesHelper": "Bấm để chọn hoặc bỏ chọn, có thể chọn nhiều lĩnh vực. Bỏ chọn hết để gỡ toàn bộ liên kết.",
+      "noIndustries": "Danh mục lĩnh vực đang trống.",
+      "industryInactive": "ngừng dùng",
+      "noIndustryLinked": "Chưa gắn lĩnh vực"
     }
   },
   "aiAgents": {

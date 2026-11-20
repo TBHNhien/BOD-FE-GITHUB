@@ -10,6 +10,7 @@ export const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
   ownerUserId: NONE_SELECT_VALUE,
   demoUrl: "",
   description: "",
+  industryIds: [],
 };
 
 export const toProductFormValues = (record: ProductRecord): ProductFormValues => ({
@@ -20,6 +21,7 @@ export const toProductFormValues = (record: ProductRecord): ProductFormValues =>
   ownerUserId: record.ownerUserId ? String(record.ownerUserId) : NONE_SELECT_VALUE,
   demoUrl: record.demoUrl ?? "",
   description: record.description ?? "",
+  industryIds: (record.industries ?? []).map((industry) => industry.id),
 });
 
 export const toProductUpsertPayload = (values: ProductFormValues): ProductUpsertPayload => {
@@ -42,5 +44,6 @@ export const toProductUpsertPayload = (values: ProductFormValues): ProductUpsert
     ownerUserId,
     demoUrl: demoTrimmed ? demoTrimmed : null,
     description: descTrimmed ? descTrimmed : null,
+    industryIds: [...new Set(values.industryIds)],
   };
 };

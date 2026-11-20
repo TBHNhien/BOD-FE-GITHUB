@@ -9,7 +9,6 @@ export const loginSchema = z.object({
     .max(256, "Email tối đa 256 ký tự.")
     .regex(EMAIL_PATTERN, "Định dạng email chưa hợp lệ."),
   password: z.string().min(1, "Vui lòng nhập mật khẩu.").max(32, "Mật khẩu tối đa 32 ký tự."),
-  roleKey: z.enum(["bod", "viewer"]).optional(),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;

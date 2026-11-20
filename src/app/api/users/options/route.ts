@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import type { ProductOwnerOption, ProductOwnerOptionsResult } from "@/features/products";
 import { BackendApiPaths } from "@/shared/api/api-routes";
-import { getServerEnv } from "@/shared/config/env";
 
 interface BackendUserItem {
   id: number;
@@ -17,35 +16,6 @@ interface BackendUsersPage {
 }
 
 export async function GET(request: NextRequest) {
-  const { IS_BACKEND_AUTH } = getServerEnv();
-
-  if (!IS_BACKEND_AUTH) {
-    const mockResult: ProductOwnerOptionsResult = {
-      canListUsers: true,
-      items: [
-        {
-          id: 1,
-          fullName: "Trương Ngọc Thịnh",
-          email: "thinh.truong@mebisoft.vn",
-          username: "thinh.truong",
-        },
-        {
-          id: 2,
-          fullName: "Nguyễn Minh Khoa",
-          email: "khoa.nguyen@mebisoft.vn",
-          username: "khoa.nguyen",
-        },
-      ],
-    };
-
-    return NextResponse.json({
-      result: true,
-      data: mockResult,
-      message: "OK",
-      statusCode: 200,
-    });
-  }
-
   const response = await forwardBackendJson<BackendUsersPage, ProductOwnerOptionsResult>({
     request,
     backendPath: `${BackendApiPaths.USERS.ROOT}?page=1&pageSize=100`,

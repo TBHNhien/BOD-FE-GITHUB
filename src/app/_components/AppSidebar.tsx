@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   BrainCircuit,
-  Check,
   FolderKanban,
   Globe,
   Handshake,
@@ -15,7 +14,6 @@ import {
   Moon,
   MoreVertical,
   Package,
-  ShieldCheck,
   Sun,
   TrendingUp,
 } from "lucide-react";
@@ -25,7 +23,6 @@ import { APP_NAVIGATION, type NavigationItem } from "@/app/_config/navigation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
 import { prepareForLogout } from "@/shared/api/http-client";
-import type { AuthUser, DemoRoleKey } from "@/shared/auth/auth.types";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { BrandMark, Skeleton, ThemeToggle, toast, TruncatedText } from "@/shared/components";
@@ -36,7 +33,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
@@ -101,7 +97,6 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   const tAuth = useTranslations("auth");
 
   const user = useAuthStore((s) => s.user);
-  const setUser = useAuthStore((s) => s.setUser);
   const clearAuth = useAuthStore((s) => s.clearAuth);
   const { canAny } = usePermissions();
 
@@ -116,16 +111,6 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
     if (nextLocale === locale) return;
     const res = await callApi(ApiRouters.LOCALE.SET, { locale: nextLocale }, "post");
     if (handleApiResponse(res)) {
-      router.refresh();
-    }
-  };
-
-  const handleSwitchRole = async (roleKey: DemoRoleKey) => {
-    if (user?.roleKey === roleKey) return;
-    const res = await callApi<AuthUser>(ApiRouters.AUTH.SWITCH_ROLE, { roleKey }, "post");
-    if (handleApiResponse(res) && res.data) {
-      setUser(res.data);
-      await queryClient.invalidateQueries();
       router.refresh();
     }
   };
@@ -163,14 +148,11 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   };
 
   const resolveRoleLabel = (): string => {
-    if (user?.roleName) return user.roleName;
-    if (user?.roleKey === "viewer") return tNav("viewerRole");
-    return tNav("userRole");
+    return user?.roleName || tNav("userRole");
   };
 
   const roleLabel = resolveRoleLabel();
   const displayInitials = user?.initials ?? "MB";
-  const isMockSession = user?.authSource === "mock";
   const isDark = resolvedTheme === "dark";
 
   return (
@@ -420,37 +402,6 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                       />
                     )}
                   </div>
-                  <DropdownMenuSeparator />
-                </>
-              )}
-
-              {isMockSession && (
-                <>
-                  <DropdownMenuLabel className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                    <ShieldCheck className="text-primary size-3.5" />
-                    {tCommon("switchRoleDemo")}
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem
-                    onClick={() => void handleSwitchRole("bod")}
-                    className={cn(
-                      "cursor-pointer justify-between text-xs",
-                      user?.roleKey === "bod" && "text-primary font-semibold",
-                    )}
-                  >
-                    <span>{tCommon("roleBod")}</span>
-                    {user?.roleKey === "bod" && <Check className="text-primary size-3.5" />}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => void handleSwitchRole("viewer")}
-                    className={cn(
-                      "cursor-pointer justify-between text-xs",
-                      user?.roleKey === "viewer" && "text-primary font-semibold",
-                    )}
-                  >
-                    <span>{tCommon("roleViewer")}</span>
-                    {user?.roleKey === "viewer" && <Check className="text-primary size-3.5" />}
-                  </DropdownMenuItem>
-
                   <DropdownMenuSeparator />
                 </>
               )}

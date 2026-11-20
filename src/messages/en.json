@@ -42,10 +42,7 @@
     "theme": "Appearance",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
-    "logout": "Sign out",
-    "switchRoleDemo": "Switch Demo Role",
-    "roleBod": "Executive Board (Full Access)",
-    "roleViewer": "Analyst (Read-only)"
+    "logout": "Sign out"
   },
   "nav": {
     "sectionOperations": "OPERATIONS",
@@ -57,7 +54,6 @@
     "systemStable": "System Operational",
     "uptimeWindow": "30-day uptime",
     "userRole": "Executive Board",
-    "viewerRole": "Business Analyst",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "hideSidebar": "Hide sidebar",
@@ -79,7 +75,6 @@
     "password": "Password",
     "passwordPlaceholder": "Enter your BOD account password",
     "loginButton": "Sign in",
-    "demoHint": "Executive demo credentials are pre-filled (session stored in HttpOnly Cookie).",
     "loginSuccess": "Signed in successfully!",
     "logoutSuccess": "Signed out successfully.",
     "logoutUnconfirmed": "Local session cleared, but server token revocation could not be confirmed."
@@ -321,8 +316,8 @@
       "ariaLabel": "Progress {progress}%, {cost}% of budget spent",
       "legend": "The fill is progress; the vertical mark is budget spent. A mark far ahead of the fill signals a cost overrun.",
       "overrunWarning": "Spending is ahead of progress. At this burn rate, PnL at completion falls from {planned} to {forecast}.",
-      "status": "Status",
-      "schedule": "Deadline",
+      "status": "Schedule status",
+      "schedule": "Project status",
       "remaining": "{days} days left",
       "overdue": "{days} days overdue",
       "done": "Accepted",
@@ -377,13 +372,16 @@
       "updatedAtShort": "Updated",
       "statusShort": "Status",
       "createdAt": "Created on",
-      "lastModifiedAt": "Last updated"
+      "lastModifiedAt": "Last updated",
+      "industries": "Industries",
+      "industriesShort": "Industries"
     },
     "filters": {
       "status": "Status",
       "pricingModel": "Pricing model",
       "ownerUserId": "Product owner",
-      "ownerIdPlaceholder": "Enter owner user ID"
+      "ownerIdPlaceholder": "Enter owner user ID",
+      "industryId": "Industry"
     },
     "status": {
       "Active": "Active",
@@ -412,7 +410,11 @@
       "descriptionPlaceholder": "Summarize the business problem and target customer segment...",
       "ownerIdPlaceholder": "Leave empty or enter a positive integer user ID",
       "notSet": "Not set",
-      "noOwner": "Unassigned"
+      "noOwner": "Unassigned",
+      "industriesHelper": "Click to select or deselect; multiple industries allowed. Deselect all to remove every link.",
+      "noIndustries": "The industry catalog is empty.",
+      "industryInactive": "inactive",
+      "noIndustryLinked": "No industry linked"
     }
   },
   "aiAgents": {

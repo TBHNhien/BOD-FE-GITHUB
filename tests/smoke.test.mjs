@@ -18,11 +18,10 @@ test("renders /login page HTML and links CSS assets", async () => {
   assert.ok(html.includes("/_next/static/"), "Expected Next.js static assets in HTML");
 });
 
-test("serves /api/mock/dashboard envelope cleanly", async () => {
-  const res = await fetch(`${BASE_URL}/api/mock/dashboard?period=year`);
-  assert.equal(res.status, 200);
+test("BFF rejects unauthenticated data calls with a 401 envelope", async () => {
+  const res = await fetch(`${BASE_URL}/api/products?page=1&pageSize=1`);
+  assert.equal(res.status, 401);
   const json = await res.json();
-  assert.equal(json.result, true);
-  assert.equal(json.statusCode, 200);
-  assert.ok(json.data?.kpis?.activeProjects?.value > 0);
+  assert.equal(json.result, false);
+  assert.equal(json.statusCode, 401);
 });

@@ -34,6 +34,11 @@ export { SelectField, type SelectFieldProps, type SelectOption } from "./form/Se
 export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerField";
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
 export { TagsField, type TagsFieldProps } from "./form/TagsField";
+export {
+  ChipMultiSelectField,
+  type ChipMultiSelectFieldProps,
+  type ChipMultiSelectOption,
+} from "./form/ChipMultiSelectField";
 export { FormSection, type FormSectionProps } from "./form/FormSection";
 
 export { EmptyState } from "./feedback/EmptyState";

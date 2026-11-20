@@ -19,6 +19,10 @@ export const getRandomItem = <T>(items: readonly T[]): T => {
   return items[index] as T;
 };
 
+/** Lấy ngẫu nhiên tối đa `max` phần tử khác nhau (không làm thay đổi mảng gốc). */
+export const getRandomSubset = <T>(items: readonly T[], max: number): T[] =>
+  [...items].sort(() => Math.random() - 0.5).slice(0, Math.min(max, items.length));
+
 export const randomInt = (min: number, max: number): number =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 

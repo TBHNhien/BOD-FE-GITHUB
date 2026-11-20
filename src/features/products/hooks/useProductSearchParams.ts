@@ -10,6 +10,7 @@ export const productSearchParsers = {
   status: parseAsString.withDefault(""),
   pricingModel: parseAsString.withDefault(""),
   ownerUserId: parseAsString.withDefault(""),
+  industryId: parseAsString.withDefault(""),
 };
 
 export const useProductSearchParams = () => {
@@ -23,8 +24,9 @@ export const useProductSearchParams = () => {
     if (params.status) count += 1;
     if (params.pricingModel) count += 1;
     if (params.ownerUserId) count += 1;
+    if (params.industryId) count += 1;
     return count;
-  }, [params.ownerUserId, params.pricingModel, params.status]);
+  }, [params.industryId, params.ownerUserId, params.pricingModel, params.status]);
 
   return {
     params,
