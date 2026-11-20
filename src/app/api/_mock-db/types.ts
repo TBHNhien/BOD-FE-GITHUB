@@ -15,4 +15,6 @@ export interface MockAiAgent {
   monthlyTasks: number;
   hoursSaved: number;
   skills: string[];
+  primaryModel: string;
+  monthlyAiCost: number;
 }

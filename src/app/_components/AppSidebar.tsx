@@ -185,12 +185,9 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
           <Link
             href={PATHS.HOME}
             onClick={onNavigate}
-            className="focus-visible:ring-ring/50 flex w-fit flex-col items-center rounded-xl py-1 outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring/50 mx-auto flex w-fit flex-col items-center rounded-xl py-1 outline-none focus-visible:ring-2"
           >
-            <BrandMark width={148} height={38} />
-            <p className="text-muted-foreground mt-1.5 text-xs font-medium tracking-[-0.02em] whitespace-nowrap">
-              {tCommon("brandSubtitle")}
-            </p>
+            <BrandMark width={168} />
           </Link>
         )}
 
@@ -293,8 +290,8 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
               <p className="text-muted-foreground mt-0.5 text-xs">{tNav("uptimeWindow")}</p>
             </div>
 
-            <div className="border-sidebar-border flex items-center justify-between border-t pt-3">
-              <span className="text-muted-foreground text-xs font-medium">{tCommon("theme")}</span>
+            {/* Ngôn ngữ + sáng/tối gom thành một cụm, căn trái thẳng mép với thẻ phía trên. */}
+            <div className="border-sidebar-border border-t pt-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -471,7 +468,7 @@ export const AppSidebar = () => {
             onMouseLeave={endPeek}
             className={cn(
               "border-sidebar-border bg-sidebar fixed top-2 bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
-              collapsed ? "w-18" : "w-fit",
+              collapsed ? "w-18" : "w-68",
             )}
           >
             <SidebarToggleButton
@@ -494,7 +491,7 @@ export const AppSidebar = () => {
     <aside
       className={cn(
         "border-sidebar-border bg-sidebar relative hidden shrink-0 border-r lg:block",
-        collapsed ? "w-18" : "w-fit",
+        collapsed ? "w-18" : "w-68",
       )}
     >
       <div className="sticky top-0 h-dvh">

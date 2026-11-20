@@ -1,9 +1,17 @@
+import type { AiAlertRule } from "@/features/ai-usage";
+import {
+  INITIAL_AI_ALERT_RULES,
+  INITIAL_AI_PRODUCT_USAGE,
+  type MockAiProductUsage,
+} from "./ai-usage.seeds";
 import { INITIAL_AI_AGENTS, INITIAL_NOTIFICATIONS } from "./seeds";
 import type { MockAiAgent, MockNotification } from "./types";
 
-/** Dữ liệu mock cho các module BE chưa có API (AI Agent, Thông báo). */
+/** Dữ liệu mock cho các module BE chưa có API (AI Agent, Chi phí AI, Thông báo). */
 interface MockDbShape {
   aiAgents: MockAiAgent[];
+  aiProductUsage: MockAiProductUsage[];
+  aiAlertRules: AiAlertRule[];
   notifications: MockNotification[];
 }
 
@@ -12,11 +20,14 @@ const globalForMockDb = globalThis as unknown as {
 };
 
 export const getMockDb = (): MockDbShape => {
-  if (!globalForMockDb.__mebiMockDb) {
+  const current = globalForMockDb.__mebiMockDb;
+  if (!current || !current.aiProductUsage) {
     globalForMockDb.__mebiMockDb = {
       aiAgents: structuredClone(INITIAL_AI_AGENTS),
+      aiProductUsage: structuredClone(INITIAL_AI_PRODUCT_USAGE),
+      aiAlertRules: structuredClone(INITIAL_AI_ALERT_RULES),
       notifications: structuredClone(INITIAL_NOTIFICATIONS),
     };
   }
-  return globalForMockDb.__mebiMockDb;
+  return globalForMockDb.__mebiMockDb as MockDbShape;
 };

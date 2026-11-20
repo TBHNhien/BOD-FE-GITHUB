@@ -14,9 +14,16 @@ export const PATHS = {
     CREATE: "/products/create",
     DETAIL: (id: string | number) => `/products/${id}`,
   },
-  AI_AGENTS: {
-    ROOT: "/ai-agents",
+  AI: {
+    ROOT: "/ai",
+    PRODUCTS: "/ai/products",
+    PRODUCT_DETAIL: (productId: string) => `/ai/products/${productId}`,
+    PROVIDERS: "/ai/providers",
+    BUDGETS: "/ai/budgets",
+    AGENTS: "/ai/agents",
   },
+  /** Đường dẫn cũ của menu "AI Agent" — chuyển hướng sang `AI.AGENTS`. */
+  LEGACY_AI_AGENTS: "/ai-agents",
   PARTNERS: {
     ROOT: "/partners",
     CREATE: "/partners/create",

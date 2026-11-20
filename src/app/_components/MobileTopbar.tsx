@@ -13,7 +13,7 @@ export const MobileTopbar = () => {
   return (
     <div className="border-border bg-card/95 sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 backdrop-blur-sm lg:hidden">
       <div className="flex items-center">
-        <BrandMark width={112} height={29} />
+        <BrandMark width={116} />
       </div>
       <div className="flex items-center gap-2">
         <NotificationBell />

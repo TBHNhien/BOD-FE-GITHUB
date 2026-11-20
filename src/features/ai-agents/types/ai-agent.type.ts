@@ -10,6 +10,10 @@ export interface AiAgentItem {
   monthlyTasks: number;
   hoursSaved: number;
   skills: string[];
+  /** Model AI chính Agent đang dùng (VD: GPT-4o). */
+  primaryModel: string;
+  /** Chi phí AI tháng hiện tại (USD) — đã tính trong chi phí sản phẩm tương ứng. */
+  monthlyAiCost: number;
 }
 
 export interface AiAgentFilterParams {

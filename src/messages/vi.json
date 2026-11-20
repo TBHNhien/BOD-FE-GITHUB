@@ -56,7 +56,7 @@
     "overview": "Tổng quan",
     "projects": "Dự án",
     "products": "Sản phẩm",
-    "aiAgents": "AI Agent",
+    "ai": "AI",
     "partners": "Đối tác",
     "systemStable": "Hệ thống ổn định",
     "uptimeWindow": "Uptime trong 30 ngày",
@@ -490,6 +490,252 @@
       "noIndustryLinked": "Chưa gắn lĩnh vực"
     }
   },
+  "ai": {
+    "title": "AI",
+    "subtitle": "Theo dõi mức sử dụng và chi phí AI theo từng sản phẩm, đặt ngân sách – hạn mức và quản lý AI Agent",
+    "tabs": {
+      "overview": "Tổng quan",
+      "products": "Theo sản phẩm",
+      "providers": "Nhà cung cấp & Model",
+      "budgets": "Ngân sách & Cảnh báo",
+      "agents": "Agents"
+    },
+    "filters": {
+      "stage": "Giai đoạn",
+      "allStages": "Tất cả giai đoạn",
+      "provider": "Nhà cung cấp",
+      "allProviders": "Tất cả nhà cung cấp",
+      "product": "Sản phẩm",
+      "allProducts": "Tất cả sản phẩm",
+      "searchProduct": "Tìm theo tên sản phẩm...",
+      "searchTenant": "Tìm khách hàng, lĩnh vực, gói...",
+      "searchModel": "Tìm nhà cung cấp, model, sản phẩm..."
+    },
+    "periods": {
+      "month": "Tháng này",
+      "last7Days": "7 ngày gần nhất",
+      "last30Days": "30 ngày gần nhất"
+    },
+    "stages": {
+      "demo": "Demo (pre-sale)",
+      "trial": "Trial",
+      "paid": "Chính thức"
+    },
+    "budgetStatus": {
+      "within": "Trong ngân sách",
+      "near": "Sắp vượt",
+      "over": "Vượt ngân sách",
+      "noBudget": "Chưa đặt ngân sách",
+      "unused": "Chưa dùng AI"
+    },
+    "quotaStatus": {
+      "within": "Bình thường",
+      "near": "Sắp vượt",
+      "over": "Vượt hạn mức"
+    },
+    "kpi": {
+      "productsUsingAi": "Sản phẩm đang dùng AI",
+      "productsUsingAiHint": "{count} sản phẩm chưa tích hợp AI",
+      "totalCost": "Tổng chi phí AI",
+      "vsPreviousPeriod": "so với kỳ trước",
+      "usage": "Số request AI",
+      "usageHint": "{tokens} triệu token · {agents} Agent đang chạy",
+      "successRate": "Tỷ lệ thành công",
+      "stable": "Ổn định",
+      "watch": "Cần theo dõi",
+      "failedRequests": "≈ {count} request lỗi"
+    },
+    "overview": {
+      "setBudget": "Thiết lập ngân sách",
+      "dailyChart": {
+        "title": "Chi phí AI theo ngày",
+        "weekday": "Ngày làm việc",
+        "weekend": "Cuối tuần",
+        "dailyBudget": "Ngân sách/ngày {value}"
+      },
+      "monthBudget": {
+        "title": "Ngân sách AI tháng này",
+        "subtitle": "Tổng ngân sách của các sản phẩm trong phạm vi lọc",
+        "forecast": "Dự báo cuối tháng:",
+        "forecastOver": "vượt {value}",
+        "noBudget": "Chưa đặt ngân sách cho sản phẩm trong phạm vi lọc."
+      },
+      "ranking": {
+        "title": "Chi phí AI theo sản phẩm",
+        "subtitle": "Bấm vào sản phẩm để xem chi tiết theo model và khách hàng"
+      },
+      "alerts": {
+        "title": "Cảnh báo gần đây",
+        "subtitle": "Ngân sách sản phẩm và hạn mức gói license",
+        "viewAll": "Xem tất cả"
+      }
+    },
+    "stageBreakdown": {
+      "title": "Chi phí theo giai đoạn khách hàng",
+      "nonRevenueNote": "Demo + Trial: {value} — chi phí AI chưa tạo doanh thu."
+    },
+    "alerts": {
+      "productOverBudget": "{product} vượt ngân sách tháng",
+      "productNearBudget": "{product} đã dùng {percent} ngân sách tháng",
+      "tenantOverQuota": "{tenant} vượt hạn mức AI gói {plan}",
+      "actions": {
+        "blocked": "đã tạm chặn request mới",
+        "throttled": "đã giới hạn tốc độ",
+        "pendingApproval": "chờ BOD duyệt vượt",
+        "downgraded": "đã chuyển sang model rẻ hơn"
+      }
+    },
+    "plans": {
+      "demo": "Demo (pre-sale)",
+      "trial": "Trial",
+      "sme": "SME",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "planActions": {
+      "block": "Tạm chặn",
+      "throttle": "Giới hạn 50 request/giờ",
+      "chargeOverage": "Cảnh báo + tính phí vượt",
+      "alertOnly": "Chỉ cảnh báo"
+    },
+    "overBudgetActions": {
+      "alertOnly": "Chỉ cảnh báo",
+      "downgradeModel": "Tự chuyển sang model rẻ hơn",
+      "requireApproval": "Cảnh báo + chờ BOD duyệt",
+      "blockRequests": "Tạm chặn request mới"
+    },
+    "products": {
+      "viewDetail": "Xem chi tiết",
+      "budgetNote": "Chi phí, request, token theo kỳ và giai đoạn đang lọc; cột Ngân sách tháng luôn tính theo cả tháng hiện tại.",
+      "columns": {
+        "product": "Sản phẩm",
+        "requests": "Request",
+        "tokens": "Token (triệu)",
+        "cost": "Chi phí",
+        "share": "% tổng",
+        "change": "So kỳ trước",
+        "successRate": "Thành công",
+        "monthBudget": "Ngân sách tháng",
+        "status": "Trạng thái"
+      }
+    },
+    "productDetail": {
+      "editBudget": "Sửa ngân sách",
+      "overBudgetAction": "Khi vượt: {action}",
+      "stats": {
+        "cost": "Chi phí AI",
+        "requests": "Request",
+        "tokens": "{value} triệu token",
+        "successRate": "Tỷ lệ thành công",
+        "period": "{from} – {to}",
+        "monthBudget": "Ngân sách tháng",
+        "budgetHint": "{used} / {budget} · dự báo {forecast}"
+      },
+      "models": {
+        "title": "Chi phí theo nhà cung cấp/model",
+        "subtitle": "Phân bổ chi phí của sản phẩm theo model AI đang gọi"
+      },
+      "tenants": {
+        "title": "Chi phí AI theo khách hàng (tenant)",
+        "subtitle": "So sánh với hạn mức AI của gói license khách hàng đang dùng"
+      },
+      "tenantColumns": {
+        "tenant": "Khách hàng",
+        "industry": "Lĩnh vực",
+        "stage": "Giai đoạn",
+        "plan": "Gói license",
+        "requests": "Request",
+        "cost": "Chi phí",
+        "quota": "Hạn mức gói (tháng)",
+        "status": "Trạng thái"
+      }
+    },
+    "providers": {
+      "total": "Tổng chi phí",
+      "providerHint": "{share} tổng chi phí · {count} model",
+      "costNote": "Chi phí = mức dùng × đơn giá model đã cấu hình (theo token hoặc theo phút).",
+      "units": {
+        "millionTokens": "{value} triệu token",
+        "minutes": "{value} phút"
+      },
+      "columns": {
+        "provider": "Nhà cung cấp",
+        "model": "Model",
+        "products": "Sản phẩm sử dụng",
+        "usage": "Mức dùng",
+        "cost": "Chi phí",
+        "share": "% tổng chi phí",
+        "successRate": "Thành công"
+      }
+    },
+    "budgets": {
+      "productTitle": "Ngân sách AI theo sản phẩm · Tháng {month}",
+      "forecastNote": "Dự báo cuối tháng = chi phí hiện tại ÷ {elapsed} ngày đã qua × {total} ngày của tháng.",
+      "edit": "Sửa",
+      "setBudget": "Đặt ngân sách",
+      "columns": {
+        "product": "Sản phẩm",
+        "monthlyBudget": "Ngân sách tháng",
+        "used": "Đã dùng",
+        "usage": "Mức dùng",
+        "forecast": "Dự báo cuối tháng",
+        "status": "Trạng thái",
+        "overBudgetAction": "Khi vượt ngân sách"
+      },
+      "planTitle": "Hạn mức AI theo gói license",
+      "planSubtitle": "Áp dụng cho từng khách hàng (tenant); khách hàng vượt hạn mức xem trong chi tiết sản phẩm.",
+      "planColumns": {
+        "plan": "Gói",
+        "quota": "Hạn mức AI",
+        "tenants": "Số tenant",
+        "overQuota": "Đang vượt",
+        "action": "Khi vượt hạn mức"
+      },
+      "quotaPerMonth": "{value} / tenant / tháng",
+      "quotaPerTrial": "{value} / tenant / kỳ dùng thử",
+      "overQuotaTenants": "{count} tenant",
+      "historyTitle": "Lịch sử cảnh báo",
+      "historySubtitle": "Tháng {month}",
+      "rules": {
+        "title": "Quy tắc cảnh báo",
+        "subtitle": "Gửi qua chuông thông báo và email",
+        "savedSuccess": "Đã lưu quy tắc cảnh báo.",
+        "enabled": "Đang bật",
+        "disabled": "Đang tắt"
+      }
+    },
+    "alertRules": {
+      "budget80Percent": {
+        "title": "Cảnh báo khi đạt 80% ngân sách",
+        "description": "Gửi thông báo cho Product Owner của sản phẩm."
+      },
+      "budget100Percent": {
+        "title": "Cảnh báo khi vượt 100% ngân sách",
+        "description": "Gửi BOD và Product Owner; áp dụng hành động khi vượt của từng sản phẩm."
+      },
+      "forecastOverBudget": {
+        "title": "Cảnh báo sớm theo dự báo",
+        "description": "Khi dự báo chi phí cuối tháng vượt 110% ngân sách."
+      },
+      "tenantOverQuota": {
+        "title": "Khách hàng vượt hạn mức gói license",
+        "description": "Thông báo cho Account Manager phụ trách khách hàng."
+      },
+      "errorRateSpike": {
+        "title": "Tỷ lệ lỗi request trên 3% trong 1 giờ",
+        "description": "Báo đội kỹ thuật kiểm tra nhà cung cấp/model."
+      }
+    },
+    "budgetForm": {
+      "title": "Ngân sách AI tháng",
+      "savedSuccess": "Đã lưu ngân sách AI.",
+      "currentUsage": "Tháng này đã dùng {used}, dự báo cuối tháng {forecast}.",
+      "monthlyBudget": "Ngân sách tháng",
+      "monthlyBudgetHint": "Tính bằng USD — đơn vị nhà cung cấp AI tính phí.",
+      "overBudgetAction": "Khi vượt ngân sách",
+      "actionHint": "Cảnh báo ở mức 80% và 100% gửi theo Quy tắc cảnh báo; hành động trên chỉ áp dụng khi vượt 100%."
+    }
+  },
   "aiAgents": {
     "title": "Điều phối AI Agent (MebiOS)",
     "subtitle": "Quản trị định nghĩa Agent, kỹ năng, tri thức và giao thức phối hợp liên doanh nghiệp",
@@ -504,7 +750,8 @@
       "running": "LIVE • Đang hoạt động",
       "training": "Đang huấn luyện",
       "attention": "Cần xử lý"
-    }
+    },
+    "aiCost": "Model {model} · {cost}/tháng"
   },
   "partners": {
     "title": "Hệ sinh thái Đối tác",

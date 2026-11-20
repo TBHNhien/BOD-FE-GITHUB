@@ -1,7 +1,7 @@
 import { MENU_POLICY_KEYS, menuPolicies, type PolicyCode } from "@/shared/config/policies";
 import { PATHS } from "@/shared/config/paths";
 
-export type NavLabelKey = "overview" | "projects" | "products" | "aiAgents" | "partners";
+export type NavLabelKey = "overview" | "projects" | "products" | "ai" | "partners";
 
 export interface NavigationItem {
   key: string;
@@ -34,9 +34,9 @@ export const APP_NAVIGATION: NavigationItem[] = [
     policies: [...menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll", "Product.Read"],
   },
   {
-    key: "ai-agents",
-    href: PATHS.AI_AGENTS.ROOT,
-    labelKey: "aiAgents",
+    key: "ai",
+    href: PATHS.AI.ROOT,
+    labelKey: "ai",
     iconName: "bot",
     policies: menuPolicies(MENU_POLICY_KEYS.AI_AGENT),
   },
