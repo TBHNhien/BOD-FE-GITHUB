@@ -31,6 +31,7 @@ export const ProductListView = () => {
     ownersData,
     industryOptions,
     ownersMap,
+    canUpdate,
     canDelete,
     items,
     columns,
@@ -106,6 +107,7 @@ export const ProductListView = () => {
         <ProductCardGrid
           items={items}
           ownersMap={ownersMap}
+          canUpdate={canUpdate}
           canDelete={canDelete}
           onOpenDetail={(prd) => router.push(PATHS.PRODUCTS.DETAIL(prd.id))}
           onDelete={handleRequestDelete}

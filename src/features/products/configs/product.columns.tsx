@@ -45,6 +45,7 @@ interface BuildProductColumnsOptions {
   tPricing: (key: KnownPricingModel) => string;
   tActions: (key: "openDemo") => string;
   ownersMap: ReadonlyMap<number, ProductOwnerOption>;
+  canUpdate: boolean;
   canDelete: boolean;
   onEdit: (record: ProductRecord) => void;
   onDelete: (record: ProductRecord) => void;
@@ -56,6 +57,7 @@ export const buildProductColumns = ({
   tPricing,
   tActions,
   ownersMap,
+  canUpdate,
   canDelete,
   onEdit,
   onDelete,
@@ -171,6 +173,7 @@ export const buildProductColumns = ({
       cell: ({ row }) => (
         <RowActionsMenu
           onEdit={() => onEdit(row.original)}
+          readOnly={!canUpdate}
           onDelete={canDelete ? () => onDelete(row.original) : undefined}
         />
       ),

@@ -49,7 +49,17 @@
     "datePlaceholder": "dd/mm/yyyy",
     "pickDate": "Chọn ngày",
     "clearDate": "Xoá ngày",
-    "today": "Hôm nay"
+    "today": "Hôm nay",
+    "selectPlaceholder": "Chọn...",
+    "removeItem": "Gỡ {name}",
+    "noMatch": "Không có kết quả phù hợp.",
+    "selectedCount": "Đã chọn {count}",
+    "clearSelection": "Bỏ chọn tất cả",
+    "editLinks": "Chỉnh sửa liên kết",
+    "noLinks": "Chưa có liên kết.",
+    "add": "Thêm",
+    "optionsLoadError": "Không tải được danh mục.",
+    "view": "Xem chi tiết"
   },
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
@@ -64,7 +74,8 @@
     "collapseSidebar": "Thu gọn thanh bên",
     "expandSidebar": "Mở rộng thanh bên",
     "hideSidebar": "Ẩn thanh bên",
-    "showSidebar": "Hiện thanh bên"
+    "showSidebar": "Hiện thanh bên",
+    "industries": "Lĩnh vực"
   },
   "notifications": {
     "title": "Thông báo điều hành",
@@ -328,10 +339,10 @@
       "noManager": "Chưa phân công",
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
-      "noIndustrySelected": "Chưa chọn lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
       "addIndustry": "Thêm lĩnh vực",
-      "manageIndustries": "Quản lý danh mục"
+      "industryPlaceholder": "Chọn lĩnh vực triển khai",
+      "industrySearch": "Tìm lĩnh vực..."
     },
     "listMeta": {
       "headcount": "{value} nhân sự",
@@ -375,49 +386,24 @@
     },
     "links": {
       "products": "Sản phẩm liên kết",
-      "partners": "Đối tác liên kết",
-      "empty": "Chưa có liên kết.",
-      "editPartners": "Chỉnh sửa liên kết",
       "saveLinks": "Lưu liên kết",
-      "savedPartners": "Đã cập nhật đối tác liên kết.",
       "relation": "Vai trò trong dự án",
-      "notes": "Ghi chú",
-      "notesPlaceholder": "VD: Đối tác chính, phụ trách triển khai giai đoạn 1",
       "removeLink": "Gỡ {name} khỏi dự án",
-      "addPartnerTitle": "Thêm đối tác",
-      "searchPartnerPlaceholder": "Tìm đối tác theo mã hoặc tên...",
-      "add": "Thêm",
-      "noPartnerFound": "Không tìm thấy đối tác phù hợp.",
-      "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
-      "emptyEditing": "Dự án chưa gắn đối tác nào. Tìm và thêm đối tác bên dưới.",
       "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết.",
-      "editProducts": "Chỉnh sửa liên kết",
       "savedProducts": "Đã lưu sản phẩm liên kết.",
       "addProductTitle": "Thêm sản phẩm",
       "searchProductPlaceholder": "Tìm theo mã hoặc tên sản phẩm...",
       "noProductFound": "Không tìm thấy sản phẩm phù hợp.",
       "noProductPermission": "Tài khoản chưa có quyền xem danh mục sản phẩm (Product.ReadAll) nên không thể thêm mới. Bạn vẫn có thể đổi vai trò hoặc gỡ các liên kết hiện có.",
-      "emptyEditingProducts": "Chưa có sản phẩm nào. Tìm và thêm sản phẩm ở bên dưới.",
-      "optionsLoadError": "Không tải được danh mục."
+      "emptyEditingProducts": "Chưa có sản phẩm nào. Tìm và thêm sản phẩm ở bên dưới."
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}",
-    "partnerRelations": {
-      "CUSTOMER": "Khách hàng",
-      "IMPLEMENTATION": "Triển khai",
-      "TECHNOLOGY": "Công nghệ",
-      "RESELLER": "Phân phối",
-      "SUPPLIER": "Nhà cung cấp"
-    },
     "productRelations": {
       "DEVELOPMENT": "Phát triển",
       "IMPLEMENTATION": "Triển khai",
       "INTEGRATION": "Tích hợp",
       "MAINTENANCE": "Bảo trì"
-    },
-    "sectionTabs": {
-      "projects": "Danh sách dự án",
-      "industries": "Lĩnh vực"
     }
   },
   "products": {
@@ -487,7 +473,12 @@
       "industriesHelper": "Bấm để chọn hoặc bỏ chọn, có thể chọn nhiều lĩnh vực. Bỏ chọn hết để gỡ toàn bộ liên kết.",
       "noIndustries": "Danh mục lĩnh vực đang trống.",
       "industryInactive": "ngừng dùng",
-      "noIndustryLinked": "Chưa gắn lĩnh vực"
+      "noIndustryLinked": "Chưa gắn lĩnh vực",
+      "industryPlaceholder": "Chọn lĩnh vực",
+      "industrySearch": "Tìm lĩnh vực...",
+      "addIndustry": "Thêm lĩnh vực",
+      "industriesNoPermission": "Tài khoản chưa có quyền xem danh mục lĩnh vực; vẫn giữ các lĩnh vực đang gắn.",
+      "industriesLoadError": "Không tải được danh mục lĩnh vực."
     }
   },
   "ai": {
@@ -779,13 +770,18 @@
       "typeShort": "Loại",
       "statusShort": "Trạng thái",
       "createdShort": "Ngày tạo",
-      "updatedShort": "Cập nhật"
+      "updatedShort": "Cập nhật",
+      "usageCol": "Sản phẩm / Dự án"
     },
     "filters": {
       "partnerType": "Loại đối tác",
       "status": "Trạng thái",
       "allTypes": "Tất cả loại",
-      "allStatuses": "Tất cả trạng thái"
+      "allStatuses": "Tất cả trạng thái",
+      "product": "Sản phẩm",
+      "project": "Dự án",
+      "allProducts": "Tất cả sản phẩm",
+      "allProjects": "Tất cả dự án"
     },
     "types": {
       "CUSTOMER": "Khách hàng",
@@ -815,6 +811,38 @@
       "addressPlaceholder": "VD: TP. Hồ Chí Minh",
       "notesPlaceholder": "Thông tin cần lưu ý khi làm việc với đối tác...",
       "noContact": "Chưa có liên hệ"
+    },
+    "relations": {
+      "CUSTOMER": "Khách hàng",
+      "IMPLEMENTATION": "Triển khai",
+      "TECHNOLOGY": "Công nghệ",
+      "RESELLER": "Phân phối",
+      "SUPPLIER": "Nhà cung cấp"
+    },
+    "links": {
+      "title": "Đối tác liên kết",
+      "saved": "Đã cập nhật đối tác liên kết.",
+      "saveLinks": "Lưu liên kết",
+      "relation": "Vai trò",
+      "notes": "Ghi chú",
+      "notesPlaceholder": "VD: Đối tác chính, phụ trách triển khai giai đoạn 1",
+      "removeLink": "Gỡ {name}",
+      "addPartnerTitle": "Thêm đối tác",
+      "searchPartnerPlaceholder": "Tìm đối tác theo mã hoặc tên...",
+      "noPartnerFound": "Không tìm thấy đối tác phù hợp.",
+      "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
+      "emptyEditing": "Chưa gắn đối tác nào. Tìm và thêm đối tác bên dưới.",
+      "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết."
+    },
+    "searchPlaceholder": "Tìm theo mã, tên đối tác, sản phẩm hoặc dự án...",
+    "usage": {
+      "none": "Chưa tham gia",
+      "products": "{count} sản phẩm",
+      "projects": "{count} dự án",
+      "productsTitle": "Sản phẩm sử dụng",
+      "projectsTitle": "Dự án tham gia",
+      "noProducts": "Chưa gắn với sản phẩm nào.",
+      "noProjects": "Chưa gắn với dự án nào."
     }
   },
   "industries": {
@@ -832,10 +860,6 @@
     "deactivatedSuccess": "Đã ngừng sử dụng lĩnh vực.",
     "deleteTitle": "Xoá lĩnh vực “{name}”?",
     "deleteDescription": "Lĩnh vực sẽ biến mất khỏi danh mục và khỏi các dự án, sản phẩm đang gắn. Mã này không dùng lại được để tạo mới. Nếu chỉ muốn tạm ngừng, hãy chọn “Ngừng sử dụng”.",
-    "tabs": {
-      "projects": "Danh sách dự án",
-      "industries": "Lĩnh vực"
-    },
     "fields": {
       "code": "Mã lĩnh vực",
       "name": "Tên lĩnh vực",
@@ -869,8 +893,7 @@
     },
     "actions": {
       "activate": "Kích hoạt lại",
-      "deactivate": "Ngừng sử dụng",
-      "view": "Xem chi tiết"
+      "deactivate": "Ngừng sử dụng"
     }
   }
 }

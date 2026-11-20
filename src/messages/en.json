@@ -49,7 +49,17 @@
     "datePlaceholder": "dd/mm/yyyy",
     "pickDate": "Pick a date",
     "clearDate": "Clear date",
-    "today": "Today"
+    "today": "Today",
+    "selectPlaceholder": "Select...",
+    "removeItem": "Remove {name}",
+    "noMatch": "No matches.",
+    "selectedCount": "{count} selected",
+    "clearSelection": "Clear all",
+    "editLinks": "Edit links",
+    "noLinks": "No links yet.",
+    "add": "Add",
+    "optionsLoadError": "Could not load the catalog.",
+    "view": "View details"
   },
   "nav": {
     "sectionOperations": "OPERATIONS",
@@ -64,7 +74,8 @@
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "hideSidebar": "Hide sidebar",
-    "showSidebar": "Show sidebar"
+    "showSidebar": "Show sidebar",
+    "industries": "Industries"
   },
   "notifications": {
     "title": "Executive Notifications",
@@ -328,10 +339,10 @@
       "noManager": "Unassigned",
       "noIndustries": "No industry catalog yet.",
       "industriesLoadError": "Could not load the industry catalog.",
-      "noIndustrySelected": "No industry selected.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
       "addIndustry": "Add industry",
-      "manageIndustries": "Manage catalog"
+      "industryPlaceholder": "Select industries",
+      "industrySearch": "Search industries..."
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -375,49 +386,24 @@
     },
     "links": {
       "products": "Linked products",
-      "partners": "Linked partners",
-      "empty": "No links yet.",
-      "editPartners": "Edit links",
       "saveLinks": "Save links",
-      "savedPartners": "Linked partners updated.",
       "relation": "Role in project",
-      "notes": "Notes",
-      "notesPlaceholder": "e.g. Main partner, owns phase 1 rollout",
       "removeLink": "Remove {name} from the project",
-      "addPartnerTitle": "Add a partner",
-      "searchPartnerPlaceholder": "Search partners by code or name...",
-      "add": "Add",
-      "noPartnerFound": "No matching partner.",
-      "noPartnerPermission": "Your account cannot view the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
-      "emptyEditing": "No partner is linked yet. Search and add one below.",
       "unsavedHint": "Changes are only stored when you click Save links.",
-      "editProducts": "Edit links",
       "savedProducts": "Linked products saved.",
       "addProductTitle": "Add product",
       "searchProductPlaceholder": "Search by product code or name...",
       "noProductFound": "No matching products.",
       "noProductPermission": "Your account cannot read the product catalog (Product.ReadAll), so new products cannot be added. You can still change roles or remove existing links.",
-      "emptyEditingProducts": "No products yet. Search and add products below.",
-      "optionsLoadError": "Could not load the catalog."
+      "emptyEditingProducts": "No products yet. Search and add products below."
     },
     "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}",
-    "partnerRelations": {
-      "CUSTOMER": "Customer",
-      "IMPLEMENTATION": "Implementation",
-      "TECHNOLOGY": "Technology",
-      "RESELLER": "Distribution",
-      "SUPPLIER": "Supplier"
-    },
     "productRelations": {
       "DEVELOPMENT": "Development",
       "IMPLEMENTATION": "Implementation",
       "INTEGRATION": "Integration",
       "MAINTENANCE": "Maintenance"
-    },
-    "sectionTabs": {
-      "projects": "Projects",
-      "industries": "Industries"
     }
   },
   "products": {
@@ -487,7 +473,12 @@
       "industriesHelper": "Click to select or deselect; multiple industries allowed. Deselect all to remove every link.",
       "noIndustries": "The industry catalog is empty.",
       "industryInactive": "inactive",
-      "noIndustryLinked": "No industry linked"
+      "noIndustryLinked": "No industry linked",
+      "industryPlaceholder": "Select industries",
+      "industrySearch": "Search industries...",
+      "addIndustry": "Add industry",
+      "industriesNoPermission": "Your account cannot read the industry catalog; linked industries are kept.",
+      "industriesLoadError": "Could not load the industry catalog."
     }
   },
   "ai": {
@@ -779,13 +770,18 @@
       "typeShort": "Type",
       "statusShort": "Status",
       "createdShort": "Created",
-      "updatedShort": "Updated"
+      "updatedShort": "Updated",
+      "usageCol": "Products / Projects"
     },
     "filters": {
       "partnerType": "Partner type",
       "status": "Status",
       "allTypes": "All types",
-      "allStatuses": "All statuses"
+      "allStatuses": "All statuses",
+      "product": "Product",
+      "project": "Project",
+      "allProducts": "All products",
+      "allProjects": "All projects"
     },
     "types": {
       "CUSTOMER": "Customer",
@@ -815,6 +811,38 @@
       "addressPlaceholder": "e.g. Ho Chi Minh City",
       "notesPlaceholder": "Anything worth knowing when working with this partner...",
       "noContact": "No contact yet"
+    },
+    "relations": {
+      "CUSTOMER": "Customer",
+      "IMPLEMENTATION": "Implementation",
+      "TECHNOLOGY": "Technology",
+      "RESELLER": "Distribution",
+      "SUPPLIER": "Supplier"
+    },
+    "links": {
+      "title": "Linked partners",
+      "saved": "Linked partners updated.",
+      "saveLinks": "Save links",
+      "relation": "Role",
+      "notes": "Notes",
+      "notesPlaceholder": "e.g. Main partner, phase 1 implementation",
+      "removeLink": "Remove {name}",
+      "addPartnerTitle": "Add partner",
+      "searchPartnerPlaceholder": "Search partners by code or name...",
+      "noPartnerFound": "No matching partners.",
+      "noPartnerPermission": "Your account cannot read the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
+      "emptyEditing": "No partners linked yet. Search and add partners below.",
+      "unsavedHint": "Changes are saved only when you click Save links."
+    },
+    "searchPlaceholder": "Search partner, product or project code/name...",
+    "usage": {
+      "none": "Not linked",
+      "products": "{count} products",
+      "projects": "{count} projects",
+      "productsTitle": "Products",
+      "projectsTitle": "Projects",
+      "noProducts": "Not linked to any product.",
+      "noProjects": "Not linked to any project."
     }
   },
   "industries": {
@@ -832,10 +860,6 @@
     "deactivatedSuccess": "Industry deactivated.",
     "deleteTitle": "Delete industry “{name}”?",
     "deleteDescription": "The industry disappears from the catalog and from linked projects and products. Its code cannot be reused. To pause it instead, choose “Deactivate”.",
-    "tabs": {
-      "projects": "Projects",
-      "industries": "Industries"
-    },
     "fields": {
       "code": "Industry code",
       "name": "Industry name",
@@ -869,8 +893,7 @@
     },
     "actions": {
       "activate": "Reactivate",
-      "deactivate": "Deactivate",
-      "view": "View details"
+      "deactivate": "Deactivate"
     }
   }
 }

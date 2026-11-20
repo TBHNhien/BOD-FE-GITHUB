@@ -7,6 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ExternalLink, Eye, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { PartnerLinksSection } from "@/features/partners";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -25,7 +26,7 @@ import { resolveProductStatusTone } from "../configs/product.columns";
 import { PRODUCT_STATUS_PRESETS, type KnownProductStatus } from "../constants/product.constants";
 import { productKeys, productQueries } from "../queries/product.queries";
 import { productSchema, type ProductFormValues } from "../schemas/product.schema";
-import { deleteProduct, updateProduct } from "../services/product.service";
+import { deleteProduct, replaceProductPartners, updateProduct } from "../services/product.service";
 import {
   PRODUCT_FORM_DEFAULTS,
   toProductFormValues,
@@ -57,9 +58,10 @@ export const ProductDetailView = ({ id }: { id: string }) => {
     defaultValues: PRODUCT_FORM_DEFAULTS,
   });
 
+  // Tải lại chi tiết (VD: sau khi lưu đối tác liên kết) không ghi đè ô người dùng đang sửa.
   useEffect(() => {
     if (query.data) {
-      form.reset(toProductFormValues(query.data));
+      form.reset(toProductFormValues(query.data), { keepDirtyValues: true });
     }
   }, [form, query.data]);
 
@@ -68,6 +70,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
     action: (values) => updateProduct(id, toProductUpsertPayload(values)),
     successMessage: tProducts("updatedSuccess"),
     onSuccess: async () => {
+      form.reset(form.getValues());
       await queryClient.invalidateQueries({ queryKey: productKeys.all });
     },
   });
@@ -200,9 +203,21 @@ export const ProductDetailView = ({ id }: { id: string }) => {
                 if (canUpdate) submitForm();
               }}
             >
-              <ProductFormFields ownersData={ownersQuery.data} />
+              <ProductFormFields
+                ownersData={ownersQuery.data}
+                linkedIndustries={product!.industries}
+              />
             </form>
           </FormProvider>
+
+          <PartnerLinksSection
+            links={product!.partners ?? []}
+            canUpdate={canUpdate}
+            save={(items) => replaceProductPartners(id, items)}
+            onSaved={() =>
+              queryClient.invalidateQueries({ queryKey: productKeys.detail(id), exact: true })
+            }
+          />
         </div>
       )}
     </Page>

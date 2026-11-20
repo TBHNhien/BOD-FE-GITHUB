@@ -8,7 +8,6 @@ import {
   getProjectLookups,
   getProjects,
   getProjectStatusCounts,
-  searchPartnerOptions,
   searchProductOptions,
 } from "../services/project.service";
 import type { ProjectCountQuery, ProjectListQuery } from "../types/project.type";
@@ -26,7 +25,6 @@ export const projectKeys = {
   finances: (id: string) => [...projectKeys.detail(id), "finances"] as const,
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
-  partnerOptions: (q: string) => [...projectKeys.all, "partner-options", q] as const,
   productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
 };
 
@@ -115,15 +113,6 @@ export const projectQueries = {
           ),
         ),
       getNextPageParam: nextPageOf,
-    }),
-  partnerOptions: (q: string) =>
-    infiniteQueryOptions({
-      queryKey: projectKeys.partnerOptions(q),
-      initialPageParam: 1,
-      queryFn: async ({ pageParam, signal }) =>
-        unwrapApiResult(await searchPartnerOptions(q, pageParam, { signal })),
-      getNextPageParam: nextPageOf,
-      staleTime: 30_000,
     }),
   productOptions: (search: string) =>
     infiniteQueryOptions({

@@ -1,3 +1,4 @@
+import type { PartnerLink, PartnerLinkWriteItem } from "@/features/partners";
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "../constants/project.constants";
 
 export interface ProjectIndustry {
@@ -51,13 +52,8 @@ export interface ProjectProductLink {
   relationType: string;
 }
 
-export interface ProjectPartnerLink {
-  partnerId: number;
-  partnerCode: string;
-  partnerName: string;
-  relationType: string;
-  notes: string | null;
-}
+/** Liên kết đối tác dùng chung shape với Sản phẩm — định nghĩa ở feature partners. */
+export type ProjectPartnerLink = PartnerLink;
 
 export interface ProjectListItem {
   id: number;
@@ -136,11 +132,7 @@ export interface ProjectProductLinkWriteItem {
   relationType: string;
 }
 
-export interface ProjectPartnerLinkWriteItem {
-  partnerId: number;
-  relationType: string;
-  notes: string | null;
-}
+export type ProjectPartnerLinkWriteItem = PartnerLinkWriteItem;
 
 export interface ProjectListQuery {
   q?: string;

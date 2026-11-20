@@ -1,3 +1,4 @@
+import type { PartnerLink } from "@/features/partners";
 /** Lĩnh vực gắn với sản phẩm (BE trả `[]` khi chưa liên kết, sắp theo id). */
 export interface ProductIndustry {
   id: number;
@@ -24,6 +25,8 @@ export interface ProductRecord {
   lastModifierId: number | null;
   lastModifiedAt: string | null;
   industries: ProductIndustry[];
+  /** Chỉ có ở chi tiết (`GET /api/products/{id}`); đọc/ghi riêng qua `/api/products/{id}/partners`. */
+  partners?: PartnerLink[];
 }
 
 export interface ProductListResult {

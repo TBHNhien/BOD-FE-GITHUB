@@ -185,6 +185,7 @@ export const useProjectListController = () => {
     [confirmDestructive, queryClient, tProjects],
   );
 
+  const canUpdate = can("Project.Update");
   const canDelete = can("Project.Delete");
 
   const columns = useMemo(
@@ -194,11 +195,12 @@ export const useProjectListController = () => {
         tStatus: (status) => tStatus(status),
         tSchedule: (status) => tSchedule(status),
         tMeta: (key, values) => tMeta(key, values),
+        canUpdate,
         canDelete,
         onEdit: (record) => router.push(PATHS.PROJECTS.DETAIL(record.id)),
         onDelete: requestDelete,
       }),
-    [canDelete, requestDelete, router, tFields, tMeta, tSchedule, tStatus],
+    [canDelete, canUpdate, requestDelete, router, tFields, tMeta, tSchedule, tStatus],
   );
 
   const handleQuickStatusChange = useCallback(
@@ -238,7 +240,7 @@ export const useProjectListController = () => {
     kanbanError,
     kanbanEmpty,
     refetchKanban,
-    canUpdate: can("Project.Update"),
+    canUpdate,
     canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,

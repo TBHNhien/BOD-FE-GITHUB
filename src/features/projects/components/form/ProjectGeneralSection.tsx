@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Info, Plus, RotateCcw } from "lucide-react";
+import { Info, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   AppButton,
-  ChipMultiSelectField,
+  MultiSelectField,
   FormSection,
   InputField,
   SelectField,
@@ -16,7 +15,6 @@ import {
 } from "@/shared/components";
 import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
-import { PATHS } from "@/shared/config/paths";
 import { LIFECYCLE_TONE } from "../../configs/project.columns";
 import { projectQueries } from "../../queries/project.queries";
 import type { ProjectFormValues } from "../../schemas/project.schema";
@@ -95,37 +93,27 @@ export const ProjectGeneralSection = ({
           options={managerOptions}
         />
         <div className="space-y-2">
-          <ChipMultiSelectField<ProjectFormValues>
+          <MultiSelectField<ProjectFormValues>
             name="industryIds"
             label={tFields("industries")}
             options={industryOptions}
             loading={lookups.isLoading}
-            helperText={industryOptions.length > 0 ? industryHelper : undefined}
-            emptyText={industryHelper ?? tHints("noIndustrySelected")}
+            placeholder={tHints("industryPlaceholder")}
+            searchPlaceholder={tHints("industrySearch")}
+            helperText={industryHelper}
+            emptyText={industryHelper ?? tHints("noIndustries")}
           />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Can policy="Industry.Create">
               <AppButton
                 type="button"
-                size="xs"
-                variant="ghost"
+                size="sm"
+                variant="outline"
                 leftIcon={<Plus className="size-3.5" />}
                 onClick={() => setIndustryDrawerOpen(true)}
-                className="text-primary"
               >
                 {tHints("addIndustry")}
               </AppButton>
-            </Can>
-            <Can policy="Industry.ReadAll">
-              <Link
-                href={PATHS.PROJECTS.INDUSTRIES}
-                target="_blank"
-                rel="noopener"
-                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs font-medium"
-              >
-                {tHints("manageIndustries")}
-                <ExternalLink className="size-3" />
-              </Link>
             </Can>
           </div>
           {lookups.isError && (

@@ -100,7 +100,7 @@ export const useIndustryListController = () => {
         : [];
       return {
         onEdit: () => openEdit(record),
-        editLabel: canUpdate ? undefined : t("actions.view"),
+        readOnly: !canUpdate,
         extraActions,
         onDelete: canDelete ? () => requestDelete(record) : undefined,
       };

@@ -135,6 +135,7 @@ export const useProductListController = () => {
     [confirmDestructive, queryClient, tProducts],
   );
 
+  const canUpdate = can("Product.Update");
   const canDelete = can("Product.Delete");
 
   const columns = useMemo(
@@ -145,11 +146,22 @@ export const useProductListController = () => {
         tPricing: (pm) => tPricing(pm),
         tActions: (act) => tProducts(act),
         ownersMap,
+        canUpdate,
         canDelete,
         onEdit: (record) => router.push(PATHS.PRODUCTS.DETAIL(record.id)),
         onDelete: handleRequestDelete,
       }),
-    [canDelete, handleRequestDelete, ownersMap, router, tFields, tPricing, tProducts, tStatus],
+    [
+      canDelete,
+      canUpdate,
+      handleRequestDelete,
+      ownersMap,
+      router,
+      tFields,
+      tPricing,
+      tProducts,
+      tStatus,
+    ],
   );
 
   return {
@@ -160,6 +172,7 @@ export const useProductListController = () => {
     ownersData: ownersQuery.data,
     industryOptions: industriesQuery.data ?? [],
     ownersMap,
+    canUpdate,
     canDelete,
     items: query.data?.items ?? [],
     columns,

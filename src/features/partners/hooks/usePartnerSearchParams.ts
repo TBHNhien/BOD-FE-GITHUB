@@ -15,6 +15,8 @@ export const partnerSearchParsers = {
   pageSize: parseAsInteger.withDefault(10),
   partnerType: parseAsString.withDefault(""),
   status: parseAsString.withDefault(""),
+  productId: parseAsString.withDefault(""),
+  projectId: parseAsString.withDefault(""),
   sortBy: parseAsStringLiteral(PARTNER_SORT_FIELDS).withDefault(DEFAULT_PARTNER_SORT_BY),
   sortDir: parseAsStringLiteral(SORT_DIRECTIONS).withDefault(DEFAULT_PARTNER_SORT_DIR),
 };
@@ -26,8 +28,10 @@ export const usePartnerSearchParams = () => {
   });
 
   const activeFilterCount = useMemo(
-    () => [params.partnerType, params.status].filter(Boolean).length,
-    [params.partnerType, params.status],
+    () =>
+      [params.partnerType, params.status, params.productId, params.projectId].filter(Boolean)
+        .length,
+    [params.partnerType, params.productId, params.projectId, params.status],
   );
 
   return { params, setParams, activeFilterCount };

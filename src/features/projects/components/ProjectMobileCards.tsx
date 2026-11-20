@@ -10,6 +10,7 @@ import { EM_DASH, industryLabel, readProjectFigures } from "../utils/project.met
 
 interface ProjectMobileCardsProps {
   items: ProjectListItem[];
+  canUpdate: boolean;
   canDelete: boolean;
   onOpenDetail: (project: ProjectListItem) => void;
   onDelete: (project: ProjectListItem) => void;
@@ -17,6 +18,7 @@ interface ProjectMobileCardsProps {
 
 export const ProjectMobileCards = ({
   items,
+  canUpdate,
   canDelete,
   onOpenDetail,
   onDelete,
@@ -64,6 +66,7 @@ export const ProjectMobileCards = ({
               </div>
               <RowActionsMenu
                 onEdit={() => onOpenDetail(project)}
+                readOnly={!canUpdate}
                 onDelete={canDelete ? () => onDelete(project) : undefined}
               />
             </div>

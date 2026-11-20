@@ -13,7 +13,6 @@ import {
   FilterToolbar,
   KanbanSkeleton,
   Page,
-  SectionTabs,
   TableSkeleton,
   toast,
   ViewModeToggle,
@@ -84,14 +83,6 @@ export const ProjectListView = () => {
       }
     >
       <div className="space-y-4">
-        <Can policy="Industry.ReadAll">
-          <SectionTabs
-            items={[
-              { href: PATHS.PROJECTS.ROOT, label: tProjects("sectionTabs.projects") },
-              { href: PATHS.PROJECTS.INDUSTRIES, label: tProjects("sectionTabs.industries") },
-            ]}
-          />
-        </Can>
         <DataListView
           loading={params.view === "kanban" ? kanbanLoading : query.isLoading}
           error={params.view === "kanban" ? kanbanError : query.error}
@@ -148,6 +139,7 @@ export const ProjectListView = () => {
               </div>
               <ProjectMobileCards
                 items={items}
+                canUpdate={canUpdate}
                 canDelete={canDelete}
                 onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
                 onDelete={requestDelete}

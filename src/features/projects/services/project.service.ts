@@ -1,4 +1,3 @@
-import type { PartnerListResult } from "@/features/partners";
 import type { ProductListResult } from "@/features/products";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
@@ -107,15 +106,6 @@ export const replaceProjectPartners = (id: string | number, items: ProjectPartne
   callApi<null>(ApiRouters.PROJECTS.PARTNERS(id), { items }, "put");
 
 export const LINK_OPTION_PAGE_SIZE = 10;
-
-/** Nguồn chọn đối tác khi gắn vào dự án — cần quyền `Partner.ReadAll`, tìm bằng `q`. */
-export const searchPartnerOptions = (q: string, page: number, options?: RequestOptions) =>
-  callApi<PartnerListResult>(
-    ApiRouters.PARTNERS.ROOT,
-    { q: q || undefined, page, pageSize: LINK_OPTION_PAGE_SIZE, sortBy: "name", sortDir: "asc" },
-    "get",
-    options,
-  );
 
 /** Nguồn chọn sản phẩm khi gắn vào dự án — cần quyền `Product.ReadAll`, tìm bằng `search`. */
 export const searchProductOptions = (search: string, page: number, options?: RequestOptions) =>

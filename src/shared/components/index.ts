@@ -33,6 +33,17 @@ export { SectionTabs, type SectionTabItem } from "./layout/SectionTabs";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
 export { LoadMoreButton, type LoadMoreButtonProps } from "./data-display/LoadMoreButton";
 export {
+  LinkOptionPicker,
+  type LinkOption,
+  type LinkOptionPickerProps,
+} from "./data-display/LinkOptionPicker";
+export {
+  LinkList,
+  LinkSection,
+  LinkSectionEditButton,
+  type LinkRow,
+} from "./data-display/LinkSection";
+export {
   SortableHeader,
   type SortableHeaderDirection,
   type SortableHeaderProps,
@@ -49,10 +60,10 @@ export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerFie
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
 export { TagsField, type TagsFieldProps } from "./form/TagsField";
 export {
-  ChipMultiSelectField,
-  type ChipMultiSelectFieldProps,
-  type ChipMultiSelectOption,
-} from "./form/ChipMultiSelectField";
+  MultiSelectField,
+  type MultiSelectFieldProps,
+  type MultiSelectOption,
+} from "./form/MultiSelectField";
 export { FormSection, type FormSectionProps } from "./form/FormSection";
 
 export { EmptyState } from "./feedback/EmptyState";

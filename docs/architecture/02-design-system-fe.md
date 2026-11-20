@@ -91,7 +91,8 @@ Lý do senior, và là luật cho mọi màn mới:
 3. **Ba kiểu, một cỡ trong cùng một vùng.**
    - **Prominent** (`variant` mặc định): nền `--primary` `#0c8253`, chữ trắng, `font-semibold`. Một nút mỗi header (`Tạo dự án`, `Lưu`).
    - **Bordered** (`outline`): viền `1px` `--border`, nền canvas, `font-medium`. Hành động phụ (`Xuất báo cáo`, Quay lại, Xoá bộ lọc).
-   - **Plain**: không khung, dành cho chữ hành động trong popover. Nút chỉ có icon (chuông, `…` cuối dòng, mép sidebar) là hình tròn cùng chiều cao hàng xóm.
+   - **Plain** (`ghost`): không khung, **chỉ** dùng cho nút chỉ có icon và có `aria-label` (chuông, `…` cuối dòng, thùng rác gỡ dòng, `×` xoá giá trị, icon lịch, mép sidebar) — hình tròn cùng chiều cao hàng xóm.
+   - **Cấm hành động dạng chữ trơn.** Mọi hành động có nhãn chữ (Thêm lĩnh vực, Bỏ chọn tất cả, Hôm nay, Xoá ngày, Đánh dấu đã đọc…) phải là `AppButton` có khung capsule: Prominent cho hành động chính duy nhất của vùng, Bordered (`outline`) cho các hành động còn lại — kể cả bên trong popover/drawer. Chữ màu không khung chỉ dành cho **điều hướng** sang trang khác (breadcrumb, tên bản ghi trong danh sách), không dùng cho hành động.
 4. **Đệm quang học ở hai đầu capsule, và icon cùng đường giữa với chữ.** Cao `36px` thì padding ngang `16px` (`px-4`), icon cách chữ `8px` (`gap-2`). Padding `10px` làm cung tròn cắt vào nhãn. Nhãn dùng `leading-none`: icon và chữ nằm trong một cụm `inline-flex items-center`, căn theo thân chữ chứ không theo line-box `20px` (line-box đó đẩy dấu tiếng Việt lên và làm icon trông cao hơn chữ). Cỡ gọn cho phân trang: `h-8` (`32px`), `px-3.5`, `text-xs`. Chân `FilterDrawer` và nút Đăng nhập full-width: `h-10` (`40px`), `px-5`. Không thêm bậc cao nào khác.
 5. **Control phân đoạn** (`Bảng | Kanban`, `Tháng | Quý | Năm`) là track capsule cao `36px` chứa các đoạn capsule. Không dựng lại thành hàng chữ nhật bo `12px`.
 

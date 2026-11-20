@@ -30,13 +30,13 @@ export const PartnerListView = () => {
     query,
     items,
     columns,
+    canUpdate,
     canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draft,
     setDraft,
     hasActiveDraft,
-    applyInlineFilter,
     openFilterDrawer,
     applyFilterDraft,
     clearFilterDraft,
@@ -66,14 +66,8 @@ export const PartnerListView = () => {
         toolbar={
           <FilterToolbar
             searchValue={params.q}
+            searchPlaceholder={tPartners("searchPlaceholder")}
             onSearchChange={(q) => void setParams({ q, page: 1 })}
-            inlineFilters={
-              <PartnerFilterFields
-                layout="inline"
-                values={{ partnerType: params.partnerType, status: params.status }}
-                onChange={applyInlineFilter}
-              />
-            }
             activeFilterCount={activeFilterCount}
             onOpenFilter={openFilterDrawer}
           />
@@ -99,6 +93,7 @@ export const PartnerListView = () => {
 
         <PartnerCardList
           items={items}
+          canUpdate={canUpdate}
           canDelete={canDelete}
           onOpenDetail={(partner) => router.push(PATHS.PARTNERS.DETAIL(partner.id))}
           onDelete={handleRequestDelete}
@@ -113,7 +108,6 @@ export const PartnerListView = () => {
         onApply={applyFilterDraft}
       >
         <PartnerFilterFields
-          layout="stacked"
           values={draft}
           onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
         />

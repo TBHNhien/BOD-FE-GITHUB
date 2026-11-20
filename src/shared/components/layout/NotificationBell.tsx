@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
+import { AppButton } from "@/shared/components/data-display/AppButton";
 import { TruncatedText } from "@/shared/components/data-display/TruncatedText";
 import { NotificationListSkeleton } from "@/shared/components/feedback/Skeletons";
 import type {
@@ -155,15 +156,17 @@ export const NotificationBell = ({ className }: { className?: string }) => {
         >
           <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
             <h2 className="text-foreground text-sm font-bold">{t("title")}</h2>
-            <button
+            <AppButton
               type="button"
+              size="xs"
+              variant="outline"
+              leftIcon={<CheckCheck className="size-3.5" />}
               onClick={() => markReadMutation.mutate({ all: true })}
-              disabled={unreadCount === 0 || markReadMutation.isPending}
-              className="text-primary hover:text-primary/80 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold transition-colors disabled:cursor-default disabled:opacity-40"
+              disabled={unreadCount === 0}
+              loading={markReadMutation.isPending}
             >
-              <CheckCheck className="size-3.5" />
-              <span>{t("markAllRead")}</span>
-            </button>
+              {t("markAllRead")}
+            </AppButton>
           </div>
 
           <div className="border-border flex items-center gap-1.5 border-b px-4 py-2">

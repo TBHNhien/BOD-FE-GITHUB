@@ -9,9 +9,11 @@ import {
   resolvePartnerTypeLabel,
 } from "../configs/partner.columns";
 import type { PartnerListItem } from "../types/partner.type";
+import { PartnerUsageSummary } from "./PartnerUsageSummary";
 
 interface PartnerCardListProps {
   items: PartnerListItem[];
+  canUpdate: boolean;
   canDelete: boolean;
   onOpenDetail: (partner: PartnerListItem) => void;
   onDelete: (partner: PartnerListItem) => void;
@@ -20,6 +22,7 @@ interface PartnerCardListProps {
 /** Danh sách thẻ xếp dọc chỉ dành cho mobile (< 768px). */
 export const PartnerCardList = ({
   items,
+  canUpdate,
   canDelete,
   onOpenDetail,
   onDelete,
@@ -60,10 +63,13 @@ export const PartnerCardList = ({
               </StatusBadge>
               <RowActionsMenu
                 onEdit={() => onOpenDetail(partner)}
+                readOnly={!canUpdate}
                 onDelete={canDelete ? () => onDelete(partner) : undefined}
               />
             </div>
           </div>
+
+          <PartnerUsageSummary partner={partner} className="mt-3 max-w-none" />
 
           <div className="border-border text-muted-foreground mt-3 space-y-1.5 border-t pt-3 text-xs">
             <p className="inline-flex items-center gap-1.5">

@@ -35,3 +35,22 @@ export const isKnownPartnerType = (value: string): value is KnownPartnerType =>
 
 export const isKnownPartnerStatus = (value: string): value is KnownPartnerStatus =>
   (PARTNER_STATUS_PRESETS as readonly string[]).includes(value);
+
+/**
+ * Gợi ý vai trò của đối tác khi gắn vào Dự án/Sản phẩm (`relationType`).
+ * BE nhận chuỗi tự do (≤ 50 ký tự, phân biệt hoa thường) — vai trò lạ đã lưu vẫn hiển thị nguyên văn.
+ */
+export const PARTNER_RELATION = {
+  CUSTOMER: "CUSTOMER",
+  IMPLEMENTATION: "IMPLEMENTATION",
+  TECHNOLOGY: "TECHNOLOGY",
+  RESELLER: "RESELLER",
+  SUPPLIER: "SUPPLIER",
+} as const;
+
+export type PartnerRelation = (typeof PARTNER_RELATION)[keyof typeof PARTNER_RELATION];
+
+export const PARTNER_RELATION_LIST: readonly PartnerRelation[] = Object.values(PARTNER_RELATION);
+
+export const isPartnerRelation = (value: string): value is PartnerRelation =>
+  (PARTNER_RELATION_LIST as readonly string[]).includes(value);

@@ -4,15 +4,27 @@ import { readJson } from "@/app/api/_bff/read-json";
 import type { PartnerListItem, PartnerListResult } from "@/features/partners";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
+type UsageKeys = "products" | "projects" | "productCount" | "projectCount";
+type BackendPartnerItem = Omit<PartnerListItem, UsageKeys> &
+  Partial<Pick<PartnerListItem, UsageKeys>>;
+
 interface BackendPagedPartners {
   page: number;
   size: number;
   total: number;
   totalPages: number;
-  items: PartnerListItem[];
+  items: BackendPartnerItem[];
 }
 
-const FORWARDED_PARAMS = ["q", "partnerType", "status", "sortBy", "sortDir"] as const;
+const FORWARDED_PARAMS = [
+  "q",
+  "partnerType",
+  "status",
+  "productId",
+  "projectId",
+  "sortBy",
+  "sortDir",
+] as const;
 
 const buildQueryString = (sp: URLSearchParams): string => {
   const forwarded = new URLSearchParams();
@@ -33,7 +45,14 @@ export async function GET(request: NextRequest) {
     backendPath: `${BackendApiPaths.PARTNERS.ROOT}${buildQueryString(request.nextUrl.searchParams)}`,
     method: "GET",
     transformData: (raw) => ({
-      items: Array.isArray(raw.items) ? raw.items : [],
+      // BE cũ chưa trả collections → chuẩn hoá về [] / 0 để UI không phải kiểm tra undefined.
+      items: (Array.isArray(raw.items) ? raw.items : []).map((item) => ({
+        ...item,
+        products: item.products ?? [],
+        projects: item.projects ?? [],
+        productCount: item.productCount ?? item.products?.length ?? 0,
+        projectCount: item.projectCount ?? item.projects?.length ?? 0,
+      })),
       page: raw.page ?? 1,
       pageSize: raw.size ?? 10,
       total: raw.total ?? 0,

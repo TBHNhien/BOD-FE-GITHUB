@@ -1,13 +1,17 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Globe, Package } from "lucide-react";
+import { Globe, Package, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
+import { IndustryFormDrawer } from "@/features/industries";
+import { Can } from "@/shared/auth/Can";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
-  ChipMultiSelectField,
+  AppButton,
   FormSection,
+  MultiSelectField,
   InputField,
   SelectField,
   TextareaField,
@@ -20,29 +24,46 @@ import {
 } from "../constants/product.constants";
 import { productQueries } from "../queries/product.queries";
 import type { ProductFormValues } from "../schemas/product.schema";
-import type { ProductOwnerOptionsResult } from "../types/product.type";
+import type { ProductIndustry, ProductOwnerOptionsResult } from "../types/product.type";
 
 interface ProductFormFieldsProps {
   ownersData?: ProductOwnerOptionsResult;
+  /** Lĩnh vực đang liên kết (form sửa) — giữ nhãn khi danh mục chưa tải được hoặc thiếu quyền. */
+  linkedIndustries?: readonly ProductIndustry[];
 }
 
-export const ProductFormFields = ({ ownersData }: ProductFormFieldsProps) => {
+export const ProductFormFields = ({
+  ownersData,
+  linkedIndustries = [],
+}: ProductFormFieldsProps) => {
   const tSections = useTranslations("products.sections");
   const tFields = useTranslations("products.fields");
   const tHints = useTranslations("products.hints");
   const tStatus = useTranslations("products.status");
   const tPricing = useTranslations("products.pricing");
 
-  const industriesQuery = useQuery(productQueries.industries());
-  const industryOptions = useMemo(
-    () =>
-      (industriesQuery.data ?? []).map((industry) => ({
-        value: industry.id,
-        label: industry.name,
-        inactive: !industry.isActive,
-      })),
-    [industriesQuery.data],
-  );
+  const { can } = usePermissions();
+  const canReadIndustries = can("Industry.ReadAll");
+  const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
+  // GET /api/industries cần Industry.ReadAll — thiếu quyền thì không gọi để tránh lỗi 403.
+  const industriesQuery = useQuery({ ...productQueries.industries(), enabled: canReadIndustries });
+  const industryOptions = useMemo(() => {
+    const catalog = (industriesQuery.data ?? []).map((industry) => ({
+      value: industry.id,
+      label: industry.name,
+      inactive: !industry.isActive,
+    }));
+    const known = new Set(catalog.map((option) => option.value));
+    const linked = linkedIndustries
+      .filter((industry) => !known.has(industry.id))
+      .map((industry) => ({ value: industry.id, label: industry.name }));
+    return [...catalog, ...linked];
+  }, [industriesQuery.data, linkedIndustries]);
+  const industryHelper = (() => {
+    if (!canReadIndustries) return tHints("industriesNoPermission");
+    if (industriesQuery.isError) return tHints("industriesLoadError");
+    return tHints("industriesHelper");
+  })();
 
   const watchedStatus = useWatch<ProductFormValues, "status">({ name: "status" });
   const watchedPricing = useWatch<ProductFormValues, "pricingModel">({ name: "pricingModel" });
@@ -148,15 +169,35 @@ export const ProductFormFields = ({ ownersData }: ProductFormFieldsProps) => {
           )}
         </div>
 
-        <ChipMultiSelectField<ProductFormValues>
-          name="industryIds"
-          label={tFields("industries")}
-          options={industryOptions}
-          loading={industriesQuery.isLoading}
-          helperText={tHints("industriesHelper")}
-          emptyText={tHints("noIndustries")}
-          inactiveLabel={tHints("industryInactive")}
-        />
+        <div className="space-y-2">
+          <MultiSelectField<ProductFormValues>
+            name="industryIds"
+            label={tFields("industries")}
+            options={industryOptions}
+            loading={industriesQuery.isLoading}
+            placeholder={tHints("industryPlaceholder")}
+            searchPlaceholder={tHints("industrySearch")}
+            helperText={industryHelper}
+            emptyText={tHints("noIndustries")}
+            inactiveLabel={tHints("industryInactive")}
+          />
+          <Can policy="Industry.Create">
+            <AppButton
+              type="button"
+              size="sm"
+              variant="outline"
+              leftIcon={<Plus className="size-3.5" />}
+              onClick={() => setIndustryDrawerOpen(true)}
+            >
+              {tHints("addIndustry")}
+            </AppButton>
+          </Can>
+          <IndustryFormDrawer
+            open={isIndustryDrawerOpen}
+            onOpenChange={setIndustryDrawerOpen}
+            record={null}
+          />
+        </div>
       </FormSection>
 
       <FormSection

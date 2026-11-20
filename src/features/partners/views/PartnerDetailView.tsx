@@ -21,6 +21,7 @@ import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { PartnerFormFields } from "../components/PartnerFormFields";
+import { PartnerUsagePanel } from "../components/PartnerUsagePanel";
 import {
   resolvePartnerStatusLabel,
   resolvePartnerStatusTone,
@@ -60,7 +61,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
 
   useEffect(() => {
     if (query.data) {
-      form.reset(toPartnerFormValues(query.data));
+      form.reset(toPartnerFormValues(query.data), { keepDirtyValues: true });
     }
   }, [form, query.data]);
 
@@ -195,6 +196,8 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
               <PartnerFormFields />
             </form>
           </FormProvider>
+
+          <PartnerUsagePanel partner={partner!} />
         </div>
       )}
     </Page>

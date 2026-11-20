@@ -47,6 +47,7 @@ interface BuildProjectColumnsOptions {
   tStatus: (key: ProjectLifecycleStatus) => string;
   tSchedule: (key: ProjectScheduleStatus) => string;
   tMeta: (key: ProjectListMetaKey, values: Record<string, string | number>) => string;
+  canUpdate: boolean;
   canDelete: boolean;
   onEdit: (record: ProjectListItem) => void;
   onDelete: (record: ProjectListItem) => void;
@@ -57,6 +58,7 @@ export const buildProjectColumns = ({
   tStatus,
   tSchedule,
   tMeta,
+  canUpdate,
   canDelete,
   onEdit,
   onDelete,
@@ -188,6 +190,7 @@ export const buildProjectColumns = ({
       cell: ({ row }) => (
         <RowActionsMenu
           onEdit={() => onEdit(row.original)}
+          readOnly={!canUpdate}
           onDelete={canDelete ? () => onDelete(row.original) : undefined}
         />
       ),

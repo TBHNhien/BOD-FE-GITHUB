@@ -18,7 +18,7 @@ interface BuildIndustryColumnsOptions {
   statusLabel: (isActive: boolean) => string;
   rowActions: (record: IndustryRecord) => {
     onEdit: () => void;
-    editLabel?: string;
+    readOnly?: boolean;
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };

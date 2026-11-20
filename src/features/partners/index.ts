@@ -9,3 +9,8 @@ export type {
   PartnerListResult,
   PartnerUpsertPayload,
 } from "./types/partner.type";
+export {
+  PartnerLinksSection,
+  type PartnerLinksSectionProps,
+} from "./components/links/PartnerLinksSection";
+export type { PartnerLink, PartnerLinkWriteItem } from "./types/partner.type";
