@@ -34,9 +34,20 @@ export const ApiRouters = {
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
+    MANAGEMENT: "/api/industries/management",
+    DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
+  },
+  AI_USAGE: {
+    OVERVIEW: "/api/mock/ai-usage/overview",
+    PRODUCTS: "/api/mock/ai-usage/products",
+    PRODUCT_DETAIL: (productId: string) => `/api/mock/ai-usage/products/${productId}`,
+    PROVIDERS: "/api/mock/ai-usage/providers",
+    BUDGETS: "/api/mock/ai-usage/budgets",
+    PRODUCT_BUDGET: (productId: string) => `/api/mock/ai-usage/budgets/${productId}`,
+    ALERT_RULES: "/api/mock/ai-usage/alert-rules",
   },
   PARTNERS: {
     ROOT: "/api/partners",
@@ -69,6 +80,8 @@ export const BackendApiPaths = {
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
+    MANAGEMENT: "/api/industries/management",
+    DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
   PARTNERS: {
     ROOT: "/api/partners",

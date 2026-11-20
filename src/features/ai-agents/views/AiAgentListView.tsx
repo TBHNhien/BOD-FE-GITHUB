@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BrainCircuit, Cpu, Sparkles } from "lucide-react";
+import { BrainCircuit, CircleDollarSign, Cpu, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, useQueryStates } from "nuqs";
+import { AiSectionPage, formatUsd } from "@/features/ai-usage";
 import {
   DataCardSkeleton,
   DataListView,
   FilterDrawer,
   FilterToolbar,
-  Page,
   StatusBadge,
   type StatusTone,
 } from "@/shared/components";
@@ -49,7 +49,7 @@ export const AiAgentListView = () => {
   const items = query.data ?? [];
 
   return (
-    <Page title={t("title")} subtitle={t("subtitle")}>
+    <AiSectionPage>
       <DataListView
         loading={query.isLoading}
         error={query.error}
@@ -121,10 +121,19 @@ export const AiAgentListView = () => {
               </div>
 
               <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs tabular-nums">
-                <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
-                  <Cpu className="text-primary size-3.5" />
-                  {agent.protocol}
-                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+                    <Cpu className="text-primary size-3.5" />
+                    {agent.protocol}
+                  </span>
+                  <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+                    <CircleDollarSign className="text-warning size-3.5" />
+                    {t("aiCost", {
+                      model: agent.primaryModel,
+                      cost: formatUsd(agent.monthlyAiCost),
+                    })}
+                  </span>
+                </div>
                 <div className="flex items-center gap-4">
                   <span>
                     {t("completionLabel")}{" "}
@@ -159,6 +168,6 @@ export const AiAgentListView = () => {
           onChange={setDraftProtocol}
         />
       </FilterDrawer>
-    </Page>
+    </AiSectionPage>
   );
 };

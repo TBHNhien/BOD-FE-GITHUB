@@ -56,7 +56,7 @@
     "overview": "Overview",
     "projects": "Projects",
     "products": "SaaS Products",
-    "aiAgents": "AI Agents",
+    "ai": "AI",
     "partners": "Partners",
     "systemStable": "System Operational",
     "uptimeWindow": "30-day uptime",
@@ -329,7 +329,9 @@
       "noIndustries": "No industry catalog yet.",
       "industriesLoadError": "Could not load the industry catalog.",
       "noIndustrySelected": "No industry selected.",
-      "lifecycleReadOnly": "Change status from the Kanban board."
+      "lifecycleReadOnly": "Change status from the Kanban board.",
+      "addIndustry": "Add industry",
+      "manageIndustries": "Manage catalog"
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -412,6 +414,10 @@
       "IMPLEMENTATION": "Implementation",
       "INTEGRATION": "Integration",
       "MAINTENANCE": "Maintenance"
+    },
+    "sectionTabs": {
+      "projects": "Projects",
+      "industries": "Industries"
     }
   },
   "products": {
@@ -484,6 +490,252 @@
       "noIndustryLinked": "No industry linked"
     }
   },
+  "ai": {
+    "title": "AI",
+    "subtitle": "Track AI usage and cost per product, set budgets and quotas, and manage AI Agents",
+    "tabs": {
+      "overview": "Overview",
+      "products": "By product",
+      "providers": "Providers & Models",
+      "budgets": "Budgets & Alerts",
+      "agents": "Agents"
+    },
+    "filters": {
+      "stage": "Stage",
+      "allStages": "All stages",
+      "provider": "Provider",
+      "allProviders": "All providers",
+      "product": "Product",
+      "allProducts": "All products",
+      "searchProduct": "Search by product name...",
+      "searchTenant": "Search customer, industry, plan...",
+      "searchModel": "Search provider, model, product..."
+    },
+    "periods": {
+      "month": "This month",
+      "last7Days": "Last 7 days",
+      "last30Days": "Last 30 days"
+    },
+    "stages": {
+      "demo": "Demo (pre-sale)",
+      "trial": "Trial",
+      "paid": "Paid"
+    },
+    "budgetStatus": {
+      "within": "Within budget",
+      "near": "Near limit",
+      "over": "Over budget",
+      "noBudget": "No budget set",
+      "unused": "No AI usage"
+    },
+    "quotaStatus": {
+      "within": "Normal",
+      "near": "Near limit",
+      "over": "Over quota"
+    },
+    "kpi": {
+      "productsUsingAi": "Products using AI",
+      "productsUsingAiHint": "{count} product(s) without AI yet",
+      "totalCost": "Total AI cost",
+      "vsPreviousPeriod": "vs previous period",
+      "usage": "AI requests",
+      "usageHint": "{tokens}M tokens · {agents} active Agents",
+      "successRate": "Success rate",
+      "stable": "Stable",
+      "watch": "Watch",
+      "failedRequests": "≈ {count} failed requests"
+    },
+    "overview": {
+      "setBudget": "Set budgets",
+      "dailyChart": {
+        "title": "Daily AI cost",
+        "weekday": "Weekday",
+        "weekend": "Weekend",
+        "dailyBudget": "Daily budget {value}"
+      },
+      "monthBudget": {
+        "title": "AI budget this month",
+        "subtitle": "Combined budget of products in the current filter",
+        "forecast": "Month-end forecast:",
+        "forecastOver": "over by {value}",
+        "noBudget": "No budget set for products in the current filter."
+      },
+      "ranking": {
+        "title": "AI cost by product",
+        "subtitle": "Click a product for its model and customer breakdown"
+      },
+      "alerts": {
+        "title": "Recent alerts",
+        "subtitle": "Product budgets and license plan quotas",
+        "viewAll": "View all"
+      }
+    },
+    "stageBreakdown": {
+      "title": "Cost by customer stage",
+      "nonRevenueNote": "Demo + Trial: {value} — AI cost not yet generating revenue."
+    },
+    "alerts": {
+      "productOverBudget": "{product} exceeded its monthly budget",
+      "productNearBudget": "{product} used {percent} of its monthly budget",
+      "tenantOverQuota": "{tenant} exceeded the {plan} plan AI quota",
+      "actions": {
+        "blocked": "new requests paused",
+        "throttled": "rate limited",
+        "pendingApproval": "awaiting BOD approval",
+        "downgraded": "switched to a cheaper model"
+      }
+    },
+    "plans": {
+      "demo": "Demo (pre-sale)",
+      "trial": "Trial",
+      "sme": "SME",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "planActions": {
+      "block": "Pause",
+      "throttle": "Limit to 50 requests/hour",
+      "chargeOverage": "Alert + charge overage",
+      "alertOnly": "Alert only"
+    },
+    "overBudgetActions": {
+      "alertOnly": "Alert only",
+      "downgradeModel": "Switch to a cheaper model",
+      "requireApproval": "Alert + require BOD approval",
+      "blockRequests": "Pause new requests"
+    },
+    "products": {
+      "viewDetail": "View details",
+      "budgetNote": "Cost, requests and tokens follow the selected period and stage; Monthly budget always covers the whole current month.",
+      "columns": {
+        "product": "Product",
+        "requests": "Requests",
+        "tokens": "Tokens (M)",
+        "cost": "Cost",
+        "share": "% of total",
+        "change": "vs prev.",
+        "successRate": "Success",
+        "monthBudget": "Monthly budget",
+        "status": "Status"
+      }
+    },
+    "productDetail": {
+      "editBudget": "Edit budget",
+      "overBudgetAction": "When over: {action}",
+      "stats": {
+        "cost": "AI cost",
+        "requests": "Requests",
+        "tokens": "{value}M tokens",
+        "successRate": "Success rate",
+        "period": "{from} – {to}",
+        "monthBudget": "Monthly budget",
+        "budgetHint": "{used} / {budget} · forecast {forecast}"
+      },
+      "models": {
+        "title": "Cost by provider/model",
+        "subtitle": "How this product's AI cost splits across models"
+      },
+      "tenants": {
+        "title": "AI cost by customer (tenant)",
+        "subtitle": "Compared with the AI quota of each customer's license plan"
+      },
+      "tenantColumns": {
+        "tenant": "Customer",
+        "industry": "Industry",
+        "stage": "Stage",
+        "plan": "License plan",
+        "requests": "Requests",
+        "cost": "Cost",
+        "quota": "Plan quota (month)",
+        "status": "Status"
+      }
+    },
+    "providers": {
+      "total": "Total cost",
+      "providerHint": "{share} of total · {count} models",
+      "costNote": "Cost = usage × configured model unit price (per token or per minute).",
+      "units": {
+        "millionTokens": "{value}M tokens",
+        "minutes": "{value} minutes"
+      },
+      "columns": {
+        "provider": "Provider",
+        "model": "Model",
+        "products": "Used by",
+        "usage": "Usage",
+        "cost": "Cost",
+        "share": "% of total",
+        "successRate": "Success"
+      }
+    },
+    "budgets": {
+      "productTitle": "AI budget by product · {month}",
+      "forecastNote": "Month-end forecast = current cost ÷ {elapsed} elapsed days × {total} days in month.",
+      "edit": "Edit",
+      "setBudget": "Set budget",
+      "columns": {
+        "product": "Product",
+        "monthlyBudget": "Monthly budget",
+        "used": "Used",
+        "usage": "Usage",
+        "forecast": "Month-end forecast",
+        "status": "Status",
+        "overBudgetAction": "When over budget"
+      },
+      "planTitle": "AI quota by license plan",
+      "planSubtitle": "Applied per customer (tenant); see over-quota customers in each product's details.",
+      "planColumns": {
+        "plan": "Plan",
+        "quota": "AI quota",
+        "tenants": "Tenants",
+        "overQuota": "Over quota",
+        "action": "When over quota"
+      },
+      "quotaPerMonth": "{value} / tenant / month",
+      "quotaPerTrial": "{value} / tenant / trial",
+      "overQuotaTenants": "{count} tenant(s)",
+      "historyTitle": "Alert history",
+      "historySubtitle": "{month}",
+      "rules": {
+        "title": "Alert rules",
+        "subtitle": "Delivered via notification bell and email",
+        "savedSuccess": "Alert rules saved.",
+        "enabled": "On",
+        "disabled": "Off"
+      }
+    },
+    "alertRules": {
+      "budget80Percent": {
+        "title": "Alert at 80% of budget",
+        "description": "Notify the product's Product Owner."
+      },
+      "budget100Percent": {
+        "title": "Alert when budget is exceeded",
+        "description": "Notify BOD and Product Owner; apply each product's over-budget action."
+      },
+      "forecastOverBudget": {
+        "title": "Early warning from forecast",
+        "description": "When the month-end forecast exceeds 110% of budget."
+      },
+      "tenantOverQuota": {
+        "title": "Customer exceeds license plan quota",
+        "description": "Notify the customer's Account Manager."
+      },
+      "errorRateSpike": {
+        "title": "Request error rate above 3% within 1 hour",
+        "description": "Notify engineering to check the provider/model."
+      }
+    },
+    "budgetForm": {
+      "title": "Monthly AI budget",
+      "savedSuccess": "AI budget saved.",
+      "currentUsage": "Used {used} this month, month-end forecast {forecast}.",
+      "monthlyBudget": "Monthly budget",
+      "monthlyBudgetHint": "In USD — the currency AI providers bill in.",
+      "overBudgetAction": "When over budget",
+      "actionHint": "80% and 100% alerts follow the Alert rules; the action above only applies past 100%."
+    }
+  },
   "aiAgents": {
     "title": "AI Agent Orchestration (MebiOS)",
     "subtitle": "Manage agent personas, skills, knowledge bases, and cross-org protocols",
@@ -498,7 +750,8 @@
       "running": "LIVE • Running",
       "training": "Training",
       "attention": "Needs attention"
-    }
+    },
+    "aiCost": "{model} · {cost}/month"
   },
   "partners": {
     "title": "Partner Ecosystem",
@@ -562,6 +815,62 @@
       "addressPlaceholder": "e.g. Ho Chi Minh City",
       "notesPlaceholder": "Anything worth knowing when working with this partner...",
       "noContact": "No contact yet"
+    }
+  },
+  "industries": {
+    "title": "Industries",
+    "subtitle": "Shared industry catalog for projects and products.",
+    "createButton": "Add industry",
+    "createTitle": "Add industry",
+    "createDescription": "New industries are available to projects and products right away.",
+    "editTitle": "Edit industry",
+    "searchPlaceholder": "Search by industry code or name...",
+    "createdSuccess": "Industry added.",
+    "updatedSuccess": "Industry updated.",
+    "deletedSuccess": "Industry removed from the catalog.",
+    "activatedSuccess": "Industry reactivated.",
+    "deactivatedSuccess": "Industry deactivated.",
+    "deleteTitle": "Delete industry “{name}”?",
+    "deleteDescription": "The industry disappears from the catalog and from linked projects and products. Its code cannot be reused. To pause it instead, choose “Deactivate”.",
+    "tabs": {
+      "projects": "Projects",
+      "industries": "Industries"
+    },
+    "fields": {
+      "code": "Industry code",
+      "name": "Industry name",
+      "description": "Description",
+      "isActive": "In use",
+      "industryCol": "Industry",
+      "descriptionCol": "Description",
+      "statusCol": "Status",
+      "updatedCol": "Updated"
+    },
+    "placeholders": {
+      "code": "e.g. TRAVEL",
+      "name": "e.g. Travel",
+      "description": "Scope and solution types in this industry."
+    },
+    "hints": {
+      "code": "Codes are unique and case-sensitive.",
+      "isActive": "Turn off to deactivate. Linked projects and products keep their links."
+    },
+    "status": {
+      "active": "In use",
+      "inactive": "Inactive"
+    },
+    "statusFilter": {
+      "active": "In use",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "view": "View details"
     }
   }
 }

@@ -23,6 +23,8 @@ export interface ForwardBackendOptions<TRaw = unknown, TOut = TRaw> {
   body?: unknown;
   successMessage?: string;
   conflictField?: string;
+  /** Thông báo thay cho message gốc khi BE trả 409 (BE có thể trả tiếng Anh). */
+  conflictMessage?: string;
   transformData?: (rawData: TRaw) => TOut;
 }
 
@@ -86,6 +88,7 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
     body,
     successMessage,
     conflictField,
+    conflictMessage,
     transformData,
   } = options;
 
@@ -172,6 +175,11 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
     }
 
     const normalized = normalizeBackendError<null>(upstreamResponse.status, parsed, locale);
+
+    if (upstreamResponse.status === 409 && conflictMessage) {
+      normalized.message = conflictMessage;
+      normalized.errors = undefined;
+    }
 
     if (upstreamResponse.status === 409 && conflictField && !normalized.errors) {
       normalized.errors = [{ field: conflictField, message: normalized.message }];

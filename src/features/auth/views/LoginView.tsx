@@ -52,10 +52,7 @@ export const LoginView = () => {
   return (
     <div className="border-border bg-card w-full max-w-md rounded-3xl border p-8 shadow-md">
       <div className="mb-6 flex flex-col items-center text-center">
-        <BrandMark width={154} height={40} />
-        <p className="text-muted-foreground mt-1.5 text-xs font-medium whitespace-nowrap">
-          {tCommon("brandSubtitle")}
-        </p>
+        <BrandMark width={180} />
 
         <h1 className="text-foreground mt-6 text-xl font-bold tracking-tight">{tAuth("title")}</h1>
         <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{tAuth("subtitle")}</p>

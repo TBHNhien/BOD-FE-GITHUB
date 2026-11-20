@@ -12,4 +12,7 @@ export const CTA_GATED_POLICIES: readonly PolicyCode[] = [
   "Partner.Create",
   "Partner.Update",
   "Partner.Delete",
+  "Industry.Create",
+  "Industry.Update",
+  "Industry.Delete",
 ] as const;

@@ -1,17 +1,7 @@
-import { Suspense } from "react";
-import { AiAgentListView } from "@/features/ai-agents";
-import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
-import { buildPolicy } from "@/shared/config/policies";
+import { permanentRedirect } from "next/navigation";
+import { PATHS } from "@/shared/config/paths";
 
-export default function AiAgentsPage() {
-  const fallback = <PageLoading variant="cards" withHeader />;
-
-  return (
-    <PolicyGuard policies={[buildPolicy("AiAgent", "ReadAll")]} loadingFallback={fallback}>
-      <Suspense fallback={fallback}>
-        <AiAgentListView />
-      </Suspense>
-    </PolicyGuard>
-  );
+/** Menu "AI Agent" đã gộp vào menu "AI" — giữ đường dẫn cũ cho bookmark/thông báo cũ. */
+export default function LegacyAiAgentsPage() {
+  permanentRedirect(PATHS.AI.AGENTS);
 }

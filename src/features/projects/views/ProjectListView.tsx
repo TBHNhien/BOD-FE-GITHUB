@@ -13,6 +13,7 @@ import {
   FilterToolbar,
   KanbanSkeleton,
   Page,
+  SectionTabs,
   TableSkeleton,
   toast,
   ViewModeToggle,
@@ -82,77 +83,89 @@ export const ProjectListView = () => {
         </>
       }
     >
-      <DataListView
-        loading={params.view === "kanban" ? kanbanLoading : query.isLoading}
-        error={params.view === "kanban" ? kanbanError : query.error}
-        isEmpty={params.view === "kanban" ? kanbanEmpty : items.length === 0}
-        onRetry={() => void (params.view === "kanban" ? refetchKanban() : query.refetch())}
-        loadingFallback={params.view === "kanban" ? <KanbanSkeleton /> : <TableSkeleton rows={6} />}
-        emptyAction={
-          <Can policy="Project.Create">
-            <AppButton
-              leftIcon={<Plus className="size-4" />}
-              onClick={() => router.push(PATHS.PROJECTS.CREATE)}
-            >
-              {tProjects("createButton")}
-            </AppButton>
-          </Can>
-        }
-        toolbar={
-          <FilterToolbar
-            searchValue={params.q}
-            onSearchChange={(q) => void setParams({ q, page: 1 })}
-            activeFilterCount={activeFilterCount}
-            onOpenFilter={openFilterDrawer}
-            actions={
-              <ViewModeToggle
-                value={params.view as ListViewMode}
-                onChange={(view) => void setParams({ view, page: 1 })}
-              />
-            }
+      <div className="space-y-4">
+        <Can policy="Industry.ReadAll">
+          <SectionTabs
+            items={[
+              { href: PATHS.PROJECTS.ROOT, label: tProjects("sectionTabs.projects") },
+              { href: PATHS.PROJECTS.INDUSTRIES, label: tProjects("sectionTabs.industries") },
+            ]}
           />
-        }
-        pagination={
-          params.view === "table" ? (
-            <DataPagination
-              page={params.page}
-              pageSize={params.pageSize}
-              total={query.data?.total ?? 0}
-              onPageChange={(page) => void setParams({ page })}
-              onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
+        </Can>
+        <DataListView
+          loading={params.view === "kanban" ? kanbanLoading : query.isLoading}
+          error={params.view === "kanban" ? kanbanError : query.error}
+          isEmpty={params.view === "kanban" ? kanbanEmpty : items.length === 0}
+          onRetry={() => void (params.view === "kanban" ? refetchKanban() : query.refetch())}
+          loadingFallback={
+            params.view === "kanban" ? <KanbanSkeleton /> : <TableSkeleton rows={6} />
+          }
+          emptyAction={
+            <Can policy="Project.Create">
+              <AppButton
+                leftIcon={<Plus className="size-4" />}
+                onClick={() => router.push(PATHS.PROJECTS.CREATE)}
+              >
+                {tProjects("createButton")}
+              </AppButton>
+            </Can>
+          }
+          toolbar={
+            <FilterToolbar
+              searchValue={params.q}
+              onSearchChange={(q) => void setParams({ q, page: 1 })}
+              activeFilterCount={activeFilterCount}
+              onOpenFilter={openFilterDrawer}
+              actions={
+                <ViewModeToggle
+                  value={params.view as ListViewMode}
+                  onChange={(view) => void setParams({ view, page: 1 })}
+                />
+              }
             />
-          ) : undefined
-        }
-      >
-        {params.view === "table" ? (
-          <>
-            <div className="hidden md:block">
-              <DataTable
-                data={items}
-                columns={columns}
-                getRowId={(row) => String(row.id)}
-                onRowClick={(row) => router.push(PATHS.PROJECTS.DETAIL(row.id))}
+          }
+          pagination={
+            params.view === "table" ? (
+              <DataPagination
+                page={params.page}
+                pageSize={params.pageSize}
+                total={query.data?.total ?? 0}
+                onPageChange={(page) => void setParams({ page })}
+                onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
               />
-            </div>
-            <ProjectMobileCards
-              items={items}
-              canDelete={canDelete}
+            ) : undefined
+          }
+        >
+          {params.view === "table" ? (
+            <>
+              <div className="hidden md:block">
+                <DataTable
+                  data={items}
+                  columns={columns}
+                  getRowId={(row) => String(row.id)}
+                  onRowClick={(row) => router.push(PATHS.PROJECTS.DETAIL(row.id))}
+                />
+              </div>
+              <ProjectMobileCards
+                items={items}
+                canDelete={canDelete}
+                onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
+                onDelete={requestDelete}
+              />
+            </>
+          ) : (
+            <ProjectKanbanBoard
+              columns={kanbanColumns}
+              counts={statusCounts}
+              canUpdate={canUpdate}
               onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
-              onDelete={requestDelete}
+              onQuickStatusChange={(project, nextStatus) =>
+                void handleQuickStatusChange(project, nextStatus)
+              }
             />
-          </>
-        ) : (
-          <ProjectKanbanBoard
-            columns={kanbanColumns}
-            counts={statusCounts}
-            canUpdate={canUpdate}
-            onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
-            onQuickStatusChange={(project, nextStatus) =>
-              void handleQuickStatusChange(project, nextStatus)
-            }
-          />
-        )}
-      </DataListView>
+          )}
+        </DataListView>
+      </div>
 
       <FilterDrawer
         open={isFilterDrawerOpen}

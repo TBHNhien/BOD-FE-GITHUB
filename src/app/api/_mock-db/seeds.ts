@@ -13,6 +13,8 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 38420,
     hoursSaved: 920,
     skills: ["Đối chiếu báo giá đối tác", "Đặt hàng tự động", "Kiểm tra hạn mức ngân sách"],
+    primaryModel: "GPT-4o",
+    monthlyAiCost: 420,
   },
   {
     id: "agt-02",
@@ -26,6 +28,8 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 29150,
     hoursSaved: 680,
     skills: ["Đối soát hoá đơn", "Nhắc hạn thanh toán đa kênh", "Cảnh báo rủi ro dòng tiền"],
+    primaryModel: "GPT-4o mini",
+    monthlyAiCost: 310,
   },
   {
     id: "agt-03",
@@ -39,6 +43,8 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 24800,
     hoursSaved: 540,
     skills: ["Sàng lọc hồ sơ", "Đặt lịch phỏng vấn", "Giải đáp chính sách phúc lợi"],
+    primaryModel: "GPT-4o mini",
+    monthlyAiCost: 190,
   },
   {
     id: "agt-04",
@@ -52,6 +58,8 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 19400,
     hoursSaved: 460,
     skills: ["Giám sát điện năng IoT", "Dự báo bảo trì máy", "Cân bằng tải ca kíp"],
+    primaryModel: "Gemini 2.5 Flash",
+    monthlyAiCost: 260,
   },
   {
     id: "agt-05",
@@ -65,6 +73,8 @@ export const INITIAL_AI_AGENTS: MockAiAgent[] = [
     monthlyTasks: 12910,
     hoursSaved: 240,
     skills: ["Soát điều khoản SLA", "Kiểm duyệt quyền truy cập dữ liệu", "Cảnh báo vi phạm"],
+    primaryModel: "Claude Sonnet",
+    monthlyAiCost: 380,
   },
 ];
 
@@ -130,7 +140,7 @@ export const INITIAL_NOTIFICATIONS: MockNotification[] = [
     unitEn: "MebiOS Core",
     timeAgoVi: "2 giờ trước",
     timeAgoEn: "2h ago",
-    targetHref: "/ai-agents",
+    targetHref: "/ai/agents",
     isRead: false,
   },
   {
@@ -193,7 +203,7 @@ export const INITIAL_NOTIFICATIONS: MockNotification[] = [
     unitEn: "MebiOS Analytics",
     timeAgoVi: "2 ngày trước",
     timeAgoEn: "2d ago",
-    targetHref: "/ai-agents",
+    targetHref: "/ai/agents",
     isRead: true,
   },
   {
