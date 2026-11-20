@@ -87,3 +87,21 @@ export const isScheduleStatus = (value: string): value is ProjectScheduleStatus 
 
 export const isArchitecture = (value: string): value is ProjectArchitecture =>
   (PROJECT_ARCHITECTURE_LIST as readonly string[]).includes(value);
+
+/** Vai trò của đối tác trong từng dự án (`relationType`) — chọn riêng, độc lập với loại đối tác. */
+export const PROJECT_PARTNER_RELATION = {
+  CUSTOMER: "CUSTOMER",
+  IMPLEMENTATION: "IMPLEMENTATION",
+  TECHNOLOGY: "TECHNOLOGY",
+  RESELLER: "RESELLER",
+  SUPPLIER: "SUPPLIER",
+} as const;
+
+export type ProjectPartnerRelation =
+  (typeof PROJECT_PARTNER_RELATION)[keyof typeof PROJECT_PARTNER_RELATION];
+
+export const PROJECT_PARTNER_RELATION_LIST: readonly ProjectPartnerRelation[] =
+  Object.values(PROJECT_PARTNER_RELATION);
+
+export const isPartnerRelation = (value: string): value is ProjectPartnerRelation =>
+  (PROJECT_PARTNER_RELATION_LIST as readonly string[]).includes(value);

@@ -1,3 +1,4 @@
+import type { PartnerListResult } from "@/features/partners";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
@@ -103,3 +104,12 @@ export const getProjectPartners = (id: string | number, options?: RequestOptions
 
 export const replaceProjectPartners = (id: string | number, items: ProjectPartnerLinkWriteItem[]) =>
   callApi<null>(ApiRouters.PROJECTS.PARTNERS(id), { items }, "put");
+
+/** Nguồn chọn đối tác khi gắn vào dự án — cần quyền `Partner.ReadAll`. */
+export const searchPartnerOptions = (q: string, options?: RequestOptions) =>
+  callApi<PartnerListResult>(
+    ApiRouters.PARTNERS.ROOT,
+    { q: q || undefined, page: 1, pageSize: 10, sortBy: "name", sortDir: "asc" },
+    "get",
+    options,
+  );

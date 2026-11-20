@@ -8,6 +8,7 @@ import {
   getProjectLookups,
   getProjects,
   getProjectStatusCounts,
+  searchPartnerOptions,
 } from "../services/project.service";
 import type { ProjectCountQuery, ProjectListQuery } from "../types/project.type";
 
@@ -22,6 +23,7 @@ export const projectKeys = {
   finances: (id: string) => [...projectKeys.detail(id), "finances"] as const,
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
+  partnerOptions: (q: string) => [...projectKeys.all, "partner-options", q] as const,
 };
 
 export const projectQueries = {
@@ -63,5 +65,11 @@ export const projectQueries = {
       queryKey: projectKeys.progress(id),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getProgressReports(id, { page: 1, pageSize: 10 }, { signal })),
+    }),
+  partnerOptions: (q: string) =>
+    queryOptions({
+      queryKey: projectKeys.partnerOptions(q),
+      queryFn: async ({ signal }) => unwrapApiResult(await searchPartnerOptions(q, { signal })),
+      staleTime: 30_000,
     }),
 };

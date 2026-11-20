@@ -342,10 +342,31 @@
     "links": {
       "products": "Linked products",
       "partners": "Linked partners",
-      "empty": "No links yet."
+      "empty": "No links yet.",
+      "editPartners": "Edit links",
+      "saveLinks": "Save links",
+      "savedPartners": "Linked partners updated.",
+      "relation": "Role in project",
+      "notes": "Notes",
+      "notesPlaceholder": "e.g. Main partner, owns phase 1 rollout",
+      "removeLink": "Remove {name} from the project",
+      "addPartnerTitle": "Add a partner",
+      "searchPartnerPlaceholder": "Search partners by code or name...",
+      "add": "Add",
+      "noPartnerFound": "No matching partner.",
+      "noPartnerPermission": "Your account cannot view the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
+      "emptyEditing": "No partner is linked yet. Search and add one below.",
+      "unsavedHint": "Changes are only stored when you click Save links."
     },
     "detailSubtitle": "Code {code}, project director {pm}",
-    "kanbanMove": "Move to {status}"
+    "kanbanMove": "Move to {status}",
+    "partnerRelations": {
+      "CUSTOMER": "Customer",
+      "IMPLEMENTATION": "Implementation",
+      "TECHNOLOGY": "Technology",
+      "RESELLER": "Distribution",
+      "SUPPLIER": "Supplier"
+    }
   },
   "products": {
     "title": "SaaS Product Portfolio",
