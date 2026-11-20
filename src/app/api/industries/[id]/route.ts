@@ -1,0 +1,41 @@
+import type { NextRequest } from "next/server";
+import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
+import { readJson } from "@/app/api/_bff/read-json";
+import type { IndustryRecord } from "@/features/industries";
+import { BackendApiPaths } from "@/shared/api/api-routes";
+
+interface RouteContext {
+  params: Promise<{ id: string }>;
+}
+
+export async function GET(request: NextRequest, context: RouteContext) {
+  const { id } = await context.params;
+  return forwardBackendJson<IndustryRecord>({
+    request,
+    backendPath: BackendApiPaths.INDUSTRIES.DETAIL(id),
+    method: "GET",
+  });
+}
+
+export async function PUT(request: NextRequest, context: RouteContext) {
+  const { id } = await context.params;
+  return forwardBackendJson<null, null>({
+    request,
+    backendPath: BackendApiPaths.INDUSTRIES.DETAIL(id),
+    method: "PUT",
+    body: await readJson(request),
+    conflictField: "code",
+    conflictMessage: "Mã lĩnh vực đã tồn tại (kể cả mã của lĩnh vực đã xoá).",
+    successMessage: "Đã cập nhật lĩnh vực.",
+  });
+}
+
+export async function DELETE(request: NextRequest, context: RouteContext) {
+  const { id } = await context.params;
+  return forwardBackendJson<null, null>({
+    request,
+    backendPath: BackendApiPaths.INDUSTRIES.DETAIL(id),
+    method: "DELETE",
+    successMessage: "Đã xoá lĩnh vực khỏi danh mục.",
+  });
+}

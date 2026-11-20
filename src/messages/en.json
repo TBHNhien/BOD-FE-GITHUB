@@ -329,7 +329,9 @@
       "noIndustries": "No industry catalog yet.",
       "industriesLoadError": "Could not load the industry catalog.",
       "noIndustrySelected": "No industry selected.",
-      "lifecycleReadOnly": "Change status from the Kanban board."
+      "lifecycleReadOnly": "Change status from the Kanban board.",
+      "addIndustry": "Add industry",
+      "manageIndustries": "Manage catalog"
     },
     "listMeta": {
       "headcount": "{value} people",
@@ -412,6 +414,10 @@
       "IMPLEMENTATION": "Implementation",
       "INTEGRATION": "Integration",
       "MAINTENANCE": "Maintenance"
+    },
+    "sectionTabs": {
+      "projects": "Projects",
+      "industries": "Industries"
     }
   },
   "products": {
@@ -562,6 +568,62 @@
       "addressPlaceholder": "e.g. Ho Chi Minh City",
       "notesPlaceholder": "Anything worth knowing when working with this partner...",
       "noContact": "No contact yet"
+    }
+  },
+  "industries": {
+    "title": "Industries",
+    "subtitle": "Shared industry catalog for projects and products.",
+    "createButton": "Add industry",
+    "createTitle": "Add industry",
+    "createDescription": "New industries are available to projects and products right away.",
+    "editTitle": "Edit industry",
+    "searchPlaceholder": "Search by industry code or name...",
+    "createdSuccess": "Industry added.",
+    "updatedSuccess": "Industry updated.",
+    "deletedSuccess": "Industry removed from the catalog.",
+    "activatedSuccess": "Industry reactivated.",
+    "deactivatedSuccess": "Industry deactivated.",
+    "deleteTitle": "Delete industry “{name}”?",
+    "deleteDescription": "The industry disappears from the catalog and from linked projects and products. Its code cannot be reused. To pause it instead, choose “Deactivate”.",
+    "tabs": {
+      "projects": "Projects",
+      "industries": "Industries"
+    },
+    "fields": {
+      "code": "Industry code",
+      "name": "Industry name",
+      "description": "Description",
+      "isActive": "In use",
+      "industryCol": "Industry",
+      "descriptionCol": "Description",
+      "statusCol": "Status",
+      "updatedCol": "Updated"
+    },
+    "placeholders": {
+      "code": "e.g. TRAVEL",
+      "name": "e.g. Travel",
+      "description": "Scope and solution types in this industry."
+    },
+    "hints": {
+      "code": "Codes are unique and case-sensitive.",
+      "isActive": "Turn off to deactivate. Linked projects and products keep their links."
+    },
+    "status": {
+      "active": "In use",
+      "inactive": "Inactive"
+    },
+    "statusFilter": {
+      "active": "In use",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "view": "View details"
     }
   }
 }

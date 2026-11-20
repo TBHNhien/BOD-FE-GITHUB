@@ -23,7 +23,13 @@ export {
   type FilterSelectOption,
 } from "./data-display/FilterSelect";
 export { ViewModeToggle, type ListViewMode } from "./data-display/ViewModeToggle";
-export { RowActionsMenu, type RowActionsMenuProps } from "./data-display/RowActionsMenu";
+export {
+  RowActionsMenu,
+  type RowActionItem,
+  type RowActionsMenuProps,
+} from "./data-display/RowActionsMenu";
+export { FormDrawer, type FormDrawerProps } from "./data-display/FormDrawer";
+export { SectionTabs, type SectionTabItem } from "./layout/SectionTabs";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
 export { LoadMoreButton, type LoadMoreButtonProps } from "./data-display/LoadMoreButton";
 export {

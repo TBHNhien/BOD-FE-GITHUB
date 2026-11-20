@@ -34,6 +34,8 @@ export const ApiRouters = {
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
+    MANAGEMENT: "/api/industries/management",
+    DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
@@ -69,6 +71,8 @@ export const BackendApiPaths = {
   },
   INDUSTRIES: {
     ROOT: "/api/industries",
+    MANAGEMENT: "/api/industries/management",
+    DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
   PARTNERS: {
     ROOT: "/api/partners",

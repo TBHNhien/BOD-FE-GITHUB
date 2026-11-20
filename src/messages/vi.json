@@ -329,7 +329,9 @@
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "noIndustrySelected": "Chưa chọn lĩnh vực.",
-      "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban."
+      "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
+      "addIndustry": "Thêm lĩnh vực",
+      "manageIndustries": "Quản lý danh mục"
     },
     "listMeta": {
       "headcount": "{value} nhân sự",
@@ -412,6 +414,10 @@
       "IMPLEMENTATION": "Triển khai",
       "INTEGRATION": "Tích hợp",
       "MAINTENANCE": "Bảo trì"
+    },
+    "sectionTabs": {
+      "projects": "Danh sách dự án",
+      "industries": "Lĩnh vực"
     }
   },
   "products": {
@@ -562,6 +568,62 @@
       "addressPlaceholder": "VD: TP. Hồ Chí Minh",
       "notesPlaceholder": "Thông tin cần lưu ý khi làm việc với đối tác...",
       "noContact": "Chưa có liên hệ"
+    }
+  },
+  "industries": {
+    "title": "Lĩnh vực triển khai",
+    "subtitle": "Danh mục lĩnh vực dùng chung cho dự án và sản phẩm.",
+    "createButton": "Thêm lĩnh vực",
+    "createTitle": "Thêm lĩnh vực",
+    "createDescription": "Lĩnh vực mới dùng được ngay cho dự án và sản phẩm.",
+    "editTitle": "Chỉnh sửa lĩnh vực",
+    "searchPlaceholder": "Tìm theo mã hoặc tên lĩnh vực...",
+    "createdSuccess": "Đã thêm lĩnh vực.",
+    "updatedSuccess": "Đã cập nhật lĩnh vực.",
+    "deletedSuccess": "Đã xoá lĩnh vực khỏi danh mục.",
+    "activatedSuccess": "Đã kích hoạt lại lĩnh vực.",
+    "deactivatedSuccess": "Đã ngừng sử dụng lĩnh vực.",
+    "deleteTitle": "Xoá lĩnh vực “{name}”?",
+    "deleteDescription": "Lĩnh vực sẽ biến mất khỏi danh mục và khỏi các dự án, sản phẩm đang gắn. Mã này không dùng lại được để tạo mới. Nếu chỉ muốn tạm ngừng, hãy chọn “Ngừng sử dụng”.",
+    "tabs": {
+      "projects": "Danh sách dự án",
+      "industries": "Lĩnh vực"
+    },
+    "fields": {
+      "code": "Mã lĩnh vực",
+      "name": "Tên lĩnh vực",
+      "description": "Mô tả",
+      "isActive": "Đang sử dụng",
+      "industryCol": "Lĩnh vực",
+      "descriptionCol": "Mô tả",
+      "statusCol": "Trạng thái",
+      "updatedCol": "Cập nhật"
+    },
+    "placeholders": {
+      "code": "VD: TRAVEL",
+      "name": "VD: Du lịch",
+      "description": "Phạm vi, loại giải pháp thuộc lĩnh vực này."
+    },
+    "hints": {
+      "code": "Mã là duy nhất và phân biệt chữ hoa/thường.",
+      "isActive": "Tắt để ngừng sử dụng. Các dự án, sản phẩm đã gắn vẫn giữ liên kết."
+    },
+    "status": {
+      "active": "Đang sử dụng",
+      "inactive": "Ngừng sử dụng"
+    },
+    "statusFilter": {
+      "active": "Đang sử dụng",
+      "inactive": "Ngừng sử dụng"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "actions": {
+      "activate": "Kích hoạt lại",
+      "deactivate": "Ngừng sử dụng",
+      "view": "Xem chi tiết"
     }
   }
 }
