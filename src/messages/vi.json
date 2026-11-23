@@ -399,6 +399,7 @@
     },
     "detailSubtitle": "Mã {code}, giám đốc dự án {pm}",
     "kanbanMove": "Chuyển sang {status}",
+    "kanbanMoveLabel": "Chuyển trạng thái:",
     "productRelations": {
       "DEVELOPMENT": "Phát triển",
       "IMPLEMENTATION": "Triển khai",
