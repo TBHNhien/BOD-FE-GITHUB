@@ -1021,7 +1021,7 @@
     "createTitle": "Tạo tài khoản mới",
     "editTitle": "Chỉnh sửa tài khoản",
     "detailSubtitle": "Tài khoản {username}",
-    "searchPlaceholder": "Tìm theo username, email, họ tên hoặc SĐT...",
+    "searchPlaceholder": "Tìm theo email, họ tên hoặc SĐT...",
     "systemUserBadge": "Hệ thống",
     "systemUserBanner": "Tài khoản hệ thống — chỉ xem. Backend giữ nguyên role và trạng thái.",
     "disableTitle": "Khoá tài khoản “{name}”?",
