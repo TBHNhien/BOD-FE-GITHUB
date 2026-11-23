@@ -21,7 +21,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
   const start = dayjs().startOf("month");
 
   return {
-    code: `MEBI-${suffix}`,
+    code: "",
     name: `${theme} ${suffix.slice(0, 2)}`,
     description: "Bản ghi mẫu để kiểm tra biểu mẫu trên máy local.",
     managerUserId: "none",

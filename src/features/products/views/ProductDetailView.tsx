@@ -209,6 +209,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
               }}
             >
               <ProductFormFields
+                mode="edit"
                 ownersData={ownersQuery.data}
                 linkedIndustries={product!.industries}
               />

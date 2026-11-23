@@ -28,7 +28,6 @@ export interface IndustryListParams {
 
 /** PUT thay toàn bộ trường sửa được — luôn gửi đủ, kể cả `isActive`. */
 export interface IndustryUpsertPayload {
-  code: string;
   name: string;
   description: string | null;
   isActive: boolean;

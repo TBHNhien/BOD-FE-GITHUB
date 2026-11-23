@@ -21,7 +21,7 @@ export const buildPartnerAutofillValues = (): PartnerFormValues => {
   const suffix = uniqueSuffix();
 
   return {
-    code: `PTN-${suffix}`,
+    code: "",
     name: `${getRandomItem(PARTNER_SAMPLE_NAMES)} ${suffix.slice(0, 2)}`,
     partnerType: getRandomItem(PARTNER_TYPE_PRESETS),
     status: PARTNER_STATUS.ACTIVE,

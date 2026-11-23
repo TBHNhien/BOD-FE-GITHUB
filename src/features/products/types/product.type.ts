@@ -38,7 +38,6 @@ export interface ProductListResult {
 }
 
 export interface ProductUpsertPayload {
-  code: string;
   name: string;
   status: string;
   description: string | null;

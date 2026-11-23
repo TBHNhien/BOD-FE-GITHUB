@@ -198,7 +198,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
                 if (canUpdate) submitForm();
               }}
             >
-              <PartnerFormFields />
+              <PartnerFormFields mode="edit" />
             </form>
           </FormProvider>
 

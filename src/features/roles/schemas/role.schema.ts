@@ -5,12 +5,7 @@ import type { RoleCreatePayload, RoleDetail, RoleUpdatePayload } from "../types/
 const NULL_CHAR = /\0/;
 
 export const roleSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .min(1, "Vui lòng nhập mã vai trò.")
-    .max(20, "Mã vai trò tối đa 20 ký tự.")
-    .refine((value) => !NULL_CHAR.test(value), "Mã chứa ký tự không hợp lệ."),
+  code: z.string().trim().max(20, "Mã vai trò tối đa 20 ký tự."),
   name: z
     .string()
     .trim()
@@ -65,7 +60,6 @@ export const toRoleFormValues = (
 });
 
 export const toRoleCreatePayload = (values: RoleFormValues): RoleCreatePayload => ({
-  code: values.code.trim(),
   name: values.name.trim(),
   nameEn: values.nameEn.trim(),
   description: values.description.trim() || null,

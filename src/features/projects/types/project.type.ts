@@ -97,7 +97,6 @@ export interface ProjectFinanceWritePayload {
 }
 
 export interface ProjectUpsertPayload {
-  code: string;
   name: string;
   description: string | null;
   managerUserId: number | null;

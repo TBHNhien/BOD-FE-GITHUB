@@ -19,11 +19,7 @@ const isValidOptionalOwnerId = (raw: string): boolean => {
 };
 
 export const productSchema = z.object({
-  code: z
-    .string()
-    .trim()
-    .min(1, "Vui lòng nhập mã sản phẩm.")
-    .max(100, "Mã sản phẩm tối đa 100 ký tự."),
+  code: z.string().trim().max(100, "Mã sản phẩm tối đa 100 ký tự."),
   name: z
     .string()
     .trim()
