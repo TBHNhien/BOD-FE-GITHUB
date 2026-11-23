@@ -139,6 +139,7 @@ export const unwrapApiResult = <T>(response: ApiResponse<T>): T => {
 export interface HandleApiResponseOptions<TValues extends FieldValues> {
   form?: UseFormReturn<TValues>;
   successMessage?: string;
+  successDescription?: string;
   showSuccess?: boolean;
   showError?: boolean;
   fieldMapping?: Record<string, Path<TValues>>;
@@ -154,7 +155,7 @@ export const handleApiResponse = <T, TValues extends FieldValues = FieldValues>(
 
   if (response.result) {
     if (showSuccess) {
-      toast.success(options?.successMessage ?? response.message);
+      toast.success(options?.successMessage ?? response.message, options?.successDescription);
     }
     return true;
   }

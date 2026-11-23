@@ -75,7 +75,8 @@
     "expandSidebar": "Expand sidebar",
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
-    "industries": "Industries"
+    "industries": "Industries",
+    "roles": "Permissions"
   },
   "notifications": {
     "title": "Executive Notifications",
@@ -895,6 +896,93 @@
     "actions": {
       "activate": "Reactivate",
       "deactivate": "Deactivate"
+    }
+  },
+  "roles": {
+    "title": "Permissions",
+    "subtitle": "Manage system roles and attach module policies.",
+    "createButton": "Create role",
+    "createTitle": "Create new role",
+    "editTitle": "Edit role",
+    "detailSubtitle": "Code {code}",
+    "searchPlaceholder": "Search by role code or name...",
+    "createdSuccess": "Role created. Refresh the list to pick up the new ID.",
+    "updatedSuccess": "Role updated.",
+    "deletedSuccess": "Role deleted.",
+    "activatedSuccess": "Role reactivated.",
+    "deactivatedSuccess": "Role locked.",
+    "deleteTitle": "Delete role “{name}”?",
+    "deleteDescription": "Deletion fails while users are still assigned directly, and system roles such as SUPERADMINISTRATOR cannot be deleted. To pause it instead, choose “Lock”.",
+    "reloginHint": "Users with this role must sign out and sign in again to receive the new permissions.",
+    "fields": {
+      "code": "Role code",
+      "name": "Vietnamese name",
+      "nameEn": "English name",
+      "description": "Description",
+      "isActive": "Active",
+      "roleCol": "Role",
+      "descriptionCol": "Description",
+      "statusCol": "Status",
+      "createdCol": "Created"
+    },
+    "placeholders": {
+      "code": "e.g. BOD_VIEWER",
+      "name": "e.g. Executive board – View only",
+      "nameEn": "e.g. BOD Viewer",
+      "description": "Scope of responsibility and permissions for this role."
+    },
+    "hints": {
+      "code": "Up to 20 characters, unique in the system. Cannot change after create.",
+      "codeReadOnly": "Role code cannot be edited after create.",
+      "isActive": "Turn off to lock the role. Backend rejects the change while users remain assigned.",
+      "policiesLocked": "Policy catalog or role detail failed to load — save is locked to avoid wiping permissions.",
+      "policiesNoPermission": "Your account lacks Role.ReadAll, so the policy grid cannot load. Only metadata can be edited.",
+      "policiesReadOnly": "Viewing attached policies only. Role.Update is required to edit.",
+      "unmappedPolicies": "Detail includes policies missing from the catalog — policy save stays locked until they match."
+    },
+    "sections": {
+      "generalTitle": "Role details",
+      "generalDescription": "Identifier, display names, and active status.",
+      "policiesTitle": "Attach policies",
+      "policiesDescription": "Grouped by module. ReadAll and Read are independent. Saving replaces the full selected set.",
+      "assignedPoliciesTitle": "Attached policies",
+      "assignedPoliciesDescription": "Policies from role detail (no checkbox grid)."
+    },
+    "policies": {
+      "selectedCount": "{count} selected",
+      "emptyCatalog": "The policy catalog is empty.",
+      "emptyAssigned": "This role has no policies yet.",
+      "moduleOther": "Other",
+      "selectModule": "Select group",
+      "clearModule": "Clear group",
+      "modules": {
+        "AuditLog": "System audit log",
+        "Dashboard": "Dashboard",
+        "Project": "Projects",
+        "Product": "Products",
+        "Partner": "Partners",
+        "Industry": "Industries",
+        "Role": "Permissions",
+        "User": "Users",
+        "Menu": "Menu",
+        "AiAgent": "AI Agents"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Locked"
+    },
+    "statusFilter": {
+      "active": "Active",
+      "inactive": "Locked"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "activate": "Reactivate",
+      "deactivate": "Lock"
     }
   }
 }

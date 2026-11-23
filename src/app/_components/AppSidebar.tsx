@@ -15,6 +15,7 @@ import {
   Moon,
   MoreVertical,
   Package,
+  ShieldCheck,
   Sun,
   TrendingUp,
 } from "lucide-react";
@@ -46,6 +47,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   folder: FolderKanban,
   box: Package,
   layers: Layers,
+  shield: ShieldCheck,
   bot: BrainCircuit,
   handshake: Handshake,
 };
@@ -57,6 +59,8 @@ const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   box: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   layers:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  shield:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   bot: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   handshake:
