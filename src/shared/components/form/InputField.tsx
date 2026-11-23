@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type InputHTMLAttributes } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Controller,
   useFormContext,
@@ -12,6 +14,7 @@ import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { cn } from "@/shared/utils/cn";
 import { numberToNumericText, numericTextToNumber } from "@/shared/utils/numeric-text";
+import { AppButton } from "../data-display/AppButton";
 import { NumericInput } from "./NumericInput";
 
 export interface InputFieldProps<TValues extends FieldValues> extends Omit<
@@ -93,6 +96,9 @@ export const InputField = <TValues extends FieldValues>({
   ...rest
 }: InputFieldProps<TValues>) => {
   const { control } = useFormContext<TValues>();
+  const tCommon = useTranslations("common");
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const isPassword = type === "password";
 
   return (
     <Controller
@@ -101,6 +107,7 @@ export const InputField = <TValues extends FieldValues>({
       render={({ field, fieldState, formState }) => {
         const isDisabled = Boolean(disabled || formState.disabled);
         const errorMessage = fieldState.error?.message;
+        const resolvedType = isPassword && passwordVisible ? "text" : type;
 
         return (
           <div className="space-y-1.5" data-field={name}>
@@ -120,6 +127,38 @@ export const InputField = <TValues extends FieldValues>({
                 aria-invalid={Boolean(errorMessage)}
                 className={cn("bg-background h-9", className)}
               />
+            ) : isPassword ? (
+              <div className="relative">
+                <Input
+                  {...rest}
+                  id={name}
+                  name={field.name}
+                  ref={field.ref}
+                  type={resolvedType}
+                  step={step}
+                  min={min}
+                  disabled={isDisabled}
+                  aria-invalid={Boolean(errorMessage)}
+                  value={field.value ?? ""}
+                  onBlur={field.onBlur}
+                  onChange={(e) => field.onChange(e.target.value)}
+                  className={cn("bg-background h-9 pr-10", className)}
+                />
+                <div className="absolute inset-y-0 right-1 flex items-center">
+                  <AppButton
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    disabled={isDisabled}
+                    aria-label={passwordVisible ? tCommon("hidePassword") : tCommon("showPassword")}
+                    aria-pressed={passwordVisible}
+                    onClick={() => setPasswordVisible((prev) => !prev)}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    {passwordVisible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </AppButton>
+                </div>
+              </div>
             ) : (
               <Input
                 {...rest}
