@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Info, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useFormContext } from "react-hook-form";
 import {
   AppButton,
   MultiSelectField,
@@ -15,6 +16,7 @@ import {
 } from "@/shared/components";
 import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { LIFECYCLE_TONE } from "../../configs/project.columns";
 import { projectQueries } from "../../queries/project.queries";
 import type { ProjectFormValues } from "../../schemas/project.schema";
@@ -33,15 +35,31 @@ export const ProjectGeneralSection = ({
   const tCommon = useTranslations("common");
   const tFields = useTranslations("projects.fields");
   const tHints = useTranslations("projects.hints");
-  const lookups = useQuery(projectQueries.lookups());
+  const { can } = usePermissions();
+  // `/api/projects/lookups` cần Project.ReadAll; thiếu quyền thì dùng dữ liệu đã có trong chi tiết dự án.
+  const lookups = useQuery({ ...projectQueries.lookups(), enabled: can("Project.ReadAll") });
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
+  const { formState } = useFormContext<ProjectFormValues>();
+  const isReadOnly = Boolean(formState.disabled);
 
+  const catalogManagers = (lookups.data?.managers ?? []).map((manager) => ({
+    value: String(manager.id),
+    label: manager.name,
+  }));
+  const hasLinkedManager =
+    project?.managerUserId != null &&
+    !catalogManagers.some((manager) => manager.value === String(project.managerUserId));
   const managerOptions = [
     { value: "none", label: tHints("noManager") },
-    ...(lookups.data?.managers ?? []).map((manager) => ({
-      value: String(manager.id),
-      label: manager.name,
-    })),
+    ...catalogManagers,
+    ...(hasLinkedManager
+      ? [
+          {
+            value: String(project!.managerUserId),
+            label: project!.managerName ?? `#${project!.managerUserId}`,
+          },
+        ]
+      : []),
   ];
 
   // Lĩnh vực đang liên kết luôn có nhãn, kể cả khi danh mục rỗng hoặc tải lỗi — không tự gỡ.
@@ -104,7 +122,7 @@ export const ProjectGeneralSection = ({
             emptyText={industryHelper ?? tHints("noIndustries")}
           />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Can policy="Industry.Create">
+            <Can policy="Industry.Create" when={!isReadOnly}>
               <AppButton
                 type="button"
                 size="sm"

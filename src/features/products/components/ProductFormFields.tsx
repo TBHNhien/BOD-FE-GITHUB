@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Globe, Package, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useWatch } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -45,6 +45,8 @@ export const ProductFormFields = ({
   const { can } = usePermissions();
   const canReadIndustries = can("Industry.ReadAll");
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
+  const { formState } = useFormContext<ProductFormValues>();
+  const isReadOnly = Boolean(formState.disabled);
   // GET /api/industries cần Industry.ReadAll — thiếu quyền thì không gọi để tránh lỗi 403.
   const industriesQuery = useQuery({ ...productQueries.industries(), enabled: canReadIndustries });
   const industryOptions = useMemo(() => {
@@ -181,7 +183,7 @@ export const ProductFormFields = ({
             emptyText={tHints("noIndustries")}
             inactiveLabel={tHints("industryInactive")}
           />
-          <Can policy="Industry.Create">
+          <Can policy="Industry.Create" when={!isReadOnly}>
             <AppButton
               type="button"
               size="sm"

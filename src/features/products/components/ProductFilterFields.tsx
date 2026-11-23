@@ -16,6 +16,8 @@ interface ProductFilterFieldsProps {
   values: ProductFilterDraft;
   ownersData?: ProductOwnerOptionsResult;
   industryOptions: readonly IndustryOption[];
+  /** Cần `Industry.ReadAll` — thiếu quyền thì ẩn bộ lọc lĩnh vực. */
+  canFilterIndustry: boolean;
   onChange: (next: ProductFilterDraft) => void;
 }
 
@@ -23,6 +25,7 @@ export const ProductFilterFields = ({
   values,
   ownersData,
   industryOptions,
+  canFilterIndustry,
   onChange,
 }: ProductFilterFieldsProps) => {
   const tFilters = useTranslations("products.filters");
@@ -73,14 +76,16 @@ export const ProductFilterFields = ({
         allLabel={tCommon("all")}
       />
 
-      <FilterSelect
-        label={tFilters("industryId")}
-        value={values.industryId}
-        onChange={(industryId) => onChange({ ...values, industryId })}
-        options={industrySelectOptions}
-        placeholder={tFilters("industryId")}
-        allLabel={tCommon("all")}
-      />
+      {canFilterIndustry && (
+        <FilterSelect
+          label={tFilters("industryId")}
+          value={values.industryId}
+          onChange={(industryId) => onChange({ ...values, industryId })}
+          options={industrySelectOptions}
+          placeholder={tFilters("industryId")}
+          allLabel={tCommon("all")}
+        />
+      )}
 
       {canSelectOwner ? (
         <FilterSelect

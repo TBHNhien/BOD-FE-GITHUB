@@ -8,6 +8,7 @@ import { ArrowLeft, Eye, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { handleApiResponse } from "@/shared/api/handle-api";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -38,6 +39,8 @@ import {
 
 export const PartnerDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
+  // Danh sách cần Partner.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
   const tFields = useTranslations("partners.fields");
@@ -80,7 +83,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
         const res = await deletePartner(id);
         if (handleApiResponse(res, { successMessage: tPartners("deletedSuccess") })) {
           await queryClient.invalidateQueries({ queryKey: partnerKeys.all });
-          router.push(PATHS.PARTNERS.ROOT);
+          router.push(canList ? PATHS.PARTNERS.ROOT : PATHS.HOME);
         }
       },
     });
@@ -128,19 +131,21 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
       title={partner?.name ?? tPartners("title")}
       subtitle={partner ? tPartners("detailSubtitle", { code: partner.code }) : undefined}
       breadcrumb={[
-        { label: tPartners("title"), href: PATHS.PARTNERS.ROOT },
+        { label: tPartners("title"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
         { label: partner?.code ?? id },
       ]}
       actions={
         <>
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PARTNERS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PARTNERS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           {Boolean(partner && canDelete) && (
             <AppButton
               type="button"

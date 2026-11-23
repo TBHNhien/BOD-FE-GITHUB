@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { PartnerLinksSection } from "@/features/partners";
 import { handleApiResponse } from "@/shared/api/handle-api";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -38,6 +39,8 @@ const isKnownStatus = (val: string): val is KnownProductStatus =>
 
 export const ProductDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
+  // Danh sách cần Product.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Product");
   const queryClient = useQueryClient();
   const tProducts = useTranslations("products");
   const tFields = useTranslations("products.fields");
@@ -50,7 +53,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
   const canDelete = can("Product.Delete");
 
   const query = useQuery(productQueries.detail(id));
-  const ownersQuery = useQuery(productQueries.owners());
+  const ownersQuery = useQuery({ ...productQueries.owners(), enabled: can("User.ReadAll") });
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -81,7 +84,7 @@ export const ProductDetailView = ({ id }: { id: string }) => {
         const res = await deleteProduct(id);
         if (handleApiResponse(res, { successMessage: tProducts("deletedSuccess") })) {
           await queryClient.invalidateQueries({ queryKey: productKeys.all });
-          router.push(PATHS.PRODUCTS.ROOT);
+          router.push(canList ? PATHS.PRODUCTS.ROOT : PATHS.HOME);
         }
       },
     });
@@ -100,19 +103,21 @@ export const ProductDetailView = ({ id }: { id: string }) => {
       title={product?.name ?? tProducts("title")}
       subtitle={pageSubtitle}
       breadcrumb={[
-        { label: tProducts("title"), href: PATHS.PRODUCTS.ROOT },
+        { label: tProducts("title"), href: canList ? PATHS.PRODUCTS.ROOT : undefined },
         { label: product?.code ?? id },
       ]}
       actions={
         <>
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PRODUCTS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PRODUCTS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           {Boolean(product?.demoUrl) && (
             <AppButton
               type="button"

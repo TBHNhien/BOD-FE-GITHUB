@@ -8,6 +8,7 @@ import { ArrowLeft, Eye, Save } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { FormProvider, useForm } from "react-hook-form";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
@@ -41,6 +42,8 @@ const DETAIL_TABS = ["info", "finance", "progress"] as const;
 
 export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
+  // Danh sách cần Project.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Project");
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
   const tTabs = useTranslations("projects.tabs");
@@ -95,19 +98,21 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       title={query.data?.name ?? tProjects("title")}
       subtitle={pageSubtitle}
       breadcrumb={[
-        { label: tProjects("title"), href: PATHS.PROJECTS.ROOT },
+        { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
         { label: query.data?.code ?? id },
       ]}
       actions={
         <>
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PROJECTS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PROJECTS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           {canUpdate && (
             <AppButton
               type="button"

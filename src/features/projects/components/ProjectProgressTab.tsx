@@ -17,6 +17,7 @@ import {
   TextareaField,
   TruncatedText,
 } from "@/shared/components";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber } from "@/shared/utils/format.utils";
@@ -108,7 +109,8 @@ const ProgressWriteForm = ({ project }: { project: ProjectDetail }) => {
   const tProjects = useTranslations("projects");
   const queryClient = useQueryClient();
   const projectId = String(project.id);
-  const lookups = useQuery(projectQueries.lookups());
+  const { can } = usePermissions();
+  const lookups = useQuery({ ...projectQueries.lookups(), enabled: can("Project.ReadAll") });
 
   const form = useForm<ProgressFormValues>({
     resolver: zodResolver(progressSchema),

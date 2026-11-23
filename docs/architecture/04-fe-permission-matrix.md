@@ -1,0 +1,94 @@
+# Ma trận phân quyền FE ↔ BE
+
+Nguồn chuẩn: `FE_POLICY_CONVENTIONS.md` của BE và metadata `RequireAuthorization` trong `WebApi/Endpoints/*`.
+Mã policy dạng `Module.Action`, so khớp nguyên văn, **các quyền độc lập nhau** (có `ReadAll` không có nghĩa là có `Read`).
+
+| Action    | Dùng cho                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `ReadAll` | Xem danh sách, danh mục chọn, bộ lọc, đếm trạng thái                                           |
+| `Read`    | Mở chi tiết và dữ liệu đi kèm (liên kết, tài chính, tiến độ…)                                  |
+| `Create`  | Tạo bản ghi chính                                                                              |
+| `Update`  | Sửa hồ sơ, đổi trạng thái, **ghi dữ liệu con** (liên kết, snapshot tài chính, báo cáo tiến độ) |
+| `Delete`  | Xoá bản ghi                                                                                    |
+
+## Cách áp dụng trong code
+
+| Tầng                     | Cách làm                                                                                                   | Ví dụ                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Menu                     | `APP_NAVIGATION[].policies` = **đúng quyền của route đích** (không gate chỉ bằng `Menu.*` vì BE không cấp) | Dự án → `Project.ReadAll`              |
+| Route                    | `<PolicyGuard policies={[…]}>` trong `page.tsx`                                                            | `/projects/[id]` → `Project.Read`      |
+| Nút / khối UI            | `<Can policy="…" when={…}>` hoặc `useResourcePermissions("Project")`                                       | `canUpdate`, `canDelete`               |
+| Truy vấn của module khác | `useQuery({ …, enabled: can("…") })` — không gọi khi thiếu quyền để khỏi 403                               | danh mục lĩnh vực → `Industry.ReadAll` |
+| Form                     | `useForm({ disabled: !canUpdate })`, ẩn nút Lưu; mọi nút phụ trong form cũng phải ẩn ở chế độ chỉ xem      | nút "Thêm lĩnh vực"                    |
+
+Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu), hoặc **đổi giao diện** cho đúng vai trò (menu "…" hiện _Xem chi tiết_ thay cho _Chỉnh sửa_, form chuyển chỉ xem, bộ lọc/danh mục không có quyền đọc thì ẩn). Không để người dùng bấm vào rồi mới nhận 403.
+
+## Dự án — `/projects`
+
+| Thao tác trên giao diện                        | API                                                                              | Policy                                     | Khi thiếu quyền                                                |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------- |
+| Vào màn danh sách, bộ lọc, đếm Kanban, lookups | `GET /projects`, `/lookups`, `/status-counts`                                    | `Project.ReadAll`                          | ẩn menu, trang báo thiếu quyền                                 |
+| Mở chi tiết, các tab Tài chính / Tiến độ (đọc) | `GET /projects/{id}`, `/finances`, `/progress-reports`, `/products`, `/partners` | `Project.Read`                             | trang báo thiếu quyền                                          |
+| Nút **Tạo dự án**, trang tạo                   | `POST /projects`                                                                 | `Project.Create`                           | ẩn nút; trang tạo báo thiếu quyền                              |
+| **Lưu thay đổi** (hồ sơ)                       | `PUT /projects/{id}`                                                             | `Project.Update`                           | form chỉ xem, ẩn nút Lưu                                       |
+| Đổi trạng thái nhanh trên Kanban               | `PATCH /projects/{id}/status`                                                    | `Project.Update`                           | ẩn nút chuyển cột                                              |
+| **Ghi nhận bản chụp tài chính**                | `POST /projects/{id}/finances`                                                   | `Project.Update`                           | ẩn form                                                        |
+| **Ghi nhận tiến độ**                           | `POST /projects/{id}/progress-reports`                                           | `Project.Update`                           | ẩn form                                                        |
+| **Chỉnh sửa liên kết** sản phẩm / đối tác      | `PUT /projects/{id}/products`, `/partners`                                       | `Project.Update`                           | ẩn nút; chọn thêm cần `Product.ReadAll` / `Partner.ReadAll`    |
+| **Xoá** (menu "…")                             | `DELETE /projects/{id}`                                                          | `Project.Delete`                           | ẩn mục Xoá                                                     |
+| Menu "…" → Sửa                                 | —                                                                                | `Project.Update`                           | đổi thành **Xem chi tiết**                                     |
+| Nút **Thêm lĩnh vực** trong form               | `POST /industries`                                                               | `Industry.Create` **và** form đang cho sửa | ẩn                                                             |
+| Danh mục quản lý / lookups trong form chi tiết | `GET /projects/lookups`                                                          | `Project.ReadAll`                          | không gọi; dùng dữ liệu trong chi tiết (PM, lĩnh vực đang gắn) |
+
+## Sản phẩm — `/products`
+
+| Thao tác                          | API                           | Policy                                     | Khi thiếu quyền                             |
+| --------------------------------- | ----------------------------- | ------------------------------------------ | ------------------------------------------- |
+| Danh sách                         | `GET /products`               | `Product.ReadAll`                          | ẩn menu                                     |
+| Chi tiết                          | `GET /products/{id}`          | `Product.Read`                             | báo thiếu quyền                             |
+| **Tạo sản phẩm**                  | `POST /products`              | `Product.Create`                           | ẩn nút / trang                              |
+| **Lưu thay đổi**                  | `PUT /products/{id}`          | `Product.Update`                           | form chỉ xem                                |
+| **Chỉnh sửa liên kết** đối tác    | `PUT /products/{id}/partners` | `Product.Update`                           | ẩn nút; chọn thêm cần `Partner.ReadAll`     |
+| **Xoá**                           | `DELETE /products/{id}`       | `Product.Delete`                           | ẩn nút                                      |
+| Bộ lọc & ô chọn **lĩnh vực**      | `GET /industries`             | `Industry.ReadAll`                         | ẩn bộ lọc; ô chọn chỉ giữ lĩnh vực đang gắn |
+| Chọn **người phụ trách** theo tên | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                   |
+| Nút **Thêm lĩnh vực** trong form  | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                          |
+
+## Đối tác — `/partners`
+
+| Thao tác                                              | API                              | Policy                                | Khi thiếu quyền             |
+| ----------------------------------------------------- | -------------------------------- | ------------------------------------- | --------------------------- |
+| Danh sách (kèm cột Sản phẩm / Dự án)                  | `GET /partners`                  | `Partner.ReadAll`                     | ẩn menu                     |
+| Chi tiết (kèm khối Sản phẩm sử dụng / Dự án tham gia) | `GET /partners/{id}`             | `Partner.Read`                        | báo thiếu quyền             |
+| **Thêm đối tác**                                      | `POST /partners`                 | `Partner.Create`                      | ẩn nút / trang              |
+| **Lưu thay đổi**                                      | `PUT /partners/{id}`             | `Partner.Update`                      | form chỉ xem                |
+| **Xoá**                                               | `DELETE /partners/{id}`          | `Partner.Delete`                      | ẩn nút                      |
+| Bộ lọc Sản phẩm / Dự án                               | `GET /products`, `GET /projects` | `Product.ReadAll` / `Project.ReadAll` | ẩn từng bộ lọc              |
+| Tên sản phẩm / dự án thành link sang chi tiết         | —                                | `Product.Read` / `Project.Read`       | hiện chữ thường, không link |
+
+## Lĩnh vực — `/industries`
+
+| Thao tác                                   | API                          | Policy             | Khi thiếu quyền                      |
+| ------------------------------------------ | ---------------------------- | ------------------ | ------------------------------------ |
+| Danh sách quản lý, lọc, tìm                | `GET /industries/management` | `Industry.ReadAll` | ẩn menu                              |
+| Mở form xem/sửa (lấy bản mới nhất)         | `GET /industries/{id}`       | `Industry.Read`    | dùng dữ liệu dòng trong danh sách    |
+| **Thêm lĩnh vực**                          | `POST /industries`           | `Industry.Create`  | ẩn nút                               |
+| **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt |
+| **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                           |
+
+## Tổng quan — `/`
+
+| Thao tác                    | API                                               | Policy                    |
+| --------------------------- | ------------------------------------------------- | ------------------------- |
+| Toàn bộ dashboard điều hành | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead` |
+
+## Điều hướng khi thiếu `ReadAll`
+
+Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
+
+## Chưa khớp với BE (cần hỏi BE)
+
+| Mục                   | Hiện trạng                                                                                 | Hệ quả                              |
+| --------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `Project.Export`      | FE có nút **Xuất báo cáo** (chưa nối API, chỉ hiện thông báo) nhưng BE **không có** mã này | chỉ super admin thấy nút            |
+| `AiAgent.*`, `Menu.*` | BE không có mã nào; màn AI vẫn dùng dữ liệu mock                                           | tài khoản thường không thấy menu AI |

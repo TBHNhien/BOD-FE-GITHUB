@@ -6,6 +6,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { AppButton, Page } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
@@ -19,12 +21,18 @@ import { PRODUCT_FORM_DEFAULTS, toProductUpsertPayload } from "../utils/product.
 
 export const ProductCreateView = () => {
   const router = useRouter();
+  // Danh sách cần Product.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Product");
   const queryClient = useQueryClient();
   const tProducts = useTranslations("products");
   const tCommon = useTranslations("common");
 
-  const ownersQuery = useQuery(productQueries.owners());
-  const industriesQuery = useQuery(productQueries.industries());
+  const { can } = usePermissions();
+  const ownersQuery = useQuery({ ...productQueries.owners(), enabled: can("User.ReadAll") });
+  const industriesQuery = useQuery({
+    ...productQueries.industries(),
+    enabled: can("Industry.ReadAll"),
+  });
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -37,7 +45,8 @@ export const ProductCreateView = () => {
     successMessage: tProducts("createdSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: productKeys.all });
-      router.push(PATHS.PRODUCTS.ROOT);
+      if (canList) router.push(PATHS.PRODUCTS.ROOT);
+      else form.reset(PRODUCT_FORM_DEFAULTS);
     },
   });
 
@@ -54,7 +63,7 @@ export const ProductCreateView = () => {
       title={tProducts("createTitle")}
       subtitle={tProducts("subtitle")}
       breadcrumb={[
-        { label: tProducts("title"), href: PATHS.PRODUCTS.ROOT },
+        { label: tProducts("title"), href: canList ? PATHS.PRODUCTS.ROOT : undefined },
         { label: tProducts("createTitle") },
       ]}
       actions={
@@ -69,14 +78,16 @@ export const ProductCreateView = () => {
               {tCommon("autofill")}
             </AppButton>
           )}
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PRODUCTS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PRODUCTS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           <AppButton
             type="button"
             loading={isPending}
