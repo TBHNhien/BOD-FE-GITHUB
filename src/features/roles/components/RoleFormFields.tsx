@@ -16,6 +16,7 @@ interface RoleFormFieldsProps {
   assignedPolicies?: RolePolicyRef[];
   policiesLockedReason?: "catalog" | "unmapped" | "noPermission" | null;
   systemRole?: boolean;
+  showAllModules?: boolean;
 }
 
 export const RoleFormFields = ({
@@ -27,9 +28,10 @@ export const RoleFormFields = ({
   assignedPolicies = [],
   policiesLockedReason = null,
   systemRole = false,
+  showAllModules = false,
 }: RoleFormFieldsProps) => {
   const t = useTranslations("roles");
-  const showMatrix = !systemRole && catalogEnabled && !catalogError && catalog !== undefined;
+  const showMatrix = catalogEnabled && !catalogError && catalog !== undefined;
 
   return (
     <div className="space-y-5">
@@ -74,9 +76,19 @@ export const RoleFormFields = ({
       </FormSection>
 
       <FormSection
-        title={showMatrix ? t("sections.policiesTitle") : t("sections.assignedPoliciesTitle")}
+        title={
+          showMatrix
+            ? systemRole
+              ? t("sections.assignedPoliciesTitle")
+              : t("sections.policiesTitle")
+            : t("sections.assignedPoliciesTitle")
+        }
         description={
-          showMatrix ? t("sections.policiesDescription") : t("sections.assignedPoliciesDescription")
+          showMatrix
+            ? systemRole
+              ? t("sections.systemPoliciesDescription")
+              : t("sections.policiesDescription")
+            : t("sections.assignedPoliciesDescription")
         }
         icon={<ShieldCheck className="size-4" />}
       >
@@ -90,7 +102,13 @@ export const RoleFormFields = ({
           <p className="text-warning text-sm">{t("hints.unmappedPolicies")}</p>
         )}
 
-        {showMatrix && <RolePolicyMatrix catalog={catalog} disabled={!canEditPolicies} />}
+        {showMatrix && (
+          <RolePolicyMatrix
+            catalog={catalog}
+            disabled={!canEditPolicies || systemRole}
+            showAllModules={showAllModules}
+          />
+        )}
 
         {!showMatrix && assignedPolicies.length > 0 && (
           <ul className="divide-border/70 border-border divide-y rounded-xl border">

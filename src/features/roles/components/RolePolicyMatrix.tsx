@@ -13,9 +13,14 @@ import { filterVisibleRolePolicies, groupPoliciesByModule } from "../utils/role.
 interface RolePolicyMatrixProps {
   catalog: RolePolicyCatalogItem[];
   disabled?: boolean;
+  showAllModules?: boolean;
 }
 
-export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrixProps) => {
+export const RolePolicyMatrix = ({
+  catalog,
+  disabled = false,
+  showAllModules = false,
+}: RolePolicyMatrixProps) => {
   const t = useTranslations("roles");
   const tModules = useTranslations("roles.policies.modules");
   const tActions = useTranslations("roles.policies.actionColumns");
@@ -23,8 +28,8 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
   const selectedIds = watch("selectedPolicyIds");
   const isDisabled = Boolean(disabled || formState.disabled);
   const selectedSet = new Set(selectedIds);
-  const visibleCatalog = filterVisibleRolePolicies(catalog);
-  const matrix = buildRolePolicyMatrix(catalog);
+  const visibleCatalog = showAllModules ? catalog : filterVisibleRolePolicies(catalog);
+  const matrix = buildRolePolicyMatrix(catalog, { allModules: showAllModules });
   const groups = groupPoliciesByModule(visibleCatalog);
   const visibleIdSet = new Set(visibleCatalog.map((item) => item.id));
   const visibleSelectedCount = selectedIds.filter((id) => visibleIdSet.has(id)).length;

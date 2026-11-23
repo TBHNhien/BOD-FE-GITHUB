@@ -954,7 +954,8 @@
       "policiesTitle": "Gắn quyền",
       "policiesDescription": "Nhóm theo module. ReadAll và Read là hai quyền độc lập. Lưu sẽ thay toàn bộ quyền đang chọn.",
       "assignedPoliciesTitle": "Quyền đang gắn",
-      "assignedPoliciesDescription": "Danh sách quyền lấy từ chi tiết role (không có lưới checkbox)."
+      "assignedPoliciesDescription": "Danh sách quyền lấy từ chi tiết role (không có lưới checkbox).",
+      "systemPoliciesDescription": "Vai trò hệ thống — lưới chỉ xem. Không thể chỉnh sửa quyền."
     },
     "policies": {
       "selectedCount": "Đã chọn {count}",

@@ -45,8 +45,11 @@ const sortActions = (actions: Iterable<string>): string[] => {
   });
 };
 
-export const buildRolePolicyMatrix = (catalog: RolePolicyCatalogItem[]): RolePolicyMatrixModel => {
-  const visible = filterVisibleRolePolicies(catalog);
+export const buildRolePolicyMatrix = (
+  catalog: RolePolicyCatalogItem[],
+  options?: { allModules?: boolean },
+): RolePolicyMatrixModel => {
+  const visible = options?.allModules ? catalog : filterVisibleRolePolicies(catalog);
   const groups = groupPoliciesByModule(visible);
   const actionSet = new Set<string>();
 
