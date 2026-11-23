@@ -29,7 +29,6 @@ const baseFields = {
     .max(64, "Họ tối đa 64 ký tự.")
     .refine((value) => !NULL_CHAR.test(value), "Họ chứa ký tự không hợp lệ."),
   phoneNumber: optionalPhone,
-  managerId: z.string().trim().min(1, "Vui lòng chọn người quản lý."),
   roleId: z.string().trim().min(1, "Vui lòng chọn đúng một vai trò."),
   status: z.boolean(),
 };
@@ -78,7 +77,6 @@ export const USER_CREATE_DEFAULTS: UserCreateFormValues = {
   password: "",
   confirmPassword: "",
   phoneNumber: "",
-  managerId: "",
   roleId: "",
   status: true,
 };
@@ -87,7 +85,6 @@ export const USER_UPDATE_DEFAULTS: UserUpdateFormValues = {
   firstName: "",
   lastName: "",
   phoneNumber: "",
-  managerId: "",
   roleId: "",
   status: true,
 };
@@ -100,7 +97,6 @@ export const USER_CREATE_FIELD_MAP: Record<string, Path<UserCreateFormValues>> =
   Password: "password",
   ConfirmPassword: "confirmPassword",
   PhoneNumber: "phoneNumber",
-  ManagerId: "managerId",
   RoleIds: "roleId",
   Status: "status",
 };
@@ -109,7 +105,6 @@ export const USER_UPDATE_FIELD_MAP: Record<string, Path<UserUpdateFormValues>> =
   FirstName: "firstName",
   LastName: "lastName",
   PhoneNumber: "phoneNumber",
-  ManagerId: "managerId",
   RoleIds: "roleId",
   Status: "status",
 };
@@ -121,7 +116,6 @@ export const toUserUpdateFormValues = (
   firstName: record.firstName,
   lastName: record.lastName,
   phoneNumber: record.phoneNumber ?? "",
-  managerId: record.managerId && record.managerId > 0 ? String(record.managerId) : "",
   roleId: roleId ? String(roleId) : "",
   status: record.status,
 });
@@ -133,7 +127,6 @@ export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePay
   lastName: values.lastName.trim(),
   password: values.password,
   confirmPassword: values.confirmPassword,
-  managerId: Number(values.managerId),
   status: values.status,
   roleIds: [Number(values.roleId)],
   phoneNumber: values.phoneNumber.trim() || null,
@@ -143,7 +136,6 @@ export const toUserCreatePayload = (values: UserCreateFormValues): UserCreatePay
 export const toUserUpdatePayload = (values: UserUpdateFormValues): UserUpdatePayload => ({
   firstName: values.firstName.trim(),
   lastName: values.lastName.trim(),
-  managerId: Number(values.managerId),
   status: values.status,
   roleIds: [Number(values.roleId)],
   phoneNumber: values.phoneNumber.trim() || null,

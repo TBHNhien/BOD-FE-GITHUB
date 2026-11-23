@@ -79,7 +79,7 @@ export const useUserListController = () => {
 
       const catalog = rolesQuery.data?.items ?? [];
       const resolved = resolveAssignedRoleId(detail.userRoles, catalog);
-      if (!resolved.roleId || detail.managerId == null || detail.managerId <= 0) {
+      if (!resolved.roleId) {
         router.push(PATHS.USERS.DETAIL(record.id));
         return;
       }
@@ -89,7 +89,6 @@ export const useUserListController = () => {
         const res = await updateUser(record.id, {
           firstName: detail.firstName,
           lastName: detail.lastName,
-          managerId: detail.managerId!,
           status: nextStatus,
           roleIds: [resolved.roleId!],
           phoneNumber: detail.phoneNumber,

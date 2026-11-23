@@ -46,7 +46,6 @@ export const UserDetailView = ({ id }: { id: string }) => {
   const { confirmDestructive } = useConfirm();
   const currentUserId = useAuthStore((s) => s.user?.id);
   const canReadRoles = can("Role.ReadAll");
-  const canListUsers = can("User.ReadAll");
 
   const detailQuery = useQuery(userQueries.detail(id));
   const isSystemUser = isSystemUserId(id);
@@ -59,11 +58,6 @@ export const UserDetailView = ({ id }: { id: string }) => {
     enabled: canReadRoles,
     refetchOnMount: "always",
   });
-  const managersQuery = useQuery({
-    ...userQueries.list({ page: 1, pageSize: 100 }),
-    enabled: canListUsers,
-    refetchOnMount: "always",
-  });
 
   const roleCatalog = rolesQuery.data?.items ?? [];
   const resolvedRole = detailQuery.data
@@ -74,12 +68,6 @@ export const UserDetailView = ({ id }: { id: string }) => {
     value: String(role.id),
     label: `${role.name} (${role.code})`,
   }));
-  const managerOptions = (managersQuery.data?.items ?? [])
-    .filter((user) => String(user.id) !== id)
-    .map((user) => ({
-      value: String(user.id),
-      label: `${user.fullName} · ${user.username}`,
-    }));
 
   let roleHint: "ambiguous" | "unmatched" | "noPermission" | null = null;
   if (!canReadRoles) roleHint = "noPermission";
@@ -259,11 +247,8 @@ export const UserDetailView = ({ id }: { id: string }) => {
             username={user.username}
             email={user.email}
             roleOptions={roleOptions}
-            managerOptions={managerOptions}
             canPickRole={canReadRoles && !rolesQuery.isError}
-            canPickManager={canListUsers && !managersQuery.isError}
             roleHint={roleHint}
-            managerHint={canListUsers ? null : "noPermission"}
             systemUser={isSystemUser}
           />
         </form>

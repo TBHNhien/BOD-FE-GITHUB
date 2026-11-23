@@ -15,11 +15,8 @@ interface UserFormFieldsProps {
   username?: string;
   email?: string;
   roleOptions: SelectOption[];
-  managerOptions: SelectOption[];
   canPickRole: boolean;
-  canPickManager: boolean;
   roleHint?: "ambiguous" | "unmatched" | "noPermission" | null;
-  managerHint?: "noPermission" | null;
   systemUser?: boolean;
 }
 
@@ -28,11 +25,8 @@ export const UserFormFields = ({
   username,
   email,
   roleOptions,
-  managerOptions,
   canPickRole,
-  canPickManager,
   roleHint = null,
-  managerHint = null,
   systemUser = false,
 }: UserFormFieldsProps) => {
   const t = useTranslations("users");
@@ -139,28 +133,6 @@ export const UserFormFields = ({
             )}
             {roleHint === "unmatched" && (
               <p className="text-warning text-xs">{t("hints.roleUnmatched")}</p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            {canPickManager ? (
-              <SelectField
-                name="managerId"
-                label={t("fields.manager")}
-                options={managerOptions}
-                placeholder={t("placeholders.manager")}
-                required
-              />
-            ) : (
-              <InputField
-                name="managerId"
-                label={t("fields.manager")}
-                placeholder={t("placeholders.managerId")}
-                helperText={t("hints.managerIdFallback")}
-              />
-            )}
-            {managerHint === "noPermission" && (
-              <p className="text-muted-foreground text-xs">{t("hints.managerNoPermission")}</p>
             )}
           </div>
 

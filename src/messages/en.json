@@ -1034,7 +1034,6 @@
       "password": "Password",
       "confirmPassword": "Confirm password",
       "role": "Role",
-      "manager": "Manager",
       "status": "Active",
       "accountCol": "Account",
       "emailCol": "Email",
@@ -1049,9 +1048,7 @@
       "phoneNumber": "e.g. 0901234567",
       "password": "At least 8 characters",
       "confirmPassword": "Re-enter password",
-      "role": "Select one role",
-      "manager": "Select a manager",
-      "managerId": "Enter manager user ID"
+      "role": "Select one role"
     },
     "hints": {
       "username": "ASCII letters, digits, or underscore only. Cannot change after create.",
@@ -1064,8 +1061,6 @@
       "roleCatalogError": "Role catalog failed to load — create is locked to avoid bad assignment.",
       "roleAmbiguous": "Could not uniquely match a role from detail — pick one before saving.",
       "roleUnmatched": "Detail roles do not match an active catalog role — pick one again.",
-      "managerNoPermission": "Missing User.ReadAll for the manager list — enter an ID manually.",
-      "managerIdFallback": "Enter the manager account ID (not 0).",
       "readOnly": "View only. User.Update is required to edit."
     },
     "sections": {

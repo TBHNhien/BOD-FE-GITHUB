@@ -7,7 +7,6 @@ import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { roleQueries } from "@/features/roles";
-import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
@@ -15,7 +14,7 @@ import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { UserFormFields } from "../components/UserFormFields";
-import { userKeys, userQueries } from "../queries/user.queries";
+import { userKeys } from "../queries/user.queries";
 import {
   USER_CREATE_DEFAULTS,
   USER_CREATE_FIELD_MAP,
@@ -23,7 +22,7 @@ import {
   toUserCreatePayload,
   type UserCreateFormValues,
 } from "../schemas/user.schema";
-import { createUser, getUserList, updateUser } from "../services/user.service";
+import { createUser, getUserList } from "../services/user.service";
 import { buildUserAutofillValues } from "../utils/user.autofill";
 import { filterAssignableRoles } from "../utils/user.roles";
 
@@ -32,29 +31,19 @@ export const UserCreateView = () => {
   const queryClient = useQueryClient();
   const t = useTranslations("users");
   const tCommon = useTranslations("common");
-  const { canList, canView, canUpdate } = useResourcePermissions("User");
+  const { canList, canView } = useResourcePermissions("User");
   const { can } = usePermissions();
   const canReadRoles = can("Role.ReadAll");
-  const canListUsers = can("User.ReadAll");
 
   const rolesQuery = useQuery({
     ...roleQueries.list({ isActive: true, page: 1, pageSize: 100 }),
     enabled: canReadRoles,
     refetchOnMount: "always",
   });
-  const managersQuery = useQuery({
-    ...userQueries.list({ page: 1, pageSize: 100 }),
-    enabled: canListUsers,
-    refetchOnMount: "always",
-  });
 
   const roleOptions = filterAssignableRoles(rolesQuery.data?.items ?? []).map((role) => ({
     value: String(role.id),
     label: `${role.name} (${role.code})`,
-  }));
-  const managerOptions = (managersQuery.data?.items ?? []).map((user) => ({
-    value: String(user.id),
-    label: `${user.fullName} · ${user.username}`,
   }));
 
   const form = useForm<UserCreateFormValues>({
@@ -80,18 +69,6 @@ export const UserCreateView = () => {
           )
         : undefined;
 
-      if (created && canUpdate && values.managerId) {
-        const patchRes = await updateUser(created.id, {
-          firstName: values.firstName.trim(),
-          lastName: values.lastName.trim(),
-          managerId: Number(values.managerId),
-          status: values.status,
-          roleIds: [Number(values.roleId)],
-          phoneNumber: values.phoneNumber.trim() || null,
-        });
-        handleApiResponse(patchRes, { showSuccess: false, showError: true });
-      }
-
       if (created && canView) {
         router.push(PATHS.USERS.DETAIL(created.id));
         return;
@@ -105,13 +82,9 @@ export const UserCreateView = () => {
   });
 
   const handleAutofill = () => {
-    form.reset(
-      buildUserAutofillValues({
-        managerId: managerOptions[0]?.value,
-        roleId: roleOptions[0]?.value,
-      }),
-      { keepDefaultValues: false },
-    );
+    form.reset(buildUserAutofillValues({ roleId: roleOptions[0]?.value }), {
+      keepDefaultValues: false,
+    });
   };
 
   return (
@@ -174,14 +147,7 @@ export const UserCreateView = () => {
             submitForm();
           }}
         >
-          <UserFormFields
-            mode="create"
-            roleOptions={roleOptions}
-            managerOptions={managerOptions}
-            canPickRole={roleCatalogOk}
-            canPickManager={canListUsers && !managersQuery.isError}
-            managerHint={canListUsers ? null : "noPermission"}
-          />
+          <UserFormFields mode="create" roleOptions={roleOptions} canPickRole={roleCatalogOk} />
         </form>
       </FormProvider>
     </Page>

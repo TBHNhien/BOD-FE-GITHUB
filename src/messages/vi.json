@@ -1034,7 +1034,6 @@
       "password": "Mật khẩu",
       "confirmPassword": "Xác nhận mật khẩu",
       "role": "Vai trò",
-      "manager": "Người quản lý",
       "status": "Đang hoạt động",
       "accountCol": "Tài khoản",
       "emailCol": "Email",
@@ -1049,9 +1048,7 @@
       "phoneNumber": "VD: 0901234567",
       "password": "Tối thiểu 8 ký tự",
       "confirmPassword": "Nhập lại mật khẩu",
-      "role": "Chọn một vai trò",
-      "manager": "Chọn người quản lý",
-      "managerId": "Nhập ID người quản lý"
+      "role": "Chọn một vai trò"
     },
     "hints": {
       "username": "Chỉ chữ ASCII, số hoặc dấu gạch dưới. Không đổi được sau khi tạo.",
@@ -1064,8 +1061,6 @@
       "roleCatalogError": "Không tải được danh mục vai trò — tạm khoá tạo để tránh gán sai.",
       "roleAmbiguous": "Không khớp được đúng một vai trò từ chi tiết — hãy chọn lại trước khi lưu.",
       "roleUnmatched": "Chi tiết chưa khớp vai trò trong danh mục đang hoạt động — hãy chọn lại.",
-      "managerNoPermission": "Thiếu User.ReadAll nên không tải danh sách người quản lý — nhập ID thủ công.",
-      "managerIdFallback": "Nhập ID tài khoản người quản lý (khác 0).",
       "readOnly": "Chỉ xem thông tin. Cần User.Update để chỉnh sửa."
     },
     "sections": {
