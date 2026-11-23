@@ -30,6 +30,7 @@ export const ProductListView = () => {
     query,
     ownersData,
     industryOptions,
+    canFilterIndustry,
     ownersMap,
     canUpdate,
     canDelete,
@@ -125,6 +126,7 @@ export const ProductListView = () => {
           values={draft}
           ownersData={ownersData}
           industryOptions={industryOptions}
+          canFilterIndustry={canFilterIndustry}
           onChange={setDraft}
         />
       </FilterDrawer>

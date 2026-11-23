@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
@@ -23,6 +24,8 @@ import {
 
 export const ProjectCreateView = () => {
   const router = useRouter();
+  // Danh sách cần Project.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Project");
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
@@ -39,7 +42,8 @@ export const ProjectCreateView = () => {
     successMessage: tProjects("createdSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
-      router.push(PATHS.PROJECTS.ROOT);
+      if (canList) router.push(PATHS.PROJECTS.ROOT);
+      else form.reset(PROJECT_FORM_DEFAULTS);
     },
   });
 
@@ -48,7 +52,7 @@ export const ProjectCreateView = () => {
       title={tProjects("createTitle")}
       subtitle={tProjects("subtitle")}
       breadcrumb={[
-        { label: tProjects("title"), href: PATHS.PROJECTS.ROOT },
+        { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
         { label: tProjects("createTitle") },
       ]}
       actions={
@@ -63,14 +67,16 @@ export const ProjectCreateView = () => {
               {tCommon("autofill")}
             </AppButton>
           )}
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PROJECTS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PROJECTS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           <AppButton
             type="button"
             loading={isPending}

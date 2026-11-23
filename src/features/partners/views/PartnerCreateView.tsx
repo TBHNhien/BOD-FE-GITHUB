@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
@@ -19,6 +20,8 @@ import { PARTNER_FORM_DEFAULTS, toPartnerUpsertPayload } from "../utils/partner.
 
 export const PartnerCreateView = () => {
   const router = useRouter();
+  // Danh sách cần Partner.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
+  const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
   const tCommon = useTranslations("common");
@@ -34,7 +37,8 @@ export const PartnerCreateView = () => {
     successMessage: tPartners("createdSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: partnerKeys.all });
-      router.push(PATHS.PARTNERS.ROOT);
+      if (canList) router.push(PATHS.PARTNERS.ROOT);
+      else form.reset(PARTNER_FORM_DEFAULTS);
     },
   });
 
@@ -43,7 +47,7 @@ export const PartnerCreateView = () => {
       title={tPartners("createTitle")}
       subtitle={tPartners("subtitle")}
       breadcrumb={[
-        { label: tPartners("title"), href: PATHS.PARTNERS.ROOT },
+        { label: tPartners("title"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
         { label: tPartners("createTitle") },
       ]}
       actions={
@@ -58,14 +62,16 @@ export const PartnerCreateView = () => {
               {tCommon("autofill")}
             </AppButton>
           )}
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<ArrowLeft className="size-4" />}
-            onClick={() => router.push(PATHS.PARTNERS.ROOT)}
-          >
-            {tCommon("back")}
-          </AppButton>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.PARTNERS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
           <AppButton
             type="button"
             loading={isPending}

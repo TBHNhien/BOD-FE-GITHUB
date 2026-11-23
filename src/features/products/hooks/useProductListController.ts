@@ -69,8 +69,10 @@ export const useProductListController = () => {
   );
 
   const query = useQuery(productQueries.list(queryParams));
-  const ownersQuery = useQuery(productQueries.owners());
-  const industriesQuery = useQuery(productQueries.industries());
+  // Danh mục của module khác có quyền riêng — không gọi khi thiếu quyền để khỏi nhận 403.
+  const canReadIndustries = can("Industry.ReadAll");
+  const ownersQuery = useQuery({ ...productQueries.owners(), enabled: can("User.ReadAll") });
+  const industriesQuery = useQuery({ ...productQueries.industries(), enabled: canReadIndustries });
 
   const ownersMap = useMemo(() => {
     const map = new Map<number, ProductOwnerOption>();
@@ -171,6 +173,7 @@ export const useProductListController = () => {
     query,
     ownersData: ownersQuery.data,
     industryOptions: industriesQuery.data ?? [],
+    canFilterIndustry: canReadIndustries,
     ownersMap,
     canUpdate,
     canDelete,
