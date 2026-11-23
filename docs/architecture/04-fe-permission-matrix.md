@@ -108,7 +108,7 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 | **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết              |
 | **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập |
 
-`userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. Không còn field `managerId` trên form/payload. PATCH luôn gửi `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username rồi mở chi tiết. Đổi role → toast nhắc đăng nhập lại. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.
+`userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. Không còn field `managerId` trên form/payload. PATCH luôn gửi `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username rồi mở chi tiết. Toast success lấy `message` từ BE. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.
 
 ## Tổng quan — `/`
 
