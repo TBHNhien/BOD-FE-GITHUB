@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Sun,
   TrendingUp,
+  Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -48,6 +49,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   box: Package,
   layers: Layers,
   shield: ShieldCheck,
+  users: Users,
   bot: BrainCircuit,
   handshake: Handshake,
 };
@@ -61,6 +63,8 @@ const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
   layers:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   shield:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  users:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   bot: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   handshake:

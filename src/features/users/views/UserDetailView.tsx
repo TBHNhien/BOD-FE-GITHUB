@@ -1,0 +1,273 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Save, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { FormProvider, useForm } from "react-hook-form";
+import { roleQueries } from "@/features/roles";
+import { handleApiResponse } from "@/shared/api/handle-api";
+import { useAuthStore } from "@/shared/auth/use-auth-store";
+import { usePermissions } from "@/shared/auth/use-permissions";
+import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
+import {
+  AppButton,
+  DetailFormSkeleton,
+  ErrorState,
+  Page,
+  StatusBadge,
+  useConfirm,
+} from "@/shared/components";
+import { PATHS } from "@/shared/config/paths";
+import { useFormAction } from "@/shared/hooks/use-form-action";
+import { UserFormFields } from "../components/UserFormFields";
+import { isSystemUserId } from "../constants/user.constants";
+import { userKeys, userQueries } from "../queries/user.queries";
+import {
+  USER_UPDATE_DEFAULTS,
+  USER_UPDATE_FIELD_MAP,
+  userUpdateSchema,
+  toUserUpdateFormValues,
+  toUserUpdatePayload,
+  type UserUpdateFormValues,
+} from "../schemas/user.schema";
+import { deleteUser, updateUser } from "../services/user.service";
+import { filterAssignableRoles, resolveAssignedRoleId } from "../utils/user.roles";
+
+export const UserDetailView = ({ id }: { id: string }) => {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const t = useTranslations("users");
+  const tCommon = useTranslations("common");
+  const { canList, canUpdate, canDelete } = useResourcePermissions("User");
+  const { can } = usePermissions();
+  const { confirmDestructive } = useConfirm();
+  const currentUserId = useAuthStore((s) => s.user?.id);
+  const canReadRoles = can("Role.ReadAll");
+  const canListUsers = can("User.ReadAll");
+
+  const detailQuery = useQuery(userQueries.detail(id));
+  const isSystemUser = isSystemUserId(id);
+  const isSelf = currentUserId === id;
+  const canEdit = canUpdate && !isSystemUser;
+  const canRemove = canDelete && !isSystemUser && !isSelf;
+
+  const rolesQuery = useQuery({
+    ...roleQueries.list({ isActive: true, page: 1, pageSize: 100 }),
+    enabled: canReadRoles,
+    refetchOnMount: "always",
+  });
+  const managersQuery = useQuery({
+    ...userQueries.list({ page: 1, pageSize: 100 }),
+    enabled: canListUsers,
+    refetchOnMount: "always",
+  });
+
+  const roleCatalog = rolesQuery.data?.items ?? [];
+  const resolvedRole = detailQuery.data
+    ? resolveAssignedRoleId(detailQuery.data.userRoles, roleCatalog)
+    : { roleId: null, ambiguous: false, unmatched: false };
+
+  const roleOptions = filterAssignableRoles(roleCatalog).map((role) => ({
+    value: String(role.id),
+    label: `${role.name} (${role.code})`,
+  }));
+  const managerOptions = (managersQuery.data?.items ?? [])
+    .filter((user) => String(user.id) !== id)
+    .map((user) => ({
+      value: String(user.id),
+      label: `${user.fullName} · ${user.username}`,
+    }));
+
+  let roleHint: "ambiguous" | "unmatched" | "noPermission" | null = null;
+  if (!canReadRoles) roleHint = "noPermission";
+  else if (resolvedRole.ambiguous) roleHint = "ambiguous";
+  else if (resolvedRole.unmatched) roleHint = "unmatched";
+
+  const roleReady = canReadRoles && !rolesQuery.isError && roleOptions.length > 0;
+
+  const form = useForm<UserUpdateFormValues>({
+    resolver: zodResolver(userUpdateSchema),
+    disabled: !canEdit,
+    defaultValues: USER_UPDATE_DEFAULTS,
+  });
+
+  useEffect(() => {
+    if (!detailQuery.data) return;
+    form.reset(toUserUpdateFormValues(detailQuery.data, resolvedRole.roleId), {
+      keepDirtyValues: true,
+    });
+  }, [detailQuery.data, form, resolvedRole.roleId]);
+
+  const { submitForm, isPending } = useFormAction({
+    form,
+    action: (values) => updateUser(id, toUserUpdatePayload(values)),
+    fieldMapping: USER_UPDATE_FIELD_MAP,
+    successDescription: t("reloginHint"),
+    onSuccess: async () => {
+      form.reset(form.getValues());
+      await queryClient.invalidateQueries({ queryKey: userKeys.all });
+      await detailQuery.refetch();
+    },
+  });
+
+  const handleSave = () => {
+    if (!canEdit || !roleReady) return;
+    const values = form.getValues();
+    const disabling = detailQuery.data?.status && !values.status;
+    const changingOwnAccount = isSelf;
+    const roleChanged =
+      resolvedRole.roleId != null && String(resolvedRole.roleId) !== values.roleId;
+
+    if (disabling || (changingOwnAccount && (disabling || roleChanged))) {
+      confirmDestructive({
+        title: disabling
+          ? t("disableTitle", { name: detailQuery.data?.fullName ?? "" })
+          : t("selfChangeTitle"),
+        description: disabling ? t("disableDescription") : t("selfChangeDescription"),
+        onConfirm: () => submitForm(),
+      });
+      return;
+    }
+    submitForm();
+  };
+
+  const handleDelete = () => {
+    const user = detailQuery.data;
+    if (!user || !canRemove) return;
+    confirmDestructive({
+      title: t("deleteTitle", { name: user.fullName }),
+      description: t("deleteDescription"),
+      onConfirm: async () => {
+        const res = await deleteUser(id);
+        if (handleApiResponse(res)) {
+          await queryClient.invalidateQueries({ queryKey: userKeys.all });
+          router.push(canList ? PATHS.USERS.ROOT : PATHS.HOME);
+        }
+      },
+    });
+  };
+
+  if (detailQuery.isLoading) {
+    return (
+      <Page title={t("editTitle")} subtitle={t("subtitle")}>
+        <DetailFormSkeleton />
+      </Page>
+    );
+  }
+
+  if (detailQuery.isError || !detailQuery.data) {
+    return (
+      <Page
+        title={t("editTitle")}
+        subtitle={t("subtitle")}
+        actions={
+          canList ? (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.USERS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          ) : undefined
+        }
+      >
+        <ErrorState error={detailQuery.error} onRetry={() => void detailQuery.refetch()} />
+      </Page>
+    );
+  }
+
+  const user = detailQuery.data;
+  const saveLocked = canEdit && (!roleReady || rolesQuery.isError);
+
+  return (
+    <Page
+      title={user.fullName}
+      subtitle={t("detailSubtitle", { username: user.username })}
+      breadcrumb={[
+        { label: t("title"), href: canList ? PATHS.USERS.ROOT : undefined },
+        { label: user.fullName },
+      ]}
+      actions={
+        <>
+          {isSystemUser && (
+            <StatusBadge tone="warning" className="whitespace-nowrap">
+              {t("systemUserBadge")}
+            </StatusBadge>
+          )}
+          <StatusBadge tone={user.status ? "success" : "neutral"}>
+            {user.status ? t("status.verified") : t("status.disabled")}
+          </StatusBadge>
+          {canList && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.USERS.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          )}
+          {canRemove && (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<Trash2 className="size-4" />}
+              onClick={handleDelete}
+            >
+              {tCommon("delete")}
+            </AppButton>
+          )}
+          {canEdit && (
+            <AppButton
+              type="button"
+              loading={isPending}
+              disabled={saveLocked}
+              leftIcon={<Save className="size-4" />}
+              onClick={handleSave}
+            >
+              {tCommon("save")}
+            </AppButton>
+          )}
+        </>
+      }
+    >
+      {isSystemUser && (
+        <div className="border-border bg-muted/40 text-muted-foreground mb-5 rounded-2xl border px-5 py-3 text-sm">
+          {t("systemUserBanner")}
+        </div>
+      )}
+      {!canEdit && !isSystemUser && (
+        <div className="border-border bg-muted/40 text-muted-foreground mb-5 rounded-2xl border px-5 py-3 text-sm">
+          {t("hints.readOnly")}
+        </div>
+      )}
+
+      <FormProvider {...form}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleSave();
+          }}
+        >
+          <UserFormFields
+            mode="edit"
+            username={user.username}
+            email={user.email}
+            roleOptions={roleOptions}
+            managerOptions={managerOptions}
+            canPickRole={canReadRoles && !rolesQuery.isError}
+            canPickManager={canListUsers && !managersQuery.isError}
+            roleHint={roleHint}
+            managerHint={canListUsers ? null : "noPermission"}
+            systemUser={isSystemUser}
+          />
+        </form>
+      </FormProvider>
+    </Page>
+  );
+};

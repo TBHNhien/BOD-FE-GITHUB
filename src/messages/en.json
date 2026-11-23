@@ -76,7 +76,8 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
-    "roles": "Permissions"
+    "roles": "Permissions",
+    "users": "Accounts"
   },
   "notifications": {
     "title": "Executive Notifications",
@@ -988,6 +989,91 @@
     "actions": {
       "activate": "Reactivate",
       "deactivate": "Lock"
+    }
+  },
+  "users": {
+    "title": "Accounts",
+    "subtitle": "Manage system login accounts and assign roles.",
+    "createButton": "Create account",
+    "createTitle": "Create account",
+    "editTitle": "Edit account",
+    "detailSubtitle": "Account {username}",
+    "searchPlaceholder": "Search by username, email, name, or phone...",
+    "systemUserBadge": "System",
+    "systemUserBanner": "System account — view only. Backend keeps its role and status.",
+    "reloginHint": "After a role change, that account must sign out and sign in again to refresh permissions.",
+    "disableTitle": "Disable account “{name}”?",
+    "disableDescription": "The account becomes Disabled and cannot sign in until re-enabled.",
+    "selfChangeTitle": "Change your own account access?",
+    "selfChangeDescription": "Changing your role or disabling your signed-in account may revoke access after the session refreshes. Confirm before continuing.",
+    "deleteTitle": "Delete account “{name}”?",
+    "deleteDescription": "This is a soft delete: the account is deactivated and deletion time/actor are recorded. You cannot delete the account you are signed in with. To pause access only, use Disable.",
+    "fields": {
+      "username": "Username",
+      "email": "Email",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phoneNumber": "Phone number",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "role": "Role",
+      "manager": "Manager",
+      "status": "Active",
+      "accountCol": "Account",
+      "emailCol": "Email",
+      "roleCol": "Role",
+      "statusCol": "Status"
+    },
+    "placeholders": {
+      "username": "e.g. bod_viewer",
+      "email": "e.g. bod.viewer@mebisoft.vn",
+      "firstName": "e.g. Executive",
+      "lastName": "e.g. Board",
+      "phoneNumber": "e.g. 0901234567",
+      "password": "At least 8 characters",
+      "confirmPassword": "Re-enter password",
+      "role": "Select one role",
+      "manager": "Select a manager",
+      "managerId": "Enter manager user ID"
+    },
+    "hints": {
+      "username": "ASCII letters, digits, or underscore only. Cannot change after create.",
+      "usernameReadOnly": "Username cannot be edited via this API.",
+      "emailReadOnly": "Email cannot be edited via this API.",
+      "password": "8–32 chars; upper, lower, digit, special; no spaces.",
+      "phoneNumber": "Optional. If set, must be a valid Vietnamese mobile number.",
+      "status": "Turn off to disable the account. Always send on save to avoid accidental re-enable.",
+      "roleNoPermission": "Missing Role.ReadAll, so the role catalog cannot be loaded for assignment.",
+      "roleCatalogError": "Role catalog failed to load — create is locked to avoid bad assignment.",
+      "roleAmbiguous": "Could not uniquely match a role from detail — pick one before saving.",
+      "roleUnmatched": "Detail roles do not match an active catalog role — pick one again.",
+      "managerNoPermission": "Missing User.ReadAll for the manager list — enter an ID manually.",
+      "managerIdFallback": "Enter the manager account ID (not 0).",
+      "readOnly": "View only. User.Update is required to edit."
+    },
+    "sections": {
+      "accountTitle": "Account details",
+      "accountDescription": "Login identity and basic personal fields.",
+      "accessTitle": "Role & access",
+      "accessDescription": "Each account gets exactly one active role. SUPERADMINISTRATOR is not assignable here."
+    },
+    "status": {
+      "verified": "Active",
+      "disabled": "Disabled"
+    },
+    "statusFilter": {
+      "verified": "Active",
+      "disabled": "Disabled"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "role": "Role",
+      "allRoles": "All roles"
+    },
+    "actions": {
+      "enable": "Re-enable",
+      "disable": "Disable"
     }
   }
 }

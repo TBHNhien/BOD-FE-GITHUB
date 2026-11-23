@@ -44,7 +44,7 @@ export const SelectField = <TValues extends FieldValues>({
             </Label>
             <Select
               disabled={isDisabled}
-              value={field.value ? String(field.value) : ""}
+              value={field.value ? String(field.value) : undefined}
               onValueChange={field.onChange}
             >
               <SelectTrigger
@@ -54,7 +54,10 @@ export const SelectField = <TValues extends FieldValues>({
               >
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent
+                position="popper"
+                className="max-h-72 w-(--radix-select-trigger-width)"
+              >
                 {options.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
                     {opt.label}

@@ -92,6 +92,21 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 `SUPERADMINISTRATOR`: badge **Toàn quyền**, chi tiết chỉ đọc (hiện `rolePolicies` + mô tả; mô tả rỗng → `—`), ẩn Lưu / Khoá / Xoá. `PATCH` BE trả `403`. User khác gọi `GET` có thể `404` → ErrorState riêng + về list.
 
+## Tài khoản — `/users`
+
+| Thao tác                           | API                                                | Policy                           | Khi thiếu quyền                                                 |
+| ---------------------------------- | -------------------------------------------------- | -------------------------------- | --------------------------------------------------------------- |
+| Danh sách, tìm, lọc status/role    | `GET /users`                                       | `User.ReadAll`                   | ẩn menu                                                         |
+| Lọc theo role                      | `GET /roles?isActive=true`                         | `Role.ReadAll`                   | ẩn filter role                                                  |
+| Mở chi tiết                        | `GET /users/{id}`                                  | `User.Read`                      | trang báo thiếu quyền                                           |
+| **Tạo tài khoản** + gán 1 role     | `POST /users` (+ `GET /roles`)                     | `User.Create` (+ `Role.ReadAll`) | ẩn nút / trang; thiếu role catalog → khoá tạo                   |
+| Chọn người quản lý theo tên        | `GET /users`                                       | `User.ReadAll`                   | ô nhập ID thủ công                                              |
+| **Lưu** (metadata + role + status) | `PATCH /users/{id}`                                | `User.Update`                    | form chỉ xem, ẩn Lưu                                            |
+| **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi manager+role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết              |
+| **Xoá** (soft delete)              | `DELETE /users/{id}`                               | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập |
+
+`userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. PATCH luôn gửi `managerId` + `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username, `PATCH` manager nếu cần, rồi mở chi tiết. Đổi role → toast nhắc đăng nhập lại. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.
+
 ## Tổng quan — `/`
 
 | Thao tác                    | API                                               | Policy                    |

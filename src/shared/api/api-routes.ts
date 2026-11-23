@@ -10,6 +10,8 @@ export const ApiRouters = {
     SET: "/api/locale",
   },
   USERS: {
+    ROOT: "/api/users",
+    DETAIL: (id: string | number) => `/api/users/${id}`,
     OPTIONS: "/api/users/options",
   },
   DASHBOARD: {
@@ -75,6 +77,7 @@ export const BackendApiPaths = {
   },
   USERS: {
     ROOT: "/users",
+    DETAIL: (id: string | number) => `/users/${id}`,
   },
   DASHBOARD: {
     OVERVIEW: "/api/v1/dashboard/executive/overview",

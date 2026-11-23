@@ -22,6 +22,7 @@ export const ROLE_POLICY_MODULES_WITH_FE_SCREENS = [
   "Partner",
   "Industry",
   "Role",
+  "User",
   "AiAgent",
 ] as const;
 
