@@ -25,9 +25,11 @@ export const projectSchema = z
       .string()
       .trim()
       .toUpperCase()
-      .min(3, "Mã dự án tối thiểu 3 ký tự.")
       .max(100, "Mã dự án tối đa 100 ký tự.")
-      .regex(CODE_PATTERN, "Mã dự án chỉ gồm chữ in hoa, số, dấu gạch ngang hoặc gạch dưới."),
+      .refine(
+        (value) => value === "" || (value.length >= 3 && CODE_PATTERN.test(value)),
+        "Mã dự án chỉ gồm chữ in hoa, số, dấu gạch ngang hoặc gạch dưới (tối thiểu 3 ký tự).",
+      ),
     name: z
       .string()
       .trim()
@@ -142,7 +144,6 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
 });
 
 export const toProjectUpsert = (values: ProjectFormValues): ProjectUpsertPayload => ({
-  code: values.code,
   name: values.name,
   description: emptyToNull(values.description),
   managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),

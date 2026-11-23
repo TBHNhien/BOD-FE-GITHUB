@@ -31,9 +31,11 @@ const toNullable = (value: string): string | null => {
   return trimmed ? trimmed : null;
 };
 
-/** PUT thay toàn bộ trường — luôn gửi đủ, trường trống gửi `null`. */
+/**
+ * PUT thay toàn bộ trường mutable — trống gửi `null`.
+ * `code` do BE sinh / bất biến — không gửi trên create hay update.
+ */
 export const toPartnerUpsertPayload = (values: PartnerFormValues): PartnerUpsertPayload => ({
-  code: values.code.trim(),
   name: values.name.trim(),
   partnerType: values.partnerType.trim(),
   status: values.status.trim(),

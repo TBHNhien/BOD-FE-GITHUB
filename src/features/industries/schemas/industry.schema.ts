@@ -8,7 +8,6 @@ export const industrySchema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập mã lĩnh vực.")
     .max(100, "Mã lĩnh vực tối đa 100 ký tự.")
     .refine((value) => !NULL_CHAR.test(value), "Mã chứa ký tự không hợp lệ."),
   name: z
@@ -48,8 +47,8 @@ export const toIndustryFormValues = (record: IndustryRecord): IndustryFormValues
   isActive: record.isActive,
 });
 
+/** `code` do BE sinh / bất biến — không gửi trên create hay update. */
 export const toIndustryUpsert = (values: IndustryFormValues): IndustryUpsertPayload => ({
-  code: values.code.trim(),
   name: values.name.trim(),
   description: values.description.trim() || null,
   isActive: values.isActive,

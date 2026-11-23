@@ -62,7 +62,6 @@ export interface PartnerListResult {
 
 /** Trường tuỳ chọn gửi `null` khi để trống — BE lưu thành `null`. */
 export interface PartnerUpsertPayload {
-  code: string;
   name: string;
   partnerType: string;
   status: string;

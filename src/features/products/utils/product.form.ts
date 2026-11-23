@@ -37,7 +37,6 @@ export const toProductUpsertPayload = (values: ProductFormValues): ProductUpsert
   const descTrimmed = values.description.trim();
 
   return {
-    code: values.code.trim(),
     name: values.name.trim(),
     status: values.status.trim(),
     pricingModel,

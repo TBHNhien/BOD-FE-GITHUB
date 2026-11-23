@@ -52,7 +52,6 @@ export interface RolePolicyCatalogItem {
 export interface RoleCreatePayload {
   name: string;
   nameEn: string;
-  code: string;
   description: string | null;
   selectedPolicyIds: number[];
 }
