@@ -40,7 +40,6 @@ export interface UserDetail {
   lastName: string;
   fullName: string;
   phoneNumber: string | null;
-  managerId: number | null;
   status: boolean;
   userRoles: UserRoleRef[];
   createdAt: string | null;
@@ -53,7 +52,6 @@ export interface UserCreatePayload {
   lastName: string;
   password: string;
   confirmPassword: string;
-  managerId: number;
   status: boolean;
   roleIds: number[];
   phoneNumber: string | null;
@@ -63,7 +61,6 @@ export interface UserCreatePayload {
 export interface UserUpdatePayload {
   firstName: string;
   lastName: string;
-  managerId: number;
   status: boolean;
   roleIds: number[];
   phoneNumber: string | null;
