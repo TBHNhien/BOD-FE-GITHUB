@@ -1021,7 +1021,7 @@
     "createTitle": "Create account",
     "editTitle": "Edit account",
     "detailSubtitle": "Account {username}",
-    "searchPlaceholder": "Search by username, email, name, or phone...",
+    "searchPlaceholder": "Search by email, name, or phone...",
     "systemUserBadge": "System",
     "systemUserBanner": "System account — view only. Backend keeps its role and status.",
     "disableTitle": "Disable account “{name}”?",
