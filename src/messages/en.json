@@ -80,8 +80,13 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
+    "access": "Permissions & Accounts",
     "roles": "Permissions",
     "users": "Accounts"
+  },
+  "access": {
+    "title": "Permissions & Accounts",
+    "subtitle": "Manage system roles and login accounts."
   },
   "notifications": {
     "title": "Executive Notifications",

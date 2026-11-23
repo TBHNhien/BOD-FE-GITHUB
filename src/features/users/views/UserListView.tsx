@@ -4,13 +4,13 @@ import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Can } from "@/shared/auth/Can";
 import {
+  AccessSectionPage,
   AppButton,
   DataListView,
   DataPagination,
   DataTable,
   FilterDrawer,
   FilterToolbar,
-  Page,
   TableSkeleton,
 } from "@/shared/components";
 import { UserCardList } from "../components/UserCardList";
@@ -69,7 +69,7 @@ export const UserListView = () => {
   );
 
   return (
-    <Page title={t("title")} subtitle={t("subtitle")} actions={createButton}>
+    <AccessSectionPage actions={createButton}>
       <div className="space-y-4">
         <DataListView
           loading={query.isLoading}
@@ -119,6 +119,6 @@ export const UserListView = () => {
       >
         <div className="space-y-4">{filterFields("stacked")}</div>
       </FilterDrawer>
-    </Page>
+    </AccessSectionPage>
   );
 };

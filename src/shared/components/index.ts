@@ -30,6 +30,7 @@ export {
 } from "./data-display/RowActionsMenu";
 export { FormDrawer, type FormDrawerProps } from "./data-display/FormDrawer";
 export { SectionTabs, type SectionTabItem } from "./layout/SectionTabs";
+export { AccessSectionPage } from "./layout/AccessSectionPage";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
 export { LoadMoreButton, type LoadMoreButtonProps } from "./data-display/LoadMoreButton";
 export {
