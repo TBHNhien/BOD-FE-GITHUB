@@ -80,8 +80,13 @@
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
     "industries": "Lĩnh vực",
+    "access": "Phân quyền & Tài khoản",
     "roles": "Phân quyền",
     "users": "Tài khoản"
+  },
+  "access": {
+    "title": "Phân quyền & Tài khoản",
+    "subtitle": "Quản trị vai trò hệ thống và tài khoản đăng nhập."
   },
   "notifications": {
     "title": "Thông báo điều hành",

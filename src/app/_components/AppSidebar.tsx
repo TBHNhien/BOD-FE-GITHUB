@@ -22,7 +22,12 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { APP_NAVIGATION, type NavigationItem } from "@/app/_config/navigation";
+import {
+  APP_NAVIGATION,
+  isNavItemActive,
+  resolveNavHref,
+  type NavigationItem,
+} from "@/app/_config/navigation";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
 import { prepareForLogout } from "@/shared/api/http-client";
@@ -110,14 +115,9 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
 
   const user = useAuthStore((s) => s.user);
   const clearAuth = useAuthStore((s) => s.clearAuth);
-  const { canAny } = usePermissions();
+  const { can, canAny } = usePermissions();
 
   const visibleItems = APP_NAVIGATION.filter((item) => canAny(item.policies));
-
-  const isRouteActive = (href: string): boolean => {
-    if (href === PATHS.HOME) return pathname === PATHS.HOME;
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
 
   const handleSwitchLocale = async (nextLocale: "vi" | "en") => {
     if (nextLocale === locale) return;
@@ -210,13 +210,14 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
           <div className="space-y-2 py-0.5">
             {visibleItems.map((item) => {
               const Icon = NAV_ICON_MAP[item.iconName];
-              const active = isRouteActive(item.href);
+              const href = resolveNavHref(item, can);
+              const active = isNavItemActive(item, pathname);
               const itemLabel = tNav(item.labelKey);
 
               return (
                 <MaybeTooltip key={item.key} enabled={collapsed} label={itemLabel}>
                   <Link
-                    href={item.href}
+                    href={href}
                     onClick={onNavigate}
                     aria-label={collapsed ? itemLabel : undefined}
                     aria-current={active ? "page" : undefined}

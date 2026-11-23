@@ -2,7 +2,15 @@ import { MENU_POLICY_KEYS, menuPolicies, type PolicyCode } from "@/shared/config
 import { PATHS } from "@/shared/config/paths";
 
 export type NavLabelKey =
-  "overview" | "projects" | "products" | "industries" | "roles" | "users" | "ai" | "partners";
+  | "overview"
+  | "projects"
+  | "products"
+  | "industries"
+  | "access"
+  | "roles"
+  | "users"
+  | "ai"
+  | "partners";
 
 export interface NavigationItem {
   key: string;
@@ -10,6 +18,8 @@ export interface NavigationItem {
   labelKey: NavLabelKey;
   iconName: "chart" | "folder" | "box" | "layers" | "shield" | "users" | "bot" | "handshake";
   policies?: PolicyCode[];
+  /** Prefix path kích hoạt menu (VD access gồm cả `/roles` và `/users`). */
+  matchPrefixes?: readonly string[];
 }
 
 /**
@@ -53,20 +63,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
     policies: ["Industry.ReadAll"],
   },
   {
-    key: "roles",
-    href: PATHS.ROLES.ROOT,
-    labelKey: "roles",
-    iconName: "shield",
-    policies: ["Role.ReadAll"],
-  },
-  {
-    key: "users",
-    href: PATHS.USERS.ROOT,
-    labelKey: "users",
-    iconName: "users",
-    policies: ["User.ReadAll"],
-  },
-  {
     key: "ai",
     href: PATHS.AI.ROOT,
     labelKey: "ai",
@@ -80,4 +76,32 @@ export const APP_NAVIGATION: NavigationItem[] = [
     iconName: "handshake",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
   },
+  {
+    // Gộp Phân quyền + Tài khoản; mặc định vào `/roles`; đặt cuối menu.
+    key: "access",
+    href: PATHS.ROLES.ROOT,
+    labelKey: "access",
+    iconName: "shield",
+    policies: ["Role.ReadAll", "User.ReadAll"],
+    matchPrefixes: [PATHS.ROLES.ROOT, PATHS.USERS.ROOT],
+  },
 ];
+
+/** Href thực tế khi click menu — access ưu tiên Phân quyền nếu có quyền. */
+export const resolveNavHref = (
+  item: NavigationItem,
+  can: (policy: PolicyCode) => boolean,
+): string => {
+  if (item.key !== "access") return item.href;
+  if (can("Role.ReadAll")) return PATHS.ROLES.ROOT;
+  if (can("User.ReadAll")) return PATHS.USERS.ROOT;
+  return item.href;
+};
+
+export const isNavItemActive = (item: NavigationItem, pathname: string): boolean => {
+  const prefixes = item.matchPrefixes ?? [item.href];
+  return prefixes.some((prefix) => {
+    if (prefix === PATHS.HOME) return pathname === PATHS.HOME;
+    return pathname === prefix || pathname.startsWith(`${prefix}/`);
+  });
+};

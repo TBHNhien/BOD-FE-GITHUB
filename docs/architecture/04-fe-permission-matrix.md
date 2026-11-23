@@ -76,11 +76,15 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 | **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt |
 | **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                           |
 
+## Truy cập — menu gộp `/roles` (mặc định) + `/users`
+
+Sidebar 1 mục **Phân quyền & Tài khoản** (cuối menu; `Role.ReadAll || User.ReadAll`), click ưu tiên `/roles`. List dùng `SectionTabs`: Phân quyền | Tài khoản (ẩn tab thiếu `*.ReadAll`). Create/detail giữ route riêng.
+
 ## Vai trò — `/roles`
 
 | Thao tác                            | API                  | Policy                               | Khi thiếu quyền                                                                 |
 | ----------------------------------- | -------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| Danh sách, tìm, lọc trạng thái      | `GET /roles`         | `Role.ReadAll`                       | ẩn menu                                                                         |
+| Danh sách, tìm, lọc trạng thái      | `GET /roles`         | `Role.ReadAll`                       | ẩn tab / menu Truy cập nếu cũng không có User                                   |
 | Danh mục checkbox quyền             | `GET /roles/policy`  | `Role.ReadAll`                       | không gọi; form tạo gửi `selectedPolicyIds: []`; form sửa chỉ hiện quyền đã gắn |
 | Mở chi tiết                         | `GET /roles/{id}`    | `Role.Read`                          | trang báo thiếu quyền / 404 hệ thống                                            |
 | **Tạo vai trò**                     | `POST /roles`        | `Role.Create` (+ `ReadAll` để tick)  | ẩn nút / trang                                                                  |
@@ -96,11 +100,10 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 | Thao tác                           | API                                        | Policy                           | Khi thiếu quyền                                                 |
 | ---------------------------------- | ------------------------------------------ | -------------------------------- | --------------------------------------------------------------- |
-| Danh sách, tìm, lọc status/role    | `GET /users`                               | `User.ReadAll`                   | ẩn menu                                                         |
+| Danh sách, tìm, lọc status/role    | `GET /users`                               | `User.ReadAll`                   | ẩn tab / menu Truy cập nếu cũng không có Role                   |
 | Lọc theo role                      | `GET /roles?isActive=true`                 | `Role.ReadAll`                   | ẩn filter role                                                  |
 | Mở chi tiết                        | `GET /users/{id}`                          | `User.Read`                      | trang báo thiếu quyền                                           |
 | **Tạo tài khoản** + gán 1 role     | `POST /users` (+ `GET /roles`)             | `User.Create` (+ `Role.ReadAll`) | ẩn nút / trang; thiếu role catalog → khoá tạo                   |
-| Chọn người quản lý theo tên        | `GET /users`                               | `User.ReadAll`                   | ô nhập ID thủ công                                              |
 | **Lưu** (metadata + role + status) | `PATCH /users/{id}`                        | `User.Update`                    | form chỉ xem, ẩn Lưu                                            |
 | **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết              |
 | **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập |
