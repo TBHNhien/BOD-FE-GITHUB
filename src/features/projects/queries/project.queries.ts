@@ -10,15 +10,24 @@ import {
   getProjectStatusCounts,
   searchProductOptions,
 } from "../services/project.service";
-import type { ProjectCountQuery, ProjectListQuery } from "../types/project.type";
+import type { ProjectLifecycleStatus } from "../constants/project.constants";
+import type {
+  ProjectCountQuery,
+  ProjectKanbanFilters,
+  ProjectListQuery,
+} from "../types/project.type";
 
 export const HISTORY_PAGE_SIZE = 10;
+export const KANBAN_PAGE_SIZE = 10;
 
 export const projectKeys = {
   all: ["projects"] as const,
   lists: () => [...projectKeys.all, "list"] as const,
   list: (params: ProjectListQuery) => [...projectKeys.lists(), params] as const,
   counts: (params: ProjectCountQuery) => [...projectKeys.all, "counts", params] as const,
+  kanbanColumns: () => [...projectKeys.all, "kanban"] as const,
+  kanbanColumn: (status: ProjectLifecycleStatus, filters: ProjectKanbanFilters) =>
+    [...projectKeys.kanbanColumns(), status, filters] as const,
   lookups: () => [...projectKeys.all, "lookups"] as const,
   details: () => [...projectKeys.all, "detail"] as const,
   detail: (id: string) => [...projectKeys.details(), id] as const,
@@ -63,6 +72,19 @@ export const projectQueries = {
     queryOptions({
       queryKey: projectKeys.list(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getProjects(params, { signal })),
+    }),
+  kanbanColumn: (status: ProjectLifecycleStatus, filters: ProjectKanbanFilters) =>
+    infiniteQueryOptions({
+      queryKey: projectKeys.kanbanColumn(status, filters),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getProjects(
+            { ...filters, status, page: pageParam, pageSize: KANBAN_PAGE_SIZE },
+            { signal },
+          ),
+        ),
+      getNextPageParam: nextPageOf,
     }),
   counts: (params: ProjectCountQuery) =>
     queryOptions({

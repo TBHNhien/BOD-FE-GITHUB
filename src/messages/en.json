@@ -408,7 +408,9 @@
       "INTEGRATION": "Integration",
       "MAINTENANCE": "Maintenance"
     },
-    "statusMoved": "Project status updated."
+    "statusMoved": "Project status updated.",
+    "statusMovingTo": "Moving to “{status}”…",
+    "statusIncoming": "Receiving project {code}…"
   },
   "products": {
     "title": "SaaS Product Portfolio",
