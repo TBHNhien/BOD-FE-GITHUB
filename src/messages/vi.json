@@ -76,7 +76,8 @@
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
     "industries": "Lĩnh vực",
-    "roles": "Phân quyền"
+    "roles": "Phân quyền",
+    "users": "Tài khoản"
   },
   "notifications": {
     "title": "Thông báo điều hành",
@@ -988,6 +989,91 @@
     "actions": {
       "activate": "Kích hoạt lại",
       "deactivate": "Khoá"
+    }
+  },
+  "users": {
+    "title": "Tài khoản",
+    "subtitle": "Quản trị tài khoản đăng nhập hệ thống và gán vai trò.",
+    "createButton": "Tạo tài khoản",
+    "createTitle": "Tạo tài khoản mới",
+    "editTitle": "Chỉnh sửa tài khoản",
+    "detailSubtitle": "Tài khoản {username}",
+    "searchPlaceholder": "Tìm theo username, email, họ tên hoặc SĐT...",
+    "systemUserBadge": "Hệ thống",
+    "systemUserBanner": "Tài khoản hệ thống — chỉ xem. Backend giữ nguyên role và trạng thái.",
+    "reloginHint": "Nếu đổi vai trò, tài khoản đó cần đăng xuất rồi đăng nhập lại để nhận quyền mới.",
+    "disableTitle": "Khoá tài khoản “{name}”?",
+    "disableDescription": "Tài khoản sẽ chuyển sang Disabled và không đăng nhập được cho đến khi kích hoạt lại.",
+    "selfChangeTitle": "Đổi quyền tài khoản của chính bạn?",
+    "selfChangeDescription": "Thay đổi role hoặc khoá tài khoản đang đăng nhập có thể làm mất quyền ngay sau khi phiên làm mới. Hãy chắc chắn trước khi tiếp tục.",
+    "deleteTitle": "Xoá tài khoản “{name}”?",
+    "deleteDescription": "Đây là xoá mềm: tài khoản bị vô hiệu hoá và ghi nhận thời điểm/người xoá. Không thể tự xoá tài khoản đang đăng nhập. Nếu chỉ muốn tạm dừng, hãy chọn “Khoá”.",
+    "fields": {
+      "username": "Tên đăng nhập",
+      "email": "Email",
+      "firstName": "Tên",
+      "lastName": "Họ",
+      "phoneNumber": "Số điện thoại",
+      "password": "Mật khẩu",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "role": "Vai trò",
+      "manager": "Người quản lý",
+      "status": "Đang hoạt động",
+      "accountCol": "Tài khoản",
+      "emailCol": "Email",
+      "roleCol": "Vai trò",
+      "statusCol": "Trạng thái"
+    },
+    "placeholders": {
+      "username": "VD: bod_viewer",
+      "email": "VD: bod.viewer@mebisoft.vn",
+      "firstName": "VD: Điều hành",
+      "lastName": "VD: Ban",
+      "phoneNumber": "VD: 0901234567",
+      "password": "Tối thiểu 8 ký tự",
+      "confirmPassword": "Nhập lại mật khẩu",
+      "role": "Chọn một vai trò",
+      "manager": "Chọn người quản lý",
+      "managerId": "Nhập ID người quản lý"
+    },
+    "hints": {
+      "username": "Chỉ chữ ASCII, số hoặc dấu gạch dưới. Không đổi được sau khi tạo.",
+      "usernameReadOnly": "Tên đăng nhập không chỉnh sửa qua API này.",
+      "emailReadOnly": "Email không chỉnh sửa qua API này.",
+      "password": "8–32 ký tự; có hoa, thường, số và ký tự đặc biệt; không khoảng trắng.",
+      "phoneNumber": "Tuỳ chọn. Nếu nhập phải là số di động Việt Nam hợp lệ.",
+      "status": "Tắt để khoá tài khoản (Disabled). Luôn gửi kèm khi lưu để tránh mở khoá ngoài ý muốn.",
+      "roleNoPermission": "Thiếu Role.ReadAll nên không tải được danh mục vai trò để gán.",
+      "roleCatalogError": "Không tải được danh mục vai trò — tạm khoá tạo để tránh gán sai.",
+      "roleAmbiguous": "Không khớp được đúng một vai trò từ chi tiết — hãy chọn lại trước khi lưu.",
+      "roleUnmatched": "Chi tiết chưa khớp vai trò trong danh mục đang hoạt động — hãy chọn lại.",
+      "managerNoPermission": "Thiếu User.ReadAll nên không tải danh sách người quản lý — nhập ID thủ công.",
+      "managerIdFallback": "Nhập ID tài khoản người quản lý (khác 0).",
+      "readOnly": "Chỉ xem thông tin. Cần User.Update để chỉnh sửa."
+    },
+    "sections": {
+      "accountTitle": "Thông tin tài khoản",
+      "accountDescription": "Định danh đăng nhập và thông tin cá nhân cơ bản.",
+      "accessTitle": "Vai trò & truy cập",
+      "accessDescription": "Mỗi tài khoản gán đúng một vai trò đang hoạt động. Không gán SUPERADMINISTRATOR từ form này."
+    },
+    "status": {
+      "verified": "Đang hoạt động",
+      "disabled": "Đã khoá"
+    },
+    "statusFilter": {
+      "verified": "Đang hoạt động",
+      "disabled": "Đã khoá"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "role": "Vai trò",
+      "allRoles": "Tất cả vai trò"
+    },
+    "actions": {
+      "enable": "Kích hoạt lại",
+      "disable": "Khoá"
     }
   }
 }
