@@ -963,6 +963,18 @@
       "moduleOther": "Other",
       "selectModule": "Select group",
       "clearModule": "Clear group",
+      "matrixModule": "Module",
+      "rowSelected": "{selected}/{total}",
+      "actionColumns": {
+        "ReadAll": "List",
+        "Read": "View",
+        "Create": "Add",
+        "Update": "Edit",
+        "Delete": "Delete",
+        "Export": "Export",
+        "ExecutiveRead": "Executive",
+        "all": "All"
+      },
       "modules": {
         "AuditLog": "System audit log",
         "Dashboard": "Dashboard",
@@ -971,7 +983,7 @@
         "Partner": "Partners",
         "Industry": "Industries",
         "Role": "Permissions",
-        "User": "Users",
+        "User": "Accounts",
         "Menu": "Menu",
         "AiAgent": "AI Agents"
       }

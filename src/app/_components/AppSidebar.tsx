@@ -257,12 +257,6 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
       >
         {collapsed ? (
           <>
-            <MaybeTooltip enabled label={`99,98% • ${tNav("systemStable")}`}>
-              <div className="border-sidebar-border bg-background/60 flex size-9 items-center justify-center rounded-full border">
-                <span className="bg-success size-2.5 rounded-full ring-3 ring-emerald-500/20" />
-              </div>
-            </MaybeTooltip>
-
             <MaybeTooltip enabled label={tCommon("language")}>
               <button
                 type="button"
@@ -290,35 +284,21 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
             </MaybeTooltip>
           </>
         ) : (
-          <>
-            <div className="border-primary/20 rounded-2xl border bg-linear-to-br from-[#f6fcf9] to-[#ebf7f0] p-3.5 dark:from-emerald-950/35 dark:to-emerald-950/15">
-              <div className="text-primary flex items-center gap-2 text-xs font-semibold">
-                <span className="bg-success size-2 rounded-full ring-3 ring-emerald-500/20" />
-                <span>{tNav("systemStable")}</span>
-              </div>
-              <div className="text-primary mt-1 text-xl font-bold tracking-tight tabular-nums">
-                99,98%
-              </div>
-              <p className="text-muted-foreground mt-0.5 text-xs">{tNav("uptimeWindow")}</p>
+          <div className="border-sidebar-border border-t pt-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
+                title={tCommon("language")}
+                aria-label={tCommon("language")}
+                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors"
+              >
+                <Globe className="size-3.5" />
+                <span className="font-mono uppercase">{locale}</span>
+              </button>
+              <ThemeToggle />
             </div>
-
-            {/* Ngôn ngữ + sáng/tối gom thành một cụm, căn trái thẳng mép với thẻ phía trên. */}
-            <div className="border-sidebar-border border-t pt-3">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
-                  title={tCommon("language")}
-                  aria-label={tCommon("language")}
-                  className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors"
-                >
-                  <Globe className="size-3.5" />
-                  <span className="font-mono uppercase">{locale}</span>
-                </button>
-                <ThemeToggle />
-              </div>
-            </div>
-          </>
+          </div>
         )}
 
         <div

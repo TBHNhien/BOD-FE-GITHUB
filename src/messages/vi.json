@@ -963,6 +963,18 @@
       "moduleOther": "Khác",
       "selectModule": "Chọn cả nhóm",
       "clearModule": "Bỏ chọn nhóm",
+      "matrixModule": "Phân hệ",
+      "rowSelected": "{selected}/{total}",
+      "actionColumns": {
+        "ReadAll": "Xem DS",
+        "Read": "Xem",
+        "Create": "Thêm",
+        "Update": "Sửa",
+        "Delete": "Xoá",
+        "Export": "Xuất",
+        "ExecutiveRead": "Điều hành",
+        "all": "Tất cả"
+      },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
         "Dashboard": "Tổng quan",
@@ -971,7 +983,7 @@
         "Partner": "Đối tác",
         "Industry": "Lĩnh vực",
         "Role": "Phân quyền",
-        "User": "Người dùng",
+        "User": "Tài khoản",
         "Menu": "Menu",
         "AiAgent": "AI Agent"
       }
