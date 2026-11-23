@@ -146,17 +146,24 @@ export const ProjectKanbanBoard = ({
                       {tMeta("manMonths", { value: formatDecimal(project.estimatedManMonths) })}
                     </p>
                     {canUpdate && nextStatus && (
-                      <div className="border-border/70 mt-3 border-t pt-2.5">
+                      <div className="border-border/70 mt-3 space-y-2 border-t pt-2.5">
+                        <p className="text-muted-foreground text-xs leading-snug font-medium">
+                          {tProjects("kanbanMoveLabel")}
+                        </p>
                         <AppButton
                           type="button"
                           variant="outline"
                           size="sm"
+                          className="w-full min-w-0"
+                          aria-label={tProjects("kanbanMove", {
+                            status: tStatus(nextStatus),
+                          })}
                           onClick={(event) => {
                             event.stopPropagation();
                             onQuickStatusChange(project, nextStatus);
                           }}
                         >
-                          {tProjects("kanbanMove", { status: tStatus(nextStatus) })}
+                          {tStatus(nextStatus)}
                         </AppButton>
                       </div>
                     )}

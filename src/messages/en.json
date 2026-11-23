@@ -399,6 +399,7 @@
     },
     "detailSubtitle": "Code {code}, project director {pm}",
     "kanbanMove": "Move to {status}",
+    "kanbanMoveLabel": "Change status:",
     "productRelations": {
       "DEVELOPMENT": "Development",
       "IMPLEMENTATION": "Implementation",
