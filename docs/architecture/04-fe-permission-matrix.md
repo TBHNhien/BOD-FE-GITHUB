@@ -82,13 +82,15 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 | ----------------------------------- | -------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
 | Danh sách, tìm, lọc trạng thái      | `GET /roles`         | `Role.ReadAll`                       | ẩn menu                                                                         |
 | Danh mục checkbox quyền             | `GET /roles/policy`  | `Role.ReadAll`                       | không gọi; form tạo gửi `selectedPolicyIds: []`; form sửa chỉ hiện quyền đã gắn |
-| Mở chi tiết                         | `GET /roles/{id}`    | `Role.Read`                          | trang báo thiếu quyền                                                           |
+| Mở chi tiết                         | `GET /roles/{id}`    | `Role.Read`                          | trang báo thiếu quyền / 404 hệ thống                                            |
 | **Tạo vai trò**                     | `POST /roles`        | `Role.Create` (+ `ReadAll` để tick)  | ẩn nút / trang                                                                  |
 | **Lưu** metadata + thay quyền       | `PATCH /roles/{id}`  | `Role.Update`                        | form chỉ xem, ẩn Lưu                                                            |
 | **Khoá / Kích hoạt lại** (menu "…") | `PATCH /roles/{id}`  | `Role.Update` (không gửi policy ids) | ẩn mục                                                                          |
 | **Xoá**                             | `DELETE /roles/{id}` | `Role.Delete`                        | ẩn mục Xoá                                                                      |
 
 Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` rồi lấy `id`. Catalog/detail lỗi → khoá Lưu. Có code không map được → cảnh báo, chỉ lưu metadata (bỏ `selectedPolicyIds`).
+
+`SUPERADMINISTRATOR`: badge **Toàn quyền**, chi tiết chỉ đọc (hiện `rolePolicies` + mô tả; mô tả rỗng → `—`), ẩn Lưu / Khoá / Xoá. `PATCH` BE trả `403`. User khác gọi `GET` có thể `404` → ErrorState riêng + về list.
 
 ## Tổng quan — `/`
 

@@ -1,3 +1,8 @@
+export const SYSTEM_ROLE_CODE = "SUPERADMINISTRATOR";
+
+export const isSystemRoleCode = (code: string | null | undefined): boolean =>
+  code?.trim().toUpperCase() === SYSTEM_ROLE_CODE;
+
 export const ROLE_STATUS_FILTERS = ["active", "inactive"] as const;
 export type RoleStatusFilter = (typeof ROLE_STATUS_FILTERS)[number];
 

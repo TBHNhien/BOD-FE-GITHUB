@@ -6,6 +6,7 @@ import { AppButton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import type { RoleFormValues } from "../schemas/role.schema";
 import type { RolePolicyCatalogItem } from "../types/role.type";
+import { formatPolicyDescription } from "../utils/role.display";
 import { filterVisibleRolePolicies, groupPoliciesByModule } from "../utils/role.policies";
 
 interface RolePolicyMatrixProps {
@@ -108,11 +109,9 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                         <span className="text-primary block font-mono text-xs font-semibold">
                           {policy.code}
                         </span>
-                        {Boolean(policy.description?.trim()) && (
-                          <span className="text-muted-foreground block text-xs leading-relaxed">
-                            {policy.description}
-                          </span>
-                        )}
+                        <span className="text-muted-foreground block text-xs leading-relaxed">
+                          {formatPolicyDescription(policy.description)}
+                        </span>
                       </span>
                     </label>
                   </li>
