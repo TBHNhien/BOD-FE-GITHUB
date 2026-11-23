@@ -148,6 +148,15 @@ export interface ProjectListQuery {
   pageSize?: number;
 }
 
+/** Bộ lọc dùng chung cho các cột Kanban; trạng thái và phân trang do từng cột tự quản. */
+export type ProjectKanbanFilters = Omit<ProjectListQuery, "status" | "page" | "pageSize">;
+
+/** Thẻ vừa kéo sang cột khác: `project` đã mang trạng thái mới, `from` là cột xuất phát. */
+export interface PendingProjectMove {
+  project: ProjectListItem;
+  from: ProjectLifecycleStatus;
+}
+
 export interface ProjectCountQuery {
   q?: string;
   scheduleStatus?: ProjectScheduleStatus;

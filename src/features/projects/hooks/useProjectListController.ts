@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -21,7 +21,9 @@ import { projectKeys, projectQueries } from "../queries/project.queries";
 import { deleteProject, updateProjectStatus } from "../services/project.service";
 import { useProjectUiStore } from "../stores/useProjectUiStore";
 import type {
+  PendingProjectMove,
   ProjectFilterDraft,
+  ProjectKanbanFilters,
   ProjectListItem,
   ProjectStatusCounts,
 } from "../types/project.type";
@@ -89,6 +91,8 @@ export const useProjectListController = () => {
     [countFilters, params.maxRevenue, params.minRevenue],
   );
 
+  const kanbanFilters: ProjectKanbanFilters = sharedFilters;
+
   const tableParams = useMemo(
     () => ({
       ...sharedFilters,
@@ -102,36 +106,8 @@ export const useProjectListController = () => {
   const isKanban = params.view === "kanban";
   const query = useQuery({ ...projectQueries.list(tableParams), enabled: !isKanban });
   const countsQuery = useQuery({ ...projectQueries.counts(countFilters), enabled: isKanban });
-  const columnQueries = useQueries({
-    queries: PROJECT_LIFECYCLE_LIST.map((status) => ({
-      ...projectQueries.list({ ...sharedFilters, status, page: 1, pageSize: 10 }),
-      enabled: isKanban,
-    })),
-  });
-
   // Thẻ vừa kéo sang cột khác: hiển thị ngay ở cột mới trong lúc chờ BE, lỗi thì tự trả về chỗ cũ.
-  const [pendingMoves, setPendingMoves] = useState<Record<number, ProjectLifecycleStatus>>({});
-
-  const kanbanColumns = useMemo(() => {
-    const columns = {} as Record<ProjectLifecycleStatus, ProjectListItem[]>;
-    PROJECT_LIFECYCLE_LIST.forEach((status) => {
-      columns[status] = [];
-    });
-    // Các cột tải lại vào lúc khác nhau nên một dự án có thể tạm thời có mặt ở hai cột — chỉ giữ một bản.
-    const placed = new Set<number>();
-    const movedFirst: ProjectListItem[] = [];
-    for (const column of columnQueries) {
-      for (const item of column.data?.items ?? []) {
-        if (placed.has(item.id)) continue;
-        placed.add(item.id);
-        const target = pendingMoves[item.id];
-        if (target && target !== item.status) movedFirst.push({ ...item, status: target });
-        else columns[item.status].push(item);
-      }
-    }
-    for (const item of movedFirst.reverse()) columns[item.status].unshift(item);
-    return columns;
-  }, [columnQueries, pendingMoves]);
+  const [pendingMoves, setPendingMoves] = useState<Record<number, PendingProjectMove>>({});
 
   const openFilterDrawer = useCallback(() => {
     setDraft({
@@ -222,7 +198,13 @@ export const useProjectListController = () => {
   const handleQuickStatusChange = useCallback(
     async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
       if (project.status === nextStatus) return;
-      setPendingMoves((prev) => ({ ...prev, [project.id]: nextStatus }));
+      setPendingMoves((prev) => ({
+        ...prev,
+        [project.id]: {
+          project: { ...project, status: nextStatus },
+          from: prev[project.id]?.from ?? project.status,
+        },
+      }));
       try {
         const res = await updateProjectStatus(project.id, { status: nextStatus });
         if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
@@ -230,6 +212,8 @@ export const useProjectListController = () => {
         }
       } finally {
         setPendingMoves((prev) => {
+          // Đã kéo tiếp sang cột khác trong lúc chờ thì để lần kéo sau tự dọn.
+          if (prev[project.id]?.project.status !== nextStatus) return prev;
           const { [project.id]: _done, ...rest } = prev;
           return rest;
         });
@@ -240,21 +224,19 @@ export const useProjectListController = () => {
 
   // Số đếm trên đầu cột theo vị trí tạm của các thẻ đang di chuyển.
   const adjustedCounts = useMemo(() => {
-    if (!countsQuery.data) return countsQuery.data;
-    const next = { ...countsQuery.data };
-    PROJECT_LIFECYCLE_LIST.forEach((status, index) => {
-      for (const item of columnQueries[index]?.data?.items ?? []) {
-        const target = pendingMoves[item.id];
-        if (!target || target === item.status) continue;
-        next[LIFECYCLE_COUNT_KEY[item.status]] -= 1;
-        next[LIFECYCLE_COUNT_KEY[target]] += 1;
-      }
-    });
+    const data = countsQuery.data;
+    if (!data) return data;
+    const next = { ...data };
+    for (const { project, from } of Object.values(pendingMoves)) {
+      if (from === project.status) continue;
+      next[LIFECYCLE_COUNT_KEY[from]] -= 1;
+      next[LIFECYCLE_COUNT_KEY[project.status]] += 1;
+    }
     return next;
-  }, [columnQueries, countsQuery.data, pendingMoves]);
+  }, [countsQuery.data, pendingMoves]);
 
-  const kanbanError = countsQuery.error ?? columnQueries.find((column) => column.error)?.error;
-  const kanbanLoading = countsQuery.isLoading || columnQueries.some((column) => column.isLoading);
+  const kanbanError = countsQuery.error;
+  const kanbanLoading = countsQuery.isLoading;
   const statusCounts: ProjectStatusCounts | undefined = adjustedCounts;
   const kanbanEmpty = PROJECT_LIFECYCLE_LIST.every(
     (status) => (statusCounts?.[LIFECYCLE_COUNT_KEY[status]] ?? 0) === 0,
@@ -262,10 +244,8 @@ export const useProjectListController = () => {
 
   const refetchKanban = useCallback(() => {
     void countsQuery.refetch();
-    for (const column of columnQueries) {
-      void column.refetch();
-    }
-  }, [columnQueries, countsQuery]);
+    void queryClient.refetchQueries({ queryKey: projectKeys.kanbanColumns() });
+  }, [countsQuery, queryClient]);
 
   return {
     params,
@@ -274,7 +254,8 @@ export const useProjectListController = () => {
     query,
     items: query.data?.items ?? [],
     columns,
-    kanbanColumns,
+    kanbanFilters,
+    pendingMoves,
     statusCounts,
     kanbanLoading,
     kanbanError,
