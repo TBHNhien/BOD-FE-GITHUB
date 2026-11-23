@@ -61,7 +61,7 @@ export const RoleDetailView = ({ id }: { id: string }) => {
 
   const policiesQuery = useQuery({
     ...roleQueries.policies(),
-    enabled: canReadPolicies && !isSystemRole,
+    enabled: canReadPolicies,
   });
 
   const resolvedPolicies = useMemo(() => {
@@ -71,19 +71,26 @@ export const RoleDetailView = ({ id }: { id: string }) => {
     return resolveSelectedPolicyIds(detailQuery.data, policiesQuery.data);
   }, [detailQuery.data, policiesQuery.data]);
 
+  const catalogReady =
+    canReadPolicies && !policiesQuery.isError && policiesQuery.data !== undefined;
+
   const includePolicies =
     !isSystemRole &&
-    canReadPolicies &&
-    !policiesQuery.isError &&
-    policiesQuery.data !== undefined &&
+    catalogReady &&
     detailQuery.isSuccess &&
     resolvedPolicies.unmappedCodes.length === 0;
+
+  const showMatrixSelection = catalogReady && detailQuery.isSuccess;
 
   let policiesLockedReason: "catalog" | "unmapped" | "noPermission" | null = null;
   if (!isSystemRole) {
     if (!canReadPolicies) policiesLockedReason = "noPermission";
     else if (policiesQuery.isError || detailQuery.isError) policiesLockedReason = "catalog";
     else if (resolvedPolicies.unmappedCodes.length > 0) policiesLockedReason = "unmapped";
+  } else if (!canReadPolicies) {
+    policiesLockedReason = "noPermission";
+  } else if (policiesQuery.isError) {
+    policiesLockedReason = "catalog";
   }
 
   const form = useForm<RoleFormValues>({
@@ -94,11 +101,11 @@ export const RoleDetailView = ({ id }: { id: string }) => {
 
   useEffect(() => {
     if (!detailQuery.data) return;
-    const selectedPolicyIds = includePolicies ? resolvedPolicies.selectedPolicyIds : [];
+    const selectedPolicyIds = showMatrixSelection ? resolvedPolicies.selectedPolicyIds : [];
     form.reset(toRoleFormValues(detailQuery.data, selectedPolicyIds), {
       keepDirtyValues: true,
     });
-  }, [detailQuery.data, form, includePolicies, resolvedPolicies.selectedPolicyIds]);
+  }, [detailQuery.data, form, resolvedPolicies.selectedPolicyIds, showMatrixSelection]);
 
   const { submitForm, isPending } = useFormAction({
     form,
@@ -240,11 +247,12 @@ export const RoleDetailView = ({ id }: { id: string }) => {
             mode="edit"
             canEditPolicies={includePolicies && canEdit}
             catalog={policiesQuery.data}
-            catalogEnabled={canReadPolicies && !isSystemRole}
+            catalogEnabled={canReadPolicies}
             catalogError={policiesQuery.isError}
             assignedPolicies={role.rolePolicies}
             policiesLockedReason={policiesLockedReason}
             systemRole={isSystemRole}
+            showAllModules={isSystemRole}
           />
         </form>
       </FormProvider>
