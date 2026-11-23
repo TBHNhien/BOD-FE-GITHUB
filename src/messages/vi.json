@@ -914,6 +914,10 @@
     "deleteTitle": "Xoá vai trò “{name}”?",
     "deleteDescription": "Không thể xoá nếu vẫn còn người dùng được gán trực tiếp. Role hệ thống như SUPERADMINISTRATOR cũng không xoá được. Nếu chỉ muốn tạm dừng, hãy chọn “Khoá”.",
     "reloginHint": "Người dùng mang vai trò này cần đăng xuất rồi đăng nhập lại để nhận quyền mới.",
+    "fullAccessBadge": "Toàn quyền",
+    "systemRoleBanner": "Vai trò hệ thống — chỉ xem chi tiết. Không thể sửa, khoá hoặc xoá.",
+    "notFoundTitle": "Không mở được vai trò này",
+    "notFoundDescription": "Vai trò không tồn tại, đã bị xoá, hoặc tài khoản của bạn không được xem chi tiết (ví dụ vai trò hệ thống).",
     "fields": {
       "code": "Mã vai trò",
       "name": "Tên tiếng Việt",

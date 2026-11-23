@@ -10,7 +10,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm, type RowActionItem } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { buildRoleColumns } from "../configs/role.columns";
-import { toIsActiveParam } from "../constants/role.constants";
+import { isSystemRoleCode, toIsActiveParam } from "../constants/role.constants";
 import { roleKeys, roleQueries } from "../queries/role.queries";
 import { deleteRole, updateRole } from "../services/role.service";
 import type { RoleListItem } from "../types/role.type";
@@ -104,23 +104,25 @@ export const useRoleListController = () => {
 
   const rowActions = useCallback(
     (record: RoleListItem) => {
-      const extraActions: RowActionItem[] = canUpdate
-        ? [
-            {
-              key: "toggle-active",
-              label: record.isActive ? t("actions.deactivate") : t("actions.activate"),
-              icon: createElement(record.isActive ? CirclePause : CirclePlay, {
-                className: "size-3.5",
-              }),
-              onSelect: () => void toggleActive(record),
-            },
-          ]
-        : [];
+      const systemRole = isSystemRoleCode(record.code);
+      const extraActions: RowActionItem[] =
+        canUpdate && !systemRole
+          ? [
+              {
+                key: "toggle-active",
+                label: record.isActive ? t("actions.deactivate") : t("actions.activate"),
+                icon: createElement(record.isActive ? CirclePause : CirclePlay, {
+                  className: "size-3.5",
+                }),
+                onSelect: () => void toggleActive(record),
+              },
+            ]
+          : [];
       return {
         onEdit: () => openDetail(record),
-        readOnly: !canUpdate,
+        readOnly: !canUpdate || systemRole,
         extraActions,
-        onDelete: canDelete ? () => requestDelete(record) : undefined,
+        onDelete: canDelete && !systemRole ? () => requestDelete(record) : undefined,
       };
     },
     [canDelete, canUpdate, openDetail, requestDelete, t, toggleActive],

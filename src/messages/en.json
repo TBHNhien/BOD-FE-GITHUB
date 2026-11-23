@@ -914,6 +914,10 @@
     "deleteTitle": "Delete role “{name}”?",
     "deleteDescription": "Deletion fails while users are still assigned directly, and system roles such as SUPERADMINISTRATOR cannot be deleted. To pause it instead, choose “Lock”.",
     "reloginHint": "Users with this role must sign out and sign in again to receive the new permissions.",
+    "fullAccessBadge": "Full access",
+    "systemRoleBanner": "System role — view only. Editing, locking, and deletion are not allowed.",
+    "notFoundTitle": "This role cannot be opened",
+    "notFoundDescription": "The role is missing, was removed, or your account cannot view its detail (for example a system role).",
     "fields": {
       "code": "Role code",
       "name": "Vietnamese name",

@@ -25,6 +25,7 @@ export interface RoleListParams {
 export interface RolePolicyRef {
   name: string;
   code: string;
+  description: string | null;
 }
 
 export interface RoleDetail {

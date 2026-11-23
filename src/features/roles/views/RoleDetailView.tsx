@@ -7,6 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { ApiResultError } from "@/shared/api/errors";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
@@ -21,6 +22,7 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { RoleFormFields } from "../components/RoleFormFields";
+import { isSystemRoleCode } from "../constants/role.constants";
 import { roleKeys, roleQueries } from "../queries/role.queries";
 import {
   ROLE_FORM_DEFAULTS,
@@ -33,6 +35,15 @@ import {
 import { deleteRole, updateRole } from "../services/role.service";
 import { resolveSelectedPolicyIds } from "../utils/role.policies";
 
+const readErrorStatus = (error: unknown): number | undefined => {
+  if (error instanceof ApiResultError) return error.statusCode;
+  if (typeof error === "object" && error !== null && "statusCode" in error) {
+    const value = (error as { statusCode?: unknown }).statusCode;
+    return typeof value === "number" ? value : undefined;
+  }
+  return undefined;
+};
+
 export const RoleDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -44,9 +55,13 @@ export const RoleDetailView = ({ id }: { id: string }) => {
   const canReadPolicies = can("Role.ReadAll");
 
   const detailQuery = useQuery(roleQueries.detail(id));
+  const isSystemRole = isSystemRoleCode(detailQuery.data?.code);
+  const canEdit = canUpdate && !isSystemRole;
+  const canRemove = canDelete && !isSystemRole;
+
   const policiesQuery = useQuery({
     ...roleQueries.policies(),
-    enabled: canReadPolicies,
+    enabled: canReadPolicies && !isSystemRole,
   });
 
   const resolvedPolicies = useMemo(() => {
@@ -57,6 +72,7 @@ export const RoleDetailView = ({ id }: { id: string }) => {
   }, [detailQuery.data, policiesQuery.data]);
 
   const includePolicies =
+    !isSystemRole &&
     canReadPolicies &&
     !policiesQuery.isError &&
     policiesQuery.data !== undefined &&
@@ -64,13 +80,15 @@ export const RoleDetailView = ({ id }: { id: string }) => {
     resolvedPolicies.unmappedCodes.length === 0;
 
   let policiesLockedReason: "catalog" | "unmapped" | "noPermission" | null = null;
-  if (!canReadPolicies) policiesLockedReason = "noPermission";
-  else if (policiesQuery.isError || detailQuery.isError) policiesLockedReason = "catalog";
-  else if (resolvedPolicies.unmappedCodes.length > 0) policiesLockedReason = "unmapped";
+  if (!isSystemRole) {
+    if (!canReadPolicies) policiesLockedReason = "noPermission";
+    else if (policiesQuery.isError || detailQuery.isError) policiesLockedReason = "catalog";
+    else if (resolvedPolicies.unmappedCodes.length > 0) policiesLockedReason = "unmapped";
+  }
 
   const form = useForm<RoleFormValues>({
     resolver: zodResolver(roleSchema),
-    disabled: !canUpdate,
+    disabled: !canEdit,
     defaultValues: ROLE_FORM_DEFAULTS,
   });
 
@@ -94,7 +112,7 @@ export const RoleDetailView = ({ id }: { id: string }) => {
 
   const handleDelete = () => {
     const role = detailQuery.data;
-    if (!role) return;
+    if (!role || isSystemRole) return;
     confirmDestructive({
       title: t("deleteTitle", { name: role.name }),
       description: t("deleteDescription"),
@@ -117,16 +135,36 @@ export const RoleDetailView = ({ id }: { id: string }) => {
   }
 
   if (detailQuery.isError || !detailQuery.data) {
+    const isNotFound = readErrorStatus(detailQuery.error) === 404;
     return (
-      <Page title={t("editTitle")} subtitle={t("subtitle")}>
-        <ErrorState error={detailQuery.error} onRetry={() => void detailQuery.refetch()} />
+      <Page
+        title={t("editTitle")}
+        subtitle={t("subtitle")}
+        actions={
+          canList ? (
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<ArrowLeft className="size-4" />}
+              onClick={() => router.push(PATHS.ROLES.ROOT)}
+            >
+              {tCommon("back")}
+            </AppButton>
+          ) : undefined
+        }
+      >
+        <ErrorState
+          error={detailQuery.error}
+          title={isNotFound ? t("notFoundTitle") : undefined}
+          description={isNotFound ? t("notFoundDescription") : undefined}
+          onRetry={isNotFound ? undefined : () => void detailQuery.refetch()}
+        />
       </Page>
     );
   }
 
   const role = detailQuery.data;
-  /** Catalog lỗi → khoá lưu. Unmapped chỉ bỏ gửi quyền, vẫn cho lưu metadata. */
-  const saveLocked = canUpdate && policiesLockedReason === "catalog";
+  const saveLocked = canEdit && policiesLockedReason === "catalog";
 
   return (
     <Page
@@ -138,6 +176,11 @@ export const RoleDetailView = ({ id }: { id: string }) => {
       ]}
       actions={
         <>
+          {isSystemRole && (
+            <StatusBadge tone="warning" className="whitespace-nowrap">
+              {t("fullAccessBadge")}
+            </StatusBadge>
+          )}
           <StatusBadge tone={role.isActive ? "success" : "neutral"}>
             {role.isActive ? t("status.active") : t("status.inactive")}
           </StatusBadge>
@@ -151,7 +194,7 @@ export const RoleDetailView = ({ id }: { id: string }) => {
               {tCommon("back")}
             </AppButton>
           )}
-          {canDelete && (
+          {canRemove && (
             <AppButton
               type="button"
               variant="outline"
@@ -161,7 +204,7 @@ export const RoleDetailView = ({ id }: { id: string }) => {
               {tCommon("delete")}
             </AppButton>
           )}
-          {canUpdate && (
+          {canEdit && (
             <AppButton
               type="button"
               loading={isPending}
@@ -175,7 +218,12 @@ export const RoleDetailView = ({ id }: { id: string }) => {
         </>
       }
     >
-      {!canUpdate && (
+      {isSystemRole && (
+        <div className="border-border bg-muted/40 text-muted-foreground mb-5 rounded-2xl border px-5 py-3 text-sm">
+          {t("systemRoleBanner")}
+        </div>
+      )}
+      {!canEdit && !isSystemRole && (
         <div className="border-border bg-muted/40 text-muted-foreground mb-5 rounded-2xl border px-5 py-3 text-sm">
           {t("hints.policiesReadOnly")}
         </div>
@@ -185,17 +233,18 @@ export const RoleDetailView = ({ id }: { id: string }) => {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            submitForm();
+            if (canEdit) submitForm();
           }}
         >
           <RoleFormFields
             mode="edit"
-            canEditPolicies={includePolicies && canUpdate}
+            canEditPolicies={includePolicies && canEdit}
             catalog={policiesQuery.data}
-            catalogEnabled={canReadPolicies}
+            catalogEnabled={canReadPolicies && !isSystemRole}
             catalogError={policiesQuery.isError}
             assignedPolicies={role.rolePolicies}
             policiesLockedReason={policiesLockedReason}
+            systemRole={isSystemRole}
           />
         </form>
       </FormProvider>
