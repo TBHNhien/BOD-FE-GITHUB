@@ -5,7 +5,7 @@ import type { PolicyCode } from "@/shared/config/policies";
 import { usePermissions } from "./use-permissions";
 
 /** Tài nguyên có đủ bộ quyền CRUD theo quy chuẩn BE (`Module.Action`). */
-export type CrudResource = "Project" | "Product" | "Partner" | "Industry";
+export type CrudResource = "Project" | "Product" | "Partner" | "Industry" | "Role";
 
 export interface ResourcePermissions {
   /** `ReadAll` — xem danh sách (kể cả danh mục chọn). */

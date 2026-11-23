@@ -1,13 +1,14 @@
 import { MENU_POLICY_KEYS, menuPolicies, type PolicyCode } from "@/shared/config/policies";
 import { PATHS } from "@/shared/config/paths";
 
-export type NavLabelKey = "overview" | "projects" | "products" | "industries" | "ai" | "partners";
+export type NavLabelKey =
+  "overview" | "projects" | "products" | "industries" | "roles" | "ai" | "partners";
 
 export interface NavigationItem {
   key: string;
   href: string;
   labelKey: NavLabelKey;
-  iconName: "chart" | "folder" | "box" | "layers" | "bot" | "handshake";
+  iconName: "chart" | "folder" | "box" | "layers" | "shield" | "bot" | "handshake";
   policies?: PolicyCode[];
 }
 
@@ -50,6 +51,13 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "industries",
     iconName: "layers",
     policies: ["Industry.ReadAll"],
+  },
+  {
+    key: "roles",
+    href: PATHS.ROLES.ROOT,
+    labelKey: "roles",
+    iconName: "shield",
+    policies: ["Role.ReadAll"],
   },
   {
     key: "ai",

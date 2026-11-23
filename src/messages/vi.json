@@ -75,7 +75,8 @@
     "expandSidebar": "Mở rộng thanh bên",
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
-    "industries": "Lĩnh vực"
+    "industries": "Lĩnh vực",
+    "roles": "Phân quyền"
   },
   "notifications": {
     "title": "Thông báo điều hành",
@@ -895,6 +896,93 @@
     "actions": {
       "activate": "Kích hoạt lại",
       "deactivate": "Ngừng sử dụng"
+    }
+  },
+  "roles": {
+    "title": "Phân quyền",
+    "subtitle": "Quản trị vai trò hệ thống và gắn quyền theo từng module.",
+    "createButton": "Tạo vai trò",
+    "createTitle": "Tạo vai trò mới",
+    "editTitle": "Chỉnh sửa vai trò",
+    "detailSubtitle": "Mã {code}",
+    "searchPlaceholder": "Tìm theo mã hoặc tên vai trò...",
+    "createdSuccess": "Đã tạo vai trò. Tải lại danh sách để lấy ID mới.",
+    "updatedSuccess": "Đã cập nhật vai trò.",
+    "deletedSuccess": "Đã xoá vai trò.",
+    "activatedSuccess": "Đã kích hoạt lại vai trò.",
+    "deactivatedSuccess": "Đã khoá vai trò.",
+    "deleteTitle": "Xoá vai trò “{name}”?",
+    "deleteDescription": "Không thể xoá nếu vẫn còn người dùng được gán trực tiếp. Role hệ thống như SUPERADMINISTRATOR cũng không xoá được. Nếu chỉ muốn tạm dừng, hãy chọn “Khoá”.",
+    "reloginHint": "Người dùng mang vai trò này cần đăng xuất rồi đăng nhập lại để nhận quyền mới.",
+    "fields": {
+      "code": "Mã vai trò",
+      "name": "Tên tiếng Việt",
+      "nameEn": "Tên tiếng Anh",
+      "description": "Mô tả",
+      "isActive": "Đang hoạt động",
+      "roleCol": "Vai trò",
+      "descriptionCol": "Mô tả",
+      "statusCol": "Trạng thái",
+      "createdCol": "Tạo lúc"
+    },
+    "placeholders": {
+      "code": "VD: BOD_VIEWER",
+      "name": "VD: Ban Điều hành – Chỉ xem",
+      "nameEn": "VD: BOD Viewer",
+      "description": "Phạm vi trách nhiệm và quyền hạn của vai trò này."
+    },
+    "hints": {
+      "code": "Tối đa 20 ký tự, duy nhất trên hệ thống. Không đổi được sau khi tạo.",
+      "codeReadOnly": "Mã vai trò không thể chỉnh sửa sau khi tạo.",
+      "isActive": "Tắt để khoá vai trò. Backend từ chối nếu vẫn còn người dùng được gán trực tiếp.",
+      "policiesLocked": "Không tải được danh mục quyền hoặc chi tiết role — tạm khoá lưu để tránh ghi đè quyền ngoài ý muốn.",
+      "policiesNoPermission": "Tài khoản chưa có Role.ReadAll nên không tải được lưới quyền. Chỉ sửa được thông tin chung.",
+      "policiesReadOnly": "Chỉ xem các quyền đang gắn. Cần Role.Update để chỉnh sửa.",
+      "unmappedPolicies": "Chi tiết có quyền không còn trong danh mục — không gửi lưu quyền cho đến khi khớp lại."
+    },
+    "sections": {
+      "generalTitle": "Thông tin vai trò",
+      "generalDescription": "Mã định danh, tên hiển thị và trạng thái hoạt động.",
+      "policiesTitle": "Gắn quyền",
+      "policiesDescription": "Nhóm theo module. ReadAll và Read là hai quyền độc lập. Lưu sẽ thay toàn bộ quyền đang chọn.",
+      "assignedPoliciesTitle": "Quyền đang gắn",
+      "assignedPoliciesDescription": "Danh sách quyền lấy từ chi tiết role (không có lưới checkbox)."
+    },
+    "policies": {
+      "selectedCount": "Đã chọn {count}",
+      "emptyCatalog": "Danh mục quyền đang trống.",
+      "emptyAssigned": "Vai trò chưa gắn quyền nào.",
+      "moduleOther": "Khác",
+      "selectModule": "Chọn cả nhóm",
+      "clearModule": "Bỏ chọn nhóm",
+      "modules": {
+        "AuditLog": "Nhật ký hệ thống",
+        "Dashboard": "Tổng quan",
+        "Project": "Dự án",
+        "Product": "Sản phẩm",
+        "Partner": "Đối tác",
+        "Industry": "Lĩnh vực",
+        "Role": "Phân quyền",
+        "User": "Người dùng",
+        "Menu": "Menu",
+        "AiAgent": "AI Agent"
+      }
+    },
+    "status": {
+      "active": "Đang hoạt động",
+      "inactive": "Đã khoá"
+    },
+    "statusFilter": {
+      "active": "Đang hoạt động",
+      "inactive": "Đã khoá"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "actions": {
+      "activate": "Kích hoạt lại",
+      "deactivate": "Khoá"
     }
   }
 }

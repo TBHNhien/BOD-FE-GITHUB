@@ -16,6 +16,7 @@ export interface UseFormActionOptions<TValues extends FieldValues, TResult = unk
   form: UseFormReturn<TValues>;
   action: (values: TValues) => Promise<ApiResponse<TResult>>;
   successMessage?: string;
+  successDescription?: string;
   fieldMapping?: Record<string, Path<TValues>>;
   skipHighlightFields?: string[];
   onSuccess?: (data: TResult) => void;
@@ -40,6 +41,7 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
   form,
   action,
   successMessage,
+  successDescription,
   fieldMapping,
   skipHighlightFields,
   onSuccess,
@@ -51,6 +53,7 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
         const ok = handleApiResponse(res, {
           form,
           successMessage,
+          successDescription,
           fieldMapping,
           skipHighlightFields,
         });

@@ -54,6 +54,11 @@ export const ApiRouters = {
     ROOT: "/api/partners",
     DETAIL: (id: string | number) => `/api/partners/${id}`,
   },
+  ROLES: {
+    ROOT: "/api/roles",
+    POLICY: "/api/roles/policy",
+    DETAIL: (id: string | number) => `/api/roles/${id}`,
+  },
   NOTIFICATIONS: {
     ROOT: "/api/mock/notifications",
     MARK_READ: "/api/mock/notifications/read",
@@ -100,5 +105,10 @@ export const BackendApiPaths = {
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
     PRODUCTS: (id: string | number) => `/api/projects/${id}/products`,
     PARTNERS: (id: string | number) => `/api/projects/${id}/partners`,
+  },
+  ROLES: {
+    ROOT: "/roles",
+    POLICY: "/roles/policy",
+    DETAIL: (id: string | number) => `/roles/${id}`,
   },
 } as const;
