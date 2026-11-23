@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AppButton, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -43,6 +44,14 @@ export const ProjectKanbanBoard = ({
   const tStatus = useTranslations("projects.status");
   const tSchedule = useTranslations("projects.schedule");
   const tMeta = useTranslations("projects.listMeta");
+  // Kéo thả HTML5: chỉ khi có Project.Update. Nút "Chuyển sang…" vẫn dùng được bằng bàn phím và màn cảm ứng.
+  const [dragged, setDragged] = useState<ProjectListItem | null>(null);
+  const [overColumn, setOverColumn] = useState<ProjectLifecycleStatus | null>(null);
+
+  const endDrag = () => {
+    setDragged(null);
+    setOverColumn(null);
+  };
 
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
@@ -50,10 +59,35 @@ export const ProjectKanbanBoard = ({
         const columnItems = columns[statusKey];
         const total = counts?.[LIFECYCLE_COUNT_KEY[statusKey]] ?? columnItems.length;
 
+        const isDropTarget = Boolean(canUpdate && dragged && dragged.status !== statusKey);
+        const isHovered = isDropTarget && overColumn === statusKey;
+
         return (
           <div
             key={statusKey}
-            className="border-border bg-muted/30 flex flex-col rounded-2xl border p-3.5"
+            onDragOver={(event) => {
+              if (!isDropTarget) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              if (overColumn !== statusKey) setOverColumn(statusKey);
+            }}
+            onDragLeave={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setOverColumn((current) => (current === statusKey ? null : current));
+              }
+            }}
+            onDrop={(event) => {
+              if (!isDropTarget || !dragged) return;
+              event.preventDefault();
+              const project = dragged;
+              endDrag();
+              onQuickStatusChange(project, statusKey);
+            }}
+            className={cn(
+              "border-border bg-muted/30 flex flex-col rounded-2xl border p-3.5 transition-colors",
+              isDropTarget && "border-primary/40 border-dashed",
+              isHovered && "border-primary bg-accent/60",
+            )}
           >
             <div className="mb-3 flex items-center justify-between gap-2 px-1">
               <StatusBadge tone={LIFECYCLE_TONE[statusKey]}>{tStatus(statusKey)}</StatusBadge>
@@ -62,7 +96,7 @@ export const ProjectKanbanBoard = ({
               </span>
             </div>
 
-            <div className="space-y-3">
+            <div className="min-h-16 space-y-3">
               {columnItems.map((project) => {
                 const nextStatus = NEXT_LIFECYCLE[project.status];
                 const figures = readProjectFigures(project);
@@ -75,15 +109,27 @@ export const ProjectKanbanBoard = ({
                 return (
                   <div
                     key={project.id}
+                    draggable={canUpdate}
+                    onDragStart={(event) => {
+                      event.dataTransfer.effectAllowed = "move";
+                      event.dataTransfer.setData("text/plain", String(project.id));
+                      setDragged(project);
+                    }}
+                    onDragEnd={endDrag}
                     tabIndex={0}
-                    onClick={() => onOpenDetail(project)}
+                    onClick={canUpdate ? undefined : () => onOpenDetail(project)}
                     onKeyDown={(event) => {
+                      if (event.target !== event.currentTarget) return;
                       if (event.key === "Enter" || event.key === " ") {
                         event.preventDefault();
                         onOpenDetail(project);
                       }
                     }}
-                    className="border-border bg-card hover:border-primary/40 focus-visible:border-primary cursor-pointer rounded-xl border p-3.5 shadow-2xs transition-colors outline-none"
+                    className={cn(
+                      "border-border bg-card hover:border-primary/40 focus-visible:border-primary rounded-xl border p-3.5 shadow-2xs transition-colors outline-none",
+                      canUpdate ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
+                      dragged?.id === project.id && "opacity-40",
+                    )}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-primary font-mono text-xs font-semibold">
@@ -94,7 +140,17 @@ export const ProjectKanbanBoard = ({
                       </span>
                     </div>
                     <h4 className="text-foreground mt-1.5 text-sm leading-snug font-semibold">
-                      {project.name}
+                      {canUpdate ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenDetail(project)}
+                          className="hover:text-primary focus-visible:text-primary cursor-pointer text-left underline-offset-2 transition-colors outline-none hover:underline focus-visible:underline"
+                        >
+                          {project.name}
+                        </button>
+                      ) : (
+                        project.name
+                      )}
                     </h4>
                     <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
                       {industryLabel(project.industries)} • {project.managerName || EM_DASH}

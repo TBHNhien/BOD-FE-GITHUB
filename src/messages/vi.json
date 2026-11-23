@@ -406,7 +406,8 @@
       "IMPLEMENTATION": "Triển khai",
       "INTEGRATION": "Tích hợp",
       "MAINTENANCE": "Bảo trì"
-    }
+    },
+    "statusMoved": "Đã chuyển trạng thái dự án."
   },
   "products": {
     "title": "Danh mục Sản phẩm SaaS",
