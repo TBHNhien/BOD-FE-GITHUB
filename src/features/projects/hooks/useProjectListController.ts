@@ -109,13 +109,29 @@ export const useProjectListController = () => {
     })),
   });
 
+  // Thẻ vừa kéo sang cột khác: hiển thị ngay ở cột mới trong lúc chờ BE, lỗi thì tự trả về chỗ cũ.
+  const [pendingMoves, setPendingMoves] = useState<Record<number, ProjectLifecycleStatus>>({});
+
   const kanbanColumns = useMemo(() => {
     const columns = {} as Record<ProjectLifecycleStatus, ProjectListItem[]>;
-    PROJECT_LIFECYCLE_LIST.forEach((status, index) => {
-      columns[status] = columnQueries[index]?.data?.items ?? [];
+    PROJECT_LIFECYCLE_LIST.forEach((status) => {
+      columns[status] = [];
     });
+    // Các cột tải lại vào lúc khác nhau nên một dự án có thể tạm thời có mặt ở hai cột — chỉ giữ một bản.
+    const placed = new Set<number>();
+    const movedFirst: ProjectListItem[] = [];
+    for (const column of columnQueries) {
+      for (const item of column.data?.items ?? []) {
+        if (placed.has(item.id)) continue;
+        placed.add(item.id);
+        const target = pendingMoves[item.id];
+        if (target && target !== item.status) movedFirst.push({ ...item, status: target });
+        else columns[item.status].push(item);
+      }
+    }
+    for (const item of movedFirst.reverse()) columns[item.status].unshift(item);
     return columns;
-  }, [columnQueries]);
+  }, [columnQueries, pendingMoves]);
 
   const openFilterDrawer = useCallback(() => {
     setDraft({
@@ -205,17 +221,41 @@ export const useProjectListController = () => {
 
   const handleQuickStatusChange = useCallback(
     async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
-      const res = await updateProjectStatus(project.id, { status: nextStatus });
-      if (handleApiResponse(res, { successMessage: tProjects("updatedSuccess") })) {
-        await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+      if (project.status === nextStatus) return;
+      setPendingMoves((prev) => ({ ...prev, [project.id]: nextStatus }));
+      try {
+        const res = await updateProjectStatus(project.id, { status: nextStatus });
+        if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
+          await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+        }
+      } finally {
+        setPendingMoves((prev) => {
+          const { [project.id]: _done, ...rest } = prev;
+          return rest;
+        });
       }
     },
     [queryClient, tProjects],
   );
 
+  // Số đếm trên đầu cột theo vị trí tạm của các thẻ đang di chuyển.
+  const adjustedCounts = useMemo(() => {
+    if (!countsQuery.data) return countsQuery.data;
+    const next = { ...countsQuery.data };
+    PROJECT_LIFECYCLE_LIST.forEach((status, index) => {
+      for (const item of columnQueries[index]?.data?.items ?? []) {
+        const target = pendingMoves[item.id];
+        if (!target || target === item.status) continue;
+        next[LIFECYCLE_COUNT_KEY[item.status]] -= 1;
+        next[LIFECYCLE_COUNT_KEY[target]] += 1;
+      }
+    });
+    return next;
+  }, [columnQueries, countsQuery.data, pendingMoves]);
+
   const kanbanError = countsQuery.error ?? columnQueries.find((column) => column.error)?.error;
   const kanbanLoading = countsQuery.isLoading || columnQueries.some((column) => column.isLoading);
-  const statusCounts: ProjectStatusCounts | undefined = countsQuery.data;
+  const statusCounts: ProjectStatusCounts | undefined = adjustedCounts;
   const kanbanEmpty = PROJECT_LIFECYCLE_LIST.every(
     (status) => (statusCounts?.[LIFECYCLE_COUNT_KEY[status]] ?? 0) === 0,
   );
