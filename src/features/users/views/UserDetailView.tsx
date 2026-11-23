@@ -93,7 +93,6 @@ export const UserDetailView = ({ id }: { id: string }) => {
     form,
     action: (values) => updateUser(id, toUserUpdatePayload(values)),
     fieldMapping: USER_UPDATE_FIELD_MAP,
-    successDescription: t("reloginHint"),
     onSuccess: async () => {
       form.reset(form.getValues());
       await queryClient.invalidateQueries({ queryKey: userKeys.all });
