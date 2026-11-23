@@ -37,7 +37,7 @@ export const ProjectListView = () => {
     items,
     columns,
     kanbanFilters,
-    pendingMoves,
+    moving,
     statusCounts,
     kanbanLoading,
     kanbanError,
@@ -150,7 +150,7 @@ export const ProjectListView = () => {
             <ProjectKanbanBoard
               filters={kanbanFilters}
               counts={statusCounts}
-              pendingMoves={pendingMoves}
+              moving={moving}
               canUpdate={canUpdate}
               onOpenDetail={(project) => router.push(PATHS.PROJECTS.DETAIL(project.id))}
               onQuickStatusChange={(project, nextStatus) =>

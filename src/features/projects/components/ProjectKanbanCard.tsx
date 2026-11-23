@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -23,6 +24,10 @@ interface ProjectKanbanCardProps {
   project: ProjectListItem;
   canUpdate: boolean;
   isDragging: boolean;
+  /** Cột đích khi thẻ này đang chờ BE xác nhận đổi trạng thái; `null` nếu không. */
+  moveTarget: ProjectLifecycleStatus | null;
+  /** Có thẻ khác đang chờ BE: khoá kéo thả và nút chuyển để số đếm, vị trí thẻ luôn khớp nhau. */
+  isLocked: boolean;
   onDragStart: (project: ProjectListItem) => void;
   onDragEnd: () => void;
   onOpenDetail: (project: ProjectListItem) => void;
@@ -37,6 +42,8 @@ export const ProjectKanbanCard = ({
   project,
   canUpdate,
   isDragging,
+  moveTarget,
+  isLocked,
   onDragStart,
   onDragEnd,
   onOpenDetail,
@@ -47,6 +54,7 @@ export const ProjectKanbanCard = ({
   const tSchedule = useTranslations("projects.schedule");
   const tMeta = useTranslations("projects.listMeta");
 
+  const isMoving = moveTarget !== null;
   const nextStatus = NEXT_LIFECYCLE[project.status];
   const figures = readProjectFigures(project);
   const revenue =
@@ -55,7 +63,7 @@ export const ProjectKanbanCard = ({
 
   return (
     <div
-      draggable={canUpdate}
+      draggable={canUpdate && !isMoving && !isLocked}
       onDragStart={(event) => {
         event.dataTransfer.effectAllowed = "move";
         event.dataTransfer.setData("text/plain", String(project.id));
@@ -72,10 +80,13 @@ export const ProjectKanbanCard = ({
         }
       }}
       className={cn(
-        "border-border bg-card hover:border-primary/40 focus-visible:border-primary rounded-xl border p-3.5 shadow-2xs transition-colors outline-none",
+        "border-border bg-card hover:border-primary/40 focus-visible:border-primary relative rounded-xl border p-3.5 shadow-2xs transition-colors outline-none",
         canUpdate ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
         isDragging && "opacity-40",
+        isMoving && "border-primary/50",
+        isLocked && "cursor-progress opacity-45 grayscale-50",
       )}
+      aria-busy={isMoving}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-primary font-mono text-xs font-semibold">{project.code}</span>
@@ -85,8 +96,9 @@ export const ProjectKanbanCard = ({
         {canUpdate ? (
           <button
             type="button"
+            disabled={isLocked}
             onClick={() => onOpenDetail(project)}
-            className="hover:text-primary focus-visible:text-primary cursor-pointer text-left underline-offset-2 transition-colors outline-none hover:underline focus-visible:underline"
+            className="hover:text-primary focus-visible:text-primary cursor-pointer text-left underline-offset-2 transition-colors outline-none hover:underline focus-visible:underline disabled:cursor-progress disabled:hover:text-inherit disabled:hover:no-underline"
           >
             {project.name}
           </button>
@@ -132,6 +144,15 @@ export const ProjectKanbanCard = ({
         {" • "}
         {tMeta("manMonths", { value: formatDecimal(project.estimatedManMonths) })}
       </p>
+      {moveTarget && (
+        <div
+          role="status"
+          className="bg-card/95 text-foreground absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-xl px-3 text-center text-xs font-semibold backdrop-blur-sm"
+        >
+          <Loader2 className="text-primary size-4 shrink-0 animate-spin" />
+          {tProjects("statusMovingTo", { status: tStatus(moveTarget) })}
+        </div>
+      )}
       {canUpdate && nextStatus && (
         <div className="border-border/70 mt-3 space-y-2 border-t pt-2.5">
           <p className="text-muted-foreground text-xs leading-snug font-medium">
@@ -142,6 +163,7 @@ export const ProjectKanbanCard = ({
             variant="outline"
             size="sm"
             className="w-full min-w-0"
+            disabled={isMoving || isLocked}
             aria-label={tProjects("kanbanMove", { status: tStatus(nextStatus) })}
             onClick={(event) => {
               event.stopPropagation();

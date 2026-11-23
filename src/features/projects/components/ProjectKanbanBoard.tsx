@@ -7,7 +7,7 @@ import {
   type ProjectLifecycleStatus,
 } from "../constants/project.constants";
 import type {
-  PendingProjectMove,
+  MovingProject,
   ProjectKanbanFilters,
   ProjectListItem,
   ProjectStatusCounts,
@@ -17,7 +17,7 @@ import { ProjectKanbanColumn } from "./ProjectKanbanColumn";
 interface ProjectKanbanBoardProps {
   filters: ProjectKanbanFilters;
   counts?: ProjectStatusCounts;
-  pendingMoves: Record<number, PendingProjectMove>;
+  moving: MovingProject | null;
   canUpdate: boolean;
   onOpenDetail: (project: ProjectListItem) => void;
   onQuickStatusChange: (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => void;
@@ -30,7 +30,7 @@ interface ProjectKanbanBoardProps {
 export const ProjectKanbanBoard = ({
   filters,
   counts,
-  pendingMoves,
+  moving,
   canUpdate,
   onOpenDetail,
   onQuickStatusChange,
@@ -45,7 +45,7 @@ export const ProjectKanbanBoard = ({
           status={status}
           total={counts?.[LIFECYCLE_COUNT_KEY[status]]}
           filters={filters}
-          pendingMoves={pendingMoves}
+          moving={moving}
           canUpdate={canUpdate}
           dragged={dragged}
           onDragStart={setDragged}

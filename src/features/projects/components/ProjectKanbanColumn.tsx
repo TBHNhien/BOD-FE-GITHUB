@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, LoadMoreButton, Skeleton, StatusBadge } from "@/shared/components";
 import { useInfiniteScroll } from "@/shared/hooks/use-infinite-scroll";
@@ -9,19 +10,15 @@ import { cn } from "@/shared/utils/cn";
 import { LIFECYCLE_TONE } from "../configs/project.columns";
 import type { ProjectLifecycleStatus } from "../constants/project.constants";
 import { flattenPages, projectQueries } from "../queries/project.queries";
-import type {
-  PendingProjectMove,
-  ProjectKanbanFilters,
-  ProjectListItem,
-} from "../types/project.type";
+import type { MovingProject, ProjectKanbanFilters, ProjectListItem } from "../types/project.type";
 import { ProjectKanbanCard } from "./ProjectKanbanCard";
 
 interface ProjectKanbanColumnProps {
   status: ProjectLifecycleStatus;
-  /** Tổng số dự án của cột theo BE (đã chỉnh theo thẻ đang di chuyển). */
+  /** Tổng số dự án của cột, đúng như BE trả về. */
   total: number | undefined;
   filters: ProjectKanbanFilters;
-  pendingMoves: Record<number, PendingProjectMove>;
+  moving: MovingProject | null;
   canUpdate: boolean;
   dragged: ProjectListItem | null;
   onDragStart: (project: ProjectListItem) => void;
@@ -36,7 +33,7 @@ export const ProjectKanbanColumn = ({
   status,
   total,
   filters,
-  pendingMoves,
+  moving,
   canUpdate,
   dragged,
   onDragStart,
@@ -45,6 +42,7 @@ export const ProjectKanbanColumn = ({
   onOpenDetail,
   onQuickStatusChange,
 }: ProjectKanbanColumnProps) => {
+  const tProjects = useTranslations("projects");
   const tStatus = useTranslations("projects.status");
   const tCommon = useTranslations("common");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -54,14 +52,18 @@ export const ProjectKanbanColumn = ({
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = query;
   const fetched = useMemo(() => flattenPages(query.data?.pages), [query.data]);
 
-  // Thẻ đang di chuyển ẩn khỏi vị trí cũ và hiện ở đầu cột mới, bất kể dữ liệu thật đã tải lại hay chưa.
+  // Thẻ đang chờ BE vẫn nằm yên ở cột CŨ (phủ lớp "Đang chuyển…") cho tới khi mọi dữ liệu thật đã tải lại
+  // xong; các cột khác chưa hiện nó. Nhờ vậy thẻ không chớp, không xuất hiện ở hai cột, và chỉ chuyển cột
+  // bằng dữ liệu BE. Cột đích hiện ô giữ chỗ để người dùng biết thẻ sắp về đâu.
+  const movingProject = moving?.project;
   const visible = useMemo(() => {
-    const arrivals = Object.values(pendingMoves)
-      .filter((move) => move.project.status === status)
-      .map((move) => move.project)
-      .reverse();
-    return [...arrivals, ...fetched.filter((item) => !(item.id in pendingMoves))];
-  }, [fetched, pendingMoves, status]);
+    if (!movingProject) return fetched;
+    const isOrigin = movingProject.status === status;
+    const loaded = fetched.some((item) => item.id === movingProject.id);
+    const rest = isOrigin ? fetched : fetched.filter((item) => item.id !== movingProject.id);
+    return isOrigin && !loaded ? [movingProject, ...rest] : rest;
+  }, [fetched, movingProject, status]);
+  const isMoveTarget = moving?.to === status;
 
   const loadMore = () => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
@@ -130,12 +132,24 @@ export const ProjectKanbanColumn = ({
           </div>
         )}
 
+        {isMoveTarget && movingProject && (
+          <div
+            role="status"
+            className="border-primary/50 bg-accent/40 text-foreground flex items-center gap-2 rounded-xl border border-dashed p-3.5 text-xs font-semibold"
+          >
+            <Loader2 className="text-primary size-4 shrink-0 animate-spin" />
+            {tProjects("statusIncoming", { code: movingProject.code })}
+          </div>
+        )}
+
         {visible.map((project) => (
           <ProjectKanbanCard
             key={project.id}
             project={project}
             canUpdate={canUpdate}
             isDragging={dragged?.id === project.id}
+            moveTarget={movingProject?.id === project.id ? (moving?.to ?? null) : null}
+            isLocked={Boolean(moving) && movingProject?.id !== project.id}
             onDragStart={onDragStart}
             onDragEnd={onDragEnd}
             onOpenDetail={onOpenDetail}

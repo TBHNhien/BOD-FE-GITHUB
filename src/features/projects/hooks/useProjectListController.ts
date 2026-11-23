@@ -21,7 +21,7 @@ import { projectKeys, projectQueries } from "../queries/project.queries";
 import { deleteProject, updateProjectStatus } from "../services/project.service";
 import { useProjectUiStore } from "../stores/useProjectUiStore";
 import type {
-  PendingProjectMove,
+  MovingProject,
   ProjectFilterDraft,
   ProjectKanbanFilters,
   ProjectListItem,
@@ -106,8 +106,12 @@ export const useProjectListController = () => {
   const isKanban = params.view === "kanban";
   const query = useQuery({ ...projectQueries.list(tableParams), enabled: !isKanban });
   const countsQuery = useQuery({ ...projectQueries.counts(countFilters), enabled: isKanban });
-  // Thẻ vừa kéo sang cột khác: hiển thị ngay ở cột mới trong lúc chờ BE, lỗi thì tự trả về chỗ cũ.
-  const [pendingMoves, setPendingMoves] = useState<Record<number, PendingProjectMove>>({});
+  // Dự án đang chờ BE xác nhận đổi trạng thái. Chỉ để báo cho người dùng biết và khoá thao tác khác —
+  // không tự đổi cột hay số đếm, mọi con số và vị trí thẻ đều do BE trả về.
+  const [moving, setMoving] = useState<MovingProject | null>(null);
+  // Số đếm BE trả về ngay trước khi bắt đầu chuyển. Giữ nguyên số này trong lúc chờ để số đếm và thẻ
+  // cùng đổi một lượt khi dữ liệu mới về (hai request không về cùng lúc).
+  const [countsBeforeMove, setCountsBeforeMove] = useState<ProjectStatusCounts | undefined>();
 
   const openFilterDrawer = useCallback(() => {
     setDraft({
@@ -197,47 +201,27 @@ export const useProjectListController = () => {
 
   const handleQuickStatusChange = useCallback(
     async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
-      if (project.status === nextStatus) return;
-      setPendingMoves((prev) => ({
-        ...prev,
-        [project.id]: {
-          project: { ...project, status: nextStatus },
-          from: prev[project.id]?.from ?? project.status,
-        },
-      }));
+      // Mỗi lần chỉ một dự án: chờ BE xong mới cho chuyển tiếp, để số đếm và vị trí thẻ luôn khớp nhau.
+      if (project.status === nextStatus || moving) return;
+      setCountsBeforeMove(countsQuery.data);
+      setMoving({ project, to: nextStatus });
       try {
         const res = await updateProjectStatus(project.id, { status: nextStatus });
         if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
+          // Đợi dữ liệu thật về xong mới mở khoá: thẻ, số đếm đều lấy từ BE.
           await queryClient.invalidateQueries({ queryKey: projectKeys.all });
         }
       } finally {
-        setPendingMoves((prev) => {
-          // Đã kéo tiếp sang cột khác trong lúc chờ thì để lần kéo sau tự dọn.
-          if (prev[project.id]?.project.status !== nextStatus) return prev;
-          const { [project.id]: _done, ...rest } = prev;
-          return rest;
-        });
+        setMoving(null);
       }
     },
-    [queryClient, tProjects],
+    [countsQuery.data, moving, queryClient, tProjects],
   );
-
-  // Số đếm trên đầu cột theo vị trí tạm của các thẻ đang di chuyển.
-  const adjustedCounts = useMemo(() => {
-    const data = countsQuery.data;
-    if (!data) return data;
-    const next = { ...data };
-    for (const { project, from } of Object.values(pendingMoves)) {
-      if (from === project.status) continue;
-      next[LIFECYCLE_COUNT_KEY[from]] -= 1;
-      next[LIFECYCLE_COUNT_KEY[project.status]] += 1;
-    }
-    return next;
-  }, [countsQuery.data, pendingMoves]);
 
   const kanbanError = countsQuery.error;
   const kanbanLoading = countsQuery.isLoading;
-  const statusCounts: ProjectStatusCounts | undefined = adjustedCounts;
+  const statusCounts: ProjectStatusCounts | undefined =
+    moving && countsBeforeMove ? countsBeforeMove : countsQuery.data;
   const kanbanEmpty = PROJECT_LIFECYCLE_LIST.every(
     (status) => (statusCounts?.[LIFECYCLE_COUNT_KEY[status]] ?? 0) === 0,
   );
@@ -255,7 +239,7 @@ export const useProjectListController = () => {
     items: query.data?.items ?? [],
     columns,
     kanbanFilters,
-    pendingMoves,
+    moving,
     statusCounts,
     kanbanLoading,
     kanbanError,
