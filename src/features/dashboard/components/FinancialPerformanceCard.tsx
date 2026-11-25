@@ -31,7 +31,11 @@ export const FinancialPerformanceCard = ({
   const padBottom = 28;
   const plotW = chartWidth - padLeft - padRight;
   const plotH = chartHeight - padTop - padBottom;
-  const stepX = plotW / Math.max(1, monthlyTrend.length);
+  const pointCount = Math.max(1, monthlyTrend.length);
+  const stepX = plotW / pointCount;
+  const BAR_MAX_WIDTH = 32;
+  const barWidth = Math.min(BAR_MAX_WIDTH, Math.max(8, stepX * 0.28));
+  const barGap = 2;
   const baselineY = padTop + plotH;
 
   const toY = (val: number) => padTop + plotH - (val / yCeiling) * plotH;
@@ -185,7 +189,6 @@ export const FinancialPerformanceCard = ({
 
           {monthlyTrend.map((item, idx) => {
             const centerX = padLeft + stepX * idx + stepX / 2;
-            const barWidth = 14;
             const revY = toY(item.revenue);
             const revH = baselineY - revY;
             const costY = toY(item.cost);
@@ -194,7 +197,7 @@ export const FinancialPerformanceCard = ({
             return (
               <g key={item.label}>
                 <rect
-                  x={centerX - barWidth - 2}
+                  x={centerX - barWidth - barGap / 2}
                   y={revY}
                   width={barWidth}
                   height={Math.max(2, revH)}
@@ -202,7 +205,7 @@ export const FinancialPerformanceCard = ({
                   fill="url(#revenueBarGradient)"
                 />
                 <rect
-                  x={centerX + 2}
+                  x={centerX + barGap / 2}
                   y={costY}
                   width={barWidth}
                   height={Math.max(2, costH)}
