@@ -92,7 +92,6 @@ export interface ProjectFinanceWritePayload {
   budgetCost: string;
   actualCostCumulative: string;
   forecastPnL: string | null;
-  currency: string;
   notes: string | null;
 }
 
