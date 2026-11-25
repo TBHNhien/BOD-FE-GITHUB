@@ -61,6 +61,11 @@ export const ApiRouters = {
     POLICY: "/api/roles/policy",
     DETAIL: (id: string | number) => `/api/roles/${id}`,
   },
+  AUDITS: {
+    ROOT: "/api/audits",
+    FILTERS: "/api/audits/filters",
+    DETAIL: (changeSetId: string) => `/api/audits/${changeSetId}`,
+  },
   NOTIFICATIONS: {
     ROOT: "/api/mock/notifications",
     MARK_READ: "/api/mock/notifications/read",
@@ -113,5 +118,10 @@ export const BackendApiPaths = {
     ROOT: "/roles",
     POLICY: "/roles/policy",
     DETAIL: (id: string | number) => `/roles/${id}`,
+  },
+  AUDITS: {
+    ROOT: "/audits",
+    FILTERS: "/audits/filters",
+    DETAIL: (changeSetId: string) => `/audits/${changeSetId}`,
   },
 } as const;

@@ -10,13 +10,15 @@ export type NavLabelKey =
   | "roles"
   | "users"
   | "ai"
-  | "partners";
+  | "partners"
+  | "audits";
 
 export interface NavigationItem {
   key: string;
   href: string;
   labelKey: NavLabelKey;
-  iconName: "chart" | "folder" | "box" | "layers" | "shield" | "users" | "bot" | "handshake";
+  iconName:
+    "chart" | "folder" | "box" | "layers" | "shield" | "users" | "bot" | "handshake" | "scroll";
   policies?: PolicyCode[];
   /** Prefix path kích hoạt menu (VD access gồm cả `/roles` và `/users`). */
   matchPrefixes?: readonly string[];
@@ -77,13 +79,20 @@ export const APP_NAVIGATION: NavigationItem[] = [
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
   },
   {
-    // Gộp Phân quyền + Tài khoản; mặc định vào `/roles`; đặt cuối menu.
+    // Gộp Phân quyền + Tài khoản; mặc định vào `/roles`.
     key: "access",
     href: PATHS.ROLES.ROOT,
     labelKey: "access",
     iconName: "shield",
     policies: ["Role.ReadAll", "User.ReadAll"],
     matchPrefixes: [PATHS.ROLES.ROOT, PATHS.USERS.ROOT],
+  },
+  {
+    key: "audits",
+    href: PATHS.AUDITS.ROOT,
+    labelKey: "audits",
+    iconName: "scroll",
+    policies: ["AuditLog.ReadAll"],
   },
 ];
 

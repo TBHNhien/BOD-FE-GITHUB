@@ -41,4 +41,7 @@ export const PATHS = {
     CREATE: "/partners/create",
     DETAIL: (id: string | number) => `/partners/${id}`,
   },
+  AUDITS: {
+    ROOT: "/audits",
+  },
 } as const;

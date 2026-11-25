@@ -15,6 +15,7 @@ import {
   Moon,
   MoreVertical,
   Package,
+  ScrollText,
   ShieldCheck,
   Sun,
   TrendingUp,
@@ -57,6 +58,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   users: Users,
   bot: BrainCircuit,
   handshake: Handshake,
+  scroll: ScrollText,
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
@@ -74,6 +76,8 @@ const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
   bot: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   handshake:
     "bg-[#fff9eb] text-[#efbe61] group-hover:bg-card group-hover:text-[#e9a727] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ffd17e]",
+  scroll:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
 };
 
 const isTypingTarget = (target: EventTarget | null): boolean =>
