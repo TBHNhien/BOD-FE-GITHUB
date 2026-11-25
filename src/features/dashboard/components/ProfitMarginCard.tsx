@@ -15,6 +15,8 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
   const isExceeded = margin.exceedTargetPoints > 0;
   const isBelowTarget = margin.exceedTargetPoints < 0;
   const isNegativeMargin = margin.netMarginPercent < 0;
+  const grossProfitTone = margin.grossProfit < 0 ? "text-destructive" : "text-foreground/85";
+  const netProfitTone = margin.netProfit < 0 ? "text-destructive" : "text-primary";
 
   const targetComparisonText = isExceeded
     ? t("exceededPoints", { points: formatDecimal(margin.exceedTargetPoints) })
@@ -125,7 +127,7 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
       <div className="border-border space-y-2.5 border-t pt-4 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">{t("grossProfit")}</span>
-          <span className="text-foreground/85 font-medium tabular-nums">
+          <span className={cn("font-medium tabular-nums", grossProfitTone)}>
             {formatVndCurrency(margin.grossProfit)}
           </span>
         </div>
@@ -137,7 +139,7 @@ export const ProfitMarginCard = ({ margin }: ProfitMarginCardProps) => {
         </div>
         <div className="border-border flex items-center justify-between border-t border-dashed pt-2.5 text-sm">
           <span className="text-foreground font-semibold">{t("netProfit")}</span>
-          <span className="text-primary font-extrabold tabular-nums">
+          <span className={cn("font-extrabold tabular-nums", netProfitTone)}>
             {formatVndCurrency(margin.netProfit)}
           </span>
         </div>
