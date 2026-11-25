@@ -82,11 +82,71 @@
     "industries": "Industries",
     "access": "Permissions & Accounts",
     "roles": "Permissions",
-    "users": "Accounts"
+    "users": "Accounts",
+    "audits": "Audit log"
   },
   "access": {
     "title": "Permissions & Accounts",
     "subtitle": "Manage system roles and login accounts."
+  },
+  "audits": {
+    "title": "System audit log",
+    "subtitle": "Track sign-in events and data changes (read-only).",
+    "searchPlaceholder": "Search table, field, value, IP, or actor...",
+    "detailTitle": "Change details",
+    "maskedActor": "Unknown",
+    "maskedValue": "Masked",
+    "categories": {
+      "all": "All groups",
+      "auth": "Authentication",
+      "data": "Data"
+    },
+    "actions": {
+      "Create": "Create",
+      "Update": "Update",
+      "Delete": "Delete",
+      "Login": "Login",
+      "LoginFailed": "Login failed",
+      "Logout": "Logout"
+    },
+    "entities": {
+      "ApplicationRole": "Role",
+      "ApplicationUser": "Account",
+      "Partner": "Partner",
+      "Product": "Product",
+      "Project": "Project",
+      "Industry": "Industry"
+    },
+    "filters": {
+      "category": "Event group",
+      "actions": "Actions",
+      "entityTables": "Tables",
+      "from": "From date",
+      "to": "To date",
+      "entityId": "Record ID",
+      "fieldName": "Field name",
+      "ipAddress": "IP address",
+      "sortDir": "Time order"
+    },
+    "placeholders": {
+      "entityId": "e.g. 15",
+      "fieldName": "e.g. Status",
+      "ipAddress": "e.g. 127.0.0.1"
+    },
+    "sort": {
+      "desc": "Newest first",
+      "asc": "Oldest first"
+    },
+    "fields": {
+      "timeCol": "Time",
+      "actorCol": "Actor",
+      "actionCol": "Action",
+      "entityCol": "Entity",
+      "fieldsCol": "Changed fields",
+      "ipCol": "IP",
+      "oldValue": "Old",
+      "newValue": "New"
+    }
   },
   "notifications": {
     "title": "Executive Notifications",

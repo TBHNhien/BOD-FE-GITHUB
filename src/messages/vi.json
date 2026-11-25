@@ -82,11 +82,71 @@
     "industries": "Lĩnh vực",
     "access": "Phân quyền & Tài khoản",
     "roles": "Phân quyền",
-    "users": "Tài khoản"
+    "users": "Tài khoản",
+    "audits": "Nhật ký"
   },
   "access": {
     "title": "Phân quyền & Tài khoản",
     "subtitle": "Quản trị vai trò hệ thống và tài khoản đăng nhập."
+  },
+  "audits": {
+    "title": "Nhật ký hệ thống",
+    "subtitle": "Theo dõi thao tác đăng nhập và thay đổi dữ liệu (chỉ xem).",
+    "searchPlaceholder": "Tìm theo bảng, trường, giá trị, IP hoặc người thực hiện...",
+    "detailTitle": "Chi tiết thay đổi",
+    "maskedActor": "Không xác định",
+    "maskedValue": "Đã che",
+    "categories": {
+      "all": "Tất cả nhóm",
+      "auth": "Đăng nhập",
+      "data": "Dữ liệu"
+    },
+    "actions": {
+      "Create": "Tạo mới",
+      "Update": "Cập nhật",
+      "Delete": "Xoá",
+      "Login": "Đăng nhập",
+      "LoginFailed": "Đăng nhập thất bại",
+      "Logout": "Đăng xuất"
+    },
+    "entities": {
+      "ApplicationRole": "Vai trò",
+      "ApplicationUser": "Tài khoản",
+      "Partner": "Đối tác",
+      "Product": "Sản phẩm",
+      "Project": "Dự án",
+      "Industry": "Lĩnh vực"
+    },
+    "filters": {
+      "category": "Nhóm sự kiện",
+      "actions": "Loại thao tác",
+      "entityTables": "Bảng dữ liệu",
+      "from": "Từ ngày",
+      "to": "Đến ngày",
+      "entityId": "ID bản ghi",
+      "fieldName": "Tên trường",
+      "ipAddress": "Địa chỉ IP",
+      "sortDir": "Thứ tự thời gian"
+    },
+    "placeholders": {
+      "entityId": "VD: 15",
+      "fieldName": "VD: Status",
+      "ipAddress": "VD: 127.0.0.1"
+    },
+    "sort": {
+      "desc": "Mới nhất trước",
+      "asc": "Cũ nhất trước"
+    },
+    "fields": {
+      "timeCol": "Thời điểm",
+      "actorCol": "Người thực hiện",
+      "actionCol": "Thao tác",
+      "entityCol": "Đối tượng",
+      "fieldsCol": "Trường đổi",
+      "ipCol": "IP",
+      "oldValue": "Cũ",
+      "newValue": "Mới"
+    }
   },
   "notifications": {
     "title": "Thông báo điều hành",

@@ -110,6 +110,16 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 `userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. Không còn field `managerId` trên form/payload. PATCH luôn gửi `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username rồi mở chi tiết. Toast success lấy `message` từ BE. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.
 
+## Nhật ký hệ thống — `/audits`
+
+| Thao tác                         | API                         | Policy             | Khi thiếu quyền                           |
+| -------------------------------- | --------------------------- | ------------------ | ----------------------------------------- |
+| Danh sách, tìm, lọc              | `GET /audits`               | `AuditLog.ReadAll` | ẩn menu                                   |
+| Metadata dropdown lọc            | `GET /audits/filters`       | `AuditLog.ReadAll` | không gọi; drawer thiếu option động       |
+| Mở drawer chi tiết `changeSetId` | `GET /audits/{changeSetId}` | `AuditLog.Read`    | không mở được (ẩn / không gắn onRowClick) |
+
+Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entityTable, entityId, action)`; detail trả cả giao dịch. Giá trị nhạy cảm BE che `******` → FE hiện “Đã che”.
+
 ## Tổng quan — `/`
 
 | Thao tác                    | API                                               | Policy                    |
