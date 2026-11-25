@@ -1,7 +1,7 @@
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 
-/** Nút chu kỳ nhanh trên header. */
-export type DashboardPeriod = "month" | "quarter" | "year" | "custom";
+/** Chế độ kỳ trên header (UI chỉ hỗ trợ Quý / Năm). */
+export type DashboardPeriod = "quarter" | "year";
 
 export const DASHBOARD_PERIOD_TYPE = {
   Day: 1,
