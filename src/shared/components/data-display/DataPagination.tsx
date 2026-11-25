@@ -34,10 +34,10 @@ export const DataPagination = ({
     <div className="border-border bg-card flex flex-col gap-3 rounded-2xl border px-4 py-3 tabular-nums sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground text-xs">{t("showingRange", { from, to, total })}</p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-2">
         {Boolean(onPageSizeChange) && (
           <Select value={String(safePageSize)} onValueChange={(v) => onPageSizeChange?.(Number(v))}>
-            <SelectTrigger className="h-8 w-28 text-xs">
+            <SelectTrigger className="h-8 w-auto min-w-28 shrink-0 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -50,22 +50,50 @@ export const DataPagination = ({
           </Select>
         )}
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-1.5">
           <AppButton
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            className="sm:hidden"
+            disabled={page <= 1}
+            aria-label={t("previous")}
+            onClick={() => onPageChange(page - 1)}
+          >
+            <ChevronLeft className="size-3.5" />
+          </AppButton>
+          <AppButton
+            type="button"
             variant="outline"
             size="sm"
+            className="hidden sm:inline-flex"
             disabled={page <= 1}
-            onClick={() => onPageChange(page - 1)}
             leftIcon={<ChevronLeft className="size-3.5" />}
+            onClick={() => onPageChange(page - 1)}
           >
             {t("previous")}
           </AppButton>
-          <span className="text-foreground px-2 text-xs font-medium">
+
+          <span className="bg-muted text-foreground inline-flex h-8 min-w-12 items-center justify-center rounded-full px-3 text-xs font-medium whitespace-nowrap tabular-nums">
             {page} / {totalPages}
           </span>
+
           <AppButton
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            className="sm:hidden"
+            disabled={page >= totalPages}
+            aria-label={t("next")}
+            onClick={() => onPageChange(page + 1)}
+          >
+            <ChevronRight className="size-3.5" />
+          </AppButton>
+          <AppButton
+            type="button"
             variant="outline"
             size="sm"
+            className="hidden sm:inline-flex"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
           >
