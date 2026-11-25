@@ -5,7 +5,6 @@ import { PROJECT_SCHEDULE_LIST } from "../constants/project.constants";
 import {
   apiMoneyToInput,
   checkMoneyInput,
-  DEFAULT_CURRENCY,
   inputMoneyToApi,
   type MoneyInputIssue,
 } from "../utils/project.money";
@@ -179,11 +178,6 @@ export const financeSchema = z
     budgetCost: z.string().trim().min(1, "Vui lòng nhập chi phí dự toán."),
     actualCostCumulative: z.string().trim().min(1, "Vui lòng nhập chi phí thực tế lũy kế."),
     forecastPnL: z.string().trim(),
-    currency: z
-      .string()
-      .trim()
-      .toUpperCase()
-      .regex(/^[A-Z]{3}$/, "Loại tiền gồm 3 chữ cái, ví dụ VND."),
     notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
   })
   .superRefine((values, ctx) => {
@@ -207,20 +201,17 @@ export const FINANCE_FORM_DEFAULTS: FinanceFormValues = {
   budgetCost: "",
   actualCostCumulative: "",
   forecastPnL: "",
-  currency: DEFAULT_CURRENCY,
   notes: "",
 };
 
 /** Điền sẵn từ snapshot mới nhất; ghi chú luôn để trống cho lần ghi mới. */
 export const toFinanceFormValues = (latest: LatestFinanceSummary | null): FinanceFormValues => {
   if (!latest) return FINANCE_FORM_DEFAULTS;
-  const currency = latest.currency || DEFAULT_CURRENCY;
   return {
     contractRevenue: apiMoneyToInput(latest.contractRevenue),
     budgetCost: apiMoneyToInput(latest.budgetCost),
     actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
     forecastPnL: apiMoneyToInput(latest.forecastPnL),
-    currency,
     notes: "",
   };
 };
@@ -232,7 +223,6 @@ export const toFinanceWrite = (values: FinanceFormValues): ProjectFinanceWritePa
   budgetCost: toApiMoney(values.budgetCost),
   actualCostCumulative: toApiMoney(values.actualCostCumulative),
   forecastPnL: values.forecastPnL.length > 0 ? toApiMoney(values.forecastPnL) : null,
-  currency: values.currency,
   notes: emptyToNull(values.notes),
 });
 

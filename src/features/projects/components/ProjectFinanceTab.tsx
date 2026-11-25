@@ -4,13 +4,12 @@ import { useEffect, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import {
   AppButton,
   EmptyState,
   ErrorState,
   FormSection,
-  InputField,
   LoadMoreButton,
   MoneyField,
   Skeleton,
@@ -184,7 +183,6 @@ const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
     resolver: zodResolver(financeSchema),
     defaultValues: FINANCE_FORM_DEFAULTS,
   });
-  const currency = useWatch({ control: form.control, name: "currency" }) || DEFAULT_CURRENCY;
 
   useEffect(() => {
     if (latest.isSuccess) {
@@ -229,38 +227,32 @@ const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
               {latest.data === null && (
                 <p className="text-muted-foreground text-xs">{t("noSnapshotHint")}</p>
               )}
+              <p className="text-muted-foreground text-xs">{t("writeCurrencyNote")}</p>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <MoneyField<FinanceFormValues>
                   name="contractRevenue"
                   label={t("contractRevenue")}
-                  currency={currency}
+                  currency={DEFAULT_CURRENCY}
                   required
                 />
                 <MoneyField<FinanceFormValues>
                   name="budgetCost"
                   label={t("cost")}
-                  currency={currency}
+                  currency={DEFAULT_CURRENCY}
                   required
                 />
                 <MoneyField<FinanceFormValues>
                   name="actualCostCumulative"
                   label={t("actual")}
-                  currency={currency}
+                  currency={DEFAULT_CURRENCY}
                   required
                 />
                 <MoneyField<FinanceFormValues>
                   name="forecastPnL"
                   label={t("forecast")}
                   allowNegative
-                  currency={currency}
+                  currency={DEFAULT_CURRENCY}
                   helperText={t("forecastHint")}
-                />
-                <InputField<FinanceFormValues>
-                  name="currency"
-                  label={t("currency")}
-                  maxLength={3}
-                  helperText={t("currencyHint")}
-                  required
                 />
               </div>
               <TextareaField<FinanceFormValues> name="notes" label={t("notes")} rows={3} />

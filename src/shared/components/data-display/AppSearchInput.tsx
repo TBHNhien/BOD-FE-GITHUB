@@ -39,10 +39,15 @@ export const AppSearchInput = ({
   }, [onDebouncedValueChange]);
 
   useEffect(() => {
-    if (debouncedDraft !== value) {
-      callbackRef.current(debouncedDraft);
-    }
-  }, [debouncedDraft, value]);
+    if (debouncedDraft !== draft) return;
+    if (debouncedDraft === value) return;
+    callbackRef.current(debouncedDraft);
+  }, [debouncedDraft, draft, value]);
+
+  const clear = () => {
+    setDraft("");
+    callbackRef.current("");
+  };
 
   return (
     <div className={cn("relative w-full sm:w-72", className)}>
@@ -56,11 +61,8 @@ export const AppSearchInput = ({
       {Boolean(draft) && (
         <button
           type="button"
-          aria-label="Clear search"
-          onClick={() => {
-            setDraft("");
-            callbackRef.current("");
-          }}
+          aria-label={t("clearSearch")}
+          onClick={clear}
           className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors"
         >
           <X className="size-3.5" />
