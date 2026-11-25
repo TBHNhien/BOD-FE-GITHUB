@@ -126,7 +126,12 @@ export const FinancialPerformanceCard = ({
             <span className="size-2 rounded-full bg-(--chart-3)" />
             {t("pnl")}
           </p>
-          <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
+          <p
+            className={cn(
+              "mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums",
+              finance.pnl < 0 ? "text-destructive" : "text-foreground",
+            )}
+          >
             {formatVndCurrency(finance.pnl)}
           </p>
           <p

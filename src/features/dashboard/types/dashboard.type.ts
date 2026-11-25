@@ -112,6 +112,7 @@ export interface ProjectPortfolioItem {
   progressPercent: number;
   scheduleStatus: ProjectScheduleStatus;
   status: ProjectLifecycleStatus;
+  startDate: string;
 }
 
 export interface SaasProductItem {
