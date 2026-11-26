@@ -21,11 +21,18 @@ export const FinancialPerformanceCard = ({
     1,
     ...monthlyTrend.map((item) => Math.max(item.revenue, item.cost, item.pnl)),
   );
+  const minVal = Math.min(
+    0,
+    ...monthlyTrend.map((item) => Math.min(item.revenue, item.cost, item.pnl)),
+  );
+  const hasNegative = minVal < 0;
   const yCeiling = Math.ceil(maxVal * 1.18);
+  const yFloor = hasNegative ? Math.floor(minVal * 1.18) : 0;
+  const ySpan = Math.max(1, yCeiling - yFloor);
 
   const chartWidth = 640;
   const chartHeight = 205;
-  const padLeft = 42;
+  const padLeft = hasNegative ? 56 : 42;
   const padRight = 18;
   const padTop = 14;
   const padBottom = 28;
@@ -36,9 +43,9 @@ export const FinancialPerformanceCard = ({
   const BAR_MAX_WIDTH = 32;
   const barWidth = Math.min(BAR_MAX_WIDTH, Math.max(8, stepX * 0.28));
   const barGap = 2;
-  const baselineY = padTop + plotH;
 
-  const toY = (val: number) => padTop + plotH - (val / yCeiling) * plotH;
+  const toY = (val: number) => padTop + ((yCeiling - val) / ySpan) * plotH;
+  const zeroY = toY(0);
 
   const pnlPoints = monthlyTrend.map((item, idx) => ({
     x: padLeft + stepX * idx + stepX / 2,
@@ -50,11 +57,35 @@ export const FinancialPerformanceCard = ({
   const polylineAttr = pnlPoints.map((pt) => `${pt.x},${pt.y}`).join(" ");
   const areaPath =
     pnlPoints.length > 0
-      ? `M ${pnlPoints[0].x} ${baselineY} ` +
+      ? `M ${pnlPoints[0].x} ${zeroY} ` +
         pnlPoints.map((pt) => `L ${pt.x} ${pt.y}`).join(" ") +
-        ` L ${pnlPoints[pnlPoints.length - 1].x} ${baselineY} Z`
+        ` L ${pnlPoints[pnlPoints.length - 1].x} ${zeroY} Z`
       : "";
-  const gridTicks = [0, 0.33, 0.66, 1];
+
+  const gridTickValues = (() => {
+    if (!hasNegative) {
+      return [0, yCeiling * 0.33, yCeiling * 0.66, yCeiling];
+    }
+    const ticks = [yFloor, 0, yCeiling];
+    const posMid = yCeiling * 0.5;
+    if (Math.abs(toY(posMid) - zeroY) >= 18 && Math.abs(toY(posMid) - toY(yCeiling)) >= 18) {
+      ticks.push(posMid);
+    }
+    const negMid = yFloor * 0.5;
+    if (Math.abs(toY(negMid) - zeroY) >= 18 && Math.abs(toY(negMid) - toY(yFloor)) >= 18) {
+      ticks.push(negMid);
+    }
+    return ticks.sort((a, b) => a - b);
+  })();
+
+  const barGeometry = (val: number) => {
+    if (val < 0) {
+      return { y: zeroY, height: Math.max(2, toY(val) - zeroY) };
+    }
+    const rawH = zeroY - toY(val);
+    const height = Math.max(2, rawH);
+    return { y: val === 0 ? zeroY - 2 : toY(val), height };
+  };
 
   const isRevDown = finance.revenueGrowthPercent < 0;
   const RevTrendIcon = isRevDown ? ArrowDownRight : ArrowUpRight;
@@ -164,9 +195,10 @@ export const FinancialPerformanceCard = ({
             </linearGradient>
           </defs>
 
-          {gridTicks.map((ratio, idx) => {
-            const y = padTop + plotH * (1 - ratio);
-            const tickVal = ratio === 0 ? "0" : formatVndCurrency(yCeiling * ratio);
+          {gridTickValues.map((val, idx) => {
+            const y = toY(val);
+            const isZero = val === 0;
+            const tickVal = isZero ? "0" : formatVndCurrency(val);
             return (
               <g key={idx}>
                 <line
@@ -175,8 +207,8 @@ export const FinancialPerformanceCard = ({
                   x2={chartWidth - padRight}
                   y2={y}
                   stroke="currentColor"
-                  className="text-border"
-                  strokeDasharray={ratio === 0 ? undefined : "3 3"}
+                  className={isZero && hasNegative ? "text-foreground/25" : "text-border"}
+                  strokeDasharray={isZero ? undefined : "3 3"}
                 />
                 <text
                   x={padLeft - 8}
@@ -190,30 +222,37 @@ export const FinancialPerformanceCard = ({
             );
           })}
 
-          {Boolean(areaPath) && <path d={areaPath} fill="url(#pnlAreaWash)" />}
+          {Boolean(areaPath) && (
+            <path
+              d={areaPath}
+              fill={hasNegative ? "var(--chart-3)" : "url(#pnlAreaWash)"}
+              fillOpacity={hasNegative ? 0.08 : undefined}
+            />
+          )}
 
           {monthlyTrend.map((item, idx) => {
             const centerX = padLeft + stepX * idx + stepX / 2;
-            const revY = toY(item.revenue);
-            const revH = baselineY - revY;
-            const costY = toY(item.cost);
-            const costH = baselineY - costY;
+            const revBar = barGeometry(item.revenue);
+            const costBar = barGeometry(item.cost);
 
             return (
               <g key={item.label}>
+                <title>
+                  {`${item.label}: ${t("revenue")} ${formatVndCurrency(item.revenue)} · ${t("cost")} ${formatVndCurrency(item.cost)} · ${t("pnl")} ${formatVndCurrency(item.pnl)}`}
+                </title>
                 <rect
                   x={centerX - barWidth - barGap / 2}
-                  y={revY}
+                  y={revBar.y}
                   width={barWidth}
-                  height={Math.max(2, revH)}
+                  height={revBar.height}
                   rx={4}
                   fill="url(#revenueBarGradient)"
                 />
                 <rect
                   x={centerX + barGap / 2}
-                  y={costY}
+                  y={costBar.y}
                   width={barWidth}
-                  height={Math.max(2, costH)}
+                  height={costBar.height}
                   rx={4}
                   fill="#ffd17e"
                 />
@@ -245,9 +284,11 @@ export const FinancialPerformanceCard = ({
               cy={pt.y}
               r={4.5}
               fill="var(--card)"
-              stroke="var(--chart-3)"
+              stroke={pt.value < 0 ? "var(--destructive)" : "var(--chart-3)"}
               strokeWidth={2}
-            />
+            >
+              <title>{`${pt.label} · ${t("pnl")}: ${formatVndCurrency(pt.value)}`}</title>
+            </circle>
           ))}
         </svg>
       </div>
