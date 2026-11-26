@@ -22,6 +22,7 @@ export interface NavigationItem {
   policies?: PolicyCode[];
   /** Prefix path kích hoạt menu (VD access gồm cả `/roles` và `/users`). */
   matchPrefixes?: readonly string[];
+  hidden?: boolean;
 }
 
 /**
@@ -93,6 +94,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "audits",
     iconName: "scroll",
     policies: ["AuditLog.ReadAll"],
+    hidden: true,
   },
 ];
 

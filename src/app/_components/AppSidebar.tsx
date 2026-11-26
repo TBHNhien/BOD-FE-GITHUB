@@ -121,7 +121,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   const clearAuth = useAuthStore((s) => s.clearAuth);
   const { can, canAny } = usePermissions();
 
-  const visibleItems = APP_NAVIGATION.filter((item) => canAny(item.policies));
+  const visibleItems = APP_NAVIGATION.filter((item) => !item.hidden && canAny(item.policies));
 
   const handleSwitchLocale = async (nextLocale: "vi" | "en") => {
     if (nextLocale === locale) return;
