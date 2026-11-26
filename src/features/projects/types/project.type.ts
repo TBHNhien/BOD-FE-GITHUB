@@ -18,6 +18,7 @@ export interface LatestFinanceSummary {
   contractRevenue: string;
   budgetCost: string;
   actualCostCumulative: string;
+  estimatedRemainingCost: string | null;
   plannedPnL: string;
   forecastPnL: string | null;
   budgetUsagePercent: number | null;
@@ -88,10 +89,10 @@ export interface ProjectDetail extends ProjectListItem {
 }
 
 export interface ProjectFinanceWritePayload {
-  contractRevenue: string;
-  budgetCost: string;
-  actualCostCumulative: string;
-  forecastPnL: string | null;
+  contractRevenue: number;
+  budgetCost: number;
+  actualCostCumulative: number;
+  estimatedRemainingCost: number | null;
   notes: string | null;
 }
 

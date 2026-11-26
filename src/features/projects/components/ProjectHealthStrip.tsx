@@ -9,13 +9,10 @@ import { formatDecimal, formatNumber, formatSignedBillionVnd } from "@/shared/ut
 import { LIFECYCLE_TONE, SCHEDULE_TONE } from "../configs/project.columns";
 import type { ProjectDetail } from "../types/project.type";
 import {
-  EM_DASH,
-  getPnlToneClass,
   getProjectScheduleState,
   readProjectFigures,
   type ProjectScheduleState,
 } from "../utils/project.metrics";
-import { formatProjectMoney } from "../utils/project.money";
 import { ProjectHealthBar } from "./ProjectHealthBar";
 
 const Fact = ({
@@ -70,10 +67,6 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
     if (figures.budgetUsagePercent === null) return t("costUsageUnknown");
     return t("costUsed", { value: formatDecimal(figures.budgetUsagePercent) });
   })();
-  const forecastLabel =
-    !finance || finance.forecastPnL === null
-      ? null
-      : formatProjectMoney(finance.forecastPnL, finance.currency, { signed: true });
 
   return (
     <section className="border-border bg-card grid grid-cols-1 gap-5 rounded-2xl border px-5 py-4 shadow-2xs lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
@@ -110,16 +103,11 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
           )}
       </div>
 
-      <dl className="divide-border/70 border-border/70 grid grid-cols-3 divide-x border-t pt-4 lg:border-t-0 lg:pt-0">
+      <dl className="divide-border/70 border-border/70 grid grid-cols-2 divide-x border-t pt-4 lg:border-t-0 lg:pt-0">
         <Fact label={t("status")}>
           <StatusBadge tone={SCHEDULE_TONE[project.scheduleStatus]} className="whitespace-nowrap">
             {tSchedule(project.scheduleStatus)}
           </StatusBadge>
-        </Fact>
-        <Fact label={t("pnlForecast")}>
-          <span className={getPnlToneClass(figures.forecastPnlBillion)}>
-            {forecastLabel ?? (finance === null ? EM_DASH : t("noForecast"))}
-          </span>
         </Fact>
         <Fact
           label={t("schedule")}
