@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
   AppButton,
   EmptyState,
@@ -31,7 +31,12 @@ import {
 import { createProjectFinance } from "../services/project.service";
 import type { ProjectDetail, ProjectFinanceSnapshot } from "../types/project.type";
 import { EM_DASH, getPnlToneClass, readProjectFigures } from "../utils/project.metrics";
-import { DEFAULT_CURRENCY, formatProjectMoney } from "../utils/project.money";
+import {
+  computeForecastPnlPreview,
+  DEFAULT_CURRENCY,
+  formatPercentTwoDecimals,
+  formatProjectMoney,
+} from "../utils/project.money";
 
 const FinanceStatCard = ({
   label,
@@ -73,6 +78,25 @@ const FinanceStatCard = ({
 
 const toneOfRaw = (raw: string | null): string => getPnlToneClass(vndStringToBillion(raw));
 
+const toneOfForecast = (raw: string | number | null): string => {
+  if (raw === null) return "text-muted-foreground";
+  const num = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isFinite(num) || num === 0) return "text-muted-foreground";
+  return num < 0 ? "text-destructive" : "text-success";
+};
+
+const formatForecastText = (
+  raw: string | number | null,
+  currency: string,
+  t: ReturnType<typeof useTranslations<"projects.financeSummary">>,
+): string => {
+  if (raw === null) return t("noForecast");
+  const num = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isFinite(num)) return t("noForecast");
+  if (num === 0) return t("breakEven");
+  return formatProjectMoney(num, currency, { signed: true }) ?? t("noForecast");
+};
+
 const SnapshotFigure = ({
   label,
   value,
@@ -112,7 +136,7 @@ const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
           value={
             item.budgetUsagePercent === null
               ? t("usageUnknown")
-              : `${formatDecimal(item.budgetUsagePercent)}%`
+              : `${formatPercentTwoDecimals(item.budgetUsagePercent)}%`
           }
         />
         <SnapshotFigure
@@ -122,10 +146,8 @@ const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
         />
         <SnapshotFigure
           label={t("forecastPnl")}
-          value={item.forecastPnL === null ? t("noForecast") : money(item.forecastPnL, true)}
-          className={
-            item.forecastPnL === null ? "text-muted-foreground" : toneOfRaw(item.forecastPnL)
-          }
+          value={formatForecastText(item.forecastPnL, item.currency, t)}
+          className={toneOfForecast(item.forecastPnL)}
         />
         <SnapshotFigure label={t("currency")} value={item.currency} />
       </dl>
@@ -183,6 +205,16 @@ const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
     resolver: zodResolver(financeSchema),
     defaultValues: FINANCE_FORM_DEFAULTS,
   });
+
+  const [watchedRevenue, watchedActual, watchedRemaining] = useWatch({
+    control: form.control,
+    name: ["contractRevenue", "actualCostCumulative", "estimatedRemainingCost"],
+  });
+  const forecastPreview = computeForecastPnlPreview(
+    watchedRevenue ?? "",
+    watchedActual ?? "",
+    watchedRemaining ?? "",
+  );
 
   useEffect(() => {
     if (latest.isSuccess) {
@@ -248,12 +280,17 @@ const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
                   required
                 />
                 <MoneyField<FinanceFormValues>
-                  name="forecastPnL"
-                  label={t("forecast")}
-                  allowNegative
+                  name="estimatedRemainingCost"
+                  label={t("estimatedRemainingCost")}
                   currency={DEFAULT_CURRENCY}
-                  helperText={t("forecastHint")}
+                  helperText={t("estimatedRemainingCostHint")}
                 />
+              </div>
+              <div className="bg-muted/40 flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm">
+                <span className="text-muted-foreground font-medium">{t("forecastPreview")}</span>
+                <span className={cn("font-semibold tabular-nums", toneOfForecast(forecastPreview))}>
+                  {formatForecastText(forecastPreview, DEFAULT_CURRENCY, t)}
+                </span>
               </div>
               <TextareaField<FinanceFormValues> name="notes" label={t("notes")} rows={3} />
               <AppButton type="submit" loading={isPending}>
@@ -288,7 +325,7 @@ export const ProjectFinanceTab = ({
       {finance === null ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <FinanceStatCard
             label={t("contractRevenue")}
             value={money(finance.contractRevenue)}
@@ -303,7 +340,7 @@ export const ProjectFinanceTab = ({
                 percent:
                   finance.budgetUsagePercent === null
                     ? t("usageUnknown")
-                    : `${formatDecimal(finance.budgetUsagePercent)}%`,
+                    : `${formatPercentTwoDecimals(finance.budgetUsagePercent)}%`,
               }),
               Boolean(isVnd && figures.costPerManMonthMillion !== null) &&
                 t("costPerManMonth", { value: formatDecimal(figures.costPerManMonthMillion) }),
@@ -331,12 +368,21 @@ export const ProjectFinanceTab = ({
             notes={[
               t("margin", {
                 value:
-                  figures.marginPercent === null ? EM_DASH : formatDecimal(figures.marginPercent),
+                  figures.marginPercent === null
+                    ? t("marginUnknown")
+                    : `${formatPercentTwoDecimals(figures.marginPercent)}%`,
               }),
-              t("pnlForecast", {
-                value:
-                  finance.forecastPnL === null ? t("noForecast") : money(finance.forecastPnL, true),
-              }),
+            ]}
+          />
+          <FinanceStatCard
+            isHero
+            label={t("forecastPnl")}
+            value={formatForecastText(finance.forecastPnL, currency, t)}
+            valueClassName={toneOfForecast(finance.forecastPnL)}
+            notes={[
+              finance.estimatedRemainingCost !== null
+                ? `${t("estimatedRemainingCost")}: ${money(finance.estimatedRemainingCost)}`
+                : t("noForecast"),
             ]}
           />
         </div>

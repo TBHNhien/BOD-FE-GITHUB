@@ -177,13 +177,13 @@ export const financeSchema = z
     contractRevenue: z.string().trim().min(1, "Vui lòng nhập doanh thu hợp đồng."),
     budgetCost: z.string().trim().min(1, "Vui lòng nhập chi phí dự toán."),
     actualCostCumulative: z.string().trim().min(1, "Vui lòng nhập chi phí thực tế lũy kế."),
-    forecastPnL: z.string().trim(),
+    estimatedRemainingCost: z.string().trim(),
     notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
   })
   .superRefine((values, ctx) => {
     const fields = [
       ...REQUIRED_MONEY_FIELDS.map((name) => ({ name, allowNegative: false })),
-      { name: "forecastPnL" as const, allowNegative: true },
+      { name: "estimatedRemainingCost" as const, allowNegative: false },
     ];
     for (const { name, allowNegative } of fields) {
       const input = values[name];
@@ -200,29 +200,30 @@ export const FINANCE_FORM_DEFAULTS: FinanceFormValues = {
   contractRevenue: "",
   budgetCost: "",
   actualCostCumulative: "",
-  forecastPnL: "",
+  estimatedRemainingCost: "",
   notes: "",
 };
 
-/** Điền sẵn từ snapshot mới nhất; ghi chú luôn để trống cho lần ghi mới. */
+/** Điền sẵn từ snapshot mới nhất; bản ghi cũ thiếu estimatedRemainingCost vẫn giữ ô trống. */
 export const toFinanceFormValues = (latest: LatestFinanceSummary | null): FinanceFormValues => {
   if (!latest) return FINANCE_FORM_DEFAULTS;
   return {
     contractRevenue: apiMoneyToInput(latest.contractRevenue),
     budgetCost: apiMoneyToInput(latest.budgetCost),
     actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
-    forecastPnL: apiMoneyToInput(latest.forecastPnL),
+    estimatedRemainingCost: apiMoneyToInput(latest.estimatedRemainingCost),
     notes: "",
   };
 };
 
-const toApiMoney = (input: string): string => inputMoneyToApi(input) ?? "0";
+const toApiNumber = (input: string): number => Number(inputMoneyToApi(input) ?? "0");
 
 export const toFinanceWrite = (values: FinanceFormValues): ProjectFinanceWritePayload => ({
-  contractRevenue: toApiMoney(values.contractRevenue),
-  budgetCost: toApiMoney(values.budgetCost),
-  actualCostCumulative: toApiMoney(values.actualCostCumulative),
-  forecastPnL: values.forecastPnL.length > 0 ? toApiMoney(values.forecastPnL) : null,
+  contractRevenue: toApiNumber(values.contractRevenue),
+  budgetCost: toApiNumber(values.budgetCost),
+  actualCostCumulative: toApiNumber(values.actualCostCumulative),
+  estimatedRemainingCost:
+    values.estimatedRemainingCost.length > 0 ? toApiNumber(values.estimatedRemainingCost) : null,
   notes: emptyToNull(values.notes),
 });
 

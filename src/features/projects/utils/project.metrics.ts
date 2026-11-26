@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { COST_BURN_TOLERANCE_PERCENT, PROJECT_LIFECYCLE } from "../constants/project.constants";
 import type { LatestFinanceSummary, ProjectListItem } from "../types/project.type";
 import { todayInBusinessZone } from "@/shared/utils/date.utils";
-import { vndRatioPercent, vndStringToBillion } from "@/shared/utils/vnd-money";
+import { vndStringToBillion } from "@/shared/utils/vnd-money";
 
 export const EM_DASH = "—";
 
@@ -32,6 +32,17 @@ const acceptanceDateOf = (
   project: Pick<ProjectListItem, "plannedAcceptanceDate" | "plannedEndDate">,
 ): string => project.plannedAcceptanceDate || project.plannedEndDate || "";
 
+const calcPlannedMarginPercent = (
+  plannedPnL: string | undefined,
+  contractRevenue: string | undefined,
+): number | null => {
+  if (!plannedPnL || !contractRevenue) return null;
+  const rev = Number(contractRevenue);
+  const pnl = Number(plannedPnL);
+  if (!Number.isFinite(rev) || !Number.isFinite(pnl) || rev === 0) return null;
+  return Math.round((pnl / rev) * 10000) / 100;
+};
+
 export const readProjectFigures = (
   project: Pick<
     ProjectListItem,
@@ -49,10 +60,7 @@ export const readProjectFigures = (
   const actualBillion = vndStringToBillion(finance?.actualCostCumulative);
   const plannedPnlBillion = vndStringToBillion(finance?.plannedPnL);
   const forecastPnlBillion = vndStringToBillion(finance?.forecastPnL);
-  const marginPercent =
-    finance && revenueBillion !== null && revenueBillion > 0
-      ? vndRatioPercent(finance.plannedPnL, finance.contractRevenue)
-      : null;
+  const marginPercent = calcPlannedMarginPercent(finance?.plannedPnL, finance?.contractRevenue);
   const budgetUsagePercent = finance?.budgetUsagePercent ?? null;
   const durationMonths = getDurationMonths(project.startDate, acceptanceDateOf(project));
   const costPerManMonthMillion =

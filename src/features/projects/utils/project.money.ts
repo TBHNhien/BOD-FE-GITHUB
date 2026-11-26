@@ -57,12 +57,13 @@ const foreignFormatter = (currency: string) => {
 
 /** Hiển thị tiền theo loại tiền của snapshot. VND rút gọn thành tỷ; loại khác giữ nguyên đơn vị. */
 export const formatProjectMoney = (
-  raw: string | null | undefined,
+  raw: string | number | null | undefined,
   currency: string,
   options: { signed?: boolean } = {},
 ): string | null => {
-  if (raw === null || raw === undefined || raw.trim().length === 0) return null;
-  const value = Number(raw);
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "string" && raw.trim().length === 0) return null;
+  const value = typeof raw === "number" ? raw : Number(raw);
   if (!Number.isFinite(value)) return null;
   if (isVndCurrency(currency)) {
     return `${signOf(value, Boolean(options.signed))}${formatVndAmount(Math.abs(value))}`;
@@ -70,3 +71,21 @@ export const formatProjectMoney = (
   const formatted = foreignFormatter(currency).format(value);
   return options.signed && value > 0 ? `+${formatted}` : formatted;
 };
+
+/** Tính xem trước PnL dự báo từ 3 ô nhập tiền: `revenue - actual - remaining`. Trả `null` nếu thiếu ước tính. */
+export const computeForecastPnlPreview = (
+  contractRevenue: string,
+  actualCostCumulative: string,
+  estimatedRemainingCost: string,
+): number | null => {
+  if (estimatedRemainingCost.trim().length === 0) return null;
+  const rev = Number(inputMoneyToApi(contractRevenue));
+  const actual = Number(inputMoneyToApi(actualCostCumulative));
+  const remaining = Number(inputMoneyToApi(estimatedRemainingCost));
+  if (!Number.isFinite(rev) || !Number.isFinite(actual) || !Number.isFinite(remaining)) {
+    return null;
+  }
+  return Math.round((rev - actual - remaining) * 100) / 100;
+};
+
+export const formatPercentTwoDecimals = (value: number): string => vndAmountFormatter.format(value);
