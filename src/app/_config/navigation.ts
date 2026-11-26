@@ -64,6 +64,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "industries",
     iconName: "layers",
     policies: ["Industry.ReadAll"],
+    hidden: true,
   },
   {
     key: "ai",
@@ -71,6 +72,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "ai",
     iconName: "bot",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.AI_AGENT), "AiAgent.ReadAll"),
+    hidden: true,
   },
   {
     key: "partners",
@@ -78,6 +80,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "partners",
     iconName: "handshake",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
+    hidden: true,
   },
   {
     // Gộp Phân quyền + Tài khoản; mặc định vào `/roles`.
