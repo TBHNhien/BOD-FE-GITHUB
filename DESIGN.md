@@ -184,6 +184,7 @@ Mebisoft keeps that geometry and refuses the illustration's coral gradient. The 
 - **Three styles, one height per zone.** Prominent: filled Emerald Jade `#0c8253`, `font-semibold`, white label — one per header ("Tạo dự án"). Bordered: hairline plus canvas fill, `font-medium` ("Xuất báo cáo", Back, Clear). Plain: no chrome, for text actions inside a popover. Icon-only controls (bell, row `…`, sidebar edge) are circles of the neighboring height.
 - **Optical end cap.** At `36px`, horizontal padding is `16px` (`px-4`), with `8px` (`gap-2`) between icon and label. `10px` padding lets the curve eat the label. The label uses `leading-none` inside one `inline-flex items-center` cluster, so the icon shares the letter center instead of a `20px` line box that lifts Vietnamese diacritics above the symbol. Compact pagination is `32px` (`h-8`, `px-3.5`, `text-xs`). Drawer footers and the full-width login submit step up to `40px` (`h-10`, `px-5`). No other height.
 - **Segmented controls** (Bảng | Kanban, Tháng | Quý | Năm) use a `36px` capsule track and capsule segments. They are not a row of rounded rectangles.
+- **Mobile Header Actions (`<640px`):** Inside `<Page actions={...}>`, action buttons stack **one full-width capsule per row** (`flex-col gap-2.5 [&>button]:w-full`) on narrow mobile viewports (e.g., `375px`) and collapse back to an inline row (`sm:flex-row sm:[&>button]:w-auto`) from `640px` upward.
 
 ### Inputs / Fields & Filter Drawers
 

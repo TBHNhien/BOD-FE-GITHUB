@@ -50,7 +50,7 @@ export const Page = ({ title, subtitle, breadcrumb, actions, children }: PagePro
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>a]:w-full sm:[&>a]:w-auto [&>button]:w-full sm:[&>button]:w-auto">
         {actions}
         <NotificationBell className="hidden lg:block" />
       </div>
