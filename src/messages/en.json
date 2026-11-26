@@ -581,6 +581,117 @@
       "addIndustry": "Add industry",
       "industriesNoPermission": "Your account cannot read the industry catalog; linked industries are kept.",
       "industriesLoadError": "Could not load the industry catalog."
+    },
+    "detailTabs": {
+      "info": "Information",
+      "ai": "AI"
+    },
+    "ai": {
+      "kpi": {
+        "activeModels": "Active AI",
+        "activeOf": "{active} / {total} linked models",
+        "requests": "Total requests",
+        "errors": "{count} errors",
+        "tokens": "Total tokens",
+        "tokensHint": "Input {input} · Cached {cached} · Output {output}",
+        "cost": "Total cost",
+        "noCost": "No cost in this period"
+      },
+      "statusLabels": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "DEPRECATED": "Deprecated"
+      },
+      "models": {
+        "title": "Linked AI models",
+        "description": "AI configurations used by this product and reference prices per 1 million tokens.",
+        "add": "Add AI",
+        "empty": "This product has no AI model linked yet.",
+        "pricing": "Input / output price: {value} (per 1 million tokens)",
+        "noPricing": "No pricing configured",
+        "calls": "{count} calls",
+        "createdSuccess": "AI model added to the product.",
+        "updatedSuccess": "AI model updated.",
+        "deletedSuccess": "AI model removed from the product."
+      },
+      "usage": {
+        "title": "Usage log",
+        "description": "Figures by day and task. Leave cost empty to let the system estimate it from the model pricing.",
+        "add": "Log usage",
+        "empty": "No usage data matches this filter.",
+        "createdSuccess": "Usage data recorded.",
+        "updatedSuccess": "Usage data updated.",
+        "deletedSuccess": "Usage row deleted.",
+        "columns": {
+          "date": "Date",
+          "model": "AI model",
+          "task": "Task",
+          "requests": "Calls",
+          "tokens": "Tokens",
+          "cost": "Cost",
+          "errorsSuffix": "errors"
+        }
+      },
+      "filters": {
+        "model": "AI model",
+        "allModels": "All AI models",
+        "from": "From date",
+        "to": "To date",
+        "search": "Search task, model, notes...",
+        "title": "AI usage filters",
+        "description": "Applies to KPIs, the model list and the usage log"
+      },
+      "modelForm": {
+        "createTitle": "Add AI model",
+        "editTitle": "Edit AI model",
+        "createDescription": "Declare an AI used in this product.",
+        "editDescription": "Update the configuration and reference prices.",
+        "fields": {
+          "name": "Display name",
+          "provider": "Provider",
+          "modelName": "Technical model code",
+          "externalKey": "Internal link key",
+          "status": "Status",
+          "currency": "Currency",
+          "inputPrice": "Input price / 1 million tokens",
+          "outputPrice": "Output price / 1 million tokens",
+          "description": "Description"
+        },
+        "hints": {
+          "name": "e.g. GPT-4o Customer Chatbot",
+          "provider": "e.g. OpenAI, Google, Anthropic",
+          "modelName": "e.g. gpt-4o",
+          "externalKey": "Leave empty if not synced with an internal AI system.",
+          "price": "Leave empty if no reference price is set.",
+          "description": "Purpose of this AI in the product."
+        }
+      },
+      "usageForm": {
+        "createTitle": "Log usage data",
+        "editTitle": "Edit usage data",
+        "createDescription": "Each row is 1 AI model, 1 day and 1 task.",
+        "editDescription": "Update the recorded figures.",
+        "fields": {
+          "model": "AI model",
+          "date": "Recorded date",
+          "task": "Task name",
+          "requests": "Calls",
+          "errors": "Errors",
+          "inputTokens": "Input tokens",
+          "cachedTokens": "Cached input tokens",
+          "outputTokens": "Output tokens",
+          "cost": "Cost",
+          "notes": "Notes"
+        },
+        "hints": {
+          "modelPlaceholder": "Select an AI model",
+          "task": "e.g. chat_support, ocr_invoice",
+          "cost": "Leave empty to calculate from the model pricing.",
+          "costEstimate": "Estimated automatically: {value}. Leave this empty to use the estimate.",
+          "currency": "Currency from the AI model: {currency}",
+          "notes": "Optional notes"
+        }
+      }
     }
   },
   "ai": {

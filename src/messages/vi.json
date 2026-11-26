@@ -581,6 +581,117 @@
       "addIndustry": "Thêm lĩnh vực",
       "industriesNoPermission": "Tài khoản chưa có quyền xem danh mục lĩnh vực; vẫn giữ các lĩnh vực đang gắn.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực."
+    },
+    "detailTabs": {
+      "info": "Thông tin",
+      "ai": "AI"
+    },
+    "ai": {
+      "kpi": {
+        "activeModels": "AI đang hoạt động",
+        "activeOf": "{active} / {total} model đã gắn",
+        "requests": "Tổng lượt gọi",
+        "errors": "{count} lượt lỗi",
+        "tokens": "Tổng token",
+        "tokensHint": "Input {input} · Cached {cached} · Output {output}",
+        "cost": "Tổng chi phí",
+        "noCost": "Chưa có chi phí trong kỳ"
+      },
+      "statusLabels": {
+        "ACTIVE": "Đang hoạt động",
+        "INACTIVE": "Tạm ngưng",
+        "DEPRECATED": "Ngừng hỗ trợ"
+      },
+      "models": {
+        "title": "AI model đã gắn",
+        "description": "Cấu hình AI sử dụng cho sản phẩm và đơn giá tham chiếu trên 1 triệu token.",
+        "add": "Thêm AI",
+        "empty": "Sản phẩm chưa gắn AI model nào.",
+        "pricing": "Đơn giá input / output: {value} (trên 1 triệu token)",
+        "noPricing": "Chưa cấu hình đơn giá",
+        "calls": "{count} lượt gọi",
+        "createdSuccess": "Đã thêm AI model cho sản phẩm.",
+        "updatedSuccess": "Đã cập nhật AI model.",
+        "deletedSuccess": "Đã gỡ AI model khỏi sản phẩm."
+      },
+      "usage": {
+        "title": "Nhật ký tiêu thụ",
+        "description": "Số liệu theo ngày và tác vụ. Để trống chi phí để hệ thống tự ước tính theo đơn giá model.",
+        "add": "Nhập số liệu",
+        "empty": "Chưa có dữ liệu tiêu thụ trong bộ lọc này.",
+        "createdSuccess": "Đã ghi nhận số liệu tiêu thụ.",
+        "updatedSuccess": "Đã cập nhật số liệu tiêu thụ.",
+        "deletedSuccess": "Đã xóa dòng tiêu thụ.",
+        "columns": {
+          "date": "Ngày",
+          "model": "AI model",
+          "task": "Tác vụ",
+          "requests": "Lượt gọi",
+          "tokens": "Token",
+          "cost": "Chi phí",
+          "errorsSuffix": "lỗi"
+        }
+      },
+      "filters": {
+        "model": "AI model",
+        "allModels": "Tất cả AI model",
+        "from": "Từ ngày",
+        "to": "Đến ngày",
+        "search": "Tìm tác vụ, model, ghi chú...",
+        "title": "Bộ lọc tiêu thụ AI",
+        "description": "Áp dụng cho KPI, danh sách model và nhật ký tiêu thụ"
+      },
+      "modelForm": {
+        "createTitle": "Thêm AI model",
+        "editTitle": "Sửa AI model",
+        "createDescription": "Khai báo AI được sử dụng trong sản phẩm này.",
+        "editDescription": "Cập nhật cấu hình và đơn giá tham chiếu.",
+        "fields": {
+          "name": "Tên hiển thị",
+          "provider": "Nhà cung cấp",
+          "modelName": "Mã model kỹ thuật",
+          "externalKey": "Mã liên kết nội bộ",
+          "status": "Trạng thái",
+          "currency": "Tiền tệ",
+          "inputPrice": "Đơn giá input / 1 triệu token",
+          "outputPrice": "Đơn giá output / 1 triệu token",
+          "description": "Mô tả"
+        },
+        "hints": {
+          "name": "VD: GPT-4o Chatbot CSKH",
+          "provider": "VD: OpenAI, Google, Anthropic",
+          "modelName": "VD: gpt-4o",
+          "externalKey": "Để trống nếu chưa đồng bộ với hệ thống AI nội bộ.",
+          "price": "Để trống nếu chưa có đơn giá tham chiếu.",
+          "description": "Mục đích sử dụng AI này trong sản phẩm."
+        }
+      },
+      "usageForm": {
+        "createTitle": "Nhập số liệu tiêu thụ",
+        "editTitle": "Sửa số liệu tiêu thụ",
+        "createDescription": "Mỗi dòng là 1 AI model trong 1 ngày và 1 tác vụ.",
+        "editDescription": "Cập nhật số liệu đã ghi nhận.",
+        "fields": {
+          "model": "AI model",
+          "date": "Ngày ghi nhận",
+          "task": "Tên tác vụ",
+          "requests": "Lượt gọi",
+          "errors": "Lượt lỗi",
+          "inputTokens": "Input token",
+          "cachedTokens": "Cached input token",
+          "outputTokens": "Output token",
+          "cost": "Chi phí",
+          "notes": "Ghi chú"
+        },
+        "hints": {
+          "modelPlaceholder": "Chọn AI model",
+          "task": "VD: chat_support, ocr_hoa_don",
+          "cost": "Để trống để tự tính theo đơn giá của model.",
+          "costEstimate": "Tự động ước tính: {value}. Để trống ô này để dùng giá trị ước tính.",
+          "currency": "Tiền tệ lấy theo AI model: {currency}",
+          "notes": "Ghi chú thêm (không bắt buộc)"
+        }
+      }
     }
   },
   "ai": {

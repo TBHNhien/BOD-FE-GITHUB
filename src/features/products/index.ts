@@ -12,3 +12,10 @@ export type {
   ProductOwnerOption,
   ProductOwnerOptionsResult,
 } from "./types/product.type";
+export type {
+  ProductAiModel,
+  ProductAiModelStatus,
+  ProductAiModelWritePayload,
+  ProductAiUsage,
+  ProductAiUsageWritePayload,
+} from "./types/product-ai.type";
