@@ -631,7 +631,17 @@
         "tileCostHint": "{requests} lượt gọi · {rate} thành công",
         "insightCostNoRevenue": "Phát sinh chi phí AI nhưng chưa có doanh thu trong kỳ",
         "insightErrors": "Có lượt gọi AI lỗi trong kỳ, kiểm tra tab AI",
-        "insightNotOperating": "Đang hoạt động nhưng chưa có dự án và AI model"
+        "insightNotOperating": "Đang hoạt động nhưng chưa có dự án và AI model",
+        "projectsInPeriod": "{count} dự án trong kỳ",
+        "callsCount": "{count} lượt gọi",
+        "tileCalls": "Lượt gọi",
+        "tileSuccess": "Thành công",
+        "tileErrors": "Lỗi",
+        "tokenShareLabel": "{share}% tổng token danh mục",
+        "tokenBreakdown": "In {input} · Cache {cached} · Out {output}",
+        "ownerLabel": "Chủ sở hữu: {owner}",
+        "industriesLabel": "Lĩnh vực",
+        "viewDetail": "Xem chi tiết"
       },
       "preview": {
         "description": "Tóm tắt trong {period}",
