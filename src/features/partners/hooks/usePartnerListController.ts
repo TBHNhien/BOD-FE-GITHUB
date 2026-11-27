@@ -1,15 +1,12 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
-import { buildPartnerColumns } from "../configs/partner.columns";
-import type { PartnerSortBy } from "../constants/partner.constants";
+import type { PartnerSortBy, SortDirection } from "../constants/partner.constants";
 import { partnerKeys, partnerQueries } from "../queries/partner.queries";
 import { deletePartner } from "../services/partner.service";
 import { usePartnerUiStore } from "../stores/usePartnerUiStore";
@@ -28,21 +25,20 @@ const positiveId = (raw: string): number | undefined => {
   return Number.isInteger(value) && value > 0 ? value : undefined;
 };
 
-/** Cột chữ mặc định sắp A→Z; cột ngày mặc định mới nhất trước. */
-const INITIAL_DIRECTION: Record<PartnerSortBy, "asc" | "desc"> = {
-  name: "asc",
-  code: "asc",
-  createdAt: "desc",
-  updatedAt: "desc",
-};
+export const PARTNER_SORT_PRESETS = [
+  { id: "updatedDesc", sortBy: "updatedAt", sortDir: "desc" },
+  { id: "updatedAsc", sortBy: "updatedAt", sortDir: "asc" },
+  { id: "nameAsc", sortBy: "name", sortDir: "asc" },
+  { id: "nameDesc", sortBy: "name", sortDir: "desc" },
+] as const satisfies readonly {
+  id: string;
+  sortBy: PartnerSortBy;
+  sortDir: SortDirection;
+}[];
 
 export const usePartnerListController = () => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
-  const tFields = useTranslations("partners.fields");
-  const tTypes = useTranslations("partners.types");
-  const tStatus = useTranslations("partners.status");
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
@@ -97,15 +93,18 @@ export const usePartnerListController = () => {
     void setParams({ ...EMPTY_DRAFT, page: 1 });
   }, [setParams]);
 
-  const toggleSort = useCallback(
-    (field: PartnerSortBy) => {
-      const nextDir =
-        params.sortBy === field
-          ? ({ asc: "desc", desc: "asc" } as const)[params.sortDir]
-          : INITIAL_DIRECTION[field];
-      void setParams({ sortBy: field, sortDir: nextDir, page: 1 });
+  const activeSortId =
+    PARTNER_SORT_PRESETS.find(
+      (preset) => preset.sortBy === params.sortBy && preset.sortDir === params.sortDir,
+    )?.id ?? "";
+
+  const handleSortChange = useCallback(
+    (id: string) => {
+      const preset = PARTNER_SORT_PRESETS.find((item) => item.id === id);
+      if (!preset) return;
+      void setParams({ sortBy: preset.sortBy, sortDir: preset.sortDir, page: 1 });
     },
-    [params.sortBy, params.sortDir, setParams],
+    [setParams],
   );
 
   const handleRequestDelete = useCallback(
@@ -125,39 +124,14 @@ export const usePartnerListController = () => {
   const canUpdate = can("Partner.Update");
   const canDelete = can("Partner.Delete");
 
-  const columns = useMemo(
-    () =>
-      buildPartnerColumns({
-        tFields: (key) => tFields(key),
-        tType: (value) => tTypes(value),
-        tStatus: (value) => tStatus(value),
-        sort: { by: params.sortBy, dir: params.sortDir, onToggle: toggleSort },
-        canUpdate,
-        canDelete,
-        onEdit: (record) => router.push(PATHS.PARTNERS.DETAIL(record.id)),
-        onDelete: handleRequestDelete,
-      }),
-    [
-      canDelete,
-      canUpdate,
-      handleRequestDelete,
-      params.sortBy,
-      params.sortDir,
-      router,
-      tFields,
-      tStatus,
-      tTypes,
-      toggleSort,
-    ],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items: query.data?.items ?? [],
-    columns,
+    activeSortId,
+    handleSortChange,
     canUpdate,
     canDelete,
     isFilterDrawerOpen,

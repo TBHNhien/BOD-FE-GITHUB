@@ -1,11 +1,13 @@
 import type { StatusTone } from "@/shared/components";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   PRODUCT_PRICING_MODEL_PRESETS,
   PRODUCT_STATUS_PRESETS,
   type KnownPricingModel,
   type KnownProductStatus,
 } from "../constants/product.constants";
+import type { ProductAnalyticsItem } from "../types/product-analytics.type";
+import { formatAiMoney } from "./product-ai.format";
 
 export const CHART_PALETTE = [
   "var(--chart-1)",
@@ -58,4 +60,53 @@ export const parsePositiveId = (raw: string): number | undefined => {
   const trimmed = raw.trim();
   if (!/^[1-9]\d*$/.test(trimmed)) return undefined;
   return Number(trimmed);
+};
+
+export const ANALYTICS_METRIC_MODES = ["revenue", "tokens", "cost"] as const;
+
+export type AnalyticsMetricMode = (typeof ANALYTICS_METRIC_MODES)[number];
+
+export const getAnalyticsMetricValue = (
+  item: ProductAnalyticsItem,
+  mode: AnalyticsMetricMode,
+  hasUsdCost: boolean,
+): number => {
+  if (mode === "revenue") return item.contractRevenue;
+  if (mode === "tokens") return item.totalTokens;
+  return hasUsdCost ? item.aiCostUsd : item.aiCostVnd;
+};
+
+export const formatAnalyticsPrimaryMetric = (
+  item: ProductAnalyticsItem,
+  mode: AnalyticsMetricMode,
+): string => {
+  if (mode === "revenue") return formatVndCurrency(item.contractRevenue);
+  if (mode === "tokens") return formatCompactTokens(item.totalTokens);
+  if (item.aiCostsByCurrency.length > 0) {
+    return item.aiCostsByCurrency
+      .map((entry) => formatAiMoney(entry.amount, entry.currency))
+      .join(" · ");
+  }
+  return formatAiMoney(item.aiCostUsd, "USD");
+};
+
+export const formatSuccessRate = (rate: number | null): string =>
+  rate === null ? "—" : `${formatDecimal(rate)}%`;
+
+export type AnalyticsInsightKey = "insightCostNoRevenue" | "insightErrors" | "insightNotOperating";
+
+export const resolveAnalyticsInsight = (
+  item: ProductAnalyticsItem,
+  isActive: boolean,
+): AnalyticsInsightKey | null => {
+  const hasAiSpend =
+    item.aiCostUsd > 0 ||
+    item.aiCostVnd > 0 ||
+    item.aiCostsByCurrency.some((entry) => entry.amount > 0);
+  if (hasAiSpend && item.contractRevenue === 0) return "insightCostNoRevenue";
+  if (item.aiErrors > 0) return "insightErrors";
+  if (isActive && item.totalLinkedProjects === 0 && item.activeAiModelCount === 0) {
+    return "insightNotOperating";
+  }
+  return null;
 };

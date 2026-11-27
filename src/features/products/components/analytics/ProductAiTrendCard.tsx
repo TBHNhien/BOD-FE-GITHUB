@@ -36,12 +36,11 @@ export const ProductAiTrendCard = ({ trend }: ProductAiTrendCardProps) => {
   const [metric, setMetric] = useState<TrendMetric>("tokens");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const productMeta = new Map<number, { code: string; name: string; color: string }>();
+  const productMeta = new Map<number, { name: string; color: string }>();
   for (const point of trend) {
     for (const item of point.byProduct) {
       if (!productMeta.has(item.productId)) {
         productMeta.set(item.productId, {
-          code: item.productCode,
           name: item.productName,
           color: getChartColor(productMeta.size),
         });
@@ -116,7 +115,6 @@ export const ProductAiTrendCard = ({ trend }: ProductAiTrendCardProps) => {
                     style={{ backgroundColor: meta.color }}
                   />
                   <span className="text-foreground font-medium">{meta.name}</span>
-                  <span className="text-muted-foreground font-mono">({meta.code})</span>
                 </div>
               ))}
             </div>
@@ -154,7 +152,7 @@ export const ProductAiTrendCard = ({ trend }: ProductAiTrendCardProps) => {
                                 productMeta.get(entry.productId)?.color ?? "var(--chart-1)",
                             }}
                           />
-                          <span className="font-mono">{entry.productCode}</span>
+                          <span>{entry.productName}</span>
                         </span>
                         <span className="font-medium">
                           {metric === "tokens"

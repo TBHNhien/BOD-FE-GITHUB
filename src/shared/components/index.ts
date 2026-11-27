@@ -29,6 +29,13 @@ export {
   type RowActionsMenuProps,
 } from "./data-display/RowActionsMenu";
 export { FormDrawer, type FormDrawerProps } from "./data-display/FormDrawer";
+export { DetailSheet, type DetailSheetProps } from "./data-display/DetailSheet";
+export {
+  RecordPreviewSheet,
+  type RecordPreviewField,
+  type RecordPreviewSheetProps,
+  type RecordPreviewView,
+} from "./data-display/RecordPreviewSheet";
 export { SectionTabs, type SectionTabItem } from "./layout/SectionTabs";
 export { AccessSectionPage } from "./layout/AccessSectionPage";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";

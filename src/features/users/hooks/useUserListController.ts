@@ -11,7 +11,6 @@ import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm, type RowActionItem } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { buildUserColumns } from "../configs/user.columns";
 import { isSystemUserId, toUserStatusParam } from "../constants/user.constants";
 import { userKeys, userQueries } from "../queries/user.queries";
 import { deleteUser, getUserById, updateUser } from "../services/user.service";
@@ -31,6 +30,9 @@ export const useUserListController = () => {
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
   const [draftRoleId, setDraftRoleId] = useState("");
+  const [previewRecord, setPreviewRecord] = useState<UserListItem | null>(null);
+  const openPreview = useCallback((record: UserListItem) => setPreviewRecord(record), []);
+  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   const canReadRoles = can("Role.ReadAll");
   const canUpdate = can("User.Update");
@@ -174,25 +176,17 @@ export const useUserListController = () => {
     [t],
   );
 
-  const columns = useMemo(
-    () =>
-      buildUserColumns({
-        tFields: (key) => t(`fields.${key}`),
-        statusLabel,
-        rowActions,
-      }),
-    [rowActions, statusLabel, t],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items: query.data?.items ?? [],
-    columns,
     rowActions,
     statusLabel,
+    previewRecord,
+    openPreview,
+    closePreview,
     roleOptions,
     canReadRoles,
     openCreate,

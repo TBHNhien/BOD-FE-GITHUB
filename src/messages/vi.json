@@ -621,7 +621,26 @@
         "tooltipRevenue": "Doanh thu: {value}",
         "tooltipTokens": "Token: {total} ({share}%)",
         "tooltipProviders": "Nhà cung cấp: {list}",
-        "clickToOpen": "Bấm để xem chi tiết"
+        "clickToOpen": "Bấm để xem nhanh",
+        "sortBy": "Sắp xếp theo",
+        "revenueShare": "{share}% doanh thu danh mục",
+        "revenueAllTime": "Lũy kế {value}",
+        "tileProjects": "Dự án kỳ này",
+        "tileProjectsTotal": "{total} tổng cộng",
+        "tileTokensShare": "{share}% danh mục",
+        "tileCostHint": "{requests} lượt gọi · {rate} thành công",
+        "insightCostNoRevenue": "Phát sinh chi phí AI nhưng chưa có doanh thu trong kỳ",
+        "insightErrors": "Có lượt gọi AI lỗi trong kỳ, kiểm tra tab AI",
+        "insightNotOperating": "Đang hoạt động nhưng chưa có dự án và AI model"
+      },
+      "preview": {
+        "description": "Tóm tắt trong {period}",
+        "openDetail": "Mở chi tiết sản phẩm",
+        "trendTitle": "Tiêu thụ AI theo tháng",
+        "trendSubtitle": "Token của sản phẩm trong từng tháng của kỳ đã chọn",
+        "trendEmpty": "Chưa có lượt gọi AI trong kỳ này.",
+        "barTokens": "Token: {value}",
+        "industries": "Lĩnh vực"
       },
       "trend": {
         "title": "Xu hướng tiêu thụ AI theo Sản phẩm",
@@ -1114,6 +1133,13 @@
       "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
       "emptyEditing": "Chưa gắn đối tác nào. Tìm và thêm đối tác bên dưới.",
       "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết."
+    },
+    "sort": {
+      "label": "Sắp xếp",
+      "updatedDesc": "Cập nhật gần nhất",
+      "updatedAsc": "Cập nhật cũ nhất",
+      "nameAsc": "Tên A → Z",
+      "nameDesc": "Tên Z → A"
     },
     "searchPlaceholder": "Tìm theo mã, tên đối tác, sản phẩm hoặc dự án...",
     "usage": {

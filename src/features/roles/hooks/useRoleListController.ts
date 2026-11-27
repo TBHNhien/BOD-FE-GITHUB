@@ -9,7 +9,6 @@ import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm, type RowActionItem } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { buildRoleColumns } from "../configs/role.columns";
 import { isSystemRoleCode, toIsActiveParam } from "../constants/role.constants";
 import { roleKeys, roleQueries } from "../queries/role.queries";
 import { deleteRole, updateRole } from "../services/role.service";
@@ -27,6 +26,9 @@ export const useRoleListController = () => {
 
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
+  const [previewRecord, setPreviewRecord] = useState<RoleListItem | null>(null);
+  const openPreview = useCallback((record: RoleListItem) => setPreviewRecord(record), []);
+  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   const queryParams = useMemo(
     () => ({
@@ -133,25 +135,16 @@ export const useRoleListController = () => {
     [t],
   );
 
-  const columns = useMemo(
-    () =>
-      buildRoleColumns({
-        tFields: (key) => t(`fields.${key}`),
-        statusLabel,
-        localeName,
-        rowActions,
-      }),
-    [localeName, rowActions, statusLabel, t],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items: query.data?.items ?? [],
-    columns,
     rowActions,
+    previewRecord,
+    openPreview,
+    closePreview,
     statusLabel,
     localeName,
     openCreate,

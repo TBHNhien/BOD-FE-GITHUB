@@ -15,15 +15,16 @@ interface PartnerCardListProps {
   items: PartnerListItem[];
   canUpdate: boolean;
   canDelete: boolean;
+  onPreview: (partner: PartnerListItem) => void;
   onOpenDetail: (partner: PartnerListItem) => void;
   onDelete: (partner: PartnerListItem) => void;
 }
 
-/** Danh sách thẻ xếp dọc chỉ dành cho mobile (< 768px). */
 export const PartnerCardList = ({
   items,
   canUpdate,
   canDelete,
+  onPreview,
   onOpenDetail,
   onDelete,
 }: PartnerCardListProps) => {
@@ -32,23 +33,23 @@ export const PartnerCardList = ({
   const tHints = useTranslations("partners.hints");
 
   return (
-    <div className="space-y-3 md:hidden">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {items.map((partner) => (
         <div
           key={partner.id}
+          role="button"
           tabIndex={0}
-          onClick={() => onOpenDetail(partner)}
+          onClick={() => onPreview(partner)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onOpenDetail(partner);
+              onPreview(partner);
             }
           }}
-          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-4 shadow-2xs transition-colors outline-none"
+          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-primary font-mono text-xs font-semibold">{partner.code}</div>
               <h3 className="text-foreground text-base font-bold">{partner.name}</h3>
               <p className="text-muted-foreground text-xs">
                 {resolvePartnerTypeLabel(partner.partnerType, tTypes)}

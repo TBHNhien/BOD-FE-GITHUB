@@ -1,15 +1,12 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { finalizeNumericText } from "@/shared/utils/numeric-text";
-import { buildProjectColumns } from "../configs/project.columns";
 import {
   isLifecycleStatus,
   isScheduleStatus,
@@ -55,13 +52,8 @@ const revenueParam = (raw: string): string => {
 const revenueDraft = (raw: string): string => finalizeNumericText(raw.replace(/.0+$/, ""));
 
 export const useProjectListController = () => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
-  const tFields = useTranslations("projects.fields");
-  const tStatus = useTranslations("projects.status");
-  const tSchedule = useTranslations("projects.schedule");
-  const tMeta = useTranslations("projects.listMeta");
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
@@ -184,21 +176,6 @@ export const useProjectListController = () => {
   const canUpdate = can("Project.Update");
   const canDelete = can("Project.Delete");
 
-  const columns = useMemo(
-    () =>
-      buildProjectColumns({
-        tFields: (key) => tFields(key as "code"),
-        tStatus: (status) => tStatus(status),
-        tSchedule: (status) => tSchedule(status),
-        tMeta: (key, values) => tMeta(key, values),
-        canUpdate,
-        canDelete,
-        onEdit: (record) => router.push(PATHS.PROJECTS.DETAIL(record.id)),
-        onDelete: requestDelete,
-      }),
-    [canDelete, canUpdate, requestDelete, router, tFields, tMeta, tSchedule, tStatus],
-  );
-
   const handleQuickStatusChange = useCallback(
     async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
       // Mỗi lần chỉ một dự án: chờ BE xong mới cho chuyển tiếp, để số đếm và vị trí thẻ luôn khớp nhau.
@@ -237,7 +214,6 @@ export const useProjectListController = () => {
     activeFilterCount,
     query,
     items: query.data?.items ?? [],
-    columns,
     kanbanFilters,
     moving,
     statusCounts,

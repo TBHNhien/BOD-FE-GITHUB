@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import {
   DataListView,
   DataPagination,
-  DataTable,
   FilterDrawer,
   FilterToolbar,
   Page,
@@ -13,7 +12,6 @@ import {
 import { AuditLogCardList } from "../components/AuditLogCardList";
 import { AuditLogDetailDrawer } from "../components/AuditLogDetailDrawer";
 import { AuditLogFilterFields } from "../components/AuditLogFilterFields";
-import { auditLogRowId } from "../constants/audit-log.constants";
 import { useAuditLogListController } from "../hooks/useAuditLogListController";
 
 export const AuditLogListView = () => {
@@ -24,7 +22,6 @@ export const AuditLogListView = () => {
     activeFilterCount,
     query,
     items,
-    columns,
     rowActions,
     filtersQuery,
     filterValues,
@@ -35,11 +32,9 @@ export const AuditLogListView = () => {
     openFilterDrawer,
     applyFilterDraft,
     clearFilterDraft,
-    openDetail,
     selectedChangeSetId,
     selectedFocus,
     closeDetail,
-    canRead,
     actionLabel,
     entityLabel,
   } = useAuditLogListController();
@@ -94,14 +89,6 @@ export const AuditLogListView = () => {
             />
           }
         >
-          <div className="hidden md:block">
-            <DataTable
-              data={items}
-              columns={columns}
-              getRowId={(row) => auditLogRowId(row)}
-              onRowClick={canRead ? openDetail : undefined}
-            />
-          </div>
           <AuditLogCardList
             items={items}
             actionLabel={actionLabel}

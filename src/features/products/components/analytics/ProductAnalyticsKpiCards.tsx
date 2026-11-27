@@ -19,7 +19,7 @@ interface ProductAnalyticsKpiCardsProps {
   summary: ProductAnalyticsSummary;
 }
 
-const GrowthBadge = ({ value }: { value: number | null }) => {
+export const GrowthBadge = ({ value }: { value: number | null }) => {
   if (value === null || Number.isNaN(value)) return null;
   const isDown = value < 0;
   return (

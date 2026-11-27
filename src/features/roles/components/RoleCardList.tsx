@@ -13,30 +13,38 @@ interface RoleCardListProps {
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };
+  onPreview: (record: RoleListItem) => void;
 }
 
-/** Danh sách thẻ xếp dọc chỉ dành cho mobile (< 768px). */
-export const RoleCardList = ({ items, statusLabel, localeName, rowActions }: RoleCardListProps) => (
-  <div className="space-y-3 md:hidden">
+export const RoleCardList = ({
+  items,
+  statusLabel,
+  localeName,
+  rowActions,
+  onPreview,
+}: RoleCardListProps) => (
+  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((role) => {
       const actions = rowActions(role);
       return (
         <div
           key={role.id}
+          role="button"
           tabIndex={0}
-          onClick={actions.onEdit}
+          onClick={() => onPreview(role)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              actions.onEdit();
+              onPreview(role);
             }
           }}
-          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-4 shadow-2xs transition-colors outline-none"
+          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-primary font-mono text-xs font-semibold">{role.code}</div>
-              <h3 className="text-foreground text-base font-bold">{localeName(role)}</h3>
+              <h3 className="text-foreground text-base leading-snug font-bold">
+                {localeName(role)}
+              </h3>
               <p className="text-muted-foreground mt-0.5 text-xs">{role.nameEn}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>

@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import type { AuditLogFilterValues } from "../components/AuditLogFilterFields";
-import { buildAuditLogColumns } from "../configs/audit-log.columns";
 import { auditLogQueries } from "../queries/audit-log.queries";
 import { toAuditListQuery } from "../services/audit-log.service";
 import type { AuditLogListItem } from "../types/audit-log.type";
@@ -170,25 +169,12 @@ export const useAuditLogListController = () => {
     [openDetail],
   );
 
-  const columns = useMemo(
-    () =>
-      buildAuditLogColumns({
-        tFields: (key) => t(`fields.${key}`),
-        actionLabel,
-        entityLabel,
-        maskedLabel: t("maskedActor"),
-        rowActions,
-      }),
-    [actionLabel, entityLabel, rowActions, t],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items,
-    columns,
     rowActions,
     filtersQuery,
     filterValues,
