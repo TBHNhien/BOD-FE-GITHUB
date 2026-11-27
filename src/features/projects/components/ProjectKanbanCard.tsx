@@ -88,8 +88,7 @@ export const ProjectKanbanCard = ({
       )}
       aria-busy={isMoving}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-primary font-mono text-xs font-semibold">{project.code}</span>
+      <div className="flex items-center justify-end gap-2">
         <span className="text-foreground text-xs font-bold tabular-nums">{revenue}</span>
       </div>
       <h4 className="text-foreground mt-1.5 text-sm leading-snug font-semibold">

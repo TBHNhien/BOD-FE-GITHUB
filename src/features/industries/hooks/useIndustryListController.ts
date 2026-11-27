@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm, type RowActionItem } from "@/shared/components";
-import { buildIndustryColumns } from "../configs/industry.columns";
 import { toIsActiveParam } from "../constants/industry.constants";
 import { industryQueries, refreshIndustryConsumers } from "../queries/industry.queries";
 import { toIndustryFormValues, toIndustryUpsert } from "../schemas/industry.schema";
@@ -28,6 +27,7 @@ export const useIndustryListController = () => {
   const { params, setParams, activeFilterCount } = useIndustrySearchParams();
 
   const [drawer, setDrawer] = useState<IndustryDrawerState>({ open: false, record: null });
+  const [previewRecord, setPreviewRecord] = useState<IndustryRecord | null>(null);
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
 
@@ -51,6 +51,8 @@ export const useIndustryListController = () => {
     (open: boolean) => setDrawer((prev) => ({ ...prev, open })),
     [],
   );
+  const openPreview = useCallback((record: IndustryRecord) => setPreviewRecord(record), []);
+  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   /** PUT thay toàn bộ — gửi lại đủ mã/tên/mô tả hiện có, chỉ đổi `isActive`. */
   const toggleActive = useCallback(
@@ -113,28 +115,19 @@ export const useIndustryListController = () => {
     [t],
   );
 
-  const columns = useMemo(
-    () =>
-      buildIndustryColumns({
-        tFields: (key) => t(`fields.${key}`),
-        statusLabel,
-        rowActions,
-      }),
-    [rowActions, statusLabel, t],
-  );
-
   return {
     params,
     setParams,
     activeFilterCount,
     query,
     items: query.data?.items ?? [],
-    columns,
     rowActions,
     statusLabel,
+    previewRecord,
+    openPreview,
+    closePreview,
     drawer,
     openCreate,
-    openEdit,
     setDrawerOpen,
     isFilterDrawerOpen,
     setFilterDrawerOpen,

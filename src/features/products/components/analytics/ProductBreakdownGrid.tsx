@@ -112,9 +112,7 @@ export const ProductBreakdownGrid = ({
                   key={item.industryId}
                   content={
                     <div className="space-y-1 tabular-nums">
-                      <p className="font-semibold">
-                        {item.industryName} ({item.industryCode})
-                      </p>
+                      <p className="font-semibold">{item.industryName}</p>
                       <p className="text-muted-foreground">
                         {t("industryCount", {
                           count: item.productCount,
@@ -267,9 +265,7 @@ export const ProductBreakdownGrid = ({
                   content={
                     <div className="space-y-1 tabular-nums">
                       <p className="font-mono font-semibold">{task.taskName}</p>
-                      <p className="text-muted-foreground">
-                        {task.productName} ({task.productCode})
-                      </p>
+                      <p className="text-muted-foreground">{task.productName}</p>
                       <p className="text-muted-foreground font-mono">
                         {task.aiModelDisplayName} · {task.provider}/{task.modelName}
                       </p>

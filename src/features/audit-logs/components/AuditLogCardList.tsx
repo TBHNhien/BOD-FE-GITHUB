@@ -30,7 +30,7 @@ export const AuditLogCardList = ({
   maskedLabel,
   rowActions,
 }: AuditLogCardListProps) => (
-  <div className="space-y-3 md:hidden">
+  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((item) => {
       const actions = rowActions(item);
       return (
@@ -44,7 +44,7 @@ export const AuditLogCardList = ({
               actions.onEdit();
             }
           }}
-          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-4 shadow-2xs transition-colors outline-none"
+          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">

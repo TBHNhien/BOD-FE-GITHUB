@@ -17,30 +17,35 @@ interface IndustryCardListProps {
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };
+  onPreview: (record: IndustryRecord) => void;
 }
 
-/** Danh sách thẻ xếp dọc chỉ dành cho mobile (< 768px). */
-export const IndustryCardList = ({ items, statusLabel, rowActions }: IndustryCardListProps) => (
-  <div className="space-y-3 md:hidden">
+export const IndustryCardList = ({
+  items,
+  statusLabel,
+  rowActions,
+  onPreview,
+}: IndustryCardListProps) => (
+  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((industry) => {
       const actions = rowActions(industry);
       return (
         <div
           key={industry.id}
+          role="button"
           tabIndex={0}
-          onClick={actions.onEdit}
+          onClick={() => onPreview(industry)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              actions.onEdit();
+              onPreview(industry);
             }
           }}
-          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-4 shadow-2xs transition-colors outline-none"
+          className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-primary font-mono text-xs font-semibold">{industry.code}</div>
-              <h3 className="text-foreground text-base font-bold">{industry.name}</h3>
+            <div className="min-w-0 space-y-1">
+              <h3 className="text-foreground text-base leading-snug font-bold">{industry.name}</h3>
             </div>
             <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
               <StatusBadge
@@ -56,7 +61,7 @@ export const IndustryCardList = ({ items, statusLabel, rowActions }: IndustryCar
             <TruncatedText
               text={industry.description!}
               lines={2}
-              className="text-muted-foreground border-border mt-3 border-t pt-3 text-xs"
+              className="text-muted-foreground border-border mt-auto border-t pt-3 text-xs"
             />
           )}
         </div>

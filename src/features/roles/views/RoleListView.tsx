@@ -8,9 +8,10 @@ import {
   AppButton,
   DataListView,
   DataPagination,
-  DataTable,
   FilterDrawer,
   FilterToolbar,
+  RecordPreviewSheet,
+  StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
 import { RoleCardList } from "../components/RoleCardList";
@@ -19,6 +20,7 @@ import { useRoleListController } from "../hooks/useRoleListController";
 
 export const RoleListView = () => {
   const t = useTranslations("roles");
+  const tCommon = useTranslations("common");
 
   const {
     params,
@@ -26,12 +28,13 @@ export const RoleListView = () => {
     activeFilterCount,
     query,
     items,
-    columns,
     rowActions,
     statusLabel,
     localeName,
+    previewRecord,
+    openPreview,
+    closePreview,
     openCreate,
-    openDetail,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draftStatus,
@@ -85,19 +88,12 @@ export const RoleListView = () => {
             />
           }
         >
-          <div className="hidden md:block">
-            <DataTable
-              data={items}
-              columns={columns}
-              getRowId={(row) => String(row.id)}
-              onRowClick={openDetail}
-            />
-          </div>
           <RoleCardList
             items={items}
             statusLabel={statusLabel}
             localeName={localeName}
             rowActions={rowActions}
+            onPreview={openPreview}
           />
         </DataListView>
       </div>
@@ -111,6 +107,35 @@ export const RoleListView = () => {
       >
         <RoleFilterFields layout="stacked" status={draftStatus} onChange={setDraftStatus} />
       </FilterDrawer>
+
+      <RecordPreviewSheet
+        record={previewRecord}
+        onClose={closePreview}
+        getView={(role) => ({
+          title: localeName(role),
+          badge: (
+            <StatusBadge tone={role.isActive ? "success" : "neutral"}>
+              {statusLabel(role.isActive)}
+            </StatusBadge>
+          ),
+          fields: [{ label: t("fields.nameEn"), value: role.nameEn }],
+        })}
+        footer={(role) => {
+          const actions = rowActions(role);
+          return (
+            <AppButton
+              type="button"
+              size="lg"
+              onClick={() => {
+                closePreview();
+                actions.onEdit();
+              }}
+            >
+              {actions.readOnly ? tCommon("view") : tCommon("edit")}
+            </AppButton>
+          );
+        }}
+      />
     </AccessSectionPage>
   );
 };

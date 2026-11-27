@@ -621,7 +621,26 @@
         "tooltipRevenue": "Revenue: {value}",
         "tooltipTokens": "Tokens: {total} ({share}%)",
         "tooltipProviders": "Providers: {list}",
-        "clickToOpen": "Click to open details"
+        "clickToOpen": "Click for a quick view",
+        "sortBy": "Sort by",
+        "revenueShare": "{share}% of catalog revenue",
+        "revenueAllTime": "All-time {value}",
+        "tileProjects": "Projects this period",
+        "tileProjectsTotal": "{total} total",
+        "tileTokensShare": "{share}% of catalog",
+        "tileCostHint": "{requests} calls · {rate} success",
+        "insightCostNoRevenue": "AI cost incurred with no revenue this period",
+        "insightErrors": "Failed AI calls this period, check the AI tab",
+        "insightNotOperating": "Active but has no projects or AI models yet"
+      },
+      "preview": {
+        "description": "Summary for {period}",
+        "openDetail": "Open product details",
+        "trendTitle": "AI usage by month",
+        "trendSubtitle": "Product tokens for each month in the selected period",
+        "trendEmpty": "No AI calls in this period.",
+        "barTokens": "Tokens: {value}",
+        "industries": "Industries"
       },
       "trend": {
         "title": "AI Consumption Trend by Product",
@@ -1114,6 +1133,13 @@
       "noPartnerPermission": "Your account cannot read the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
       "emptyEditing": "No partners linked yet. Search and add partners below.",
       "unsavedHint": "Changes are saved only when you click Save links."
+    },
+    "sort": {
+      "label": "Sort by",
+      "updatedDesc": "Recently updated",
+      "updatedAsc": "Least recently updated",
+      "nameAsc": "Name A → Z",
+      "nameDesc": "Name Z → A"
     },
     "searchPlaceholder": "Search partner, product or project code/name...",
     "usage": {
