@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AppButton, EmptyState } from "@/shared/components";
-import type { ProductAiTrendPoint, ProductAnalyticsItem } from "../../types/product-analytics.type";
+import type {
+  ProductAiTrendPoint,
+  ProductAnalyticsItem,
+  ProductTopAiTaskItem,
+} from "../../types/product-analytics.type";
 import {
   ANALYTICS_METRIC_MODES,
   getAnalyticsMetricValue,
@@ -15,6 +19,7 @@ import { ProductPreviewSheet } from "./ProductPreviewSheet";
 interface ProductComparisonChartProps {
   products: readonly ProductAnalyticsItem[];
   trend: readonly ProductAiTrendPoint[];
+  topAiTasks: readonly ProductTopAiTaskItem[];
   periodLabel: string;
   canReadDetail: boolean;
   onSelectProduct: (id: number) => void;
@@ -24,6 +29,7 @@ interface ProductComparisonChartProps {
 export const ProductComparisonChart = ({
   products,
   trend,
+  topAiTasks,
   periodLabel,
   canReadDetail,
   onSelectProduct,
@@ -38,8 +44,15 @@ export const ProductComparisonChart = ({
     (a, b) =>
       getAnalyticsMetricValue(b, mode, hasUsdCost) - getAnalyticsMetricValue(a, mode, hasUsdCost),
   );
-  const catalogRevenue = products.reduce((sum, item) => sum + item.contractRevenue, 0);
   const selectedItem = products.find((item) => item.id === selectedId) ?? null;
+
+  const topTaskByProduct = useMemo(() => {
+    const map = new Map<number, ProductTopAiTaskItem>();
+    for (const task of topAiTasks) {
+      if (!map.has(task.productId)) map.set(task.productId, task);
+    }
+    return map;
+  }, [topAiTasks]);
 
   const handleSheetOpenChange = (open: boolean) => {
     if (!open) setSelectedId(null);
@@ -88,7 +101,8 @@ export const ProductComparisonChart = ({
               key={item.id}
               item={item}
               rank={index + 1}
-              catalogRevenue={catalogRevenue}
+              topTask={topTaskByProduct.get(item.id)}
+              canReadDetail={canReadDetail}
               onSelect={setSelectedId}
             />
           ))}

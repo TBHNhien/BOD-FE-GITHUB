@@ -631,7 +631,17 @@
         "tileCostHint": "{requests} calls · {rate} success",
         "insightCostNoRevenue": "AI cost incurred with no revenue this period",
         "insightErrors": "Failed AI calls this period, check the AI tab",
-        "insightNotOperating": "Active but has no projects or AI models yet"
+        "insightNotOperating": "Active but has no projects or AI models yet",
+        "projectsInPeriod": "{count} projects in period",
+        "callsCount": "{count} calls",
+        "tileCalls": "Calls",
+        "tileSuccess": "Success",
+        "tileErrors": "Errors",
+        "tokenShareLabel": "{share}% of catalog tokens",
+        "tokenBreakdown": "In {input} · Cache {cached} · Out {output}",
+        "ownerLabel": "Owner: {owner}",
+        "industriesLabel": "Industries",
+        "viewDetail": "View details"
       },
       "preview": {
         "description": "Summary for {period}",

@@ -150,6 +150,7 @@ export const ProductListView = () => {
             <ProductComparisonChart
               products={data!.products}
               trend={data!.productAiTrend}
+              topAiTasks={data!.topAiTasks}
               periodLabel={data!.periodInfo.displayText}
               canReadDetail={canReadDetail}
               onSelectProduct={(id) => router.push(PATHS.PRODUCTS.DETAIL(id))}
