@@ -42,17 +42,18 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 
 ## Sản phẩm — `/products`
 
-| Thao tác                          | API                           | Policy                                     | Khi thiếu quyền                             |
-| --------------------------------- | ----------------------------- | ------------------------------------------ | ------------------------------------------- |
-| Danh sách                         | `GET /products`               | `Product.ReadAll`                          | ẩn menu                                     |
-| Chi tiết                          | `GET /products/{id}`          | `Product.Read`                             | báo thiếu quyền                             |
-| **Tạo sản phẩm**                  | `POST /products`              | `Product.Create`                           | ẩn nút / trang                              |
-| **Lưu thay đổi**                  | `PUT /products/{id}`          | `Product.Update`                           | form chỉ xem                                |
-| **Chỉnh sửa liên kết** đối tác    | `PUT /products/{id}/partners` | `Product.Update`                           | ẩn nút; chọn thêm cần `Partner.ReadAll`     |
-| **Xoá**                           | `DELETE /products/{id}`       | `Product.Delete`                           | ẩn nút                                      |
-| Bộ lọc & ô chọn **lĩnh vực**      | `GET /industries`             | `Industry.ReadAll`                         | ẩn bộ lọc; ô chọn chỉ giữ lĩnh vực đang gắn |
-| Chọn **người phụ trách** theo tên | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                   |
-| Nút **Thêm lĩnh vực** trong form  | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                          |
+| Thao tác                                  | API                           | Policy                                     | Khi thiếu quyền                             |
+| ----------------------------------------- | ----------------------------- | ------------------------------------------ | ------------------------------------------- |
+| Danh sách (Biểu đồ phân tích)             | `GET /products/analytics`     | `Product.ReadAll`                          | ẩn menu                                     |
+| Dropdown lọc & tạo sản phẩm               | `GET /products/lookups`       | `Product.ReadAll`                          | không gọi; dùng ô nhập tay / ẩn bộ lọc      |
+| Chi tiết                                  | `GET /products/{id}`          | `Product.Read`                             | báo thiếu quyền; không bấm mở từ biểu đồ    |
+| **Tạo sản phẩm** (kèm lĩnh vực & đối tác) | `POST /products`              | `Product.Create`                           | ẩn nút / trang                              |
+| **Lưu thay đổi**                          | `PUT /products/{id}`          | `Product.Update`                           | form chỉ xem                                |
+| **Chỉnh sửa liên kết** đối tác            | `PUT /products/{id}/partners` | `Product.Update`                           | ẩn nút; chọn thêm cần `Partner.ReadAll`     |
+| **Xoá**                                   | `DELETE /products/{id}`       | `Product.Delete`                           | ẩn nút                                      |
+| Bộ lọc & ô chọn **lĩnh vực**              | `GET /industries`             | `Industry.ReadAll`                         | ẩn bộ lọc; ô chọn chỉ giữ lĩnh vực đang gắn |
+| Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                   |
+| Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                          |
 
 ## Đối tác — `/partners`
 

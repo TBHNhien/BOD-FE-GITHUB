@@ -535,7 +535,8 @@
       "createdAt": "Created on",
       "lastModifiedAt": "Last updated",
       "industries": "Industries",
-      "industriesShort": "Industries"
+      "industriesShort": "Industries",
+      "partners": "Linked partners"
     },
     "filters": {
       "status": "Status",
@@ -580,7 +581,74 @@
       "industrySearch": "Search industries...",
       "addIndustry": "Add industry",
       "industriesNoPermission": "Your account cannot read the industry catalog; linked industries are kept.",
-      "industriesLoadError": "Could not load the industry catalog."
+      "industriesLoadError": "Could not load the industry catalog.",
+      "partnerPlaceholder": "Select linked partners",
+      "partnerSearch": "Search partners...",
+      "partnersHelper": "Select active partners to link immediately when creating the product (default role: Partner).",
+      "noPartners": "No active partners available.",
+      "partnersNoPermission": "Your account cannot load the partner catalog.",
+      "partnersLoadError": "Could not load the partner catalog."
+    },
+    "analytics": {
+      "subtitle": "Project revenue, AI adoption, and LLM usage overview across SaaS products",
+      "kpi": {
+        "catalog": "Catalog & AI Coverage",
+        "catalogHint": "{active} active · {aiEnabled} AI-enabled ({models} active models)",
+        "totalModelsDetail": "{total} total AI model configurations",
+        "revenue": "Project Revenue",
+        "revenueHint": "{projects} linked projects across {products} products",
+        "tokens": "Total AI Tokens",
+        "tokensHint": "In {input} · Cache {cached} · Out {output}",
+        "llmCost": "LLM Cost & Reliability",
+        "llmCostHint": "{requests} requests · {rate} success",
+        "llmErrorsDetail": "{requests} requests · {errors} errors · {rate} success"
+      },
+      "matrix": {
+        "title": "Product Revenue & AI Consumption",
+        "subtitle": "{count} products in {period} — click a product to open its detail page",
+        "modes": {
+          "revenue": "Project revenue",
+          "tokens": "AI tokens",
+          "cost": "AI cost"
+        },
+        "emptyTitle": "No matching products",
+        "emptyDescription": "Adjust the current filters or create a new product.",
+        "partnersCount": "{count} partners",
+        "modelsCount": "{active}/{total} AI models",
+        "aiUsageBar": "AI usage",
+        "linkedProjects": "{period} projects in period / {total} total",
+        "requestsCount": "{count} AI calls",
+        "tooltipRevenue": "Revenue: {value}",
+        "tooltipTokens": "Tokens: {total} ({share}%)",
+        "tooltipProviders": "Providers: {list}",
+        "clickToOpen": "Click to open details"
+      },
+      "trend": {
+        "title": "AI Consumption Trend by Product",
+        "subtitle": "Aggregated across time buckets in the selected period",
+        "metrics": {
+          "tokens": "Tokens",
+          "costUsd": "Cost (USD)"
+        },
+        "emptyTitle": "No AI usage recorded in this period",
+        "emptyDescription": "Open a product's AI tab to log usage data.",
+        "tooltipRequests": "{count} requests",
+        "tooltipTokens": "Tokens: {value}",
+        "tooltipCost": "Cost: {value}"
+      },
+      "breakdowns": {
+        "empty": "No data available for this period.",
+        "industryTitle": "Breakdown by Industry",
+        "industrySubtitle": "Product count, project revenue, and AI usage",
+        "industryCount": "{count} products ({ai} with AI)",
+        "modelTitle": "AI Providers & Models",
+        "modelSubtitle": "Token share and cost per model",
+        "modelUnit": "models",
+        "tasksTitle": "Top AI Tasks",
+        "tasksSubtitle": "Highest token-consuming tasks in this period",
+        "taskCalls": "{count} calls",
+        "taskErrors": "{count} errors"
+      }
     },
     "detailTabs": {
       "info": "Information",

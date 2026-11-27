@@ -50,6 +50,7 @@ export {
   type SortableHeaderProps,
 } from "./data-display/SortableHeader";
 export { TruncatedText, type TruncatedTextProps } from "./data-display/TruncatedText";
+export { AppTooltip, type AppTooltipProps } from "./data-display/AppTooltip";
 
 export { InputField, type InputFieldProps } from "./form/InputField";
 export { MoneyField, type MoneyFieldProps } from "./form/MoneyField";

@@ -19,3 +19,9 @@ export type {
   ProductAiUsage,
   ProductAiUsageWritePayload,
 } from "./types/product-ai.type";
+export type {
+  ProductAnalyticsFilterParams,
+  ProductAnalyticsItem,
+  ProductAnalyticsResponse,
+  ProductLookupsResponse,
+} from "./types/product-analytics.type";

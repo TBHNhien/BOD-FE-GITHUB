@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Globe, Package, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -22,20 +22,29 @@ import {
   PRODUCT_PRICING_MODEL_PRESETS,
   PRODUCT_STATUS_PRESETS,
 } from "../constants/product.constants";
-import { productQueries } from "../queries/product.queries";
+import { productKeys, productQueries } from "../queries/product.queries";
 import type { ProductFormValues } from "../schemas/product.schema";
 import type { ProductIndustry, ProductOwnerOptionsResult } from "../types/product.type";
+import type { ProductLookupsResponse } from "../types/product-analytics.type";
 
 interface ProductFormFieldsProps {
   mode?: "create" | "edit";
   ownersData?: ProductOwnerOptionsResult;
   linkedIndustries?: readonly ProductIndustry[];
+  lookups?: ProductLookupsResponse;
+  lookupsLoading?: boolean;
+  lookupsError?: boolean;
+  canReadLookups?: boolean;
 }
 
 export const ProductFormFields = ({
   mode = "create",
   ownersData,
   linkedIndustries = [],
+  lookups,
+  lookupsLoading = false,
+  lookupsError = false,
+  canReadLookups = false,
 }: ProductFormFieldsProps) => {
   const tSections = useTranslations("products.sections");
   const tFields = useTranslations("products.fields");
@@ -45,14 +54,22 @@ export const ProductFormFields = ({
   const tPricing = useTranslations("products.pricing");
 
   const { can } = usePermissions();
-  const canReadIndustries = can("Industry.ReadAll");
+  const queryClient = useQueryClient();
+  const useLookups = mode === "create";
+  const canReadIndustries = useLookups ? canReadLookups : can("Industry.ReadAll");
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
   const { formState } = useFormContext<ProductFormValues>();
   const isReadOnly = Boolean(formState.disabled);
-  // GET /api/industries cần Industry.ReadAll — thiếu quyền thì không gọi để tránh lỗi 403.
-  const industriesQuery = useQuery({ ...productQueries.industries(), enabled: canReadIndustries });
+  const industriesQuery = useQuery({
+    ...productQueries.industries(),
+    enabled: !useLookups && canReadIndustries,
+  });
+
   const industryOptions = useMemo(() => {
-    const catalog = (industriesQuery.data ?? []).map((industry) => ({
+    const rawCatalog = useLookups
+      ? (lookups?.industries ?? []).filter((industry) => industry.isActive)
+      : (industriesQuery.data ?? []);
+    const catalog = rawCatalog.map((industry) => ({
       value: industry.id,
       label: industry.name,
       inactive: !industry.isActive,
@@ -62,11 +79,29 @@ export const ProductFormFields = ({
       .filter((industry) => !known.has(industry.id))
       .map((industry) => ({ value: industry.id, label: industry.name }));
     return [...catalog, ...linked];
-  }, [industriesQuery.data, linkedIndustries]);
+  }, [industriesQuery.data, linkedIndustries, lookups?.industries, useLookups]);
+
   const industryHelper = (() => {
     if (!canReadIndustries) return tHints("industriesNoPermission");
-    if (industriesQuery.isError) return tHints("industriesLoadError");
+    if (useLookups ? lookupsError : industriesQuery.isError) return tHints("industriesLoadError");
     return tHints("industriesHelper");
+  })();
+
+  const partnerOptions = useMemo(
+    () =>
+      (lookups?.partners ?? [])
+        .filter((partner) => partner.status.toUpperCase() === "ACTIVE")
+        .map((partner) => ({
+          value: partner.id,
+          label: partner.code ? `${partner.name} (${partner.code})` : partner.name,
+        })),
+    [lookups?.partners],
+  );
+
+  const partnerHelper = (() => {
+    if (!canReadLookups) return tHints("partnersNoPermission");
+    if (lookupsError) return tHints("partnersLoadError");
+    return tHints("partnersHelper");
   })();
 
   const watchedStatus = useWatch<ProductFormValues, "status">({ name: "status" });
@@ -105,13 +140,21 @@ export const ProductFormFields = ({
   const ownerSelectOptions = useMemo<SelectOption[]>(() => {
     const base: SelectOption[] = [{ value: NONE_SELECT_VALUE, label: tHints("noOwner") }];
     const knownIds = new Set<string>();
-    for (const owner of ownersData?.items ?? []) {
-      const idStr = String(owner.id);
-      knownIds.add(idStr);
-      base.push({
-        value: idStr,
-        label: owner.email ? `${owner.fullName} (${owner.email})` : owner.fullName,
-      });
+    if (useLookups) {
+      for (const owner of lookups?.owners ?? []) {
+        const idStr = String(owner.id);
+        knownIds.add(idStr);
+        base.push({ value: idStr, label: owner.fullName });
+      }
+    } else {
+      for (const owner of ownersData?.items ?? []) {
+        const idStr = String(owner.id);
+        knownIds.add(idStr);
+        base.push({
+          value: idStr,
+          label: owner.email ? `${owner.fullName} (${owner.email})` : owner.fullName,
+        });
+      }
     }
     if (watchedOwnerId && watchedOwnerId !== NONE_SELECT_VALUE && !knownIds.has(watchedOwnerId)) {
       base.push({
@@ -120,9 +163,11 @@ export const ProductFormFields = ({
       });
     }
     return base;
-  }, [ownersData?.items, tHints, watchedOwnerId]);
+  }, [lookups?.owners, ownersData?.items, tHints, useLookups, watchedOwnerId]);
 
-  const canSelectOwner = Boolean(ownersData?.canListUsers);
+  const canSelectOwner = useLookups
+    ? canReadLookups && Boolean(lookups?.owners.length)
+    : Boolean(ownersData?.canListUsers);
 
   return (
     <div className="space-y-4">
@@ -185,7 +230,7 @@ export const ProductFormFields = ({
             name="industryIds"
             label={tFields("industries")}
             options={industryOptions}
-            loading={industriesQuery.isLoading}
+            loading={useLookups ? lookupsLoading : industriesQuery.isLoading}
             placeholder={tHints("industryPlaceholder")}
             searchPlaceholder={tHints("industrySearch")}
             helperText={industryHelper}
@@ -207,8 +252,26 @@ export const ProductFormFields = ({
             open={isIndustryDrawerOpen}
             onOpenChange={setIndustryDrawerOpen}
             record={null}
+            onSaved={
+              useLookups
+                ? () => void queryClient.invalidateQueries({ queryKey: productKeys.lookups() })
+                : undefined
+            }
           />
         </div>
+
+        {mode === "create" && (
+          <MultiSelectField<ProductFormValues>
+            name="partnerIds"
+            label={tFields("partners")}
+            options={partnerOptions}
+            loading={lookupsLoading}
+            placeholder={tHints("partnerPlaceholder")}
+            searchPlaceholder={tHints("partnerSearch")}
+            helperText={partnerHelper}
+            emptyText={tHints("noPartners")}
+          />
+        )}
       </FormSection>
 
       <FormSection
