@@ -15,6 +15,7 @@ import {
   Moon,
   MoreVertical,
   Package,
+  PanelLeftClose,
   ScrollText,
   ShieldCheck,
   Sun,
@@ -105,9 +106,16 @@ const MaybeTooltip = ({
 interface AppSidebarContentProps {
   collapsed?: boolean;
   onNavigate?: () => void;
+  onToggleSidebar?: () => void;
+  onHideSidebar?: () => void;
 }
 
-export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarContentProps) => {
+export const AppSidebarContent = ({
+  collapsed = false,
+  onNavigate,
+  onToggleSidebar,
+  onHideSidebar,
+}: AppSidebarContentProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -287,6 +295,21 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                 )}
               </button>
             </MaybeTooltip>
+
+            {onToggleSidebar && <SidebarToggleButton collapsed onToggle={onToggleSidebar} />}
+
+            {onHideSidebar && (
+              <MaybeTooltip enabled label={tNav("hideSidebar")}>
+                <button
+                  type="button"
+                  onClick={onHideSidebar}
+                  aria-label={tNav("hideSidebar")}
+                  className="border-border bg-muted/80 text-muted-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                >
+                  <PanelLeftClose className="size-4" />
+                </button>
+              </MaybeTooltip>
+            )}
           </>
         ) : (
           <div className="border-sidebar-border border-t pt-3">
@@ -302,6 +325,11 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                 <span className="font-mono uppercase">{locale}</span>
               </button>
               <ThemeToggle />
+              {onToggleSidebar && (
+                <div className="ml-auto">
+                  <SidebarToggleButton collapsed={false} onToggle={onToggleSidebar} />
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -422,6 +450,7 @@ export const AppSidebar = () => {
   const peeking = useSidebarStore((s) => s.peeking);
   const toggleCollapsed = useSidebarStore((s) => s.toggleCollapsed);
   const showSidebar = useSidebarStore((s) => s.showSidebar);
+  const hideSidebar = useSidebarStore((s) => s.hideSidebar);
   const setCollapsed = useSidebarStore((s) => s.setCollapsed);
   const setPeeking = useSidebarStore((s) => s.setPeeking);
 
@@ -468,15 +497,15 @@ export const AppSidebar = () => {
               collapsed ? "w-18" : "w-68",
             )}
           >
-            <SidebarToggleButton
-              collapsed={collapsed}
-              onToggle={() => {
-                showSidebar();
-                if (collapsed) setCollapsed(false);
-              }}
-            />
             <div className="h-full overflow-hidden rounded-2xl">
-              <AppSidebarContent collapsed={collapsed} onNavigate={() => setPeeking(false)} />
+              <AppSidebarContent
+                collapsed={collapsed}
+                onNavigate={() => setPeeking(false)}
+                onToggleSidebar={() => {
+                  showSidebar();
+                  if (collapsed) setCollapsed(false);
+                }}
+              />
             </div>
           </aside>
         )}
@@ -492,8 +521,11 @@ export const AppSidebar = () => {
       )}
     >
       <div className="sticky top-0 h-dvh">
-        <SidebarToggleButton collapsed={collapsed} onToggle={toggleCollapsed} />
-        <AppSidebarContent collapsed={collapsed} />
+        <AppSidebarContent
+          collapsed={collapsed}
+          onToggleSidebar={toggleCollapsed}
+          onHideSidebar={hideSidebar}
+        />
       </div>
     </aside>
   );
