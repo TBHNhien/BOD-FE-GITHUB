@@ -10,15 +10,28 @@ import type {
   ProductRecord,
   ProductUpsertPayload,
 } from "../types/product.type";
+import type {
+  ProductAnalyticsFilterParams,
+  ProductAnalyticsResponse,
+  ProductLookupsResponse,
+} from "../types/product-analytics.type";
 
 export const getProducts = (params: ProductFilterParams, options?: RequestOptions) =>
   callApi<ProductListResult>(ApiRouters.PRODUCTS.ROOT, params, "get", options);
+
+export const getProductAnalytics = (
+  params: ProductAnalyticsFilterParams,
+  options?: RequestOptions,
+) => callApi<ProductAnalyticsResponse>(ApiRouters.PRODUCTS.ANALYTICS, params, "get", options);
+
+export const getProductLookups = (options?: RequestOptions) =>
+  callApi<ProductLookupsResponse>(ApiRouters.PRODUCTS.LOOKUPS, undefined, "get", options);
 
 export const getProductById = (id: string | number, options?: RequestOptions) =>
   callApi<ProductRecord>(ApiRouters.PRODUCTS.DETAIL(id), undefined, "get", options);
 
 export const createProduct = (payload: ProductUpsertPayload) =>
-  callApi<null>(ApiRouters.PRODUCTS.ROOT, payload, "post");
+  callApi<ProductRecord>(ApiRouters.PRODUCTS.ROOT, payload, "post");
 
 export const updateProduct = (id: string | number, payload: ProductUpsertPayload) =>
   callApi<null>(ApiRouters.PRODUCTS.DETAIL(id), payload, "put");

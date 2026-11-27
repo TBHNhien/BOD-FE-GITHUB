@@ -535,7 +535,8 @@
       "createdAt": "Ngày khởi tạo",
       "lastModifiedAt": "Cập nhật gần nhất",
       "industries": "Lĩnh vực áp dụng",
-      "industriesShort": "Lĩnh vực"
+      "industriesShort": "Lĩnh vực",
+      "partners": "Đối tác liên kết"
     },
     "filters": {
       "status": "Trạng thái",
@@ -580,7 +581,74 @@
       "industrySearch": "Tìm lĩnh vực...",
       "addIndustry": "Thêm lĩnh vực",
       "industriesNoPermission": "Tài khoản chưa có quyền xem danh mục lĩnh vực; vẫn giữ các lĩnh vực đang gắn.",
-      "industriesLoadError": "Không tải được danh mục lĩnh vực."
+      "industriesLoadError": "Không tải được danh mục lĩnh vực.",
+      "partnerPlaceholder": "Chọn đối tác liên kết",
+      "partnerSearch": "Tìm đối tác...",
+      "partnersHelper": "Chọn nhanh các đối tác đang hoạt động để gắn ngay khi tạo sản phẩm (mặc định vai trò Đối tác).",
+      "noPartners": "Chưa có đối tác đang hoạt động.",
+      "partnersNoPermission": "Tài khoản chưa có quyền tải danh mục đối tác.",
+      "partnersLoadError": "Không tải được danh mục đối tác."
+    },
+    "analytics": {
+      "subtitle": "Tổng quan doanh thu dự án, độ phủ AI và mức tiêu thụ LLM theo từng sản phẩm",
+      "kpi": {
+        "catalog": "Danh mục & Độ phủ AI",
+        "catalogHint": "{active} đang chạy · {aiEnabled} có AI ({models} model active)",
+        "totalModelsDetail": "Tổng cộng {total} cấu hình AI model",
+        "revenue": "Doanh thu dự án",
+        "revenueHint": "{projects} dự án liên kết trên {products} sản phẩm",
+        "tokens": "Tổng Token AI",
+        "tokensHint": "In {input} · Cache {cached} · Out {output}",
+        "llmCost": "Chi phí & Hiệu suất LLM",
+        "llmCostHint": "{requests} lượt gọi · {rate} thành công",
+        "llmErrorsDetail": "{requests} lượt gọi · {errors} lỗi · {rate} thành công"
+      },
+      "matrix": {
+        "title": "Hiệu quả kinh doanh & Tiêu thụ AI theo Sản phẩm",
+        "subtitle": "{count} sản phẩm trong {period} — bấm vào một sản phẩm để mở trang chi tiết",
+        "modes": {
+          "revenue": "Doanh thu dự án",
+          "tokens": "Token AI",
+          "cost": "Chi phí AI"
+        },
+        "emptyTitle": "Chưa có sản phẩm phù hợp",
+        "emptyDescription": "Thay đổi bộ lọc hiện tại hoặc khởi tạo sản phẩm mới.",
+        "partnersCount": "{count} đối tác",
+        "modelsCount": "{active}/{total} AI model",
+        "aiUsageBar": "Tiêu thụ AI",
+        "linkedProjects": "{period} dự án kỳ này / {total} tổng",
+        "requestsCount": "{count} lượt gọi AI",
+        "tooltipRevenue": "Doanh thu: {value}",
+        "tooltipTokens": "Token: {total} ({share}%)",
+        "tooltipProviders": "Nhà cung cấp: {list}",
+        "clickToOpen": "Bấm để xem chi tiết"
+      },
+      "trend": {
+        "title": "Xu hướng tiêu thụ AI theo Sản phẩm",
+        "subtitle": "Tổng hợp theo từng mốc thời gian trong kỳ đã chọn",
+        "metrics": {
+          "tokens": "Token",
+          "costUsd": "Chi phí (USD)"
+        },
+        "emptyTitle": "Chưa có phát sinh tiêu thụ AI trong kỳ",
+        "emptyDescription": "Vào Tab AI của từng sản phẩm để nhập số liệu tiêu thụ.",
+        "tooltipRequests": "{count} lượt gọi",
+        "tooltipTokens": "Token: {value}",
+        "tooltipCost": "Chi phí: {value}"
+      },
+      "breakdowns": {
+        "empty": "Chưa có dữ liệu trong kỳ này.",
+        "industryTitle": "Cơ cấu theo Lĩnh vực",
+        "industrySubtitle": "Số sản phẩm, doanh thu dự án và tiêu thụ AI",
+        "industryCount": "{count} SP ({ai} có AI)",
+        "modelTitle": "Hãng & Model AI",
+        "modelSubtitle": "Tỷ trọng token và chi phí theo từng model",
+        "modelUnit": "model",
+        "tasksTitle": "Top Tác vụ AI",
+        "tasksSubtitle": "Các tác vụ tiêu tốn nhiều token nhất trong kỳ",
+        "taskCalls": "{count} lượt gọi",
+        "taskErrors": "{count} lỗi"
+      }
     },
     "detailTabs": {
       "info": "Thông tin",

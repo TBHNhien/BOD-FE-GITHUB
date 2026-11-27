@@ -24,6 +24,7 @@ const PRODUCT_SAMPLE_DESCRIPTIONS = [
 export const buildProductAutofillValues = (
   availableOwnerIds: number[] = [],
   availableIndustryIds: number[] = [],
+  availablePartnerIds: number[] = [],
 ): ProductFormValues => {
   const suffix = uniqueSuffix();
   const baseName = getRandomItem(PRODUCT_SAMPLE_NAMES);
@@ -39,5 +40,6 @@ export const buildProductAutofillValues = (
     demoUrl: `https://demo.mebisoft.vn/${suffix.toLowerCase()}`,
     description: getRandomItem(PRODUCT_SAMPLE_DESCRIPTIONS),
     industryIds: getRandomSubset(availableIndustryIds, 2),
+    partnerIds: getRandomSubset(availablePartnerIds, 2),
   };
 };

@@ -2,16 +2,23 @@ import { queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getIndustryOptions,
+  getProductAnalytics,
   getProductById,
+  getProductLookups,
   getProductOwnerOptions,
   getProducts,
 } from "../services/product.service";
 import type { ProductFilterParams } from "../types/product.type";
+import type { ProductAnalyticsFilterParams } from "../types/product-analytics.type";
 
 export const productKeys = {
   all: ["products"] as const,
   lists: () => [...productKeys.all, "list"] as const,
   list: (params: ProductFilterParams) => [...productKeys.lists(), params] as const,
+  analyticsAll: () => [...productKeys.all, "analytics"] as const,
+  analytics: (params: ProductAnalyticsFilterParams) =>
+    [...productKeys.analyticsAll(), params] as const,
+  lookups: () => [...productKeys.all, "lookups"] as const,
   details: () => [...productKeys.all, "detail"] as const,
   detail: (id: string) => [...productKeys.details(), id] as const,
   owners: () => [...productKeys.all, "owners"] as const,
@@ -23,6 +30,19 @@ export const productQueries = {
     queryOptions({
       queryKey: productKeys.list(params),
       queryFn: async ({ signal }) => unwrapApiResult(await getProducts(params, { signal })),
+    }),
+
+  analytics: (params: ProductAnalyticsFilterParams) =>
+    queryOptions({
+      queryKey: productKeys.analytics(params),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProductAnalytics(params, { signal })),
+    }),
+
+  lookups: () =>
+    queryOptions({
+      queryKey: productKeys.lookups(),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProductLookups({ signal })),
+      staleTime: 5 * 60 * 1000,
     }),
 
   detail: (id: string) =>

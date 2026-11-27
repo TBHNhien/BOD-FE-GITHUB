@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     body = {};
   }
 
-  return forwardBackendJson<null, null>({
+  return forwardBackendJson<ProductRecord>({
     request,
     backendPath: BackendApiPaths.PRODUCTS.ROOT,
     method: "POST",

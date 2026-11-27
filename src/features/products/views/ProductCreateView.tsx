@@ -28,11 +28,8 @@ export const ProductCreateView = () => {
   const tCommon = useTranslations("common");
 
   const { can } = usePermissions();
-  const ownersQuery = useQuery({ ...productQueries.owners(), enabled: can("User.ReadAll") });
-  const industriesQuery = useQuery({
-    ...productQueries.industries(),
-    enabled: can("Industry.ReadAll"),
-  });
+  const canReadLookups = can("Product.ReadAll");
+  const lookupsQuery = useQuery({ ...productQueries.lookups(), enabled: canReadLookups });
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -41,7 +38,7 @@ export const ProductCreateView = () => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => createProduct(toProductUpsertPayload(values)),
+    action: (values) => createProduct(toProductUpsertPayload(values, { includePartners: true })),
     successMessage: tProducts("createdSuccess"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: productKeys.all });
@@ -51,11 +48,16 @@ export const ProductCreateView = () => {
   });
 
   const handleAutofill = () => {
-    const ownerIds = (ownersQuery.data?.items ?? []).map((u) => u.id);
-    const industryIds = (industriesQuery.data ?? [])
+    const ownerIds = (lookupsQuery.data?.owners ?? []).map((u) => u.id);
+    const industryIds = (lookupsQuery.data?.industries ?? [])
       .filter((industry) => industry.isActive)
       .map((industry) => industry.id);
-    form.reset(buildProductAutofillValues(ownerIds, industryIds), { keepDefaultValues: false });
+    const partnerIds = (lookupsQuery.data?.partners ?? [])
+      .filter((partner) => partner.status.toUpperCase() === "ACTIVE")
+      .map((partner) => partner.id);
+    form.reset(buildProductAutofillValues(ownerIds, industryIds, partnerIds), {
+      keepDefaultValues: false,
+    });
   };
 
   return (
@@ -106,7 +108,12 @@ export const ProductCreateView = () => {
             submitForm();
           }}
         >
-          <ProductFormFields ownersData={ownersQuery.data} />
+          <ProductFormFields
+            lookups={lookupsQuery.data}
+            lookupsLoading={lookupsQuery.isLoading}
+            lookupsError={lookupsQuery.isError}
+            canReadLookups={canReadLookups}
+          />
         </form>
       </FormProvider>
     </Page>

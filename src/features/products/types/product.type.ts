@@ -46,6 +46,7 @@ export interface ProductUpsertPayload {
   demoUrl: string | null;
   /** Luôn gửi mảng: `[]` gỡ hết liên kết khi PUT; `null` bị BE từ chối (400). */
   industryIds: number[];
+  partnerIds?: number[];
 }
 
 export interface ProductFilterParams {

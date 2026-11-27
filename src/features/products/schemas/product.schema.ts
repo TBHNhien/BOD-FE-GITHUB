@@ -47,6 +47,9 @@ export const productSchema = z.object({
   industryIds: z
     .array(z.number().int().positive())
     .refine((ids) => new Set(ids).size === ids.length, "Lĩnh vực bị chọn trùng."),
+  partnerIds: z
+    .array(z.number().int().positive())
+    .refine((ids) => new Set(ids).size === ids.length, "Đối tác bị chọn trùng."),
 });
 
 export type ProductFormValues = z.infer<typeof productSchema>;

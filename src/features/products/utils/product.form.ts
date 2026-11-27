@@ -11,6 +11,7 @@ export const PRODUCT_FORM_DEFAULTS: ProductFormValues = {
   demoUrl: "",
   description: "",
   industryIds: [],
+  partnerIds: [],
 };
 
 export const toProductFormValues = (record: ProductRecord): ProductFormValues => ({
@@ -22,9 +23,13 @@ export const toProductFormValues = (record: ProductRecord): ProductFormValues =>
   demoUrl: record.demoUrl ?? "",
   description: record.description ?? "",
   industryIds: (record.industries ?? []).map((industry) => industry.id),
+  partnerIds: (record.partners ?? []).map((partner) => partner.partnerId),
 });
 
-export const toProductUpsertPayload = (values: ProductFormValues): ProductUpsertPayload => {
+export const toProductUpsertPayload = (
+  values: ProductFormValues,
+  options?: { includePartners?: boolean },
+): ProductUpsertPayload => {
   const pricingTrimmed = values.pricingModel.trim();
   const pricingModel =
     !pricingTrimmed || pricingTrimmed === NONE_SELECT_VALUE ? null : pricingTrimmed;
@@ -44,5 +49,6 @@ export const toProductUpsertPayload = (values: ProductFormValues): ProductUpsert
     demoUrl: demoTrimmed ? demoTrimmed : null,
     description: descTrimmed ? descTrimmed : null,
     industryIds: [...new Set(values.industryIds)],
+    ...(options?.includePartners ? { partnerIds: [...new Set(values.partnerIds)] } : {}),
   };
 };
