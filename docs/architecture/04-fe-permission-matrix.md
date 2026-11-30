@@ -69,7 +69,7 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 
 ## Tab AI — chi tiết sản phẩm (`/products/{id}?tab=ai`)
 
-Tab hiện khi có `Product.Read` (cũng là quyền của `PolicyGuard` route). Mục AI và Lĩnh vực đã ẩn khỏi sidebar (`hidden`), truy cập qua chi tiết sản phẩm.
+Tab hiện khi có `Product.Read` (cũng là quyền của `PolicyGuard` route). Mục AI rời đã ẩn khỏi sidebar (`hidden`), truy cập trực tiếp qua chi tiết sản phẩm.
 
 | Thao tác                                                | API (BFF)                                                                                         | Policy           | Khi thiếu quyền                                   |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------- |
@@ -81,25 +81,25 @@ Tab hiện khi có `Product.Read` (cũng là quyền của `PolicyGuard` route).
 
 Nút **Lưu** của form Thông tin chỉ hiện ở tab Thông tin.
 
+## Cấu hình hệ thống — menu gộp `/roles` (mặc định) + `/users` + `/industries` + `/audits`
+
+Sidebar 1 mục **Cấu hình hệ thống** (cuối menu; `Role.ReadAll || User.ReadAll || Industry.ReadAll || AuditLog.ReadAll`), khi bấm ưu tiên mở tab đầu tiên mà tài khoản có quyền theo thứ tự `/roles` → `/users` → `/industries` → `/audits`. Các màn danh sách dùng chung `SettingsSectionPage` + `SectionTabs`: Phân quyền | Tài khoản | Danh mục lĩnh vực | Nhật ký hệ thống (ẩn từng tab thiếu `*.ReadAll`). Create/detail của Vai trò và Tài khoản giữ route riêng.
+
 ## Lĩnh vực — `/industries`
 
-| Thao tác                                   | API                          | Policy             | Khi thiếu quyền                      |
-| ------------------------------------------ | ---------------------------- | ------------------ | ------------------------------------ |
-| Danh sách quản lý, lọc, tìm                | `GET /industries/management` | `Industry.ReadAll` | ẩn menu                              |
-| Mở form xem/sửa (lấy bản mới nhất)         | `GET /industries/{id}`       | `Industry.Read`    | dùng dữ liệu dòng trong danh sách    |
-| **Thêm lĩnh vực**                          | `POST /industries`           | `Industry.Create`  | ẩn nút                               |
-| **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt |
-| **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                           |
-
-## Truy cập — menu gộp `/roles` (mặc định) + `/users`
-
-Sidebar 1 mục **Phân quyền & Tài khoản** (cuối menu; `Role.ReadAll || User.ReadAll`), click ưu tiên `/roles`. List dùng `SectionTabs`: Phân quyền | Tài khoản (ẩn tab thiếu `*.ReadAll`). Create/detail giữ route riêng.
+| Thao tác                                   | API                          | Policy             | Khi thiếu quyền                                      |
+| ------------------------------------------ | ---------------------------- | ------------------ | ---------------------------------------------------- |
+| Danh sách quản lý, lọc, tìm                | `GET /industries/management` | `Industry.ReadAll` | ẩn tab Danh mục lĩnh vực (và ẩn menu nếu thiếu cả 4) |
+| Mở form xem/sửa (lấy bản mới nhất)         | `GET /industries/{id}`       | `Industry.Read`    | dùng dữ liệu dòng trong danh sách                    |
+| **Thêm lĩnh vực**                          | `POST /industries`           | `Industry.Create`  | ẩn nút                                               |
+| **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt                 |
+| **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                                           |
 
 ## Vai trò — `/roles`
 
 | Thao tác                            | API                  | Policy                               | Khi thiếu quyền                                                                 |
 | ----------------------------------- | -------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| Danh sách, tìm, lọc trạng thái      | `GET /roles`         | `Role.ReadAll`                       | ẩn tab / menu Truy cập nếu cũng không có User                                   |
+| Danh sách, tìm, lọc trạng thái      | `GET /roles`         | `Role.ReadAll`                       | ẩn tab Phân quyền (và ẩn menu Cấu hình hệ thống nếu thiếu cả 4 tab)             |
 | Danh mục checkbox quyền             | `GET /roles/policy`  | `Role.ReadAll`                       | không gọi; form tạo gửi `selectedPolicyIds: []`; form sửa chỉ hiện quyền đã gắn |
 | Mở chi tiết                         | `GET /roles/{id}`    | `Role.Read`                          | trang báo thiếu quyền / 404 hệ thống                                            |
 | **Tạo vai trò**                     | `POST /roles`        | `Role.Create` (+ `ReadAll` để tick)  | ẩn nút / trang                                                                  |
@@ -113,25 +113,25 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 ## Tài khoản — `/users`
 
-| Thao tác                           | API                                        | Policy                           | Khi thiếu quyền                                                 |
-| ---------------------------------- | ------------------------------------------ | -------------------------------- | --------------------------------------------------------------- |
-| Danh sách, tìm, lọc status/role    | `GET /users`                               | `User.ReadAll`                   | ẩn tab / menu Truy cập nếu cũng không có Role                   |
-| Lọc theo role                      | `GET /roles?isActive=true`                 | `Role.ReadAll`                   | ẩn filter role                                                  |
-| Mở chi tiết                        | `GET /users/{id}`                          | `User.Read`                      | trang báo thiếu quyền                                           |
-| **Tạo tài khoản** + gán 1 role     | `POST /users` (+ `GET /roles`)             | `User.Create` (+ `Role.ReadAll`) | ẩn nút / trang; thiếu role catalog → khoá tạo                   |
-| **Lưu** (metadata + role + status) | `PATCH /users/{id}`                        | `User.Update`                    | form chỉ xem, ẩn Lưu                                            |
-| **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết              |
-| **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập |
+| Thao tác                           | API                                        | Policy                           | Khi thiếu quyền                                                    |
+| ---------------------------------- | ------------------------------------------ | -------------------------------- | ------------------------------------------------------------------ |
+| Danh sách, tìm, lọc status/role    | `GET /users`                               | `User.ReadAll`                   | ẩn tab Tài khoản (và ẩn menu Cấu hình hệ thống nếu thiếu cả 4 tab) |
+| Lọc theo role                      | `GET /roles?isActive=true`                 | `Role.ReadAll`                   | ẩn filter role                                                     |
+| Mở chi tiết                        | `GET /users/{id}`                          | `User.Read`                      | trang báo thiếu quyền                                              |
+| **Tạo tài khoản** + gán 1 role     | `POST /users` (+ `GET /roles`)             | `User.Create` (+ `Role.ReadAll`) | ẩn nút / trang; thiếu role catalog → khoá tạo                      |
+| **Lưu** (metadata + role + status) | `PATCH /users/{id}`                        | `User.Update`                    | form chỉ xem, ẩn Lưu                                               |
+| **Khoá / Kích hoạt** (menu "…")    | `PATCH /users/{id}` (luôn gửi role+status) | `User.Update`                    | ẩn mục; không resolve được role → mở form chi tiết                 |
+| **Xoá** (soft delete)              | `DELETE /users/{id}`                       | `User.Delete`                    | ẩn mục; ẩn với user hệ thống `id=1` và tài khoản đang đăng nhập    |
 
 `userRoles[]` không có id — chỉ preselect khi khớp **duy nhất** với catalog role active; ambiguous/unmatched → bắt chọn lại, khoá Lưu đến khi có `roleId`. Dropdown gán **loại** `SUPERADMINISTRATOR`. User `id === 1`: chỉ xem. Không còn field `managerId` trên form/payload. PATCH luôn gửi `roleIds` (đúng 1) + `status`. Sau tạo: tìm lại theo username rồi mở chi tiết. Toast success lấy `message` từ BE. `DELETE` là soft delete (`IsActive=false`); BE chặn tự xoá chính mình.
 
 ## Nhật ký hệ thống — `/audits`
 
-| Thao tác                         | API                         | Policy             | Khi thiếu quyền                           |
-| -------------------------------- | --------------------------- | ------------------ | ----------------------------------------- |
-| Danh sách, tìm, lọc              | `GET /audits`               | `AuditLog.ReadAll` | ẩn menu                                   |
-| Metadata dropdown lọc            | `GET /audits/filters`       | `AuditLog.ReadAll` | không gọi; drawer thiếu option động       |
-| Mở drawer chi tiết `changeSetId` | `GET /audits/{changeSetId}` | `AuditLog.Read`    | không mở được (ẩn / không gắn onRowClick) |
+| Thao tác                         | API                         | Policy             | Khi thiếu quyền                                     |
+| -------------------------------- | --------------------------- | ------------------ | --------------------------------------------------- |
+| Danh sách, tìm, lọc              | `GET /audits`               | `AuditLog.ReadAll` | ẩn tab Nhật ký hệ thống (và ẩn menu nếu thiếu cả 4) |
+| Metadata dropdown lọc            | `GET /audits/filters`       | `AuditLog.ReadAll` | không gọi; drawer thiếu option động                 |
+| Mở drawer chi tiết `changeSetId` | `GET /audits/{changeSetId}` | `AuditLog.Read`    | không mở được (ẩn / không gắn onRowClick)           |
 
 Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entityTable, entityId, action)`; detail trả cả giao dịch. Giá trị nhạy cảm BE che `******` → FE hiện “Đã che”.
 

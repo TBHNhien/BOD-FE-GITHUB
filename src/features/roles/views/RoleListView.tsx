@@ -4,13 +4,13 @@ import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Can } from "@/shared/auth/Can";
 import {
-  AccessSectionPage,
   AppButton,
   DataListView,
   DataPagination,
   FilterDrawer,
   FilterToolbar,
   RecordPreviewSheet,
+  SettingsSectionPage,
   StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
@@ -53,7 +53,7 @@ export const RoleListView = () => {
   );
 
   return (
-    <AccessSectionPage actions={createButton}>
+    <SettingsSectionPage subtitle={t("subtitle")} actions={createButton}>
       <div className="space-y-4">
         <DataListView
           loading={query.isLoading}
@@ -136,6 +136,6 @@ export const RoleListView = () => {
           );
         }}
       />
-    </AccessSectionPage>
+    </SettingsSectionPage>
   );
 };
