@@ -13,11 +13,11 @@ import {
   FilterSelect,
   FilterToolbar,
   Page,
-  PartnerSectionTabs,
   RecordPreviewSheet,
   StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
+import { PartnerSectionTabs } from "@/features/crm-demo";
 import { PATHS } from "@/shared/config/paths";
 import { PartnerCardList } from "../components/PartnerCardList";
 import { PartnerFilterFields } from "../components/PartnerFilterFields";

@@ -22,8 +22,8 @@ import {
   CrmKpiCard,
   CrmPageSkeleton,
   CrmPreviewSheet,
-  CrmSubNav,
 } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 const PRIORITY_TONE: Record<CrmPriority, StatusTone> = {
   high: "danger",
@@ -78,7 +78,7 @@ export const CrmLeadListView = () => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="leads" />
+        <PartnerSectionTabs />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard label={t("overview.kpi.totalLeads")} value={String(funnel.leads)} />

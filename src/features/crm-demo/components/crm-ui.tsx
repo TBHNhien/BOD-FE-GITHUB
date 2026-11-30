@@ -5,14 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Can } from "@/shared/auth/Can";
-import {
-  AppButton,
-  DataCardSkeleton,
-  DetailSheet,
-  EmptyState,
-  Page,
-  PartnerSectionTabs,
-} from "@/shared/components";
+import { AppButton, DataCardSkeleton, DetailSheet, EmptyState, Page } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 
 /** Dữ liệu mock (BE chưa trả): viền đứt vàng + nền vàng nhạt, theo quy tắc Mock Data Marking. */
@@ -23,10 +16,6 @@ export const CRM_CARD_CLASS = cn(CRM_MOCK_SURFACE, "p-6");
 export const CRM_ITEM_CLASS = cn(CRM_MOCK_SURFACE, "p-5");
 export const CRM_ITEM_INTERACTIVE =
   "hover:bg-warning-soft/40 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
-
-export type CrmNavKey = "overview" | "leads" | "opportunities" | "customers" | "partners";
-
-export const CrmSubNav = (_props: { active?: CrmNavKey }) => <PartnerSectionTabs />;
 
 export const CrmKpiCard = ({
   label,

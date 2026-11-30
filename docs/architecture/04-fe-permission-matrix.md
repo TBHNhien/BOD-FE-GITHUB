@@ -55,7 +55,7 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 | Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                                  |
 | Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                                         |
 
-## Đối tác — `/partners`
+## Đối tác — `/crm/partners`
 
 | Thao tác                                              | API                              | Policy                                | Khi thiếu quyền             |
 | ----------------------------------------------------- | -------------------------------- | ------------------------------------- | --------------------------- |

@@ -16,8 +16,8 @@ import {
   CrmKpiCard,
   CrmMissingRecord,
   CrmPageSkeleton,
-  CrmSubNav,
 } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 interface CrmOpportunityDetailViewProps {
   id: string;
@@ -115,7 +115,7 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="opportunities" />
+        <PartnerSectionTabs />
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <CrmKpiCard

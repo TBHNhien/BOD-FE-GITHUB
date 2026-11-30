@@ -14,8 +14,8 @@ import {
   CrmKpiCard,
   CrmPageSkeleton,
   CrmPreviewSheet,
-  CrmSubNav,
 } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 export const CrmCustomerListView = () => {
   const t = useTranslations("crmDemo");
@@ -67,7 +67,7 @@ export const CrmCustomerListView = () => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="customers" />
+        <PartnerSectionTabs />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard label={t("customers.kpi.total")} value={String(funnel.customers)} />

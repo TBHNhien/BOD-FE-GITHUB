@@ -1,4 +1,5 @@
 export { CRM_BUNDLE, type CrmBundle } from "./crm-demo.data";
+export { PartnerSectionTabs } from "./components/PartnerSectionTabs";
 export { CrmFunnelView } from "./views/CrmFunnelView";
 export { CrmLeadListView } from "./views/CrmLeadListView";
 export { CrmLeadDetailView } from "./views/CrmLeadDetailView";
