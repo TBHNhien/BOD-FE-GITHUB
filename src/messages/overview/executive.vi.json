@@ -1,0 +1,101 @@
+{
+  "pageTitle": "Dashboard điều hành tổng thể",
+  "pageSubtitle": "Tổng quan chiến lược, vận hành, tài chính, nhân sự, dự án, sản phẩm và khách hàng",
+  "kpi": {
+    "projects": "Dự án đang chạy",
+    "projectsOnSchedule": "{count} đúng tiến độ",
+    "unitProjects": "dự án",
+    "saas": "Sản phẩm SaaS",
+    "saasRevenue": "{count} sản phẩm có dự án liên kết",
+    "partners": "Đối tác hệ sinh thái",
+    "unitPartners": "đối tác",
+    "partnersNew": "{count} đối tác mới kỳ này",
+    "risks": "Dự án cần chú ý",
+    "risksHint": "{count} dự án rủi ro cao",
+    "mrr": "MRR SaaS (ước tính)",
+    "mrrHint": "ARR {value}",
+    "customers": "Khách hàng",
+    "headcount": "Nhân sự",
+    "pipeline": "Pipeline"
+  },
+  "portfolio": {
+    "title": "Tiến độ danh mục dự án",
+    "subtitle": "Theo đánh giá tiến độ hiện tại",
+    "center": "Dự án",
+    "onTrack": "Đúng tiến độ",
+    "atRisk": "Có nguy cơ",
+    "delayed": "Chậm tiến độ",
+    "notAssessed": "Chưa đánh giá"
+  },
+  "funnel": {
+    "title": "Phễu kinh doanh",
+    "subtitle": "Lead → Opty → Customer",
+    "lead": "Lead",
+    "opty": "Opty",
+    "customer": "Customer",
+    "leadToOpty": "Tỷ lệ chuyển đổi Lead → Opty",
+    "optyToCustomer": "Tỷ lệ chuyển đổi Opty → Customer",
+    "pipelineValue": "Giá trị pipeline"
+  },
+  "revenueStructure": {
+    "title": "Cơ cấu doanh thu",
+    "subtitle": "Theo nguồn doanh thu",
+    "center": "Doanh thu"
+  },
+  "cashflow": {
+    "title": "Tình hình thu – chi & dòng tiền",
+    "subtitle": "12 tháng gần nhất (đơn vị: tỷ đồng)",
+    "inflow": "Thu tiền",
+    "outflow": "Chi tiền",
+    "net": "Dòng tiền lũy kế"
+  },
+  "saas": {
+    "title": "Sản phẩm SaaS & ARR",
+    "subtitle": "ARR theo từng sản phẩm (đơn vị: tỷ đồng)",
+    "arr": "ARR",
+    "arrTotal": "Tổng ARR",
+    "mrrTotal": "MRR ước tính (ARR ÷ 12)",
+    "emptyTitle": "Chưa có sản phẩm SaaS",
+    "emptyDescription": "Chưa có sản phẩm nào ghi nhận ARR trong kỳ này."
+  },
+  "hr": {
+    "title": "Hiệu quả nhân sự",
+    "subtitle": "Quy mô và phân bổ nguồn lực",
+    "total": "Tổng nhân sự",
+    "utilization": "Utilization",
+    "newHires": "Tuyển mới",
+    "leavers": "Thôi việc",
+    "allocation": "Phân bổ nhân sự theo hoạt động",
+    "centerLabel": "Nhân sự"
+  },
+  "growth": {
+    "title": "Tăng trưởng tổng thể",
+    "subtitle": "Dự án, SaaS và khách hàng trong 12 tháng",
+    "projects": "Dự án",
+    "saas": "SaaS",
+    "customers": "Khách hàng",
+    "yoy": "Tăng trưởng (YoY)"
+  },
+  "activities": {
+    "title": "Hoạt động gần đây"
+  },
+  "alerts": {
+    "title": "Cảnh báo điều hành"
+  },
+  "level": {
+    "high": "Cao",
+    "medium": "Trung bình",
+    "low": "Thấp"
+  },
+  "flow": {
+    "title": "Luồng điều hành & liên kết dữ liệu",
+    "steps": {
+      "crm": "CRM (Lead → Opty)",
+      "contract": "Hợp đồng & Doanh thu",
+      "project": "Dự án / SaaS",
+      "hr": "Nhân sự & Nguồn lực",
+      "finance": "Tài chính (Thu – Chi – PnL)",
+      "strategy": "Kết quả & Chiến lược (OKR)"
+    }
+  }
+}

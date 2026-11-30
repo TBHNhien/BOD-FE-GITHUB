@@ -24,7 +24,7 @@ export const MobileTopbar = () => {
               <Menu className="size-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-fit p-0 sm:max-w-none">
+          <SheetContent side="left" className="w-68 max-w-[85vw] p-0 sm:max-w-none">
             <SheetTitle className="sr-only">Mebisoft Navigation</SheetTitle>
             <AppSidebarContent onNavigate={() => setOpen(false)} />
           </SheetContent>

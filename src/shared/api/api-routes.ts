@@ -18,6 +18,15 @@ export const ApiRouters = {
     OVERVIEW: "/api/dashboard/executive/overview",
     PORTFOLIO: "/api/dashboard/executive/portfolio",
   },
+  /** Phân hệ 1.x — BE chưa có API: toàn bộ đang trỏ về BFF mock `/api/mock/overview/*`. Khi BE xong đổi sang `/api/overview/*`. */
+  OVERVIEW: {
+    EXECUTIVE_EXTRA: "/api/mock/overview/executive",
+    STRATEGY: "/api/mock/overview/strategy",
+    OPERATIONS: "/api/mock/overview/operations",
+    HR: "/api/mock/overview/hr",
+    GENERAL: "/api/mock/overview/general",
+    RISK: "/api/mock/overview/risk",
+  },
   PROJECTS: {
     ROOT: "/api/projects",
     DETAIL: (id: string | number) => `/api/projects/${id}`,

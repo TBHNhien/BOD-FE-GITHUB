@@ -11,6 +11,7 @@ import {
   Globe,
   Handshake,
   Layers,
+  LayoutDashboard,
   LogOut,
   Moon,
   MoreVertical,
@@ -18,10 +19,13 @@ import {
   PanelLeftClose,
   ScrollText,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Sun,
+  Target,
   TrendingUp,
   Users,
+  Wallet,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -62,6 +66,15 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   handshake: Handshake,
   scroll: ScrollText,
   settings: Settings,
+};
+
+const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
+  executive: LayoutDashboard,
+  strategy: Target,
+  operations: Wallet,
+  hr: Users,
+  general: Layers,
+  risk: ShieldAlert,
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
@@ -231,35 +244,73 @@ export const AppSidebarContent = ({
               const itemLabel = tNav(item.labelKey);
 
               return (
-                <MaybeTooltip key={item.key} enabled={collapsed} label={itemLabel}>
-                  <Link
-                    href={href}
-                    onClick={onNavigate}
-                    aria-label={collapsed ? itemLabel : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "focus-visible:ring-ring/50 group relative flex items-center rounded-full border text-sm font-semibold transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]",
-                      collapsed
-                        ? "mx-auto size-10 justify-center p-0"
-                        : "gap-2.5 py-1.5 pr-3.5 pl-1.5",
-                      active
-                        ? "-translate-y-px border-[#ffd8c7] bg-[#fff5f0] text-[#f53d00] shadow-[0_3px_10px_-2px_rgba(245,61,0,0.14),0_1px_2px_rgba(23,37,30,0.04)] dark:border-[#5c2c1d] dark:bg-[#2b1a14] dark:text-[#ff7849]"
-                        : "border-border/85 bg-background/55 text-[#526259] shadow-[0_1px_2px_rgba(23,37,30,0.03)] hover:-translate-y-px hover:border-[#ffd8c7] hover:bg-[#fff7f3] hover:text-[#f53d00] dark:bg-white/[0.03] dark:text-[#b4c6bc] dark:hover:border-[#5c2c1d] dark:hover:bg-[#2b1a14]/70 dark:hover:text-[#ff7849]",
-                    )}
-                  >
-                    <span
+                <div key={item.key} className="space-y-1.5">
+                  <MaybeTooltip enabled={collapsed} label={itemLabel}>
+                    <Link
+                      href={href}
+                      onClick={onNavigate}
+                      aria-label={collapsed ? itemLabel : undefined}
+                      aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex size-7 shrink-0 items-center justify-center rounded-full transition duration-200",
+                        "focus-visible:ring-ring/50 group relative flex items-center rounded-full border text-sm font-semibold transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 active:translate-y-0 active:scale-[0.985]",
+                        collapsed
+                          ? "mx-auto size-10 justify-center p-0"
+                          : "gap-2.5 py-1.5 pr-3.5 pl-1.5",
                         active
-                          ? "bg-[#ffe8de] text-[#f53d00] ring-1 ring-[#ffd2be]/80 ring-inset dark:bg-[#3d231a] dark:text-[#ff7849] dark:ring-white/10"
-                          : NAV_IDLE_ICON_TONE[item.iconName],
+                          ? "-translate-y-px border-[#ffd8c7] bg-[#fff5f0] text-[#f53d00] shadow-[0_3px_10px_-2px_rgba(245,61,0,0.14),0_1px_2px_rgba(23,37,30,0.04)] dark:border-[#5c2c1d] dark:bg-[#2b1a14] dark:text-[#ff7849]"
+                          : "border-border/85 bg-background/55 text-[#526259] shadow-[0_1px_2px_rgba(23,37,30,0.03)] hover:-translate-y-px hover:border-[#ffd8c7] hover:bg-[#fff7f3] hover:text-[#f53d00] dark:bg-white/[0.03] dark:text-[#b4c6bc] dark:hover:border-[#5c2c1d] dark:hover:bg-[#2b1a14]/70 dark:hover:text-[#ff7849]",
                       )}
                     >
-                      <Icon className="size-4" />
-                    </span>
-                    {!collapsed && <span className="leading-snug">{itemLabel}</span>}
-                  </Link>
-                </MaybeTooltip>
+                      <span
+                        className={cn(
+                          "flex size-7 shrink-0 items-center justify-center rounded-full transition duration-200",
+                          active
+                            ? "bg-[#ffe8de] text-[#f53d00] ring-1 ring-[#ffd2be]/80 ring-inset dark:bg-[#3d231a] dark:text-[#ff7849] dark:ring-white/10"
+                            : NAV_IDLE_ICON_TONE[item.iconName],
+                        )}
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                      {!collapsed && <span className="leading-snug">{itemLabel}</span>}
+                    </Link>
+                  </MaybeTooltip>
+
+                  {!collapsed && active && Boolean(item.children) && (
+                    <ul className="ml-4 space-y-1.5">
+                      {item.children!.map((child) => {
+                        const childActive = pathname === child.href;
+                        const ChildIcon = NAV_CHILD_ICON_MAP[child.key] ?? Layers;
+                        return (
+                          <li key={child.key}>
+                            <Link
+                              href={child.href}
+                              onClick={onNavigate}
+                              aria-current={childActive ? "page" : undefined}
+                              className={cn(
+                                "focus-visible:ring-ring/50 group flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs leading-snug font-semibold transition duration-200 outline-none focus-visible:ring-2 active:scale-[0.985]",
+                                childActive
+                                  ? "border-[#ffd8c7] bg-[#fff5f0] text-[#f53d00] dark:border-[#5c2c1d] dark:bg-[#2b1a14] dark:text-[#ff7849]"
+                                  : "border-border/85 bg-background/55 text-[#526259] hover:border-[#ffd8c7] hover:bg-[#fff7f3] hover:text-[#f53d00] dark:bg-white/[0.03] dark:text-[#b4c6bc] dark:hover:border-[#5c2c1d] dark:hover:bg-[#2b1a14]/70 dark:hover:text-[#ff7849]",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "flex size-6 shrink-0 items-center justify-center rounded-full transition duration-200",
+                                  childActive
+                                    ? "bg-[#ffe8de] text-[#f53d00] dark:bg-[#3d231a] dark:text-[#ff7849]"
+                                    : "group-hover:bg-card bg-[#fff4ed] text-[#f19768] group-hover:text-[#f53d00] dark:bg-white/5 dark:text-[#ff9b73]",
+                                )}
+                              >
+                                <ChildIcon className="size-3.5" />
+                              </span>
+                              <span>{tNav(child.labelKey)}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
               );
             })}
           </div>

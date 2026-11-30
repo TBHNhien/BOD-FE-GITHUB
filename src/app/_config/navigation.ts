@@ -11,7 +11,13 @@ export type NavLabelKey =
   | "users"
   | "ai"
   | "partners"
-  | "audits";
+  | "audits"
+  | "overviewExecutive"
+  | "overviewStrategy"
+  | "overviewOperations"
+  | "overviewHr"
+  | "overviewGeneral"
+  | "overviewRisk";
 
 export interface NavigationItem {
   key: string;
@@ -32,6 +38,14 @@ export interface NavigationItem {
   /** Prefix path kích hoạt menu (VD settings gồm `/roles`, `/users`, `/industries`, `/audits`). */
   matchPrefixes?: readonly string[];
   hidden?: boolean;
+  /** Màn con (phân hệ 1.x) — hiện dưới viên thuốc khi menu cha đang active. */
+  children?: readonly NavigationChild[];
+}
+
+export interface NavigationChild {
+  key: string;
+  href: string;
+  labelKey: NavLabelKey;
 }
 
 /**
@@ -51,6 +65,15 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "overview",
     iconName: "chart",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.DASHBOARD), "Dashboard.ExecutiveRead"),
+    matchPrefixes: [PATHS.HOME, "/overview"],
+    children: [
+      { key: "executive", href: PATHS.OVERVIEW.EXECUTIVE, labelKey: "overviewExecutive" },
+      { key: "strategy", href: PATHS.OVERVIEW.STRATEGY, labelKey: "overviewStrategy" },
+      { key: "operations", href: PATHS.OVERVIEW.OPERATIONS, labelKey: "overviewOperations" },
+      { key: "hr", href: PATHS.OVERVIEW.HR, labelKey: "overviewHr" },
+      { key: "general", href: PATHS.OVERVIEW.GENERAL, labelKey: "overviewGeneral" },
+      { key: "risk", href: PATHS.OVERVIEW.RISK, labelKey: "overviewRisk" },
+    ],
   },
   {
     key: "projects",

@@ -161,6 +161,8 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 
 **The Anti-Truncation & Ellipsis Hover Disclosure Rule.** Brand logos, brand taglines (`Minh Bạch • Chuyên Nghiệp • Hiệu Quả`), navigation labels, KPI titles, and headings (`h1`–`h4`) must never use `truncate`, `text-ellipsis`, or `line-clamp-1`. Whenever long secondary descriptions or metadata must show `...` due to limited space, always wrap them in `TruncatedText` (`@/shared/components`) so hovering over truncated text reveals the complete content in a tooltip.
 
+**The Mock Data Marking Rule.** Blocks and KPIs fed by FE mock data (the BE returns nothing yet) use a dashed Golden Amber border (`border-warning/60`) over a faint amber fill (`bg-warning-soft/25`) and carry `data-mock`. Real data keeps the solid hairline card. A block mixing real and mock numbers counts as mock. No text badge, no opacity dimming.
+
 **The Tabular Numerals Rule.** Every currency value, percentage, KPI count, progress label, date range, and table cell must apply `tabular-nums`.
 
 ## Layout & Elevation

@@ -1,0 +1,140 @@
+{
+  "title": "Báo cáo nhân sự & Org Chart",
+  "subtitle": "Tổng quan nguồn lực, cơ cấu tổ chức, phân bổ, năng lực và rủi ro nhân sự",
+  "kpi": {
+    "headcount": "Tổng nhân sự",
+    "hires": "Tuyển mới",
+    "leavers": "Nghỉ việc",
+    "fillRate": "Tỷ lệ lấp đầy",
+    "cost": "Chi phí nhân sự",
+    "workDays": "Ngày công",
+    "engagement": "Mức độ gắn kết"
+  },
+  "delta": {
+    "points": "{value} điểm"
+  },
+  "people": "{count} người",
+  "departments": {
+    "KD": "Kinh doanh (KD)",
+    "SP": "Sản phẩm (SP)",
+    "CN": "Công nghệ (CN)",
+    "TK": "Triển khai (TK)",
+    "VH": "Vận hành (VH)",
+    "TC": "Tài chính (TC)"
+  },
+  "orgChart": {
+    "title": "Sơ đồ tổ chức (Org Chart)",
+    "subtitle": "Toàn Mebisoft — nhân sự theo phòng ban",
+    "bod": "BOD",
+    "ceo": "CEO"
+  },
+  "structure": {
+    "title": "Cơ cấu nhân sự",
+    "subtitle": "Theo phòng ban",
+    "center": "Nhân sự",
+    "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
+  },
+  "activities": {
+    "title": "Phân bổ nhân sự theo hoạt động",
+    "subtitle": "Nguồn lực đang dành cho từng mảng việc",
+    "aria": "Biểu đồ vòng phân bổ nhân sự theo hoạt động",
+    "project": "Dự án (Project Base)",
+    "saas": "Sản phẩm SaaS",
+    "rnd": "R&D / AI Engine",
+    "sales": "Kinh doanh & CS",
+    "ops": "Vận hành nội bộ"
+  },
+  "projectStaffing": {
+    "title": "Phân bổ nhân sự theo dự án (Top 5)",
+    "share": "{value}% tổng nhân sự",
+    "aria": "Tỷ trọng nhân sự của dự án"
+  },
+  "turnover": {
+    "title": "Biến động nhân sự (12 tháng)",
+    "subtitle": "Quy mô, tuyển mới, nghỉ việc và tỷ lệ nghỉ việc",
+    "headcount": "Tổng nhân sự",
+    "hires": "Tuyển mới",
+    "leavers": "Nghỉ việc",
+    "attrition": "Tỷ lệ nghỉ việc (%)",
+    "aria": "Biểu đồ cột và đường biến động nhân sự 12 tháng"
+  },
+  "skills": {
+    "title": "Cơ cấu năng lực (Skill)",
+    "subtitle": "Mức độ đáp ứng theo nhóm năng lực",
+    "aria": "Mức đáp ứng năng lực",
+    "software": "Phát triển phần mềm",
+    "dataAi": "Dữ liệu & AI",
+    "delivery": "Triển khai & Tư vấn",
+    "product": "Quản trị sản phẩm",
+    "sales": "Kinh doanh & CSKH",
+    "ops": "Vận hành & Hỗ trợ"
+  },
+  "levels": {
+    "title": "Cơ cấu cấp bậc",
+    "subtitle": "Theo cấp bậc chuyên môn",
+    "aria": "Biểu đồ vòng cơ cấu cấp bậc",
+    "leader": "Lãnh đạo (BOD/CEO/GM)",
+    "manager": "Quản lý (Manager/Lead)",
+    "senior": "Chuyên gia (Senior)",
+    "mid": "Chính thức (Mid-level)",
+    "junior": "Mới / Junior"
+  },
+  "tenures": {
+    "title": "Thâm niên nhân sự",
+    "subtitle": "Theo thời gian gắn bó",
+    "aria": "Biểu đồ vòng thâm niên nhân sự",
+    "over5": "Trên 5 năm",
+    "from3to5": "3 – 5 năm",
+    "from1to3": "1 – 3 năm",
+    "under1": "Dưới 1 năm"
+  },
+  "openings": {
+    "title": "Vị trí đang tuyển (Top 5)",
+    "quantity": "{count} vị trí",
+    "priority": {
+      "high": "Cao",
+      "medium": "Trung bình"
+    }
+  },
+  "keyPeople": {
+    "title": "Nhân sự chủ chốt (Key People)",
+    "tenure": "{years} năm gắn bó",
+    "rating": "Đánh giá {value}"
+  },
+  "alerts": {
+    "title": "Cảnh báo & Rủi ro nhân sự",
+    "attritionRisk": {
+      "title": "Nguy cơ nghỉ việc cao",
+      "detail": "{value} nhân sự có nguy cơ nghỉ việc theo lịch sử và khối lượng việc"
+    },
+    "projectShortage": {
+      "title": "Thiếu nguồn lực dự án",
+      "detail": "{value} dự án đang thiếu nhân sự so với kế hoạch"
+    },
+    "overload": {
+      "title": "Vượt tải nguồn lực",
+      "detail": "{value} nhân sự đang vượt 120% công suất (Utilization)"
+    },
+    "attritionRise": {
+      "title": "Tỷ lệ nghỉ việc tăng",
+      "detail": "Tăng {value} điểm % so với quý trước"
+    },
+    "keyPosition": {
+      "title": "Vị trí trọng yếu chưa có kế cận",
+      "detail": "{value} vị trí chưa có người kế cận"
+    },
+    "severity": {
+      "high": "Cao",
+      "medium": "Trung bình",
+      "info": "Thông tin"
+    }
+  },
+  "insights": {
+    "title": "Tóm tắt & Đề xuất cho BOD",
+    "stable": "Nhân sự tăng trưởng ổn định: +{value}% so với quý trước.",
+    "fillRate": "Tỷ lệ lấp đầy {value}%, mức gắn kết 8,4/10 (tốt).",
+    "rebalance": "Cân bổ sung {value} nhân sự cho dự án trọng điểm.",
+    "hiring": "Ưu tiên tuyển Senior Backend, AI/ML và PM (cần {value} vị trí).",
+    "succession": "Xây dựng kế hoạch kế thừa cho các vị trí chủ chốt."
+  }
+}
