@@ -17,13 +17,8 @@ import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
 import type { CrmPipelineStage, CrmPriority } from "../crm-demo.data";
 import { useCrmBundle } from "../hooks/useCrmBundle";
-import {
-  CRM_CARD_CLASS,
-  CrmKeyValueList,
-  CrmKpiCard,
-  CrmPageSkeleton,
-  CrmSubNav,
-} from "../components/crm-ui";
+import { CRM_CARD_CLASS, CrmKeyValueList, CrmKpiCard, CrmPageSkeleton } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 const PRIORITY_TONE: Record<CrmPriority, StatusTone> = {
   high: "danger",
@@ -105,7 +100,7 @@ export const CrmFunnelView = () => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="overview" />
+        <PartnerSectionTabs />
 
         {/* 5 KPI Cards đúng theo mockup 4.1 */}
         <section

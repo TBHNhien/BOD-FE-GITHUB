@@ -9,7 +9,8 @@ import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { CrmPipelineStage } from "../crm-demo.data";
 import { useCrmBundle } from "../hooks/useCrmBundle";
-import { CrmKpiCard, CrmPageSkeleton, CrmSubNav } from "../components/crm-ui";
+import { CrmKpiCard, CrmPageSkeleton } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 const COLUMN_TOP_BORDER: Record<CrmPipelineStage, string> = {
   discover: "border-t-chart-4",
@@ -48,7 +49,7 @@ export const CrmPipelineView = () => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="opportunities" />
+        <PartnerSectionTabs />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard

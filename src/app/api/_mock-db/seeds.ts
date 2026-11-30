@@ -171,7 +171,7 @@ export const INITIAL_NOTIFICATIONS: MockNotification[] = [
     unitEn: "Partner Ecosystem",
     timeAgoVi: "Hôm qua",
     timeAgoEn: "Yesterday",
-    targetHref: "/partners",
+    targetHref: "/crm/partners",
     isRead: true,
   },
   {
@@ -235,7 +235,7 @@ export const INITIAL_NOTIFICATIONS: MockNotification[] = [
     unitEn: "Strategy Board",
     timeAgoVi: "4 ngày trước",
     timeAgoEn: "4d ago",
-    targetHref: "/partners",
+    targetHref: "/crm/partners",
     isRead: true,
   },
 ];

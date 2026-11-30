@@ -37,7 +37,6 @@ export {
   type RecordPreviewView,
 } from "./data-display/RecordPreviewSheet";
 export { SectionTabs, type SectionTabItem } from "./layout/SectionTabs";
-export { PartnerSectionTabs } from "./layout/PartnerSectionTabs";
 export { SettingsSectionPage, type SettingsSectionPageProps } from "./layout/SettingsSectionPage";
 export { StatusBadge, type StatusTone } from "./data-display/StatusBadge";
 export { LoadMoreButton, type LoadMoreButtonProps } from "./data-display/LoadMoreButton";

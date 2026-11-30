@@ -12,8 +12,8 @@ import {
   CrmKeyValueList,
   CrmMissingRecord,
   CrmPageSkeleton,
-  CrmSubNav,
 } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 interface CrmLeadDetailViewProps {
   id: string;
@@ -72,7 +72,7 @@ export const CrmLeadDetailView = ({ id }: CrmLeadDetailViewProps) => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="leads" />
+        <PartnerSectionTabs />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>

@@ -14,8 +14,8 @@ import {
   CrmKeyValueList,
   CrmMissingRecord,
   CrmPageSkeleton,
-  CrmSubNav,
 } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 
 interface CrmCustomer360ViewProps {
   id: string;
@@ -124,7 +124,7 @@ export const CrmCustomer360View = ({ id }: CrmCustomer360ViewProps) => {
       }
     >
       <div className="space-y-6">
-        <CrmSubNav active="customers" />
+        <PartnerSectionTabs />
 
         <section data-mock className={cn(CRM_CARD_CLASS, "space-y-1.5")}>
           <p className="text-muted-foreground text-xs font-medium">{t("customer360.label")}</p>

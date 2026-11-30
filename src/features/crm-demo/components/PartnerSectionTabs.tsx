@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { SectionTabs, type SectionTabItem } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { SectionTabs, type SectionTabItem } from "./SectionTabs";
 
 export const PartnerSectionTabs = () => {
   const t = useTranslations("crmDemo.subNav");
