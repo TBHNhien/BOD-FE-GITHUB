@@ -35,9 +35,9 @@ export const RISK_MOCK = {
   ],
   trend: {
     labels: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"],
-    newRisks: [6, 7, 9, 8, 10, 11, 12, 11, 13, 14, 12, 14],
-    resolved: [4, 6, 7, 8, 9, 9, 10, 10, 11, 12, 12, 13],
-    backlog: [14, 15, 17, 17, 18, 20, 22, 23, 25, 27, 27, 28],
+    newRisks: [7, 8, 10, 11, 11, 12, 12, 13, 14, 15, 17, 22],
+    resolved: [8, 9, 10, 11, 12, 13, 13, 14, 15, 17, 19, 23],
+    backlog: [15, 17, 20, 24, 26, 29, 31, 34, 37, 40, 43, 46],
   },
   register: [
     {
@@ -49,6 +49,7 @@ export const RISK_MOCK = {
       score: 20,
       ownerName: "Nguyễn Phát",
       ownerInitials: "NP",
+      ownerRole: "PM Dự án",
       response: "Bổ sung 3 DEV, điều chỉnh phạm vi giai đoạn 2",
       dueDate: "2026-12-30",
       status: "processing",
@@ -62,6 +63,7 @@ export const RISK_MOCK = {
       score: 16,
       ownerName: "Lê Hương",
       ownerInitials: "LH",
+      ownerRole: "CFO",
       response: "Làm việc KH, đề xuất lịch thanh toán mới",
       dueDate: "2026-12-20",
       status: "overdue",
@@ -75,6 +77,7 @@ export const RISK_MOCK = {
       score: 12,
       ownerName: "Trần Vũ",
       ownerInitials: "TV",
+      ownerRole: "PO CRM",
       response: "Ưu tiên module chủ chốt, điều chỉnh roadmap",
       dueDate: "2027-01-05",
       status: "monitoring",
@@ -88,6 +91,7 @@ export const RISK_MOCK = {
       score: 9,
       ownerName: "Trần Khánh",
       ownerInitials: "TK",
+      ownerRole: "HRM",
       response: "Giữ chân, review chế độ & lộ trình phát triển",
       dueDate: "2026-12-15",
       status: "processing",
@@ -96,11 +100,12 @@ export const RISK_MOCK = {
       code: "R-0253",
       group: "Bảo mật",
       description: "Rủi ro rò rỉ dữ liệu khách hàng từ môi trường thử nghiệm",
-      level: "medium",
-      likelihood: "high",
+      level: "high",
+      likelihood: "medium",
       score: 12,
       ownerName: "Đặng Tuấn",
       ownerInitials: "DT",
+      ownerRole: "IT Security",
       response: "Rà soát phân quyền, ẩn danh dữ liệu, audit log",
       dueDate: "2026-12-18",
       status: "resolved",
@@ -109,6 +114,7 @@ export const RISK_MOCK = {
   pendingDecisions: [
     {
       id: "D-01",
+      kind: "infrastructure",
       title: "Đầu tư mở rộng hạ tầng Cloud cho hệ sinh thái SaaS",
       detail: "Tăng năng lực phục vụ ~30% khách hàng",
       amountBillion: 2.4,
@@ -118,6 +124,7 @@ export const RISK_MOCK = {
     },
     {
       id: "D-02",
+      kind: "hiring",
       title: "Tuyển bổ sung 10 nhân sự R&D (AI Engine)",
       detail: "Đẩy nhanh lộ trình MebiOS & AI Agent",
       amountBillion: 1.8,
@@ -127,6 +134,7 @@ export const RISK_MOCK = {
     },
     {
       id: "D-03",
+      kind: "scope",
       title: "Phê duyệt điều chỉnh phạm vi dự án DAT",
       detail: "Bổ sung 2 module theo yêu cầu khách hàng",
       amountBillion: 0.9,
@@ -136,6 +144,7 @@ export const RISK_MOCK = {
     },
     {
       id: "D-04",
+      kind: "budget",
       title: "Ngân sách Marketing Q1/2027",
       detail: "Đẩy mạnh thương mại hóa CRM & CDP",
       amountBillion: 1.2,
@@ -154,24 +163,28 @@ export const RISK_MOCK = {
   priorityAlerts: [
     {
       key: "a1",
+      kind: "project",
       tier: 1,
       title: "Dự án DAT có nguy cơ không nghiệm thu đúng hạn",
       detail: "Trễ 21 ngày · Ảnh hưởng doanh thu 2,6 tỷ",
     },
     {
       key: "a2",
+      kind: "debt",
       tier: 1,
       title: "Công nợ AIDC quá hạn 45 ngày (1,2 tỷ)",
       detail: "Nguy cơ chuyển nợ xấu, ảnh hưởng dòng tiền Q4",
     },
     {
       key: "a3",
+      kind: "release",
       tier: 2,
       title: "Chậm release CRM v2.3",
       detail: "Trễ 15 ngày so với roadmap, ảnh hưởng kế hoạch bán hàng",
     },
     {
       key: "a4",
+      kind: "capacity",
       tier: 2,
       title: "Nguy cơ quá tải nguồn lực R&D (Utilization 92%)",
       detail: "Cần bổ sung nhân sự hoặc điều chỉnh kế hoạch",
@@ -180,33 +193,33 @@ export const RISK_MOCK = {
   history: [
     {
       date: "2026-12-12",
-      text: "Điều chỉnh ngân sách dự án AIDC (+0,6 tỷ)",
+      text: "Đã phê duyệt: Điều chỉnh ngân sách dự án AIDC (+0,6 tỷ)",
       actor: "BOD",
-      outcome: "Đã phê duyệt",
+      outcome: "Đã triển khai",
     },
     {
       date: "2026-12-08",
-      text: "Lỗ hổng bảo mật môi trường test",
+      text: "Đã xử lý rủi ro: Lỗ hổng bảo mật môi trường test",
       actor: "IT Security",
-      outcome: "Đã xử lý",
-    },
-    {
-      date: "2026-12-05",
-      text: "Kế hoạch tuyển 5 DEV (Q1/2027)",
-      actor: "BOD",
-      outcome: "Đã phê duyệt",
-    },
-    {
-      date: "2026-12-01",
-      text: "Rủi ro giãn đoạn dịch vụ CDP",
-      actor: "Vận hành",
       outcome: "Đã đóng",
     },
     {
-      date: "2026-11-28",
-      text: "Roadmap AI Agent v1.0",
+      date: "2026-12-05",
+      text: "Đã phê duyệt: Kế hoạch tuyển 5 DEV (Q1/2027)",
       actor: "BOD",
-      outcome: "Đã phê duyệt",
+      outcome: "Đang triển khai (20%)",
+    },
+    {
+      date: "2026-12-01",
+      text: "Đã đóng: Rủi ro gián đoạn dịch vụ CDP (đã khắc phục)",
+      actor: "Vận hành",
+      outcome: "Hoàn thành",
+    },
+    {
+      date: "2026-11-28",
+      text: "Đã phê duyệt: Roadmap AI Agent v1.0",
+      actor: "BOD",
+      outcome: "Đang triển khai (60%)",
     },
   ],
 } satisfies RiskOverviewData;

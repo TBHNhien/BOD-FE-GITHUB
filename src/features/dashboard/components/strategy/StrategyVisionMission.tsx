@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Eye, Target } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { TitlePill, type TitlePillTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 
 interface StrategyVisionMissionProps {
@@ -10,69 +11,80 @@ interface StrategyVisionMissionProps {
   mission: string;
 }
 
-/** Núi + cờ trên đỉnh: hình ẩn dụ "tầm nhìn". Chỉ dùng token màu của dự án. */
+/**
+ * Núi thật phủ mây + cờ cắm trên đỉnh. Ảnh: "Mountains covered with green plants" — Tim Gouw, Pexels
+ * (giấy phép Pexels, miễn phí dùng thương mại, không bắt buộc ghi nguồn). Lớp dưới là ảnh có mặt nạ
+ * radial làm mờ dần các cạnh để hoà vào nền card (`saturate-150` cho xanh đậm hơn); lớp trên là cờ vẽ SVG
+ * cùng viewBox, đặt đúng toạ độ đỉnh (610,168) và không bị mặt nạ làm mờ.
+ */
 const MountainFlagArt = () => (
-  <svg viewBox="0 0 240 150" aria-hidden="true" className="h-auto w-full">
-    <circle cx="188" cy="38" r="20" fill="var(--chart-2)" opacity="0.55" />
-    <ellipse cx="60" cy="40" rx="26" ry="8" fill="var(--card)" opacity="0.85" />
-    <ellipse cx="80" cy="34" rx="18" ry="7" fill="var(--card)" opacity="0.85" />
-    <polygon points="0,150 70,62 120,150" fill="var(--chart-1)" opacity="0.28" />
-    <polygon points="90,150 170,52 240,150" fill="var(--chart-1)" opacity="0.5" />
-    <polygon points="30,150 120,28 210,150" fill="var(--chart-1)" opacity="0.85" />
-    <polygon points="120,28 104,52 114,48 120,56 127,48 137,52" fill="var(--card)" opacity="0.95" />
-    <line
-      x1="120"
-      y1="28"
-      x2="120"
-      y2="4"
-      stroke="var(--foreground)"
-      strokeWidth="2"
-      opacity="0.7"
-    />
-    <polygon points="120,4 148,12 120,20" fill="var(--brand)" />
-    <polygon points="0,150 240,150 240,138 150,128 90,140 0,132" fill="var(--chart-1)" />
-  </svg>
+  <div className="relative" aria-hidden="true">
+    <svg
+      viewBox="280 90 620 440"
+      preserveAspectRatio="xMidYMid slice"
+      className="block h-auto w-full [mask-image:radial-gradient(ellipse_60%_62%_at_50%_58%,black_42%,transparent_100%)]"
+    >
+      <image
+        href="/images/overview/vision-mountain.jpg"
+        width="900"
+        height="601"
+        className="saturate-150"
+      />
+    </svg>
+    <svg
+      viewBox="280 90 620 440"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 size-full"
+    >
+      <line
+        x1="610"
+        y1="170"
+        x2="610"
+        y2="104"
+        stroke="var(--foreground)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <polygon points="610,104 664,120 610,138" fill="var(--primary)" />
+    </svg>
+  </div>
 );
 
-/** Bia bắn cung có mũi tên cắm vào hồng tâm: hình ẩn dụ "sứ mệnh". */
+/**
+ * Bia bắn cung vòng cam–trắng, mũi tên cắm hồng tâm có cánh lông cam (bám bố cục ảnh 2-TQ).
+ * Chỉ dùng token màu của dự án.
+ */
 const TargetArrowArt = () => (
   <svg viewBox="0 0 240 150" aria-hidden="true" className="h-auto w-full">
-    <circle cx="112" cy="84" r="62" fill="var(--brand)" opacity="0.18" />
-    <circle
-      cx="112"
-      cy="84"
-      r="62"
+    <ellipse cx="106" cy="138" rx="58" ry="7" fill="var(--foreground)" opacity="0.12" />
+    <circle cx="106" cy="80" r="62" fill="var(--chart-3)" />
+    <circle cx="106" cy="80" r="47" fill="var(--card)" />
+    <circle cx="106" cy="80" r="33" fill="var(--chart-3)" />
+    <circle cx="106" cy="80" r="19" fill="var(--card)" />
+    <circle cx="106" cy="80" r="9" fill="var(--chart-3)" />
+    <path
+      d="M44 62 A62 62 0 0 1 106 18"
       fill="none"
-      stroke="var(--brand)"
-      strokeWidth="2"
-      opacity="0.6"
-    />
-    <circle cx="112" cy="84" r="46" fill="var(--card)" />
-    <circle
-      cx="112"
-      cy="84"
-      r="46"
-      fill="none"
-      stroke="var(--brand)"
-      strokeWidth="2"
-      opacity="0.7"
-    />
-    <circle cx="112" cy="84" r="30" fill="var(--brand)" opacity="0.4" />
-    <circle cx="112" cy="84" r="14" fill="var(--card)" />
-    <circle cx="112" cy="84" r="7" fill="var(--brand)" />
-    <line
-      x1="112"
-      y1="84"
-      x2="204"
-      y2="18"
-      stroke="var(--foreground)"
+      stroke="var(--card)"
       strokeWidth="3"
       strokeLinecap="round"
-      opacity="0.75"
+      opacity="0.55"
     />
-    <polygon points="204,18 188,18 196,30" fill="var(--chart-2)" />
-    <polygon points="204,18 218,26 206,34" fill="var(--chart-2)" />
-    <polygon points="190,32 176,30 182,42" fill="var(--chart-3)" />
+    <line
+      x1="106"
+      y1="80"
+      x2="206"
+      y2="18"
+      stroke="var(--foreground)"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      opacity="0.8"
+    />
+    <polygon points="206,18 186,16 194,30" fill="var(--chart-3)" />
+    <polygon points="206,18 220,34 204,32" fill="var(--chart-3)" />
+    <polygon points="192,26 174,28 182,40" fill="var(--chart-2)" />
+    <polygon points="212,6 226,22 214,20" fill="var(--chart-2)" />
   </svg>
 );
 
@@ -81,25 +93,34 @@ interface HeroCardProps {
   title: string;
   text: string;
   art: ReactNode;
+  /** Vị trí hình minh hoạ: `start` = bên trái (Tầm nhìn), `end` = bên phải (Sứ mệnh) như ảnh 2-TQ. */
+  artSide: "start" | "end";
+  /** Tông viên thuốc tiêu đề: xanh cho Tầm nhìn, cam cho Sứ mệnh. */
+  tone: TitlePillTone;
   className: string;
 }
 
-const HeroCard = ({ icon, title, text, art, className }: HeroCardProps) => (
+const HeroCard = ({ icon, title, text, art, artSide, tone, className }: HeroCardProps) => (
   <section
     data-mock
     className={cn("border-warning/60 rounded-2xl border border-dashed p-6 shadow-2xs", className)}
   >
-    <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_190px]">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="bg-card text-primary flex size-9 items-center justify-center rounded-full shadow-2xs">
-            {icon}
-          </span>
-          <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
-        </div>
+    <div
+      className={cn(
+        "grid grid-cols-1 items-center gap-4",
+        artSide === "start" ? "sm:grid-cols-[200px_1fr]" : "sm:grid-cols-[1fr_200px]",
+      )}
+    >
+      <div className={cn("space-y-3", artSide === "start" && "sm:order-2")}>
+        <TitlePill tone={tone} className="gap-2">
+          {icon}
+          {title}
+        </TitlePill>
         <p className="text-foreground text-sm leading-relaxed">{text}</p>
       </div>
-      <div className="mx-auto w-full max-w-[190px]">{art}</div>
+      <div className={cn("mx-auto w-full max-w-[200px]", artSide === "start" && "sm:order-1")}>
+        {art}
+      </div>
     </div>
   </section>
 );
@@ -110,17 +131,21 @@ export const StrategyVisionMission = ({ vision, mission }: StrategyVisionMission
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <HeroCard
-        icon={<Eye className="size-5" />}
+        icon={<Eye className="size-4" />}
         title={t("vision")}
         text={vision}
         art={<MountainFlagArt />}
+        artSide="start"
+        tone="primary"
         className="from-accent via-card to-card bg-linear-to-br"
       />
       <HeroCard
-        icon={<Target className="size-5" />}
+        icon={<Target className="size-4" />}
         title={t("mission")}
         text={mission}
         art={<TargetArrowArt />}
+        artSide="end"
+        tone="warning"
         className="from-warning-soft via-card to-card bg-linear-to-br"
       />
     </div>

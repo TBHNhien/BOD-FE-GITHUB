@@ -1,19 +1,47 @@
 "use client";
 
+import {
+  ChevronDown,
+  Landmark,
+  Network,
+  PackageOpen,
+  ReceiptText,
+  Users,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
-import type { HrDashboardData } from "../../types/hr.type";
+import type { HrDashboardData, HrDeptCode } from "../../types/hr.type";
+
+const DEPT_ICONS: Record<HrDeptCode, LucideIcon> = {
+  KD: Landmark,
+  SP: PackageOpen,
+  CN: Users,
+  TK: Network,
+  VH: Workflow,
+  TC: ReceiptText,
+};
 
 interface HrOrgChartCardProps {
   departments: HrDashboardData["departments"];
   className?: string;
 }
 
-/** Org chart thuần CSS: BOD → CEO → 6 phòng. Đường nối là hairline `bg-border`. */
+/** Mũi tên nối xuống: thân hairline + chevron. */
+const DownLink = ({ stem = "h-3" }: { stem?: string }) => (
+  <span className="flex flex-col items-center" aria-hidden>
+    <span className={cn("bg-success/60 w-px", stem)} />
+    <ChevronDown className="text-success -mt-1 size-3.5" />
+  </span>
+);
+
+/** Org chart thuần CSS: BOD → CEO → 6 phòng. Ô phòng ban nền muted, không viền (không lồng card). */
 export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) => {
   const t = useTranslations("overview.hr");
+  const tDept = useTranslations("overview.hr.departments");
 
   return (
     <SectionCard
@@ -23,38 +51,45 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
       className={className}
     >
       <div className="overflow-x-auto pb-1">
-        <div className="mx-auto flex min-w-[600px] flex-col items-center">
-          <span className="bg-primary text-primary-foreground rounded-full px-5 py-1.5 text-sm font-bold">
+        <div className="mx-auto flex min-w-150 flex-col items-center">
+          <span className="border-warning/60 bg-warning-soft text-foreground rounded-xl border px-6 py-1.5 text-sm font-bold">
             {t("orgChart.bod")}
           </span>
-          <span className="bg-border h-4 w-px" />
-          <span className="border-primary/40 bg-brand-soft text-foreground rounded-full border px-5 py-1.5 text-sm font-semibold">
-            {t("orgChart.ceo")} (1)
+          <DownLink />
+          <span className="border-success/50 bg-success-soft text-foreground rounded-xl border px-6 py-1.5 text-center text-sm leading-tight font-semibold">
+            {t("orgChart.ceo")}
+            <span className="text-muted-foreground block text-xs font-medium">(1)</span>
           </span>
-          <span className="bg-border h-4 w-px" />
+          <span className="bg-success/60 h-3 w-px" aria-hidden />
 
           <div className="w-full">
-            <div className="border-border mx-[8.33%] border-t" />
+            <div className="border-success/60 mx-[8.33%] border-t" aria-hidden />
             <div className="grid grid-cols-6 gap-3">
-              {departments.map((dept) => (
-                <div key={dept.code} className="flex flex-col items-center">
-                  <span className="bg-border h-4 w-px" />
-                  <div className="border-border flex w-full flex-col items-center gap-0.5 rounded-xl border px-2 py-2.5 text-center">
-                    <span className="text-muted-foreground text-xs font-semibold">{dept.code}</span>
-                    <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
-                      {formatNumber(dept.headcount)}
-                    </span>
-                    <span
-                      className={cn(
-                        "text-xs font-semibold tabular-nums",
-                        dept.delta > 0 ? "text-success" : "text-muted-foreground",
-                      )}
-                    >
-                      {dept.delta > 0 ? `+${formatNumber(dept.delta)}` : "–"}
-                    </span>
+              {departments.map((dept) => {
+                const Icon = DEPT_ICONS[dept.code];
+                return (
+                  <div key={dept.code} className="flex flex-col items-center">
+                    <DownLink stem="h-2" />
+                    <div className="bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-center">
+                      <Icon className="text-success size-5" />
+                      <span className="text-muted-foreground text-xs leading-snug font-semibold">
+                        {tDept(dept.code)}
+                      </span>
+                      <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
+                        {formatNumber(dept.headcount)}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-xs font-semibold tabular-nums",
+                          dept.delta > 0 ? "text-success" : "text-muted-foreground",
+                        )}
+                      >
+                        {dept.delta > 0 ? `▲ +${formatNumber(dept.delta)}` : "–"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

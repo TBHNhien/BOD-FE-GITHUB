@@ -18,7 +18,7 @@ interface AlertListCardProps {
 
 /** Danh sách cảnh báo dạng dòng ngăn bằng hairline (không lồng card). */
 export const AlertListCard = ({ title, items, levelLabels, mock = true }: AlertListCardProps) => (
-  <SectionCard title={`${title} (${items.length})`} mock={mock}>
+  <SectionCard titlePill="warning" title={`${title} (${items.length})`} mock={mock}>
     <ul className="divide-border/70 divide-y">
       {items.map((item) => (
         <li

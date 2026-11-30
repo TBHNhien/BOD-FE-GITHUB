@@ -1,21 +1,22 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatSignedPercent, formatVndCurrency } from "@/shared/utils/format.utils";
+import { SectionCard } from "@/shared/components";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
+import { SeriesLegend } from "./executive/chart-parts";
 import type { ExecutiveOverviewData } from "../types/dashboard.type";
 
 interface FinancialPerformanceCardProps {
-  finance: ExecutiveOverviewData["financialPerformance"];
   monthlyTrend: ExecutiveOverviewData["monthlyTrend"];
+  className?: string;
 }
 
+/** 1.1 — xu hướng doanh thu / chi phí / lợi nhuận theo tháng, dữ liệu THẬT từ `monthlyTrend`. */
 export const FinancialPerformanceCard = ({
-  finance,
   monthlyTrend,
+  className,
 }: FinancialPerformanceCardProps) => {
-  const t = useTranslations("dashboard.finance");
+  const t = useTranslations("overview.executive.trend");
 
   const maxVal = Math.max(
     1,
@@ -87,97 +88,22 @@ export const FinancialPerformanceCard = ({
     return { y: val === 0 ? zeroY - 2 : toY(val), height };
   };
 
-  const isRevDown = finance.revenueGrowthPercent < 0;
-  const RevTrendIcon = isRevDown ? ArrowDownRight : ArrowUpRight;
-  const revTone = isRevDown ? "text-destructive" : "text-success";
-
-  const isPnlDown = finance.pnlGrowthPercent < 0;
-  const PnlTrendIcon = isPnlDown ? ArrowDownRight : ArrowUpRight;
-  const pnlTone = isPnlDown ? "text-destructive" : "text-success";
-
   return (
-    <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs lg:col-span-8">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">{t("subtitle")}</p>
-        </div>
-
-        <div className="text-muted-foreground flex items-center gap-4 text-xs font-medium">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-xs bg-(--chart-1)" />
-            {t("revenue")}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-xs bg-(--chart-2)" />
-            {t("cost")}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-(--chart-3)" />
-            {t("pnl")}
-          </span>
-        </div>
-      </div>
-
-      <div className="border-border divide-border mt-5 grid grid-cols-1 items-end divide-y border-y py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="pb-3.5 sm:pr-5 sm:pb-0">
-          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="size-2 rounded-xs bg-(--chart-1)" />
-            {t("revenue")}
-          </p>
-          <p className="text-foreground mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums">
-            {formatVndCurrency(finance.revenue)}
-          </p>
-          <p
-            className={cn(
-              "mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums",
-              revTone,
-            )}
-          >
-            <RevTrendIcon className="size-3.5" />
-            {t("vsLastPeriod", { value: formatSignedPercent(finance.revenueGrowthPercent) })}
-          </p>
-        </div>
-
-        <div className="py-3.5 sm:px-5 sm:py-0">
-          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="size-2 rounded-xs bg-(--chart-2)" />
-            {t("cost")}
-          </p>
-          <p className="text-foreground/85 mt-1.5 text-xl font-semibold tracking-tight tabular-nums">
-            {formatVndCurrency(finance.cost)}
-          </p>
-          <p className="text-muted-foreground mt-1 text-xs tabular-nums">
-            {t("percentOfRevenue", { value: `${formatDecimal(finance.costRatioPercent)}%` })}
-          </p>
-        </div>
-
-        <div className="pt-3.5 sm:pt-0 sm:pl-5">
-          <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className="size-2 rounded-full bg-(--chart-3)" />
-            {t("pnl")}
-          </p>
-          <p
-            className={cn(
-              "mt-1 text-3xl font-extrabold tracking-[-0.03em] tabular-nums",
-              finance.pnl < 0 ? "text-destructive" : "text-foreground",
-            )}
-          >
-            {formatVndCurrency(finance.pnl)}
-          </p>
-          <p
-            className={cn(
-              "mt-1 inline-flex items-center gap-1 text-xs font-semibold tabular-nums",
-              pnlTone,
-            )}
-          >
-            <PnlTrendIcon className="size-3.5" />
-            {t("vsLastPeriod", { value: formatSignedPercent(finance.pnlGrowthPercent) })}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 w-full overflow-x-auto">
+    <SectionCard
+      title={t("title")}
+      subtitle={t("subtitle")}
+      className={className}
+      headerRight={
+        <SeriesLegend
+          items={[
+            { label: t("revenue"), color: "var(--chart-1)" },
+            { label: t("cost"), color: "var(--chart-2)" },
+            { label: t("profit"), color: "var(--chart-3)", shape: "dot" },
+          ]}
+        />
+      }
+    >
+      <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           className="h-52 w-full min-w-[460px]"
@@ -185,10 +111,6 @@ export const FinancialPerformanceCard = ({
           aria-label={t("title")}
         >
           <defs>
-            <linearGradient id="revenueBarGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#24b378" />
-              <stop offset="100%" stopColor="var(--primary)" />
-            </linearGradient>
             <linearGradient id="pnlAreaWash" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-3)" stopOpacity="0.12" />
               <stop offset="100%" stopColor="var(--chart-3)" stopOpacity="0" />
@@ -238,7 +160,7 @@ export const FinancialPerformanceCard = ({
             return (
               <g key={item.label}>
                 <title>
-                  {`${item.label}: ${t("revenue")} ${formatVndCurrency(item.revenue)} · ${t("cost")} ${formatVndCurrency(item.cost)} · ${t("pnl")} ${formatVndCurrency(item.pnl)}`}
+                  {`${item.label}: ${t("revenue")} ${formatVndCurrency(item.revenue)} · ${t("cost")} ${formatVndCurrency(item.cost)} · ${t("profit")} ${formatVndCurrency(item.pnl)}`}
                 </title>
                 <rect
                   x={centerX - barWidth - barGap / 2}
@@ -246,7 +168,7 @@ export const FinancialPerformanceCard = ({
                   width={barWidth}
                   height={revBar.height}
                   rx={4}
-                  fill="url(#revenueBarGradient)"
+                  fill="var(--chart-1)"
                 />
                 <rect
                   x={centerX + barGap / 2}
@@ -254,7 +176,7 @@ export const FinancialPerformanceCard = ({
                   width={barWidth}
                   height={costBar.height}
                   rx={4}
-                  fill="#ffd17e"
+                  fill="var(--chart-2)"
                 />
                 <text
                   x={centerX}
@@ -287,11 +209,11 @@ export const FinancialPerformanceCard = ({
               stroke={pt.value < 0 ? "var(--destructive)" : "var(--chart-3)"}
               strokeWidth={2}
             >
-              <title>{`${pt.label} · ${t("pnl")}: ${formatVndCurrency(pt.value)}`}</title>
+              <title>{`${pt.label} · ${t("profit")}: ${formatVndCurrency(pt.value)}`}</title>
             </circle>
           ))}
         </svg>
       </div>
-    </section>
+    </SectionCard>
   );
 };

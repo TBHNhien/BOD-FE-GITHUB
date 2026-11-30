@@ -101,36 +101,37 @@ export const RiskTrendCard = ({ trend }: { trend: RiskOverviewData["trend"] }) =
       subtitle={t("trendSubtitle")}
       className="lg:col-span-7"
     >
-      <ComboChart
-        labels={trend.labels}
-        bars={[
-          { label: t("newRisksLegend"), color: "var(--chart-3)", values: trend.newRisks },
-          { label: t("resolvedLegend"), color: "var(--chart-1)", values: trend.resolved },
-        ]}
-        lines={[{ label: t("backlogLegend"), color: "var(--chart-2)", values: trend.backlog }]}
-        formatTick={(value) => formatNumber(Math.round(value))}
-        ariaLabel={t("trendTitle")}
-      />
-      <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-4 text-xs font-medium">
+      <div className="text-muted-foreground mb-3 flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-xs bg-(--chart-3)" />
+          <span className="bg-destructive/70 size-2.5 rounded-xs" />
           {t("newRisksLegend")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-xs bg-(--chart-1)" />
+          <span className="bg-chart-1 size-2.5 rounded-xs" />
           {t("resolvedLegend")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-(--chart-2)" />
+          <span className="bg-chart-3 size-2.5 rounded-full" />
           {t("backlogLegend")}
         </span>
       </div>
+      <ComboChart
+        labels={trend.labels}
+        bars={[
+          { label: t("newRisksLegend"), color: "var(--destructive)", values: trend.newRisks },
+          { label: t("resolvedLegend"), color: "var(--chart-1)", values: trend.resolved },
+        ]}
+        lines={[{ label: t("backlogLegend"), color: "var(--chart-3)", values: trend.backlog }]}
+        formatTick={(value) => formatNumber(Math.round(value))}
+        ariaLabel={t("trendTitle")}
+      />
     </SectionCard>
   );
 };
 
 export const RiskLevelStatusCard = ({ data }: { data: RiskOverviewData }) => {
   const t = useTranslations("overview.risk");
+  const maxCount = Math.max(1, ...data.levelCounts.map((item) => item.count));
 
   return (
     <SectionCard
@@ -143,18 +144,26 @@ export const RiskLevelStatusCard = ({ data }: { data: RiskOverviewData }) => {
         {data.levelCounts.map((item) => {
           const share = Math.round((item.count / Math.max(1, data.totalRisks)) * 100);
           return (
-            <li key={item.level} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3">
-              <span className="text-foreground text-sm">{t(`levelName.${item.level}`)}</span>
-              <ProgressBar
-                value={share}
-                tone={RISK_LEVEL_PROGRESS[item.level]}
-                ariaLabel={t(`levelName.${item.level}`)}
-              />
-              <span className="text-foreground text-sm font-semibold tabular-nums">
-                {formatNumber(item.count)}{" "}
-                <span className="text-muted-foreground text-xs font-medium">
-                  ({formatNumber(share)}%)
+            <li key={item.level} className="grid grid-cols-[6.5rem_1fr_2.75rem] items-center gap-3">
+              <span className="text-foreground text-sm font-medium">
+                {t(`levelName.${item.level}`)}
+              </span>
+              <div className="flex items-center gap-2">
+                <ProgressBar
+                  value={(item.count / maxCount) * 100}
+                  tone={RISK_LEVEL_PROGRESS[item.level]}
+                  ariaLabel={t(`levelName.${item.level}`)}
+                  className="h-2.5 flex-1"
+                />
+                <span
+                  className="w-6 shrink-0 text-right text-sm font-bold tabular-nums"
+                  style={{ color: RISK_LEVEL_COLOR[item.level] }}
+                >
+                  {formatNumber(item.count)}
                 </span>
+              </div>
+              <span className="text-muted-foreground text-right text-xs font-medium tabular-nums">
+                {formatNumber(share)}%
               </span>
             </li>
           );

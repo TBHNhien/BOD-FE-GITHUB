@@ -1,21 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import { Download, Link2, User } from "lucide-react";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
 import {
+  AppButton,
   DetailSheet,
+  FilterPillSelect,
   ProgressBar,
   StatusBadge,
   Tabs,
   TabsList,
   TabsTrigger,
+  TitlePill,
   TruncatedText,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { downloadCsv } from "@/shared/utils/csv.utils";
 import { formatNumber } from "@/shared/utils/format.utils";
-import type { OkrObjective, StrategyInitiative } from "../../types/strategy.type";
-import { OKR_PROGRESS_TONE, OKR_STATUS_TEXT, OKR_STATUS_TONE } from "./strategy.utils";
+import type {
+  OkrObjective,
+  OkrPriority,
+  OkrStatus,
+  StrategyInitiative,
+} from "../../types/strategy.type";
+import {
+  OKR_PRIORITY_TONE,
+  OKR_PROGRESS_TONE,
+  OKR_STATUS_TEXT,
+  OKR_STATUS_TONE,
+} from "./strategy.utils";
 
 const DEPARTMENT_TABS = [
   "all",
@@ -41,10 +56,72 @@ export const OkrObjectiveList = ({ objectives, initiatives }: OkrObjectiveListPr
       .withOptions({ history: "replace", clearOnDefault: true }),
   );
   const [selected, setSelected] = useState<OkrObjective | null>(null);
+  // "Hiển thị": Objective kèm Key Result, hoặc chỉ Objective (ẩn danh sách KR trong thẻ).
+  const [viewMode, setViewMode] = useState<"all" | "objective">("all");
 
   const countOf = (tab: (typeof DEPARTMENT_TABS)[number]) =>
     tab === "all" ? objectives.length : objectives.filter((o) => o.department === tab).length;
   const visible = dept === "all" ? objectives : objectives.filter((o) => o.department === dept);
+
+  // Xuất đúng các Objective đang hiển thị (theo tab phòng ban) kèm Key Result của chúng.
+  const handleExport = () => {
+    const row = (
+      code: string,
+      type: string,
+      title: string,
+      department: string,
+      owner: string,
+      priority: OkrPriority,
+      progress: number,
+      status: OkrStatus,
+    ) => [
+      code,
+      type,
+      title,
+      department,
+      owner,
+      t(`priority.${priority}`),
+      progress,
+      t(`status.${status}`),
+    ];
+
+    downloadCsv(t("export.fileName"), [
+      [
+        t("export.colCode"),
+        t("export.colType"),
+        t("export.colTitle"),
+        t("export.colDepartment"),
+        t("export.colOwner"),
+        t("export.colPriority"),
+        t("export.colProgress"),
+        t("export.colStatus"),
+      ],
+      ...visible.flatMap((o) => [
+        row(
+          o.code,
+          t("export.typeObjective"),
+          o.title,
+          t(`tabs.${o.department}`),
+          o.ownerName,
+          o.priority,
+          o.progress,
+          o.status,
+        ),
+        ...o.keyResults.map((kr) =>
+          row(
+            kr.code,
+            t("export.typeKeyResult"),
+            kr.title,
+            t(`tabs.${o.department}`),
+            kr.ownerName,
+            kr.priority,
+            kr.progress,
+            kr.status,
+          ),
+        ),
+      ]),
+    ]);
+  };
 
   const initiativeNames = (selected?.initiativeCodes ?? []).map((code) => {
     const found = initiatives.find((i) => i.code === code);
@@ -52,13 +129,30 @@ export const OkrObjectiveList = ({ objectives, initiatives }: OkrObjectiveListPr
   });
 
   return (
-    <section className="space-y-4">
+    <section id="okr-list" className="scroll-mt-24 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-foreground text-base font-bold tracking-tight">
-            {t("okrListTitle")}
-          </h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">{t("okrListSubtitle")}</p>
+          <TitlePill>{t("okrListTitle")}</TitlePill>
+          <p className="text-muted-foreground mt-1.5 text-xs">{t("okrListSubtitle")}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <FilterPillSelect
+            compact
+            label={t("viewMode.label")}
+            value={viewMode}
+            onChange={(next) => setViewMode(next === "objective" ? "objective" : "all")}
+            options={[
+              { value: "all", label: t("viewMode.all") },
+              { value: "objective", label: t("viewMode.objective") },
+            ]}
+          />
+          <AppButton
+            variant="outline"
+            leftIcon={<Download className="size-4" />}
+            onClick={handleExport}
+          >
+            {t("export.button")}
+          </AppButton>
         </div>
       </div>
 
@@ -84,51 +178,97 @@ export const OkrObjectiveList = ({ objectives, initiatives }: OkrObjectiveListPr
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
-                <p className="text-primary font-mono text-xs font-semibold">{objective.code}</p>
+                <p className="text-xs font-semibold">
+                  <span className="text-primary font-mono">{objective.code}</span>
+                  <span className="text-muted-foreground font-medium">
+                    {" "}
+                    · {t(`tabs.${objective.department}`)}
+                  </span>
+                </p>
                 <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
                   {objective.title}
                 </h3>
-                <p className="text-muted-foreground text-xs">
-                  {objective.ownerName} · {objective.ownerRole}
+                <p className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+                  <User aria-hidden className="size-3.5 shrink-0" />
+                  {objective.ownerName} ({objective.ownerRole})
                 </p>
               </div>
-              <StatusBadge tone={OKR_STATUS_TONE[objective.status]} className="shrink-0">
-                {t(`status.${objective.status}`)}
-              </StatusBadge>
+              <div className="flex shrink-0 flex-col items-end gap-1.5">
+                <StatusBadge tone={OKR_PRIORITY_TONE[objective.priority]}>
+                  {t(`priority.${objective.priority}`)}
+                </StatusBadge>
+                <StatusBadge tone={OKR_STATUS_TONE[objective.status]}>
+                  {t(`status.${objective.status}`)}
+                </StatusBadge>
+              </div>
             </div>
 
-            <div className="mt-4 space-y-2">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
-                  {formatNumber(objective.progress)}%
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  {t(`tabs.${objective.department}`)} · {t(`priority.${objective.priority}`)}
-                </span>
-              </div>
+            <div className="mt-4 flex items-center gap-3">
               <ProgressBar
                 value={objective.progress}
                 tone={OKR_PROGRESS_TONE[objective.status]}
                 ariaLabel={objective.title}
               />
+              <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
+                {formatNumber(objective.progress)}%
+              </span>
             </div>
 
-            <ul className="divide-border mt-4 divide-y border-t">
+            <ul
+              className={cn(
+                "divide-border mt-4 divide-y border-t",
+                viewMode === "objective" && "hidden",
+              )}
+            >
               {objective.keyResults.map((kr) => (
                 <li
                   key={kr.code}
-                  className="grid grid-cols-[3.25rem_1fr_auto] items-center gap-2 py-2 last:pb-0"
+                  className="grid grid-cols-[3.25rem_1fr_auto] items-start gap-2 py-2.5 last:pb-0"
                 >
                   <span className="text-muted-foreground font-mono text-xs">{kr.code}</span>
-                  <TruncatedText text={kr.title} lines={1} className="text-foreground text-xs" />
-                  <span
-                    className={cn("text-xs font-semibold tabular-nums", OKR_STATUS_TEXT[kr.status])}
-                  >
-                    {formatNumber(kr.progress)}%
-                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <TruncatedText text={kr.title} lines={1} className="text-foreground text-xs" />
+                    <p className="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                      <span className="inline-flex items-center gap-1">
+                        <User aria-hidden className="size-3.5 shrink-0" />
+                        {kr.ownerName}
+                      </span>
+                      <StatusBadge tone={OKR_PRIORITY_TONE[kr.priority]}>
+                        {t(`priority.${kr.priority}`)}
+                      </StatusBadge>
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-end gap-1">
+                    <span
+                      className={cn(
+                        "text-xs font-semibold tabular-nums",
+                        OKR_STATUS_TEXT[kr.status],
+                      )}
+                    >
+                      {formatNumber(kr.progress)}%
+                    </span>
+                    <span className={cn("text-xs font-medium", OKR_STATUS_TEXT[kr.status])}>
+                      {t(`status.${kr.status}`)}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
+
+            {objective.initiativeCodes.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t pt-3">
+                <Link2 aria-hidden className="text-muted-foreground size-3.5" />
+                <span className="text-muted-foreground text-xs">{t("initiativesLinked")}:</span>
+                {objective.initiativeCodes.map((code) => (
+                  <span
+                    key={code}
+                    className="bg-success-soft text-success rounded-md px-2 py-0.5 font-mono text-xs font-bold"
+                  >
+                    {code}
+                  </span>
+                ))}
+              </div>
+            )}
           </button>
         ))}
       </div>

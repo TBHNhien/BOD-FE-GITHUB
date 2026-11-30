@@ -202,19 +202,6 @@
     "goPreviousQuarter": "Previous quarter",
     "goPreviousYear": "Previous year",
     "goCurrentPeriod": "Back to current",
-    "kpi": {
-      "activeProjects": "Active Projects",
-      "saasProducts": "SaaS Products",
-      "activeAgents": "Active AI Agents",
-      "ecosystemPartners": "Ecosystem Partners",
-      "projectsUnit": "projects",
-      "projectsOnSchedule": "{count} on schedule",
-      "productsRevenueGenerating": "{count} products with linked projects",
-      "partnersUnit": "partners",
-      "partnersNewInPeriod": "{count} new partners this period",
-      "comingSoon": "Coming soon",
-      "agentsComingSoonHint": "In development"
-    },
     "finance": {
       "title": "Financial Performance",
       "subtitle": "Revenue, cost, and net profit for the selected period",

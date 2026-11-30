@@ -6,6 +6,7 @@ export type GeneralLifecycleCode = "lead" | "opty" | "customer" | "active" | "ex
 export type GeneralRevenueMixCode = "saas" | "project" | "service";
 export type GeneralTag = "project" | "customer" | "saas" | "opportunity";
 export type GeneralSeverity = "high" | "medium" | "info";
+export type GeneralActivityKind = "contract" | "release" | "customer" | "renewal" | "project";
 
 export interface GeneralMetric {
   value: number;
@@ -42,6 +43,7 @@ export interface GeneralConversionRates {
 
 export interface GeneralActivity {
   id: number;
+  kind: GeneralActivityKind;
   title: string;
   detail: string;
   /** ISO 8601 UTC. */

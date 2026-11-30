@@ -14,14 +14,17 @@
     "netCashflowHint": "In: {inValue} | Out: {outValue}",
     "opexBudget": "Operating budget (OPEX)",
     "revenueBudget": "Revenue budget",
-    "budgetHint": "Actual: {value} ({percent}%)"
+    "budgetActual": "Actual: {value}"
   },
   "trend": {
     "title": "Revenue – Cost – Profit trend",
     "subtitle": "By month (unit: billion VND)",
     "revenue": "Revenue",
     "cost": "Cost",
-    "profit": "Profit"
+    "profit": "Profit",
+    "modeMonth": "Monthly",
+    "modeQuarter": "Quarterly",
+    "modeCumulative": "Cumulative"
   },
   "revenueStructure": {
     "title": "Revenue mix",
@@ -35,11 +38,14 @@
     "colActual": "Actual",
     "colPlan": "Plan",
     "colVariance": "Variance",
-    "colPercent": "% of plan"
+    "colPercent": "% of plan",
+    "pointUnit": "pp"
   },
   "planVsActual": {
     "title": "Plan vs actual variance",
-    "subtitle": "Actual / Plan · % achieved"
+    "subtitle": "Actual / Plan · % achieved",
+    "legendActual": "Actual",
+    "legendPlan": "Plan"
   },
   "receivable": {
     "title": "Accounts receivable",
@@ -51,7 +57,9 @@
     "subtitle": "Last 12 months (unit: billion VND)",
     "inflow": "Cash in",
     "outflow": "Cash out",
-    "net": "Cumulative net cash flow"
+    "net": "Cumulative net cash flow",
+    "viewDetail": "View details",
+    "monthNet": "Net cash flow"
   },
   "efficiency": {
     "title": "Operating efficiency",

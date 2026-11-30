@@ -17,6 +17,8 @@ interface ComboChartProps {
   lines?: readonly ComboLineSeries[];
   /** Hiển thị số trên trục Y (VD đổi VND → tỷ). */
   formatTick?: (value: number) => string;
+  /** Có truyền thì hiện số trên đầu mỗi cột (chuỗi cột đầu tiên). */
+  formatBarValue?: (value: number) => string;
   height?: number;
   ariaLabel: string;
 }
@@ -30,6 +32,7 @@ export const ComboChart = ({
   bars = [],
   lines = [],
   formatTick = (value) => String(Math.round(value * 10) / 10),
+  formatBarValue,
   height = 220,
   ariaLabel,
 }: ComboChartProps) => {
@@ -106,6 +109,19 @@ export const ComboChart = ({
           );
         }),
       )}
+
+      {formatBarValue &&
+        bars[0]?.values.map((v, i) => (
+          <text
+            key={`bar-value-${i}`}
+            x={PAD.left + step * i + step / 2 - groupW / 2 + barW / 2}
+            y={(v >= 0 ? toY(v) : zeroY) - 5}
+            textAnchor="middle"
+            className="fill-foreground text-[10px] font-semibold tabular-nums"
+          >
+            {formatBarValue(v)}
+          </text>
+        ))}
 
       {lines.map((series) => (
         <g key={series.label}>

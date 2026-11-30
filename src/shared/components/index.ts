@@ -65,6 +65,12 @@ export { NumericInput, type NumericInputProps } from "./form/NumericInput";
 export { DateInput, type DateInputProps } from "./form/DateInput";
 export { TextareaField, type TextareaFieldProps } from "./form/TextareaField";
 export { SelectField, type SelectFieldProps, type SelectOption } from "./form/SelectField";
+export { TitlePill, type TitlePillTone } from "./data-display/TitlePill";
+export {
+  FilterPillSelect,
+  type FilterPillSelectProps,
+  type FilterPillOption,
+} from "./data-display/FilterPillSelect";
 export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerField";
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
 export { TagsField, type TagsFieldProps } from "./form/TagsField";

@@ -1,6 +1,31 @@
 {
   "title": "HR report & Org Chart",
   "subtitle": "Workforce overview, organization structure, allocation, skills and people risks",
+  "filters": {
+    "compare": "Compare",
+    "comparePrevious": "Previous quarter",
+    "department": "Department",
+    "all": "All",
+    "unit": "Unit",
+    "unitAll": "All Mebisoft",
+    "reset": "Reset filters",
+    "download": "Download data"
+  },
+  "export": {
+    "fileName": "hr-report",
+    "colSection": "Section",
+    "colMetric": "Metric",
+    "colValue": "Value",
+    "colSource": "Source",
+    "sourceMock": "Sample data",
+    "sectionKpi": "Key metrics",
+    "sectionDepartments": "Departments",
+    "sectionActivities": "Activities",
+    "sectionLevels": "Levels",
+    "sectionTenures": "Tenure",
+    "sectionSkills": "Skills (%)",
+    "sectionProjects": "Projects"
+  },
   "kpi": {
     "headcount": "Total headcount",
     "hires": "New hires",
@@ -11,7 +36,18 @@
     "engagement": "Engagement"
   },
   "delta": {
-    "points": "{value} pts"
+    "points": "{value} pts",
+    "pointsPercent": "{value} pp",
+    "withPercent": "{count} ({percent})"
+  },
+  "tabs": {
+    "aria": "Jump to a section of the HR report",
+    "overview": "Overview",
+    "orgChart": "Org Chart",
+    "allocation": "Resource allocation",
+    "trend": "Movement & Trends",
+    "skills": "Skills & Levels",
+    "hiring": "Openings & Hiring"
   },
   "people": "{count} people",
   "departments": {
@@ -47,7 +83,9 @@
   "projectStaffing": {
     "title": "Headcount by project (Top 5)",
     "share": "{value}% of headcount",
-    "aria": "Project share of headcount"
+    "aria": "Project share of headcount",
+    "viewAll": "View all",
+    "statusPlanned": "Preparing"
   },
   "turnover": {
     "title": "Workforce movement (12 months)",
@@ -98,30 +136,35 @@
   },
   "keyPeople": {
     "title": "Key people",
-    "tenure": "{years} years with us",
+    "tenure": "{years} years",
     "rating": "Rating {value}"
   },
   "alerts": {
     "title": "HR alerts & risks",
     "attritionRisk": {
       "title": "High attrition risk",
-      "detail": "{value} people are at risk of leaving based on history and workload"
+      "badge": "{value} people",
+      "detail": "Risk score > 70% (based on engagement, history, workload)"
     },
     "projectShortage": {
       "title": "Project staffing shortage",
-      "detail": "{value} projects are understaffed against plan"
+      "badge": "{value} projects",
+      "detail": "Short by 5 people (Dev: 3, BA: 1, QC: 1)"
     },
     "overload": {
       "title": "Capacity overload",
-      "detail": "{value} people are above 120% utilization"
+      "badge": "{value} people",
+      "detail": "Above 120% utilization"
     },
     "attritionRise": {
       "title": "Attrition rate rising",
-      "detail": "Up {value} points versus last quarter"
+      "badge": "+{value} pp",
+      "detail": "From 1.9% (Q3) to 3.3% (Q4)"
     },
     "keyPosition": {
       "title": "Key roles without successors",
-      "detail": "{value} roles have no successor yet"
+      "badge": "{value} roles",
+      "detail": "CTO and Head of Delivery have no successor yet"
     },
     "severity": {
       "high": "High",
@@ -131,10 +174,10 @@
   },
   "insights": {
     "title": "Summary & recommendations for the BOD",
-    "stable": "Headcount is growing steadily: +{value}% versus last quarter.",
+    "stable": "Headcount is growing steadily: +{value}% versus Q3.",
     "fillRate": "Fill rate is {value}%, engagement 8.4/10 (good).",
     "rebalance": "Rebalance {value} more people to priority projects.",
-    "hiring": "Prioritize hiring Senior Backend, AI/ML and PM ({value} openings).",
+    "hiring": "Prioritize hiring Senior Backend, AI/ML and PM.",
     "succession": "Build a succession plan for the key roles."
   }
 }

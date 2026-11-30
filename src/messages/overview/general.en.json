@@ -1,6 +1,13 @@
 {
   "title": "General: Projects – SaaS – Customers",
   "subtitle": "Summary of projects, SaaS products and customers across Mebisoft",
+  "filters": {
+    "compare": "Compare",
+    "source": "Source",
+    "segment": "Customer segment",
+    "all": "All",
+    "reset": "Reset filters"
+  },
   "kpi": {
     "totalProjects": "Total projects",
     "inProgress": "In progress",
@@ -15,8 +22,10 @@
     "title": "Combined trend: Projects – SaaS – Customers (12 months)",
     "subtitle": "Cumulative customers, new projects and SaaS revenue by month",
     "customers": "Customers (cumulative)",
-    "newProjects": "New projects",
-    "saasRevenue": "SaaS revenue (bn)",
+    "newProjects": "Projects (new)",
+    "saasRevenue": "SaaS revenue (MRR)",
+    "mrrAxis": "MRR (bn)",
+    "countAxis": "Count",
     "aria": "Chart of cumulative customers, new projects and SaaS revenue by month"
   },
   "revenueMix": {
@@ -33,6 +42,7 @@
     "viewAll": "View all projects",
     "contract": "Contract value",
     "progress": "Project progress",
+    "startDate": "Started {date}",
     "emptyTitle": "No projects in this period",
     "emptyDescription": "No project starts within the selected reporting period."
   },
@@ -77,12 +87,17 @@
     "south": "South",
     "abroad": "International",
     "total": "Total",
+    "colRegion": "Region",
+    "colCustomers": "Customers",
+    "colShare": "Share",
     "mapAria": "Map of Vietnam with customer counts by region",
     "paracel": "Hoàng Sa",
     "spratly": "Trường Sa"
   },
   "activities": {
-    "title": "Recent activity"
+    "title": "Recent activity",
+    "today": "Today",
+    "yesterday": "Yesterday"
   },
   "alerts": {
     "title": "Alerts & points of attention",

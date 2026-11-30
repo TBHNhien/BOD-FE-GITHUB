@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { EmptyState, StatusBadge, type StatusTone } from "@/shared/components";
+import {
+  EmptyState,
+  ProgressBar,
+  StatusBadge,
+  TruncatedText,
+  type ProgressTone,
+  type StatusTone,
+} from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import type { ProjectScheduleStatus } from "@/features/projects";
@@ -17,11 +23,11 @@ const SCHEDULE_TONE_MAP: Record<ProjectScheduleStatus, StatusTone> = {
   NOT_ASSESSED: "neutral",
 };
 
-const progressFill = (schedule: ProjectScheduleStatus, gradientId: string): string => {
-  if (schedule === "AT_RISK") return "var(--warning)";
-  if (schedule === "DELAYED") return "var(--destructive)";
-  if (schedule === "NOT_ASSESSED") return "var(--muted-foreground)";
-  return `url(#${gradientId})`;
+const PROGRESS_TONE_MAP: Record<ProjectScheduleStatus, ProgressTone> = {
+  ON_TRACK: "success",
+  AT_RISK: "warning",
+  DELAYED: "danger",
+  NOT_ASSESSED: "info",
 };
 
 interface PriorityPortfolioCardProps {
@@ -29,13 +35,13 @@ interface PriorityPortfolioCardProps {
   projects: ExecutivePortfolioData["projects"];
 }
 
+/** Danh mục ưu tiên: wrapper không viền, mỗi dự án là item card (Item-First). */
 export const PriorityPortfolioCard = ({ summary, projects }: PriorityPortfolioCardProps) => {
-  const router = useRouter();
   const t = useTranslations("dashboard.portfolio");
   const tSchedule = useTranslations("projects.schedule");
 
   return (
-    <section className="border-border bg-card rounded-2xl border p-6 shadow-2xs">
+    <section>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
@@ -57,7 +63,7 @@ export const PriorityPortfolioCard = ({ summary, projects }: PriorityPortfolioCa
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="text-muted-foreground">{t("risksPending")}:</span>
-            <span className="text-sm font-bold text-[#d84f20] tabular-nums dark:text-[#ff7849]">
+            <span className="text-destructive text-sm font-bold tabular-nums">
               {String(summary.highRiskCount).padStart(2, "0")}
             </span>
           </div>
@@ -77,75 +83,48 @@ export const PriorityPortfolioCard = ({ summary, projects }: PriorityPortfolioCa
           <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-sm">
-            <thead>
-              <tr className="border-border text-muted-foreground border-b text-xs font-semibold tracking-wider uppercase">
-                <th className="pb-3">{t("colProject")}</th>
-                <th className="pb-3">{t("colValue")}</th>
-                <th className="pb-3">{t("colProgress")}</th>
-                <th className="pb-3 text-right">{t("colStatus")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-border/70 divide-y">
-              {projects.map((item) => (
-                <tr
-                  key={item.id}
-                  tabIndex={0}
-                  onClick={() => router.push(PATHS.PROJECTS.DETAIL(item.id))}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      router.push(PATHS.PROJECTS.DETAIL(item.id));
-                    }
-                  }}
-                  className="hover:bg-muted/45 focus-visible:bg-muted/55 cursor-pointer transition-colors outline-none"
-                >
-                  <td className="py-3.5 pr-4">
-                    <div className="text-foreground font-semibold">{item.name}</div>
-                    <div className="text-muted-foreground text-xs">{item.industryName}</div>
-                  </td>
-                  <td className="text-foreground py-3.5 pr-4 font-semibold tabular-nums">
-                    {formatVndCurrency(item.contractRevenue)}
-                  </td>
-                  <td className="py-3.5 pr-4">
-                    <div className="flex items-center gap-2.5">
-                      <svg viewBox="0 0 100 6" className="h-1.5 w-28 overflow-hidden rounded-full">
-                        <defs>
-                          <linearGradient
-                            id={`portfolioProg-${item.id}`}
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="0%"
-                          >
-                            <stop offset="0%" stopColor="var(--primary)" />
-                            <stop offset="100%" stopColor="#3cc089" />
-                          </linearGradient>
-                        </defs>
-                        <rect width="100" height="6" rx="3" className="fill-muted" />
-                        <rect
-                          width={Math.min(100, Math.max(0, item.progressPercent))}
-                          height="6"
-                          rx="3"
-                          fill={progressFill(item.scheduleStatus, `portfolioProg-${item.id}`)}
-                        />
-                      </svg>
-                      <span className="text-muted-foreground text-xs font-medium tabular-nums">
-                        {item.progressPercent}%
-                      </span>
-                    </div>
-                  </td>
-                  <td className="py-3.5 text-right">
-                    <StatusBadge tone={SCHEDULE_TONE_MAP[item.scheduleStatus]}>
-                      {tSchedule(item.scheduleStatus)}
-                    </StatusBadge>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {projects.map((item) => (
+            <li key={item.id}>
+              <Link
+                href={PATHS.PROJECTS.DETAIL(item.id)}
+                className="border-border bg-card hover:border-primary/35 focus-visible:ring-ring/50 block rounded-2xl border p-5 shadow-2xs transition-colors outline-none focus-visible:ring-[3px]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <TruncatedText
+                      text={item.name}
+                      className="text-foreground text-sm font-semibold"
+                    />
+                    <TruncatedText
+                      text={item.industryName}
+                      className="text-muted-foreground text-xs"
+                    />
+                  </div>
+                  <StatusBadge tone={SCHEDULE_TONE_MAP[item.scheduleStatus]}>
+                    {tSchedule(item.scheduleStatus)}
+                  </StatusBadge>
+                </div>
+
+                <p className="text-foreground mt-3 text-lg font-bold tracking-tight tabular-nums">
+                  {formatVndCurrency(item.contractRevenue)}
+                </p>
+
+                <div className="mt-3 flex items-center gap-2.5">
+                  <ProgressBar
+                    value={item.progressPercent}
+                    tone={PROGRESS_TONE_MAP[item.scheduleStatus]}
+                    ariaLabel={`${item.name} ${item.progressPercent}%`}
+                    className="h-1.5"
+                  />
+                  <span className="text-muted-foreground text-xs font-medium tabular-nums">
+                    {item.progressPercent}%
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

@@ -20,6 +20,8 @@ export interface PnlRow {
   /** Dòng chi phí: vượt kế hoạch là xấu. */
   isCost: boolean;
   realKey?: PnlRealKey;
+  /** Dòng biên lợi nhuận: `actualBillion`/`planBillion` là số % (không phải tỷ đồng). */
+  isPercent?: boolean;
 }
 
 export interface ReceivableBucket {

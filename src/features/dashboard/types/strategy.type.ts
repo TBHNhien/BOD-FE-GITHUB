@@ -66,7 +66,7 @@ export interface StrategyOverviewData {
   pillars: StrategyPillar[];
   strategyMap: StrategyMapLayer[];
   okrCompletion: { achieved: number; inProgress: number; atRisk: number; percent: number };
-  quarterly: { labels: string[]; actual: number[]; plan: number[] };
+  quarterly: { labels: string[]; actual: number[]; plan: number[]; yearTarget: number[] };
   objectives: OkrObjective[];
   initiatives: StrategyInitiative[];
   resourceAllocation: { totalBudgetBillion: number; segments: ResourceSegment[] };

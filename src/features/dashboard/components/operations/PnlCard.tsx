@@ -57,6 +57,16 @@ export const PnlCard = ({ rows, overview }: PnlCardProps) => {
               const variance = actual - row.planBillion;
               const percent = row.planBillion === 0 ? 0 : (actual / row.planBillion) * 100;
               const isGood = row.isCost ? variance <= 0 : variance >= 0;
+              // Chi phí hiển thị trong ngoặc đơn như báo cáo tài chính; dòng biên là số % (chênh lệch tính theo điểm %).
+              const money = (value: number) =>
+                row.isCost ? `(${formatBillionVnd(value)})` : formatBillionVnd(value);
+              const actualText = row.isPercent ? `${formatDecimal(actual)}%` : money(actual);
+              const planText = row.isPercent
+                ? `${formatDecimal(row.planBillion)}%`
+                : money(row.planBillion);
+              const varianceText = row.isPercent
+                ? `${variance >= 0 ? "+" : ""}${formatDecimal(variance)} ${t("pointUnit")}`
+                : formatSignedBillionVnd(variance);
 
               return (
                 <div
@@ -65,15 +75,18 @@ export const PnlCard = ({ rows, overview }: PnlCardProps) => {
                     "grid grid-cols-[1.6fr_repeat(4,1fr)] gap-3 py-2.5 tabular-nums",
                     row.level === 0 ? "text-foreground font-semibold" : "text-muted-foreground",
                     Boolean(row.realKey) && "bg-brand-soft/50",
+                    row.isPercent && "italic",
                   )}
                 >
                   <span className={cn(row.level === 1 && "pl-4")}>{row.label}</span>
-                  <span className="text-right">{formatBillionVnd(actual)}</span>
-                  <span className="text-right">{formatBillionVnd(row.planBillion)}</span>
+                  <span className="text-right">{actualText}</span>
+                  <span className="text-right">{planText}</span>
                   <span className={cn("text-right", isGood ? "text-success" : "text-destructive")}>
-                    {formatSignedBillionVnd(variance)}
+                    {varianceText}
                   </span>
-                  <span className="text-right">{formatDecimal(percent)}%</span>
+                  <span className="text-right">
+                    {row.isPercent ? "" : `${formatDecimal(percent)}%`}
+                  </span>
                 </div>
               );
             })}

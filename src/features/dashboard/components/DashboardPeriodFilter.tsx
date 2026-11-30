@@ -101,6 +101,8 @@ interface DashboardPeriodFilterProps {
   onSelectQuarter: (year: number, quarter: number) => void;
   onSelectYear: (year: number) => void;
   onGoCurrent: () => void;
+  /** `pill`: một viên thuốc "Kỳ báo cáo: Quý 4 / 2026" đặt trong hàng lọc (bảng chọn có cả Quý/Năm). */
+  variant?: "default" | "pill";
 }
 
 export const DashboardPeriodFilter = ({
@@ -111,6 +113,7 @@ export const DashboardPeriodFilter = ({
   onSelectQuarter,
   onSelectYear,
   onGoCurrent,
+  variant = "default",
 }: DashboardPeriodFilterProps) => {
   const t = useTranslations("dashboard");
   const [open, setOpen] = useState(false);
@@ -153,6 +156,109 @@ export const DashboardPeriodFilter = ({
     params.period === "quarter"
       ? isCurrentQuarter({ year: params.year, quarter: params.quarter })
       : isCurrentYear(params.year);
+
+  const panelContent =
+    params.period === "quarter" ? (
+      <QuarterPickerPanel
+        pickerYear={pickerYear}
+        selectedYear={params.year}
+        selectedQuarter={params.quarter}
+        onPickerYearChange={setPickerYear}
+        onSelect={(year, quarter) => {
+          onSelectQuarter(year, quarter);
+          setOpen(false);
+        }}
+        onPreviousQuarter={() => {
+          onStep(-1);
+          setOpen(false);
+        }}
+        onGoCurrent={() => {
+          onGoCurrent();
+          setOpen(false);
+        }}
+        atCurrent={atCurrent}
+      />
+    ) : (
+      <YearPickerPanel
+        selectedYear={params.year}
+        onSelect={(year) => {
+          onSelectYear(year);
+          setOpen(false);
+        }}
+        onPreviousYear={() => {
+          onStep(-1);
+          setOpen(false);
+        }}
+        onGoCurrent={() => {
+          onGoCurrent();
+          setOpen(false);
+        }}
+        atCurrent={atCurrent}
+      />
+    );
+
+  if (variant === "pill") {
+    return (
+      <div ref={rootRef} className="relative shrink-0">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={toggleOpen}
+          className={cn(
+            "border-input bg-card hover:border-foreground/25 focus-visible:ring-ring/50 inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm shadow-2xs transition-colors outline-none focus-visible:ring-[3px]",
+            open && "border-primary",
+          )}
+        >
+          <Calendar className="text-primary size-4 shrink-0" />
+          <span className="text-muted-foreground font-medium">{t("periodFilterLabel")}:</span>
+          <span className="text-foreground font-semibold tabular-nums">{centerLabel}</span>
+          <ChevronDown
+            className={cn(
+              "text-muted-foreground size-4 transition-transform",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+
+        {open && (
+          <div
+            id={panelId}
+            role="dialog"
+            aria-label={t("periodPickerTitle")}
+            className="border-border bg-card absolute top-[calc(100%+0.5rem)] left-0 z-50 w-74 rounded-2xl border p-4 shadow-md"
+          >
+            <div
+              role="group"
+              aria-label={t("periodFilterLabel")}
+              className="border-border bg-card mb-3 inline-flex h-9 items-center rounded-full border p-1"
+            >
+              {modeOptions.map((opt) => {
+                const active = params.period === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onPeriodChange(opt.value)}
+                    className={cn(
+                      "cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-150",
+                      active
+                        ? "bg-primary text-primary-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+            {panelContent}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2.5">
@@ -233,44 +339,7 @@ export const DashboardPeriodFilter = ({
             aria-label={t("periodPickerTitle")}
             className="border-border bg-card absolute top-[calc(100%+0.5rem)] right-0 z-50 w-[18.5rem] rounded-2xl border p-4 shadow-md"
           >
-            {params.period === "quarter" ? (
-              <QuarterPickerPanel
-                pickerYear={pickerYear}
-                selectedYear={params.year}
-                selectedQuarter={params.quarter}
-                onPickerYearChange={setPickerYear}
-                onSelect={(year, quarter) => {
-                  onSelectQuarter(year, quarter);
-                  setOpen(false);
-                }}
-                onPreviousQuarter={() => {
-                  onStep(-1);
-                  setOpen(false);
-                }}
-                onGoCurrent={() => {
-                  onGoCurrent();
-                  setOpen(false);
-                }}
-                atCurrent={atCurrent}
-              />
-            ) : (
-              <YearPickerPanel
-                selectedYear={params.year}
-                onSelect={(year) => {
-                  onSelectYear(year);
-                  setOpen(false);
-                }}
-                onPreviousYear={() => {
-                  onStep(-1);
-                  setOpen(false);
-                }}
-                onGoCurrent={() => {
-                  onGoCurrent();
-                  setOpen(false);
-                }}
-                atCurrent={atCurrent}
-              />
-            )}
+            {panelContent}
           </div>
         )}
       </div>
