@@ -35,6 +35,7 @@ export const productAiModelSchema = z.object({
   ]),
   description: z.string().trim().max(2000, "Mô tả tối đa 2.000 ký tự."),
   inputPricePerMillion: moneyField("Đơn giá input"),
+  cachedInputPricePerMillion: moneyField("Đơn giá cached input"),
   outputPricePerMillion: moneyField("Đơn giá output"),
   currency: z
     .string()

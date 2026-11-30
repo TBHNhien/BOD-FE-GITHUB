@@ -692,7 +692,55 @@
         "tokens": "Tổng token",
         "tokensHint": "Input {input} · Cached {cached} · Output {output}",
         "cost": "Tổng chi phí",
-        "noCost": "Chưa có chi phí trong kỳ"
+        "noCost": "Chưa có chi phí trong kỳ",
+        "successRate": "Thành công {rate}",
+        "cacheHit": "Cache hit {rate}",
+        "savings": "Tiết kiệm nhờ cache {value}",
+        "avgPer1k": "TB {value} / 1.000 lượt"
+      },
+      "analytics": {
+        "title": "Phân tích AI",
+        "subtitle": "Số liệu trong {period}, theo kỳ và AI model đang lọc",
+        "empty": {
+          "title": "Chưa có dữ liệu AI trong kỳ",
+          "description": "Ghi nhận số liệu tiêu thụ hoặc đổi kỳ lọc để xem phân tích."
+        },
+        "trend": {
+          "title": "Chi phí & lượt gọi theo thời gian",
+          "subtitle": "Chi phí tách theo Input, Cached input và Output",
+          "modes": {
+            "cost": "Chi phí",
+            "requests": "Lượt gọi"
+          },
+          "tooltipRequests": "{count} lượt gọi",
+          "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
+        },
+        "tasks": {
+          "title": "Chi phí theo tác vụ",
+          "subtitle": "Các tác vụ tiêu tốn nhiều ngân sách AI nhất",
+          "empty": "Chưa có tác vụ trong kỳ",
+          "requests": "{count} lượt gọi · {errors} lỗi",
+          "per1k": "{value} / 1.000 lượt",
+          "share": "{value}% chi phí"
+        },
+        "tiers": {
+          "title": "Cơ cấu Input · Cached · Output",
+          "subtitle": "So sánh tỷ trọng token với tỷ trọng chi phí của từng nhóm",
+          "empty": "Chưa có dữ liệu token trong kỳ",
+          "INPUT": "Input",
+          "CACHED_INPUT": "Cached input",
+          "OUTPUT": "Output",
+          "tokens": "{value} token",
+          "tokenShare": "Tỷ trọng token",
+          "costShare": "Tỷ trọng chi phí"
+        },
+        "models": {
+          "title": "Chi phí theo AI model",
+          "subtitle": "Chi phí 3 chiều của từng model",
+          "empty": "Chưa có AI model trong kỳ",
+          "meta": "{requests} lượt gọi · Cache hit {cacheHit} · Tiết kiệm {savings}",
+          "price": "Đơn giá trên 1 triệu token: input {input} · cached {cached} · output {output}"
+        }
       },
       "statusLabels": {
         "ACTIVE": "Đang hoạt động",
@@ -704,7 +752,7 @@
         "description": "Cấu hình AI sử dụng cho sản phẩm và đơn giá tham chiếu trên 1 triệu token.",
         "add": "Thêm AI",
         "empty": "Sản phẩm chưa gắn AI model nào.",
-        "pricing": "Đơn giá input / output: {value} (trên 1 triệu token)",
+        "pricing": "Đơn giá input / cached / output: {value} (trên 1 triệu token)",
         "noPricing": "Chưa cấu hình đơn giá",
         "calls": "{count} lượt gọi",
         "createdSuccess": "Đã thêm AI model cho sản phẩm.",
@@ -751,6 +799,7 @@
           "status": "Trạng thái",
           "currency": "Tiền tệ",
           "inputPrice": "Đơn giá input / 1 triệu token",
+          "cachedInputPrice": "Đơn giá cached input / 1 triệu token",
           "outputPrice": "Đơn giá output / 1 triệu token",
           "description": "Mô tả"
         },

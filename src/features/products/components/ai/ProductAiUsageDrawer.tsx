@@ -16,7 +16,7 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { productAiKeys } from "../../queries/product-ai.queries";
+import { invalidateProductAiData } from "../../queries/product-ai.queries";
 import {
   productAiUsageSchema,
   type ProductAiUsageFormValues,
@@ -62,6 +62,7 @@ const UsageFormBody = ({
 
   const selectedModelId = useWatch({ control: form.control, name: "productAiModelId" });
   const inputTokens = useWatch({ control: form.control, name: "inputTokens" });
+  const cachedInputTokens = useWatch({ control: form.control, name: "cachedInputTokens" });
   const outputTokens = useWatch({ control: form.control, name: "outputTokens" });
   const costText = useWatch({ control: form.control, name: "cost" });
 
@@ -70,8 +71,10 @@ const UsageFormBody = ({
   const estimatedCost = selectedModel
     ? estimateUsageCost({
         inputTokens: Number(inputTokens) || 0,
+        cachedInputTokens: Number(cachedInputTokens) || 0,
         outputTokens: Number(outputTokens) || 0,
         inputPricePerMillion: selectedModel.inputPricePerMillion,
+        cachedInputPricePerMillion: selectedModel.cachedInputPricePerMillion,
         outputPricePerMillion: selectedModel.outputPricePerMillion,
       })
     : null;
@@ -90,7 +93,7 @@ const UsageFormBody = ({
     },
     successMessage: isEdit ? tUsage("updatedSuccess") : tUsage("createdSuccess"),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: productAiKeys.byProduct(productId) });
+      await invalidateProductAiData(queryClient, productId);
       onClose();
     },
   });

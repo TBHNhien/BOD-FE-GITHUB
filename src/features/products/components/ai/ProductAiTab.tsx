@@ -6,10 +6,11 @@ import { useTranslations } from "next-intl";
 import { ErrorState, useConfirm } from "@/shared/components";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { useProductAiSearchParams } from "../../hooks/useProductAiSearchParams";
-import { productAiKeys, productAiQueries } from "../../queries/product-ai.queries";
+import { invalidateProductAiData, productAiQueries } from "../../queries/product-ai.queries";
 import { deleteProductAiModel, deleteProductAiUsage } from "../../services/product-ai.service";
+import type { ProductAiAnalyticsFilterParams } from "../../types/product-ai-analytics.type";
 import type { ProductAiModel, ProductAiUsage } from "../../types/product-ai.type";
-import { summarizeProductAi } from "../../utils/product-ai.format";
+import { ProductAiAnalyticsSection } from "./analytics/ProductAiAnalyticsSection";
 import { ProductAiKpiCards } from "./ProductAiKpiCards";
 import { ProductAiModelDrawer } from "./ProductAiModelDrawer";
 import { ProductAiModelSection } from "./ProductAiModelSection";
@@ -29,14 +30,46 @@ export const ProductAiTab = ({ productId, canUpdate }: ProductAiTabProps) => {
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
 
-  const { params, setParams, setFilters, modelFilterParams, usageFilterParams } =
+  const { params, setParams, setFilters, urlPeriod, aiModelId, search, page, pageSize } =
     useProductAiSearchParams();
 
-  const modelsQuery = useQuery(productAiQueries.models(productId, modelFilterParams));
-  const usagesQuery = useQuery(productAiQueries.usages(productId, usageFilterParams));
+  const analyticsParams: ProductAiAnalyticsFilterParams = {
+    fromDate: urlPeriod?.fromDate,
+    toDate: urlPeriod?.toDate,
+    aiModelId,
+  };
+  const analyticsQuery = useQuery(productAiQueries.analytics(productId, analyticsParams));
+
+  // Kỳ mặc định (khi URL trống) lấy từ periodInfo của BE để KPI, biểu đồ, model và nhật ký cùng một kỳ.
+  const period =
+    urlPeriod ??
+    (analyticsQuery.data
+      ? {
+          fromDate: analyticsQuery.data.periodInfo.fromDate,
+          toDate: analyticsQuery.data.periodInfo.toDate,
+        }
+      : null);
+
+  const modelsQuery = useQuery({
+    ...productAiQueries.models(productId, {
+      fromDate: period?.fromDate,
+      toDate: period?.toDate,
+    }),
+    enabled: urlPeriod !== null || !analyticsQuery.isPending,
+  });
+  const usagesQuery = useQuery({
+    ...productAiQueries.usages(productId, {
+      aiModelId,
+      search,
+      fromDate: period?.fromDate,
+      toDate: period?.toDate,
+      page,
+      pageSize,
+    }),
+    enabled: urlPeriod !== null || !analyticsQuery.isPending,
+  });
 
   const models = modelsQuery.data ?? EMPTY_MODELS;
-  const kpi = summarizeProductAi(models);
 
   const [isModelDrawerOpen, setModelDrawerOpen] = useState(false);
   const [editingModel, setEditingModel] = useState<ProductAiModel | null>(null);
@@ -44,7 +77,7 @@ export const ProductAiTab = ({ productId, canUpdate }: ProductAiTabProps) => {
   const [editingUsage, setEditingUsage] = useState<ProductAiUsage | null>(null);
 
   const invalidateAi = useCallback(
-    () => queryClient.invalidateQueries({ queryKey: productAiKeys.byProduct(productId) }),
+    () => invalidateProductAiData(queryClient, productId),
     [productId, queryClient],
   );
 
@@ -93,13 +126,24 @@ export const ProductAiTab = ({ productId, canUpdate }: ProductAiTabProps) => {
     [confirmDestructive, invalidateAi, productId, tUsage],
   );
 
+  if (analyticsQuery.error) {
+    return (
+      <ErrorState error={analyticsQuery.error} onRetry={() => void analyticsQuery.refetch()} />
+    );
+  }
+
   if (modelsQuery.error) {
     return <ErrorState error={modelsQuery.error} onRetry={() => void modelsQuery.refetch()} />;
   }
 
   return (
     <div className="space-y-6">
-      <ProductAiKpiCards kpi={kpi} isLoading={modelsQuery.isLoading} />
+      <ProductAiKpiCards kpis={analyticsQuery.data?.kpis} isLoading={analyticsQuery.isLoading} />
+
+      <ProductAiAnalyticsSection
+        analytics={analyticsQuery.data}
+        isLoading={analyticsQuery.isLoading}
+      />
 
       <ProductAiModelSection
         models={models}
@@ -119,10 +163,10 @@ export const ProductAiTab = ({ productId, canUpdate }: ProductAiTabProps) => {
         isLoading={usagesQuery.isLoading}
         error={usagesQuery.error}
         onRetry={() => void usagesQuery.refetch()}
-        page={usageFilterParams.page ?? 1}
-        pageSize={usageFilterParams.pageSize ?? 10}
-        onPageChange={(page) => void setParams({ page })}
-        onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
+        page={page}
+        pageSize={pageSize}
+        onPageChange={(nextPage) => void setParams({ page: nextPage })}
+        onPageSizeChange={(nextPageSize) => void setParams({ pageSize: nextPageSize, page: 1 })}
         canUpdate={canUpdate}
         onAdd={openCreateUsage}
         onEdit={openEditUsage}

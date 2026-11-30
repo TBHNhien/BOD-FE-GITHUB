@@ -71,13 +71,13 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 
 Tab hiện khi có `Product.Read` (cũng là quyền của `PolicyGuard` route). Mục AI và Lĩnh vực đã ẩn khỏi sidebar (`hidden`), truy cập qua chi tiết sản phẩm.
 
-| Thao tác                                  | API (BFF)                                                              | Policy           | Khi thiếu quyền                                   |
-| ----------------------------------------- | ---------------------------------------------------------------------- | ---------------- | ------------------------------------------------- |
-| KPI, danh sách AI model, nhật ký tiêu thụ | `GET /products/{id}/ai-models`, `GET /products/{id}/ai-usages`         | `Product.Read`   | báo thiếu quyền                                   |
-| **Thêm AI** / **Sửa** AI model            | `POST /products/{id}/ai-models`, `PUT /products/{id}/ai-models/{aiId}` | `Product.Update` | ẩn nút **Thêm AI**; row menu thành "Xem chi tiết" |
-| **Xoá** AI model                          | `DELETE /products/{id}/ai-models/{aiId}`                               | `Product.Update` | ẩn mục Xoá                                        |
-| **Nhập số liệu** / **Sửa** dòng tiêu thụ  | `POST /products/{id}/ai-usages`, `PUT /products/{id}/ai-usages/{id}`   | `Product.Update` | ẩn nút **Nhập số liệu**; row menu "Xem chi tiết"  |
-| **Xoá** dòng tiêu thụ                     | `DELETE /products/{id}/ai-usages/{id}`                                 | `Product.Update` | ẩn mục Xoá                                        |
+| Thao tác                                                | API (BFF)                                                                                         | Policy           | Khi thiếu quyền                                   |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------- |
+| KPI, phân tích AI, danh sách AI model, nhật ký tiêu thụ | `GET /products/{id}/ai-analytics`, `GET /products/{id}/ai-models`, `GET /products/{id}/ai-usages` | `Product.Read`   | báo thiếu quyền                                   |
+| **Thêm AI** / **Sửa** AI model                          | `POST /products/{id}/ai-models`, `PUT /products/{id}/ai-models/{aiId}`                            | `Product.Update` | ẩn nút **Thêm AI**; row menu thành "Xem chi tiết" |
+| **Xoá** AI model                                        | `DELETE /products/{id}/ai-models/{aiId}`                                                          | `Product.Update` | ẩn mục Xoá                                        |
+| **Nhập số liệu** / **Sửa** dòng tiêu thụ                | `POST /products/{id}/ai-usages`, `PUT /products/{id}/ai-usages/{id}`                              | `Product.Update` | ẩn nút **Nhập số liệu**; row menu "Xem chi tiết"  |
+| **Xoá** dòng tiêu thụ                                   | `DELETE /products/{id}/ai-usages/{id}`                                                            | `Product.Update` | ẩn mục Xoá                                        |
 
 Nút **Lưu** của form Thông tin chỉ hiện ở tab Thông tin.
 

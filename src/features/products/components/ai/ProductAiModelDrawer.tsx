@@ -15,7 +15,7 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { productAiKeys } from "../../queries/product-ai.queries";
+import { invalidateProductAiData } from "../../queries/product-ai.queries";
 import {
   productAiModelSchema,
   type ProductAiModelFormValues,
@@ -69,7 +69,7 @@ const ModelFormBody = ({
     },
     successMessage: isEdit ? tModels("updatedSuccess") : tModels("createdSuccess"),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: productAiKeys.byProduct(productId) });
+      await invalidateProductAiData(queryClient, productId);
       onClose();
     },
   });
@@ -132,10 +132,17 @@ const ModelFormBody = ({
           options={currencyOptions.map((code) => ({ value: code, label: code }))}
           required
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <MoneyField<ProductAiModelFormValues>
             name="inputPricePerMillion"
             label={t("fields.inputPrice")}
+            currency={currency}
+            maxFractionDigits={6}
+            helperText={t("hints.price")}
+          />
+          <MoneyField<ProductAiModelFormValues>
+            name="cachedInputPricePerMillion"
+            label={t("fields.cachedInputPrice")}
             currency={currency}
             maxFractionDigits={6}
             helperText={t("hints.price")}
