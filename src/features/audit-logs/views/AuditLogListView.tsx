@@ -6,7 +6,7 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  Page,
+  SettingsSectionPage,
   TableSkeleton,
 } from "@/shared/components";
 import { AuditLogCardList } from "../components/AuditLogCardList";
@@ -43,7 +43,7 @@ export const AuditLogListView = () => {
   const entityTableOptions = filtersQuery.data?.entityTables ?? [];
 
   return (
-    <Page title={t("title")} subtitle={t("subtitle")}>
+    <SettingsSectionPage subtitle={t("subtitle")}>
       <div className="space-y-4">
         <DataListView
           loading={query.isLoading}
@@ -136,6 +136,6 @@ export const AuditLogListView = () => {
         entityLabel={entityLabel}
         maskedLabel={t("maskedValue")}
       />
-    </Page>
+    </SettingsSectionPage>
   );
 };

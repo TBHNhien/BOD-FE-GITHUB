@@ -6,7 +6,7 @@ export type NavLabelKey =
   | "projects"
   | "products"
   | "industries"
-  | "access"
+  | "settings"
   | "roles"
   | "users"
   | "ai"
@@ -18,9 +18,18 @@ export interface NavigationItem {
   href: string;
   labelKey: NavLabelKey;
   iconName:
-    "chart" | "folder" | "box" | "layers" | "shield" | "users" | "bot" | "handshake" | "scroll";
+    | "chart"
+    | "folder"
+    | "box"
+    | "layers"
+    | "shield"
+    | "users"
+    | "bot"
+    | "handshake"
+    | "scroll"
+    | "settings";
   policies?: PolicyCode[];
-  /** Prefix path kích hoạt menu (VD access gồm cả `/roles` và `/users`). */
+  /** Prefix path kích hoạt menu (VD settings gồm `/roles`, `/users`, `/industries`, `/audits`). */
   matchPrefixes?: readonly string[];
   hidden?: boolean;
 }
@@ -58,13 +67,11 @@ export const APP_NAVIGATION: NavigationItem[] = [
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
   },
   {
-    // Danh mục dùng chung cho Dự án và Sản phẩm — BE không có quyền Menu riêng.
-    key: "industries",
-    href: PATHS.INDUSTRIES.ROOT,
-    labelKey: "industries",
-    iconName: "layers",
-    policies: ["Industry.ReadAll"],
-    hidden: true,
+    key: "partners",
+    href: PATHS.PARTNERS.ROOT,
+    labelKey: "partners",
+    iconName: "handshake",
+    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
   },
   {
     key: "ai",
@@ -75,40 +82,26 @@ export const APP_NAVIGATION: NavigationItem[] = [
     hidden: true,
   },
   {
-    key: "partners",
-    href: PATHS.PARTNERS.ROOT,
-    labelKey: "partners",
-    iconName: "handshake",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
-    hidden: true,
-  },
-  {
-    // Gộp Phân quyền + Tài khoản; mặc định vào `/roles`.
-    key: "access",
+    // Phân hệ 6 — Cấu hình hệ thống: gom Phân quyền (6.2), Tài khoản (6.2), Lĩnh vực (6.3), Nhật ký (6.6).
+    key: "settings",
     href: PATHS.ROLES.ROOT,
-    labelKey: "access",
-    iconName: "shield",
-    policies: ["Role.ReadAll", "User.ReadAll"],
-    matchPrefixes: [PATHS.ROLES.ROOT, PATHS.USERS.ROOT],
-  },
-  {
-    key: "audits",
-    href: PATHS.AUDITS.ROOT,
-    labelKey: "audits",
-    iconName: "scroll",
-    policies: ["AuditLog.ReadAll"],
-    hidden: true,
+    labelKey: "settings",
+    iconName: "settings",
+    policies: ["Role.ReadAll", "User.ReadAll", "Industry.ReadAll", "AuditLog.ReadAll"],
+    matchPrefixes: [PATHS.ROLES.ROOT, PATHS.USERS.ROOT, PATHS.INDUSTRIES.ROOT, PATHS.AUDITS.ROOT],
   },
 ];
 
-/** Href thực tế khi click menu — access ưu tiên Phân quyền nếu có quyền. */
+/** Href thực tế khi click menu — settings mở tab đầu tiên mà tài khoản có quyền xem danh sách. */
 export const resolveNavHref = (
   item: NavigationItem,
   can: (policy: PolicyCode) => boolean,
 ): string => {
-  if (item.key !== "access") return item.href;
+  if (item.key !== "settings") return item.href;
   if (can("Role.ReadAll")) return PATHS.ROLES.ROOT;
   if (can("User.ReadAll")) return PATHS.USERS.ROOT;
+  if (can("Industry.ReadAll")) return PATHS.INDUSTRIES.ROOT;
+  if (can("AuditLog.ReadAll")) return PATHS.AUDITS.ROOT;
   return item.href;
 };
 

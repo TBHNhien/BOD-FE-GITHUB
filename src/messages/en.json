@@ -81,14 +81,14 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
-    "access": "Permissions & Accounts",
+    "settings": "System Settings",
     "roles": "Permissions",
     "users": "Accounts",
-    "audits": "Audit log"
+    "audits": "Audit Log"
   },
-  "access": {
-    "title": "Permissions & Accounts",
-    "subtitle": "Manage system roles and login accounts."
+  "settings": {
+    "title": "System Settings",
+    "subtitle": "Manage system permissions, login accounts, shared catalogs, and audit logs."
   },
   "audits": {
     "title": "System audit log",

@@ -9,8 +9,8 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  Page,
   RecordPreviewSheet,
+  SettingsSectionPage,
   StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
@@ -19,7 +19,7 @@ import { IndustryFilterFields } from "../components/IndustryFilterFields";
 import { IndustryFormDrawer } from "../components/IndustryFormDrawer";
 import { useIndustryListController } from "../hooks/useIndustryListController";
 
-/** Danh mục lĩnh vực dùng chung cho Dự án và Sản phẩm — đặt trong mục Dự án. */
+/** Danh mục lĩnh vực dùng chung cho Dự án và Sản phẩm — đặt trong Phân hệ Cấu hình hệ thống (6.3). */
 export const IndustryListView = () => {
   const t = useTranslations("industries");
   const tCommon = useTranslations("common");
@@ -56,7 +56,7 @@ export const IndustryListView = () => {
   );
 
   return (
-    <Page title={t("title")} subtitle={t("subtitle")} actions={createButton}>
+    <SettingsSectionPage subtitle={t("subtitle")} actions={createButton}>
       <div className="space-y-4">
         <DataListView
           loading={query.isLoading}
@@ -143,6 +143,6 @@ export const IndustryListView = () => {
       />
 
       <IndustryFormDrawer open={drawer.open} onOpenChange={setDrawerOpen} record={drawer.record} />
-    </Page>
+    </SettingsSectionPage>
   );
 };
