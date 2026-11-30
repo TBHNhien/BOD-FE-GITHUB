@@ -145,9 +145,9 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
 
-## Đối tác & Khách hàng — `/crm/*` (mock, chưa nối API)
+## Đối tác & Khách hàng — `/crm/*` (mock) & `/crm/partners/*` (API thật)
 
-Dữ liệu đi qua `GET /api/mock/crm` (BE chưa có API CRM). Mọi khối và thẻ dữ liệu mang `data-mock` (viền đứt vàng). Route dùng tạm `Partner.ReadAll`; chưa có mã `CrmLead.*`, `CrmOpportunity.*`, `CrmContract.*`, `CrmCustomer.*`, `CrmTicket.*`, `CrmAnalytics.FunnelRead` như kế hoạch BE.
+Menu sidebar **Đối tác & Khách hàng** gom chung 5 tab qua `PartnerSectionTabs`: 4 tab CRM (`/crm`, `/crm/leads`, `/crm/opportunities`, `/crm/customers` — dữ liệu mock qua `GET /api/mock/crm`, mang `data-mock` viền đứt vàng) và tab **Đối tác** (`/crm/partners` — CRUD API thật, xem bảng Đối tác phía trên; các đường dẫn cũ `/partners/*` tự động redirect sang `/crm/partners/*`). Route CRM dùng tạm `Partner.ReadAll`; chưa có mã `CrmLead.*`, `CrmOpportunity.*`, `CrmContract.*`, `CrmCustomer.*`, `CrmTicket.*`, `CrmAnalytics.FunnelRead` như kế hoạch BE.
 
 | Thao tác                                                                                                                                      | API / nguồn                                         | Policy                                                            | Khi thiếu quyền       |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- | --------------------- |

@@ -24,6 +24,7 @@ export const PartnerCreateView = () => {
   const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
+  const tCrm = useTranslations("crmDemo");
   const tCommon = useTranslations("common");
 
   const form = useForm<PartnerFormValues>({
@@ -47,7 +48,8 @@ export const PartnerCreateView = () => {
       title={tPartners("createTitle")}
       subtitle={tPartners("subtitle")}
       breadcrumb={[
-        { label: tPartners("title"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
+        ...(canList ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
+        { label: tCrm("subNav.partners"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
         { label: tPartners("createTitle") },
       ]}
       actions={

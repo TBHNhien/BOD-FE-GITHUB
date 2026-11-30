@@ -13,6 +13,7 @@ import {
   FilterSelect,
   FilterToolbar,
   Page,
+  PartnerSectionTabs,
   RecordPreviewSheet,
   StatusBadge,
   TableSkeleton,
@@ -31,6 +32,7 @@ import type { PartnerListItem } from "../types/partner.type";
 export const PartnerListView = () => {
   const router = useRouter();
   const tPartners = useTranslations("partners");
+  const tCrm = useTranslations("crmDemo");
   const tFields = useTranslations("partners.fields");
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");
@@ -89,43 +91,55 @@ export const PartnerListView = () => {
   );
 
   return (
-    <Page title={tPartners("title")} subtitle={tPartners("subtitle")} actions={createButton}>
-      <DataListView
-        loading={query.isLoading}
-        error={query.error}
-        isEmpty={items.length === 0}
-        onRetry={() => void query.refetch()}
-        loadingFallback={<TableSkeleton rows={6} />}
-        emptyAction={createButton}
-        toolbar={
-          <FilterToolbar
-            searchValue={params.q}
-            searchPlaceholder={tPartners("searchPlaceholder")}
-            onSearchChange={(q) => void setParams({ q, page: 1 })}
-            inlineFilters={sortSelect}
-            activeFilterCount={activeFilterCount}
-            onOpenFilter={openFilterDrawer}
+    <Page
+      title={tPartners("title")}
+      subtitle={tPartners("subtitle")}
+      breadcrumb={[
+        { label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT },
+        { label: tCrm("subNav.partners") },
+      ]}
+      actions={createButton}
+    >
+      <div className="space-y-6">
+        <PartnerSectionTabs />
+
+        <DataListView
+          loading={query.isLoading}
+          error={query.error}
+          isEmpty={items.length === 0}
+          onRetry={() => void query.refetch()}
+          loadingFallback={<TableSkeleton rows={6} />}
+          emptyAction={createButton}
+          toolbar={
+            <FilterToolbar
+              searchValue={params.q}
+              searchPlaceholder={tPartners("searchPlaceholder")}
+              onSearchChange={(q) => void setParams({ q, page: 1 })}
+              inlineFilters={sortSelect}
+              activeFilterCount={activeFilterCount}
+              onOpenFilter={openFilterDrawer}
+            />
+          }
+          pagination={
+            <DataPagination
+              page={params.page}
+              pageSize={params.pageSize}
+              total={query.data?.total ?? 0}
+              onPageChange={(page) => void setParams({ page })}
+              onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
+            />
+          }
+        >
+          <PartnerCardList
+            items={items}
+            canUpdate={canUpdate}
+            canDelete={canDelete}
+            onPreview={setPreviewRecord}
+            onOpenDetail={openDetail}
+            onDelete={handleRequestDelete}
           />
-        }
-        pagination={
-          <DataPagination
-            page={params.page}
-            pageSize={params.pageSize}
-            total={query.data?.total ?? 0}
-            onPageChange={(page) => void setParams({ page })}
-            onPageSizeChange={(pageSize) => void setParams({ pageSize, page: 1 })}
-          />
-        }
-      >
-        <PartnerCardList
-          items={items}
-          canUpdate={canUpdate}
-          canDelete={canDelete}
-          onPreview={setPreviewRecord}
-          onOpenDetail={openDetail}
-          onDelete={handleRequestDelete}
-        />
-      </DataListView>
+        </DataListView>
+      </div>
 
       <FilterDrawer
         open={isFilterDrawerOpen}

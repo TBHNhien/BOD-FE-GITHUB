@@ -96,13 +96,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "crm",
     iconName: "handshake",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
-  },
-  {
-    key: "partners",
-    href: PATHS.PARTNERS.ROOT,
-    labelKey: "partners",
-    iconName: "handshake",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
+    matchPrefixes: [PATHS.CRM.ROOT],
   },
   {
     key: "ai",
