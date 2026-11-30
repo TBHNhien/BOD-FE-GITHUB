@@ -43,6 +43,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
   const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
+  const tCrm = useTranslations("crmDemo");
   const tFields = useTranslations("partners.fields");
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");
@@ -131,7 +132,8 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
       title={partner?.name ?? tPartners("title")}
       subtitle={partner ? tPartners("detailSubtitle", { code: partner.code }) : undefined}
       breadcrumb={[
-        { label: tPartners("title"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
+        ...(canList ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
+        { label: tCrm("subNav.partners"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
         { label: partner?.code ?? id },
       ]}
       actions={

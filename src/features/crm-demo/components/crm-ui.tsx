@@ -5,8 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Can } from "@/shared/auth/Can";
-import { AppButton, DataCardSkeleton, DetailSheet, EmptyState, Page } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
+import {
+  AppButton,
+  DataCardSkeleton,
+  DetailSheet,
+  EmptyState,
+  Page,
+  PartnerSectionTabs,
+} from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 
 /** Dữ liệu mock (BE chưa trả): viền đứt vàng + nền vàng nhạt, theo quy tắc Mock Data Marking. */
@@ -18,44 +24,9 @@ export const CRM_ITEM_CLASS = cn(CRM_MOCK_SURFACE, "p-5");
 export const CRM_ITEM_INTERACTIVE =
   "hover:bg-warning-soft/40 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
-export type CrmNavKey = "overview" | "leads" | "opportunities" | "customers";
+export type CrmNavKey = "overview" | "leads" | "opportunities" | "customers" | "partners";
 
-const SUB_NAV_ITEMS: readonly {
-  key: CrmNavKey;
-  href: string;
-  labelKey: CrmNavKey;
-}[] = [
-  { key: "overview", href: PATHS.CRM.ROOT, labelKey: "overview" },
-  { key: "leads", href: PATHS.CRM.LEADS, labelKey: "leads" },
-  { key: "opportunities", href: PATHS.CRM.OPPORTUNITIES, labelKey: "opportunities" },
-  { key: "customers", href: PATHS.CRM.CUSTOMERS, labelKey: "customers" },
-];
-
-export const CrmSubNav = ({ active }: { active: CrmNavKey }) => {
-  const t = useTranslations("crmDemo.subNav");
-  return (
-    <nav aria-label={t("label")} className="flex flex-wrap items-center gap-2">
-      {SUB_NAV_ITEMS.map((item) => {
-        const isActive = item.key === active;
-        return (
-          <Link
-            key={item.key}
-            href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            className={cn(
-              "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
-              isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-            )}
-          >
-            {t(item.labelKey)}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-};
+export const CrmSubNav = (_props: { active?: CrmNavKey }) => <PartnerSectionTabs />;
 
 export const CrmKpiCard = ({
   label,

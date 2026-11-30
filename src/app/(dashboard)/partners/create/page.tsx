@@ -1,17 +1,6 @@
-import { Suspense } from "react";
-import { PartnerCreateView } from "@/features/partners";
-import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
-import { buildPolicy } from "@/shared/config/policies";
+import { permanentRedirect } from "next/navigation";
+import { PATHS } from "@/shared/config/paths";
 
-export default function PartnerCreatePage() {
-  const fallback = <PageLoading variant="detail" withHeader />;
-
-  return (
-    <PolicyGuard policies={[buildPolicy("Partner", "Create")]} loadingFallback={fallback}>
-      <Suspense fallback={fallback}>
-        <PartnerCreateView />
-      </Suspense>
-    </PolicyGuard>
-  );
+export default function LegacyPartnerCreatePage() {
+  permanentRedirect(PATHS.PARTNERS.CREATE);
 }
