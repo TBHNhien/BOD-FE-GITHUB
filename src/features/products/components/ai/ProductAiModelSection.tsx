@@ -32,10 +32,19 @@ interface ProductAiModelSectionProps {
 }
 
 const formatPricing = (model: ProductAiModel, unavailable: string): string => {
-  const { inputPricePerMillion, outputPricePerMillion, currency } = model;
-  if (inputPricePerMillion === null && outputPricePerMillion === null) return unavailable;
+  const { inputPricePerMillion, cachedInputPricePerMillion, outputPricePerMillion, currency } =
+    model;
+  const hasAnyPrice =
+    inputPricePerMillion !== null ||
+    cachedInputPricePerMillion !== null ||
+    outputPricePerMillion !== null;
+  if (!hasAnyPrice) return unavailable;
   const format = (value: number | null) => (value === null ? "—" : formatAiMoney(value, currency));
-  return `${format(inputPricePerMillion)} / ${format(outputPricePerMillion)}`;
+  return [
+    format(inputPricePerMillion),
+    format(cachedInputPricePerMillion),
+    format(outputPricePerMillion),
+  ].join(" / ");
 };
 
 export const ProductAiModelSection = ({

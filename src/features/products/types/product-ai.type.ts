@@ -14,7 +14,11 @@ export interface ProductAiUsageSummary {
   totalCachedInputTokens: number;
   totalOutputTokens: number;
   totalTokens: number;
+  totalInputCost: number;
+  totalCachedInputCost: number;
+  totalOutputCost: number;
   totalCost: number;
+  estimatedCacheSavings: number;
   taskCount: number;
 }
 
@@ -28,6 +32,7 @@ export interface ProductAiModel {
   status: ProductAiModelStatus;
   description: string | null;
   inputPricePerMillion: number | null;
+  cachedInputPricePerMillion: number | null;
   outputPricePerMillion: number | null;
   currency: string;
   usageSummary: ProductAiUsageSummary;
@@ -41,6 +46,7 @@ export interface ProductAiModelWritePayload {
   status: ProductAiModelStatus;
   description: string | null;
   inputPricePerMillion: number | null;
+  cachedInputPricePerMillion: number | null;
   outputPricePerMillion: number | null;
   currency: string;
 }
@@ -60,6 +66,9 @@ export interface ProductAiUsage {
   cachedInputTokens: number;
   outputTokens: number;
   totalTokens: number;
+  inputCost: number;
+  cachedInputCost: number;
+  outputCost: number;
   cost: number;
   currency: string;
   notes: string | null;

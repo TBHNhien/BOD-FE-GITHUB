@@ -1,9 +1,5 @@
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { parseAsUrlDate } from "@/shared/utils/url-parsers";
-import type {
-  ProductAiModelFilterParams,
-  ProductAiUsageFilterParams,
-} from "../types/product-ai.type";
 
 export const productAiSearchParsers = {
   from: parseAsUrlDate,
@@ -21,25 +17,23 @@ export type ProductAiSearchParams = {
   q: string | null;
 };
 
+export interface ProductAiPeriodRange {
+  fromDate: string;
+  toDate: string;
+}
+
+/**
+ * Kỳ lọc URL chỉ có hiệu lực khi đủ cả hai đầu mút. Khi trống, tab dùng
+ * `periodInfo` của analytics (BE mặc định) để mọi khối cùng một kỳ.
+ */
 export const useProductAiSearchParams = () => {
   const [params, setParams] = useQueryStates(productAiSearchParsers, {
     history: "replace",
     clearOnDefault: true,
   });
 
-  const modelFilterParams: ProductAiModelFilterParams = {
-    fromDate: params.from ?? undefined,
-    toDate: params.to ?? undefined,
-  };
-
-  const usageFilterParams: ProductAiUsageFilterParams = {
-    aiModelId: params.aiModel ?? undefined,
-    search: params.q?.trim() || undefined,
-    fromDate: params.from ?? undefined,
-    toDate: params.to ?? undefined,
-    page: params.page,
-    pageSize: params.pageSize,
-  };
+  const urlPeriod: ProductAiPeriodRange | null =
+    params.from && params.to ? { fromDate: params.from, toDate: params.to } : null;
 
   const setFilters = (next: Partial<ProductAiSearchParams>) => void setParams({ ...next, page: 1 });
 
@@ -47,7 +41,10 @@ export const useProductAiSearchParams = () => {
     params,
     setParams,
     setFilters,
-    modelFilterParams,
-    usageFilterParams,
+    urlPeriod,
+    aiModelId: params.aiModel ?? undefined,
+    search: params.q?.trim() || undefined,
+    page: params.page,
+    pageSize: params.pageSize,
   };
 };

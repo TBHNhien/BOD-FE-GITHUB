@@ -25,6 +25,7 @@ export const PRODUCT_AI_MODEL_FORM_DEFAULTS: ProductAiModelFormValues = {
   status: PRODUCT_AI_MODEL_STATUS.ACTIVE,
   description: "",
   inputPricePerMillion: "",
+  cachedInputPricePerMillion: "",
   outputPricePerMillion: "",
   currency: "USD",
 };
@@ -37,6 +38,7 @@ export const toProductAiModelFormValues = (model: ProductAiModel): ProductAiMode
   status: model.status,
   description: model.description ?? "",
   inputPricePerMillion: priceToFormText(model.inputPricePerMillion),
+  cachedInputPricePerMillion: priceToFormText(model.cachedInputPricePerMillion),
   outputPricePerMillion: priceToFormText(model.outputPricePerMillion),
   currency: model.currency,
 });
@@ -51,6 +53,7 @@ export const toProductAiModelPayload = (
   status: values.status,
   description: trimToNull(values.description),
   inputPricePerMillion: formTextToOptionalNumber(values.inputPricePerMillion),
+  cachedInputPricePerMillion: formTextToOptionalNumber(values.cachedInputPricePerMillion),
   outputPricePerMillion: formTextToOptionalNumber(values.outputPricePerMillion),
   currency: values.currency.trim().toUpperCase(),
 });

@@ -2,6 +2,10 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
 import type {
+  ProductAiAnalyticsFilterParams,
+  ProductAiAnalyticsResponse,
+} from "../types/product-ai-analytics.type";
+import type {
   ProductAiModel,
   ProductAiModelFilterParams,
   ProductAiModelWritePayload,
@@ -9,6 +13,18 @@ import type {
   ProductAiUsageFilterParams,
   ProductAiUsageWritePayload,
 } from "../types/product-ai.type";
+
+export const getProductAiAnalytics = (
+  productId: string | number,
+  params: ProductAiAnalyticsFilterParams,
+  options?: RequestOptions,
+) =>
+  callApi<ProductAiAnalyticsResponse>(
+    ApiRouters.PRODUCTS.AI_ANALYTICS(productId),
+    params,
+    "get",
+    options,
+  );
 
 export const getProductAiModels = (
   productId: string | number,

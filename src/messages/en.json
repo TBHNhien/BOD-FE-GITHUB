@@ -692,7 +692,55 @@
         "tokens": "Total tokens",
         "tokensHint": "Input {input} · Cached {cached} · Output {output}",
         "cost": "Total cost",
-        "noCost": "No cost in this period"
+        "noCost": "No cost in this period",
+        "successRate": "Success {rate}",
+        "cacheHit": "Cache hit {rate}",
+        "savings": "Saved by cache {value}",
+        "avgPer1k": "Avg {value} / 1,000 calls"
+      },
+      "analytics": {
+        "title": "AI analytics",
+        "subtitle": "Figures for {period}, filtered by the period and AI model above",
+        "empty": {
+          "title": "No AI data in this period",
+          "description": "Log usage data or change the period to see the analytics."
+        },
+        "trend": {
+          "title": "Cost & calls over time",
+          "subtitle": "Cost split into input, cached input and output",
+          "modes": {
+            "cost": "Cost",
+            "requests": "Calls"
+          },
+          "tooltipRequests": "{count} calls",
+          "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
+        },
+        "tasks": {
+          "title": "Cost by task",
+          "subtitle": "Tasks consuming the most AI budget",
+          "empty": "No tasks in this period",
+          "requests": "{count} calls · {errors} errors",
+          "per1k": "{value} / 1,000 calls",
+          "share": "{value}% of cost"
+        },
+        "tiers": {
+          "title": "Input · Cached · Output mix",
+          "subtitle": "Compare each tier's share of tokens with its share of cost",
+          "empty": "No token data in this period",
+          "INPUT": "Input",
+          "CACHED_INPUT": "Cached input",
+          "OUTPUT": "Output",
+          "tokens": "{value} tokens",
+          "tokenShare": "Token share",
+          "costShare": "Cost share"
+        },
+        "models": {
+          "title": "Cost by AI model",
+          "subtitle": "Three-tier cost of each model",
+          "empty": "No AI model in this period",
+          "meta": "{requests} calls · Cache hit {cacheHit} · Saved {savings}",
+          "price": "Unit price per 1M tokens: input {input} · cached {cached} · output {output}"
+        }
       },
       "statusLabels": {
         "ACTIVE": "Active",
@@ -704,7 +752,7 @@
         "description": "AI configurations used by this product and reference prices per 1 million tokens.",
         "add": "Add AI",
         "empty": "This product has no AI model linked yet.",
-        "pricing": "Input / output price: {value} (per 1 million tokens)",
+        "pricing": "Input / cached / output price: {value} (per 1 million tokens)",
         "noPricing": "No pricing configured",
         "calls": "{count} calls",
         "createdSuccess": "AI model added to the product.",
@@ -751,6 +799,7 @@
           "status": "Status",
           "currency": "Currency",
           "inputPrice": "Input price / 1 million tokens",
+          "cachedInputPrice": "Cached input price / 1 million tokens",
           "outputPrice": "Output price / 1 million tokens",
           "description": "Description"
         },

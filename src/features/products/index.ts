@@ -20,6 +20,10 @@ export type {
   ProductAiUsageWritePayload,
 } from "./types/product-ai.type";
 export type {
+  ProductAiAnalyticsFilterParams,
+  ProductAiAnalyticsResponse,
+} from "./types/product-ai-analytics.type";
+export type {
   ProductAnalyticsFilterParams,
   ProductAnalyticsItem,
   ProductAnalyticsResponse,

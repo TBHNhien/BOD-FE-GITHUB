@@ -36,6 +36,7 @@ export const ApiRouters = {
     LOOKUPS: "/api/products/lookups",
     DETAIL: (id: string | number) => `/api/products/${id}`,
     PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
+    AI_ANALYTICS: (id: string | number) => `/api/products/${id}/ai-analytics`,
     AI_MODELS: (id: string | number) => `/api/products/${id}/ai-models`,
     AI_MODEL: (id: string | number, aiModelId: string | number) =>
       `/api/products/${id}/ai-models/${aiModelId}`,
@@ -102,6 +103,7 @@ export const BackendApiPaths = {
     LOOKUPS: "/api/products/lookups",
     DETAIL: (id: string | number) => `/api/products/${id}`,
     PARTNERS: (id: string | number) => `/api/products/${id}/partners`,
+    AI_ANALYTICS: (id: string | number) => `/api/products/${id}/ai-analytics`,
     AI_MODELS: (id: string | number) => `/api/products/${id}/ai-models`,
     AI_MODEL: (id: string | number, aiModelId: string | number) =>
       `/api/products/${id}/ai-models/${aiModelId}`,
