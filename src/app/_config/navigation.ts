@@ -5,6 +5,7 @@ export type NavLabelKey =
   | "overview"
   | "projects"
   | "products"
+  | "crm"
   | "industries"
   | "settings"
   | "roles"
@@ -88,6 +89,13 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "products",
     iconName: "box",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
+  },
+  {
+    key: "crm",
+    href: PATHS.CRM.ROOT,
+    labelKey: "crm",
+    iconName: "handshake",
+    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
   },
   {
     key: "partners",
