@@ -145,6 +145,18 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
 
+## Đối tác & Khách hàng — `/crm/*` (mock, chưa nối API)
+
+Dữ liệu đi qua `GET /api/mock/crm` (BE chưa có API CRM). Mọi khối và thẻ dữ liệu mang `data-mock` (viền đứt vàng). Route dùng tạm `Partner.ReadAll`; chưa có mã `CrmLead.*`, `CrmOpportunity.*`, `CrmContract.*`, `CrmCustomer.*`, `CrmTicket.*`, `CrmAnalytics.FunnelRead` như kế hoạch BE.
+
+| Thao tác                                                                                                                                      | API / nguồn                                         | Policy                                                            | Khi thiếu quyền       |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- | --------------------- |
+| Xem tổng quan phễu, pipeline, danh mục khách hàng                                                                                             | `GET /api/mock/crm`                                 | `Partner.ReadAll` (route)                                         | trang báo thiếu quyền |
+| Bấm item Lead / Khách hàng mở sheet xem nhanh                                                                                                 | `GET /api/mock/crm`                                 | `Partner.ReadAll`                                                 | —                     |
+| **Xem chi tiết** (trong sheet)                                                                                                                | điều hướng `/crm/leads/{id}`, `/crm/customers/{id}` | `Partner.Read`                                                    | ẩn nút                |
+| **Thêm Lead**, **Thêm cơ hội**, **Chuyển thành Opty**, **Tạo Proposal (PDF)**, **Xuất báo cáo BOD**, **Xuất danh sách**, **Đề xuất bán thêm** | mock (toast)                                        | chưa gate, chờ `CrmLead.*` / `CrmOpportunity.*` / `CrmCustomer.*` | giữ mock, chưa gate   |
+| **Chuyển sang** / **Lùi bước** (workflow cơ hội)                                                                                              | mock, trạng thái cục bộ                             | chưa gate, chờ `CrmOpportunity.Update`                            | giữ mock, chưa gate   |
+
 ## Chưa khớp với BE (cần hỏi BE)
 
 | Mục                   | Hiện trạng                                                                                 | Hệ quả                              |
