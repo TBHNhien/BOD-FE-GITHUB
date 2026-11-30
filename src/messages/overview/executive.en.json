@@ -1,0 +1,101 @@
+{
+  "pageTitle": "Executive dashboard",
+  "pageSubtitle": "Strategy, operations, finance, people, projects, products and customers at a glance",
+  "kpi": {
+    "projects": "Active projects",
+    "projectsOnSchedule": "{count} on schedule",
+    "unitProjects": "projects",
+    "saas": "SaaS products",
+    "saasRevenue": "{count} products linked to projects",
+    "partners": "Ecosystem partners",
+    "unitPartners": "partners",
+    "partnersNew": "{count} new partners this period",
+    "risks": "Projects needing attention",
+    "risksHint": "{count} high-risk projects",
+    "mrr": "SaaS MRR (estimated)",
+    "mrrHint": "ARR {value}",
+    "customers": "Customers",
+    "headcount": "Headcount",
+    "pipeline": "Pipeline"
+  },
+  "portfolio": {
+    "title": "Project portfolio progress",
+    "subtitle": "By current schedule assessment",
+    "center": "Projects",
+    "onTrack": "On track",
+    "atRisk": "At risk",
+    "delayed": "Delayed",
+    "notAssessed": "Not assessed"
+  },
+  "funnel": {
+    "title": "Sales funnel",
+    "subtitle": "Lead → Opty → Customer",
+    "lead": "Lead",
+    "opty": "Opty",
+    "customer": "Customer",
+    "leadToOpty": "Lead → Opty conversion",
+    "optyToCustomer": "Opty → Customer conversion",
+    "pipelineValue": "Pipeline value"
+  },
+  "revenueStructure": {
+    "title": "Revenue mix",
+    "subtitle": "By revenue source",
+    "center": "Revenue"
+  },
+  "cashflow": {
+    "title": "Cash in, cash out & cash flow",
+    "subtitle": "Last 12 months (unit: billion VND)",
+    "inflow": "Cash in",
+    "outflow": "Cash out",
+    "net": "Cumulative net cash flow"
+  },
+  "saas": {
+    "title": "SaaS products & ARR",
+    "subtitle": "ARR per product (unit: billion VND)",
+    "arr": "ARR",
+    "arrTotal": "Total ARR",
+    "mrrTotal": "Estimated MRR (ARR ÷ 12)",
+    "emptyTitle": "No SaaS products yet",
+    "emptyDescription": "No product has recorded ARR in this period."
+  },
+  "hr": {
+    "title": "People performance",
+    "subtitle": "Headcount and resource allocation",
+    "total": "Total headcount",
+    "utilization": "Utilization",
+    "newHires": "New hires",
+    "leavers": "Leavers",
+    "allocation": "Headcount by activity",
+    "centerLabel": "People"
+  },
+  "growth": {
+    "title": "Overall growth",
+    "subtitle": "Projects, SaaS and customers over 12 months",
+    "projects": "Projects",
+    "saas": "SaaS",
+    "customers": "Customers",
+    "yoy": "Growth (YoY)"
+  },
+  "activities": {
+    "title": "Recent activity"
+  },
+  "alerts": {
+    "title": "Executive alerts"
+  },
+  "level": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "flow": {
+    "title": "Management flow & data links",
+    "steps": {
+      "crm": "CRM (Lead → Opty)",
+      "contract": "Contracts & revenue",
+      "project": "Projects / SaaS",
+      "hr": "People & resources",
+      "finance": "Finance (Income – Expense – P&L)",
+      "strategy": "Results & strategy (OKR)"
+    }
+  }
+}

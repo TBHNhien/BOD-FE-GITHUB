@@ -70,7 +70,7 @@
     "sectionOperations": "OPERATIONS",
     "overview": "Overview",
     "projects": "Projects",
-    "products": "SaaS Products",
+    "products": "Products",
     "ai": "AI",
     "partners": "Partners",
     "systemStable": "System Operational",
@@ -84,7 +84,14 @@
     "settings": "System Settings",
     "roles": "Permissions",
     "users": "Accounts",
-    "audits": "Audit Log"
+    "audits": "Audit Log",
+    "overviewGroup": "Overview",
+    "overviewExecutive": "Executive overview",
+    "overviewStrategy": "Strategy & OKR",
+    "overviewOperations": "Operations & finance",
+    "overviewHr": "HR & Org Chart",
+    "overviewGeneral": "Projects – SaaS – Clients",
+    "overviewRisk": "Risks & decisions"
   },
   "settings": {
     "title": "System Settings",

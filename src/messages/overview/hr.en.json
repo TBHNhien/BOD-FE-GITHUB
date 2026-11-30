@@ -1,0 +1,140 @@
+{
+  "title": "HR report & Org Chart",
+  "subtitle": "Workforce overview, organization structure, allocation, skills and people risks",
+  "kpi": {
+    "headcount": "Total headcount",
+    "hires": "New hires",
+    "leavers": "Leavers",
+    "fillRate": "Fill rate",
+    "cost": "People cost",
+    "workDays": "Working days",
+    "engagement": "Engagement"
+  },
+  "delta": {
+    "points": "{value} pts"
+  },
+  "people": "{count} people",
+  "departments": {
+    "KD": "Sales (KD)",
+    "SP": "Product (SP)",
+    "CN": "Technology (CN)",
+    "TK": "Delivery (TK)",
+    "VH": "Operations (VH)",
+    "TC": "Finance (TC)"
+  },
+  "orgChart": {
+    "title": "Organization chart",
+    "subtitle": "All of Mebisoft — headcount by department",
+    "bod": "BOD",
+    "ceo": "CEO"
+  },
+  "structure": {
+    "title": "Workforce structure",
+    "subtitle": "By department",
+    "center": "People",
+    "aria": "Donut chart of headcount by department"
+  },
+  "activities": {
+    "title": "Headcount by activity",
+    "subtitle": "Capacity spent on each line of work",
+    "aria": "Donut chart of headcount by activity",
+    "project": "Projects (Project Base)",
+    "saas": "SaaS products",
+    "rnd": "R&D / AI Engine",
+    "sales": "Sales & CS",
+    "ops": "Internal operations"
+  },
+  "projectStaffing": {
+    "title": "Headcount by project (Top 5)",
+    "share": "{value}% of headcount",
+    "aria": "Project share of headcount"
+  },
+  "turnover": {
+    "title": "Workforce movement (12 months)",
+    "subtitle": "Headcount, hires, leavers and attrition rate",
+    "headcount": "Headcount",
+    "hires": "New hires",
+    "leavers": "Leavers",
+    "attrition": "Attrition rate (%)",
+    "aria": "Bar and line chart of 12-month workforce movement"
+  },
+  "skills": {
+    "title": "Skill mix",
+    "subtitle": "Coverage by skill group",
+    "aria": "Skill coverage",
+    "software": "Software development",
+    "dataAi": "Data & AI",
+    "delivery": "Delivery & Consulting",
+    "product": "Product management",
+    "sales": "Sales & Customer success",
+    "ops": "Operations & Support"
+  },
+  "levels": {
+    "title": "Seniority levels",
+    "subtitle": "By professional level",
+    "aria": "Donut chart of seniority levels",
+    "leader": "Leadership (BOD/CEO/GM)",
+    "manager": "Management (Manager/Lead)",
+    "senior": "Experts (Senior)",
+    "mid": "Regular (Mid-level)",
+    "junior": "New / Junior"
+  },
+  "tenures": {
+    "title": "Tenure",
+    "subtitle": "By time with the company",
+    "aria": "Donut chart of tenure",
+    "over5": "Over 5 years",
+    "from3to5": "3 – 5 years",
+    "from1to3": "1 – 3 years",
+    "under1": "Under 1 year"
+  },
+  "openings": {
+    "title": "Open positions (Top 5)",
+    "quantity": "{count} openings",
+    "priority": {
+      "high": "High",
+      "medium": "Medium"
+    }
+  },
+  "keyPeople": {
+    "title": "Key people",
+    "tenure": "{years} years with us",
+    "rating": "Rating {value}"
+  },
+  "alerts": {
+    "title": "HR alerts & risks",
+    "attritionRisk": {
+      "title": "High attrition risk",
+      "detail": "{value} people are at risk of leaving based on history and workload"
+    },
+    "projectShortage": {
+      "title": "Project staffing shortage",
+      "detail": "{value} projects are understaffed against plan"
+    },
+    "overload": {
+      "title": "Capacity overload",
+      "detail": "{value} people are above 120% utilization"
+    },
+    "attritionRise": {
+      "title": "Attrition rate rising",
+      "detail": "Up {value} points versus last quarter"
+    },
+    "keyPosition": {
+      "title": "Key roles without successors",
+      "detail": "{value} roles have no successor yet"
+    },
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "info": "Info"
+    }
+  },
+  "insights": {
+    "title": "Summary & recommendations for the BOD",
+    "stable": "Headcount is growing steadily: +{value}% versus last quarter.",
+    "fillRate": "Fill rate is {value}%, engagement 8.4/10 (good).",
+    "rebalance": "Rebalance {value} more people to priority projects.",
+    "hiring": "Prioritize hiring Senior Backend, AI/ML and PM ({value} openings).",
+    "succession": "Build a succession plan for the key roles."
+  }
+}

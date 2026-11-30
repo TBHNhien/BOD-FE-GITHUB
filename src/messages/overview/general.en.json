@@ -1,0 +1,116 @@
+{
+  "title": "General: Projects – SaaS – Customers",
+  "subtitle": "Summary of projects, SaaS products and customers across Mebisoft",
+  "kpi": {
+    "totalProjects": "Total projects",
+    "inProgress": "In progress",
+    "saasArr": "SaaS revenue (ARR)",
+    "customers": "Customers",
+    "retention": "Retention rate",
+    "satisfaction": "Satisfaction",
+    "inProgressHint": "{count} on schedule",
+    "points": "{value} pts"
+  },
+  "trend": {
+    "title": "Combined trend: Projects – SaaS – Customers (12 months)",
+    "subtitle": "Cumulative customers, new projects and SaaS revenue by month",
+    "customers": "Customers (cumulative)",
+    "newProjects": "New projects",
+    "saasRevenue": "SaaS revenue (bn)",
+    "aria": "Chart of cumulative customers, new projects and SaaS revenue by month"
+  },
+  "revenueMix": {
+    "title": "Revenue mix",
+    "subtitle": "By revenue source",
+    "center": "Revenue",
+    "aria": "Donut chart of revenue mix",
+    "saas": "Recurring SaaS",
+    "project": "Delivery projects",
+    "service": "Services & other"
+  },
+  "keyProjects": {
+    "title": "Key projects",
+    "viewAll": "View all projects",
+    "contract": "Contract value",
+    "progress": "Project progress",
+    "emptyTitle": "No projects in this period",
+    "emptyDescription": "No project starts within the selected reporting period."
+  },
+  "saasRevenue": {
+    "title": "SaaS revenue by product (ARR)",
+    "subtitle": "Based on project contracts linked to the product in the period",
+    "center": "ARR",
+    "aria": "Donut chart of SaaS revenue by product",
+    "other": "Other products",
+    "customers": "{count} customers",
+    "emptyTitle": "No SaaS revenue yet",
+    "emptyDescription": "No project is linked to a product in this reporting period."
+  },
+  "segments": {
+    "title": "Customers by segment",
+    "subtitle": "Customer count and share",
+    "enterprise": "Large enterprises",
+    "sme": "SMEs",
+    "public": "Agencies / Public institutions",
+    "startup": "Startups"
+  },
+  "lifecycle": {
+    "title": "Customer lifecycle",
+    "subtitle": "From lead to expansion",
+    "aria": "Customer lifecycle funnel",
+    "lead": "Lead",
+    "opty": "Opty",
+    "customer": "Customer",
+    "active": "Active",
+    "expanding": "Expanding",
+    "ratesTitle": "Conversion rates",
+    "leadToOpty": "Lead → Opty",
+    "optyToCustomer": "Opty → Customer",
+    "retention": "Retention",
+    "expansion": "Expansion"
+  },
+  "regions": {
+    "title": "Customers by region",
+    "subtitle": "Customers by region",
+    "north": "North",
+    "central": "Central",
+    "south": "South",
+    "abroad": "International",
+    "total": "Total",
+    "mapAria": "Map of Vietnam with customer counts by region",
+    "paracel": "Hoàng Sa",
+    "spratly": "Trường Sa"
+  },
+  "activities": {
+    "title": "Recent activity"
+  },
+  "alerts": {
+    "title": "Alerts & points of attention",
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "info": "Info"
+    },
+    "tag": {
+      "project": "Project",
+      "customer": "Customer",
+      "saas": "SaaS",
+      "opportunity": "Opportunity"
+    }
+  },
+  "export": {
+    "fileName": "general-overview-report",
+    "colSection": "Section",
+    "colMetric": "Metric",
+    "colValue": "Value",
+    "colSource": "Source",
+    "sourceReal": "Backend data",
+    "sourceMock": "Sample data",
+    "sectionKpi": "Key metrics",
+    "sectionProjects": "Key projects (contract value, VND)",
+    "sectionSaas": "SaaS revenue by product (VND)",
+    "sectionSegments": "Customers by segment",
+    "sectionLifecycle": "Customer lifecycle",
+    "sectionRegions": "Customers by region"
+  }
+}
