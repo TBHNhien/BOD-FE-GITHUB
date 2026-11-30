@@ -1,24 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Download, Filter } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, Page, StatusBadge, TruncatedText, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
-import { CRM_CUSTOMERS, CRM_FUNNEL } from "../crm-demo.data";
-import { CRM_LINK_CARD_CLASS, CrmKpiCard, CrmSubNav } from "../components/crm-ui";
+import { useCrmBundle } from "../hooks/useCrmBundle";
+import {
+  CRM_ITEM_CLASS,
+  CRM_ITEM_INTERACTIVE,
+  CrmKpiCard,
+  CrmPageSkeleton,
+  CrmPreviewSheet,
+  CrmSubNav,
+} from "../components/crm-ui";
 
 export const CrmCustomerListView = () => {
   const t = useTranslations("crmDemo");
+  const { data: bundle } = useCrmBundle();
   const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
+  const [previewCustomerId, setPreviewCustomerId] = useState<string | null>(null);
 
-  const industries = Array.from(new Set(CRM_CUSTOMERS.map((item) => item.industry)));
+  if (!bundle) return <CrmPageSkeleton />;
+
+  const { funnel, customers } = bundle;
+  const industries = Array.from(new Set(customers.map((item) => item.industry)));
   const visibleCustomers =
     selectedIndustry === "all"
-      ? CRM_CUSTOMERS
-      : CRM_CUSTOMERS.filter((item) => item.industry === selectedIndustry);
+      ? customers
+      : customers.filter((item) => item.industry === selectedIndustry);
+  const previewCustomer = customers.find((item) => item.id === previewCustomerId) ?? null;
 
   const cycleIndustryFilter = () => {
     const options = ["all", ...industries];
@@ -57,14 +70,14 @@ export const CrmCustomerListView = () => {
         <CrmSubNav active="customers" />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <CrmKpiCard label={t("customers.kpi.total")} value={String(CRM_FUNNEL.customers)} />
+          <CrmKpiCard label={t("customers.kpi.total")} value={String(funnel.customers)} />
           <CrmKpiCard
             label={t("customers.kpi.revenue")}
-            value={formatBillionVnd(CRM_FUNNEL.customerRevenueBillion)}
+            value={formatBillionVnd(funnel.customerRevenueBillion)}
           />
           <CrmKpiCard
             label={t("customers.kpi.new")}
-            value={t("customers.newValue", { count: CRM_FUNNEL.newCustomers })}
+            value={t("customers.newValue", { count: funnel.newCustomers })}
           />
         </div>
 
@@ -73,10 +86,12 @@ export const CrmCustomerListView = () => {
           className="grid grid-cols-1 gap-4 lg:grid-cols-2"
         >
           {visibleCustomers.map((customer) => (
-            <Link
+            <button
               key={customer.id}
-              href={PATHS.CRM.CUSTOMER_DETAIL(customer.id)}
-              className={`${CRM_LINK_CARD_CLASS} space-y-4`}
+              type="button"
+              data-mock
+              onClick={() => setPreviewCustomerId(customer.id)}
+              className={cn(CRM_ITEM_CLASS, CRM_ITEM_INTERACTIVE, "space-y-4")}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-0.5">
@@ -111,10 +126,25 @@ export const CrmCustomerListView = () => {
                   </dd>
                 </div>
               </dl>
-            </Link>
+            </button>
           ))}
         </section>
       </div>
+
+      {previewCustomer !== null && (
+        <CrmPreviewSheet
+          title={previewCustomer.company}
+          description={previewCustomer.industry}
+          detailHref={PATHS.CRM.CUSTOMER_DETAIL(previewCustomer.id)}
+          rows={[
+            { label: t("fields.sector"), value: previewCustomer.industry },
+            { label: t("fields.owner"), value: previewCustomer.owner },
+            { label: t("fields.products"), value: previewCustomer.saas },
+            { label: t("fields.recommendedProducts"), value: previewCustomer.crossSell },
+          ]}
+          onClose={() => setPreviewCustomerId(null)}
+        />
+      )}
     </Page>
   );
 };

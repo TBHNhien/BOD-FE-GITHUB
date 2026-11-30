@@ -61,6 +61,10 @@ export const ApiRouters = {
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
   },
+  CRM: {
+    /** BE chưa có API CRM: gói dữ liệu mock (theo quy chuẩn `/api/mock/*`). */
+    BUNDLE: "/api/mock/crm",
+  },
   AI_USAGE: {
     OVERVIEW: "/api/mock/ai-usage/overview",
     PRODUCTS: "/api/mock/ai-usage/products",

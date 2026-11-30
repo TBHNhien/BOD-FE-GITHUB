@@ -333,3 +333,22 @@ export const CRM_CUSTOMERS: readonly CrmCustomer[] = [
     crossSell: "Data Warehouse, AI Copilot",
   },
 ];
+
+export interface CrmBundle {
+  funnel: typeof CRM_FUNNEL;
+  pipelineSummary: typeof CRM_PIPELINE_SUMMARY;
+  workflowSteps: typeof CRM_WORKFLOW_STEPS;
+  leads: typeof CRM_LEADS;
+  opportunities: typeof CRM_OPPORTUNITIES;
+  customers: typeof CRM_CUSTOMERS;
+}
+
+/** Gói dữ liệu mock trả qua `/api/mock/crm` (BE chưa có API CRM). */
+export const CRM_BUNDLE: CrmBundle = {
+  funnel: CRM_FUNNEL,
+  pipelineSummary: CRM_PIPELINE_SUMMARY,
+  workflowSteps: CRM_WORKFLOW_STEPS,
+  leads: CRM_LEADS,
+  opportunities: CRM_OPPORTUNITIES,
+  customers: CRM_CUSTOMERS,
+};

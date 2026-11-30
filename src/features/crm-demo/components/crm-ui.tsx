@@ -2,15 +2,21 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { EmptyState } from "@/shared/components";
+import { Can } from "@/shared/auth/Can";
+import { AppButton, DataCardSkeleton, DetailSheet, EmptyState, Page } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 
-export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-6 shadow-2xs";
+/** Dữ liệu mock (BE chưa trả): viền đứt vàng + nền vàng nhạt, theo quy tắc Mock Data Marking. */
+const CRM_MOCK_SURFACE =
+  "border-warning/60 bg-warning-soft/25 rounded-2xl border border-dashed shadow-2xs";
 
-export const CRM_LINK_CARD_CLASS =
-  "border-border bg-card hover:bg-muted/40 focus-visible:ring-ring block rounded-2xl border p-5 shadow-2xs transition-colors focus-visible:ring-2 focus-visible:outline-none";
+export const CRM_CARD_CLASS = cn(CRM_MOCK_SURFACE, "p-6");
+export const CRM_ITEM_CLASS = cn(CRM_MOCK_SURFACE, "p-5");
+export const CRM_ITEM_INTERACTIVE =
+  "hover:bg-warning-soft/40 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
 export type CrmNavKey = "overview" | "leads" | "opportunities" | "customers";
 
@@ -83,13 +89,17 @@ export const CrmKpiCard = ({
 
   if (href) {
     return (
-      <Link href={href} className={CRM_LINK_CARD_CLASS}>
+      <Link href={href} data-mock className={cn(CRM_ITEM_CLASS, CRM_ITEM_INTERACTIVE, "block")}>
         {body}
       </Link>
     );
   }
 
-  return <div className="border-border bg-card rounded-2xl border p-5 shadow-2xs">{body}</div>;
+  return (
+    <div data-mock className={CRM_ITEM_CLASS}>
+      {body}
+    </div>
+  );
 };
 
 export const CrmKeyValueList = ({
@@ -111,6 +121,55 @@ export const CrmKeyValueList = ({
     ))}
   </dl>
 );
+
+/** Xem nhanh một item (Lead / Khách hàng) — bấm item mở sheet, có nút "Xem chi tiết" gate quyền. */
+export const CrmPreviewSheet = ({
+  title,
+  description,
+  rows,
+  detailHref,
+  onClose,
+}: {
+  title: string;
+  description: string;
+  rows: readonly { label: string; value: ReactNode }[];
+  detailHref: string;
+  onClose: () => void;
+}) => {
+  const t = useTranslations("crmDemo.overview.leadPreview");
+  const router = useRouter();
+
+  return (
+    <DetailSheet
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title={title}
+      description={description}
+      footer={
+        <Can policy="Partner.Read">
+          <AppButton variant="default" onClick={() => router.push(detailHref)}>
+            {t("openDetail")}
+          </AppButton>
+        </Can>
+      }
+    >
+      <CrmKeyValueList rows={rows} />
+    </DetailSheet>
+  );
+};
+
+export const CrmPageSkeleton = () => {
+  const t = useTranslations("crmDemo");
+  return (
+    <Page title={t("breadcrumbRoot")}>
+      <div className="space-y-6">
+        <DataCardSkeleton count={4} columns={2} />
+      </div>
+    </Page>
+  );
+};
 
 export const CrmMissingRecord = ({
   backHref,

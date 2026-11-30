@@ -6,8 +6,14 @@ import { useTranslations } from "next-intl";
 import { AppButton, Page, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { CRM_LEADS } from "../crm-demo.data";
-import { CRM_CARD_CLASS, CrmKeyValueList, CrmMissingRecord, CrmSubNav } from "../components/crm-ui";
+import { useCrmBundle } from "../hooks/useCrmBundle";
+import {
+  CRM_CARD_CLASS,
+  CrmKeyValueList,
+  CrmMissingRecord,
+  CrmPageSkeleton,
+  CrmSubNav,
+} from "../components/crm-ui";
 
 interface CrmLeadDetailViewProps {
   id: string;
@@ -16,7 +22,11 @@ interface CrmLeadDetailViewProps {
 export const CrmLeadDetailView = ({ id }: CrmLeadDetailViewProps) => {
   const t = useTranslations("crmDemo");
   const router = useRouter();
-  const lead = CRM_LEADS.find((item) => item.id === id);
+  const { data: bundle } = useCrmBundle();
+
+  if (!bundle) return <CrmPageSkeleton />;
+
+  const lead = bundle.leads.find((item) => item.id === id);
   const leadsBreadcrumb = [
     { label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT },
     { label: t("subNav.leads"), href: PATHS.CRM.LEADS },
@@ -65,7 +75,7 @@ export const CrmLeadDetailView = ({ id }: CrmLeadDetailViewProps) => {
         <CrmSubNav active="leads" />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section className={cn(CRM_CARD_CLASS, "space-y-4")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>
             <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {t("leadDetail.infoTitle")}
             </h2>
@@ -83,7 +93,7 @@ export const CrmLeadDetailView = ({ id }: CrmLeadDetailViewProps) => {
             />
           </section>
 
-          <section className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
             <div className="space-y-4">
               <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
                 {t("leadDetail.aiTitle")}
@@ -111,7 +121,7 @@ export const CrmLeadDetailView = ({ id }: CrmLeadDetailViewProps) => {
           </section>
         </div>
 
-        <section className={cn(CRM_CARD_CLASS, "space-y-4")}>
+        <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>
           <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
             {t("leadDetail.activityTitle")}
           </h2>

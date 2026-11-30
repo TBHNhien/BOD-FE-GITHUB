@@ -8,8 +8,14 @@ import { AppButton, DetailSheet, Page, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
-import { CRM_CUSTOMERS } from "../crm-demo.data";
-import { CRM_CARD_CLASS, CrmKeyValueList, CrmMissingRecord, CrmSubNav } from "../components/crm-ui";
+import { useCrmBundle } from "../hooks/useCrmBundle";
+import {
+  CRM_CARD_CLASS,
+  CrmKeyValueList,
+  CrmMissingRecord,
+  CrmPageSkeleton,
+  CrmSubNav,
+} from "../components/crm-ui";
 
 interface CrmCustomer360ViewProps {
   id: string;
@@ -21,8 +27,11 @@ export const CrmCustomer360View = ({ id }: CrmCustomer360ViewProps) => {
   const t = useTranslations("crmDemo");
   const router = useRouter();
   const [activeTile, setActiveTile] = useState<TileKey | null>(null);
+  const { data: bundle } = useCrmBundle();
 
-  const customer = CRM_CUSTOMERS.find((item) => item.id === id);
+  if (!bundle) return <CrmPageSkeleton />;
+
+  const customer = bundle.customers.find((item) => item.id === id);
   const portfolioBreadcrumb = [
     { label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT },
     { label: t("subNav.customers"), href: PATHS.CRM.CUSTOMERS },
@@ -117,7 +126,7 @@ export const CrmCustomer360View = ({ id }: CrmCustomer360ViewProps) => {
       <div className="space-y-6">
         <CrmSubNav active="customers" />
 
-        <section className={cn(CRM_CARD_CLASS, "space-y-1.5")}>
+        <section data-mock className={cn(CRM_CARD_CLASS, "space-y-1.5")}>
           <p className="text-muted-foreground text-xs font-medium">{t("customer360.label")}</p>
           <h2 className="text-foreground text-2xl font-bold tracking-tight">{customer.company}</h2>
           <p className="text-muted-foreground text-sm">{t("customer360.singleRecordNote")}</p>

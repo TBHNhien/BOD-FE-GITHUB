@@ -7,13 +7,9 @@ import { AppButton, Page, TruncatedText, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
-import {
-  CRM_FUNNEL,
-  CRM_OPPORTUNITIES,
-  CRM_PIPELINE_SUMMARY,
-  type CrmPipelineStage,
-} from "../crm-demo.data";
-import { CrmKpiCard, CrmSubNav } from "../components/crm-ui";
+import type { CrmPipelineStage } from "../crm-demo.data";
+import { useCrmBundle } from "../hooks/useCrmBundle";
+import { CrmKpiCard, CrmPageSkeleton, CrmSubNav } from "../components/crm-ui";
 
 const COLUMN_TOP_BORDER: Record<CrmPipelineStage, string> = {
   discover: "border-t-chart-4",
@@ -24,6 +20,9 @@ const COLUMN_TOP_BORDER: Record<CrmPipelineStage, string> = {
 
 export const CrmPipelineView = () => {
   const t = useTranslations("crmDemo");
+  const { data: bundle } = useCrmBundle();
+
+  if (!bundle) return <CrmPageSkeleton />;
 
   return (
     <Page
@@ -54,21 +53,23 @@ export const CrmPipelineView = () => {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <CrmKpiCard
             label={t("pipeline.kpi.totalOpportunities")}
-            value={String(CRM_FUNNEL.opportunities)}
+            value={String(bundle.funnel.opportunities)}
           />
           <CrmKpiCard
             label={t("overview.kpi.pipelineValue")}
-            value={formatBillionVnd(CRM_FUNNEL.pipelineBillion)}
+            value={formatBillionVnd(bundle.funnel.pipelineBillion)}
           />
           <CrmKpiCard
             label={t("pipeline.kpi.avgProbability")}
-            value={t("opportunity.probability", { value: CRM_FUNNEL.avgProbability })}
+            value={t("opportunity.probability", { value: bundle.funnel.avgProbability })}
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {CRM_PIPELINE_SUMMARY.map((column) => {
-            const items = CRM_OPPORTUNITIES.filter((item) => item.pipelineStage === column.stage);
+          {bundle.pipelineSummary.map((column) => {
+            const items = bundle.opportunities.filter(
+              (item) => item.pipelineStage === column.stage,
+            );
             return (
               <section
                 key={column.stage}

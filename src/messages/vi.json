@@ -1572,6 +1572,7 @@
     "opportunityDetail": {
       "pageTitle": "Chi tiết cơ hội — {company}",
       "backToPipeline": "Quay lại danh sách cơ hội",
+      "backStage": "Lùi bước",
       "advanceTo": "Chuyển sang {stage}",
       "advancedToast": "Đã chuyển quy trình cơ hội sang bước {stage}.",
       "proposalTitle": "Hồ sơ đề xuất",

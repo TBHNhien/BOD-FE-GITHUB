@@ -1,3 +1,4 @@
+export { CRM_BUNDLE, type CrmBundle } from "./crm-demo.data";
 export { CrmFunnelView } from "./views/CrmFunnelView";
 export { CrmLeadListView } from "./views/CrmLeadListView";
 export { CrmLeadDetailView } from "./views/CrmLeadDetailView";

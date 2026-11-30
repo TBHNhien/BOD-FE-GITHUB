@@ -1572,6 +1572,7 @@
     "opportunityDetail": {
       "pageTitle": "Opportunity detail — {company}",
       "backToPipeline": "Back to opportunities",
+      "backStage": "Back a stage",
       "advanceTo": "Move to {stage}",
       "advancedToast": "Moved opportunity workflow to {stage}.",
       "proposalTitle": "Proposal package",

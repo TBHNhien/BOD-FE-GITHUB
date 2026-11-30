@@ -15,14 +15,15 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
+import type { CrmPipelineStage, CrmPriority } from "../crm-demo.data";
+import { useCrmBundle } from "../hooks/useCrmBundle";
 import {
-  CRM_FUNNEL,
-  CRM_LEADS,
-  CRM_PIPELINE_SUMMARY,
-  type CrmPipelineStage,
-  type CrmPriority,
-} from "../crm-demo.data";
-import { CRM_CARD_CLASS, CrmKeyValueList, CrmKpiCard, CrmSubNav } from "../components/crm-ui";
+  CRM_CARD_CLASS,
+  CrmKeyValueList,
+  CrmKpiCard,
+  CrmPageSkeleton,
+  CrmSubNav,
+} from "../components/crm-ui";
 
 const PRIORITY_TONE: Record<CrmPriority, StatusTone> = {
   high: "danger",
@@ -45,17 +46,20 @@ const STAGE_SEGMENT_CLASS: Record<CrmPipelineStage, string> = {
 
 export const CrmFunnelView = () => {
   const t = useTranslations("crmDemo");
-  const [selectedLeadId, setSelectedLeadId] = useState<string>(CRM_LEADS[0]?.id ?? "");
+  const { data: bundle } = useCrmBundle();
+  const [selectedLeadId, setSelectedLeadId] = useState<string>("");
 
-  const selectedLead = CRM_LEADS.find((lead) => lead.id === selectedLeadId) ?? CRM_LEADS[0];
-  const totalStageValue = CRM_PIPELINE_SUMMARY.reduce((sum, item) => sum + item.valueBillion, 0);
+  if (!bundle) return <CrmPageSkeleton />;
+
+  const selectedLead = bundle.leads.find((lead) => lead.id === selectedLeadId) ?? bundle.leads[0];
+  const totalStageValue = bundle.pipelineSummary.reduce((sum, item) => sum + item.valueBillion, 0);
 
   const funnelBars = [
     {
       key: "leads",
       href: PATHS.CRM.LEADS,
       label: t("flow.lead"),
-      count: CRM_FUNNEL.leads,
+      count: bundle.funnel.leads,
       widthClass: "w-full",
       barClass: "bg-success text-primary-foreground",
     },
@@ -63,7 +67,7 @@ export const CrmFunnelView = () => {
       key: "opportunities",
       href: PATHS.CRM.OPPORTUNITIES,
       label: t("flow.optyShort"),
-      count: CRM_FUNNEL.opportunities,
+      count: bundle.funnel.opportunities,
       widthClass: "w-[66%]",
       barClass: "bg-warning text-foreground",
     },
@@ -71,7 +75,7 @@ export const CrmFunnelView = () => {
       key: "customers",
       href: PATHS.CRM.CUSTOMERS,
       label: t("flow.customer"),
-      count: CRM_FUNNEL.customers,
+      count: bundle.funnel.customers,
       widthClass: "w-[46%]",
       barClass: "bg-primary text-primary-foreground",
     },
@@ -110,46 +114,46 @@ export const CrmFunnelView = () => {
         >
           <CrmKpiCard
             label={t("overview.kpi.totalLeads")}
-            value={String(CRM_FUNNEL.leads)}
+            value={String(bundle.funnel.leads)}
             meta={t("overview.kpi.leadToOpty", {
-              rate: formatDecimal(CRM_FUNNEL.leadToOpportunityRate),
+              rate: formatDecimal(bundle.funnel.leadToOpportunityRate),
             })}
             metaTone="success"
             href={PATHS.CRM.LEADS}
           />
           <CrmKpiCard
             label={t("overview.kpi.opportunities")}
-            value={String(CRM_FUNNEL.opportunities)}
+            value={String(bundle.funnel.opportunities)}
             meta={t("overview.kpi.optyToCustomer", {
-              rate: formatDecimal(CRM_FUNNEL.opportunityToCustomerRate),
+              rate: formatDecimal(bundle.funnel.opportunityToCustomerRate),
             })}
             metaTone="success"
             href={PATHS.CRM.OPPORTUNITIES}
           />
           <CrmKpiCard
             label={t("overview.kpi.customers")}
-            value={String(CRM_FUNNEL.customers)}
-            meta={t("overview.kpi.newCustomers", { count: CRM_FUNNEL.newCustomers })}
+            value={String(bundle.funnel.customers)}
+            meta={t("overview.kpi.newCustomers", { count: bundle.funnel.newCustomers })}
             metaTone="success"
             href={PATHS.CRM.CUSTOMERS}
           />
           <CrmKpiCard
             label={t("overview.kpi.pipelineValue")}
-            value={formatBillionVnd(CRM_FUNNEL.pipelineBillion)}
-            meta={t("overview.kpi.avgProbability", { value: CRM_FUNNEL.avgProbability })}
+            value={formatBillionVnd(bundle.funnel.pipelineBillion)}
+            meta={t("overview.kpi.avgProbability", { value: bundle.funnel.avgProbability })}
             href={PATHS.CRM.OPPORTUNITIES}
           />
           <CrmKpiCard
             label={t("overview.kpi.annualRevenue")}
-            value={formatBillionVnd(CRM_FUNNEL.customerRevenueBillion)}
-            meta={t("overview.kpi.fromCustomers", { count: CRM_FUNNEL.customers })}
+            value={formatBillionVnd(bundle.funnel.customerRevenueBillion)}
+            meta={t("overview.kpi.fromCustomers", { count: bundle.funnel.customers })}
             href={PATHS.CRM.CUSTOMERS}
           />
         </section>
 
         {/* Hàng 2: Phễu CRM tổng quan & Opportunity Pipeline theo giai đoạn */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
             <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {t("overview.funnel.title")}
             </h2>
@@ -174,7 +178,7 @@ export const CrmFunnelView = () => {
             <p className="text-muted-foreground text-xs">{t("overview.funnel.note")}</p>
           </section>
 
-          <section className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-5")}>
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
                 {t("overview.pipeline.title")}
@@ -189,7 +193,7 @@ export const CrmFunnelView = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {CRM_PIPELINE_SUMMARY.map((stage) => (
+              {bundle.pipelineSummary.map((stage) => (
                 <Link
                   key={stage.stage}
                   href={PATHS.CRM.OPPORTUNITIES}
@@ -211,7 +215,7 @@ export const CrmFunnelView = () => {
 
             <div className="space-y-2">
               <div className="bg-muted flex h-2.5 w-full overflow-hidden rounded-full">
-                {CRM_PIPELINE_SUMMARY.map((stage) => {
+                {bundle.pipelineSummary.map((stage) => {
                   const pct =
                     totalStageValue > 0 ? (stage.valueBillion / totalStageValue) * 100 : 0;
                   return (
@@ -230,7 +234,7 @@ export const CrmFunnelView = () => {
 
         {/* Hàng 3: Lead ưu tiên & Chi tiết Lead đang chọn */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section className={cn(CRM_CARD_CLASS, "space-y-4")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
                 {t("overview.priorityLeads.title")}
@@ -244,7 +248,7 @@ export const CrmFunnelView = () => {
             </div>
 
             <ul className="divide-border divide-y">
-              {CRM_LEADS.map((lead) => {
+              {bundle.leads.map((lead) => {
                 const isSelected = lead.id === selectedLead?.id;
                 return (
                   <li key={lead.id} className="py-2 first:pt-0 last:pb-0">
@@ -275,7 +279,10 @@ export const CrmFunnelView = () => {
           </section>
 
           {Boolean(selectedLead) && (
-            <section className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-4")}>
+            <section
+              data-mock
+              className={cn(CRM_CARD_CLASS, "flex flex-col justify-between gap-4")}
+            >
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
                   {t("overview.leadPreview.title", { company: selectedLead.company })}
@@ -305,7 +312,7 @@ export const CrmFunnelView = () => {
         </div>
 
         {/* Hàng 4: Customer Portfolio */}
-        <section className={cn(CRM_CARD_CLASS, "space-y-4 lg:max-w-[50%]")}>
+        <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4 lg:max-w-[50%]")}>
           <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
             {t("overview.portfolio.title")}
           </h2>
@@ -316,7 +323,7 @@ export const CrmFunnelView = () => {
                 {t("overview.portfolio.total")}
               </p>
               <p className="text-foreground text-2xl font-bold tabular-nums">
-                {CRM_FUNNEL.customers}
+                {bundle.funnel.customers}
               </p>
             </div>
             <div className="bg-muted/50 space-y-1 rounded-xl p-4">
@@ -324,7 +331,7 @@ export const CrmFunnelView = () => {
                 {t("overview.portfolio.new")}
               </p>
               <p className="text-success text-2xl font-bold tabular-nums">
-                {t("customers.newValue", { count: CRM_FUNNEL.newCustomers })}
+                {t("customers.newValue", { count: bundle.funnel.newCustomers })}
               </p>
             </div>
           </div>

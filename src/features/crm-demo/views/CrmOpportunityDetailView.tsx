@@ -8,12 +8,14 @@ import { AppButton, Page, toast } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
-import { CRM_OPPORTUNITIES, CRM_WORKFLOW_STEPS, type CrmWorkflowStep } from "../crm-demo.data";
+import type { CrmWorkflowStep } from "../crm-demo.data";
+import { useCrmBundle } from "../hooks/useCrmBundle";
 import {
   CRM_CARD_CLASS,
   CrmKeyValueList,
   CrmKpiCard,
   CrmMissingRecord,
+  CrmPageSkeleton,
   CrmSubNav,
 } from "../components/crm-ui";
 
@@ -29,16 +31,38 @@ const getStepState = (index: number, currentIndex: number): StepState => {
   return "upcoming";
 };
 
+const STEP_CIRCLE_CLASS: Record<StepState, string> = {
+  done: "bg-success text-primary-foreground shadow-xs",
+  current: "bg-primary text-primary-foreground ring-primary/20 scale-110 shadow-sm ring-4",
+  upcoming: "bg-muted text-muted-foreground",
+};
+
+const STEP_STATUS_KEY: Record<StepState, "statusDone" | "statusCurrent" | "statusUpcoming"> = {
+  done: "statusDone",
+  current: "statusCurrent",
+  upcoming: "statusUpcoming",
+};
+
+const STEP_STATUS_CLASS: Record<StepState, string> = {
+  done: "text-success",
+  current: "text-primary",
+  upcoming: "text-muted-foreground",
+};
+
 export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) => {
   const t = useTranslations("crmDemo");
   const router = useRouter();
-  const opportunity = CRM_OPPORTUNITIES.find((item) => item.id === id);
-  const [step, setStep] = useState<CrmWorkflowStep>(opportunity?.workflowStep ?? "proposal");
+  const { data: bundle } = useCrmBundle();
+  const [stepOverride, setStepOverride] = useState<CrmWorkflowStep | null>(null);
+
+  if (!bundle) return <CrmPageSkeleton />;
 
   const pipelineBreadcrumb = [
     { label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT },
     { label: t("subNav.opportunities"), href: PATHS.CRM.OPPORTUNITIES },
   ];
+
+  const opportunity = bundle.opportunities.find((item) => item.id === id);
 
   if (!opportunity) {
     return (
@@ -48,24 +72,16 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
     );
   }
 
-  const currentIndex = CRM_WORKFLOW_STEPS.indexOf(step);
-  const nextStep = CRM_WORKFLOW_STEPS[currentIndex + 1] ?? null;
-  const progressPercent =
-    CRM_WORKFLOW_STEPS.length > 1 ? (currentIndex / (CRM_WORKFLOW_STEPS.length - 1)) * 100 : 0;
+  const steps = bundle.workflowSteps;
+  const step = stepOverride ?? opportunity.workflowStep;
+  const currentIndex = steps.indexOf(step);
+  const nextStep = steps[currentIndex + 1] ?? null;
+  const prevStep = currentIndex > 0 ? (steps[currentIndex - 1] ?? null) : null;
+  const progressPercent = steps.length > 1 ? (currentIndex / (steps.length - 1)) * 100 : 0;
 
-  const handleSelectStep = (targetStep: CrmWorkflowStep) => {
-    if (targetStep === step) return;
-    setStep(targetStep);
-    toast.success(
-      t("opportunityDetail.advancedToast", {
-        stage: t(`workflow.${targetStep}`),
-      }),
-    );
-  };
-
-  const handleAdvance = () => {
-    if (!nextStep) return;
-    handleSelectStep(nextStep);
+  const moveTo = (target: CrmWorkflowStep) => {
+    setStepOverride(target);
+    toast.success(t("opportunityDetail.advancedToast", { stage: t(`workflow.${target}`) }));
   };
 
   return (
@@ -81,15 +97,18 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
           >
             {t("opportunityDetail.backToPipeline")}
           </AppButton>
+          {prevStep !== null && (
+            <AppButton variant="outline" onClick={() => moveTo(prevStep)}>
+              {t("opportunityDetail.backStage")}
+            </AppButton>
+          )}
           {nextStep !== null && (
             <AppButton
               variant="default"
               leftIcon={<ArrowRight className="size-4" />}
-              onClick={handleAdvance}
+              onClick={() => moveTo(nextStep)}
             >
-              {t("opportunityDetail.advanceTo", {
-                stage: t(`workflow.${nextStep}`),
-              })}
+              {t("opportunityDetail.advanceTo", { stage: t(`workflow.${nextStep}`) })}
             </AppButton>
           )}
         </>
@@ -111,7 +130,7 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
           <CrmKpiCard label={t("fields.owner")} value={opportunity.owner} />
         </div>
 
-        <section className={cn(CRM_CARD_CLASS, "space-y-5")}>
+        <section data-mock className={cn(CRM_CARD_CLASS, "space-y-5")}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {t("workflow.title")}
@@ -131,56 +150,38 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
             </div>
 
             <ol className="relative grid grid-cols-2 gap-4 md:grid-cols-4">
-              {CRM_WORKFLOW_STEPS.map((workflowStep, index) => {
+              {steps.map((workflowStep, index) => {
                 const state = getStepState(index, currentIndex);
-                let circleClass = "bg-muted text-muted-foreground hover:bg-muted/80";
-                let statusText = t("workflow.statusUpcoming");
-                let statusClass = "text-muted-foreground";
-
-                if (state === "done") {
-                  circleClass = "bg-success text-primary-foreground shadow-xs";
-                  statusText = t("workflow.statusDone");
-                  statusClass = "text-success";
-                } else if (state === "current") {
-                  circleClass =
-                    "bg-primary text-primary-foreground ring-primary/20 scale-110 shadow-sm ring-4";
-                  statusText = t("workflow.statusCurrent");
-                  statusClass = "text-primary";
-                }
-
                 return (
-                  <li key={workflowStep} className="flex flex-col items-center text-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectStep(workflowStep)}
-                      aria-current={state === "current" ? "step" : undefined}
-                      className="group focus-visible:ring-ring flex flex-col items-center gap-2 rounded-xl px-2 py-1 transition-transform duration-200 focus-visible:ring-2 focus-visible:outline-none"
+                  <li
+                    key={workflowStep}
+                    aria-current={state === "current" ? "step" : undefined}
+                    className="flex flex-col items-center gap-2 px-2 py-1 text-center"
+                  >
+                    <span
+                      className={cn(
+                        "flex size-10 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-all duration-300 ease-out",
+                        STEP_CIRCLE_CLASS[state],
+                      )}
                     >
-                      <span
-                        className={cn(
-                          "flex size-10 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-all duration-300 ease-out group-hover:scale-105",
-                          circleClass,
-                        )}
-                      >
-                        {state === "done" ? <Check aria-hidden className="size-4" /> : index + 1}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-sm font-semibold transition-colors duration-300",
-                          state === "upcoming" ? "text-muted-foreground" : "text-foreground",
-                        )}
-                      >
-                        {t(`workflow.${workflowStep}`)}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-xs font-medium transition-colors duration-300",
-                          statusClass,
-                        )}
-                      >
-                        {statusText}
-                      </span>
-                    </button>
+                      {state === "done" ? <Check aria-hidden className="size-4" /> : index + 1}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-sm font-semibold transition-colors duration-300",
+                        state === "upcoming" ? "text-muted-foreground" : "text-foreground",
+                      )}
+                    >
+                      {t(`workflow.${workflowStep}`)}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-xs font-medium transition-colors duration-300",
+                        STEP_STATUS_CLASS[state],
+                      )}
+                    >
+                      {t(`workflow.${STEP_STATUS_KEY[state]}`)}
+                    </span>
                   </li>
                 );
               })}
@@ -189,7 +190,7 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
         </section>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section className={cn(CRM_CARD_CLASS, "space-y-4")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>
             <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {t("opportunityDetail.proposalTitle")}
             </h2>
@@ -202,7 +203,7 @@ export const CrmOpportunityDetailView = ({ id }: CrmOpportunityDetailViewProps) 
             />
           </section>
 
-          <section className={cn(CRM_CARD_CLASS, "space-y-4")}>
+          <section data-mock className={cn(CRM_CARD_CLASS, "space-y-4")}>
             <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {t("opportunityDetail.todoTitle")}
             </h2>

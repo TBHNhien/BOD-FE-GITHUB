@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Filter, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -13,9 +12,18 @@ import {
   type StatusTone,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
 import { formatDecimal } from "@/shared/utils/format.utils";
-import { CRM_FUNNEL, CRM_LEADS, type CrmPriority } from "../crm-demo.data";
-import { CRM_LINK_CARD_CLASS, CrmKpiCard, CrmSubNav } from "../components/crm-ui";
+import type { CrmPriority } from "../crm-demo.data";
+import { useCrmBundle } from "../hooks/useCrmBundle";
+import {
+  CRM_ITEM_CLASS,
+  CRM_ITEM_INTERACTIVE,
+  CrmKpiCard,
+  CrmPageSkeleton,
+  CrmPreviewSheet,
+  CrmSubNav,
+} from "../components/crm-ui";
 
 const PRIORITY_TONE: Record<CrmPriority, StatusTone> = {
   high: "danger",
@@ -24,13 +32,17 @@ const PRIORITY_TONE: Record<CrmPriority, StatusTone> = {
 
 export const CrmLeadListView = () => {
   const t = useTranslations("crmDemo");
+  const { data: bundle } = useCrmBundle();
   const [selectedSector, setSelectedSector] = useState<string>("all");
+  const [previewLeadId, setPreviewLeadId] = useState<string | null>(null);
 
-  const sectors = Array.from(new Set(CRM_LEADS.map((lead) => lead.sector)));
+  if (!bundle) return <CrmPageSkeleton />;
+
+  const { funnel, leads } = bundle;
+  const sectors = Array.from(new Set(leads.map((lead) => lead.sector)));
   const visibleLeads =
-    selectedSector === "all"
-      ? CRM_LEADS
-      : CRM_LEADS.filter((lead) => lead.sector === selectedSector);
+    selectedSector === "all" ? leads : leads.filter((lead) => lead.sector === selectedSector);
+  const previewLead = leads.find((lead) => lead.id === previewLeadId) ?? null;
 
   const cycleSectorFilter = () => {
     const options = ["all", ...sectors];
@@ -69,23 +81,25 @@ export const CrmLeadListView = () => {
         <CrmSubNav active="leads" />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <CrmKpiCard label={t("overview.kpi.totalLeads")} value={String(CRM_FUNNEL.leads)} />
+          <CrmKpiCard label={t("overview.kpi.totalLeads")} value={String(funnel.leads)} />
           <CrmKpiCard
             label={t("leads.kpi.highPriority")}
-            value={String(CRM_FUNNEL.highPriorityLeads)}
+            value={String(funnel.highPriorityLeads)}
           />
           <CrmKpiCard
             label={t("leads.kpi.convertedToOpty")}
-            value={`${formatDecimal(CRM_FUNNEL.leadToOpportunityRate)}%`}
+            value={`${formatDecimal(funnel.leadToOpportunityRate)}%`}
           />
         </div>
 
         <section aria-label={t("leads.title")} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {visibleLeads.map((lead) => (
-            <Link
+            <button
               key={lead.id}
-              href={PATHS.CRM.LEAD_DETAIL(lead.id)}
-              className={`${CRM_LINK_CARD_CLASS} space-y-4`}
+              type="button"
+              data-mock
+              onClick={() => setPreviewLeadId(lead.id)}
+              className={cn(CRM_ITEM_CLASS, CRM_ITEM_INTERACTIVE, "space-y-4")}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-0.5">
@@ -115,10 +129,25 @@ export const CrmLeadListView = () => {
                   <dd className="text-foreground font-medium">{lead.owner}</dd>
                 </div>
               </dl>
-            </Link>
+            </button>
           ))}
         </section>
       </div>
+
+      {previewLead !== null && (
+        <CrmPreviewSheet
+          title={previewLead.company}
+          description={previewLead.sector}
+          detailHref={PATHS.CRM.LEAD_DETAIL(previewLead.id)}
+          rows={[
+            { label: t("fields.need"), value: previewLead.need },
+            { label: t("fields.source"), value: previewLead.source },
+            { label: t("fields.owner"), value: previewLead.owner },
+            { label: t("fields.recommendedProducts"), value: previewLead.recommendedProducts },
+          ]}
+          onClose={() => setPreviewLeadId(null)}
+        />
+      )}
     </Page>
   );
 };
