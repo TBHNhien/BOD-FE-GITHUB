@@ -14,14 +14,17 @@
     "netCashflowHint": "Thu: {inValue} | Chi: {outValue}",
     "opexBudget": "Ngân sách vận hành (OPEX)",
     "revenueBudget": "Ngân sách doanh thu",
-    "budgetHint": "Thực tế: {value} ({percent}%)"
+    "budgetActual": "Thực tế: {value}"
   },
   "trend": {
     "title": "Xu hướng Doanh thu – Chi phí – Lợi nhuận",
     "subtitle": "Theo tháng (đơn vị: tỷ đồng)",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
-    "profit": "Lợi nhuận"
+    "profit": "Lợi nhuận",
+    "modeMonth": "Theo tháng",
+    "modeQuarter": "Theo quý",
+    "modeCumulative": "Lũy kế"
   },
   "revenueStructure": {
     "title": "Cơ cấu doanh thu",
@@ -35,11 +38,14 @@
     "colActual": "Thực tế",
     "colPlan": "Kế hoạch",
     "colVariance": "Chênh lệch",
-    "colPercent": "% TH/KH"
+    "colPercent": "% TH/KH",
+    "pointUnit": "đ"
   },
   "planVsActual": {
     "title": "Chênh lệch Kế hoạch vs Thực tế",
-    "subtitle": "Thực tế / Kế hoạch · % hoàn thành"
+    "subtitle": "Thực tế / Kế hoạch · % hoàn thành",
+    "legendActual": "Thực tế",
+    "legendPlan": "Kế hoạch"
   },
   "receivable": {
     "title": "Công nợ phải thu",
@@ -51,7 +57,9 @@
     "subtitle": "12 tháng gần nhất (đơn vị: tỷ đồng)",
     "inflow": "Dòng tiền vào",
     "outflow": "Dòng tiền ra",
-    "net": "Dòng tiền lũy kế"
+    "net": "Dòng tiền lũy kế",
+    "viewDetail": "Xem chi tiết",
+    "monthNet": "Dòng tiền thuần"
   },
   "efficiency": {
     "title": "Hiệu suất vận hành",

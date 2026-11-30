@@ -1,10 +1,22 @@
 {
   "title": "Định hướng chiến lược & OKR",
   "subtitle": "Chiến lược – Mục tiêu – Kết quả then chốt – Sáng kiến – Tiến độ – Cảnh báo",
+  "viewAll": "Xem tất cả",
+  "viewMode": {
+    "label": "Hiển thị",
+    "all": "Objective & KR",
+    "objective": "Chỉ Objective"
+  },
+  "filters": {
+    "strategyPeriod": "Kỳ chiến lược",
+    "strategyPeriodValue": "2026 – 2028",
+    "unit": "Đơn vị",
+    "unitAll": "Toàn Mebisoft",
+    "refresh": "Làm mới dữ liệu"
+  },
   "vision": "Tầm nhìn (Vision)",
   "mission": "Sứ mệnh (Mission)",
-  "pillarsTitle": "Mục tiêu chiến lược 2026 – 2028",
-  "pillarsSubtitle": "5 trụ cột chiến lược và tiến độ thực hiện",
+  "pillarsTitle": "Mục tiêu chiến lược 2026 – 2028 (Strategic Pillars)",
   "overallProgress": "Tiến độ tổng thể",
   "mapTitle": "Bản đồ chiến lược (Strategy Map)",
   "mapSubtitle": "Quan hệ nhân quả giữa 4 góc nhìn chiến lược",
@@ -18,6 +30,21 @@
   "quarterlySubtitle": "Thực tế so với kế hoạch (%)",
   "actual": "Thực tế",
   "plan": "Kế hoạch",
+  "yearTarget": "Mục tiêu năm",
+  "export": {
+    "button": "Xuất dữ liệu",
+    "fileName": "okr-chien-luoc",
+    "colCode": "Mã",
+    "colType": "Loại",
+    "colTitle": "Objective / Key Result",
+    "colDepartment": "Phòng ban",
+    "colOwner": "Người phụ trách",
+    "colPriority": "Ưu tiên",
+    "colProgress": "Tiến độ (%)",
+    "colStatus": "Trạng thái",
+    "typeObjective": "Objective",
+    "typeKeyResult": "Key Result"
+  },
   "okrListTitle": "Danh sách Objective (O) và Key Result (KR) theo phòng ban",
   "okrListSubtitle": "Mỗi thẻ là một Objective cùng các Key Result đi kèm",
   "tabs": {

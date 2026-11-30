@@ -171,7 +171,7 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 - **Between Major Dashboard Reading Zones:** `28px` (`space-y-7`).
 - **Primary Multi-Column Card Grids:** `20px` (`gap-5`); **Dense Item & KPI Grids:** `16px` (`gap-4`).
 - **The No-Nested-Cards Rule:** Never place a bordered or shadowed card inside another card. Group internal metrics and lists with `1px` hairlines (`border-y`, `border-t`, `divide-x`, `divide-y`) and whitespace.
-- **The Desktop Table / Mobile Card Rule:** Standard CRUD list screens render `DataTable` ONLY on Desktop/Tablet (`hidden md:block`, `>=768px`) with default `pageSize = 10` (`[10, 20, 50]`) — never use a desktop Card Grid or `Cards | Table` toggle (`ViewModeToggle` is reserved strictly for `Table | Kanban` status boards). Stacked cards (`space-y-3 md:hidden`) are used exclusively as the responsive `<768px` mobile adaptation of the table, and the trailing `id: "actions"` (`…`) column in `DataTable` is always pinned `sticky right-0` so row actions never clip off-screen when horizontal scrolling occurs.
+- **The Item-First List Rule (CEO direction, matches `AGENTS.md`):** List screens render records as item cards, not tables: `grid-cols-1` on mobile, `lg:grid-cols-2` on desktop, `gap-4`, each item `p-5 rounded-2xl` with at most one anchor metric, one comparison bar/chart and one warning badge. The section wrapper stays borderless (no card inside a bordered card). Clicking an item opens the read-only `DetailSheet`. Do not add `DataTable` or a `Cards | Table` toggle to new list screens (`ViewModeToggle` is reserved for status boards such as Kanban); `DataTable` (with its sticky right `id: "actions"` column) remains only on legacy screens not yet migrated.
 
 ## Components
 

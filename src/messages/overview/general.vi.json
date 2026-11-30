@@ -1,6 +1,13 @@
 {
   "title": "Thông tin chung: Dự án – SaaS – Khách hàng",
   "subtitle": "Tổng hợp tình hình dự án, sản phẩm SaaS và khách hàng trên toàn Mebisoft",
+  "filters": {
+    "compare": "So sánh",
+    "source": "Nguồn",
+    "segment": "Phân khúc KH",
+    "all": "Tất cả",
+    "reset": "Đặt lại bộ lọc"
+  },
   "kpi": {
     "totalProjects": "Tổng dự án",
     "inProgress": "Đang triển khai",
@@ -15,8 +22,10 @@
     "title": "Xu hướng tổng hợp: Dự án – SaaS – Khách hàng (12 tháng)",
     "subtitle": "Khách hàng lũy kế, dự án mới và doanh thu SaaS theo tháng",
     "customers": "Khách hàng (lũy kế)",
-    "newProjects": "Dự án mới",
-    "saasRevenue": "Doanh thu SaaS (tỷ)",
+    "newProjects": "Dự án (mới)",
+    "saasRevenue": "Doanh thu SaaS (MRR)",
+    "mrrAxis": "MRR (tỷ)",
+    "countAxis": "Số lượng",
     "aria": "Biểu đồ khách hàng lũy kế, dự án mới và doanh thu SaaS theo tháng"
   },
   "revenueMix": {
@@ -33,6 +42,7 @@
     "viewAll": "Xem tất cả dự án",
     "contract": "Giá trị hợp đồng",
     "progress": "Tiến độ dự án",
+    "startDate": "Bắt đầu {date}",
     "emptyTitle": "Chưa có dự án trong kỳ",
     "emptyDescription": "Không có dự án nào bắt đầu trong kỳ báo cáo đã chọn."
   },
@@ -77,12 +87,17 @@
     "south": "Miền Nam",
     "abroad": "Nước ngoài",
     "total": "Tổng",
+    "colRegion": "Khu vực",
+    "colCustomers": "Số KH",
+    "colShare": "Tỷ lệ",
     "mapAria": "Bản đồ Việt Nam với số khách hàng theo khu vực",
     "paracel": "Hoàng Sa",
     "spratly": "Trường Sa"
   },
   "activities": {
-    "title": "Hoạt động gần đây"
+    "title": "Hoạt động gần đây",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua"
   },
   "alerts": {
     "title": "Cảnh báo & điểm cần chú ý",

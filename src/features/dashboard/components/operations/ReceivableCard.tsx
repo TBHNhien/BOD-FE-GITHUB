@@ -18,36 +18,38 @@ interface ReceivableCardProps {
   aging: OperationsExtraData["receivableAging"];
 }
 
-/** MOCK: công nợ phải thu & tuổi nợ chưa có trên BE. */
+/** MOCK: công nợ phải thu & tuổi nợ chưa có trên BE. Container query: biểu đồ trái – chú giải phải khi card đủ rộng. */
 export const ReceivableCard = ({ receivable, aging }: ReceivableCardProps) => {
   const t = useTranslations("overview.operations.receivable");
 
   return (
     <SectionCard mock title={t("title")} subtitle={t("subtitle")}>
-      <div className="flex flex-col items-center gap-6 sm:flex-row">
-        <DonutChart
-          ariaLabel={t("title")}
-          segments={aging.map((bucket) => ({
-            label: bucket.label,
-            value: bucket.valueBillion,
-            color: TONE_COLOR[bucket.tone],
-          }))}
-          center={
-            <>
-              <span className="text-foreground text-2xl font-extrabold tracking-[-0.03em] tabular-nums">
-                {formatBillionVnd(receivable.totalBillion)}
-              </span>
-              <span className="text-muted-foreground text-xs">{t("center")}</span>
-            </>
-          }
-        />
-        <DonutLegend
-          items={aging.map((bucket) => ({
-            label: bucket.label,
-            value: `${formatBillionVnd(bucket.valueBillion)} (${formatDecimal(bucket.percent)}%)`,
-            color: TONE_COLOR[bucket.tone],
-          }))}
-        />
+      <div className="@container">
+        <div className="flex flex-col items-center gap-6 @sm:flex-row">
+          <DonutChart
+            ariaLabel={t("title")}
+            segments={aging.map((bucket) => ({
+              label: bucket.label,
+              value: bucket.valueBillion,
+              color: TONE_COLOR[bucket.tone],
+            }))}
+            center={
+              <>
+                <span className="text-foreground text-2xl font-extrabold tracking-[-0.03em] tabular-nums">
+                  {formatBillionVnd(receivable.totalBillion)}
+                </span>
+                <span className="text-muted-foreground text-xs">{t("center")}</span>
+              </>
+            }
+          />
+          <DonutLegend
+            items={aging.map((bucket) => ({
+              label: bucket.label,
+              value: `${formatBillionVnd(bucket.valueBillion)} (${formatDecimal(bucket.percent)}%)`,
+              color: TONE_COLOR[bucket.tone],
+            }))}
+          />
+        </div>
       </div>
     </SectionCard>
   );

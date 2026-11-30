@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ArrowDownRight,
+  ArrowUpRight,
   CalendarDays,
   Gauge,
   Heart,
@@ -11,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { KpiTile } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
 import {
   formatDecimal,
   formatNumber,
@@ -37,6 +39,7 @@ interface HrKpiStripProps {
   kpis: HrDashboardData["kpis"];
 }
 
+/** 7 ô KPI một hàng (icon trên, nhãn, số, delta) — dạng dọc như thiết kế; viền đứt vàng = dữ liệu mẫu. */
 export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
   const t = useTranslations("overview.hr");
 
@@ -49,25 +52,47 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
 
   const formatDelta = (kpi: HrKpi): string => {
     if (kpi.deltaUnit === "percent") return formatSignedPercent(kpi.delta);
-    if (kpi.deltaUnit === "points") return t("delta.points", { value: signed(kpi.delta) });
-    return `${kpi.delta >= 0 ? "+" : "−"}${formatNumber(Math.abs(kpi.delta))}`;
+    if (kpi.deltaUnit === "points") {
+      return t(kpi.key === "fillRate" ? "delta.pointsPercent" : "delta.points", {
+        value: signed(kpi.delta),
+      });
+    }
+    const count = `${kpi.delta >= 0 ? "+" : "−"}${formatNumber(Math.abs(kpi.delta))}`;
+    if (kpi.deltaPercent === undefined) return count;
+    return t("delta.withPercent", { count, percent: formatSignedPercent(kpi.deltaPercent) });
   };
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-7">
       {kpis.map((kpi) => {
         const Icon = ICONS[kpi.key];
+        const isGood = kpi.key === "leavers" ? kpi.delta <= 0 : kpi.delta >= 0;
+        const TrendIcon = kpi.delta >= 0 ? ArrowUpRight : ArrowDownRight;
         return (
-          <KpiTile
+          <article
             key={kpi.key}
-            mock
-            label={t(`kpi.${kpi.key}`)}
-            value={formatValue(kpi)}
-            icon={<Icon className="size-5" />}
-            delta={formatDelta(kpi)}
-            deltaValue={kpi.delta}
-            invertDelta={kpi.key === "leavers"}
-          />
+            data-mock
+            className="border-warning/60 bg-warning-soft/25 flex flex-col items-center gap-1 rounded-2xl border border-dashed px-3 py-4 text-center shadow-2xs"
+          >
+            <div className="bg-brand-soft text-primary flex size-10 items-center justify-center rounded-full">
+              <Icon className="size-5" />
+            </div>
+            <p className="text-muted-foreground mt-1 text-xs leading-snug font-medium">
+              {t(`kpi.${kpi.key}`)}
+            </p>
+            <p className="text-foreground text-2xl font-bold tracking-[-0.025em] tabular-nums">
+              {formatValue(kpi)}
+            </p>
+            <p
+              className={cn(
+                "inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
+                isGood ? "text-success" : "text-destructive",
+              )}
+            >
+              <TrendIcon className="size-3.5 shrink-0" />
+              {formatDelta(kpi)}
+            </p>
+          </article>
         );
       })}
     </div>

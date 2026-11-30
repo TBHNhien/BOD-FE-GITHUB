@@ -1,6 +1,31 @@
 {
   "title": "Báo cáo nhân sự & Org Chart",
   "subtitle": "Tổng quan nguồn lực, cơ cấu tổ chức, phân bổ, năng lực và rủi ro nhân sự",
+  "filters": {
+    "compare": "So sánh",
+    "comparePrevious": "Quý trước",
+    "department": "Phòng ban",
+    "all": "Tất cả",
+    "unit": "Đơn vị",
+    "unitAll": "Toàn Mebisoft",
+    "reset": "Đặt lại bộ lọc",
+    "download": "Tải xuống dữ liệu"
+  },
+  "export": {
+    "fileName": "bao-cao-nhan-su",
+    "colSection": "Mục",
+    "colMetric": "Chỉ tiêu",
+    "colValue": "Giá trị",
+    "colSource": "Nguồn",
+    "sourceMock": "Dữ liệu mẫu",
+    "sectionKpi": "Chỉ số chính",
+    "sectionDepartments": "Phòng ban",
+    "sectionActivities": "Hoạt động",
+    "sectionLevels": "Cấp bậc",
+    "sectionTenures": "Thâm niên",
+    "sectionSkills": "Năng lực (%)",
+    "sectionProjects": "Dự án"
+  },
   "kpi": {
     "headcount": "Tổng nhân sự",
     "hires": "Tuyển mới",
@@ -8,10 +33,21 @@
     "fillRate": "Tỷ lệ lấp đầy",
     "cost": "Chi phí nhân sự",
     "workDays": "Ngày công",
-    "engagement": "Mức độ gắn kết"
+    "engagement": "Mức độ gắn kết (Engagement)"
   },
   "delta": {
-    "points": "{value} điểm"
+    "points": "{value} điểm",
+    "pointsPercent": "{value} điểm %",
+    "withPercent": "{count} ({percent})"
+  },
+  "tabs": {
+    "aria": "Chuyển nhanh tới từng khối của báo cáo nhân sự",
+    "overview": "Tổng quan",
+    "orgChart": "Org Chart",
+    "allocation": "Phân bổ nguồn lực",
+    "trend": "Biến động & Xu hướng",
+    "skills": "Năng lực & Cấp bậc",
+    "hiring": "Vị trí & Tuyển dụng"
   },
   "people": "{count} người",
   "departments": {
@@ -47,7 +83,9 @@
   "projectStaffing": {
     "title": "Phân bổ nhân sự theo dự án (Top 5)",
     "share": "{value}% tổng nhân sự",
-    "aria": "Tỷ trọng nhân sự của dự án"
+    "aria": "Tỷ trọng nhân sự của dự án",
+    "viewAll": "Xem tất cả",
+    "statusPlanned": "Chuẩn bị"
   },
   "turnover": {
     "title": "Biến động nhân sự (12 tháng)",
@@ -98,30 +136,35 @@
   },
   "keyPeople": {
     "title": "Nhân sự chủ chốt (Key People)",
-    "tenure": "{years} năm gắn bó",
+    "tenure": "{years} năm",
     "rating": "Đánh giá {value}"
   },
   "alerts": {
     "title": "Cảnh báo & Rủi ro nhân sự",
     "attritionRisk": {
       "title": "Nguy cơ nghỉ việc cao",
-      "detail": "{value} nhân sự có nguy cơ nghỉ việc theo lịch sử và khối lượng việc"
+      "badge": "{value} nhân sự",
+      "detail": "Tỷ lệ rủi ro > 70% (dựa trên gắn kết, lịch sử, workload)"
     },
     "projectShortage": {
       "title": "Thiếu nguồn lực dự án",
-      "detail": "{value} dự án đang thiếu nhân sự so với kế hoạch"
+      "badge": "{value} dự án",
+      "detail": "Thiếu 5 nhân sự (Dev: 3, BA: 1, QC: 1)"
     },
     "overload": {
       "title": "Vượt tải nguồn lực",
-      "detail": "{value} nhân sự đang vượt 120% công suất (Utilization)"
+      "badge": "{value} nhân sự",
+      "detail": "Đang > 120% công suất (Utilization)"
     },
     "attritionRise": {
       "title": "Tỷ lệ nghỉ việc tăng",
-      "detail": "Tăng {value} điểm % so với quý trước"
+      "badge": "+{value} điểm %",
+      "detail": "Từ 1,9% (Q3) lên 3,3% (Q4)"
     },
     "keyPosition": {
-      "title": "Vị trí trọng yếu chưa có kế cận",
-      "detail": "{value} vị trí chưa có người kế cận"
+      "title": "Vị trí trọng yếu chưa có kế thừa",
+      "badge": "{value} vị trí",
+      "detail": "CTO, Head of Delivery chưa có người kế cận"
     },
     "severity": {
       "high": "Cao",
@@ -131,10 +174,10 @@
   },
   "insights": {
     "title": "Tóm tắt & Đề xuất cho BOD",
-    "stable": "Nhân sự tăng trưởng ổn định: +{value}% so với quý trước.",
+    "stable": "Nhân sự tăng trưởng ổn định: +{value}% so với Q3.",
     "fillRate": "Tỷ lệ lấp đầy {value}%, mức gắn kết 8,4/10 (tốt).",
     "rebalance": "Cân bổ sung {value} nhân sự cho dự án trọng điểm.",
-    "hiring": "Ưu tiên tuyển Senior Backend, AI/ML và PM (cần {value} vị trí).",
+    "hiring": "Ưu tiên tuyển Senior Backend, AI/ML và PM.",
     "succession": "Xây dựng kế hoạch kế thừa cho các vị trí chủ chốt."
   }
 }

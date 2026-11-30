@@ -1,15 +1,24 @@
 {
   "title": "Risks & decision center",
   "subtitle": "Company-wide risk monitoring, early warnings and management of the board's key decisions",
+  "viewAll": "View all",
+  "viewAllAlerts": "View all",
+  "filters": {
+    "scope": "Scope",
+    "scopeAll": "All Mebisoft",
+    "source": "Source",
+    "level": "Risk level",
+    "all": "All",
+    "reset": "Reset filters"
+  },
   "kpi": {
     "critical": "Critical risks",
     "newRisks": "New risks",
     "overdue": "Overdue risks",
     "needDecision": "Issues needing a board decision",
     "onTimeRate": "On-time resolution rate",
-    "projectRisk": "Projects at risk",
-    "projectRiskHint": "{high} high-risk projects · {delayed} delayed",
     "vsPreviousCount": "{value} vs previous period",
+    "vsPreviousCountShort": "{value}",
     "vsPreviousPercent": "{value}% vs previous period",
     "vsPreviousPoints": "{value} pts vs previous period"
   },
@@ -66,7 +75,6 @@
   "decisionsSubtitle": "Department proposals that need the board's review",
   "approve": "Approve",
   "approveUnavailable": "The approval API is not available yet — this will be enabled once the backend is ready.",
-  "proposer": "Proposed by",
   "amountBillion": "{value} bn",
   "flowTitle": "Decision approval workflow",
   "flowSubtitle": "Five steps from proposal to follow-up",

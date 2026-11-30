@@ -25,9 +25,14 @@ export const SalesFunnelCard = ({ funnel }: SalesFunnelCardProps) => {
         <FunnelChart
           ariaLabel={t("title")}
           stages={[
-            { label: t("lead"), value: funnel.lead, color: "var(--primary)" },
-            { label: t("opty"), value: funnel.opty, color: "var(--chart-3)" },
-            { label: t("customer"), value: funnel.customer, color: "var(--chart-4)" },
+            { label: t("lead"), value: funnel.lead, color: "var(--chart-1)" },
+            { label: t("opty"), value: funnel.opty, color: "var(--chart-2)", labelTone: "dark" },
+            {
+              label: t("customer"),
+              value: funnel.customer,
+              color: "var(--chart-3)",
+              labelTone: "dark",
+            },
           ]}
         />
         <dl className="divide-border/70 w-full flex-1 divide-y">

@@ -47,30 +47,35 @@ export const GENERAL_MOCK = {
   activities: [
     {
       id: 1,
+      kind: "contract",
       title: "Ký hợp đồng triển khai CRM – Quốc Việt",
       detail: "Giá trị 1,5 tỷ | Phụ trách: Sales Team A",
       occurredAt: "2026-11-30T03:24:00Z",
     },
     {
       id: 2,
+      kind: "release",
       title: "Ra mắt phiên bản CDP v2.3",
       detail: "Bổ sung AI phân khúc khách hàng",
       occurredAt: "2026-11-30T02:15:00Z",
     },
     {
       id: 3,
+      kind: "customer",
       title: "Thêm mới 2 khách hàng: Bạc Liêu Food, Minh Phát",
       detail: "Nguồn: Website | Phụ trách: Sales Team B",
       occurredAt: "2026-11-29T09:40:00Z",
     },
     {
       id: 4,
+      kind: "renewal",
       title: "Gia hạn SaaS – DAT Group",
       detail: "Gói Enterprise | +12 tháng | Giá trị 2,2 tỷ",
       occurredAt: "2026-11-29T07:20:00Z",
     },
     {
       id: 5,
+      kind: "project",
       title: "Khởi động dự án: E-Commerce & POS",
       detail: "Giá trị 1,9 tỷ | PM: Nguyễn Minh Đức",
       occurredAt: "2026-11-29T04:05:00Z",

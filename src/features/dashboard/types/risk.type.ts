@@ -20,13 +20,20 @@ export interface RiskItem {
   score: number;
   ownerName: string;
   ownerInitials: string;
+  ownerRole: string;
   response: string;
   dueDate: string;
   status: RiskStatus;
 }
 
+/** Loại quyết định — chỉ để chọn icon hiển thị. */
+export type DecisionKind = "infrastructure" | "hiring" | "scope" | "budget";
+/** Loại cảnh báo — chỉ để chọn icon hiển thị. */
+export type AlertKind = "project" | "debt" | "release" | "capacity";
+
 export interface PendingDecision {
   id: string;
+  kind: DecisionKind;
   title: string;
   detail: string;
   /** Giá trị đề xuất (tỷ VND), null khi không phải quyết định tiền. */
@@ -38,6 +45,7 @@ export interface PendingDecision {
 
 export interface RiskPriorityAlert {
   key: string;
+  kind: AlertKind;
   /** 1 = cấp độ cao nhất. */
   tier: 1 | 2;
   title: string;

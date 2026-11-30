@@ -77,6 +77,7 @@ export const STRATEGY_MOCK = {
     labels: ["Q1", "Q2", "Q3", "Q4"],
     actual: [48, 62, 71, 78],
     plan: [50, 63, 75, 88],
+    yearTarget: [60, 72, 82, 90],
   },
   objectives: [
     {

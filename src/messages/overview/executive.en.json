@@ -1,22 +1,42 @@
 {
   "pageTitle": "Executive dashboard",
   "pageSubtitle": "Strategy, operations, finance, people, projects, products and customers at a glance",
+  "hero": {
+    "title": "Overall performance",
+    "chartAria": "Monthly revenue in the period"
+  },
+  "filters": {
+    "unit": "Unit",
+    "unitAll": "All Mebisoft",
+    "source": "Source",
+    "status": "Status",
+    "all": "All",
+    "refresh": "Refresh data"
+  },
   "kpi": {
-    "projects": "Active projects",
+    "revenue": "Revenue",
+    "cost": "Cost",
+    "costRatio": "{value} of revenue",
+    "profit": "Profit",
+    "margin": "Net margin",
+    "marginTarget": "Annual target {value}",
+    "vsPrevious": "vs previous",
+    "pointsUnit": "pts",
+    "projects": "Projects",
     "projectsOnSchedule": "{count} on schedule",
-    "unitProjects": "projects",
     "saas": "SaaS products",
-    "saasRevenue": "{count} products linked to projects",
-    "partners": "Ecosystem partners",
-    "unitPartners": "partners",
-    "partnersNew": "{count} new partners this period",
-    "risks": "Projects needing attention",
-    "risksHint": "{count} high-risk projects",
-    "mrr": "SaaS MRR (estimated)",
-    "mrrHint": "ARR {value}",
     "customers": "Customers",
     "headcount": "Headcount",
-    "pipeline": "Pipeline"
+    "pipeline": "Pipeline",
+    "risks": "Alerts",
+    "risksHint": "{count} high-risk projects"
+  },
+  "trend": {
+    "title": "Revenue & profit trend",
+    "subtitle": "Monthly within the reporting period",
+    "revenue": "Revenue",
+    "cost": "Cost",
+    "profit": "Profit"
   },
   "portfolio": {
     "title": "Project portfolio progress",
@@ -47,16 +67,18 @@
     "subtitle": "Last 12 months (unit: billion VND)",
     "inflow": "Cash in",
     "outflow": "Cash out",
-    "net": "Cumulative net cash flow"
+    "net": "Cumulative net cash flow",
+    "netFlow": "Net cash flow",
+    "balance": "Cash balance"
   },
   "saas": {
-    "title": "SaaS products & ARR",
-    "subtitle": "ARR per product (unit: billion VND)",
+    "title": "SaaS products & MRR growth",
+    "subtitle": "Monthly MRR (unit: billion VND)",
+    "mrr": "MRR",
     "arr": "ARR",
-    "arrTotal": "Total ARR",
-    "mrrTotal": "Estimated MRR (ARR ÷ 12)",
-    "emptyTitle": "No SaaS products yet",
-    "emptyDescription": "No product has recorded ARR in this period."
+    "customers": "SaaS customers",
+    "mrrSeries": "MRR (bn)",
+    "momSeries": "MoM growth (%)"
   },
   "hr": {
     "title": "People performance",

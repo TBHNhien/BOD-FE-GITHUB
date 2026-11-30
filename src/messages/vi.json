@@ -202,19 +202,6 @@
     "goPreviousQuarter": "Quý trước",
     "goPreviousYear": "Năm trước",
     "goCurrentPeriod": "Về kỳ hiện tại",
-    "kpi": {
-      "activeProjects": "Dự án đang chạy",
-      "saasProducts": "Sản phẩm SaaS",
-      "activeAgents": "AI Agent hoạt động",
-      "ecosystemPartners": "Đối tác hệ sinh thái",
-      "projectsUnit": "dự án",
-      "projectsOnSchedule": "{count} đúng tiến độ",
-      "productsRevenueGenerating": "{count} sản phẩm có dự án liên kết",
-      "partnersUnit": "đối tác",
-      "partnersNewInPeriod": "{count} đối tác mới kỳ này",
-      "comingSoon": "Sắp ra mắt",
-      "agentsComingSoonHint": "Đang phát triển"
-    },
     "finance": {
       "title": "Hiệu quả tài chính",
       "subtitle": "Doanh thu, chi phí và lợi nhuận theo kỳ lọc",

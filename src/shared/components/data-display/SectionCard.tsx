@@ -5,16 +5,26 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
+import { TitlePill, type TitlePillTone } from "./TitlePill";
 
 interface SectionCardProps {
   title: string;
   subtitle?: string;
   /** Khối dữ liệu BE chưa trả — đánh dấu viền đứt + nhãn "Dữ liệu mẫu". */
   mock?: boolean;
+  /** Tiêu đề dạng viên thuốc gradient (mặc định xanh `primary`; cam `warning` cho khối cảnh báo; `false` = chữ thường). */
+  titlePill?: TitlePillTone | false;
+  /**
+   * Kiểu "parent-child-card": tách phần tiêu đề thành thanh riêng ở đầu thẻ, nền nhạt đổ từ trái sang phải,
+   * thân thẻ (các item dạng hàng) nằm liền bên dưới. `true`/`"success"` = xanh lá nhạt, `"danger"` = đỏ nhạt.
+   */
+  headerTint?: boolean | "success" | "danger";
   /** Slot phải của tiêu đề (tab chọn chế độ, chú giải…). */
   headerRight?: ReactNode;
   /** Link điều hướng "Xem chi tiết" (chỉ để điều hướng, không phải hành động). */
   viewAllHref?: string;
+  /** Nhãn link; mặc định `common.view` ("Xem chi tiết"). */
+  viewAllLabel?: string;
   className?: string;
   children: ReactNode;
 }
@@ -24,8 +34,11 @@ export const SectionCard = ({
   title,
   subtitle,
   mock = false,
+  titlePill = "primary",
+  headerTint = false,
   headerRight,
   viewAllHref,
+  viewAllLabel,
   className,
   children,
 }: SectionCardProps) => {
@@ -35,15 +48,35 @@ export const SectionCard = ({
     <section
       data-mock={mock || undefined}
       className={cn(
-        "bg-card rounded-2xl border p-6 shadow-2xs",
+        "bg-card rounded-2xl border shadow-2xs",
+        headerTint ? "overflow-hidden" : "p-6",
         mock ? "border-warning/60 bg-warning-soft/25 border-dashed" : "border-border",
         className,
       )}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div
+        className={cn(
+          "flex flex-wrap items-start justify-between gap-3",
+          headerTint &&
+            cn(
+              "items-center bg-linear-to-r to-transparent px-6 py-4",
+              headerTint === "danger"
+                ? "from-destructive/15 via-destructive/6"
+                : "from-success/20 via-success/8",
+            ),
+        )}
+      >
         <div className="min-w-0">
-          <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
-          {Boolean(subtitle) && <p className="text-muted-foreground mt-0.5 text-xs">{subtitle}</p>}
+          {titlePill ? (
+            <TitlePill tone={titlePill}>{title}</TitlePill>
+          ) : (
+            <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
+          )}
+          {Boolean(subtitle) && (
+            <p className={cn("text-muted-foreground text-xs", titlePill ? "mt-1.5" : "mt-0.5")}>
+              {subtitle}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           {headerRight}
@@ -52,13 +85,13 @@ export const SectionCard = ({
               href={viewAllHref!}
               className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
             >
-              {tCommon("view")}
+              {viewAllLabel ?? tCommon("view")}
               <ArrowRight className="size-3.5" />
             </Link>
           )}
         </div>
       </div>
-      <div className="mt-5">{children}</div>
+      <div className={headerTint ? "px-6 pt-5 pb-6" : "mt-5"}>{children}</div>
     </section>
   );
 };

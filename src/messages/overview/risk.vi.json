@@ -1,15 +1,24 @@
 {
   "title": "Rủi ro & Trung tâm quyết định",
   "subtitle": "Giám sát rủi ro toàn công ty, cảnh báo sớm và quản lý các quyết định trọng yếu của BOD",
+  "viewAll": "Xem toàn bộ",
+  "viewAllAlerts": "Xem tất cả",
+  "filters": {
+    "scope": "Phạm vi",
+    "scopeAll": "Toàn Mebisoft",
+    "source": "Nguồn",
+    "level": "Mức độ rủi ro",
+    "all": "Tất cả",
+    "reset": "Đặt lại bộ lọc"
+  },
   "kpi": {
     "critical": "Rủi ro nghiêm trọng",
     "newRisks": "Rủi ro mới",
     "overdue": "Rủi ro quá hạn",
     "needDecision": "Vấn đề cần BOD quyết định",
     "onTimeRate": "Tỷ lệ xử lý đúng hạn",
-    "projectRisk": "Dự án có rủi ro",
-    "projectRiskHint": "{high} dự án rủi ro cao · {delayed} dự án chậm",
     "vsPreviousCount": "{value} so với kỳ trước",
+    "vsPreviousCountShort": "{value}",
     "vsPreviousPercent": "{value}% so với kỳ trước",
     "vsPreviousPoints": "{value} điểm % so với kỳ trước"
   },
@@ -66,7 +75,6 @@
   "decisionsSubtitle": "Đề xuất từ các phòng ban cần BOD xem xét",
   "approve": "Phê duyệt",
   "approveUnavailable": "Chưa có API phê duyệt — chức năng sẽ mở khi BE sẵn sàng.",
-  "proposer": "Đề xuất bởi",
   "amountBillion": "{value} tỷ",
   "flowTitle": "Quy trình phê duyệt quyết định",
   "flowSubtitle": "5 bước từ đề xuất đến theo dõi triển khai",

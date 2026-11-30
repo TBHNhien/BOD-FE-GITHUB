@@ -19,6 +19,8 @@ export interface HrKpi {
   value: number;
   delta: number;
   deltaUnit: HrDeltaUnit;
+  /** Chỉ có với KPI dạng số đếm: hiển thị kèm trong ngoặc, VD `+5 (+6,0%)`. */
+  deltaPercent?: number;
 }
 
 export interface HrDepartment {
@@ -55,9 +57,13 @@ export interface HrMonthlyPoint {
   attritionPercent: number;
 }
 
+/** Nhóm vai trò của vị trí tuyển — chỉ để chọn icon. */
+export type HrOpeningRole = "code" | "ai" | "product" | "business" | "delivery";
+
 export interface HrOpening {
   id: number;
   title: string;
+  role: HrOpeningRole;
   deptCode: HrDeptCode;
   quantity: number;
   priority: HrPriority;

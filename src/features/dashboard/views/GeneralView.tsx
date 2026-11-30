@@ -1,10 +1,11 @@
 "use client";
 
 import { useQueries } from "@tanstack/react-query";
+import { Building, Building2, Landmark, Rocket, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardSkeleton, ErrorState, Page } from "@/shared/components";
 import { formatNumber } from "@/shared/utils/format.utils";
-import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
+import { GeneralFilterRow } from "../components/general/GeneralFilterRow";
 import { GeneralActivitiesCard, GeneralAlertsCard } from "../components/general/GeneralFeeds";
 import { GeneralDonutCard } from "../components/general/GeneralDonutCard";
 import { GeneralExportButton } from "../components/general/GeneralExportButton";
@@ -17,16 +18,23 @@ import { GeneralTrendCard } from "../components/general/GeneralTrendCard";
 import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { generalQueries } from "../queries/general.queries";
+import type { GeneralSegmentCode } from "../types/general.type";
 
 const TOP_PRODUCTS = 4;
+
+const SEGMENT_ICON: Record<GeneralSegmentCode, LucideIcon> = {
+  enterprise: Building2,
+  sme: Building,
+  public: Landmark,
+  startup: Rocket,
+};
 
 export const GeneralView = () => {
   const t = useTranslations("overview.general");
   const tMix = useTranslations("overview.general.revenueMix");
   const tSaas = useTranslations("overview.general.saasRevenue");
   const tSegment = useTranslations("overview.general.segments");
-  const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
-    useDashboardSearchParams();
+  const { filterParams } = useDashboardSearchParams();
 
   const [overviewQuery, portfolioQuery, mockQuery] = useQueries({
     queries: [
@@ -74,22 +82,12 @@ export const GeneralView = () => {
       title={t("title")}
       subtitle={t("subtitle")}
       actions={
-        <div className="flex flex-wrap items-center gap-2.5">
-          <DashboardPeriodFilter
-            params={params}
-            canStepNext={canStepNext}
-            onPeriodChange={setPeriod}
-            onStep={stepPeriod}
-            onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
-            onSelectYear={(year) => void setParams({ year })}
-            onGoCurrent={goToCurrent}
-          />
-          {Boolean(overview && portfolio && mock) && (
-            <GeneralExportButton overview={overview!} portfolio={portfolio!} mock={mock!} />
-          )}
-        </div>
+        Boolean(overview && portfolio && mock) && (
+          <GeneralExportButton overview={overview!} portfolio={portfolio!} mock={mock!} />
+        )
       }
     >
+      <GeneralFilterRow />
       {isLoading && <DashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && Boolean(overview) && Boolean(portfolio) && Boolean(mock) && (
@@ -100,6 +98,7 @@ export const GeneralView = () => {
             <GeneralTrendCard trend={mock!.trend} className="lg:col-span-8" />
             <GeneralDonutCard
               mock
+              compact
               className="lg:col-span-4"
               title={tMix("title")}
               subtitle={tMix("subtitle")}
@@ -131,7 +130,11 @@ export const GeneralView = () => {
             <GeneralShareCard
               title={tSegment("title")}
               subtitle={tSegment("subtitle")}
-              rows={mock!.segments.map((row) => ({ ...row, label: tSegment(row.code) }))}
+              rows={mock!.segments.map((row) => ({
+                ...row,
+                label: tSegment(row.code),
+                icon: SEGMENT_ICON[row.code],
+              }))}
             />
           </div>
 

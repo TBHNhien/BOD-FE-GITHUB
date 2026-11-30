@@ -12,6 +12,7 @@ interface RevenueStructureCardProps {
   items: readonly RevenueStructureItem[];
   /** Cơ cấu doanh thu BE chưa trả → luôn là dữ liệu mẫu. */
   mock?: boolean;
+  className?: string;
 }
 
 export const RevenueStructureCard = ({
@@ -20,11 +21,12 @@ export const RevenueStructureCard = ({
   centerLabel,
   items,
   mock = true,
+  className,
 }: RevenueStructureCardProps) => {
   const total = items.reduce((sum, item) => sum + item.valueBillion, 0);
 
   return (
-    <SectionCard title={title} subtitle={subtitle} mock={mock}>
+    <SectionCard title={title} subtitle={subtitle} mock={mock} className={className}>
       <div className="flex flex-col items-center gap-6 sm:flex-row">
         <DonutChart
           ariaLabel={title}

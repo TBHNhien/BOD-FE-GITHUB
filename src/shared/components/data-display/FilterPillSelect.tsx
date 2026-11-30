@@ -1,0 +1,55 @@
+"use client";
+
+import type { LucideIcon } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
+import { cn } from "@/shared/utils/cn";
+
+export interface FilterPillOption {
+  value: string;
+  label: string;
+}
+
+export interface FilterPillSelectProps {
+  /** Bỏ trống khi pill không cần icon (VD "Hiển thị: Objective & KR"). */
+  icon?: LucideIcon;
+  /** Nhãn hiển thị trước giá trị, VD "Đơn vị" → "Đơn vị: Toàn Mebisoft". */
+  label: string;
+  value: string;
+  options: readonly FilterPillOption[];
+  /** Bỏ trống khi bộ lọc chưa có tham số phía BE (pill chỉ hiển thị giá trị mặc định). */
+  onChange?: (nextValue: string) => void;
+  /** Cao `h-9` (ngang nút `AppButton` mặc định) thay vì `h-10`. */
+  compact?: boolean;
+}
+
+/** Bộ lọc dạng viên thuốc (icon + "Nhãn: giá trị" + mũi tên) cho thanh lọc đầu trang báo cáo. */
+export const FilterPillSelect = ({
+  icon: Icon,
+  label,
+  value,
+  options,
+  onChange,
+  compact = false,
+}: FilterPillSelectProps) => (
+  <Select value={value} onValueChange={(next) => onChange?.(next)}>
+    <SelectTrigger
+      className={cn(
+        "bg-card w-fit gap-2 rounded-full px-3.5 text-sm shadow-2xs",
+        compact ? "h-9" : "h-10",
+      )}
+    >
+      {Icon && <Icon className="text-primary size-4 shrink-0" />}
+      <span className="text-muted-foreground font-medium">{label}:</span>
+      <span className="text-foreground font-semibold">
+        <SelectValue />
+      </span>
+    </SelectTrigger>
+    <SelectContent position="popper">
+      {options.map((option) => (
+        <SelectItem key={option.value} value={option.value}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+);

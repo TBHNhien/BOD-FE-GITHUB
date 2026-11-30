@@ -19,7 +19,7 @@ export const OPERATIONS_EXTRA_MOCK = {
   pnl: [
     {
       key: "revenue",
-      label: "Doanh thu thuần",
+      label: "1. Doanh thu thuần",
       level: 0,
       actualBillion: 12.8,
       planBillion: 11.0,
@@ -52,7 +52,7 @@ export const OPERATIONS_EXTRA_MOCK = {
     },
     {
       key: "cogs",
-      label: "Giá vốn / Chi phí trực tiếp",
+      label: "2. Giá vốn / Chi phí trực tiếp",
       level: 0,
       actualBillion: 5.1,
       planBillion: 4.6,
@@ -60,7 +60,7 @@ export const OPERATIONS_EXTRA_MOCK = {
     },
     {
       key: "grossProfit",
-      label: "Lợi nhuận gộp",
+      label: "3. Lợi nhuận gộp",
       level: 0,
       actualBillion: 7.7,
       planBillion: 6.4,
@@ -68,8 +68,17 @@ export const OPERATIONS_EXTRA_MOCK = {
       realKey: "grossProfit",
     },
     {
+      key: "grossMargin",
+      label: "Biên lợi nhuận gộp",
+      level: 1,
+      actualBillion: 60.2,
+      planBillion: 58.2,
+      isCost: false,
+      isPercent: true,
+    },
+    {
       key: "opex",
-      label: "Chi phí vận hành (OPEX)",
+      label: "4. Chi phí vận hành (OPEX)",
       level: 0,
       actualBillion: 4.6,
       planBillion: 4.4,
@@ -101,13 +110,30 @@ export const OPERATIONS_EXTRA_MOCK = {
       isCost: true,
     },
     {
+      key: "opexMgmt",
+      label: "Quản lý & Khác",
+      level: 1,
+      actualBillion: 0.4,
+      planBillion: 0.4,
+      isCost: true,
+    },
+    {
       key: "netProfit",
-      label: "Lợi nhuận từ HĐKD",
+      label: "5. Lợi nhuận từ HĐKD",
       level: 0,
       actualBillion: 3.1,
       planBillion: 2.0,
       isCost: false,
       realKey: "netProfit",
+    },
+    {
+      key: "operatingMargin",
+      label: "Biên lợi nhuận HĐKD",
+      level: 1,
+      actualBillion: 24.2,
+      planBillion: 18.2,
+      isCost: false,
+      isPercent: true,
     },
   ],
   planVsActual: [

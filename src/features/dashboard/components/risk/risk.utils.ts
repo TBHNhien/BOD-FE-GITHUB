@@ -33,6 +33,13 @@ export const RISK_LEVEL_COLOR: Record<RiskScale, string> = {
   veryLow: "var(--chart-4)",
 };
 
+export const RISK_STATUS_TONE: Record<RiskStatus, StatusTone> = {
+  processing: "success",
+  overdue: "danger",
+  monitoring: "warning",
+  resolved: "success",
+};
+
 export const RISK_STATUS_TEXT: Record<RiskStatus, string> = {
   processing: "text-primary",
   overdue: "text-destructive",

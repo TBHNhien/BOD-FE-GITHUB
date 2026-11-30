@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import dayjs from "dayjs";
+import { ArrowRight, FolderKanban } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { EmptyState, ProgressBar, StatusBadge, TruncatedText } from "@/shared/components";
+import {
+  EmptyState,
+  ProgressBar,
+  StatusBadge,
+  TitlePill,
+  TruncatedText,
+} from "@/shared/components";
 import type { ProgressTone, StatusTone } from "@/shared/components";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { PATHS } from "@/shared/config/paths";
@@ -46,9 +53,9 @@ export const GeneralKeyProjects = ({ projects, totalCount }: GeneralKeyProjectsP
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-foreground text-base font-bold tracking-tight">
+        <TitlePill>
           {t("title")} ({formatNumber(totalCount)})
-        </h2>
+        </TitlePill>
         <Link
           href={PATHS.PROJECTS.ROOT}
           className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
@@ -62,13 +69,19 @@ export const GeneralKeyProjects = ({ projects, totalCount }: GeneralKeyProjectsP
         <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {top.map((project) => (
+          {top.map((project, index) => (
             <article
               key={project.id}
               className="border-border bg-card rounded-2xl border p-5 shadow-2xs"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
+                <span className="bg-brand-soft text-primary flex size-9 shrink-0 items-center justify-center rounded-full">
+                  <FolderKanban className="size-4.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-muted-foreground text-xs font-semibold tabular-nums">
+                    #{index + 1}
+                  </p>
                   {canReadDetail ? (
                     <Link
                       href={PATHS.PROJECTS.DETAIL(project.id)}
@@ -86,6 +99,9 @@ export const GeneralKeyProjects = ({ projects, totalCount }: GeneralKeyProjectsP
                     lines={1}
                     className="text-muted-foreground text-xs"
                   />
+                  <p className="text-muted-foreground text-xs tabular-nums">
+                    {t("startDate", { date: dayjs(project.startDate).format("DD/MM/YYYY") })}
+                  </p>
                 </div>
                 <StatusBadge tone={BADGE_TONE[project.scheduleStatus]}>
                   {tSchedule(project.scheduleStatus)}
@@ -95,7 +111,7 @@ export const GeneralKeyProjects = ({ projects, totalCount }: GeneralKeyProjectsP
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div>
                   <p className="text-muted-foreground text-xs">{t("contract")}</p>
-                  <p className="text-foreground text-2xl font-bold tracking-[-0.025em] tabular-nums">
+                  <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
                     {formatVndCurrency(project.contractRevenue)}
                   </p>
                 </div>

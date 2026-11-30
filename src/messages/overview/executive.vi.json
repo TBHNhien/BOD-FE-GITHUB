@@ -1,22 +1,42 @@
 {
   "pageTitle": "Dashboard điều hành tổng thể",
   "pageSubtitle": "Tổng quan chiến lược, vận hành, tài chính, nhân sự, dự án, sản phẩm và khách hàng",
+  "hero": {
+    "title": "Hiệu quả tổng thể",
+    "chartAria": "Doanh thu theo tháng trong kỳ"
+  },
+  "filters": {
+    "unit": "Đơn vị",
+    "unitAll": "Toàn Mebisoft",
+    "source": "Nguồn",
+    "status": "Trạng thái",
+    "all": "Tất cả",
+    "refresh": "Làm mới dữ liệu"
+  },
   "kpi": {
-    "projects": "Dự án đang chạy",
+    "revenue": "Doanh thu",
+    "cost": "Chi phí",
+    "costRatio": "{value} doanh thu",
+    "profit": "Lợi nhuận",
+    "margin": "Biên LN",
+    "marginTarget": "Mục tiêu năm {value}",
+    "vsPrevious": "so kỳ trước",
+    "pointsUnit": "đpt",
+    "projects": "Dự án",
     "projectsOnSchedule": "{count} đúng tiến độ",
-    "unitProjects": "dự án",
     "saas": "Sản phẩm SaaS",
-    "saasRevenue": "{count} sản phẩm có dự án liên kết",
-    "partners": "Đối tác hệ sinh thái",
-    "unitPartners": "đối tác",
-    "partnersNew": "{count} đối tác mới kỳ này",
-    "risks": "Dự án cần chú ý",
-    "risksHint": "{count} dự án rủi ro cao",
-    "mrr": "MRR SaaS (ước tính)",
-    "mrrHint": "ARR {value}",
     "customers": "Khách hàng",
     "headcount": "Nhân sự",
-    "pipeline": "Pipeline"
+    "pipeline": "Pipeline",
+    "risks": "Cảnh báo",
+    "risksHint": "{count} dự án rủi ro cao"
+  },
+  "trend": {
+    "title": "Xu hướng doanh thu – lợi nhuận",
+    "subtitle": "Theo tháng trong kỳ báo cáo",
+    "revenue": "Doanh thu",
+    "cost": "Chi phí",
+    "profit": "Lợi nhuận"
   },
   "portfolio": {
     "title": "Tiến độ danh mục dự án",
@@ -47,16 +67,18 @@
     "subtitle": "12 tháng gần nhất (đơn vị: tỷ đồng)",
     "inflow": "Thu tiền",
     "outflow": "Chi tiền",
-    "net": "Dòng tiền lũy kế"
+    "net": "Dòng tiền lũy kế",
+    "netFlow": "Dòng tiền thuần",
+    "balance": "Số dư tiền"
   },
   "saas": {
-    "title": "Sản phẩm SaaS & ARR",
-    "subtitle": "ARR theo từng sản phẩm (đơn vị: tỷ đồng)",
+    "title": "Sản phẩm SaaS & Tăng trưởng MRR",
+    "subtitle": "MRR theo tháng (đơn vị: tỷ đồng)",
+    "mrr": "MRR",
     "arr": "ARR",
-    "arrTotal": "Tổng ARR",
-    "mrrTotal": "MRR ước tính (ARR ÷ 12)",
-    "emptyTitle": "Chưa có sản phẩm SaaS",
-    "emptyDescription": "Chưa có sản phẩm nào ghi nhận ARR trong kỳ này."
+    "customers": "KH SaaS",
+    "mrrSeries": "MRR (tỷ)",
+    "momSeries": "Tăng trưởng MoM (%)"
   },
   "hr": {
     "title": "Hiệu quả nhân sự",
