@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, Clock, Layers, FileText } from "lucide-react";
+import { CalendarClock, Clock, FileText, Layers, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
@@ -47,7 +47,7 @@ export const CashCollectionCard = ({
   ];
 
   return (
-    <SectionCard mock title={t("title")} className={className}>
+    <SectionCard mock titleIcon={RefreshCw} title={t("title")} className={className}>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {tiles.map((tile) => {
           const Icon = tile.icon;

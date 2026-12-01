@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumn, Layers, Percent } from "lucide-react";
+import { ChartColumn, Layers, Percent, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
@@ -61,7 +61,7 @@ export const GrowthVsPreviousCard = ({
   ];
 
   return (
-    <SectionCard mock title={t("title")} className={className}>
+    <SectionCard mock titleIcon={TrendingUp} title={t("title")} className={className}>
       <ul className="space-y-2.5">
         {rows.map((row) => {
           const Icon = row.icon;

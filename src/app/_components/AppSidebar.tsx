@@ -8,7 +8,6 @@ import {
   FolderKanban,
   Handshake,
   Layers,
-  LayoutDashboard,
   Package,
   ScrollText,
   Settings,
@@ -24,6 +23,7 @@ import {
   type NavigationItem,
 } from "@/app/_config/navigation";
 import { usePermissions } from "@/shared/auth/use-permissions";
+import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
@@ -42,11 +42,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   settings: Settings,
 };
 
-const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
-  executive: LayoutDashboard,
-  hr: Users,
-  general: Layers,
-};
+const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = OVERVIEW_ICONS;
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
   chart:

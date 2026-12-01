@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import { DonutChart, SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { RevenueStructureItem } from "../../types/executive.type";
@@ -7,6 +8,7 @@ import type { RevenueStructureItem } from "../../types/executive.type";
 interface StructureDonutCardProps {
   title: string;
   centerLabel: string;
+  titleIcon: LucideIcon;
   items: readonly RevenueStructureItem[];
   /** Màu từng phần theo thứ tự (token). */
   colors: readonly string[];
@@ -17,6 +19,7 @@ interface StructureDonutCardProps {
 export const StructureDonutCard = ({
   title,
   centerLabel,
+  titleIcon,
   items,
   colors,
   className,
@@ -24,10 +27,12 @@ export const StructureDonutCard = ({
   const total = items.reduce((sum, item) => sum + item.valueBillion, 0);
 
   return (
-    <SectionCard mock title={title} className={className}>
+    <SectionCard mock titleIcon={titleIcon} title={title} className={className}>
       <div className="flex flex-col items-center gap-4">
         <DonutChart
-          size={150}
+          size={160}
+          thickness={32}
+          showPercent
           ariaLabel={title}
           segments={items.map((item, i) => ({
             label: item.label,

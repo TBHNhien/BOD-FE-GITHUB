@@ -1,5 +1,6 @@
 "use client";
 
+import { Gauge } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EmptyState, SectionCard } from "@/shared/components";
 import type { FinancialTrendPoint } from "../../types/dashboard.type";
@@ -19,7 +20,7 @@ export const RevenueProfitCard = ({
   const t = useTranslations("overview.executive.trend");
 
   return (
-    <SectionCard title={t("title")} subtitle={t("unit")} className={className}>
+    <SectionCard titleIcon={Gauge} title={t("title")} subtitle={t("unit")} className={className}>
       {monthlyTrend.length === 0 ? (
         <EmptyState title={t("title")} />
       ) : (

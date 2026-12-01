@@ -1,7 +1,9 @@
 "use client";
 
 import { useQueries, useQuery } from "@tanstack/react-query";
+import { ChartPie, ReceiptText } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
 import { BusinessByFieldCard } from "../components/executive/BusinessByFieldCard";
 import { CashCollectionCard } from "../components/executive/CashCollectionCard";
@@ -64,6 +66,7 @@ export const DashboardView = () => {
 
   return (
     <Page
+      titleIcon={OVERVIEW_ICONS.executive}
       title={t("pageTitle")}
       subtitle={t("pageSubtitle")}
       actions={
@@ -99,12 +102,14 @@ export const DashboardView = () => {
               className="md:col-span-2 xl:col-span-1"
             />
             <StructureDonutCard
+              titleIcon={ChartPie}
               title={t("revenueStructure.title")}
               centerLabel={t("revenueStructure.center")}
               items={extra!.revenueStructure}
               colors={REVENUE_COLORS}
             />
             <StructureDonutCard
+              titleIcon={ReceiptText}
               title={t("costStructure.title")}
               centerLabel={t("costStructure.center")}
               items={extra!.costStructure}
