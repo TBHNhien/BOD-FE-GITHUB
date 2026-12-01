@@ -60,7 +60,7 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
     ...(canReadList ? [{ label: t("subNav.leads"), href: PATHS.CRM.LEADS }] : []),
-    { label: lead?.companyName ?? id },
+    { label: lead ? `${lead.code} — ${lead.companyName}` : id },
   ];
 
   if (detailQuery.isLoading) {
@@ -146,7 +146,7 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
         <PartnerSectionTabs />
 
         {isConverted && (
-          <div className="border-success/30 bg-success-soft/45 text-foreground flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 text-sm">
+          <div className="border-success/50 bg-success-soft/45 text-foreground flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 text-sm">
             <span>{t("leads.convertedLockedNotice")}</span>
             {lead.opportunities.length > 0 && can("CrmOpportunity.Read") && (
               <AppButton

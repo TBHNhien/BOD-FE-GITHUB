@@ -104,7 +104,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
               {kpi.deltaUnit !== "none" && (
                 <p
                   className={cn(
-                    "inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
+                    "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
                     isGood ? "text-success" : "text-destructive",
                   )}
                 >

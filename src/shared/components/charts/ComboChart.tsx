@@ -33,7 +33,6 @@ interface ComboChartProps {
 }
 
 const WIDTH = 640;
-const PAD = { left: 52, right: 16, top: 30, bottom: 54 };
 
 /** Cột nhóm + đường (một trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại. */
 export const ComboChart = ({
@@ -48,6 +47,13 @@ export const ComboChart = ({
   yAxis,
 }: ComboChartProps) => {
   const tAxis = useTranslations("common.chartAxis");
+  // Có tên trục thì chừa chỗ cho dòng tên; "none" thì thu gọn lề để chữ số không bị dính tên trục.
+  const PAD = {
+    left: 52,
+    right: 16,
+    top: yAxis === "none" ? 14 : 30,
+    bottom: xAxis === "none" ? 32 : 64,
+  };
   const all = [...bars, ...lines].flatMap((s) => s.values);
   const maxVal = Math.max(1, ...all);
   const minVal = Math.min(0, ...all);
@@ -92,23 +98,27 @@ export const ComboChart = ({
         </g>
       ))}
 
-      <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
-        {tAxis(yAxis)}
-      </text>
-      <text
-        x={(PAD.left + WIDTH - PAD.right) / 2}
-        y={height - 6}
-        textAnchor="middle"
-        className="fill-foreground text-sm font-semibold"
-      >
-        {tAxis(xAxis)}
-      </text>
+      {yAxis !== "none" && (
+        <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+          {tAxis(yAxis)}
+        </text>
+      )}
+      {xAxis !== "none" && (
+        <text
+          x={(PAD.left + WIDTH - PAD.right) / 2}
+          y={height - 6}
+          textAnchor="middle"
+          className="fill-foreground text-sm font-semibold"
+        >
+          {tAxis(xAxis)}
+        </text>
+      )}
 
       {labels.map((label, i) => (
         <text
           key={label}
           x={PAD.left + step * i + step / 2}
-          y={height - 30}
+          y={xAxis === "none" ? height - 9 : height - 40}
           textAnchor="middle"
           className="fill-muted-foreground text-base"
         >

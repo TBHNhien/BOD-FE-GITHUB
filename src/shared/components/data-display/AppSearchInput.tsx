@@ -56,7 +56,7 @@ export const AppSearchInput = ({
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         placeholder={placeholder ?? t("searchPlaceholder")}
-        className="bg-background h-9 pr-8 pl-9 text-sm"
+        className="bg-background h-9 pr-8 pl-9 text-xs"
       />
       {Boolean(draft) && (
         <button

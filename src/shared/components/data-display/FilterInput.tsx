@@ -37,7 +37,7 @@ export const FilterInput = ({
 }: FilterInputProps) => {
   const hasLabel = Boolean(label);
   const fieldClassName = cn(
-    "hover:border-foreground/25",
+    "text-xs hover:border-foreground/25",
     hasLabel ? "bg-background/70 focus-visible:bg-card h-10" : "bg-background h-9",
     className,
   );

@@ -73,7 +73,8 @@
       "progress": "Tiến độ (%)",
       "marginPercent": "Biên lợi nhuận (%)",
       "billionVndPercent": "Tỷ đồng · %",
-      "people": "Số người"
+      "people": "Số người",
+      "millionVnd": "Triệu đồng"
     }
   },
   "nav": {
@@ -1852,7 +1853,9 @@
       "year": "Năm",
       "allYears": "Tất cả các năm",
       "category": "Nhóm chi phí",
-      "allCategories": "Tất cả nhóm"
+      "allCategories": "Tất cả nhóm",
+      "month": "Tháng",
+      "allMonths": "Tất cả tháng"
     },
     "periodLabel": {
       "MONTH": "Tháng {month}/{year}",
@@ -1882,6 +1885,18 @@
     },
     "placeholders": {
       "notes": "Nội dung khoản chi (bắt buộc với nhóm “Khác” có số tiền)."
+    },
+    "monthlyTitle": "Chi phí theo tháng",
+    "history": {
+      "created": "Thêm lúc {time}",
+      "modified": "Sửa lúc {time}"
+    },
+    "saveRow": "Lưu khoản chi phí",
+    "columns": {
+      "category": "Nhóm & kỳ ghi nhận",
+      "amount": "Số tiền",
+      "notes": "Ghi chú",
+      "history": "Lịch sử"
     }
   },
   "crm": {

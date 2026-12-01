@@ -69,7 +69,7 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
     ...(canReadList ? [{ label: t("subNav.customers"), href: PATHS.CRM.CUSTOMERS }] : []),
-    { label: customer?.name ?? id },
+    { label: customer ? `${customer.code} — ${customer.name}` : id },
   ];
 
   if (detailQuery.isLoading) {

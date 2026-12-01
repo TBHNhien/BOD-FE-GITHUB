@@ -72,7 +72,7 @@ const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => 
               disabled={disabled}
               onClick={() => onSelect(year)}
               className={cn(
-                "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-1.5 text-sm font-semibold tabular-nums transition-colors",
+                "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors",
                 selected
                   ? "border-primary bg-accent text-primary"
                   : "border-border bg-background/60 text-foreground hover:border-primary/35",
@@ -209,7 +209,7 @@ export const DashboardPeriodFilter = ({
           aria-controls={panelId}
           onClick={toggleOpen}
           className={cn(
-            "border-input bg-card hover:border-foreground/25 focus-visible:ring-ring/50 inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm shadow-2xs transition-colors outline-none focus-visible:ring-[3px]",
+            "border-input bg-card hover:border-foreground/25 focus-visible:ring-ring/50 inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs shadow-2xs transition-colors outline-none focus-visible:ring-[3px]",
             open && "border-primary",
           )}
         >
@@ -406,7 +406,7 @@ const QuarterPickerPanel = ({
             )}
             onClick={() => setPickingYear((prev) => !prev)}
           >
-            <span className="text-sm font-semibold">{pickerYear}</span>
+            <span className="text-xs font-semibold">{pickerYear}</span>
             <ChevronDown
               className={cn(
                 "size-3.5 opacity-70 transition-transform",

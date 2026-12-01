@@ -7,7 +7,10 @@ export type ChartAxisKind =
   | "people"
   | "year"
   | "billionVnd"
+  | "millionVnd"
   | "percent"
   | "progress"
   | "marginPercent"
-  | "billionVndPercent";
+  | "billionVndPercent"
+  /** Không hiện tên trục (chỉ khi đơn vị/ý nghĩa đã nằm sẵn trong tiêu đề thẻ). */
+  | "none";

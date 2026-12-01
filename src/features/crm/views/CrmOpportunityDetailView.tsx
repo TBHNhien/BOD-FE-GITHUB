@@ -65,7 +65,7 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
     ...(canReadList ? [{ label: t("subNav.opportunities"), href: PATHS.CRM.OPPORTUNITIES }] : []),
-    { label: opty?.name ?? id },
+    { label: opty ? `${opty.code} — ${opty.name}` : id },
   ];
 
   const stageMutation = useMutation({
