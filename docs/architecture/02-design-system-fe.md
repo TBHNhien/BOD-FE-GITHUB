@@ -153,3 +153,10 @@ Bảng màu bám sát thiết kế gốc `design-dashboard` và đã được ti
    - Dữ liệu thật giữ khung liền `border-border`. Khối trộn số thật và số mẫu được tính là **mẫu**.
    - **Cấm** thêm nhãn chữ "Dữ liệu mẫu" và cấm làm mờ bằng `opacity` (giữ tương phản AA).
    - Khi nối API thật: gỡ prop `mock` và route mock, đồng thời ghi lại mọi chỗ BE còn thiếu vào tài liệu "BE data gap" của màn đó.
+
+## 6. Biểu đồ tròn & Tab lọc (`Donut & Filter Tab Rules`)
+
+1. **Biểu đồ Donut chuẩn**: dùng `DonutChart` kích thước `size={160}`, độ dày `thickness={32}`, bật `showPercent` (chỉ hiện `%` trên lát từ 5% trở lên) cho các khối cơ cấu, tab và chỉ số phụ. Tâm vòng gồm số neo `text-lg font-extrabold tracking-tight tabular-nums` và nhãn `text-xs text-muted-foreground`.
+2. **Chú giải Donut**: xếp dọc **bên dưới** vòng (không dàn ngang); mỗi dòng gồm ô vuông màu `size-2.5 rounded-xs`, tên bọc `TruncatedText lines={1}`, bên phải là `giá trị (xx%)` với `font-semibold tabular-nums` (`space-y-2`).
+3. **Tab lọc đang chọn**: tab đang chọn có nền `bg-primary` và chữ `text-primary-foreground` (xanh lá đậm, chữ trắng); tab chưa chọn giữ `text-foreground/60`. Hiện áp dụng cho thanh lọc trạng thái của màn danh mục SaaS; `Tabs` dùng chung trong `@/shared/ui/tabs` chưa đổi.
+4. **Icon trên tiêu đề (`titleIcon`)**: mọi `<Page>` và `SectionCard` đều gắn `titleIcon` từ `lucide-react` đứng trước tiêu đề để nhận diện nhanh ngữ cảnh từng màn hình và từng khối báo cáo.
