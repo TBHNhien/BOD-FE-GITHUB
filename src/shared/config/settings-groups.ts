@@ -2,10 +2,17 @@ import { PATHS } from "./paths";
 import type { PolicyCode } from "./policies";
 
 export type SettingsTabLabelKey =
-  "orgChart" | "users" | "roles" | "industries" | "projects" | "companyExpenses" | "audits";
+  | "orgChart"
+  | "workflows"
+  | "users"
+  | "roles"
+  | "industries"
+  | "projects"
+  | "companyExpenses"
+  | "audits";
 
 export type SettingsGroupLabelKey =
-  "settingsOrg" | "settingsAccess" | "settingsCatalog" | "settingsAudit";
+  "settingsOrg" | "settingsWorkflow" | "settingsAccess" | "settingsCatalog" | "settingsAudit";
 
 export interface SettingsTab {
   href: string;
@@ -51,6 +58,12 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "CompanyExpense.ReadAll",
       },
     ],
+  },
+  {
+    key: "workflow",
+    labelKey: "settingsWorkflow",
+    // shortcut: BE chưa có policy Workflow — tạm gate theo Role.ReadAll.
+    tabs: [{ href: PATHS.APPROVAL_WORKFLOWS.ROOT, labelKey: "workflows", policy: "Role.ReadAll" }],
   },
   {
     key: "audit",

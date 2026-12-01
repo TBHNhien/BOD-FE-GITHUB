@@ -100,7 +100,9 @@
     "settingsAudit": "Audit & security",
     "companyExpenses": "Company expenses",
     "settingsOrg": "Organization & Org Chart",
-    "orgChart": "Org chart"
+    "orgChart": "Org chart",
+    "settingsWorkflow": "Workflow & Approvals",
+    "workflows": "Request workflows"
   },
   "settings": {
     "title": "System Settings",
@@ -2197,5 +2199,119 @@
     "deletedSuccess": "BOD member deleted.",
     "deleteTitle": "Delete member “{name}”?",
     "deleteDescription": "The member will be removed from the BOD list. This cannot be undone."
+  },
+  "approvalWorkflows": {
+    "subtitle": "Customer request flow: Intake → Documents → Quotation → Contract → Project delivery (sample data).",
+    "createButton": "Add workflow",
+    "createTitle": "Add workflow",
+    "createDescription": "Enter the customer and proposal name; fill in the other steps on the detail page.",
+    "progress": "{done}/{total} steps done",
+    "currentStep": "Current step: {step}",
+    "saveStep": "Save step",
+    "completeStep": "Complete step",
+    "reopenStep": "Reopen step",
+    "addDocument": "Add document",
+    "addItem": "Add line item",
+    "removeRow": "Remove row",
+    "emptyDocuments": "No documents yet. Add the documents to prepare for this proposal.",
+    "emptyQuotation": "No quotation items yet. Add items with their costs.",
+    "quotationTotal": "Quotation total",
+    "contractValue": "Contract value per quotation: {value}",
+    "dayUnit": "days",
+    "filters": {
+      "step": "Current step",
+      "allSteps": "All steps"
+    },
+    "steps": {
+      "PROPOSAL": {
+        "title": "Proposal intake",
+        "hint": "Record the customer's proposal."
+      },
+      "DOCUMENTS": {
+        "title": "Prepare documents",
+        "hint": "Documents to prepare and their status."
+      },
+      "QUOTATION": {
+        "title": "Send quotation",
+        "hint": "Quotation with cost per line item and category."
+      },
+      "CONTRACT": {
+        "title": "Contract",
+        "hint": "Draft and approve the contract before delivery."
+      },
+      "DEPLOYMENT": {
+        "title": "Project delivery",
+        "hint": "Project details once the contract is approved."
+      }
+    },
+    "stepStatus": {
+      "pending": "Not started",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "documentStatus": {
+      "draft": "Draft",
+      "final": "Final"
+    },
+    "approval": {
+      "draft": "Drafting",
+      "pending": "Pending approval",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "fields": {
+      "customerName": "Customer",
+      "title": "Proposal name",
+      "receivedDate": "Received date",
+      "owner": "Owner",
+      "contactPerson": "Customer contact",
+      "requirement": "Customer's proposal",
+      "documentName": "Document name",
+      "documentStatus": "Status",
+      "itemName": "Line item",
+      "itemCategory": "Cost category",
+      "itemAmount": "Amount",
+      "sentDate": "Quotation sent on",
+      "validDays": "Quotation validity",
+      "contractNo": "Contract number",
+      "signedDate": "Signed on",
+      "approvalStatus": "Approval status",
+      "approver": "Approver",
+      "projectName": "Project name",
+      "manager": "Project manager",
+      "startDate": "Start date",
+      "plannedEndDate": "Planned end date"
+    },
+    "placeholders": {
+      "customerName": "e.g. ABC Company",
+      "title": "e.g. Enterprise management rollout",
+      "requirement": "Describe the customer's need, scope and expectations."
+    },
+    "hints": {
+      "sentDate": "Leave empty if the quotation has not been sent yet."
+    },
+    "blockers": {
+      "previousNotDone": "Complete the previous step first.",
+      "needRequirement": "Enter the customer's proposal.",
+      "needDocuments": "Add at least one document.",
+      "needQuotationItems": "Add at least one quotation item.",
+      "contractNotApproved": "The contract must be “Approved” to complete this step."
+    },
+    "savedSuccess": "Step saved.",
+    "reopenedSuccess": "Step reopened.",
+    "createdSuccess": "Workflow added.",
+    "deletedSuccess": "Workflow deleted.",
+    "deleteTitle": "Delete workflow “{name}”?",
+    "deleteDescription": "All step data will be deleted. This cannot be undone.",
+    "pipelineTitle": "Requests by step",
+    "kpi": {
+      "running": "In progress",
+      "awaitingApproval": "Awaiting contract approval",
+      "completed": "Completed",
+      "totalValue": "Total quotation value"
+    },
+    "durationDays": "{days} days",
+    "contractValueTitle": "Contract value per quotation",
+    "pipelineCenter": "requests"
   }
 }

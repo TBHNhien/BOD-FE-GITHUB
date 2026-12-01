@@ -40,6 +40,10 @@ export const PATHS = {
   INDUSTRIES: {
     ROOT: "/industries",
   },
+  APPROVAL_WORKFLOWS: {
+    ROOT: "/approval-workflows",
+    DETAIL: (id: string | number) => `/approval-workflows/${id}`,
+  },
   ORG_CHART: {
     ROOT: "/org-chart",
   },
