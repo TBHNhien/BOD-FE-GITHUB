@@ -5,6 +5,7 @@ export type NavLabelKey =
   | "overview"
   | "projects"
   | "products"
+  | "saas"
   | "crm"
   | "industries"
   | "settings"
@@ -83,6 +84,14 @@ export const APP_NAVIGATION: NavigationItem[] = [
     labelKey: "products",
     iconName: "box",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
+  },
+  {
+    key: "saas",
+    href: PATHS.SAAS.ROOT,
+    labelKey: "saas",
+    iconName: "layers",
+    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
+    matchPrefixes: [PATHS.SAAS.ROOT],
   },
   {
     key: "crm",

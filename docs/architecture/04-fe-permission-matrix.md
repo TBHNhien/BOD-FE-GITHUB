@@ -145,6 +145,17 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
 
+## SaaS & MebiOS — `/saas` (danh mục) & `/saas/[id]` (chi tiết, 100% mock)
+
+Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portfolio / Chi tiết). Mọi thẻ KPI, biểu đồ và thẻ sản phẩm đều mang `data-mock` (viền đứt vàng). Route dùng tạm `Product.ReadAll` (danh mục) và `Product.Read` (chi tiết).
+
+| Thao tác                                       | API / nguồn             | Policy                          | Khi thiếu quyền                              |
+| ---------------------------------------------- | ----------------------- | ------------------------------- | -------------------------------------------- |
+| Vào danh mục, lọc kỳ/trạng thái/nhóm, tìm kiếm | `GET /api/mock/saas`    | `Product.ReadAll` (route, menu) | ẩn menu; trang báo thiếu quyền               |
+| Bấm thẻ sản phẩm mở sheet xem nhanh + biểu đồ  | `GET /api/mock/saas`    | `Product.ReadAll`               | —                                            |
+| **Mở chi tiết** (trong sheet)                  | điều hướng `/saas/{id}` | `Product.Read`                  | ẩn nút                                       |
+| Xem chi tiết (8 tab `?tab=`), đổi sản phẩm     | `GET /api/mock/saas`    | `Product.Read` (route)          | thiếu `Product.ReadAll`: ẩn picker/Prev-Next |
+
 ## Đối tác & Khách hàng — `/crm/*` (mock) & `/crm/partners/*` (API thật)
 
 Menu sidebar **Đối tác & Khách hàng** gom chung 5 tab qua `PartnerSectionTabs`: 4 tab CRM (`/crm`, `/crm/leads`, `/crm/opportunities`, `/crm/customers` — dữ liệu mock qua `GET /api/mock/crm`, mang `data-mock` viền đứt vàng) và tab **Đối tác** (`/crm/partners` — CRUD API thật, xem bảng Đối tác phía trên; các đường dẫn cũ `/partners/*` tự động redirect sang `/crm/partners/*`). Route CRM dùng tạm `Partner.ReadAll`; chưa có mã `CrmLead.*`, `CrmOpportunity.*`, `CrmContract.*`, `CrmCustomer.*`, `CrmTicket.*`, `CrmAnalytics.FunnelRead` như kế hoạch BE.

@@ -88,8 +88,12 @@
     "audits": "Nhật ký hệ thống",
     "overviewGroup": "Tổng quan",
     "overviewExecutive": "Điều hành tổng thể",
+    "overviewStrategy": "Chiến lược & OKR",
+    "overviewOperations": "Vận hành & tài chính",
     "overviewHr": "Nhân sự & Org Chart",
-    "overviewGeneral": "Dự án – SaaS – KH"
+    "overviewGeneral": "Dự án – SaaS – KH",
+    "overviewRisk": "Rủi ro & quyết định",
+    "saas": "SaaS & MebiOS"
   },
   "settings": {
     "title": "Cấu hình hệ thống",
@@ -1634,6 +1638,169 @@
       "title": "Không tìm thấy hồ sơ",
       "description": "Hồ sơ này không tồn tại trong dữ liệu demo.",
       "back": "Quay lại danh sách"
+    }
+  },
+  "saas": {
+    "title": "SaaS Portfolio – Danh mục sản phẩm",
+    "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục SaaS & MebiOS.",
+    "periodLabel": "Kỳ báo cáo",
+    "periodYear": "Năm {year}",
+    "compareLabel": "So với",
+    "statusLabel": "Trạng thái:",
+    "groupFilter": "Nhóm sản phẩm",
+    "allGroups": "Tất cả nhóm",
+    "tierFilter": "Khách hàng",
+    "tier": {
+      "all": "Tất cả",
+      "key": "Trọng điểm (≥50 KH)",
+      "growing": "Tăng trưởng (<50 KH)"
+    },
+    "searchPlaceholder": "Tìm sản phẩm...",
+    "status": {
+      "all": "Tất cả",
+      "active": "Đang kinh doanh",
+      "deploying": "Đang triển khai",
+      "developing": "Phát triển"
+    },
+    "kpi": {
+      "label": "Chỉ số SaaS Portfolio",
+      "products": "Tổng sản phẩm SaaS",
+      "customers": "Tổng khách hàng sử dụng",
+      "revenue": "Doanh thu SaaS (lũy kế)",
+      "mrr": "MRR (Trung bình/tháng)",
+      "arr": "ARR (Tổng năm)",
+      "growth": "Tăng trưởng Doanh thu SaaS (so với cùng kỳ)",
+      "millionValue": "{value} triệu",
+      "billionValue": "{value} tỷ"
+    },
+    "chart": {
+      "revenueTitle": "Tăng trưởng Doanh thu SaaS theo tháng",
+      "revenueSubtitle": "Cột: Doanh thu SaaS (tỷ đồng)",
+      "revenueSeries": "Doanh thu SaaS",
+      "productMixTitle": "Cơ cấu doanh thu SaaS",
+      "revenueLabel": "Doanh thu",
+      "customerMixTitle": "Cơ cấu khách hàng",
+      "customerLabel": "Khách hàng"
+    },
+    "customerStatus": {
+      "title": "Tình trạng khách hàng SaaS",
+      "active": "KH hiện có",
+      "new": "KH mới",
+      "renewal": "Cần gia hạn",
+      "churned": "KH ngưng sử dụng"
+    },
+    "card": {
+      "customers": "KH sử dụng",
+      "revenue": "Doanh thu lũy kế",
+      "mrr": "MRR (TB/tháng)",
+      "arr": "ARR (Tổng năm)",
+      "vsLastMonth": "so với tháng trước",
+      "shareAria": "Tỷ trọng doanh thu của {name}",
+      "billion": "{value} tỷ",
+      "million": "{value} triệu"
+    },
+    "preview": {
+      "openDetail": "Mở chi tiết",
+      "monthlyTrendTitle": "Doanh thu 12 tháng gần nhất (tỷ đồng)",
+      "group": "Nhóm sản phẩm",
+      "customers": "Khách hàng sử dụng",
+      "revenue": "Doanh thu lũy kế",
+      "mrr": "MRR (TB/tháng)",
+      "margin": "Biên lợi nhuận",
+      "version": "Phiên bản hiện tại"
+    },
+    "list": {
+      "label": "Danh sách sản phẩm SaaS"
+    },
+    "empty": {
+      "title": "Chưa có sản phẩm SaaS",
+      "description": "Không có sản phẩm nào khớp bộ lọc hiện tại."
+    },
+    "detail": {
+      "pageTitle": "SaaS Detail – Chi tiết sản phẩm",
+      "productPicker": "Sản phẩm",
+      "prev": "Sản phẩm trước",
+      "next": "Sản phẩm sau",
+      "heroLabel": "Thông tin tổng quan sản phẩm",
+      "versionBadge": "Phiên bản: {version}",
+      "kpiFinancialLabel": "Chỉ số tài chính sản phẩm",
+      "kpiCustomerLabel": "Chỉ số khách hàng sản phẩm",
+      "marginDelta": "+{value} điểm %",
+      "notFoundTitle": "Không tìm thấy sản phẩm SaaS",
+      "notFoundDescription": "Sản phẩm không tồn tại trong danh mục hiện tại.",
+      "viewCustomer360": "Xem hồ sơ khách hàng",
+      "openDoc": "Mở tài liệu",
+      "openDocToast": "Đang mở mục tài liệu mẫu: {name}.",
+      "tabs": {
+        "overview": "Tổng quan",
+        "product": "Sản phẩm",
+        "customer": "Khách hàng",
+        "pnl": "PnL",
+        "contracts": "Hợp đồng",
+        "usage": "Sử dụng & Chất lượng",
+        "roadmap": "Phiên bản & Roadmap",
+        "documents": "Tài liệu"
+      },
+      "kpi": {
+        "revenue": "Doanh thu lũy kế",
+        "mrr": "MRR (TB/tháng)",
+        "arr": "ARR (Năm 2026)",
+        "margin": "Biên lợi nhuận",
+        "customers": "Tổng KH",
+        "newCustomers": "KH mới (YTD)",
+        "renewalDue": "Cần gia hạn",
+        "churned": "Ngưng sử dụng"
+      },
+      "product360": "Thông tin sản phẩm",
+      "fields": {
+        "group": "Nhóm sản phẩm",
+        "pricingModel": "Mô hình doanh thu",
+        "currentVersion": "Phiên bản hiện tại",
+        "status": "Trạng thái",
+        "roadmap": "Lộ trình"
+      },
+      "customer360": "Hồ sơ khách hàng",
+      "customer360Fields": {
+        "company": "Khách hàng tiêu biểu",
+        "revenue": "Doanh thu",
+        "projects": "Số dự án",
+        "products": "Sản phẩm",
+        "since": "Thời gian hợp tác"
+      },
+      "pnlTitle": "PnL – Hiệu quả sản phẩm",
+      "pnl": {
+        "revenue": "Doanh thu",
+        "directCost": "Chi phí trực tiếp",
+        "opex": "Chi phí vận hành",
+        "profit": "Lợi nhuận",
+        "margin": "Biên lợi nhuận"
+      },
+      "revenueTitle": "Doanh thu theo tháng",
+      "revenueSubtitle": "Cột: Doanh thu (tỷ đồng) · Đường: Biên lợi nhuận (~{margin}%)",
+      "revenueSeries": "Doanh thu",
+      "packageTitle": "Cơ cấu doanh thu theo gói",
+      "revenueLabel": "Doanh thu",
+      "industryTitle": "Khách hàng theo ngành",
+      "customerHealthTitle": "Tình hình khách hàng sản phẩm",
+      "contractsTitle": "Hợp đồng & Doanh thu",
+      "contracts": {
+        "total": "Tổng số hợp đồng",
+        "active": "Đang hiệu lực",
+        "activeValue": "Giá trị hợp đồng (đang hiệu lực)",
+        "revenue2026": "Doanh thu 2026 (YTD)"
+      },
+      "docsTitle": "Tài liệu & Liên kết",
+      "usage": {
+        "activeUsers": "Người dùng hoạt động (MAU)",
+        "uptime": "Tỷ lệ ổn định (Uptime)",
+        "latency": "Độ trễ trung bình",
+        "nps": "Chỉ số hài lòng (NPS)"
+      },
+      "roadmapStatus": {
+        "released": "Đã phát hành",
+        "inProgress": "Đang triển khai",
+        "planned": "Kế hoạch"
+      }
     }
   }
 }

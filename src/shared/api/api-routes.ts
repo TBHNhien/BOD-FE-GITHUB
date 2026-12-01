@@ -62,6 +62,10 @@ export const ApiRouters = {
     /** BE chưa có API CRM: gói dữ liệu mock (theo quy chuẩn `/api/mock/*`). */
     BUNDLE: "/api/mock/crm",
   },
+  SAAS: {
+    /** BE chưa có API SaaS Portfolio / Detail 360: gói mock theo quy chuẩn `/api/mock/*`. */
+    MOCK: "/api/mock/saas",
+  },
   AI_USAGE: {
     OVERVIEW: "/api/mock/ai-usage/overview",
     PRODUCTS: "/api/mock/ai-usage/products",
