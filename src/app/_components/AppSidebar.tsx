@@ -1,59 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
+import { usePathname } from "next/navigation";
 import {
   BrainCircuit,
   FolderKanban,
-  Globe,
   Handshake,
   Layers,
   LayoutDashboard,
-  LogOut,
-  Moon,
-  MoreVertical,
   Package,
-  PanelLeftClose,
   ScrollText,
   Settings,
   ShieldAlert,
   ShieldCheck,
-  Sun,
   Target,
   TrendingUp,
   Users,
   Wallet,
 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import {
   APP_NAVIGATION,
   isNavItemActive,
   resolveNavHref,
   type NavigationItem,
 } from "@/app/_config/navigation";
-import { ApiRouters } from "@/shared/api/api-routes";
-import { callApi, handleApiResponse } from "@/shared/api/handle-api";
-import { prepareForLogout } from "@/shared/api/http-client";
-import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { BrandMark, Skeleton, ThemeToggle, toast, TruncatedText } from "@/shared/components";
-import { PATHS } from "@/shared/config/paths";
 import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
-import { Button } from "@/shared/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
-import { SidebarToggleButton } from "./SidebarToggleButton";
+import { SidebarBrandFooter } from "./SidebarBrandFooter";
 
 const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   chart: TrendingUp,
@@ -123,78 +100,14 @@ const MaybeTooltip = ({
 interface AppSidebarContentProps {
   collapsed?: boolean;
   onNavigate?: () => void;
-  onToggleSidebar?: () => void;
-  onHideSidebar?: () => void;
 }
 
-export const AppSidebarContent = ({
-  collapsed = false,
-  onNavigate,
-  onToggleSidebar,
-  onHideSidebar,
-}: AppSidebarContentProps) => {
+export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarContentProps) => {
   const pathname = usePathname();
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const locale = useLocale();
-  const { resolvedTheme, setTheme } = useTheme();
   const tNav = useTranslations("nav");
-  const tCommon = useTranslations("common");
-  const tAuth = useTranslations("auth");
-
-  const user = useAuthStore((s) => s.user);
-  const clearAuth = useAuthStore((s) => s.clearAuth);
   const { can, canAny } = usePermissions();
 
   const visibleItems = APP_NAVIGATION.filter((item) => !item.hidden && canAny(item.policies));
-
-  const handleSwitchLocale = async (nextLocale: "vi" | "en") => {
-    if (nextLocale === locale) return;
-    const res = await callApi(ApiRouters.LOCALE.SET, { locale: nextLocale }, "post");
-    if (handleApiResponse(res)) {
-      router.refresh();
-    }
-  };
-
-  const handleLogout = async () => {
-    await prepareForLogout();
-    let serverRevoked = true;
-    let logoutMessage = "";
-
-    try {
-      const res = await callApi<{ serverRevoked?: boolean }>(
-        ApiRouters.AUTH.LOGOUT,
-        undefined,
-        "post",
-      );
-      logoutMessage = res.message;
-      if (!res.result || res.data?.serverRevoked === false) {
-        serverRevoked = false;
-      }
-    } catch {
-      serverRevoked = false;
-    }
-
-    clearAuth();
-    queryClient.clear();
-
-    if (serverRevoked) {
-      toast.success(tAuth("logoutSuccess"));
-    } else {
-      toast.warning(logoutMessage || tAuth("logoutUnconfirmed"));
-    }
-
-    router.replace(PATHS.AUTH.LOGIN);
-    router.refresh();
-  };
-
-  const resolveRoleLabel = (): string => {
-    return user?.roleName || tNav("userRole");
-  };
-
-  const roleLabel = resolveRoleLabel();
-  const displayInitials = user?.initials ?? "MB";
-  const isDark = resolvedTheme === "dark";
 
   return (
     <div
@@ -204,34 +117,6 @@ export const AppSidebarContent = ({
       )}
     >
       <div className={cn("space-y-6", collapsed && "flex flex-col items-center")}>
-        {collapsed ? (
-          <MaybeTooltip enabled label={`Mebisoft — ${tCommon("brandSubtitle")}`}>
-            <Link
-              href={PATHS.HOME}
-              onClick={onNavigate}
-              aria-label="Mebisoft"
-              className="focus-visible:ring-ring/50 inline-flex rounded-xl p-0.5 transition-transform outline-none hover:-translate-y-0.5 focus-visible:ring-2"
-            >
-              <Image
-                src="/mebisoft-icon.svg"
-                alt="Mebisoft"
-                width={40}
-                height={40}
-                priority
-                className="size-10 select-none"
-              />
-            </Link>
-          </MaybeTooltip>
-        ) : (
-          <Link
-            href={PATHS.HOME}
-            onClick={onNavigate}
-            className="focus-visible:ring-ring/50 mx-auto flex w-fit flex-col items-center rounded-xl py-1 outline-none focus-visible:ring-2"
-          >
-            <BrandMark width={168} />
-          </Link>
-        )}
-
         <nav
           aria-label={tNav("sectionOperations")}
           className={cn(!collapsed && "w-full [contain:inline-size]")}
@@ -317,183 +202,8 @@ export const AppSidebarContent = ({
         </nav>
       </div>
 
-      <div
-        className={cn(
-          "space-y-3.5",
-          collapsed ? "flex flex-col items-center" : "w-full [contain:inline-size]",
-        )}
-      >
-        {collapsed ? (
-          <>
-            <MaybeTooltip enabled label={tCommon("language")}>
-              <button
-                type="button"
-                onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
-                aria-label={tCommon("language")}
-                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border font-mono text-xs font-bold uppercase transition-colors"
-              >
-                {locale}
-              </button>
-            </MaybeTooltip>
-
-            <MaybeTooltip enabled label={isDark ? tCommon("lightMode") : tCommon("darkMode")}>
-              <button
-                type="button"
-                onClick={() => setTheme(isDark ? "light" : "dark")}
-                aria-label={isDark ? tCommon("lightMode") : tCommon("darkMode")}
-                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
-              >
-                {isDark ? (
-                  <Moon className="size-4 text-amber-300" />
-                ) : (
-                  <Sun className="text-primary size-4" />
-                )}
-              </button>
-            </MaybeTooltip>
-
-            {onToggleSidebar && <SidebarToggleButton collapsed onToggle={onToggleSidebar} />}
-
-            {onHideSidebar && (
-              <MaybeTooltip enabled label={tNav("hideSidebar")}>
-                <button
-                  type="button"
-                  onClick={onHideSidebar}
-                  aria-label={tNav("hideSidebar")}
-                  className="border-border bg-muted/80 text-muted-foreground hover:border-primary/30 hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
-                >
-                  <PanelLeftClose className="size-4" />
-                </button>
-              </MaybeTooltip>
-            )}
-          </>
-        ) : (
-          <div className="border-sidebar-border border-t pt-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => void handleSwitchLocale(locale === "vi" ? "en" : "vi")}
-                title={tCommon("language")}
-                aria-label={tCommon("language")}
-                className="border-border bg-muted/80 text-foreground hover:border-primary/30 hover:text-primary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors"
-              >
-                <Globe className="size-3.5" />
-                <span className="font-mono uppercase">{locale}</span>
-              </button>
-              <ThemeToggle />
-              {onToggleSidebar && (
-                <div className="ml-auto">
-                  <SidebarToggleButton collapsed={false} onToggle={onToggleSidebar} />
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        <div
-          className={cn(
-            "border-sidebar-border flex items-center border-t pt-3",
-            collapsed ? "justify-center" : "justify-between gap-2.5",
-          )}
-        >
-          {!collapsed && (
-            <div className="flex min-w-0 items-center gap-2.5">
-              {user?.avatarUrl ? (
-                <Image
-                  src={user.avatarUrl}
-                  alt={user.fullName}
-                  width={36}
-                  height={36}
-                  unoptimized
-                  className="size-9 shrink-0 rounded-full object-cover shadow-2xs"
-                />
-              ) : (
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs">
-                  {displayInitials}
-                </div>
-              )}
-              <div className="min-w-0">
-                {user ? (
-                  <>
-                    <TruncatedText
-                      lines={1}
-                      text={user.fullName}
-                      className="text-foreground text-xs font-semibold"
-                    />
-                    <TruncatedText
-                      lines={1}
-                      text={roleLabel}
-                      className="text-muted-foreground text-xs"
-                    />
-                  </>
-                ) : (
-                  <div className="space-y-1.5 py-0.5">
-                    <Skeleton className="h-3.5 w-28" />
-                    <Skeleton className="h-3 w-20" />
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              {collapsed ? (
-                <button
-                  type="button"
-                  aria-label="Account menu"
-                  className="focus-visible:ring-ring/50 flex size-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#199e68] to-[#0a754a] text-xs font-bold text-white shadow-2xs transition-transform outline-none hover:scale-105 focus-visible:ring-2"
-                >
-                  {user?.avatarUrl ? (
-                    <Image
-                      src={user.avatarUrl}
-                      alt={user.fullName}
-                      width={36}
-                      height={36}
-                      unoptimized
-                      className="size-9 rounded-full object-cover"
-                    />
-                  ) : (
-                    displayInitials
-                  )}
-                </button>
-              ) : (
-                <Button variant="ghost" size="icon" aria-label="Account menu">
-                  <MoreVertical className="text-muted-foreground size-4" />
-                </Button>
-              )}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" side={collapsed ? "right" : "top"} className="w-60">
-              {user && (
-                <>
-                  <div className="px-2 py-1.5">
-                    <TruncatedText
-                      lines={1}
-                      text={user.fullName}
-                      className="text-foreground text-xs font-semibold"
-                    />
-                    {user.email && (
-                      <TruncatedText
-                        lines={1}
-                        text={user.email}
-                        className="text-muted-foreground text-xs"
-                      />
-                    )}
-                  </div>
-                  <DropdownMenuSeparator />
-                </>
-              )}
-
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={() => void handleLogout()}
-                className="cursor-pointer gap-2 text-xs"
-              >
-                <LogOut className="size-3.5" />
-                {tCommon("logout")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+      <div className={cn(collapsed ? "flex flex-col items-center" : "w-full")}>
+        <SidebarBrandFooter collapsed={collapsed} />
       </div>
     </div>
   );
@@ -504,9 +214,6 @@ export const AppSidebar = () => {
   const hidden = useSidebarStore((s) => s.hidden);
   const peeking = useSidebarStore((s) => s.peeking);
   const toggleCollapsed = useSidebarStore((s) => s.toggleCollapsed);
-  const showSidebar = useSidebarStore((s) => s.showSidebar);
-  const hideSidebar = useSidebarStore((s) => s.hideSidebar);
-  const setCollapsed = useSidebarStore((s) => s.setCollapsed);
   const setPeeking = useSidebarStore((s) => s.setPeeking);
 
   const closeTimerRef = useRef<number>(0);
@@ -548,19 +255,12 @@ export const AppSidebar = () => {
             onMouseEnter={beginPeek}
             onMouseLeave={endPeek}
             className={cn(
-              "border-sidebar-border bg-sidebar fixed top-2 bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
+              "border-sidebar-border bg-sidebar fixed top-[4.5rem] bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
               collapsed ? "w-18" : "w-68",
             )}
           >
             <div className="h-full overflow-hidden rounded-2xl">
-              <AppSidebarContent
-                collapsed={collapsed}
-                onNavigate={() => setPeeking(false)}
-                onToggleSidebar={() => {
-                  showSidebar();
-                  if (collapsed) setCollapsed(false);
-                }}
-              />
+              <AppSidebarContent collapsed={collapsed} onNavigate={() => setPeeking(false)} />
             </div>
           </aside>
         )}
@@ -575,12 +275,8 @@ export const AppSidebar = () => {
         collapsed ? "w-18" : "w-68",
       )}
     >
-      <div className="sticky top-0 h-dvh">
-        <AppSidebarContent
-          collapsed={collapsed}
-          onToggleSidebar={toggleCollapsed}
-          onHideSidebar={hideSidebar}
-        />
+      <div className="sticky top-16 h-[calc(100dvh-4rem)]">
+        <AppSidebarContent collapsed={collapsed} />
       </div>
     </aside>
   );

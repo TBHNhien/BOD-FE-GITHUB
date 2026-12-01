@@ -103,6 +103,8 @@ interface DashboardPeriodFilterProps {
   onGoCurrent: () => void;
   /** `pill`: một viên thuốc "Kỳ báo cáo: Quý 4 / 2026" đặt trong hàng lọc (bảng chọn có cả Quý/Năm). */
   variant?: "default" | "pill";
+  /** Chỉ với `pill`: ẩn nhãn "Kỳ báo cáo:" để hiện thẳng giá trị (VD "Năm 2026"). */
+  hideLabel?: boolean;
 }
 
 export const DashboardPeriodFilter = ({
@@ -114,6 +116,7 @@ export const DashboardPeriodFilter = ({
   onSelectYear,
   onGoCurrent,
   variant = "default",
+  hideLabel = false,
 }: DashboardPeriodFilterProps) => {
   const t = useTranslations("dashboard");
   const [open, setOpen] = useState(false);
@@ -211,7 +214,9 @@ export const DashboardPeriodFilter = ({
           )}
         >
           <Calendar className="text-primary size-4 shrink-0" />
-          <span className="text-muted-foreground font-medium">{t("periodFilterLabel")}:</span>
+          {!hideLabel && (
+            <span className="text-muted-foreground font-medium">{t("periodFilterLabel")}:</span>
+          )}
           <span className="text-foreground font-semibold tabular-nums">{centerLabel}</span>
           <ChevronDown
             className={cn(

@@ -1,34 +1,37 @@
 "use client";
 
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { Building2, Layers, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
-import { ActivitiesCard } from "../components/executive/ActivitiesCard";
-import { ExecutiveAlertsCard } from "../components/executive/ExecutiveAlertsCard";
-import { ExecutiveCashflowCard } from "../components/executive/ExecutiveCashflowCard";
-import { ExecutiveHeroRow } from "../components/executive/ExecutiveHeroRow";
-import { FlowStrip } from "../components/executive/FlowStrip";
-import { GrowthCard } from "../components/executive/GrowthCard";
-import { HrEfficiencyCard } from "../components/executive/HrEfficiencyCard";
-import { PortfolioProgressCard } from "../components/executive/PortfolioProgressCard";
-import { RevenueStructureCard } from "../components/executive/RevenueStructureCard";
-import { SaasMrrCard } from "../components/executive/SaasMrrCard";
-import { SalesFunnelCard } from "../components/executive/SalesFunnelCard";
+import { BusinessByFieldCard } from "../components/executive/BusinessByFieldCard";
+import { CashCollectionCard } from "../components/executive/CashCollectionCard";
+import { ExecutiveKpiGrid } from "../components/executive/ExecutiveKpiGrid";
+import { FinancialTrendCard } from "../components/executive/FinancialTrendCard";
+import { GrowthVsPreviousCard } from "../components/executive/GrowthVsPreviousCard";
+import { RevenueProfitCard } from "../components/executive/RevenueProfitCard";
+import { StructureDonutCard } from "../components/executive/StructureDonutCard";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
-import { FinancialPerformanceCard } from "../components/FinancialPerformanceCard";
-import { OverviewFilterBar } from "../components/OverviewFilterBar";
-// [ĐÃ ẨN — thiết kế cũ, không có trong ảnh 1-TQ] xem ghi chú ở phần JSX bên dưới:
-// import { EcosystemSummaryCards } from "../components/EcosystemSummaryCards";
-// import { PriorityPortfolioCard } from "../components/PriorityPortfolioCard";
 import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
+import { shiftQuarter } from "../utils/dashboard-period.utils";
 
-/** 1.1 Executive Dashboard — khối THẬT từ BE, khối MOCK đánh dấu "Dữ liệu mẫu" (xem `_draft/1.1-executive.md`). */
+const REVENUE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-5)"] as const;
+const COST_COLORS = [
+  "var(--chart-1)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--muted-foreground)",
+] as const;
+
+/**
+ * 1.1 Tổng quan Điều hành & Tài chính (ảnh 1-TQ-ref, 01/12/2026). Khối THẬT từ BE: 5 KPI đầu, doanh thu – lợi nhuận
+ * theo tháng, dự án triển khai; khối MẪU viền đứt vàng (xem `BE-data-gap-phan-he-1-tong-quan.md`).
+ */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
-  const tFilters = useTranslations("overview.executive.filters");
+  const tPeriod = useTranslations("dashboard");
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams();
 
@@ -49,27 +52,25 @@ export const DashboardView = () => {
     void extraQuery.refetch();
   };
 
-  const levelLabels = {
-    high: t("level.high"),
-    medium: t("level.medium"),
-    low: t("level.low"),
-  };
+  // "So với": kỳ liền trước của kỳ đang chọn — đúng kỳ BE dùng để tính mức tăng.
+  const previous =
+    params.period === "quarter"
+      ? shiftQuarter({ year: params.year, quarter: params.quarter }, -1)
+      : { year: params.year - 1, quarter: 4 };
+  const compareLabel =
+    params.period === "quarter"
+      ? tPeriod("quarterLabel", { quarter: previous.quarter, year: previous.year })
+      : tPeriod("yearLabel", { year: previous.year });
 
   return (
-    <Page title={t("pageTitle")} subtitle={t("pageSubtitle")}>
-      {/* Hàng lọc luôn hiển thị (kể cả lúc tải / lỗi) để vẫn đổi được kỳ báo cáo. */}
-      {/* BE chưa có tham số lọc đơn vị / nguồn / trạng thái → mỗi pill chỉ có 1 lựa chọn mặc định. */}
-      <div className="mb-5">
-        <OverviewFilterBar
-          refresh={{
-            label: tFilters("refresh"),
-            onRefresh: refetchAll,
-            isRefreshing:
-              overviewQuery.isFetching || portfolioQuery.isFetching || extraQuery.isFetching,
-          }}
-        >
+    <Page
+      title={t("pageTitle")}
+      subtitle={t("pageSubtitle")}
+      actions={
+        <div className="flex flex-wrap items-center gap-3">
           <DashboardPeriodFilter
             variant="pill"
+            hideLabel
             params={params}
             canStepNext={canStepNext}
             onPeriodChange={setPeriod}
@@ -79,90 +80,53 @@ export const DashboardView = () => {
             onGoCurrent={goToCurrent}
           />
           <FilterPillSelect
-            icon={Building2}
-            label={tFilters("unit")}
-            value="all"
-            options={[{ value: "all", label: tFilters("unitAll") }]}
+            label={t("filters.compare")}
+            value="previous"
+            options={[{ value: "previous", label: compareLabel }]}
           />
-          <FilterPillSelect
-            icon={Layers}
-            label={tFilters("source")}
-            value="all"
-            options={[{ value: "all", label: tFilters("all") }]}
-          />
-          <FilterPillSelect
-            icon={TrendingUp}
-            label={tFilters("status")}
-            value="all"
-            options={[{ value: "all", label: tFilters("all") }]}
-          />
-        </OverviewFilterBar>
-      </div>
+        </div>
+      }
+    >
       {isLoading && <DashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && Boolean(overview) && Boolean(portfolio) && Boolean(extra) && (
         <div className="space-y-5">
-          {/* Thứ tự khối theo ảnh 1-TQ: hero + KPI → xu hướng + cơ cấu → tiến độ + phễu → thu chi + MRR → nhân sự + tăng trưởng → hoạt động + cảnh báo → luồng điều hành. */}
-          <ExecutiveHeroRow overview={overview!} portfolio={portfolio!} extra={extra!} />
+          <ExecutiveKpiGrid overview={overview!} portfolio={portfolio!} extra={extra!} />
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
-            <FinancialPerformanceCard
-              className="lg:col-span-3"
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.8fr_1fr_1fr_1.5fr]">
+            <RevenueProfitCard
               monthlyTrend={overview!.monthlyTrend}
+              className="md:col-span-2 xl:col-span-1"
             />
-            <RevenueStructureCard
-              className="lg:col-span-2"
+            <StructureDonutCard
               title={t("revenueStructure.title")}
-              subtitle={t("revenueStructure.subtitle")}
               centerLabel={t("revenueStructure.center")}
               items={extra!.revenueStructure}
+              colors={REVENUE_COLORS}
+            />
+            <StructureDonutCard
+              title={t("costStructure.title")}
+              centerLabel={t("costStructure.center")}
+              items={extra!.costStructure}
+              colors={COST_COLORS}
+            />
+            <BusinessByFieldCard
+              overview={overview!}
+              portfolio={portfolio!}
+              extra={extra!}
+              className="md:col-span-2 xl:col-span-1"
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <PortfolioProgressCard summary={portfolio!.summary} />
-            <SalesFunnelCard funnel={extra!.funnel} />
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <ExecutiveCashflowCard cashflow={extra!.cashflow} />
-            <SaasMrrCard products={portfolio!.saasProducts} mrr={extra!.saasMrr} />
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <HrEfficiencyCard hr={extra!.hr} />
-            <GrowthCard growth={extra!.growth} />
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <ActivitiesCard items={extra!.activities} />
-            <ExecutiveAlertsCard
-              title={t("alerts.title")}
-              items={extra!.alerts}
-              levelLabels={levelLabels}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.2fr_1.4fr_1fr]">
+            <CashCollectionCard receivables={extra!.receivables} />
+            <FinancialTrendCard trend={extra!.yearlyTrend} />
+            <GrowthVsPreviousCard
+              finance={overview!.financialPerformance}
+              growth={extra!.growth}
+              className="lg:col-span-2 xl:col-span-1"
             />
           </div>
-
-          {/*
-            [ĐÃ ẨN — 30/11/2026] Các khối dưới đây KHÔNG có trong ảnh 1-TQ của sếp, thuộc THIẾT KẾ CŨ
-            (không đúng ý sếp). Dữ liệu THẬT từ BE vẫn còn nguyên (portfolio.projects / saasProducts /
-            featuredPartners / ecosystemCoverage). Muốn bật lại: bỏ comment khối này + 2 import ở đầu file.
-              - "Danh mục dự án"   → PriorityPortfolioCard
-              - "Hiệu quả sản phẩm", "AI Agent (Sắp ra mắt)", "Đối tác nổi bật" → EcosystemSummaryCards
-
-          <PriorityPortfolioCard summary={portfolio!.summary} projects={portfolio!.projects} />
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <EcosystemSummaryCards
-              products={portfolio!.saasProducts}
-              partners={portfolio!.featuredPartners}
-              partnerTotal={overview!.partnersKpi.totalCount}
-              coverage={portfolio!.ecosystemCoverage}
-            />
-          </div>
-          */}
-
-          <FlowStrip />
         </div>
       )}
     </Page>
