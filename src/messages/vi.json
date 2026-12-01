@@ -94,7 +94,11 @@
     "overviewGeneral": "Dự án – SaaS – KH",
     "overviewRisk": "Rủi ro & quyết định",
     "saas": "SaaS & MebiOS",
-    "projectBase": "Dự án"
+    "projectBase": "Dự án",
+    "settingsAccess": "Người dùng & phân quyền",
+    "settingsCatalog": "Danh mục & từ điển",
+    "settingsAudit": "Nhật ký & bảo mật",
+    "companyExpenses": "Chi phí doanh nghiệp"
   },
   "settings": {
     "title": "Cấu hình hệ thống",
@@ -2011,6 +2015,59 @@
           "other": "Khác"
         }
       }
+    }
+  },
+  "companyExpenses": {
+    "subtitle": "Nhập chi phí doanh nghiệp theo nhóm và kỳ — nguồn của “Cơ cấu chi phí” ở Tổng quan điều hành.",
+    "createButton": "Thêm khoản chi phí",
+    "createTitle": "Thêm khoản chi phí",
+    "createDescription": "Mỗi nhóm chi phí chỉ có một khoản cho mỗi kỳ.",
+    "editTitle": "Chỉnh sửa khoản chi phí",
+    "createdSuccess": "Đã thêm khoản chi phí.",
+    "updatedSuccess": "Đã cập nhật khoản chi phí.",
+    "deletedSuccess": "Đã xoá khoản chi phí.",
+    "deleteTitle": "Xoá chi phí “{category}” — {period}?",
+    "deleteDescription": "Số liệu này sẽ không còn được tính vào Cơ cấu chi phí. Thao tác không thể hoàn tác.",
+    "notEntered": "Chưa nhập",
+    "summaryTitle": "Cơ cấu chi phí",
+    "noSummary": "Chưa có số liệu cho kỳ đã chọn.",
+    "totalLabel": "Tổng chi phí",
+    "yearOption": "Năm {year}",
+    "monthOption": "Tháng {month}",
+    "filters": {
+      "year": "Năm",
+      "allYears": "Tất cả các năm",
+      "category": "Nhóm chi phí",
+      "allCategories": "Tất cả nhóm"
+    },
+    "periodLabel": {
+      "MONTH": "Tháng {month}/{year}",
+      "YEAR": "Năm {year}"
+    },
+    "periodType": {
+      "MONTH": "Theo tháng",
+      "YEAR": "Chỉ ghi nhận theo năm"
+    },
+    "category": {
+      "PERSONNEL": "Nhân sự",
+      "INFRASTRUCTURE_CLOUD": "Hạ tầng & Cloud",
+      "EQUIPMENT_IOT": "Thiết bị & IoT",
+      "OPERATIONS": "Vận hành",
+      "OTHER": "Khác"
+    },
+    "fields": {
+      "periodType": "Kỳ ghi nhận",
+      "year": "Năm",
+      "month": "Tháng",
+      "category": "Nhóm chi phí",
+      "amount": "Số tiền (đồng)",
+      "notes": "Ghi chú"
+    },
+    "hints": {
+      "amount": "Để trống nếu chưa nhập. Nhập 0 để xác nhận kỳ này không phát sinh chi phí."
+    },
+    "placeholders": {
+      "notes": "Nội dung khoản chi (bắt buộc với nhóm “Khác” có số tiền)."
     }
   }
 }

@@ -13,9 +13,11 @@ interface StructureDonutCardProps {
   /** Màu từng phần theo thứ tự (token). */
   colors: readonly string[];
   className?: string;
+  /** Mặc định là dữ liệu mẫu; chỉ tắt khi số liệu lấy từ BE thật. */
+  mock?: boolean;
 }
 
-/** MOCK: cơ cấu doanh thu / chi phí theo hạng mục chưa có trên BE. Vòng ở trên, chú giải "nhãn — giá trị (%)" bên dưới. */
+/** Cơ cấu doanh thu / chi phí theo hạng mục (doanh thu: mock; chi phí: thật khi có khoản nhập). Vòng ở trên, chú giải bên dưới. */
 export const StructureDonutCard = ({
   title,
   centerLabel,
@@ -23,11 +25,12 @@ export const StructureDonutCard = ({
   items,
   colors,
   className,
+  mock = true,
 }: StructureDonutCardProps) => {
   const total = items.reduce((sum, item) => sum + item.valueBillion, 0);
 
   return (
-    <SectionCard mock titleIcon={titleIcon} title={title} className={className}>
+    <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
       <div className="flex flex-col items-center gap-4">
         <DonutChart
           size={160}

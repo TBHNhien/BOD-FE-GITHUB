@@ -40,6 +40,9 @@ export const PATHS = {
   INDUSTRIES: {
     ROOT: "/industries",
   },
+  COMPANY_EXPENSES: {
+    ROOT: "/company-expenses",
+  },
   ROLES: {
     ROOT: "/roles",
     CREATE: "/roles/create",

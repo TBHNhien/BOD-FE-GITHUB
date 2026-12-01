@@ -1,7 +1,14 @@
 import { MENU_POLICY_KEYS, menuPolicies, type PolicyCode } from "@/shared/config/policies";
 import { PATHS } from "@/shared/config/paths";
+import {
+  SETTINGS_GROUPS,
+  type SettingsGroupLabelKey,
+  type SettingsTab,
+} from "@/shared/config/settings-groups";
 
 export type NavLabelKey =
+  | SettingsGroupLabelKey
+  | "companyExpenses"
   | "overview"
   | "projects"
   | "projectBase"
@@ -46,6 +53,8 @@ export interface NavigationChild {
   key: string;
   href: string;
   labelKey: NavLabelKey;
+  /** Menu con gom nhiều màn (Cấu hình hệ thống): hiện khi có quyền xem ≥1 màn, link tới màn đầu có quyền. */
+  tabs?: readonly SettingsTab[];
 }
 
 /**
@@ -118,36 +127,48 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.ROLES.ROOT,
     labelKey: "settings",
     iconName: "settings",
-    policies: [
-      "Project.ReadAll",
-      "Role.ReadAll",
-      "User.ReadAll",
-      "Industry.ReadAll",
-      "AuditLog.ReadAll",
-    ],
-    matchPrefixes: [
-      PATHS.PROJECTS.ROOT,
-      PATHS.ROLES.ROOT,
-      PATHS.USERS.ROOT,
-      PATHS.INDUSTRIES.ROOT,
-      PATHS.AUDITS.ROOT,
-    ],
+    policies: SETTINGS_GROUPS.flatMap((group) => group.tabs.map((tab) => tab.policy)),
+    matchPrefixes: SETTINGS_GROUPS.flatMap((group) => group.tabs.map((tab) => tab.href)),
+    children: SETTINGS_GROUPS.map((group) => ({
+      key: group.key,
+      href: group.tabs[0].href,
+      labelKey: group.labelKey,
+      tabs: group.tabs,
+    })),
   },
 ];
 
-/** Href thực tế khi click menu — settings mở tab đầu tiên mà tài khoản có quyền xem danh sách. */
+const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>
+  tabs.find((tab) => can(tab.policy));
+
+/** Href thực tế khi click menu — settings mở màn đầu tiên mà tài khoản có quyền xem danh sách. */
 export const resolveNavHref = (
   item: NavigationItem,
   can: (policy: PolicyCode) => boolean,
 ): string => {
   if (item.key !== "settings") return item.href;
-  if (can("Project.ReadAll")) return PATHS.PROJECTS.ROOT;
-  if (can("Role.ReadAll")) return PATHS.ROLES.ROOT;
-  if (can("User.ReadAll")) return PATHS.USERS.ROOT;
-  if (can("Industry.ReadAll")) return PATHS.INDUSTRIES.ROOT;
-  if (can("AuditLog.ReadAll")) return PATHS.AUDITS.ROOT;
-  return item.href;
+  const tab = firstAllowedTab(
+    (item.children ?? []).flatMap((child) => child.tabs ?? []),
+    can,
+  );
+  return tab?.href ?? item.href;
 };
+
+/** Menu con chỉ hiện khi có quyền (menu con thường không khai báo `tabs` → luôn hiện). */
+export const isNavChildVisible = (
+  child: NavigationChild,
+  can: (policy: PolicyCode) => boolean,
+): boolean => !child.tabs || child.tabs.some((tab) => can(tab.policy));
+
+export const resolveNavChildHref = (
+  child: NavigationChild,
+  can: (policy: PolicyCode) => boolean,
+): string => (child.tabs ? (firstAllowedTab(child.tabs, can)?.href ?? child.href) : child.href);
+
+export const isNavChildActive = (child: NavigationChild, pathname: string): boolean =>
+  child.tabs
+    ? child.tabs.some((tab) => pathname === tab.href || pathname.startsWith(`${tab.href}/`))
+    : pathname === child.href;
 
 export const isNavItemActive = (item: NavigationItem, pathname: string): boolean => {
   const prefixes = item.matchPrefixes ?? [item.href];

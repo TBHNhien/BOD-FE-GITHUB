@@ -3,6 +3,12 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { ChartPie, ReceiptText } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  companyExpenseQueries,
+  EXPENSE_CATEGORY_COLORS,
+  toAmountNumber,
+} from "@/features/company-expenses";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
 import { BusinessByFieldCard } from "../components/executive/BusinessByFieldCard";
@@ -41,6 +47,28 @@ export const DashboardView = () => {
     queries: [dashboardQueries.overview(filterParams), dashboardQueries.portfolio(filterParams)],
   });
   const extraQuery = useQuery(executiveExtraQuery());
+
+  // Cơ cấu chi phí: lấy từ khoản chi phí doanh nghiệp đã nhập (6.3); chưa có số liệu → giữ dữ liệu mẫu.
+  const tExpense = useTranslations("companyExpenses");
+  const { can } = usePermissions();
+  const expenseSummary = useQuery({
+    ...companyExpenseQueries.summary(
+      params.period === "quarter"
+        ? { year: params.year, quarter: params.quarter }
+        : { year: params.year },
+    ),
+    enabled: can("CompanyExpense.ReadAll"),
+  });
+  const realCost = expenseSummary.data;
+  const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
+  const costItems = hasRealCost
+    ? realCost!.byCategory.map((c) => ({
+        key: c.category,
+        label: tExpense(`category.${c.category}`),
+        valueBillion: toAmountNumber(c.totals.totalAmount) / 1e9,
+        percent: c.sharePercent ?? 0,
+      }))
+    : undefined;
 
   const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || extraQuery.isLoading;
   const error = overviewQuery.error ?? portfolioQuery.error ?? extraQuery.error;
@@ -112,8 +140,13 @@ export const DashboardView = () => {
               titleIcon={ReceiptText}
               title={t("costStructure.title")}
               centerLabel={t("costStructure.center")}
-              items={extra!.costStructure}
-              colors={COST_COLORS}
+              items={costItems ?? extra!.costStructure}
+              colors={
+                realCost && costItems
+                  ? realCost.byCategory.map((c) => EXPENSE_CATEGORY_COLORS[c.category])
+                  : COST_COLORS
+              }
+              mock={!costItems}
             />
             <BusinessByFieldCard
               overview={overview!}
