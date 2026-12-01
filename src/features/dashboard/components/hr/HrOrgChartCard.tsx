@@ -5,6 +5,8 @@ import {
   Landmark,
   Network,
   PackageOpen,
+  UserCog,
+  UserRound,
   ReceiptText,
   Users,
   Workflow,
@@ -46,19 +48,24 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
   return (
     <SectionCard
       mock
+      titleIcon={Network}
       title={t("orgChart.title")}
       subtitle={t("orgChart.subtitle")}
       className={className}
     >
       <div className="overflow-x-auto pb-1">
         <div className="mx-auto flex min-w-150 flex-col items-center">
-          <span className="border-warning/60 bg-warning-soft text-foreground rounded-xl border px-6 py-1.5 text-sm font-bold">
+          <span className="border-warning/60 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
+            <UserCog aria-hidden className="text-success size-4" />
             {t("orgChart.bod")}
           </span>
           <DownLink />
-          <span className="border-success/50 bg-success-soft text-foreground rounded-xl border px-6 py-1.5 text-center text-sm leading-tight font-semibold">
-            {t("orgChart.ceo")}
-            <span className="text-muted-foreground block text-xs font-medium">(1)</span>
+          <span className="border-success/50 bg-success-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm leading-tight font-semibold">
+            <UserRound aria-hidden className="text-success size-4" />
+            <span className="text-center">
+              {t("orgChart.ceo")}
+              <span className="text-muted-foreground block text-xs font-medium">(1)</span>
+            </span>
           </span>
           <span className="bg-success/60 h-3 w-px" aria-hidden />
 

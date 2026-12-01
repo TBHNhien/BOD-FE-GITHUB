@@ -12,12 +12,9 @@ import {
   Package,
   ScrollText,
   Settings,
-  ShieldAlert,
   ShieldCheck,
-  Target,
   TrendingUp,
   Users,
-  Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -47,11 +44,8 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
 
 const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   executive: LayoutDashboard,
-  strategy: Target,
-  operations: Wallet,
   hr: Users,
   general: Layers,
-  risk: ShieldAlert,
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {

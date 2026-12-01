@@ -1,55 +1,80 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { CalendarDays, ChartPie } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DashboardSkeleton, ErrorState, Page } from "@/shared/components";
-import { HrFilterRow } from "../components/hr/HrFilterRow";
-import { HrAlertsCard, HrInsightsCard } from "../components/hr/HrAlertsCard";
+import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
+import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard } from "../components/hr/HrDonutCard";
-import {
-  HrKeyPeopleList,
-  HrOpeningsList,
-  HrProjectStaffingList,
-} from "../components/hr/HrItemLists";
+import { HrHighlightsCard } from "../components/hr/HrHighlightsCard";
+import { HrHiresLeaversCard } from "../components/hr/HrHiresLeaversCard";
 import { HrKpiStrip } from "../components/hr/HrKpiStrip";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
-import { HR_SECTION_IDS, HrSectionTabs } from "../components/hr/HrSectionTabs";
-import { HrSkillsCard } from "../components/hr/HrSkillsCard";
 import { HrTurnoverCard } from "../components/hr/HrTurnoverCard";
 import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import { hrQueries } from "../queries/hr.queries";
+import { shiftQuarter } from "../utils/dashboard-period.utils";
 
+/** 1.4 Báo cáo Nhân sự & Org Chart (ảnh 4-TQ-ref, 01/12/2026) — toàn bộ là dữ liệu mẫu, BE chưa có module nhân sự. */
 export const HrView = () => {
   const t = useTranslations("overview.hr");
+  const tFilters = useTranslations("overview.executive.filters");
+  const tPeriod = useTranslations("dashboard");
   const tDept = useTranslations("overview.hr.departments");
-  const tActivity = useTranslations("overview.hr.activities");
-  const tLevel = useTranslations("overview.hr.levels");
   const tTenure = useTranslations("overview.hr.tenures");
-  const { filterParams } = useDashboardSearchParams();
+  const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
+    useDashboardSearchParams();
   const query = useQuery(hrQueries.detail(filterParams));
   const data = query.data;
 
+  // "So với": kỳ liền trước của kỳ đang chọn.
+  const previous =
+    params.period === "quarter"
+      ? shiftQuarter({ year: params.year, quarter: params.quarter }, -1)
+      : { year: params.year - 1, quarter: 4 };
+  const compareLabel =
+    params.period === "quarter"
+      ? tPeriod("quarterLabel", { quarter: previous.quarter, year: previous.year })
+      : tPeriod("yearLabel", { year: previous.year });
+
   return (
-    <Page title={t("title")} subtitle={t("subtitle")}>
-      <HrFilterRow data={data} />
+    <Page
+      title={t("title")}
+      subtitle={t("subtitle")}
+      actions={
+        <div className="flex flex-wrap items-center gap-3">
+          <DashboardPeriodFilter
+            variant="pill"
+            hideLabel
+            params={params}
+            canStepNext={canStepNext}
+            onPeriodChange={setPeriod}
+            onStep={stepPeriod}
+            onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
+            onSelectYear={(year) => void setParams({ year })}
+            onGoCurrent={goToCurrent}
+          />
+          <FilterPillSelect
+            label={tFilters("compare")}
+            value="previous"
+            options={[{ value: "previous", label: compareLabel }]}
+          />
+        </div>
+      }
+    >
       {query.isLoading && <DashboardSkeleton />}
       {!query.isLoading && Boolean(query.error) && (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(data) && (
-        <div className="space-y-7">
-          <div id={HR_SECTION_IDS.overview} className="scroll-mt-24 space-y-5">
-            <HrSectionTabs />
-            <HrKpiStrip kpis={data!.kpis} />
-          </div>
+        <div className="space-y-5">
+          <HrKpiStrip kpis={data!.kpis} />
 
-          <div
-            id={HR_SECTION_IDS.orgChart}
-            className="grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            <HrOrgChartCard departments={data!.departments} className="lg:col-span-8" />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1.4fr_1.1fr]">
+            <HrTurnoverCard monthly={data!.monthly} className="md:col-span-2 xl:col-span-1" />
+            <HrHiresLeaversCard data={data!.hiresLeavers} />
             <HrDonutCard
-              className="lg:col-span-4"
+              titleIcon={ChartPie}
               sortDesc
               title={t("structure.title")}
               subtitle={t("structure.subtitle")}
@@ -57,45 +82,8 @@ export const HrView = () => {
               ariaLabel={t("structure.aria")}
               rows={data!.departments.map((row) => ({ ...row, label: tDept(row.code) }))}
             />
-          </div>
-
-          <div
-            id={HR_SECTION_IDS.allocation}
-            className="grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-12"
-          >
             <HrDonutCard
-              className="lg:col-span-5"
-              title={t("activities.title")}
-              subtitle={t("activities.subtitle")}
-              centerLabel={t("structure.center")}
-              ariaLabel={t("activities.aria")}
-              rows={data!.activities.map((row) => ({ ...row, label: tActivity(row.code) }))}
-            />
-            <HrProjectStaffingList items={data!.projectStaffing} className="lg:col-span-7" />
-          </div>
-
-          <div
-            id={HR_SECTION_IDS.trend}
-            className="grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            <HrTurnoverCard monthly={data!.monthly} className="lg:col-span-8" />
-            <HrSkillsCard skills={data!.skills} className="lg:col-span-4" />
-          </div>
-
-          <div
-            id={HR_SECTION_IDS.skills}
-            className="grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            <HrDonutCard
-              className="lg:col-span-7"
-              title={t("levels.title")}
-              subtitle={t("levels.subtitle")}
-              centerLabel={t("structure.center")}
-              ariaLabel={t("levels.aria")}
-              rows={data!.levels.map((row) => ({ ...row, label: tLevel(row.code) }))}
-            />
-            <HrDonutCard
-              className="lg:col-span-5"
+              titleIcon={CalendarDays}
               title={t("tenures.title")}
               subtitle={t("tenures.subtitle")}
               centerLabel={t("structure.center")}
@@ -104,17 +92,9 @@ export const HrView = () => {
             />
           </div>
 
-          <div
-            id={HR_SECTION_IDS.hiring}
-            className="grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-2"
-          >
-            <HrOpeningsList items={data!.openings} />
-            <HrKeyPeopleList items={data!.keyPeople} />
-          </div>
-
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <HrAlertsCard alerts={data!.alerts} className="lg:col-span-7" />
-            <HrInsightsCard insights={data!.insights} className="lg:col-span-5" />
+            <HrOrgChartCard departments={data!.departments} className="lg:col-span-7" />
+            <HrHighlightsCard data={data!.highlights} className="lg:col-span-5" />
           </div>
         </div>
       )}

@@ -1,128 +1,47 @@
 import type { GeneralMockData } from "@/features/dashboard";
 
-/** Dữ liệu mẫu màn 1.5: chỉ phần khách hàng/CRM mà BE chưa có (dự án, SaaS, đối tác dùng API thật). */
+const MONTHS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"];
+const PROJECT = [0.2, 0.22, 0.28, 0.32, 0.38, 0.45, 0.5, 0.55, 0.62, 0.7, 0.78, 0.95];
+const SAAS = [0.1, 0.12, 0.15, 0.18, 0.22, 0.25, 0.3, 0.35, 0.42, 0.5, 0.6, 0.7];
+const OTHER = [0.05, 0.06, 0.08, 0.1, 0.12, 0.15, 0.18, 0.2, 0.22, 0.25, 0.28, 0.4];
+
+const cumulative = PROJECT.reduce<number[]>((acc, p, i) => {
+  const prev = acc[i - 1] ?? 0;
+  return [...acc, Math.round((prev + p + SAAS[i] + OTHER[i]) * 100) / 100];
+}, []);
+
+/** MOCK 1.5 — số liệu mẫu theo ảnh thiết kế mới (5-TQ-ref); BE chưa có (xem `BE-data-gap-phan-he-1-tong-quan.md`). */
 export const GENERAL_MOCK = {
-  customers: { value: 56, delta: 8 },
-  retentionPercent: { value: 97.8, delta: 1.8 },
-  satisfactionScore: { value: 4.6, delta: 0.2 },
-  trend: [
-    { label: "T1", customers: 28, newProjects: 1, saasRevenueBillion: 1.6 },
-    { label: "T2", customers: 31, newProjects: 1, saasRevenueBillion: 1.9 },
-    { label: "T3", customers: 33, newProjects: 2, saasRevenueBillion: 2.2 },
-    { label: "T4", customers: 35, newProjects: 1, saasRevenueBillion: 2.5 },
-    { label: "T5", customers: 38, newProjects: 2, saasRevenueBillion: 2.9 },
-    { label: "T6", customers: 40, newProjects: 1, saasRevenueBillion: 3.2 },
-    { label: "T7", customers: 43, newProjects: 2, saasRevenueBillion: 3.6 },
-    { label: "T8", customers: 46, newProjects: 1, saasRevenueBillion: 3.9 },
-    { label: "T9", customers: 48, newProjects: 2, saasRevenueBillion: 4.2 },
-    { label: "T10", customers: 51, newProjects: 1, saasRevenueBillion: 4.6 },
-    { label: "T11", customers: 53, newProjects: 2, saasRevenueBillion: 4.9 },
-    { label: "T12", customers: 56, newProjects: 1, saasRevenueBillion: 5.2 },
-  ],
+  customers: { value: 210, deltaPercent: 17.3 },
+  recurringRevenue: { percent: 29, deltaPoints: 4.8 },
+  monthly: {
+    labels: MONTHS,
+    projectBillion: PROJECT,
+    saasBillion: SAAS,
+    otherBillion: OTHER,
+    cumulativeBillion: cumulative,
+  },
   revenueMix: [
-    { code: "saas", amount: 5_200_000_000 },
-    { code: "project", amount: 6_000_000_000 },
-    { code: "service", amount: 1_600_000_000 },
+    { code: "project", amountBillion: 5.83 },
+    { code: "saas", amountBillion: 3.67 },
+    { code: "other", amountBillion: 3.18 },
   ],
-  segments: [
-    { code: "enterprise", count: 18 },
-    { code: "sme", count: 24 },
-    { code: "public", count: 8 },
-    { code: "startup", count: 6 },
+  contractMix: [
+    { code: "project", amountBillion: 10.148 },
+    { code: "saas", amountBillion: 5.535 },
+    { code: "other", amountBillion: 2.767 },
   ],
-  lifecycle: [
-    { code: "lead", count: 136 },
-    { code: "opty", count: 42 },
-    { code: "customer", count: 56 },
-    { code: "active", count: 54 },
-    { code: "expanding", count: 36 },
+  fieldGrowth: [
+    { code: "agri", amountBillion: 4.86 },
+    { code: "manufacturing", amountBillion: 2.53 },
+    { code: "commerce", amountBillion: 2.12 },
+    { code: "government", amountBillion: 1.82 },
+    { code: "otherField", amountBillion: 1.35 },
   ],
-  conversionRates: { leadToOpty: 30.9, optyToCustomer: 57.1, retention: 97.8, expansion: 66.7 },
-  regions: [
-    { code: "north", count: 20 },
-    { code: "central", count: 10 },
-    { code: "south", count: 24 },
-    { code: "abroad", count: 2 },
-  ],
-  activities: [
-    {
-      id: 1,
-      kind: "contract",
-      title: "Ký hợp đồng triển khai CRM – Quốc Việt",
-      detail: "Giá trị 1,5 tỷ | Phụ trách: Sales Team A",
-      occurredAt: "2026-11-30T03:24:00Z",
-    },
-    {
-      id: 2,
-      kind: "release",
-      title: "Ra mắt phiên bản CDP v2.3",
-      detail: "Bổ sung AI phân khúc khách hàng",
-      occurredAt: "2026-11-30T02:15:00Z",
-    },
-    {
-      id: 3,
-      kind: "customer",
-      title: "Thêm mới 2 khách hàng: Bạc Liêu Food, Minh Phát",
-      detail: "Nguồn: Website | Phụ trách: Sales Team B",
-      occurredAt: "2026-11-29T09:40:00Z",
-    },
-    {
-      id: 4,
-      kind: "renewal",
-      title: "Gia hạn SaaS – DAT Group",
-      detail: "Gói Enterprise | +12 tháng | Giá trị 2,2 tỷ",
-      occurredAt: "2026-11-29T07:20:00Z",
-    },
-    {
-      id: 5,
-      kind: "project",
-      title: "Khởi động dự án: E-Commerce & POS",
-      detail: "Giá trị 1,9 tỷ | PM: Nguyễn Minh Đức",
-      occurredAt: "2026-11-29T04:05:00Z",
-    },
-  ],
-  alerts: [
-    {
-      id: 1,
-      severity: "high",
-      tag: "project",
-      title: "Dự án AIDC – Chậm tiến độ so với kế hoạch 10%",
-      detail: "Rủi ro trễ nghiệm thu (dự kiến 15/01/2027)",
-    },
-    {
-      id: 2,
-      severity: "high",
-      tag: "customer",
-      title: "Khách hàng SaigonGreenTech – Chậm thanh toán",
-      detail: "Công nợ: 0,8 tỷ (quá hạn 15 ngày)",
-    },
-    {
-      id: 3,
-      severity: "medium",
-      tag: "saas",
-      title: "2 khách hàng có nguy cơ rời bỏ",
-      detail: "Tỷ lệ sử dụng dưới 30% trong 2 tháng liên tiếp",
-    },
-    {
-      id: 4,
-      severity: "medium",
-      tag: "project",
-      title: "Biên lợi nhuận dự án Thủy sản – AI QC giảm",
-      detail: "Từ 22% xuống 19% (do phát sinh phạm vi)",
-    },
-    {
-      id: 5,
-      severity: "info",
-      tag: "saas",
-      title: "MRR SaaS có thể không đạt kế hoạch Q4",
-      detail: "Dự báo 5,2 tỷ / Kế hoạch 5,5 tỷ (đạt 94,5%)",
-    },
-    {
-      id: 6,
-      severity: "info",
-      tag: "opportunity",
-      title: "Chưa có kế hoạch follow-up 5 Opty lớn",
-      detail: "Tổng giá trị: 3,6 tỷ | Quá 7 ngày",
-    },
-  ],
+  efficiency: {
+    customerGrowthPercent: 17.3,
+    renewalRatePercent: 92,
+    leadConversionPercent: 27.8,
+    avgRevenuePerCustomerMillion: 60.4,
+  },
 } satisfies GeneralMockData;

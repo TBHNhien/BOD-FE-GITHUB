@@ -28,12 +28,27 @@
   },
   "kpi": {
     "headcount": "Total headcount",
+    "hires": "New hires (YTD)",
+    "leavers": "Leavers (YTD)",
+    "attritionRate": "Attrition rate",
+    "coreStaff": "Core team (≥ 2 years)",
+    "productivity": "Productivity (revenue/employee)"
+  },
+  "hiresLeavers": {
+    "title": "Hiring & Attrition",
     "hires": "New hires",
     "leavers": "Leavers",
-    "fillRate": "Fill rate",
-    "cost": "People cost",
-    "workDays": "Working days",
-    "engagement": "Engagement"
+    "previous": "Previous",
+    "current": "Current"
+  },
+  "highlights": {
+    "title": "Key people metrics",
+    "hiring": "Hiring: {actual} / Plan {plan}",
+    "training": "Training & Development",
+    "hours": "{value} hours",
+    "mandatory": "Mandatory training completion",
+    "enps": "Employee engagement (eNPS)",
+    "points": "+{value} pts"
   },
   "delta": {
     "points": "{value} pts",
@@ -65,7 +80,7 @@
     "ceo": "CEO"
   },
   "structure": {
-    "title": "Workforce structure",
+    "title": "Headcount by department",
     "subtitle": "By department",
     "center": "People",
     "aria": "Donut chart of headcount by department"
@@ -88,9 +103,10 @@
     "statusPlanned": "Preparing"
   },
   "turnover": {
-    "title": "Workforce movement (12 months)",
+    "title": "Workforce movement by month",
     "subtitle": "Headcount, hires, leavers and attrition rate",
     "headcount": "Headcount",
+    "opening": "Opening headcount",
     "hires": "New hires",
     "leavers": "Leavers",
     "attrition": "Attrition rate (%)",

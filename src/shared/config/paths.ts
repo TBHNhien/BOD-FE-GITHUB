@@ -2,11 +2,8 @@ export const PATHS = {
   HOME: "/",
   OVERVIEW: {
     EXECUTIVE: "/",
-    STRATEGY: "/overview/strategy",
-    OPERATIONS: "/overview/operations",
     HR: "/overview/hr",
     GENERAL: "/overview/general",
-    RISK: "/overview/risk",
   },
   AUTH: {
     LOGIN: "/login",

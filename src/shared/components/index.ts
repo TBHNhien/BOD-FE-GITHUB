@@ -106,8 +106,6 @@ export { toast } from "./feedback/toast";
 
 export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";
-export { FunnelChart, type FunnelStage } from "./charts/FunnelChart";
 export { ProgressBar, type ProgressTone } from "./charts/ProgressBar";
-export { HeatMatrix } from "./charts/HeatMatrix";
 export { SectionCard } from "./data-display/SectionCard";
 export { KpiTile } from "./data-display/KpiTile";
