@@ -1445,206 +1445,6 @@
       "disable": "Khoá"
     }
   },
-  "crmDemo": {
-    "breadcrumbRoot": "Đối tác & Khách hàng",
-    "subNav": {
-      "label": "Điều hướng Đối tác & Khách hàng",
-      "overview": "Tổng quan",
-      "leads": "Khách hàng tiềm năng",
-      "opportunities": "Cơ hội kinh doanh",
-      "customers": "Danh mục khách hàng",
-      "partners": "Đối tác"
-    },
-    "flow": {
-      "lead": "Tiềm năng",
-      "optyShort": "Cơ hội",
-      "customer": "Khách hàng"
-    },
-    "overview": {
-      "title": "Đối tác & Khách hàng",
-      "subtitle": "Tổng quan phễu chuyển đổi, cơ hội kinh doanh và danh mục khách hàng dành cho Ban Điều Hành.",
-      "kpiLabel": "Chỉ số điều hành Đối tác & Khách hàng",
-      "periodLabel": "Quý 4/2026",
-      "allSectors": "Tất cả ngành",
-      "exportReport": "Xuất báo cáo",
-      "filterPeriodToast": "Đang hiển thị dữ liệu kỳ Quý 4/2026 (dữ liệu mẫu).",
-      "filterSectorToast": "Đang hiển thị tất cả ngành (dữ liệu mẫu).",
-      "exportToast": "Đã chuẩn bị bản xuất báo cáo Ban Điều Hành (dữ liệu mẫu).",
-      "kpi": {
-        "totalLeads": "Khách hàng tiềm năng",
-        "leadToOpty": "Chuyển sang cơ hội: {rate}%",
-        "opportunities": "Cơ hội kinh doanh",
-        "optyToCustomer": "Chốt thành khách hàng: {rate}%",
-        "customers": "Khách hàng hiện hữu",
-        "newCustomers": "+{count} khách mới",
-        "pipelineValue": "Giá trị cơ hội dự kiến",
-        "avgProbability": "Xác suất chốt TB: {value}%",
-        "annualRevenue": "Doanh thu năm",
-        "fromCustomers": "Từ {count} khách hàng"
-      },
-      "funnel": {
-        "title": "Phễu chuyển đổi khách hàng",
-        "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
-      },
-      "pipeline": {
-        "title": "Cơ hội theo giai đoạn bán hàng",
-        "open": "Xem tất cả cơ hội",
-        "note": "Độ dài từng đoạn tương ứng với tỷ trọng giá trị của giai đoạn."
-      },
-      "priorityLeads": {
-        "title": "Khách hàng tiềm năng ưu tiên",
-        "viewAll": "Xem toàn bộ"
-      },
-      "leadPreview": {
-        "title": "Thông tin nhanh — {company}",
-        "openDetail": "Xem chi tiết"
-      },
-      "portfolio": {
-        "title": "Danh mục khách hàng",
-        "total": "Tổng khách hàng",
-        "new": "Khách hàng mới",
-        "summary": "Hồ sơ khách hàng gồm: Hợp đồng · Dự án · Dịch vụ SaaS · Doanh thu · Hỗ trợ · Bán thêm",
-        "open": "Mở danh mục khách hàng"
-      }
-    },
-    "leads": {
-      "title": "Danh sách Lead",
-      "subtitle": "Theo dõi đầu mối tiềm năng, nhu cầu và mức độ ưu tiên chuyển đổi sang cơ hội.",
-      "filterBySector": "Lọc theo ngành",
-      "createAction": "Thêm Lead",
-      "createToast": "Form tạo mới Lead sẽ nối sau khi có API CRM.",
-      "kpi": {
-        "highPriority": "Mức độ Cao",
-        "convertedToOpty": "Chuyển thành Opty"
-      },
-      "priority": {
-        "high": "Cao",
-        "medium": "Trung bình"
-      }
-    },
-    "leadDetail": {
-      "pageTitle": "Chi tiết Lead – {company}",
-      "backToList": "Quay lại danh sách",
-      "convertToOpty": "Chuyển thành Opty",
-      "convertedToast": "Đã đánh dấu chuyển {company} thành cơ hội (demo).",
-      "infoTitle": "Thông tin Lead",
-      "aiTitle": "AI đề xuất giải pháp",
-      "generateProposal": "Tạo Proposal (PDF)",
-      "proposalToast": "Đã khởi tạo bản Proposal PDF cho {company} (demo).",
-      "activityTitle": "Lịch sử tương tác"
-    },
-    "pipeline": {
-      "title": "Opportunity Pipeline",
-      "subtitle": "Theo dõi số lượng và giá trị cơ hội qua từng giai đoạn bán hàng.",
-      "createAction": "Thêm cơ hội",
-      "createToast": "Form thêm cơ hội mới sẽ nối sau khi có API CRM.",
-      "kpi": {
-        "totalOpportunities": "Tổng cơ hội",
-        "avgProbability": "Xác suất trung bình"
-      },
-      "dealsCount": "{count} cơ hội",
-      "probabilityLabel": "Xác suất {value}%"
-    },
-    "stages": {
-      "discover": "Đánh giá nhu cầu",
-      "evaluate": "Gửi đề xuất",
-      "propose": "Đàm phán",
-      "negotiate": "Ký hợp đồng",
-      "contract": "Ký hợp đồng"
-    },
-    "workflow": {
-      "title": "Quy trình cơ hội",
-      "hint": "Chọn trực tiếp một bước để xem hiệu ứng chuyển trạng thái.",
-      "qualify": "Đánh giá nhu cầu",
-      "proposal": "Gửi đề xuất",
-      "negotiate": "Đàm phán",
-      "contract": "Ký hợp đồng",
-      "statusDone": "Hoàn thành",
-      "statusCurrent": "Đang thực hiện",
-      "statusUpcoming": "Chưa thực hiện"
-    },
-    "opportunityDetail": {
-      "pageTitle": "Chi tiết cơ hội — {company}",
-      "backToPipeline": "Quay lại danh sách cơ hội",
-      "backStage": "Lùi bước",
-      "advanceTo": "Chuyển sang {stage}",
-      "advancedToast": "Đã chuyển quy trình cơ hội sang bước {stage}.",
-      "proposalTitle": "Hồ sơ đề xuất",
-      "todoTitle": "Việc cần làm"
-    },
-    "opportunity": {
-      "probability": "{value}%"
-    },
-    "customers": {
-      "title": "Danh mục khách hàng",
-      "subtitle": "Tổng hợp khách hàng, doanh thu năm, giải pháp đang sử dụng và trạng thái khai thác.",
-      "filterByIndustry": "Lọc theo ngành",
-      "exportAction": "Xuất danh sách",
-      "exportToast": "Đã xuất danh mục khách hàng (demo).",
-      "kpi": {
-        "total": "Tổng khách hàng",
-        "revenue": "Doanh thu năm",
-        "new": "Khách hàng mới"
-      },
-      "newValue": "+{count}",
-      "usingLabel": "Đang dùng",
-      "usingValue": "{projects} dự án · {saas}",
-      "status": {
-        "active": "Đang vận hành",
-        "expanding": "Đang mở rộng"
-      }
-    },
-    "customer360": {
-      "title": "Hồ sơ khách hàng",
-      "backToPortfolio": "Quay lại danh mục",
-      "proposeCrossSell": "Đề xuất bán thêm",
-      "crossSellToast": "Đã tạo đề xuất cross-sell cho {company} (demo).",
-      "label": "Khách hàng",
-      "singleRecordNote": "Một khách hàng – một hồ sơ duy nhất, truy xuất đến chứng từ và người phụ trách.",
-      "viewDetail": "Xem chi tiết",
-      "tiles": {
-        "contracts": "Hợp đồng",
-        "projects": "Dự án",
-        "saas": "SaaS",
-        "revenue": "Doanh thu",
-        "support": "Hỗ trợ",
-        "crossSell": "Bán thêm"
-      },
-      "captions": {
-        "contracts": "Hợp đồng đang hiệu lực",
-        "projects": "Dự án đang triển khai",
-        "saas": "Sản phẩm đang dùng",
-        "revenue": "Doanh thu lũy kế",
-        "support": "Yêu cầu đang mở",
-        "crossSell": "Cơ hội cross-sell"
-      },
-      "details": {
-        "contracts": "{count} hợp đồng đang hiệu lực",
-        "projects": "{count} dự án đang triển khai",
-        "support": "{count} yêu cầu hỗ trợ đang xử lý"
-      }
-    },
-    "fields": {
-      "source": "Nguồn",
-      "need": "Nhu cầu",
-      "sector": "Lĩnh vực",
-      "priority": "Mức độ",
-      "owner": "Người phụ trách",
-      "recommendedProducts": "Sản phẩm đề xuất",
-      "products": "Sản phẩm",
-      "documents": "Tài liệu",
-      "package": "Gói",
-      "attachments": "Tài liệu đính kèm",
-      "value": "Giá trị",
-      "probability": "Xác suất",
-      "stage": "Giai đoạn"
-    },
-    "notFound": {
-      "title": "Không tìm thấy hồ sơ",
-      "description": "Hồ sơ này không tồn tại trong dữ liệu demo.",
-      "back": "Quay lại danh sách"
-    }
-  },
   "saas": {
     "title": "SaaS Portfolio – Danh mục sản phẩm",
     "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục SaaS & MebiOS.",
@@ -2068,6 +1868,308 @@
     },
     "placeholders": {
       "notes": "Nội dung khoản chi (bắt buộc với nhóm “Khác” có số tiền)."
+    }
+  },
+  "crm": {
+    "breadcrumbRoot": "Đối tác & Khách hàng",
+    "subNav": {
+      "overview": "Tổng quan",
+      "leads": "Khách hàng tiềm năng",
+      "opportunities": "Cơ hội & Pipeline",
+      "customers": "Khách hàng",
+      "partners": "Đối tác"
+    },
+    "common": {
+      "all": "Tất cả",
+      "filter": "Bộ lọc",
+      "filterWithCount": "Bộ lọc ({count})",
+      "openDetail": "Mở chi tiết",
+      "autofill": "Điền mẫu nhanh",
+      "noneOption": "Không chọn",
+      "selfDefaultOption": "Mặc định (tài khoản đang đăng nhập)"
+    },
+    "notFound": {
+      "title": "Không tìm thấy bản ghi",
+      "description": "Dữ liệu bạn yêu cầu không tồn tại hoặc đã bị xóa."
+    },
+    "enums": {
+      "leadSource": {
+        "WEBSITE": "Website",
+        "MANUAL": "Nhập thủ công",
+        "IMPORT": "Import",
+        "OCR": "OCR",
+        "REFERRAL": "Giới thiệu",
+        "EVENT": "Sự kiện",
+        "OTHER": "Khác"
+      },
+      "priority": {
+        "HIGH": "Cao",
+        "MEDIUM": "Trung bình",
+        "LOW": "Thấp"
+      },
+      "leadStatus": {
+        "NEW": "Mới",
+        "CONTACTED": "Đã liên hệ",
+        "QUALIFIED": "Đủ điều kiện",
+        "CONVERTED": "Đã chuyển đổi",
+        "DISQUALIFIED": "Đã loại"
+      },
+      "opportunityType": {
+        "NEW_BUSINESS": "Khách hàng mới",
+        "CROSS_SELL": "Bán chéo",
+        "UPSELL": "Nâng cấp"
+      },
+      "stage": {
+        "DISCOVERY": "Khám phá",
+        "EVALUATION": "Đánh giá",
+        "PROPOSAL": "Đề xuất",
+        "NEGOTIATION": "Đàm phán",
+        "CLOSED_WON": "Đã ký hợp đồng",
+        "CLOSED_LOST": "Thất bại"
+      },
+      "workflowStep": {
+        "QUALIFY": "Đánh giá",
+        "PROPOSAL": "Đề xuất",
+        "NEGOTIATE": "Đàm phán",
+        "CONTRACT": "Hợp đồng"
+      }
+    },
+    "overview": {
+      "title": "Đối tác & Khách hàng",
+      "subtitle": "Tổng quan phễu chuyển đổi, cơ hội kinh doanh và danh mục khách hàng dành cho Ban Điều Hành.",
+      "kpiAria": "Chỉ số điều hành Đối tác & Khách hàng",
+      "filterTitle": "Lọc phễu chuyển đổi",
+      "filters": {
+        "fromDate": "Từ ngày",
+        "toDate": "Đến ngày"
+      },
+      "kpi": {
+        "leads": "Khách hàng tiềm năng",
+        "leadToOpty": "Chuyển sang cơ hội: {rate}%",
+        "opportunities": "Cơ hội kinh doanh",
+        "optyToCustomer": "Chốt thành khách hàng: {rate}%",
+        "customers": "Khách hàng hiện hữu",
+        "newCustomers": "+{count} khách mới",
+        "pipelineValue": "Giá trị cơ hội dự kiến",
+        "weightedPipeline": "Có trọng số: {value}",
+        "wonValue": "Giá trị đã chốt thắng",
+        "wonCount": "{won} thắng · {lost} thua"
+      },
+      "funnel": {
+        "title": "Phễu chuyển đổi khách hàng",
+        "leads": "Tiềm năng",
+        "opportunities": "Cơ hội",
+        "customers": "Khách hàng",
+        "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
+      },
+      "pipeline": {
+        "title": "Cơ hội theo giai đoạn bán hàng",
+        "open": "Xem tất cả cơ hội",
+        "note": "Độ dài từng đoạn tương ứng với tỷ trọng giá trị của giai đoạn."
+      },
+      "priorityLeads": {
+        "title": "Khách hàng tiềm năng ưu tiên",
+        "viewAll": "Xem toàn bộ",
+        "empty": "Chưa có khách hàng tiềm năng ưu tiên cao."
+      },
+      "leadPreview": {
+        "title": "Thông tin nhanh — {company}",
+        "openDetail": "Xem chi tiết"
+      },
+      "portfolio": {
+        "title": "Danh mục khách hàng",
+        "total": "Tổng khách hàng",
+        "new": "Khách hàng mới",
+        "newValue": "+{count}",
+        "summary": "Hồ sơ 360 khách hàng gồm: Dự án · Sản phẩm SaaS · Cơ hội & Cross-sell · Lead liên quan",
+        "open": "Mở danh mục khách hàng"
+      },
+      "conversion": {
+        "title": "Hiệu suất chuyển đổi & Pipeline",
+        "convertedLeads": "Lead đã chuyển thành cơ hội",
+        "openPipeline": "Cơ hội đang mở",
+        "weightedValue": "Pipeline có trọng số",
+        "wonLost": "Kết quả chốt deal"
+      }
+    },
+    "leads": {
+      "title": "Khách hàng tiềm năng",
+      "subtitle": "Tiếp nhận nhu cầu, phân loại độ ưu tiên và chuyển đổi sang cơ hội kinh doanh.",
+      "detailTitle": "Chi tiết khách hàng tiềm năng",
+      "searchPlaceholder": "Tìm theo tên công ty, mã, email, số điện thoại...",
+      "createButton": "Tạo Lead",
+      "createTitle": "Tạo khách hàng tiềm năng mới",
+      "createDescription": "Nhập thông tin doanh nghiệp và nhu cầu ban đầu.",
+      "editTitle": "Cập nhật khách hàng tiềm năng",
+      "filterTitle": "Lọc khách hàng tiềm năng",
+      "emptyTitle": "Chưa có khách hàng tiềm năng",
+      "emptyDescription": "Không tìm thấy Lead nào khớp với điều kiện lọc hiện tại.",
+      "backToList": "Quay lại danh sách Lead",
+      "infoSection": "Thông tin doanh nghiệp & Liên hệ",
+      "needAndNotes": "Nhu cầu & Ghi chú",
+      "linkedOpportunities": "Cơ hội đã chuyển đổi",
+      "noOpportunities": "Lead này chưa được chuyển sang cơ hội kinh doanh nào.",
+      "convertButton": "Chuyển sang Cơ hội",
+      "convertTitle": "Chuyển Lead sang Cơ hội",
+      "convertSubmit": "Xác nhận chuyển đổi",
+      "convertSuccess": "Đã chuyển đổi Lead sang Cơ hội thành công.",
+      "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên không thể chỉnh sửa hoặc xóa.",
+      "createSuccess": "Đã tạo khách hàng tiềm năng thành công.",
+      "updateSuccess": "Đã cập nhật khách hàng tiềm năng.",
+      "deleteTitle": "Xóa khách hàng tiềm năng?",
+      "deleteDescription": "Bạn có chắc muốn xóa Lead \"{name}\"? Thao tác này không thể hoàn tác.",
+      "deleteSuccess": "Đã xóa khách hàng tiềm năng.",
+      "duplicateTitle": "Lead có thể đã tồn tại",
+      "duplicateDescription": "Tên công ty hoặc email này đã có trong hệ thống. Bạn có muốn tiếp tục tạo trùng không?",
+      "duplicateConfirm": "Vẫn tạo mới",
+      "fields": {
+        "code": "Mã",
+        "companyName": "Tên công ty",
+        "contactName": "Người liên hệ",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "source": "Nguồn",
+        "priority": "Độ ưu tiên",
+        "status": "Trạng thái",
+        "industry": "Lĩnh vực",
+        "owner": "Người phụ trách",
+        "partner": "Đối tác liên kết",
+        "needDescription": "Nhu cầu triển khai",
+        "notes": "Ghi chú",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Cập nhật gần nhất"
+      },
+      "kpiAria": "Chỉ số tổng quan Lead",
+      "kpi": {
+        "converted": "Đã chuyển sang cơ hội",
+        "conversionRate": "Tỷ lệ chuyển thành Opty"
+      },
+      "openConvertedOpportunity": "Mở cơ hội đã chuyển đổi"
+    },
+    "opportunities": {
+      "title": "Cơ hội & Pipeline",
+      "subtitle": "Quản trị cơ hội theo 4 giai đoạn mở, kéo thả cập nhật tiến độ và chốt hợp đồng.",
+      "detailTitle": "Chi tiết cơ hội kinh doanh",
+      "searchPlaceholder": "Tìm theo tên cơ hội, mã, khách hàng...",
+      "createButton": "Tạo cơ hội",
+      "createTitle": "Tạo cơ hội kinh doanh mới",
+      "createDescription": "Khởi tạo cơ hội mới trên bảng Pipeline.",
+      "editTitle": "Cập nhật cơ hội kinh doanh",
+      "filterTitle": "Lọc cơ hội kinh doanh",
+      "kpiAria": "Chỉ số Pipeline",
+      "kpi": {
+        "openCount": "Cơ hội đang mở",
+        "totalValue": "Tổng giá trị Pipeline",
+        "weightedValue": "Giá trị kỳ vọng (có trọng số)"
+      },
+      "weightedShort": "Kỳ vọng: {value}",
+      "emptyTitle": "Chưa có cơ hội nào đang mở",
+      "emptyDescription": "Hãy tạo cơ hội mới hoặc chuyển đổi từ Khách hàng tiềm năng.",
+      "backToList": "Quay lại Pipeline",
+      "workflowTitle": "Tiến trình chốt hợp đồng",
+      "quickMoveStage": "Chuyển nhanh giai đoạn",
+      "infoSection": "Thông tin cơ hội",
+      "stageHistoryTitle": "Lịch sử chuyển giai đoạn",
+      "noStageHistory": "Chưa có lịch sử chuyển giai đoạn.",
+      "stageUpdated": "Đã cập nhật giai đoạn cơ hội.",
+      "createSuccess": "Đã tạo cơ hội kinh doanh mới.",
+      "updateSuccess": "Đã cập nhật thông tin cơ hội.",
+      "deleteTitle": "Xóa cơ hội kinh doanh?",
+      "deleteDescription": "Bạn có chắc muốn xóa cơ hội \"{name}\"?",
+      "deleteSuccess": "Đã xóa cơ hội kinh doanh.",
+      "closeWonButton": "Chốt thắng",
+      "closeWonTitle": "Chốt thắng hợp đồng (Close Won)",
+      "closeWonSubmit": "Xác nhận chốt thắng",
+      "closeWonSuccess": "Đã chốt thắng cơ hội thành công.",
+      "closeWonCreated": "Đã chốt thắng và tự động khởi tạo khách hàng \"{name}\".",
+      "closeLostButton": "Đóng thất bại",
+      "closeLostTitle": "Đóng cơ hội thất bại (Close Lost)",
+      "closeLostSubmit": "Xác nhận đóng thất bại",
+      "closeLostSuccess": "Đã cập nhật trạng thái thất bại cho cơ hội.",
+      "fields": {
+        "name": "Tên cơ hội",
+        "type": "Loại cơ hội",
+        "stage": "Giai đoạn",
+        "expectedValue": "Giá trị dự kiến",
+        "weightedValue": "Giá trị kỳ vọng",
+        "probability": "Xác suất (%)",
+        "expectedCloseDate": "Ngày dự kiến chốt",
+        "finalValue": "Giá trị chốt cuối",
+        "closedAt": "Ngày chốt",
+        "customerName": "Tên khách hàng",
+        "taxCode": "Mã số thuế",
+        "project": "Dự án liên kết",
+        "lostReason": "Lý do thất bại",
+        "customerOrLead": "Khách hàng / Doanh nghiệp"
+      },
+      "dealsCount": "{count} cơ hội",
+      "probabilityShort": "Xác suất {value}%",
+      "stepStatus": {
+        "done": "Hoàn thành",
+        "current": "Đang thực hiện",
+        "upcoming": "Chưa thực hiện"
+      }
+    },
+    "customers": {
+      "title": "Danh mục Khách hàng",
+      "subtitle": "Theo dõi doanh thu, dự án triển khai, sản phẩm SaaS và cơ hội bán chéo của khách hàng.",
+      "detailTitle": "Hồ sơ khách hàng 360",
+      "searchPlaceholder": "Tìm theo tên khách hàng, mã, mã số thuế, liên hệ...",
+      "filterTitle": "Lọc danh mục khách hàng",
+      "yearLabel": "Năm",
+      "yearOption": "Năm {year}",
+      "kpiAria": "Chỉ số danh mục khách hàng",
+      "revenueSummaryAria": "Tổng hợp doanh thu khách hàng",
+      "kpi": {
+        "total": "Tổng khách hàng",
+        "newInPeriod": "Khách hàng mới trong kỳ",
+        "annualRevenue": "Doanh thu năm {year}",
+        "openCrossSell": "Cơ hội bán chéo đang mở"
+      },
+      "revenue": {
+        "total": "Tổng doanh thu",
+        "projectContract": "Doanh thu hợp đồng dự án",
+        "nonProjectWon": "Cơ hội thắng ngoài dự án",
+        "openPipeline": "Giá trị Pipeline đang mở",
+        "crossSellCount": "{count} cơ hội Cross-sell/Upsell"
+      },
+      "statusOptions": {
+        "ACTIVE": "Đang hoạt động",
+        "INACTIVE": "Ngưng hoạt động"
+      },
+      "emptyTitle": "Chưa có khách hàng nào",
+      "emptyDescription": "Không tìm thấy khách hàng phù hợp với bộ lọc hiện tại.",
+      "backToList": "Quay lại danh mục khách hàng",
+      "tabs": {
+        "profile": "Hồ sơ",
+        "projects": "Dự án ({count})",
+        "saas": "Sản phẩm SaaS ({count})",
+        "opportunities": "Cơ hội & Cross-sell ({count})",
+        "leads": "Leads ({count})"
+      },
+      "profileSection": "Thông tin hồ sơ khách hàng",
+      "projectsSection": "Dự án triển khai",
+      "saasSection": "Sản phẩm SaaS đang sử dụng",
+      "opportunitiesSection": "Cơ hội kinh doanh & Bán chéo",
+      "leadsSection": "Lịch sử Khách hàng tiềm năng",
+      "emptyProjects": "Khách hàng này chưa có dự án liên kết.",
+      "emptySaas": "Khách hàng này chưa sử dụng sản phẩm SaaS nào.",
+      "emptyOpportunities": "Chưa có cơ hội kinh doanh nào cho khách hàng này.",
+      "emptyLeads": "Chưa có bản ghi Lead nào gắn với khách hàng này.",
+      "crossSellButton": "Tạo Cross-sell / Upsell",
+      "crossSellTitle": "Tạo cơ hội Bán chéo / Nâng cấp",
+      "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
+      "fields": {
+        "taxCode": "Mã số thuế",
+        "status": "Trạng thái",
+        "partnerType": "Phân loại",
+        "address": "Địa chỉ",
+        "onboardedDate": "Ngày trở thành khách hàng",
+        "totalRevenue": "Tổng doanh thu",
+        "projects": "Dự án",
+        "saas": "SaaS",
+        "openOpportunities": "Cơ hội mở"
+      }
     }
   }
 }

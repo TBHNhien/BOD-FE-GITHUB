@@ -61,11 +61,11 @@ export const PATHS = {
   CRM: {
     ROOT: "/crm",
     LEADS: "/crm/leads",
-    LEAD_DETAIL: (id: string) => `/crm/leads/${id}`,
+    LEAD_DETAIL: (id: string | number) => `/crm/leads/${id}`,
     OPPORTUNITIES: "/crm/opportunities",
-    OPPORTUNITY_DETAIL: (id: string) => `/crm/opportunities/${id}`,
+    OPPORTUNITY_DETAIL: (id: string | number) => `/crm/opportunities/${id}`,
     CUSTOMERS: "/crm/customers",
-    CUSTOMER_DETAIL: (id: string) => `/crm/customers/${id}`,
+    CUSTOMER_DETAIL: (id: string | number) => `/crm/customers/${id}`,
   },
   AUDITS: {
     ROOT: "/audits",

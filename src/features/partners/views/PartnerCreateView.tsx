@@ -24,7 +24,7 @@ export const PartnerCreateView = () => {
   const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
-  const tCrm = useTranslations("crmDemo");
+  const tCrm = useTranslations("crm");
   const tCommon = useTranslations("common");
 
   const form = useForm<PartnerFormValues>({

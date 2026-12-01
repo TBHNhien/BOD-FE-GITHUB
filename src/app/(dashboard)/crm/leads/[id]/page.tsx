@@ -1,19 +1,15 @@
 import { Suspense } from "react";
-import { CrmLeadDetailView } from "@/features/crm-demo";
+import { CrmLeadDetailView } from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
-interface CrmLeadDetailPageProps {
-  params: Promise<{ id: string }>;
-}
-
-export default async function CrmLeadDetailPage({ params }: CrmLeadDetailPageProps) {
+export default async function CrmLeadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const fallback = <PageLoading variant="detail" withHeader />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
+    <PolicyGuard policies={[buildPolicy("CrmLead", "Read")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <CrmLeadDetailView id={id} />
       </Suspense>
