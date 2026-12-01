@@ -25,6 +25,8 @@ export const FinancialTrendCard = ({
       className={className}
     >
       <ComboChart
+        xAxis="year"
+        yAxis="billionVnd"
         ariaLabel={t("title")}
         labels={trend.labels}
         lines={[

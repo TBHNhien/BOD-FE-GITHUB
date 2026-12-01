@@ -1,3 +1,8 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import type { ChartAxisKind } from "@/shared/components/charts/chart-axis";
+
 interface BarSeries {
   values: readonly number[];
   color: string;
@@ -11,11 +16,15 @@ interface MrrGrowthChartProps {
   lineValues: readonly number[];
   lineColor: string;
   ariaLabel: string;
+  /** Tên trục — bắt buộc (luật Chart Axis Labels). */
+  leftAxis: ChartAxisKind;
+  rightAxis: ChartAxisKind;
+  bottomAxis: ChartAxisKind;
 }
 
 const WIDTH = 640;
-const HEIGHT = 220;
-const PAD = { left: 36, right: 40, top: 12, bottom: 26 };
+const HEIGHT = 250;
+const PAD = { left: 50, right: 54, top: 30, bottom: 54 };
 const TICKS = [0, 1, 2, 3, 4];
 
 const niceCeil = (value: number): number => {
@@ -24,14 +33,18 @@ const niceCeil = (value: number): number => {
   return step * magnitude;
 };
 
-/** Cột nhóm + đường hai trục thuần SVG (ComboChart chung chỉ có một trục). Nhãn trục dùng `text-[10px]` (ngoại lệ biểu đồ). */
+/** Cột nhóm + đường hai trục thuần SVG (ComboChart chung chỉ có một trục). Nhãn trục dùng `text-base` trong viewBox 640 (co lại còn ~10px trên thẻ hẹp) — đủ đọc. */
 export const MrrGrowthChart = ({
   labels,
   bars,
   lineValues,
   lineColor,
   ariaLabel,
+  leftAxis,
+  rightAxis,
+  bottomAxis,
 }: MrrGrowthChartProps) => {
+  const tAxis = useTranslations("common.chartAxis");
   const leftMax = niceCeil(Math.max(1e-6, ...bars.flatMap((b) => b.values)));
   const rightMax = niceCeil(Math.max(1, ...lineValues));
   const plotW = WIDTH - PAD.left - PAD.right;
@@ -63,17 +76,17 @@ export const MrrGrowthChart = ({
             />
             <text
               x={PAD.left - 6}
-              y={yAt(ratio) + 3}
+              y={yAt(ratio) + 5}
               textAnchor="end"
-              className="fill-muted-foreground text-[10px] tabular-nums"
+              className="fill-muted-foreground text-base tabular-nums"
             >
               {Math.round(leftMax * ratio * 100) / 100}
             </text>
             <text
               x={WIDTH - PAD.right + 6}
-              y={yAt(ratio) + 3}
+              y={yAt(ratio) + 5}
               textAnchor="start"
-              className="fill-muted-foreground text-[10px] tabular-nums"
+              className="fill-muted-foreground text-base tabular-nums"
             >
               {`${Math.round(rightMax * ratio)}%`}
             </text>
@@ -81,13 +94,28 @@ export const MrrGrowthChart = ({
         );
       })}
 
+      <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        {tAxis(leftAxis)}
+      </text>
+      <text x={WIDTH} y={15} textAnchor="end" className="fill-foreground text-sm font-semibold">
+        {tAxis(rightAxis)}
+      </text>
+      <text
+        x={(PAD.left + WIDTH - PAD.right) / 2}
+        y={HEIGHT - 6}
+        textAnchor="middle"
+        className="fill-foreground text-sm font-semibold"
+      >
+        {tAxis(bottomAxis)}
+      </text>
+
       {labels.map((label, i) => (
         <text
           key={label}
           x={cx(i)}
-          y={HEIGHT - 8}
+          y={HEIGHT - 30}
           textAnchor="middle"
-          className="fill-muted-foreground text-[10px]"
+          className="fill-muted-foreground text-base"
         >
           {label}
         </text>

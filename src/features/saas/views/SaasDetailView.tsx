@@ -260,10 +260,10 @@ export const SaasDetailView = ({ id }: { id: string }) => {
           <section
             data-mock
             aria-label={t("detail.heroLabel")}
-            className="border-warning/60 bg-warning-soft/25 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed p-5 shadow-2xs"
+            className="border-warning/90 bg-warning-soft/25 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed p-5 shadow-2xs"
           >
             <div className="flex min-w-0 items-center gap-3.5">
-              <span className="bg-success-soft text-success flex size-11 shrink-0 items-center justify-center rounded-full">
+              <span className="text-success flex size-11 shrink-0 items-center justify-center">
                 <SaasProductIcon productId={product.id} className="size-5" />
               </span>
               <div className="min-w-0 space-y-0.5">
@@ -516,6 +516,8 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               >
                 <div className="flex flex-1 flex-col justify-between gap-4">
                   <ComboChart
+                    xAxis="month"
+                    yAxis="billionVndPercent"
                     labels={MONTH_LABELS}
                     height={460}
                     bars={[
@@ -607,7 +609,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               <SectionCard title={t("detail.customerHealthTitle")} titleIcon={Users} mock>
                 <dl className="grid grid-cols-2 gap-3">
                   <div className="bg-success-soft/45 flex items-start gap-3 rounded-xl p-3.5">
-                    <span className="bg-card text-success flex size-9 shrink-0 items-center justify-center rounded-full shadow-2xs">
+                    <span className="text-success flex size-9 shrink-0 items-center justify-center">
                       <Users className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0 space-y-0.5">
@@ -624,7 +626,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                   </div>
 
                   <div className="bg-chart-4/10 flex items-start gap-3 rounded-xl p-3.5">
-                    <span className="bg-card text-chart-4 flex size-9 shrink-0 items-center justify-center rounded-full shadow-2xs">
+                    <span className="text-chart-4 flex size-9 shrink-0 items-center justify-center">
                       <UserPlus className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0 space-y-0.5">
@@ -641,7 +643,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                   </div>
 
                   <div className="bg-warning-soft/50 flex items-start gap-3 rounded-xl p-3.5">
-                    <span className="bg-card text-warning flex size-9 shrink-0 items-center justify-center rounded-full shadow-2xs">
+                    <span className="text-warning flex size-9 shrink-0 items-center justify-center">
                       <CalendarClock className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0 space-y-0.5">
@@ -655,7 +657,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                   </div>
 
                   <div className="bg-destructive/10 flex items-start gap-3 rounded-xl p-3.5">
-                    <span className="bg-card text-destructive flex size-9 shrink-0 items-center justify-center rounded-full shadow-2xs">
+                    <span className="text-destructive flex size-9 shrink-0 items-center justify-center">
                       <UserX className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0 space-y-0.5">
@@ -843,6 +845,8 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 mock
               >
                 <ComboChart
+                  xAxis="month"
+                  yAxis="billionVndPercent"
                   labels={MONTH_LABELS}
                   bars={[
                     {

@@ -12,8 +12,8 @@ interface HrTurnoverCardProps {
 }
 
 const W = 640;
-const H = 250;
-const PAD = { left: 34, right: 16, top: 24, bottom: 28 } as const;
+const H = 268;
+const PAD = { left: 48, right: 16, top: 40, bottom: 34 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 
@@ -34,6 +34,7 @@ const range = (from: number, to: number, step: number): number[] =>
  */
 export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
   const t = useTranslations("overview.hr.turnover");
+  const tAxis = useTranslations("common.chartAxis");
 
   const rows = monthly.map((m) => ({ ...m, opening: m.headcount - m.hires + m.leavers }));
   const lo = Math.floor((Math.min(...rows.map((r) => r.opening)) - 8) / 5) * 5;
@@ -59,6 +60,7 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
   return (
     <SectionCard
       mock
+      stretch
       titleIcon={ChartColumnIncreasing}
       title={t("title")}
       subtitle={t("subtitle")}
@@ -77,9 +79,9 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
             />
             <text
               x={PAD.left - 6}
-              y={y(tick) + 4}
+              y={y(tick) + 5}
               textAnchor="end"
-              className="fill-muted-foreground text-[11px] tabular-nums"
+              className="fill-muted-foreground text-base tabular-nums"
             >
               {tick}
             </text>
@@ -111,14 +113,18 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
             />
             <text
               x={cx(i)}
-              y={H - 8}
+              y={H - 10}
               textAnchor="middle"
-              className="fill-muted-foreground text-[11px]"
+              className="fill-muted-foreground text-base"
             >
               {r.label}
             </text>
           </g>
         ))}
+
+        <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+          {tAxis("people")}
+        </text>
 
         <polyline
           points={linePoints}
@@ -140,24 +146,25 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
         ))}
 
         <rect
-          x={cx(lastIndex) - 16}
-          y={y(last.opening) - 26}
-          width={32}
-          height={18}
+          x={cx(lastIndex) - 20}
+          y={y(last.opening) - 32}
+          width={40}
+          height={22}
           rx={5}
           fill={COLORS.total}
         />
         <text
           x={cx(lastIndex)}
-          y={y(last.opening) - 13}
+          y={y(last.opening) - 20}
           textAnchor="middle"
-          className="fill-white text-xs font-bold tabular-nums"
+          dominantBaseline="central"
+          className="fill-white text-sm font-bold tabular-nums"
         >
           {formatNumber(last.headcount)}
         </text>
       </svg>
 
-      <ul className="text-muted-foreground mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-medium">
+      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-between gap-x-3 overflow-x-auto text-xs font-medium whitespace-nowrap">
         {legend.map((item) => (
           <li key={item.label} className="inline-flex items-center gap-1.5">
             {item.line ? (

@@ -52,7 +52,7 @@ export const AppTopbar = () => {
   const handleSwitchLocale = async () => {
     const nextLocale = locale === "vi" ? "en" : "vi";
     const res = await callApi(ApiRouters.LOCALE.SET, { locale: nextLocale }, "post");
-    if (handleApiResponse(res)) router.refresh();
+    if (handleApiResponse(res, { showSuccess: false })) router.refresh();
   };
 
   const handleLogout = async () => {

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
+import { breakLabelNote } from "@/shared/utils/label.utils";
 import {
   formatDecimal,
   formatNumber,
@@ -40,12 +41,12 @@ const ICONS: Record<HrKpiKey, ComponentType<{ className?: string }>> = {
 
 /** Tông nền từng ô theo ảnh 4-TQ-ref. */
 const TINTS: Record<HrKpiKey, string> = {
-  headcount: "bg-chart-4/10",
-  hires: "bg-success-soft/70",
-  leavers: "bg-warning-soft/70",
-  attritionRate: "bg-success-soft/70",
-  coreStaff: "bg-success-soft/70",
-  productivity: "bg-success-soft/70",
+  headcount: "bg-linear-to-t from-chart-4/12 via-chart-4/4 to-transparent",
+  hires: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
+  leavers: "bg-linear-to-t from-warning/12 via-warning/4 to-transparent",
+  attritionRate: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
+  coreStaff: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
+  productivity: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
 };
 
 /** KPI mà giảm là tốt. */
@@ -76,7 +77,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
       : formatSignedPercent(kpi.delta);
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       {kpis.map((kpi) => {
         const Icon = ICONS[kpi.key];
         const isGood = LOWER_IS_BETTER.includes(kpi.key) ? kpi.delta <= 0 : kpi.delta >= 0;
@@ -86,16 +87,16 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
             key={kpi.key}
             data-mock
             className={cn(
-              "border-warning/60 flex items-center gap-3 rounded-2xl border border-dashed px-4 py-4 shadow-2xs",
+              "border-warning/90 flex items-start gap-3 rounded-2xl border border-dashed p-2 shadow-2xs",
               TINTS[kpi.key],
             )}
           >
-            <span className="bg-card text-primary flex size-10 shrink-0 items-center justify-center rounded-full">
-              <Icon className="size-5" />
+            <span className="text-primary flex size-10 shrink-0 items-center justify-center">
+              <Icon className="size-8" />
             </span>
             <div className="min-w-0">
-              <p className="text-muted-foreground text-xs leading-snug font-medium">
-                {t(`kpi.${kpi.key}`)}
+              <p className="text-muted-foreground text-xs leading-snug font-medium whitespace-pre-line">
+                {breakLabelNote(t(`kpi.${kpi.key}`))}
               </p>
               <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
                 {formatValue(kpi)}

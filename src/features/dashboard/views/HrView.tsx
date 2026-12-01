@@ -16,6 +16,9 @@ import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import { hrQueries } from "../queries/hr.queries";
 import { shiftQuarter } from "../utils/dashboard-period.utils";
 
+/** Màu 3 nhóm thâm niên: xanh lá, xanh dương, cam — theo ảnh sếp. */
+const TENURE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
+
 /** 1.4 Báo cáo Nhân sự & Org Chart (ảnh 4-TQ-ref, 01/12/2026) — toàn bộ là dữ liệu mẫu, BE chưa có module nhân sự. */
 export const HrView = () => {
   const t = useTranslations("overview.hr");
@@ -72,9 +75,9 @@ export const HrView = () => {
         <div className="space-y-5">
           <HrKpiStrip kpis={data!.kpis} />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1.4fr_1.1fr]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.7fr_1fr_1.3fr_1.3fr]">
             <HrTurnoverCard monthly={data!.monthly} className="md:col-span-2 xl:col-span-1" />
-            <HrHiresLeaversCard data={data!.hiresLeavers} />
+            <HrHiresLeaversCard data={data!.hiresLeavers} period={params.period} />
             <HrDonutCard
               titleIcon={ChartPie}
               sortDesc
@@ -91,6 +94,8 @@ export const HrView = () => {
               centerLabel={t("structure.center")}
               ariaLabel={t("tenures.aria")}
               rows={data!.tenures.map((row) => ({ ...row, label: tTenure(row.code) }))}
+              palette={TENURE_COLORS}
+              detail="countPercent"
             />
           </div>
 

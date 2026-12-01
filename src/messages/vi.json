@@ -64,7 +64,17 @@
     "noLinks": "Chưa có liên kết.",
     "add": "Thêm",
     "optionsLoadError": "Không tải được danh mục.",
-    "view": "Xem chi tiết"
+    "view": "Xem chi tiết",
+    "chartAxis": {
+      "month": "Tháng",
+      "year": "Năm",
+      "billionVnd": "Tỷ đồng",
+      "percent": "%",
+      "progress": "Tiến độ (%)",
+      "marginPercent": "Biên lợi nhuận (%)",
+      "billionVndPercent": "Tỷ đồng · %",
+      "people": "Số người"
+    }
   },
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
@@ -98,7 +108,11 @@
     "settingsAccess": "Người dùng & phân quyền",
     "settingsCatalog": "Danh mục & từ điển",
     "settingsAudit": "Nhật ký & bảo mật",
-    "companyExpenses": "Chi phí doanh nghiệp"
+    "companyExpenses": "Chi phí doanh nghiệp",
+    "settingsOrg": "Tổ chức & Org Chart",
+    "orgChart": "Sơ đồ tổ chức",
+    "settingsWorkflow": "Workflow & Phê duyệt",
+    "workflows": "Quy trình xử lý hồ sơ"
   },
   "settings": {
     "title": "Cấu hình hệ thống",
@@ -2171,5 +2185,143 @@
         "openOpportunities": "Cơ hội mở"
       }
     }
+  },
+  "orgChart": {
+    "subtitle": "Sơ đồ tổ chức đồng bộ từ HRM (chỉ xem). Chỉ danh sách Hội đồng quản trị (BOD) chỉnh sửa tại đây.",
+    "bodTitle": "Hội đồng quản trị (BOD)",
+    "bodSubtitle": "Thành viên BOD nhập thủ công — phòng ban, CEO và nhân sự lấy từ HRM.",
+    "createButton": "Thêm thành viên",
+    "createTitle": "Thêm thành viên BOD",
+    "createDescription": "Thành viên mới hiện ngay trong danh sách BOD.",
+    "editTitle": "Chỉnh sửa thành viên BOD",
+    "fields": {
+      "fullName": "Họ và tên",
+      "position": "Chức danh",
+      "notes": "Ghi chú"
+    },
+    "placeholders": {
+      "fullName": "VD: Nguyễn Văn A",
+      "position": "VD: Thành viên HĐQT"
+    },
+    "emptyBod": "Chưa có thành viên BOD.",
+    "createdSuccess": "Đã thêm thành viên BOD.",
+    "updatedSuccess": "Đã cập nhật thành viên BOD.",
+    "deletedSuccess": "Đã xoá thành viên BOD.",
+    "deleteTitle": "Xoá thành viên “{name}”?",
+    "deleteDescription": "Thành viên sẽ bị gỡ khỏi danh sách BOD. Thao tác không thể hoàn tác."
+  },
+  "approvalWorkflows": {
+    "subtitle": "Quy trình xử lý hồ sơ khách hàng: Tiếp nhận đề xuất → Soạn tài liệu → Báo giá → Hợp đồng → Triển khai (dữ liệu mẫu).",
+    "createButton": "Thêm quy trình",
+    "createTitle": "Thêm quy trình mới",
+    "createDescription": "Nhập khách hàng và tên đề xuất; các bước còn lại điền dần trong trang chi tiết.",
+    "progress": "{done}/{total} bước hoàn thành",
+    "currentStep": "Đang ở bước: {step}",
+    "saveStep": "Lưu bước",
+    "completeStep": "Hoàn thành bước",
+    "reopenStep": "Mở lại bước",
+    "addDocument": "Thêm tài liệu",
+    "addItem": "Thêm hạng mục",
+    "removeRow": "Xoá dòng",
+    "emptyDocuments": "Chưa có tài liệu. Thêm tài liệu cần soạn cho đề xuất này.",
+    "emptyQuotation": "Chưa có hạng mục báo giá. Thêm hạng mục kèm chi phí.",
+    "quotationTotal": "Tổng giá trị báo giá",
+    "contractValue": "Giá trị hợp đồng theo báo giá: {value}",
+    "dayUnit": "ngày",
+    "filters": {
+      "step": "Bước hiện tại",
+      "allSteps": "Tất cả các bước"
+    },
+    "steps": {
+      "PROPOSAL": {
+        "title": "Tiếp nhận đề xuất",
+        "hint": "Ghi nhận đề xuất từ phía khách hàng."
+      },
+      "DOCUMENTS": {
+        "title": "Soạn tài liệu",
+        "hint": "Danh sách tài liệu cần soạn và tình trạng."
+      },
+      "QUOTATION": {
+        "title": "Gửi báo giá",
+        "hint": "Báo giá kèm chi phí từng hạng mục theo nhóm chi phí."
+      },
+      "CONTRACT": {
+        "title": "Hợp đồng",
+        "hint": "Soạn và duyệt hợp đồng trước khi triển khai."
+      },
+      "DEPLOYMENT": {
+        "title": "Triển khai dự án",
+        "hint": "Thông tin dự án sau khi hợp đồng được duyệt."
+      }
+    },
+    "stepStatus": {
+      "pending": "Chưa bắt đầu",
+      "in_progress": "Đang xử lý",
+      "done": "Hoàn thành"
+    },
+    "documentStatus": {
+      "draft": "Bản nháp",
+      "final": "Bản chính thức"
+    },
+    "approval": {
+      "draft": "Soạn thảo",
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Từ chối"
+    },
+    "fields": {
+      "customerName": "Khách hàng",
+      "title": "Tên đề xuất",
+      "receivedDate": "Ngày tiếp nhận",
+      "owner": "Người phụ trách",
+      "contactPerson": "Người liên hệ phía khách hàng",
+      "requirement": "Nội dung đề xuất của khách hàng",
+      "documentName": "Tên tài liệu",
+      "documentStatus": "Tình trạng",
+      "itemName": "Hạng mục",
+      "itemCategory": "Nhóm chi phí",
+      "itemAmount": "Số tiền",
+      "sentDate": "Ngày gửi báo giá",
+      "validDays": "Hiệu lực báo giá",
+      "contractNo": "Số hợp đồng",
+      "signedDate": "Ngày ký",
+      "approvalStatus": "Trạng thái duyệt",
+      "approver": "Người duyệt",
+      "projectName": "Tên dự án",
+      "manager": "Quản lý dự án",
+      "startDate": "Ngày bắt đầu",
+      "plannedEndDate": "Ngày kết thúc dự kiến"
+    },
+    "placeholders": {
+      "customerName": "VD: Công ty ABC",
+      "title": "VD: Triển khai hệ thống quản trị",
+      "requirement": "Mô tả nhu cầu, phạm vi và kỳ vọng của khách hàng."
+    },
+    "hints": {
+      "sentDate": "Để trống nếu chưa gửi báo giá cho khách."
+    },
+    "blockers": {
+      "previousNotDone": "Hoàn thành bước trước đó trước.",
+      "needRequirement": "Nhập nội dung đề xuất của khách hàng.",
+      "needDocuments": "Thêm ít nhất một tài liệu.",
+      "needQuotationItems": "Thêm ít nhất một hạng mục báo giá.",
+      "contractNotApproved": "Hợp đồng phải ở trạng thái “Đã duyệt” mới hoàn thành bước."
+    },
+    "savedSuccess": "Đã lưu bước.",
+    "reopenedSuccess": "Đã mở lại bước.",
+    "createdSuccess": "Đã thêm quy trình.",
+    "deletedSuccess": "Đã xoá quy trình.",
+    "deleteTitle": "Xoá quy trình “{name}”?",
+    "deleteDescription": "Toàn bộ dữ liệu các bước sẽ bị xoá. Thao tác không thể hoàn tác.",
+    "pipelineTitle": "Hồ sơ theo bước",
+    "kpi": {
+      "running": "Đang xử lý",
+      "awaitingApproval": "Chờ duyệt hợp đồng",
+      "completed": "Đã hoàn thành",
+      "totalValue": "Tổng giá trị báo giá"
+    },
+    "durationDays": "{days} ngày",
+    "contractValueTitle": "Giá trị hợp đồng theo báo giá",
+    "pipelineCenter": "hồ sơ"
   }
 }

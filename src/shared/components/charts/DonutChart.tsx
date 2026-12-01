@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 export interface DonutSegment {
   label: string;
@@ -16,6 +16,10 @@ interface DonutChartProps {
   ariaLabel: string;
   /** Hiện % ngay trên từng phần của vòng (bỏ qua phần < 5%). */
   showPercent?: boolean;
+  /** Cho phép bấm từng phần (lọc theo phần đó); trả về `label` của phần được bấm. */
+  onSegmentClick?: (label: string) => void;
+  /** Phần đang được chọn — các phần còn lại mờ đi. */
+  activeLabel?: string;
 }
 
 /** Biểu đồ vòng thuần SVG (stroke-dasharray) — không cần thư viện chart. */
@@ -26,6 +30,8 @@ export const DonutChart = ({
   center,
   ariaLabel,
   showPercent = false,
+  onSegmentClick,
+  activeLabel,
 }: DonutChartProps) => {
   const radius = (size - thickness) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -69,6 +75,24 @@ export const DonutChart = ({
             strokeWidth={thickness}
             strokeDasharray={`${Math.max(0, length - 2)} ${circumference - Math.max(0, length - 2)}`}
             strokeDashoffset={-offset}
+            opacity={activeLabel && activeLabel !== seg.label ? 0.3 : 1}
+            {...(onSegmentClick
+              ? {
+                  role: "button",
+                  tabIndex: 0,
+                  "aria-label": seg.label,
+                  "aria-pressed": activeLabel === seg.label,
+                  className:
+                    "cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-none",
+                  onClick: () => onSegmentClick(seg.label),
+                  onKeyDown: (event: KeyboardEvent<SVGCircleElement>) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onSegmentClick(seg.label);
+                    }
+                  },
+                }
+              : {})}
           />
         ))}
         {showPercent &&
@@ -84,6 +108,7 @@ export const DonutChart = ({
                 x={x}
                 y={y}
                 transform={`rotate(90 ${x} ${y})`}
+                pointerEvents="none"
                 textAnchor="middle"
                 dominantBaseline="central"
                 className="fill-white text-[11px] font-bold tabular-nums"

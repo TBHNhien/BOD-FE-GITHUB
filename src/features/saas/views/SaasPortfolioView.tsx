@@ -319,6 +319,8 @@ export const SaasPortfolioView = () => {
               >
                 <div className="flex flex-1 flex-col justify-between gap-4">
                   <ComboChart
+                    xAxis="month"
+                    yAxis="billionVnd"
                     labels={MONTH_LABELS}
                     height={560}
                     bars={[
@@ -417,7 +419,7 @@ export const SaasPortfolioView = () => {
             >
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="bg-success-soft flex items-center gap-3 rounded-2xl p-4">
-                  <span className="bg-card text-success flex size-10 shrink-0 items-center justify-center rounded-full">
+                  <span className="text-success flex size-10 shrink-0 items-center justify-center">
                     <Users className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -430,7 +432,7 @@ export const SaasPortfolioView = () => {
                   </div>
                 </div>
                 <div className="bg-chart-4/10 flex items-center gap-3 rounded-2xl p-4">
-                  <span className="bg-card text-chart-4 flex size-10 shrink-0 items-center justify-center rounded-full">
+                  <span className="text-chart-4 flex size-10 shrink-0 items-center justify-center">
                     <UserPlus className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -443,7 +445,7 @@ export const SaasPortfolioView = () => {
                   </div>
                 </div>
                 <div className="bg-warning-soft/50 flex items-center gap-3 rounded-2xl p-4">
-                  <span className="bg-card text-warning flex size-10 shrink-0 items-center justify-center rounded-full">
+                  <span className="text-warning flex size-10 shrink-0 items-center justify-center">
                     <CalendarClock className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -456,7 +458,7 @@ export const SaasPortfolioView = () => {
                   </div>
                 </div>
                 <div className="bg-destructive/10 flex items-center gap-3 rounded-2xl p-4">
-                  <span className="bg-card text-destructive flex size-10 shrink-0 items-center justify-center rounded-full">
+                  <span className="text-destructive flex size-10 shrink-0 items-center justify-center">
                     <UserX className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
@@ -501,6 +503,8 @@ export const SaasPortfolioView = () => {
                 {t("preview.monthlyTrendTitle")}
               </p>
               <ComboChart
+                xAxis="month"
+                yAxis="billionVnd"
                 labels={MONTH_LABELS}
                 bars={[
                   {

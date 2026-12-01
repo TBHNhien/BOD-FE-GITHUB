@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import { ENV } from "@/shared/config/env";
 import { AppProviders } from "./_providers/AppProviders";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
+      data-hide-mock={ENV.IS_LOCAL ? undefined : ""}
       className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-background text-foreground min-h-dvh font-sans antialiased">

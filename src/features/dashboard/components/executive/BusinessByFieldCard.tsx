@@ -20,7 +20,7 @@ interface BusinessByFieldCardProps {
 const ROW =
   "flex items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:brightness-[0.98] focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]";
 /** Hàng trộn số THẬT + MẪU → đánh dấu mock (viền đứt vàng). */
-const MOCK_ROW = "border-warning/60 border border-dashed";
+const MOCK_ROW = "border-warning/90 border border-dashed";
 
 /**
  * "Kinh doanh theo lĩnh vực": dự án triển khai (THẬT), SaaS & MebiOS (số sản phẩm + ARR THẬT, số khách hàng MẪU),
@@ -41,7 +41,7 @@ export const BusinessByFieldCard = ({
       key: "projects",
       href: PATHS.PROJECTS.ROOT,
       icon: FolderKanban,
-      tint: "bg-success-soft/70",
+      tint: "border border-success/50 bg-success-soft",
       mock: false,
       title: t("projects"),
       hint: t("projectsHint", { count: formatNumber(overview.projectsKpi.activeCount) }),
@@ -82,7 +82,11 @@ export const BusinessByFieldCard = ({
           const Icon = row.icon;
           return (
             <li key={row.key}>
-              <Link href={row.href} className={cn(ROW, row.tint, row.mock && MOCK_ROW)}>
+              <Link
+                href={row.href}
+                data-mock={row.mock || undefined}
+                className={cn(ROW, row.tint, row.mock && MOCK_ROW)}
+              >
                 <span className="bg-card text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
                   <Icon className="size-5" />
                 </span>

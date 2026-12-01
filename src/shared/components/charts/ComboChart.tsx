@@ -1,3 +1,8 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import type { ChartAxisKind } from "./chart-axis";
+
 export interface ComboBarSeries {
   label: string;
   color: string;
@@ -21,12 +26,16 @@ interface ComboChartProps {
   formatBarValue?: (value: number) => string;
   height?: number;
   ariaLabel: string;
+  /** Trục ngang — bắt buộc, cho người xem biết cột/đường đang chạy theo gì. */
+  xAxis: ChartAxisKind;
+  /** Trục đứng — bắt buộc, nêu rõ đơn vị của số trên trục. */
+  yAxis: ChartAxisKind;
 }
 
 const WIDTH = 640;
-const PAD = { left: 40, right: 14, top: 12, bottom: 26 };
+const PAD = { left: 52, right: 16, top: 30, bottom: 54 };
 
-/** Cột nhóm + đường (một trục Y) thuần SVG. Nhãn trục dùng `text-[10px]` (ngoại lệ biểu đồ). */
+/** Cột nhóm + đường (một trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại. */
 export const ComboChart = ({
   labels,
   bars = [],
@@ -35,7 +44,10 @@ export const ComboChart = ({
   formatBarValue,
   height = 220,
   ariaLabel,
+  xAxis,
+  yAxis,
 }: ComboChartProps) => {
+  const tAxis = useTranslations("common.chartAxis");
   const all = [...bars, ...lines].flatMap((s) => s.values);
   const maxVal = Math.max(1, ...all);
   const minVal = Math.min(0, ...all);
@@ -71,22 +83,34 @@ export const ComboChart = ({
           />
           <text
             x={PAD.left - 6}
-            y={toY(tick) + 3}
+            y={toY(tick) + 5}
             textAnchor="end"
-            className="fill-muted-foreground text-[10px] tabular-nums"
+            className="fill-muted-foreground text-base tabular-nums"
           >
             {formatTick(tick)}
           </text>
         </g>
       ))}
 
+      <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        {tAxis(yAxis)}
+      </text>
+      <text
+        x={(PAD.left + WIDTH - PAD.right) / 2}
+        y={height - 6}
+        textAnchor="middle"
+        className="fill-foreground text-sm font-semibold"
+      >
+        {tAxis(xAxis)}
+      </text>
+
       {labels.map((label, i) => (
         <text
           key={label}
           x={PAD.left + step * i + step / 2}
-          y={height - 8}
+          y={height - 30}
           textAnchor="middle"
-          className="fill-muted-foreground text-[10px]"
+          className="fill-muted-foreground text-base"
         >
           {label}
         </text>
@@ -117,7 +141,7 @@ export const ComboChart = ({
             x={PAD.left + step * i + step / 2 - groupW / 2 + barW / 2}
             y={(v >= 0 ? toY(v) : zeroY) - 5}
             textAnchor="middle"
-            className="fill-foreground text-[10px] font-semibold tabular-nums"
+            className="fill-foreground text-sm font-semibold tabular-nums"
           >
             {formatBarValue(v)}
           </text>

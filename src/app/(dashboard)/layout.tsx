@@ -27,9 +27,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <AppTopbar />
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <AppSidebar />
-        <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 p-4 sm:p-6 lg:p-7">
-          {children}
-        </main>
+        <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 p-4">{children}</main>
       </div>
     </div>
   );

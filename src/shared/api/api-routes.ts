@@ -65,6 +65,14 @@ export const ApiRouters = {
     SUMMARY: "/api/company-expenses/summary",
     DETAIL: (id: string | number) => `/api/company-expenses/${id}`,
   },
+  /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
+  SETTINGS: {
+    ORG_CHART: "/api/mock/settings/org-chart",
+    WORKFLOWS: "/api/mock/settings/workflows",
+    WORKFLOW_DETAIL: (id: string | number) => `/api/mock/settings/workflows/${id}`,
+    ORG_CHART_BOD: "/api/mock/settings/org-chart/bod",
+    ORG_CHART_BOD_DETAIL: (id: string | number) => `/api/mock/settings/org-chart/bod/${id}`,
+  },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
   },

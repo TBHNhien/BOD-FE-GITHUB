@@ -2,9 +2,17 @@ import { PATHS } from "./paths";
 import type { PolicyCode } from "./policies";
 
 export type SettingsTabLabelKey =
-  "users" | "roles" | "industries" | "projects" | "companyExpenses" | "audits";
+  | "orgChart"
+  | "workflows"
+  | "users"
+  | "roles"
+  | "industries"
+  | "projects"
+  | "companyExpenses"
+  | "audits";
 
-export type SettingsGroupLabelKey = "settingsAccess" | "settingsCatalog" | "settingsAudit";
+export type SettingsGroupLabelKey =
+  "settingsOrg" | "settingsWorkflow" | "settingsAccess" | "settingsCatalog" | "settingsAudit";
 
 export interface SettingsTab {
   href: string;
@@ -25,6 +33,12 @@ export interface SettingsGroup {
  */
 export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   {
+    key: "org",
+    labelKey: "settingsOrg",
+    // shortcut: BE chưa có policy Tổ chức — tạm gate theo User.ReadAll.
+    tabs: [{ href: PATHS.ORG_CHART.ROOT, labelKey: "orgChart", policy: "User.ReadAll" }],
+  },
+  {
     key: "access",
     labelKey: "settingsAccess",
     tabs: [
@@ -44,6 +58,12 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "CompanyExpense.ReadAll",
       },
     ],
+  },
+  {
+    key: "workflow",
+    labelKey: "settingsWorkflow",
+    // shortcut: BE chưa có policy Workflow — tạm gate theo Role.ReadAll.
+    tabs: [{ href: PATHS.APPROVAL_WORKFLOWS.ROOT, labelKey: "workflows", policy: "Role.ReadAll" }],
   },
   {
     key: "audit",

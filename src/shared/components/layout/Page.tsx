@@ -11,20 +11,14 @@ export interface PageProps {
   title: string;
   /** Icon xanh đứng trước tiêu đề trang (theo ảnh thiết kế). */
   titleIcon?: LucideIcon;
+  /** Không còn hiển thị (mô tả phụ đã bỏ theo yêu cầu) — giữ prop để các màn hiện có không phải sửa. */
   subtitle?: string;
   breadcrumb?: readonly BreadcrumbItem[];
   actions?: ReactNode;
   children: ReactNode;
 }
 
-export const Page = ({
-  title,
-  titleIcon: TitleIcon,
-  subtitle,
-  breadcrumb,
-  actions,
-  children,
-}: PageProps) => (
+export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, children }: PageProps) => (
   <div className="space-y-6">
     {Boolean(breadcrumb && breadcrumb.length > 0) && (
       <nav
@@ -51,9 +45,6 @@ export const Page = ({
         {TitleIcon && <TitleIcon aria-hidden className="text-success mt-0.5 size-8 shrink-0" />}
         <div className="space-y-1">
           <h1 className="text-foreground text-2xl font-bold tracking-[-0.025em]">{title}</h1>
-          {Boolean(subtitle) && (
-            <p className="text-muted-foreground max-w-[68ch] text-sm">{subtitle}</p>
-          )}
         </div>
       </div>
 

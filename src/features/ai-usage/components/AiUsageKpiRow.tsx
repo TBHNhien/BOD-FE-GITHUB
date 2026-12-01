@@ -77,7 +77,7 @@ export const AiUsageKpiRow = ({ summary }: AiUsageKpiRowProps) => {
         return (
           <article
             key={item.key}
-            className="border-border bg-card flex items-center gap-3.5 rounded-2xl border px-5 py-4 shadow-2xs"
+            className="border-border bg-card flex items-start gap-3.5 rounded-2xl border px-5 py-4 shadow-2xs"
           >
             <div
               className={cn(

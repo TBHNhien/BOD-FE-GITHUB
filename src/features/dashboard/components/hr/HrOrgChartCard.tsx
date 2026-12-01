@@ -55,7 +55,7 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
     >
       <div className="overflow-x-auto pb-1">
         <div className="mx-auto flex min-w-150 flex-col items-center">
-          <span className="border-warning/60 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
+          <span className="border-warning/90 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
             <UserCog aria-hidden className="text-success size-4" />
             {t("orgChart.bod")}
           </span>
@@ -77,21 +77,13 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
                 return (
                   <div key={dept.code} className="flex flex-col items-center">
                     <DownLink stem="h-2" />
-                    <div className="bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-center">
+                    <div className="border-success/50 bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl border px-2 py-2.5 text-center">
                       <Icon className="text-success size-5" />
                       <span className="text-muted-foreground text-xs leading-snug font-semibold">
                         {tDept(dept.code)}
                       </span>
                       <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
                         {formatNumber(dept.headcount)}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-xs font-semibold tabular-nums",
-                          dept.delta > 0 ? "text-success" : "text-muted-foreground",
-                        )}
-                      >
-                        {dept.delta > 0 ? `▲ +${formatNumber(dept.delta)}` : "–"}
                       </span>
                     </div>
                   </div>
