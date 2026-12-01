@@ -3,6 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Building2,
@@ -10,7 +11,7 @@ import {
   Handshake,
   Layers,
   TrendingUp,
-  UserRound,
+  UserPlus,
   Users,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -33,7 +34,6 @@ import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { CRM_OPEN_STAGES, CRM_PRIORITY_TONE } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard } from "../components/crm-ui";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
 
@@ -91,6 +91,7 @@ const MaybeLink = ({
 export const CrmFunnelView = () => {
   const t = useTranslations("crm");
   const { can } = usePermissions();
+  const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
 
@@ -133,7 +134,6 @@ export const CrmFunnelView = () => {
   });
   const priorityLeads = (priorityLeadsQuery.data?.items ?? []).slice(0, 5);
   const selectedLead = priorityLeads.find((lead) => lead.id === selectedLeadId) ?? priorityLeads[0];
-
   const activeFilterCount =
     (filters.fromDate ? 1 : 0) +
     (filters.toDate ? 1 : 0) +
@@ -221,7 +221,6 @@ export const CrmFunnelView = () => {
       title={t("overview.title")}
       subtitle={t("overview.subtitle")}
       titleIcon={Handshake}
-      breadcrumb={[{ label: t("breadcrumbRoot") }, { label: t("subNav.overview") }]}
       actions={
         <AppButton variant="outline" onClick={openDrawer}>
           <Filter className="size-4" aria-hidden />
@@ -232,8 +231,6 @@ export const CrmFunnelView = () => {
       }
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         {funnelQuery.isLoading && <DataCardSkeleton count={4} columns={2} />}
 
         {Boolean(funnelQuery.error) && (
@@ -248,6 +245,7 @@ export const CrmFunnelView = () => {
             >
               <CrmKpiCard
                 icon={Users}
+                tone="info"
                 label={t("overview.kpi.leads")}
                 value={formatNumber(leadCount)}
                 meta={t("overview.kpi.leadToOpty", {
@@ -258,6 +256,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Handshake}
+                tone="warning"
                 label={t("overview.kpi.opportunities")}
                 value={formatNumber(opportunityCount)}
                 meta={t("overview.kpi.optyToCustomer", {
@@ -268,6 +267,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Building2}
+                tone="success"
                 label={t("overview.kpi.customers")}
                 value={formatNumber(customerCount)}
                 meta={t("overview.kpi.newCustomers", {
@@ -278,6 +278,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Layers}
+                tone="info"
                 label={t("overview.kpi.pipelineValue")}
                 value={formatVndCurrency(data!.totalPipelineValue)}
                 meta={t("overview.kpi.weightedPipeline", {
@@ -287,6 +288,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={TrendingUp}
+                tone="success"
                 label={t("overview.kpi.wonValue")}
                 value={formatVndCurrency(data!.wonValue)}
                 meta={t("overview.kpi.wonCount", {
@@ -421,24 +423,24 @@ export const CrmFunnelView = () => {
             </div>
 
             {canReadLeads && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <SectionCard
-                  title={t("overview.priorityLeads.title")}
-                  titleIcon={Users}
-                  viewAllHref={PATHS.CRM.LEADS}
-                  viewAllLabel={t("overview.priorityLeads.viewAll")}
-                >
-                  {priorityLeadsQuery.isLoading && <DataCardSkeleton count={3} columns={2} />}
+              <SectionCard
+                title={t("overview.priorityLeads.title")}
+                titleIcon={Users}
+                viewAllHref={PATHS.CRM.LEADS}
+                viewAllLabel={t("overview.priorityLeads.viewAll")}
+              >
+                {priorityLeadsQuery.isLoading && <DataCardSkeleton count={3} columns={2} />}
 
-                  {!priorityLeadsQuery.isLoading && priorityLeads.length === 0 && (
-                    <p className="text-muted-foreground py-6 text-center text-sm">
-                      {t("overview.priorityLeads.empty")}
-                    </p>
-                  )}
+                {!priorityLeadsQuery.isLoading && priorityLeads.length === 0 && (
+                  <p className="text-muted-foreground py-6 text-center text-sm">
+                    {t("overview.priorityLeads.empty")}
+                  </p>
+                )}
 
-                  {priorityLeads.length > 0 && (
-                    <ul className="divide-border divide-y">
-                      {priorityLeads.map((lead) => {
+                {priorityLeads.length > 0 && Boolean(selectedLead) && (
+                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                    <ul className="divide-border divide-y self-start">
+                      {priorityLeads.map((lead, index) => {
                         const isSelected = lead.id === selectedLead?.id;
                         return (
                           <li key={lead.id} className="py-2 first:pt-0 last:pb-0">
@@ -450,15 +452,23 @@ export const CrmFunnelView = () => {
                                 isSelected ? "bg-muted/70" : "hover:bg-muted/40",
                               )}
                             >
-                              <div className="min-w-0 space-y-0.5">
-                                <TruncatedText
-                                  text={lead.companyName}
-                                  lines={1}
-                                  className="text-foreground text-sm font-semibold"
-                                />
-                                <p className="text-muted-foreground text-xs">
-                                  {lead.industryName || "—"}
-                                </p>
+                              <div className="flex min-w-0 items-center gap-3">
+                                <span
+                                  aria-hidden
+                                  className="text-muted-foreground w-4 shrink-0 text-center text-sm font-bold tabular-nums"
+                                >
+                                  {index + 1}
+                                </span>
+                                <div className="min-w-0 space-y-0.5">
+                                  <TruncatedText
+                                    text={lead.companyName}
+                                    lines={1}
+                                    className="text-foreground text-sm font-semibold"
+                                  />
+                                  <p className="text-muted-foreground text-xs">
+                                    {lead.industryName || "—"}
+                                  </p>
+                                </div>
                               </div>
                               <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
                                 {t(`enums.priority.${lead.priority}`)}
@@ -468,70 +478,82 @@ export const CrmFunnelView = () => {
                         );
                       })}
                     </ul>
-                  )}
-                </SectionCard>
 
-                {Boolean(selectedLead) && (
-                  <SectionCard
-                    title={t("overview.leadPreview.title", { company: selectedLead!.companyName })}
-                    titleIcon={UserRound}
-                    viewAllHref={
-                      can("CrmLead.Read") ? PATHS.CRM.LEAD_DETAIL(selectedLead!.id) : undefined
-                    }
-                    viewAllLabel={t("overview.leadPreview.openDetail")}
-                  >
-                    <CrmKeyValueList
-                      rows={[
-                        {
-                          label: t("leads.fields.source"),
-                          value: t(`enums.leadSource.${selectedLead!.source}`),
-                        },
-                        {
-                          label: t("leads.fields.needDescription"),
-                          value: selectedLead!.needDescription || "—",
-                        },
-                        {
-                          label: t("leads.fields.industry"),
-                          value: selectedLead!.industryName || "—",
-                        },
-                        {
-                          label: t("leads.fields.owner"),
-                          value: selectedLead!.ownerName || "—",
-                        },
-                      ]}
-                    />
-                  </SectionCard>
+                    <div className="border-border space-y-4 border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0 space-y-0.5">
+                          <TruncatedText
+                            text={selectedLead!.companyName}
+                            lines={2}
+                            className="text-foreground text-sm font-semibold"
+                          />
+                          <p className="text-muted-foreground text-xs">
+                            {selectedLead!.industryName || "—"}
+                          </p>
+                        </div>
+                        <StatusBadge tone={CRM_PRIORITY_TONE[selectedLead!.priority]}>
+                          {t(`enums.priority.${selectedLead!.priority}`)}
+                        </StatusBadge>
+                      </div>
+
+                      <CrmKeyValueList
+                        rows={[
+                          {
+                            label: t("leads.fields.source"),
+                            value: t(`enums.leadSource.${selectedLead!.source}`),
+                          },
+                          {
+                            label: t("leads.fields.needDescription"),
+                            value: selectedLead!.needDescription || "—",
+                          },
+                          {
+                            label: t("leads.fields.industry"),
+                            value: selectedLead!.industryName || "—",
+                          },
+                          {
+                            label: t("leads.fields.owner"),
+                            value: selectedLead!.ownerName || "—",
+                          },
+                        ]}
+                      />
+
+                      {can("CrmLead.Read") && (
+                        <div className="flex justify-end">
+                          <AppButton
+                            variant="outline"
+                            size="sm"
+                            onClick={() => router.push(PATHS.CRM.LEAD_DETAIL(selectedLead!.id))}
+                          >
+                            {t("common.openDetail")}
+                          </AppButton>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 )}
-              </div>
+              </SectionCard>
             )}
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <SectionCard title={t("overview.portfolio.title")} titleIcon={Building2}>
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="border-muted-foreground/40 bg-muted/50 space-y-1 rounded-xl border p-4">
-                      <p className="text-muted-foreground text-xs font-medium">
-                        {t("overview.portfolio.total")}
-                      </p>
-                      <p className="text-foreground text-2xl font-bold tabular-nums">
-                        {formatNumber(customerCount)}
-                      </p>
-                    </div>
-                    <div className="border-muted-foreground/40 bg-muted/50 space-y-1 rounded-xl border p-4">
-                      <p className="text-muted-foreground text-xs font-medium">
-                        {t("overview.portfolio.new")}
-                      </p>
-                      <p className="text-success text-2xl font-bold tabular-nums">
-                        {t("overview.portfolio.newValue", {
-                          count: formatNumber(data!.newCustomerCount),
-                        })}
-                      </p>
-                    </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <CrmKpiCard
+                      icon={Users}
+                      tone="info"
+                      label={t("overview.portfolio.total")}
+                      value={formatNumber(customerCount)}
+                    />
+                    <CrmKpiCard
+                      icon={UserPlus}
+                      tone="success"
+                      label={t("overview.portfolio.new")}
+                      value={t("overview.portfolio.newValue", {
+                        count: formatNumber(data!.newCustomerCount),
+                      })}
+                      valueTone="success"
+                    />
                   </div>
-
-                  <p className="text-muted-foreground text-xs leading-relaxed">
-                    {t("overview.portfolio.summary")}
-                  </p>
 
                   {canReadCustomers && (
                     <div>

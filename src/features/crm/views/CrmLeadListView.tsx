@@ -45,7 +45,6 @@ import {
 import { CrmKeyValueList, CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmLeadListItem } from "../types/crm.type";
@@ -207,8 +206,6 @@ export const CrmLeadListView = () => {
       }
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         {Boolean(funnelSummaryQuery.data) && (
           <section
             aria-label={t("leads.kpiAria")}

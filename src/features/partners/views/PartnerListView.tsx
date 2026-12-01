@@ -17,7 +17,6 @@ import {
   StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
-import { PartnerSectionTabs } from "@/features/crm";
 import { PATHS } from "@/shared/config/paths";
 import { PartnerCardList } from "../components/PartnerCardList";
 import { PartnerFilterFields } from "../components/PartnerFilterFields";
@@ -101,8 +100,6 @@ export const PartnerListView = () => {
       actions={createButton}
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         <DataListView
           loading={query.isLoading}
           error={query.error}

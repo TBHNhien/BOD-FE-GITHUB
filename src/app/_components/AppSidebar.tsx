@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BrainCircuit,
+  BriefcaseBusiness,
+  Building2,
   FolderKanban,
   Handshake,
   Layers,
@@ -54,6 +56,11 @@ const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   access: Users,
   catalog: Layers,
   audit: ScrollText,
+  crmOverview: TrendingUp,
+  crmLeads: Users,
+  crmOpportunities: BriefcaseBusiness,
+  crmCustomers: Building2,
+  crmPartners: Handshake,
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {

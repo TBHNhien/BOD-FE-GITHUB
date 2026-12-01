@@ -39,7 +39,6 @@ import {
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, formatCrmDate } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type {
@@ -265,8 +264,6 @@ export const CrmPipelineView = () => {
       }
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         <FilterToolbar
           searchValue={params.q}
           onSearchChange={(q) => void setParams({ q: q || null, page: 1 })}

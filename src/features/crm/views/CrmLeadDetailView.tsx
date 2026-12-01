@@ -36,7 +36,6 @@ import {
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 
@@ -143,8 +142,6 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
       }
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         {isConverted && (
           <div className="border-success/50 bg-success-soft/45 text-foreground flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 text-sm">
             <span>{t("leads.convertedLockedNotice")}</span>

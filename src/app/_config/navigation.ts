@@ -24,7 +24,12 @@ export type NavLabelKey =
   | "audits"
   | "overviewExecutive"
   | "overviewHr"
-  | "overviewGeneral";
+  | "overviewGeneral"
+  | "crmOverview"
+  | "crmLeads"
+  | "crmOpportunities"
+  | "crmCustomers"
+  | "crmPartners";
 
 export interface NavigationItem {
   key: string;
@@ -53,6 +58,10 @@ export interface NavigationChild {
   key: string;
   href: string;
   labelKey: NavLabelKey;
+  /** Quyền bắt buộc để hiện menu con đơn (CRM). */
+  policy?: PolicyCode;
+  /** Active cả khi đang ở trang con/chi tiết (`${href}/...`). */
+  matchPrefix?: boolean;
   /** Menu con gom nhiều màn (Cấu hình hệ thống): hiện khi có quyền xem ≥1 màn, link tới màn đầu có quyền. */
   tabs?: readonly SettingsTab[];
 }
@@ -118,7 +127,43 @@ export const APP_NAVIGATION: NavigationItem[] = [
       "CrmCustomer.ReadAll",
       "Partner.ReadAll",
     ],
-    matchPrefixes: [PATHS.CRM.ROOT],
+    matchPrefixes: [PATHS.CRM.ROOT, PATHS.PARTNERS.ROOT],
+    children: [
+      {
+        key: "crmOverview",
+        href: PATHS.CRM.ROOT,
+        labelKey: "crmOverview",
+        policy: "CrmAnalytics.FunnelRead",
+      },
+      {
+        key: "crmLeads",
+        href: PATHS.CRM.LEADS,
+        labelKey: "crmLeads",
+        policy: "CrmLead.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmOpportunities",
+        href: PATHS.CRM.OPPORTUNITIES,
+        labelKey: "crmOpportunities",
+        policy: "CrmOpportunity.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmCustomers",
+        href: PATHS.CRM.CUSTOMERS,
+        labelKey: "crmCustomers",
+        policy: "CrmCustomer.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmPartners",
+        href: PATHS.PARTNERS.ROOT,
+        labelKey: "crmPartners",
+        policy: "Partner.ReadAll",
+        matchPrefix: true,
+      },
+    ],
   },
   {
     key: "ai",
@@ -172,21 +217,30 @@ export const resolveNavHref = (
   return tab?.href ?? item.href;
 };
 
-/** Menu con chỉ hiện khi có quyền (menu con thường không khai báo `tabs` → luôn hiện). */
+/** Menu con chỉ hiện khi có quyền (menu con thường không khai báo `tabs`/`policy` → luôn hiện). */
 export const isNavChildVisible = (
   child: NavigationChild,
   can: (policy: PolicyCode) => boolean,
-): boolean => !child.tabs || child.tabs.some((tab) => can(tab.policy));
+): boolean => {
+  if (child.tabs) return child.tabs.some((tab) => can(tab.policy));
+  if (child.policy) return can(child.policy);
+  return true;
+};
 
 export const resolveNavChildHref = (
   child: NavigationChild,
   can: (policy: PolicyCode) => boolean,
 ): string => (child.tabs ? (firstAllowedTab(child.tabs, can)?.href ?? child.href) : child.href);
 
-export const isNavChildActive = (child: NavigationChild, pathname: string): boolean =>
-  child.tabs
-    ? child.tabs.some((tab) => pathname === tab.href || pathname.startsWith(`${tab.href}/`))
-    : pathname === child.href;
+export const isNavChildActive = (child: NavigationChild, pathname: string): boolean => {
+  if (child.tabs) {
+    return child.tabs.some((tab) => pathname === tab.href || pathname.startsWith(`${tab.href}/`));
+  }
+  if (child.matchPrefix) {
+    return pathname === child.href || pathname.startsWith(`${child.href}/`);
+  }
+  return pathname === child.href;
+};
 
 export const isNavItemActive = (item: NavigationItem, pathname: string): boolean => {
   const prefixes = item.matchPrefixes ?? [item.href];

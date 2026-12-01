@@ -113,6 +113,11 @@
     "settingsOrg": "Organization & Org Chart",
     "orgChart": "Org chart",
     "settingsWorkflow": "Workflow & Approvals",
+    "crmOverview": "Overview",
+    "crmLeads": "Leads",
+    "crmOpportunities": "Opportunities & Pipeline",
+    "crmCustomers": "Customers",
+    "crmPartners": "Partners",
     "workflows": "Request workflows"
   },
   "settings": {
@@ -2001,16 +2006,11 @@
         "viewAll": "View all",
         "empty": "No high-priority leads yet."
       },
-      "leadPreview": {
-        "title": "Quick info — {company}",
-        "openDetail": "View details"
-      },
       "portfolio": {
         "title": "Customer portfolio",
         "total": "Total customers",
         "new": "New customers",
         "newValue": "+{count}",
-        "summary": "Customer 360 profile includes: Projects · SaaS products · Opportunities & Cross-sell · Related leads",
         "open": "Open customer portfolio"
       },
       "conversion": {
