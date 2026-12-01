@@ -210,11 +210,7 @@ export const SaasPortfolioView = () => {
             <Tabs value={status} onValueChange={handleStatusChange}>
               <TabsList>
                 {STATUS_FILTERS.map((value) => (
-                  <TabsTrigger
-                    key={value}
-                    value={value}
-                    className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground px-3"
-                  >
+                  <TabsTrigger key={value} value={value} className="px-3">
                     {t(`status.${value}`)}
                   </TabsTrigger>
                 ))}
