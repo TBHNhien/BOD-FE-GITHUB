@@ -9,7 +9,9 @@ import {
   Calendar,
   CalendarClock,
   CircleDollarSign,
+  Cloud,
   Layers,
+  PieChart,
   TrendingUp,
   UserPlus,
   Users,
@@ -35,10 +37,10 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
-import type { DonutSegment } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
 import { SaasDonutLegend } from "../components/SaasDonutLegend";
+import type { SaasDonutLegendItem } from "../components/SaasDonutLegend";
 import { SaasKpiCard } from "../components/SaasKpiCard";
 import { SaasProductCard } from "../components/SaasProductCard";
 import { saasQueries } from "../queries/saas.queries";
@@ -151,16 +153,18 @@ export const SaasPortfolioView = () => {
     return true;
   });
 
-  const revenueSegments: DonutSegment[] = allProducts.map((item, index) => ({
+  const revenueSegments: SaasDonutLegendItem[] = allProducts.map((item, index) => ({
     label: item.name,
     value: item.revenueSharePercent,
     color: CHART_COLORS[index % CHART_COLORS.length],
+    displayValue: `${t("kpi.billionValue", { value: formatNumber(Math.round(item.revenueBillion * scaleFactor)) })} (${formatNumber(item.revenueSharePercent)}%)`,
   }));
 
-  const customerSegments: DonutSegment[] = allProducts.map((item, index) => ({
+  const customerSegments: SaasDonutLegendItem[] = allProducts.map((item, index) => ({
     label: item.name,
     value: item.customerSharePercent,
     color: CHART_COLORS[index % CHART_COLORS.length],
+    displayValue: `${formatNumber(Math.round(item.customers * scaleFactor))} (${formatNumber(item.customerSharePercent)}%)`,
   }));
 
   const totalRevenue = Math.round((data?.summary.totalRevenueBillion ?? 0) * scaleFactor);
@@ -177,6 +181,7 @@ export const SaasPortfolioView = () => {
     <Page
       title={t("title")}
       subtitle={t("subtitle")}
+      titleIcon={Cloud}
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
           <FilterPillSelect
@@ -205,7 +210,11 @@ export const SaasPortfolioView = () => {
             <Tabs value={status} onValueChange={handleStatusChange}>
               <TabsList>
                 {STATUS_FILTERS.map((value) => (
-                  <TabsTrigger key={value} value={value} className="px-3">
+                  <TabsTrigger
+                    key={value}
+                    value={value}
+                    className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground px-3"
+                  >
                     {t(`status.${value}`)}
                   </TabsTrigger>
                 ))}
@@ -308,54 +317,77 @@ export const SaasPortfolioView = () => {
               <SectionCard
                 title={t("chart.revenueTitle")}
                 subtitle={t("chart.revenueSubtitle")}
+                titleIcon={TrendingUp}
+                className="flex flex-col"
                 mock
               >
-                <ComboChart
-                  labels={MONTH_LABELS}
-                  bars={[
-                    {
-                      label: t("chart.revenueSeries"),
-                      color: "var(--chart-1)",
-                      values: scaledMonthlyRevenue,
-                    },
-                  ]}
-                  formatTick={(value) => formatNumber(Math.round(value))}
-                  ariaLabel={t("chart.revenueTitle")}
-                />
+                <div className="flex flex-1 flex-col justify-between gap-4">
+                  <ComboChart
+                    labels={MONTH_LABELS}
+                    height={560}
+                    bars={[
+                      {
+                        label: t("chart.revenueSeries"),
+                        color: "var(--chart-1)",
+                        values: scaledMonthlyRevenue,
+                      },
+                    ]}
+                    formatTick={(value) => formatNumber(Math.round(value))}
+                    ariaLabel={t("chart.revenueTitle")}
+                  />
+                  <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+                    <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-xs"
+                        style={{ backgroundColor: "var(--chart-1)" }}
+                      />
+                      {t("chart.revenueSeries")}
+                    </span>
+                  </div>
+                </div>
               </SectionCard>
 
-              <SectionCard title={t("chart.productMixTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
+              <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={revenueSegments}
-                    size={140}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("chart.productMixTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-sm font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("chart.revenueLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("chart.revenueLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={revenueSegments} />
                 </div>
               </SectionCard>
 
-              <SectionCard title={t("chart.customerMixTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
+              <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={customerSegments}
-                    size={140}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("chart.customerMixTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-sm font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {formatNumber(totalCustomers)}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("chart.customerLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("chart.customerLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={customerSegments} />
@@ -381,7 +413,12 @@ export const SaasPortfolioView = () => {
               </section>
             )}
 
-            <SectionCard title={t("customerStatus.title")} headerTint="success" mock>
+            <SectionCard
+              title={t("customerStatus.title")}
+              titleIcon={Users}
+              headerTint="success"
+              mock
+            >
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="bg-success-soft flex items-center gap-3 rounded-2xl p-4">
                   <span className="bg-card text-success flex size-10 shrink-0 items-center justify-center rounded-full">

@@ -157,6 +157,6 @@ export const ComboChart = ({
 const niceCeil = (value: number): number => {
   const magnitude = 10 ** Math.floor(Math.log10(Math.max(1e-9, value)));
   const normalized = value / magnitude;
-  const step = [1, 2, 5, 10].find((s) => normalized <= s) ?? 10;
+  const step = [1, 1.2, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10].find((s) => normalized <= s) ?? 10;
   return step * magnitude;
 };
