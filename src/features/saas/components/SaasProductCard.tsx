@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BarChart3, Users, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ProgressBar, StatusBadge, TruncatedText } from "@/shared/components";
 import type { StatusTone } from "@/shared/components";
 import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
 import type { SaasProductItem, SaasProductStatus } from "../saas.mock";
+import { SaasProductIcon } from "./SaasProductIcon";
 
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
@@ -42,8 +43,8 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="bg-success-soft text-success flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-tight">
-            {product.code}
+          <span className="bg-success-soft text-success flex size-10 shrink-0 items-center justify-center rounded-full">
+            <SaasProductIcon productId={product.id} className="size-5" />
           </span>
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
@@ -93,19 +94,28 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
 
       <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3.5 text-xs">
         <div className="space-y-0.5">
-          <dt className="text-muted-foreground">{t("customers")}</dt>
+          <dt className="text-muted-foreground inline-flex items-center gap-1">
+            <Users className="text-success size-3.5 shrink-0" aria-hidden />
+            {t("customers")}
+          </dt>
           <dd className="text-foreground text-sm font-semibold tabular-nums">
             {formatNumber(customers)}
           </dd>
         </div>
         <div className="space-y-0.5">
-          <dt className="text-muted-foreground">{t("mrr")}</dt>
+          <dt className="text-muted-foreground inline-flex items-center gap-1">
+            <Wallet className="text-primary size-3.5 shrink-0" aria-hidden />
+            {t("mrr")}
+          </dt>
           <dd className="text-foreground text-sm font-semibold tabular-nums">
             {t("million", { value: formatDecimal(mrr) })}
           </dd>
         </div>
         <div className="space-y-0.5">
-          <dt className="text-muted-foreground">{t("arr")}</dt>
+          <dt className="text-muted-foreground inline-flex items-center gap-1">
+            <BarChart3 className="text-warning size-3.5 shrink-0" aria-hidden />
+            {t("arr")}
+          </dt>
           <dd className="text-foreground text-sm font-semibold tabular-nums">
             {t("billion", { value: formatNumber(arr) })}
           </dd>

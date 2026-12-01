@@ -6,20 +6,27 @@ import {
   Activity,
   ArrowUpRight,
   BarChart3,
+  Building2,
   CalendarClock,
   ChevronLeft,
   ChevronRight,
   CircleDollarSign,
+  FileText,
+  FolderOpen,
   Gauge,
+  GitBranch,
   HeartHandshake,
   Layers,
   Percent,
+  PieChart,
   ShieldCheck,
+  TrendingUp,
   UserPlus,
   Users,
   UserX,
   Wallet,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -44,6 +51,8 @@ import type { DonutSegment, StatusTone } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
 import { SaasDonutLegend } from "../components/SaasDonutLegend";
+import type { SaasDonutLegendItem } from "../components/SaasDonutLegend";
+import { SaasProductIcon } from "../components/SaasProductIcon";
 import { SaasKpiCard } from "../components/SaasKpiCard";
 import { saasQueries } from "../queries/saas.queries";
 import type { SaasProductItem, SaasProductStatus, SaasShareItem } from "../saas.mock";
@@ -60,6 +69,17 @@ const DETAIL_TABS = [
 ] as const;
 
 type DetailTab = (typeof DETAIL_TABS)[number];
+
+const TAB_ICONS: Record<DetailTab, LucideIcon> = {
+  overview: BarChart3,
+  product: Layers,
+  customer: Users,
+  pnl: CircleDollarSign,
+  contracts: FileText,
+  usage: Activity,
+  roadmap: GitBranch,
+  documents: FolderOpen,
+};
 
 const isDetailTab = (value: string): value is DetailTab =>
   (DETAIL_TABS as readonly string[]).includes(value);
@@ -86,11 +106,15 @@ const ROADMAP_TONE: Record<"released" | "inProgress" | "planned", StatusTone> = 
 
 const MONTH_LABELS = Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`);
 
-const toSegments = (items: readonly SaasShareItem[]): DonutSegment[] =>
+const toSegments = (
+  items: readonly SaasShareItem[],
+  formatDisplay?: (item: SaasShareItem) => string,
+): SaasDonutLegendItem[] =>
   items.map((item, index) => ({
     label: item.label,
     value: item.value,
     color: CHART_COLORS[index % CHART_COLORS.length],
+    displayValue: formatDisplay?.(item),
   }));
 
 interface KeyValueRow {
@@ -144,7 +168,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
   if (mockQuery.isLoading) {
     return (
-      <Page title={t("detail.pageTitle")} breadcrumb={breadcrumb}>
+      <Page title={t("detail.pageTitle")} titleIcon={Layers} breadcrumb={breadcrumb}>
         <DetailFormSkeleton />
       </Page>
     );
@@ -152,7 +176,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
   if (mockQuery.error) {
     return (
-      <Page title={t("detail.pageTitle")} breadcrumb={breadcrumb}>
+      <Page title={t("detail.pageTitle")} titleIcon={Layers} breadcrumb={breadcrumb}>
         <ErrorState error={mockQuery.error} onRetry={() => void mockQuery.refetch()} />
       </Page>
     );
@@ -160,7 +184,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
   if (!product) {
     return (
-      <Page title={t("detail.pageTitle")} breadcrumb={breadcrumb}>
+      <Page title={t("detail.pageTitle")} titleIcon={Layers} breadcrumb={breadcrumb}>
         <EmptyState
           title={t("detail.notFoundTitle")}
           description={t("detail.notFoundDescription")}
@@ -179,8 +203,16 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     { label: t("detail.pnl.opex"), value: product.pnl.opexBillion, color: "var(--chart-2)" },
   ];
 
-  const packageSegments = toSegments(product.packageMix);
-  const industrySegments = toSegments(product.industryMix);
+  const packageSegments = toSegments(
+    product.packageMix,
+    (item) =>
+      `${t("kpi.billionValue", { value: formatNumber(Math.round((product.arrBillion * item.value) / 100)) })} (${formatNumber(item.value)}%)`,
+  );
+  const industrySegments = toSegments(
+    product.industryMix,
+    (item) =>
+      `${formatNumber(Math.round((product.customers * item.value) / 100))} (${formatNumber(item.value)}%)`,
+  );
 
   const headerActions = canList ? (
     <div className="flex flex-wrap items-center gap-2">
@@ -219,6 +251,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     <Page
       title={t("detail.pageTitle")}
       subtitle={product.name}
+      titleIcon={Layers}
       breadcrumb={breadcrumb}
       actions={headerActions}
     >
@@ -230,8 +263,8 @@ export const SaasDetailView = ({ id }: { id: string }) => {
             className="border-warning/60 bg-warning-soft/25 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed p-5 shadow-2xs"
           >
             <div className="flex min-w-0 items-center gap-3.5">
-              <span className="bg-success-soft text-success flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-bold">
-                {product.code}
+              <span className="bg-success-soft text-success flex size-11 shrink-0 items-center justify-center rounded-full">
+                <SaasProductIcon productId={product.id} className="size-5" />
               </span>
               <div className="min-w-0 space-y-0.5">
                 <h2 className="text-foreground text-lg font-bold tracking-tight">{product.name}</h2>
@@ -330,16 +363,24 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
           <TabsList>
-            {DETAIL_TABS.map((tab) => (
-              <TabsTrigger key={tab} value={tab} className="px-3">
-                {t(`detail.tabs.${tab}`)}
-              </TabsTrigger>
-            ))}
+            {DETAIL_TABS.map((tab) => {
+              const TabIcon = TAB_ICONS[tab];
+              return (
+                <TabsTrigger
+                  key={tab}
+                  value={tab}
+                  className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground gap-1.5 px-3"
+                >
+                  <TabIcon className="size-3.5 shrink-0" aria-hidden />
+                  {t(`detail.tabs.${tab}`)}
+                </TabsTrigger>
+              );
+            })}
           </TabsList>
 
           <TabsContent value="overview" className="mt-6 space-y-7">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <SectionCard title={t("detail.product360")} mock>
+              <SectionCard title={t("detail.product360")} titleIcon={Layers} mock>
                 <KeyValueList
                   rows={[
                     { label: t("detail.fields.group"), value: product.group },
@@ -354,7 +395,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 />
               </SectionCard>
 
-              <SectionCard title={t("detail.customer360")} mock>
+              <SectionCard title={t("detail.customer360")} titleIcon={Users} mock>
                 <div className="space-y-4">
                   <div className="space-y-0.5">
                     <p className="text-foreground text-sm font-bold">
@@ -408,7 +449,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 </div>
               </SectionCard>
 
-              <SectionCard title={t("detail.pnlTitle")} mock>
+              <SectionCard title={t("detail.pnlTitle")} titleIcon={CircleDollarSign} mock>
                 <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
                   <div className="w-full flex-1">
                     <KeyValueList
@@ -446,17 +487,21 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                   </div>
                   <DonutChart
                     segments={pnlSegments}
-                    size={132}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("detail.pnlTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-sm font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {t("kpi.billionValue", {
                             value: formatNumber(product.pnl.revenueBillion),
                           })}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("detail.pnl.revenue")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("detail.pnl.revenue")}
+                        </span>
+                      </>
                     }
                   />
                 </div>
@@ -469,61 +514,92 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 subtitle={t("detail.revenueSubtitle", {
                   margin: formatDecimal(product.marginPercent),
                 })}
+                titleIcon={TrendingUp}
+                className="flex flex-col"
                 mock
               >
-                <ComboChart
-                  labels={MONTH_LABELS}
-                  bars={[
-                    {
-                      label: t("detail.revenueSeries"),
-                      color: "var(--chart-1)",
-                      values: product.monthlyRevenueBillion,
-                    },
-                  ]}
-                  lines={[
-                    {
-                      label: t("detail.pnl.margin"),
-                      color: "var(--chart-3)",
-                      values: product.monthlyMarginPercent,
-                    },
-                  ]}
-                  formatTick={(value) => formatNumber(Math.round(value))}
-                  ariaLabel={t("detail.revenueTitle")}
-                />
+                <div className="flex flex-1 flex-col justify-between gap-4">
+                  <ComboChart
+                    labels={MONTH_LABELS}
+                    height={460}
+                    bars={[
+                      {
+                        label: t("detail.revenueSeries"),
+                        color: "var(--chart-1)",
+                        values: product.monthlyRevenueBillion,
+                      },
+                    ]}
+                    lines={[
+                      {
+                        label: t("detail.pnl.margin"),
+                        color: "var(--chart-3)",
+                        values: product.monthlyMarginPercent,
+                      },
+                    ]}
+                    formatTick={(value) => formatNumber(Math.round(value))}
+                    ariaLabel={t("detail.revenueTitle")}
+                  />
+                  <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+                    <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-xs"
+                        style={{ backgroundColor: "var(--chart-1)" }}
+                      />
+                      {t("detail.revenueSeries")}
+                    </span>
+                    <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--chart-3)" }}
+                      />
+                      {t("detail.pnl.margin")}
+                    </span>
+                  </div>
+                </div>
               </SectionCard>
 
-              <SectionCard title={t("detail.packageTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
+              <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={packageSegments}
-                    size={136}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("detail.packageTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-sm font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("detail.revenueLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("detail.revenueLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={packageSegments} />
                 </div>
               </SectionCard>
 
-              <SectionCard title={t("detail.industryTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
+              <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={industrySegments}
-                    size={136}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("detail.industryTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-sm font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {formatNumber(product.customers)}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("chart.customerLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("chart.customerLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={industrySegments} />
@@ -532,7 +608,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <SectionCard title={t("detail.customerHealthTitle")} mock>
+              <SectionCard title={t("detail.customerHealthTitle")} titleIcon={Users} mock>
                 <dl className="grid grid-cols-2 gap-3">
                   <div className="bg-success-soft/45 flex items-start gap-3 rounded-xl p-3.5">
                     <span className="bg-card text-success flex size-9 shrink-0 items-center justify-center rounded-full shadow-2xs">
@@ -601,7 +677,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 </dl>
               </SectionCard>
 
-              <SectionCard title={t("detail.contractsTitle")} mock>
+              <SectionCard title={t("detail.contractsTitle")} titleIcon={FileText} mock>
                 <KeyValueList
                   rows={[
                     {
@@ -628,7 +704,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 />
               </SectionCard>
 
-              <SectionCard title={t("detail.docsTitle")} mock>
+              <SectionCard title={t("detail.docsTitle")} titleIcon={FolderOpen} mock>
                 <ul className="divide-border/70 divide-y text-sm">
                   {product.documents.map((doc) => (
                     <li
@@ -705,19 +781,23 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 />
               </SectionCard>
 
-              <SectionCard title={t("detail.industryTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={industrySegments}
-                    size={148}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("detail.industryTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-base font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {formatNumber(product.customers)}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("chart.customerLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("chart.customerLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={industrySegments} />
@@ -728,7 +808,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
           <TabsContent value="pnl" className="mt-6">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <SectionCard title={t("detail.pnlTitle")} mock>
+              <SectionCard title={t("detail.pnlTitle")} titleIcon={CircleDollarSign} mock>
                 <KeyValueList
                   rows={[
                     {
@@ -791,7 +871,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
           <TabsContent value="contracts" className="mt-6">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <SectionCard title={t("detail.contractsTitle")} mock>
+              <SectionCard title={t("detail.contractsTitle")} titleIcon={FileText} mock>
                 <KeyValueList
                   rows={[
                     {
@@ -818,19 +898,23 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 />
               </SectionCard>
 
-              <SectionCard title={t("detail.packageTitle")} mock>
-                <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} mock>
+                <div className="flex flex-col items-center gap-4">
                   <DonutChart
                     segments={packageSegments}
-                    size={148}
+                    size={160}
+                    thickness={32}
+                    showPercent
                     ariaLabel={t("detail.packageTitle")}
                     center={
-                      <div className="space-y-0.5">
-                        <p className="text-foreground text-base font-bold tabular-nums">
+                      <>
+                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                           {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
-                        </p>
-                        <p className="text-muted-foreground text-xs">{t("detail.revenueLabel")}</p>
-                      </div>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("detail.revenueLabel")}
+                        </span>
+                      </>
                     }
                   />
                   <SaasDonutLegend segments={packageSegments} />
@@ -872,7 +956,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
           </TabsContent>
 
           <TabsContent value="roadmap" className="mt-6">
-            <SectionCard title={t("detail.tabs.roadmap")} mock>
+            <SectionCard title={t("detail.tabs.roadmap")} titleIcon={GitBranch} mock>
               <ul className="divide-border/70 divide-y">
                 {product.roadmapItems.map((item) => (
                   <li
