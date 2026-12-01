@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -20,12 +19,9 @@ import {
 } from "lucide-react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
-import { Can } from "@/shared/auth/Can";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import {
-  AppButton,
-  ComboChart,
   DataCardSkeleton,
-  DetailSheet,
   DonutChart,
   EmptyState,
   ErrorState,
@@ -38,13 +34,13 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
+import { formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
 import { SaasDonutLegend } from "../components/SaasDonutLegend";
 import type { SaasDonutLegendItem } from "../components/SaasDonutLegend";
 import { SaasKpiCard } from "../components/SaasKpiCard";
 import { SaasProductCard } from "../components/SaasProductCard";
+import { SaasRevenueGrowthCard } from "../components/SaasRevenueGrowthCard";
 import { saasQueries } from "../queries/saas.queries";
-import type { SaasProductItem } from "../saas.mock";
 
 const STATUS_FILTERS = ["all", "active", "deploying", "developing"] as const;
 type StatusFilter = (typeof STATUS_FILTERS)[number];
@@ -80,6 +76,8 @@ const MONTH_LABELS = Array.from({ length: 12 }, (_, index) => `T${index + 1}`);
 export const SaasPortfolioView = () => {
   const router = useRouter();
   const t = useTranslations("saas");
+  const { can } = usePermissions();
+  const canReadDetail = can("Product.Read");
 
   const [year, setYear] = useQueryState(
     "year",
@@ -107,7 +105,6 @@ export const SaasPortfolioView = () => {
     "q",
     parseAsString.withDefault("").withOptions({ history: "replace", clearOnDefault: true }),
   );
-  const [previewProduct, setPreviewProduct] = useState<SaasProductItem | null>(null);
 
   const mockQuery = useQuery(saasQueries.mock());
   const data = mockQuery.data;
@@ -180,7 +177,6 @@ export const SaasPortfolioView = () => {
   return (
     <Page
       title={t("title")}
-      subtitle={t("subtitle")}
       titleIcon={Cloud}
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
@@ -264,13 +260,13 @@ export const SaasPortfolioView = () => {
               <SaasKpiCard
                 label={t("kpi.products")}
                 value={formatNumber(data!.summary.totalProducts)}
-                icon={<Layers className="size-4" aria-hidden />}
+                icon={<Layers aria-hidden />}
                 iconTone="primary"
               />
               <SaasKpiCard
                 label={t("kpi.customers")}
                 value={formatNumber(totalCustomers)}
-                icon={<Users className="size-4" aria-hidden />}
+                icon={<Users aria-hidden />}
                 iconTone="info"
                 delta={formatSignedPercent(data!.summary.customerGrowthPercent)}
                 deltaValue={data!.summary.customerGrowthPercent}
@@ -278,7 +274,7 @@ export const SaasPortfolioView = () => {
               <SaasKpiCard
                 label={t("kpi.revenue")}
                 value={t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
-                icon={<CircleDollarSign className="size-4" aria-hidden />}
+                icon={<CircleDollarSign aria-hidden />}
                 iconTone="success"
                 delta={formatSignedPercent(data!.summary.revenueGrowthPercent)}
                 deltaValue={data!.summary.revenueGrowthPercent}
@@ -286,7 +282,7 @@ export const SaasPortfolioView = () => {
               <SaasKpiCard
                 label={t("kpi.mrr")}
                 value={t("kpi.millionValue", { value: formatNumber(totalMrr) })}
-                icon={<Wallet className="size-4" aria-hidden />}
+                icon={<Wallet aria-hidden />}
                 iconTone="primary"
                 delta={formatSignedPercent(data!.summary.mrrGrowthPercent)}
                 deltaValue={data!.summary.mrrGrowthPercent}
@@ -294,7 +290,7 @@ export const SaasPortfolioView = () => {
               <SaasKpiCard
                 label={t("kpi.arr")}
                 value={t("kpi.billionValue", { value: formatNumber(totalArr) })}
-                icon={<BarChart3 className="size-4" aria-hidden />}
+                icon={<BarChart3 aria-hidden />}
                 iconTone="warning"
                 delta={formatSignedPercent(data!.summary.arrGrowthPercent)}
                 deltaValue={data!.summary.arrGrowthPercent}
@@ -302,7 +298,7 @@ export const SaasPortfolioView = () => {
               <SaasKpiCard
                 label={t("kpi.growth")}
                 value={formatSignedPercent(data!.summary.revenueGrowthPercent)}
-                icon={<TrendingUp className="size-4" aria-hidden />}
+                icon={<TrendingUp aria-hidden />}
                 iconTone="success"
                 deltaValue={data!.summary.revenueGrowthPercent}
                 featured
@@ -310,41 +306,11 @@ export const SaasPortfolioView = () => {
             </section>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <SectionCard
-                title={t("chart.revenueTitle")}
-                subtitle={t("chart.revenueSubtitle")}
-                titleIcon={TrendingUp}
-                className="flex flex-col"
-                mock
-              >
-                <div className="flex flex-1 flex-col justify-between gap-4">
-                  <ComboChart
-                    xAxis="month"
-                    yAxis="billionVnd"
-                    labels={MONTH_LABELS}
-                    height={560}
-                    bars={[
-                      {
-                        label: t("chart.revenueSeries"),
-                        color: "var(--chart-1)",
-                        values: scaledMonthlyRevenue,
-                      },
-                    ]}
-                    formatTick={(value) => formatNumber(Math.round(value))}
-                    ariaLabel={t("chart.revenueTitle")}
-                  />
-                  <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
-                    <span className="text-muted-foreground inline-flex items-center gap-1.5 font-medium">
-                      <span
-                        aria-hidden
-                        className="size-2.5 shrink-0 rounded-xs"
-                        style={{ backgroundColor: "var(--chart-1)" }}
-                      />
-                      {t("chart.revenueSeries")}
-                    </span>
-                  </div>
-                </div>
-              </SectionCard>
+              <SaasRevenueGrowthCard
+                labels={MONTH_LABELS}
+                revenueValues={scaledMonthlyRevenue}
+                growthValues={data!.monthlyGrowthPercent}
+              />
 
               <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} mock>
                 <div className="flex flex-col items-center gap-4">
@@ -405,7 +371,9 @@ export const SaasPortfolioView = () => {
                     key={product.id}
                     product={product}
                     scaleFactor={scaleFactor}
-                    onOpen={setPreviewProduct}
+                    onOpen={(item) => {
+                      if (canReadDetail) router.push(PATHS.SAAS.DETAIL(item.id));
+                    }}
                   />
                 ))}
               </section>
@@ -418,9 +386,9 @@ export const SaasPortfolioView = () => {
               mock
             >
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="bg-success-soft flex items-center gap-3 rounded-2xl p-4">
+                <div className="border-success/50 from-success/12 via-success/4 flex items-start gap-3.5 rounded-2xl border bg-linear-to-t to-transparent px-5 py-4">
                   <span className="text-success flex size-10 shrink-0 items-center justify-center">
-                    <Users className="size-5" aria-hidden />
+                    <Users className="size-8" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
                     <dt className="text-foreground text-xs font-medium">
@@ -431,9 +399,9 @@ export const SaasPortfolioView = () => {
                     </dd>
                   </div>
                 </div>
-                <div className="bg-chart-4/10 flex items-center gap-3 rounded-2xl p-4">
+                <div className="border-chart-4/50 from-chart-4/12 via-chart-4/4 flex items-start gap-3.5 rounded-2xl border bg-linear-to-t to-transparent px-5 py-4">
                   <span className="text-chart-4 flex size-10 shrink-0 items-center justify-center">
-                    <UserPlus className="size-5" aria-hidden />
+                    <UserPlus className="size-8" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
                     <dt className="text-foreground text-xs font-medium">
@@ -444,9 +412,9 @@ export const SaasPortfolioView = () => {
                     </dd>
                   </div>
                 </div>
-                <div className="bg-warning-soft/50 flex items-center gap-3 rounded-2xl p-4">
+                <div className="border-warning/50 from-warning/12 via-warning/4 flex items-start gap-3.5 rounded-2xl border bg-linear-to-t to-transparent px-5 py-4">
                   <span className="text-warning flex size-10 shrink-0 items-center justify-center">
-                    <CalendarClock className="size-5" aria-hidden />
+                    <CalendarClock className="size-8" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
                     <dt className="text-foreground text-xs font-medium">
@@ -457,9 +425,9 @@ export const SaasPortfolioView = () => {
                     </dd>
                   </div>
                 </div>
-                <div className="bg-destructive/10 flex items-center gap-3 rounded-2xl p-4">
+                <div className="border-destructive/50 from-destructive/12 via-destructive/4 flex items-start gap-3.5 rounded-2xl border bg-linear-to-t to-transparent px-5 py-4">
                   <span className="text-destructive flex size-10 shrink-0 items-center justify-center">
-                    <UserX className="size-5" aria-hidden />
+                    <UserX className="size-8" aria-hidden />
                   </span>
                   <div className="min-w-0 space-y-0.5">
                     <dt className="text-foreground text-xs font-medium">
@@ -475,96 +443,6 @@ export const SaasPortfolioView = () => {
           </div>
         )}
       </div>
-
-      <DetailSheet
-        open={previewProduct !== null}
-        onOpenChange={(open) => {
-          if (!open) setPreviewProduct(null);
-        }}
-        title={previewProduct?.name ?? ""}
-        description={previewProduct?.description}
-        footer={
-          previewProduct !== null && (
-            <Can policy="Product.Read">
-              <AppButton
-                variant="default"
-                onClick={() => router.push(PATHS.SAAS.DETAIL(previewProduct.id))}
-              >
-                {t("preview.openDetail")}
-              </AppButton>
-            </Can>
-          )
-        }
-      >
-        {previewProduct !== null && (
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <p className="text-muted-foreground text-xs font-semibold">
-                {t("preview.monthlyTrendTitle")}
-              </p>
-              <ComboChart
-                xAxis="month"
-                yAxis="billionVnd"
-                labels={MONTH_LABELS}
-                bars={[
-                  {
-                    label: t("chart.revenueSeries"),
-                    color: "var(--chart-1)",
-                    values: previewProduct.monthlyRevenueBillion.map((v) =>
-                      Math.round(v * scaleFactor),
-                    ),
-                  },
-                ]}
-                formatTick={(value) => formatNumber(Math.round(value))}
-                height={170}
-                ariaLabel={t("preview.monthlyTrendTitle")}
-              />
-            </div>
-
-            <dl className="divide-border divide-y text-sm">
-              {[
-                { label: t("preview.group"), value: previewProduct.group },
-                {
-                  label: t("preview.customers"),
-                  value: formatNumber(Math.round(previewProduct.customers * scaleFactor)),
-                },
-                {
-                  label: t("preview.revenue"),
-                  value: t("kpi.billionValue", {
-                    value: formatNumber(Math.round(previewProduct.revenueBillion * scaleFactor)),
-                  }),
-                },
-                {
-                  label: t("preview.mrr"),
-                  value: t("kpi.millionValue", {
-                    value: formatDecimal(
-                      Math.round(previewProduct.mrrMillion * scaleFactor * 10) / 10,
-                    ),
-                  }),
-                },
-                {
-                  label: t("preview.margin"),
-                  value: `${formatDecimal(previewProduct.marginPercent)}%`,
-                },
-                {
-                  label: t("preview.version"),
-                  value: `${previewProduct.version} (${previewProduct.versionDate})`,
-                },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-baseline justify-between gap-4 py-3 first:pt-0"
-                >
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <dd className="text-foreground text-right font-semibold tabular-nums">
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
-      </DetailSheet>
     </Page>
   );
 };

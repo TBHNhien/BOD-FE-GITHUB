@@ -1502,6 +1502,7 @@
       "revenueTitle": "Monthly SaaS revenue growth",
       "revenueSubtitle": "Bars: SaaS revenue (VND billion)",
       "revenueSeries": "SaaS revenue",
+      "growthSeries": "Growth (%)",
       "productMixTitle": "SaaS revenue breakdown",
       "revenueLabel": "Revenue",
       "customerMixTitle": "Customer breakdown",
