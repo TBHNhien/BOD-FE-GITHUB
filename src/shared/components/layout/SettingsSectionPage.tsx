@@ -31,6 +31,7 @@ export const SettingsSectionPage = ({
   const { can } = usePermissions();
 
   const items: SectionTabItem[] = [
+    ...(can("Project.ReadAll") ? [{ href: PATHS.PROJECTS.ROOT, label: tNav("projects") }] : []),
     ...(can("Role.ReadAll") ? [{ href: PATHS.ROLES.ROOT, label: tNav("roles") }] : []),
     ...(can("User.ReadAll") ? [{ href: PATHS.USERS.ROOT, label: tNav("users") }] : []),
     ...(can("Industry.ReadAll")

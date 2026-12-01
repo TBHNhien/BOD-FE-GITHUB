@@ -24,6 +24,11 @@ export const ApiRouters = {
     HR: "/api/mock/overview/hr",
     GENERAL: "/api/mock/overview/general",
   },
+  /** Phân hệ 2 — Project Base: BE chưa có API, đang trỏ về BFF mock. */
+  PROJECT_BASE: {
+    PORTFOLIO: "/api/mock/project-base/portfolio",
+    DETAIL: (id: string) => `/api/mock/project-base/${id}`,
+  },
   PROJECTS: {
     ROOT: "/api/projects",
     DETAIL: (id: string | number) => `/api/projects/${id}`,

@@ -69,7 +69,7 @@
   "nav": {
     "sectionOperations": "ĐIỀU HÀNH",
     "overview": "Tổng quan",
-    "projects": "Dự án",
+    "projects": "Quản lý dự án",
     "products": "Sản phẩm",
     "crm": "Đối tác & Khách hàng",
     "ai": "AI",
@@ -93,7 +93,8 @@
     "overviewHr": "Nhân sự & Org Chart",
     "overviewGeneral": "Dự án – SaaS – KH",
     "overviewRisk": "Rủi ro & quyết định",
-    "saas": "SaaS & MebiOS"
+    "saas": "SaaS & MebiOS",
+    "projectBase": "Dự án"
   },
   "settings": {
     "title": "Cấu hình hệ thống",
@@ -1800,6 +1801,215 @@
         "released": "Đã phát hành",
         "inProgress": "Đang triển khai",
         "planned": "Kế hoạch"
+      }
+    }
+  },
+  "projectBase": {
+    "unit": "tỷ",
+    "chartUnit": "Tỷ đồng",
+    "allValue": "Tất cả",
+    "status": {
+      "inProgress": "Đang triển khai",
+      "completed": "Hoàn thành",
+      "delayed": "Chậm tiến độ"
+    },
+    "health": {
+      "onTrack": "Đúng tiến độ",
+      "atRisk": "Có rủi ro",
+      "delayed": "Chậm tiến độ"
+    },
+    "sectors": {
+      "digital": "Chuyển đổi số",
+      "aiot": "AIoT / Thủy sản",
+      "infra": "Hạ tầng / AIDC",
+      "agri": "Nông nghiệp xanh",
+      "other": "Khác"
+    },
+    "portfolio": {
+      "title": "Danh mục dự án",
+      "subtitle": "Toàn cảnh danh mục dự án: cơ cấu, tiến độ, tài chính và tình trạng từng dự án.",
+      "filters": {
+        "time": "Thời gian",
+        "year": "Năm 2026",
+        "sector": "Lĩnh vực",
+        "client": "Khách hàng",
+        "pm": "PM phụ trách",
+        "status": "Trạng thái"
+      },
+      "kpi": {
+        "total": "Tổng dự án",
+        "inProgress": "Đang triển khai",
+        "completed": "Hoàn thành",
+        "delayed": "Chậm tiến độ",
+        "avgMargin": "Lợi nhuận TB"
+      },
+      "sectorCard": {
+        "title": "Cơ cấu dự án theo lĩnh vực",
+        "center": "Dự án",
+        "aria": "Cơ cấu dự án theo lĩnh vực"
+      },
+      "progressCard": {
+        "title": "Tiến độ triển khai tổng thể",
+        "aria": "Tiến độ kế hoạch và thực tế theo tháng",
+        "avg": "Tiến độ TB",
+        "plan": "Kế hoạch",
+        "variance": "Chênh lệch",
+        "actual": "Thực tế"
+      },
+      "financeCard": {
+        "title": "Tổng quan tài chính danh mục",
+        "contract": "Giá trị HĐ",
+        "revenue": "Doanh thu ghi nhận",
+        "cost": "Tổng chi phí",
+        "grossProfit": "Lợi nhuận gộp"
+      },
+      "pnlCard": {
+        "title": "Doanh thu – Chi phí – Lợi nhuận",
+        "aria": "Doanh thu, chi phí và lợi nhuận theo tháng",
+        "revenue": "Doanh thu",
+        "cost": "Chi phí",
+        "profit": "Lợi nhuận"
+      },
+      "statusCard": {
+        "title": "Tình trạng dự án",
+        "center": "Dự án",
+        "aria": "Tình trạng dự án"
+      },
+      "list": {
+        "title": "Danh mục dự án nổi bật",
+        "tabAll": "Tất cả",
+        "empty": "Không có dự án nào ở trạng thái này.",
+        "contract": "Giá trị HĐ",
+        "revenue": "Doanh thu",
+        "cost": "Chi phí",
+        "profit": "Lợi nhuận"
+      }
+    },
+    "detail": {
+      "title": "Chi tiết dự án 360",
+      "subtitle": "Hồ sơ 360° của một dự án: khách hàng, nhân sự, tài chính, nghiệm thu và tài liệu.",
+      "backToPortfolio": "Danh mục dự án",
+      "pick": "Dự án",
+      "prev": "Dự án trước",
+      "next": "Dự án kế tiếp",
+      "notFound": "Không tìm thấy dự án này.",
+      "head": {
+        "client": "Khách hàng: {value}",
+        "days": "{start} – {end} ({days} ngày)",
+        "type": "Loại: {value}",
+        "pm": "PM: {value}"
+      },
+      "types": {
+        "deployCustom": "Triển khai & Tùy chỉnh",
+        "platform": "Nền tảng",
+        "rollout": "Nhân rộng"
+      },
+      "customer": {
+        "title": "Customer 360 – {name}",
+        "strategic": "Khách hàng chiến lược",
+        "segment": "Lĩnh vực",
+        "scale": "Quy mô",
+        "address": "Trụ sở",
+        "representative": "Đại diện"
+      },
+      "relation": {
+        "title": "Quan hệ hợp tác với Mebisoft",
+        "projects": "Dự án",
+        "totalValue": "Tổng giá trị HĐ",
+        "recognizedRevenue": "Doanh thu đã ghi nhận",
+        "receivable": "Công nợ (AR)"
+      },
+      "clientPortfolio": {
+        "title": "Danh mục dự án của {name}",
+        "center": "Tổng giá trị",
+        "aria": "Danh mục dự án theo giá trị hợp đồng"
+      },
+      "p360": {
+        "title": "Project 360 – {name}",
+        "code": "Mã dự án",
+        "name": "Tên dự án",
+        "goal": "Mục tiêu",
+        "value": "Giá trị hợp đồng",
+        "form": "Hình thức",
+        "period": "Thời gian",
+        "status": "Trạng thái",
+        "periodValue": "{start} – {end} ({days} ngày)"
+      },
+      "team": {
+        "title": "Cơ cấu nhân sự dự án ({count} nhân sự)",
+        "center": "Nhân sự",
+        "aria": "Cơ cấu nhân sự theo vai trò",
+        "roles": {
+          "dev": "Phát triển (DEV)",
+          "ba": "BA / Phân tích",
+          "qa": "Kiểm thử (QA)",
+          "impl": "Triển khai (Impl)",
+          "ops": "Hỗ trợ & Vận hành",
+          "pmo": "Quản lý dự án (PMO)"
+        }
+      },
+      "workstream": {
+        "title": "Workstream / Sản phẩm triển khai",
+        "names": {
+          "crm": "CRM Core",
+          "callcenter": "CallCenter",
+          "cdp": "CDP",
+          "integration": "Tích hợp",
+          "deploy": "Triển khai",
+          "handover": "Bàn giao & Hỗ trợ"
+        }
+      },
+      "pnl": {
+        "title": "Hiệu quả tài chính dự án (PnL)",
+        "contract": "Giá trị hợp đồng",
+        "revenue": "Doanh thu ghi nhận",
+        "cost": "Tổng chi phí",
+        "grossProfit": "Lợi nhuận gộp",
+        "margin": "Biên lợi nhuận",
+        "chartTitle": "Doanh thu – Chi phí – Lợi nhuận (lũy kế)",
+        "aria": "Doanh thu, chi phí và lợi nhuận lũy kế theo tháng",
+        "revenueLegend": "Doanh thu",
+        "costLegend": "Chi phí",
+        "profitLegend": "Lợi nhuận"
+      },
+      "costs": {
+        "title": "Cơ cấu chi phí",
+        "center": "Chi phí",
+        "aria": "Cơ cấu chi phí dự án",
+        "groups": {
+          "staff": "Nhân sự",
+          "infra": "Hạ tầng & Cloud",
+          "device": "Thiết bị & IoT",
+          "outsource": "Thuê ngoài",
+          "operation": "Vận hành",
+          "other": "Khác"
+        }
+      },
+      "acceptance": {
+        "title": "Nghiệm thu & Thanh toán",
+        "states": {
+          "accepted": "Đã nghiệm thu",
+          "inProgress": "Đang thực hiện",
+          "pending": "Chưa thực hiện"
+        }
+      },
+      "cash": {
+        "title": "Dòng tiền dự án",
+        "total": "Tổng giá trị",
+        "states": {
+          "received": "Đã nhận",
+          "upcoming": "Sắp nhận",
+          "remaining": "Còn lại"
+        }
+      },
+      "docs": {
+        "title": "Tài liệu dự án",
+        "types": {
+          "contract": "Hợp đồng",
+          "appendix": "Phụ lục",
+          "voucher": "Chứng từ",
+          "other": "Khác"
+        }
       }
     }
   }
