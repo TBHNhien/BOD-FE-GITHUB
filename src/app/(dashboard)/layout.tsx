@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { AppSidebar } from "@/app/_components/AppSidebar";
+import { AppTopbar } from "@/app/_components/AppTopbar";
 import { AuthSyncWatcher } from "@/app/_components/AuthSyncWatcher";
 import { MobileTopbar } from "@/app/_components/MobileTopbar";
 import { fetchBackendMe, resolveAuthLocale } from "@/app/api/auth/_backend-auth";
@@ -20,12 +21,15 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   }
 
   return (
-    <div className="bg-background flex min-h-dvh flex-col lg:flex-row">
+    <div className="bg-background flex min-h-dvh flex-col">
       <AuthSyncWatcher initialUser={initialUser} />
-      <AppSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <MobileTopbar />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-7">{children}</main>
+      <MobileTopbar />
+      <AppTopbar />
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <AppSidebar />
+        <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 p-4 sm:p-6 lg:p-7">
+          {children}
+        </main>
       </div>
     </div>
   );

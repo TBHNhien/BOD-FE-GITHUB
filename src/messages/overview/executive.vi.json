@@ -1,123 +1,79 @@
 {
-  "pageTitle": "Dashboard điều hành tổng thể",
-  "pageSubtitle": "Tổng quan chiến lược, vận hành, tài chính, nhân sự, dự án, sản phẩm và khách hàng",
-  "hero": {
-    "title": "Hiệu quả tổng thể",
-    "chartAria": "Doanh thu theo tháng trong kỳ"
-  },
+  "pageTitle": "Tổng quan Điều hành & Tài chính",
+  "pageSubtitle": "Doanh thu, chi phí, lợi nhuận, dòng tiền và kết quả kinh doanh theo kỳ báo cáo",
   "filters": {
     "unit": "Đơn vị",
     "unitAll": "Toàn Mebisoft",
     "source": "Nguồn",
     "status": "Trạng thái",
     "all": "Tất cả",
-    "refresh": "Làm mới dữ liệu"
+    "refresh": "Làm mới dữ liệu",
+    "compare": "So với"
   },
   "kpi": {
     "revenue": "Doanh thu",
-    "cost": "Chi phí",
+    "cost": "Tổng chi phí",
     "costRatio": "{value} doanh thu",
     "profit": "Lợi nhuận",
-    "margin": "Biên LN",
+    "margin": "Biên lợi nhuận",
     "marginTarget": "Mục tiêu năm {value}",
     "vsPrevious": "so kỳ trước",
-    "pointsUnit": "đpt",
-    "projects": "Dự án",
-    "projectsOnSchedule": "{count} đúng tiến độ",
-    "saas": "Sản phẩm SaaS",
-    "customers": "Khách hàng",
-    "headcount": "Nhân sự",
-    "pipeline": "Pipeline",
-    "risks": "Cảnh báo",
-    "risksHint": "{count} dự án rủi ro cao"
+    "pointsUnit": "điểm %",
+    "newContract": "Giá trị HĐ ký mới",
+    "netCashflow": "Dòng tiền thuần"
   },
   "trend": {
-    "title": "Xu hướng doanh thu – lợi nhuận",
-    "subtitle": "Theo tháng trong kỳ báo cáo",
+    "title": "Doanh thu – Lợi nhuận theo tháng",
+    "unit": "Tỷ đồng",
+    "revenue": "Doanh thu",
+    "profit": "Lợi nhuận",
+    "margin": "Biên lợi nhuận"
+  },
+  "revenueStructure": {
+    "title": "Cơ cấu doanh thu",
+    "center": "Doanh thu"
+  },
+  "costStructure": {
+    "title": "Cơ cấu chi phí",
+    "center": "Chi phí"
+  },
+  "business": {
+    "title": "Kinh doanh theo lĩnh vực",
+    "projects": "Dự án triển khai",
+    "projectsHint": "{count} dự án đang thực hiện",
+    "saas": "SaaS & MebiOS",
+    "saasHint": "{products} sản phẩm | {customers} khách hàng",
+    "customers": "Khách hàng",
+    "customersHint": "{count} khách hàng đang hoạt động",
+    "customersTotal": "Tổng doanh thu"
+  },
+  "cashflow": {
+    "title": "Dòng tiền",
+    "collected": "Đã thu",
+    "upcoming": "Sắp thu",
+    "upcomingHint": "(≤ 90 ngày)",
+    "overdue": "Còn phải thu",
+    "overdueHint": "(> 90 ngày)",
+    "totalContract": "Tổng giá trị hợp đồng"
+  },
+  "financialTrend": {
+    "title": "Xu hướng tài chính",
+    "unit": "Tỷ đồng",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "profit": "Lợi nhuận"
   },
-  "portfolio": {
-    "title": "Tiến độ danh mục dự án",
-    "subtitle": "Theo đánh giá tiến độ hiện tại",
-    "center": "Dự án",
-    "onTrack": "Đúng tiến độ",
-    "atRisk": "Có nguy cơ",
-    "delayed": "Chậm tiến độ",
-    "notAssessed": "Chưa đánh giá"
-  },
-  "funnel": {
-    "title": "Phễu kinh doanh",
-    "subtitle": "Lead → Opty → Customer",
-    "lead": "Lead",
-    "opty": "Opty",
-    "customer": "Customer",
-    "leadToOpty": "Tỷ lệ chuyển đổi Lead → Opty",
-    "optyToCustomer": "Tỷ lệ chuyển đổi Opty → Customer",
-    "pipelineValue": "Giá trị pipeline"
-  },
-  "revenueStructure": {
-    "title": "Cơ cấu doanh thu",
-    "subtitle": "Theo nguồn doanh thu",
-    "center": "Doanh thu"
-  },
-  "cashflow": {
-    "title": "Tình hình thu – chi & dòng tiền",
-    "subtitle": "12 tháng gần nhất (đơn vị: tỷ đồng)",
-    "inflow": "Thu tiền",
-    "outflow": "Chi tiền",
-    "net": "Dòng tiền lũy kế",
-    "netFlow": "Dòng tiền thuần",
-    "balance": "Số dư tiền"
-  },
-  "saas": {
-    "title": "Sản phẩm SaaS & Tăng trưởng MRR",
-    "subtitle": "MRR theo tháng (đơn vị: tỷ đồng)",
-    "mrr": "MRR",
-    "arr": "ARR",
-    "customers": "KH SaaS",
-    "mrrSeries": "MRR (tỷ)",
-    "momSeries": "Tăng trưởng MoM (%)"
-  },
-  "hr": {
-    "title": "Hiệu quả nhân sự",
-    "subtitle": "Quy mô và phân bổ nguồn lực",
-    "total": "Tổng nhân sự",
-    "utilization": "Utilization",
-    "newHires": "Tuyển mới",
-    "leavers": "Thôi việc",
-    "allocation": "Phân bổ nhân sự theo hoạt động",
-    "centerLabel": "Nhân sự"
-  },
   "growth": {
-    "title": "Tăng trưởng tổng thể",
-    "subtitle": "Dự án, SaaS và khách hàng trong 12 tháng",
-    "projects": "Dự án",
-    "saas": "SaaS",
-    "customers": "Khách hàng",
-    "yoy": "Tăng trưởng (YoY)"
-  },
-  "activities": {
-    "title": "Hoạt động gần đây"
-  },
-  "alerts": {
-    "title": "Cảnh báo điều hành"
+    "title": "Tăng trưởng so với cùng kỳ",
+    "revenue": "Doanh thu",
+    "cost": "Chi phí",
+    "profit": "Lợi nhuận",
+    "margin": "Biên lợi nhuận",
+    "points": "{value} điểm %"
   },
   "level": {
     "high": "Cao",
     "medium": "Trung bình",
     "low": "Thấp"
-  },
-  "flow": {
-    "title": "Luồng điều hành & liên kết dữ liệu",
-    "steps": {
-      "crm": "CRM (Lead → Opty)",
-      "contract": "Hợp đồng & Doanh thu",
-      "project": "Dự án / SaaS",
-      "hr": "Nhân sự & Nguồn lực",
-      "finance": "Tài chính (Thu – Chi – PnL)",
-      "strategy": "Kết quả & Chiến lược (OKR)"
-    }
   }
 }

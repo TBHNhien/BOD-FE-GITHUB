@@ -12,97 +12,43 @@ export interface RevenueStructureItem {
   percent: number;
 }
 
-export interface FunnelSnapshot {
-  lead: number;
-  opty: number;
-  customer: number;
-  leadToOptyPercent: number;
-  optyToCustomerPercent: number;
-  pipelineValueBillion: number;
-}
-
-export interface CashflowSnapshot {
-  labels: string[];
-  inflowBillion: number[];
-  outflowBillion: number[];
-  cumulativeNetBillion: number[];
-  receivedBillion: number;
-  spentBillion: number;
-  netBillion: number;
-  balanceBillion: number;
-  receivedDeltaPercent: number;
-  spentDeltaPercent: number;
-  netDeltaPercent: number;
-  balanceDeltaPercent: number;
-}
-
-/** MRR SaaS theo tháng + tăng trưởng MoM (BE chỉ có ARR theo sản phẩm, chưa có chuỗi theo tháng). */
-export interface SaasMrrSnapshot {
-  labels: string[];
-  mrrBillion: number[];
-  momPercent: number[];
-  /** Số khách hàng SaaS và các delta hiển thị trên ô KPI. */
-  customers: number;
-  customersDelta: number;
-  mrrDeltaPercent: number;
-  arrDeltaPercent: number;
-}
-
-export interface HrSnapshot {
-  total: number;
-  utilizationPercent: number;
-  newHires: number;
-  leavers: number;
-  totalDeltaPercent: number;
-  /** Chênh lệch utilization, đơn vị điểm phần trăm (đpt). */
-  utilizationDeltaPoints: number;
-  newHiresDelta: number;
-  leaversDelta: number;
-  allocation: { label: string; value: number }[];
-}
-
-export interface GrowthSnapshot {
-  labels: string[];
-  projects: number[];
-  saas: number[];
-  customers: number[];
-  yoyProjectsPercent: number;
-  yoySaasPercent: number;
-  yoyCustomersPercent: number;
-}
-
 export type AlertLevel = "high" | "medium" | "low";
-
-export type ActivityKind = "project" | "contract" | "lead" | "hiring" | "release";
 
 export type AlertKind = "cost" | "schedule" | "debt" | "churn" | "utilization";
 
-export interface ActivityItem {
-  id: string;
-  kind: ActivityKind;
-  title: string;
-  /** Hiển thị thẳng (VD "Hôm nay, 16:20"). */
-  timeText: string;
-}
-
 export interface AlertItem {
   id: string;
-  /** Chỉ 1.1 dùng để chọn icon; các màn khác có thể bỏ trống. */
+  /** Chỉ dùng để chọn icon; có thể bỏ trống. */
   kind?: AlertKind;
   title: string;
   level: AlertLevel;
 }
 
+/** Cơ cấu thu tiền: đã thu / sắp thu (≤ 90 ngày) / còn phải thu (> 90 ngày). */
+export interface ReceivablesSnapshot {
+  collectedBillion: number;
+  upcomingBillion: number;
+  overdueBillion: number;
+  totalContractBillion: number;
+}
+
+/** Chuỗi 3 năm gần nhất (tỷ đồng) cho biểu đồ "Xu hướng tài chính". */
+export interface YearlyTrend {
+  labels: string[];
+  revenueBillion: number[];
+  costBillion: number[];
+  profitBillion: number[];
+}
+
 export interface ExecutiveExtraData {
-  customers: TrendDelta;
-  headcount: TrendDelta;
-  pipelineBillion: TrendDelta;
+  /** KPI "Dòng tiền thuần" (tỷ đồng). */
+  netCashflowBillion: number;
   revenueStructure: RevenueStructureItem[];
-  funnel: FunnelSnapshot;
-  cashflow: CashflowSnapshot;
-  saasMrr: SaasMrrSnapshot;
-  hr: HrSnapshot;
-  growth: GrowthSnapshot;
-  activities: ActivityItem[];
-  alerts: AlertItem[];
+  costStructure: RevenueStructureItem[];
+  /** Mảng "Kinh doanh theo lĩnh vực": khách hàng + số KH SaaS (BE chưa có bảng khách hàng). */
+  business: { customers: number; customerRevenueBillion: number; saasCustomers: number };
+  receivables: ReceivablesSnapshot;
+  yearlyTrend: YearlyTrend;
+  /** Tăng trưởng so với cùng kỳ mà BE chưa trả (chi phí, biên lợi nhuận). */
+  growth: { costPercent: number; marginPoints: number };
 }

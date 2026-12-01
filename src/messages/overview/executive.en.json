@@ -1,123 +1,79 @@
 {
-  "pageTitle": "Executive dashboard",
-  "pageSubtitle": "Strategy, operations, finance, people, projects, products and customers at a glance",
-  "hero": {
-    "title": "Overall performance",
-    "chartAria": "Monthly revenue in the period"
-  },
+  "pageTitle": "Executive & Finance Overview",
+  "pageSubtitle": "Revenue, cost, profit, cash flow and business results for the selected period",
   "filters": {
     "unit": "Unit",
     "unitAll": "All Mebisoft",
     "source": "Source",
     "status": "Status",
     "all": "All",
-    "refresh": "Refresh data"
+    "refresh": "Refresh data",
+    "compare": "Compared with"
   },
   "kpi": {
     "revenue": "Revenue",
-    "cost": "Cost",
+    "cost": "Total cost",
     "costRatio": "{value} of revenue",
     "profit": "Profit",
-    "margin": "Net margin",
+    "margin": "Profit margin",
     "marginTarget": "Annual target {value}",
-    "vsPrevious": "vs previous",
+    "vsPrevious": "vs previous period",
     "pointsUnit": "pts",
-    "projects": "Projects",
-    "projectsOnSchedule": "{count} on schedule",
-    "saas": "SaaS products",
-    "customers": "Customers",
-    "headcount": "Headcount",
-    "pipeline": "Pipeline",
-    "risks": "Alerts",
-    "risksHint": "{count} high-risk projects"
+    "newContract": "New contract value",
+    "netCashflow": "Net cash flow"
   },
   "trend": {
-    "title": "Revenue & profit trend",
-    "subtitle": "Monthly within the reporting period",
+    "title": "Revenue – Profit by month",
+    "unit": "Billion VND",
+    "revenue": "Revenue",
+    "profit": "Profit",
+    "margin": "Profit margin"
+  },
+  "revenueStructure": {
+    "title": "Revenue structure",
+    "center": "Revenue"
+  },
+  "costStructure": {
+    "title": "Cost structure",
+    "center": "Cost"
+  },
+  "business": {
+    "title": "Business by segment",
+    "projects": "Delivery projects",
+    "projectsHint": "{count} projects in progress",
+    "saas": "SaaS & MebiOS",
+    "saasHint": "{products} products | {customers} customers",
+    "customers": "Customers",
+    "customersHint": "{count} active customers",
+    "customersTotal": "Total revenue"
+  },
+  "cashflow": {
+    "title": "Cash flow",
+    "collected": "Collected",
+    "upcoming": "Upcoming",
+    "upcomingHint": "(≤ 90 days)",
+    "overdue": "Outstanding",
+    "overdueHint": "(> 90 days)",
+    "totalContract": "Total contract value"
+  },
+  "financialTrend": {
+    "title": "Financial trend",
+    "unit": "Billion VND",
     "revenue": "Revenue",
     "cost": "Cost",
     "profit": "Profit"
   },
-  "portfolio": {
-    "title": "Project portfolio progress",
-    "subtitle": "By current schedule assessment",
-    "center": "Projects",
-    "onTrack": "On track",
-    "atRisk": "At risk",
-    "delayed": "Delayed",
-    "notAssessed": "Not assessed"
-  },
-  "funnel": {
-    "title": "Sales funnel",
-    "subtitle": "Lead → Opty → Customer",
-    "lead": "Lead",
-    "opty": "Opty",
-    "customer": "Customer",
-    "leadToOpty": "Lead → Opty conversion",
-    "optyToCustomer": "Opty → Customer conversion",
-    "pipelineValue": "Pipeline value"
-  },
-  "revenueStructure": {
-    "title": "Revenue mix",
-    "subtitle": "By revenue source",
-    "center": "Revenue"
-  },
-  "cashflow": {
-    "title": "Cash in, cash out & cash flow",
-    "subtitle": "Last 12 months (unit: billion VND)",
-    "inflow": "Cash in",
-    "outflow": "Cash out",
-    "net": "Cumulative net cash flow",
-    "netFlow": "Net cash flow",
-    "balance": "Cash balance"
-  },
-  "saas": {
-    "title": "SaaS products & MRR growth",
-    "subtitle": "Monthly MRR (unit: billion VND)",
-    "mrr": "MRR",
-    "arr": "ARR",
-    "customers": "SaaS customers",
-    "mrrSeries": "MRR (bn)",
-    "momSeries": "MoM growth (%)"
-  },
-  "hr": {
-    "title": "People performance",
-    "subtitle": "Headcount and resource allocation",
-    "total": "Total headcount",
-    "utilization": "Utilization",
-    "newHires": "New hires",
-    "leavers": "Leavers",
-    "allocation": "Headcount by activity",
-    "centerLabel": "People"
-  },
   "growth": {
-    "title": "Overall growth",
-    "subtitle": "Projects, SaaS and customers over 12 months",
-    "projects": "Projects",
-    "saas": "SaaS",
-    "customers": "Customers",
-    "yoy": "Growth (YoY)"
-  },
-  "activities": {
-    "title": "Recent activity"
-  },
-  "alerts": {
-    "title": "Executive alerts"
+    "title": "Growth vs same period",
+    "revenue": "Revenue",
+    "cost": "Cost",
+    "profit": "Profit",
+    "margin": "Profit margin",
+    "points": "{value} pts"
   },
   "level": {
     "high": "High",
     "medium": "Medium",
     "low": "Low"
-  },
-  "flow": {
-    "title": "Management flow & data links",
-    "steps": {
-      "crm": "CRM (Lead → Opty)",
-      "contract": "Contracts & revenue",
-      "project": "Projects / SaaS",
-      "hr": "People & resources",
-      "finance": "Finance (Income – Expense – P&L)",
-      "strategy": "Results & strategy (OKR)"
-    }
   }
 }
