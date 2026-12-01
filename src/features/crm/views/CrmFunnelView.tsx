@@ -47,10 +47,10 @@ const FILTER_PARSERS = {
 const FUNNEL_MIN_WIDTH_PCT = 40;
 
 const STAGE_TILE_CLASS: Record<CrmOpenPipelineStage, string> = {
-  DISCOVERY: "bg-chart-4/12",
-  EVALUATION: "bg-chart-5/12",
-  PROPOSAL: "bg-chart-2/15",
-  NEGOTIATION: "bg-chart-1/12",
+  DISCOVERY: "border border-chart-4/50 bg-chart-4/12",
+  EVALUATION: "border border-chart-5/50 bg-chart-5/12",
+  PROPOSAL: "border border-chart-2/50 bg-chart-2/15",
+  NEGOTIATION: "border border-chart-1/50 bg-chart-1/12",
 };
 
 const STAGE_SEGMENT_CLASS: Record<CrmOpenPipelineStage, string> = {
@@ -247,6 +247,7 @@ export const CrmFunnelView = () => {
               className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
             >
               <CrmKpiCard
+                icon={Users}
                 label={t("overview.kpi.leads")}
                 value={formatNumber(leadCount)}
                 meta={t("overview.kpi.leadToOpty", {
@@ -256,6 +257,7 @@ export const CrmFunnelView = () => {
                 href={canReadLeads ? PATHS.CRM.LEADS : undefined}
               />
               <CrmKpiCard
+                icon={Handshake}
                 label={t("overview.kpi.opportunities")}
                 value={formatNumber(opportunityCount)}
                 meta={t("overview.kpi.optyToCustomer", {
@@ -265,6 +267,7 @@ export const CrmFunnelView = () => {
                 href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
               />
               <CrmKpiCard
+                icon={Building2}
                 label={t("overview.kpi.customers")}
                 value={formatNumber(customerCount)}
                 meta={t("overview.kpi.newCustomers", {
@@ -274,6 +277,7 @@ export const CrmFunnelView = () => {
                 href={canReadCustomers ? PATHS.CRM.CUSTOMERS : undefined}
               />
               <CrmKpiCard
+                icon={Layers}
                 label={t("overview.kpi.pipelineValue")}
                 value={formatVndCurrency(data!.totalPipelineValue)}
                 meta={t("overview.kpi.weightedPipeline", {
@@ -282,6 +286,7 @@ export const CrmFunnelView = () => {
                 href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
               />
               <CrmKpiCard
+                icon={TrendingUp}
                 label={t("overview.kpi.wonValue")}
                 value={formatVndCurrency(data!.wonValue)}
                 meta={t("overview.kpi.wonCount", {
@@ -504,7 +509,7 @@ export const CrmFunnelView = () => {
               <SectionCard title={t("overview.portfolio.title")} titleIcon={Building2}>
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-muted/50 space-y-1 rounded-xl p-4">
+                    <div className="border-muted-foreground/40 bg-muted/50 space-y-1 rounded-xl border p-4">
                       <p className="text-muted-foreground text-xs font-medium">
                         {t("overview.portfolio.total")}
                       </p>
@@ -512,7 +517,7 @@ export const CrmFunnelView = () => {
                         {formatNumber(customerCount)}
                       </p>
                     </div>
-                    <div className="bg-muted/50 space-y-1 rounded-xl p-4">
+                    <div className="border-muted-foreground/40 bg-muted/50 space-y-1 rounded-xl border p-4">
                       <p className="text-muted-foreground text-xs font-medium">
                         {t("overview.portfolio.new")}
                       </p>

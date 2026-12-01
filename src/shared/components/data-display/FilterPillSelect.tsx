@@ -34,7 +34,7 @@ export const FilterPillSelect = ({
   <Select value={value} onValueChange={(next) => onChange?.(next)}>
     <SelectTrigger
       className={cn(
-        "bg-card w-fit gap-2 rounded-full px-3.5 text-sm shadow-2xs",
+        "bg-card w-fit gap-2 rounded-full px-3.5 text-xs shadow-2xs",
         compact ? "h-9" : "h-10",
       )}
     >
@@ -46,7 +46,7 @@ export const FilterPillSelect = ({
     </SelectTrigger>
     <SelectContent position="popper">
       {options.map((option) => (
-        <SelectItem key={option.value} value={option.value}>
+        <SelectItem key={option.value} value={option.value} className="text-xs">
           {option.label}
         </SelectItem>
       ))}

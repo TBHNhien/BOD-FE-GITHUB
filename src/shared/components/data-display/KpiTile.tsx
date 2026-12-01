@@ -83,7 +83,7 @@ export const KpiTile = ({
         {Boolean(delta) && (
           <p
             className={cn(
-              "mt-0.5 inline-flex items-center gap-1 text-xs font-semibold tabular-nums",
+              "mt-0.5 inline-flex items-center gap-1 text-xs font-bold tabular-nums",
               isGood ? "text-success" : "text-destructive",
             )}
           >

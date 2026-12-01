@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -8,19 +9,24 @@ import { Can } from "@/shared/auth/Can";
 import { AppButton, DataCardSkeleton, DetailSheet, EmptyState, Page } from "@/shared/components";
 import type { PolicyCode } from "@/shared/config/policies";
 import { cn } from "@/shared/utils/cn";
+import { breakLabelNote } from "@/shared/utils/label.utils";
 
-export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-6 shadow-2xs";
+export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-4 shadow-2xs";
 export const CRM_ITEM_CLASS = "border-border bg-card rounded-2xl border p-5 shadow-2xs";
+const KPI_CARD_CLASS = "border-border bg-card rounded-2xl border px-5 py-4 shadow-2xs";
 export const CRM_ITEM_INTERACTIVE =
   "hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
+/** Thẻ KPI CRM — cùng khuôn `KpiTile`: icon trơn cỡ lớn bên trái, nội dung canh top, số tăng/giảm in đậm. */
 export const CrmKpiCard = ({
   label,
   value,
   meta,
   metaTone = "muted",
   href,
+  icon: Icon,
 }: {
+  icon?: LucideIcon;
   label: string;
   value: string;
   meta?: string;
@@ -28,33 +34,42 @@ export const CrmKpiCard = ({
   href?: string;
 }) => {
   const body = (
-    <div className="space-y-1.5">
-      <p className="text-muted-foreground text-xs font-medium">{label}</p>
-      <p className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">{value}</p>
-      {Boolean(meta) && (
-        <p
-          className={cn(
-            "text-xs font-medium tabular-nums",
-            metaTone === "success" && "text-success",
-            metaTone === "danger" && "text-destructive",
-            metaTone === "muted" && "text-muted-foreground",
-          )}
-        >
-          {meta}
-        </p>
+    <div className="flex items-start gap-3.5">
+      {Boolean(Icon) && (
+        <span className="text-primary flex size-10 shrink-0 items-center justify-center">
+          {Icon && <Icon aria-hidden className="size-8" />}
+        </span>
       )}
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <p className="text-muted-foreground text-xs leading-snug font-medium whitespace-pre-line">
+          {breakLabelNote(label)}
+        </p>
+        <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+        {Boolean(meta) && (
+          <p
+            className={cn(
+              "text-xs tabular-nums",
+              metaTone === "muted" ? "text-muted-foreground font-medium" : "font-bold",
+              metaTone === "success" && "text-success",
+              metaTone === "danger" && "text-destructive",
+            )}
+          >
+            {meta}
+          </p>
+        )}
+      </div>
     </div>
   );
 
   if (href) {
     return (
-      <Link href={href} className={cn(CRM_ITEM_CLASS, CRM_ITEM_INTERACTIVE, "block")}>
+      <Link href={href} className={cn(KPI_CARD_CLASS, CRM_ITEM_INTERACTIVE, "block")}>
         {body}
       </Link>
     );
   }
 
-  return <div className={CRM_ITEM_CLASS}>{body}</div>;
+  return <div className={KPI_CARD_CLASS}>{body}</div>;
 };
 
 export const CrmKeyValueList = ({

@@ -43,16 +43,20 @@ export const FilterSelect = ({
       >
         <SelectTrigger
           className={cn(
-            "hover:border-foreground/25 w-full",
+            "hover:border-foreground/25 w-full text-xs",
             hasLabel ? "bg-background/70 focus-visible:bg-card h-10" : "bg-background h-9",
           )}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent position="popper">
-          {showAllOption && <SelectItem value={ALL_OPTION_VALUE}>{allLabel}</SelectItem>}
+          {showAllOption && (
+            <SelectItem value={ALL_OPTION_VALUE} className="text-xs">
+              {allLabel}
+            </SelectItem>
+          )}
           {options.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value}>
+            <SelectItem key={opt.value} value={opt.value} className="text-xs">
               {opt.label}
             </SelectItem>
           ))}

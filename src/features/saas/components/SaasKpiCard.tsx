@@ -85,7 +85,7 @@ export const SaasKpiCard = ({
         {Boolean(delta) && (
           <p
             className={cn(
-              "mt-1 inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
+              "mt-1 inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
               isGood ? "text-success" : "text-destructive",
             )}
           >

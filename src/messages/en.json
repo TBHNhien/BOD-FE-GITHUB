@@ -73,7 +73,8 @@
       "progress": "Progress (%)",
       "marginPercent": "Profit margin (%)",
       "billionVndPercent": "VND billion · %",
-      "people": "People"
+      "people": "People",
+      "millionVnd": "VND million"
     }
   },
   "nav": {
@@ -1852,7 +1853,9 @@
       "year": "Year",
       "allYears": "All years",
       "category": "Category",
-      "allCategories": "All categories"
+      "allCategories": "All categories",
+      "month": "Month",
+      "allMonths": "All months"
     },
     "periodLabel": {
       "MONTH": "{month}/{year}",
@@ -1882,6 +1885,18 @@
     },
     "placeholders": {
       "notes": "What the expense is for (required for “Other” with an amount)."
+    },
+    "monthlyTitle": "Monthly expenses",
+    "history": {
+      "created": "Added {time}",
+      "modified": "Edited {time}"
+    },
+    "saveRow": "Save expense",
+    "columns": {
+      "category": "Category & period",
+      "amount": "Amount",
+      "notes": "Notes",
+      "history": "History"
     }
   },
   "crm": {

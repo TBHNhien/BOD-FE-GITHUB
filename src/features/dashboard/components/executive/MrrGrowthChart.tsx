@@ -17,9 +17,9 @@ interface MrrGrowthChartProps {
   lineColor: string;
   ariaLabel: string;
   /** Tên trục — bắt buộc (luật Chart Axis Labels). */
-  leftAxis: ChartAxisKind;
-  rightAxis: ChartAxisKind;
-  bottomAxis: ChartAxisKind;
+  leftAxis: Exclude<ChartAxisKind, "none">;
+  rightAxis: Exclude<ChartAxisKind, "none">;
+  bottomAxis: Exclude<ChartAxisKind, "none">;
 }
 
 const WIDTH = 640;
