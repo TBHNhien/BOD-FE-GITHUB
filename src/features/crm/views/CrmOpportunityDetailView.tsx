@@ -40,7 +40,6 @@ import {
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
@@ -182,8 +181,6 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
       }
     >
       <div className="space-y-6">
-        <PartnerSectionTabs />
-
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <CrmKpiCard
             label={t("opportunities.fields.expectedValue")}

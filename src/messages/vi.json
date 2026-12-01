@@ -113,6 +113,11 @@
     "settingsOrg": "Tổ chức & Org Chart",
     "orgChart": "Sơ đồ tổ chức",
     "settingsWorkflow": "Workflow & Phê duyệt",
+    "crmOverview": "Tổng quan",
+    "crmLeads": "Khách hàng tiềm năng",
+    "crmOpportunities": "Cơ hội & Pipeline",
+    "crmCustomers": "Khách hàng",
+    "crmPartners": "Đối tác",
     "workflows": "Quy trình xử lý hồ sơ"
   },
   "settings": {
@@ -2001,16 +2006,11 @@
         "viewAll": "Xem toàn bộ",
         "empty": "Chưa có khách hàng tiềm năng ưu tiên cao."
       },
-      "leadPreview": {
-        "title": "Thông tin nhanh — {company}",
-        "openDetail": "Xem chi tiết"
-      },
       "portfolio": {
         "title": "Danh mục khách hàng",
         "total": "Tổng khách hàng",
         "new": "Khách hàng mới",
         "newValue": "+{count}",
-        "summary": "Hồ sơ 360 khách hàng gồm: Dự án · Sản phẩm SaaS · Cơ hội & Cross-sell · Lead liên quan",
         "open": "Mở danh mục khách hàng"
       },
       "conversion": {

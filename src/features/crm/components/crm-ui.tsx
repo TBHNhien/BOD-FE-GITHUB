@@ -6,18 +6,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Can } from "@/shared/auth/Can";
-import { AppButton, DataCardSkeleton, DetailSheet, EmptyState, Page } from "@/shared/components";
+import {
+  AppButton,
+  DataCardSkeleton,
+  DetailSheet,
+  EmptyState,
+  KPI_TONE_GRADIENT,
+  Page,
+  type KpiTileTone,
+} from "@/shared/components";
 import type { PolicyCode } from "@/shared/config/policies";
 import { cn } from "@/shared/utils/cn";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 
 export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-4 shadow-2xs";
 export const CRM_ITEM_CLASS = "border-border bg-card rounded-2xl border p-5 shadow-2xs";
-const KPI_CARD_CLASS = "border-border bg-card rounded-2xl border px-5 py-4 shadow-2xs";
+const KPI_CARD_CLASS =
+  "bg-card border-border flex flex-col gap-2 rounded-2xl border px-5 py-4 shadow-2xs min-[1400px]:flex-row min-[1400px]:items-start min-[1400px]:gap-3.5";
 export const CRM_ITEM_INTERACTIVE =
   "hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
-/** Thẻ KPI CRM — cùng khuôn `KpiTile`: icon trơn cỡ lớn bên trái, nội dung canh top, số tăng/giảm in đậm. */
+/** Thẻ KPI CRM — cùng khuôn `KpiTile` (Tổng quan): icon trơn `size-8`, nội dung canh top, tông nền đổ dần khi có `tone`. */
 export const CrmKpiCard = ({
   label,
   value,
@@ -25,6 +34,8 @@ export const CrmKpiCard = ({
   metaTone = "muted",
   href,
   icon: Icon,
+  tone,
+  valueTone = "default",
 }: {
   icon?: LucideIcon;
   label: string;
@@ -32,24 +43,34 @@ export const CrmKpiCard = ({
   meta?: string;
   metaTone?: "muted" | "success" | "danger";
   href?: string;
+  tone?: KpiTileTone;
+  valueTone?: "default" | "success";
 }) => {
   const body = (
-    <div className="flex items-start gap-3.5">
+    <>
       {Boolean(Icon) && (
         <span className="text-primary flex size-10 shrink-0 items-center justify-center">
           {Icon && <Icon aria-hidden className="size-8" />}
         </span>
       )}
-      <div className="min-w-0 flex-1 space-y-0.5">
+      <div className="min-w-0 flex-1">
         <p className="text-muted-foreground text-xs leading-snug font-medium whitespace-pre-line">
           {breakLabelNote(label)}
         </p>
-        <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+        <p
+          className={cn(
+            "mt-0.5 text-2xl font-bold tracking-[-0.025em] tabular-nums",
+            valueTone === "success" ? "text-success" : "text-foreground",
+          )}
+        >
+          {value}
+        </p>
         {Boolean(meta) && (
           <p
             className={cn(
-              "text-xs tabular-nums",
-              metaTone === "muted" ? "text-muted-foreground font-medium" : "font-bold",
+              "mt-0.5 text-xs tabular-nums",
+              metaTone === "muted" && "text-muted-foreground",
+              metaTone !== "muted" && "font-bold",
               metaTone === "success" && "text-success",
               metaTone === "danger" && "text-destructive",
             )}
@@ -58,18 +79,25 @@ export const CrmKpiCard = ({
           </p>
         )}
       </div>
-    </div>
+    </>
   );
 
   if (href) {
     return (
-      <Link href={href} className={cn(KPI_CARD_CLASS, CRM_ITEM_INTERACTIVE, "block")}>
+      <Link
+        href={href}
+        className={cn(
+          KPI_CARD_CLASS,
+          tone && KPI_TONE_GRADIENT[tone],
+          "hover:border-primary/40 focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none",
+        )}
+      >
         {body}
       </Link>
     );
   }
 
-  return <div className={KPI_CARD_CLASS}>{body}</div>;
+  return <div className={cn(KPI_CARD_CLASS, tone && KPI_TONE_GRADIENT[tone])}>{body}</div>;
 };
 
 export const CrmKeyValueList = ({
