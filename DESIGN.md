@@ -193,6 +193,13 @@ Mebisoft keeps that geometry and refuses the illustration's coral gradient. The 
 - **Control Geometry:** Toolbar and multi-column form inputs/selects share an exact `36px` (`h-9`) height and `14px` (`px-3.5`) horizontal inset; stacked `FilterDrawer` fields step up to `40px` (`h-10`) height with `8px` (`space-y-2`) label-to-control proximity and `20px` (`space-y-5`) inter-field separation.
 - **Drawer & Dialog Alignment:** Right-side sheets (`FilterDrawer`, `sm:max-w-[420px]`) enforce a continuous `24px` (`px-6`) horizontal padding rail across Header (`px-6 py-4 pr-14`), scrollable Body (`px-6 py-5`), and Footer (`px-6 py-4`).
 
+### Donut Charts & Filter Tabs
+
+- **Standard Donut.** Use `DonutChart` at `160px` with `32px` thickness and `showPercent` on (slices >= 5%) for breakdowns, tabs, and secondary metrics. The centre shows a `text-lg font-extrabold tracking-tight tabular-nums` value over a `text-xs text-muted-foreground` label.
+- **Donut Legend.** Stack vertically below the ring (`space-y-2`): each row pairs a `size-2.5 rounded-xs` colour square and a `TruncatedText lines={1}` label on the left with a right-aligned `value (xx%)` in `font-semibold tabular-nums`.
+- **Active Filter Tab.** The selected tab keeps the white `bg-background` fill with `text-foreground` (default `Tabs` styling); unselected tabs stay `text-foreground/60`. Do not use a solid primary fill for filter tabs.
+- **Title Icons (`titleIcon`).** Every `<Page>` and `SectionCard` carries a `lucide-react` `titleIcon` before its heading for instant visual recognition.
+
 ### Navigation (iOS/macOS Concentric Capsule Rail with Warm-Peach Palette)
 
 - **Geometry & Palette:** `40px`-tall `rounded-full` bordered capsule (`py-1.5 pl-1.5 pr-3.5 gap-2.5`) housing a concentric `28px` (`size-7 rounded-full`) icon circle inset `6px` from the left arc. Active pill pairs a `#fff5f0` warm-peach fill and `#ffd8c7` border with vivid `#f53d00` icon and label; idle pills pair `border-border/85` and `#526259` text with `#f19768` peach and `#efbe61` gold icon circles. Collapses via `Ctrl+B` to a `72px` (`w-18`) icon rail.

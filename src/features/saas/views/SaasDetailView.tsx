@@ -366,11 +366,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
             {DETAIL_TABS.map((tab) => {
               const TabIcon = TAB_ICONS[tab];
               return (
-                <TabsTrigger
-                  key={tab}
-                  value={tab}
-                  className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground gap-1.5 px-3"
-                >
+                <TabsTrigger key={tab} value={tab} className="gap-1.5 px-3">
                   <TabIcon className="size-3.5 shrink-0" aria-hidden />
                   {t(`detail.tabs.${tab}`)}
                 </TabsTrigger>
