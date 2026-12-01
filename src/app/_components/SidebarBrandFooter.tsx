@@ -3,32 +3,57 @@ import { cn } from "@/shared/utils/cn";
 
 const APP_VERSION = "v1.0.0";
 
+const Hills = () => (
+  <svg
+    viewBox="0 0 240 140"
+    preserveAspectRatio="none"
+    aria-hidden
+    className="pointer-events-none absolute inset-0 size-full"
+  >
+    <path
+      d="M0 70 C40 40 70 90 120 60 S200 30 240 55 V140 H0 Z"
+      className="fill-primary-foreground/10"
+    />
+    <path d="M0 95 C50 70 90 115 140 90 S210 75 240 88 V140 H0 Z" className="fill-foreground/10" />
+    <path
+      d="M0 118 C60 100 120 130 180 112 S225 108 240 114 V140 H0 Z"
+      className="fill-foreground/15"
+    />
+    <circle cx="205" cy="26" r="5" className="fill-primary-foreground/30" />
+  </svg>
+);
+
 /**
- * Thẻ chân sidebar BOD Workspace: nền sáng nổi trên nền sóng 5 lớp, bóng xanh ngọc nhẹ.
+ * Chân sidebar có thương hiệu: nền xanh đồi núi, logo "R" nhỏ + tên Mebisoft, dòng 2 "BOD Workspace", dòng 3 phiên bản.
  * Thu gọn thì chỉ còn ô logo.
  */
 export const SidebarBrandFooter = ({ collapsed }: { collapsed: boolean }) => (
   <div
-    title={collapsed ? `BOD Workspace ${APP_VERSION}` : undefined}
     className={cn(
-      "border-primary/20 bg-card/92 dark:bg-card/85 flex items-center rounded-2xl border shadow-[0_4px_14px_0_rgba(5,150,105,0.08)] backdrop-blur-sm",
-      collapsed ? "size-11 justify-center p-0" : "justify-between gap-2.5 px-3.5 py-2.5",
+      "bg-primary text-primary-foreground relative overflow-hidden shadow-2xs",
+      collapsed ? "flex size-12 items-center justify-center rounded-2xl" : "w-full px-4 pt-4 pb-5",
     )}
   >
-    <div className="flex min-w-0 items-center gap-2.5">
-      <span className="bg-card flex size-8 shrink-0 items-center justify-center rounded-lg shadow-2xs">
-        <Image
-          src="/mebisoft-icon.svg"
-          alt="Mebisoft"
-          width={22}
-          height={22}
-          className="size-5.5"
-        />
-      </span>
+    <Hills />
+    <div className={cn("relative", !collapsed && "flex flex-col items-start gap-1")}>
+      <div className="flex items-center gap-2">
+        <span className="bg-card flex size-8 shrink-0 items-center justify-center rounded-lg shadow-2xs">
+          <Image
+            src="/mebisoft-icon.svg"
+            alt="Mebisoft"
+            width={22}
+            height={22}
+            className="size-5.5"
+          />
+        </span>
+        {!collapsed && <span className="text-lg font-extrabold tracking-tight">Mebisoft</span>}
+      </div>
       {!collapsed && (
-        <div className="min-w-0">
-          <p className="text-foreground text-sm leading-tight font-semibold">BOD Workspace</p>
-          <p className="text-muted-foreground text-xs leading-snug tabular-nums">{APP_VERSION}</p>
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-semibold whitespace-nowrap">BOD Workspace</p>
+          <p className="text-primary-foreground/75 text-xs whitespace-nowrap tabular-nums">
+            {APP_VERSION}
+          </p>
         </div>
       )}
     </div>
