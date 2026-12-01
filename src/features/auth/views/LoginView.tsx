@@ -86,7 +86,7 @@ export const LoginView = () => {
             autoComplete="email"
             placeholder={tAuth("emailPlaceholder")}
             label={tAuth("email")}
-            className="h-10"
+            className="h-10 rounded-full px-4"
             required
           />
           <InputField<LoginFormValues>
@@ -95,7 +95,7 @@ export const LoginView = () => {
             autoComplete="current-password"
             placeholder={tAuth("passwordPlaceholder")}
             label={tAuth("password")}
-            className="h-10"
+            className="h-10 rounded-full px-4"
             required
           />
 

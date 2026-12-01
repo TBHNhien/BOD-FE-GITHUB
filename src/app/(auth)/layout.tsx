@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
+import { AuthBackdrop } from "@/app/_components/AuthBackdrop";
 import { ThemeToggle } from "@/shared/components";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-background relative flex min-h-dvh items-center justify-center overflow-hidden p-4 sm:p-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,color-mix(in_oklab,var(--primary)_11%,transparent),transparent_70%)]"
-      />
+      <AuthBackdrop />
       <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
