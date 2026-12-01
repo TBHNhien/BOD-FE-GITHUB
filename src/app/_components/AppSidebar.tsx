@@ -31,6 +31,7 @@ import { useSidebarStore } from "@/shared/stores/use-sidebar-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
 import { SidebarBrandFooter } from "./SidebarBrandFooter";
+import { SidebarWaveArtwork } from "./SidebarWaveArtwork";
 
 const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   chart: TrendingUp,
@@ -110,11 +111,13 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   return (
     <div
       className={cn(
-        "bg-sidebar flex h-full flex-col justify-between py-5",
+        "bg-sidebar relative flex h-full flex-col justify-between overflow-hidden py-5",
         collapsed ? "items-center px-2.5" : "px-4",
       )}
     >
-      <div className={cn("space-y-6", collapsed && "flex flex-col items-center")}>
+      <SidebarWaveArtwork collapsed={collapsed} />
+
+      <div className={cn("relative z-10 space-y-6", collapsed && "flex flex-col items-center")}>
         <nav
           aria-label={tNav("sectionOperations")}
           className={cn(!collapsed && "w-full [contain:inline-size]")}
@@ -202,7 +205,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
         </nav>
       </div>
 
-      <div className={cn(collapsed ? "flex flex-col items-center" : "w-full")}>
+      <div className={cn("relative z-10", collapsed ? "flex flex-col items-center" : "w-full")}>
         <SidebarBrandFooter collapsed={collapsed} />
       </div>
     </div>
