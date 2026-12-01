@@ -57,7 +57,7 @@ export const HrDonutCard = ({
   return (
     <SectionCard mock title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
       <div className="@container">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col items-center gap-5 @min-[24rem]:flex-row">
           <DonutChart
             size={170}
             thickness={32}
@@ -90,14 +90,14 @@ export const HrDonutCard = ({
                   style={{ backgroundColor: colorOf(i) }}
                 />
                 {detail === "count" ? (
-                  <span className="text-foreground min-w-0 leading-snug whitespace-nowrap">
+                  <span className="text-foreground min-w-0 leading-snug">
                     {row.label}{" "}
                     <span className="font-semibold tabular-nums">
                       ({formatNumber(row.headcount)})
                     </span>
                   </span>
                 ) : (
-                  <span className="min-w-0 leading-snug whitespace-nowrap">
+                  <span className="min-w-0 leading-snug">
                     <span className="text-foreground block">{row.label}</span>
                     <span className="text-foreground block font-semibold tabular-nums">
                       {formatNumber(row.headcount)} (
