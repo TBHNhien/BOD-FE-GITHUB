@@ -20,55 +20,75 @@ interface ComboChartProps {
   labels: readonly string[];
   bars?: readonly ComboBarSeries[];
   lines?: readonly ComboLineSeries[];
-  /** Hiển thị số trên trục Y (VD đổi VND → tỷ). */
+  /** Hiển thị số trên trục Y trái (VD đổi VND → tỷ). */
   formatTick?: (value: number) => string;
   /** Có truyền thì hiện số trên đầu mỗi cột (chuỗi cột đầu tiên). */
   formatBarValue?: (value: number) => string;
+  /** Trục Y phải (tùy chọn) — khi khai báo, các đường `lines` vẽ theo thang đo độc lập bên phải. */
+  rightAxis?: ChartAxisKind;
+  /** Hiển thị số trên trục Y phải (VD `${Math.round(v)}%`). */
+  formatRightTick?: (value: number) => string;
   height?: number;
   ariaLabel: string;
   /** Trục ngang — bắt buộc, cho người xem biết cột/đường đang chạy theo gì. */
   xAxis: ChartAxisKind;
-  /** Trục đứng — bắt buộc, nêu rõ đơn vị của số trên trục. */
+  /** Trục đứng trái — bắt buộc, nêu rõ đơn vị của số trên trục. */
   yAxis: ChartAxisKind;
 }
 
 const WIDTH = 640;
 
-/** Cột nhóm + đường (một trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại. */
+/** Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại. */
 export const ComboChart = ({
   labels,
   bars = [],
   lines = [],
   formatTick = (value) => String(Math.round(value * 10) / 10),
   formatBarValue,
+  rightAxis,
+  formatRightTick = (value) => String(Math.round(value * 10) / 10),
   height = 220,
   ariaLabel,
   xAxis,
   yAxis,
 }: ComboChartProps) => {
   const tAxis = useTranslations("common.chartAxis");
+  const hasRightAxis = Boolean(rightAxis) && lines.length > 0;
   // Có tên trục thì chừa chỗ cho dòng tên; "none" thì thu gọn lề để chữ số không bị dính tên trục.
   const PAD = {
     left: 52,
-    right: 16,
-    top: yAxis === "none" ? 14 : 30,
+    right: hasRightAxis ? 52 : 16,
+    top: yAxis === "none" && (!hasRightAxis || rightAxis === "none") ? 14 : 30,
     bottom: xAxis === "none" ? 32 : 64,
   };
-  const all = [...bars, ...lines].flatMap((s) => s.values);
-  const maxVal = Math.max(1, ...all);
-  const minVal = Math.min(0, ...all);
+  const leftValues = hasRightAxis
+    ? bars.flatMap((s) => s.values)
+    : [...bars, ...lines].flatMap((s) => s.values);
+  const maxVal = Math.max(1, ...leftValues);
+  const minVal = Math.min(0, ...leftValues);
   const ceiling = niceCeil(maxVal);
   const floor = minVal < 0 ? -niceCeil(-minVal) : 0;
   const span = Math.max(1, ceiling - floor);
+
+  const rightValues = hasRightAxis ? lines.flatMap((s) => s.values) : [];
+  const rightCeiling = hasRightAxis ? niceCeil(Math.max(1, ...rightValues)) : ceiling;
+  const rightMin = hasRightAxis ? Math.min(0, ...rightValues) : floor;
+  const rightFloor = rightMin < 0 ? -niceCeil(-rightMin) : 0;
+  const rightSpan = Math.max(1, rightCeiling - rightFloor);
 
   const plotW = WIDTH - PAD.left - PAD.right;
   const plotH = height - PAD.top - PAD.bottom;
   const step = plotW / Math.max(1, labels.length);
   const toY = (v: number) => PAD.top + ((ceiling - v) / span) * plotH;
+  const toLineY = (v: number) =>
+    hasRightAxis ? PAD.top + ((rightCeiling - v) / rightSpan) * plotH : toY(v);
   const zeroY = toY(0);
   const groupW = Math.min(step * 0.72, 40);
   const barW = bars.length > 0 ? groupW / bars.length : 0;
   const ticks = [0, 1, 2, 3, 4].map((i) => floor + (span / 4) * i);
+  const rightTicks = hasRightAxis
+    ? [0, 1, 2, 3, 4].map((i) => rightFloor + (rightSpan / 4) * i)
+    : [];
 
   return (
     <svg
@@ -98,9 +118,27 @@ export const ComboChart = ({
         </g>
       ))}
 
+      {hasRightAxis &&
+        rightTicks.map((tick) => (
+          <text
+            key={`right-${tick}`}
+            x={WIDTH - PAD.right + 6}
+            y={toLineY(tick) + 5}
+            textAnchor="start"
+            className="fill-muted-foreground text-base tabular-nums"
+          >
+            {formatRightTick(tick)}
+          </text>
+        ))}
+
       {yAxis !== "none" && (
         <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
           {tAxis(yAxis)}
+        </text>
+      )}
+      {hasRightAxis && rightAxis && rightAxis !== "none" && (
+        <text x={WIDTH} y={15} textAnchor="end" className="fill-foreground text-sm font-semibold">
+          {tAxis(rightAxis)}
         </text>
       )}
       {xAxis !== "none" && (
@@ -167,7 +205,7 @@ export const ComboChart = ({
             strokeLinejoin="round"
             strokeDasharray={series.dashed ? "5 4" : undefined}
             points={series.values
-              .map((v, i) => `${PAD.left + step * i + step / 2},${toY(v)}`)
+              .map((v, i) => `${PAD.left + step * i + step / 2},${toLineY(v)}`)
               .join(" ")}
           />
           {!series.dashed &&
@@ -175,7 +213,7 @@ export const ComboChart = ({
               <circle
                 key={`${series.label}-pt-${i}`}
                 cx={PAD.left + step * i + step / 2}
-                cy={toY(v)}
+                cy={toLineY(v)}
                 r={2.5}
                 fill="var(--card)"
                 stroke={series.color}

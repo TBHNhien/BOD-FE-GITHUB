@@ -1502,6 +1502,7 @@
       "revenueTitle": "Tăng trưởng Doanh thu SaaS theo tháng",
       "revenueSubtitle": "Cột: Doanh thu SaaS (tỷ đồng)",
       "revenueSeries": "Doanh thu SaaS",
+      "growthSeries": "Tăng trưởng (%)",
       "productMixTitle": "Cơ cấu doanh thu SaaS",
       "revenueLabel": "Doanh thu",
       "customerMixTitle": "Cơ cấu khách hàng",

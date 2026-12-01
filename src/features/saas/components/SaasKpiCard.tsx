@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 
 export type SaasKpiIconTone = "primary" | "success" | "info" | "warning" | "danger";
 
-const ICON_TONE_CLASS: Record<SaasKpiIconTone, string> = {
-  primary: "bg-brand-soft text-primary",
-  success: "bg-success-soft text-success",
-  info: "bg-chart-4/15 text-chart-4",
-  warning: "bg-warning-soft text-warning",
-  danger: "bg-destructive/12 text-destructive",
+const ICON_COLOR_CLASS: Record<SaasKpiIconTone, string> = {
+  primary: "text-primary",
+  success: "text-success",
+  info: "text-chart-4",
+  warning: "text-warning",
+  danger: "text-destructive",
+};
+
+const TONE_GRADIENT_CLASS: Record<SaasKpiIconTone, string> = {
+  primary: "bg-linear-to-t from-primary/12 via-primary/4 to-transparent",
+  success: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
+  info: "bg-linear-to-t from-chart-4/12 via-chart-4/4 to-transparent",
+  warning: "bg-linear-to-t from-warning/12 via-warning/4 to-transparent",
+  danger: "bg-linear-to-t from-destructive/12 via-destructive/4 to-transparent",
 };
 
 interface SaasKpiCardProps {
@@ -22,12 +29,12 @@ interface SaasKpiCardProps {
   delta?: string;
   deltaValue?: number;
   invertDelta?: boolean;
-  large?: boolean;
+  compact?: boolean;
   mock?: boolean;
   featured?: boolean;
 }
 
-/** Ô KPI điều hành gọn theo chuẩn `02-design-system-fe.md` (icon tròn + nhãn trên, số neo `tabular-nums` dưới). */
+/** Ô KPI SaaS theo chuẩn `02-design-system-fe.md`: icon trơn, canh top, gradient đổ từ đáy, số tăng/giảm in đậm. */
 export const SaasKpiCard = ({
   label,
   value,
@@ -36,7 +43,7 @@ export const SaasKpiCard = ({
   delta,
   deltaValue = 0,
   invertDelta = false,
-  large = true,
+  compact = false,
   mock = true,
   featured = false,
 }: SaasKpiCardProps) => {
@@ -47,37 +54,36 @@ export const SaasKpiCard = ({
     <article
       data-mock={mock || undefined}
       className={cn(
-        "bg-card flex min-w-0 flex-col gap-2.5 rounded-2xl border px-4 py-3.5 shadow-2xs",
+        "bg-card flex min-w-0 flex-col gap-2 rounded-2xl border shadow-2xs min-[1400px]:flex-row min-[1400px]:items-start",
+        compact ? "px-3 py-3 min-[1400px]:gap-2.5" : "px-4 py-3.5 min-[1400px]:gap-3.5",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
+        TONE_GRADIENT_CLASS[iconTone],
       )}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        <span
-          className={cn(
-            "flex shrink-0 items-center justify-center rounded-full",
-            large ? "size-8" : "size-7",
-            ICON_TONE_CLASS[iconTone],
-          )}
-        >
-          {icon}
-        </span>
-        <TruncatedText
-          text={breakLabelNote(label)}
-          lines={2}
+      <span
+        className={cn(
+          "flex shrink-0 items-center justify-center",
+          compact ? "size-7 [&_svg]:size-6" : "size-9 [&_svg]:size-7",
+          ICON_COLOR_CLASS[iconTone],
+        )}
+      >
+        {icon}
+      </span>
+
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <p
           className={cn(
             "text-xs leading-snug whitespace-pre-line",
             featured ? "text-success font-semibold" : "text-muted-foreground font-medium",
           )}
-        />
-      </div>
-
-      <div className="min-w-0">
+        >
+          {breakLabelNote(label)}
+        </p>
         <p
           className={cn(
-            "leading-tight font-extrabold tracking-[-0.025em] tabular-nums",
-            featured
-              ? "text-success text-3xl"
-              : cn("text-foreground", large ? "text-2xl" : "text-xl"),
+            "leading-tight font-bold tracking-[-0.025em] tabular-nums",
+            featured ? "text-success text-2xl" : "text-foreground",
+            !featured && (compact ? "text-lg" : "text-2xl"),
           )}
         >
           {value}
@@ -85,7 +91,7 @@ export const SaasKpiCard = ({
         {Boolean(delta) && (
           <p
             className={cn(
-              "mt-1 inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+              "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
               isGood ? "text-success" : "text-destructive",
             )}
           >
