@@ -88,8 +88,12 @@
     "audits": "Audit Log",
     "overviewGroup": "Overview",
     "overviewExecutive": "Executive overview",
+    "overviewStrategy": "Strategy & OKR",
+    "overviewOperations": "Operations & finance",
     "overviewHr": "HR & Org Chart",
-    "overviewGeneral": "Projects – SaaS – Clients"
+    "overviewGeneral": "Projects – SaaS – Clients",
+    "overviewRisk": "Risks & decisions",
+    "saas": "SaaS & MebiOS"
   },
   "settings": {
     "title": "System Settings",
@@ -1634,6 +1638,169 @@
       "title": "Record not found",
       "description": "This record does not exist in the demo data.",
       "back": "Back to list"
+    }
+  },
+  "saas": {
+    "title": "SaaS Portfolio – Product Catalog",
+    "subtitle": "Revenue, customers, and commercial status across the SaaS & MebiOS portfolio.",
+    "periodLabel": "Period",
+    "periodYear": "Year {year}",
+    "compareLabel": "Compare to",
+    "statusLabel": "Status:",
+    "groupFilter": "Product group",
+    "allGroups": "All groups",
+    "tierFilter": "Customers",
+    "tier": {
+      "all": "All",
+      "key": "Key (≥50)",
+      "growing": "Growing (<50)"
+    },
+    "searchPlaceholder": "Search products...",
+    "status": {
+      "all": "All",
+      "active": "Active",
+      "deploying": "Deploying",
+      "developing": "In development"
+    },
+    "kpi": {
+      "label": "SaaS Portfolio KPIs",
+      "products": "Total SaaS products",
+      "customers": "Total active customers",
+      "revenue": "SaaS revenue (YTD)",
+      "mrr": "MRR (Monthly avg)",
+      "arr": "ARR (Annual)",
+      "growth": "SaaS revenue growth (YoY)",
+      "millionValue": "{value}M",
+      "billionValue": "{value}B"
+    },
+    "chart": {
+      "revenueTitle": "Monthly SaaS revenue growth",
+      "revenueSubtitle": "Bars: SaaS revenue (VND billion)",
+      "revenueSeries": "SaaS revenue",
+      "productMixTitle": "SaaS revenue breakdown",
+      "revenueLabel": "Revenue",
+      "customerMixTitle": "Customer breakdown",
+      "customerLabel": "Customers"
+    },
+    "customerStatus": {
+      "title": "SaaS customer status",
+      "active": "Active customers",
+      "new": "New customers",
+      "renewal": "Renewal due",
+      "churned": "Churned"
+    },
+    "card": {
+      "customers": "Customers",
+      "revenue": "Cumulative revenue",
+      "mrr": "MRR (Avg/mo)",
+      "arr": "ARR (Annual)",
+      "vsLastMonth": "vs last month",
+      "shareAria": "Revenue share of {name}",
+      "billion": "{value}B",
+      "million": "{value}M"
+    },
+    "preview": {
+      "openDetail": "Open details",
+      "monthlyTrendTitle": "12-month revenue trend (VND billion)",
+      "group": "Product group",
+      "customers": "Active customers",
+      "revenue": "Cumulative revenue",
+      "mrr": "MRR (Avg/mo)",
+      "margin": "Profit margin",
+      "version": "Current version"
+    },
+    "list": {
+      "label": "SaaS product list"
+    },
+    "empty": {
+      "title": "No SaaS products",
+      "description": "No products match the current filters."
+    },
+    "detail": {
+      "pageTitle": "SaaS Detail – Product Details",
+      "productPicker": "Product",
+      "prev": "Previous product",
+      "next": "Next product",
+      "heroLabel": "Product overview",
+      "versionBadge": "Version: {version}",
+      "kpiFinancialLabel": "Product financial indicators",
+      "kpiCustomerLabel": "Product customer indicators",
+      "marginDelta": "+{value} pts",
+      "notFoundTitle": "SaaS product not found",
+      "notFoundDescription": "The product does not exist in the current catalog.",
+      "viewCustomer360": "View customer profile",
+      "openDoc": "Open document",
+      "openDocToast": "Opening sample document group: {name}.",
+      "tabs": {
+        "overview": "Overview",
+        "product": "Product",
+        "customer": "Customers",
+        "pnl": "PnL",
+        "contracts": "Contracts",
+        "usage": "Usage & Quality",
+        "roadmap": "Version & Roadmap",
+        "documents": "Documents"
+      },
+      "kpi": {
+        "revenue": "Cumulative revenue",
+        "mrr": "MRR (Avg/mo)",
+        "arr": "ARR (2026)",
+        "margin": "Profit margin",
+        "customers": "Total customers",
+        "newCustomers": "New (YTD)",
+        "renewalDue": "Renewal due",
+        "churned": "Churned"
+      },
+      "product360": "Product info",
+      "fields": {
+        "group": "Product group",
+        "pricingModel": "Revenue model",
+        "currentVersion": "Current version",
+        "status": "Status",
+        "roadmap": "Roadmap"
+      },
+      "customer360": "Customer profile",
+      "customer360Fields": {
+        "company": "Key customer",
+        "revenue": "Revenue",
+        "projects": "Projects",
+        "products": "Products",
+        "since": "Customer since"
+      },
+      "pnlTitle": "PnL – Product performance",
+      "pnl": {
+        "revenue": "Revenue",
+        "directCost": "Direct cost",
+        "opex": "Operating cost",
+        "profit": "Profit",
+        "margin": "Profit margin"
+      },
+      "revenueTitle": "Monthly revenue",
+      "revenueSubtitle": "Bars: Revenue (VND billion) · Line: Margin (~{margin}%)",
+      "revenueSeries": "Revenue",
+      "packageTitle": "Revenue by package",
+      "revenueLabel": "Revenue",
+      "industryTitle": "Customers by industry",
+      "customerHealthTitle": "Product customer health",
+      "contractsTitle": "Contracts & Revenue",
+      "contracts": {
+        "total": "Total contracts",
+        "active": "Active contracts",
+        "activeValue": "Active contract value",
+        "revenue2026": "2026 revenue (YTD)"
+      },
+      "docsTitle": "Documents & Links",
+      "usage": {
+        "activeUsers": "Monthly active users (MAU)",
+        "uptime": "Uptime",
+        "latency": "Average latency",
+        "nps": "Net Promoter Score (NPS)"
+      },
+      "roadmapStatus": {
+        "released": "Released",
+        "inProgress": "In progress",
+        "planned": "Planned"
+      }
     }
   }
 }
