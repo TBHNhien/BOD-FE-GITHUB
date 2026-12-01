@@ -110,7 +110,14 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
     iconName: "handshake",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PARTNER), "Partner.ReadAll"),
+    policies: [
+      ...menuPolicies(MENU_POLICY_KEYS.PARTNER),
+      "CrmAnalytics.FunnelRead",
+      "CrmLead.ReadAll",
+      "CrmOpportunity.ReadAll",
+      "CrmCustomer.ReadAll",
+      "Partner.ReadAll",
+    ],
     matchPrefixes: [PATHS.CRM.ROOT],
   },
   {
@@ -138,14 +145,25 @@ export const APP_NAVIGATION: NavigationItem[] = [
   },
 ];
 
+const CRM_ENTRY_TABS: readonly { href: string; policy: PolicyCode }[] = [
+  { href: PATHS.CRM.ROOT, policy: "CrmAnalytics.FunnelRead" },
+  { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
+  { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
+  { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
+  { href: PATHS.PARTNERS.ROOT, policy: "Partner.ReadAll" },
+];
+
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>
   tabs.find((tab) => can(tab.policy));
 
-/** Href thực tế khi click menu — settings mở màn đầu tiên mà tài khoản có quyền xem danh sách. */
+/** Href thực tế khi click menu — settings & crm mở màn đầu tiên mà tài khoản có quyền xem. */
 export const resolveNavHref = (
   item: NavigationItem,
   can: (policy: PolicyCode) => boolean,
 ): string => {
+  if (item.key === "crm") {
+    return CRM_ENTRY_TABS.find((tab) => can(tab.policy))?.href ?? item.href;
+  }
   if (item.key !== "settings") return item.href;
   const tab = firstAllowedTab(
     (item.children ?? []).flatMap((child) => child.tabs ?? []),

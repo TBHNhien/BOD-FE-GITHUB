@@ -1445,206 +1445,6 @@
       "disable": "Disable"
     }
   },
-  "crmDemo": {
-    "breadcrumbRoot": "Partners & Customers",
-    "subNav": {
-      "label": "Partners & Customers navigation",
-      "overview": "Overview",
-      "leads": "Leads",
-      "opportunities": "Opportunities",
-      "customers": "Customers",
-      "partners": "Partners"
-    },
-    "flow": {
-      "lead": "Leads",
-      "optyShort": "Opportunities",
-      "customer": "Customers"
-    },
-    "overview": {
-      "title": "Partners & Customers",
-      "subtitle": "Executive overview of the conversion funnel, sales opportunities, and customer portfolio.",
-      "kpiLabel": "Partners & Customers executive KPIs",
-      "periodLabel": "Q4/2026",
-      "allSectors": "All industries",
-      "exportReport": "Export report",
-      "filterPeriodToast": "Showing Q4/2026 reporting period (sample data).",
-      "filterSectorToast": "Showing all industries (sample data).",
-      "exportToast": "Executive report export prepared (sample data).",
-      "kpi": {
-        "totalLeads": "Leads",
-        "leadToOpty": "Converted to opportunity: {rate}%",
-        "opportunities": "Opportunities",
-        "optyToCustomer": "Closed as customer: {rate}%",
-        "customers": "Active customers",
-        "newCustomers": "+{count} new",
-        "pipelineValue": "Expected pipeline value",
-        "avgProbability": "Avg close probability: {value}%",
-        "annualRevenue": "Annual revenue",
-        "fromCustomers": "From {count} customers"
-      },
-      "funnel": {
-        "title": "Customer conversion funnel",
-        "note": "Conversion rates are calculated for the selected reporting period."
-      },
-      "pipeline": {
-        "title": "Opportunities by sales stage",
-        "open": "View all opportunities",
-        "note": "Segment length is proportional to each stage's value share."
-      },
-      "priorityLeads": {
-        "title": "Priority leads",
-        "viewAll": "View all"
-      },
-      "leadPreview": {
-        "title": "Quick summary — {company}",
-        "openDetail": "View details"
-      },
-      "portfolio": {
-        "title": "Customer portfolio",
-        "total": "Total customers",
-        "new": "New customers",
-        "summary": "Customer profile covers: Contracts · Projects · SaaS · Revenue · Support · Expansion",
-        "open": "Open customer portfolio"
-      }
-    },
-    "leads": {
-      "title": "Lead list",
-      "subtitle": "Track prospects, needs, and priority before converting to opportunities.",
-      "filterBySector": "Filter by industry",
-      "createAction": "Add Lead",
-      "createToast": "Lead creation form will connect once the CRM API is ready.",
-      "kpi": {
-        "highPriority": "High priority",
-        "convertedToOpty": "Converted to Opty"
-      },
-      "priority": {
-        "high": "High",
-        "medium": "Medium"
-      }
-    },
-    "leadDetail": {
-      "pageTitle": "Lead detail – {company}",
-      "backToList": "Back to list",
-      "convertToOpty": "Convert to Opty",
-      "convertedToast": "Marked {company} as converted to an opportunity (demo).",
-      "infoTitle": "Lead information",
-      "aiTitle": "AI solution recommendations",
-      "generateProposal": "Generate Proposal (PDF)",
-      "proposalToast": "Generated Proposal PDF draft for {company} (demo).",
-      "activityTitle": "Interaction history"
-    },
-    "pipeline": {
-      "title": "Opportunity Pipeline",
-      "subtitle": "Track deal volume and value across each sales stage.",
-      "createAction": "Add opportunity",
-      "createToast": "Opportunity creation form will connect once the CRM API is ready.",
-      "kpi": {
-        "totalOpportunities": "Total opportunities",
-        "avgProbability": "Average probability"
-      },
-      "dealsCount": "{count} deals",
-      "probabilityLabel": "Probability {value}%"
-    },
-    "stages": {
-      "discover": "Qualification",
-      "evaluate": "Proposal",
-      "propose": "Negotiation",
-      "negotiate": "Contract",
-      "contract": "Contract"
-    },
-    "workflow": {
-      "title": "Opportunity workflow",
-      "hint": "Select any step to preview the stage transition.",
-      "qualify": "Qualification",
-      "proposal": "Proposal",
-      "negotiate": "Negotiation",
-      "contract": "Contract",
-      "statusDone": "Completed",
-      "statusCurrent": "In progress",
-      "statusUpcoming": "Upcoming"
-    },
-    "opportunityDetail": {
-      "pageTitle": "Opportunity detail — {company}",
-      "backToPipeline": "Back to opportunities",
-      "backStage": "Back a stage",
-      "advanceTo": "Move to {stage}",
-      "advancedToast": "Moved opportunity workflow to {stage}.",
-      "proposalTitle": "Proposal package",
-      "todoTitle": "Action items"
-    },
-    "opportunity": {
-      "probability": "{value}%"
-    },
-    "customers": {
-      "title": "Customer portfolio",
-      "subtitle": "Overview of customers, annual revenue, active solutions, and account status.",
-      "filterByIndustry": "Filter by industry",
-      "exportAction": "Export list",
-      "exportToast": "Customer portfolio exported (demo).",
-      "kpi": {
-        "total": "Total customers",
-        "revenue": "Annual revenue",
-        "new": "New customers"
-      },
-      "newValue": "+{count}",
-      "usingLabel": "In use",
-      "usingValue": "{projects} projects · {saas}",
-      "status": {
-        "active": "Active",
-        "expanding": "Expanding"
-      }
-    },
-    "customer360": {
-      "title": "Customer profile",
-      "backToPortfolio": "Back to portfolio",
-      "proposeCrossSell": "Propose cross-sell",
-      "crossSellToast": "Created cross-sell proposal for {company} (demo).",
-      "label": "Customer",
-      "singleRecordNote": "One customer – one unified record, traceable to documents and owners.",
-      "viewDetail": "View details",
-      "tiles": {
-        "contracts": "Contracts",
-        "projects": "Projects",
-        "saas": "SaaS",
-        "revenue": "Revenue",
-        "support": "Support",
-        "crossSell": "Cross-sell"
-      },
-      "captions": {
-        "contracts": "Active contracts",
-        "projects": "Ongoing projects",
-        "saas": "Active products",
-        "revenue": "Cumulative revenue",
-        "support": "Open requests",
-        "crossSell": "Cross-sell opportunities"
-      },
-      "details": {
-        "contracts": "{count} active contracts",
-        "projects": "{count} ongoing projects",
-        "support": "{count} open support requests"
-      }
-    },
-    "fields": {
-      "source": "Source",
-      "need": "Need",
-      "sector": "Sector",
-      "priority": "Priority",
-      "owner": "Owner",
-      "recommendedProducts": "Recommended products",
-      "products": "Products",
-      "documents": "Documents",
-      "package": "Package",
-      "attachments": "Attachments",
-      "value": "Value",
-      "probability": "Probability",
-      "stage": "Stage"
-    },
-    "notFound": {
-      "title": "Record not found",
-      "description": "This record does not exist in the demo data.",
-      "back": "Back to list"
-    }
-  },
   "saas": {
     "title": "SaaS Portfolio – Product Catalog",
     "subtitle": "Revenue, customers, and commercial status across the SaaS & MebiOS portfolio.",
@@ -2068,6 +1868,308 @@
     },
     "placeholders": {
       "notes": "What the expense is for (required for “Other” with an amount)."
+    }
+  },
+  "crm": {
+    "breadcrumbRoot": "Partners & Customers",
+    "subNav": {
+      "overview": "Overview",
+      "leads": "Leads",
+      "opportunities": "Opportunities & Pipeline",
+      "customers": "Customers",
+      "partners": "Partners"
+    },
+    "common": {
+      "all": "All",
+      "filter": "Filter",
+      "filterWithCount": "Filter ({count})",
+      "openDetail": "Open details",
+      "autofill": "Autofill sample",
+      "noneOption": "None",
+      "selfDefaultOption": "Default (current account)"
+    },
+    "notFound": {
+      "title": "Record not found",
+      "description": "The requested record does not exist or has been deleted."
+    },
+    "enums": {
+      "leadSource": {
+        "WEBSITE": "Website",
+        "MANUAL": "Manual",
+        "IMPORT": "Import",
+        "OCR": "OCR",
+        "REFERRAL": "Referral",
+        "EVENT": "Event",
+        "OTHER": "Other"
+      },
+      "priority": {
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low"
+      },
+      "leadStatus": {
+        "NEW": "New",
+        "CONTACTED": "Contacted",
+        "QUALIFIED": "Qualified",
+        "CONVERTED": "Converted",
+        "DISQUALIFIED": "Disqualified"
+      },
+      "opportunityType": {
+        "NEW_BUSINESS": "New business",
+        "CROSS_SELL": "Cross-sell",
+        "UPSELL": "Upsell"
+      },
+      "stage": {
+        "DISCOVERY": "Discovery",
+        "EVALUATION": "Evaluation",
+        "PROPOSAL": "Proposal",
+        "NEGOTIATION": "Negotiation",
+        "CLOSED_WON": "Closed won",
+        "CLOSED_LOST": "Closed lost"
+      },
+      "workflowStep": {
+        "QUALIFY": "Qualify",
+        "PROPOSAL": "Proposal",
+        "NEGOTIATE": "Negotiate",
+        "CONTRACT": "Contract"
+      }
+    },
+    "overview": {
+      "title": "Partners & Customers",
+      "subtitle": "Sales funnel overview, opportunities and customer portfolio for the Executive Board.",
+      "kpiAria": "Partners & Customers executive metrics",
+      "filterTitle": "Filter conversion funnel",
+      "filters": {
+        "fromDate": "From date",
+        "toDate": "To date"
+      },
+      "kpi": {
+        "leads": "Leads",
+        "leadToOpty": "Converted to opportunity: {rate}%",
+        "opportunities": "Opportunities",
+        "optyToCustomer": "Closed as customer: {rate}%",
+        "customers": "Existing customers",
+        "newCustomers": "+{count} new customers",
+        "pipelineValue": "Expected opportunity value",
+        "weightedPipeline": "Weighted: {value}",
+        "wonValue": "Closed won value",
+        "wonCount": "{won} won · {lost} lost"
+      },
+      "funnel": {
+        "title": "Customer conversion funnel",
+        "leads": "Leads",
+        "opportunities": "Opportunities",
+        "customers": "Customers",
+        "note": "Conversion rates are calculated for the selected report period."
+      },
+      "pipeline": {
+        "title": "Opportunities by sales stage",
+        "open": "View all opportunities",
+        "note": "Each segment's length reflects its share of the stage's value."
+      },
+      "priorityLeads": {
+        "title": "Priority leads",
+        "viewAll": "View all",
+        "empty": "No high-priority leads yet."
+      },
+      "leadPreview": {
+        "title": "Quick info — {company}",
+        "openDetail": "View details"
+      },
+      "portfolio": {
+        "title": "Customer portfolio",
+        "total": "Total customers",
+        "new": "New customers",
+        "newValue": "+{count}",
+        "summary": "Customer 360 profile includes: Projects · SaaS products · Opportunities & Cross-sell · Related leads",
+        "open": "Open customer portfolio"
+      },
+      "conversion": {
+        "title": "Conversion & Pipeline Performance",
+        "convertedLeads": "Converted leads",
+        "openPipeline": "Open opportunities",
+        "weightedValue": "Weighted pipeline",
+        "wonLost": "Closed deal results"
+      }
+    },
+    "leads": {
+      "title": "Leads",
+      "subtitle": "Capture inbound demand, prioritize accounts and convert to opportunities.",
+      "detailTitle": "Lead Details",
+      "searchPlaceholder": "Search by company, code, email, phone...",
+      "createButton": "Create Lead",
+      "createTitle": "Create new Lead",
+      "createDescription": "Enter company details and initial requirement.",
+      "editTitle": "Edit Lead",
+      "filterTitle": "Filter Leads",
+      "emptyTitle": "No leads found",
+      "emptyDescription": "No leads match the current filters.",
+      "backToList": "Back to leads",
+      "infoSection": "Company & Contact Info",
+      "needAndNotes": "Requirements & Notes",
+      "linkedOpportunities": "Converted Opportunities",
+      "noOpportunities": "This lead has not been converted to any opportunity yet.",
+      "convertButton": "Convert to Opportunity",
+      "convertTitle": "Convert Lead to Opportunity",
+      "convertSubmit": "Confirm conversion",
+      "convertSuccess": "Lead converted to opportunity successfully.",
+      "convertedLockedNotice": "This lead has already been converted to an opportunity and can no longer be edited or deleted.",
+      "createSuccess": "Lead created successfully.",
+      "updateSuccess": "Lead updated successfully.",
+      "deleteTitle": "Delete lead?",
+      "deleteDescription": "Are you sure you want to delete lead \"{name}\"? This cannot be undone.",
+      "deleteSuccess": "Lead deleted successfully.",
+      "duplicateTitle": "Possible duplicate lead",
+      "duplicateDescription": "A lead with this company name or email already exists. Create anyway?",
+      "duplicateConfirm": "Create anyway",
+      "fields": {
+        "code": "Code",
+        "companyName": "Company name",
+        "contactName": "Contact person",
+        "email": "Email",
+        "phone": "Phone",
+        "source": "Source",
+        "priority": "Priority",
+        "status": "Status",
+        "industry": "Industry",
+        "owner": "Owner",
+        "partner": "Linked partner",
+        "needDescription": "Requirement",
+        "notes": "Notes",
+        "createdAt": "Created at",
+        "updatedAt": "Last updated"
+      },
+      "kpiAria": "Lead overview metrics",
+      "kpi": {
+        "converted": "Converted to opportunity",
+        "conversionRate": "Lead → Opty rate"
+      },
+      "openConvertedOpportunity": "Open converted opportunity"
+    },
+    "opportunities": {
+      "title": "Opportunities & Pipeline",
+      "subtitle": "Manage deals across 4 open stages, drag to advance stage and close contracts.",
+      "detailTitle": "Opportunity Details",
+      "searchPlaceholder": "Search by opportunity name, code, customer...",
+      "createButton": "Create Opportunity",
+      "createTitle": "Create new Opportunity",
+      "createDescription": "Add a new deal to the pipeline board.",
+      "editTitle": "Edit Opportunity",
+      "filterTitle": "Filter Opportunities",
+      "kpiAria": "Pipeline summary metrics",
+      "kpi": {
+        "openCount": "Open opportunities",
+        "totalValue": "Total pipeline value",
+        "weightedValue": "Weighted pipeline value"
+      },
+      "weightedShort": "Weighted: {value}",
+      "emptyTitle": "No open opportunities",
+      "emptyDescription": "Create a new opportunity or convert an existing lead.",
+      "backToList": "Back to pipeline",
+      "workflowTitle": "Deal Workflow Progress",
+      "quickMoveStage": "Quick move stage",
+      "infoSection": "Opportunity Details",
+      "stageHistoryTitle": "Stage History",
+      "noStageHistory": "No stage transitions recorded yet.",
+      "stageUpdated": "Opportunity stage updated.",
+      "createSuccess": "Opportunity created successfully.",
+      "updateSuccess": "Opportunity updated successfully.",
+      "deleteTitle": "Delete opportunity?",
+      "deleteDescription": "Are you sure you want to delete opportunity \"{name}\"?",
+      "deleteSuccess": "Opportunity deleted successfully.",
+      "closeWonButton": "Close Won",
+      "closeWonTitle": "Close Opportunity as Won",
+      "closeWonSubmit": "Confirm Close Won",
+      "closeWonSuccess": "Opportunity closed as won.",
+      "closeWonCreated": "Opportunity closed won and customer \"{name}\" was created automatically.",
+      "closeLostButton": "Close Lost",
+      "closeLostTitle": "Close Opportunity as Lost",
+      "closeLostSubmit": "Confirm Close Lost",
+      "closeLostSuccess": "Opportunity closed as lost.",
+      "fields": {
+        "name": "Opportunity name",
+        "type": "Opportunity type",
+        "stage": "Stage",
+        "expectedValue": "Expected value",
+        "weightedValue": "Weighted value",
+        "probability": "Probability (%)",
+        "expectedCloseDate": "Expected close date",
+        "finalValue": "Final value",
+        "closedAt": "Closed date",
+        "customerName": "Customer name",
+        "taxCode": "Tax code",
+        "project": "Linked project",
+        "lostReason": "Lost reason",
+        "customerOrLead": "Customer / Company"
+      },
+      "dealsCount": "{count} deals",
+      "probabilityShort": "Probability {value}%",
+      "stepStatus": {
+        "done": "Completed",
+        "current": "In progress",
+        "upcoming": "Upcoming"
+      }
+    },
+    "customers": {
+      "title": "Customer Portfolio",
+      "subtitle": "Track customer revenue, active projects, SaaS adoption and cross-sell opportunities.",
+      "detailTitle": "Customer 360 Profile",
+      "searchPlaceholder": "Search by customer name, code, tax code, contact...",
+      "filterTitle": "Filter customers",
+      "yearLabel": "Year",
+      "yearOption": "Year {year}",
+      "kpiAria": "Customer portfolio metrics",
+      "revenueSummaryAria": "Customer revenue summary",
+      "kpi": {
+        "total": "Total customers",
+        "newInPeriod": "New customers in period",
+        "annualRevenue": "Revenue in {year}",
+        "openCrossSell": "Open cross-sell deals"
+      },
+      "revenue": {
+        "total": "Total revenue",
+        "projectContract": "Project contract revenue",
+        "nonProjectWon": "Non-project won value",
+        "openPipeline": "Open pipeline value",
+        "crossSellCount": "{count} Cross-sell/Upsell deals"
+      },
+      "statusOptions": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive"
+      },
+      "emptyTitle": "No customers found",
+      "emptyDescription": "No customers match the current filters.",
+      "backToList": "Back to customer portfolio",
+      "tabs": {
+        "profile": "Profile",
+        "projects": "Projects ({count})",
+        "saas": "SaaS Products ({count})",
+        "opportunities": "Opportunities & Cross-sell ({count})",
+        "leads": "Leads ({count})"
+      },
+      "profileSection": "Customer Profile",
+      "projectsSection": "Implementation Projects",
+      "saasSection": "Active SaaS Products",
+      "opportunitiesSection": "Opportunities & Cross-sell",
+      "leadsSection": "Lead History",
+      "emptyProjects": "No linked projects for this customer.",
+      "emptySaas": "No SaaS products linked to this customer.",
+      "emptyOpportunities": "No opportunities recorded for this customer.",
+      "emptyLeads": "No leads linked to this customer.",
+      "crossSellButton": "Create Cross-sell / Upsell",
+      "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
+      "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
+      "fields": {
+        "taxCode": "Tax code",
+        "status": "Status",
+        "partnerType": "Type",
+        "address": "Address",
+        "onboardedDate": "Onboarded date",
+        "totalRevenue": "Total revenue",
+        "projects": "Projects",
+        "saas": "SaaS",
+        "openOpportunities": "Open deals"
+      }
     }
   }
 }

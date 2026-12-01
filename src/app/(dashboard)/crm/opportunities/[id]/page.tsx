@@ -1,19 +1,19 @@
 import { Suspense } from "react";
-import { CrmOpportunityDetailView } from "@/features/crm-demo";
+import { CrmOpportunityDetailView } from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
-interface CrmOpportunityDetailPageProps {
+export default async function CrmOpportunityDetailPage({
+  params,
+}: {
   params: Promise<{ id: string }>;
-}
-
-export default async function CrmOpportunityDetailPage({ params }: CrmOpportunityDetailPageProps) {
+}) {
   const { id } = await params;
   const fallback = <PageLoading variant="detail" withHeader />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
+    <PolicyGuard policies={[buildPolicy("CrmOpportunity", "Read")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <CrmOpportunityDetailView id={id} />
       </Suspense>

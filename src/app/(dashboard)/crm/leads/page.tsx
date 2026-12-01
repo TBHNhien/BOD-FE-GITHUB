@@ -1,14 +1,14 @@
 import { Suspense } from "react";
-import { CrmLeadListView } from "@/features/crm-demo";
+import { CrmLeadListView } from "@/features/crm";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
 import { buildPolicy } from "@/shared/config/policies";
 
-export default function CrmLeadListPage() {
-  const fallback = <PageLoading variant="table" withHeader />;
+export default function CrmLeadsPage() {
+  const fallback = <PageLoading variant="cards" withHeader />;
 
   return (
-    <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
+    <PolicyGuard policies={[buildPolicy("CrmLead", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
         <CrmLeadListView />
       </Suspense>

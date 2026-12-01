@@ -1,0 +1,446 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  BriefcaseBusiness,
+  Check,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Pencil,
+  Trash2,
+  XCircle,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Can } from "@/shared/auth/Can";
+import { usePermissions } from "@/shared/auth/use-permissions";
+import {
+  AppButton,
+  DetailFormSkeleton,
+  ErrorState,
+  Page,
+  SectionCard,
+  StatusBadge,
+  toast,
+  useConfirm,
+} from "@/shared/components";
+import { PATHS } from "@/shared/config/paths";
+import { cn } from "@/shared/utils/cn";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
+import {
+  CRM_OPEN_STAGES,
+  CRM_OPPORTUNITY_TYPE_TONE,
+  CRM_STAGE_DEFAULT_PROBABILITY,
+  CRM_STAGE_TONE,
+  CRM_WORKFLOW_STEPS,
+} from "../constants/crm.constants";
+import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
+import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
+import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
+import { crmKeys, crmQueries } from "../queries/crm.queries";
+import { crmService } from "../services/crm.service";
+import type { CrmOpenPipelineStage } from "../types/crm.type";
+
+export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
+  const t = useTranslations("crm");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { can } = usePermissions();
+  const { confirmDestructive } = useConfirm();
+
+  const [editOpen, setEditOpen] = useState(false);
+  const [closeMode, setCloseMode] = useState<"won" | "lost" | null>(null);
+
+  const detailQuery = useQuery(crmQueries.opportunityDetail(id));
+  const opty = detailQuery.data;
+
+  const canReadList = can("CrmOpportunity.ReadAll");
+  const breadcrumb = [
+    ...(can("CrmAnalytics.FunnelRead")
+      ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
+      : []),
+    ...(canReadList ? [{ label: t("subNav.opportunities"), href: PATHS.CRM.OPPORTUNITIES }] : []),
+    { label: opty?.name ?? id },
+  ];
+
+  const stageMutation = useMutation({
+    mutationFn: (stage: CrmOpenPipelineStage) =>
+      crmService.updateOpportunityStage(id, {
+        stage,
+        probability: CRM_STAGE_DEFAULT_PROBABILITY[stage],
+      }),
+    onSuccess: (res) => {
+      if (res.result) {
+        toast.success(t("opportunities.stageUpdated"));
+        void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
+        void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+      } else {
+        toast.error(res.message || tCommon("errorDescription"));
+      }
+    },
+  });
+
+  if (detailQuery.isLoading) {
+    return (
+      <Page
+        title={t("opportunities.detailTitle")}
+        titleIcon={BriefcaseBusiness}
+        breadcrumb={breadcrumb}
+      >
+        <DetailFormSkeleton />
+      </Page>
+    );
+  }
+
+  if (detailQuery.error) {
+    return (
+      <Page
+        title={t("opportunities.detailTitle")}
+        titleIcon={BriefcaseBusiness}
+        breadcrumb={breadcrumb}
+      >
+        <ErrorState error={detailQuery.error} onRetry={() => void detailQuery.refetch()} />
+      </Page>
+    );
+  }
+
+  if (!opty) {
+    return (
+      <Page
+        title={t("opportunities.detailTitle")}
+        titleIcon={BriefcaseBusiness}
+        breadcrumb={breadcrumb}
+      >
+        <CrmMissingRecord
+          backHref={canReadList ? PATHS.CRM.OPPORTUNITIES : undefined}
+          backLabel={canReadList ? t("opportunities.backToList") : undefined}
+        />
+      </Page>
+    );
+  }
+
+  const isClosed = opty.stage === "CLOSED_WON" || opty.stage === "CLOSED_LOST";
+  const currentStepIdx = CRM_WORKFLOW_STEPS.indexOf(opty.workflowStep);
+
+  const handleDelete = () => {
+    confirmDestructive({
+      title: t("opportunities.deleteTitle"),
+      description: t("opportunities.deleteDescription", { name: opty.name }),
+      confirmText: tCommon("delete"),
+      onConfirm: async () => {
+        const res = await crmService.deleteOpportunity(opty.id);
+        if (res.result) {
+          toast.success(t("opportunities.deleteSuccess"));
+          void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
+          void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+          if (canReadList) router.push(PATHS.CRM.OPPORTUNITIES);
+        } else {
+          toast.error(res.message || tCommon("errorDescription"));
+        }
+      },
+    });
+  };
+
+  return (
+    <Page
+      title={opty.name}
+      subtitle={opty.code}
+      titleIcon={BriefcaseBusiness}
+      breadcrumb={breadcrumb}
+      actions={
+        !isClosed ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <Can policy="CrmOpportunity.Delete">
+              <AppButton variant="outline" onClick={handleDelete}>
+                <Trash2 className="size-4" aria-hidden />
+                {tCommon("delete")}
+              </AppButton>
+            </Can>
+            <Can policy="CrmOpportunity.Update">
+              <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                <Pencil className="size-4" aria-hidden />
+                {tCommon("edit")}
+              </AppButton>
+            </Can>
+            <Can policy="CrmOpportunity.Close">
+              <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
+                <XCircle className="size-4" aria-hidden />
+                {t("opportunities.closeLostButton")}
+              </AppButton>
+              <AppButton variant="default" onClick={() => setCloseMode("won")}>
+                <CheckCircle2 className="size-4" aria-hidden />
+                {t("opportunities.closeWonButton")}
+              </AppButton>
+            </Can>
+          </div>
+        ) : undefined
+      }
+    >
+      <div className="space-y-6">
+        <PartnerSectionTabs />
+
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <CrmKpiCard
+            label={t("opportunities.fields.expectedValue")}
+            value={formatVndCurrency(opty.finalValue ?? opty.expectedValue)}
+          />
+          <CrmKpiCard
+            label={t("opportunities.fields.probability")}
+            value={`${opty.probability}%`}
+          />
+          <CrmKpiCard
+            label={t("opportunities.fields.stage")}
+            value={opty.stageLabel || t(`enums.stage.${opty.stage}`)}
+          />
+          <CrmKpiCard label={t("leads.fields.owner")} value={opty.ownerName || "—"} />
+        </div>
+
+        <SectionCard title={t("opportunities.workflowTitle")} titleIcon={BriefcaseBusiness}>
+          <div className="space-y-5">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="bg-muted absolute top-5 right-[12.5%] left-[12.5%] hidden h-1 overflow-hidden rounded-full md:block"
+              >
+                <div
+                  className="bg-success h-full rounded-full transition-all duration-500 ease-out"
+                  style={{
+                    width: `${
+                      opty.stage === "CLOSED_WON"
+                        ? 100
+                        : opty.stage === "CLOSED_LOST"
+                          ? 0
+                          : (Math.max(0, currentStepIdx) / (CRM_WORKFLOW_STEPS.length - 1)) * 100
+                    }%`,
+                  }}
+                />
+              </div>
+
+              <ol className="relative grid grid-cols-2 gap-4 md:grid-cols-4">
+                {CRM_WORKFLOW_STEPS.map((step, idx) => {
+                  const isDone =
+                    opty.stage === "CLOSED_WON" ||
+                    (opty.stage !== "CLOSED_LOST" && idx < currentStepIdx);
+                  const isCurrent =
+                    opty.stage !== "CLOSED_WON" &&
+                    opty.stage !== "CLOSED_LOST" &&
+                    idx === currentStepIdx;
+                  return (
+                    <li
+                      key={step}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className="flex flex-col items-center gap-2 px-2 py-1 text-center"
+                    >
+                      <span
+                        className={cn(
+                          "flex size-10 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-all duration-300 ease-out",
+                          isDone && "bg-success text-primary-foreground shadow-xs",
+                          isCurrent &&
+                            "bg-primary text-primary-foreground ring-primary/20 scale-110 shadow-sm ring-4",
+                          !isDone && !isCurrent && "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {isDone ? <Check aria-hidden className="size-4" /> : idx + 1}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-sm font-semibold transition-colors",
+                          !isDone && !isCurrent ? "text-muted-foreground" : "text-foreground",
+                        )}
+                      >
+                        {t(`enums.workflowStep.${step}`)}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-xs font-medium",
+                          isDone && "text-success",
+                          isCurrent && "text-primary",
+                          !isDone && !isCurrent && "text-muted-foreground",
+                        )}
+                      >
+                        {isDone
+                          ? t("opportunities.stepStatus.done")
+                          : isCurrent
+                            ? t("opportunities.stepStatus.current")
+                            : t("opportunities.stepStatus.upcoming")}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            {!isClosed && can("CrmOpportunity.Update") && (
+              <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
+                <span className="text-muted-foreground mr-1 text-xs font-medium">
+                  {t("opportunities.quickMoveStage")}:
+                </span>
+                {CRM_OPEN_STAGES.map((stage) => (
+                  <AppButton
+                    key={stage}
+                    size="sm"
+                    variant={opty.stage === stage ? "default" : "outline"}
+                    disabled={opty.stage === stage || stageMutation.isPending}
+                    onClick={() => stageMutation.mutate(stage)}
+                  >
+                    {t(`enums.stage.${stage}`)}
+                  </AppButton>
+                ))}
+              </div>
+            )}
+
+            {opty.stage === "CLOSED_LOST" && Boolean(opty.lostReason) && (
+              <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-xl border px-4 py-3 text-sm">
+                <span className="font-semibold">{t("opportunities.fields.lostReason")}: </span>
+                {opty.lostReason}
+              </div>
+            )}
+          </div>
+        </SectionCard>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <SectionCard title={t("opportunities.infoSection")} titleIcon={FileText}>
+            <CrmKeyValueList
+              rows={[
+                { label: t("leads.fields.code"), value: opty.code },
+                {
+                  label: t("opportunities.fields.stage"),
+                  value: (
+                    <StatusBadge tone={CRM_STAGE_TONE[opty.stage]}>
+                      {opty.stageLabel || t(`enums.stage.${opty.stage}`)}
+                    </StatusBadge>
+                  ),
+                },
+                {
+                  label: t("opportunities.fields.type"),
+                  value: (
+                    <StatusBadge tone={CRM_OPPORTUNITY_TYPE_TONE[opty.opportunityType]}>
+                      {t(`enums.opportunityType.${opty.opportunityType}`)}
+                    </StatusBadge>
+                  ),
+                },
+                {
+                  label: t("opportunities.fields.expectedValue"),
+                  value: formatVndCurrency(opty.expectedValue),
+                },
+                {
+                  label: t("opportunities.fields.weightedValue"),
+                  value: formatVndCurrency(opty.weightedValue),
+                },
+                { label: t("opportunities.fields.probability"), value: `${opty.probability}%` },
+                ...(opty.finalValue !== null && opty.finalValue !== undefined
+                  ? [
+                      {
+                        label: t("opportunities.fields.finalValue"),
+                        value: formatVndCurrency(opty.finalValue),
+                      },
+                    ]
+                  : []),
+                {
+                  label: t("opportunities.fields.expectedCloseDate"),
+                  value: formatCrmDate(opty.expectedCloseDate),
+                },
+                ...(opty.closedAt
+                  ? [
+                      {
+                        label: t("opportunities.fields.closedAt"),
+                        value: formatCrmDate(opty.closedAt),
+                      },
+                    ]
+                  : []),
+                {
+                  label: t("opportunities.fields.customerOrLead"),
+                  value:
+                    opty.partnerId && opty.partnerName ? (
+                      can("CrmCustomer.Read") ? (
+                        <Link
+                          href={PATHS.CRM.CUSTOMER_DETAIL(opty.partnerId)}
+                          className="text-primary hover:underline"
+                        >
+                          {opty.partnerName}
+                        </Link>
+                      ) : (
+                        opty.partnerName
+                      )
+                    ) : (
+                      opty.leadCompanyName || "—"
+                    ),
+                },
+                {
+                  label: t("opportunities.fields.project"),
+                  value:
+                    opty.projectId && opty.projectName ? (
+                      can("Project.Read") ? (
+                        <Link
+                          href={PATHS.PROJECTS.DETAIL(opty.projectId)}
+                          className="text-primary hover:underline"
+                        >
+                          {opty.projectCode
+                            ? `${opty.projectCode} · ${opty.projectName}`
+                            : opty.projectName}
+                        </Link>
+                      ) : (
+                        opty.projectName
+                      )
+                    ) : (
+                      "—"
+                    ),
+                },
+                { label: t("leads.fields.owner"), value: opty.ownerName || "—" },
+                { label: t("leads.fields.notes"), value: opty.notes || "—" },
+              ]}
+            />
+          </SectionCard>
+
+          <SectionCard title={t("opportunities.stageHistoryTitle")} titleIcon={Clock}>
+            {opty.stageHistories.length === 0 ? (
+              <p className="text-muted-foreground text-sm">{t("opportunities.noStageHistory")}</p>
+            ) : (
+              <ol className="divide-border divide-y">
+                {opty.stageHistories.map((entry, idx) => {
+                  const stageKey = entry.toStage ?? entry.stage;
+                  return (
+                    <li key={entry.id ?? idx} className="space-y-1 py-3 first:pt-0 last:pb-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        {stageKey ? (
+                          <StatusBadge tone={CRM_STAGE_TONE[stageKey]}>
+                            {entry.stageLabel || t(`enums.stage.${stageKey}`)}
+                          </StatusBadge>
+                        ) : (
+                          <span className="text-foreground text-xs font-semibold">
+                            {entry.stageLabel || "—"}
+                          </span>
+                        )}
+                        <span className="text-muted-foreground text-xs tabular-nums">
+                          {formatCrmDate(entry.changedAt ?? entry.createdAt)}
+                        </span>
+                      </div>
+                      {Boolean(entry.notes) && (
+                        <p className="text-foreground text-xs leading-relaxed">{entry.notes}</p>
+                      )}
+                      {Boolean(entry.changedByName) && (
+                        <p className="text-muted-foreground text-xs">{entry.changedByName}</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </SectionCard>
+        </div>
+      </div>
+
+      <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+      <OpportunityCloseDrawer
+        mode={closeMode}
+        onClose={() => setCloseMode(null)}
+        opportunity={opty}
+      />
+    </Page>
+  );
+};

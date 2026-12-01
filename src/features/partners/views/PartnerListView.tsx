@@ -17,7 +17,7 @@ import {
   StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
-import { PartnerSectionTabs } from "@/features/crm-demo";
+import { PartnerSectionTabs } from "@/features/crm";
 import { PATHS } from "@/shared/config/paths";
 import { PartnerCardList } from "../components/PartnerCardList";
 import { PartnerFilterFields } from "../components/PartnerFilterFields";
@@ -32,7 +32,7 @@ import type { PartnerListItem } from "../types/partner.type";
 export const PartnerListView = () => {
   const router = useRouter();
   const tPartners = useTranslations("partners");
-  const tCrm = useTranslations("crmDemo");
+  const tCrm = useTranslations("crm");
   const tFields = useTranslations("partners.fields");
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");

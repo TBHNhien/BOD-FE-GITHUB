@@ -1,0 +1,378 @@
+import type { PaginatedData } from "@/shared/types/api.type";
+
+export type CrmLeadSource =
+  "WEBSITE" | "MANUAL" | "IMPORT" | "OCR" | "REFERRAL" | "EVENT" | "OTHER";
+
+export type CrmLeadPriority = "HIGH" | "MEDIUM" | "LOW";
+
+export type CrmLeadStatus = "NEW" | "CONTACTED" | "QUALIFIED" | "CONVERTED" | "DISQUALIFIED";
+
+export type CrmOpportunityType = "NEW_BUSINESS" | "CROSS_SELL" | "UPSELL";
+
+export type CrmOpenPipelineStage = "DISCOVERY" | "EVALUATION" | "PROPOSAL" | "NEGOTIATION";
+
+export type CrmPipelineStage = CrmOpenPipelineStage | "CLOSED_WON" | "CLOSED_LOST";
+
+export type CrmWorkflowStep = "QUALIFY" | "PROPOSAL" | "NEGOTIATE" | "CONTRACT";
+
+export interface CrmStageBreakdown {
+  stage: CrmPipelineStage;
+  stageLabel: string;
+  workflowStep: CrmWorkflowStep;
+  count: number;
+  totalValue: number;
+  weightedValue: number;
+}
+
+export interface CrmFunnelData {
+  fromDate: string | null;
+  toDate: string | null;
+  leadCount: number;
+  convertedLeadCount: number;
+  opportunityCount: number;
+  wonOpportunityCount: number;
+  lostOpportunityCount: number;
+  customerCount: number;
+  newCustomerCount: number;
+  leadToOpportunityRate: number;
+  opportunityToCustomerRate: number;
+  openPipelineCount: number;
+  totalPipelineValue: number;
+  weightedPipelineValue: number;
+  wonValue: number;
+  stageBreakdowns: readonly CrmStageBreakdown[];
+}
+
+export interface CrmFunnelParams {
+  fromDate?: string;
+  toDate?: string;
+  ownerUserId?: number;
+  industryId?: number;
+}
+
+export interface CrmLeadOpportunityRef {
+  id: number;
+  code: string;
+  name: string;
+  stage: CrmPipelineStage;
+  stageLabel?: string | null;
+  expectedValue: number;
+  probability: number;
+}
+
+export interface CrmLeadListItem {
+  id: number;
+  code: string;
+  companyName: string;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  source: CrmLeadSource;
+  needDescription: string | null;
+  industryId: number | null;
+  industryName: string | null;
+  priority: CrmLeadPriority;
+  status: CrmLeadStatus;
+  ownerUserId: number | null;
+  ownerName: string | null;
+  partnerId: number | null;
+  partnerCode: string | null;
+  partnerName: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CrmLeadDetail extends CrmLeadListItem {
+  opportunities: readonly CrmLeadOpportunityRef[];
+}
+
+export interface CrmLeadListParams {
+  q?: string;
+  priority?: CrmLeadPriority;
+  status?: CrmLeadStatus;
+  source?: CrmLeadSource;
+  industryId?: number;
+  ownerUserId?: number;
+  partnerId?: number;
+  page?: number;
+  pageSize?: number;
+  sortBy?: "companyName" | "code" | "priority" | "createdAt" | "updatedAt";
+  sortDir?: "asc" | "desc";
+}
+
+export interface CrmLeadCreatePayload {
+  companyName: string;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  source: CrmLeadSource;
+  needDescription?: string | null;
+  industryId?: number | null;
+  priority: CrmLeadPriority;
+  ownerUserId?: number | null;
+  partnerId?: number | null;
+  notes?: string | null;
+  allowDuplicate?: boolean;
+}
+
+export interface CrmLeadUpdatePayload extends Omit<CrmLeadCreatePayload, "allowDuplicate"> {
+  status: Exclude<CrmLeadStatus, "CONVERTED">;
+}
+
+export interface CrmLeadConvertPayload {
+  opportunityName?: string | null;
+  partnerId?: number | null;
+  opportunityType: CrmOpportunityType;
+  expectedValue: number;
+  probability: number;
+  expectedCloseDate?: string | null;
+  ownerUserId?: number | null;
+  notes?: string | null;
+}
+
+export interface CrmLeadConvertResult {
+  opportunityId: number;
+  opportunityCode: string;
+  stage: CrmPipelineStage;
+  workflowStep: CrmWorkflowStep;
+}
+
+export interface CrmOpportunityListItem {
+  id: number;
+  code: string;
+  name: string;
+  leadId?: number | null;
+  leadCompanyName: string | null;
+  partnerId?: number | null;
+  partnerName: string | null;
+  opportunityType: CrmOpportunityType;
+  stage: CrmPipelineStage;
+  stageLabel: string;
+  workflowStep: CrmWorkflowStep;
+  expectedValue: number;
+  weightedValue: number;
+  probability: number;
+  expectedCloseDate: string | null;
+  ownerUserId?: number | null;
+  ownerName: string | null;
+}
+
+export interface CrmPipelineColumn {
+  stage: CrmOpenPipelineStage;
+  stageLabel: string;
+  workflowStep: CrmWorkflowStep;
+  count: number;
+  totalValue: number;
+  weightedValue: number;
+  items: readonly CrmOpportunityListItem[];
+}
+
+export interface CrmOpportunityPipelineData {
+  totalOpenCount: number;
+  totalPipelineValue: number;
+  totalWeightedValue: number;
+  columns: readonly CrmPipelineColumn[];
+}
+
+export interface CrmPipelineParams {
+  q?: string;
+  opportunityType?: CrmOpportunityType;
+  ownerUserId?: number;
+}
+
+export interface CrmOpportunityListParams {
+  q?: string;
+  stage?: CrmPipelineStage;
+  opportunityType?: CrmOpportunityType;
+  ownerUserId?: number;
+  partnerId?: number;
+  leadId?: number;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface CrmOpportunityStageHistory {
+  id?: number;
+  fromStage?: CrmPipelineStage | null;
+  toStage?: CrmPipelineStage | null;
+  stage?: CrmPipelineStage | null;
+  stageLabel?: string | null;
+  probability?: number | null;
+  expectedValue?: number | null;
+  notes?: string | null;
+  changedByName?: string | null;
+  changedAt?: string | null;
+  createdAt?: string | null;
+}
+
+export interface CrmOpportunityDetail extends CrmOpportunityListItem {
+  finalValue?: number | null;
+  closedAt?: string | null;
+  lostReason: string | null;
+  notes: string | null;
+  projectId?: number | null;
+  projectCode: string | null;
+  projectName: string | null;
+  partnerCode?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  stageHistories: readonly CrmOpportunityStageHistory[];
+}
+
+export interface CrmOpportunityCreatePayload {
+  name: string;
+  leadId?: number | null;
+  partnerId?: number | null;
+  opportunityType: CrmOpportunityType;
+  stage?: CrmOpenPipelineStage;
+  expectedValue: number;
+  probability: number;
+  expectedCloseDate?: string | null;
+  ownerUserId?: number | null;
+  notes?: string | null;
+}
+
+export interface CrmOpportunityUpdatePayload {
+  name: string;
+  partnerId?: number | null;
+  opportunityType: CrmOpportunityType;
+  expectedValue: number;
+  probability: number;
+  expectedCloseDate?: string | null;
+  ownerUserId?: number | null;
+  notes?: string | null;
+}
+
+export interface CrmOpportunityStagePayload {
+  stage: CrmOpenPipelineStage;
+  probability?: number;
+  expectedValue?: number;
+  notes?: string | null;
+}
+
+export interface CrmCloseWonPayload {
+  finalValue: number;
+  closedAt: string;
+  projectId?: number | null;
+  customerName?: string | null;
+  taxCode?: string | null;
+  notes?: string | null;
+}
+
+export interface CrmCloseWonResult {
+  partnerId: number;
+  partnerCode: string;
+  partnerName: string;
+  partnerCreated: boolean;
+}
+
+export interface CrmCloseLostPayload {
+  lostReason: string;
+  closedAt: string;
+}
+
+export interface CrmCustomerListItem {
+  id: number;
+  code: string;
+  name: string;
+  partnerType: string;
+  taxCode: string | null;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: string;
+  onboardedDate: string | null;
+  industryName: string | null;
+  ownerName: string | null;
+  projectCount: number;
+  saasProductCount: number;
+  openOpportunityCount: number;
+  totalRevenue: number;
+}
+
+export interface CrmCustomerPortfolioData {
+  year: number;
+  totalCustomers: number;
+  newCustomersInPeriod: number;
+  annualRevenue: number;
+  openCrossSellCount: number;
+  customers: PaginatedData<CrmCustomerListItem>;
+}
+
+export interface CrmCustomerPortfolioParams {
+  q?: string;
+  year?: number;
+  industryId?: number;
+  ownerUserId?: number;
+  status?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface CrmCustomerRevenueSummary {
+  projectContractRevenue: number;
+  nonProjectWonValue: number;
+  totalRevenue: number;
+  openPipelineValue: number;
+}
+
+export interface CrmCustomerProjectRef {
+  id: number;
+  code: string;
+  name: string;
+  status: string;
+  scheduleStatus: string | null;
+  progressPercent: number;
+  contractRevenue: number;
+  startDate: string | null;
+  plannedEndDate: string | null;
+}
+
+export interface CrmCustomerSaasRef {
+  id: number;
+  code: string;
+  name: string;
+  pricingModel: string | null;
+  status: string;
+  relationType: string | null;
+}
+
+export interface CrmCustomer360Data {
+  id: number;
+  code: string;
+  name: string;
+  partnerType: string;
+  taxCode: string | null;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  status: string;
+  onboardedDate: string | null;
+  industryId?: number | null;
+  industryName: string | null;
+  ownerUserId?: number | null;
+  ownerName: string | null;
+  revenueSummary: CrmCustomerRevenueSummary;
+  projects: readonly CrmCustomerProjectRef[];
+  saasProducts: readonly CrmCustomerSaasRef[];
+  opportunities: readonly CrmOpportunityListItem[];
+  leads: readonly CrmLeadListItem[];
+}
+
+export interface CrmCrossSellPayload {
+  name: string;
+  opportunityType: Extract<CrmOpportunityType, "CROSS_SELL" | "UPSELL">;
+  expectedValue: number;
+  probability: number;
+  expectedCloseDate?: string | null;
+  ownerUserId?: number | null;
+  notes?: string | null;
+}
+
+export interface CrmLookupOption {
+  id: number;
+  label: string;
+  sublabel?: string;
+}

@@ -43,7 +43,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
   const { canList } = useResourcePermissions("Partner");
   const queryClient = useQueryClient();
   const tPartners = useTranslations("partners");
-  const tCrm = useTranslations("crmDemo");
+  const tCrm = useTranslations("crm");
   const tFields = useTranslations("partners.fields");
   const tTypes = useTranslations("partners.types");
   const tStatus = useTranslations("partners.status");

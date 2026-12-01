@@ -69,8 +69,19 @@ export const ApiRouters = {
     ROOT: "/api/mock/ai-agents",
   },
   CRM: {
-    /** BE chưa có API CRM: gói dữ liệu mock (theo quy chuẩn `/api/mock/*`). */
-    BUNDLE: "/api/mock/crm",
+    FUNNEL: "/api/crm/analytics/funnel",
+    LEADS: "/api/crm/leads",
+    LEAD_DETAIL: (id: string | number) => `/api/crm/leads/${id}`,
+    LEAD_CONVERT: (id: string | number) => `/api/crm/leads/${id}/convert`,
+    OPPORTUNITIES: "/api/crm/opportunities",
+    OPPORTUNITY_PIPELINE: "/api/crm/opportunities/pipeline",
+    OPPORTUNITY_DETAIL: (id: string | number) => `/api/crm/opportunities/${id}`,
+    OPPORTUNITY_STAGE: (id: string | number) => `/api/crm/opportunities/${id}/stage`,
+    OPPORTUNITY_CLOSE_WON: (id: string | number) => `/api/crm/opportunities/${id}/close-won`,
+    OPPORTUNITY_CLOSE_LOST: (id: string | number) => `/api/crm/opportunities/${id}/close-lost`,
+    CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
+    CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
+    CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
   },
   SAAS: {
     /** BE chưa có API SaaS Portfolio / Detail 360: gói mock theo quy chuẩn `/api/mock/*`. */
@@ -148,6 +159,21 @@ export const BackendApiPaths = {
   PARTNERS: {
     ROOT: "/api/partners",
     DETAIL: (id: string | number) => `/api/partners/${id}`,
+  },
+  CRM: {
+    FUNNEL: "/api/crm/analytics/funnel",
+    LEADS: "/api/crm/leads",
+    LEAD_DETAIL: (id: string | number) => `/api/crm/leads/${id}`,
+    LEAD_CONVERT: (id: string | number) => `/api/crm/leads/${id}/convert`,
+    OPPORTUNITIES: "/api/crm/opportunities",
+    OPPORTUNITY_PIPELINE: "/api/crm/opportunities/pipeline",
+    OPPORTUNITY_DETAIL: (id: string | number) => `/api/crm/opportunities/${id}`,
+    OPPORTUNITY_STAGE: (id: string | number) => `/api/crm/opportunities/${id}/stage`,
+    OPPORTUNITY_CLOSE_WON: (id: string | number) => `/api/crm/opportunities/${id}/close-won`,
+    OPPORTUNITY_CLOSE_LOST: (id: string | number) => `/api/crm/opportunities/${id}/close-lost`,
+    CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
+    CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
+    CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
   },
   PROJECTS: {
     ROOT: "/api/projects",
