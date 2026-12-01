@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChartPie } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard } from "../components/hr/HrDonutCard";
@@ -39,6 +40,7 @@ export const HrView = () => {
 
   return (
     <Page
+      titleIcon={OVERVIEW_ICONS.hr}
       title={t("title")}
       subtitle={t("subtitle")}
       actions={

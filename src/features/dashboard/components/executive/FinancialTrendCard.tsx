@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartColumnIncreasing } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ComboChart, SectionCard } from "@/shared/components";
 import type { YearlyTrend } from "../../types/executive.type";
@@ -16,7 +17,13 @@ export const FinancialTrendCard = ({
   const t = useTranslations("overview.executive.financialTrend");
 
   return (
-    <SectionCard mock title={t("title")} subtitle={t("unit")} className={className}>
+    <SectionCard
+      mock
+      titleIcon={ChartColumnIncreasing}
+      title={t("title")}
+      subtitle={t("unit")}
+      className={className}
+    >
       <ComboChart
         ariaLabel={t("title")}
         labels={trend.labels}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, FolderKanban, MonitorSmartphone, UsersRound } from "lucide-react";
+import { Briefcase, ChevronRight, FolderKanban, MonitorSmartphone, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
@@ -76,7 +76,7 @@ export const BusinessByFieldCard = ({
   ];
 
   return (
-    <SectionCard mock title={t("title")} className={className}>
+    <SectionCard mock titleIcon={Briefcase} title={t("title")} className={className}>
       <ul className="space-y-3">
         {rows.map((row) => {
           const Icon = row.icon;

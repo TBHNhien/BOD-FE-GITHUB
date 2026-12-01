@@ -3,6 +3,7 @@
 import { useQueries } from "@tanstack/react-query";
 import { PieChart, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { GeneralEfficiencyCard } from "../components/general/GeneralEfficiencyCard";
@@ -58,6 +59,7 @@ export const GeneralView = () => {
 
   return (
     <Page
+      titleIcon={OVERVIEW_ICONS.general}
       title={t("title")}
       subtitle={t("subtitle")}
       actions={
