@@ -50,9 +50,8 @@ export const HR_MOCK = {
     { label: "T12", headcount: 90, hires: 2, leavers: 3, attritionPercent: 3.3 },
   ],
   tenures: [
-    { code: "over5", headcount: 18 },
-    { code: "from3to5", headcount: 22 },
-    { code: "from1to3", headcount: 32 },
-    { code: "under1", headcount: 18 },
+    { code: "over2", headcount: 62 },
+    { code: "from1to2", headcount: 18 },
+    { code: "under1", headcount: 10 },
   ],
 } satisfies HrDashboardData;

@@ -47,8 +47,8 @@ export const LegendDonutCard = ({
       <div className="@container">
         <div className="flex flex-col items-center gap-5 @min-[22rem]:flex-row">
           <DonutChart
-            size={150}
-            thickness={30}
+            size={160}
+            thickness={32}
             showPercent
             ariaLabel={ariaLabel}
             segments={colored}
@@ -56,7 +56,7 @@ export const LegendDonutCard = ({
           />
           <ul className="w-full min-w-0 flex-1 space-y-2">
             {colored.map((row) => (
-              <li key={row.label} className="flex items-center gap-2 text-sm">
+              <li key={row.label} className="flex items-center gap-2 text-xs">
                 <span
                   className="size-2.5 shrink-0 rounded-xs"
                   style={{ backgroundColor: row.color }}

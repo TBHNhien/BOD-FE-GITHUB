@@ -1,7 +1,7 @@
 /** Màn 1.4 — BE chưa có module nhân sự: toàn bộ kiểu dưới đây là hợp đồng đề xuất, đang do mock BFF trả. */
 
 export type HrDeptCode = "KD" | "SP" | "CN" | "TK" | "VH" | "TC";
-export type HrTenureCode = "over5" | "from3to5" | "from1to3" | "under1";
+export type HrTenureCode = "over2" | "from1to2" | "under1";
 export type HrKpiKey =
   "headcount" | "hires" | "leavers" | "attritionRate" | "coreStaff" | "productivity";
 export type HrDeltaUnit = "count" | "percent" | "points" | "none";

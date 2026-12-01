@@ -66,9 +66,12 @@ const Pair = ({ label, previous, current, deltaPercent, lowerIsBetter, max }: Pa
 /** MOCK: so sánh tuyển mới / nghỉ việc giữa kỳ trước và kỳ này (BE chưa có module nhân sự). */
 export const HrHiresLeaversCard = ({
   data,
+  period,
   className,
 }: {
   data: HrHiresLeavers;
+  /** Kỳ đang lọc — quyết định nhãn "Quý trước/này" hay "Năm trước/này". */
+  period: "quarter" | "year";
   className?: string;
 }) => {
   const t = useTranslations("overview.hr.hiresLeavers");
@@ -80,7 +83,7 @@ export const HrHiresLeaversCard = ({
   );
 
   return (
-    <SectionCard mock titleIcon={UserPlus} title={t("title")} className={className}>
+    <SectionCard mock stretch titleIcon={UserPlus} title={t("title")} className={className}>
       <div className="flex gap-4">
         <Pair
           label={t("hires")}
@@ -101,11 +104,11 @@ export const HrHiresLeaversCard = ({
       <ul className="text-muted-foreground mt-4 flex items-center justify-center gap-5 text-xs font-medium">
         <li className="inline-flex items-center gap-1.5">
           <span className="bg-muted-foreground/40 size-2.5 rounded-xs" />
-          {t("previous")}
+          {t(`previous.${period}`)}
         </li>
         <li className="inline-flex items-center gap-1.5">
           <span className="size-2.5 rounded-xs bg-(--chart-1)" />
-          {t("current")}
+          {t(`current.${period}`)}
         </li>
       </ul>
     </SectionCard>

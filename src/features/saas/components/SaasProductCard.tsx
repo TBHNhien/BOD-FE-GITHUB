@@ -39,11 +39,11 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
       type="button"
       data-mock
       onClick={() => onOpen(product)}
-      className="border-warning/60 bg-warning-soft/25 hover:bg-warning-soft/40 focus-visible:ring-ring w-full cursor-pointer space-y-4 rounded-2xl border border-dashed p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+      className="border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 focus-visible:ring-ring w-full cursor-pointer space-y-4 rounded-2xl border border-dashed p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="bg-success-soft text-success flex size-10 shrink-0 items-center justify-center rounded-full">
+          <span className="text-success flex size-10 shrink-0 items-center justify-center">
             <SaasProductIcon productId={product.id} className="size-5" />
           </span>
           <div className="min-w-0 space-y-0.5">

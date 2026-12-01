@@ -23,7 +23,7 @@ export const CashCollectionCard = ({
     {
       key: "collected",
       icon: Layers,
-      tone: "bg-success-soft/70 text-success",
+      tone: "border-success/50 bg-success-soft text-success",
       label: t("collected"),
       hint: undefined,
       value: receivables.collectedBillion,
@@ -31,7 +31,7 @@ export const CashCollectionCard = ({
     {
       key: "upcoming",
       icon: CalendarClock,
-      tone: "bg-chart-4/10 text-chart-4",
+      tone: "border-chart-4/50 bg-chart-4/10 text-chart-4",
       label: t("upcoming"),
       hint: t("upcomingHint"),
       value: receivables.upcomingBillion,
@@ -39,7 +39,7 @@ export const CashCollectionCard = ({
     {
       key: "overdue",
       icon: Clock,
-      tone: "bg-muted text-muted-foreground",
+      tone: "border-muted-foreground/40 bg-muted text-muted-foreground",
       label: t("overdue"),
       hint: t("overdueHint"),
       value: receivables.overdueBillion,
@@ -52,7 +52,7 @@ export const CashCollectionCard = ({
         {tiles.map((tile) => {
           const Icon = tile.icon;
           return (
-            <li key={tile.key} className={`rounded-2xl px-3 py-3 text-center ${tile.tone}`}>
+            <li key={tile.key} className={`rounded-2xl border px-3 py-3 text-center ${tile.tone}`}>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                 <Icon className="size-4 shrink-0" />
                 {tile.label}

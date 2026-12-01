@@ -38,8 +38,8 @@ export const GeneralMixDonutCard = ({
       <div className="@container">
         <div className="flex flex-col items-center gap-5 @min-[26rem]:flex-row">
           <DonutChart
-            size={170}
-            thickness={34}
+            size={160}
+            thickness={32}
             showPercent
             ariaLabel={ariaLabel}
             segments={items.map((i) => ({

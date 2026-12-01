@@ -38,8 +38,14 @@
     "title": "Hiring & Attrition",
     "hires": "New hires",
     "leavers": "Leavers",
-    "previous": "Previous",
-    "current": "Current"
+    "previous": {
+      "quarter": "Previous quarter",
+      "year": "Previous year"
+    },
+    "current": {
+      "quarter": "This quarter",
+      "year": "This year"
+    }
   },
   "highlights": {
     "title": "Key people metrics",
@@ -66,12 +72,12 @@
   },
   "people": "{count} people",
   "departments": {
-    "KD": "Sales (KD)",
-    "SP": "Product (SP)",
-    "CN": "Technology (CN)",
-    "TK": "Delivery (TK)",
-    "VH": "Operations (VH)",
-    "TC": "Finance (TC)"
+    "KD": "Sales",
+    "SP": "Product",
+    "CN": "Technology",
+    "TK": "Delivery",
+    "VH": "Operations",
+    "TC": "Finance"
   },
   "orgChart": {
     "title": "Organization chart",
@@ -134,13 +140,12 @@
     "junior": "New / Junior"
   },
   "tenures": {
-    "title": "Tenure",
-    "subtitle": "By time with the company",
-    "aria": "Donut chart of tenure",
-    "over5": "Over 5 years",
-    "from3to5": "3 – 5 years",
-    "from1to3": "1 – 3 years",
-    "under1": "Under 1 year"
+    "title": "Tenure structure",
+    "subtitle": "By length of service",
+    "aria": "Donut chart of headcount by tenure",
+    "over2": "≥ 2 years",
+    "from1to2": "1 – 2 years",
+    "under1": "< 1 year"
   },
   "openings": {
     "title": "Open positions (Top 5)",

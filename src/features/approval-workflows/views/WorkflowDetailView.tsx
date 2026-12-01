@@ -66,7 +66,7 @@ export const WorkflowDetailView = ({ id }: { id: string }) => {
         <div className="space-y-5">
           <section
             data-mock
-            className="border-warning/60 bg-warning-soft/25 space-y-5 rounded-2xl border border-dashed p-6"
+            className="border-warning/90 bg-warning-soft/25 space-y-5 rounded-2xl border border-dashed p-6"
           >
             <div className="flex flex-wrap items-center gap-5">
               <ProgressRing

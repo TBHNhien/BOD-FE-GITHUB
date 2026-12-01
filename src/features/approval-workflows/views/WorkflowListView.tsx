@@ -146,7 +146,7 @@ export const WorkflowListView = () => {
                       open();
                     }
                   }}
-                  className="border-warning/60 bg-warning-soft/25 hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-4 rounded-2xl border border-dashed p-5 shadow-2xs transition-colors outline-none"
+                  className="border-warning/90 bg-warning-soft/25 hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-4 rounded-2xl border border-dashed p-5 shadow-2xs transition-colors outline-none"
                 >
                   <div className="flex items-start gap-4">
                     <ProgressRing

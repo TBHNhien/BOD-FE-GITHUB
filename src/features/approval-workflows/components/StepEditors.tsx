@@ -148,8 +148,8 @@ const DocStatusIcon = ({ form, index }: { form: DocumentsForm; index: number }) 
     <span
       aria-hidden
       className={cn(
-        "flex size-10 items-center justify-center rounded-full md:mt-6",
-        isFinal ? "bg-success-soft text-success" : "bg-warning-soft text-warning",
+        "flex size-10 items-center justify-center md:mt-6",
+        isFinal ? "text-success" : "text-warning",
       )}
     >
       <Icon className="size-5" />

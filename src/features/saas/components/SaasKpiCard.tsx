@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { breakLabelNote } from "@/shared/utils/label.utils";
 
 export type SaasKpiIconTone = "primary" | "success" | "info" | "warning" | "danger";
 
@@ -47,7 +48,7 @@ export const SaasKpiCard = ({
       data-mock={mock || undefined}
       className={cn(
         "bg-card flex min-w-0 flex-col gap-2.5 rounded-2xl border px-4 py-3.5 shadow-2xs",
-        mock ? "border-warning/60 bg-warning-soft/25 border-dashed" : "border-border",
+        mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
       )}
     >
       <div className="flex min-w-0 items-center gap-2">
@@ -61,10 +62,10 @@ export const SaasKpiCard = ({
           {icon}
         </span>
         <TruncatedText
-          text={label}
+          text={breakLabelNote(label)}
           lines={2}
           className={cn(
-            "text-xs leading-snug",
+            "text-xs leading-snug whitespace-pre-line",
             featured ? "text-success font-semibold" : "text-muted-foreground font-medium",
           )}
         />

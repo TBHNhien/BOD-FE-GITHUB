@@ -44,7 +44,7 @@ export const StepShell = ({
     <section className="border-border bg-card space-y-5 rounded-2xl border p-6 shadow-2xs">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="bg-brand-soft text-primary flex size-10 items-center justify-center rounded-full">
+          <span className="text-primary flex size-10 items-center justify-center">
             <StepIcon className="size-5" />
           </span>
           <h2 className="text-foreground text-lg font-bold">{t(`steps.${stepKey}.title`)}</h2>

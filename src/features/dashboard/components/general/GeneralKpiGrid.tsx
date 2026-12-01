@@ -37,9 +37,9 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
   const points = mock.recurringRevenue.deltaPoints;
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       <KpiTile
-        className="bg-success-soft/60"
+        tone="success"
         label={t("totalRevenue")}
         value={formatVndCurrency(finance.revenue)}
         icon={<Layers className="size-5" />}
@@ -47,13 +47,13 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
         deltaValue={finance.revenueGrowthPercent}
       />
       <KpiTile
-        className="bg-warning-soft/60"
+        tone="warning"
         label={t("projectRevenue")}
         value={formatVndCurrency(portfolio.summary.acceptedRevenue)}
         icon={<Package className="size-5" />}
       />
       <KpiTile
-        className="bg-chart-4/10"
+        tone="info"
         label={t("saasRevenue")}
         value={formatVndCurrency(arr)}
         icon={<Monitor className="size-5" />}
@@ -67,7 +67,7 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
         deltaValue={mock.customers.deltaPercent}
       />
       <KpiTile
-        className="bg-success-soft/60"
+        tone="success"
         label={t("newContract")}
         value={formatVndCurrency(portfolio.summary.totalPipelineRevenue)}
         icon={<FileText className="size-5" />}

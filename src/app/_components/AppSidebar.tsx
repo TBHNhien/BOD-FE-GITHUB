@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -109,6 +109,12 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
   const pathname = usePathname();
   const tNav = useTranslations("nav");
   const { can, canAny } = usePermissions();
+  // Menu cha thu gọn thủ công; chỉ có hiệu lực trên đúng trang đang đứng, đổi trang thì mở lại.
+  const [collapsedState, setCollapsedState] = useState<{ pathname: string; keys: string[] }>({
+    pathname,
+    keys: [],
+  });
+  const collapsedKeys = collapsedState.pathname === pathname ? collapsedState.keys : [];
 
   const visibleItems = APP_NAVIGATION.filter((item) => !item.hidden && canAny(item.policies));
 
@@ -116,7 +122,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
     <div
       className={cn(
         "bg-sidebar relative flex h-full flex-col justify-between overflow-hidden py-5",
-        collapsed ? "items-center px-2.5" : "px-4",
+        collapsed ? "items-center px-2.5" : "px-3",
       )}
     >
       <SidebarWaveArtwork collapsed={collapsed} />
@@ -132,13 +138,30 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
               const href = resolveNavHref(item, can);
               const active = isNavItemActive(item, pathname);
               const itemLabel = tNav(item.labelKey);
+              const hasChildren = Boolean(item.children);
+              const expanded =
+                !collapsed && active && hasChildren && !collapsedKeys.includes(item.key);
 
               return (
                 <div key={item.key} className="space-y-1.5">
                   <MaybeTooltip enabled={collapsed} label={itemLabel}>
                     <Link
                       href={href}
-                      onClick={onNavigate}
+                      onClick={(event) => {
+                        // Menu cha đang active: bấm lần nữa chỉ thu gọn / mở lại menu con, không chuyển trang.
+                        if (!collapsed && active && hasChildren) {
+                          event.preventDefault();
+                          setCollapsedState({
+                            pathname,
+                            keys: expanded
+                              ? [...collapsedKeys, item.key]
+                              : collapsedKeys.filter((key) => key !== item.key),
+                          });
+                          return;
+                        }
+                        onNavigate?.();
+                      }}
+                      aria-expanded={!collapsed && hasChildren ? expanded : undefined}
                       aria-label={collapsed ? itemLabel : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
@@ -165,7 +188,7 @@ export const AppSidebarContent = ({ collapsed = false, onNavigate }: AppSidebarC
                     </Link>
                   </MaybeTooltip>
 
-                  {!collapsed && active && Boolean(item.children) && (
+                  {expanded && (
                     <ul className="ml-4 space-y-1.5">
                       {item
                         .children!.filter((child) => isNavChildVisible(child, can))
@@ -263,7 +286,7 @@ export const AppSidebar = () => {
             onMouseLeave={endPeek}
             className={cn(
               "border-sidebar-border bg-sidebar fixed top-[4.5rem] bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
-              collapsed ? "w-18" : "w-68",
+              collapsed ? "w-18" : "w-60",
             )}
           >
             <div className="h-full overflow-hidden rounded-2xl">
@@ -279,7 +302,7 @@ export const AppSidebar = () => {
     <aside
       className={cn(
         "border-sidebar-border bg-sidebar relative hidden shrink-0 border-r lg:block",
-        collapsed ? "w-18" : "w-68",
+        collapsed ? "w-18" : "w-60",
       )}
     >
       <div className="sticky top-16 h-[calc(100dvh-4rem)]">

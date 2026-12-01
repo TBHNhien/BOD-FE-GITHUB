@@ -75,7 +75,7 @@ export const ProductAnalyticsKpiCards = ({ summary }: ProductAnalyticsKpiCardsPr
         <div className="border-border bg-card hover:border-primary/35 rounded-2xl border p-5 shadow-2xs transition-colors">
           <div className="flex items-center justify-between gap-2">
             <p className="text-muted-foreground text-xs font-medium">{t("catalog")}</p>
-            <span className="bg-brand-soft text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+            <span className="text-primary flex size-8 shrink-0 items-center justify-center">
               <Layers className="size-4" />
             </span>
           </div>
@@ -109,7 +109,7 @@ export const ProductAnalyticsKpiCards = ({ summary }: ProductAnalyticsKpiCardsPr
         <div className="border-border bg-card hover:border-primary/35 rounded-2xl border p-5 shadow-2xs transition-colors">
           <div className="flex items-center justify-between gap-2">
             <p className="text-muted-foreground text-xs font-medium">{t("revenue")}</p>
-            <span className="bg-success-soft text-success flex size-8 shrink-0 items-center justify-center rounded-full">
+            <span className="text-success flex size-8 shrink-0 items-center justify-center">
               <Coins className="size-4" />
             </span>
           </div>
@@ -147,7 +147,7 @@ export const ProductAnalyticsKpiCards = ({ summary }: ProductAnalyticsKpiCardsPr
         <div className="border-border bg-card hover:border-primary/35 rounded-2xl border p-5 shadow-2xs transition-colors">
           <div className="flex items-center justify-between gap-2">
             <p className="text-muted-foreground text-xs font-medium">{t("tokens")}</p>
-            <span className="bg-warning-soft text-warning flex size-8 shrink-0 items-center justify-center rounded-full">
+            <span className="text-warning flex size-8 shrink-0 items-center justify-center">
               <Sparkles className="size-4" />
             </span>
           </div>
@@ -189,7 +189,7 @@ export const ProductAnalyticsKpiCards = ({ summary }: ProductAnalyticsKpiCardsPr
         <div className="border-border bg-card hover:border-primary/35 rounded-2xl border p-5 shadow-2xs transition-colors">
           <div className="flex items-center justify-between gap-2">
             <p className="text-muted-foreground text-xs font-medium">{t("llmCost")}</p>
-            <span className="bg-brand-soft text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+            <span className="text-primary flex size-8 shrink-0 items-center justify-center">
               <Cpu className="size-4" />
             </span>
           </div>

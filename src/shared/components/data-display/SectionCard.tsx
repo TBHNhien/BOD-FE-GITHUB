@@ -28,14 +28,15 @@ interface SectionCardProps {
   viewAllHref?: string;
   /** Nhãn link; mặc định `common.view` ("Xem chi tiết"). */
   viewAllLabel?: string;
+  /** Card cao bằng ô lưới và nội dung dồn xuống đáy — để các biểu đồ cùng hàng thẳng một trục dưới. */
+  stretch?: boolean;
   className?: string;
   children: ReactNode;
 }
 
-/** Card báo cáo chuẩn `p-6 rounded-2xl`; thân card chỉ dùng hairline, không lồng card con. */
+/** Card báo cáo chuẩn `p-4 rounded-2xl` (16px); thân card chỉ dùng hairline, không lồng card con. */
 export const SectionCard = ({
   title,
-  subtitle,
   mock = false,
   titlePill = "primary",
   titleIcon: TitleIcon,
@@ -43,6 +44,7 @@ export const SectionCard = ({
   headerRight,
   viewAllHref,
   viewAllLabel,
+  stretch = false,
   className,
   children,
 }: SectionCardProps) => {
@@ -53,8 +55,9 @@ export const SectionCard = ({
       data-mock={mock || undefined}
       className={cn(
         "bg-card rounded-2xl border shadow-2xs",
-        headerTint ? "overflow-hidden" : "p-6",
-        mock ? "border-warning/60 bg-warning-soft/25 border-dashed" : "border-border",
+        headerTint ? "overflow-hidden" : "p-4",
+        stretch && "flex flex-col",
+        mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         className,
       )}
     >
@@ -63,7 +66,7 @@ export const SectionCard = ({
           "flex flex-wrap items-start justify-between gap-3",
           headerTint &&
             cn(
-              "items-center bg-linear-to-r to-transparent px-6 py-4",
+              "items-center bg-linear-to-r to-transparent px-4 py-3",
               headerTint === "danger"
                 ? "from-destructive/15 via-destructive/6"
                 : "from-success/20 via-success/8",
@@ -79,11 +82,6 @@ export const SectionCard = ({
           ) : (
             <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
           )}
-          {Boolean(subtitle) && (
-            <p className={cn("text-muted-foreground text-xs", titlePill ? "mt-1.5" : "mt-0.5")}>
-              {subtitle}
-            </p>
-          )}
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           {headerRight}
@@ -98,7 +96,13 @@ export const SectionCard = ({
           )}
         </div>
       </div>
-      <div className={headerTint ? "px-6 pt-5 pb-6" : "mt-5"}>{children}</div>
+      <div
+        className={
+          headerTint ? "px-4 pt-4 pb-4" : cn("mt-4", stretch && "flex flex-1 flex-col justify-end")
+        }
+      >
+        {children}
+      </div>
     </section>
   );
 };

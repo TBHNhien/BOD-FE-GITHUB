@@ -201,6 +201,8 @@ export const ProjectPortfolioView = () => {
                 <div className="flex flex-col gap-4 @min-[34rem]:flex-row @min-[34rem]:items-center">
                   <div className="min-w-0 flex-1">
                     <ComboChart
+                      xAxis="month"
+                      yAxis="progress"
                       ariaLabel={t("portfolio.progressCard.aria")}
                       labels={data!.progress.labels}
                       formatTick={(v) => `${Math.round(v)}%`}
@@ -303,6 +305,8 @@ export const ProjectPortfolioView = () => {
               subtitle={t("chartUnit")}
             >
               <ComboChart
+                xAxis="month"
+                yAxis="billionVnd"
                 ariaLabel={t("portfolio.pnlCard.aria")}
                 labels={data!.monthly.labels}
                 height={210}

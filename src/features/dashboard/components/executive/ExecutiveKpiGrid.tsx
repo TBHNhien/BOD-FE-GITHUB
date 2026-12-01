@@ -29,9 +29,9 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
   const marginSign = profitMargin.exceedTargetPoints >= 0 ? "+" : "−";
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       <KpiTile
-        className="bg-success-soft/60"
+        tone="success"
         label={t("revenue")}
         value={formatVndCurrency(finance.revenue)}
         icon={<Layers className="size-5" />}
@@ -39,14 +39,14 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
         deltaValue={finance.revenueGrowthPercent}
       />
       <KpiTile
-        className="bg-warning-soft/60"
+        tone="warning"
         label={t("cost")}
         value={formatVndCurrency(finance.cost)}
         icon={<Layers className="size-5" />}
         hint={t("costRatio", { value: `${formatDecimal(finance.costRatioPercent)}%` })}
       />
       <KpiTile
-        className="bg-chart-4/10"
+        tone="info"
         label={t("profit")}
         value={formatVndCurrency(finance.pnl)}
         icon={<ChartColumn className="size-5" />}
@@ -54,7 +54,7 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
         deltaValue={finance.pnlGrowthPercent}
       />
       <KpiTile
-        className="bg-success-soft/60"
+        tone="success"
         label={t("margin")}
         value={`${formatDecimal(profitMargin.netMarginPercent)}%`}
         icon={<Percent className="size-5" />}
@@ -65,7 +65,7 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
         })}
       />
       <KpiTile
-        className="bg-success-soft/60"
+        tone="success"
         label={t("newContract")}
         value={formatVndCurrency(portfolio.summary.totalPipelineRevenue)}
         icon={<FileText className="size-5" />}

@@ -61,7 +61,7 @@ export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject 
     <Link
       href={PATHS.PROJECT_BASE.DETAIL(project.id)}
       data-mock
-      className="hover:border-primary/40 border-warning/60 bg-warning-soft/25 focus-visible:ring-ring/50 block rounded-2xl border border-dashed p-4 shadow-2xs transition outline-none focus-visible:ring-2"
+      className="hover:border-primary/40 border-warning/90 bg-warning-soft/25 focus-visible:ring-ring/50 block rounded-2xl border border-dashed p-4 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
         <span className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">

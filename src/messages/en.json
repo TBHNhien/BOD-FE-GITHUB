@@ -64,7 +64,17 @@
     "noLinks": "No links yet.",
     "add": "Add",
     "optionsLoadError": "Could not load the catalog.",
-    "view": "View details"
+    "view": "View details",
+    "chartAxis": {
+      "month": "Month",
+      "year": "Year",
+      "billionVnd": "VND billion",
+      "percent": "%",
+      "progress": "Progress (%)",
+      "marginPercent": "Profit margin (%)",
+      "billionVndPercent": "VND billion · %",
+      "people": "People"
+    }
   },
   "nav": {
     "sectionOperations": "OPERATIONS",

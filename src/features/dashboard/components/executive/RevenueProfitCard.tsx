@@ -26,6 +26,9 @@ export const RevenueProfitCard = ({
       ) : (
         <div className="space-y-3">
           <MrrGrowthChart
+            leftAxis="billionVnd"
+            rightAxis="marginPercent"
+            bottomAxis="month"
             ariaLabel={t("title")}
             labels={monthlyTrend.map((m) => m.label)}
             bars={[

@@ -302,6 +302,8 @@ export const ProjectFinanceSection = ({ detail }: { detail: PbProjectDetail }) =
                 {t("pnl.chartTitle")}
               </p>
               <ComboChart
+                xAxis="month"
+                yAxis="billionVnd"
                 ariaLabel={t("pnl.aria")}
                 labels={pnl.labels}
                 height={200}

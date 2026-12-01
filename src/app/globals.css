@@ -269,3 +269,17 @@
     animation: none;
   }
 }
+
+/*
+ * Dữ liệu mẫu (`data-mock`) chỉ lộ màu vàng + viền đứt khi chạy local.
+ * Deploy (NEXT_PUBLIC_APP_ENV ≠ local) → layout gắn `data-hide-mock` lên <html> và các khối này trông như khối thật.
+ */
+html[data-hide-mock] [data-mock]:not(:hover) {
+  border-style: solid;
+  border-color: var(--border);
+}
+
+html[data-hide-mock] [data-mock].bg-warning-soft\/25,
+html[data-hide-mock] [data-mock].bg-warning-soft\/40 {
+  background-color: var(--card);
+}
