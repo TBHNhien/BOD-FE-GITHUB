@@ -24,5 +24,6 @@ export type {
 export { HrView } from "./views/HrView";
 export { GeneralView } from "./views/GeneralView";
 export type { ExecutiveExtraData } from "./types/executive.type";
-export type { HrDashboardData } from "./types/hr.type";
+export type { HrDashboardData, HrDepartment } from "./types/hr.type";
+export { HrOrgChartCard } from "./components/hr/HrOrgChartCard";
 export type { GeneralMockData } from "./types/general.type";

@@ -98,7 +98,9 @@
     "settingsAccess": "Users & permissions",
     "settingsCatalog": "Catalogs & dictionaries",
     "settingsAudit": "Audit & security",
-    "companyExpenses": "Company expenses"
+    "companyExpenses": "Company expenses",
+    "settingsOrg": "Organization & Org Chart",
+    "orgChart": "Org chart"
   },
   "settings": {
     "title": "System Settings",
@@ -2171,5 +2173,29 @@
         "openOpportunities": "Open deals"
       }
     }
+  },
+  "orgChart": {
+    "subtitle": "Org chart synced from HRM (read-only). Only the Board of Directors (BOD) list is edited here.",
+    "bodTitle": "Board of Directors (BOD)",
+    "bodSubtitle": "BOD members are entered manually — departments, CEO and headcount come from HRM.",
+    "createButton": "Add member",
+    "createTitle": "Add BOD member",
+    "createDescription": "The new member appears in the BOD list right away.",
+    "editTitle": "Edit BOD member",
+    "fields": {
+      "fullName": "Full name",
+      "position": "Position",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "fullName": "e.g. Nguyen Van A",
+      "position": "e.g. Board member"
+    },
+    "emptyBod": "No BOD members yet.",
+    "createdSuccess": "BOD member added.",
+    "updatedSuccess": "BOD member updated.",
+    "deletedSuccess": "BOD member deleted.",
+    "deleteTitle": "Delete member “{name}”?",
+    "deleteDescription": "The member will be removed from the BOD list. This cannot be undone."
   }
 }

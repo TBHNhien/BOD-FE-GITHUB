@@ -8,6 +8,7 @@ import {
   FolderKanban,
   Handshake,
   Layers,
+  Network,
   Package,
   ScrollText,
   Settings,
@@ -48,6 +49,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
 
 const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   ...OVERVIEW_ICONS,
+  org: Network,
   access: Users,
   catalog: Layers,
   audit: ScrollText,

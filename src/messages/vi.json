@@ -98,7 +98,9 @@
     "settingsAccess": "Người dùng & phân quyền",
     "settingsCatalog": "Danh mục & từ điển",
     "settingsAudit": "Nhật ký & bảo mật",
-    "companyExpenses": "Chi phí doanh nghiệp"
+    "companyExpenses": "Chi phí doanh nghiệp",
+    "settingsOrg": "Tổ chức & Org Chart",
+    "orgChart": "Sơ đồ tổ chức"
   },
   "settings": {
     "title": "Cấu hình hệ thống",
@@ -2171,5 +2173,29 @@
         "openOpportunities": "Cơ hội mở"
       }
     }
+  },
+  "orgChart": {
+    "subtitle": "Sơ đồ tổ chức đồng bộ từ HRM (chỉ xem). Chỉ danh sách Hội đồng quản trị (BOD) chỉnh sửa tại đây.",
+    "bodTitle": "Hội đồng quản trị (BOD)",
+    "bodSubtitle": "Thành viên BOD nhập thủ công — phòng ban, CEO và nhân sự lấy từ HRM.",
+    "createButton": "Thêm thành viên",
+    "createTitle": "Thêm thành viên BOD",
+    "createDescription": "Thành viên mới hiện ngay trong danh sách BOD.",
+    "editTitle": "Chỉnh sửa thành viên BOD",
+    "fields": {
+      "fullName": "Họ và tên",
+      "position": "Chức danh",
+      "notes": "Ghi chú"
+    },
+    "placeholders": {
+      "fullName": "VD: Nguyễn Văn A",
+      "position": "VD: Thành viên HĐQT"
+    },
+    "emptyBod": "Chưa có thành viên BOD.",
+    "createdSuccess": "Đã thêm thành viên BOD.",
+    "updatedSuccess": "Đã cập nhật thành viên BOD.",
+    "deletedSuccess": "Đã xoá thành viên BOD.",
+    "deleteTitle": "Xoá thành viên “{name}”?",
+    "deleteDescription": "Thành viên sẽ bị gỡ khỏi danh sách BOD. Thao tác không thể hoàn tác."
   }
 }

@@ -2,9 +2,10 @@ import { PATHS } from "./paths";
 import type { PolicyCode } from "./policies";
 
 export type SettingsTabLabelKey =
-  "users" | "roles" | "industries" | "projects" | "companyExpenses" | "audits";
+  "orgChart" | "users" | "roles" | "industries" | "projects" | "companyExpenses" | "audits";
 
-export type SettingsGroupLabelKey = "settingsAccess" | "settingsCatalog" | "settingsAudit";
+export type SettingsGroupLabelKey =
+  "settingsOrg" | "settingsAccess" | "settingsCatalog" | "settingsAudit";
 
 export interface SettingsTab {
   href: string;
@@ -24,6 +25,12 @@ export interface SettingsGroup {
  * Chưa có màn: 6.1 Tổ chức & Org Chart, 6.4 Workflow & Phê duyệt, 6.5 Tích hợp & Quản trị dữ liệu.
  */
 export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
+  {
+    key: "org",
+    labelKey: "settingsOrg",
+    // shortcut: BE chưa có policy Tổ chức — tạm gate theo User.ReadAll.
+    tabs: [{ href: PATHS.ORG_CHART.ROOT, labelKey: "orgChart", policy: "User.ReadAll" }],
+  },
   {
     key: "access",
     labelKey: "settingsAccess",
