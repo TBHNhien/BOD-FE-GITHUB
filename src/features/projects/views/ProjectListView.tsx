@@ -12,8 +12,8 @@ import {
   FilterDrawer,
   FilterToolbar,
   KanbanSkeleton,
-  Page,
   RecordPreviewSheet,
+  SettingsSectionPage,
   StatusBadge,
   TableSkeleton,
   toast,
@@ -75,8 +75,7 @@ export const ProjectListView = () => {
   const openDetail = (project: ProjectListItem) => router.push(PATHS.PROJECTS.DETAIL(project.id));
 
   return (
-    <Page
-      title={tProjects("title")}
+    <SettingsSectionPage
       subtitle={tProjects("subtitle")}
       actions={
         <>
@@ -231,6 +230,6 @@ export const ProjectListView = () => {
           </AppButton>
         )}
       />
-    </Page>
+    </SettingsSectionPage>
   );
 };

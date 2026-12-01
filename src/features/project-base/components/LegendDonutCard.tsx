@@ -1,0 +1,75 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { DonutChart, SectionCard } from "@/shared/components";
+
+export const PB_PALETTE = [
+  "var(--chart-1)",
+  "var(--chart-3)",
+  "var(--chart-2)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--muted-foreground)",
+] as const;
+
+export interface LegendRow {
+  label: string;
+  value: number;
+  /** Chuỗi hiển thị bên phải chú giải (đã format). */
+  text: string;
+  color?: string;
+}
+
+interface LegendDonutCardProps {
+  title: string;
+  titleIcon?: LucideIcon;
+  rows: readonly LegendRow[];
+  center: ReactNode;
+  ariaLabel: string;
+  className?: string;
+}
+
+/** Vòng + chú giải bên phải (xếp dọc khi card hẹp nhờ container query). Dùng cho mọi biểu đồ cơ cấu của Project Base. */
+export const LegendDonutCard = ({
+  title,
+  titleIcon,
+  rows,
+  center,
+  ariaLabel,
+  className,
+}: LegendDonutCardProps) => {
+  const colored = rows.map((row, i) => ({
+    ...row,
+    color: row.color ?? PB_PALETTE[i % PB_PALETTE.length],
+  }));
+
+  return (
+    <SectionCard mock title={title} titleIcon={titleIcon} className={className}>
+      <div className="@container">
+        <div className="flex flex-col items-center gap-5 @min-[22rem]:flex-row">
+          <DonutChart
+            size={150}
+            thickness={30}
+            showPercent
+            ariaLabel={ariaLabel}
+            segments={colored}
+            center={center}
+          />
+          <ul className="w-full min-w-0 flex-1 space-y-2">
+            {colored.map((row) => (
+              <li key={row.label} className="flex items-center gap-2 text-sm">
+                <span
+                  className="size-2.5 shrink-0 rounded-xs"
+                  style={{ backgroundColor: row.color }}
+                />
+                <span className="text-foreground min-w-0 flex-1 leading-snug">{row.label}</span>
+                <span className="text-foreground shrink-0 text-right font-semibold tabular-nums">
+                  {row.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </SectionCard>
+  );
+};

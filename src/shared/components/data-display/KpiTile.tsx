@@ -15,6 +15,8 @@ interface KpiTileProps {
   /** KPI này BE chưa trả — viền đứt + tông vàng nhạt. */
   mock?: boolean;
   className?: string;
+  /** Đổi màu số neo + icon (VD ô "Chậm tiến độ" tông cam). */
+  accent?: "warning";
 }
 
 /** Ô KPI `px-5 py-4`; số neo `text-2xl bold`. Dùng trong dải KPI, ngăn cách nhau bằng hairline hoặc lưới gap-4. */
@@ -28,6 +30,7 @@ export const KpiTile = ({
   hint,
   mock = false,
   className,
+  accent,
 }: KpiTileProps) => {
   const isGood = invertDelta ? deltaValue <= 0 : deltaValue >= 0;
   const TrendIcon = deltaValue >= 0 ? ArrowUpRight : ArrowDownRight;
@@ -38,17 +41,28 @@ export const KpiTile = ({
       className={cn(
         "bg-card flex items-center gap-3.5 rounded-2xl border px-5 py-4 shadow-2xs",
         mock ? "border-warning/60 bg-warning-soft/25 border-dashed" : "border-border",
+        accent === "warning" && "bg-warning-soft",
         className,
       )}
     >
       {Boolean(icon) && (
-        <div className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-full">
+        <div
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-full",
+            accent === "warning" ? "bg-card text-warning" : "bg-brand-soft text-primary",
+          )}
+        >
           {icon}
         </div>
       )}
       <div className="min-w-0 flex-1">
         <p className="text-muted-foreground text-xs leading-snug font-medium">{label}</p>
-        <p className="text-foreground mt-0.5 text-2xl font-bold tracking-[-0.025em] tabular-nums">
+        <p
+          className={cn(
+            "mt-0.5 text-2xl font-bold tracking-[-0.025em] tabular-nums",
+            accent === "warning" ? "text-warning" : "text-foreground",
+          )}
+        >
           {value}
         </p>
         {Boolean(delta) && (

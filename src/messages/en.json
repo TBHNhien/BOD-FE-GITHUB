@@ -69,7 +69,7 @@
   "nav": {
     "sectionOperations": "OPERATIONS",
     "overview": "Overview",
-    "projects": "Projects",
+    "projects": "Project management",
     "products": "Products",
     "crm": "Partners & Customers",
     "ai": "AI",
@@ -93,7 +93,8 @@
     "overviewHr": "HR & Org Chart",
     "overviewGeneral": "Projects – SaaS – Clients",
     "overviewRisk": "Risks & decisions",
-    "saas": "SaaS & MebiOS"
+    "saas": "SaaS & MebiOS",
+    "projectBase": "Project Base"
   },
   "settings": {
     "title": "System Settings",
@@ -1800,6 +1801,215 @@
         "released": "Released",
         "inProgress": "In progress",
         "planned": "Planned"
+      }
+    }
+  },
+  "projectBase": {
+    "unit": "bn",
+    "chartUnit": "VND bn",
+    "allValue": "All",
+    "status": {
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "delayed": "Delayed"
+    },
+    "health": {
+      "onTrack": "On schedule",
+      "atRisk": "At risk",
+      "delayed": "Delayed"
+    },
+    "sectors": {
+      "digital": "Digital transformation",
+      "aiot": "AIoT / Aquaculture",
+      "infra": "Infrastructure / AIDC",
+      "agri": "Green agriculture",
+      "other": "Other"
+    },
+    "portfolio": {
+      "title": "Project Portfolio",
+      "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
+      "filters": {
+        "time": "Period",
+        "year": "Year 2026",
+        "sector": "Sector",
+        "client": "Client",
+        "pm": "Project manager",
+        "status": "Status"
+      },
+      "kpi": {
+        "total": "Total projects",
+        "inProgress": "In progress",
+        "completed": "Completed",
+        "delayed": "Delayed",
+        "avgMargin": "Avg. margin"
+      },
+      "sectorCard": {
+        "title": "Projects by sector",
+        "center": "Projects",
+        "aria": "Projects by sector"
+      },
+      "progressCard": {
+        "title": "Overall delivery progress",
+        "aria": "Planned vs actual progress by month",
+        "avg": "Avg. progress",
+        "plan": "Plan",
+        "variance": "Variance",
+        "actual": "Actual"
+      },
+      "financeCard": {
+        "title": "Portfolio financial overview",
+        "contract": "Contract value",
+        "revenue": "Recognized revenue",
+        "cost": "Total cost",
+        "grossProfit": "Gross profit"
+      },
+      "pnlCard": {
+        "title": "Revenue – Cost – Profit",
+        "aria": "Revenue, cost and profit by month",
+        "revenue": "Revenue",
+        "cost": "Cost",
+        "profit": "Profit"
+      },
+      "statusCard": {
+        "title": "Project status",
+        "center": "Projects",
+        "aria": "Project status"
+      },
+      "list": {
+        "title": "Featured projects",
+        "tabAll": "All",
+        "empty": "No projects in this status.",
+        "contract": "Contract",
+        "revenue": "Revenue",
+        "cost": "Cost",
+        "profit": "Profit"
+      }
+    },
+    "detail": {
+      "title": "Project Detail 360",
+      "subtitle": "360° project profile: customer, team, finance, acceptance and documents.",
+      "backToPortfolio": "Project Portfolio",
+      "pick": "Project",
+      "prev": "Previous project",
+      "next": "Next project",
+      "notFound": "Project not found.",
+      "head": {
+        "client": "Client: {value}",
+        "days": "{start} – {end} ({days} days)",
+        "type": "Type: {value}",
+        "pm": "PM: {value}"
+      },
+      "types": {
+        "deployCustom": "Deployment & customization",
+        "platform": "Platform",
+        "rollout": "Rollout"
+      },
+      "customer": {
+        "title": "Customer 360 – {name}",
+        "strategic": "Strategic client",
+        "segment": "Sector",
+        "scale": "Size",
+        "address": "Headquarters",
+        "representative": "Representative"
+      },
+      "relation": {
+        "title": "Partnership with Mebisoft",
+        "projects": "Projects",
+        "totalValue": "Total contract value",
+        "recognizedRevenue": "Recognized revenue",
+        "receivable": "Receivables (AR)"
+      },
+      "clientPortfolio": {
+        "title": "{name} project portfolio",
+        "center": "Total value",
+        "aria": "Projects by contract value"
+      },
+      "p360": {
+        "title": "Project 360 – {name}",
+        "code": "Project code",
+        "name": "Project name",
+        "goal": "Objective",
+        "value": "Contract value",
+        "form": "Engagement",
+        "period": "Timeline",
+        "status": "Status",
+        "periodValue": "{start} – {end} ({days} days)"
+      },
+      "team": {
+        "title": "Project team ({count} people)",
+        "center": "People",
+        "aria": "Team by role",
+        "roles": {
+          "dev": "Development (DEV)",
+          "ba": "BA / Analysis",
+          "qa": "Testing (QA)",
+          "impl": "Implementation",
+          "ops": "Support & Operations",
+          "pmo": "Project management (PMO)"
+        }
+      },
+      "workstream": {
+        "title": "Workstreams / Delivered products",
+        "names": {
+          "crm": "CRM Core",
+          "callcenter": "CallCenter",
+          "cdp": "CDP",
+          "integration": "Integration",
+          "deploy": "Deployment",
+          "handover": "Handover & Support"
+        }
+      },
+      "pnl": {
+        "title": "Project financial performance (P&L)",
+        "contract": "Contract value",
+        "revenue": "Recognized revenue",
+        "cost": "Total cost",
+        "grossProfit": "Gross profit",
+        "margin": "Profit margin",
+        "chartTitle": "Revenue – Cost – Profit (cumulative)",
+        "aria": "Cumulative revenue, cost and profit by month",
+        "revenueLegend": "Revenue",
+        "costLegend": "Cost",
+        "profitLegend": "Profit"
+      },
+      "costs": {
+        "title": "Cost structure",
+        "center": "Cost",
+        "aria": "Project cost structure",
+        "groups": {
+          "staff": "Staff",
+          "infra": "Infrastructure & Cloud",
+          "device": "Devices & IoT",
+          "outsource": "Outsourcing",
+          "operation": "Operations",
+          "other": "Other"
+        }
+      },
+      "acceptance": {
+        "title": "Acceptance & Payment",
+        "states": {
+          "accepted": "Accepted",
+          "inProgress": "In progress",
+          "pending": "Not started"
+        }
+      },
+      "cash": {
+        "title": "Project cash flow",
+        "total": "Total value",
+        "states": {
+          "received": "Received",
+          "upcoming": "Upcoming",
+          "remaining": "Remaining"
+        }
+      },
+      "docs": {
+        "title": "Project documents",
+        "types": {
+          "contract": "Contracts",
+          "appendix": "Appendices",
+          "voucher": "Vouchers",
+          "other": "Other"
+        }
       }
     }
   }

@@ -4,6 +4,7 @@ import { PATHS } from "@/shared/config/paths";
 export type NavLabelKey =
   | "overview"
   | "projects"
+  | "projectBase"
   | "products"
   | "saas"
   | "crm"
@@ -72,11 +73,13 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    key: "projects",
-    href: PATHS.PROJECTS.ROOT,
-    labelKey: "projects",
+    // Phân hệ 2 — Dự án: Danh mục dự án (2.1) + Chi tiết dự án 360 (2.2, mở từ danh mục).
+    key: "projectBase",
+    href: PATHS.PROJECT_BASE.PORTFOLIO,
+    labelKey: "projectBase",
     iconName: "folder",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PROJECT), "Project.ReadAll"),
+    matchPrefixes: [PATHS.PROJECT_BASE.ROOT],
   },
   {
     key: "products",
@@ -115,8 +118,20 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.ROLES.ROOT,
     labelKey: "settings",
     iconName: "settings",
-    policies: ["Role.ReadAll", "User.ReadAll", "Industry.ReadAll", "AuditLog.ReadAll"],
-    matchPrefixes: [PATHS.ROLES.ROOT, PATHS.USERS.ROOT, PATHS.INDUSTRIES.ROOT, PATHS.AUDITS.ROOT],
+    policies: [
+      "Project.ReadAll",
+      "Role.ReadAll",
+      "User.ReadAll",
+      "Industry.ReadAll",
+      "AuditLog.ReadAll",
+    ],
+    matchPrefixes: [
+      PATHS.PROJECTS.ROOT,
+      PATHS.ROLES.ROOT,
+      PATHS.USERS.ROOT,
+      PATHS.INDUSTRIES.ROOT,
+      PATHS.AUDITS.ROOT,
+    ],
   },
 ];
 
@@ -126,6 +141,7 @@ export const resolveNavHref = (
   can: (policy: PolicyCode) => boolean,
 ): string => {
   if (item.key !== "settings") return item.href;
+  if (can("Project.ReadAll")) return PATHS.PROJECTS.ROOT;
   if (can("Role.ReadAll")) return PATHS.ROLES.ROOT;
   if (can("User.ReadAll")) return PATHS.USERS.ROOT;
   if (can("Industry.ReadAll")) return PATHS.INDUSTRIES.ROOT;

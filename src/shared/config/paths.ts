@@ -13,6 +13,11 @@ export const PATHS = {
     CREATE: "/projects/create",
     DETAIL: (id: string | number) => `/projects/${id}`,
   },
+  PROJECT_BASE: {
+    ROOT: "/project-base",
+    PORTFOLIO: "/project-base/portfolio",
+    DETAIL: (id: string) => `/project-base/${id}`,
+  },
   PRODUCTS: {
     ROOT: "/products",
     CREATE: "/products/create",
