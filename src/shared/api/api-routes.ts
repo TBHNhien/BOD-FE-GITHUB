@@ -60,6 +60,11 @@ export const ApiRouters = {
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
+  COMPANY_EXPENSES: {
+    ROOT: "/api/company-expenses",
+    SUMMARY: "/api/company-expenses/summary",
+    DETAIL: (id: string | number) => `/api/company-expenses/${id}`,
+  },
   AI_AGENTS: {
     ROOT: "/api/mock/ai-agents",
   },
@@ -134,6 +139,11 @@ export const BackendApiPaths = {
     ROOT: "/api/industries",
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
+  },
+  COMPANY_EXPENSES: {
+    ROOT: "/api/company-expenses",
+    SUMMARY: "/api/company-expenses/summary",
+    DETAIL: (id: string | number) => `/api/company-expenses/${id}`,
   },
   PARTNERS: {
     ROOT: "/api/partners",

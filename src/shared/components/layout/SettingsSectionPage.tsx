@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { PATHS } from "@/shared/config/paths";
+import { findSettingsGroup } from "@/shared/config/settings-groups";
 import { Page, type BreadcrumbItem } from "./Page";
 import { SectionTabs, type SectionTabItem } from "./SectionTabs";
 
@@ -15,11 +16,9 @@ export interface SettingsSectionPageProps {
 }
 
 /**
- * Khung chung Phân hệ 6 — Cấu hình hệ thống:
- * 1 mục sidebar → Phân quyền (`/roles`) | Tài khoản (`/users`) | Lĩnh vực (`/industries`) | Nhật ký (`/audits`).
- * Chỉ hiện tab mà tài khoản có quyền `*.ReadAll`.
+ * Khung chung Phân hệ 6 — Cấu hình hệ thống: menu con trên sidebar chọn nhóm (6.2 / 6.3 / 6.6),
+ * tab ở đầu trang chuyển giữa các màn trong nhóm đó. Chỉ hiện tab mà tài khoản có quyền `*.ReadAll`.
  */
-// shortcut: flat SectionTabs while settings has 4 screens, group sub-tabs once 6.1/6.5 land
 export const SettingsSectionPage = ({
   subtitle,
   actions,
@@ -28,17 +27,12 @@ export const SettingsSectionPage = ({
 }: SettingsSectionPageProps) => {
   const t = useTranslations("settings");
   const tNav = useTranslations("nav");
+  const pathname = usePathname();
   const { can } = usePermissions();
 
-  const items: SectionTabItem[] = [
-    ...(can("Project.ReadAll") ? [{ href: PATHS.PROJECTS.ROOT, label: tNav("projects") }] : []),
-    ...(can("Role.ReadAll") ? [{ href: PATHS.ROLES.ROOT, label: tNav("roles") }] : []),
-    ...(can("User.ReadAll") ? [{ href: PATHS.USERS.ROOT, label: tNav("users") }] : []),
-    ...(can("Industry.ReadAll")
-      ? [{ href: PATHS.INDUSTRIES.ROOT, label: tNav("industries") }]
-      : []),
-    ...(can("AuditLog.ReadAll") ? [{ href: PATHS.AUDITS.ROOT, label: tNav("audits") }] : []),
-  ];
+  const items: SectionTabItem[] = (findSettingsGroup(pathname)?.tabs ?? [])
+    .filter((tab) => can(tab.policy))
+    .map((tab) => ({ href: tab.href, label: tNav(tab.labelKey) }));
 
   return (
     <Page
@@ -48,7 +42,7 @@ export const SettingsSectionPage = ({
       actions={actions}
     >
       <div className="space-y-5">
-        {items.length > 0 && <SectionTabs items={items} />}
+        {items.length > 1 && <SectionTabs items={items} />}
         {children}
       </div>
     </Page>

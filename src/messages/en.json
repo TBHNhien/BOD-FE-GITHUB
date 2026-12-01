@@ -94,7 +94,11 @@
     "overviewGeneral": "Projects – SaaS – Clients",
     "overviewRisk": "Risks & decisions",
     "saas": "SaaS & MebiOS",
-    "projectBase": "Project Base"
+    "projectBase": "Project Base",
+    "settingsAccess": "Users & permissions",
+    "settingsCatalog": "Catalogs & dictionaries",
+    "settingsAudit": "Audit & security",
+    "companyExpenses": "Company expenses"
   },
   "settings": {
     "title": "System Settings",
@@ -2011,6 +2015,59 @@
           "other": "Other"
         }
       }
+    }
+  },
+  "companyExpenses": {
+    "subtitle": "Enter company expenses by category and period — the source of “Cost structure” on the executive overview.",
+    "createButton": "Add expense",
+    "createTitle": "Add expense",
+    "createDescription": "Each category can have one entry per period.",
+    "editTitle": "Edit expense",
+    "createdSuccess": "Expense added.",
+    "updatedSuccess": "Expense updated.",
+    "deletedSuccess": "Expense deleted.",
+    "deleteTitle": "Delete “{category}” expense — {period}?",
+    "deleteDescription": "This figure will no longer count in the cost structure. This cannot be undone.",
+    "notEntered": "Not entered",
+    "summaryTitle": "Cost structure",
+    "noSummary": "No data for the selected period.",
+    "totalLabel": "Total expenses",
+    "yearOption": "Year {year}",
+    "monthOption": "Month {month}",
+    "filters": {
+      "year": "Year",
+      "allYears": "All years",
+      "category": "Category",
+      "allCategories": "All categories"
+    },
+    "periodLabel": {
+      "MONTH": "{month}/{year}",
+      "YEAR": "Year {year}"
+    },
+    "periodType": {
+      "MONTH": "Monthly",
+      "YEAR": "Recorded yearly only"
+    },
+    "category": {
+      "PERSONNEL": "Personnel",
+      "INFRASTRUCTURE_CLOUD": "Infrastructure & Cloud",
+      "EQUIPMENT_IOT": "Equipment & IoT",
+      "OPERATIONS": "Operations",
+      "OTHER": "Other"
+    },
+    "fields": {
+      "periodType": "Period type",
+      "year": "Year",
+      "month": "Month",
+      "category": "Category",
+      "amount": "Amount (VND)",
+      "notes": "Notes"
+    },
+    "hints": {
+      "amount": "Leave empty if not entered yet. Enter 0 to confirm no expense this period."
+    },
+    "placeholders": {
+      "notes": "What the expense is for (required for “Other” with an amount)."
     }
   }
 }
