@@ -14,11 +14,8 @@ export type NavLabelKey =
   | "partners"
   | "audits"
   | "overviewExecutive"
-  | "overviewStrategy"
-  | "overviewOperations"
   | "overviewHr"
-  | "overviewGeneral"
-  | "overviewRisk";
+  | "overviewGeneral";
 
 export interface NavigationItem {
   key: string;
@@ -69,11 +66,8 @@ export const APP_NAVIGATION: NavigationItem[] = [
     matchPrefixes: [PATHS.HOME, "/overview"],
     children: [
       { key: "executive", href: PATHS.OVERVIEW.EXECUTIVE, labelKey: "overviewExecutive" },
-      { key: "strategy", href: PATHS.OVERVIEW.STRATEGY, labelKey: "overviewStrategy" },
-      { key: "operations", href: PATHS.OVERVIEW.OPERATIONS, labelKey: "overviewOperations" },
       { key: "hr", href: PATHS.OVERVIEW.HR, labelKey: "overviewHr" },
       { key: "general", href: PATHS.OVERVIEW.GENERAL, labelKey: "overviewGeneral" },
-      { key: "risk", href: PATHS.OVERVIEW.RISK, labelKey: "overviewRisk" },
     ],
   },
   {

@@ -1,131 +1,60 @@
 {
-  "title": "Thông tin chung: Dự án – SaaS – Khách hàng",
-  "subtitle": "Tổng hợp tình hình dự án, sản phẩm SaaS và khách hàng trên toàn Mebisoft",
-  "filters": {
-    "compare": "So sánh",
-    "source": "Nguồn",
-    "segment": "Phân khúc KH",
-    "all": "Tất cả",
-    "reset": "Đặt lại bộ lọc"
-  },
+  "title": "Thống kê Kinh doanh: Dự án – SaaS – Khách hàng",
+  "subtitle": "Doanh thu, cơ cấu và hiệu quả kinh doanh theo dự án, sản phẩm SaaS và khách hàng",
   "kpi": {
-    "totalProjects": "Tổng dự án",
-    "inProgress": "Đang triển khai",
-    "saasArr": "Doanh thu SaaS (ARR)",
-    "customers": "Khách hàng",
-    "retention": "Tỷ lệ giữ chân",
-    "satisfaction": "Mức độ hài lòng",
-    "inProgressHint": "{count} đúng tiến độ",
-    "points": "{value} điểm"
+    "totalRevenue": "Tổng doanh thu",
+    "projectRevenue": "Doanh thu Dự án",
+    "saasRevenue": "Doanh thu SaaS",
+    "customers": "Số khách hàng",
+    "newContract": "Giá trị HĐ ký mới",
+    "recurring": "Tỷ lệ doanh thu lặp lại (SaaS, dịch vụ)",
+    "vsPrevious": "so kỳ trước",
+    "pointsUnit": "điểm %"
   },
-  "trend": {
-    "title": "Xu hướng tổng hợp: Dự án – SaaS – Khách hàng (12 tháng)",
-    "subtitle": "Khách hàng lũy kế, dự án mới và doanh thu SaaS theo tháng",
-    "customers": "Khách hàng (lũy kế)",
-    "newProjects": "Dự án (mới)",
-    "saasRevenue": "Doanh thu SaaS (MRR)",
-    "mrrAxis": "MRR (tỷ)",
-    "countAxis": "Số lượng",
-    "aria": "Biểu đồ khách hàng lũy kế, dự án mới và doanh thu SaaS theo tháng"
+  "monthly": {
+    "title": "Doanh thu theo tháng",
+    "unit": "Tỷ đồng",
+    "unitCumulative": "Tỷ đồng (Lũy kế)",
+    "project": "Dự án",
+    "saas": "SaaS",
+    "other": "Dịch vụ khác",
+    "cumulative": "Lũy kế"
   },
   "revenueMix": {
     "title": "Cơ cấu doanh thu",
-    "subtitle": "Theo nguồn doanh thu",
     "center": "Doanh thu",
     "aria": "Biểu đồ vòng cơ cấu doanh thu",
-    "saas": "SaaS định kỳ",
-    "project": "Dự án triển khai",
-    "service": "Dịch vụ & khác"
+    "project": "Dự án",
+    "saas": "SaaS",
+    "other": "Dịch vụ khác"
   },
-  "keyProjects": {
-    "title": "Danh sách dự án trọng điểm",
-    "viewAll": "Xem tất cả dự án",
-    "contract": "Giá trị hợp đồng",
-    "progress": "Tiến độ dự án",
-    "startDate": "Bắt đầu {date}",
-    "emptyTitle": "Chưa có dự án trong kỳ",
-    "emptyDescription": "Không có dự án nào bắt đầu trong kỳ báo cáo đã chọn."
+  "contractMix": {
+    "title": "Cơ cấu giá trị hợp đồng",
+    "center": "Hợp đồng mới",
+    "aria": "Biểu đồ vòng cơ cấu giá trị hợp đồng"
   },
-  "saasRevenue": {
-    "title": "Doanh thu SaaS theo sản phẩm (ARR)",
-    "subtitle": "Theo hợp đồng dự án liên kết với sản phẩm trong kỳ",
-    "center": "ARR",
-    "aria": "Biểu đồ vòng doanh thu SaaS theo sản phẩm",
-    "other": "Sản phẩm khác",
-    "customers": "{count} khách hàng",
-    "emptyTitle": "Chưa có doanh thu SaaS",
-    "emptyDescription": "Chưa có dự án liên kết sản phẩm trong kỳ báo cáo."
+  "link": {
+    "title": "Liên kết Dự án – SaaS – Khách hàng",
+    "project": "Dự án",
+    "saas": "SaaS & MebiOS",
+    "other": "Dịch vụ khác",
+    "customers": "Khách hàng"
   },
-  "segments": {
-    "title": "Khách hàng theo phân khúc",
-    "subtitle": "Số khách hàng và tỷ trọng",
-    "enterprise": "Doanh nghiệp lớn",
-    "sme": "SME",
-    "public": "Cơ quan / Đơn vị sự nghiệp",
-    "startup": "Startup"
+  "fields": {
+    "title": "Tăng trưởng doanh thu theo lĩnh vực",
+    "agri": "Nông nghiệp & Thủy sản",
+    "manufacturing": "Sản xuất",
+    "commerce": "Thương mại & Dịch vụ",
+    "government": "Khối Nhà nước",
+    "otherField": "Lĩnh vực khác"
   },
-  "lifecycle": {
-    "title": "Vòng đời khách hàng (Customer Lifecycle)",
-    "subtitle": "Từ Lead đến mở rộng",
-    "aria": "Phễu vòng đời khách hàng",
-    "lead": "Lead",
-    "opty": "Opty",
-    "customer": "Customer",
-    "active": "Hoạt động",
-    "expanding": "Mở rộng",
-    "ratesTitle": "Tỷ lệ chuyển đổi",
-    "leadToOpty": "Lead → Opty",
-    "optyToCustomer": "Opty → Customer",
-    "retention": "Giữ chân (Retention)",
-    "expansion": "Mở rộng (Expansion)"
-  },
-  "regions": {
-    "title": "Phân bổ khách hàng theo khu vực",
-    "subtitle": "Số khách hàng theo miền",
-    "north": "Miền Bắc",
-    "central": "Miền Trung",
-    "south": "Miền Nam",
-    "abroad": "Nước ngoài",
-    "total": "Tổng",
-    "colRegion": "Khu vực",
-    "colCustomers": "Số KH",
-    "colShare": "Tỷ lệ",
-    "mapAria": "Bản đồ Việt Nam với số khách hàng theo khu vực",
-    "paracel": "Hoàng Sa",
-    "spratly": "Trường Sa"
-  },
-  "activities": {
-    "title": "Hoạt động gần đây",
-    "today": "Hôm nay",
-    "yesterday": "Hôm qua"
-  },
-  "alerts": {
-    "title": "Cảnh báo & điểm cần chú ý",
-    "severity": {
-      "high": "Cao",
-      "medium": "Trung bình",
-      "info": "Thông tin"
-    },
-    "tag": {
-      "project": "Dự án",
-      "customer": "Khách hàng",
-      "saas": "SaaS",
-      "opportunity": "Cơ hội"
-    }
-  },
-  "export": {
-    "fileName": "bao-cao-thong-tin-chung",
-    "colSection": "Mục",
-    "colMetric": "Chỉ số",
-    "colValue": "Giá trị",
-    "colSource": "Nguồn",
-    "sourceReal": "Dữ liệu BE",
-    "sourceMock": "Dữ liệu mẫu",
-    "sectionKpi": "Chỉ số chính",
-    "sectionProjects": "Dự án trọng điểm (giá trị hợp đồng, VND)",
-    "sectionSaas": "Doanh thu SaaS theo sản phẩm (VND)",
-    "sectionSegments": "Khách hàng theo phân khúc",
-    "sectionLifecycle": "Vòng đời khách hàng",
-    "sectionRegions": "Khách hàng theo khu vực"
+  "efficiency": {
+    "title": "Hiệu quả kinh doanh",
+    "revenue": "Tăng trưởng doanh thu",
+    "customers": "Tăng trưởng khách hàng",
+    "renewal": "Tỷ lệ gia hạn SaaS",
+    "conversion": "Tỷ lệ chuyển đổi Lead → KH",
+    "avg": "Doanh thu bình quân/khách hàng",
+    "million": "{value} triệu"
   }
 }

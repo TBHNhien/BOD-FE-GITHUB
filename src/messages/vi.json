@@ -88,11 +88,8 @@
     "audits": "Nhật ký hệ thống",
     "overviewGroup": "Tổng quan",
     "overviewExecutive": "Điều hành tổng thể",
-    "overviewStrategy": "Chiến lược & OKR",
-    "overviewOperations": "Vận hành & tài chính",
     "overviewHr": "Nhân sự & Org Chart",
-    "overviewGeneral": "Dự án – SaaS – KH",
-    "overviewRisk": "Rủi ro & quyết định"
+    "overviewGeneral": "Dự án – SaaS – KH"
   },
   "settings": {
     "title": "Cấu hình hệ thống",

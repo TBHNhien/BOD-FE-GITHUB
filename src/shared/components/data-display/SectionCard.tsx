@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
 import { TitlePill, type TitlePillTone } from "./TitlePill";
 
@@ -14,6 +15,8 @@ interface SectionCardProps {
   mock?: boolean;
   /** Tiêu đề dạng viên thuốc gradient (mặc định xanh `primary`; cam `warning` cho khối cảnh báo; `false` = chữ thường). */
   titlePill?: TitlePillTone | false;
+  /** Icon đặt trước chữ trong viên thuốc tiêu đề (chỉ khi `titlePill` bật). */
+  titleIcon?: LucideIcon;
   /**
    * Kiểu "parent-child-card": tách phần tiêu đề thành thanh riêng ở đầu thẻ, nền nhạt đổ từ trái sang phải,
    * thân thẻ (các item dạng hàng) nằm liền bên dưới. `true`/`"success"` = xanh lá nhạt, `"danger"` = đỏ nhạt.
@@ -35,6 +38,7 @@ export const SectionCard = ({
   subtitle,
   mock = false,
   titlePill = "primary",
+  titleIcon: TitleIcon,
   headerTint = false,
   headerRight,
   viewAllHref,
@@ -68,7 +72,10 @@ export const SectionCard = ({
       >
         <div className="min-w-0">
           {titlePill ? (
-            <TitlePill tone={titlePill}>{title}</TitlePill>
+            <TitlePill tone={titlePill} className={TitleIcon ? "gap-2" : undefined}>
+              {TitleIcon && <TitleIcon aria-hidden className="size-4 shrink-0" />}
+              {title}
+            </TitlePill>
           ) : (
             <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
           )}

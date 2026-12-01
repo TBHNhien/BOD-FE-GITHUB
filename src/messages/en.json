@@ -88,11 +88,8 @@
     "audits": "Audit Log",
     "overviewGroup": "Overview",
     "overviewExecutive": "Executive overview",
-    "overviewStrategy": "Strategy & OKR",
-    "overviewOperations": "Operations & finance",
     "overviewHr": "HR & Org Chart",
-    "overviewGeneral": "Projects – SaaS – Clients",
-    "overviewRisk": "Risks & decisions"
+    "overviewGeneral": "Projects – SaaS – Clients"
   },
   "settings": {
     "title": "System Settings",

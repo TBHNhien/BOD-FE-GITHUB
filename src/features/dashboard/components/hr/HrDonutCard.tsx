@@ -1,5 +1,6 @@
 "use client";
 
+import { UsersRound, type LucideIcon } from "lucide-react";
 import { DonutChart, SectionCard } from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
@@ -23,6 +24,7 @@ interface HrDonutCardProps {
   subtitle: string;
   centerLabel: string;
   ariaLabel: string;
+  titleIcon?: LucideIcon;
   rows: readonly HrDonutRow[];
   /** Sắp giảm dần theo số người (VD cơ cấu theo phòng ban). */
   sortDesc?: boolean;
@@ -35,6 +37,7 @@ export const HrDonutCard = ({
   subtitle,
   centerLabel,
   ariaLabel,
+  titleIcon,
   rows,
   sortDesc = false,
   className,
@@ -43,11 +46,13 @@ export const HrDonutCard = ({
   const shown = sortDesc ? [...rows].sort((a, b) => b.headcount - a.headcount) : rows;
 
   return (
-    <SectionCard mock title={title} subtitle={subtitle} className={className}>
+    <SectionCard mock title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
       <div className="@container">
         <div className="flex flex-col items-center gap-5 @min-[24rem]:flex-row">
           <DonutChart
-            size={140}
+            size={150}
+            thickness={30}
+            showPercent
             ariaLabel={ariaLabel}
             segments={shown.map((row, i) => ({
               label: row.label,
@@ -56,7 +61,8 @@ export const HrDonutCard = ({
             }))}
             center={
               <>
-                <span className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">
+                <UsersRound aria-hidden className="text-success size-5" />
+                <span className="text-foreground text-xl font-extrabold tracking-tight tabular-nums">
                   {formatNumber(total)}
                 </span>
                 <span className="text-muted-foreground text-xs">{centerLabel}</span>

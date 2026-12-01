@@ -14,6 +14,8 @@ interface DonutChartProps {
   /** Nội dung tâm vòng (số neo + nhãn). */
   center?: ReactNode;
   ariaLabel: string;
+  /** Hiện % ngay trên từng phần của vòng (bỏ qua phần < 5%). */
+  showPercent?: boolean;
 }
 
 /** Biểu đồ vòng thuần SVG (stroke-dasharray) — không cần thư viện chart. */
@@ -23,6 +25,7 @@ export const DonutChart = ({
   thickness = 20,
   center,
   ariaLabel,
+  showPercent = false,
 }: DonutChartProps) => {
   const radius = (size - thickness) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -68,6 +71,27 @@ export const DonutChart = ({
             strokeDashoffset={-offset}
           />
         ))}
+        {showPercent &&
+          arcs.map(({ seg, length, offset }) => {
+            const fraction = circumference > 0 ? length / circumference : 0;
+            if (fraction < 0.05) return null;
+            const angle = ((offset + length / 2) / circumference) * 2 * Math.PI;
+            const x = size / 2 + radius * Math.cos(angle);
+            const y = size / 2 + radius * Math.sin(angle);
+            return (
+              <text
+                key={`pct-${seg.label}`}
+                x={x}
+                y={y}
+                transform={`rotate(90 ${x} ${y})`}
+                textAnchor="middle"
+                dominantBaseline="central"
+                className="fill-white text-[11px] font-bold tabular-nums"
+              >
+                {Math.round(fraction * 100)}%
+              </text>
+            );
+          })}
       </svg>
       {Boolean(center) && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">

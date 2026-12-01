@@ -28,12 +28,27 @@
   },
   "kpi": {
     "headcount": "Tổng nhân sự",
+    "hires": "Tuyển mới (YTD)",
+    "leavers": "Nghỉ việc (YTD)",
+    "attritionRate": "Tỷ lệ nghỉ việc",
+    "coreStaff": "Đội ngũ nòng cốt (≥ 2 năm)",
+    "productivity": "Hiệu suất nhân sự (Doanh thu/nhân sự)"
+  },
+  "hiresLeavers": {
+    "title": "Tuyển dụng & Nghỉ việc",
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
-    "fillRate": "Tỷ lệ lấp đầy",
-    "cost": "Chi phí nhân sự",
-    "workDays": "Ngày công",
-    "engagement": "Mức độ gắn kết (Engagement)"
+    "previous": "Kỳ trước",
+    "current": "Kỳ này"
+  },
+  "highlights": {
+    "title": "Các chỉ số nhân sự nổi bật",
+    "hiring": "Tuyển dụng: {actual} / Kế hoạch {plan}",
+    "training": "Đào tạo & Phát triển",
+    "hours": "{value} giờ",
+    "mandatory": "Tỷ lệ hoàn thành đào tạo bắt buộc",
+    "enps": "Chỉ số gắn kết nhân sự (eNPS)",
+    "points": "+{value} điểm"
   },
   "delta": {
     "points": "{value} điểm",
@@ -65,7 +80,7 @@
     "ceo": "CEO"
   },
   "structure": {
-    "title": "Cơ cấu nhân sự",
+    "title": "Cơ cấu nhân sự theo phòng ban",
     "subtitle": "Theo phòng ban",
     "center": "Nhân sự",
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
@@ -88,9 +103,10 @@
     "statusPlanned": "Chuẩn bị"
   },
   "turnover": {
-    "title": "Biến động nhân sự (12 tháng)",
+    "title": "Biến động nhân sự theo tháng",
     "subtitle": "Quy mô, tuyển mới, nghỉ việc và tỷ lệ nghỉ việc",
     "headcount": "Tổng nhân sự",
+    "opening": "Nhân sự đầu kỳ",
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
     "attrition": "Tỷ lệ nghỉ việc (%)",
