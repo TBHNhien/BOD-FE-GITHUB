@@ -62,10 +62,7 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
           <DownLink />
           <span className="border-success/50 bg-success-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm leading-tight font-semibold">
             <UserRound aria-hidden className="text-success size-4" />
-            <span className="text-center">
-              {t("orgChart.ceo")}
-              <span className="text-muted-foreground block text-xs font-medium">(1)</span>
-            </span>
+            {t("orgChart.ceo")}
           </span>
           <span className="bg-success/60 h-3 w-px" aria-hidden />
 

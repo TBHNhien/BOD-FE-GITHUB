@@ -1,14 +1,9 @@
-import { isRolePolicyModuleVisible } from "../constants/role.constants";
 import type { RoleDetail, RolePolicyCatalogItem } from "../types/role.type";
 
 export interface RolePolicyModuleGroup {
   module: string;
   items: RolePolicyCatalogItem[];
 }
-
-export const filterVisibleRolePolicies = (
-  catalog: RolePolicyCatalogItem[],
-): RolePolicyCatalogItem[] => catalog.filter((item) => isRolePolicyModuleVisible(item.module));
 
 export const groupPoliciesByModule = (
   catalog: RolePolicyCatalogItem[],

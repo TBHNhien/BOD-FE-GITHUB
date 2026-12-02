@@ -14,21 +14,3 @@ export const toIsActiveParam = (value: string): boolean | undefined => {
   if (value === "inactive") return false;
   return undefined;
 };
-
-export const ROLE_POLICY_MODULES_WITH_FE_SCREENS = [
-  "Dashboard",
-  "Project",
-  "Product",
-  "Partner",
-  "Industry",
-  "Role",
-  "User",
-  "AiAgent",
-] as const;
-
-export type RolePolicyModuleWithFeScreen = (typeof ROLE_POLICY_MODULES_WITH_FE_SCREENS)[number];
-
-export const isRolePolicyModuleVisible = (module: string | null | undefined): boolean => {
-  const key = module?.trim() ?? "";
-  return (ROLE_POLICY_MODULES_WITH_FE_SCREENS as readonly string[]).includes(key);
-};

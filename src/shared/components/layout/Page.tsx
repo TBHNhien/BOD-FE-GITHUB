@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
+import { cn } from "@/shared/utils/cn";
 
 export interface BreadcrumbItem {
   label: string;
@@ -43,11 +44,19 @@ export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, childre
       </nav>
     )}
 
-    <header className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+    {/* Sticky Page Action Bar: có actions thì tiêu đề + trạng thái + nút dính ngay dưới topbar khi cuộn (từ sm;
+        dưới sm nút xếp dọc full-width nên không dính để khỏi che nửa màn hình). */}
+    <header
+      className={cn(
+        "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between",
+        Boolean(actions) &&
+          "bg-background/90 z-20 sm:sticky sm:top-14 sm:-mx-4 sm:px-4 sm:py-2 sm:backdrop-blur-sm lg:top-16",
+      )}
+    >
       <div className="flex min-w-60 flex-1 items-start gap-3">
         {TitleIcon && <TitleIcon aria-hidden className="text-success mt-0.5 size-8 shrink-0" />}
         <div className="min-w-0 space-y-1">
-          <h1 className="text-foreground text-2xl font-bold tracking-[-0.025em]">{title}</h1>
+          <h1 className="text-foreground text-2xl font-bold tracking-tight">{title}</h1>
         </div>
       </div>
 

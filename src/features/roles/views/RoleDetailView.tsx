@@ -252,7 +252,6 @@ export const RoleDetailView = ({ id }: { id: string }) => {
             assignedPolicies={role.rolePolicies}
             policiesLockedReason={policiesLockedReason}
             systemRole={isSystemRole}
-            showAllModules={isSystemRole}
           />
         </form>
       </FormProvider>
