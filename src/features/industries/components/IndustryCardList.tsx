@@ -17,14 +17,14 @@ interface IndustryCardListProps {
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };
-  onPreview: (record: IndustryRecord) => void;
+  onOpenDetail: (record: IndustryRecord) => void;
 }
 
 export const IndustryCardList = ({
   items,
   statusLabel,
   rowActions,
-  onPreview,
+  onOpenDetail,
 }: IndustryCardListProps) => (
   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((industry) => {
@@ -34,11 +34,11 @@ export const IndustryCardList = ({
           key={industry.id}
           role="button"
           tabIndex={0}
-          onClick={() => onPreview(industry)}
+          onClick={() => onOpenDetail(industry)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onPreview(industry);
+              onOpenDetail(industry);
             }
           }}
           className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"

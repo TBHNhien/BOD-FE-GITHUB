@@ -3,18 +3,8 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Can } from "@/shared/auth/Can";
-import {
-  AppButton,
-  DataCardSkeleton,
-  DetailSheet,
-  EmptyState,
-  Page,
-  type KpiTileTone,
-} from "@/shared/components";
-import type { PolicyCode } from "@/shared/config/policies";
+import { DataCardSkeleton, EmptyState, Page, type KpiTileTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 
@@ -130,45 +120,6 @@ export const CrmKeyValueList = ({
     ))}
   </dl>
 );
-
-export const CrmPreviewSheet = ({
-  title,
-  description,
-  rows,
-  detailHref,
-  detailPolicy,
-  onClose,
-}: {
-  title: string;
-  description: string;
-  rows: readonly { label: string; value: ReactNode }[];
-  detailHref: string;
-  detailPolicy: PolicyCode;
-  onClose: () => void;
-}) => {
-  const t = useTranslations("crm.common");
-  const router = useRouter();
-
-  return (
-    <DetailSheet
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-      title={title}
-      description={description}
-      footer={
-        <Can policy={detailPolicy}>
-          <AppButton variant="default" onClick={() => router.push(detailHref)}>
-            {t("openDetail")}
-          </AppButton>
-        </Can>
-      }
-    >
-      <CrmKeyValueList rows={rows} />
-    </DetailSheet>
-  );
-};
 
 export const CrmPageSkeleton = () => {
   const t = useTranslations("crm");

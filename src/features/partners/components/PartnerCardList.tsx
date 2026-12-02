@@ -15,7 +15,6 @@ interface PartnerCardListProps {
   items: PartnerListItem[];
   canUpdate: boolean;
   canDelete: boolean;
-  onPreview: (partner: PartnerListItem) => void;
   onOpenDetail: (partner: PartnerListItem) => void;
   onDelete: (partner: PartnerListItem) => void;
 }
@@ -24,7 +23,6 @@ export const PartnerCardList = ({
   items,
   canUpdate,
   canDelete,
-  onPreview,
   onOpenDetail,
   onDelete,
 }: PartnerCardListProps) => {
@@ -39,11 +37,11 @@ export const PartnerCardList = ({
           key={partner.id}
           role="button"
           tabIndex={0}
-          onClick={() => onPreview(partner)}
+          onClick={() => onOpenDetail(partner)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onPreview(partner);
+              onOpenDetail(partner);
             }
           }}
           className="border-border bg-card hover:border-primary/35 focus-visible:border-primary cursor-pointer rounded-2xl border p-5 shadow-2xs transition-colors outline-none"

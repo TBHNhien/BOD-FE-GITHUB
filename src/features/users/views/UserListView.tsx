@@ -9,9 +9,7 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  RecordPreviewSheet,
   SettingsSectionPage,
-  StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
 import { UserCardList } from "../components/UserCardList";
@@ -20,7 +18,6 @@ import { useUserListController } from "../hooks/useUserListController";
 
 export const UserListView = () => {
   const t = useTranslations("users");
-  const tCommon = useTranslations("common");
 
   const {
     params,
@@ -32,10 +29,8 @@ export const UserListView = () => {
     statusLabel,
     roleOptions,
     canReadRoles,
-    previewRecord,
-    openPreview,
-    closePreview,
     openCreate,
+    openDetail,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draftStatus,
@@ -105,7 +100,7 @@ export const UserListView = () => {
             items={items}
             statusLabel={statusLabel}
             rowActions={rowActions}
-            onPreview={openPreview}
+            onOpenDetail={openDetail}
           />
         </DataListView>
       </div>
@@ -119,40 +114,6 @@ export const UserListView = () => {
       >
         <div className="space-y-4">{filterFields("stacked")}</div>
       </FilterDrawer>
-
-      <RecordPreviewSheet
-        record={previewRecord}
-        onClose={closePreview}
-        getView={(user) => ({
-          title: user.fullName,
-          description: user.username,
-          badge: (
-            <StatusBadge tone={user.status ? "success" : "neutral"}>
-              {statusLabel(user.status)}
-            </StatusBadge>
-          ),
-          fields: [
-            { label: t("fields.username"), value: user.username },
-            { label: t("fields.email"), value: user.email },
-            { label: t("fields.role"), value: user.roleName || "—" },
-          ],
-        })}
-        footer={(user) => {
-          const actions = rowActions(user);
-          return (
-            <AppButton
-              type="button"
-              size="lg"
-              onClick={() => {
-                closePreview();
-                actions.onEdit();
-              }}
-            >
-              {actions.readOnly ? tCommon("view") : tCommon("edit")}
-            </AppButton>
-          );
-        }}
-      />
     </SettingsSectionPage>
   );
 };

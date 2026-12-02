@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Download, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,35 +11,22 @@ import {
   FilterDrawer,
   FilterToolbar,
   KanbanSkeleton,
-  RecordPreviewSheet,
   SettingsSectionPage,
-  StatusBadge,
   TableSkeleton,
   toast,
   ViewModeToggle,
   type ListViewMode,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import {
-  formatBillionVnd,
-  formatDecimal,
-  formatSignedBillionVnd,
-} from "@/shared/utils/format.utils";
 import { ProjectCardList } from "../components/ProjectCardList";
 import { ProjectFilterFields } from "../components/ProjectFilterFields";
 import { ProjectKanbanBoard } from "../components/ProjectKanbanBoard";
-import { SCHEDULE_TONE } from "../configs/project.columns";
 import { useProjectListController } from "../hooks/useProjectListController";
 import type { ProjectListItem } from "../types/project.type";
-import { EM_DASH, industryLabel, readProjectFigures } from "../utils/project.metrics";
 
 export const ProjectListView = () => {
   const router = useRouter();
   const tProjects = useTranslations("projects");
-  const tFields = useTranslations("projects.fields");
-  const tStatus = useTranslations("projects.status");
-  const tSchedule = useTranslations("projects.schedule");
-  const tMeta = useTranslations("projects.listMeta");
   const tCommon = useTranslations("common");
 
   const {
@@ -69,8 +55,6 @@ export const ProjectListView = () => {
     clearFilterDraft,
     handleQuickStatusChange,
   } = useProjectListController();
-
-  const [previewRecord, setPreviewRecord] = useState<ProjectListItem | null>(null);
 
   const openDetail = (project: ProjectListItem) => router.push(PATHS.PROJECTS.DETAIL(project.id));
 
@@ -149,7 +133,6 @@ export const ProjectListView = () => {
               items={items}
               canUpdate={canUpdate}
               canDelete={canDelete}
-              onPreview={setPreviewRecord}
               onOpenDetail={openDetail}
               onDelete={requestDelete}
             />
@@ -177,59 +160,6 @@ export const ProjectListView = () => {
       >
         <ProjectFilterFields values={draft} onChange={setDraft} />
       </FilterDrawer>
-
-      <RecordPreviewSheet
-        record={previewRecord}
-        onClose={() => setPreviewRecord(null)}
-        getView={(project) => {
-          const figures = readProjectFigures(project);
-          return {
-            title: project.name,
-            badge: (
-              <>
-                <StatusBadge tone={SCHEDULE_TONE[project.scheduleStatus]}>
-                  {tSchedule(project.scheduleStatus)}
-                </StatusBadge>
-                <span className="text-muted-foreground text-xs">{tStatus(project.status)}</span>
-              </>
-            ),
-            fields: [
-              { label: tFields("industries"), value: industryLabel(project.industries) },
-              { label: tFields("pmShort"), value: project.managerName || EM_DASH },
-              { label: tFields("progressCost"), value: `${project.progressPercent}%` },
-              {
-                label: tFields("revenueShort"),
-                value:
-                  figures.revenueBillion === null
-                    ? EM_DASH
-                    : [
-                        formatBillionVnd(figures.revenueBillion),
-                        figures.plannedPnlBillion === null
-                          ? null
-                          : tMeta("pnl", {
-                              value: formatSignedBillionVnd(figures.plannedPnlBillion),
-                            }),
-                      ]
-                        .filter(Boolean)
-                        .join(" · "),
-              },
-              {
-                label: tFields("resources"),
-                value: `${tMeta("headcount", { value: project.headcount })} · ${tMeta("manMonths", { value: formatDecimal(project.estimatedManMonths) })}`,
-              },
-              {
-                label: tFields("timelineShort"),
-                value: tMeta("duration", { value: formatDecimal(figures.durationMonths) }),
-              },
-            ],
-          };
-        }}
-        footer={(project) => (
-          <AppButton type="button" size="lg" onClick={() => openDetail(project)}>
-            {canUpdate ? tCommon("edit") : tCommon("view")}
-          </AppButton>
-        )}
-      />
     </SettingsSectionPage>
   );
 };

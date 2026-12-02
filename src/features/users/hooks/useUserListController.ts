@@ -30,9 +30,6 @@ export const useUserListController = () => {
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
   const [draftRoleId, setDraftRoleId] = useState("");
-  const [previewRecord, setPreviewRecord] = useState<UserListItem | null>(null);
-  const openPreview = useCallback((record: UserListItem) => setPreviewRecord(record), []);
-  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   const canReadRoles = can("Role.ReadAll");
   const canUpdate = can("User.Update");
@@ -184,9 +181,6 @@ export const useUserListController = () => {
     items: query.data?.items ?? [],
     rowActions,
     statusLabel,
-    previewRecord,
-    openPreview,
-    closePreview,
     roleOptions,
     canReadRoles,
     openCreate,

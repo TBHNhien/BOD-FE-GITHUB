@@ -9,9 +9,7 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  RecordPreviewSheet,
   SettingsSectionPage,
-  StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
 import { IndustryCardList } from "../components/IndustryCardList";
@@ -22,7 +20,6 @@ import { useIndustryListController } from "../hooks/useIndustryListController";
 /** Danh mục lĩnh vực dùng chung cho Dự án và Sản phẩm — đặt trong Phân hệ Cấu hình hệ thống (6.3). */
 export const IndustryListView = () => {
   const t = useTranslations("industries");
-  const tCommon = useTranslations("common");
 
   const {
     params,
@@ -32,11 +29,9 @@ export const IndustryListView = () => {
     items,
     rowActions,
     statusLabel,
-    previewRecord,
-    openPreview,
-    closePreview,
     drawer,
     openCreate,
+    openEdit,
     setDrawerOpen,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
@@ -95,7 +90,7 @@ export const IndustryListView = () => {
             items={items}
             statusLabel={statusLabel}
             rowActions={rowActions}
-            onPreview={openPreview}
+            onOpenDetail={openEdit}
           />
         </DataListView>
       </div>
@@ -109,38 +104,6 @@ export const IndustryListView = () => {
       >
         <IndustryFilterFields layout="stacked" status={draftStatus} onChange={setDraftStatus} />
       </FilterDrawer>
-
-      <RecordPreviewSheet
-        record={previewRecord}
-        onClose={closePreview}
-        getView={(industry) => ({
-          title: industry.name,
-          badge: (
-            <StatusBadge tone={industry.isActive ? "success" : "neutral"}>
-              {statusLabel(industry.isActive)}
-            </StatusBadge>
-          ),
-          fields: [
-            { label: t("fields.name"), value: industry.name },
-            { label: t("fields.description"), value: industry.description || "—" },
-          ],
-        })}
-        footer={(industry) => {
-          const actions = rowActions(industry);
-          return (
-            <AppButton
-              type="button"
-              size="lg"
-              onClick={() => {
-                closePreview();
-                actions.onEdit();
-              }}
-            >
-              {actions.readOnly ? tCommon("view") : tCommon("edit")}
-            </AppButton>
-          );
-        }}
-      />
 
       <IndustryFormDrawer open={drawer.open} onOpenChange={setDrawerOpen} record={drawer.record} />
     </SettingsSectionPage>

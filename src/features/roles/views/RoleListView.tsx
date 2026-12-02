@@ -9,9 +9,7 @@ import {
   DataPagination,
   FilterDrawer,
   FilterToolbar,
-  RecordPreviewSheet,
   SettingsSectionPage,
-  StatusBadge,
   TableSkeleton,
 } from "@/shared/components";
 import { RoleCardList } from "../components/RoleCardList";
@@ -20,7 +18,6 @@ import { useRoleListController } from "../hooks/useRoleListController";
 
 export const RoleListView = () => {
   const t = useTranslations("roles");
-  const tCommon = useTranslations("common");
 
   const {
     params,
@@ -31,10 +28,8 @@ export const RoleListView = () => {
     rowActions,
     statusLabel,
     localeName,
-    previewRecord,
-    openPreview,
-    closePreview,
     openCreate,
+    openDetail,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draftStatus,
@@ -93,7 +88,7 @@ export const RoleListView = () => {
             statusLabel={statusLabel}
             localeName={localeName}
             rowActions={rowActions}
-            onPreview={openPreview}
+            onOpenDetail={openDetail}
           />
         </DataListView>
       </div>
@@ -107,35 +102,6 @@ export const RoleListView = () => {
       >
         <RoleFilterFields layout="stacked" status={draftStatus} onChange={setDraftStatus} />
       </FilterDrawer>
-
-      <RecordPreviewSheet
-        record={previewRecord}
-        onClose={closePreview}
-        getView={(role) => ({
-          title: localeName(role),
-          badge: (
-            <StatusBadge tone={role.isActive ? "success" : "neutral"}>
-              {statusLabel(role.isActive)}
-            </StatusBadge>
-          ),
-          fields: [{ label: t("fields.nameEn"), value: role.nameEn }],
-        })}
-        footer={(role) => {
-          const actions = rowActions(role);
-          return (
-            <AppButton
-              type="button"
-              size="lg"
-              onClick={() => {
-                closePreview();
-                actions.onEdit();
-              }}
-            >
-              {actions.readOnly ? tCommon("view") : tCommon("edit")}
-            </AppButton>
-          );
-        }}
-      />
     </SettingsSectionPage>
   );
 };

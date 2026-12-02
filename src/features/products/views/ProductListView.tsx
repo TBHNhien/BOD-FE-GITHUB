@@ -153,7 +153,6 @@ export const ProductListView = () => {
 
             <ProductComparisonChart
               products={data!.products}
-              trend={data!.productAiTrend}
               topAiTasks={data!.topAiTasks}
               periodLabel={data!.periodInfo.displayText}
               canReadDetail={canReadDetail}

@@ -45,18 +45,18 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 
 ## Sản phẩm — `/products`
 
-| Thao tác                                  | API                           | Policy                                     | Khi thiếu quyền                                            |
-| ----------------------------------------- | ----------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
-| Danh sách (Biểu đồ phân tích)             | `GET /products/analytics`     | `Product.ReadAll`                          | ẩn menu                                                    |
-| Dropdown lọc & tạo sản phẩm               | `GET /products/lookups`       | `Product.ReadAll`                          | không gọi; dùng ô nhập tay / ẩn bộ lọc                     |
-| Chi tiết                                  | `GET /products/{id}`          | `Product.Read`                             | popup xem nhanh vẫn mở; ẩn nút **Mở chi tiết** trong popup |
-| **Tạo sản phẩm** (kèm lĩnh vực & đối tác) | `POST /products`              | `Product.Create`                           | ẩn nút / trang                                             |
-| **Lưu thay đổi**                          | `PUT /products/{id}`          | `Product.Update`                           | form chỉ xem                                               |
-| **Chỉnh sửa liên kết** đối tác            | `PUT /products/{id}/partners` | `Product.Update`                           | ẩn nút; chọn thêm cần `Partner.ReadAll`                    |
-| **Xoá**                                   | `DELETE /products/{id}`       | `Product.Delete`                           | ẩn nút                                                     |
-| Bộ lọc & ô chọn **lĩnh vực**              | `GET /industries`             | `Industry.ReadAll`                         | ẩn bộ lọc; ô chọn chỉ giữ lĩnh vực đang gắn                |
-| Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                                  |
-| Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                                         |
+| Thao tác                                  | API                           | Policy                                     | Khi thiếu quyền                                           |
+| ----------------------------------------- | ----------------------------- | ------------------------------------------ | --------------------------------------------------------- |
+| Danh sách (Biểu đồ phân tích)             | `GET /products/analytics`     | `Product.ReadAll`                          | ẩn menu                                                   |
+| Dropdown lọc & tạo sản phẩm               | `GET /products/lookups`       | `Product.ReadAll`                          | không gọi; dùng ô nhập tay / ẩn bộ lọc                    |
+| Chi tiết                                  | `GET /products/{id}`          | `Product.Read`                             | bấm thẻ danh sách không điều hướng; route báo thiếu quyền |
+| **Tạo sản phẩm** (kèm lĩnh vực & đối tác) | `POST /products`              | `Product.Create`                           | ẩn nút / trang                                            |
+| **Lưu thay đổi**                          | `PUT /products/{id}`          | `Product.Update`                           | form chỉ xem                                              |
+| **Chỉnh sửa liên kết** đối tác            | `PUT /products/{id}/partners` | `Product.Update`                           | ẩn nút; chọn thêm cần `Partner.ReadAll`                   |
+| **Xoá**                                   | `DELETE /products/{id}`       | `Product.Delete`                           | ẩn nút                                                    |
+| Bộ lọc & ô chọn **lĩnh vực**              | `GET /industries`             | `Industry.ReadAll`                         | ẩn bộ lọc; ô chọn chỉ giữ lĩnh vực đang gắn               |
+| Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                                 |
+| Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                                        |
 
 ## Đối tác — CRM xem `/crm/partners` + CRUD `/partners`
 
@@ -156,8 +156,7 @@ Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portf
 | Thao tác                                       | API / nguồn             | Policy                          | Khi thiếu quyền                              |
 | ---------------------------------------------- | ----------------------- | ------------------------------- | -------------------------------------------- |
 | Vào danh mục, lọc kỳ/trạng thái/nhóm, tìm kiếm | `GET /api/mock/saas`    | `Product.ReadAll` (route, menu) | ẩn menu; trang báo thiếu quyền               |
-| Bấm thẻ sản phẩm mở sheet xem nhanh + biểu đồ  | `GET /api/mock/saas`    | `Product.ReadAll`               | —                                            |
-| **Mở chi tiết** (trong sheet)                  | điều hướng `/saas/{id}` | `Product.Read`                  | ẩn nút                                       |
+| Bấm thẻ sản phẩm vào thẳng chi tiết            | điều hướng `/saas/{id}` | `Product.Read`                  | không điều hướng                             |
 | Xem chi tiết (8 tab `?tab=`), đổi sản phẩm     | `GET /api/mock/saas`    | `Product.Read` (route)          | thiếu `Product.ReadAll`: ẩn picker/Prev-Next |
 
 ## Đối tác & Khách hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`, `/partners`)
@@ -168,13 +167,13 @@ Menu sidebar **Đối tác & Khách hàng** (chỉ xem): Tổng quan (`/crm`), L
 | ------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
 | Xem tổng quan Phễu Kinh doanh (`/crm`)                        | `GET /api/crm/analytics/funnel`                       | `CrmAnalytics.FunnelRead`                                                | ẩn tab Tổng quan phễu; route báo thiếu quyền               |
 | Danh sách Lead CRM (`/crm/leads`, chỉ xem)                    | `GET /api/crm/leads`                                  | `CrmLead.ReadAll`                                                        | ẩn tab Khách hàng tiềm năng; route báo thiếu quyền         |
-| Chi tiết Lead CRM (`/crm/leads/{id}`, chỉ xem)                | `GET /api/crm/leads/{id}`                             | `CrmLead.Read`                                                           | ẩn nút Mở chi tiết trong sheet; route báo thiếu quyền      |
+| Chi tiết Lead CRM (`/crm/leads/{id}`, chỉ xem)                | `GET /api/crm/leads/{id}`                             | `CrmLead.Read`                                                           | bấm thẻ không điều hướng; route báo thiếu quyền            |
 | Danh sách Lead CRUD (`/leads`)                                | `GET /api/crm/leads`                                  | `CrmLead.ReadAll`                                                        | ẩn tab Lead trong Cấu hình                                 |
 | Chi tiết Lead CRUD (`/leads/{id}`)                            | `GET /api/crm/leads/{id}`                             | `CrmLead.Read`                                                           | route báo thiếu quyền                                      |
 | **Tạo / Sửa / Xoá Lead** (chỉ `/leads`)                       | `POST` / `PUT` / `DELETE /api/crm/leads…`             | `CrmLead.Create` / `Update` / `Delete`                                   | ẩn nút tương ứng                                           |
 | **Chuyển sang Cơ hội** (cả CRM & Cấu hình)                    | `POST /api/crm/leads/{id}/convert`                    | `CrmLead.Convert`                                                        | ẩn nút Chuyển sang Cơ hội                                  |
 | Pipeline CRM (`/crm/opportunities`, chỉ xem)                  | `GET /api/crm/opportunities/pipeline`                 | `CrmOpportunity.ReadAll`                                                 | ẩn tab Cơ hội & Pipeline                                   |
-| Chi tiết Cơ hội CRM (`/crm/opportunities/{id}`, chỉ xem)      | `GET /api/crm/opportunities/{id}`                     | `CrmOpportunity.Read`                                                    | ẩn nút Mở chi tiết                                         |
+| Chi tiết Cơ hội CRM (`/crm/opportunities/{id}`, chỉ xem)      | `GET /api/crm/opportunities/{id}`                     | `CrmOpportunity.Read`                                                    | bấm thẻ không điều hướng; route báo thiếu quyền            |
 | Pipeline CRUD (`/opportunities`)                              | `GET /api/crm/opportunities/pipeline`                 | `CrmOpportunity.ReadAll`                                                 | ẩn tab Cơ hội trong Cấu hình                               |
 | Chi tiết Cơ hội CRUD (`/opportunities/{id}`)                  | `GET /api/crm/opportunities/{id}`                     | `CrmOpportunity.Read`                                                    | route báo thiếu quyền                                      |
 | **Tạo / Sửa / Xoá / kéo giai đoạn** (chỉ `/opportunities`)    | `POST` / `PUT` / `DELETE` / `PATCH /stage`            | `CrmOpportunity.Create` / `Update` / `Delete`                            | ẩn nút; tắt kéo thả trên CRM view                          |
@@ -184,7 +183,7 @@ Menu sidebar **Đối tác & Khách hàng** (chỉ xem): Tổng quan (`/crm`), L
 | Đối tác CRUD (`/partners`)                                    | `GET /partners`                                       | `Partner.ReadAll`                                                        | ẩn tab Đối tác trong Cấu hình                              |
 | **Tạo / Sửa / Xoá Đối tác** (chỉ `/partners`)                 | `POST` / `PUT` / `DELETE /partners…`                  | `Partner.Create` / `Update` / `Delete`                                   | ẩn nút tương ứng                                           |
 | Danh mục Khách hàng (`/crm/customers`)                        | `GET /api/crm/customers/portfolio`                    | `CrmCustomer.ReadAll`                                                    | ẩn tab Khách hàng; route báo thiếu quyền                   |
-| Hồ sơ Khách hàng 360 (`/crm/customers/{id}`)                  | `GET /api/crm/customers/{id}/360`                     | `CrmCustomer.Read`                                                       | ẩn nút Mở chi tiết trong sheet; route báo thiếu quyền      |
+| Hồ sơ Khách hàng 360 (`/crm/customers/{id}`)                  | `GET /api/crm/customers/{id}/360`                     | `CrmCustomer.Read`                                                       | bấm thẻ không điều hướng; route báo thiếu quyền            |
 | **Tạo Cross-sell / Upsell** từ Customer 360                   | `POST /api/crm/customers/{id}/cross-sell`             | `CrmOpportunity.Create`                                                  | ẩn nút Tạo Cross-sell / Upsell                             |
 | Bộ lọc & dropdown chéo (Lĩnh vực / Nhân sự / Đối tác / Dự án) | `GET /industries`, `/users`, `/partners`, `/projects` | `Industry.ReadAll`, `User.ReadAll`, `Partner.ReadAll`, `Project.ReadAll` | không gọi API thiếu quyền; ẩn bộ lọc / giữ option mặc định |
 

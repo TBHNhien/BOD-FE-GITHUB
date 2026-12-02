@@ -4,7 +4,6 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AppButton, EmptyState } from "@/shared/components";
 import type {
-  ProductAiTrendPoint,
   ProductAnalyticsItem,
   ProductTopAiTaskItem,
 } from "../../types/product-analytics.type";
@@ -14,11 +13,9 @@ import {
   type AnalyticsMetricMode,
 } from "../../utils/product-analytics.utils";
 import { ProductAnalyticsCard } from "./ProductAnalyticsCard";
-import { ProductPreviewSheet } from "./ProductPreviewSheet";
 
 interface ProductComparisonChartProps {
   products: readonly ProductAnalyticsItem[];
-  trend: readonly ProductAiTrendPoint[];
   topAiTasks: readonly ProductTopAiTaskItem[];
   periodLabel: string;
   canReadDetail: boolean;
@@ -28,7 +25,6 @@ interface ProductComparisonChartProps {
 
 export const ProductComparisonChart = ({
   products,
-  trend,
   topAiTasks,
   periodLabel,
   canReadDetail,
@@ -37,14 +33,12 @@ export const ProductComparisonChart = ({
 }: ProductComparisonChartProps) => {
   const t = useTranslations("products.analytics.matrix");
   const [mode, setMode] = useState<AnalyticsMetricMode>("revenue");
-  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const hasUsdCost = products.some((item) => item.aiCostUsd > 0);
   const sortedProducts = [...products].sort(
     (a, b) =>
       getAnalyticsMetricValue(b, mode, hasUsdCost) - getAnalyticsMetricValue(a, mode, hasUsdCost),
   );
-  const selectedItem = products.find((item) => item.id === selectedId) ?? null;
 
   const topTaskByProduct = useMemo(() => {
     const map = new Map<number, ProductTopAiTaskItem>();
@@ -54,8 +48,9 @@ export const ProductComparisonChart = ({
     return map;
   }, [topAiTasks]);
 
-  const handleSheetOpenChange = (open: boolean) => {
-    if (!open) setSelectedId(null);
+  const handleSelect = (id: number) => {
+    if (!canReadDetail) return;
+    onSelectProduct(id);
   };
 
   return (
@@ -103,20 +98,11 @@ export const ProductComparisonChart = ({
               rank={index + 1}
               topTask={topTaskByProduct.get(item.id)}
               canReadDetail={canReadDetail}
-              onSelect={setSelectedId}
+              onSelect={handleSelect}
             />
           ))}
         </div>
       )}
-
-      <ProductPreviewSheet
-        item={selectedItem}
-        trend={trend}
-        periodLabel={periodLabel}
-        canReadDetail={canReadDetail}
-        onOpenChange={handleSheetOpenChange}
-        onOpenDetail={onSelectProduct}
-      />
     </section>
   );
 };

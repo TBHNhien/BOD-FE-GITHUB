@@ -25,7 +25,6 @@ interface ProjectCardListProps {
   items: ProjectListItem[];
   canUpdate: boolean;
   canDelete: boolean;
-  onPreview: (project: ProjectListItem) => void;
   onOpenDetail: (project: ProjectListItem) => void;
   onDelete: (project: ProjectListItem) => void;
 }
@@ -41,7 +40,6 @@ export const ProjectCardList = ({
   items,
   canUpdate,
   canDelete,
-  onPreview,
   onOpenDetail,
   onDelete,
 }: ProjectCardListProps) => {
@@ -64,11 +62,11 @@ export const ProjectCardList = ({
             key={project.id}
             role="button"
             tabIndex={0}
-            onClick={() => onPreview(project)}
+            onClick={() => onOpenDetail(project)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                onPreview(project);
+                onOpenDetail(project);
               }
             }}
             className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex cursor-pointer flex-col gap-4 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"

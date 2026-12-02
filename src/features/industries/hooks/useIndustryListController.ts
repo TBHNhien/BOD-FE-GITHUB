@@ -27,7 +27,6 @@ export const useIndustryListController = () => {
   const { params, setParams, activeFilterCount } = useIndustrySearchParams();
 
   const [drawer, setDrawer] = useState<IndustryDrawerState>({ open: false, record: null });
-  const [previewRecord, setPreviewRecord] = useState<IndustryRecord | null>(null);
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
 
@@ -51,8 +50,6 @@ export const useIndustryListController = () => {
     (open: boolean) => setDrawer((prev) => ({ ...prev, open })),
     [],
   );
-  const openPreview = useCallback((record: IndustryRecord) => setPreviewRecord(record), []);
-  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   /** PUT thay toàn bộ — gửi lại đủ mã/tên/mô tả hiện có, chỉ đổi `isActive`. */
   const toggleActive = useCallback(
@@ -123,11 +120,9 @@ export const useIndustryListController = () => {
     items: query.data?.items ?? [],
     rowActions,
     statusLabel,
-    previewRecord,
-    openPreview,
-    closePreview,
     drawer,
     openCreate,
+    openEdit,
     setDrawerOpen,
     isFilterDrawerOpen,
     setFilterDrawerOpen,

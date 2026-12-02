@@ -116,7 +116,6 @@ export const PartnerListView = ({ mode = "view" }: { mode?: PartnerListMode }) =
           items={items}
           canUpdate={allowUpdate}
           canDelete={allowDelete}
-          onPreview={openDetail}
           onOpenDetail={openDetail}
           onDelete={handleRequestDelete}
         />
