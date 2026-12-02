@@ -56,9 +56,10 @@ export const HrDonutCard = ({
 
   return (
     <SectionCard mock title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
-      <div className="@container">
-        <div className="flex flex-col items-center gap-5 @min-[24rem]:flex-row">
+      <div className="flex items-center gap-4">
+        <div className="w-1/2 max-w-44 min-w-24 shrink">
           <DonutChart
+            fluid
             size={170}
             thickness={32}
             showPercent
@@ -78,37 +79,37 @@ export const HrDonutCard = ({
               </>
             }
           />
-          <ul
-            className={
-              detail === "count" ? "w-full min-w-0 flex-1 space-y-2" : "min-w-0 flex-1 space-y-3"
-            }
-          >
-            {shown.map((row, i) => (
-              <li key={row.code} className="flex items-start gap-2 text-xs">
-                <span
-                  className="mt-0.5 size-2.5 shrink-0 rounded-xs"
-                  style={{ backgroundColor: colorOf(i) }}
-                />
-                {detail === "count" ? (
-                  <span className="text-foreground min-w-0 leading-snug">
-                    {row.label}{" "}
-                    <span className="font-semibold tabular-nums">
-                      ({formatNumber(row.headcount)})
-                    </span>
-                  </span>
-                ) : (
-                  <span className="min-w-0 leading-snug">
-                    <span className="text-foreground block">{row.label}</span>
-                    <span className="text-foreground block font-semibold tabular-nums">
-                      {formatNumber(row.headcount)} (
-                      {total > 0 ? formatDecimal((row.headcount / total) * 100) : "0,0"}%)
-                    </span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul
+          className={
+            detail === "count" ? "w-full min-w-0 flex-1 space-y-2" : "min-w-0 flex-1 space-y-3"
+          }
+        >
+          {shown.map((row, i) => (
+            <li key={row.code} className="flex items-start gap-2 text-xs">
+              <span
+                className="mt-0.5 size-2.5 shrink-0 rounded-xs"
+                style={{ backgroundColor: colorOf(i) }}
+              />
+              {detail === "count" ? (
+                <span className="text-foreground min-w-0 leading-snug">
+                  {row.label}{" "}
+                  <span className="font-semibold tabular-nums">
+                    ({formatNumber(row.headcount)})
+                  </span>
+                </span>
+              ) : (
+                <span className="min-w-0 leading-snug">
+                  <span className="text-foreground block">{row.label}</span>
+                  <span className="text-foreground block font-semibold tabular-nums">
+                    {formatNumber(row.headcount)} (
+                    {total > 0 ? formatDecimal((row.headcount / total) * 100) : "0,0"}%)
+                  </span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </SectionCard>
   );

@@ -100,13 +100,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
     matchPrefixes: [PATHS.PROJECT_BASE.ROOT],
   },
   {
-    key: "products",
-    href: PATHS.PRODUCTS.ROOT,
-    labelKey: "products",
-    iconName: "box",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
-  },
-  {
     key: "saas",
     href: PATHS.SAAS.ROOT,
     labelKey: "saas",
