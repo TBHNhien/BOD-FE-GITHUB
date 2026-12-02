@@ -36,7 +36,7 @@ export const GeneralMixDonutCard = ({
   return (
     <SectionCard mock titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-5 @min-[26rem]:flex-row">
+        <div className="flex flex-col items-center gap-5 @min-[34rem]:flex-row">
           <DonutChart
             size={160}
             thickness={32}

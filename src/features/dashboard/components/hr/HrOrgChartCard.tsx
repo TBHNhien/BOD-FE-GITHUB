@@ -54,7 +54,7 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
       className={className}
     >
       <div className="overflow-x-auto pb-1">
-        <div className="mx-auto flex min-w-150 flex-col items-center">
+        <div className="mx-auto flex min-w-120 flex-col items-center">
           <span className="border-warning/90 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
             <UserCog aria-hidden className="text-success size-4" />
             {t("orgChart.bod")}
@@ -71,13 +71,13 @@ export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) 
 
           <div className="w-full">
             <div className="border-success/60 mx-[8.33%] border-t" aria-hidden />
-            <div className="grid grid-cols-6 gap-3">
+            <div className="grid grid-cols-6 gap-2 2xl:gap-3">
               {departments.map((dept) => {
                 const Icon = DEPT_ICONS[dept.code];
                 return (
                   <div key={dept.code} className="flex flex-col items-center">
                     <DownLink stem="h-2" />
-                    <div className="border-success/50 bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl border px-2 py-2.5 text-center">
+                    <div className="border-success/50 bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl border px-1.5 py-2.5 text-center 2xl:px-2">
                       <Icon className="text-success size-5" />
                       <span className="text-muted-foreground text-xs leading-snug font-semibold">
                         {tDept(dept.code)}

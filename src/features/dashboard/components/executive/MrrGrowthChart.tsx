@@ -60,7 +60,7 @@ export const MrrGrowthChart = ({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
       aria-label={ariaLabel}
-      className="h-auto w-full"
+      className="mx-auto h-auto w-full max-w-2xl"
     >
       {TICKS.map((i) => {
         const ratio = i / (TICKS.length - 1);

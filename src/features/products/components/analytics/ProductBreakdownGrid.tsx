@@ -94,7 +94,7 @@ export const ProductBreakdownGrid = ({
   const maxTaskTokens = Math.max(1, ...topAiTasks.map((item) => item.totalTokens));
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
       <section className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
         <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
           {t("industryTitle")}
@@ -247,7 +247,7 @@ export const ProductBreakdownGrid = ({
         )}
       </section>
 
-      <section className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
+      <section className="border-border bg-card rounded-2xl border p-5 shadow-2xs lg:col-span-2 xl:col-span-1">
         <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
           {t("tasksTitle")}
         </h3>

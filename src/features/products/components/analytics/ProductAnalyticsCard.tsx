@@ -164,7 +164,7 @@ export const ProductAnalyticsCard = ({
         tabIndex={0}
         onClick={() => onSelect(item.id)}
         onKeyDown={handleKeyDown}
-        className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring flex h-full cursor-pointer flex-col gap-4 rounded-2xl border p-5 shadow-2xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring @container flex h-full cursor-pointer flex-col gap-4 rounded-2xl border p-5 shadow-2xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <header className="space-y-2">
           <div className="flex items-center justify-between gap-3">
@@ -256,7 +256,7 @@ export const ProductAnalyticsCard = ({
           </p>
         )}
 
-        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-2.5 @min-[26rem]:grid-cols-4">
           <StatCell
             label={t("modes.tokens")}
             value={formatCompactTokens(item.totalTokens)}

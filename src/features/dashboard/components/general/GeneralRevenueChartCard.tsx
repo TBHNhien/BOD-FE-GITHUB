@@ -52,12 +52,17 @@ export const GeneralRevenueChartCard = ({
   ];
 
   return (
-    <SectionCard mock titleIcon={Banknote} title={t("title")} className={className}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("title")} className="h-auto w-full">
-        <text x={0} y={12} className="fill-muted-foreground text-[10px]">
+    <SectionCard mock stretch titleIcon={Banknote} title={t("title")} className={className}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={t("title")}
+        className="mx-auto h-auto w-full max-w-2xl"
+      >
+        <text x={0} y={14} className="fill-foreground text-xs font-semibold">
           {t("unit")}
         </text>
-        <text x={W} y={12} textAnchor="end" className="fill-muted-foreground text-[10px]">
+        <text x={W} y={14} textAnchor="end" className="fill-foreground text-xs font-semibold">
           {t("unitCumulative")}
         </text>
         {TICKS.map((i) => {
@@ -74,16 +79,16 @@ export const GeneralRevenueChartCard = ({
               />
               <text
                 x={PAD.left - 6}
-                y={yAt(ratio) + 3}
+                y={yAt(ratio) + 4}
                 textAnchor="end"
-                className="fill-muted-foreground text-[10px] tabular-nums"
+                className="fill-muted-foreground text-xs tabular-nums"
               >
                 {Math.round(leftMax * ratio * 100) / 100}
               </text>
               <text
                 x={W - PAD.right + 6}
-                y={yAt(ratio) + 3}
-                className="fill-muted-foreground text-[10px] tabular-nums"
+                y={yAt(ratio) + 4}
+                className="fill-muted-foreground text-xs tabular-nums"
               >
                 {Math.round(rightMax * ratio)}
               </text>
@@ -118,7 +123,7 @@ export const GeneralRevenueChartCard = ({
                 x={cx(i)}
                 y={H - 8}
                 textAnchor="middle"
-                className="fill-muted-foreground text-[10px]"
+                className="fill-muted-foreground text-xs"
               >
                 {label}
               </text>
@@ -148,28 +153,30 @@ export const GeneralRevenueChartCard = ({
         ))}
       </svg>
 
-      <ul className="text-muted-foreground mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-medium">
-        {legend.map((item) => (
-          <li key={item.label} className="inline-flex items-center gap-1.5">
-            {item.line ? (
-              <span className="relative inline-flex h-2.5 w-5 items-center" aria-hidden>
-                <span className="h-0.5 w-full" style={{ backgroundColor: item.color }} />
+      <div className="mt-3 overflow-x-auto">
+        <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-4 text-xs font-medium whitespace-nowrap">
+          {legend.map((item) => (
+            <li key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
+              {item.line ? (
+                <span className="relative inline-flex h-2.5 w-5 items-center" aria-hidden>
+                  <span className="h-0.5 w-full" style={{ backgroundColor: item.color }} />
+                  <span
+                    className="bg-card absolute left-1/2 size-2.5 -translate-x-1/2 rounded-full border-2"
+                    style={{ borderColor: item.color }}
+                  />
+                </span>
+              ) : (
                 <span
-                  className="bg-card absolute left-1/2 size-2.5 -translate-x-1/2 rounded-full border-2"
-                  style={{ borderColor: item.color }}
+                  className="size-2.5 rounded-xs"
+                  style={{ background: item.color }}
+                  aria-hidden
                 />
-              </span>
-            ) : (
-              <span
-                className="size-2.5 rounded-xs"
-                style={{ background: item.color }}
-                aria-hidden
-              />
-            )}
-            {item.label}
-          </li>
-        ))}
-      </ul>
+              )}
+              {item.label}
+            </li>
+          ))}
+        </ul>
+      </div>
     </SectionCard>
   );
 };

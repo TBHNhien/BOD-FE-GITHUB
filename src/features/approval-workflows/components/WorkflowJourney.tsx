@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import {
   BadgeCheck,
   CalendarDays,
@@ -16,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { STEP_KEYS } from "../constants/workflow.constants";
@@ -44,25 +44,14 @@ const APPROVAL_ICON: Record<ContractApproval, { icon: LucideIcon; tone: string }
 const shortDate = (iso: string) =>
   iso ? new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" }) : "";
 
-const Fact = ({
-  icon: Icon,
-  value,
-  tone,
-}: {
-  icon: LucideIcon;
-  value: ReactNode;
-  tone?: string;
-}) => (
+const Fact = ({ icon: Icon, value, tone }: { icon: LucideIcon; value: string; tone?: string }) => (
   <li className="flex items-center gap-1.5">
     <Icon className={cn("size-3.5 shrink-0", tone ?? "text-muted-foreground")} />
-    <span
-      className={cn(
-        "min-w-0 truncate",
-        value ? "text-foreground font-medium" : "text-muted-foreground",
-      )}
-    >
-      {value || "—"}
-    </span>
+    <TruncatedText
+      text={value || "—"}
+      lines={1}
+      className={cn("min-w-0", value ? "text-foreground font-medium" : "text-muted-foreground")}
+    />
   </li>
 );
 

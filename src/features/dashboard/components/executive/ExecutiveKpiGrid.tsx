@@ -29,7 +29,7 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
   const marginSign = profitMargin.exceedTargetPoints >= 0 ? "+" : "−";
 
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       <KpiTile
         tone="success"
         label={t("revenue")}

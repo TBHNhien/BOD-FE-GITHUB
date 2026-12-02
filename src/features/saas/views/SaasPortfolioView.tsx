@@ -21,12 +21,12 @@ import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
+  AppSearchInput,
   DataCardSkeleton,
   DonutChart,
   EmptyState,
   ErrorState,
   FilterPillSelect,
-  FilterToolbar,
   Page,
   SectionCard,
   Tabs,
@@ -172,8 +172,6 @@ export const SaasPortfolioView = () => {
     Math.round(v * scaleFactor),
   );
 
-  const activeFilterCount = (group !== "all" ? 1 : 0) + (tier !== "all" ? 1 : 0);
-
   return (
     <Page
       title={t("title")}
@@ -200,8 +198,8 @@ export const SaasPortfolioView = () => {
       }
     >
       <div className="space-y-7">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="border-border bg-card flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-2xl border p-3">
+          <div className="flex items-center gap-2.5">
             <span className="text-muted-foreground text-xs font-semibold">{t("statusLabel")}</span>
             <Tabs value={status} onValueChange={handleStatusChange}>
               <TabsList>
@@ -213,35 +211,32 @@ export const SaasPortfolioView = () => {
               </TabsList>
             </Tabs>
           </div>
-
-          <FilterToolbar
-            searchValue={q}
-            searchPlaceholder={t("searchPlaceholder")}
-            onSearchChange={(value) => void setQ(value || null)}
-            inlineFilters={
-              <div className="flex flex-wrap items-center gap-2">
-                <FilterPillSelect
-                  compact
-                  icon={Building2}
-                  label={t("groupFilter")}
-                  value={group}
-                  onChange={(value) => void setGroup(value === "all" ? null : value)}
-                  options={groupOptions}
-                />
-                <FilterPillSelect
-                  compact
-                  icon={Users}
-                  label={t("tierFilter")}
-                  value={tier}
-                  onChange={handleTierChange}
-                  options={CUSTOMER_TIERS.map((value) => ({
-                    value,
-                    label: t(`tier.${value}`),
-                  }))}
-                />
-              </div>
-            }
-            activeFilterCount={activeFilterCount}
+          <div className="flex flex-wrap items-center gap-2">
+            <FilterPillSelect
+              compact
+              icon={Building2}
+              label={t("groupFilter")}
+              value={group}
+              onChange={(value) => void setGroup(value === "all" ? null : value)}
+              options={groupOptions}
+            />
+            <FilterPillSelect
+              compact
+              icon={Users}
+              label={t("tierFilter")}
+              value={tier}
+              onChange={handleTierChange}
+              options={CUSTOMER_TIERS.map((value) => ({
+                value,
+                label: t(`tier.${value}`),
+              }))}
+            />
+          </div>
+          <AppSearchInput
+            value={q}
+            placeholder={t("searchPlaceholder")}
+            onDebouncedValueChange={(value) => void setQ(value || null)}
+            className="w-full sm:ml-auto sm:w-64"
           />
         </div>
 
@@ -255,7 +250,7 @@ export const SaasPortfolioView = () => {
           <div className="space-y-7">
             <section
               aria-label={t("kpi.label")}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-6"
             >
               <SaasKpiCard
                 label={t("kpi.products")}
@@ -305,56 +300,63 @@ export const SaasPortfolioView = () => {
               />
             </section>
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
               <SaasRevenueGrowthCard
                 labels={MONTH_LABELS}
                 revenueValues={scaledMonthlyRevenue}
                 growthValues={data!.monthlyGrowthPercent}
+                className="lg:col-span-2 xl:col-span-1"
               />
 
-              <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} mock>
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={revenueSegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("chart.productMixTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("chart.revenueLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={revenueSegments} />
+              <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} mock stretch>
+                <div className="my-auto flex items-center justify-center gap-4">
+                  <div className="w-3/5 max-w-60 min-w-28 shrink">
+                    <DonutChart
+                      fluid
+                      segments={revenueSegments}
+                      size={240}
+                      thickness={44}
+                      showPercent
+                      ariaLabel={t("chart.productMixTitle")}
+                      center={
+                        <>
+                          <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                            {t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
+                          </span>
+                          <span className="text-muted-foreground text-xs">
+                            {t("chart.revenueLabel")}
+                          </span>
+                        </>
+                      }
+                    />
+                  </div>
+                  <SaasDonutLegend segments={revenueSegments} labelsOnly />
                 </div>
               </SectionCard>
 
-              <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock>
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={customerSegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("chart.customerMixTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {formatNumber(totalCustomers)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("chart.customerLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={customerSegments} />
+              <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock stretch>
+                <div className="my-auto flex items-center justify-center gap-4">
+                  <div className="w-3/5 max-w-60 min-w-28 shrink">
+                    <DonutChart
+                      fluid
+                      segments={customerSegments}
+                      size={240}
+                      thickness={44}
+                      showPercent
+                      ariaLabel={t("chart.customerMixTitle")}
+                      center={
+                        <>
+                          <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                            {formatNumber(totalCustomers)}
+                          </span>
+                          <span className="text-muted-foreground text-xs">
+                            {t("chart.customerLabel")}
+                          </span>
+                        </>
+                      }
+                    />
+                  </div>
+                  <SaasDonutLegend segments={customerSegments} labelsOnly />
                 </div>
               </SectionCard>
             </div>
@@ -385,7 +387,7 @@ export const SaasPortfolioView = () => {
               headerTint="success"
               mock
             >
-              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <div className="border-success/50 from-success/12 via-success/4 flex items-start gap-3.5 rounded-2xl border bg-linear-to-t to-transparent px-5 py-4">
                   <span className="text-success flex size-10 shrink-0 items-center justify-center">
                     <Users className="size-8" aria-hidden />

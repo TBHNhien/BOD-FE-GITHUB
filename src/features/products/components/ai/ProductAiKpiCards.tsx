@@ -41,7 +41,7 @@ export const ProductAiKpiCards = ({ kpis, isLoading }: ProductAiKpiCardsProps) =
 
   if (isLoading || !kpis) {
     return (
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
           <Skeleton key={index} className="h-[124px] rounded-2xl" />
         ))}
@@ -54,7 +54,7 @@ export const ProductAiKpiCards = ({ kpis, isLoading }: ProductAiKpiCardsProps) =
   const hasCost = kpis.totalCost > 0 || kpis.costsByCurrency.some((item) => item.totalCost > 0);
 
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
       <KpiTile label={t("activeModels")} value={String(kpis.activeModels)}>
         <p className="text-muted-foreground mt-1 text-xs tabular-nums">
           {t("activeOf", { active: kpis.activeModels, total: kpis.totalModels })}

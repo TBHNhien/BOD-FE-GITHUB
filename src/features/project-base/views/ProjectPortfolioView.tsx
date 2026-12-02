@@ -265,10 +265,10 @@ export const ProjectPortfolioView = () => {
             </SectionCard>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,3.4fr)_minmax(0,4.8fr)_minmax(0,3.8fr)] 2xl:grid-cols-12">
             <SectionCard
               mock
-              className="lg:col-span-3"
+              className="lg:col-span-1 2xl:col-span-3"
               title={t("portfolio.financeCard.title")}
               titleIcon={Coins}
             >
@@ -299,7 +299,7 @@ export const ProjectPortfolioView = () => {
 
             <SectionCard
               mock
-              className="lg:col-span-5"
+              className="lg:order-last lg:col-span-2 xl:order-none xl:col-span-1 2xl:col-span-5"
               title={t("portfolio.pnlCard.title")}
               titleIcon={ChartColumnIncreasing}
               subtitle={t("chartUnit")}
@@ -330,7 +330,7 @@ export const ProjectPortfolioView = () => {
                   },
                 ]}
               />
-              <p className="text-muted-foreground mt-1 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs">
+              <p className="text-muted-foreground mt-1 flex flex-nowrap justify-center gap-x-5 overflow-x-auto text-xs whitespace-nowrap">
                 {(
                   [
                     ["revenue", "var(--chart-1)"],
@@ -338,7 +338,7 @@ export const ProjectPortfolioView = () => {
                     ["profit", "var(--chart-4)"],
                   ] as const
                 ).map(([key, color]) => (
-                  <span key={key} className="inline-flex items-center gap-1.5">
+                  <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
                     <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
                     {t(`portfolio.pnlCard.${key}`)}
                   </span>
@@ -347,7 +347,7 @@ export const ProjectPortfolioView = () => {
             </SectionCard>
 
             <LegendDonutCard
-              className="lg:col-span-4"
+              className="lg:col-span-1 2xl:col-span-4"
               title={t("portfolio.statusCard.title")}
               titleIcon={Activity}
               ariaLabel={t("portfolio.statusCard.aria")}

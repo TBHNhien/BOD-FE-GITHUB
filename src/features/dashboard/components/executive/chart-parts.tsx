@@ -31,9 +31,9 @@ interface LineLegendProps {
 
 /** Chú giải đường/cột dưới biểu đồ ComboChart. */
 export const SeriesLegend = ({ items }: LineLegendProps) => (
-  <ul className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
+  <ul className="text-muted-foreground flex flex-nowrap items-center gap-x-4 overflow-x-auto text-xs font-medium whitespace-nowrap">
     {items.map((item) => (
-      <li key={item.label} className="inline-flex items-center gap-1.5">
+      <li key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
         <span
           className={item.shape === "dot" ? "size-2.5 rounded-full" : "size-2.5 rounded-xs"}
           style={{ background: item.color }}

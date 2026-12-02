@@ -73,7 +73,7 @@ export const SaasRevenueGrowthCard = ({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={t("revenueTitle")}
-        className="h-auto w-full"
+        className="mx-auto h-auto w-full max-w-lg xl:max-w-none"
       >
         {revTicks.map((tick, idx) => {
           const lineY = yRev(tick);
@@ -177,26 +177,28 @@ export const SaasRevenueGrowthCard = ({
         )}
       </svg>
 
-      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-center gap-x-5 overflow-x-auto text-xs font-medium whitespace-nowrap">
-        <li className="inline-flex items-center gap-1.5">
-          <span
-            className="size-2.5 rounded-xs"
-            style={{ backgroundColor: COLORS.revenue }}
-            aria-hidden
-          />
-          {t("revenueSeries")}
-        </li>
-        <li className="inline-flex items-center gap-1.5">
-          <span className="relative inline-flex h-2.5 w-5 items-center" aria-hidden>
-            <span className="h-0.5 w-full" style={{ backgroundColor: COLORS.growth }} />
+      <div className="mt-3 overflow-x-auto">
+        <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-5 text-xs font-medium whitespace-nowrap">
+          <li className="inline-flex shrink-0 items-center gap-1.5">
             <span
-              className="border-card absolute left-1/2 size-2 -translate-x-1/2 rounded-full border"
-              style={{ backgroundColor: COLORS.growth }}
+              className="size-2.5 rounded-xs"
+              style={{ backgroundColor: COLORS.revenue }}
+              aria-hidden
             />
-          </span>
-          {t("growthSeries")}
-        </li>
-      </ul>
+            {t("revenueSeries")}
+          </li>
+          <li className="inline-flex shrink-0 items-center gap-1.5">
+            <span className="relative inline-flex h-2.5 w-5 items-center" aria-hidden>
+              <span className="h-0.5 w-full" style={{ backgroundColor: COLORS.growth }} />
+              <span
+                className="border-card absolute left-1/2 size-2 -translate-x-1/2 rounded-full border"
+                style={{ backgroundColor: COLORS.growth }}
+              />
+            </span>
+            {t("growthSeries")}
+          </li>
+        </ul>
+      </div>
     </SectionCard>
   );
 };

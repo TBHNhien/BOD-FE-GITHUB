@@ -146,13 +146,13 @@ const KeyValueList = ({ rows }: { rows: readonly KeyValueRow[] }) => (
         <div
           key={row.label}
           className={cn(
-            "flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0",
-            row.highlight && "bg-success-soft/60 -mx-2 rounded-lg px-2 py-2!",
+            "flex items-baseline justify-between gap-2 py-2.5 first:pt-0 last:pb-0",
+            row.highlight && "bg-success-soft/60 -mx-2 items-center rounded-lg px-2 py-2!",
           )}
         >
           <dt
             className={cn(
-              "inline-flex min-w-0 items-center gap-2",
+              "inline-flex min-w-0 flex-1 items-center gap-2",
               row.highlight ? "text-success font-bold" : "text-muted-foreground",
             )}
           >
@@ -163,7 +163,7 @@ const KeyValueList = ({ rows }: { rows: readonly KeyValueRow[] }) => (
           </dt>
           <dd
             className={cn(
-              "shrink-0 text-right tabular-nums",
+              "max-w-1/2 min-w-0 text-right wrap-break-word tabular-nums",
               row.highlight ? "text-success font-bold" : "text-foreground font-semibold",
             )}
           >
@@ -282,24 +282,26 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         }}
         options={products.map((item) => ({ value: item.id, label: item.name }))}
       />
-      <AppButton
-        variant="outline"
-        size="icon"
-        aria-label={t("detail.prev")}
-        disabled={!prevProduct}
-        onClick={() => prevProduct && router.push(PATHS.SAAS.DETAIL(prevProduct.id))}
-      >
-        <ChevronLeft className="size-4" />
-      </AppButton>
-      <AppButton
-        variant="outline"
-        size="icon"
-        aria-label={t("detail.next")}
-        disabled={!nextProduct}
-        onClick={() => nextProduct && router.push(PATHS.SAAS.DETAIL(nextProduct.id))}
-      >
-        <ChevronRight className="size-4" />
-      </AppButton>
+      <div className="inline-flex items-center gap-2">
+        <AppButton
+          variant="outline"
+          size="icon"
+          aria-label={t("detail.prev")}
+          disabled={!prevProduct}
+          onClick={() => prevProduct && router.push(PATHS.SAAS.DETAIL(prevProduct.id))}
+        >
+          <ChevronLeft className="size-4" />
+        </AppButton>
+        <AppButton
+          variant="outline"
+          size="icon"
+          aria-label={t("detail.next")}
+          disabled={!nextProduct}
+          onClick={() => nextProduct && router.push(PATHS.SAAS.DETAIL(nextProduct.id))}
+        >
+          <ChevronRight className="size-4" />
+        </AppButton>
+      </div>
     </div>
   ) : undefined;
 
@@ -333,7 +335,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
           <section
             aria-label={t("detail.kpiFinancialLabel")}
-            className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-8"
+            className="grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-8"
           >
             <SaasKpiCard
               compact
@@ -410,11 +412,11 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList>
+          <TabsList className="md:h-auto md:flex-wrap md:py-1 xl:h-9 xl:flex-nowrap xl:py-[3px]">
             {DETAIL_TABS.map((tab) => {
               const TabIcon = TAB_ICONS[tab];
               return (
-                <TabsTrigger key={tab} value={tab} className="gap-1.5 px-3">
+                <TabsTrigger key={tab} value={tab} className="gap-1.5 px-2.5 2xl:px-3">
                   <TabIcon className="size-3.5 shrink-0" aria-hidden />
                   {t(`detail.tabs.${tab}`)}
                 </TabsTrigger>
@@ -423,38 +425,42 @@ export const SaasDetailView = ({ id }: { id: string }) => {
           </TabsList>
 
           <TabsContent value="overview" className="mt-6 space-y-6">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
               <SectionCard
                 title={t("detail.product360")}
                 titleIcon={Layers}
                 className="h-full"
                 mock
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
-                  <div className="bg-success-soft/45 border-success/40 flex shrink-0 flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center sm:w-32">
-                    <SaasProductIcon productId={product.id} className="text-success size-9" />
-                    <p className="text-foreground text-xs leading-snug font-bold">{product.name}</p>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <KeyValueList
-                      rows={[
-                        { label: t("detail.fields.group"), value: product.group },
-                        { label: t("detail.fields.pricingModel"), value: product.pricingModel },
-                        {
-                          label: t("detail.fields.currentVersion"),
-                          value: `${product.version} (${product.versionDate})`,
-                        },
-                        {
-                          label: t("detail.fields.status"),
-                          value: (
-                            <StatusBadge tone={STATUS_TONE[product.status]}>
-                              {t(`status.${product.status}`)}
-                            </StatusBadge>
-                          ),
-                        },
-                        { label: t("detail.fields.roadmap"), value: product.roadmap },
-                      ]}
-                    />
+                <div className="@container">
+                  <div className="flex flex-col gap-4 @min-[29rem]:flex-row @min-[29rem]:items-stretch">
+                    <div className="bg-success-soft/45 border-success/40 flex shrink-0 flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center @min-[29rem]:w-32">
+                      <SaasProductIcon productId={product.id} className="text-success size-9" />
+                      <p className="text-foreground text-xs leading-snug font-bold">
+                        {product.name}
+                      </p>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <KeyValueList
+                        rows={[
+                          { label: t("detail.fields.group"), value: product.group },
+                          { label: t("detail.fields.pricingModel"), value: product.pricingModel },
+                          {
+                            label: t("detail.fields.currentVersion"),
+                            value: `${product.version} (${product.versionDate})`,
+                          },
+                          {
+                            label: t("detail.fields.status"),
+                            value: (
+                              <StatusBadge tone={STATUS_TONE[product.status]}>
+                                {t(`status.${product.status}`)}
+                              </StatusBadge>
+                            ),
+                          },
+                          { label: t("detail.fields.roadmap"), value: product.roadmap },
+                        ]}
+                      />
+                    </div>
                   </div>
                 </div>
               </SectionCard>
@@ -465,7 +471,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 className="flex h-full flex-col"
                 mock
               >
-                <div className="flex flex-1 flex-col justify-between gap-4">
+                <div className="@container flex flex-1 flex-col justify-between gap-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-2.5">
                       <Building2 className="text-success mt-0.5 size-6 shrink-0" aria-hidden />
@@ -482,7 +488,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                     />
                   </div>
 
-                  <dl className="border-border/70 grid grid-cols-2 gap-3 border-y py-3 sm:grid-cols-4">
+                  <dl className="border-border/70 grid grid-cols-2 gap-3 border-y py-3 @min-[30rem]:grid-cols-4">
                     <div className="space-y-0.5">
                       <dt className="text-muted-foreground inline-flex items-center gap-1 text-xs">
                         <CircleDollarSign className="text-success size-3.5 shrink-0" aria-hidden />
@@ -537,7 +543,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               <SectionCard
                 title={t("detail.pnlTitle")}
                 titleIcon={CircleDollarSign}
-                className="h-full"
+                className="h-full lg:col-span-2 xl:col-span-1"
                 headerRight={
                   <FilterPillSelect
                     compact
@@ -552,7 +558,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 }
                 mock
               >
-                <div className="space-y-4">
+                <div className="@container space-y-4">
                   <KeyValueList
                     rows={[
                       {
@@ -578,7 +584,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                       },
                     ]}
                   />
-                  <div className="border-border/70 flex flex-col items-center gap-4 border-t pt-4 sm:flex-row">
+                  <div className="border-border/70 flex flex-col items-center gap-4 border-t pt-4 @min-[24rem]:flex-row">
                     <DonutChart
                       segments={pnlSegments}
                       size={160}
@@ -604,11 +610,11 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               </SectionCard>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
               <SectionCard
                 title={t("detail.revenueTitle")}
                 titleIcon={TrendingUp}
-                className="flex h-full flex-col"
+                className="flex h-full flex-col lg:col-span-2 xl:col-span-1"
                 mock
               >
                 <div className="flex flex-1 flex-col justify-between gap-4">

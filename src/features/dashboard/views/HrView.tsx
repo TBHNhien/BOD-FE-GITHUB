@@ -75,8 +75,8 @@ export const HrView = () => {
         <div className="space-y-5">
           <HrKpiStrip kpis={data!.kpis} />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.7fr_1fr_1.3fr_1.3fr]">
-            <HrTurnoverCard monthly={data!.monthly} className="md:col-span-2 xl:col-span-1" />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-[1.7fr_1fr_1.3fr_1.3fr]">
+            <HrTurnoverCard monthly={data!.monthly} className="md:col-span-2 lg:col-span-1" />
             <HrHiresLeaversCard data={data!.hiresLeavers} period={params.period} />
             <HrDonutCard
               titleIcon={ChartPie}
@@ -99,9 +99,9 @@ export const HrView = () => {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <HrOrgChartCard departments={data!.departments} className="lg:col-span-7" />
-            <HrHighlightsCard data={data!.highlights} className="lg:col-span-5" />
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <HrOrgChartCard departments={data!.departments} className="xl:col-span-7" />
+            <HrHighlightsCard data={data!.highlights} className="xl:col-span-5" />
           </div>
         </div>
       )}

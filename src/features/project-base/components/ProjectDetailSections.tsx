@@ -98,40 +98,47 @@ export const CustomerSection = ({ detail }: { detail: PbProjectDetail }) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-12">
       <SectionCard
         mock
-        className="lg:col-span-5"
+        className="lg:col-span-2 xl:col-span-4 2xl:col-span-5"
         title={t("customer.title", { name: detail.client })}
         titleIcon={Building2}
       >
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <div className="flex shrink-0 flex-col items-center gap-2 sm:w-28">
-            <span className="bg-brand-soft text-primary flex size-20 items-center justify-center rounded-2xl text-2xl font-extrabold">
-              {c.short}
-            </span>
-            {c.strategic && (
-              <StatusBadge tone="warning">
-                <Star aria-hidden className="size-3" />
-                {t("customer.strategic")}
-              </StatusBadge>
-            )}
+        <div className="@container">
+          <div className="flex flex-col gap-4 @min-[26rem]:flex-row">
+            <div className="flex shrink-0 flex-col items-center gap-2 @min-[26rem]:w-28">
+              <span className="bg-brand-soft text-primary flex size-20 items-center justify-center rounded-2xl text-2xl font-extrabold">
+                {c.short}
+              </span>
+              {c.strategic && (
+                <StatusBadge tone="warning">
+                  <Star aria-hidden className="size-3" />
+                  {t("customer.strategic")}
+                </StatusBadge>
+              )}
+            </div>
+            <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
+              {rows.map((row) => (
+                <li key={row.value} className="flex items-start gap-2">
+                  <row.icon aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+                  <span className="text-foreground min-w-0 leading-snug wrap-anywhere">
+                    {row.label && <span className="text-muted-foreground">{row.label}: </span>}
+                    {row.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
-            {rows.map((row) => (
-              <li key={row.value} className="flex items-start gap-2">
-                <row.icon aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                <span className="text-foreground min-w-0 leading-snug">
-                  {row.label && <span className="text-muted-foreground">{row.label}: </span>}
-                  {row.value}
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </SectionCard>
 
-      <SectionCard mock className="lg:col-span-3" title={t("relation.title")} titleIcon={Layers}>
+      <SectionCard
+        mock
+        className="lg:col-span-1 xl:col-span-4 2xl:col-span-3"
+        title={t("relation.title")}
+        titleIcon={Layers}
+      >
         <div className="grid grid-cols-2 gap-2">
           <Mini icon={Boxes} value={String(c.projectCount)} label={t("relation.projects")} />
           <Mini
@@ -150,7 +157,7 @@ export const CustomerSection = ({ detail }: { detail: PbProjectDetail }) => {
       </SectionCard>
 
       <LegendDonutCard
-        className="lg:col-span-4"
+        className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
         title={t("clientPortfolio.title", { name: detail.client })}
         titleIcon={ChartPie}
         ariaLabel={t("clientPortfolio.aria")}
@@ -184,10 +191,10 @@ export const ProjectTeamSection = ({ detail }: { detail: PbProjectDetail }) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
       <SectionCard
         mock
-        className="lg:col-span-5"
+        className="xl:col-span-5"
         title={t("p360.title", { name: detail.name })}
         titleIcon={Folder}
       >
@@ -216,7 +223,7 @@ export const ProjectTeamSection = ({ detail }: { detail: PbProjectDetail }) => {
         </dl>
       </SectionCard>
 
-      <div className="space-y-5 lg:col-span-7">
+      <div className="space-y-5 xl:col-span-7">
         <LegendDonutCard
           title={t("team.title", { count: totalPeople })}
           titleIcon={Users}
@@ -229,16 +236,18 @@ export const ProjectTeamSection = ({ detail }: { detail: PbProjectDetail }) => {
           center={<Center value={String(totalPeople)} label={t("team.center")} />}
         />
         <SectionCard mock title={t("workstream.title")} titleIcon={Boxes}>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-            {detail.workstreams.map((w) => (
-              <li key={w.code} className="bg-muted/60 rounded-xl px-3 py-2.5">
-                <p className="text-foreground text-sm font-semibold">
-                  {t(`workstream.names.${w.code}`)}
-                </p>
-                <p className="text-muted-foreground text-xs leading-snug">{w.scope}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="@container">
+            <ul className="grid grid-cols-1 gap-3 @min-[24rem]:grid-cols-2 @min-[36rem]:grid-cols-3">
+              {detail.workstreams.map((w) => (
+                <li key={w.code} className="bg-muted/60 rounded-xl px-3 py-2.5">
+                  <p className="text-foreground text-sm font-semibold">
+                    {t(`workstream.names.${w.code}`)}
+                  </p>
+                  <p className="text-muted-foreground text-xs leading-snug">{w.scope}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </SectionCard>
       </div>
     </div>
@@ -403,19 +412,19 @@ export const ProjectPaymentSection = ({ detail }: { detail: PbProjectDetail }) =
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <SectionCard
         mock
-        className="lg:col-span-5"
+        className="lg:col-span-12 2xl:col-span-5"
         title={t("acceptance.title")}
         titleIcon={CheckCircle2}
       >
-        <ol className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 md:gap-y-0">
+        <ol className="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-4 md:gap-y-0">
           {detail.milestones.map((m, i) => (
-            <li key={m.code}>
+            <li key={m.code} className="min-w-0">
               <div className="relative mb-2 flex justify-center">
                 {i < detail.milestones.length - 1 && (
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute top-1/2 left-1/2 hidden h-0.5 w-[calc(100%+0.75rem)] -translate-y-1/2 md:block",
+                      "absolute top-1/2 left-1/2 hidden h-0.5 w-[calc(100%+0.625rem)] -translate-y-1/2 md:block",
                       MILESTONE_STYLE[m.state].line,
                     )}
                   />
@@ -430,7 +439,7 @@ export const ProjectPaymentSection = ({ detail }: { detail: PbProjectDetail }) =
                   {m.state === "inProgress" && <Clock aria-hidden className="size-4" />}
                 </span>
               </div>
-              <div className="bg-muted/60 h-full rounded-xl px-3 py-3 text-center">
+              <div className="bg-muted/60 h-full rounded-xl px-2 py-3 text-center">
                 <p className="text-foreground text-sm font-bold">{m.code}</p>
                 <p className="text-muted-foreground min-h-8 text-xs leading-snug">{m.title}</p>
                 <p className="text-foreground mt-1 text-xs font-bold tabular-nums">
@@ -447,7 +456,12 @@ export const ProjectPaymentSection = ({ detail }: { detail: PbProjectDetail }) =
         </ol>
       </SectionCard>
 
-      <SectionCard mock className="lg:col-span-4" title={t("cash.title")} titleIcon={Wallet}>
+      <SectionCard
+        mock
+        className="lg:col-span-7 2xl:col-span-4"
+        title={t("cash.title")}
+        titleIcon={Wallet}
+      >
         <p className="bg-success-soft/70 text-foreground mb-3 flex items-center justify-center gap-2 rounded-full px-3 py-1.5 text-sm">
           <Layers aria-hidden className="text-success size-4 shrink-0" />
           {t("cash.total")}:{" "}
@@ -514,7 +528,12 @@ export const ProjectPaymentSection = ({ detail }: { detail: PbProjectDetail }) =
         </ol>
       </SectionCard>
 
-      <SectionCard mock className="lg:col-span-3" title={t("docs.title")} titleIcon={FileText}>
+      <SectionCard
+        mock
+        className="lg:col-span-5 2xl:col-span-3"
+        title={t("docs.title")}
+        titleIcon={FileText}
+      >
         <ul className="grid grid-cols-2 gap-3">
           {detail.documents.map((d) => (
             <li key={d.code} className="bg-muted/60 rounded-xl px-3 py-3 text-center">

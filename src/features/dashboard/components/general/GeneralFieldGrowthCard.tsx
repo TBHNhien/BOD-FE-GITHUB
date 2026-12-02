@@ -21,8 +21,10 @@ export const GeneralFieldGrowthCard = ({
     <SectionCard mock titleIcon={TrendingUp} title={t("title")} className={className}>
       <ul className="space-y-3">
         {items.map((item, idx) => (
-          <li key={item.code} className="grid grid-cols-[7rem_1fr_4.5rem] items-center gap-3">
-            <span className="text-foreground text-xs leading-snug">{t(item.code)}</span>
+          <li key={item.code} className="grid grid-cols-[7.25rem_1fr_4rem] items-center gap-3">
+            <span className="text-foreground text-xs leading-snug text-balance">
+              {t(item.code)}
+            </span>
             <span className="bg-muted h-5 overflow-hidden rounded-r-md">
               <span
                 className="block h-full rounded-r-md bg-(--chart-1)"

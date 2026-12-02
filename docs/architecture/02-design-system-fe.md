@@ -160,3 +160,17 @@ Bảng màu bám sát thiết kế gốc `design-dashboard` và đã được ti
 2. **Chú giải Donut**: xếp dọc **bên dưới** vòng (không dàn ngang); mỗi dòng gồm ô vuông màu `size-2.5 rounded-xs`, tên bọc `TruncatedText lines={1}`, bên phải là `giá trị (xx%)` với `font-semibold tabular-nums` (`space-y-2`).
 3. **Tab lọc đang chọn**: tab đang chọn giữ nền trắng `bg-background` và chữ đen `text-foreground` (mặc định của `Tabs`); tab chưa chọn giữ `text-foreground/60`. Áp dụng cho mọi thanh lọc dạng tab, không dùng nền xanh đậm.
 4. **Icon trên tiêu đề (`titleIcon`)**: mọi `<Page>` và `SectionCard` đều gắn `titleIcon` từ `lucide-react` đứng trước tiêu đề để nhận diện nhanh ngữ cảnh từng màn hình và từng khối báo cáo.
+
+---
+
+## 7. Quy chuẩn Responsive Bề rộng Trung gian (`1024px → 1536px`)
+
+Từ mốc `lg` (`1024px`), `AppSidebar` (`240px`) + `<main className="p-4">` (`32px`) cố định lấy **`272px`**, nên bề rộng vùng nội dung thực chỉ còn `828px` (`1100`), `928px` (`1200`), `1028px` (`1300`) và `1168px` (`1440`). Khi chia lưới và kích thước thành phần con phải tuân thủ:
+
+1. **Mốc chia cột lưới theo mật độ thẻ (`xl` vs `2xl`)**:
+   - **Dải KPI dày 6 thẻ / 8 thẻ** (`ExecutiveKpiGrid`, `HrKpiStrip`, `GeneralKpiGrid`, `SaasPortfolioView`, `SaasDetailView`): giữ `md:grid-cols-3` hoặc `md:grid-cols-4` cho tới **`2xl`** (`1536px`) để con số và dòng tăng trưởng không gãy dòng.
+   - **Dải 5 thẻ gọn & hàng phân tích/chi tiết 3 cột** (`ProjectPortfolioView`, `CrmFunnelView`, `ProjectFinanceTab`, hàng 3 biểu đồ `DashboardView` / `GeneralView` / `HrView` / `ProjectDetailSections` / `SaasDetailView`): mở đủ 5 cột / 3 cột từ **`xl`** (`1280px`), không đẩy tới `2xl` để tránh khoảng trống thừa lớn ở `1300–1440px`.
+   - **Hàng 4 card báo cáo**: xếp lưới `2×2` cân đối ở `lg`–`xl`, tránh kéo `col-span-2` xen kẽ gây lỗ trống lẻ 50% hoặc làm phình biểu đồ.
+2. **Dùng CSS Container Queries (`@container`) bên trong thẻ lưới**: Mọi bố cục con nằm trong card (dải 4–5 chỉ số phụ, đổi hướng icon KPI ngang/dọc, chia đôi Donut/hồ sơ) bắt buộc dùng `@container` + `@min-[...]:*` thay cho `sm:` / `md:` theo viewport (VD: `SaasKpiCard`, `CrmKpiCard`, `SaasProductCard`, `PortfolioProjectCard`, `CashCollectionCard`).
+3. **Biểu đồ SVG co giãn tỷ lệ & chặn trần độ rộng**: Biểu đồ cột/đường dùng `viewBox` rộng `640` (`ComboChart`, `MrrGrowthChart`, `HrTurnoverCard`, `GeneralRevenueChartCard`) luôn co giãn linh hoạt (`w-full h-auto`, không đặt cứng `px`) kết hợp `mx-auto max-w-2xl` để không phóng to quá khổ nhãn trục khi thẻ chiếm trọn hàng.
+4. **Dải bước ngang bằng chiều cao (`Equal-Height Stepper`)**: Các thanh quy trình mũi tên/bước nằm ngang (`PipelineSummary`) bắt buộc kéo bằng chiều cao giữa các bước (`md:items-stretch`, `flex` trên `<li>`, `h-full justify-center` trên `<button>`) kèm padding ngang theo breakpoint.

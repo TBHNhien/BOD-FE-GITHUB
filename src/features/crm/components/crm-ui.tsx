@@ -22,7 +22,7 @@ import { breakLabelNote } from "@/shared/utils/label.utils";
 export const CRM_CARD_CLASS = "border-border bg-card rounded-2xl border p-4 shadow-2xs";
 export const CRM_ITEM_CLASS = "border-border bg-card rounded-2xl border p-5 shadow-2xs";
 const KPI_CARD_CLASS =
-  "bg-card border-border flex flex-col gap-2 rounded-2xl border px-5 py-4 shadow-2xs min-[1400px]:flex-row min-[1400px]:items-start min-[1400px]:gap-3.5";
+  "bg-card border-border @container block rounded-2xl border px-5 py-4 shadow-2xs";
 export const CRM_ITEM_INTERACTIVE =
   "hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring block w-full text-left transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
@@ -47,7 +47,7 @@ export const CrmKpiCard = ({
   valueTone?: "default" | "success";
 }) => {
   const body = (
-    <>
+    <div className="flex flex-col gap-2 2xl:flex-row 2xl:items-start 2xl:gap-3.5 @min-[15rem]:flex-row @min-[15rem]:items-start @min-[15rem]:gap-3.5">
       {Boolean(Icon) && (
         <span className="text-primary flex size-10 shrink-0 items-center justify-center">
           {Icon && <Icon aria-hidden className="size-8" />}
@@ -59,7 +59,7 @@ export const CrmKpiCard = ({
         </p>
         <p
           className={cn(
-            "mt-0.5 text-2xl font-bold tracking-[-0.025em] tabular-nums",
+            "mt-0.5 text-2xl font-bold tracking-[-0.025em] wrap-break-word tabular-nums",
             valueTone === "success" ? "text-success" : "text-foreground",
           )}
         >
@@ -79,7 +79,7 @@ export const CrmKpiCard = ({
           </p>
         )}
       </div>
-    </>
+    </div>
   );
 
   if (href) {

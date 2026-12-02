@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, Globe, LogOut, Menu, Search } from "lucide-react";
+import { ChevronDown, CircleHelp, Globe, LogOut, Menu, QrCode, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi, handleApiResponse } from "@/shared/api/handle-api";
@@ -123,6 +123,22 @@ export const AppTopbar = () => {
 
       <div className="ml-auto flex shrink-0 items-center gap-3">
         <NotificationBell />
+        {/* shortcut: Trợ giúp & QR mới là nút giao diện theo ảnh sếp, chưa có trang trợ giúp / thư viện QR — nối khi có spec. */}
+        {[
+          { icon: CircleHelp, label: tCommon("help"), message: tCommon("helpSoon") },
+          { icon: QrCode, label: tCommon("qrCode"), message: tCommon("qrSoon") },
+        ].map(({ icon: Icon, label, message }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => toast.info(message)}
+            title={label}
+            aria-label={label}
+            className="border-border bg-card text-foreground hover:border-primary/35 hover:text-primary focus-visible:ring-ring/50 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border shadow-2xs transition-all duration-150 outline-none focus-visible:ring-2 active:scale-95"
+          >
+            <Icon className="size-4" />
+          </button>
+        ))}
         <button
           type="button"
           onClick={() => void handleSwitchLocale()}
