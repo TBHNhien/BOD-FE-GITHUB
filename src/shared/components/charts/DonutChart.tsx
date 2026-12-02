@@ -20,6 +20,8 @@ interface DonutChartProps {
   onSegmentClick?: (label: string) => void;
   /** Phần đang được chọn — các phần còn lại mờ đi. */
   activeLabel?: string;
+  /** Co giãn theo bề rộng khung chứa (tối đa `size`px, luôn vuông) thay vì cố định `size`px. */
+  fluid?: boolean;
 }
 
 /** Biểu đồ vòng thuần SVG (stroke-dasharray) — không cần thư viện chart. */
@@ -32,6 +34,7 @@ export const DonutChart = ({
   showPercent = false,
   onSegmentClick,
   activeLabel,
+  fluid = false,
 }: DonutChartProps) => {
   const radius = (size - thickness) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -47,11 +50,14 @@ export const DonutChart = ({
   );
 
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
+    <div
+      className={fluid ? "relative w-full" : "relative shrink-0"}
+      style={fluid ? { maxWidth: size, aspectRatio: "1 / 1" } : { width: size, height: size }}
+    >
       <svg
         viewBox={`0 0 ${size} ${size}`}
-        width={size}
-        height={size}
+        width={fluid ? "100%" : size}
+        height={fluid ? "100%" : size}
         role="img"
         aria-label={ariaLabel}
         className="-rotate-90"

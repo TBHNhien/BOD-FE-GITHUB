@@ -8,6 +8,7 @@ export type SettingsTabLabelKey =
   | "roles"
   | "industries"
   | "projects"
+  | "products"
   | "companyExpenses"
   | "audits";
 
@@ -52,6 +53,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     tabs: [
       { href: PATHS.INDUSTRIES.ROOT, labelKey: "industries", policy: "Industry.ReadAll" },
       { href: PATHS.PROJECTS.ROOT, labelKey: "projects", policy: "Project.ReadAll" },
+      { href: PATHS.PRODUCTS.ROOT, labelKey: "products", policy: "Product.ReadAll" },
       {
         href: PATHS.COMPANY_EXPENSES.ROOT,
         labelKey: "companyExpenses",

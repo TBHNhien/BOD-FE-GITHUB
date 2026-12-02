@@ -8,7 +8,13 @@ import { useTranslations } from "next-intl";
 import { DashboardPeriodFilter } from "@/features/dashboard";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { AppButton, ErrorState, FilterDrawer, FilterToolbar, Page } from "@/shared/components";
+import {
+  AppButton,
+  ErrorState,
+  FilterDrawer,
+  FilterToolbar,
+  SettingsSectionPage,
+} from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { ProductFilterFields } from "../components/ProductFilterFields";
 import { ProductAiTrendCard } from "../components/analytics/ProductAiTrendCard";
@@ -111,9 +117,7 @@ export const ProductListView = () => {
   );
 
   return (
-    <Page
-      title={tProducts("title")}
-      subtitle={tProducts("analytics.subtitle")}
+    <SettingsSectionPage
       actions={
         <div className="flex flex-wrap items-center gap-2.5">
           <DashboardPeriodFilter
@@ -187,6 +191,6 @@ export const ProductListView = () => {
           onChange={setDraft}
         />
       </FilterDrawer>
-    </Page>
+    </SettingsSectionPage>
   );
 };
