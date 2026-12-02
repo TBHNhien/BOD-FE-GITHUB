@@ -37,7 +37,7 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
   const points = mock.recurringRevenue.deltaPoints;
 
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       <KpiTile
         tone="success"
         label={t("totalRevenue")}

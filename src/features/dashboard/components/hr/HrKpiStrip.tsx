@@ -26,7 +26,7 @@ import type { HrDashboardData, HrKpi, HrKpiKey } from "../../types/hr.type";
 const PeopleGrowthIcon = ({ className }: { className?: string }) => (
   <span className={cn("relative inline-flex", className)}>
     <Users className="size-full" />
-    <ChartColumnIncreasing className="bg-card absolute -right-1.5 -bottom-1.5 size-3 rounded-xs" />
+    <ChartColumnIncreasing className="bg-card absolute -right-0.5 -bottom-0.5 size-3 rounded-xs" />
   </span>
 );
 
@@ -77,7 +77,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
       : formatSignedPercent(kpi.delta);
 
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       {kpis.map((kpi) => {
         const Icon = ICONS[kpi.key];
         const isGood = LOWER_IS_BETTER.includes(kpi.key) ? kpi.delta <= 0 : kpi.delta >= 0;

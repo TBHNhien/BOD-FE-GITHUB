@@ -124,10 +124,10 @@ export const DashboardView = () => {
         <div className="space-y-5">
           <ExecutiveKpiGrid overview={overview!} portfolio={portfolio!} extra={extra!} />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[1.8fr_1fr_1fr_1.5fr]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)]">
             <RevenueProfitCard
               monthlyTrend={overview!.monthlyTrend}
-              className="md:col-span-2 xl:col-span-1"
+              className="md:col-span-2 lg:order-1 lg:col-span-1 2xl:order-none"
             />
             <StructureDonutCard
               titleIcon={ChartPie}
@@ -135,6 +135,7 @@ export const DashboardView = () => {
               centerLabel={t("revenueStructure.center")}
               items={extra!.revenueStructure}
               colors={REVENUE_COLORS}
+              className="lg:order-3 2xl:order-none"
             />
             <StructureDonutCard
               titleIcon={ReceiptText}
@@ -147,16 +148,17 @@ export const DashboardView = () => {
                   : COST_COLORS
               }
               mock={!costItems}
+              className="lg:order-4 2xl:order-none"
             />
             <BusinessByFieldCard
               overview={overview!}
               portfolio={portfolio!}
               extra={extra!}
-              className="md:col-span-2 xl:col-span-1"
+              className="md:col-span-2 lg:order-2 lg:col-span-1 2xl:order-none"
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.2fr_1.4fr_1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
             <CashCollectionCard receivables={extra!.receivables} />
             <FinancialTrendCard trend={extra!.yearlyTrend} />
             <GrowthVsPreviousCard

@@ -51,7 +51,7 @@ export const StepStrip = ({ process }: { process: WorkflowProcess }) => {
             <span
               title={t(`steps.${key}.title`)}
               className={cn(
-                "flex size-8 items-center justify-center rounded-full border-2",
+                "relative flex size-8 items-center justify-center rounded-full border-2",
                 CIRCLE_TONE[status],
               )}
             >

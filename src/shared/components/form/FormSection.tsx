@@ -16,7 +16,9 @@ export const FormSection = ({
   children,
   className,
 }: FormSectionProps) => (
-  <section className={cn("border-border bg-card rounded-2xl border p-6 shadow-2xs", className)}>
+  <section
+    className={cn("border-border bg-card min-w-0 rounded-2xl border p-6 shadow-2xs", className)}
+  >
     <header className="mb-5 flex items-start gap-3">
       {Boolean(icon) && (
         <span className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-full">
@@ -30,6 +32,6 @@ export const FormSection = ({
         )}
       </div>
     </header>
-    <div className="space-y-4">{children}</div>
+    <div className="min-w-0 space-y-4">{children}</div>
   </section>
 );

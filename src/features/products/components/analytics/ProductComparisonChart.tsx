@@ -60,7 +60,7 @@ export const ProductComparisonChart = ({
 
   return (
     <section className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0 space-y-1">
           <h2 className="text-foreground text-base leading-snug font-bold tracking-tight">
             {t("title")}
@@ -70,7 +70,7 @@ export const ProductComparisonChart = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           <span className="text-muted-foreground mr-1 text-xs font-medium">{t("sortBy")}</span>
           {ANALYTICS_METRIC_MODES.map((option) => (
             <AppButton

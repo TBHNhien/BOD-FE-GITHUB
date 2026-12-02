@@ -38,7 +38,7 @@ export const ProjectKanbanBoard = ({
   const [dragged, setDragged] = useState<ProjectListItem | null>(null);
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
       {PROJECT_LIFECYCLE_LIST.map((status) => (
         <ProjectKanbanColumn
           key={status}

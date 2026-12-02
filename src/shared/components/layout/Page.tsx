@@ -19,40 +19,45 @@ export interface PageProps {
 }
 
 export const Page = ({ title, titleIcon: TitleIcon, breadcrumb, actions, children }: PageProps) => (
-  <div className="space-y-6">
+  <div className="min-w-0 space-y-6">
     {Boolean(breadcrumb && breadcrumb.length > 0) && (
       <nav
         aria-label="Breadcrumb"
-        className="text-muted-foreground flex items-center gap-1.5 text-xs"
+        className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs"
       >
         {breadcrumb?.map((item, idx) => (
-          <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5">
-            {idx > 0 && <ChevronRight className="text-muted-foreground/70 size-3.5" />}
+          <span key={`${item.label}-${idx}`} className="inline-flex min-w-0 items-center gap-1.5">
+            {idx > 0 && <ChevronRight className="text-muted-foreground/70 size-3.5 shrink-0" />}
             {item.href ? (
-              <Link href={item.href} className="hover:text-foreground transition-colors">
+              <Link
+                href={item.href}
+                className="hover:text-foreground whitespace-nowrap transition-colors"
+              >
                 {item.label}
               </Link>
             ) : (
-              <span className="text-foreground font-medium">{item.label}</span>
+              <span className="text-foreground min-w-0 font-medium">{item.label}</span>
             )}
           </span>
         ))}
       </nav>
     )}
 
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-start gap-3">
+    <header className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+      <div className="flex min-w-60 flex-1 items-start gap-3">
         {TitleIcon && <TitleIcon aria-hidden className="text-success mt-0.5 size-8 shrink-0" />}
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h1 className="text-foreground text-2xl font-bold tracking-[-0.025em]">{title}</h1>
         </div>
       </div>
 
-      <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>a]:w-full sm:[&>a]:w-auto [&>button]:w-full sm:[&>button]:w-auto">
-        {actions}
-      </div>
+      {Boolean(actions) && (
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>a]:w-full sm:[&>a]:w-auto [&>button]:w-full sm:[&>button]:w-auto">
+          {actions}
+        </div>
+      )}
     </header>
 
-    <div>{children}</div>
+    <div className="min-w-0">{children}</div>
   </div>
 );

@@ -144,8 +144,8 @@ export const CompanyExpenseListView = () => {
 
   return (
     <SettingsSectionPage subtitle={t("subtitle")} actions={createButton}>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
           <SectionCard titleIcon={ChartPie} title={t("summaryTitle")}>
             {summary.data?.totals.totalAmount === null || byCategory.length === 0 ? (
               <p className="text-muted-foreground py-6 text-center text-sm">{t("noSummary")}</p>
@@ -192,7 +192,7 @@ export const CompanyExpenseListView = () => {
           </SectionCard>
 
           {monthly.length > 0 && (
-            <SectionCard titleIcon={ChartColumnIncreasing} title={t("monthlyTitle")}>
+            <SectionCard stretch titleIcon={ChartColumnIncreasing} title={t("monthlyTitle")}>
               <ComboChart
                 xAxis="month"
                 yAxis="millionVnd"

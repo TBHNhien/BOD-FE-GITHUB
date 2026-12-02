@@ -39,7 +39,7 @@ export const FilterPillSelect = ({
       )}
     >
       {Icon && <Icon className="text-primary size-4 shrink-0" />}
-      <span className="text-muted-foreground font-medium">{label}:</span>
+      {Boolean(label) && <span className="text-muted-foreground font-medium">{label}:</span>}
       <span className="text-foreground font-semibold">
         <SelectValue />
       </span>

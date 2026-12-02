@@ -95,7 +95,7 @@ export const ComboChart = ({
       viewBox={`0 0 ${WIDTH} ${height}`}
       role="img"
       aria-label={ariaLabel}
-      className="h-auto w-full"
+      className="mx-auto h-auto w-full max-w-2xl"
     >
       {ticks.map((tick) => (
         <g key={tick}>

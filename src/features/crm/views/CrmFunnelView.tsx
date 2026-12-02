@@ -241,7 +241,7 @@ export const CrmFunnelView = () => {
           <div className="space-y-6">
             <section
               aria-label={t("overview.kpiAria")}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
             >
               <CrmKpiCard
                 icon={Users}
@@ -352,8 +352,8 @@ export const CrmFunnelView = () => {
                 viewAllHref={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
                 viewAllLabel={t("overview.pipeline.open")}
               >
-                <div className="space-y-5">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="@container space-y-5">
+                  <div className="grid grid-cols-2 gap-3 @min-[28rem]:grid-cols-4">
                     {stageRows.map((row) => (
                       <MaybeLink
                         key={row.stage}
@@ -388,7 +388,7 @@ export const CrmFunnelView = () => {
                     ) : (
                       <div className="bg-muted/60 h-2.5 w-full rounded-full" />
                     )}
-                    <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <ul className="grid grid-cols-2 gap-x-2.5 gap-y-2 text-xs @min-[28rem]:grid-cols-4">
                       {stageRows.map((row) => {
                         const pct =
                           stageTotalValue > 0
@@ -397,7 +397,7 @@ export const CrmFunnelView = () => {
                         return (
                           <li
                             key={row.stage}
-                            className="flex min-w-0 items-center justify-between gap-2"
+                            className="flex min-w-0 items-center justify-between gap-1"
                           >
                             <span className="inline-flex min-w-0 items-center gap-1.5">
                               <span

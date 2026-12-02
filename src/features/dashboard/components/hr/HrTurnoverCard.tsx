@@ -66,7 +66,12 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
       subtitle={t("subtitle")}
       className={className}
     >
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("aria")} className="h-auto w-full">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={t("aria")}
+        className="mx-auto h-auto w-full max-w-2xl"
+      >
         {ticks.map((tick) => (
           <g key={tick}>
             <line
@@ -164,11 +169,11 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
         </text>
       </svg>
 
-      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-between gap-x-3 overflow-x-auto text-xs font-medium whitespace-nowrap">
+      <ul className="text-muted-foreground mt-3 flex flex-nowrap items-center justify-between gap-x-1.5 overflow-x-auto text-xs font-medium whitespace-nowrap xl:gap-x-3">
         {legend.map((item) => (
-          <li key={item.label} className="inline-flex items-center gap-1.5">
+          <li key={item.label} className="inline-flex shrink-0 items-center gap-1 xl:gap-1.5">
             {item.line ? (
-              <span className="relative inline-flex h-2.5 w-5 items-center" aria-hidden>
+              <span className="relative inline-flex h-2.5 w-3.5 items-center xl:w-5" aria-hidden>
                 <span className="h-0.5 w-full" style={{ backgroundColor: item.color }} />
                 <span
                   className="border-card absolute left-1/2 size-2 -translate-x-1/2 rounded-full border"

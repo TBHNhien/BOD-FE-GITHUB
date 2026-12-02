@@ -54,51 +54,60 @@ export const SaasKpiCard = ({
     <article
       data-mock={mock || undefined}
       className={cn(
-        "bg-card flex min-w-0 flex-col gap-2 rounded-2xl border shadow-2xs min-[1400px]:flex-row min-[1400px]:items-start",
-        compact ? "px-3 py-3 min-[1400px]:gap-2.5" : "px-4 py-3.5 min-[1400px]:gap-3.5",
+        "bg-card @container min-w-0 rounded-2xl border shadow-2xs",
+        compact ? "px-3 py-3" : "px-4 py-3.5",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         TONE_GRADIENT_CLASS[iconTone],
       )}
     >
-      <span
+      <div
         className={cn(
-          "flex shrink-0 items-center justify-center",
-          compact ? "size-7 [&_svg]:size-6" : "size-9 [&_svg]:size-7",
-          ICON_COLOR_CLASS[iconTone],
+          "flex flex-col gap-2",
+          compact
+            ? "min-[1600px]:flex-row min-[1600px]:items-start min-[1600px]:gap-2.5 @min-[14rem]:flex-row @min-[14rem]:items-start @min-[14rem]:gap-2.5"
+            : "2xl:flex-row 2xl:items-start 2xl:gap-3.5 @min-[12.5rem]:flex-row @min-[12.5rem]:items-start @min-[12.5rem]:gap-3.5",
         )}
       >
-        {icon}
-      </span>
+        <span
+          className={cn(
+            "flex shrink-0 items-center justify-center",
+            compact ? "size-7 [&_svg]:size-6" : "size-9 [&_svg]:size-7",
+            ICON_COLOR_CLASS[iconTone],
+          )}
+        >
+          {icon}
+        </span>
 
-      <div className="min-w-0 flex-1 space-y-0.5">
-        <p
-          className={cn(
-            "text-xs leading-snug whitespace-pre-line",
-            featured ? "text-success font-semibold" : "text-muted-foreground font-medium",
-          )}
-        >
-          {breakLabelNote(label)}
-        </p>
-        <p
-          className={cn(
-            "leading-tight font-bold tracking-[-0.025em] tabular-nums",
-            featured ? "text-success text-2xl" : "text-foreground",
-            !featured && (compact ? "text-lg" : "text-2xl"),
-          )}
-        >
-          {value}
-        </p>
-        {Boolean(delta) && (
+        <div className="min-w-0 flex-1 space-y-0.5">
           <p
             className={cn(
-              "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
-              isGood ? "text-success" : "text-destructive",
+              "text-xs leading-snug whitespace-pre-line",
+              featured ? "text-success font-semibold" : "text-muted-foreground font-medium",
             )}
           >
-            <TrendIcon className="size-3.5 shrink-0" aria-hidden />
-            {delta}
+            {breakLabelNote(label)}
           </p>
-        )}
+          <p
+            className={cn(
+              "leading-tight font-bold tracking-[-0.025em] tabular-nums",
+              featured ? "text-success text-2xl" : "text-foreground",
+              !featured && (compact ? "text-lg" : "text-2xl"),
+            )}
+          >
+            {value}
+          </p>
+          {Boolean(delta) && (
+            <p
+              className={cn(
+                "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+                isGood ? "text-success" : "text-destructive",
+              )}
+            >
+              <TrendIcon className="size-3.5 shrink-0" aria-hidden />
+              {delta}
+            </p>
+          )}
+        </div>
       </div>
     </article>
   );

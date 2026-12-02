@@ -61,7 +61,7 @@ export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject 
     <Link
       href={PATHS.PROJECT_BASE.DETAIL(project.id)}
       data-mock
-      className="hover:border-primary/40 border-warning/90 bg-warning-soft/25 focus-visible:ring-ring/50 block rounded-2xl border border-dashed p-4 shadow-2xs transition outline-none focus-visible:ring-2"
+      className="hover:border-primary/40 border-warning/90 bg-warning-soft/25 focus-visible:ring-ring/50 @container block rounded-2xl border border-dashed p-4 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
         <span className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
@@ -103,11 +103,11 @@ export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject 
       </div>
 
       <div className="mt-3 flex items-end gap-3">
-        <dl className="grid flex-1 grid-cols-4 gap-2">
+        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2 @min-[28rem]:grid-cols-4">
           {metrics.map((metric) => (
             <div key={metric.label} className="min-w-0 text-center">
               <metric.icon aria-hidden className="text-primary mx-auto size-4" />
-              <dd className="text-foreground mt-0.5 text-sm font-bold tabular-nums">
+              <dd className="text-foreground mt-0.5 text-sm font-bold whitespace-nowrap tabular-nums">
                 {formatDecimal(metric.value)} {t("unit")}
               </dd>
               <dt className="text-muted-foreground text-xs leading-tight">{metric.label}</dt>

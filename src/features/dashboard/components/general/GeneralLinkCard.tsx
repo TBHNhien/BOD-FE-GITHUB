@@ -17,8 +17,8 @@ const ARROW = "var(--success)";
 const CURVES = [
   "M72 40 C80 -4 138 -4 156 58", // Dự án → Khách hàng (cung phía trên bên trái)
   "M328 40 C320 -4 262 -4 244 58", // SaaS → Khách hàng (cung phía trên bên phải)
-  "M62 176 C68 228 100 232 126 218", // Dự án → Dịch vụ khác
-  "M338 176 C332 228 300 232 274 218", // SaaS → Dịch vụ khác
+  "M62 176 C68 228 90 232 108 220", // Dự án → Dịch vụ khác
+  "M338 176 C332 228 310 232 292 220", // SaaS → Dịch vụ khác
 ];
 
 interface NodeProps {
@@ -133,12 +133,14 @@ export const GeneralLinkCard = ({
         </div>
 
         <div
-          style={{ left: pctX(124), top: pctY(196), width: pctX(152), height: pctY(52) }}
-          className="bg-chart-5/10 absolute flex items-center justify-center gap-2 rounded-2xl px-2"
+          style={{ left: pctX(110), top: pctY(194), width: pctX(180), height: pctY(54) }}
+          className="bg-chart-5/10 absolute flex items-center justify-center gap-2 rounded-2xl px-2.5"
         >
-          <Settings className="text-chart-4 size-6 shrink-0" />
+          <Settings className="text-chart-4 size-5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-foreground truncate text-xs font-bold sm:text-sm">{t("other")}</p>
+            <p className="text-foreground text-xs leading-tight font-bold sm:text-sm">
+              {t("other")}
+            </p>
             <p className="text-foreground text-xs tabular-nums">
               {formatBillionVnd(amountOf("other"))} ({pct(amountOf("other"))}%)
             </p>

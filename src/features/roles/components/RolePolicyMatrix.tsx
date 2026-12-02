@@ -65,7 +65,7 @@ export const RolePolicyMatrix = ({
         {t("policies.selectedCount", { count: visibleSelectedCount })}
       </p>
 
-      <div className="border-border hidden overflow-x-auto rounded-2xl border md:block">
+      <div className="border-border relative hidden overflow-x-auto rounded-2xl border md:block">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="bg-muted/40 border-border border-b">
@@ -79,14 +79,14 @@ export const RolePolicyMatrix = ({
                 <th
                   key={action}
                   scope="col"
-                  className="text-muted-foreground px-3 py-3 text-center text-xs font-bold tracking-wider uppercase"
+                  className="text-muted-foreground px-2 py-3 text-center text-xs font-bold tracking-wider uppercase xl:px-3"
                 >
                   {actionLabel(action)}
                 </th>
               ))}
               <th
                 scope="col"
-                className="text-muted-foreground px-3 py-3 text-center text-xs font-bold tracking-wider uppercase"
+                className="text-muted-foreground px-2 py-3 text-center text-xs font-bold tracking-wider uppercase xl:px-3"
               >
                 {t("policies.actionColumns.all")}
               </th>
@@ -128,7 +128,7 @@ export const RolePolicyMatrix = ({
                     const cell = row.cells[action];
                     if (!cell) {
                       return (
-                        <td key={action} className="px-3 py-3.5 text-center align-middle">
+                        <td key={action} className="px-2 py-3.5 text-center align-middle xl:px-3">
                           <span className="text-muted-foreground/50 text-xs">·</span>
                         </td>
                       );
@@ -138,12 +138,12 @@ export const RolePolicyMatrix = ({
                     const inputId = `role-policy-matrix-${policy.id}`;
                     const tip = `${policy.name} · ${policy.code} · ${formatPolicyDescription(policy.description)}`;
                     return (
-                      <td key={action} className="px-3 py-3.5 text-center align-middle">
+                      <td key={action} className="px-2 py-3.5 text-center align-middle xl:px-3">
                         <label
                           htmlFor={inputId}
                           title={tip}
                           className={cn(
-                            "inline-flex cursor-pointer items-center justify-center",
+                            "relative inline-flex cursor-pointer items-center justify-center",
                             isDisabled && "cursor-not-allowed opacity-70",
                           )}
                         >
@@ -160,7 +160,7 @@ export const RolePolicyMatrix = ({
                       </td>
                     );
                   })}
-                  <td className="px-3 py-3.5 text-center align-middle">
+                  <td className="px-2 py-3.5 text-center align-middle xl:px-3">
                     <input
                       type="checkbox"
                       className="border-border text-primary focus-visible:ring-ring size-4 rounded accent-[var(--primary)] focus-visible:ring-2 focus-visible:outline-none"

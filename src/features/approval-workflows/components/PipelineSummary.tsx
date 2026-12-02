@@ -49,20 +49,20 @@ export const PipelineSummary = ({
   return (
     <SectionCard mock titleIcon={Workflow} title={t("pipelineTitle")}>
       <div className="space-y-4">
-        <ol className="flex flex-col gap-1 md:flex-row md:gap-0">
+        <ol className="flex flex-col gap-1 md:flex-row md:items-stretch md:gap-0">
           {rows.map((row, index) => {
             const Icon = STEP_ICONS[row.key];
             const isActive = row.key === selected;
             const dimmed = Boolean(selected) && !isActive;
             return (
-              <li key={row.key} className={cn("md:flex-1", index > 0 && "md:-ml-3")}>
+              <li key={row.key} className={cn("flex md:flex-1", index > 0 && "md:-ml-3")}>
                 <button
                   type="button"
                   onClick={() => toggle(row.key)}
                   aria-pressed={isActive}
                   style={{ background: row.color }}
                   className={cn(
-                    "focus-visible:ring-ring/50 flex w-full flex-col items-center gap-1 px-6 pt-4 pb-6 text-center text-white transition-opacity outline-none focus-visible:ring-2 md:px-9 md:pt-4 md:pb-4",
+                    "focus-visible:ring-ring/50 relative flex h-full w-full flex-col items-center justify-center gap-1 px-6 pt-4 pb-6 text-center text-white transition-opacity outline-none focus-visible:ring-2 md:px-6 md:pt-4 md:pb-4 xl:px-8 2xl:px-9",
                     index === 0 ? CHEVRON_FIRST : CHEVRON,
                     dimmed ? "opacity-35 hover:opacity-70" : "hover:opacity-90",
                   )}

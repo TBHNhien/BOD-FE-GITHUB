@@ -89,7 +89,7 @@ export const GeneralView = () => {
         <div className="space-y-5">
           <GeneralKpiGrid overview={overview!} portfolio={portfolio!} mock={mock!} />
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.6fr_1.1fr_1.1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1.1fr)_minmax(0,1.1fr)]">
             <GeneralRevenueChartCard
               monthly={mock!.monthly}
               className="lg:col-span-2 xl:col-span-1"
@@ -112,7 +112,7 @@ export const GeneralView = () => {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[1.2fr_1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
             <GeneralLinkCard mock={mock!} />
             <GeneralFieldGrowthCard items={mock!.fieldGrowth} />
             <GeneralEfficiencyCard

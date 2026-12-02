@@ -81,7 +81,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
       type="button"
       data-mock
       onClick={() => onOpen(product)}
-      className="border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 focus-visible:ring-ring w-full cursor-pointer space-y-4 rounded-2xl border border-dashed p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+      className="border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 focus-visible:ring-ring @container w-full cursor-pointer space-y-4 rounded-2xl border border-dashed p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
@@ -109,7 +109,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
         </StatusBadge>
       </div>
 
-      <dl className="border-border/70 grid grid-cols-2 items-start gap-3 border-t pt-3.5 sm:grid-cols-5">
+      <dl className="border-border/70 grid grid-cols-2 items-start gap-3 border-t pt-3.5 @min-[32rem]:grid-cols-5">
         <div className="flex items-start gap-1.5">
           <Users className="text-success mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
@@ -154,18 +154,20 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
           </div>
         </div>
 
-        <div className="col-span-2 flex flex-col items-start gap-0.5 sm:col-span-1 sm:items-end">
+        <div className="col-span-2 flex flex-row items-center justify-between gap-2 @min-[32rem]:col-span-1 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
           <MiniSparkline
             values={product.monthlyRevenueBillion}
             ariaLabel={t("shareAria", { name: product.name })}
           />
-          <p className="text-success inline-flex items-center gap-0.5 text-xs font-bold tabular-nums">
-            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-            {formatSignedPercent(product.revenueGrowthPercent)}
-          </p>
-          <p className="text-muted-foreground text-xs leading-snug sm:text-right">
-            {t("vsLastMonth")}
-          </p>
+          <div className="flex items-center gap-1.5 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
+            <p className="text-success inline-flex items-center gap-0.5 text-xs font-bold tabular-nums">
+              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+              {formatSignedPercent(product.revenueGrowthPercent)}
+            </p>
+            <p className="text-muted-foreground text-xs leading-snug @min-[32rem]:text-right">
+              {t("vsLastMonth")}
+            </p>
+          </div>
         </div>
       </dl>
     </button>

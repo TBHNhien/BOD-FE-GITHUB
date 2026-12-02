@@ -55,7 +55,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       ]}
       actions={
         Boolean(detail) && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <FilterPillSelect
               icon={Layers}
               label={t("pick")}
@@ -63,24 +63,26 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               options={siblings.map((s) => ({ value: s.id, label: s.name }))}
               onChange={(next) => router.push(PATHS.PROJECT_BASE.DETAIL(next))}
             />
-            <AppButton
-              variant="outline"
-              size="icon"
-              aria-label={t("prev")}
-              disabled={index <= 0}
-              onClick={() => go(-1)}
-            >
-              <ChevronLeft className="size-4" />
-            </AppButton>
-            <AppButton
-              variant="outline"
-              size="icon"
-              aria-label={t("next")}
-              disabled={index < 0 || index >= siblings.length - 1}
-              onClick={() => go(1)}
-            >
-              <ChevronRight className="size-4" />
-            </AppButton>
+            <div className="inline-flex items-center gap-2">
+              <AppButton
+                variant="outline"
+                size="icon"
+                aria-label={t("prev")}
+                disabled={index <= 0}
+                onClick={() => go(-1)}
+              >
+                <ChevronLeft className="size-4" />
+              </AppButton>
+              <AppButton
+                variant="outline"
+                size="icon"
+                aria-label={t("next")}
+                disabled={index < 0 || index >= siblings.length - 1}
+                onClick={() => go(1)}
+              >
+                <ChevronRight className="size-4" />
+              </AppButton>
+            </div>
           </div>
         )
       }
