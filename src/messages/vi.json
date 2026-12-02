@@ -303,10 +303,13 @@
     "updatedSuccess": "Cập nhật thông tin dự án thành công!",
     "deletedSuccess": "Đã xoá dự án khỏi danh mục.",
     "financeSaved": "Đã ghi nhận bản chụp tài chính.",
+    "contractSaved": "Đã lưu hợp đồng dự án.",
     "progressSaved": "Đã ghi nhận báo cáo tiến độ.",
     "progressLabel": "Tiến độ: {progress}%",
     "tabs": {
       "info": "Thông tin chung",
+      "contract": "Hợp đồng",
+      "phases": "Giai đoạn",
       "finance": "Tài chính & PnL",
       "progress": "Lịch sử tiến độ"
     },
@@ -327,7 +330,7 @@
       "costPerManMonth": "≈ {value} triệu / man-month",
       "effortNote": "{headcount} nhân sự, {manMonths} man-month",
       "emptyTitle": "Chưa có dữ liệu tài chính",
-      "emptyDescription": "Dự án chưa có bản chụp doanh thu và chi phí.",
+      "emptyDescription": "Tài chính dự án được tổng hợp từ bản chụp theo giai đoạn.",
       "historyTitle": "Lịch sử bản chụp",
       "currencyNote": "Đơn vị tỷ đồng",
       "actual": "Chi phí thực tế lũy kế",
@@ -355,7 +358,109 @@
       "recordedBy": "Người ghi: {name}",
       "historyEmpty": "Chưa có bản chụp tài chính.",
       "latestError": "Không tải được số liệu tài chính mới nhất",
-      "noSnapshotHint": "Chưa có dữ liệu tài chính. Nhập số liệu để tạo bản chụp đầu tiên."
+      "noSnapshotHint": "Chưa có dữ liệu tài chính. Nhập số liệu để tạo bản chụp đầu tiên.",
+      "sourceRollup": "Tổng hợp giai đoạn",
+      "sourceLegacy": "Ghi thủ công (legacy)",
+      "completeness": "Độ đầy đủ",
+      "complete": "Đủ số liệu",
+      "incomplete": "Thiếu số liệu",
+      "writeViaPhases": "Ghi tài chính qua từng giai đoạn.",
+      "goToPhases": "Mở tab Giai đoạn"
+    },
+    "contract": {
+      "emptyTitle": "Chưa có hợp đồng",
+      "emptyDescription": "Mỗi dự án có tối đa một hợp đồng chính. Thêm hợp đồng trước khi ghi tài chính giai đoạn.",
+      "add": "Thêm hợp đồng",
+      "formTitle": "Hợp đồng chính",
+      "save": "Lưu hợp đồng",
+      "taxHint": "Để trống nếu chưa xác định. Nhập 0 nếu thuế bằng 0.",
+      "totalHint": "Tổng gồm thuế (chỉ đọc)",
+      "fields": {
+        "contractNumber": "Số hợp đồng",
+        "name": "Tên hợp đồng",
+        "description": "Mô tả",
+        "contractValue": "Giá trị chưa thuế",
+        "taxAmount": "Thuế",
+        "totalValue": "Tổng gồm thuế",
+        "currency": "Loại tiền",
+        "status": "Trạng thái",
+        "signedDate": "Ngày ký",
+        "effectiveDate": "Ngày hiệu lực",
+        "expiryDate": "Ngày hết hạn",
+        "paymentTerms": "Điều khoản thanh toán",
+        "notes": "Ghi chú"
+      }
+    },
+    "contractStatus": {
+      "DRAFT": "Nháp",
+      "SIGNED": "Đã ký",
+      "EFFECTIVE": "Đang hiệu lực",
+      "EXPIRED": "Hết hạn",
+      "LIQUIDATED": "Đã thanh lý",
+      "TERMINATED": "Đã chấm dứt"
+    },
+    "phases": {
+      "listTitle": "Giai đoạn dự án",
+      "emptyTitle": "Chưa có giai đoạn",
+      "emptyDescription": "Thêm các giai đoạn theo thứ tự thực hiện trước khi ghi tài chính.",
+      "add": "Thêm giai đoạn",
+      "edit": "Sửa",
+      "delete": "Xoá",
+      "createTitle": "Thêm giai đoạn",
+      "editTitle": "Sửa giai đoạn",
+      "createdSuccess": "Đã thêm giai đoạn dự án.",
+      "updatedSuccess": "Đã cập nhật giai đoạn dự án.",
+      "deletedSuccess": "Đã xoá giai đoạn dự án.",
+      "deleteTitle": "Xoá giai đoạn “{name}”?",
+      "deleteDescription": "Chỉ xoá được giai đoạn còn ở trạng thái lập kế hoạch, tiến độ 0% và chưa có bản chụp tài chính.",
+      "deleteConfirm": "Xoá giai đoạn",
+      "planRange": "Kế hoạch",
+      "fields": {
+        "code": "Mã giai đoạn",
+        "name": "Tên giai đoạn",
+        "sequence": "Thứ tự",
+        "status": "Trạng thái",
+        "progressPercent": "Tiến độ (%)",
+        "description": "Mô tả",
+        "notes": "Ghi chú",
+        "plannedStartDate": "Bắt đầu kế hoạch",
+        "plannedEndDate": "Kết thúc kế hoạch",
+        "actualStartDate": "Bắt đầu thực tế",
+        "actualEndDate": "Kết thúc thực tế",
+        "acceptedDate": "Ngày nghiệm thu"
+      }
+    },
+    "phaseStatus": {
+      "PLANNED": "Lập kế hoạch",
+      "IN_PROGRESS": "Đang thực hiện",
+      "PENDING_ACCEPTANCE": "Chờ nghiệm thu",
+      "ACCEPTED": "Đã nghiệm thu",
+      "ON_HOLD": "Tạm dừng",
+      "CANCELLED": "Đã hủy"
+    },
+    "phaseFinance": {
+      "title": "Ghi tài chính giai đoạn",
+      "adjustTitle": "Điều chỉnh phân bổ giai đoạn đã hủy",
+      "record": "Ghi tài chính",
+      "adjust": "Điều chỉnh phân bổ",
+      "save": "Ghi nhận bản chụp",
+      "saved": "Đã ghi nhận bản chụp tài chính giai đoạn.",
+      "hint": "Mỗi lần lưu tạo bản chụp mới. Để trống là chưa biết; nhập 0 là đã xác định bằng 0.",
+      "adjustHint": "Chỉ gửi phân bổ còn được công nhận và lý do. Các khoản khác sao chép từ bản chụp trước.",
+      "usage": "Đã chi / dự toán",
+      "fields": {
+        "allocatedValue": "Phân bổ hợp đồng",
+        "budgetCost": "Dự toán chi phí",
+        "actualCostCumulative": "Chi phí thực tế lũy kế",
+        "estimatedRemainingCost": "Chi phí còn lại ước tính",
+        "acceptedAmountCumulative": "Giá trị nghiệm thu lũy kế",
+        "recognizedRevenueCumulative": "Doanh thu ghi nhận lũy kế",
+        "receivedAmountCumulative": "Thực thu lũy kế",
+        "paidCostCumulative": "Thực chi lũy kế",
+        "expectedPaymentDate": "Ngày dự kiến thu",
+        "expectedPaymentAmount": "Số tiền dự kiến thu",
+        "notes": "Ghi chú"
+      }
     },
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
@@ -401,7 +506,8 @@
       "revenueShort": "Doanh thu",
       "timelineShort": "Thời gian",
       "actualEndDate": "Ngày kết thúc thực tế",
-      "lifecycleStatus": "Trạng thái dự án"
+      "lifecycleStatus": "Trạng thái dự án",
+      "customer": "Khách hàng chính"
     },
     "status": {
       "on_track": "Đúng tiến độ",
@@ -460,6 +566,8 @@
       "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
       "noManager": "Chưa phân công",
+      "noCustomer": "Chưa chọn khách hàng",
+      "customerLocked": "Không đổi khách hàng sau khi đã có hợp đồng hoặc bản chụp tài chính.",
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
@@ -489,7 +597,9 @@
       "deadlineOverdue": "Hạn nghiệm thu: quá hạn {days} ngày",
       "deadlineUnset": "Chưa có hạn nghiệm thu",
       "noForecast": "Chưa có dự báo",
-      "costUsageUnknown": "Tỷ lệ sử dụng dự toán: chưa xác định"
+      "costUsageUnknown": "Tỷ lệ sử dụng dự toán: chưa xác định",
+      "noContract": "Chưa có hợp đồng",
+      "phaseCounts": "{total} giai đoạn · {inProgress} đang làm · {accepted} đã nghiệm thu"
     },
     "progressHistory": {
       "percent": "{value}%",

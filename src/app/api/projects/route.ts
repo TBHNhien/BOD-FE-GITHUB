@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
-import type { ProjectListItem } from "@/features/projects";
+import type { ProjectCreatedResult, ProjectListItem } from "@/features/projects";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 import type { PaginatedData } from "@/shared/types/api.type";
 import { readJson } from "@/app/api/_bff/read-json";
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  return forwardBackendJson<null, null>({
+  return forwardBackendJson<ProjectCreatedResult>({
     request,
     backendPath: BackendApiPaths.PROJECTS.ROOT,
     method: "POST",

@@ -1,11 +1,16 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
+  getLatestPhaseFinance,
   getLatestProjectFinance,
+  getPhaseFinances,
   getProgressReports,
   getProjectById,
+  getProjectContract,
   getProjectFinances,
   getProjectLookups,
+  getProjectPhase,
+  getProjectPhases,
   getProjects,
   getProjectStatusCounts,
   searchProductOptions,
@@ -31,6 +36,13 @@ export const projectKeys = {
   lookups: () => [...projectKeys.all, "lookups"] as const,
   details: () => [...projectKeys.all, "detail"] as const,
   detail: (id: string) => [...projectKeys.details(), id] as const,
+  contract: (id: string) => [...projectKeys.detail(id), "contract"] as const,
+  phases: (id: string) => [...projectKeys.detail(id), "phases"] as const,
+  phase: (id: string, phaseId: string) => [...projectKeys.phases(id), phaseId] as const,
+  phaseFinances: (id: string, phaseId: string) =>
+    [...projectKeys.phase(id, phaseId), "finances"] as const,
+  phaseFinanceLatest: (id: string, phaseId: string) =>
+    [...projectKeys.phase(id, phaseId), "finance-latest"] as const,
   finances: (id: string) => [...projectKeys.detail(id), "finances"] as const,
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
@@ -102,6 +114,43 @@ export const projectQueries = {
     queryOptions({
       queryKey: projectKeys.detail(id),
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectById(id, { signal })),
+    }),
+  contract: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.contract(id),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProjectContract(id, { signal })),
+    }),
+  phases: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.phases(id),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProjectPhases(id, { signal })),
+    }),
+  phase: (id: string, phaseId: string) =>
+    queryOptions({
+      queryKey: projectKeys.phase(id, phaseId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectPhase(id, phaseId, { signal })),
+    }),
+  phaseFinances: (id: string, phaseId: string) =>
+    infiniteQueryOptions({
+      queryKey: projectKeys.phaseFinances(id, phaseId),
+      initialPageParam: 1,
+      queryFn: async ({ pageParam, signal }) =>
+        unwrapApiResult(
+          await getPhaseFinances(
+            id,
+            phaseId,
+            { page: pageParam, pageSize: HISTORY_PAGE_SIZE },
+            { signal },
+          ),
+        ),
+      getNextPageParam: nextPageOf,
+    }),
+  phaseFinanceLatest: (id: string, phaseId: string) =>
+    queryOptions({
+      queryKey: projectKeys.phaseFinanceLatest(id, phaseId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getLatestPhaseFinance(id, phaseId, { signal })),
     }),
   finances: (id: string) =>
     infiniteQueryOptions({

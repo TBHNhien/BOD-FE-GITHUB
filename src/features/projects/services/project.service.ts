@@ -3,22 +3,30 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
 import type {
+  ProjectContract,
+  ProjectContractWritePayload,
   ProjectCountQuery,
+  ProjectCreatePayload,
+  ProjectCreatedResult,
   ProjectDetail,
   ProjectFinanceSnapshot,
-  ProjectFinanceWritePayload,
   ProjectListItem,
   ProjectListQuery,
   ProjectLookups,
   ProjectPartnerLink,
   ProjectPartnerLinkWriteItem,
+  ProjectPhase,
+  ProjectPhaseCreatePayload,
+  ProjectPhaseFinance,
+  ProjectPhaseFinanceWritePayload,
+  ProjectPhaseUpdatePayload,
   ProjectProductLink,
   ProjectProductLinkWriteItem,
   ProjectProgressReport,
   ProjectProgressWritePayload,
   ProjectStatusCounts,
   ProjectStatusWritePayload,
-  ProjectUpsertPayload,
+  ProjectUpdatePayload,
 } from "../types/project.type";
 
 const clampPageSize = (pageSize: number | undefined): number | undefined => {
@@ -43,10 +51,10 @@ export const getProjectLookups = (options?: RequestOptions) =>
 export const getProjectById = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectDetail>(ApiRouters.PROJECTS.DETAIL(id), undefined, "get", options);
 
-export const createProject = (payload: ProjectUpsertPayload) =>
-  callApi<null>(ApiRouters.PROJECTS.ROOT, payload, "post");
+export const createProject = (payload: ProjectCreatePayload) =>
+  callApi<ProjectCreatedResult>(ApiRouters.PROJECTS.ROOT, payload, "post");
 
-export const updateProject = (id: string | number, payload: ProjectUpsertPayload) =>
+export const updateProject = (id: string | number, payload: ProjectUpdatePayload) =>
   callApi<null>(ApiRouters.PROJECTS.DETAIL(id), payload, "put");
 
 export const updateProjectStatus = (id: string | number, payload: ProjectStatusWritePayload) =>
@@ -54,6 +62,64 @@ export const updateProjectStatus = (id: string | number, payload: ProjectStatusW
 
 export const deleteProject = (id: string | number) =>
   callApi<null>(ApiRouters.PROJECTS.DETAIL(id), undefined, "delete");
+
+export const getProjectContract = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectContract | null>(ApiRouters.PROJECTS.CONTRACT(id), undefined, "get", options);
+
+export const upsertProjectContract = (id: string | number, payload: ProjectContractWritePayload) =>
+  callApi<ProjectContract>(ApiRouters.PROJECTS.CONTRACT(id), payload, "put");
+
+export const getProjectPhases = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectPhase[]>(ApiRouters.PROJECTS.PHASES(id), undefined, "get", options);
+
+export const getProjectPhase = (
+  id: string | number,
+  phaseId: string | number,
+  options?: RequestOptions,
+) => callApi<ProjectPhase>(ApiRouters.PROJECTS.PHASE(id, phaseId), undefined, "get", options);
+
+export const createProjectPhase = (id: string | number, payload: ProjectPhaseCreatePayload) =>
+  callApi<ProjectPhase>(ApiRouters.PROJECTS.PHASES(id), payload, "post");
+
+export const updateProjectPhase = (
+  id: string | number,
+  phaseId: string | number,
+  payload: ProjectPhaseUpdatePayload,
+) => callApi<ProjectPhase>(ApiRouters.PROJECTS.PHASE(id, phaseId), payload, "patch");
+
+export const deleteProjectPhase = (id: string | number, phaseId: string | number) =>
+  callApi<null>(ApiRouters.PROJECTS.PHASE(id, phaseId), undefined, "delete");
+
+export const getPhaseFinances = (
+  id: string | number,
+  phaseId: string | number,
+  params: { page?: number; pageSize?: number },
+  options?: RequestOptions,
+) =>
+  callApi<PaginatedData<ProjectPhaseFinance>>(
+    ApiRouters.PROJECTS.PHASE_FINANCES(id, phaseId),
+    { ...params, pageSize: clampPageSize(params.pageSize) },
+    "get",
+    options,
+  );
+
+export const getLatestPhaseFinance = (
+  id: string | number,
+  phaseId: string | number,
+  options?: RequestOptions,
+) =>
+  callApi<ProjectPhaseFinance | null>(
+    ApiRouters.PROJECTS.PHASE_FINANCE_LATEST(id, phaseId),
+    undefined,
+    "get",
+    options,
+  );
+
+export const createPhaseFinance = (
+  id: string | number,
+  phaseId: string | number,
+  payload: ProjectPhaseFinanceWritePayload,
+) => callApi<ProjectPhaseFinance>(ApiRouters.PROJECTS.PHASE_FINANCES(id, phaseId), payload, "post");
 
 export const getProjectFinances = (
   id: string | number,
@@ -74,9 +140,6 @@ export const getLatestProjectFinance = (id: string | number, options?: RequestOp
     "get",
     options,
   );
-
-export const createProjectFinance = (id: string | number, payload: ProjectFinanceWritePayload) =>
-  callApi<ProjectFinanceSnapshot>(ApiRouters.PROJECTS.FINANCES(id), payload, "post");
 
 export const getProgressReports = (
   id: string | number,

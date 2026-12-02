@@ -1,38 +1,18 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
-import {
-  AppButton,
-  EmptyState,
-  ErrorState,
-  FormSection,
-  LoadMoreButton,
-  MoneyField,
-  Skeleton,
-  TextareaField,
-} from "@/shared/components";
-import { useFormAction } from "@/shared/hooks/use-form-action";
+import { AppButton, EmptyState, ErrorState, LoadMoreButton, Skeleton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatDecimal } from "@/shared/utils/format.utils";
 import { vndStringToBillion } from "@/shared/utils/vnd-money";
-import { flattenPages, projectKeys, projectQueries } from "../queries/project.queries";
-import {
-  FINANCE_FORM_DEFAULTS,
-  financeSchema,
-  toFinanceFormValues,
-  toFinanceWrite,
-  type FinanceFormValues,
-} from "../schemas/project.schema";
-import { createProjectFinance } from "../services/project.service";
+import { PROJECT_FINANCE_SNAPSHOT_SOURCE } from "../constants/project.constants";
+import { flattenPages, projectQueries } from "../queries/project.queries";
 import type { ProjectDetail, ProjectFinanceSnapshot } from "../types/project.type";
 import { EM_DASH, getPnlToneClass, readProjectFigures } from "../utils/project.metrics";
 import {
-  computeForecastPnlPreview,
   DEFAULT_CURRENCY,
   formatPercentTwoDecimals,
   formatProjectMoney,
@@ -116,6 +96,15 @@ const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
   const t = useTranslations("projects.financeSummary");
   const money = (raw: string | null, signed = false) =>
     formatProjectMoney(raw, item.currency, { signed }) ?? EM_DASH;
+  const sourceLabel = (() => {
+    if (item.snapshotSource === PROJECT_FINANCE_SNAPSHOT_SOURCE.PHASE_ROLLUP) {
+      return t("sourceRollup");
+    }
+    if (item.snapshotSource === PROJECT_FINANCE_SNAPSHOT_SOURCE.LEGACY_MANUAL) {
+      return t("sourceLegacy");
+    }
+    return null;
+  })();
 
   return (
     <li className="space-y-3 py-4">
@@ -124,6 +113,7 @@ const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
           {formatDisplayDateTime(item.recordedAt)}
         </p>
         <p className="text-muted-foreground text-xs">
+          {sourceLabel ? `${sourceLabel} · ` : null}
           {t("recordedBy", { name: item.createdByName || t("unknownAuthor") })}
         </p>
       </div>
@@ -150,6 +140,12 @@ const SnapshotRow = ({ item }: { item: ProjectFinanceSnapshot }) => {
           className={toneOfForecast(item.forecastPnL)}
         />
         <SnapshotFigure label={t("currency")} value={item.currency} />
+        {item.isComplete != null && (
+          <SnapshotFigure
+            label={t("completeness")}
+            value={item.isComplete ? t("complete") : t("incomplete")}
+          />
+        )}
       </dl>
       <p className="text-muted-foreground text-xs">
         <span className="text-foreground font-medium">{t("notes")}: </span>
@@ -195,121 +191,13 @@ const FinanceHistory = ({ projectId }: { projectId: string }) => {
   );
 };
 
-const FinanceWriteForm = ({ projectId }: { projectId: string }) => {
-  const t = useTranslations("projects.financeSummary");
-  const tProjects = useTranslations("projects");
-  const queryClient = useQueryClient();
-  const latest = useQuery(projectQueries.financeLatest(projectId));
-
-  const form = useForm<FinanceFormValues>({
-    resolver: zodResolver(financeSchema),
-    defaultValues: FINANCE_FORM_DEFAULTS,
-  });
-
-  const [watchedRevenue, watchedActual, watchedRemaining] = useWatch({
-    control: form.control,
-    name: ["contractRevenue", "actualCostCumulative", "estimatedRemainingCost"],
-  });
-  const forecastPreview = computeForecastPnlPreview(
-    watchedRevenue ?? "",
-    watchedActual ?? "",
-    watchedRemaining ?? "",
-  );
-
-  useEffect(() => {
-    if (latest.isSuccess) {
-      form.reset(toFinanceFormValues(latest.data), { keepDirtyValues: true });
-    }
-  }, [form, latest.isSuccess, latest.data]);
-
-  const { submitForm, isPending } = useFormAction({
-    form,
-    action: (values) => createProjectFinance(projectId, toFinanceWrite(values)),
-    successMessage: tProjects("financeSaved"),
-    onSuccess: async (snapshot) => {
-      form.reset(toFinanceFormValues(snapshot));
-      await Promise.all([
-        queryClient.resetQueries({ queryKey: projectKeys.finances(projectId) }),
-        queryClient.invalidateQueries({ queryKey: projectKeys.financeLatest(projectId) }),
-        queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true }),
-        queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
-      ]);
-    },
-  });
-
-  return (
-    <FormProvider {...form}>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (latest.isSuccess) submitForm();
-        }}
-      >
-        <FormSection title={t("saveTitle")} description={t("saveDescription")}>
-          {latest.isPending && <Skeleton className="h-40 w-full rounded-xl" />}
-          {latest.isError && (
-            <ErrorState
-              error={latest.error}
-              title={t("latestError")}
-              onRetry={() => void latest.refetch()}
-            />
-          )}
-          {latest.isSuccess && (
-            <>
-              {latest.data === null && (
-                <p className="text-muted-foreground text-xs">{t("noSnapshotHint")}</p>
-              )}
-              <p className="text-muted-foreground text-xs">{t("writeCurrencyNote")}</p>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <MoneyField<FinanceFormValues>
-                  name="contractRevenue"
-                  label={t("contractRevenue")}
-                  currency={DEFAULT_CURRENCY}
-                  required
-                />
-                <MoneyField<FinanceFormValues>
-                  name="budgetCost"
-                  label={t("cost")}
-                  currency={DEFAULT_CURRENCY}
-                  required
-                />
-                <MoneyField<FinanceFormValues>
-                  name="actualCostCumulative"
-                  label={t("actual")}
-                  currency={DEFAULT_CURRENCY}
-                  required
-                />
-                <MoneyField<FinanceFormValues>
-                  name="estimatedRemainingCost"
-                  label={t("estimatedRemainingCost")}
-                  currency={DEFAULT_CURRENCY}
-                  helperText={t("estimatedRemainingCostHint")}
-                />
-              </div>
-              <div className="bg-muted/40 flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm">
-                <span className="text-muted-foreground font-medium">{t("forecastPreview")}</span>
-                <span className={cn("font-semibold tabular-nums", toneOfForecast(forecastPreview))}>
-                  {formatForecastText(forecastPreview, DEFAULT_CURRENCY, t)}
-                </span>
-              </div>
-              <TextareaField<FinanceFormValues> name="notes" label={t("notes")} rows={3} />
-              <AppButton type="submit" loading={isPending}>
-                {t("save")}
-              </AppButton>
-            </>
-          )}
-        </FormSection>
-      </form>
-    </FormProvider>
-  );
-};
-
 export const ProjectFinanceTab = ({
   project,
-  canUpdate,
+  onOpenPhases,
 }: {
   project: ProjectDetail;
-  canUpdate: boolean;
+  canUpdate?: boolean;
+  onOpenPhases?: () => void;
 }) => {
   const t = useTranslations("projects.financeSummary");
   const projectId = String(project.id);
@@ -319,17 +207,39 @@ export const ProjectFinanceTab = ({
   const money = (raw: string | null | undefined, signed = false) =>
     formatProjectMoney(raw, currency, { signed }) ?? EM_DASH;
   const isVnd = currency === DEFAULT_CURRENCY;
+  const sourceLabel = (() => {
+    if (finance?.snapshotSource === PROJECT_FINANCE_SNAPSHOT_SOURCE.PHASE_ROLLUP) {
+      return t("sourceRollup");
+    }
+    if (finance?.snapshotSource === PROJECT_FINANCE_SNAPSHOT_SOURCE.LEGACY_MANUAL) {
+      return t("sourceLegacy");
+    }
+    return null;
+  })();
 
   return (
     <div className="space-y-4">
       {finance === null ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
+        <EmptyState
+          title={t("emptyTitle")}
+          description={t("emptyDescription")}
+          action={
+            onOpenPhases ? (
+              <AppButton type="button" variant="outline" onClick={onOpenPhases}>
+                {t("goToPhases")}
+              </AppButton>
+            ) : undefined
+          }
+        />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <FinanceStatCard
             label={t("contractRevenue")}
             value={money(finance.contractRevenue)}
-            notes={[isVnd ? t("currencyNote") : t("currencyRaw", { currency })]}
+            notes={[
+              isVnd ? t("currencyNote") : t("currencyRaw", { currency }),
+              Boolean(sourceLabel) && sourceLabel,
+            ].filter(Boolean)}
           />
           <FinanceStatCard
             label={t("cost")}
@@ -388,9 +298,16 @@ export const ProjectFinanceTab = ({
         </div>
       )}
 
-      <FinanceHistory projectId={projectId} />
+      {finance !== null && onOpenPhases && (
+        <p className="text-muted-foreground text-xs">
+          {t("writeViaPhases")}{" "}
+          <AppButton type="button" size="sm" variant="outline" onClick={onOpenPhases}>
+            {t("goToPhases")}
+          </AppButton>
+        </p>
+      )}
 
-      {canUpdate && <FinanceWriteForm projectId={projectId} />}
+      <FinanceHistory projectId={projectId} />
     </div>
   );
 };

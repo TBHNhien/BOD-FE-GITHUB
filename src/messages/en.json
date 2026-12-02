@@ -303,10 +303,13 @@
     "updatedSuccess": "Project updated successfully!",
     "deletedSuccess": "Project removed from portfolio.",
     "financeSaved": "Finance snapshot recorded.",
+    "contractSaved": "Project contract saved.",
     "progressSaved": "Progress report recorded.",
     "progressLabel": "Progress: {progress}%",
     "tabs": {
       "info": "General Info",
+      "contract": "Contract",
+      "phases": "Phases",
       "finance": "Finance & PnL",
       "progress": "Progress History"
     },
@@ -327,7 +330,7 @@
       "costPerManMonth": "≈ {value} million / man-month",
       "effortNote": "{headcount} people, {manMonths} man-months",
       "emptyTitle": "No finance data yet",
-      "emptyDescription": "This project has no revenue and cost snapshot.",
+      "emptyDescription": "Project finance is rolled up from phase snapshots.",
       "historyTitle": "Snapshot history",
       "currencyNote": "Figures in billion VND",
       "actual": "Actual cumulative cost",
@@ -355,7 +358,109 @@
       "recordedBy": "Recorded by: {name}",
       "historyEmpty": "No financial snapshots yet.",
       "latestError": "Could not load the latest financial figures",
-      "noSnapshotHint": "No financial data yet. Enter figures to create the first snapshot."
+      "noSnapshotHint": "No financial data yet. Enter figures to create the first snapshot.",
+      "sourceRollup": "Phase rollup",
+      "sourceLegacy": "Legacy manual",
+      "completeness": "Completeness",
+      "complete": "Complete",
+      "incomplete": "Incomplete",
+      "writeViaPhases": "Record finance on each phase.",
+      "goToPhases": "Open Phases tab"
+    },
+    "contract": {
+      "emptyTitle": "No contract yet",
+      "emptyDescription": "Each project has at most one primary contract. Add a contract before recording phase finance.",
+      "add": "Add contract",
+      "formTitle": "Primary contract",
+      "save": "Save contract",
+      "taxHint": "Leave blank if unknown. Enter 0 when tax is zero.",
+      "totalHint": "Total including tax (read-only)",
+      "fields": {
+        "contractNumber": "Contract number",
+        "name": "Contract name",
+        "description": "Description",
+        "contractValue": "Value before tax",
+        "taxAmount": "Tax",
+        "totalValue": "Total with tax",
+        "currency": "Currency",
+        "status": "Status",
+        "signedDate": "Signed date",
+        "effectiveDate": "Effective date",
+        "expiryDate": "Expiry date",
+        "paymentTerms": "Payment terms",
+        "notes": "Notes"
+      }
+    },
+    "contractStatus": {
+      "DRAFT": "Draft",
+      "SIGNED": "Signed",
+      "EFFECTIVE": "Effective",
+      "EXPIRED": "Expired",
+      "LIQUIDATED": "Liquidated",
+      "TERMINATED": "Terminated"
+    },
+    "phases": {
+      "listTitle": "Project phases",
+      "emptyTitle": "No phases yet",
+      "emptyDescription": "Add phases in execution order before recording finance.",
+      "add": "Add phase",
+      "edit": "Edit",
+      "delete": "Delete",
+      "createTitle": "Add phase",
+      "editTitle": "Edit phase",
+      "createdSuccess": "Phase created.",
+      "updatedSuccess": "Phase updated.",
+      "deletedSuccess": "Phase deleted.",
+      "deleteTitle": "Delete phase “{name}”?",
+      "deleteDescription": "Only planned phases with 0% progress and no finance snapshot can be deleted.",
+      "deleteConfirm": "Delete phase",
+      "planRange": "Plan",
+      "fields": {
+        "code": "Phase code",
+        "name": "Phase name",
+        "sequence": "Sequence",
+        "status": "Status",
+        "progressPercent": "Progress (%)",
+        "description": "Description",
+        "notes": "Notes",
+        "plannedStartDate": "Planned start",
+        "plannedEndDate": "Planned end",
+        "actualStartDate": "Actual start",
+        "actualEndDate": "Actual end",
+        "acceptedDate": "Accepted date"
+      }
+    },
+    "phaseStatus": {
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "PENDING_ACCEPTANCE": "Pending acceptance",
+      "ACCEPTED": "Accepted",
+      "ON_HOLD": "On hold",
+      "CANCELLED": "Cancelled"
+    },
+    "phaseFinance": {
+      "title": "Record phase finance",
+      "adjustTitle": "Adjust cancelled phase allocation",
+      "record": "Record finance",
+      "adjust": "Adjust allocation",
+      "save": "Record snapshot",
+      "saved": "Phase finance snapshot recorded.",
+      "hint": "Each save creates a new snapshot. Blank means unknown; 0 means known zero.",
+      "adjustHint": "Send only the recognized allocation and reason. Other amounts are copied from the previous snapshot.",
+      "usage": "Spend / budget",
+      "fields": {
+        "allocatedValue": "Allocated contract value",
+        "budgetCost": "Budgeted cost",
+        "actualCostCumulative": "Actual cumulative cost",
+        "estimatedRemainingCost": "Estimated remaining cost",
+        "acceptedAmountCumulative": "Accepted amount cumulative",
+        "recognizedRevenueCumulative": "Recognized revenue cumulative",
+        "receivedAmountCumulative": "Received amount cumulative",
+        "paidCostCumulative": "Paid cost cumulative",
+        "expectedPaymentDate": "Expected payment date",
+        "expectedPaymentAmount": "Expected payment amount",
+        "notes": "Notes"
+      }
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -401,7 +506,8 @@
       "revenueShort": "Revenue",
       "timelineShort": "Timeline",
       "actualEndDate": "Actual end date",
-      "lifecycleStatus": "Project status"
+      "lifecycleStatus": "Project status",
+      "customer": "Primary customer"
     },
     "status": {
       "on_track": "On track",
@@ -460,6 +566,8 @@
       "usagePlaceholder": "Which problem does the system solve for users, and how well?",
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
       "noManager": "Unassigned",
+      "noCustomer": "No customer selected",
+      "customerLocked": "Customer cannot change after a contract or finance snapshot exists.",
       "noIndustries": "No industry catalog yet.",
       "industriesLoadError": "Could not load the industry catalog.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
@@ -489,7 +597,9 @@
       "deadlineOverdue": "Acceptance overdue by {days} days",
       "deadlineUnset": "No acceptance deadline",
       "noForecast": "No forecast yet",
-      "costUsageUnknown": "Budget usage: undetermined"
+      "costUsageUnknown": "Budget usage: undetermined",
+      "noContract": "No contract yet",
+      "phaseCounts": "{total} phases · {inProgress} in progress · {accepted} accepted"
     },
     "progressHistory": {
       "percent": "{value}%",

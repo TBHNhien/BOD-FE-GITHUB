@@ -1,7 +1,12 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
 import { CODE_PATTERN } from "@/shared/config/input-pattern";
-import { PROJECT_SCHEDULE_LIST } from "../constants/project.constants";
+import {
+  PROJECT_CONTRACT_STATUS_LIST,
+  PROJECT_PHASE_STATUS,
+  PROJECT_PHASE_STATUS_LIST,
+  PROJECT_SCHEDULE_LIST,
+} from "../constants/project.constants";
 import {
   apiMoneyToInput,
   checkMoneyInput,
@@ -9,11 +14,17 @@ import {
   type MoneyInputIssue,
 } from "../utils/project.money";
 import type {
-  LatestFinanceSummary,
+  ProjectContract,
+  ProjectContractWritePayload,
+  ProjectCreatePayload,
   ProjectDetail,
-  ProjectFinanceWritePayload,
+  ProjectPhase,
+  ProjectPhaseCreatePayload,
+  ProjectPhaseFinance,
+  ProjectPhaseFinanceWritePayload,
+  ProjectPhaseUpdatePayload,
   ProjectProgressWritePayload,
-  ProjectUpsertPayload,
+  ProjectUpdatePayload,
 } from "../types/project.type";
 
 const optionalDate = z.string();
@@ -35,6 +46,7 @@ export const projectSchema = z
       .min(3, "Tên dự án tối thiểu 3 ký tự.")
       .max(200, "Tên dự án tối đa 200 ký tự."),
     description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+    customerPartnerId: z.string(),
     managerUserId: z.string(),
     industryIds: z.array(z.number().int().positive()),
     architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
@@ -65,6 +77,15 @@ export const projectSchema = z
   .refine((data) => !data.plannedAcceptanceDate || data.plannedAcceptanceDate >= data.startDate, {
     message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
     path: ["plannedAcceptanceDate"],
+  })
+  .superRefine((data, ctx) => {
+    if (data.customerPartnerId === "none" || data.customerPartnerId.trim().length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Vui lòng chọn khách hàng chính.",
+        path: ["customerPartnerId"],
+      });
+    }
   });
 
 export type ProjectFormValues = z.infer<typeof projectSchema>;
@@ -73,6 +94,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   code: "",
   name: "",
   description: "",
+  customerPartnerId: "none",
   managerUserId: "none",
   industryIds: [],
   architectureType: "modular_monolith",
@@ -94,6 +116,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   Code: "code",
   Name: "name",
   Description: "description",
+  CustomerPartnerId: "customerPartnerId",
   ManagerUserId: "managerUserId",
   IndustryIds: "industryIds",
   ArchitectureType: "architectureType",
@@ -119,10 +142,28 @@ const emptyToNull = (value: string): string | null => {
   return trimmed.length > 0 ? trimmed : null;
 };
 
+const profileFieldsOf = (values: ProjectFormValues) => ({
+  name: values.name,
+  description: emptyToNull(values.description),
+  managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
+  industryIds: values.industryIds,
+  architectureType: values.architectureType.trim(),
+  technologyStack: values.technologyStack.trim(),
+  objective: values.objective.trim(),
+  businessValue: values.businessValue.trim(),
+  headcount: values.headcount,
+  estimatedManMonths: values.estimatedManMonths,
+  startDate: values.startDate,
+  plannedEndDate: emptyToNull(values.plannedEndDate),
+  plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
+  actualEndDate: emptyToNull(values.actualEndDate),
+});
+
 export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues => ({
   code: record.code,
   name: record.name,
   description: record.description ?? "",
+  customerPartnerId: record.customerPartnerId ? String(record.customerPartnerId) : "none",
   managerUserId: record.managerUserId ? String(record.managerUserId) : "none",
   industryIds: record.industries.map((industry) => industry.id),
   architectureType: record.architectureType || PROJECT_FORM_DEFAULTS.architectureType,
@@ -142,21 +183,9 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
     record.configuration?.notificationEnabled ?? PROJECT_FORM_DEFAULTS.notificationEnabled,
 });
 
-export const toProjectUpsert = (values: ProjectFormValues): ProjectUpsertPayload => ({
-  name: values.name,
-  description: emptyToNull(values.description),
-  managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
-  industryIds: values.industryIds,
-  architectureType: values.architectureType.trim(),
-  technologyStack: values.technologyStack.trim(),
-  objective: values.objective.trim(),
-  businessValue: values.businessValue.trim(),
-  headcount: values.headcount,
-  estimatedManMonths: values.estimatedManMonths,
-  startDate: values.startDate,
-  plannedEndDate: emptyToNull(values.plannedEndDate),
-  plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
-  actualEndDate: emptyToNull(values.actualEndDate),
+export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
+  ...profileFieldsOf(values),
+  customerPartnerId: Number(values.customerPartnerId),
   configuration: {
     progressMethod: values.progressMethod.trim(),
     delayWarningDays: values.delayWarningDays,
@@ -164,67 +193,487 @@ export const toProjectUpsert = (values: ProjectFormValues): ProjectUpsertPayload
   },
 });
 
+/** PUT bỏ customerPartnerId/configuration khi đã có; chỉ gửi customer khi gán lần đầu. */
+export const toProjectUpdate = (
+  values: ProjectFormValues,
+  current: ProjectDetail,
+): ProjectUpdatePayload => {
+  const base = profileFieldsOf(values);
+  if (!current.customerPartnerId && values.customerPartnerId !== "none") {
+    return { ...base, customerPartnerId: Number(values.customerPartnerId) };
+  }
+  return base;
+};
+
+/** @deprecated Dùng toProjectCreate / toProjectUpdate. */
+export const toProjectUpsert = toProjectCreate;
+
 const MONEY_ISSUE_MESSAGE: Record<MoneyInputIssue, string> = {
   invalid: "Số tiền không hợp lệ.",
   negative: "Không được âm.",
   precision: "Tối đa 17 chữ số phần nguyên và 2 chữ số thập phân.",
 };
 
-const REQUIRED_MONEY_FIELDS = ["contractRevenue", "budgetCost", "actualCostCumulative"] as const;
-
-export const financeSchema = z
-  .object({
-    contractRevenue: z.string().trim().min(1, "Vui lòng nhập doanh thu hợp đồng."),
-    budgetCost: z.string().trim().min(1, "Vui lòng nhập chi phí dự toán."),
-    actualCostCumulative: z.string().trim().min(1, "Vui lòng nhập chi phí thực tế lũy kế."),
-    estimatedRemainingCost: z.string().trim(),
-    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
-  })
-  .superRefine((values, ctx) => {
-    const fields = [
-      ...REQUIRED_MONEY_FIELDS.map((name) => ({ name, allowNegative: false })),
-      { name: "estimatedRemainingCost" as const, allowNegative: false },
-    ];
-    for (const { name, allowNegative } of fields) {
-      const input = values[name];
-      if (input.length === 0) continue;
-      const issue = checkMoneyInput(input, allowNegative);
-      if (issue)
-        ctx.addIssue({ code: "custom", message: MONEY_ISSUE_MESSAGE[issue], path: [name] });
+const refineMoneyFields = <T extends Record<string, string>>(
+  values: T,
+  fields: readonly { name: keyof T & string; required: boolean }[],
+  ctx: z.RefinementCtx,
+) => {
+  for (const { name, required } of fields) {
+    const input = values[name];
+    if (input.length === 0) {
+      if (required) {
+        ctx.addIssue({ code: "custom", message: "Vui lòng nhập số tiền.", path: [name] });
+      }
+      continue;
     }
-  });
-
-export type FinanceFormValues = z.infer<typeof financeSchema>;
-
-export const FINANCE_FORM_DEFAULTS: FinanceFormValues = {
-  contractRevenue: "",
-  budgetCost: "",
-  actualCostCumulative: "",
-  estimatedRemainingCost: "",
-  notes: "",
-};
-
-/** Điền sẵn từ snapshot mới nhất; bản ghi cũ thiếu estimatedRemainingCost vẫn giữ ô trống. */
-export const toFinanceFormValues = (latest: LatestFinanceSummary | null): FinanceFormValues => {
-  if (!latest) return FINANCE_FORM_DEFAULTS;
-  return {
-    contractRevenue: apiMoneyToInput(latest.contractRevenue),
-    budgetCost: apiMoneyToInput(latest.budgetCost),
-    actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
-    estimatedRemainingCost: apiMoneyToInput(latest.estimatedRemainingCost),
-    notes: "",
-  };
+    const issue = checkMoneyInput(input, false);
+    if (issue) {
+      ctx.addIssue({ code: "custom", message: MONEY_ISSUE_MESSAGE[issue], path: [name] });
+    }
+  }
 };
 
 const toApiNumber = (input: string): number => Number(inputMoneyToApi(input) ?? "0");
 
-export const toFinanceWrite = (values: FinanceFormValues): ProjectFinanceWritePayload => ({
-  contractRevenue: toApiNumber(values.contractRevenue),
-  budgetCost: toApiNumber(values.budgetCost),
-  actualCostCumulative: toApiNumber(values.actualCostCumulative),
-  estimatedRemainingCost:
-    values.estimatedRemainingCost.length > 0 ? toApiNumber(values.estimatedRemainingCost) : null,
+const toOptionalApiNumber = (input: string): number | null =>
+  input.length > 0 ? toApiNumber(input) : null;
+
+export const contractSchema = z
+  .object({
+    contractNumber: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập số hợp đồng.")
+      .max(100, "Số hợp đồng tối đa 100 ký tự."),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập tên hợp đồng.")
+      .max(200, "Tên hợp đồng tối đa 200 ký tự."),
+    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+    contractValue: z.string().trim(),
+    taxAmount: z.string().trim(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .length(3, "Mã tiền tệ gồm 3 chữ cái.")
+      .regex(/^[A-Z]{3}$/, "Mã tiền tệ gồm 3 chữ cái."),
+    status: z.enum(PROJECT_CONTRACT_STATUS_LIST, "Vui lòng chọn trạng thái hợp đồng."),
+    signedDate: optionalDate,
+    effectiveDate: optionalDate,
+    expiryDate: optionalDate,
+    paymentTerms: z.string().trim().max(2000, "Điều khoản thanh toán tối đa 2000 ký tự."),
+    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+  })
+  .superRefine((values, ctx) => {
+    refineMoneyFields(
+      values,
+      [
+        { name: "contractValue", required: true },
+        { name: "taxAmount", required: false },
+      ],
+      ctx,
+    );
+    if (values.status !== "DRAFT" && !values.signedDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày ký bắt buộc với trạng thái này.",
+        path: ["signedDate"],
+      });
+    }
+    if (values.status === "EFFECTIVE" && !values.effectiveDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày hiệu lực bắt buộc khi hợp đồng đang hiệu lực.",
+        path: ["effectiveDate"],
+      });
+    }
+    if (values.signedDate && values.effectiveDate && values.effectiveDate < values.signedDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày hiệu lực phải từ ngày ký trở đi.",
+        path: ["effectiveDate"],
+      });
+    }
+    const expiryAnchor = values.effectiveDate || values.signedDate;
+    if (values.expiryDate && expiryAnchor && values.expiryDate < expiryAnchor) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày hết hạn phải từ ngày hiệu lực hoặc ngày ký trở đi.",
+        path: ["expiryDate"],
+      });
+    }
+  });
+
+export type ContractFormValues = z.infer<typeof contractSchema>;
+
+export const CONTRACT_FORM_DEFAULTS: ContractFormValues = {
+  contractNumber: "",
+  name: "",
+  description: "",
+  contractValue: "",
+  taxAmount: "",
+  currency: "VND",
+  status: "DRAFT",
+  signedDate: "",
+  effectiveDate: "",
+  expiryDate: "",
+  paymentTerms: "",
+  notes: "",
+};
+
+export const CONTRACT_FORM_FIELD_MAP: Record<string, Path<ContractFormValues>> = {
+  ContractNumber: "contractNumber",
+  Name: "name",
+  Description: "description",
+  ContractValue: "contractValue",
+  TaxAmount: "taxAmount",
+  Currency: "currency",
+  Status: "status",
+  SignedDate: "signedDate",
+  EffectiveDate: "effectiveDate",
+  ExpiryDate: "expiryDate",
+  PaymentTerms: "paymentTerms",
+  Notes: "notes",
+};
+
+export const toContractFormValues = (contract: ProjectContract | null): ContractFormValues => {
+  if (!contract) return CONTRACT_FORM_DEFAULTS;
+  return {
+    contractNumber: contract.contractNumber,
+    name: contract.name,
+    description: contract.description ?? "",
+    contractValue: apiMoneyToInput(contract.contractValue),
+    taxAmount: apiMoneyToInput(contract.taxAmount),
+    currency: contract.currency || "VND",
+    status: contract.status,
+    signedDate: contract.signedDate ?? "",
+    effectiveDate: contract.effectiveDate ?? "",
+    expiryDate: contract.expiryDate ?? "",
+    paymentTerms: contract.paymentTerms ?? "",
+    notes: contract.notes ?? "",
+  };
+};
+
+export const toContractWrite = (values: ContractFormValues): ProjectContractWritePayload => ({
+  contractNumber: values.contractNumber.trim(),
+  name: values.name.trim(),
+  description: emptyToNull(values.description),
+  contractValue: toApiNumber(values.contractValue),
+  taxAmount: toOptionalApiNumber(values.taxAmount),
+  currency: values.currency,
+  status: values.status,
+  signedDate: emptyToNull(values.signedDate),
+  effectiveDate: emptyToNull(values.effectiveDate),
+  expiryDate: emptyToNull(values.expiryDate),
+  paymentTerms: emptyToNull(values.paymentTerms),
   notes: emptyToNull(values.notes),
+});
+
+export const phaseSchema = z
+  .object({
+    code: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập mã giai đoạn.")
+      .max(100, "Mã giai đoạn tối đa 100 ký tự."),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng nhập tên giai đoạn.")
+      .max(200, "Tên giai đoạn tối đa 200 ký tự."),
+    sequence: z.number().int("Thứ tự phải là số nguyên.").min(1, "Thứ tự tối thiểu 1."),
+    status: z.enum(PROJECT_PHASE_STATUS_LIST, "Vui lòng chọn trạng thái giai đoạn."),
+    progressPercent: z
+      .number()
+      .min(0, "Tối thiểu 0%.")
+      .max(100, "Tối đa 100%.")
+      .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, {
+        message: "Tối đa 2 chữ số thập phân.",
+      }),
+    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
+    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+    plannedStartDate: optionalDate,
+    plannedEndDate: optionalDate,
+    actualStartDate: optionalDate,
+    actualEndDate: optionalDate,
+    acceptedDate: optionalDate,
+  })
+  .superRefine((values, ctx) => {
+    if (
+      values.plannedStartDate &&
+      values.plannedEndDate &&
+      values.plannedEndDate < values.plannedStartDate
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày kết thúc kế hoạch phải từ ngày bắt đầu trở đi.",
+        path: ["plannedEndDate"],
+      });
+    }
+    if (values.status === PROJECT_PHASE_STATUS.PLANNED) {
+      if (values.progressPercent !== 0) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Giai đoạn lập kế hoạch phải có tiến độ 0%.",
+          path: ["progressPercent"],
+        });
+      }
+      if (values.actualStartDate || values.actualEndDate || values.acceptedDate) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Giai đoạn lập kế hoạch không có ngày thực tế.",
+          path: ["actualStartDate"],
+        });
+      }
+    }
+    if (
+      (values.status === PROJECT_PHASE_STATUS.IN_PROGRESS ||
+        values.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE ||
+        values.status === PROJECT_PHASE_STATUS.ACCEPTED ||
+        values.status === PROJECT_PHASE_STATUS.ON_HOLD) &&
+      !values.actualStartDate
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Vui lòng nhập ngày bắt đầu thực tế.",
+        path: ["actualStartDate"],
+      });
+    }
+    if (
+      values.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE ||
+      values.status === PROJECT_PHASE_STATUS.ACCEPTED
+    ) {
+      if (values.progressPercent !== 100) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Tiến độ phải đạt 100%.",
+          path: ["progressPercent"],
+        });
+      }
+    }
+    if (values.status === PROJECT_PHASE_STATUS.ACCEPTED && !values.acceptedDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Vui lòng nhập ngày nghiệm thu.",
+        path: ["acceptedDate"],
+      });
+    }
+    if (values.actualEndDate && !values.actualStartDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày kết thúc thực tế yêu cầu ngày bắt đầu thực tế.",
+        path: ["actualEndDate"],
+      });
+    }
+    if (
+      values.actualStartDate &&
+      values.actualEndDate &&
+      values.actualEndDate < values.actualStartDate
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày kết thúc thực tế phải từ ngày bắt đầu trở đi.",
+        path: ["actualEndDate"],
+      });
+    }
+  });
+
+export type PhaseFormValues = z.infer<typeof phaseSchema>;
+
+export const PHASE_FORM_DEFAULTS: PhaseFormValues = {
+  code: "",
+  name: "",
+  sequence: 1,
+  status: PROJECT_PHASE_STATUS.PLANNED,
+  progressPercent: 0,
+  description: "",
+  notes: "",
+  plannedStartDate: "",
+  plannedEndDate: "",
+  actualStartDate: "",
+  actualEndDate: "",
+  acceptedDate: "",
+};
+
+export const PHASE_FORM_FIELD_MAP: Record<string, Path<PhaseFormValues>> = {
+  Code: "code",
+  Name: "name",
+  Sequence: "sequence",
+  Status: "status",
+  ProgressPercent: "progressPercent",
+  Description: "description",
+  Notes: "notes",
+  PlannedStartDate: "plannedStartDate",
+  PlannedEndDate: "plannedEndDate",
+  ActualStartDate: "actualStartDate",
+  ActualEndDate: "actualEndDate",
+  AcceptedDate: "acceptedDate",
+};
+
+export const toPhaseFormValues = (phase: ProjectPhase): PhaseFormValues => ({
+  code: phase.code,
+  name: phase.name,
+  sequence: phase.sequence,
+  status: phase.status,
+  progressPercent: phase.progressPercent,
+  description: phase.description ?? "",
+  notes: phase.notes ?? "",
+  plannedStartDate: phase.plannedStartDate ?? "",
+  plannedEndDate: phase.plannedEndDate ?? "",
+  actualStartDate: phase.actualStartDate ?? "",
+  actualEndDate: phase.actualEndDate ?? "",
+  acceptedDate: phase.acceptedDate ?? "",
+});
+
+export const toPhaseCreate = (values: PhaseFormValues): ProjectPhaseCreatePayload => ({
+  code: values.code.trim(),
+  name: values.name.trim(),
+  sequence: values.sequence,
+  status: values.status,
+  progressPercent: Math.round(values.progressPercent * 100) / 100,
+  description: emptyToNull(values.description),
+  notes: emptyToNull(values.notes),
+  plannedStartDate: emptyToNull(values.plannedStartDate),
+  plannedEndDate: emptyToNull(values.plannedEndDate),
+  actualStartDate: emptyToNull(values.actualStartDate),
+  actualEndDate: emptyToNull(values.actualEndDate),
+  acceptedDate: emptyToNull(values.acceptedDate),
+});
+
+export const toPhaseUpdate = (values: PhaseFormValues): ProjectPhaseUpdatePayload =>
+  toPhaseCreate(values);
+
+const PHASE_MONEY_FIELDS = [
+  "allocatedValue",
+  "budgetCost",
+  "actualCostCumulative",
+  "estimatedRemainingCost",
+  "acceptedAmountCumulative",
+  "recognizedRevenueCumulative",
+  "receivedAmountCumulative",
+  "paidCostCumulative",
+  "expectedPaymentAmount",
+] as const;
+
+export const phaseFinanceSchema = z
+  .object({
+    allocatedValue: z.string().trim(),
+    budgetCost: z.string().trim(),
+    actualCostCumulative: z.string().trim(),
+    estimatedRemainingCost: z.string().trim(),
+    acceptedAmountCumulative: z.string().trim(),
+    recognizedRevenueCumulative: z.string().trim(),
+    receivedAmountCumulative: z.string().trim(),
+    paidCostCumulative: z.string().trim(),
+    expectedPaymentDate: optionalDate,
+    expectedPaymentAmount: z.string().trim(),
+    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
+  })
+  .superRefine((values, ctx) => {
+    refineMoneyFields(
+      values,
+      PHASE_MONEY_FIELDS.map((name) => ({ name, required: false })),
+      ctx,
+    );
+    const hasDate = values.expectedPaymentDate.length > 0;
+    const hasAmount = values.expectedPaymentAmount.length > 0;
+    if (hasDate !== hasAmount) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Điền cả ngày và số tiền dự kiến thu, hoặc để trống cả hai.",
+        path: [hasDate ? "expectedPaymentAmount" : "expectedPaymentDate"],
+      });
+    }
+  });
+
+export type PhaseFinanceFormValues = z.infer<typeof phaseFinanceSchema>;
+
+export const PHASE_FINANCE_FORM_DEFAULTS: PhaseFinanceFormValues = {
+  allocatedValue: "",
+  budgetCost: "",
+  actualCostCumulative: "",
+  estimatedRemainingCost: "",
+  acceptedAmountCumulative: "",
+  recognizedRevenueCumulative: "",
+  receivedAmountCumulative: "",
+  paidCostCumulative: "",
+  expectedPaymentDate: "",
+  expectedPaymentAmount: "",
+  notes: "",
+};
+
+export const PHASE_FINANCE_FORM_FIELD_MAP: Record<string, Path<PhaseFinanceFormValues>> = {
+  AllocatedValue: "allocatedValue",
+  BudgetCost: "budgetCost",
+  ActualCostCumulative: "actualCostCumulative",
+  EstimatedRemainingCost: "estimatedRemainingCost",
+  AcceptedAmountCumulative: "acceptedAmountCumulative",
+  RecognizedRevenueCumulative: "recognizedRevenueCumulative",
+  ReceivedAmountCumulative: "receivedAmountCumulative",
+  PaidCostCumulative: "paidCostCumulative",
+  ExpectedPaymentDate: "expectedPaymentDate",
+  ExpectedPaymentAmount: "expectedPaymentAmount",
+  Notes: "notes",
+};
+
+export const toPhaseFinanceFormValues = (
+  latest: ProjectPhaseFinance | null,
+): PhaseFinanceFormValues => {
+  if (!latest) return PHASE_FINANCE_FORM_DEFAULTS;
+  return {
+    allocatedValue: apiMoneyToInput(latest.allocatedValue),
+    budgetCost: apiMoneyToInput(latest.budgetCost),
+    actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
+    estimatedRemainingCost: apiMoneyToInput(latest.estimatedRemainingCost),
+    acceptedAmountCumulative: apiMoneyToInput(latest.acceptedAmountCumulative),
+    recognizedRevenueCumulative: apiMoneyToInput(latest.recognizedRevenueCumulative),
+    receivedAmountCumulative: apiMoneyToInput(latest.receivedAmountCumulative),
+    paidCostCumulative: apiMoneyToInput(latest.paidCostCumulative),
+    expectedPaymentDate: latest.expectedPaymentDate ?? "",
+    expectedPaymentAmount: apiMoneyToInput(latest.expectedPaymentAmount),
+    notes: "",
+  };
+};
+
+export const toPhaseFinanceWrite = (
+  values: PhaseFinanceFormValues,
+): ProjectPhaseFinanceWritePayload => ({
+  allocatedValue: toOptionalApiNumber(values.allocatedValue),
+  budgetCost: toOptionalApiNumber(values.budgetCost),
+  actualCostCumulative: toOptionalApiNumber(values.actualCostCumulative),
+  estimatedRemainingCost: toOptionalApiNumber(values.estimatedRemainingCost),
+  acceptedAmountCumulative: toOptionalApiNumber(values.acceptedAmountCumulative),
+  recognizedRevenueCumulative: toOptionalApiNumber(values.recognizedRevenueCumulative),
+  receivedAmountCumulative: toOptionalApiNumber(values.receivedAmountCumulative),
+  paidCostCumulative: toOptionalApiNumber(values.paidCostCumulative),
+  expectedPaymentDate: emptyToNull(values.expectedPaymentDate),
+  expectedPaymentAmount: toOptionalApiNumber(values.expectedPaymentAmount),
+  notes: emptyToNull(values.notes),
+});
+
+export const cancelledPhaseFinanceSchema = z
+  .object({
+    allocatedValue: z.string().trim().min(1, "Vui lòng nhập phân bổ còn được công nhận."),
+    notes: z
+      .string()
+      .trim()
+      .min(1, "Vui lòng ghi lý do điều chỉnh.")
+      .max(2000, "Ghi chú tối đa 2000 ký tự."),
+  })
+  .superRefine((values, ctx) => {
+    refineMoneyFields(values, [{ name: "allocatedValue", required: true }], ctx);
+  });
+
+export type CancelledPhaseFinanceFormValues = z.infer<typeof cancelledPhaseFinanceSchema>;
+
+export const toCancelledPhaseFinanceWrite = (
+  values: CancelledPhaseFinanceFormValues,
+): ProjectPhaseFinanceWritePayload => ({
+  allocatedValue: toApiNumber(values.allocatedValue),
+  notes: values.notes.trim(),
 });
 
 export const progressSchema = z.object({
@@ -269,3 +718,11 @@ export const toProgressWrite = (values: ProgressFormValues): ProjectProgressWrit
   summary: values.summary.trim(),
   blockers: emptyToNull(values.blockers),
 });
+
+export const canDeletePhase = (phase: ProjectPhase): boolean =>
+  phase.status === PROJECT_PHASE_STATUS.PLANNED &&
+  phase.progressPercent === 0 &&
+  phase.actualStartDate === null &&
+  phase.actualEndDate === null &&
+  phase.acceptedDate === null &&
+  phase.latestFinance === null;

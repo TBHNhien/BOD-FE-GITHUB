@@ -1,7 +1,19 @@
 import type { PartnerLink, PartnerLinkWriteItem } from "@/features/partners";
-import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "../constants/project.constants";
+import type {
+  ProjectContractStatus,
+  ProjectFinanceSnapshotSource,
+  ProjectLifecycleStatus,
+  ProjectPhaseStatus,
+  ProjectScheduleStatus,
+} from "../constants/project.constants";
 
 export interface ProjectIndustry {
+  id: number;
+  code: string;
+  name: string;
+}
+
+export interface ProjectCustomerRef {
   id: number;
   code: string;
   name: string;
@@ -14,6 +26,16 @@ export interface ProjectConfiguration {
   extraSettings?: unknown;
 }
 
+export interface ProjectContractSummary {
+  contractNumber: string;
+  name: string;
+  status: ProjectContractStatus;
+  contractValue: string;
+  taxAmount: string | null;
+  totalValue: string | null;
+  currency: string;
+}
+
 export interface LatestFinanceSummary {
   contractRevenue: string;
   budgetCost: string;
@@ -24,6 +46,8 @@ export interface LatestFinanceSummary {
   budgetUsagePercent: number | null;
   currency: string;
   recordedAt: string;
+  snapshotSource?: ProjectFinanceSnapshotSource | null;
+  isComplete?: boolean | null;
 }
 
 export interface ProjectFinanceSnapshot extends LatestFinanceSummary {
@@ -61,6 +85,8 @@ export interface ProjectListItem {
   code: string;
   name: string;
   description: string | null;
+  customerPartnerId?: number | null;
+  customer?: ProjectCustomerRef | null;
   managerUserId: number | null;
   managerName: string | null;
   industries: ProjectIndustry[];
@@ -77,6 +103,10 @@ export interface ProjectListItem {
   actualEndDate: string | null;
   createdAt: string | null;
   updatedAt: string | null;
+  contract?: ProjectContractSummary | null;
+  phaseCount?: number;
+  acceptedPhaseCount?: number;
+  inProgressPhaseCount?: number;
   latestFinance: LatestFinanceSummary | null;
 }
 
@@ -88,15 +118,13 @@ export interface ProjectDetail extends ProjectListItem {
   partners?: ProjectPartnerLink[];
 }
 
-export interface ProjectFinanceWritePayload {
-  contractRevenue: number;
-  budgetCost: number;
-  actualCostCumulative: number;
-  estimatedRemainingCost: number | null;
-  notes: string | null;
+export interface ProjectCreatedResult {
+  id: number;
+  code: string;
 }
 
-export interface ProjectUpsertPayload {
+/** Trường hồ sơ dùng chung khi tạo / sửa (không gồm khách hàng & cấu hình). */
+export interface ProjectProfileWriteFields {
   name: string;
   description: string | null;
   managerUserId: number | null;
@@ -111,9 +139,19 @@ export interface ProjectUpsertPayload {
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
   actualEndDate: string | null;
-  configuration: ProjectConfiguration;
-  initialFinance?: ProjectFinanceWritePayload | null;
 }
+
+export interface ProjectCreatePayload extends ProjectProfileWriteFields {
+  customerPartnerId: number;
+  configuration: ProjectConfiguration;
+}
+
+export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
+  customerPartnerId?: number;
+  configuration?: ProjectConfiguration;
+}
+
+export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;
 
 export interface ProjectProgressWritePayload {
   progressPercent: number;
@@ -132,6 +170,127 @@ export interface ProjectProductLinkWriteItem {
 }
 
 export type ProjectPartnerLinkWriteItem = PartnerLinkWriteItem;
+
+export interface ProjectContract {
+  projectId: number;
+  contractNumber: string;
+  name: string;
+  description: string | null;
+  contractValue: string;
+  taxAmount: string | null;
+  totalValue: string | null;
+  currency: string;
+  status: ProjectContractStatus;
+  signedDate: string | null;
+  effectiveDate: string | null;
+  expiryDate: string | null;
+  paymentTerms: string | null;
+  notes: string | null;
+}
+
+export interface ProjectContractWritePayload {
+  contractNumber: string;
+  name: string;
+  description: string | null;
+  contractValue: number;
+  taxAmount: number | null;
+  currency: string;
+  status: ProjectContractStatus;
+  signedDate: string | null;
+  effectiveDate: string | null;
+  expiryDate: string | null;
+  paymentTerms: string | null;
+  notes: string | null;
+}
+
+export interface ProjectPhaseFinance {
+  id: number;
+  phaseId: number;
+  allocatedValue: string | null;
+  budgetCost: string | null;
+  actualCostCumulative: string | null;
+  estimatedRemainingCost: string | null;
+  acceptedAmountCumulative: string | null;
+  recognizedRevenueCumulative: string | null;
+  receivedAmountCumulative: string | null;
+  paidCostCumulative: string | null;
+  expectedPaymentDate: string | null;
+  expectedPaymentAmount: string | null;
+  currency: string;
+  recordedAt: string;
+  createdByUserId: number | null;
+  notes: string | null;
+  plannedPnL: string | null;
+  actualPnL: string | null;
+  forecastPnL: string | null;
+  budgetUsagePercent: number | null;
+  netCashFlow: string | null;
+}
+
+export interface ProjectPhaseFinanceWritePayload {
+  allocatedValue?: number | null;
+  budgetCost?: number | null;
+  actualCostCumulative?: number | null;
+  estimatedRemainingCost?: number | null;
+  acceptedAmountCumulative?: number | null;
+  recognizedRevenueCumulative?: number | null;
+  receivedAmountCumulative?: number | null;
+  paidCostCumulative?: number | null;
+  expectedPaymentDate?: string | null;
+  expectedPaymentAmount?: number | null;
+  recordedAt?: string | null;
+  notes?: string | null;
+}
+
+export interface ProjectPhase {
+  id: number;
+  projectId: number;
+  code: string;
+  name: string;
+  description: string | null;
+  sequence: number;
+  status: ProjectPhaseStatus;
+  progressPercent: number;
+  plannedStartDate: string | null;
+  plannedEndDate: string | null;
+  actualStartDate: string | null;
+  actualEndDate: string | null;
+  acceptedDate: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  latestFinance: ProjectPhaseFinance | null;
+}
+
+export interface ProjectPhaseCreatePayload {
+  code: string;
+  name: string;
+  sequence: number;
+  status: ProjectPhaseStatus;
+  progressPercent: number;
+  description?: string | null;
+  notes?: string | null;
+  plannedStartDate?: string | null;
+  plannedEndDate?: string | null;
+  actualStartDate?: string | null;
+  actualEndDate?: string | null;
+  acceptedDate?: string | null;
+}
+
+export type ProjectPhaseUpdatePayload = Partial<{
+  code: string;
+  name: string;
+  sequence: number;
+  status: ProjectPhaseStatus;
+  progressPercent: number;
+  description: string | null;
+  notes: string | null;
+  plannedStartDate: string | null;
+  plannedEndDate: string | null;
+  actualStartDate: string | null;
+  actualEndDate: string | null;
+  acceptedDate: string | null;
+}>;
 
 export interface ProjectListQuery {
   q?: string;
@@ -178,11 +337,20 @@ export interface ProjectManagerOption {
   name: string;
 }
 
+export interface ProjectCustomerOption {
+  id: number;
+  code: string;
+  name: string;
+}
+
 export interface ProjectLookups {
   industries: ProjectIndustry[];
   managers: ProjectManagerOption[];
+  customers?: ProjectCustomerOption[];
   projectStatuses: ProjectLifecycleStatus[];
   scheduleStatuses: ProjectScheduleStatus[];
+  projectContractStatuses?: ProjectContractStatus[];
+  projectPhaseStatuses?: ProjectPhaseStatus[];
 }
 
 export interface ProjectFilterDraft {
