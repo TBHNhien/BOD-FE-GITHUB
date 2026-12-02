@@ -8,19 +8,14 @@ import type { RoleFormValues } from "../schemas/role.schema";
 import type { RolePolicyCatalogItem } from "../types/role.type";
 import { formatPolicyDescription } from "../utils/role.display";
 import { buildRolePolicyMatrix } from "../utils/role.matrix";
-import { filterVisibleRolePolicies, groupPoliciesByModule } from "../utils/role.policies";
+import { groupPoliciesByModule } from "../utils/role.policies";
 
 interface RolePolicyMatrixProps {
   catalog: RolePolicyCatalogItem[];
   disabled?: boolean;
-  showAllModules?: boolean;
 }
 
-export const RolePolicyMatrix = ({
-  catalog,
-  disabled = false,
-  showAllModules = false,
-}: RolePolicyMatrixProps) => {
+export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrixProps) => {
   const t = useTranslations("roles");
   const tModules = useTranslations("roles.policies.modules");
   const tActions = useTranslations("roles.policies.actionColumns");
@@ -28,11 +23,10 @@ export const RolePolicyMatrix = ({
   const selectedIds = watch("selectedPolicyIds");
   const isDisabled = Boolean(disabled || formState.disabled);
   const selectedSet = new Set(selectedIds);
-  const visibleCatalog = showAllModules ? catalog : filterVisibleRolePolicies(catalog);
-  const matrix = buildRolePolicyMatrix(catalog, { allModules: showAllModules });
-  const groups = groupPoliciesByModule(visibleCatalog);
-  const visibleIdSet = new Set(visibleCatalog.map((item) => item.id));
-  const visibleSelectedCount = selectedIds.filter((id) => visibleIdSet.has(id)).length;
+  const matrix = buildRolePolicyMatrix(catalog);
+  const groups = groupPoliciesByModule(catalog);
+  const catalogIdSet = new Set(catalog.map((item) => item.id));
+  const selectedCount = selectedIds.filter((id) => catalogIdSet.has(id)).length;
 
   const toggleId = (id: number, checked: boolean) => {
     if (isDisabled) return;
@@ -55,18 +49,18 @@ export const RolePolicyMatrix = ({
   const actionLabel = (action: string): string =>
     tActions.has(action as never) ? tActions(action as never) : action;
 
-  if (visibleCatalog.length === 0) {
+  if (catalog.length === 0) {
     return <p className="text-muted-foreground text-sm">{t("policies.emptyCatalog")}</p>;
   }
 
   return (
     <div className="space-y-5">
       <p className="text-muted-foreground text-xs font-medium tabular-nums">
-        {t("policies.selectedCount", { count: visibleSelectedCount })}
+        {t("policies.selectedCount", { count: selectedCount })}
       </p>
 
       <div className="border-border relative hidden overflow-x-auto rounded-2xl border md:block">
-        <table className="w-full min-w-[640px] border-collapse text-sm">
+        <table className="w-full min-w-160 border-collapse text-sm">
           <thead>
             <tr className="bg-muted/40 border-border border-b">
               <th
@@ -151,7 +145,7 @@ export const RolePolicyMatrix = ({
                           <input
                             id={inputId}
                             type="checkbox"
-                            className="border-border text-primary focus-visible:ring-ring size-4 rounded accent-[var(--primary)] focus-visible:ring-2 focus-visible:outline-none"
+                            className="border-border text-primary focus-visible:ring-ring accent-primary size-4 rounded focus-visible:ring-2 focus-visible:outline-none"
                             checked={checked}
                             disabled={isDisabled}
                             onChange={(event) => toggleId(policy.id, event.target.checked)}
@@ -163,7 +157,7 @@ export const RolePolicyMatrix = ({
                   <td className="px-2 py-3.5 text-center align-middle xl:px-3">
                     <input
                       type="checkbox"
-                      className="border-border text-primary focus-visible:ring-ring size-4 rounded accent-[var(--primary)] focus-visible:ring-2 focus-visible:outline-none"
+                      className="border-border text-primary focus-visible:ring-ring accent-primary size-4 rounded focus-visible:ring-2 focus-visible:outline-none"
                       checked={allSelected}
                       ref={(node) => {
                         if (node) node.indeterminate = someSelected;
@@ -225,7 +219,7 @@ export const RolePolicyMatrix = ({
                         <input
                           id={inputId}
                           type="checkbox"
-                          className="border-border text-primary focus-visible:ring-ring mt-0.5 size-4 shrink-0 rounded accent-[var(--primary)] focus-visible:ring-2 focus-visible:outline-none"
+                          className="border-border text-primary focus-visible:ring-ring accent-primary mt-0.5 size-4 shrink-0 rounded focus-visible:ring-2 focus-visible:outline-none"
                           checked={checked}
                           disabled={isDisabled}
                           onChange={(event) => toggleId(policy.id, event.target.checked)}

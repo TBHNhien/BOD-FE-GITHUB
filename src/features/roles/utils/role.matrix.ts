@@ -1,5 +1,5 @@
 import type { RolePolicyCatalogItem } from "../types/role.type";
-import { filterVisibleRolePolicies, groupPoliciesByModule } from "./role.policies";
+import { groupPoliciesByModule } from "./role.policies";
 
 const ACTION_ORDER = [
   "ReadAll",
@@ -45,15 +45,12 @@ const sortActions = (actions: Iterable<string>): string[] => {
   });
 };
 
-export const buildRolePolicyMatrix = (
-  catalog: RolePolicyCatalogItem[],
-  options?: { allModules?: boolean },
-): RolePolicyMatrixModel => {
-  const visible = options?.allModules ? catalog : filterVisibleRolePolicies(catalog);
-  const groups = groupPoliciesByModule(visible);
+// BE (`GET /roles/policies`) là nguồn chuẩn: hiện mọi phân hệ BE trả về, không lọc theo danh sách FE.
+export const buildRolePolicyMatrix = (catalog: RolePolicyCatalogItem[]): RolePolicyMatrixModel => {
+  const groups = groupPoliciesByModule(catalog);
   const actionSet = new Set<string>();
 
-  for (const item of visible) {
+  for (const item of catalog) {
     const action = parseAction(item.code);
     if (action) actionSet.add(action);
   }

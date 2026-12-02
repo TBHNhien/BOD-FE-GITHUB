@@ -16,7 +16,6 @@ interface RoleFormFieldsProps {
   assignedPolicies?: RolePolicyRef[];
   policiesLockedReason?: "catalog" | "unmapped" | "noPermission" | null;
   systemRole?: boolean;
-  showAllModules?: boolean;
 }
 
 export const RoleFormFields = ({
@@ -28,7 +27,6 @@ export const RoleFormFields = ({
   assignedPolicies = [],
   policiesLockedReason = null,
   systemRole = false,
-  showAllModules = false,
 }: RoleFormFieldsProps) => {
   const t = useTranslations("roles");
   const tCommon = useTranslations("common");
@@ -110,11 +108,7 @@ export const RoleFormFields = ({
         )}
 
         {showMatrix && (
-          <RolePolicyMatrix
-            catalog={catalog}
-            disabled={!canEditPolicies || systemRole}
-            showAllModules={showAllModules}
-          />
+          <RolePolicyMatrix catalog={catalog} disabled={!canEditPolicies || systemRole} />
         )}
 
         {!showMatrix && assignedPolicies.length > 0 && (
