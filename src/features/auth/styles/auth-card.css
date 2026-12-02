@@ -1,0 +1,334 @@
+/*
+ * 3D Rectangular Frosted-Glass Flip Auth Card (Login <-> Change Password)
+ * + macOS Sonoma/Sequoia-inspired Layered Translucent Wallpaper & Vibrancy Glass
+ * Uses design tokens exclusively via color-mix; falls back cleanly under prefers-reduced-motion.
+ */
+@keyframes auth-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes auth-lens-flip {
+  0% {
+    transform: perspective(1400px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(1400px) rotateY(180deg);
+  }
+}
+
+/* Bóng co hẹp ngang ở giữa nhịp lật rồi bung lại — chạy cùng thời lượng/nhịp với thẻ để không giật */
+@keyframes auth-shadow-flip {
+  0%,
+  100% {
+    transform: translate(-10%, 11%) scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-4%, 11%) scaleX(0.5);
+    opacity: 0.65;
+  }
+}
+
+.auth-card-stage {
+  /* Nhịp lật đối xứng (chậm–nhanh–chậm) mượt hơn ease-out gắt; đồng bộ FLIP_DURATION_MS trong LoginView */
+  --auth-flip-duration: 1000ms;
+  --auth-flip-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-card-perspective {
+  perspective: 1400px;
+}
+
+/* Bóng đổ như video: khối xám ánh xanh rêu (--muted-foreground, hoà với sóng bạc hà & màu thương hiệu) cùng hình thẻ, ánh sáng từ trên-phải nên bóng rơi xuống dưới-trái
+   (~10% ngang, ~11% dọc). Nhạt ở phía trên-phải, đậm dần ra mép dưới-trái. Phần nằm dưới thẻ hiện xuyên
+   qua kính — chính điều này làm thẻ đọc ra chất kính. */
+.auth-card-shadow {
+  background: radial-gradient(
+    ellipse 120% 120% at 78% 18%,
+    color-mix(in oklab, var(--muted-foreground) 6%, transparent) 0%,
+    color-mix(in oklab, var(--muted-foreground) 17%, transparent) 55%,
+    color-mix(in oklab, var(--muted-foreground) 26%, transparent) 100%
+  );
+  transform: translate(-10%, 11%);
+}
+
+.dark .auth-card-shadow {
+  background: linear-gradient(
+    215deg,
+    color-mix(in oklab, var(--background) 30%, transparent) 0%,
+    color-mix(in oklab, var(--background) 70%, transparent) 55%,
+    color-mix(in oklab, var(--background) 90%, transparent) 100%
+  );
+}
+
+/* Khi lật, thẻ quay quanh trục Y nên bóng co hẹp ngang rồi bung lại như video */
+.auth-card-stage[data-flipping="true"] .auth-card-shadow {
+  animation: auth-shadow-flip var(--auth-flip-duration) var(--auth-flip-ease);
+}
+
+/*
+ * Lớp thấu kính macOS vibrancy nằm NGOÀI ngữ cảnh preserve-3d / perspective
+ * để Chrome & Safari luôn thực thi backdrop-filter xuyên xuống AuthBackdrop.
+ * Đặt -webkit-backdrop-filter trước backdrop-filter để LightningCSS giữ thuộc tính chuẩn.
+ */
+.auth-card-glass-lens {
+  background: color-mix(in oklab, var(--card) 6%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+.dark .auth-card-glass-lens {
+  background: color-mix(in oklab, var(--card) 20%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+}
+
+.auth-card-stage[data-flipping="true"] .auth-card-glass-lens {
+  animation: auth-lens-flip var(--auth-flip-duration) var(--auth-flip-ease);
+  will-change: transform;
+}
+
+.auth-card-rotor {
+  transform-style: preserve-3d;
+  transition: transform var(--auth-flip-duration) var(--auth-flip-ease);
+  will-change: transform;
+}
+
+.auth-card-rotor[data-mode="changePassword"] {
+  transform: rotateY(180deg);
+}
+
+/* Vành độ dày kính 3D — siêu mảnh, trong suốt hoàn toàn, chỉ lộ rõ chiều dày khi lật */
+.auth-card-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: transparent;
+  border: 1px solid color-mix(in oklab, var(--card) 48%, transparent);
+}
+
+.dark .auth-card-rim {
+  background: transparent;
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+/* Mặt thẻ kính vibrancy kiểu cửa sổ macOS: thấy nền xuyên qua, sáng mịn, viền 1px sắc nét */
+.auth-card-face {
+  position: relative;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(
+    162deg,
+    color-mix(in oklab, var(--card) 12%, transparent) 0%,
+    color-mix(in oklab, var(--card) 3%, transparent) 48%,
+    color-mix(in oklab, var(--card) 7%, transparent) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--card) 70%, transparent);
+  /* Viền liquid glass: bắt sáng chéo trên-trái, phản chiếu dưới-phải, quầng sáng mép trong */
+  box-shadow:
+    inset 1.5px 1.5px 0 color-mix(in oklab, var(--card) 95%, transparent),
+    inset -1px -1px 0 color-mix(in oklab, var(--card) 60%, transparent),
+    inset 0 0 22px color-mix(in oklab, var(--card) 30%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 24px 52px -14px color-mix(in oklab, var(--foreground) 18%, transparent),
+    0 8px 20px -6px color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+.auth-card-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      148deg,
+      color-mix(in oklab, var(--card) 16%, transparent) 0%,
+      color-mix(in oklab, var(--card) 4%, transparent) 28%,
+      transparent 56%,
+      color-mix(in oklab, var(--card) 6%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 42% at 50% 0%,
+      color-mix(in oklab, var(--card) 16%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.dark .auth-card-face {
+  background: linear-gradient(
+    162deg,
+    color-mix(in oklab, var(--card) 32%, transparent) 0%,
+    color-mix(in oklab, var(--card) 20%, transparent) 52%,
+    color-mix(in oklab, var(--background) 24%, transparent) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-top-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  border-left-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  border-right-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-bottom-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 20%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--background) 45%, transparent),
+    0 28px 60px -12px color-mix(in oklab, var(--background) 84%, transparent),
+    0 10px 24px -8px color-mix(in oklab, var(--background) 68%, transparent);
+}
+
+.dark .auth-card-face::before {
+  background:
+    linear-gradient(
+      148deg,
+      color-mix(in oklab, var(--foreground) 12%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 3%, transparent) 30%,
+      transparent 58%,
+      color-mix(in oklab, var(--primary) 6%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 40% at 50% 0%,
+      color-mix(in oklab, var(--foreground) 12%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.auth-card-face-front {
+  transform: translateZ(5px);
+}
+
+.auth-card-face-back {
+  transform: rotateY(180deg) translateZ(5px);
+}
+
+/* Ô nhập bán trong suốt ăn nhập kính vibrancy macOS, bảo đảm tương phản chữ AA */
+/* Chrome ép nền xanh (!important) cho ô được trình duyệt tự điền; cắt nền vào vùng chữ để nó không hiện,
+   ô vẫn trong suốt như video. Chữ giữ màu bằng text-fill-color. */
+.auth-glass-input:-webkit-autofill,
+.auth-glass-input:-webkit-autofill:hover,
+.auth-glass-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Ô nhập như video: gần trong suốt, viền xám mảnh rõ nét */
+.auth-glass-input {
+  background-color: color-mix(in oklab, var(--card) 28%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 1px 0 color-mix(in oklab, var(--card) 72%, transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.auth-glass-input:hover {
+  background-color: color-mix(in oklab, var(--card) 40%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+
+.auth-glass-input:focus-visible {
+  background-color: color-mix(in oklab, var(--card) 55%, transparent);
+  border-color: var(--primary);
+}
+
+.dark .auth-glass-input {
+  background-color: color-mix(in oklab, var(--background) 46%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  box-shadow:
+    inset 0 1px 3px color-mix(in oklab, var(--background) 56%, transparent),
+    0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.dark .auth-glass-input:hover {
+  background-color: color-mix(in oklab, var(--background) 58%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+.dark .auth-glass-input:focus-visible {
+  background-color: color-mix(in oklab, var(--card) 72%, transparent);
+  border-color: var(--primary);
+}
+
+/* Thanh chuyển chế độ dạng kính vibrancy đồng bộ với thẻ chính */
+.auth-glass-pill {
+  background-color: color-mix(in oklab, var(--card) 58%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 10%, var(--card) 64%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--card) 85%, transparent),
+    0 6px 18px -6px color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.dark .auth-glass-pill {
+  background-color: color-mix(in oklab, var(--card) 48%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 16%, transparent),
+    0 8px 20px -6px color-mix(in oklab, var(--background) 72%, transparent);
+}
+
+.auth-btn-ripple {
+  animation: auth-ripple-expand 520ms var(--ease-macos) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-perspective {
+    perspective: none;
+  }
+
+  .auth-card-glass-lens,
+  .auth-card-stage[data-flipping="true"] .auth-card-glass-lens {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .auth-card-rotor,
+  .auth-card-rotor[data-mode="changePassword"] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .auth-card-rim {
+    display: none;
+  }
+
+  .auth-card-face-front,
+  .auth-card-face-back {
+    transform: none !important;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 120ms ease-out;
+  }
+
+  .auth-card-rotor[data-mode="login"] .auth-card-face-front,
+  .auth-card-rotor[data-mode="changePassword"] .auth-card-face-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .auth-card-rotor[data-mode="login"] .auth-card-face-back,
+  .auth-card-rotor[data-mode="changePassword"] .auth-card-face-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .auth-card-shadow,
+  .auth-card-stage[data-flipping="true"] .auth-card-shadow {
+    animation: none !important;
+  }
+
+  .auth-btn-ripple {
+    display: none;
+  }
+}

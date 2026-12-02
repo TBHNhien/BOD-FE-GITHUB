@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/shared/components";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-background relative flex min-h-dvh items-center justify-center overflow-hidden p-4 sm:p-6">
+    <div className="bg-background relative flex min-h-dvh items-center justify-center overflow-x-hidden px-4 py-8 sm:p-6">
       <AuthBackdrop />
       <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
         <ThemeToggle />
