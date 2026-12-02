@@ -6,23 +6,18 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
-import { TitlePill, type TitlePillTone } from "./TitlePill";
+import type { TitlePillTone } from "./TitlePill";
 
 interface SectionCardProps {
   title: string;
   subtitle?: string;
-  /** Khối dữ liệu BE chưa trả — đánh dấu viền đứt + nhãn "Dữ liệu mẫu". */
+  /** Khối dữ liệu BE chưa trả — đánh dấu viền đứt vàng local-only. */
   mock?: boolean;
-  /** Tiêu đề dạng viên thuốc gradient (mặc định xanh `primary`; cam `warning` cho khối cảnh báo; `false` = chữ thường). */
+  /** Giữ tương thích prop cũ; tiêu đề luôn là chữ thường không nền pill. `"warning"` đổi màu icon sang cảnh báo. */
   titlePill?: TitlePillTone | false;
-  /** Icon đặt trước chữ trong viên thuốc tiêu đề (chỉ khi `titlePill` bật). */
+  /** Icon đặt trước tiêu đề card. */
   titleIcon?: LucideIcon;
-  /**
-   * Kiểu "parent-child-card": tách phần tiêu đề thành thanh riêng ở đầu thẻ, nền nhạt đổ từ trái sang phải,
-   * thân thẻ (các item dạng hàng) nằm liền bên dưới. `true`/`"success"` = xanh lá nhạt, `"danger"` = đỏ nhạt.
-   */
-  headerTint?: boolean | "success" | "danger";
-  /** Slot phải của tiêu đề (tab chọn chế độ, chú giải…). */
+  /** Slot phải của tiêu đề (tab chọn chế độ, bộ lọc năm, chú giải…). */
   headerRight?: ReactNode;
   /** Link điều hướng "Xem chi tiết" (chỉ để điều hướng, không phải hành động). */
   viewAllHref?: string;
@@ -34,13 +29,12 @@ interface SectionCardProps {
   children: ReactNode;
 }
 
-/** Card báo cáo chuẩn `p-4 rounded-2xl` (16px); thân card chỉ dùng hairline, không lồng card con. */
+/** Card báo cáo chuẩn `p-4 rounded-2xl` nền trắng phẳng, tiêu đề chữ thường không nền pill. */
 export const SectionCard = ({
   title,
   mock = false,
   titlePill = "primary",
   titleIcon: TitleIcon,
-  headerTint = false,
   headerRight,
   viewAllHref,
   viewAllLabel,
@@ -54,34 +48,26 @@ export const SectionCard = ({
     <section
       data-mock={mock || undefined}
       className={cn(
-        "bg-card rounded-2xl border shadow-2xs",
-        headerTint ? "overflow-hidden" : "p-4",
+        "bg-card rounded-2xl border p-4 shadow-2xs",
         stretch && "flex flex-col",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         className,
       )}
     >
-      <div
-        className={cn(
-          "flex flex-wrap items-start justify-between gap-3",
-          headerTint &&
-            cn(
-              "items-center bg-linear-to-r to-transparent px-4 py-3",
-              headerTint === "danger"
-                ? "from-destructive/15 via-destructive/6"
-                : "from-success/20 via-success/8",
-            ),
-        )}
-      >
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          {titlePill ? (
-            <TitlePill tone={titlePill} className={TitleIcon ? "gap-2" : undefined}>
-              {TitleIcon && <TitleIcon aria-hidden className="size-4 shrink-0" />}
-              {title}
-            </TitlePill>
-          ) : (
-            <h2 className="text-foreground text-base font-bold tracking-tight">{title}</h2>
-          )}
+          <h2 className="text-foreground inline-flex items-center gap-2 text-sm leading-snug font-semibold tracking-tight">
+            {TitleIcon && (
+              <TitleIcon
+                aria-hidden
+                className={cn(
+                  "size-4 shrink-0",
+                  titlePill === "warning" ? "text-warning" : "text-primary",
+                )}
+              />
+            )}
+            {title}
+          </h2>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           {headerRight}
@@ -96,13 +82,7 @@ export const SectionCard = ({
           )}
         </div>
       </div>
-      <div
-        className={
-          headerTint ? "px-4 pt-4 pb-4" : cn("mt-4", stretch && "flex flex-1 flex-col justify-end")
-        }
-      >
-        {children}
-      </div>
+      <div className={cn("mt-4", stretch && "flex flex-1 flex-col justify-end")}>{children}</div>
     </section>
   );
 };

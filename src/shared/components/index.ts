@@ -108,4 +108,4 @@ export { DonutChart, type DonutSegment } from "./charts/DonutChart";
 export { ComboChart, type ComboBarSeries, type ComboLineSeries } from "./charts/ComboChart";
 export { ProgressBar, type ProgressTone } from "./charts/ProgressBar";
 export { SectionCard } from "./data-display/SectionCard";
-export { KpiTile, KPI_TONE_GRADIENT, type KpiTileTone } from "./data-display/KpiTile";
+export { KpiTile, type KpiTileTone } from "./data-display/KpiTile";

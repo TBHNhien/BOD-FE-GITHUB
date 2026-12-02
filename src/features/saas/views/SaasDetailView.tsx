@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
+  ArrowDownRight,
+  ArrowUpRight,
   BarChart3,
   Building2,
   Calendar,
@@ -259,15 +261,10 @@ export const SaasDetailView = ({ id }: { id: string }) => {
     },
   ];
 
-  const packageSegments = toSegments(
-    product.packageMix,
-    (item) =>
-      `${t("kpi.billionValue", { value: formatNumber(Math.round((product.arrBillion * item.value) / 100)) })} (${formatNumber(item.value)}%)`,
-  );
+  const packageSegments = toSegments(product.packageMix, (item) => `${formatNumber(item.value)}%`);
   const industrySegments = toSegments(
     product.industryMix,
-    (item) =>
-      `${formatNumber(Math.round((product.customers * item.value) / 100))} (${formatNumber(item.value)}%)`,
+    (item) => `${formatNumber(item.value)}%`,
   );
 
   const headerActions = canList ? (
@@ -412,11 +409,11 @@ export const SaasDetailView = ({ id }: { id: string }) => {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList className="md:h-auto md:flex-wrap md:py-1 xl:h-9 xl:flex-nowrap xl:py-[3px]">
+          <TabsList className="w-full md:flex-wrap xl:flex-nowrap">
             {DETAIL_TABS.map((tab) => {
               const TabIcon = TAB_ICONS[tab];
               return (
-                <TabsTrigger key={tab} value={tab} className="gap-1.5 px-2.5 2xl:px-3">
+                <TabsTrigger key={tab} value={tab} className="gap-1.5 px-3">
                   <TabIcon className="size-3.5 shrink-0" aria-hidden />
                   {t(`detail.tabs.${tab}`)}
                 </TabsTrigger>
@@ -432,36 +429,30 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 className="h-full"
                 mock
               >
-                <div className="@container">
-                  <div className="flex flex-col gap-4 @min-[29rem]:flex-row @min-[29rem]:items-stretch">
-                    <div className="bg-success-soft/45 border-success/40 flex shrink-0 flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center @min-[29rem]:w-32">
-                      <SaasProductIcon productId={product.id} className="text-success size-9" />
-                      <p className="text-foreground text-xs leading-snug font-bold">
-                        {product.name}
-                      </p>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <KeyValueList
-                        rows={[
-                          { label: t("detail.fields.group"), value: product.group },
-                          { label: t("detail.fields.pricingModel"), value: product.pricingModel },
-                          {
-                            label: t("detail.fields.currentVersion"),
-                            value: `${product.version} (${product.versionDate})`,
-                          },
-                          {
-                            label: t("detail.fields.status"),
-                            value: (
-                              <StatusBadge tone={STATUS_TONE[product.status]}>
-                                {t(`status.${product.status}`)}
-                              </StatusBadge>
-                            ),
-                          },
-                          { label: t("detail.fields.roadmap"), value: product.roadmap },
-                        ]}
-                      />
-                    </div>
+                <div className="space-y-4">
+                  <div className="bg-success-soft/50 border-success/40 flex items-center justify-center gap-2.5 rounded-xl border px-4 py-3 text-center">
+                    <SaasProductIcon productId={product.id} className="text-success size-6" />
+                    <p className="text-foreground text-sm leading-snug font-bold">{product.name}</p>
                   </div>
+                  <KeyValueList
+                    rows={[
+                      { label: t("detail.fields.group"), value: product.group },
+                      { label: t("detail.fields.pricingModel"), value: product.pricingModel },
+                      {
+                        label: t("detail.fields.currentVersion"),
+                        value: `${product.version} (${product.versionDate})`,
+                      },
+                      {
+                        label: t("detail.fields.status"),
+                        value: (
+                          <StatusBadge tone={STATUS_TONE[product.status]}>
+                            {t(`status.${product.status}`)}
+                          </StatusBadge>
+                        ),
+                      },
+                      { label: t("detail.fields.roadmap"), value: product.roadmap },
+                    ]}
+                  />
                 </div>
               </SectionCard>
 
@@ -471,10 +462,10 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 className="flex h-full flex-col"
                 mock
               >
-                <div className="@container flex flex-1 flex-col justify-between gap-4">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-1 flex-col justify-between gap-3">
+                  <div className="border-border flex items-start justify-between gap-3 rounded-xl border p-3">
                     <div className="flex min-w-0 items-start gap-2.5">
-                      <Building2 className="text-success mt-0.5 size-6 shrink-0" aria-hidden />
+                      <Building2 className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
                       <div className="min-w-0 space-y-0.5">
                         <p className="text-foreground text-sm font-bold">
                           {product.customer360.company}
@@ -488,42 +479,42 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                     />
                   </div>
 
-                  <dl className="border-border/70 grid grid-cols-2 gap-3 border-y py-3 @min-[30rem]:grid-cols-4">
-                    <div className="space-y-0.5">
-                      <dt className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+                  <dl className="grid grid-cols-2 gap-2.5">
+                    <div className="border-border rounded-xl border px-3 py-2.5">
+                      <dt className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
                         <CircleDollarSign className="text-success size-3.5 shrink-0" aria-hidden />
                         {t("detail.customer360Fields.revenue")}
                       </dt>
-                      <dd className="text-foreground text-sm font-bold tabular-nums">
+                      <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
                         {t("kpi.billionValue", {
                           value: formatNumber(product.customer360.revenueBillion),
                         })}
                       </dd>
                     </div>
-                    <div className="space-y-0.5">
-                      <dt className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+                    <div className="border-border rounded-xl border px-3 py-2.5">
+                      <dt className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
                         <Layers className="text-primary size-3.5 shrink-0" aria-hidden />
                         {t("detail.customer360Fields.projects")}
                       </dt>
-                      <dd className="text-foreground text-sm font-bold tabular-nums">
+                      <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
                         {formatNumber(product.customer360.projects)}
                       </dd>
                     </div>
-                    <div className="space-y-0.5">
-                      <dt className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+                    <div className="border-border rounded-xl border px-3 py-2.5">
+                      <dt className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
                         <Package className="text-chart-4 size-3.5 shrink-0" aria-hidden />
                         {t("detail.customer360Fields.products")}
                       </dt>
-                      <dd className="text-foreground text-sm font-bold">
+                      <dd className="text-foreground mt-1 text-sm font-bold">
                         {product.customer360.products}
                       </dd>
                     </div>
-                    <div className="space-y-0.5">
-                      <dt className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+                    <div className="border-border rounded-xl border px-3 py-2.5">
+                      <dt className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
                         <Calendar className="text-warning size-3.5 shrink-0" aria-hidden />
                         {t("detail.customer360Fields.since")}
                       </dt>
-                      <dd className="text-foreground text-sm font-bold">
+                      <dd className="text-foreground mt-1 text-sm font-bold">
                         {product.customer360.since}
                       </dd>
                     </div>
@@ -559,49 +550,61 @@ export const SaasDetailView = ({ id }: { id: string }) => {
                 mock
               >
                 <div className="@container space-y-4">
-                  <KeyValueList
-                    rows={[
-                      {
-                        label: t("detail.pnl.revenue"),
-                        value: t("kpi.billionValue", { value: formatNumber(pnlRevenue) }),
-                      },
-                      {
-                        label: t("detail.pnl.directCost"),
-                        value: t("kpi.billionValue", { value: formatNumber(pnlDirectCost) }),
-                      },
-                      {
-                        label: t("detail.pnl.opex"),
-                        value: t("kpi.billionValue", { value: formatNumber(pnlOpex) }),
-                      },
-                      {
-                        label: t("detail.pnl.profit"),
-                        value: t("kpi.billionValue", { value: formatNumber(pnlProfit) }),
-                        highlight: true,
-                      },
-                      {
-                        label: t("detail.pnl.margin"),
-                        value: `${formatDecimal(product.pnl.marginPercent)}%`,
-                      },
-                    ]}
-                  />
-                  <div className="border-border/70 flex flex-col items-center gap-4 border-t pt-4 @min-[24rem]:flex-row">
-                    <DonutChart
-                      segments={pnlSegments}
-                      size={160}
-                      thickness={32}
-                      showPercent
-                      ariaLabel={t("detail.pnlTitle")}
-                      center={
-                        <>
-                          <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                            {t("kpi.billionValue", { value: formatNumber(pnlRevenue) })}
-                          </span>
-                          <span className="text-muted-foreground text-xs">
-                            {t("detail.pnl.revenue")}
-                          </span>
-                        </>
-                      }
-                    />
+                  <div className="grid grid-cols-1 gap-3 @min-[20rem]:grid-cols-12 @min-[20rem]:items-start">
+                    <div className="@min-[20rem]:col-span-7">
+                      <KeyValueList
+                        rows={[
+                          {
+                            label: t("detail.pnl.revenue"),
+                            value: t("kpi.billionValue", { value: formatNumber(pnlRevenue) }),
+                          },
+                          {
+                            label: t("detail.pnl.directCost"),
+                            value: t("kpi.billionValue", { value: formatNumber(pnlDirectCost) }),
+                          },
+                          {
+                            label: t("detail.pnl.opex"),
+                            value: t("kpi.billionValue", { value: formatNumber(pnlOpex) }),
+                          },
+                        ]}
+                      />
+                    </div>
+                    <div className="space-y-2 @min-[20rem]:col-span-5">
+                      <div className="bg-success-soft/65 border-success/40 flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs">
+                        <span className="text-success font-semibold">{t("detail.pnl.profit")}</span>
+                        <span className="text-success font-bold tabular-nums">
+                          {t("kpi.billionValue", { value: formatNumber(pnlProfit) })}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 px-1 text-xs">
+                        <span className="text-muted-foreground">{t("detail.pnl.margin")}</span>
+                        <span className="text-foreground font-bold tabular-nums">
+                          {formatDecimal(product.pnl.marginPercent)}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="border-border/70 flex flex-col items-center gap-4 border-t pt-4 @min-[18rem]:flex-row">
+                    <div className="w-2/5 max-w-40 min-w-28 shrink">
+                      <DonutChart
+                        fluid
+                        segments={pnlSegments}
+                        size={160}
+                        thickness={32}
+                        showPercent
+                        ariaLabel={t("detail.pnlTitle")}
+                        center={
+                          <>
+                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                              {t("kpi.billionValue", { value: formatNumber(pnlRevenue) })}
+                            </span>
+                            <span className="text-muted-foreground text-xs">
+                              {t("detail.pnl.revenue")}
+                            </span>
+                          </>
+                        }
+                      />
+                    </div>
                     <div className="w-full min-w-0 flex-1">
                       <SaasDonutLegend segments={pnlSegments} />
                     </div>
@@ -666,61 +669,153 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               <SectionCard
                 title={t("detail.packageTitle")}
                 titleIcon={PieChart}
-                className="h-full"
+                className="flex h-full flex-col"
+                stretch
                 mock
               >
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={packageSegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("detail.packageTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("detail.revenueLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={packageSegments} />
+                <div className="@container my-auto">
+                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+                    <div className="w-2/5 max-w-40 min-w-28 shrink">
+                      <DonutChart
+                        fluid
+                        segments={packageSegments}
+                        size={160}
+                        thickness={32}
+                        showPercent
+                        ariaLabel={t("detail.packageTitle")}
+                        center={
+                          <>
+                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                              {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
+                            </span>
+                            <span className="text-muted-foreground text-xs">
+                              {t("detail.revenueLabel")}
+                            </span>
+                          </>
+                        }
+                      />
+                    </div>
+                    <div className="w-full min-w-0 flex-1">
+                      <SaasDonutLegend segments={packageSegments} />
+                    </div>
+                  </div>
                 </div>
               </SectionCard>
 
               <SectionCard
                 title={t("detail.industryTitle")}
                 titleIcon={Building2}
-                className="h-full"
+                className="flex h-full flex-col"
+                stretch
                 mock
               >
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={industrySegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("detail.industryTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {formatNumber(product.customers)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("chart.customerLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={industrySegments} />
+                <div className="@container my-auto">
+                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+                    <div className="w-2/5 max-w-40 min-w-28 shrink">
+                      <DonutChart
+                        fluid
+                        segments={industrySegments}
+                        size={160}
+                        thickness={32}
+                        showPercent
+                        ariaLabel={t("detail.industryTitle")}
+                        center={
+                          <>
+                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                              {formatNumber(product.customers)}
+                            </span>
+                            <span className="text-muted-foreground text-xs">
+                              {t("chart.customerLabel")}
+                            </span>
+                          </>
+                        }
+                      />
+                    </div>
+                    <div className="w-full min-w-0 flex-1">
+                      <SaasDonutLegend segments={industrySegments} />
+                    </div>
+                  </div>
                 </div>
               </SectionCard>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+              <SectionCard
+                title={t("customerStatus.title")}
+                titleIcon={Users}
+                className="h-full"
+                mock
+              >
+                <dl className="grid grid-cols-2 gap-3">
+                  <div className="border-success/40 bg-success-soft/45 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3">
+                    <div className="min-w-0 space-y-1">
+                      <dt className="text-success inline-flex items-center gap-1.5 text-xs font-medium">
+                        <Users className="size-3.5 shrink-0" aria-hidden />
+                        <span className="leading-snug">{t("detail.kpi.customers")}</span>
+                      </dt>
+                      <p className="text-success inline-flex items-center gap-0.5 text-xs font-bold tabular-nums">
+                        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+                        {formatSignedPercent(product.customerGrowthPercent)}
+                      </p>
+                    </div>
+                    <dd className="text-foreground shrink-0 text-xl font-bold tabular-nums">
+                      {formatNumber(product.customers)}
+                    </dd>
+                  </div>
+
+                  <div className="border-chart-4/40 bg-chart-4/8 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3">
+                    <div className="min-w-0 space-y-1">
+                      <dt className="text-chart-4 inline-flex items-center gap-1.5 text-xs font-medium">
+                        <UserPlus className="size-3.5 shrink-0" aria-hidden />
+                        <span className="leading-snug">{t("detail.kpi.newCustomers")}</span>
+                      </dt>
+                      <p className="text-success inline-flex items-center gap-0.5 text-xs font-bold tabular-nums">
+                        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+                        {formatSignedPercent(product.newCustomersGrowthPercent)}
+                      </p>
+                    </div>
+                    <dd className="text-foreground shrink-0 text-xl font-bold tabular-nums">
+                      +{formatNumber(product.newCustomersYtd)}
+                    </dd>
+                  </div>
+
+                  <div className="border-warning/40 bg-warning-soft/70 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3">
+                    <dt className="text-warning inline-flex min-w-0 items-center gap-1.5 text-xs font-medium">
+                      <CalendarClock className="size-3.5 shrink-0" aria-hidden />
+                      <span className="leading-snug">{t("detail.kpi.renewalDue")}</span>
+                    </dt>
+                    <dd className="text-foreground shrink-0 text-xl font-bold tabular-nums">
+                      {formatNumber(product.renewalDue)}
+                    </dd>
+                  </div>
+
+                  <div className="border-destructive/40 bg-destructive/8 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3">
+                    <div className="min-w-0 space-y-1">
+                      <dt className="text-destructive inline-flex items-center gap-1.5 text-xs font-medium">
+                        <UserX className="size-3.5 shrink-0" aria-hidden />
+                        <span className="leading-snug">{t("detail.kpi.churned")}</span>
+                      </dt>
+                      <p
+                        className={cn(
+                          "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+                          product.churnedDeltaPercent <= 0 ? "text-success" : "text-destructive",
+                        )}
+                      >
+                        {product.churnedDeltaPercent <= 0 ? (
+                          <ArrowDownRight className="size-3.5 shrink-0" aria-hidden />
+                        ) : (
+                          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+                        )}
+                        {formatSignedPercent(product.churnedDeltaPercent)}
+                      </p>
+                    </div>
+                    <dd className="text-foreground shrink-0 text-xl font-bold tabular-nums">
+                      {formatNumber(product.churned)}
+                    </dd>
+                  </div>
+                </dl>
+              </SectionCard>
+
               <SectionCard
                 title={t("detail.contractsTitle")}
                 titleIcon={FileText}
@@ -764,14 +859,14 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               <SectionCard
                 title={t("detail.docsTitle")}
                 titleIcon={FolderOpen}
-                className="h-full"
+                className="h-full lg:col-span-2 xl:col-span-1"
                 mock
               >
-                <ul className="divide-border/70 divide-y text-sm">
+                <ul className="space-y-2.5 text-sm">
                   {product.documents.map((doc) => (
                     <li
                       key={doc.label}
-                      className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                      className="border-border bg-muted/20 hover:bg-muted/40 flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2 transition-colors"
                     >
                       <span className="text-foreground inline-flex min-w-0 items-center gap-2 font-medium">
                         <FileText className="text-success size-4 shrink-0" aria-hidden />
@@ -851,25 +946,32 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               </SectionCard>
 
               <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} mock>
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={industrySegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("detail.industryTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {formatNumber(product.customers)}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("chart.customerLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={industrySegments} />
+                <div className="@container">
+                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+                    <div className="w-2/5 max-w-40 min-w-28 shrink">
+                      <DonutChart
+                        fluid
+                        segments={industrySegments}
+                        size={160}
+                        thickness={32}
+                        showPercent
+                        ariaLabel={t("detail.industryTitle")}
+                        center={
+                          <>
+                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                              {formatNumber(product.customers)}
+                            </span>
+                            <span className="text-muted-foreground text-xs">
+                              {t("chart.customerLabel")}
+                            </span>
+                          </>
+                        }
+                      />
+                    </div>
+                    <div className="w-full min-w-0 flex-1">
+                      <SaasDonutLegend segments={industrySegments} />
+                    </div>
+                  </div>
                 </div>
               </SectionCard>
             </div>
@@ -975,25 +1077,32 @@ export const SaasDetailView = ({ id }: { id: string }) => {
               </SectionCard>
 
               <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} mock>
-                <div className="flex flex-col items-center gap-4">
-                  <DonutChart
-                    segments={packageSegments}
-                    size={160}
-                    thickness={32}
-                    showPercent
-                    ariaLabel={t("detail.packageTitle")}
-                    center={
-                      <>
-                        <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                          {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
-                        </span>
-                        <span className="text-muted-foreground text-xs">
-                          {t("detail.revenueLabel")}
-                        </span>
-                      </>
-                    }
-                  />
-                  <SaasDonutLegend segments={packageSegments} />
+                <div className="@container">
+                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+                    <div className="w-2/5 max-w-40 min-w-28 shrink">
+                      <DonutChart
+                        fluid
+                        segments={packageSegments}
+                        size={160}
+                        thickness={32}
+                        showPercent
+                        ariaLabel={t("detail.packageTitle")}
+                        center={
+                          <>
+                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
+                              {t("kpi.billionValue", { value: formatNumber(product.arrBillion) })}
+                            </span>
+                            <span className="text-muted-foreground text-xs">
+                              {t("detail.revenueLabel")}
+                            </span>
+                          </>
+                        }
+                      />
+                    </div>
+                    <div className="w-full min-w-0 flex-1">
+                      <SaasDonutLegend segments={packageSegments} />
+                    </div>
+                  </div>
                 </div>
               </SectionCard>
             </div>

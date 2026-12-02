@@ -31,33 +31,33 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       <KpiTile
-        tone="success"
+        iconTone="success"
         label={t("revenue")}
         value={formatVndCurrency(finance.revenue)}
-        icon={<Layers className="size-5" />}
+        icon={<Layers className="size-4" />}
         delta={`${formatSignedPercent(finance.revenueGrowthPercent)} ${vsPrevious}`}
         deltaValue={finance.revenueGrowthPercent}
       />
       <KpiTile
-        tone="warning"
+        iconTone="warning"
         label={t("cost")}
         value={formatVndCurrency(finance.cost)}
-        icon={<Layers className="size-5" />}
+        icon={<Layers className="size-4" />}
         hint={t("costRatio", { value: `${formatDecimal(finance.costRatioPercent)}%` })}
       />
       <KpiTile
-        tone="info"
+        iconTone="info"
         label={t("profit")}
         value={formatVndCurrency(finance.pnl)}
-        icon={<ChartColumn className="size-5" />}
+        icon={<ChartColumn className="size-4" />}
         delta={`${formatSignedPercent(finance.pnlGrowthPercent)} ${vsPrevious}`}
         deltaValue={finance.pnlGrowthPercent}
       />
       <KpiTile
-        tone="success"
+        iconTone="success"
         label={t("margin")}
         value={`${formatDecimal(profitMargin.netMarginPercent)}%`}
-        icon={<Percent className="size-5" />}
+        icon={<Percent className="size-4" />}
         delta={`${marginSign}${formatDecimal(Math.abs(profitMargin.exceedTargetPoints))} ${t("pointsUnit")}`}
         deltaValue={profitMargin.exceedTargetPoints}
         hint={t("marginTarget", {
@@ -65,16 +65,17 @@ export const ExecutiveKpiGrid = ({ overview, portfolio, extra }: ExecutiveKpiGri
         })}
       />
       <KpiTile
-        tone="success"
+        iconTone="success"
         label={t("newContract")}
         value={formatVndCurrency(portfolio.summary.totalPipelineRevenue)}
-        icon={<FileText className="size-5" />}
+        icon={<FileText className="size-4" />}
       />
       <KpiTile
         mock
+        iconTone="primary"
         label={t("netCashflow")}
         value={`+${formatBillionVnd(extra.netCashflowBillion)}`}
-        icon={<Banknote className="size-5" />}
+        icon={<Banknote className="size-4" />}
       />
     </div>
   );
