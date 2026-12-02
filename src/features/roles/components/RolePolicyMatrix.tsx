@@ -1,12 +1,16 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 import { AppButton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import type { RoleFormValues } from "../schemas/role.schema";
 import type { RolePolicyCatalogItem } from "../types/role.type";
-import { formatPolicyDescription } from "../utils/role.display";
+import {
+  formatPolicyDescription,
+  moduleDisplayName,
+  policyDisplayName,
+} from "../utils/role.display";
 import { buildRolePolicyMatrix } from "../utils/role.matrix";
 import { groupPoliciesByModule } from "../utils/role.policies";
 
@@ -17,6 +21,7 @@ interface RolePolicyMatrixProps {
 
 export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrixProps) => {
   const t = useTranslations("roles");
+  const locale = useLocale();
   const tModules = useTranslations("roles.policies.modules");
   const tActions = useTranslations("roles.policies.actionColumns");
   const { watch, setValue, formState } = useFormContext<RoleFormValues>();
@@ -48,6 +53,13 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
 
   const actionLabel = (action: string): string =>
     tActions.has(action as never) ? tActions(action as never) : action;
+
+  // Tên phân hệ từ BE; BE cũ chưa trả → file dịch FE → mã phân hệ → "Khác".
+  const labelForModule = (moduleKey: string, items: RolePolicyCatalogItem[]): string =>
+    moduleDisplayName(items[0], locale, () => {
+      if (!moduleKey) return t("policies.moduleOther");
+      return tModules.has(moduleKey as never) ? tModules(moduleKey as never) : moduleKey;
+    });
 
   if (catalog.length === 0) {
     return <p className="text-muted-foreground text-sm">{t("policies.emptyCatalog")}</p>;
@@ -89,12 +101,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
           <tbody>
             {matrix.rows.map((row) => {
               const moduleKey = row.module;
-              let moduleLabel = t("policies.moduleOther");
-              if (moduleKey) {
-                moduleLabel = tModules.has(moduleKey as never)
-                  ? tModules(moduleKey as never)
-                  : moduleKey;
-              }
+              const moduleLabel = labelForModule(moduleKey, row.policies);
               const selectedInRow = row.policies.filter((item) => selectedSet.has(item.id)).length;
               const totalInRow = row.policies.length;
               const allSelected = totalInRow > 0 && selectedInRow === totalInRow;
@@ -130,7 +137,8 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                     const { policy } = cell;
                     const checked = selectedSet.has(policy.id);
                     const inputId = `role-policy-matrix-${policy.id}`;
-                    const tip = `${policy.name} · ${policy.code} · ${formatPolicyDescription(policy.description)}`;
+                    const policyName = policyDisplayName(policy, locale);
+                    const tip = `${policyName} · ${policy.code} · ${formatPolicyDescription(policy.description)}`;
                     return (
                       <td key={action} className="px-2 py-3.5 text-center align-middle xl:px-3">
                         <label
@@ -141,7 +149,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                             isDisabled && "cursor-not-allowed opacity-70",
                           )}
                         >
-                          <span className="sr-only">{policy.name}</span>
+                          <span className="sr-only">{policyName}</span>
                           <input
                             id={inputId}
                             type="checkbox"
@@ -177,12 +185,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
       <div className="space-y-5 md:hidden">
         {groups.map((group) => {
           const moduleKey = group.module;
-          let moduleLabel = t("policies.moduleOther");
-          if (moduleKey) {
-            moduleLabel = tModules.has(moduleKey as never)
-              ? tModules(moduleKey as never)
-              : moduleKey;
-          }
+          const moduleLabel = labelForModule(moduleKey, group.items);
           const allSelected = group.items.every((item) => selectedSet.has(item.id));
           const someSelected = group.items.some((item) => selectedSet.has(item.id));
 
@@ -226,7 +229,7 @@ export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrix
                         />
                         <span className="min-w-0 space-y-0.5">
                           <span className="text-foreground block text-sm font-medium">
-                            {policy.name}
+                            {policyDisplayName(policy, locale)}
                           </span>
                           <span className="text-primary block font-mono text-xs font-semibold">
                             {policy.code}

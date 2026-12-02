@@ -16,16 +16,18 @@ export const groupPoliciesByModule = (
     else map.set(key, [item]);
   }
 
+  // Thứ tự do BE quyết định (`moduleOrder`); BE cũ chưa trả thì rơi về mã phân hệ như trước.
+  // Quyền trong nhóm giữ nguyên thứ tự API (BE đã sắp), để đổi ngôn ngữ không xáo trộn.
+  const orderOf = (items: RolePolicyCatalogItem[]): number =>
+    items[0]?.moduleOrder ?? Number.MAX_SAFE_INTEGER;
+
   return [...map.entries()]
-    .sort(([a], [b]) => {
+    .sort(([a, aItems], [b, bItems]) => {
       if (a === "") return 1;
       if (b === "") return -1;
-      return a.localeCompare(b, "vi");
+      return orderOf(aItems) - orderOf(bItems) || a.localeCompare(b, "vi");
     })
-    .map(([module, items]) => ({
-      module,
-      items: [...items].sort((left, right) => left.name.localeCompare(right.name, "vi")),
-    }));
+    .map(([module, items]) => ({ module, items }));
 };
 
 export const resolveSelectedPolicyIds = (
