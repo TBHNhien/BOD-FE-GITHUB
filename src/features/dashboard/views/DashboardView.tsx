@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { ChartPie, ReceiptText } from "lucide-react";
+import { Briefcase, ChartPie, Landmark, ReceiptText, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   companyExpenseQueries,
@@ -9,20 +9,31 @@ import {
   toAmountNumber,
 } from "@/features/company-expenses";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
+import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
+import { PATHS } from "@/shared/config/paths";
+import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
+import { AccountingBctcCard } from "../components/executive/AccountingBctcCard";
+import { AccountingFundsCard } from "../components/executive/AccountingFundsCard";
+import { AccountingPlannedExpenseCard } from "../components/executive/AccountingPlannedExpenseCard";
 import { BusinessByFieldCard } from "../components/executive/BusinessByFieldCard";
+import { BusinessCustomerPulseCard } from "../components/executive/BusinessCustomerPulseCard";
 import { CashCollectionCard } from "../components/executive/CashCollectionCard";
 import { ExecutiveKpiGrid } from "../components/executive/ExecutiveKpiGrid";
 import { FinancialTrendCard } from "../components/executive/FinancialTrendCard";
 import { GrowthVsPreviousCard } from "../components/executive/GrowthVsPreviousCard";
+import { HrCostSummaryCard, HrOverviewCard } from "../components/executive/HrOverviewSummaryCards";
+import { OverviewGroup } from "../components/OverviewGroupHeader";
+import { ProfitabilitySummaryCard } from "../components/executive/ProfitabilitySummaryCard";
 import { RevenueProfitCard } from "../components/executive/RevenueProfitCard";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
-import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
+import { generalQueries } from "../queries/general.queries";
+import { hrQueries } from "../queries/hr.queries";
 import { shiftQuarter } from "../utils/dashboard-period.utils";
+import { deriveProfitability } from "../utils/profitability.utils";
 
 const REVENUE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-5)"] as const;
 const COST_COLORS = [
@@ -34,8 +45,9 @@ const COST_COLORS = [
 ] as const;
 
 /**
- * 1.1 Tổng quan Điều hành & Tài chính (ảnh 1-TQ-ref, 01/12/2026). Khối THẬT từ BE: 5 KPI đầu, doanh thu – lợi nhuận
- * theo tháng, dự án triển khai; khối MẪU viền đứt vàng (xem `BE-data-gap-phan-he-1-tong-quan.md`).
+ * 1.1 Tổng quan điều hành — bố cục 3 nhóm phân cấp chính/phụ theo BOD Business Vision:
+ * 1. Sức khỏe tài chính (CHÍNH: một khối chung gồm kết quả hoạt động và kế toán & dòng tiền) * 2. Nhân sự (PHỤ: tái dùng dữ liệu màn 1.4 & chi phí nhân sự thật nếu có)
+ * 3. Kinh doanh (PHỤ: Dự án, SaaS, Khách hàng — tái dùng dữ liệu màn 1.5)
  */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
@@ -43,8 +55,13 @@ export const DashboardView = () => {
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams();
 
-  const [overviewQuery, portfolioQuery] = useQueries({
-    queries: [dashboardQueries.overview(filterParams), dashboardQueries.portfolio(filterParams)],
+  const [overviewQuery, portfolioQuery, hrQuery, generalQuery] = useQueries({
+    queries: [
+      dashboardQueries.overview(filterParams),
+      dashboardQueries.portfolio(filterParams),
+      hrQueries.detail(filterParams),
+      generalQueries.mock(filterParams),
+    ],
   });
   const extraQuery = useQuery(executiveExtraQuery());
 
@@ -70,11 +87,23 @@ export const DashboardView = () => {
       }))
     : undefined;
 
+  const realPersonnel = hasRealCost
+    ? realCost!.byCategory.find((c) => c.category === "PERSONNEL")
+    : undefined;
+  const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
+
+  // Chỉ dữ liệu nhóm chính chặn cả trang; Nhân sự / Kinh doanh (nhóm phụ) lỗi hay chậm thì chỉ ảnh hưởng nhóm đó.
   const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || extraQuery.isLoading;
   const error = overviewQuery.error ?? portfolioQuery.error ?? extraQuery.error;
   const overview = overviewQuery.data;
   const portfolio = portfolioQuery.data;
   const extra = extraQuery.data;
+  const hrData = hrQuery.data;
+  const generalData = generalQuery.data;
+
+  const fallbackPersonnel = extra?.costStructure.find((c) => c.key === "people");
+  const fallbackRevenueTotal =
+    extra?.revenueStructure.reduce((sum, item) => sum + item.valueBillion, 0) ?? 0;
 
   const refetchAll = () => {
     void overviewQuery.refetch();
@@ -92,11 +121,12 @@ export const DashboardView = () => {
       ? tPeriod("quarterLabel", { quarter: previous.quarter, year: previous.year })
       : tPeriod("yearLabel", { year: previous.year });
 
+  const hasAllData = Boolean(overview) && Boolean(portfolio) && Boolean(extra);
+
   return (
     <Page
       titleIcon={OVERVIEW_ICONS.executive}
       title={t("pageTitle")}
-      subtitle={t("pageSubtitle")}
       actions={
         <div className="flex flex-wrap items-center gap-3">
           <DashboardPeriodFilter
@@ -120,52 +150,102 @@ export const DashboardView = () => {
     >
       {isLoading && <DashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
-      {!isLoading && !error && Boolean(overview) && Boolean(portfolio) && Boolean(extra) && (
-        <div className="space-y-5">
-          <ExecutiveKpiGrid overview={overview!} portfolio={portfolio!} extra={extra!} />
+      {!isLoading && !error && hasAllData && (
+        <div className="space-y-7">
+          {/* Sức khỏe tài chính (NHÓM CHÍNH) */}
+          <OverviewGroup title={t("groups.financeAccounting")} icon={Landmark} tier="primary">
+            <div className="space-y-5">
+              <ExecutiveKpiGrid overview={overview!} portfolio={portfolio!} extra={extra!} />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)]">
-            <RevenueProfitCard
-              monthlyTrend={overview!.monthlyTrend}
-              className="md:col-span-2 lg:order-1 lg:col-span-1 2xl:order-none"
-            />
-            <StructureDonutCard
-              titleIcon={ChartPie}
-              title={t("revenueStructure.title")}
-              centerLabel={t("revenueStructure.center")}
-              items={extra!.revenueStructure}
-              colors={REVENUE_COLORS}
-              className="lg:order-3 2xl:order-none"
-            />
-            <StructureDonutCard
-              titleIcon={ReceiptText}
-              title={t("costStructure.title")}
-              centerLabel={t("costStructure.center")}
-              items={costItems ?? extra!.costStructure}
-              colors={
-                realCost && costItems
-                  ? realCost.byCategory.map((c) => EXPENSE_CATEGORY_COLORS[c.category])
-                  : COST_COLORS
-              }
-              mock={!costItems}
-              className="lg:order-4 2xl:order-none"
-            />
-            <BusinessByFieldCard
-              overview={overview!}
-              portfolio={portfolio!}
-              extra={extra!}
-              className="md:col-span-2 lg:order-2 lg:col-span-1 2xl:order-none"
-            />
-          </div>
+              <ProfitabilitySummaryCard
+                data={deriveProfitability(overview!.financialPerformance, extra!.profitability)}
+              />
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)]">
-            <CashCollectionCard receivables={extra!.receivables} />
-            <FinancialTrendCard trend={extra!.yearlyTrend} />
-            <GrowthVsPreviousCard
-              finance={overview!.financialPerformance}
-              growth={extra!.growth}
-              className="lg:col-span-2 xl:col-span-1"
-            />
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                <RevenueProfitCard
+                  monthlyTrend={overview!.monthlyTrend}
+                  className="md:col-span-2 xl:col-span-1"
+                />
+                <StructureDonutCard
+                  titleIcon={ChartPie}
+                  title={t("revenueStructure.title")}
+                  centerLabel={t("revenueStructure.center")}
+                  items={extra!.revenueStructure}
+                  colors={REVENUE_COLORS}
+                />
+                <StructureDonutCard
+                  titleIcon={ReceiptText}
+                  title={t("costStructure.title")}
+                  centerLabel={t("costStructure.center")}
+                  items={costItems ?? extra!.costStructure}
+                  colors={
+                    realCost && costItems
+                      ? realCost.byCategory.map((c) => EXPENSE_CATEGORY_COLORS[c.category])
+                      : COST_COLORS
+                  }
+                  mock={!costItems}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+                <FinancialTrendCard trend={extra!.yearlyTrend} />
+                <GrowthVsPreviousCard
+                  finance={overview!.financialPerformance}
+                  growth={extra!.growth}
+                />
+              </div>
+
+              {/* Kế toán & dòng tiền: BCTC, dự chi, công nợ, quỹ — cùng một khối với phần kết quả hoạt động */}
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                <AccountingBctcCard data={extra!.accounting.bctc} />
+                <AccountingPlannedExpenseCard data={extra!.accounting.plannedExpenses} />
+                <CashCollectionCard receivables={extra!.receivables} />
+                <AccountingFundsCard data={extra!.accounting.funds} />
+              </div>
+            </div>
+          </OverviewGroup>
+
+          {/* Nhân sự & Kinh doanh (NHÓM PHỤ — đặt cạnh nhau trên desktop) */}
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+            <OverviewGroup
+              title={t("groups.hr")}
+              icon={Users}
+              tier="secondary"
+              actionHref={PATHS.OVERVIEW.HR}
+              actionLabel={t("groups.viewDetails")}
+            >
+              {Boolean(hrQuery.error) && (
+                <ErrorState error={hrQuery.error} onRetry={() => void hrQuery.refetch()} />
+              )}
+              {Boolean(hrData) && <HrOverviewCard data={hrData!} />}
+              <HrCostSummaryCard
+                realAmountVnd={
+                  hasRealPersonnel ? toAmountNumber(realPersonnel!.totals.totalAmount) : undefined
+                }
+                realSharePercent={hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : undefined}
+                realRevenueVnd={overview!.financialPerformance.revenue}
+                fallbackBillion={fallbackPersonnel?.valueBillion ?? 0}
+                fallbackSharePercent={fallbackPersonnel?.percent ?? 0}
+                fallbackRevenueBillion={fallbackRevenueTotal}
+              />
+            </OverviewGroup>
+
+            <OverviewGroup
+              title={t("groups.business")}
+              icon={Briefcase}
+              tier="secondary"
+              actionHref={PATHS.OVERVIEW.GENERAL}
+              actionLabel={t("groups.viewDetails")}
+            >
+              <BusinessByFieldCard overview={overview!} portfolio={portfolio!} extra={extra!} />
+              {Boolean(generalQuery.error) && (
+                <ErrorState
+                  error={generalQuery.error}
+                  onRetry={() => void generalQuery.refetch()}
+                />
+              )}
+              {Boolean(generalData) && <BusinessCustomerPulseCard data={generalData!} />}
+            </OverviewGroup>
           </div>
         </div>
       )}

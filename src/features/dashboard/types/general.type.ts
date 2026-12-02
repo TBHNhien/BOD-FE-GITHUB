@@ -1,6 +1,46 @@
 /** Màn 1.5 — dữ liệu BỔ SUNG mà BE chưa trả (ảnh 5-TQ-ref); mock BFF `/api/mock/overview/general`. */
 export type GeneralRevenueCode = "project" | "saas" | "other";
 export type GeneralFieldCode = "agri" | "manufacturing" | "commerce" | "government" | "otherField";
+export type ProjectDocCode = "contract" | "appendix" | "sow" | "acceptance";
+export type SaasPricingTierCode = "starter" | "pro" | "enterprise";
+
+export interface ProjectDocSummary {
+  code: ProjectDocCode;
+  completedCount: number;
+  totalCount: number;
+}
+
+export interface ProjectPillarMock {
+  fallbackRevenueBillion: number;
+  marginPercent: number;
+  fallbackAcceptanceRatePercent: number;
+  docs: ProjectDocSummary[];
+  crm: {
+    openOpportunities: number;
+    pipelineBillion: number;
+    winRatePercent: number;
+    wonInPeriod: number;
+  };
+}
+
+export interface SaasPricingTierSummary {
+  code: SaasPricingTierCode;
+  customerCount: number;
+  revenueSharePercent: number;
+}
+
+export interface SaasPillarMock {
+  fallbackRevenueBillion: number;
+  grossMarginPercent: number;
+  customerGroups: {
+    current: number;
+    newCount: number;
+    renewed: number;
+    churned: number;
+    netRetentionPercent: number;
+  };
+  pricingTiers: SaasPricingTierSummary[];
+}
 
 export interface GeneralAmount<TCode extends string> {
   code: TCode;
@@ -29,4 +69,6 @@ export interface GeneralMockData {
     leadConversionPercent: number;
     avgRevenuePerCustomerMillion: number;
   };
+  projectPillar: ProjectPillarMock;
+  saasPillar: SaasPillarMock;
 }

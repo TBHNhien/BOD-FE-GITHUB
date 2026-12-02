@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Executive & Finance Overview",
+  "pageTitle": "Executive overview",
   "pageSubtitle": "Revenue, cost, profit, cash flow and business results for the selected period",
   "filters": {
     "unit": "Unit",
@@ -48,13 +48,97 @@
     "customersTotal": "Total revenue"
   },
   "cashflow": {
-    "title": "Cash flow",
+    "title": "Receivables & Cash collection",
     "collected": "Collected",
     "upcoming": "Upcoming",
     "upcomingHint": "(≤ 90 days)",
     "overdue": "Outstanding",
     "overdueHint": "(> 90 days)",
     "totalContract": "Total contract value"
+  },
+  "groups": {
+    "financeAccounting": "Financial health",
+    "hr": "Human Resources",
+    "business": "Business",
+    "viewDetails": "View details",
+    "collapse": "Collapse",
+    "expand": "Expand"
+  },
+  "profitability": {
+    "title": "Gross Margin & Profit Before / After Tax",
+    "grossMargin": "Gross Margin",
+    "grossProfitHint": "Gross profit {value}",
+    "profitBeforeTax": "Profit before tax",
+    "ebtMarginHint": "{value}% of revenue",
+    "profitAfterTax": "Profit after tax",
+    "taxHint": "CIT {rate}% ({amount})",
+    "pointsUnit": "pts"
+  },
+  "accounting": {
+    "bctc": {
+      "title": "Financial Statements (FS)",
+      "status": {
+        "closed": "Closed",
+        "reconciling": "Reconciling"
+      },
+      "totalAssets": "Total assets",
+      "currentAssetsHint": "Current {value}",
+      "totalLiabilities": "Total liabilities",
+      "debtRatioHint": "{value}% of assets",
+      "equity": "Owner's equity",
+      "period": "{period} · Updated {date}",
+      "currentRatio": "Current ratio {value}x"
+    },
+    "plannedExpense": {
+      "title": "Planned Disbursements",
+      "totalLabel": "Upcoming total",
+      "approvedRatio": "{value}% approved",
+      "progressAria": "Share of planned disbursements approved",
+      "items": {
+        "payroll": "December payroll & bonus",
+        "cloudLicense": "Cloud & software licenses",
+        "equipmentVendor": "Equipment vendor settlement"
+      },
+      "status": {
+        "approved": "Approved",
+        "pending": "Pending"
+      }
+    },
+    "funds": {
+      "title": "Cash & Bank Funds",
+      "totalLabel": "Total fund balance",
+      "bank": "Bank deposits",
+      "cash": "Cash on hand",
+      "bankAria": "Bank deposits share of total funds",
+      "cashAria": "Cash on hand share of total funds",
+      "runway": "Operating runway",
+      "runwayMonths": "{value} months of OPEX"
+    }
+  },
+  "hrSummary": {
+    "headcountTitle": "Workforce Snapshot",
+    "costTitle": "Personnel Cost",
+    "headcount": "Total headcount",
+    "hires": "New hires (YTD)",
+    "leavers": "Leavers (YTD)",
+    "attritionRate": "Attrition rate",
+    "coreStaff": "Core staff (≥ 2 yrs)",
+    "productivity": "Revenue / employee",
+    "personnelCost": "Total personnel cost",
+    "shareOfTotalCost": "{value}% of total cost",
+    "shareOfRevenue": "Share of revenue",
+    "progressAria": "Personnel cost share of total cost",
+    "pointsUnit": "pts"
+  },
+  "businessSummary": {
+    "customerTitle": "Customers & Commercial Efficiency",
+    "totalCustomers": "Total customers",
+    "renewalRate": "SaaS renewal rate",
+    "recurringRevenue": "Recurring revenue",
+    "leadConversion": "Lead → Customer conversion",
+    "avgRevenue": "Avg revenue / customer",
+    "million": "{value}M",
+    "pointsUnit": "pts"
   },
   "financialTrend": {
     "title": "Financial trend",

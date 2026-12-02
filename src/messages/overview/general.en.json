@@ -1,5 +1,5 @@
 {
-  "title": "Business Statistics: Projects – SaaS – Customers",
+  "title": "Business",
   "subtitle": "Revenue, structure and business performance by projects, SaaS products and customers",
   "kpi": {
     "totalRevenue": "Total revenue",
@@ -56,5 +56,79 @@
     "conversion": "Lead → customer conversion",
     "avg": "Average revenue per customer",
     "million": "{value} million"
+  },
+  "projectPillar": {
+    "kpi": {
+      "active": "Active projects",
+      "onScheduleHint": "{onSchedule} on schedule",
+      "acceptedRevenue": "Accepted revenue",
+      "pipelineRevenue": "Total project contract value",
+      "attention": "Projects needing attention",
+      "attentionHint": "{atRisk} at risk · {delayed} delayed"
+    },
+    "pnlCard": {
+      "title": "Project P&L & Acceptance · Docs",
+      "revenue": "Project revenue",
+      "cost": "Delivery cost",
+      "profit": "Project profit",
+      "marginHint": "{value}% margin",
+      "acceptanceTitle": "Acceptance rate of total contracts",
+      "acceptanceAria": "Project acceptance rate",
+      "docsTitle": "Project documentation",
+      "docs": {
+        "contract": "Contract",
+        "appendix": "Appendix",
+        "sow": "SoW",
+        "acceptance": "BBNT"
+      }
+    },
+    "crmCard": {
+      "title": "Project CRM & Portfolio health",
+      "openOpps": "Open project opportunities",
+      "pipelineValue": "Project pipeline value",
+      "winRate": "Win rate",
+      "wonInPeriod": "Won in period",
+      "scheduleTitle": "Project schedule status",
+      "onTrack": "On track",
+      "atRisk": "At risk",
+      "delayed": "Delayed",
+      "notAssessed": "Not assessed",
+      "projectCount": "{count} projects"
+    }
+  },
+  "saasPillar": {
+    "portfolioCard": {
+      "title": "SaaS product portfolio",
+      "totalProducts": "SaaS products",
+      "revenueProductsHint": "{count} revenue-generating",
+      "totalArr": "Total ARR",
+      "growth": "Growth",
+      "topTitle": "Top products by ARR",
+      "emptyProducts": "No products with ARR in this period.",
+      "linkedUnits": "{count} deployments"
+    },
+    "customerGroupCard": {
+      "title": "SaaS customer groups",
+      "current": "Current",
+      "new": "New",
+      "renewed": "Renewed",
+      "churned": "Churned",
+      "activeTotal": "Active customers",
+      "nrr": "Net retention (NRR)"
+    },
+    "pnlPricingCard": {
+      "title": "Product P&L & Pricing tiers",
+      "revenue": "Product revenue",
+      "cost": "Operating cost",
+      "profit": "Gross profit",
+      "marginHint": "{value}% gross margin",
+      "pricingTitle": "Breakdown by pricing tier",
+      "customersCount": "{count} cust",
+      "tiers": {
+        "starter": "Starter",
+        "pro": "Pro",
+        "enterprise": "Enterprise"
+      }
+    }
   }
 }

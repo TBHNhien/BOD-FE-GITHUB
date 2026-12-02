@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Tổng quan Điều hành & Tài chính",
+  "pageTitle": "Tổng quan điều hành",
   "pageSubtitle": "Doanh thu, chi phí, lợi nhuận, dòng tiền và kết quả kinh doanh theo kỳ báo cáo",
   "filters": {
     "unit": "Đơn vị",
@@ -48,13 +48,97 @@
     "customersTotal": "Tổng doanh thu"
   },
   "cashflow": {
-    "title": "Dòng tiền",
+    "title": "Công nợ & Dòng tiền",
     "collected": "Đã thu",
     "upcoming": "Sắp thu",
     "upcomingHint": "(≤ 90 ngày)",
     "overdue": "Còn phải thu",
     "overdueHint": "(> 90 ngày)",
     "totalContract": "Tổng giá trị hợp đồng"
+  },
+  "groups": {
+    "financeAccounting": "Sức khỏe tài chính",
+    "hr": "Nhân sự",
+    "business": "Kinh doanh",
+    "viewDetails": "Xem chi tiết",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng"
+  },
+  "profitability": {
+    "title": "Biên gộp & Lợi nhuận trước / sau thuế",
+    "grossMargin": "Biên lợi nhuận gộp (Gross Margin)",
+    "grossProfitHint": "Lợi nhuận gộp {value}",
+    "profitBeforeTax": "Lợi nhuận trước thuế",
+    "ebtMarginHint": "{value}% doanh thu",
+    "profitAfterTax": "Lợi nhuận sau thuế",
+    "taxHint": "Thuế TNDN {rate}% ({amount})",
+    "pointsUnit": "điểm %"
+  },
+  "accounting": {
+    "bctc": {
+      "title": "Báo cáo tài chính (BCTC)",
+      "status": {
+        "closed": "Đã chốt kỳ",
+        "reconciling": "Đang đối soát"
+      },
+      "totalAssets": "Tổng tài sản",
+      "currentAssetsHint": "Ngắn hạn {value}",
+      "totalLiabilities": "Nợ phải trả",
+      "debtRatioHint": "{value}% tổng tài sản",
+      "equity": "Vốn chủ sở hữu",
+      "period": "Kỳ {period} · Cập nhật {date}",
+      "currentRatio": "Thanh toán ngắn hạn {value}x"
+    },
+    "plannedExpense": {
+      "title": "Dự chi",
+      "totalLabel": "Tổng dự chi kỳ tới",
+      "approvedRatio": "{value}% đã duyệt",
+      "progressAria": "Tỷ lệ khoản dự chi đã được phê duyệt",
+      "items": {
+        "payroll": "Lương & thưởng tháng 12",
+        "cloudLicense": "Hạ tầng Cloud & bản quyền",
+        "equipmentVendor": "Thanh toán NCC thiết bị"
+      },
+      "status": {
+        "approved": "Đã duyệt",
+        "pending": "Chờ duyệt"
+      }
+    },
+    "funds": {
+      "title": "Quỹ tiền mặt & Ngân hàng",
+      "totalLabel": "Tổng số dư quỹ",
+      "bank": "Tiền gửi ngân hàng",
+      "cash": "Tiền mặt tại quỹ",
+      "bankAria": "Tỷ trọng tiền gửi ngân hàng trong tổng quỹ",
+      "cashAria": "Tỷ trọng tiền mặt trong tổng quỹ",
+      "runway": "Dự phòng vận hành",
+      "runwayMonths": "{value} tháng chi phí"
+    }
+  },
+  "hrSummary": {
+    "headcountTitle": "Tình hình nhân sự",
+    "costTitle": "Chi phí nhân sự",
+    "headcount": "Tổng nhân sự",
+    "hires": "Tuyển mới (YTD)",
+    "leavers": "Nghỉ việc (YTD)",
+    "attritionRate": "Tỷ lệ nghỉ việc",
+    "coreStaff": "Nòng cốt (≥ 2 năm)",
+    "productivity": "Hiệu suất / người",
+    "personnelCost": "Tổng chi phí nhân sự",
+    "shareOfTotalCost": "{value}% tổng chi phí",
+    "shareOfRevenue": "Tỷ trọng trên doanh thu",
+    "progressAria": "Tỷ trọng chi phí nhân sự trên tổng chi phí",
+    "pointsUnit": "điểm %"
+  },
+  "businessSummary": {
+    "customerTitle": "Khách hàng & Hiệu quả kinh doanh",
+    "totalCustomers": "Tổng khách hàng",
+    "renewalRate": "Tỷ lệ gia hạn SaaS",
+    "recurringRevenue": "Doanh thu lặp lại",
+    "leadConversion": "Chuyển đổi Lead → KH",
+    "avgRevenue": "Doanh thu bình quân / KH",
+    "million": "{value} triệu",
+    "pointsUnit": "điểm %"
   },
   "financialTrend": {
     "title": "Xu hướng tài chính",
