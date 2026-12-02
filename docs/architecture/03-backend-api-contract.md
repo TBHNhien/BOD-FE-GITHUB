@@ -125,7 +125,7 @@ mebisoft-bod-api/
         "Menu.Product",
         "Menu.AiAgent",
         "Menu.Partner",
-        "Dashboard.Read",
+        "Dashboard.ExecutiveRead",
         "Project.ReadAll",
         "Project.Read",
         "Project.Create",

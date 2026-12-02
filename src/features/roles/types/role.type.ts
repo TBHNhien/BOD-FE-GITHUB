@@ -22,10 +22,22 @@ export interface RoleListParams {
   pageSize: number;
 }
 
-export interface RolePolicyRef {
+/**
+ * Metadata hiển thị do BE trả (commit BE `f65ea7d`). Để optional vì môi trường BE cũ chưa có —
+ * FE rơi về `name` / file dịch / mã phân hệ (xem `role.display.ts`).
+ */
+export interface RolePolicyDisplayMeta {
+  nameEn?: string | null;
+  moduleName?: string | null;
+  moduleNameEn?: string | null;
+  moduleOrder?: number | null;
+}
+
+export interface RolePolicyRef extends RolePolicyDisplayMeta {
   name: string;
   code: string;
   description: string | null;
+  module?: string | null;
 }
 
 export interface RoleDetail {
@@ -39,7 +51,7 @@ export interface RoleDetail {
   rolePolicies: RolePolicyRef[];
 }
 
-export interface RolePolicyCatalogItem {
+export interface RolePolicyCatalogItem extends RolePolicyDisplayMeta {
   id: number;
   code: string;
   name: string;

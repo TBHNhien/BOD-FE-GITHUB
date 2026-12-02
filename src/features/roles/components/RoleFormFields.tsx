@@ -1,10 +1,10 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { FormSection, InputField, SwitchField, TextareaField } from "@/shared/components";
 import type { RolePolicyCatalogItem, RolePolicyRef } from "../types/role.type";
-import { formatPolicyDescription } from "../utils/role.display";
+import { formatPolicyDescription, policyDisplayName } from "../utils/role.display";
 import { RolePolicyMatrix } from "./RolePolicyMatrix";
 
 interface RoleFormFieldsProps {
@@ -29,6 +29,7 @@ export const RoleFormFields = ({
   systemRole = false,
 }: RoleFormFieldsProps) => {
   const t = useTranslations("roles");
+  const locale = useLocale();
   const tCommon = useTranslations("common");
   const showMatrix = catalogEnabled && !catalogError && catalog !== undefined;
 
@@ -115,7 +116,9 @@ export const RoleFormFields = ({
           <ul className="divide-border/70 border-border divide-y rounded-xl border">
             {assignedPolicies.map((policy) => (
               <li key={policy.code} className="space-y-0.5 px-4 py-3">
-                <p className="text-foreground text-sm font-medium">{policy.name}</p>
+                <p className="text-foreground text-sm font-medium">
+                  {policyDisplayName(policy, locale)}
+                </p>
                 <p className="text-primary font-mono text-xs font-semibold">{policy.code}</p>
                 <p className="text-muted-foreground text-xs leading-relaxed">
                   {formatPolicyDescription(policy.description)}
