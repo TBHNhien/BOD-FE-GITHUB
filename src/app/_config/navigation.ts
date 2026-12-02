@@ -120,7 +120,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
       "CrmCustomer.ReadAll",
       "Partner.ReadAll",
     ],
-    matchPrefixes: [PATHS.CRM.ROOT, PATHS.PARTNERS.ROOT],
+    matchPrefixes: [PATHS.CRM.ROOT],
     children: [
       {
         key: "crmOverview",
@@ -151,7 +151,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
       },
       {
         key: "crmPartners",
-        href: PATHS.PARTNERS.ROOT,
+        href: PATHS.CRM.PARTNERS,
         labelKey: "crmPartners",
         policy: "Partner.ReadAll",
         matchPrefix: true,
@@ -188,7 +188,7 @@ const CRM_ENTRY_TABS: readonly { href: string; policy: PolicyCode }[] = [
   { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
   { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
   { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
-  { href: PATHS.PARTNERS.ROOT, policy: "Partner.ReadAll" },
+  { href: PATHS.CRM.PARTNERS, policy: "Partner.ReadAll" },
 ];
 
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>

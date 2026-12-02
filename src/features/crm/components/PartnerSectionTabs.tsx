@@ -17,7 +17,7 @@ const CRM_TABS: readonly CrmTabSpec[] = [
   { href: PATHS.CRM.LEADS, labelKey: "leads", policy: "CrmLead.ReadAll" },
   { href: PATHS.CRM.OPPORTUNITIES, labelKey: "opportunities", policy: "CrmOpportunity.ReadAll" },
   { href: PATHS.CRM.CUSTOMERS, labelKey: "customers", policy: "CrmCustomer.ReadAll" },
-  { href: PATHS.PARTNERS.ROOT, labelKey: "partners", policy: "Partner.ReadAll" },
+  { href: PATHS.CRM.PARTNERS, labelKey: "partners", policy: "Partner.ReadAll" },
 ];
 
 export const PartnerSectionTabs = () => {

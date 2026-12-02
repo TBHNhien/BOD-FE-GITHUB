@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Calendar, FolderKanban, Layers, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
-import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   DataCardSkeleton,
   DataPagination,
@@ -22,9 +22,8 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveCustomerStatusTone } from "../constants/crm.constants";
-import { CrmKpiCard, CrmPreviewSheet, formatCrmDate } from "../components/crm-ui";
+import { CrmKpiCard } from "../components/crm-ui";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
-import type { CrmCustomerListItem } from "../types/crm.type";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEAR_OPTIONS = [CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2];
@@ -41,7 +40,7 @@ const PORTFOLIO_PARSERS = {
 
 export const CrmCustomerListView = () => {
   const t = useTranslations("crm");
-  const { can } = usePermissions();
+  const router = useRouter();
 
   const [params, setParams] = useQueryStates(PORTFOLIO_PARSERS, {
     history: "replace",
@@ -54,8 +53,6 @@ export const CrmCustomerListView = () => {
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
     status: params.status,
   });
-
-  const [previewCustomer, setPreviewCustomer] = useState<CrmCustomerListItem | null>(null);
 
   const { industries, owners } = useCrmLookups({
     industries: filterOpen || Boolean(params.industryId),
@@ -111,12 +108,6 @@ export const CrmCustomerListView = () => {
       title={t("customers.title")}
       subtitle={t("customers.subtitle")}
       titleIcon={Building2}
-      breadcrumb={[
-        ...(can("CrmAnalytics.FunnelRead")
-          ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
-          : []),
-        { label: t("subNav.customers") },
-      ]}
       actions={
         <FilterPillSelect
           compact
@@ -186,7 +177,7 @@ export const CrmCustomerListView = () => {
                     <button
                       key={customer.id}
                       type="button"
-                      onClick={() => setPreviewCustomer(customer)}
+                      onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
                       className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -268,32 +259,6 @@ export const CrmCustomerListView = () => {
           </div>
         )}
       </div>
-
-      {previewCustomer && (
-        <CrmPreviewSheet
-          title={previewCustomer.name}
-          description={previewCustomer.code}
-          detailHref={PATHS.CRM.CUSTOMER_DETAIL(previewCustomer.id)}
-          detailPolicy="CrmCustomer.Read"
-          onClose={() => setPreviewCustomer(null)}
-          rows={[
-            { label: t("customers.fields.taxCode"), value: previewCustomer.taxCode || "—" },
-            { label: t("leads.fields.contactName"), value: previewCustomer.contactName || "—" },
-            { label: t("leads.fields.email"), value: previewCustomer.email || "—" },
-            { label: t("leads.fields.phone"), value: previewCustomer.phone || "—" },
-            { label: t("leads.fields.industry"), value: previewCustomer.industryName || "—" },
-            { label: t("leads.fields.owner"), value: previewCustomer.ownerName || "—" },
-            {
-              label: t("customers.fields.onboardedDate"),
-              value: formatCrmDate(previewCustomer.onboardedDate),
-            },
-            {
-              label: t("customers.fields.totalRevenue"),
-              value: formatVndCurrency(previewCustomer.totalRevenue),
-            },
-          ]}
-        />
-      )}
 
       <FilterDrawer
         open={filterOpen}

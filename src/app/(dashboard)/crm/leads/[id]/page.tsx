@@ -11,7 +11,7 @@ export default async function CrmLeadDetailPage({ params }: { params: Promise<{ 
   return (
     <PolicyGuard policies={[buildPolicy("CrmLead", "Read")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <CrmLeadDetailView id={id} />
+        <CrmLeadDetailView id={id} mode="view" />
       </Suspense>
     </PolicyGuard>
   );

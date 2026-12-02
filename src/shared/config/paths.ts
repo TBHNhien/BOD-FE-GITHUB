@@ -61,9 +61,17 @@ export const PATHS = {
     DETAIL: (id: string | number) => `/users/${id}`,
   },
   PARTNERS: {
-    ROOT: "/crm/partners",
-    CREATE: "/crm/partners/create",
-    DETAIL: (id: string | number) => `/crm/partners/${id}`,
+    ROOT: "/partners",
+    CREATE: "/partners/create",
+    DETAIL: (id: string | number) => `/partners/${id}`,
+  },
+  LEADS: {
+    ROOT: "/leads",
+    DETAIL: (id: string | number) => `/leads/${id}`,
+  },
+  OPPORTUNITIES: {
+    ROOT: "/opportunities",
+    DETAIL: (id: string | number) => `/opportunities/${id}`,
   },
   CRM: {
     ROOT: "/crm",
@@ -73,6 +81,8 @@ export const PATHS = {
     OPPORTUNITY_DETAIL: (id: string | number) => `/crm/opportunities/${id}`,
     CUSTOMERS: "/crm/customers",
     CUSTOMER_DETAIL: (id: string | number) => `/crm/customers/${id}`,
+    PARTNERS: "/crm/partners",
+    PARTNER_DETAIL: (id: string | number) => `/crm/partners/${id}`,
   },
   AUDITS: {
     ROOT: "/audits",

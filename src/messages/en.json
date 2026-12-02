@@ -122,6 +122,8 @@
     "crmOpportunities": "Opportunities & Pipeline",
     "crmCustomers": "Customers",
     "crmPartners": "Partners",
+    "leads": "Leads",
+    "opportunities": "Opportunities",
     "workflows": "Request workflows"
   },
   "settings": {

@@ -93,7 +93,6 @@ export const CrmFunnelView = () => {
   const { can } = usePermissions();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
 
   const [filters, setFilters] = useQueryStates(FILTER_PARSERS, {
     history: "replace",
@@ -133,7 +132,6 @@ export const CrmFunnelView = () => {
     enabled: can("CrmLead.ReadAll"),
   });
   const priorityLeads = (priorityLeadsQuery.data?.items ?? []).slice(0, 5);
-  const selectedLead = priorityLeads.find((lead) => lead.id === selectedLeadId) ?? priorityLeads[0];
   const activeFilterCount =
     (filters.fromDate ? 1 : 0) +
     (filters.toDate ? 1 : 0) +
@@ -437,99 +435,44 @@ export const CrmFunnelView = () => {
                   </p>
                 )}
 
-                {priorityLeads.length > 0 && Boolean(selectedLead) && (
-                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                    <ul className="divide-border divide-y self-start">
-                      {priorityLeads.map((lead, index) => {
-                        const isSelected = lead.id === selectedLead?.id;
-                        return (
-                          <li key={lead.id} className="py-2 first:pt-0 last:pb-0">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedLeadId(lead.id)}
-                              className={cn(
-                                "focus-visible:ring-ring flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none",
-                                isSelected ? "bg-muted/70" : "hover:bg-muted/40",
-                              )}
+                {priorityLeads.length > 0 && (
+                  <ul className="divide-border divide-y">
+                    {priorityLeads.map((lead, index) => (
+                      <li key={lead.id} className="py-2 first:pt-0 last:pb-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (can("CrmLead.Read")) {
+                              router.push(PATHS.CRM.LEAD_DETAIL(lead.id));
+                            }
+                          }}
+                          className="focus-visible:ring-ring hover:bg-muted/40 flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span
+                              aria-hidden
+                              className="text-muted-foreground w-4 shrink-0 text-center text-sm font-bold tabular-nums"
                             >
-                              <div className="flex min-w-0 items-center gap-3">
-                                <span
-                                  aria-hidden
-                                  className="text-muted-foreground w-4 shrink-0 text-center text-sm font-bold tabular-nums"
-                                >
-                                  {index + 1}
-                                </span>
-                                <div className="min-w-0 space-y-0.5">
-                                  <TruncatedText
-                                    text={lead.companyName}
-                                    lines={1}
-                                    className="text-foreground text-sm font-semibold"
-                                  />
-                                  <p className="text-muted-foreground text-xs">
-                                    {lead.industryName || "—"}
-                                  </p>
-                                </div>
-                              </div>
-                              <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
-                                {t(`enums.priority.${lead.priority}`)}
-                              </StatusBadge>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-
-                    <div className="border-border space-y-4 border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-0.5">
-                          <TruncatedText
-                            text={selectedLead!.companyName}
-                            lines={2}
-                            className="text-foreground text-sm font-semibold"
-                          />
-                          <p className="text-muted-foreground text-xs">
-                            {selectedLead!.industryName || "—"}
-                          </p>
-                        </div>
-                        <StatusBadge tone={CRM_PRIORITY_TONE[selectedLead!.priority]}>
-                          {t(`enums.priority.${selectedLead!.priority}`)}
-                        </StatusBadge>
-                      </div>
-
-                      <CrmKeyValueList
-                        rows={[
-                          {
-                            label: t("leads.fields.source"),
-                            value: t(`enums.leadSource.${selectedLead!.source}`),
-                          },
-                          {
-                            label: t("leads.fields.needDescription"),
-                            value: selectedLead!.needDescription || "—",
-                          },
-                          {
-                            label: t("leads.fields.industry"),
-                            value: selectedLead!.industryName || "—",
-                          },
-                          {
-                            label: t("leads.fields.owner"),
-                            value: selectedLead!.ownerName || "—",
-                          },
-                        ]}
-                      />
-
-                      {can("CrmLead.Read") && (
-                        <div className="flex justify-end">
-                          <AppButton
-                            variant="outline"
-                            size="sm"
-                            onClick={() => router.push(PATHS.CRM.LEAD_DETAIL(selectedLead!.id))}
-                          >
-                            {t("common.openDetail")}
-                          </AppButton>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                              {index + 1}
+                            </span>
+                            <div className="min-w-0 space-y-0.5">
+                              <TruncatedText
+                                text={lead.companyName}
+                                lines={1}
+                                className="text-foreground text-sm font-semibold"
+                              />
+                              <p className="text-muted-foreground text-xs">
+                                {lead.industryName || "—"}
+                              </p>
+                            </div>
+                          </div>
+                          <StatusBadge tone={CRM_PRIORITY_TONE[lead.priority]}>
+                            {t(`enums.priority.${lead.priority}`)}
+                          </StatusBadge>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </SectionCard>
             )}

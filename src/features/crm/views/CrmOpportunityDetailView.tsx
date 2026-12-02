@@ -44,13 +44,23 @@ import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
 
-export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
+export type CrmOpportunityDetailMode = "view" | "manage";
+
+export const CrmOpportunityDetailView = ({
+  id,
+  mode = "view",
+}: {
+  id: string;
+  mode?: CrmOpportunityDetailMode;
+}) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
+  const canManage = mode === "manage";
+  const listHref = canManage ? PATHS.OPPORTUNITIES.ROOT : PATHS.CRM.OPPORTUNITIES;
 
   const [editOpen, setEditOpen] = useState(false);
   const [closeMode, setCloseMode] = useState<"won" | "lost" | null>(null);
@@ -60,10 +70,10 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
 
   const canReadList = can("CrmOpportunity.ReadAll");
   const breadcrumb = [
-    ...(can("CrmAnalytics.FunnelRead")
+    ...(can("CrmAnalytics.FunnelRead") && !canManage
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
-    ...(canReadList ? [{ label: t("subNav.opportunities"), href: PATHS.CRM.OPPORTUNITIES }] : []),
+    ...(canReadList ? [{ label: t("subNav.opportunities"), href: listHref }] : []),
     { label: opty ? `${opty.code} — ${opty.name}` : id },
   ];
 
@@ -116,7 +126,7 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
         breadcrumb={breadcrumb}
       >
         <CrmMissingRecord
-          backHref={canReadList ? PATHS.CRM.OPPORTUNITIES : undefined}
+          backHref={canReadList ? listHref : undefined}
           backLabel={canReadList ? t("opportunities.backToList") : undefined}
         />
       </Page>
@@ -137,7 +147,7 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
           toast.success(t("opportunities.deleteSuccess"));
           void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
           void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
-          if (canReadList) router.push(PATHS.CRM.OPPORTUNITIES);
+          if (canReadList) router.push(listHref);
         } else {
           toast.error(res.message || tCommon("errorDescription"));
         }
@@ -154,18 +164,22 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
       actions={
         !isClosed ? (
           <div className="flex flex-wrap items-center gap-2">
-            <Can policy="CrmOpportunity.Delete">
-              <AppButton variant="outline" onClick={handleDelete}>
-                <Trash2 className="size-4" aria-hidden />
-                {tCommon("delete")}
-              </AppButton>
-            </Can>
-            <Can policy="CrmOpportunity.Update">
-              <AppButton variant="outline" onClick={() => setEditOpen(true)}>
-                <Pencil className="size-4" aria-hidden />
-                {tCommon("edit")}
-              </AppButton>
-            </Can>
+            {canManage && (
+              <Can policy="CrmOpportunity.Delete">
+                <AppButton variant="outline" onClick={handleDelete}>
+                  <Trash2 className="size-4" aria-hidden />
+                  {tCommon("delete")}
+                </AppButton>
+              </Can>
+            )}
+            {canManage && (
+              <Can policy="CrmOpportunity.Update">
+                <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                  <Pencil className="size-4" aria-hidden />
+                  {tCommon("edit")}
+                </AppButton>
+              </Can>
+            )}
             <Can policy="CrmOpportunity.Close">
               <AppButton variant="outline" onClick={() => setCloseMode("lost")}>
                 <XCircle className="size-4" aria-hidden />
@@ -272,7 +286,7 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
               </ol>
             </div>
 
-            {!isClosed && can("CrmOpportunity.Update") && (
+            {!isClosed && canManage && can("CrmOpportunity.Update") && (
               <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
                 <span className="text-muted-foreground mr-1 text-xs font-medium">
                   {t("opportunities.quickMoveStage")}:
@@ -432,7 +446,9 @@ export const CrmOpportunityDetailView = ({ id }: { id: string }) => {
         </div>
       </div>
 
-      <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+      {canManage && (
+        <OpportunityFormDrawer open={editOpen} onOpenChange={setEditOpen} opportunity={opty} />
+      )}
       <OpportunityCloseDrawer
         mode={closeMode}
         onClose={() => setCloseMode(null)}

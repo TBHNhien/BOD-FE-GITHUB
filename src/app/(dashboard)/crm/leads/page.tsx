@@ -10,7 +10,7 @@ export default function CrmLeadsPage() {
   return (
     <PolicyGuard policies={[buildPolicy("CrmLead", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <CrmLeadListView />
+        <CrmLeadListView mode="view" />
       </Suspense>
     </PolicyGuard>
   );
