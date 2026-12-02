@@ -1,10 +1,18 @@
 export { ProjectListView } from "./views/ProjectListView";
 export { ProjectCreateView } from "./views/ProjectCreateView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
-export type { ProjectLifecycleStatus, ProjectScheduleStatus } from "./constants/project.constants";
+export type {
+  ProjectContractStatus,
+  ProjectLifecycleStatus,
+  ProjectPhaseStatus,
+  ProjectScheduleStatus,
+} from "./constants/project.constants";
 export type {
   LatestFinanceSummary,
   ProjectConfiguration,
+  ProjectContract,
+  ProjectCreatePayload,
+  ProjectCreatedResult,
   ProjectDetail,
   ProjectFinanceSnapshot,
   ProjectIndustry,
@@ -12,8 +20,11 @@ export type {
   ProjectListQuery,
   ProjectLookups,
   ProjectPartnerLink,
+  ProjectPhase,
+  ProjectPhaseFinance,
   ProjectProductLink,
   ProjectProgressReport,
   ProjectStatusCounts,
+  ProjectUpdatePayload,
   ProjectUpsertPayload,
 } from "./types/project.type";

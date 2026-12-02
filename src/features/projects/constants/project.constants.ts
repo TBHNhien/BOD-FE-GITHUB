@@ -104,3 +104,65 @@ export const PROJECT_PRODUCT_RELATION_LIST: readonly ProjectProductRelation[] =
 
 export const isProductRelation = (value: string): value is ProjectProductRelation =>
   (PROJECT_PRODUCT_RELATION_LIST as readonly string[]).includes(value);
+
+export const PROJECT_CONTRACT_STATUS = {
+  DRAFT: "DRAFT",
+  SIGNED: "SIGNED",
+  EFFECTIVE: "EFFECTIVE",
+  EXPIRED: "EXPIRED",
+  LIQUIDATED: "LIQUIDATED",
+  TERMINATED: "TERMINATED",
+} as const;
+
+export type ProjectContractStatus =
+  (typeof PROJECT_CONTRACT_STATUS)[keyof typeof PROJECT_CONTRACT_STATUS];
+
+export const PROJECT_CONTRACT_STATUS_LIST: readonly ProjectContractStatus[] =
+  Object.values(PROJECT_CONTRACT_STATUS);
+
+export const isContractStatus = (value: string): value is ProjectContractStatus =>
+  (PROJECT_CONTRACT_STATUS_LIST as readonly string[]).includes(value);
+
+export const PROJECT_PHASE_STATUS = {
+  PLANNED: "PLANNED",
+  IN_PROGRESS: "IN_PROGRESS",
+  PENDING_ACCEPTANCE: "PENDING_ACCEPTANCE",
+  ACCEPTED: "ACCEPTED",
+  ON_HOLD: "ON_HOLD",
+  CANCELLED: "CANCELLED",
+} as const;
+
+export type ProjectPhaseStatus = (typeof PROJECT_PHASE_STATUS)[keyof typeof PROJECT_PHASE_STATUS];
+
+export const PROJECT_PHASE_STATUS_LIST: readonly ProjectPhaseStatus[] =
+  Object.values(PROJECT_PHASE_STATUS);
+
+export const isPhaseStatus = (value: string): value is ProjectPhaseStatus =>
+  (PROJECT_PHASE_STATUS_LIST as readonly string[]).includes(value);
+
+/** Chuyển trạng thái giai đoạn được phép từ trạng thái hiện tại. */
+export const NEXT_PHASE_STATUSES: Record<ProjectPhaseStatus, readonly ProjectPhaseStatus[]> = {
+  PLANNED: [PROJECT_PHASE_STATUS.IN_PROGRESS, PROJECT_PHASE_STATUS.CANCELLED],
+  IN_PROGRESS: [
+    PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE,
+    PROJECT_PHASE_STATUS.ON_HOLD,
+    PROJECT_PHASE_STATUS.CANCELLED,
+  ],
+  PENDING_ACCEPTANCE: [
+    PROJECT_PHASE_STATUS.ACCEPTED,
+    PROJECT_PHASE_STATUS.IN_PROGRESS,
+    PROJECT_PHASE_STATUS.ON_HOLD,
+    PROJECT_PHASE_STATUS.CANCELLED,
+  ],
+  ACCEPTED: [],
+  ON_HOLD: [PROJECT_PHASE_STATUS.IN_PROGRESS, PROJECT_PHASE_STATUS.CANCELLED],
+  CANCELLED: [],
+};
+
+export const PROJECT_FINANCE_SNAPSHOT_SOURCE = {
+  PHASE_ROLLUP: "PHASE_ROLLUP",
+  LEGACY_MANUAL: "LEGACY_MANUAL",
+} as const;
+
+export type ProjectFinanceSnapshotSource =
+  (typeof PROJECT_FINANCE_SNAPSHOT_SOURCE)[keyof typeof PROJECT_FINANCE_SNAPSHOT_SOURCE];

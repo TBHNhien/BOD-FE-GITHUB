@@ -35,6 +35,14 @@ export const ApiRouters = {
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
+    CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
+    PHASES: (id: string | number) => `/api/projects/${id}/phases`,
+    PHASE: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_FINANCES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finances`,
+    PHASE_FINANCE_LATEST: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finances/latest`,
     FINANCES: (id: string | number) => `/api/projects/${id}/finances`,
     FINANCE_LATEST: (id: string | number) => `/api/projects/${id}/finances/latest`,
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
@@ -189,6 +197,14 @@ export const BackendApiPaths = {
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
+    CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
+    PHASES: (id: string | number) => `/api/projects/${id}/phases`,
+    PHASE: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_FINANCES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finances`,
+    PHASE_FINANCE_LATEST: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finances/latest`,
     FINANCES: (id: string | number) => `/api/projects/${id}/finances`,
     FINANCE_LATEST: (id: string | number) => `/api/projects/${id}/finances/latest`,
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,

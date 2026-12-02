@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -22,10 +22,12 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
+import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectProgressTab } from "../components/ProjectProgressTab";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
@@ -34,11 +36,10 @@ import {
   PROJECT_FORM_DEFAULTS,
   PROJECT_FORM_FIELD_MAP,
   toProjectFormValues,
-  toProjectUpsert,
+  toProjectUpdate,
 } from "../utils/project.form";
-import { EM_DASH } from "../utils/project.metrics";
 
-const DETAIL_TABS = ["info", "finance", "progress"] as const;
+const DETAIL_TABS = ["info", "contract", "phases", "finance", "progress"] as const;
 
 export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -51,6 +52,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const { can } = usePermissions();
 
   const canUpdate = can("Project.Update");
+  const contractSubmitRef = useRef<(() => void) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -77,7 +79,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateProject(id, toProjectUpsert(values)),
+    action: (values) => updateProject(id, toProjectUpdate(values, query.data!)),
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
@@ -86,17 +88,15 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     },
   });
 
-  const pageSubtitle = query.data
-    ? tProjects("detailSubtitle", {
-        code: query.data.code,
-        pm: query.data.managerName || EM_DASH,
-      })
-    : tProjects("subtitle");
+  const bindContractSubmit = useCallback((submit: (() => void) | null) => {
+    contractSubmitRef.current = submit;
+  }, []);
+
+  const showHeaderSave = canUpdate && (activeTab === "info" || activeTab === "contract");
 
   return (
     <Page
       title={query.data?.name ?? tProjects("title")}
-      subtitle={pageSubtitle}
       breadcrumb={[
         { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
         { label: query.data?.code ?? id },
@@ -113,15 +113,16 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               {tCommon("back")}
             </AppButton>
           )}
-          {canUpdate && (
+          {showHeaderSave && (
             <AppButton
               type="button"
               loading={isPending}
               disabled={!query.data}
               leftIcon={<Save className="size-4" />}
               onClick={() => {
-                if (activeTab !== "info") {
-                  void setActiveTab("info");
+                if (activeTab === "contract") {
+                  contractSubmitRef.current?.();
+                  return;
                 }
                 submitForm();
               }}
@@ -153,6 +154,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           >
             <TabsList>
               <TabsTrigger value="info">{tTabs("info")}</TabsTrigger>
+              <TabsTrigger value="contract">{tTabs("contract")}</TabsTrigger>
+              <TabsTrigger value="phases">{tTabs("phases")}</TabsTrigger>
               <TabsTrigger value="finance">{tTabs("finance")}</TabsTrigger>
               <TabsTrigger value="progress">{tTabs("progress")}</TabsTrigger>
             </TabsList>
@@ -171,8 +174,23 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />
             </TabsContent>
 
+            <TabsContent value="contract" className="mt-4">
+              <ProjectContractTab
+                project={query.data!}
+                canUpdate={canUpdate}
+                onBindSubmit={bindContractSubmit}
+              />
+            </TabsContent>
+
+            <TabsContent value="phases" className="mt-4">
+              <ProjectPhasesTab project={query.data!} canUpdate={canUpdate} />
+            </TabsContent>
+
             <TabsContent value="finance" className="mt-4">
-              <ProjectFinanceTab project={query.data!} canUpdate={canUpdate} />
+              <ProjectFinanceTab
+                project={query.data!}
+                onOpenPhases={() => void setActiveTab("phases")}
+              />
             </TabsContent>
 
             <TabsContent value="progress" className="mt-4">

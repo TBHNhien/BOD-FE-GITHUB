@@ -62,6 +62,35 @@ export const ProjectGeneralSection = ({
       : []),
   ];
 
+  const catalogCustomers = (lookups.data?.customers ?? []).map((customer) => ({
+    value: String(customer.id),
+    label: `${customer.code} — ${customer.name}`,
+  }));
+  const hasLinkedCustomer =
+    project?.customerPartnerId != null &&
+    !catalogCustomers.some((customer) => customer.value === String(project.customerPartnerId));
+  const linkedCustomerOption = (() => {
+    if (!hasLinkedCustomer || project?.customerPartnerId == null) return null;
+    if (project.customer) {
+      return {
+        value: String(project.customerPartnerId),
+        label: `${project.customer.code} — ${project.customer.name}`,
+      };
+    }
+    return {
+      value: String(project.customerPartnerId),
+      label: `#${project.customerPartnerId}`,
+    };
+  })();
+  const customerOptions = [
+    { value: "none", label: tHints("noCustomer") },
+    ...catalogCustomers,
+    ...(linkedCustomerOption ? [linkedCustomerOption] : []),
+  ];
+  const customerLocked = Boolean(
+    project?.customerPartnerId && (project.contract != null || project.latestFinance != null),
+  );
+
   // Lĩnh vực đang liên kết luôn có nhãn, kể cả khi danh mục rỗng hoặc tải lỗi — không tự gỡ.
   const catalog = lookups.data?.industries ?? [];
   const catalogIds = new Set(catalog.map((industry) => industry.id));
@@ -111,48 +140,61 @@ export const ProjectGeneralSection = ({
       />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="space-y-1.5">
+          <SelectField<ProjectFormValues>
+            name="customerPartnerId"
+            label={tFields("customer")}
+            options={customerOptions}
+            required={mode === "create" || !project?.customerPartnerId}
+            disabled={customerLocked || isReadOnly}
+          />
+          {customerLocked && (
+            <p className="text-muted-foreground text-xs">{tHints("customerLocked")}</p>
+          )}
+        </div>
         <SelectField<ProjectFormValues>
           name="managerUserId"
           label={tFields("manager")}
           options={managerOptions}
         />
-        <div className="space-y-2">
-          <MultiSelectField<ProjectFormValues>
-            name="industryIds"
-            label={tFields("industries")}
-            options={industryOptions}
-            loading={lookups.isLoading}
-            placeholder={tHints("industryPlaceholder")}
-            searchPlaceholder={tHints("industrySearch")}
-            helperText={industryHelper}
-            emptyText={industryHelper ?? tHints("noIndustries")}
-          />
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Can policy="Industry.Create" when={!isReadOnly}>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                leftIcon={<Plus className="size-3.5" />}
-                onClick={() => setIndustryDrawerOpen(true)}
-              >
-                {tHints("addIndustry")}
-              </AppButton>
-            </Can>
-          </div>
-          {lookups.isError && (
+      </div>
+
+      <div className="space-y-2">
+        <MultiSelectField<ProjectFormValues>
+          name="industryIds"
+          label={tFields("industries")}
+          options={industryOptions}
+          loading={lookups.isLoading}
+          placeholder={tHints("industryPlaceholder")}
+          searchPlaceholder={tHints("industrySearch")}
+          helperText={industryHelper}
+          emptyText={industryHelper ?? tHints("noIndustries")}
+        />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Can policy="Industry.Create" when={!isReadOnly}>
             <AppButton
               type="button"
               size="sm"
               variant="outline"
-              loading={lookups.isFetching}
-              leftIcon={<RotateCcw className="size-3.5" />}
-              onClick={() => void lookups.refetch()}
+              leftIcon={<Plus className="size-3.5" />}
+              onClick={() => setIndustryDrawerOpen(true)}
             >
-              {tCommon("retry")}
+              {tHints("addIndustry")}
             </AppButton>
-          )}
+          </Can>
         </div>
+        {lookups.isError && (
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            loading={lookups.isFetching}
+            leftIcon={<RotateCcw className="size-3.5" />}
+            onClick={() => void lookups.refetch()}
+          >
+            {tCommon("retry")}
+          </AppButton>
+        )}
       </div>
 
       <IndustryFormDrawer

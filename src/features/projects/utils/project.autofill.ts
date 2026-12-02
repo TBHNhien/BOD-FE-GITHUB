@@ -24,6 +24,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     code: "",
     name: `${theme} ${suffix.slice(0, 2)}`,
     description: "Bản ghi mẫu để kiểm tra biểu mẫu trên máy local.",
+    customerPartnerId: "none",
     managerUserId: "none",
     industryIds: [],
     architectureType: getRandomItem(PROJECT_ARCHITECTURE_LIST),

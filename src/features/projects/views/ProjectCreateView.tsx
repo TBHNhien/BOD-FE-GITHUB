@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
@@ -19,13 +20,14 @@ import { buildProjectAutofillValues } from "../utils/project.autofill";
 import {
   PROJECT_FORM_DEFAULTS,
   PROJECT_FORM_FIELD_MAP,
-  toProjectUpsert,
+  toProjectCreate,
 } from "../utils/project.form";
 
 export const ProjectCreateView = () => {
   const router = useRouter();
   // Danh sách cần Project.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
   const { canList } = useResourcePermissions("Project");
+  const { can } = usePermissions();
   const queryClient = useQueryClient();
   const tProjects = useTranslations("projects");
   const tCommon = useTranslations("common");
@@ -37,20 +39,26 @@ export const ProjectCreateView = () => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => createProject(toProjectUpsert(values)),
+    action: (values) => createProject(toProjectCreate(values)),
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("createdSuccess"),
-    onSuccess: async () => {
+    onSuccess: async (created) => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
-      if (canList) router.push(PATHS.PROJECTS.ROOT);
-      else form.reset(PROJECT_FORM_DEFAULTS);
+      if (created && can("Project.Read")) {
+        router.push(PATHS.PROJECTS.DETAIL(created.id));
+        return;
+      }
+      if (canList) {
+        router.push(PATHS.PROJECTS.ROOT);
+        return;
+      }
+      form.reset(PROJECT_FORM_DEFAULTS);
     },
   });
 
   return (
     <Page
       title={tProjects("createTitle")}
-      subtitle={tProjects("subtitle")}
       breadcrumb={[
         { label: tProjects("title"), href: canList ? PATHS.PROJECTS.ROOT : undefined },
         { label: tProjects("createTitle") },

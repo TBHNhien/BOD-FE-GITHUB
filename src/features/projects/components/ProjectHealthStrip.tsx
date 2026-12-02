@@ -9,10 +9,12 @@ import { formatDecimal, formatNumber, formatSignedBillionVnd } from "@/shared/ut
 import { LIFECYCLE_TONE, SCHEDULE_TONE } from "../configs/project.columns";
 import type { ProjectDetail } from "../types/project.type";
 import {
+  EM_DASH,
   getProjectScheduleState,
   readProjectFigures,
   type ProjectScheduleState,
 } from "../utils/project.metrics";
+import { formatProjectMoney } from "../utils/project.money";
 import { ProjectHealthBar } from "./ProjectHealthBar";
 
 const Fact = ({
@@ -122,6 +124,22 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
           </StatusBadge>
         </Fact>
       </dl>
+      {(project.contract || (project.phaseCount ?? 0) > 0) && (
+        <dl className="border-border/70 text-muted-foreground grid grid-cols-1 gap-1 border-t pt-3 text-xs sm:grid-cols-2">
+          <div className="tabular-nums">
+            {project.contract
+              ? `${project.contract.contractNumber} · ${formatProjectMoney(project.contract.contractValue, project.contract.currency) ?? EM_DASH}`
+              : t("noContract")}
+          </div>
+          <div className="tabular-nums sm:text-right">
+            {t("phaseCounts", {
+              total: project.phaseCount ?? 0,
+              inProgress: project.inProgressPhaseCount ?? 0,
+              accepted: project.acceptedPhaseCount ?? 0,
+            })}
+          </div>
+        </dl>
+      )}
     </section>
   );
 };
