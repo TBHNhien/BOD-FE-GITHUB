@@ -10,6 +10,9 @@ export type SettingsTabLabelKey =
   | "projects"
   | "products"
   | "companyExpenses"
+  | "leads"
+  | "opportunities"
+  | "partners"
   | "audits";
 
 export type SettingsGroupLabelKey =
@@ -59,6 +62,13 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         labelKey: "companyExpenses",
         policy: "CompanyExpense.ReadAll",
       },
+      { href: PATHS.LEADS.ROOT, labelKey: "leads", policy: "CrmLead.ReadAll" },
+      {
+        href: PATHS.OPPORTUNITIES.ROOT,
+        labelKey: "opportunities",
+        policy: "CrmOpportunity.ReadAll",
+      },
+      { href: PATHS.PARTNERS.ROOT, labelKey: "partners", policy: "Partner.ReadAll" },
     ],
   },
   {

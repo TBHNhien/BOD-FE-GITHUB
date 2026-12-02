@@ -39,13 +39,23 @@ import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 
-export const CrmLeadDetailView = ({ id }: { id: string }) => {
+export type CrmLeadDetailMode = "view" | "manage";
+
+export const CrmLeadDetailView = ({
+  id,
+  mode = "view",
+}: {
+  id: string;
+  mode?: CrmLeadDetailMode;
+}) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
+  const canManage = mode === "manage";
+  const listHref = canManage ? PATHS.LEADS.ROOT : PATHS.CRM.LEADS;
 
   const [editOpen, setEditOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
@@ -55,10 +65,7 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
 
   const canReadList = can("CrmLead.ReadAll");
   const breadcrumb = [
-    ...(can("CrmAnalytics.FunnelRead")
-      ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
-      : []),
-    ...(canReadList ? [{ label: t("subNav.leads"), href: PATHS.CRM.LEADS }] : []),
+    ...(canReadList ? [{ label: t("leads.title"), href: listHref }] : []),
     { label: lead ? `${lead.code} — ${lead.companyName}` : id },
   ];
 
@@ -82,7 +89,7 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
     return (
       <Page title={t("leads.detailTitle")} titleIcon={UserPlus} breadcrumb={breadcrumb}>
         <CrmMissingRecord
-          backHref={canReadList ? PATHS.CRM.LEADS : undefined}
+          backHref={canReadList ? listHref : undefined}
           backLabel={canReadList ? t("leads.backToList") : undefined}
         />
       </Page>
@@ -102,7 +109,7 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
           toast.success(t("leads.deleteSuccess"));
           void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
           void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
-          if (canReadList) router.push(PATHS.CRM.LEADS);
+          if (canReadList) router.push(listHref);
         } else {
           toast.error(res.message || tCommon("errorDescription"));
         }
@@ -119,18 +126,22 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
       actions={
         !isConverted ? (
           <div className="flex flex-wrap items-center gap-2">
-            <Can policy="CrmLead.Delete">
-              <AppButton variant="outline" onClick={handleDelete}>
-                <Trash2 className="size-4" aria-hidden />
-                {tCommon("delete")}
-              </AppButton>
-            </Can>
-            <Can policy="CrmLead.Update">
-              <AppButton variant="outline" onClick={() => setEditOpen(true)}>
-                <Pencil className="size-4" aria-hidden />
-                {tCommon("edit")}
-              </AppButton>
-            </Can>
+            {canManage && (
+              <Can policy="CrmLead.Delete">
+                <AppButton variant="outline" onClick={handleDelete}>
+                  <Trash2 className="size-4" aria-hidden />
+                  {tCommon("delete")}
+                </AppButton>
+              </Can>
+            )}
+            {canManage && (
+              <Can policy="CrmLead.Update">
+                <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+                  <Pencil className="size-4" aria-hidden />
+                  {tCommon("edit")}
+                </AppButton>
+              </Can>
+            )}
             <Can policy="CrmLead.Convert">
               <AppButton variant="default" onClick={() => setConvertOpen(true)}>
                 <ArrowRightLeft className="size-4" aria-hidden />
@@ -194,7 +205,11 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
                     lead.partnerId && lead.partnerName ? (
                       can("Partner.Read") ? (
                         <Link
-                          href={PATHS.PARTNERS.DETAIL(lead.partnerId)}
+                          href={
+                            canManage
+                              ? PATHS.PARTNERS.DETAIL(lead.partnerId)
+                              : PATHS.CRM.PARTNER_DETAIL(lead.partnerId)
+                          }
                           className="text-primary hover:underline"
                         >
                           {lead.partnerName}
@@ -269,12 +284,14 @@ export const CrmLeadDetailView = ({ id }: { id: string }) => {
         </SectionCard>
       </div>
 
-      <LeadFormDrawer
-        open={editOpen}
-        onOpenChange={setEditOpen}
-        lead={lead}
-        onSaved={() => void detailQuery.refetch()}
-      />
+      {canManage && (
+        <LeadFormDrawer
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          lead={lead}
+          onSaved={() => void detailQuery.refetch()}
+        />
+      )}
       <LeadConvertDrawer open={convertOpen} onOpenChange={setConvertOpen} lead={lead} />
     </Page>
   );

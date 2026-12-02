@@ -15,7 +15,7 @@ export default async function CrmOpportunityDetailPage({
   return (
     <PolicyGuard policies={[buildPolicy("CrmOpportunity", "Read")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <CrmOpportunityDetailView id={id} />
+        <CrmOpportunityDetailView id={id} mode="view" />
       </Suspense>
     </PolicyGuard>
   );

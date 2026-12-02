@@ -37,7 +37,15 @@ import {
   toPartnerUpsertPayload,
 } from "../utils/partner.form";
 
-export const PartnerDetailView = ({ id }: { id: string }) => {
+export type PartnerDetailMode = "view" | "manage";
+
+export const PartnerDetailView = ({
+  id,
+  mode = "view",
+}: {
+  id: string;
+  mode?: PartnerDetailMode;
+}) => {
   const router = useRouter();
   // Danh sách cần Partner.ReadAll — thiếu quyền thì không có chỗ để "quay lại".
   const { canList } = useResourcePermissions("Partner");
@@ -51,8 +59,10 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
 
-  const canUpdate = can("Partner.Update");
-  const canDelete = can("Partner.Delete");
+  const canManage = mode === "manage";
+  const listHref = canManage ? PATHS.PARTNERS.ROOT : PATHS.CRM.PARTNERS;
+  const canUpdate = canManage && can("Partner.Update");
+  const canDelete = canManage && can("Partner.Delete");
 
   const query = useQuery(partnerQueries.detail(id));
   const partner = query.data;
@@ -84,7 +94,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
         const res = await deletePartner(id);
         if (handleApiResponse(res, { successMessage: tPartners("deletedSuccess") })) {
           await queryClient.invalidateQueries({ queryKey: partnerKeys.all });
-          router.push(canList ? PATHS.PARTNERS.ROOT : PATHS.HOME);
+          router.push(canList ? listHref : PATHS.HOME);
         }
       },
     });
@@ -132,8 +142,8 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
       title={partner?.name ?? tPartners("title")}
       subtitle={partner ? tPartners("detailSubtitle", { code: partner.code }) : undefined}
       breadcrumb={[
-        ...(canList ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
-        { label: tCrm("subNav.partners"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
+        ...(canList && !canManage ? [{ label: tCrm("breadcrumbRoot"), href: PATHS.CRM.ROOT }] : []),
+        { label: tCrm("subNav.partners"), href: canList ? listHref : undefined },
         { label: partner?.code ?? id },
       ]}
       actions={
@@ -143,7 +153,7 @@ export const PartnerDetailView = ({ id }: { id: string }) => {
               type="button"
               variant="outline"
               leftIcon={<ArrowLeft className="size-4" />}
-              onClick={() => router.push(PATHS.PARTNERS.ROOT)}
+              onClick={() => router.push(listHref)}
             >
               {tCommon("back")}
             </AppButton>

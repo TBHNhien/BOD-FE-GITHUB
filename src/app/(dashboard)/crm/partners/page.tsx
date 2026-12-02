@@ -10,7 +10,7 @@ export default function CrmPartnersPage() {
   return (
     <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <PartnerListView />
+        <PartnerListView mode="view" />
       </Suspense>
     </PolicyGuard>
   );

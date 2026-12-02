@@ -10,7 +10,7 @@ export default function CrmOpportunitiesPage() {
   return (
     <PolicyGuard policies={[buildPolicy("CrmOpportunity", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <CrmPipelineView />
+        <CrmPipelineView mode="view" />
       </Suspense>
     </PolicyGuard>
   );
