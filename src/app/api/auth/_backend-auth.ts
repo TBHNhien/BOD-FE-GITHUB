@@ -391,6 +391,39 @@ export const postBackendLogin = async (
   }
 };
 
+/** Gọi BE `POST /users/me/change-password` bằng token vừa đăng nhập; BE thu hồi refresh token sau khi đổi. */
+export const postBackendChangePassword = async (
+  tokens: BackendTokenModel,
+  passwords: { currentPassword: string; newPassword: string; confirmPassword: string },
+  locale: AppLocale,
+  request?: Request,
+): Promise<{ ok: true } | { ok: false; status: number; error: ApiResponse<null> }> => {
+  try {
+    const response = await fetch(buildBackendUrl(BackendApiPaths.AUTH.CHANGE_PASSWORD), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "Accept-Language": locale,
+        Authorization: `Bearer ${tokens.accessToken}`,
+        ...buildForwardedClientHeaders(request),
+      },
+      body: JSON.stringify({ ...passwords, refreshToken: tokens.refreshToken }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
+    });
+    const parsed = await safeParseJson(response);
+    const envelope = (isRecord(parsed) ? parsed : {}) as BackendEnvelope<unknown>;
+    if (!response.ok || envelope.result === false) {
+      const status = response.ok ? 400 : response.status;
+      return { ok: false, status, error: normalizeBackendError(status, parsed, locale) };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, status: 503, error: buildNetworkErrorResponse(locale) };
+  }
+};
+
 export const fetchBackendMe = async (
   accessToken: string,
   locale: AppLocale,

@@ -5,6 +5,7 @@ export const ApiRouters = {
     LOGOUT: "/api/auth/logout",
     REFRESH: "/api/auth/refresh",
     ME: "/api/auth/me",
+    CHANGE_PASSWORD: "/api/auth/change-password",
   },
   LOCALE: {
     SET: "/api/locale",
@@ -139,6 +140,7 @@ export const BackendApiPaths = {
     ME: "/auth/me",
     REFRESH_TOKEN: "/auth/refresh-token",
     LOGOUT: "/auth/logout",
+    CHANGE_PASSWORD: "/users/me/change-password",
   },
   USERS: {
     ROOT: "/users",
