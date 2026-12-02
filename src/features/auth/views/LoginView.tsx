@@ -37,7 +37,6 @@ export const LoginView = () => {
 
   const [mode, setMode] = useState<AuthMode>("login");
   const [isFlipping, setIsFlipping] = useState(false);
-  const [flipTick, setFlipTick] = useState(0);
   const [rememberMe, setRememberMe] = useState(true);
   const flipTimerRef = useRef<number | null>(null);
 
@@ -71,7 +70,6 @@ export const LoginView = () => {
       return;
     }
     setMode(nextMode);
-    setFlipTick((prev) => prev + 1);
     setIsFlipping(true);
     if (flipTimerRef.current !== null) {
       window.clearTimeout(flipTimerRef.current);
@@ -149,7 +147,6 @@ export const LoginView = () => {
         />
 
         <div
-          key={flipTick}
           aria-hidden="true"
           className="auth-card-glass-lens pointer-events-none absolute inset-0 rounded-3xl"
         />
