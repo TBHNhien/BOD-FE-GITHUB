@@ -1,5 +1,5 @@
 {
-  "title": "Thống kê Kinh doanh: Dự\u00a0án – SaaS – Khách\u00a0hàng",
+  "title": "Kinh doanh",
   "subtitle": "Doanh thu, cơ cấu và hiệu quả kinh doanh theo dự án, sản phẩm SaaS và khách hàng",
   "kpi": {
     "totalRevenue": "Tổng doanh thu",
@@ -56,5 +56,79 @@
     "conversion": "Tỷ lệ chuyển đổi Lead → KH",
     "avg": "Doanh thu bình quân/khách hàng",
     "million": "{value} triệu"
+  },
+  "projectPillar": {
+    "kpi": {
+      "active": "Dự án đang triển khai",
+      "onScheduleHint": "{onSchedule} đúng tiến độ",
+      "acceptedRevenue": "Doanh thu đã nghiệm thu",
+      "pipelineRevenue": "Tổng giá trị hợp đồng dự án",
+      "attention": "Dự án cần lưu ý",
+      "attentionHint": "{atRisk} rủi ro · {delayed} chậm"
+    },
+    "pnlCard": {
+      "title": "P&L dự án & Nghiệm thu · Hồ sơ",
+      "revenue": "Doanh thu dự án",
+      "cost": "Chi phí triển khai",
+      "profit": "Lợi nhuận dự án",
+      "marginHint": "Biên lợi nhuận {value}%",
+      "acceptanceTitle": "Tỷ lệ nghiệm thu trên tổng HĐ",
+      "acceptanceAria": "Tỷ lệ nghiệm thu dự án",
+      "docsTitle": "Hồ sơ dự án",
+      "docs": {
+        "contract": "HĐ",
+        "appendix": "PL",
+        "sow": "SoW",
+        "acceptance": "BBNT"
+      }
+    },
+    "crmCard": {
+      "title": "CRM theo dự án & Tiến độ danh mục",
+      "openOpps": "Cơ hội dự án đang mở",
+      "pipelineValue": "Giá trị pipeline dự án",
+      "winRate": "Tỷ lệ thắng thầu",
+      "wonInPeriod": "Thắng thầu trong kỳ",
+      "scheduleTitle": "Trạng thái tiến độ dự án",
+      "onTrack": "Đúng tiến độ",
+      "atRisk": "Có rủi ro",
+      "delayed": "Chậm tiến độ",
+      "notAssessed": "Chưa đánh giá",
+      "projectCount": "{count} dự án"
+    }
+  },
+  "saasPillar": {
+    "portfolioCard": {
+      "title": "Danh mục sản phẩm SaaS",
+      "totalProducts": "Sản phẩm SaaS",
+      "revenueProductsHint": "{count} có doanh thu",
+      "totalArr": "Tổng ARR",
+      "growth": "Tăng trưởng",
+      "topTitle": "Sản phẩm dẫn đầu theo ARR",
+      "emptyProducts": "Chưa có sản phẩm phát sinh ARR trong kỳ.",
+      "linkedUnits": "{count} triển khai"
+    },
+    "customerGroupCard": {
+      "title": "Nhóm khách hàng SaaS",
+      "current": "Hiện tại",
+      "new": "Mới",
+      "renewed": "Gia hạn",
+      "churned": "Nghỉ",
+      "activeTotal": "Đang sử dụng",
+      "nrr": "Giữ chân ròng (NRR)"
+    },
+    "pnlPricingCard": {
+      "title": "P&L sản phẩm & Bảng giá",
+      "revenue": "Doanh thu sản phẩm",
+      "cost": "Chi phí vận hành",
+      "profit": "Lợi nhuận gộp",
+      "marginHint": "Biên gộp {value}%",
+      "pricingTitle": "Phân loại theo gói bảng giá",
+      "customersCount": "{count} KH",
+      "tiers": {
+        "starter": "Gói Starter",
+        "pro": "Gói Pro",
+        "enterprise": "Gói Enterprise"
+      }
+    }
   }
 }

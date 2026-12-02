@@ -44,4 +44,37 @@ export const GENERAL_MOCK = {
     leadConversionPercent: 27.8,
     avgRevenuePerCustomerMillion: 60.4,
   },
+  projectPillar: {
+    fallbackRevenueBillion: 5.83,
+    marginPercent: 31.5,
+    fallbackAcceptanceRatePercent: 64.2,
+    docs: [
+      { code: "contract", completedCount: 18, totalCount: 18 },
+      { code: "appendix", completedCount: 11, totalCount: 12 },
+      { code: "sow", completedCount: 16, totalCount: 18 },
+      { code: "acceptance", completedCount: 12, totalCount: 18 },
+    ],
+    crm: {
+      openOpportunities: 14,
+      pipelineBillion: 8.6,
+      winRatePercent: 34.2,
+      wonInPeriod: 6,
+    },
+  },
+  saasPillar: {
+    fallbackRevenueBillion: 3.67,
+    grossMarginPercent: 72.4,
+    customerGroups: {
+      current: 148,
+      newCount: 24,
+      renewed: 46,
+      churned: 4,
+      netRetentionPercent: 106.5,
+    },
+    pricingTiers: [
+      { code: "enterprise", customerCount: 22, revenueSharePercent: 48 },
+      { code: "pro", customerCount: 54, revenueSharePercent: 36 },
+      { code: "starter", customerCount: 72, revenueSharePercent: 16 },
+    ],
+  },
 } satisfies GeneralMockData;

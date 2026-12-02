@@ -54,4 +54,10 @@ export const HR_MOCK = {
     { code: "from1to2", headcount: 18 },
     { code: "under1", headcount: 10 },
   ],
+  costBreakdown: [
+    { key: "salary", percent: 68 },
+    { key: "bonus", percent: 17 },
+    { key: "benefits", percent: 12 },
+    { key: "trainingRecruit", percent: 3 },
+  ],
 } satisfies HrDashboardData;

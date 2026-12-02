@@ -1,5 +1,5 @@
 {
-  "title": "HR report & Org Chart",
+  "title": "Human resources",
   "subtitle": "Workforce overview, organization structure, allocation, skills and people risks",
   "filters": {
     "compare": "Compare",
@@ -200,5 +200,16 @@
     "rebalance": "Rebalance {value} more people to priority projects.",
     "hiring": "Prioritize hiring Senior Backend, AI/ML and PM.",
     "succession": "Build a succession plan for the key roles."
+  },
+  "costBreakdown": {
+    "title": "Cost per employee & Compensation mix",
+    "perEmployeePeriod": "Avg cost / employee (period)",
+    "perEmployeeMonthly": "Avg / employee / month",
+    "categories": {
+      "salary": "Base salary",
+      "bonus": "Bonuses & allowances",
+      "benefits": "Insurance & benefits",
+      "trainingRecruit": "Training & recruitment"
+    }
   }
 }

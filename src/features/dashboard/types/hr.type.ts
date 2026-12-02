@@ -2,9 +2,16 @@
 
 export type HrDeptCode = "KD" | "SP" | "CN" | "TK" | "VH" | "TC";
 export type HrTenureCode = "over2" | "from1to2" | "under1";
+export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
 export type HrKpiKey =
   "headcount" | "hires" | "leavers" | "attritionRate" | "coreStaff" | "productivity";
 export type HrDeltaUnit = "count" | "percent" | "points" | "none";
+
+export interface HrCostRatioItem {
+  key: HrCostCategoryKey;
+  /** Tỷ trọng (%) trong tổng chi phí nhân sự. */
+  percent: number;
+}
 
 export interface HrKpi {
   key: HrKpiKey;
@@ -61,4 +68,5 @@ export interface HrDashboardData {
   departments: HrDepartment[];
   monthly: HrMonthlyPoint[];
   tenures: HrShare<HrTenureCode>[];
+  costBreakdown: HrCostRatioItem[];
 }

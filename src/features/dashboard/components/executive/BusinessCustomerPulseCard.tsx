@@ -1,0 +1,124 @@
+"use client";
+
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  ChartColumnIncreasing,
+  RefreshCw,
+  Target,
+  UsersRound,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { SectionCard } from "@/shared/components";
+import { cn } from "@/shared/utils/cn";
+import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
+import type { GeneralMockData } from "../../types/general.type";
+
+interface BusinessCustomerPulseCardProps {
+  data: GeneralMockData;
+  className?: string;
+}
+
+/** MOCK: tái sử dụng dữ liệu khách hàng & hiệu quả từ màn 1.5 (`generalQueries.mock`). */
+export const BusinessCustomerPulseCard = ({ data, className }: BusinessCustomerPulseCardProps) => {
+  const t = useTranslations("overview.executive.businessSummary");
+  const recurringSign = data.recurringRevenue.deltaPoints >= 0 ? "+" : "−";
+
+  const stats = [
+    {
+      key: "customers",
+      icon: UsersRound,
+      iconTone: "text-chart-4",
+      label: t("totalCustomers"),
+      value: formatNumber(data.customers.value),
+      delta: data.customers.deltaPercent,
+      deltaText: formatSignedPercent(data.customers.deltaPercent),
+    },
+    {
+      key: "renewal",
+      icon: RefreshCw,
+      iconTone: "text-success",
+      label: t("renewalRate"),
+      value: `${formatDecimal(data.efficiency.renewalRatePercent)}%`,
+      delta: null,
+      deltaText: null,
+    },
+    {
+      key: "recurring",
+      icon: ChartColumnIncreasing,
+      iconTone: "text-primary",
+      label: t("recurringRevenue"),
+      value: `${formatDecimal(data.recurringRevenue.percent)}%`,
+      delta: data.recurringRevenue.deltaPoints,
+      deltaText: `${recurringSign}${formatDecimal(Math.abs(data.recurringRevenue.deltaPoints))} ${t("pointsUnit")}`,
+    },
+    {
+      key: "conversion",
+      icon: Target,
+      iconTone: "text-warning",
+      label: t("leadConversion"),
+      value: `${formatDecimal(data.efficiency.leadConversionPercent)}%`,
+      delta: null,
+      deltaText: null,
+    },
+  ];
+
+  return (
+    <SectionCard mock titleIcon={UsersRound} title={t("customerTitle")} className={className}>
+      <div className="@container">
+        <div className="divide-border grid grid-cols-1 divide-y @min-[20rem]:grid-cols-2 @min-[20rem]:divide-y-0">
+          {stats.map((item, idx) => {
+            const Icon = item.icon;
+            const isRightCol = idx % 2 === 1;
+            const isBottomRow = idx >= 2;
+            const hasDelta = item.delta !== null && Boolean(item.deltaText);
+            const isGood = (item.delta ?? 0) >= 0;
+            const TrendIcon = isGood ? ArrowUpRight : ArrowDownRight;
+
+            return (
+              <div
+                key={item.key}
+                className={cn(
+                  "flex flex-col items-start py-3 first:pt-0 last:pb-0",
+                  "@min-[20rem]:py-2.5",
+                  isRightCol &&
+                    "@min-[20rem]:border-border @min-[20rem]:border-l @min-[20rem]:pl-4",
+                  !isRightCol && "@min-[20rem]:pr-4",
+                  isBottomRow &&
+                    "@min-[20rem]:border-border @min-[20rem]:border-t @min-[20rem]:pt-3",
+                  !isBottomRow && "@min-[20rem]:pt-0",
+                )}
+              >
+                <div className="flex w-full items-center gap-1.5">
+                  <Icon aria-hidden className={cn("size-4 shrink-0", item.iconTone)} />
+                  <span className="text-muted-foreground text-xs font-medium">{item.label}</span>
+                </div>
+                <p className="text-foreground mt-1.5 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
+                  {item.value}
+                </p>
+                {hasDelta && (
+                  <p
+                    className={cn(
+                      "mt-1 inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+                      isGood ? "text-success" : "text-destructive",
+                    )}
+                  >
+                    <TrendIcon aria-hidden className="size-3.5 shrink-0" />
+                    {item.deltaText}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
+        <span className="text-muted-foreground">{t("avgRevenue")}</span>
+        <span className="text-foreground font-semibold tabular-nums">
+          {t("million", { value: formatDecimal(data.efficiency.avgRevenuePerCustomerMillion) })}
+        </span>
+      </div>
+    </SectionCard>
+  );
+};
