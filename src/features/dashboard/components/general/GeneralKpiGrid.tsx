@@ -39,44 +39,46 @@ export const GeneralKpiGrid = ({ overview, portfolio, mock }: GeneralKpiGridProp
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       <KpiTile
-        tone="success"
+        iconTone="success"
         label={t("totalRevenue")}
         value={formatVndCurrency(finance.revenue)}
-        icon={<Layers className="size-5" />}
+        icon={<Layers className="size-4" />}
         delta={`${formatSignedPercent(finance.revenueGrowthPercent)} ${vs}`}
         deltaValue={finance.revenueGrowthPercent}
       />
       <KpiTile
-        tone="warning"
+        iconTone="warning"
         label={t("projectRevenue")}
         value={formatVndCurrency(portfolio.summary.acceptedRevenue)}
-        icon={<Package className="size-5" />}
+        icon={<Package className="size-4" />}
       />
       <KpiTile
-        tone="info"
+        iconTone="info"
         label={t("saasRevenue")}
         value={formatVndCurrency(arr)}
-        icon={<Monitor className="size-5" />}
+        icon={<Monitor className="size-4" />}
       />
       <KpiTile
         mock
+        iconTone="info"
         label={t("customers")}
         value={formatNumber(mock.customers.value)}
-        icon={<UsersRound className="size-5" />}
+        icon={<UsersRound className="size-4" />}
         delta={`${formatSignedPercent(mock.customers.deltaPercent)} ${vs}`}
         deltaValue={mock.customers.deltaPercent}
       />
       <KpiTile
-        tone="success"
+        iconTone="success"
         label={t("newContract")}
         value={formatVndCurrency(portfolio.summary.totalPipelineRevenue)}
-        icon={<FileText className="size-5" />}
+        icon={<FileText className="size-4" />}
       />
       <KpiTile
         mock
+        iconTone="success"
         label={t("recurring")}
         value={`${formatDecimal(mock.recurringRevenue.percent)}%`}
-        icon={<ChartColumnIncreasing className="size-5" />}
+        icon={<ChartColumnIncreasing className="size-4" />}
         delta={`${points >= 0 ? "+" : "−"}${formatDecimal(Math.abs(points))} ${t("pointsUnit")}`}
         deltaValue={points}
       />

@@ -4,8 +4,8 @@ import { cn } from "@/shared/utils/cn";
 export type TitlePillTone = "primary" | "warning";
 
 const TONE_CLASS: Record<TitlePillTone, string> = {
-  primary: "from-primary to-chart-1 text-primary-foreground",
-  warning: "from-chart-3 to-chart-3/85 text-primary-foreground",
+  primary: "text-foreground",
+  warning: "text-warning",
 };
 
 interface TitlePillProps {
@@ -16,7 +16,7 @@ interface TitlePillProps {
   className?: string;
 }
 
-/** Tiêu đề đầu mục dạng viên thuốc bo tròn, đổ gradient xanh (hoặc cam cho cảnh báo) — theo ảnh thiết kế của sếp. */
+/** Tiêu đề đầu mục chữ thường trên nền card (không nền pill, không viền capsule). */
 export const TitlePill = ({
   children,
   tone = "primary",
@@ -25,7 +25,7 @@ export const TitlePill = ({
 }: TitlePillProps) => (
   <Tag
     className={cn(
-      "inline-flex max-w-full items-center rounded-full bg-linear-to-r px-4 py-1.5 text-sm leading-snug font-bold tracking-tight shadow-2xs",
+      "inline-flex max-w-full items-center gap-2 text-sm leading-snug font-semibold tracking-tight",
       TONE_CLASS[tone],
       className,
     )}

@@ -245,7 +245,7 @@ export const CrmFunnelView = () => {
             >
               <CrmKpiCard
                 icon={Users}
-                tone="info"
+                iconTone="info"
                 label={t("overview.kpi.leads")}
                 value={formatNumber(leadCount)}
                 meta={t("overview.kpi.leadToOpty", {
@@ -256,7 +256,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Handshake}
-                tone="warning"
+                iconTone="warning"
                 label={t("overview.kpi.opportunities")}
                 value={formatNumber(opportunityCount)}
                 meta={t("overview.kpi.optyToCustomer", {
@@ -267,7 +267,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Building2}
-                tone="success"
+                iconTone="success"
                 label={t("overview.kpi.customers")}
                 value={formatNumber(customerCount)}
                 meta={t("overview.kpi.newCustomers", {
@@ -278,7 +278,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={Layers}
-                tone="info"
+                iconTone="info"
                 label={t("overview.kpi.pipelineValue")}
                 value={formatVndCurrency(data!.totalPipelineValue)}
                 meta={t("overview.kpi.weightedPipeline", {
@@ -288,7 +288,7 @@ export const CrmFunnelView = () => {
               />
               <CrmKpiCard
                 icon={TrendingUp}
-                tone="success"
+                iconTone="success"
                 label={t("overview.kpi.wonValue")}
                 value={formatVndCurrency(data!.wonValue)}
                 meta={t("overview.kpi.wonCount", {
@@ -540,13 +540,13 @@ export const CrmFunnelView = () => {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <CrmKpiCard
                       icon={Users}
-                      tone="info"
+                      iconTone="info"
                       label={t("overview.portfolio.total")}
                       value={formatNumber(customerCount)}
                     />
                     <CrmKpiCard
                       icon={UserPlus}
-                      tone="success"
+                      iconTone="success"
                       label={t("overview.portfolio.new")}
                       value={t("overview.portfolio.newValue", {
                         count: formatNumber(data!.newCustomerCount),

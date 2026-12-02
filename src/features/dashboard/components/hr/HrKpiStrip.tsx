@@ -39,14 +39,14 @@ const ICONS: Record<HrKpiKey, ComponentType<{ className?: string }>> = {
   productivity: PeopleGrowthIcon,
 };
 
-/** Tông nền từng ô theo ảnh 4-TQ-ref. */
-const TINTS: Record<HrKpiKey, string> = {
-  headcount: "bg-linear-to-t from-chart-4/12 via-chart-4/4 to-transparent",
-  hires: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
-  leavers: "bg-linear-to-t from-warning/12 via-warning/4 to-transparent",
-  attritionRate: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
-  coreStaff: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
-  productivity: "bg-linear-to-t from-success/12 via-success/4 to-transparent",
+/** Màu icon trơn theo ngữ cảnh (không đổ nền gradient). */
+const ICON_COLORS: Record<HrKpiKey, string> = {
+  headcount: "text-chart-4",
+  hires: "text-success",
+  leavers: "text-warning",
+  attritionRate: "text-success",
+  coreStaff: "text-success",
+  productivity: "text-success",
 };
 
 /** KPI mà giảm là tốt. */
@@ -86,33 +86,35 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
           <article
             key={kpi.key}
             data-mock
-            className={cn(
-              "border-warning/90 flex items-start gap-3 rounded-2xl border border-dashed p-2 shadow-2xs",
-              TINTS[kpi.key],
-            )}
+            className="border-warning/90 bg-warning-soft/25 flex flex-col items-start rounded-2xl border border-dashed p-3 shadow-2xs"
           >
-            <span className="text-primary flex size-10 shrink-0 items-center justify-center">
-              <Icon className="size-8" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-muted-foreground text-xs leading-snug font-medium whitespace-pre-line">
+            <div className="flex w-full items-start gap-2">
+              <span
+                className={cn(
+                  "mt-0.5 flex shrink-0 items-center justify-center",
+                  ICON_COLORS[kpi.key],
+                )}
+              >
+                <Icon className="size-4" />
+              </span>
+              <p className="text-muted-foreground min-w-0 flex-1 text-xs leading-snug font-medium whitespace-pre-line">
                 {breakLabelNote(t(`kpi.${kpi.key}`))}
               </p>
-              <p className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
-                {formatValue(kpi)}
-              </p>
-              {kpi.deltaUnit !== "none" && (
-                <p
-                  className={cn(
-                    "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
-                    isGood ? "text-success" : "text-destructive",
-                  )}
-                >
-                  <TrendIcon className="size-3.5 shrink-0" />
-                  {formatDelta(kpi)}
-                </p>
-              )}
             </div>
+            <p className="text-foreground mt-2 text-2xl leading-tight font-bold tracking-tight tabular-nums">
+              {formatValue(kpi)}
+            </p>
+            {kpi.deltaUnit !== "none" && (
+              <p
+                className={cn(
+                  "mt-1 inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+                  isGood ? "text-success" : "text-destructive",
+                )}
+              >
+                <TrendIcon className="size-3.5 shrink-0" />
+                {formatDelta(kpi)}
+              </p>
+            )}
           </article>
         );
       })}

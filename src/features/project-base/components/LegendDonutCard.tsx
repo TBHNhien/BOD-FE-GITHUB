@@ -45,15 +45,18 @@ export const LegendDonutCard = ({
   return (
     <SectionCard mock title={title} titleIcon={titleIcon} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-5 @min-[22rem]:flex-row">
-          <DonutChart
-            size={160}
-            thickness={32}
-            showPercent
-            ariaLabel={ariaLabel}
-            segments={colored}
-            center={center}
-          />
+        <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+          <div className="w-2/5 max-w-40 min-w-28 shrink">
+            <DonutChart
+              fluid
+              size={160}
+              thickness={32}
+              showPercent
+              ariaLabel={ariaLabel}
+              segments={colored}
+              center={center}
+            />
+          </div>
           <ul className="w-full min-w-0 flex-1 space-y-2">
             {colored.map((row) => (
               <li key={row.label} className="flex items-center gap-2 text-xs">

@@ -36,41 +36,46 @@ export const GeneralMixDonutCard = ({
   return (
     <SectionCard mock titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-5 @min-[34rem]:flex-row">
-          <DonutChart
-            size={160}
-            thickness={32}
-            showPercent
-            ariaLabel={ariaLabel}
-            segments={items.map((i) => ({
-              label: labelOf(i.code),
-              value: i.amountBillion,
-              color: COLORS[i.code],
-            }))}
-            center={
-              <>
-                <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
-                  {formatBillionVnd(total)}
-                </span>
-                <span className="text-muted-foreground px-2 text-xs leading-tight">
-                  {centerLabel}
-                </span>
-              </>
-            }
-          />
-          <ul className="w-full min-w-0 flex-1 space-y-2.5 text-xs">
+        <div className="flex flex-col items-center gap-4 @min-[20rem]:flex-row">
+          <div className="w-1/2 max-w-40 min-w-36 shrink-0">
+            <DonutChart
+              fluid
+              size={160}
+              thickness={32}
+              showPercent
+              ariaLabel={ariaLabel}
+              segments={items.map((i) => ({
+                label: labelOf(i.code),
+                value: i.amountBillion,
+                color: COLORS[i.code],
+              }))}
+              center={
+                <>
+                  <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
+                    {formatBillionVnd(total)}
+                  </span>
+                  <span className="text-muted-foreground max-w-20 text-xs leading-tight">
+                    {centerLabel}
+                  </span>
+                </>
+              }
+            />
+          </div>
+          <ul className="w-full min-w-0 flex-1 space-y-2 text-xs">
             {items.map((i) => (
               <li key={i.code} className="flex items-center justify-between gap-2">
-                <span className="text-foreground inline-flex items-center gap-2">
+                <span className="text-foreground inline-flex min-w-0 items-center gap-2">
                   <span
                     className="size-2.5 shrink-0 rounded-xs"
                     style={{ background: COLORS[i.code] }}
                   />
                   {labelOf(i.code)}
                 </span>
-                <span className="text-foreground font-semibold tabular-nums">
-                  {formatBillionVnd(i.amountBillion)} ({Math.round((i.amountBillion / total) * 100)}
-                  %)
+                <span className="text-foreground shrink-0 font-semibold tabular-nums">
+                  {formatBillionVnd(i.amountBillion)}{" "}
+                  <span className="text-muted-foreground font-medium">
+                    ({Math.round((i.amountBillion / total) * 100)}%)
+                  </span>
                 </span>
               </li>
             ))}
