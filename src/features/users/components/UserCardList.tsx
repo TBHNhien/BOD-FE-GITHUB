@@ -12,10 +12,15 @@ interface UserCardListProps {
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };
-  onPreview: (record: UserListItem) => void;
+  onOpenDetail: (record: UserListItem) => void;
 }
 
-export const UserCardList = ({ items, statusLabel, rowActions, onPreview }: UserCardListProps) => (
+export const UserCardList = ({
+  items,
+  statusLabel,
+  rowActions,
+  onOpenDetail,
+}: UserCardListProps) => (
   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((user) => {
       const actions = rowActions(user);
@@ -24,11 +29,11 @@ export const UserCardList = ({ items, statusLabel, rowActions, onPreview }: User
           key={user.id}
           role="button"
           tabIndex={0}
-          onClick={() => onPreview(user)}
+          onClick={() => onOpenDetail(user)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onPreview(user);
+              onOpenDetail(user);
             }
           }}
           className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"

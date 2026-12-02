@@ -13,7 +13,7 @@ interface RoleCardListProps {
     extraActions: RowActionItem[];
     onDelete?: () => void;
   };
-  onPreview: (record: RoleListItem) => void;
+  onOpenDetail: (record: RoleListItem) => void;
 }
 
 export const RoleCardList = ({
@@ -21,7 +21,7 @@ export const RoleCardList = ({
   statusLabel,
   localeName,
   rowActions,
-  onPreview,
+  onOpenDetail,
 }: RoleCardListProps) => (
   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
     {items.map((role) => {
@@ -31,11 +31,11 @@ export const RoleCardList = ({
           key={role.id}
           role="button"
           tabIndex={0}
-          onClick={() => onPreview(role)}
+          onClick={() => onOpenDetail(role)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onPreview(role);
+              onOpenDetail(role);
             }
           }}
           className="border-border bg-card hover:border-primary/35 focus-visible:border-primary flex h-full cursor-pointer flex-col gap-3 rounded-2xl border p-5 shadow-2xs transition-colors outline-none"

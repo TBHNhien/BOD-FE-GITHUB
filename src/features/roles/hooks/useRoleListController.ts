@@ -26,9 +26,6 @@ export const useRoleListController = () => {
 
   const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
   const [draftStatus, setDraftStatus] = useState("");
-  const [previewRecord, setPreviewRecord] = useState<RoleListItem | null>(null);
-  const openPreview = useCallback((record: RoleListItem) => setPreviewRecord(record), []);
-  const closePreview = useCallback(() => setPreviewRecord(null), []);
 
   const queryParams = useMemo(
     () => ({
@@ -142,9 +139,6 @@ export const useRoleListController = () => {
     query,
     items: query.data?.items ?? [],
     rowActions,
-    previewRecord,
-    openPreview,
-    closePreview,
     statusLabel,
     localeName,
     openCreate,
