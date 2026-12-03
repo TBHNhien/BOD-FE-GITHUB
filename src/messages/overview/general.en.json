@@ -130,5 +130,32 @@
         "enterprise": "Enterprise"
       }
     }
+  },
+  "sections": {
+    "revenueByPillar": "Detailed Revenue by Business Pillar",
+    "customerDistribution": "Customer Distribution by Pillar"
+  },
+  "pillars": {
+    "projectTitle": "Projects Pillar",
+    "saasTitle": "SaaS Pillar",
+    "dxProvinceTitle": "Digital Transformation by Province",
+    "centerRevenue": "Revenue",
+    "otherProjects": "Other projects",
+    "otherProducts": "Other products",
+    "projectShort": "Projects",
+    "saasShort": "SaaS",
+    "dxShort": "Digital Transformation"
+  },
+  "provinces": {
+    "tayNinh": "Tay Ninh",
+    "dongThap": "Dong Thap",
+    "longAn": "Long An",
+    "canTho": "Can Tho"
+  },
+  "customerDistribution": {
+    "title": "Customer Count Across 3 Core Pillars",
+    "subtitle": "Compare active customer reach across Projects, SaaS, and Digital Transformation",
+    "totalLabel": "Total customers across pillars",
+    "customerUnit": "{count} customers"
   }
 }

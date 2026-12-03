@@ -47,18 +47,18 @@ export const ComboChart = ({
   formatBarValue,
   rightAxis,
   formatRightTick = (value) => String(Math.round(value * 10) / 10),
-  height = 220,
+  height = 236,
   ariaLabel,
   xAxis,
   yAxis,
 }: ComboChartProps) => {
   const tAxis = useTranslations("common.chartAxis");
   const hasRightAxis = Boolean(rightAxis) && lines.length > 0;
-  // Có tên trục thì chừa chỗ cho dòng tên; "none" thì thu gọn lề để chữ số không bị dính tên trục.
+  // Có tên trục đứng thì PAD.top >= 44 (chữ đơn vị y=16, dấu nặng/ngoặc tiếng Việt xuống y=20, số tick cao nhất vươn tới y=37 → cách thoáng 17px).
   const PAD = {
     left: 52,
     right: hasRightAxis ? 52 : 16,
-    top: yAxis === "none" && (!hasRightAxis || rightAxis === "none") ? 14 : 30,
+    top: yAxis === "none" && (!hasRightAxis || rightAxis === "none") ? 18 : 44,
     bottom: xAxis === "none" ? 32 : 64,
   };
   const leftValues = hasRightAxis
@@ -132,12 +132,12 @@ export const ComboChart = ({
         ))}
 
       {yAxis !== "none" && (
-        <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        <text x={0} y={16} textAnchor="start" className="fill-foreground text-sm font-semibold">
           {tAxis(yAxis)}
         </text>
       )}
       {hasRightAxis && rightAxis && rightAxis !== "none" && (
-        <text x={WIDTH} y={15} textAnchor="end" className="fill-foreground text-sm font-semibold">
+        <text x={WIDTH} y={16} textAnchor="end" className="fill-foreground text-sm font-semibold">
           {tAxis(rightAxis)}
         </text>
       )}

@@ -1,5 +1,7 @@
 export { DataEntryView } from "./views/DataEntryView";
+export { HR_WORKFORCE_KEYS } from "./constants/data-entry.constants";
 export type {
+  HrWorkforceKey,
   AccountingMonthData,
   AccountingMonthRecord,
   AccountingMonthUpsertPayload,

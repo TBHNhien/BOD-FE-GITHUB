@@ -1,5 +1,5 @@
 {
-  "title": "Nhân sự",
+  "title": "Nhân Sự",
   "subtitle": "Tổng quan nguồn lực, cơ cấu tổ chức, phân bổ, năng lực và rủi ro nhân sự",
   "filters": {
     "compare": "So sánh",
@@ -28,11 +28,12 @@
   },
   "kpi": {
     "headcount": "Tổng nhân sự",
-    "hires": "Tuyển mới (YTD)",
-    "leavers": "Nghỉ việc (YTD)",
+    "hires": "Tuyển mới",
+    "leavers": "Nghỉ việc",
     "attritionRate": "Tỷ lệ nghỉ việc",
+    "avgCost": "Chi phí nhân sự bình quân (tháng)",
     "coreStaff": "Đội ngũ nòng cốt (≥ 2 năm)",
-    "productivity": "Hiệu suất nhân sự (Doanh thu/nhân sự)"
+    "productivity": "Doanh thu bình quân / nhân sự"
   },
   "noData": {
     "title": "Chưa có dữ liệu nhân sự",
@@ -218,5 +219,25 @@
       "benefits": "BHXH & phúc lợi",
       "trainingRecruit": "Đào tạo & tuyển dụng"
     }
+  },
+  "sections": {
+    "info": "Thông tin nhân sự",
+    "structure": "Cơ cấu & Phân loại",
+    "orgChart": "Sơ đồ tổ chức"
+  },
+  "divisions": {
+    "project": "Nhóm Dự án",
+    "saas": "Nhóm SaaS",
+    "backoffice": "Khối HCNS – Kế toán – Legal",
+    "bod": "Ban Điều hành"
+  },
+  "levels": {
+    "title": "Phân loại theo cấp bậc",
+    "subtitle": "Cơ cấu Level nhân sự toàn công ty",
+    "lead": "Lead / Quản lý",
+    "senior": "Senior",
+    "middle": "Middle",
+    "junior": "Junior",
+    "fresher": "Fresher / Thực tập"
   }
 }

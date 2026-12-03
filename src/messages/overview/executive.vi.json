@@ -57,7 +57,10 @@
     "totalContract": "Tổng giá trị hợp đồng"
   },
   "groups": {
-    "financeAccounting": "Sức khỏe tài chính",
+    "finance": "Tài chính",
+    "accounting": "Kế toán",
+    "cashflow": "Dòng tiền",
+    "financeAccounting": "Tài chính",
     "hr": "Nhân sự",
     "business": "Kinh doanh",
     "viewDetails": "Xem chi tiết",
@@ -161,5 +164,69 @@
     "high": "Cao",
     "medium": "Trung bình",
     "low": "Thấp"
+  },
+  "pnlOverview": {
+    "title": "Tổng quan P&L",
+    "centerRevenue": "Doanh thu",
+    "revenue": "Doanh thu",
+    "totalCost": "Tổng chi phí",
+    "tax": "Thuế TNDN",
+    "profitBeforeTax": "Lợi nhuận trước thuế",
+    "profitAfterTax": "Lợi nhuận sau thuế",
+    "netMarginLabel": "Biên LN ròng",
+    "marginBadge": "Biên LN ròng {value}%"
+  },
+  "revenueSources": {
+    "saas": "SaaS",
+    "project": "Dự án",
+    "digitalTransformation": "Chuyển đổi số",
+    "other": "Khác"
+  },
+  "costCategories": {
+    "personnel": "Nhân sự",
+    "office": "Văn phòng",
+    "tax": "Thuế",
+    "insurance": "BHXH",
+    "operations": "Vận hành",
+    "infrastructure": "Hạ tầng",
+    "other": "Khác"
+  },
+  "accountingSection": {
+    "obligationsTitle": "Chi phí & Nghĩa vụ kế toán 12 tháng",
+    "obligationsSubtitle": "Phân bổ 5 nhóm chi phí và nghĩa vụ nộp ngân sách theo tháng",
+    "buckets": {
+      "salary": "Lương",
+      "operations": "Vận hành / Văn phòng",
+      "tax": "Thuế",
+      "insurance": "BHXH",
+      "other": "Khác / Phát sinh"
+    },
+    "documentsTitle": "Báo cáo tài chính & Hồ sơ",
+    "documentsSubtitle": "Bấm vào tài liệu để xem trước bản scan PDF nửa màn hình",
+    "viewPdf": "Xem PDF",
+    "docStatus": {
+      "closed": "Đã chốt sổ",
+      "reconciling": "Đang đối soát"
+    },
+    "sampleDocs": {
+      "bctcQ4": "Báo cáo tài chính Quý 4/{year}",
+      "taxNov": "Tờ khai Thuế & Đối chiếu BHXH Tháng 11/{year}",
+      "bctcQ3": "Báo cáo tài chính Quý 3/{year}",
+      "reconcileH1": "Biên bản quyết toán kế toán 6 tháng đầu năm {year}"
+    },
+    "preview": {
+      "updatedLabel": "Cập nhật lần cuối",
+      "totalAssets": "Tổng tài sản",
+      "totalLiabilities": "Nợ phải trả",
+      "equity": "Vốn chủ sở hữu",
+      "placeholderHint": "Khung xem trước bản scan PDF dành cho Ban Điều Hành (chế độ chỉ xem). Khi Backend kết nối kho lưu trữ chứng từ PDF, tài liệu gốc sẽ hiển thị trực tiếp tại đây."
+    }
+  },
+  "cashflowSection": {
+    "title": "Thực thu & Thực chi theo tháng",
+    "subtitle": "Đối chiếu dòng tiền thực tế phát sinh từng tháng (không gộp dự chi và công nợ cũ)",
+    "actualIn": "Thực thu",
+    "actualOut": "Thực chi",
+    "netDiff": "Chênh lệch thu - chi"
   }
 }

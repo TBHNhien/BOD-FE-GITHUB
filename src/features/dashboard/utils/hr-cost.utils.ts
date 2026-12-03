@@ -93,7 +93,7 @@ export const deriveHrCostMetrics = (
   period: DashboardPeriod,
   ratios: readonly HrCostRatioItem[],
 ): DerivedHrCostMetrics => {
-  const periodMonths = period === "quarter" ? 3 : 12;
+  const periodMonths = period === "month" ? 1 : period === "quarter" ? 3 : 12;
 
   if (entered && entered.dataStatus !== "none" && entered.totalVnd !== null && entered.breakdown) {
     const totalCostVnd = entered.totalVnd;

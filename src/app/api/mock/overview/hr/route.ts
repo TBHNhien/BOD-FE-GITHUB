@@ -10,10 +10,12 @@ export async function GET(request: NextRequest) {
   const params = parsePeriodQuery(request.nextUrl.searchParams);
 
   const query = new URLSearchParams({
-    PeriodType: params.period === "quarter" ? "Quarter" : "Year",
+    PeriodType:
+      params.period === "month" ? "Month" : params.period === "quarter" ? "Quarter" : "Year",
     Year: String(params.year),
     CompareMode: "PreviousPeriod",
   });
+  if (params.period === "month") query.set("Month", String(params.month ?? 1));
   if (params.period === "quarter") query.set("Quarter", String(params.quarter ?? 1));
 
   const hr = await callBackend<BackendHrOverview>(

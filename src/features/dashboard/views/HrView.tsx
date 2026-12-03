@@ -1,45 +1,194 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, ChartPie } from "lucide-react";
+import { Award, CalendarDays, ChartPie } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
-import { orgChartQueries } from "@/features/org-chart";
+import { orgChartQueries, type OrgChartNode } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import {
-  DashboardSkeleton,
-  EmptyState,
-  ErrorState,
-  FilterPillSelect,
-  Page,
-  Skeleton,
-} from "@/shared/components";
+import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
-import { HrCostSummaryCard } from "../components/executive/HrOverviewSummaryCards";
-import { HrCostBreakdownCard } from "../components/hr/HrCostBreakdownCard";
-import { HrDonutCard } from "../components/hr/HrDonutCard";
-import { HrHighlightsCard } from "../components/hr/HrHighlightsCard";
-import { HrHiresLeaversCard } from "../components/hr/HrHiresLeaversCard";
+import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
 import { HrKpiStrip } from "../components/hr/HrKpiStrip";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
-import { HrTurnoverCard } from "../components/hr/HrTurnoverCard";
-import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
+import {
+  OVERVIEW_UI_PERIOD_VALUES,
+  useDashboardSearchParams,
+} from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import { hrQueries } from "../queries/hr.queries";
-import { shiftQuarter } from "../utils/dashboard-period.utils";
+import type { HrDepartment, HrKpi } from "../types/hr.type";
+import {
+  clampMonth,
+  getBusinessTodayParts,
+  shiftMonth,
+  shiftQuarter,
+} from "../utils/dashboard-period.utils";
 import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
 import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
-/** Màu 3 nhóm thâm niên: xanh lá, xanh dương, cam. */
 const TENURE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
+const LEVEL_COLORS = [
+  "var(--chart-3)",
+  "var(--chart-1)",
+  "var(--chart-4)",
+  "var(--chart-2)",
+  "var(--chart-5)",
+] as const;
+
+const SAMPLE_ORG_ROOTS: readonly OrgChartNode[] = [
+  {
+    id: 1,
+    code: "BOD",
+    name: "Ban Điều hành (3)",
+    nameEn: "Executive Board (3)",
+    level: 0,
+    parentId: null,
+    headcount: 3,
+    subtreeHeadcount: 64,
+    displayOrder: 1,
+    isActive: true,
+    children: [
+      {
+        id: 2,
+        code: "PROJECT_DIV",
+        name: "Nhóm Dự án",
+        nameEn: "Project Division",
+        level: 1,
+        parentId: 1,
+        headcount: 28,
+        subtreeHeadcount: 28,
+        displayOrder: 1,
+        isActive: true,
+        children: [],
+      },
+      {
+        id: 3,
+        code: "SAAS_DIV",
+        name: "Nhóm SaaS",
+        nameEn: "SaaS Division",
+        level: 1,
+        parentId: 1,
+        headcount: 22,
+        subtreeHeadcount: 22,
+        displayOrder: 2,
+        isActive: true,
+        children: [],
+      },
+      {
+        id: 4,
+        code: "BACKOFFICE",
+        name: "Khối HCNS – Kế toán – Legal",
+        nameEn: "HR – Accounting – Legal",
+        level: 1,
+        parentId: 1,
+        headcount: 11,
+        subtreeHeadcount: 11,
+        displayOrder: 3,
+        isActive: true,
+        children: [],
+      },
+    ],
+  },
+];
+
+/** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
+const buildDivisionRows = (
+  departments: readonly HrDepartment[],
+  labels: { project: string; saas: string; backoffice: string; bod: string },
+): { rows: HrDonutRow[]; mock: boolean } => {
+  const totalReal = departments.reduce((sum, d) => sum + d.headcount, 0);
+  if (totalReal <= 0) {
+    return {
+      mock: true,
+      rows: [
+        { code: "project", label: labels.project, headcount: 28 },
+        { code: "saas", label: labels.saas, headcount: 22 },
+        { code: "backoffice", label: labels.backoffice, headcount: 11 },
+        { code: "bod", label: labels.bod, headcount: 3 },
+      ],
+    };
+  }
+
+  const buckets = { project: 0, saas: 0, backoffice: 0, bod: 0 };
+  let matchedAny = false;
+
+  for (const dept of departments) {
+    const key = `${dept.code} ${dept.name}`.toLowerCase();
+    if (key.includes("bod") || key.includes("điều hành") || key.includes("giám đốc")) {
+      buckets.bod += dept.headcount;
+      matchedAny = true;
+    } else if (
+      key.includes("hcns") ||
+      key.includes("nhân sự") ||
+      key.includes("kế toán") ||
+      key.includes("legal") ||
+      key.includes("pháp chế") ||
+      key.includes("hành chính") ||
+      key.includes("hr")
+    ) {
+      buckets.backoffice += dept.headcount;
+      matchedAny = true;
+    } else if (key.includes("saas") || key.includes("sản phẩm") || key.includes("product")) {
+      buckets.saas += dept.headcount;
+      matchedAny = true;
+    } else if (
+      key.includes("dự án") ||
+      key.includes("project") ||
+      key.includes("solution") ||
+      key.includes("triển khai")
+    ) {
+      buckets.project += dept.headcount;
+      matchedAny = true;
+    } else {
+      buckets.project += dept.headcount;
+    }
+  }
+
+  if (!matchedAny) {
+    return {
+      mock: false,
+      rows: departments.map((d) => ({ code: d.code, label: d.name, headcount: d.headcount })),
+    };
+  }
+
+  return {
+    mock: false,
+    rows: [
+      { code: "project", label: labels.project, headcount: buckets.project },
+      { code: "saas", label: labels.saas, headcount: buckets.saas },
+      { code: "backoffice", label: labels.backoffice, headcount: buckets.backoffice },
+      { code: "bod", label: labels.bod, headcount: buckets.bod },
+    ].filter((r) => r.headcount > 0),
+  };
+};
+
+const buildLevelRows = (
+  baseHeadcount: number,
+  labels: Record<"lead" | "senior" | "middle" | "junior" | "fresher", string>,
+): HrDonutRow[] => {
+  const total = baseHeadcount > 0 ? baseHeadcount : 64;
+  const lead = Math.max(1, Math.round(total * 0.12));
+  const senior = Math.max(1, Math.round(total * 0.25));
+  const middle = Math.max(1, Math.round(total * 0.34));
+  const junior = Math.max(1, Math.round(total * 0.19));
+  const fresher = Math.max(0, total - lead - senior - middle - junior);
+  return [
+    { code: "lead", label: labels.lead, headcount: lead },
+    { code: "senior", label: labels.senior, headcount: senior },
+    { code: "middle", label: labels.middle, headcount: middle },
+    { code: "junior", label: labels.junior, headcount: junior },
+    { code: "fresher", label: labels.fresher, headcount: fresher },
+  ].filter((r) => r.headcount > 0);
+};
 
 /**
- * 1.2 Nhân sự:
- * - Nhân sự (CHÍNH): KPI strip, biến động, tuyển dụng/nghỉ việc, phòng ban & thâm niên, điểm nhấn (từ Nhập số liệu).
- * - Chi phí nhân sự (PHỤ): ưu tiên `hr.personnelCost` đã nhập → `CompanyExpense(PERSONNEL)` → "—".
- * - Cơ cấu tổ chức (PHỤ): Org Chart.
+ * 1.2 Nhân sự — 3 Section tiêu chuẩn theo biên bản họp BOD 03/12/2026:
+ * 1. Thông tin nhân sự: Thẻ biến động (Tổng, Mới, Nghỉ, Tỷ lệ nghỉ) & Chỉ số bình quân (Chi phí BQ, Doanh thu BQ)
+ * 2. Cơ cấu & Phân loại: 3 biểu đồ tròn trên cùng 1 hàng (Cơ cấu khối, Phân loại theo Level, Phân loại theo Thâm niên)
+ * 3. Sơ đồ tổ chức: Org Chart phân nhánh theo cơ cấu kèm số lượng nhân sự
  */
 export const HrView = () => {
   const t = useTranslations("overview.hr");
@@ -48,20 +197,22 @@ export const HrView = () => {
   const tTenure = useTranslations("overview.hr.tenures");
   const { can } = usePermissions();
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
-    useDashboardSearchParams();
+    useDashboardSearchParams({ allowedPeriods: OVERVIEW_UI_PERIOD_VALUES });
 
-  // Nhóm chính: chỉ dữ liệu nhân sự chặn cả trang.
   const query = useQuery(hrQueries.detail(filterParams));
   const data = query.data;
 
-  // Nhóm phụ (Chi phí nhân sự): chạy song song và KHÔNG chặn cả trang khi chậm hoặc lỗi.
   const canReadExpense = can("CompanyExpense.ReadAll");
-  const expenseSummary = useQuery({
-    ...companyExpenseQueries.summary(
-      params.period === "quarter"
+  const activeMonth = clampMonth(params.month ?? getBusinessTodayParts().month);
+  const expenseFilter =
+    params.period === "month"
+      ? { year: params.year, month: activeMonth }
+      : params.period === "quarter"
         ? { year: params.year, quarter: params.quarter }
-        : { year: params.year },
-    ),
+        : { year: params.year };
+
+  const expenseSummary = useQuery({
+    ...companyExpenseQueries.summary(expenseFilter),
     enabled: canReadExpense,
   });
   const canReadOrg = can("OrgUnit.Read");
@@ -101,42 +252,94 @@ export const HrView = () => {
     effectiveRevenueVnd,
   });
 
-  const isCostLoading =
-    (canReadExpense && expenseSummary.isLoading) || overviewQuery.isLoading || extraQuery.isLoading;
-  const costError =
-    (canReadExpense ? expenseSummary.error : null) ??
-    (hrCostResolved.amountVnd === null ? extraQuery.error : null);
-  const refetchCost = () => {
-    if (canReadExpense) void expenseSummary.refetch();
-    void overviewQuery.refetch();
-    void extraQuery.refetch();
-  };
+  const periodMonths = params.period === "month" ? 1 : params.period === "quarter" ? 3 : 12;
+  const rawHeadcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
+  const effectiveHeadcount = rawHeadcount > 0 ? rawHeadcount : 64;
 
-  const headcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
-  // Hiệu suất = doanh thu kỳ / quân số cuối kỳ; thiếu một trong hai thì không hiện ô này.
-  const kpis = data
-    ? headcount > 0 && effectiveRevenueVnd > 0
-      ? [
-          ...data.kpis,
-          {
-            key: "productivity" as const,
-            value: Math.round(effectiveRevenueVnd / headcount),
-            delta: null,
-            deltaUnit: "none" as const,
-          },
-        ]
-      : data.kpis
-    : [];
+  // Section 1: Thông tin nhân sự (Biến động + Chỉ số bình quân)
+  let kpis: HrKpi[] = [];
+  if (data) {
+    const baseKpis: HrKpi[] =
+      rawHeadcount > 0
+        ? data.kpis
+        : [
+            { key: "headcount", value: 64, delta: 6.7, deltaUnit: "percent", mock: true },
+            { key: "hires", value: 6, delta: 20, deltaUnit: "percent", mock: true },
+            { key: "leavers", value: 2, delta: -33.3, deltaUnit: "percent", mock: true },
+            { key: "attritionRate", value: 3.1, delta: -1.4, deltaUnit: "points", mock: true },
+          ];
 
-  // "So với": kỳ liền trước của kỳ đang chọn.
-  const previous =
-    params.period === "quarter"
-      ? shiftQuarter({ year: params.year, quarter: params.quarter }, -1)
-      : { year: params.year - 1, quarter: 4 };
-  const compareLabel =
-    params.period === "quarter"
-      ? tPeriod("quarterLabel", { quarter: previous.quarter, year: previous.year })
-      : tPeriod("yearLabel", { year: previous.year });
+    const hasRealAvgCost =
+      hrCostResolved.amountVnd !== null && hrCostResolved.amountVnd > 0 && rawHeadcount > 0;
+    const avgMonthlyCostVnd = hasRealAvgCost
+      ? Math.round(hrCostResolved.amountVnd! / rawHeadcount / periodMonths)
+      : 22_500_000;
+
+    const hasRealProductivity = rawHeadcount > 0 && effectiveRevenueVnd > 0;
+    const avgProductivityVnd = hasRealProductivity
+      ? Math.round(effectiveRevenueVnd / rawHeadcount)
+      : Math.round((42_400_000_000 * (periodMonths / 12)) / effectiveHeadcount);
+
+    kpis = [
+      ...baseKpis,
+      {
+        key: "avgCost",
+        value: avgMonthlyCostVnd,
+        delta: null,
+        deltaUnit: "none",
+        mock: !hasRealAvgCost,
+      },
+      {
+        key: "productivity",
+        value: avgProductivityVnd,
+        delta: null,
+        deltaUnit: "none",
+        mock: !hasRealProductivity,
+      },
+    ];
+  }
+
+  // Section 2: 3 Biểu đồ tròn (Cơ cấu khối · Level · Thâm niên)
+  const divisionData = buildDivisionRows(data?.departments ?? [], {
+    project: t("divisions.project"),
+    saas: t("divisions.saas"),
+    backoffice: t("divisions.backoffice"),
+    bod: t("divisions.bod"),
+  });
+
+  // shortcut: BE hr-overview chưa trả phân loại theo Level — tính tỷ trọng mẫu theo tổng quân số kèm data-mock.
+  const levelRows = buildLevelRows(rawHeadcount, {
+    lead: t("levels.lead"),
+    senior: t("levels.senior"),
+    middle: t("levels.middle"),
+    junior: t("levels.junior"),
+    fresher: t("levels.fresher"),
+  });
+
+  const realTenureSum = (data?.tenures ?? []).reduce((sum, item) => sum + item.headcount, 0);
+  const tenureRows: HrDonutRow[] =
+    realTenureSum > 0
+      ? data!.tenures.map((row) => ({ ...row, label: tTenure(row.code) }))
+      : [
+          { code: "over2", label: tTenure("over2"), headcount: 26 },
+          { code: "from1to2", label: tTenure("from1to2"), headcount: 23 },
+          { code: "under1", label: tTenure("under1"), headcount: 15 },
+        ];
+
+  // Section 3: Org Chart (ưu tiên cây BE thật; nếu rỗng dùng cây mẫu 4 khối kèm data-mock)
+  const hasRealOrgTree = Boolean(orgTreeQuery.data?.length);
+  const orgRoots = hasRealOrgTree ? orgTreeQuery.data : SAMPLE_ORG_ROOTS;
+
+  let compareLabel: string;
+  if (params.period === "month") {
+    const prevM = shiftMonth({ year: params.year, month: activeMonth }, -1);
+    compareLabel = tPeriod("monthLabel", { month: prevM.month, year: prevM.year });
+  } else if (params.period === "quarter") {
+    const prevQ = shiftQuarter({ year: params.year, quarter: params.quarter }, -1);
+    compareLabel = tPeriod("quarterLabel", { quarter: prevQ.quarter, year: prevQ.year });
+  } else {
+    compareLabel = tPeriod("yearLabel", { year: params.year - 1 });
+  }
 
   return (
     <Page
@@ -147,10 +350,12 @@ export const HrView = () => {
           <DashboardPeriodFilter
             variant="pill"
             hideLabel
+            modes={OVERVIEW_UI_PERIOD_VALUES}
             params={params}
             canStepNext={canStepNext}
             onPeriodChange={setPeriod}
             onStep={stepPeriod}
+            onSelectMonth={(year, month) => void setParams({ year, month })}
             onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
             onSelectYear={(year) => void setParams({ year })}
             onGoCurrent={goToCurrent}
@@ -168,79 +373,55 @@ export const HrView = () => {
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(data) && (
-        <div className="space-y-7">
-          {/* Khối chính: Nhân sự */}
-          <div className="space-y-5">
-            {!data!.hasData && (
-              <EmptyState title={t("noData.title")} description={t("noData.description")} />
-            )}
-            <HrKpiStrip kpis={kpis} />
+        <div className="space-y-6">
+          {/* Section 1: Thông tin nhân sự & Chỉ số bình quân */}
+          <HrKpiStrip kpis={kpis} />
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-              <HrTurnoverCard monthly={data!.monthly} />
-              <HrHiresLeaversCard data={data!.hiresLeavers} period={params.period} />
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)]">
-              <HrDonutCard
-                titleIcon={ChartPie}
-                sortDesc
-                title={t("structure.title")}
-                subtitle={t("structure.subtitle")}
-                centerLabel={t("structure.center")}
-                ariaLabel={t("structure.aria")}
-                rows={data!.departments.map((row) => ({ ...row, label: row.name }))}
-              />
-              <HrDonutCard
-                titleIcon={CalendarDays}
-                title={t("tenures.title")}
-                subtitle={t("tenures.subtitle")}
-                centerLabel={t("structure.center")}
-                ariaLabel={t("tenures.aria")}
-                rows={data!.tenures.map((row) => ({ ...row, label: tTenure(row.code) }))}
-                palette={TENURE_COLORS}
-                detail="countPercent"
-              />
-              <HrHighlightsCard data={data!.highlights} className="md:col-span-2 xl:col-span-1" />
-            </div>
-          </div>
-
-          {/* Khối phụ: Chi phí nhân sự */}
-          <div className="space-y-5">
-            {Boolean(costError) && <ErrorState error={costError} onRetry={refetchCost} />}
-            {!costError && isCostLoading && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <Skeleton className="h-44 w-full rounded-2xl" />
-                <Skeleton className="h-44 w-full rounded-2xl" />
-              </div>
-            )}
-            {!costError && !isCostLoading && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <HrCostSummaryCard
-                  amountVnd={hrCostResolved.amountVnd}
-                  shareOfTotalCostPercent={hrCostResolved.shareOfTotalCostPercent}
-                  shareOfRevenuePercent={hrCostResolved.shareOfRevenuePercent}
-                  dataStatus={hrCostResolved.dataStatus}
-                />
-                <HrCostBreakdownCard
-                  entered={data!.personnelCost}
-                  fallbackBePersonnelVnd={bePersonnelVnd}
-                  headcount={headcount}
-                  period={params.period}
-                  ratios={data!.costBreakdown}
-                />
-              </div>
-            )}
-          </div>
-
-          {canReadOrg ? (
-            <HrOrgChartCard
-              roots={orgTreeQuery.data}
-              isLoading={orgTreeQuery.isPending}
-              error={orgTreeQuery.error}
-              onRetry={() => void orgTreeQuery.refetch()}
+          {/* Section 2: Cơ cấu & Phân loại (3 biểu đồ tròn trên cùng một hàng) */}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <HrDonutCard
+              titleIcon={ChartPie}
+              sortDesc
+              mock={divisionData.mock}
+              title={t("structure.title")}
+              subtitle={t("structure.subtitle")}
+              centerLabel={t("structure.center")}
+              ariaLabel={t("structure.aria")}
+              rows={divisionData.rows}
+              detail="countPercent"
             />
-          ) : null}
+            <HrDonutCard
+              titleIcon={Award}
+              mock
+              title={t("levels.title")}
+              subtitle={t("levels.subtitle")}
+              centerLabel={t("structure.center")}
+              ariaLabel={t("levels.title")}
+              rows={levelRows}
+              palette={LEVEL_COLORS}
+              detail="countPercent"
+            />
+            <HrDonutCard
+              titleIcon={CalendarDays}
+              mock={realTenureSum <= 0}
+              title={t("tenures.title")}
+              subtitle={t("tenures.subtitle")}
+              centerLabel={t("structure.center")}
+              ariaLabel={t("tenures.aria")}
+              rows={tenureRows}
+              palette={TENURE_COLORS}
+              detail="countPercent"
+            />
+          </div>
+
+          {/* Section 3: Sơ đồ tổ chức (Org Chart phân theo cơ cấu có số lượng) */}
+          <HrOrgChartCard
+            roots={orgRoots}
+            mock={!hasRealOrgTree}
+            isLoading={canReadOrg && orgTreeQuery.isPending}
+            error={canReadOrg ? orgTreeQuery.error : undefined}
+            onRetry={() => void orgTreeQuery.refetch()}
+          />
         </div>
       )}
     </Page>

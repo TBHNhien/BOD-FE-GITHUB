@@ -179,7 +179,22 @@ export interface PaymentMilestoneListResult {
 
 /* ── 5. Nhân sự — mục HR_METRICS, HIRING_PLAN và PERSONNEL_COST ── */
 
+/** Biến động và cơ cấu nhân sự nhập theo tháng: tuyển, nghỉ (luồng) và thâm niên, phòng ban (tồn cuối tháng). */
+export type HrWorkforceKey =
+  | "hires"
+  | "leavers"
+  | "tenureUnder1"
+  | "tenureFrom1To2"
+  | "tenureOver2"
+  | "deptKD"
+  | "deptSP"
+  | "deptCN"
+  | "deptTK"
+  | "deptVH"
+  | "deptTC";
+
 export interface HrMetricsData {
+  workforce: Record<HrWorkforceKey, number | null>;
   trainingHours: number | null;
   mandatoryTrainingPercent: number | null;
   enps: number | null;

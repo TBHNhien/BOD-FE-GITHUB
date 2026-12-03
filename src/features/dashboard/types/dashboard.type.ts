@@ -1,7 +1,7 @@
 import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 
-/** Chế độ kỳ trên header (UI chỉ hỗ trợ Quý / Năm). */
-export type DashboardPeriod = "quarter" | "year";
+/** Chế độ kỳ trên header (Tháng / Quý / Năm). */
+export type DashboardPeriod = "month" | "quarter" | "year";
 
 /** Trạng thái dữ liệu của từng khối theo kỳ báo cáo: đủ tháng thật, một phần, hoặc chưa nhập. */
 export type BlockDataStatus = "actual" | "partial" | "none";

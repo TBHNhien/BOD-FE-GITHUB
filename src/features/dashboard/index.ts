@@ -5,10 +5,13 @@ export {
   type DashboardSearchParams,
 } from "./hooks/useDashboardSearchParams";
 export {
+  canGoNextMonth,
   canGoNextQuarter,
   canGoNextYear,
+  clampMonth,
   clampQuarter,
   getBusinessTodayParts,
+  shiftMonth,
   shiftQuarter,
   type DashboardUiPeriod,
 } from "./utils/dashboard-period.utils";

@@ -1,6 +1,11 @@
 import { todayInBusinessZone } from "@/shared/utils/date.utils";
 
-export type DashboardUiPeriod = "quarter" | "year";
+export type DashboardUiPeriod = "month" | "quarter" | "year";
+
+export interface MonthRef {
+  year: number;
+  month: number;
+}
 
 export interface QuarterRef {
   year: number;
@@ -30,6 +35,28 @@ export const getBusinessTodayParts = () => {
 };
 
 export const clampQuarter = (quarter: number) => Math.min(4, Math.max(1, quarter));
+
+export const clampMonth = (month: number) => Math.min(12, Math.max(1, month));
+
+export const shiftMonth = ({ year, month }: MonthRef, delta: number): MonthRef => {
+  const absolute = year * 12 + (clampMonth(month) - 1) + delta;
+  return {
+    year: Math.floor(absolute / 12),
+    month: (absolute % 12) + 1,
+  };
+};
+
+export const isFutureMonth = (ref: MonthRef): boolean => {
+  const current = getBusinessTodayParts();
+  return ref.year > current.year || (ref.year === current.year && ref.month > current.month);
+};
+
+export const isCurrentMonth = (ref: MonthRef): boolean => {
+  const current = getBusinessTodayParts();
+  return ref.year === current.year && ref.month === current.month;
+};
+
+export const canGoNextMonth = (ref: MonthRef): boolean => !isFutureMonth(shiftMonth(ref, 1));
 
 export const getQuarterDateRange = (year: number, quarter: number) => {
   const q = clampQuarter(quarter);

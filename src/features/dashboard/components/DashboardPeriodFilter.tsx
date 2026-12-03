@@ -8,8 +8,10 @@ import { cn } from "@/shared/utils/cn";
 import type { DashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import {
   getBusinessTodayParts,
+  isCurrentMonth,
   isCurrentQuarter,
   isCurrentYear,
+  isFutureMonth,
   isFutureQuarter,
   type DashboardUiPeriod,
 } from "../utils/dashboard-period.utils";
@@ -98,23 +100,30 @@ interface DashboardPeriodFilterProps {
   canStepNext: boolean;
   onPeriodChange: (period: DashboardUiPeriod) => void;
   onStep: (delta: -1 | 1) => void;
+  onSelectMonth?: (year: number, month: number) => void;
   onSelectQuarter: (year: number, quarter: number) => void;
   onSelectYear: (year: number) => void;
   onGoCurrent: () => void;
+  /** Các chế độ kỳ hiển thị (mặc định Quý / Năm; Overview dùng Tháng / Quý / Năm hoặc Tháng / Năm). */
+  modes?: readonly DashboardUiPeriod[];
   /** `pill`: một viên thuốc "Kỳ báo cáo: Quý 4 / 2026" đặt trong hàng lọc (bảng chọn có cả Quý/Năm). */
   variant?: "default" | "pill";
   /** Chỉ với `pill`: ẩn nhãn "Kỳ báo cáo:" để hiện thẳng giá trị (VD "Năm 2026"). */
   hideLabel?: boolean;
 }
 
+const DEFAULT_MODES: readonly DashboardUiPeriod[] = ["quarter", "year"];
+
 export const DashboardPeriodFilter = ({
   params,
   canStepNext,
   onPeriodChange,
   onStep,
+  onSelectMonth,
   onSelectQuarter,
   onSelectYear,
   onGoCurrent,
+  modes = DEFAULT_MODES,
   variant = "default",
   hideLabel = false,
 }: DashboardPeriodFilterProps) => {
@@ -123,6 +132,7 @@ export const DashboardPeriodFilter = ({
   const [pickerYear, setPickerYear] = useState(params.year);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
+  const activeMonth = params.month ?? getBusinessTodayParts().month;
 
   const toggleOpen = () => {
     if (!open) setPickerYear(params.year);
@@ -145,23 +155,52 @@ export const DashboardPeriodFilter = ({
     };
   }, [open]);
 
-  const modeOptions: { value: DashboardUiPeriod; label: string }[] = [
-    { value: "quarter", label: t("periodQuarter") },
-    { value: "year", label: t("periodYear") },
-  ];
+  const allModeOptions: Record<DashboardUiPeriod, string> = {
+    month: t("periodMonth"),
+    quarter: t("periodQuarter"),
+    year: t("periodYear"),
+  };
+  const modeOptions: { value: DashboardUiPeriod; label: string }[] = modes.map((value) => ({
+    value,
+    label: allModeOptions[value],
+  }));
 
   const centerLabel =
-    params.period === "quarter"
-      ? t("quarterLabel", { quarter: params.quarter, year: params.year })
-      : t("yearLabel", { year: params.year });
+    params.period === "month"
+      ? t("monthLabel", { month: activeMonth, year: params.year })
+      : params.period === "quarter"
+        ? t("quarterLabel", { quarter: params.quarter, year: params.year })
+        : t("yearLabel", { year: params.year });
 
   const atCurrent =
-    params.period === "quarter"
-      ? isCurrentQuarter({ year: params.year, quarter: params.quarter })
-      : isCurrentYear(params.year);
+    params.period === "month"
+      ? isCurrentMonth({ year: params.year, month: activeMonth })
+      : params.period === "quarter"
+        ? isCurrentQuarter({ year: params.year, quarter: params.quarter })
+        : isCurrentYear(params.year);
 
   const panelContent =
-    params.period === "quarter" ? (
+    params.period === "month" ? (
+      <MonthPickerPanel
+        pickerYear={pickerYear}
+        selectedYear={params.year}
+        selectedMonth={activeMonth}
+        onPickerYearChange={setPickerYear}
+        onSelect={(year, month) => {
+          onSelectMonth?.(year, month);
+          setOpen(false);
+        }}
+        onPreviousMonth={() => {
+          onStep(-1);
+          setOpen(false);
+        }}
+        onGoCurrent={() => {
+          onGoCurrent();
+          setOpen(false);
+        }}
+        atCurrent={atCurrent}
+      />
+    ) : params.period === "quarter" ? (
       <QuarterPickerPanel
         pickerYear={pickerYear}
         selectedYear={params.year}
@@ -528,6 +567,145 @@ const YearPickerPanel = ({
           {t("goCurrentPeriod")}
         </AppButton>
       </div>
+    </div>
+  );
+};
+
+interface MonthPickerPanelProps {
+  pickerYear: number;
+  selectedYear: number;
+  selectedMonth: number;
+  onPickerYearChange: (year: number) => void;
+  onSelect: (year: number, month: number) => void;
+  onPreviousMonth: () => void;
+  onGoCurrent: () => void;
+  atCurrent: boolean;
+}
+
+const MonthPickerPanel = ({
+  pickerYear,
+  selectedYear,
+  selectedMonth,
+  onPickerYearChange,
+  onSelect,
+  onPreviousMonth,
+  onGoCurrent,
+  atCurrent,
+}: MonthPickerPanelProps) => {
+  const t = useTranslations("dashboard");
+  const [pickingYear, setPickingYear] = useState(false);
+  const currentYear = getBusinessTodayParts().year;
+  const canPrev = pickerYear > MIN_SELECTABLE_YEAR;
+  const canNext = pickerYear < currentYear;
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <AppButton
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={t("previousYear")}
+            disabled={!canPrev || pickingYear}
+            onClick={() => onPickerYearChange(pickerYear - 1)}
+          >
+            <ChevronLeft className="size-3.5" />
+          </AppButton>
+
+          <AppButton
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-expanded={pickingYear}
+            aria-label={t("selectYear")}
+            className={cn(
+              "min-w-[6.5rem] justify-center gap-1.5 tabular-nums",
+              pickingYear && "border-primary text-primary",
+            )}
+            onClick={() => setPickingYear((prev) => !prev)}
+          >
+            <span className="text-xs font-semibold">{pickerYear}</span>
+            <ChevronDown
+              className={cn(
+                "size-3.5 opacity-70 transition-transform",
+                pickingYear && "rotate-180",
+              )}
+            />
+          </AppButton>
+
+          <AppButton
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={t("nextYear")}
+            disabled={!canNext || pickingYear}
+            onClick={() => onPickerYearChange(pickerYear + 1)}
+          >
+            <ChevronRight className="size-3.5" />
+          </AppButton>
+        </div>
+
+        {pickingYear ? (
+          <YearDecadePicker
+            key={pickerYear}
+            selectedYear={pickerYear}
+            onSelect={(nextYear) => {
+              onPickerYearChange(nextYear);
+              setPickingYear(false);
+            }}
+          />
+        ) : (
+          <div className="grid grid-cols-3 gap-2">
+            {Array.from({ length: 12 }, (_, idx) => idx + 1).map((month) => {
+              const ref = { year: pickerYear, month };
+              const disabled = isFutureMonth(ref);
+              const selected = selectedYear === pickerYear && selectedMonth === month;
+              const current = isCurrentMonth(ref);
+
+              return (
+                <button
+                  key={month}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onSelect(pickerYear, month)}
+                  className={cn(
+                    "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors",
+                    selected
+                      ? "border-primary bg-accent text-primary"
+                      : "border-border bg-background/60 text-foreground hover:border-primary/35",
+                    disabled && "pointer-events-none opacity-40",
+                  )}
+                >
+                  <span>{t("monthOption", { month })}</span>
+                  {current && (
+                    <span className="text-muted-foreground text-xs leading-none font-medium">
+                      {t("currentShort")}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {!pickingYear && (
+        <div className="flex items-center justify-between gap-2.5">
+          <AppButton type="button" variant="outline" size="sm" onClick={onPreviousMonth}>
+            {t("goPreviousMonth")}
+          </AppButton>
+          <AppButton
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={atCurrent}
+            onClick={onGoCurrent}
+          >
+            {t("goCurrentPeriod")}
+          </AppButton>
+        </div>
+      )}
     </div>
   );
 };

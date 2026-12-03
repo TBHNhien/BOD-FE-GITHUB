@@ -1,5 +1,6 @@
 ﻿import { NextResponse } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
+import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
 import type {
   AccountingMonthData,
   ClosingStatus,
@@ -188,6 +189,9 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           mandatoryTrainingPercent: pick(metrics, "mandatoryTrainingPercent"),
           enps: pick(metrics, "enps"),
           headcount: pick(metrics, "headcount"),
+          workforce: Object.fromEntries(
+            HR_WORKFORCE_KEYS.map((key) => [key, pick(metrics, key)]),
+          ) as HrMonthData["metrics"]["workforce"],
         },
         hiringPlan: { plannedHires: pick(hiring, "plannedHires"), notes: hiring?.notes ?? null },
         personnelCost: {
@@ -412,6 +416,7 @@ export const hrSections = ({ metrics, hiringPlan, personnelCost }: HrMonthData):
       mandatoryTrainingPercent: metrics.mandatoryTrainingPercent,
       enps: metrics.enps,
       headcount: metrics.headcount,
+      ...metrics.workforce,
     },
     notes: null,
   },

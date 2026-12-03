@@ -23,8 +23,8 @@ interface MrrGrowthChartProps {
 }
 
 const WIDTH = 640;
-const HEIGHT = 250;
-const PAD = { left: 50, right: 54, top: 30, bottom: 54 };
+const HEIGHT = 264;
+const PAD = { left: 50, right: 54, top: 44, bottom: 54 };
 const TICKS = [0, 1, 2, 3, 4];
 
 const niceCeil = (value: number): number => {
@@ -94,10 +94,10 @@ export const MrrGrowthChart = ({
         );
       })}
 
-      <text x={0} y={15} textAnchor="start" className="fill-foreground text-sm font-semibold">
+      <text x={0} y={16} textAnchor="start" className="fill-foreground text-sm font-semibold">
         {tAxis(leftAxis)}
       </text>
-      <text x={WIDTH} y={15} textAnchor="end" className="fill-foreground text-sm font-semibold">
+      <text x={WIDTH} y={16} textAnchor="end" className="fill-foreground text-sm font-semibold">
         {tAxis(rightAxis)}
       </text>
       <text

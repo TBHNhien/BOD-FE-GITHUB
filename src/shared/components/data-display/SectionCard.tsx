@@ -25,6 +25,8 @@ interface SectionCardProps {
   viewAllLabel?: string;
   /** Card cao bằng ô lưới và nội dung dồn xuống đáy — để các biểu đồ cùng hàng thẳng một trục dưới. */
   stretch?: boolean;
+  /** Card cao bằng ô lưới và căn giữa dọc phần thân — để hàng 3 biểu đồ tròn khác số dòng chú giải vẫn cân đối. */
+  centerBody?: boolean;
   className?: string;
   children: ReactNode;
 }
@@ -39,6 +41,7 @@ export const SectionCard = ({
   viewAllHref,
   viewAllLabel,
   stretch = false,
+  centerBody = false,
   className,
   children,
 }: SectionCardProps) => {
@@ -49,7 +52,7 @@ export const SectionCard = ({
       data-mock={mock || undefined}
       className={cn(
         "bg-card rounded-2xl border p-4 shadow-2xs",
-        stretch && "flex flex-col",
+        (stretch || centerBody) && "flex h-full flex-col",
         mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
         className,
       )}
@@ -82,7 +85,15 @@ export const SectionCard = ({
           )}
         </div>
       </div>
-      <div className={cn("mt-4", stretch && "flex flex-1 flex-col justify-end")}>{children}</div>
+      <div
+        className={cn(
+          "mt-4",
+          stretch && "flex flex-1 flex-col justify-end",
+          centerBody && "flex flex-1 flex-col justify-center",
+        )}
+      >
+        {children}
+      </div>
     </section>
   );
 };

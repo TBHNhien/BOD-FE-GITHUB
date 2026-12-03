@@ -1,5 +1,5 @@
 {
-  "title": "Kinh doanh",
+  "title": "Kinh Doanh",
   "subtitle": "Doanh thu, cơ cấu và hiệu quả kinh doanh theo dự án, sản phẩm SaaS và khách hàng",
   "kpi": {
     "totalRevenue": "Tổng doanh thu",
@@ -130,5 +130,32 @@
         "enterprise": "Gói Enterprise"
       }
     }
+  },
+  "sections": {
+    "revenueByPillar": "Doanh thu chi tiết 3 mảng",
+    "customerDistribution": "Phân bổ khách hàng theo mảng"
+  },
+  "pillars": {
+    "projectTitle": "Mảng Dự án",
+    "saasTitle": "Mảng SaaS",
+    "dxProvinceTitle": "Chuyển đổi số theo Tỉnh/Thành",
+    "centerRevenue": "Doanh thu",
+    "otherProjects": "Dự án khác",
+    "otherProducts": "Sản phẩm khác",
+    "projectShort": "Dự án",
+    "saasShort": "SaaS",
+    "dxShort": "Chuyển đổi số"
+  },
+  "provinces": {
+    "tayNinh": "Tây Ninh",
+    "dongThap": "Đồng Tháp",
+    "longAn": "Long An",
+    "canTho": "Cần Thơ"
+  },
+  "customerDistribution": {
+    "title": "Số lượng khách hàng giữa 3 mảng chính",
+    "subtitle": "So sánh quy mô tệp khách hàng đang phục vụ theo từng mảng kinh doanh",
+    "totalLabel": "Tổng lượt KH theo mảng",
+    "customerUnit": "{count} khách hàng"
   }
 }
