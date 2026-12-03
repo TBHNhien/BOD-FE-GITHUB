@@ -33,7 +33,12 @@ import { executiveExtraQuery } from "../queries/executive.queries";
 import { generalQueries } from "../queries/general.queries";
 import { hrQueries } from "../queries/hr.queries";
 import { shiftQuarter } from "../utils/dashboard-period.utils";
-import { deriveProfitability } from "../utils/profitability.utils";
+import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
+import {
+  deriveExecutiveFinance,
+  deriveExecutiveRevenueStructure,
+  deriveProfitabilityFromEntry,
+} from "../utils/profitability.utils";
 
 const REVENUE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-5)"] as const;
 const COST_COLORS = [
@@ -46,8 +51,9 @@ const COST_COLORS = [
 
 /**
  * 1.1 Tổng quan điều hành — bố cục 3 nhóm phân cấp chính/phụ theo BOD Business Vision:
- * 1. Sức khỏe tài chính (CHÍNH: một khối chung gồm kết quả hoạt động và kế toán & dòng tiền) * 2. Nhân sự (PHỤ: tái dùng dữ liệu màn 1.4 & chi phí nhân sự thật nếu có)
- * 3. Kinh doanh (PHỤ: Dự án, SaaS, Khách hàng — tái dùng dữ liệu màn 1.5)
+ * 1. Sức khỏe tài chính (CHÍNH: kết quả hoạt động và kế toán & dòng tiền)
+ * 2. Nhân sự (PHỤ: ưu tiên chi phí nhân sự từ Nhập số liệu → BE `PERSONNEL`)
+ * 3. Kinh doanh (PHỤ: Dự án, SaaS, Khách hàng — tái dùng dữ liệu màn 1.3)
  */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
@@ -63,7 +69,7 @@ export const DashboardView = () => {
       generalQueries.mock(filterParams),
     ],
   });
-  const extraQuery = useQuery(executiveExtraQuery());
+  const extraQuery = useQuery(executiveExtraQuery(filterParams));
 
   // Cơ cấu chi phí: lấy từ khoản chi phí doanh nghiệp đã nhập (6.3); chưa có số liệu → giữ dữ liệu mẫu.
   const { can } = usePermissions();
@@ -77,6 +83,8 @@ export const DashboardView = () => {
   });
   const realCost = expenseSummary.data;
   const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
+  const realOpexVnd = hasRealCost ? toAmountNumber(realCost!.totals.totalAmount) : null;
+
   const costItems = hasRealCost
     ? realCost!.byCategory.map((c) => ({
         key: String(c.categoryId),
@@ -90,6 +98,10 @@ export const DashboardView = () => {
     ? realCost!.byCategory.find((c) => c.categoryCode === "PERSONNEL")
     : undefined;
   const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
+  const bePersonnelVnd = hasRealPersonnel
+    ? toAmountNumber(realPersonnel!.totals.totalAmount)
+    : null;
+  const bePersonnelSharePercent = hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : null;
 
   // Chỉ dữ liệu nhóm chính chặn cả trang; Nhân sự / Kinh doanh (nhóm phụ) lỗi hay chậm thì chỉ ảnh hưởng nhóm đó.
   const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || extraQuery.isLoading;
@@ -100,17 +112,13 @@ export const DashboardView = () => {
   const hrData = hrQuery.data;
   const generalData = generalQuery.data;
 
-  const fallbackPersonnel = extra?.costStructure.find((c) => c.key === "people");
-  const fallbackRevenueTotal =
-    extra?.revenueStructure.reduce((sum, item) => sum + item.valueBillion, 0) ?? 0;
-
   const refetchAll = () => {
     void overviewQuery.refetch();
     void portfolioQuery.refetch();
     void extraQuery.refetch();
   };
 
-  // "So với": kỳ liền trước của kỳ đang chọn — đúng kỳ BE dùng để tính mức tăng.
+  // "So với": kỳ liền trước của kỳ đang chọn.
   const previous =
     params.period === "quarter"
       ? shiftQuarter({ year: params.year, quarter: params.quarter }, -1)
@@ -121,6 +129,39 @@ export const DashboardView = () => {
       : tPeriod("yearLabel", { year: previous.year });
 
   const hasAllData = Boolean(overview) && Boolean(portfolio) && Boolean(extra);
+
+  const effectiveFinance = hasAllData
+    ? deriveExecutiveFinance(overview!.financialPerformance, extra!, realOpexVnd)
+    : null;
+
+  const profitability = hasAllData
+    ? deriveProfitabilityFromEntry(
+        overview!.financialPerformance.revenue,
+        extra!.enteredFinance,
+        realOpexVnd,
+      )
+    : null;
+
+  const revenueStructure = hasAllData
+    ? deriveExecutiveRevenueStructure(
+        overview!.financialPerformance.revenue,
+        extra!.enteredFinance,
+        {
+          project: t("business.projects"),
+          saas: t("business.saas"),
+          service: extra!.revenueStructure[2]?.label ?? "Dịch vụ khác",
+        },
+      )
+    : null;
+
+  const hrCostResolved = resolveHrPersonnelCost({
+    entered: hrData?.personnelCost,
+    bePersonnelVnd,
+    bePersonnelSharePercent,
+    beTotalCompanyExpenseVnd: realOpexVnd,
+    effectiveRevenueVnd:
+      effectiveFinance?.revenueVnd ?? overview?.financialPerformance.revenue ?? 0,
+  });
 
   return (
     <Page
@@ -149,107 +190,124 @@ export const DashboardView = () => {
     >
       {isLoading && <DashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
-      {!isLoading && !error && hasAllData && (
-        <div className="space-y-7">
-          {/* Sức khỏe tài chính (NHÓM CHÍNH) */}
-          <OverviewGroup title={t("groups.financeAccounting")} icon={Landmark} tier="primary">
-            <div className="space-y-5">
-              <ExecutiveKpiGrid overview={overview!} portfolio={portfolio!} extra={extra!} />
+      {!isLoading &&
+        !error &&
+        hasAllData &&
+        effectiveFinance &&
+        profitability &&
+        revenueStructure && (
+          <div className="space-y-7">
+            {/* Sức khỏe tài chính (NHÓM CHÍNH) */}
+            <OverviewGroup title={t("groups.financeAccounting")} icon={Landmark} tier="primary">
+              <div className="space-y-5">
+                <ExecutiveKpiGrid
+                  overview={overview!}
+                  portfolio={portfolio!}
+                  effectiveFinance={effectiveFinance}
+                />
 
-              <ProfitabilitySummaryCard
-                data={deriveProfitability(overview!.financialPerformance, extra!.profitability)}
-              />
+                <ProfitabilitySummaryCard data={profitability} />
 
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                <RevenueProfitCard
-                  monthlyTrend={overview!.monthlyTrend}
-                  className="md:col-span-2 xl:col-span-1"
-                />
-                <StructureDonutCard
-                  titleIcon={ChartPie}
-                  title={t("revenueStructure.title")}
-                  centerLabel={t("revenueStructure.center")}
-                  items={extra!.revenueStructure}
-                  colors={REVENUE_COLORS}
-                />
-                <StructureDonutCard
-                  titleIcon={ReceiptText}
-                  title={t("costStructure.title")}
-                  centerLabel={t("costStructure.center")}
-                  items={costItems ?? extra!.costStructure}
-                  colors={
-                    realCost && costItems
-                      ? realCost.byCategory.map((c) =>
-                          resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
-                        )
-                      : COST_COLORS
-                  }
-                  mock={!costItems}
-                />
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                  <RevenueProfitCard
+                    monthlyTrend={overview!.monthlyTrend}
+                    className="md:col-span-2 xl:col-span-1"
+                  />
+                  <StructureDonutCard
+                    titleIcon={ChartPie}
+                    title={t("revenueStructure.title")}
+                    centerLabel={t("revenueStructure.center")}
+                    items={revenueStructure.items}
+                    colors={REVENUE_COLORS}
+                    mock={revenueStructure.dataStatus !== "actual"}
+                  />
+                  <StructureDonutCard
+                    titleIcon={ReceiptText}
+                    title={t("costStructure.title")}
+                    centerLabel={t("costStructure.center")}
+                    items={costItems ?? extra!.costStructure}
+                    colors={
+                      realCost && costItems
+                        ? realCost.byCategory.map((c) =>
+                            resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
+                          )
+                        : COST_COLORS
+                    }
+                    mock={!costItems}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+                  <FinancialTrendCard trend={extra!.yearlyTrend} />
+                  <GrowthVsPreviousCard
+                    effectiveFinance={effectiveFinance}
+                    growth={extra!.growth}
+                  />
+                </div>
+
+                {/* Kế toán & dòng tiền: BCTC, dự chi, công nợ, quỹ */}
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                  <AccountingBctcCard data={extra!.accounting.bctc} />
+                  <AccountingPlannedExpenseCard data={extra!.accounting.plannedExpenses} />
+                  <CashCollectionCard
+                    receivables={extra!.receivables}
+                    beContractPipelineVnd={portfolio!.summary.totalPipelineRevenue}
+                  />
+                  <AccountingFundsCard data={extra!.accounting.funds} />
+                </div>
               </div>
+            </OverviewGroup>
 
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-                <FinancialTrendCard trend={extra!.yearlyTrend} />
-                <GrowthVsPreviousCard
-                  finance={overview!.financialPerformance}
-                  growth={extra!.growth}
+            {/* Nhân sự & Kinh doanh (NHÓM PHỤ — đặt cạnh nhau trên desktop) */}
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+              <OverviewGroup
+                title={t("groups.hr")}
+                icon={Users}
+                tier="secondary"
+                actionHref={PATHS.OVERVIEW.HR}
+                actionLabel={t("groups.viewDetails")}
+              >
+                {Boolean(hrQuery.error) && (
+                  <ErrorState error={hrQuery.error} onRetry={() => void hrQuery.refetch()} />
+                )}
+                {Boolean(hrData) && <HrOverviewCard data={hrData!} />}
+                <HrCostSummaryCard
+                  amountVnd={hrCostResolved.amountVnd}
+                  shareOfTotalCostPercent={hrCostResolved.shareOfTotalCostPercent}
+                  shareOfRevenuePercent={hrCostResolved.shareOfRevenuePercent}
+                  dataStatus={hrCostResolved.dataStatus}
                 />
-              </div>
+              </OverviewGroup>
 
-              {/* Kế toán & dòng tiền: BCTC, dự chi, công nợ, quỹ — cùng một khối với phần kết quả hoạt động */}
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <AccountingBctcCard data={extra!.accounting.bctc} />
-                <AccountingPlannedExpenseCard data={extra!.accounting.plannedExpenses} />
-                <CashCollectionCard receivables={extra!.receivables} />
-                <AccountingFundsCard data={extra!.accounting.funds} />
-              </div>
+              <OverviewGroup
+                title={t("groups.business")}
+                icon={Briefcase}
+                tier="secondary"
+                actionHref={PATHS.OVERVIEW.GENERAL}
+                actionLabel={t("groups.viewDetails")}
+              >
+                <BusinessByFieldCard
+                  overview={overview!}
+                  portfolio={portfolio!}
+                  extra={extra!}
+                  effectiveRevenueVnd={effectiveFinance.revenueVnd}
+                />
+                {Boolean(generalQuery.error) && (
+                  <ErrorState
+                    error={generalQuery.error}
+                    onRetry={() => void generalQuery.refetch()}
+                  />
+                )}
+                {Boolean(generalData) && (
+                  <BusinessCustomerPulseCard
+                    data={generalData!}
+                    beProjectRevenueVnd={overview!.financialPerformance.revenue}
+                  />
+                )}
+              </OverviewGroup>
             </div>
-          </OverviewGroup>
-
-          {/* Nhân sự & Kinh doanh (NHÓM PHỤ — đặt cạnh nhau trên desktop) */}
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-            <OverviewGroup
-              title={t("groups.hr")}
-              icon={Users}
-              tier="secondary"
-              actionHref={PATHS.OVERVIEW.HR}
-              actionLabel={t("groups.viewDetails")}
-            >
-              {Boolean(hrQuery.error) && (
-                <ErrorState error={hrQuery.error} onRetry={() => void hrQuery.refetch()} />
-              )}
-              {Boolean(hrData) && <HrOverviewCard data={hrData!} />}
-              <HrCostSummaryCard
-                realAmountVnd={
-                  hasRealPersonnel ? toAmountNumber(realPersonnel!.totals.totalAmount) : undefined
-                }
-                realSharePercent={hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : undefined}
-                realRevenueVnd={overview!.financialPerformance.revenue}
-                fallbackBillion={fallbackPersonnel?.valueBillion ?? 0}
-                fallbackSharePercent={fallbackPersonnel?.percent ?? 0}
-                fallbackRevenueBillion={fallbackRevenueTotal}
-              />
-            </OverviewGroup>
-
-            <OverviewGroup
-              title={t("groups.business")}
-              icon={Briefcase}
-              tier="secondary"
-              actionHref={PATHS.OVERVIEW.GENERAL}
-              actionLabel={t("groups.viewDetails")}
-            >
-              <BusinessByFieldCard overview={overview!} portfolio={portfolio!} extra={extra!} />
-              {Boolean(generalQuery.error) && (
-                <ErrorState
-                  error={generalQuery.error}
-                  onRetry={() => void generalQuery.refetch()}
-                />
-              )}
-              {Boolean(generalData) && <BusinessCustomerPulseCard data={generalData!} />}
-            </OverviewGroup>
           </div>
-        </div>
-      )}
+        )}
     </Page>
   );
 };

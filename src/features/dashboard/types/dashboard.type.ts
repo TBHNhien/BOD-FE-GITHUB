@@ -3,6 +3,9 @@ import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/p
 /** Chế độ kỳ trên header (UI chỉ hỗ trợ Quý / Năm). */
 export type DashboardPeriod = "quarter" | "year";
 
+/** Trạng thái dữ liệu của từng khối theo kỳ báo cáo: đủ tháng thật, một phần, hoặc chưa nhập. */
+export type BlockDataStatus = "actual" | "partial" | "none";
+
 export const DASHBOARD_PERIOD_TYPE = {
   Day: 1,
   Month: 2,
@@ -80,6 +83,14 @@ export interface PartnersKpi {
   addedComparedToLastPeriod: number;
 }
 
+/** Nhân sự đồng bộ từ HR System. `lastSyncedAt = null` nghĩa là chưa đồng bộ lần nào. */
+export interface HrKpi {
+  totalActiveEmployees: number;
+  newHiresInPeriod: number;
+  resignationsInPeriod: number;
+  lastSyncedAt: string | null;
+}
+
 export interface ExecutiveOverviewData {
   periodInfo: DashboardPeriodInfo;
   financialPerformance: FinancialPerformance;
@@ -88,6 +99,8 @@ export interface ExecutiveOverviewData {
   projectsKpi: ProjectsKpi;
   saasProductsKpi: SaasProductsKpi;
   partnersKpi: PartnersKpi;
+  /** BE mới trả; bản BE cũ chưa có trường này. */
+  hrKpi?: HrKpi;
 }
 
 // ===== Screen 2: Portfolio =====

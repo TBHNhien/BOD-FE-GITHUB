@@ -79,7 +79,8 @@
       "title": "Báo cáo tài chính (BCTC)",
       "status": {
         "closed": "Đã chốt kỳ",
-        "reconciling": "Đang đối soát"
+        "reconciling": "Đang đối soát",
+        "open": "Chưa chốt kỳ"
       },
       "totalAssets": "Tổng tài sản",
       "currentAssetsHint": "Ngắn hạn {value}",
@@ -94,6 +95,7 @@
       "totalLabel": "Tổng dự chi kỳ tới",
       "approvedRatio": "{value}% đã duyệt",
       "progressAria": "Tỷ lệ khoản dự chi đã được phê duyệt",
+      "empty": "Chưa có khoản dự chi nào trong kỳ",
       "items": {
         "payroll": "Lương & thưởng tháng 12",
         "cloudLicense": "Hạ tầng Cloud & bản quyền",

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatNumber } from "@/shared/utils/format.utils";
-import type { GeneralMockData } from "../../types/general.type";
+import type { GeneralAmount, GeneralMockData, GeneralRevenueCode } from "../../types/general.type";
 
 /** Toạ độ nền sơ đồ 400×250; các nút HTML đặt theo % của cùng hệ này để mũi tên SVG khớp với nút. */
 const pctX = (x: number) => `${(x / 400) * 100}%`;
@@ -25,8 +25,8 @@ interface NodeProps {
   icon: LucideIcon;
   tint: string;
   label: string;
-  amount: number;
-  percent: number;
+  amount: number | null;
+  percent: number | null;
   style: React.CSSProperties;
 }
 
@@ -41,25 +41,36 @@ const Node = ({ icon: Icon, tint, label, amount, percent, style }: NodeProps) =>
     <Icon className="text-primary size-6" />
     <p className="text-foreground mt-0.5 text-xs font-bold sm:text-sm">{label}</p>
     <p className="text-foreground text-xs font-bold tabular-nums sm:text-sm">
-      {formatBillionVnd(amount)}
+      {amount !== null ? formatBillionVnd(amount) : "—"}
     </p>
-    <p className="text-muted-foreground text-xs tabular-nums">({percent}%)</p>
+    <p className="text-muted-foreground text-xs tabular-nums">
+      {percent !== null ? `(${percent}%)` : "—"}
+    </p>
   </div>
 );
 
-/** MOCK: liên kết Dự án – SaaS – Khách hàng, các mũi tên cong nối nút "Khách hàng" ở giữa (BE chưa có bảng khách hàng). */
+/** MOCK: liên kết Dự án – SaaS – Khách hàng, các mũi tên cong nối nút "Khách hàng" ở giữa. */
 export const GeneralLinkCard = ({
   mock,
+  revenueMix,
   className,
 }: {
   mock: GeneralMockData;
+  revenueMix?: readonly GeneralAmount<GeneralRevenueCode>[];
   className?: string;
 }) => {
   const t = useTranslations("overview.general.link");
-  const total = mock.revenueMix.reduce((sum, i) => sum + i.amountBillion, 0);
-  const amountOf = (code: "project" | "saas" | "other") =>
-    mock.revenueMix.find((i) => i.code === code)?.amountBillion ?? 0;
-  const pct = (v: number) => (total > 0 ? Math.round((v / total) * 100) : 0);
+  const mix = revenueMix ?? mock.revenueMix;
+  const total = mix.reduce((sum, i) => sum + (i.amountBillion ?? 0), 0);
+  const amountOf = (code: GeneralRevenueCode): number | null =>
+    mix.find((i) => i.code === code)?.amountBillion ?? null;
+  const pct = (v: number | null): number | null =>
+    v !== null && total > 0 ? Math.round((v / total) * 100) : null;
+
+  const projectAmt = amountOf("project");
+  const saasAmt = amountOf("saas");
+  const otherAmt = amountOf("other");
+  const otherPct = pct(otherAmt);
 
   return (
     <SectionCard mock titleIcon={Share2} title={t("title")} className={className}>
@@ -108,16 +119,16 @@ export const GeneralLinkCard = ({
           icon={Package}
           tint="bg-success-soft/70"
           label={t("project")}
-          amount={amountOf("project")}
-          percent={pct(amountOf("project"))}
+          amount={projectAmt}
+          percent={pct(projectAmt)}
           style={{ left: pctX(6), top: pctY(46), width: pctX(104), height: pctY(130) }}
         />
         <Node
           icon={Monitor}
           tint="bg-chart-4/10"
           label={t("saas")}
-          amount={amountOf("saas")}
-          percent={pct(amountOf("saas"))}
+          amount={saasAmt}
+          percent={pct(saasAmt)}
           style={{ left: pctX(290), top: pctY(46), width: pctX(104), height: pctY(130) }}
         />
 
@@ -127,7 +138,7 @@ export const GeneralLinkCard = ({
         >
           <UsersRound className="text-primary size-7" />
           <span className="text-foreground text-xl font-bold tabular-nums">
-            {formatNumber(mock.customers.value)}
+            {mock.customers.value !== null ? formatNumber(mock.customers.value) : "—"}
           </span>
           <span className="text-muted-foreground text-xs">{t("customers")}</span>
         </div>
@@ -142,7 +153,9 @@ export const GeneralLinkCard = ({
               {t("other")}
             </p>
             <p className="text-foreground text-xs tabular-nums">
-              {formatBillionVnd(amountOf("other"))} ({pct(amountOf("other"))}%)
+              {otherAmt !== null
+                ? `${formatBillionVnd(otherAmt)}${otherPct !== null ? ` (${otherPct}%)` : ""}`
+                : "—"}
             </p>
           </div>
         </div>

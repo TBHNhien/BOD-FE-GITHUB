@@ -4,7 +4,12 @@ import { ArrowDownRight, ArrowUpRight, Landmark, Percent, Receipt, Scale } from 
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
+import {
+  formatBillionVnd,
+  formatDecimal,
+  formatSignedPercent,
+  formatVndCurrency,
+} from "@/shared/utils/format.utils";
 import { breakLabelNote } from "@/shared/utils/label.utils";
 import type { ProfitabilitySnapshot } from "../../types/executive.type";
 
@@ -13,12 +18,17 @@ interface ProfitabilitySummaryCardProps {
   className?: string;
 }
 
-/** MOCK: Gross Margin, Lợi nhuận trước thuế, Lợi nhuận sau thuế — BE chưa trả chi tiết biên gộp & thuế TNDN. */
+/** Biên gộp & Lợi nhuận trước / sau thuế — viền liền khi đã nhập đủ tháng kỳ (`dataStatus === "actual"`), chưa nhập hiện "—". */
 export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySummaryCardProps) => {
   const t = useTranslations("overview.executive.profitability");
   const tKpi = useTranslations("overview.executive.kpi");
   const vsPrevious = tKpi("vsPrevious");
-  const gmSign = data.grossMarginDeltaPoints >= 0 ? "+" : "−";
+
+  const gmDelta = data.grossMarginDeltaPoints;
+  const gmSign = (gmDelta ?? 0) >= 0 ? "+" : "−";
+
+  const formatProfitBillion = (billion: number): string =>
+    Math.abs(billion) < 1 ? formatVndCurrency(billion * 1e9) : formatBillionVnd(billion);
 
   const metrics = [
     {
@@ -26,43 +36,71 @@ export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySumma
       icon: Percent,
       iconTone: "text-success",
       label: t("grossMargin"),
-      value: `${formatDecimal(data.grossMarginPercent)}%`,
-      deltaValue: data.grossMarginDeltaPoints,
-      deltaText: `${gmSign}${formatDecimal(Math.abs(data.grossMarginDeltaPoints))} ${t("pointsUnit")} ${vsPrevious}`,
-      hint: t("grossProfitHint", { value: formatBillionVnd(data.grossProfitBillion) }),
+      value: data.grossMarginPercent !== null ? `${formatDecimal(data.grossMarginPercent)}%` : "—",
+      deltaValue: gmDelta,
+      deltaText:
+        gmDelta !== null
+          ? `${gmSign}${formatDecimal(Math.abs(gmDelta))} ${t("pointsUnit")} ${vsPrevious}`
+          : null,
+      hint:
+        data.grossProfitBillion !== null
+          ? t("grossProfitHint", { value: formatProfitBillion(data.grossProfitBillion) })
+          : "—",
     },
     {
       key: "profitBeforeTax",
       icon: Landmark,
       iconTone: "text-chart-4",
       label: t("profitBeforeTax"),
-      value: formatBillionVnd(data.profitBeforeTaxBillion),
+      value:
+        data.profitBeforeTaxBillion !== null
+          ? formatProfitBillion(data.profitBeforeTaxBillion)
+          : "—",
       deltaValue: data.profitBeforeTaxDeltaPercent,
-      deltaText: `${formatSignedPercent(data.profitBeforeTaxDeltaPercent)} ${vsPrevious}`,
-      hint: t("ebtMarginHint", { value: formatDecimal(data.profitBeforeTaxMarginPercent) }),
+      deltaText:
+        data.profitBeforeTaxDeltaPercent !== null
+          ? `${formatSignedPercent(data.profitBeforeTaxDeltaPercent)} ${vsPrevious}`
+          : null,
+      hint:
+        data.profitBeforeTaxMarginPercent !== null
+          ? t("ebtMarginHint", { value: formatDecimal(data.profitBeforeTaxMarginPercent) })
+          : "—",
     },
     {
       key: "profitAfterTax",
       icon: Receipt,
       iconTone: "text-primary",
       label: t("profitAfterTax"),
-      value: formatBillionVnd(data.profitAfterTaxBillion),
+      value:
+        data.profitAfterTaxBillion !== null ? formatProfitBillion(data.profitAfterTaxBillion) : "—",
       deltaValue: data.profitAfterTaxDeltaPercent,
-      deltaText: `${formatSignedPercent(data.profitAfterTaxDeltaPercent)} ${vsPrevious}`,
-      hint: t("taxHint", {
-        rate: formatDecimal(data.taxRatePercent),
-        amount: formatBillionVnd(data.taxAmountBillion),
-      }),
+      deltaText:
+        data.profitAfterTaxDeltaPercent !== null
+          ? `${formatSignedPercent(data.profitAfterTaxDeltaPercent)} ${vsPrevious}`
+          : null,
+      hint:
+        data.taxRatePercent !== null && data.taxAmountBillion !== null
+          ? t("taxHint", {
+              rate: formatDecimal(data.taxRatePercent),
+              amount: formatProfitBillion(data.taxAmountBillion),
+            })
+          : "—",
     },
   ];
 
   return (
-    <SectionCard mock titleIcon={Scale} title={t("title")} className={className}>
+    <SectionCard
+      mock={data.dataStatus !== "actual"}
+      titleIcon={Scale}
+      title={t("title")}
+      className={className}
+    >
       <div className="@container">
         <div className="divide-border grid grid-cols-1 divide-y @min-[34rem]:grid-cols-3 @min-[34rem]:divide-x @min-[34rem]:divide-y-0">
           {metrics.map((metric) => {
             const Icon = metric.icon;
-            const isGood = metric.deltaValue >= 0;
+            const hasDelta = metric.deltaValue !== null && metric.deltaText !== null;
+            const isGood = (metric.deltaValue ?? 0) >= 0;
             const TrendIcon = isGood ? ArrowUpRight : ArrowDownRight;
             return (
               <div
@@ -78,15 +116,17 @@ export const ProfitabilitySummaryCard = ({ data, className }: ProfitabilitySumma
                 <p className="text-foreground mt-2 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
                   {metric.value}
                 </p>
-                <p
-                  className={cn(
-                    "mt-1 inline-flex items-center gap-1 text-xs font-bold tabular-nums",
-                    isGood ? "text-success" : "text-destructive",
-                  )}
-                >
-                  <TrendIcon aria-hidden className="size-3.5 shrink-0" />
-                  {metric.deltaText}
-                </p>
+                {hasDelta && (
+                  <p
+                    className={cn(
+                      "mt-1 inline-flex items-center gap-1 text-xs font-bold tabular-nums",
+                      isGood ? "text-success" : "text-destructive",
+                    )}
+                  >
+                    <TrendIcon aria-hidden className="size-3.5 shrink-0" />
+                    {metric.deltaText}
+                  </p>
+                )}
                 <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">{metric.hint}</p>
               </div>
             );

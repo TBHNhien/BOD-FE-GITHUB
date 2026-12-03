@@ -1,4 +1,10 @@
-/** Dữ liệu BỔ SUNG cho màn 1.1 mà BE chưa trả — hiện lấy từ BFF mock `/api/mock/overview/executive`. */
+import type { BlockDataStatus } from "./dashboard.type";
+
+/**
+ * Dữ liệu BỔ SUNG cho màn 1.1 mà BE chưa trả — lấy từ BFF `/api/mock/overview/executive`.
+ * Khối nào đã có số nhập tay thì BFF ghi đè; `dataStatus` cho biết khối đủ ("actual"), một phần ("partial")
+ * hay chưa có ("none"). Số chưa có là `null` (khác 0) và giao diện hiển thị "—".
+ */
 export interface TrendDelta {
   value: number;
   /** % thay đổi so với kỳ trước. */
@@ -8,8 +14,8 @@ export interface TrendDelta {
 export interface RevenueStructureItem {
   key: string;
   label: string;
-  valueBillion: number;
-  percent: number;
+  valueBillion: number | null;
+  percent: number | null;
 }
 
 export type AlertLevel = "high" | "medium" | "low";
@@ -26,10 +32,11 @@ export interface AlertItem {
 
 /** Cơ cấu thu tiền: đã thu / sắp thu (≤ 90 ngày) / còn phải thu (> 90 ngày). */
 export interface ReceivablesSnapshot {
-  collectedBillion: number;
-  upcomingBillion: number;
-  overdueBillion: number;
-  totalContractBillion: number;
+  dataStatus: BlockDataStatus;
+  collectedBillion: number | null;
+  upcomingBillion: number | null;
+  overdueBillion: number | null;
+  totalContractBillion: number | null;
 }
 
 /** Chuỗi 3 năm gần nhất (tỷ đồng) cho biểu đồ "Xu hướng tài chính". */
@@ -40,62 +47,70 @@ export interface YearlyTrend {
   profitBillion: number[];
 }
 
-/** Phân tích biên gộp & lợi nhuận trước/sau thuế (BE chưa trả chi tiết thuế TNDN). */
+/** Phân tích biên gộp & lợi nhuận trước/sau thuế, tính từ doanh thu và giá vốn đã nhập. */
 export interface ProfitabilitySnapshot {
-  grossMarginPercent: number;
-  grossMarginDeltaPoints: number;
-  grossProfitBillion: number;
-  profitBeforeTaxBillion: number;
-  profitBeforeTaxDeltaPercent: number;
-  profitBeforeTaxMarginPercent: number;
-  profitAfterTaxBillion: number;
-  profitAfterTaxDeltaPercent: number;
-  taxRatePercent: number;
-  taxAmountBillion: number;
+  dataStatus: BlockDataStatus;
+  grossMarginPercent: number | null;
+  grossMarginDeltaPoints: number | null;
+  grossProfitBillion: number | null;
+  profitBeforeTaxBillion: number | null;
+  profitBeforeTaxDeltaPercent: number | null;
+  profitBeforeTaxMarginPercent: number | null;
+  profitAfterTaxBillion: number | null;
+  profitAfterTaxDeltaPercent: number | null;
+  taxRatePercent: number | null;
+  taxAmountBillion: number | null;
 }
 
-export type BctcStatus = "closed" | "reconciling";
+export type BctcStatus = "closed" | "reconciling" | "open";
 
-/** Tóm tắt Báo cáo tài chính (BCTC) theo kỳ — BE chưa có module kế toán. */
+/** Tóm tắt Báo cáo tài chính (BCTC) theo kỳ — từ bảng cân đối đã nhập. */
 export interface AccountingBctcSnapshot {
-  status: BctcStatus;
+  dataStatus: BlockDataStatus;
+  status: BctcStatus | null;
   periodLabel: string;
-  updatedAt: string;
-  totalAssetsBillion: number;
-  currentAssetsBillion: number;
-  totalLiabilitiesBillion: number;
-  debtToAssetPercent: number;
-  equityBillion: number;
-  equityGrowthPercent: number;
-  currentRatio: number;
+  updatedAt: string | null;
+  totalAssetsBillion: number | null;
+  currentAssetsBillion: number | null;
+  totalLiabilitiesBillion: number | null;
+  debtToAssetPercent: number | null;
+  equityBillion: number | null;
+  equityGrowthPercent: number | null;
+  currentRatio: number | null;
 }
 
 export type PlannedExpenseStatus = "approved" | "pending";
 
 export interface PlannedExpenseItem {
   id: string;
-  key: "payroll" | "cloudLicense" | "equipmentVendor";
+  /** Tên khoản dự chi do người dùng nhập. */
+  title?: string;
+  /** Khoá cũ của số mẫu, dùng khi không có `title`. */
+  key?: "payroll" | "cloudLicense" | "equipmentVendor";
   amountBillion: number;
+  /** `dd/MM` */
   dueDate: string;
   status: PlannedExpenseStatus;
 }
 
-/** Dự chi: các khoản chi dự kiến trong kỳ tới — BE chưa có. */
+/** Dự chi: các khoản chi dự kiến trong kỳ — từ danh sách dự chi đã nhập. */
 export interface AccountingPlannedExpenseSnapshot {
-  totalBillion: number;
-  approvedPercent: number;
+  dataStatus: BlockDataStatus;
+  totalBillion: number | null;
+  approvedPercent: number | null;
   items: PlannedExpenseItem[];
 }
 
-/** Số dư quỹ (tiền mặt & tiền gửi ngân hàng) — BE chưa có. */
+/** Số dư quỹ (tiền mặt & tiền gửi ngân hàng) — từ mục Quỹ tiền đã nhập. */
 export interface AccountingFundsSnapshot {
-  totalBillion: number;
-  growthPercent: number;
-  bankBillion: number;
-  bankPercent: number;
-  cashBillion: number;
-  cashPercent: number;
-  runwayMonths: number;
+  dataStatus: BlockDataStatus;
+  totalBillion: number | null;
+  growthPercent: number | null;
+  bankBillion: number | null;
+  bankPercent: number | null;
+  cashBillion: number | null;
+  cashPercent: number | null;
+  runwayMonths: number | null;
 }
 
 export interface AccountingSnapshot {
@@ -104,11 +119,48 @@ export interface AccountingSnapshot {
   funds: AccountingFundsSnapshot;
 }
 
+/** Tiền đã thu trong kỳ từ lịch thu tiền (đồng). */
+export interface EnteredCashflowSummary {
+  dataStatus: BlockDataStatus;
+  collectedInPeriodVnd: number | null;
+}
+
+interface EnteredFinanceFigures {
+  revenueProjectAdjVnd: number | null;
+  revenueSaasVnd: number | null;
+  revenueServiceVnd: number | null;
+  revenueOtherVnd: number | null;
+  enteredRevenueTotalVnd: number | null;
+  cogsTotalVnd: number | null;
+  taxAmountVnd: number | null;
+}
+
+/** Doanh thu, giá vốn, thuế đã nhập cho kỳ này và kỳ trước (đồng). Doanh thu dự án thật từ BE do FE cộng thêm. */
+export interface EnteredFinanceRollup extends EnteredFinanceFigures {
+  dataStatus: BlockDataStatus;
+  revenueStatus: BlockDataStatus;
+  cogsStatus: BlockDataStatus;
+  previous: EnteredFinanceFigures;
+}
+
+/** Tóm tắt SaaS từ thuê bao đã nhập: khách đang hoạt động, MRR và ARR cuối kỳ (đồng). */
+export interface EnteredSaasSummary {
+  dataStatus: BlockDataStatus;
+  activeCustomers: number | null;
+  mrrVnd: number | null;
+  arrVnd: number | null;
+}
+
 export interface ExecutiveExtraData {
-  /** KPI "Dòng tiền thuần" (tỷ đồng). */
-  netCashflowBillion: number;
+  /** KPI "Dòng tiền thuần" (tỷ đồng); `null` khi thiếu một vế. */
+  netCashflowBillion: number | null;
+  netCashflowStatus: BlockDataStatus;
+  cashflowEntry: EnteredCashflowSummary;
+  enteredFinance: EnteredFinanceRollup;
+  saasSummary: EnteredSaasSummary;
   profitability: ProfitabilitySnapshot;
   revenueStructure: RevenueStructureItem[];
+  revenueStructureStatus: BlockDataStatus;
   costStructure: RevenueStructureItem[];
   /** Mảng "Kinh doanh theo lĩnh vực": khách hàng + số KH SaaS (BE chưa có bảng khách hàng). */
   business: { customers: number; customerRevenueBillion: number; saasCustomers: number };

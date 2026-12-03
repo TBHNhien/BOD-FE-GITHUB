@@ -6,18 +6,32 @@ import { SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { ReceivablesSnapshot } from "../../types/executive.type";
 
-/** MOCK: tình hình thu tiền (đã thu / sắp thu / còn phải thu) chưa có trên BE. */
+/** Tình hình thu tiền (đã thu / sắp thu / còn phải thu) — nối từ tab Thu tiền trong Nhập số liệu. */
 export const CashCollectionCard = ({
   receivables,
+  beContractPipelineVnd = 0,
   className,
 }: {
   receivables: ReceivablesSnapshot;
+  beContractPipelineVnd?: number;
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.cashflow");
-  const sum =
-    receivables.collectedBillion + receivables.upcomingBillion + receivables.overdueBillion;
-  const pct = (value: number) => (sum > 0 ? Math.round((value / sum) * 100) : 0);
+  const hasData = receivables.dataStatus !== "none";
+  const collected = receivables.collectedBillion;
+  const upcoming = receivables.upcomingBillion;
+  const overdue = receivables.overdueBillion;
+  const sum = (collected ?? 0) + (upcoming ?? 0) + (overdue ?? 0);
+  const pct = (value: number | null) => {
+    if (value === null || sum <= 0) return null;
+    return Math.round((value / sum) * 100);
+  };
+
+  const totalContractBillion = hasData
+    ? Math.max(receivables.totalContractBillion ?? sum, beContractPipelineVnd / 1e9)
+    : beContractPipelineVnd > 0
+      ? beContractPipelineVnd / 1e9
+      : null;
 
   const tiles = [
     {
@@ -26,7 +40,7 @@ export const CashCollectionCard = ({
       tone: "border-success/50 bg-success-soft text-success",
       label: t("collected"),
       hint: undefined,
-      value: receivables.collectedBillion,
+      value: collected,
     },
     {
       key: "upcoming",
@@ -34,7 +48,7 @@ export const CashCollectionCard = ({
       tone: "border-chart-4/50 bg-chart-4/10 text-chart-4",
       label: t("upcoming"),
       hint: t("upcomingHint"),
-      value: receivables.upcomingBillion,
+      value: upcoming,
     },
     {
       key: "overdue",
@@ -42,16 +56,22 @@ export const CashCollectionCard = ({
       tone: "border-muted-foreground/40 bg-muted text-muted-foreground",
       label: t("overdue"),
       hint: t("overdueHint"),
-      value: receivables.overdueBillion,
+      value: overdue,
     },
   ];
 
   return (
-    <SectionCard mock titleIcon={RefreshCw} title={t("title")} className={className}>
+    <SectionCard
+      mock={receivables.dataStatus !== "actual"}
+      titleIcon={RefreshCw}
+      title={t("title")}
+      className={className}
+    >
       <div className="@container">
         <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 @min-[26rem]:gap-3">
           {tiles.map((tile) => {
             const Icon = tile.icon;
+            const share = pct(tile.value);
             return (
               <li
                 key={tile.key}
@@ -67,10 +87,10 @@ export const CashCollectionCard = ({
                   </span>
                 )}
                 <span className="text-foreground mt-1 block text-lg font-bold tracking-tight whitespace-nowrap tabular-nums">
-                  {formatBillionVnd(tile.value)}
+                  {tile.value !== null ? formatBillionVnd(tile.value) : "—"}
                 </span>
                 <span className="text-muted-foreground block text-xs tabular-nums">
-                  ({pct(tile.value)}%)
+                  {share !== null ? `(${share}%)` : "—"}
                 </span>
               </li>
             );
@@ -81,7 +101,7 @@ export const CashCollectionCard = ({
         <FileText className="text-success size-5" />
         {t("totalContract")}:
         <span className="text-success text-lg font-bold tabular-nums">
-          {formatBillionVnd(receivables.totalContractBillion)}
+          {totalContractBillion !== null ? formatBillionVnd(totalContractBillion) : "—"}
         </span>
       </p>
     </SectionCard>

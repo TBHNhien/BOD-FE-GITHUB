@@ -10,11 +10,21 @@ const cumulative = PROJECT.reduce<number[]>((acc, p, i) => {
   return [...acc, Math.round((prev + p + SAAS[i] + OTHER[i]) * 100) / 100];
 }, []);
 
-/** MOCK 1.5 — số liệu mẫu theo ảnh thiết kế mới (5-TQ-ref); BE chưa có (xem `BE-data-gap-phan-he-1-tong-quan.md`). */
+/** MOCK 1.3 — seed mẫu gốc cho phần chưa có BE; phần SaaS & doanh thu sẽ được ghi đè từ Nhập số liệu. */
 export const GENERAL_MOCK = {
-  customers: { value: 210, deltaPercent: 17.3 },
-  recurringRevenue: { percent: 29, deltaPoints: 4.8 },
+  customers: { value: 210, deltaPercent: 17.3, dataStatus: "none" },
+  recurringRevenue: { percent: null, deltaPoints: null, dataStatus: "none" },
+  enteredFinance: {
+    dataStatus: "none",
+    projectAdjVnd: null,
+    saasVnd: null,
+    serviceVnd: null,
+    otherVnd: null,
+    prevEnteredTotalVnd: null,
+    prevSaasMrrSumVnd: null,
+  },
   monthly: {
+    dataStatus: "none",
     labels: MONTHS,
     projectBillion: PROJECT,
     saasBillion: SAAS,
@@ -22,15 +32,17 @@ export const GENERAL_MOCK = {
     cumulativeBillion: cumulative,
   },
   revenueMix: [
-    { code: "project", amountBillion: 5.83 },
-    { code: "saas", amountBillion: 3.67 },
-    { code: "other", amountBillion: 3.18 },
+    { code: "project", amountBillion: null },
+    { code: "saas", amountBillion: null },
+    { code: "other", amountBillion: null },
   ],
+  revenueMixStatus: "none",
   contractMix: [
     { code: "project", amountBillion: 10.148 },
     { code: "saas", amountBillion: 5.535 },
     { code: "other", amountBillion: 2.767 },
   ],
+  contractMixStatus: "none",
   fieldGrowth: [
     { code: "agri", amountBillion: 4.86 },
     { code: "manufacturing", amountBillion: 2.53 },
@@ -62,19 +74,38 @@ export const GENERAL_MOCK = {
     },
   },
   saasPillar: {
+    dataStatus: "none",
+    portfolio: {
+      dataStatus: "none",
+      activeCustomers: null,
+      revenueGeneratingCount: null,
+      mrrVnd: null,
+      arrVnd: null,
+      growthPercent: null,
+      topProducts: [],
+    },
+    pnl: {
+      dataStatus: "none",
+      revenueVnd: null,
+      costVnd: null,
+      profitVnd: null,
+      grossMarginPercent: null,
+    },
     fallbackRevenueBillion: 3.67,
     grossMarginPercent: 72.4,
     customerGroups: {
-      current: 148,
-      newCount: 24,
-      renewed: 46,
-      churned: 4,
-      netRetentionPercent: 106.5,
+      dataStatus: "none",
+      current: null,
+      newCount: null,
+      renewed: null,
+      churned: null,
+      netRetentionPercent: null,
     },
     pricingTiers: [
-      { code: "enterprise", customerCount: 22, revenueSharePercent: 48 },
-      { code: "pro", customerCount: 54, revenueSharePercent: 36 },
-      { code: "starter", customerCount: 72, revenueSharePercent: 16 },
+      { code: "enterprise", customerCount: null, revenueSharePercent: null },
+      { code: "pro", customerCount: null, revenueSharePercent: null },
+      { code: "starter", customerCount: null, revenueSharePercent: null },
     ],
+    pricingStatus: "none",
   },
 } satisfies GeneralMockData;

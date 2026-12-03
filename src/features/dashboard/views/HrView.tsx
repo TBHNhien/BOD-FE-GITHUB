@@ -27,16 +27,17 @@ import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import { hrQueries } from "../queries/hr.queries";
 import { shiftQuarter } from "../utils/dashboard-period.utils";
+import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
+import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
-const BILLION = 1e9;
-/** Màu 3 nhóm thâm niên: xanh lá, xanh dương, cam — theo ảnh sếp. */
+/** Màu 3 nhóm thâm niên: xanh lá, xanh dương, cam. */
 const TENURE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
 
 /**
- * 1.2 Nhân sự — sắp xếp 3 khối theo BOD Business Vision mục 3.2 (không có thanh tiêu đề nhóm):
- * - Nhân sự (CHÍNH): KPI strip, biến động theo tháng, tuyển dụng/nghỉ việc, cơ cấu phòng ban & thâm niên, điểm nhấn.
- * - Chi phí nhân sự (PHỤ): ưu tiên số THẬT hạng mục `PERSONNEL` từ 6.3 (`companyExpenseQueries.summary`), fallback mẫu.
- * - Cơ cấu tổ chức (PHỤ): sơ đồ tổ chức (Org Chart).
+ * 1.2 Nhân sự:
+ * - Nhân sự (CHÍNH): KPI strip, biến động, tuyển dụng/nghỉ việc, phòng ban & thâm niên, điểm nhấn (từ Nhập số liệu).
+ * - Chi phí nhân sự (PHỤ): ưu tiên `hr.personnelCost` đã nhập → `CompanyExpense(PERSONNEL)` → "—".
+ * - Cơ cấu tổ chức (PHỤ): Org Chart.
  */
 export const HrView = () => {
   const t = useTranslations("overview.hr");
@@ -63,29 +64,42 @@ export const HrView = () => {
     enabled: canReadExpense,
   });
   const overviewQuery = useQuery(dashboardQueries.overview(filterParams));
-  const extraQuery = useQuery(executiveExtraQuery());
+  const extraQuery = useQuery(executiveExtraQuery(filterParams));
 
   const realCost = expenseSummary.data;
   const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
+  const realTotalExpenseVnd = hasRealCost ? toAmountNumber(realCost!.totals.totalAmount) : null;
   const realPersonnel = hasRealCost
     ? realCost!.byCategory.find((c) => c.categoryCode === "PERSONNEL")
     : undefined;
   const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
-  const realPersonnelAmountVnd = hasRealPersonnel
+  const bePersonnelVnd = hasRealPersonnel
     ? toAmountNumber(realPersonnel!.totals.totalAmount)
-    : undefined;
+    : null;
+  const bePersonnelSharePercent = hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : null;
 
-  const extra = extraQuery.data;
-  const fallbackPersonnel = extra?.costStructure.find((c) => c.key === "people");
-  const fallbackRevenueTotal =
-    extra?.revenueStructure.reduce((sum, item) => sum + item.valueBillion, 0) ?? 0;
+  const effectiveRevenueVnd =
+    overviewQuery.data && extraQuery.data
+      ? deriveExecutiveFinance(
+          overviewQuery.data.financialPerformance,
+          extraQuery.data,
+          realTotalExpenseVnd,
+        ).revenueVnd
+      : (overviewQuery.data?.financialPerformance.revenue ?? 0);
+
+  const hrCostResolved = resolveHrPersonnelCost({
+    entered: data?.personnelCost,
+    bePersonnelVnd,
+    bePersonnelSharePercent,
+    beTotalCompanyExpenseVnd: realTotalExpenseVnd,
+    effectiveRevenueVnd,
+  });
 
   const isCostLoading =
-    (canReadExpense && expenseSummary.isLoading) ||
-    (hasRealPersonnel && overviewQuery.isLoading) ||
-    (!hasRealPersonnel && extraQuery.isLoading);
+    (canReadExpense && expenseSummary.isLoading) || overviewQuery.isLoading || extraQuery.isLoading;
   const costError =
-    (canReadExpense ? expenseSummary.error : null) ?? (!hasRealPersonnel ? extraQuery.error : null);
+    (canReadExpense ? expenseSummary.error : null) ??
+    (hrCostResolved.amountVnd === null ? extraQuery.error : null);
   const refetchCost = () => {
     if (canReadExpense) void expenseSummary.refetch();
     void overviewQuery.refetch();
@@ -93,8 +107,6 @@ export const HrView = () => {
   };
 
   const headcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
-  const effectiveCostVnd =
-    realPersonnelAmountVnd ?? (fallbackPersonnel?.valueBillion ?? 0) * BILLION;
 
   // "So với": kỳ liền trước của kỳ đang chọn.
   const previous =
@@ -182,17 +194,14 @@ export const HrView = () => {
             {!costError && !isCostLoading && (
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <HrCostSummaryCard
-                  realAmountVnd={realPersonnelAmountVnd}
-                  realSharePercent={
-                    hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : undefined
-                  }
-                  realRevenueVnd={overviewQuery.data?.financialPerformance.revenue}
-                  fallbackBillion={fallbackPersonnel?.valueBillion ?? 0}
-                  fallbackSharePercent={fallbackPersonnel?.percent ?? 0}
-                  fallbackRevenueBillion={fallbackRevenueTotal}
+                  amountVnd={hrCostResolved.amountVnd}
+                  shareOfTotalCostPercent={hrCostResolved.shareOfTotalCostPercent}
+                  shareOfRevenuePercent={hrCostResolved.shareOfRevenuePercent}
+                  dataStatus={hrCostResolved.dataStatus}
                 />
                 <HrCostBreakdownCard
-                  effectiveCostVnd={effectiveCostVnd}
+                  entered={data!.personnelCost}
+                  fallbackBePersonnelVnd={bePersonnelVnd}
                   headcount={headcount}
                   period={params.period}
                   ratios={data!.costBreakdown}

@@ -114,6 +114,7 @@
     "settingsCatalog": "Danh mục & từ điển",
     "settingsAudit": "Nhật ký & bảo mật",
     "companyExpenses": "Chi phí doanh nghiệp",
+    "dataEntry": "Nhập số liệu",
     "settingsOrg": "Tổ chức & Org Chart",
     "orgChart": "Sơ đồ tổ chức",
     "settingsWorkflow": "Workflow & Phê duyệt",
@@ -2535,5 +2536,303 @@
     "durationDays": "{days} ngày",
     "contractValueTitle": "Giá trị hợp đồng theo báo giá",
     "pipelineCenter": "hồ sơ"
+  },
+  "dataEntry": {
+    "title": "Nhập số liệu",
+    "monthLabel": "Tháng {month}/{year}",
+    "shortMonth": "T{month}",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "thisMonth": "Tháng này",
+    "copyFromPrev": "Sao chép từ tháng trước",
+    "copyPrevConfirmTitle": "Ghi đè số liệu hiện tại?",
+    "copyPrevConfirmDescription": "Một số ô đã có giá trị. Bạn muốn ghi đè bằng số liệu tháng trước hay giữ nguyên?",
+    "copyPrevOverwrite": "Ghi đè toàn bộ",
+    "copyPrevCopied": "Đã sao chép số liệu từ tháng {month}.",
+    "copyPrevEmpty": "Tháng {month} chưa có dữ liệu để sao chép.",
+    "copyPrevFilledEmptyOnly": "Đã điền {count} ô trống từ tháng {month}.",
+    "save": "Lưu",
+    "addRow": "Thêm dòng",
+    "unsaved": "Chưa lưu",
+    "savedAt": "Đã lưu lúc {time}",
+    "notEntered": "Chưa nhập",
+    "notEnteredPlaceholder": "Chưa nhập",
+    "clearField": "Đặt ô “{label}” về chưa nhập",
+    "clearCard": "Đặt thẻ “{title}” về chưa nhập",
+    "applyPrevValue": "Điền số tháng trước ({value}) cho “{label}”",
+    "prevMonthHint": "Tháng trước: {value}",
+    "prevMonthEmpty": "Tháng trước: chưa nhập",
+    "discardTitle": "Có thay đổi chưa được lưu",
+    "discardDescription": "Bạn đang có số liệu chưa lưu. Nếu chuyển đi ngay bây giờ, các thay đổi vừa nhập sẽ bị mất.",
+    "discardConfirm": "Bỏ thay đổi",
+    "stayHere": "Ở lại nhập tiếp",
+    "summaryProgress": "Tháng {month}/{year}: {done}/{total} mục đã nhập",
+    "yearGridLabel": "Tình trạng nhập 12 tháng năm {year}",
+    "status": {
+      "complete": "Đủ dữ liệu",
+      "partial": "Đang nhập dở",
+      "empty": "Chưa nhập"
+    },
+    "audit": {
+      "created": "Tạo {time}",
+      "updated": "Cập nhật {time}",
+      "updatedBy": "bởi {name}"
+    },
+    "keyboardHint": "Enter: ô tiếp theo · Ctrl+S: lưu · Esc: thoát ô",
+    "tabs": {
+      "finance": "Tài chính",
+      "accounting": "Kế toán",
+      "plannedExpenses": "Dự chi",
+      "paymentMilestones": "Thu tiền",
+      "hr": "Nhân sự",
+      "saas": "SaaS"
+    },
+    "finance": {
+      "revenueCard": "Doanh thu theo nguồn",
+      "cogsCard": "Giá vốn theo nguồn",
+      "taxNotesCard": "Thuế TNDN & ghi chú",
+      "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
+      "fields": {
+        "revProject": "Dự án (điều chỉnh)",
+        "revSaas": "SaaS",
+        "revService": "Dịch vụ",
+        "revOther": "Nguồn khác",
+        "cogsProject": "Giá vốn dự án",
+        "cogsSaas": "Giá vốn SaaS",
+        "cogsService": "Giá vốn dịch vụ",
+        "cogsOther": "Giá vốn khác",
+        "taxAmount": "Thuế TNDN thực nộp",
+        "notes": "Ghi chú"
+      },
+      "placeholders": {
+        "notes": "Ghi rõ nội dung nguồn khác hoặc khoản điều chỉnh..."
+      },
+      "notesRequiredWarning": "Bắt buộc nhập ghi chú khi doanh thu hoặc giá vốn nguồn “Khác” lớn hơn 0.",
+      "kpi": {
+        "totalRevenue": "Tổng doanh thu",
+        "totalCogs": "Tổng giá vốn",
+        "grossProfit": "Lợi nhuận gộp",
+        "grossMargin": "Biên gộp",
+        "afterTaxRef": "Sau thuế (tham khảo)"
+      }
+    },
+    "accounting": {
+      "balanceSheetCard": "Bảng cân đối kế toán",
+      "cashFundCard": "Quỹ tiền mặt & ngân hàng",
+      "asOfDate": "Tại ngày {date}",
+      "savedSuccess": "Đã lưu số liệu kế toán tháng {month}.",
+      "closingStatus": {
+        "OPEN": "Đang mở sổ",
+        "CLOSING": "Đang chốt kỳ",
+        "CLOSED": "Đã chốt kỳ"
+      },
+      "fields": {
+        "currentAssets": "Tài sản ngắn hạn",
+        "nonCurrentAssets": "Tài sản dài hạn",
+        "currentLiabilities": "Nợ ngắn hạn",
+        "longTermLiabilities": "Nợ dài hạn",
+        "equity": "Vốn chủ sở hữu",
+        "closingStatus": "Trạng thái chốt kỳ",
+        "balanceNotes": "Ghi chú cân đối",
+        "bankBalance": "Tiền gửi ngân hàng",
+        "cashOnHand": "Tiền mặt tại quỹ",
+        "operatingReserveMonths": "Số tháng dự phòng",
+        "fundNotes": "Ghi chú quỹ tiền"
+      },
+      "placeholders": {
+        "balanceNotes": "Ghi chú chênh lệch hoặc bút toán điều chỉnh kỳ...",
+        "fundNotes": "Ghi chú hạn mức tín dụng, tiền gửi kỳ hạn...",
+        "reserveMonths": "VD: 4,5"
+      },
+      "unitMonths": "tháng",
+      "kpi": {
+        "totalAssets": "Tổng tài sản",
+        "totalLiabilities": "Tổng nợ phải trả",
+        "debtToAsset": "Tỷ lệ nợ / TTS",
+        "currentRatio": "Thanh toán ngắn hạn",
+        "totalCash": "Tổng quỹ tiền"
+      },
+      "imbalanceWarning": "Tổng tài sản ({assets}) đang lệch {diff} so với Tổng nợ + Vốn chủ ({rhs}). Vẫn có thể lưu nhưng nên rà soát lại."
+    },
+    "plannedExpenses": {
+      "cardTitle": "Danh sách khoản dự chi",
+      "scopeMonth": "Trong tháng {month}/{year}",
+      "scopeAll": "Tất cả",
+      "allStatuses": "Mọi trạng thái",
+      "status": {
+        "PENDING": "Chờ duyệt",
+        "APPROVED": "Đã duyệt",
+        "REJECTED": "Từ chối"
+      },
+      "fields": {
+        "title": "Nội dung dự chi",
+        "category": "Nhóm chi",
+        "dueDate": "Hạn chi",
+        "amount": "Số tiền",
+        "approvalStatus": "Trạng thái",
+        "notes": "Ghi chú"
+      },
+      "placeholders": {
+        "title": "VD: Lương & thưởng tháng 12",
+        "notes": "Ghi chú thêm..."
+      },
+      "actions": {
+        "approve": "Duyệt",
+        "reject": "Từ chối",
+        "saveRow": "Lưu dòng"
+      },
+      "kpi": {
+        "total": "Tổng dự chi",
+        "approved": "Đã duyệt",
+        "pending": "Chờ duyệt",
+        "count": "Số khoản dự chi"
+      },
+      "confirmApproveTitle": "Phê duyệt khoản dự chi “{title}”?",
+      "confirmApproveDescription": "Khoản dự chi trị giá {amount} sẽ được đánh dấu là Đã duyệt.",
+      "confirmRejectTitle": "Từ chối khoản dự chi “{title}”?",
+      "confirmRejectDescription": "Khoản dự chi sẽ chuyển sang trạng thái Từ chối.",
+      "deleteTitle": "Xoá khoản dự chi “{title}”?",
+      "deleteDescription": "Bản ghi dự chi sẽ bị xoá khỏi danh sách. Thao tác không thể hoàn tác.",
+      "createdSuccess": "Đã thêm khoản dự chi.",
+      "updatedSuccess": "Đã cập nhật khoản dự chi.",
+      "deletedSuccess": "Đã xoá khoản dự chi.",
+      "approvedSuccess": "Đã duyệt khoản dự chi.",
+      "rejectedSuccess": "Đã từ chối khoản dự chi.",
+      "emptyTitle": "Chưa có khoản dự chi nào",
+      "emptyDescription": "Thêm khoản dự chi sắp tới để theo dõi kế hoạch dòng tiền."
+    },
+    "paymentMilestones": {
+      "cardTitle": "Lịch thu tiền theo hợp đồng",
+      "scopeMonth": "Hạn thu tháng {month}/{year}",
+      "scopeAll": "Tất cả",
+      "allStatuses": "Mọi trạng thái",
+      "status": {
+        "PLANNED": "Kế hoạch",
+        "INVOICED": "Đã xuất HĐ",
+        "PAID": "Đã thu"
+      },
+      "overdueBadge": "Quá hạn",
+      "fields": {
+        "project": "Dự án",
+        "title": "Tên đợt thu",
+        "dueDate": "Hạn thu",
+        "amount": "Số tiền dự thu",
+        "status": "Trạng thái",
+        "paidDate": "Ngày thu",
+        "paidAmount": "Số đã thu",
+        "notes": "Ghi chú"
+      },
+      "placeholders": {
+        "project": "Chọn hoặc nhập tên dự án...",
+        "title": "VD: Đợt 2 — Nghiệm thu UAT",
+        "notes": "Điều khoản thanh toán, số hoá đơn..."
+      },
+      "kpi": {
+        "collected": "Đã thu",
+        "upcoming90d": "Sắp thu (≤ 90 ngày)",
+        "overdue": "Quá hạn",
+        "totalPlanned": "Tổng giá trị lịch thu"
+      },
+      "deleteTitle": "Xoá đợt thu “{title}”?",
+      "deleteDescription": "Đợt thu sẽ bị xoá khỏi lịch thu tiền. Thao tác không thể hoàn tác.",
+      "createdSuccess": "Đã thêm đợt thu tiền.",
+      "updatedSuccess": "Đã cập nhật đợt thu tiền.",
+      "deletedSuccess": "Đã xoá đợt thu tiền.",
+      "emptyTitle": "Chưa có đợt thu tiền nào",
+      "emptyDescription": "Ghi nhận lịch thu theo hợp đồng để tổng hợp dòng tiền và công nợ."
+    },
+    "hr": {
+      "metricsCard": "Chỉ số nhân sự",
+      "hiringCard": "Kế hoạch tuyển dụng",
+      "costCard": "Chi phí nhân sự theo tháng",
+      "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
+      "fields": {
+        "trainingHours": "Tổng giờ đào tạo",
+        "mandatoryTrainingPercent": "Đào tạo bắt buộc",
+        "enps": "Điểm eNPS",
+        "headcount": "Quân số tham chiếu (người)",
+        "plannedHires": "Số lượng dự kiến tuyển",
+        "hiringNotes": "Ghi chú kế hoạch tuyển",
+        "baseSalary": "Lương cơ bản",
+        "bonusAllowance": "Thưởng & phụ cấp",
+        "insuranceWelfare": "BHXH & phúc lợi",
+        "trainingRecruiting": "Đào tạo & tuyển dụng",
+        "costNotes": "Ghi chú chi phí nhân sự"
+      },
+      "placeholders": {
+        "trainingHours": "VD: 320",
+        "mandatoryTrainingPercent": "0 – 100",
+        "enps": "-100 đến 100",
+        "headcount": "VD: 92",
+        "plannedHires": "VD: 6",
+        "hiringNotes": "Vị trí trọng tâm cần tuyển trong tháng...",
+        "costNotes": "Khoản thưởng dự án hoặc biến động lương..."
+      },
+      "units": {
+        "hours": "giờ",
+        "percent": "%",
+        "points": "điểm",
+        "people": "người"
+      },
+      "kpi": {
+        "totalCost": "Tổng chi phí nhân sự",
+        "costPerHead": "Chi phí bình quân / người",
+        "plannedHires": "Kế hoạch tuyển",
+        "enps": "Chỉ số eNPS"
+      },
+      "noHeadcountHint": "Nhập quân số để tự tính bình quân/người"
+    },
+    "saas": {
+      "subscriptionsCard": "Danh sách thuê bao SaaS",
+      "costsCard": "Chi phí vận hành sản phẩm theo tháng",
+      "costsSavedSuccess": "Đã lưu chi phí sản phẩm SaaS tháng {month}.",
+      "allStatuses": "Mọi trạng thái",
+      "tiers": {
+        "STARTER": "Starter",
+        "PRO": "Pro",
+        "ENTERPRISE": "Enterprise"
+      },
+      "status": {
+        "ACTIVE": "Đang hoạt động",
+        "CANCELED": "Đã huỷ"
+      },
+      "fields": {
+        "product": "Sản phẩm",
+        "customerName": "Khách hàng",
+        "planTier": "Gói dịch vụ",
+        "mrr": "MRR / tháng",
+        "startDate": "Ngày bắt đầu",
+        "endDate": "Ngày kết thúc",
+        "status": "Trạng thái",
+        "renewedAt": "Ngày gia hạn",
+        "notes": "Ghi chú",
+        "infrastructure": "Hạ tầng & Cloud",
+        "support": "Hỗ trợ khách hàng",
+        "rnd": "Nghiên cứu & phát triển (R&D)",
+        "other": "Chi phí khác",
+        "costNotes": "Ghi chú chi phí sản phẩm"
+      },
+      "placeholders": {
+        "product": "Chọn hoặc nhập tên sản phẩm...",
+        "customerName": "VD: Công ty CP Minh Phát",
+        "notes": "Ghi chú hợp đồng thuê bao...",
+        "costNotes": "Ghi rõ khoản chi phí khác (nếu có)..."
+      },
+      "kpi": {
+        "activeMrr": "Tổng MRR hoạt động",
+        "activeArr": "ARR quy đổi (×12)",
+        "activeCount": "Thuê bao hoạt động",
+        "canceledCount": "Đã huỷ",
+        "totalMonthlyCost": "Tổng chi phí tháng"
+      },
+      "otherNotesWarning": "Nên ghi chú chi tiết khi mục “Chi phí khác” lớn hơn 0.",
+      "deleteTitle": "Xoá thuê bao “{customer}”?",
+      "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách SaaS. Thao tác không thể hoàn tác.",
+      "createdSuccess": "Đã thêm thuê bao SaaS.",
+      "updatedSuccess": "Đã cập nhật thuê bao SaaS.",
+      "deletedSuccess": "Đã xoá thuê bao SaaS.",
+      "emptyTitle": "Chưa có thuê bao SaaS nào",
+      "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
+    }
   }
 }

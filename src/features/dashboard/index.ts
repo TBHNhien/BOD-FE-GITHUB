@@ -13,6 +13,7 @@ export {
   type DashboardUiPeriod,
 } from "./utils/dashboard-period.utils";
 export type {
+  BlockDataStatus,
   DashboardPeriod,
   ExecutiveDashboardFilterParams,
   ExecutiveOverviewData,
@@ -21,9 +22,38 @@ export type {
   SaasProductItem,
   FeaturedPartner,
 } from "./types/dashboard.type";
+export { dashboardKeys } from "./queries/dashboard.queries";
 export { HrView } from "./views/HrView";
 export { GeneralView } from "./views/GeneralView";
-export type { ExecutiveExtraData } from "./types/executive.type";
-export type { HrDashboardData, HrDepartment } from "./types/hr.type";
+export type {
+  AccountingBctcSnapshot,
+  AccountingFundsSnapshot,
+  AccountingPlannedExpenseSnapshot,
+  EnteredCashflowSummary,
+  EnteredFinanceRollup,
+  EnteredSaasSummary,
+  ExecutiveExtraData,
+  PlannedExpenseItem,
+  ProfitabilitySnapshot,
+  ReceivablesSnapshot,
+  RevenueStructureItem,
+} from "./types/executive.type";
+export type {
+  HrDashboardData,
+  HrDepartment,
+  HrHighlights,
+  HrPersonnelCostBreakdownItem,
+  HrPersonnelCostSummary,
+} from "./types/hr.type";
 export { HrOrgChartCard } from "./components/hr/HrOrgChartCard";
-export type { GeneralMockData } from "./types/general.type";
+export type {
+  GeneralAmount,
+  GeneralEnteredFinance,
+  GeneralMockData,
+  GeneralMonthlyRevenue,
+  SaasPillarMock,
+  SaasPnlEntry,
+  SaasPortfolioEntry,
+  SaasPricingTierSummary,
+  SaasTopProductEntry,
+} from "./types/general.type";
