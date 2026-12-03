@@ -1,5 +1,5 @@
 import type { HrDepartment } from "@/features/dashboard";
-import type { BodMember } from "@/features/org-chart";
+import type { BodMember } from "./org-chart-bod.type";
 
 /** MOCK 6.1 — danh sách BOD ban đầu (FE sửa được, lưu tạm trong bộ nhớ BFF). */
 export const INITIAL_BOD_MEMBERS: BodMember[] = [

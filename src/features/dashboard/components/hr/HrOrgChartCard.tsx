@@ -1,38 +1,36 @@
 "use client";
 
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronDown,
-  Landmark,
   Network,
-  PackageOpen,
+  RotateCcw,
   UserCog,
   UserRound,
-  ReceiptText,
   Users,
-  Workflow,
-  type LucideIcon,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { SectionCard } from "@/shared/components";
+import { useLocale, useTranslations } from "next-intl";
+import { type OrgChartNode, resolveOrgNodeLabel } from "@/features/org-chart";
+import { AppButton, ErrorState, SectionCard, Skeleton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatNumber } from "@/shared/utils/format.utils";
-import type { HrDashboardData, HrDeptCode } from "../../types/hr.type";
 
-const DEPT_ICONS: Record<HrDeptCode, LucideIcon> = {
-  KD: Landmark,
-  SP: PackageOpen,
-  CN: Users,
-  TK: Network,
-  VH: Workflow,
-  TC: ReceiptText,
-};
+const ZOOM_MIN = 0.4;
+const ZOOM_MAX = 1.5;
+const ZOOM_STEP = 0.1;
+const ZOOM_DEFAULT = 1;
+const FIT_PADDING_PX = 8;
 
 interface HrOrgChartCardProps {
-  departments: HrDashboardData["departments"];
+  roots?: readonly OrgChartNode[];
+  isLoading?: boolean;
+  error?: unknown;
+  onRetry?: () => void;
   className?: string;
 }
 
-/** Mũi tên nối xuống: thân hairline + chevron. */
 const DownLink = ({ stem = "h-3" }: { stem?: string }) => (
   <span className="flex flex-col items-center" aria-hidden>
     <span className={cn("bg-success/60 w-px", stem)} />
@@ -40,56 +38,202 @@ const DownLink = ({ stem = "h-3" }: { stem?: string }) => (
   </span>
 );
 
-/** Org chart thuần CSS: BOD → CEO → 6 phòng. Ô phòng ban nền muted, không viền (không lồng card). */
-export const HrOrgChartCard = ({ departments, className }: HrOrgChartCardProps) => {
+const DeptCard = ({ node, locale }: { node: OrgChartNode; locale: string }) => (
+  <div className="border-success/50 bg-muted/50 flex h-full min-h-0 w-full flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center">
+    <Users className="text-success size-5 shrink-0" />
+    <span className="text-muted-foreground w-full text-xs leading-snug font-semibold">
+      {resolveOrgNodeLabel(node, locale)}
+    </span>
+    <span className="text-foreground mt-auto shrink-0 text-xl font-bold tracking-tight tabular-nums">
+      {formatNumber(node.subtreeHeadcount)}
+    </span>
+    {node.children.length > 0 ? (
+      <ul className="border-border mt-1 w-full space-y-1 border-t pt-1">
+        {node.children.map((team) => (
+          <li key={team.id} className="text-muted-foreground text-xs leading-snug">
+            {resolveOrgNodeLabel(team, locale)}
+            <span className="ml-1 font-semibold tabular-nums">
+              ({formatNumber(team.subtreeHeadcount)})
+            </span>
+          </li>
+        ))}
+      </ul>
+    ) : null}
+  </div>
+);
+
+const clampZoom = (value: number) =>
+  Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(value * 100) / 100));
+
+/** Sơ đồ tổ chức HR — OrgUnit read-only, auto-fit + zoom như màn cấu hình. */
+export const HrOrgChartCard = ({
+  roots = [],
+  isLoading = false,
+  error,
+  onRetry,
+  className,
+}: HrOrgChartCardProps) => {
   const t = useTranslations("overview.hr");
-  const tDept = useTranslations("overview.hr.departments");
+  const locale = useLocale();
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(ZOOM_DEFAULT);
+  const [autoFit, setAutoFit] = useState(true);
+
+  const bod = roots.find((node) => node.level === 0) ?? roots[0];
+  const levelOne = bod?.children ?? [];
+  const showTree = !error && !isLoading && Boolean(bod);
+
+  const fitToViewport = useCallback(() => {
+    const viewport = viewportRef.current;
+    const content = contentRef.current;
+    if (!viewport || !content) return;
+
+    const previousZoom = content.style.zoom;
+    content.style.zoom = "1";
+    const naturalWidth = content.scrollWidth;
+    content.style.zoom = previousZoom;
+
+    if (naturalWidth <= 0) return;
+
+    const available = Math.max(viewport.clientWidth - FIT_PADDING_PX, 1);
+    setZoom(clampZoom(Math.min(ZOOM_DEFAULT, available / naturalWidth)));
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!autoFit || !showTree) return;
+    fitToViewport();
+  }, [autoFit, fitToViewport, showTree, roots, bod?.id, levelOne.length]);
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => {
+      if (autoFit) fitToViewport();
+    });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [autoFit, fitToViewport, showTree]);
+
+  const zoomControls = showTree ? (
+    <div className="flex items-center gap-1.5">
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        className="size-8 p-0"
+        aria-label={t("orgChart.zoom.out")}
+        disabled={zoom <= ZOOM_MIN}
+        onClick={() => {
+          setAutoFit(false);
+          setZoom((prev) => clampZoom(prev - ZOOM_STEP));
+        }}
+      >
+        <ZoomOut className="size-3.5" />
+      </AppButton>
+      <span className="text-muted-foreground min-w-12 text-center text-xs font-semibold tabular-nums">
+        {Math.round(zoom * 100)}%
+      </span>
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        className="size-8 p-0"
+        aria-label={t("orgChart.zoom.in")}
+        disabled={zoom >= ZOOM_MAX}
+        onClick={() => {
+          setAutoFit(false);
+          setZoom((prev) => clampZoom(prev + ZOOM_STEP));
+        }}
+      >
+        <ZoomIn className="size-3.5" />
+      </AppButton>
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        className="size-8 p-0"
+        aria-label={t("orgChart.zoom.fit")}
+        onClick={() => {
+          setAutoFit(true);
+          fitToViewport();
+        }}
+      >
+        <RotateCcw className="size-3.5" />
+      </AppButton>
+    </div>
+  ) : null;
 
   return (
     <SectionCard
-      mock
       titleIcon={Network}
       title={t("orgChart.title")}
-      subtitle={t("orgChart.subtitle")}
+      headerRight={zoomControls}
       className={className}
     >
-      <div className="overflow-x-auto pb-1">
-        <div className="mx-auto flex min-w-120 flex-col items-center">
-          <span className="border-warning/90 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
-            <UserCog aria-hidden className="text-success size-4" />
-            {t("orgChart.bod")}
-          </span>
-          <DownLink />
-          <span className="border-success/50 bg-success-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm leading-tight font-semibold">
-            <UserRound aria-hidden className="text-success size-4" />
-            {t("orgChart.ceo")}
-          </span>
-          <span className="bg-success/60 h-3 w-px" aria-hidden />
+      {Boolean(error) && <ErrorState error={error} onRetry={onRetry} />}
+      {!error && isLoading && <Skeleton className="h-56 w-full rounded-2xl" />}
+      {!error && !isLoading && !bod && (
+        <p className="text-muted-foreground py-6 text-center text-sm">{t("orgChart.empty")}</p>
+      )}
+      {showTree && bod ? (
+        <div ref={viewportRef} className="max-h-[70vh] overflow-auto">
+          <div ref={contentRef} className="flex flex-col items-center" style={{ zoom }}>
+            <span className="border-warning/90 bg-warning-soft text-foreground inline-flex items-center gap-2 rounded-xl border px-6 py-1.5 text-sm font-bold">
+              <UserCog aria-hidden className="text-success size-4" />
+              {resolveOrgNodeLabel(bod, locale)}
+            </span>
 
-          <div className="w-full">
-            <div className="border-success/60 mx-[8.33%] border-t" aria-hidden />
-            <div className="grid grid-cols-6 gap-2 2xl:gap-3">
-              {departments.map((dept) => {
-                const Icon = DEPT_ICONS[dept.code];
-                return (
-                  <div key={dept.code} className="flex flex-col items-center">
-                    <DownLink stem="h-2" />
-                    <div className="border-success/50 bg-muted/50 flex w-full flex-1 flex-col items-center gap-0.5 rounded-xl border px-1.5 py-2.5 text-center 2xl:px-2">
-                      <Icon className="text-success size-5" />
-                      <span className="text-muted-foreground text-xs leading-snug font-semibold">
-                        {tDept(dept.code)}
-                      </span>
-                      <span className="text-foreground text-xl font-bold tracking-tight tabular-nums">
-                        {formatNumber(dept.headcount)}
-                      </span>
+            {levelOne.length === 0 ? (
+              <p className="text-muted-foreground py-4 text-center text-sm">
+                {t("orgChart.empty")}
+              </p>
+            ) : (
+              <>
+                <DownLink />
+                <div className="flex w-full flex-col items-center gap-8">
+                  {levelOne.map((exec) => (
+                    <div key={exec.id} className="flex w-full flex-col items-center">
+                      {exec.children.length > 0 ? (
+                        <>
+                          <span className="border-success/50 bg-success-soft text-foreground inline-flex max-w-full items-center gap-2 rounded-xl border px-5 py-1.5 text-sm leading-snug font-semibold">
+                            <UserRound aria-hidden className="text-success size-4 shrink-0" />
+                            <span className="min-w-0 text-left">
+                              {resolveOrgNodeLabel(exec, locale)}
+                            </span>
+                          </span>
+                          <span className="bg-success/60 h-3 w-px" aria-hidden />
+                          <div className="mx-auto flex min-w-max flex-col items-stretch px-2">
+                            <div className="border-success/60 border-t" aria-hidden />
+                            <div className="flex flex-nowrap items-stretch justify-center gap-3">
+                              {exec.children.map((dept) => (
+                                <div
+                                  key={dept.id}
+                                  className="flex w-44 shrink-0 flex-col items-center"
+                                >
+                                  <DownLink stem="h-2" />
+                                  <div className="flex w-full flex-1 flex-col">
+                                    <DeptCard node={dept} locale={locale} />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="w-full max-w-xs">
+                          <DeptCard node={exec} locale={locale} />
+                        </div>
+                      )}
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
-      </div>
+      ) : null}
     </SectionCard>
   );
 };

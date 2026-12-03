@@ -1,21 +1,66 @@
-import type { HrDepartment } from "@/features/dashboard";
-
-export interface BodMember {
+/** Node cây sơ đồ tổ chức — `GET /api/v1/org-chart`. */
+export interface OrgChartNode {
   id: number;
-  fullName: string;
-  position: string;
-  notes: string | null;
+  code: string;
+  name: string;
+  nameEn: string | null;
+  level: number;
+  parentId: number | null;
+  headcount: number;
+  subtreeHeadcount: number;
+  displayOrder: number;
+  isActive: boolean;
+  children: OrgChartNode[];
 }
 
-/** Thành viên BOD là phần DUY NHẤT sửa được trên FE; CEO/phòng ban/nhân sự đồng bộ từ HRM (BE trả). */
-export interface BodUpsertPayload {
-  fullName: string;
-  position: string;
-  notes: string | null;
+export interface OrgUnitItem {
+  id: number;
+  code: string;
+  name: string;
+  nameEn: string | null;
+  parentId: number | null;
+  parentCode: string | null;
+  parentName: string | null;
+  headcount: number;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt: string | null;
+  updatedAt: string | null;
 }
 
-/** 6.1 Tổ chức & Org Chart — BE chưa có API, đang dùng mock `/api/mock/settings/org-chart`. */
-export interface OrgChartData {
-  board: BodMember[];
-  departments: HrDepartment[];
+export interface OrgChartTreeParams {
+  includeInactive?: boolean;
+}
+
+export interface OrgUnitListParams {
+  q?: string;
+  isActive?: boolean;
+}
+
+export interface CreateOrgUnitPayload {
+  code?: string | null;
+  name: string;
+  nameEn?: string | null;
+  parentId?: number | null;
+  headcount: number;
+  displayOrder: number;
+  isActive?: boolean;
+}
+
+export interface UpdateOrgUnitPayload {
+  name: string;
+  nameEn?: string | null;
+  parentId?: number | null;
+  headcount: number;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface UpdateOrgUnitHeadcountPayload {
+  headcount: number;
+}
+
+export interface CreateOrgUnitResult {
+  id: number;
+  code: string;
 }

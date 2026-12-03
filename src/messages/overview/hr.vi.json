@@ -81,9 +81,12 @@
   },
   "orgChart": {
     "title": "Sơ đồ tổ chức (Org Chart)",
-    "subtitle": "Toàn Mebisoft — nhân sự theo phòng ban",
-    "bod": "BOD",
-    "ceo": "CEO"
+    "empty": "Chưa có dữ liệu sơ đồ tổ chức",
+    "zoom": {
+      "in": "Phóng to",
+      "out": "Thu nhỏ",
+      "fit": "Vừa khung hình"
+    }
   },
   "structure": {
     "title": "Cơ cấu nhân sự theo phòng ban",

@@ -1,129 +1,181 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, UserCog } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { HrOrgChartCard } from "@/features/dashboard";
+import { Network, Plus } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { parseAsString, useQueryState } from "nuqs";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppButton,
+  DataListView,
   ErrorState,
+  FilterToolbar,
   PageLoading,
-  RowActionsMenu,
   SectionCard,
   SettingsSectionPage,
-  TruncatedText,
+  TableSkeleton,
   useConfirm,
 } from "@/shared/components";
-import { BodFormDrawer } from "../components/BodFormDrawer";
-import { orgChartKeys, orgChartQueries } from "../queries/org-chart.queries";
-import { deleteBodMember } from "../services/org-chart.service";
-import type { BodMember } from "../types/org-chart.type";
+import { HeadcountQuickDrawer } from "../components/HeadcountQuickDrawer";
+import { OrgChartTreeCard } from "../components/OrgChartTreeCard";
+import { OrgUnitCardList } from "../components/OrgUnitCardList";
+import { OrgUnitFormDrawer } from "../components/OrgUnitFormDrawer";
+import { orgChartQueries, refreshOrgChart } from "../queries/org-chart.queries";
+import { deleteOrgUnit } from "../services/org-chart.service";
+import type { OrgChartNode, OrgUnitItem } from "../types/org-chart.type";
+import { flattenOrgNodes } from "../utils/org-chart.tree";
 
-/**
- * 6.1 Tổ chức & Org Chart. Sơ đồ + phòng ban + CEO đồng bộ từ HRM (chỉ xem);
- * chỉ danh sách BOD nhập/sửa/xoá tại đây. Dữ liệu hiện là MẪU (BE chưa có API).
- */
+type UnitDrawerState = { open: boolean; record: OrgUnitItem | null };
+type HeadcountDrawerState = { open: boolean; node: OrgChartNode | null };
+
+const nodeToUnitItem = (node: OrgChartNode): OrgUnitItem => ({
+  id: node.id,
+  code: node.code,
+  name: node.name,
+  nameEn: node.nameEn,
+  parentId: node.parentId,
+  parentCode: null,
+  parentName: null,
+  headcount: node.headcount,
+  displayOrder: node.displayOrder,
+  isActive: node.isActive,
+  createdAt: null,
+  updatedAt: null,
+});
+
+/** 6.1 Tổ chức & Org Chart — cây + CRUD đơn vị theo `OrgUnit.*`. */
 export const OrgChartView = () => {
   const t = useTranslations("orgChart");
+  const locale = useLocale();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const query = useQuery(orgChartQueries.detail());
-  const [drawer, setDrawer] = useState<{ open: boolean; record: BodMember | null }>({
+  const [q, setQ] = useQueryState(
+    "q",
+    parseAsString.withDefault("").withOptions({ history: "replace", clearOnDefault: true }),
+  );
+
+  const [unitDrawer, setUnitDrawer] = useState<UnitDrawerState>({ open: false, record: null });
+  const [headcountDrawer, setHeadcountDrawer] = useState<HeadcountDrawerState>({
     open: false,
-    record: null,
+    node: null,
   });
 
-  const data = query.data;
-  // shortcut: BE chưa có policy BOD — tạm gate theo User.Create/Update/Delete.
-  const canUpdate = can("User.Update");
-  const canDelete = can("User.Delete");
+  const canUpdate = can("OrgUnit.Update");
+  const canDelete = can("OrgUnit.Delete");
 
-  const requestDelete = (member: BodMember) =>
+  const treeQuery = useQuery({
+    ...orgChartQueries.tree({ includeInactive: false }),
+    enabled: can("OrgUnit.Read"),
+  });
+  const unitsQuery = useQuery({
+    ...orgChartQueries.units({ q: q || undefined }),
+    enabled: can("OrgUnit.Read"),
+  });
+
+  const tree = useMemo(() => treeQuery.data ?? [], [treeQuery.data]);
+  const units = useMemo(() => unitsQuery.data ?? [], [unitsQuery.data]);
+  const unitIdsWithChildren = useMemo(() => {
+    const ids = new Set<number>();
+    for (const node of flattenOrgNodes(tree)) {
+      if (node.children.length > 0) ids.add(node.id);
+    }
+    return ids;
+  }, [tree]);
+
+  const openCreate = () => setUnitDrawer({ open: true, record: null });
+  const openEditUnit = (record: OrgUnitItem) => setUnitDrawer({ open: true, record });
+  const openEditNode = (node: OrgChartNode) => openEditUnit(nodeToUnitItem(node));
+
+  const requestDelete = (record: OrgUnitItem) => {
     confirmDestructive({
-      title: t("deleteTitle", { name: member.fullName }),
+      title: t("deleteTitle", { name: record.name }),
       description: t("deleteDescription"),
       onConfirm: async () => {
-        const res = await deleteBodMember(member.id);
+        const res = await deleteOrgUnit(record.id);
         if (handleApiResponse(res, { successMessage: t("deletedSuccess") })) {
-          await queryClient.invalidateQueries({ queryKey: orgChartKeys.all });
+          await refreshOrgChart(queryClient);
         }
       },
     });
+  };
 
   const createButton = (
-    <Can policy="User.Create">
-      <AppButton
-        leftIcon={<Plus className="size-4" />}
-        onClick={() => setDrawer({ open: true, record: null })}
-      >
+    <Can policy="OrgUnit.Create">
+      <AppButton leftIcon={<Plus className="size-4" />} onClick={openCreate}>
         {t("createButton")}
       </AppButton>
     </Can>
   );
 
-  return (
-    <SettingsSectionPage subtitle={t("subtitle")}>
-      {query.isLoading && <PageLoading variant="table" />}
-      {!query.isLoading && Boolean(query.error) && (
-        <ErrorState error={query.error} onRetry={() => void query.refetch()} />
-      )}
-      {Boolean(data) && (
-        <div className="space-y-5">
-          <HrOrgChartCard departments={data!.departments} />
+  const loading = treeQuery.isLoading || unitsQuery.isLoading;
+  const error = treeQuery.error ?? unitsQuery.error;
 
-          <SectionCard
-            mock
-            titleIcon={UserCog}
-            title={t("bodTitle")}
-            subtitle={t("bodSubtitle")}
-            headerRight={createButton}
-          >
-            {data!.board.length === 0 ? (
-              <p className="text-muted-foreground py-6 text-center text-sm">{t("emptyBod")}</p>
-            ) : (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {data!.board.map((member) => (
-                  <div
-                    key={member.id}
-                    className="border-border bg-card flex flex-col gap-2 rounded-2xl border p-5 shadow-2xs"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="text-foreground text-base leading-snug font-bold">
-                          {member.fullName}
-                        </h3>
-                        <p className="text-muted-foreground text-xs">{member.position}</p>
-                      </div>
-                      <RowActionsMenu
-                        readOnly={!canUpdate}
-                        onEdit={() => setDrawer({ open: true, record: member })}
-                        onDelete={canDelete ? () => requestDelete(member) : undefined}
-                      />
-                    </div>
-                    {Boolean(member.notes) && (
-                      <TruncatedText
-                        text={member.notes!}
-                        lines={2}
-                        className="text-muted-foreground border-border mt-auto border-t pt-3 text-xs"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+  return (
+    <SettingsSectionPage actions={createButton}>
+      {loading && <PageLoading variant="table" />}
+      {Boolean(error) && !loading && (
+        <ErrorState
+          error={error}
+          onRetry={() => {
+            void treeQuery.refetch();
+            void unitsQuery.refetch();
+          }}
+        />
+      )}
+      {!loading && !error && (
+        <div className="space-y-5">
+          <OrgChartTreeCard
+            roots={tree}
+            canUpdate={canUpdate}
+            onEditUnit={openEditNode}
+            onEditHeadcount={(node) => setHeadcountDrawer({ open: true, node })}
+          />
+
+          <SectionCard titleIcon={Network} title={t("unitsTitle")} headerRight={createButton}>
+            <DataListView
+              loading={unitsQuery.isFetching && units.length === 0}
+              error={unitsQuery.error}
+              isEmpty={units.length === 0}
+              onRetry={() => void unitsQuery.refetch()}
+              loadingFallback={<TableSkeleton rows={4} />}
+              emptyAction={createButton}
+              toolbar={
+                <FilterToolbar
+                  searchValue={q}
+                  searchPlaceholder={t("searchPlaceholder")}
+                  onSearchChange={(next) => void setQ(next)}
+                />
+              }
+            >
+              <OrgUnitCardList
+                items={units}
+                canUpdate={canUpdate}
+                canDelete={canDelete}
+                unitIdsWithChildren={unitIdsWithChildren}
+                onOpenDetail={openEditUnit}
+                onDelete={requestDelete}
+              />
+            </DataListView>
           </SectionCard>
         </div>
       )}
 
-      <BodFormDrawer
-        open={drawer.open}
-        onOpenChange={(open) => setDrawer((prev) => ({ ...prev, open }))}
-        record={drawer.record}
+      <OrgUnitFormDrawer
+        open={unitDrawer.open}
+        onOpenChange={(open) => setUnitDrawer((prev) => ({ ...prev, open }))}
+        record={unitDrawer.record}
+        tree={tree}
+        locale={locale}
+      />
+      <HeadcountQuickDrawer
+        open={headcountDrawer.open}
+        onOpenChange={(open) => setHeadcountDrawer((prev) => ({ ...prev, open }))}
+        node={headcountDrawer.node}
+        locale={locale}
       />
     </SettingsSectionPage>
   );

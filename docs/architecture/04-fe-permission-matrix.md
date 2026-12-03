@@ -137,6 +137,19 @@ Tick sẵn khi sửa: map `rolePolicies[].code` ↔ `GET /roles/policy[].code` r
 
 `SUPERADMINISTRATOR`: badge **Toàn quyền**, chi tiết chỉ đọc (hiện `rolePolicies` + mô tả; mô tả rỗng → `—`), ẩn Lưu / Khoá / Xoá. `PATCH` BE trả `403`. User khác gọi `GET` có thể `404` → ErrorState riêng + về list.
 
+## Sơ đồ tổ chức — `/org-chart`
+
+| Thao tác trên giao diện          | API                                                    | Policy           | Khi thiếu quyền                   |
+| -------------------------------- | ------------------------------------------------------ | ---------------- | --------------------------------- |
+| Xem cây + danh sách đơn vị       | `GET /api/v1/org-chart?includeInactive=true`, `/units` | `OrgUnit.Read`   | ẩn menu/tab Tổ chức               |
+| Mở drawer sửa                    | `GET /api/v1/org-chart/units/{id}`                     | `OrgUnit.Read`   | dùng dữ liệu list/tree            |
+| **Thêm đơn vị**                  | `POST /api/v1/org-chart/units`                         | `OrgUnit.Create` | ẩn nút Thêm                       |
+| **Lưu đơn vị**                   | `PUT /api/v1/org-chart/units/{id}`                     | `OrgUnit.Update` | form chỉ xem; ẩn Lưu              |
+| **Sửa nhanh headcount** trên thẻ | `PATCH /api/v1/org-chart/units/{id}/headcount`         | `OrgUnit.Update` | ẩn thao tác sửa nhanh             |
+| **Xoá**                          | `DELETE /api/v1/org-chart/units/{id}`                  | `OrgUnit.Delete` | ẩn mục Xoá; ẩn nếu còn đơn vị con |
+
+Cross-module: khối **Sơ đồ tổ chức** trên `/overview/hr` cũng gọi `GET /api/v1/org-chart?includeInactive=false` với `OrgUnit.Read` (read-only). Thiếu quyền → **ẩn khối**, không 403 cả trang Nhân sự. Donut “Cơ cấu theo phòng ban” vẫn mock HR (`/api/mock/overview/hr`).
+
 ## Tài khoản — `/users`
 
 | Thao tác                           | API                                        | Policy                           | Khi thiếu quyền                                                    |
@@ -163,9 +176,10 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 ## Tổng quan — `/`
 
-| Thao tác                    | API                                               | Policy                    |
-| --------------------------- | ------------------------------------------------- | ------------------------- |
-| Toàn bộ dashboard điều hành | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead` |
+| Thao tác                          | API                                               | Policy                                           |
+| --------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
+| Toàn bộ dashboard điều hành       | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead`                        |
+| Sơ đồ tổ chức trên `/overview/hr` | `GET /api/v1/org-chart?includeInactive=false`     | `OrgUnit.Read` (cross-module; ẩn khối nếu thiếu) |
 
 ## Điều hướng khi thiếu `ReadAll`
 
