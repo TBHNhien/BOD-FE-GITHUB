@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { DonutChart, SectionCard } from "@/shared/components";
@@ -55,7 +55,7 @@ export const HrDonutCard = ({
   const colorOf = (index: number) => palette[index % palette.length];
 
   return (
-    <SectionCard mock title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
+    <SectionCard title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
       <div className="flex items-center gap-4">
         <div className="w-1/2 max-w-44 min-w-24 shrink">
           <DonutChart

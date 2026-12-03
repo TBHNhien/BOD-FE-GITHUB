@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -13,14 +13,14 @@ interface PairProps {
   label: string;
   previous: number;
   current: number;
-  deltaPercent: number;
+  deltaPercent: number | null;
   /** Giảm là tốt (nghỉ việc). */
   lowerIsBetter?: boolean;
   max: number;
 }
 
 const Pair = ({ label, previous, current, deltaPercent, lowerIsBetter, max }: PairProps) => {
-  const good = lowerIsBetter ? deltaPercent <= 0 : deltaPercent >= 0;
+  const good = deltaPercent === null || (lowerIsBetter ? deltaPercent <= 0 : deltaPercent >= 0);
   return (
     <div className="flex flex-1 flex-col items-center gap-2">
       <span
@@ -29,7 +29,7 @@ const Pair = ({ label, previous, current, deltaPercent, lowerIsBetter, max }: Pa
           good ? "bg-success-soft text-success" : "bg-destructive/10 text-destructive",
         )}
       >
-        {formatSignedPercent(deltaPercent)}
+        {deltaPercent === null ? "—" : formatSignedPercent(deltaPercent)}
       </span>
       {/* Cung tròn có mũi tên từ cột kỳ trước sang cột kỳ này. */}
       <svg viewBox="0 0 80 18" aria-hidden className="text-muted-foreground -mb-1 h-4 w-20">
@@ -63,7 +63,7 @@ const Pair = ({ label, previous, current, deltaPercent, lowerIsBetter, max }: Pa
   );
 };
 
-/** MOCK: so sánh tuyển mới / nghỉ việc giữa kỳ trước và kỳ này (BE chưa có module nhân sự). */
+/** So sánh tuyển mới / nghỉ việc giữa kỳ trước và kỳ này (BE `hr-overview`). */
 export const HrHiresLeaversCard = ({
   data,
   period,
@@ -76,6 +76,7 @@ export const HrHiresLeaversCard = ({
 }) => {
   const t = useTranslations("overview.hr.hiresLeavers");
   const max = Math.max(
+    1,
     data.hiresPrevious,
     data.hiresCurrent,
     data.leaversPrevious,
@@ -83,7 +84,7 @@ export const HrHiresLeaversCard = ({
   );
 
   return (
-    <SectionCard mock stretch titleIcon={UserPlus} title={t("title")} className={className}>
+    <SectionCard stretch titleIcon={UserPlus} title={t("title")} className={className}>
       <div className="flex gap-4">
         <Pair
           label={t("hires")}

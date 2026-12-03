@@ -1,12 +1,10 @@
-import type { BlockDataStatus } from "./dashboard.type";
+﻿import type { BlockDataStatus } from "./dashboard.type";
 
-/** Màn 1.4 — BE chưa có module nhân sự: toàn bộ kiểu dưới đây là hợp đồng đề xuất, đang do mock BFF trả. */
+/** Màn 1.2 — quân số, tuyển/nghỉ, phòng ban, thâm niên lấy từ BE (`hr-overview`); điểm nhấn và chi phí lấy từ Nhập số liệu. */
 
-export type HrDeptCode = "KD" | "SP" | "CN" | "TK" | "VH" | "TC";
 export type HrTenureCode = "over2" | "from1to2" | "under1";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
-export type HrKpiKey =
-  "headcount" | "hires" | "leavers" | "attritionRate" | "coreStaff" | "productivity";
+export type HrKpiKey = "headcount" | "hires" | "leavers" | "attritionRate" | "productivity";
 export type HrDeltaUnit = "count" | "percent" | "points" | "none";
 
 export interface HrCostRatioItem {
@@ -19,12 +17,15 @@ export interface HrKpi {
   key: HrKpiKey;
   /** Số thô: người / % / VND. */
   value: number;
-  delta: number;
+  /** 
+ull khi kỳ trước chưa có số để so. */
+  delta: number | null;
   deltaUnit: HrDeltaUnit;
 }
 
 export interface HrDepartment {
-  code: HrDeptCode;
+  code: string;
+  name: string;
   headcount: number;
   delta: number;
 }
@@ -46,10 +47,10 @@ export interface HrMonthlyPoint {
 export interface HrHiresLeavers {
   hiresPrevious: number;
   hiresCurrent: number;
-  hiresDeltaPercent: number;
+  hiresDeltaPercent: number | null;
   leaversPrevious: number;
   leaversCurrent: number;
-  leaversDeltaPercent: number;
+  leaversDeltaPercent: number | null;
 }
 
 /** Các chỉ số nhân sự nổi bật; số chưa nhập là `null`. */
@@ -81,6 +82,8 @@ export interface HrPersonnelCostSummary {
 }
 
 export interface HrDashboardData {
+  /** alse khi BE chưa có nhân sự nào được đồng bộ. */
+  hasData: boolean;
   hiresLeavers: HrHiresLeavers;
   highlights: HrHighlights;
   personnelCost: HrPersonnelCostSummary;

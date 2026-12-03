@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowDownRight,
@@ -29,19 +29,23 @@ const signedDecimal = (value: number): string =>
 
 interface HrOverviewCardProps {
   data: HrDashboardData;
+  /** Doanh thu kỳ (VND) để tính hiệu suất = doanh thu / quân số. */
+  revenueVnd: number;
   className?: string;
 }
 
-/** MOCK: tái sử dụng dữ liệu màn 1.2 (`hrQueries.detail`) cho nhóm phụ "2 · Nhân sự" trên màn 1.1. */
-export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
+/** Tái sử dụng dữ liệu màn 1.2 (`hrQueries.detail`, số thật từ BE) cho nhóm phụ "2 · Nhân sự" trên màn 1.1. */
+export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardProps) => {
   const t = useTranslations("overview.executive.hrSummary");
 
   const headcount = findHrKpi(data.kpis, "headcount");
   const hires = findHrKpi(data.kpis, "hires");
   const leavers = findHrKpi(data.kpis, "leavers");
   const attrition = findHrKpi(data.kpis, "attritionRate");
-  const coreStaff = findHrKpi(data.kpis, "coreStaff");
-  const productivity = findHrKpi(data.kpis, "productivity");
+  const productivityVnd =
+    headcount && headcount.value > 0 && revenueVnd > 0
+      ? Math.round(revenueVnd / headcount.value)
+      : null;
 
   const stats = [
     {
@@ -50,8 +54,8 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
       iconTone: "text-chart-4",
       label: t("headcount"),
       value: formatNumber(headcount?.value ?? 0),
-      delta: headcount?.delta ?? 0,
-      deltaText: formatSignedPercent(headcount?.delta ?? 0),
+      delta: headcount?.delta ?? null,
+      deltaText: headcount?.delta == null ? "—" : formatSignedPercent(headcount.delta),
       lowerIsBetter: false,
     },
     {
@@ -60,8 +64,8 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
       iconTone: "text-success",
       label: t("hires"),
       value: formatNumber(hires?.value ?? 0),
-      delta: hires?.delta ?? 0,
-      deltaText: formatSignedPercent(hires?.delta ?? 0),
+      delta: hires?.delta ?? null,
+      deltaText: hires?.delta == null ? "—" : formatSignedPercent(hires.delta),
       lowerIsBetter: false,
     },
     {
@@ -70,8 +74,8 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
       iconTone: "text-warning",
       label: t("leavers"),
       value: formatNumber(leavers?.value ?? 0),
-      delta: leavers?.delta ?? 0,
-      deltaText: formatSignedPercent(leavers?.delta ?? 0),
+      delta: leavers?.delta ?? null,
+      deltaText: leavers?.delta == null ? "—" : formatSignedPercent(leavers.delta),
       lowerIsBetter: true,
     },
     {
@@ -80,20 +84,22 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
       iconTone: "text-primary",
       label: t("attritionRate"),
       value: `${formatDecimal(attrition?.value ?? 0)}%`,
-      delta: attrition?.delta ?? 0,
-      deltaText: `${signedDecimal(attrition?.delta ?? 0)} ${t("pointsUnit")}`,
+      delta: attrition?.delta ?? null,
+      deltaText:
+        attrition?.delta == null ? "—" : `${signedDecimal(attrition.delta)} ${t("pointsUnit")}`,
       lowerIsBetter: true,
     },
   ];
 
   return (
-    <SectionCard mock titleIcon={Users} title={t("headcountTitle")} className={className}>
+    <SectionCard titleIcon={Users} title={t("headcountTitle")} className={className}>
       <div className="@container">
         <div className="divide-border grid grid-cols-1 divide-y @min-[20rem]:grid-cols-2 @min-[20rem]:divide-y-0">
           {stats.map((item, idx) => {
             const Icon = item.icon;
-            const isGood = item.lowerIsBetter ? item.delta <= 0 : item.delta >= 0;
-            const TrendIcon = item.delta >= 0 ? ArrowUpRight : ArrowDownRight;
+            const isGood =
+              item.delta === null || (item.lowerIsBetter ? item.delta <= 0 : item.delta >= 0);
+            const TrendIcon = item.delta !== null && item.delta < 0 ? ArrowDownRight : ArrowUpRight;
             const isRightCol = idx % 2 === 1;
             const isBottomRow = idx >= 2;
             return (
@@ -134,15 +140,9 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
 
       <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs">
         <span className="text-muted-foreground">
-          {t("coreStaff")}:{" "}
-          <span className="text-foreground font-semibold tabular-nums">
-            {`${formatDecimal(coreStaff?.value ?? 0)}%`}
-          </span>
-        </span>
-        <span className="text-muted-foreground">
           {t("productivity")}:{" "}
           <span className="text-foreground font-semibold tabular-nums">
-            {formatVndCurrency(productivity?.value ?? 0)}
+            {productivityVnd !== null ? formatVndCurrency(productivityVnd) : "—"}
           </span>
         </span>
       </div>

@@ -182,6 +182,7 @@ export const BackendApiPaths = {
     PORTFOLIO: "/api/v1/dashboard/executive/portfolio",
     /** Số liệu nhập tay mà dashboard đọc (quyền `Dashboard.ExecutiveRead`). */
     MANUAL_ENTRIES: "/api/v1/dashboard/executive/manual-entries",
+    HR_OVERVIEW: "/api/v1/dashboard/executive/hr-overview",
   },
   PRODUCTS: {
     ROOT: "/api/products",

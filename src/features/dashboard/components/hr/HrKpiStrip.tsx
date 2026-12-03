@@ -9,7 +9,6 @@ import {
   UserMinus,
   UserPlus,
   Users,
-  UsersRound,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
@@ -35,7 +34,6 @@ const ICONS: Record<HrKpiKey, ComponentType<{ className?: string }>> = {
   hires: UserPlus,
   leavers: UserMinus,
   attritionRate: RefreshCw,
-  coreStaff: UsersRound,
   productivity: PeopleGrowthIcon,
 };
 
@@ -45,7 +43,6 @@ const ICON_COLORS: Record<HrKpiKey, string> = {
   hires: "text-success",
   leavers: "text-warning",
   attritionRate: "text-success",
-  coreStaff: "text-success",
   productivity: "text-success",
 };
 
@@ -59,34 +56,35 @@ interface HrKpiStripProps {
   kpis: HrDashboardData["kpis"];
 }
 
-/** 6 ô KPI một hàng (ảnh 4-TQ-ref); viền đứt vàng = dữ liệu mẫu (BE chưa có module nhân sự). */
+/** Hàng ô KPI nhân sự; số lấy từ BE, `delta` null (kỳ trước chưa có số) thì không hiện mũi tên. */
 export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
   const t = useTranslations("overview.hr");
 
   const formatValue = (kpi: HrKpi): string => {
-    if (kpi.key === "attritionRate" || kpi.key === "coreStaff") {
+    if (kpi.key === "attritionRate") {
       return `${formatDecimal(kpi.value)}%`;
     }
     if (kpi.key === "productivity") return formatVndCurrency(kpi.value);
     return formatNumber(kpi.value);
   };
 
-  const formatDelta = (kpi: HrKpi): string =>
+  const formatDelta = (kpi: HrKpi, delta: number): string =>
     kpi.deltaUnit === "points"
-      ? t("delta.pointsPercent", { value: signed(kpi.delta) })
-      : formatSignedPercent(kpi.delta);
+      ? t("delta.pointsPercent", { value: signed(delta) })
+      : formatSignedPercent(delta);
 
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
       {kpis.map((kpi) => {
         const Icon = ICONS[kpi.key];
-        const isGood = LOWER_IS_BETTER.includes(kpi.key) ? kpi.delta <= 0 : kpi.delta >= 0;
-        const TrendIcon = kpi.delta >= 0 ? ArrowUpRight : ArrowDownRight;
+        const delta = kpi.delta;
+        const isGood =
+          delta === null || (LOWER_IS_BETTER.includes(kpi.key) ? delta <= 0 : delta >= 0);
+        const TrendIcon = delta !== null && delta < 0 ? ArrowDownRight : ArrowUpRight;
         return (
           <article
             key={kpi.key}
-            data-mock
-            className="border-warning/90 bg-warning-soft/25 flex flex-col items-start rounded-2xl border border-dashed p-3 shadow-2xs"
+            className="border-border bg-card flex flex-col items-start rounded-2xl border p-3 shadow-2xs"
           >
             <div className="flex w-full items-start gap-2">
               <span
@@ -104,7 +102,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
             <p className="text-foreground mt-2 text-2xl leading-tight font-bold tracking-tight tabular-nums">
               {formatValue(kpi)}
             </p>
-            {kpi.deltaUnit !== "none" && (
+            {kpi.deltaUnit !== "none" && delta !== null && (
               <p
                 className={cn(
                   "mt-1 inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
@@ -112,7 +110,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
                 )}
               >
                 <TrendIcon className="size-3.5 shrink-0" />
-                {formatDelta(kpi)}
+                {formatDelta(kpi, delta)}
               </p>
             )}
           </article>

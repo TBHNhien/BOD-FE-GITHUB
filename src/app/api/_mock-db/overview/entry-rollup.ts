@@ -1198,10 +1198,10 @@ export const buildExecutiveFromEntry = (
 export const buildHrFromEntry = (
   state: DataEntryState,
   params: RollupPeriodParams,
-  seed: HrDashboardData,
+  seed: Omit<HrDashboardData, "highlights" | "personnelCost">,
 ): HrDashboardData => {
   const resolved = resolvePeriod(params);
-  const { highlights, personnelCost } = rollupHr(state, resolved, seed.highlights.hiresActual);
+  const { highlights, personnelCost } = rollupHr(state, resolved, seed.hiresLeavers.hiresCurrent);
 
   return {
     ...seed,

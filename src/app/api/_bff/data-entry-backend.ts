@@ -76,7 +76,7 @@ type BackendResult<T> =
 export type DataEntryAccess =
   { kind: "error"; response: NextResponse } | { kind: "backend"; state: DataEntryState };
 
-const callBackend = async <T>(
+export const callBackend = async <T>(
   request: Request,
   backendPath: string,
   method: BackendMethod = "GET",
