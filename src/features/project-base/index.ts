@@ -5,3 +5,8 @@ export type {
   PbPortfolioProject,
   PbProjectDetail,
 } from "./types/project-base.type";
+export type {
+  ProjectDashboardData,
+  ProjectDashboardFeaturedProject,
+  ProjectDashboardFilter,
+} from "./types/project-dashboard.type";

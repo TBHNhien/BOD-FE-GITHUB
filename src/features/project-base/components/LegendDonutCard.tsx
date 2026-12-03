@@ -26,6 +26,7 @@ interface LegendDonutCardProps {
   center: ReactNode;
   ariaLabel: string;
   className?: string;
+  mock?: boolean;
 }
 
 /** Vòng + chú giải bên phải (xếp dọc khi card hẹp nhờ container query). Dùng cho mọi biểu đồ cơ cấu của Project Base. */
@@ -36,6 +37,7 @@ export const LegendDonutCard = ({
   center,
   ariaLabel,
   className,
+  mock = false,
 }: LegendDonutCardProps) => {
   const colored = rows.map((row, i) => ({
     ...row,
@@ -43,7 +45,7 @@ export const LegendDonutCard = ({
   }));
 
   return (
-    <SectionCard mock title={title} titleIcon={titleIcon} className={className}>
+    <SectionCard mock={mock} title={title} titleIcon={titleIcon} className={className}>
       <div className="@container">
         <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
           <div className="w-2/5 max-w-40 min-w-28 shrink">

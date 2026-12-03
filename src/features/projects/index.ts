@@ -1,6 +1,7 @@
 export { ProjectListView } from "./views/ProjectListView";
 export { ProjectCreateView } from "./views/ProjectCreateView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
+export { projectQueries, projectKeys } from "./queries/project.queries";
 export type {
   ProjectContractStatus,
   ProjectLifecycleStatus,

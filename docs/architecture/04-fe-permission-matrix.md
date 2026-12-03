@@ -23,6 +23,15 @@ Mã policy dạng `Module.Action`, so khớp nguyên văn, **các quyền độc
 
 Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu), hoặc **đổi giao diện** cho đúng vai trò (menu "…" hiện _Xem chi tiết_ thay cho _Chỉnh sửa_, form chuyển chỉ xem, bộ lọc/danh mục không có quyền đọc thì ẩn). Không để người dùng bấm vào rồi mới nhận 403.
 
+## Danh mục dự án — `/project-base/portfolio`
+
+| Thao tác trên giao diện              | API                                         | Policy            | Khi thiếu quyền                      |
+| ------------------------------------ | ------------------------------------------- | ----------------- | ------------------------------------ |
+| Toàn màn KPI / biểu đồ / thẻ nổi bật | `GET /api/projects/dashboard`               | `Project.ReadAll` | ẩn menu Dự án, trang báo thiếu quyền |
+| Bộ lọc lĩnh vực / KH / PM            | `GET /api/projects/lookups`                 | `Project.ReadAll` | ẩn options (chỉ còn “Tất cả”)        |
+| Đổi tab nổi bật                      | `GET /api/projects/dashboard?featuredTab=…` | `Project.ReadAll` | —                                    |
+| Bấm thẻ → chi tiết CRUD              | `GET /api/projects/{id}`                    | `Project.Read`    | trang chi tiết báo thiếu quyền       |
+
 ## Dự án — `/projects`
 
 | Thao tác trên giao diện                        | API                                                                              | Policy                                     | Khi thiếu quyền                                                |

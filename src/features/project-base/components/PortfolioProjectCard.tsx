@@ -8,96 +8,139 @@ import {
   ChartColumnIncreasing,
   CheckCircle2,
   ChevronRight,
+  CircleHelp,
   Clock,
   Coins,
   Layers,
-  Sprout,
+  PauseCircle,
   Target,
-  Waves,
+  XCircle,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/projects";
 import { ProgressBar, StatusBadge, TruncatedText, type StatusTone } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal } from "@/shared/utils/format.utils";
-import type { PbPortfolioProject, PbSector, PbStatus } from "../types/project-base.type";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
+import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
 
-const SECTOR_ICON: Record<PbSector, LucideIcon> = {
-  digital: Layers,
-  aiot: Waves,
-  infra: Building2,
-  agri: Sprout,
-  other: Layers,
+const LIFECYCLE_TONE: Record<ProjectLifecycleStatus, StatusTone> = {
+  PLANNED: "neutral",
+  IN_PROGRESS: "success",
+  ON_HOLD: "warning",
+  ACCEPTED: "info",
+  CANCELLED: "danger",
 };
 
-const STATUS_TONE: Record<PbStatus, StatusTone> = {
-  inProgress: "success",
-  completed: "info",
-  delayed: "danger",
+const LIFECYCLE_ICON: Record<ProjectLifecycleStatus, LucideIcon> = {
+  PLANNED: Clock,
+  IN_PROGRESS: Clock,
+  ON_HOLD: PauseCircle,
+  ACCEPTED: CheckCircle2,
+  CANCELLED: XCircle,
 };
 
-const STATUS_ICON: Record<PbStatus, LucideIcon> = {
-  inProgress: Clock,
-  completed: CheckCircle2,
-  delayed: AlertTriangle,
+const SCHEDULE_TONE: Record<ProjectScheduleStatus, "success" | "warning" | "danger" | "neutral"> = {
+  ON_TRACK: "success",
+  AT_RISK: "warning",
+  DELAYED: "danger",
+  NOT_ASSESSED: "neutral",
 };
 
-export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject }) => {
+const SCHEDULE_ICON: Record<ProjectScheduleStatus, LucideIcon> = {
+  ON_TRACK: CheckCircle2,
+  AT_RISK: AlertTriangle,
+  DELAYED: AlertTriangle,
+  NOT_ASSESSED: CircleHelp,
+};
+
+const formatDateRange = (
+  start: string | null,
+  plannedEnd: string | null,
+  actualEnd: string | null,
+): string => {
+  const end = actualEnd ?? plannedEnd;
+  if (!start && !end) return "—";
+  if (!start) return end ?? "—";
+  if (!end) return start;
+  return `${start} – ${end}`;
+};
+
+export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFeaturedProject }) => {
+  const tProjects = useTranslations("projects");
   const t = useTranslations("projectBase");
-  const SectorIcon = SECTOR_ICON[project.sector];
-  const StatusIcon = STATUS_ICON[project.status];
-  const delayed = project.status === "delayed";
-  const barTone = delayed ? "warning" : "success";
+  const StatusIcon = LIFECYCLE_ICON[project.status];
+  const ScheduleIcon = SCHEDULE_ICON[project.scheduleStatus];
+  const delayed = project.scheduleStatus === "DELAYED";
+  const atRisk = project.scheduleStatus === "AT_RISK";
+  const barTone = delayed || atRisk ? "warning" : "success";
+  const industryLabel =
+    project.primaryIndustryName ?? project.industries[0]?.name ?? t("portfolio.list.noIndustry");
 
   const metrics = [
-    { icon: Layers, value: project.contractValue, label: t("portfolio.list.contract") },
-    { icon: ChartColumnIncreasing, value: project.revenue, label: t("portfolio.list.revenue") },
-    { icon: Coins, value: project.cost, label: t("portfolio.list.cost") },
+    {
+      icon: Layers,
+      value: project.contractValue,
+      label: t("portfolio.list.contract"),
+    },
+    {
+      icon: ChartColumnIncreasing,
+      value: project.recognizedRevenue,
+      label: t("portfolio.list.revenue"),
+    },
+    { icon: Coins, value: project.totalCost, label: t("portfolio.list.cost") },
     { icon: Target, value: project.profit, label: t("portfolio.list.profit") },
   ];
 
   return (
     <Link
-      href={PATHS.PROJECT_BASE.DETAIL(project.id)}
-      data-mock
-      className="hover:border-primary/40 border-warning/90 bg-warning-soft/25 focus-visible:ring-ring/50 @container block rounded-2xl border border-dashed p-4 shadow-2xs transition outline-none focus-visible:ring-2"
+      href={PATHS.PROJECTS.DETAIL(project.id)}
+      className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container block rounded-2xl border p-5 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
-        <span className="bg-brand-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
-          <SectorIcon aria-hidden className="size-5" />
-        </span>
+        <Layers aria-hidden className="text-primary mt-0.5 size-5 shrink-0" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-foreground text-sm font-bold tabular-nums">{project.code}</p>
-            <StatusBadge tone={STATUS_TONE[project.status]}>
+            <p className="text-foreground font-mono text-sm font-bold tabular-nums">
+              {project.code}
+            </p>
+            <StatusBadge tone={LIFECYCLE_TONE[project.status]}>
               <StatusIcon aria-hidden className="size-3" />
-              {t(`status.${project.status}`)}
+              {tProjects(`status.${project.status}`)}
             </StatusBadge>
           </div>
-          <TruncatedText text={project.name} lines={1} className="text-foreground text-sm" />
+          <TruncatedText
+            text={project.name}
+            lines={1}
+            className="text-foreground text-sm font-bold"
+          />
           <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
             <span className="inline-flex items-center gap-1">
               <Building2 aria-hidden className="size-3.5" />
-              {project.client}
+              {project.customerName ?? t("portfolio.list.noCustomer")}
             </span>
             <span className="inline-flex items-center gap-1 tabular-nums">
               <CalendarDays aria-hidden className="size-3.5" />
-              {project.start} – {project.end}
+              {formatDateRange(project.startDate, project.plannedEndDate, project.actualEndDate)}
+            </span>
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <Layers aria-hidden className="size-3.5 shrink-0" />
+              <TruncatedText text={industryLabel} lines={1} />
             </span>
           </p>
         </div>
       </div>
 
       <div className="mt-3 flex items-center gap-3">
-        <ProgressBar value={project.progress} tone={barTone} ariaLabel={project.name} />
+        <ProgressBar value={project.progressPercent} tone={barTone} ariaLabel={project.name} />
         <span
           className={cn(
             "shrink-0 text-sm font-bold tabular-nums",
-            delayed ? "text-warning" : "text-success",
+            delayed || atRisk ? "text-warning" : "text-success",
           )}
         >
-          {project.progress}%
+          {project.progressPercent}%
         </span>
         <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
       </div>
@@ -108,7 +151,7 @@ export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject 
             <div key={metric.label} className="min-w-0 text-center">
               <metric.icon aria-hidden className="text-primary mx-auto size-4" />
               <dd className="text-foreground mt-0.5 text-sm font-bold whitespace-nowrap tabular-nums">
-                {formatDecimal(metric.value)} {t("unit")}
+                {formatVndCurrency(metric.value)}
               </dd>
               <dt className="text-muted-foreground text-xs leading-tight">{metric.label}</dt>
             </div>
@@ -117,15 +160,14 @@ export const PortfolioProjectCard = ({ project }: { project: PbPortfolioProject 
         <p
           className={cn(
             "flex shrink-0 flex-col items-center text-xs font-semibold",
-            project.health === "atRisk" ? "text-warning" : "text-success",
+            SCHEDULE_TONE[project.scheduleStatus] === "danger" && "text-destructive",
+            SCHEDULE_TONE[project.scheduleStatus] === "warning" && "text-warning",
+            SCHEDULE_TONE[project.scheduleStatus] === "success" && "text-success",
+            SCHEDULE_TONE[project.scheduleStatus] === "neutral" && "text-muted-foreground",
           )}
         >
-          {project.health === "atRisk" ? (
-            <AlertTriangle aria-hidden className="size-4" />
-          ) : (
-            <CheckCircle2 aria-hidden className="size-4" />
-          )}
-          {t(`health.${project.health}`)}
+          <ScheduleIcon aria-hidden className="size-4" />
+          {tProjects(`schedule.${project.scheduleStatus}`)}
         </p>
       </div>
     </Link>

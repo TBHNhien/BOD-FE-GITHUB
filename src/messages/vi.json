@@ -1785,6 +1785,7 @@
       "filters": {
         "time": "Thời gian",
         "year": "Năm 2026",
+        "yearOption": "Năm {year}",
         "sector": "Lĩnh vực",
         "client": "Khách hàng",
         "pm": "PM phụ trách",
@@ -1795,7 +1796,7 @@
         "inProgress": "Đang triển khai",
         "completed": "Hoàn thành",
         "delayed": "Chậm tiến độ",
-        "avgMargin": "Lợi nhuận TB"
+        "avgMargin": "Lợi nhuận TB (%)"
       },
       "sectorCard": {
         "title": "Cơ cấu dự án theo lĩnh vực",
@@ -1836,7 +1837,9 @@
         "contract": "Giá trị HĐ",
         "revenue": "Doanh thu",
         "cost": "Chi phí",
-        "profit": "Lợi nhuận"
+        "profit": "Lợi nhuận",
+        "noCustomer": "Chưa gắn khách hàng",
+        "noIndustry": "Chưa phân loại"
       }
     },
     "detail": {
