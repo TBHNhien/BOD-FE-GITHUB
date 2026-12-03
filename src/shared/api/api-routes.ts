@@ -100,6 +100,12 @@ export const ApiRouters = {
     SUBSCRIPTION_DETAIL: (id: string | number) => `/api/mock/data-entry/subscriptions/${id}`,
     SAAS_COSTS_MONTH: (month: string) => `/api/mock/data-entry/saas-costs/${month}`,
   },
+  ORG_CHART: {
+    ROOT: "/api/org-chart",
+    UNITS: "/api/org-chart/units",
+    UNIT_DETAIL: (id: string | number) => `/api/org-chart/units/${id}`,
+    UNIT_HEADCOUNT: (id: string | number) => `/api/org-chart/units/${id}/headcount`,
+  },
   /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
     ORG_CHART: "/api/mock/settings/org-chart",
@@ -257,6 +263,12 @@ export const BackendApiPaths = {
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
     PRODUCTS: (id: string | number) => `/api/projects/${id}/products`,
     PARTNERS: (id: string | number) => `/api/projects/${id}/partners`,
+  },
+  ORG_CHART: {
+    ROOT: "/api/v1/org-chart",
+    UNITS: "/api/v1/org-chart/units",
+    UNIT_DETAIL: (id: string | number) => `/api/v1/org-chart/units/${id}`,
+    UNIT_HEADCOUNT: (id: string | number) => `/api/v1/org-chart/units/${id}/headcount`,
   },
   ROLES: {
     ROOT: "/roles",

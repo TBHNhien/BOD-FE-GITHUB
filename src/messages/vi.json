@@ -2400,28 +2400,61 @@
     }
   },
   "orgChart": {
-    "subtitle": "Sơ đồ tổ chức đồng bộ từ HRM (chỉ xem). Chỉ danh sách Hội đồng quản trị (BOD) chỉnh sửa tại đây.",
-    "bodTitle": "Hội đồng quản trị (BOD)",
-    "bodSubtitle": "Thành viên BOD nhập thủ công — phòng ban, CEO và nhân sự lấy từ HRM.",
-    "createButton": "Thêm thành viên",
-    "createTitle": "Thêm thành viên BOD",
-    "createDescription": "Thành viên mới hiện ngay trong danh sách BOD.",
-    "editTitle": "Chỉnh sửa thành viên BOD",
+    "treeTitle": "Sơ đồ tổ chức",
+    "unitsTitle": "Danh sách đơn vị",
+    "createButton": "Thêm đơn vị",
+    "createTitle": "Thêm đơn vị / phòng ban",
+    "createDescription": "Đơn vị mới hiện ngay trên sơ đồ và danh sách.",
+    "editTitle": "Chỉnh sửa đơn vị",
+    "headcountTitle": "Cập nhật nhân sự",
+    "searchPlaceholder": "Tìm theo mã hoặc tên đơn vị...",
+    "emptyTree": "Chưa có dữ liệu sơ đồ tổ chức.",
+    "emptyDepartments": "Chưa có phòng ban dưới CEO.",
+    "createdSuccess": "Đã tạo đơn vị tổ chức.",
+    "updatedSuccess": "Đã cập nhật đơn vị tổ chức.",
+    "deletedSuccess": "Đã xoá đơn vị tổ chức.",
+    "headcountUpdatedSuccess": "Đã cập nhật số lượng nhân sự.",
+    "deleteTitle": "Xoá đơn vị “{name}”?",
+    "deleteDescription": "Đơn vị sẽ bị xoá mềm khỏi sơ đồ. Không xoá được nếu còn đơn vị con.",
     "fields": {
-      "fullName": "Họ và tên",
-      "position": "Chức danh",
-      "notes": "Ghi chú"
+      "code": "Mã đơn vị",
+      "name": "Tên đơn vị",
+      "nameEn": "Tên tiếng Anh",
+      "parentId": "Đơn vị cha",
+      "parentRoot": "Không có (node gốc)",
+      "headcount": "Số nhân sự (node)",
+      "displayOrder": "Thứ tự hiển thị",
+      "isActive": "Đang hoạt động"
     },
     "placeholders": {
-      "fullName": "VD: Nguyễn Văn A",
-      "position": "VD: Thành viên HĐQT"
+      "code": "Để trống để hệ thống tự tạo",
+      "name": "VD: Phòng Marketing",
+      "nameEn": "VD: Marketing Department",
+      "parentId": "Chọn đơn vị cha"
     },
-    "emptyBod": "Chưa có thành viên BOD.",
-    "createdSuccess": "Đã thêm thành viên BOD.",
-    "updatedSuccess": "Đã cập nhật thành viên BOD.",
-    "deletedSuccess": "Đã xoá thành viên BOD.",
-    "deleteTitle": "Xoá thành viên “{name}”?",
-    "deleteDescription": "Thành viên sẽ bị gỡ khỏi danh sách BOD. Thao tác không thể hoàn tác."
+    "hints": {
+      "code": "Tối đa 50 ký tự, không khoảng trắng. Để trống để BE tự sinh từ tên.",
+      "isActive": "Tắt để ẩn đơn vị khỏi sơ đồ xem (vẫn hiện trong cấu hình).",
+      "headcountQuick": "Nhập số nhân sự trực tiếp của đơn vị này. Tổng cây hiện tại: {subtree}."
+    },
+    "status": {
+      "active": "Đang hoạt động",
+      "inactive": "Tạm ẩn"
+    },
+    "list": {
+      "headcount": "Nhân sự",
+      "parent": "Trực thuộc: {name}",
+      "rootUnit": "Đơn vị gốc"
+    },
+    "actions": {
+      "edit": "Sửa",
+      "editHeadcount": "Sửa nhanh nhân sự"
+    },
+    "zoom": {
+      "in": "Phóng to",
+      "out": "Thu nhỏ",
+      "fit": "Vừa khung hình"
+    }
   },
   "approvalWorkflows": {
     "subtitle": "Quy trình xử lý hồ sơ khách hàng: Tiếp nhận đề xuất → Soạn tài liệu → Báo giá → Hợp đồng → Triển khai (dữ liệu mẫu).",

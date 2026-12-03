@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChartPie } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
+import { orgChartQueries } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   DashboardSkeleton,
@@ -62,6 +63,11 @@ export const HrView = () => {
         : { year: params.year },
     ),
     enabled: canReadExpense,
+  });
+  const canReadOrg = can("OrgUnit.Read");
+  const orgTreeQuery = useQuery({
+    ...orgChartQueries.tree({ includeInactive: false }),
+    enabled: canReadOrg,
   });
   const overviewQuery = useQuery(dashboardQueries.overview(filterParams));
   const extraQuery = useQuery(executiveExtraQuery(filterParams));
@@ -210,8 +216,14 @@ export const HrView = () => {
             )}
           </div>
 
-          {/* Khối phụ: Cơ cấu tổ chức (Org Chart) */}
-          <HrOrgChartCard departments={data!.departments} />
+          {canReadOrg ? (
+            <HrOrgChartCard
+              roots={orgTreeQuery.data}
+              isLoading={orgTreeQuery.isPending}
+              error={orgTreeQuery.error}
+              onRetry={() => void orgTreeQuery.refetch()}
+            />
+          ) : null}
         </div>
       )}
     </Page>

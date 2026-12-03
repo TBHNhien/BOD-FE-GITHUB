@@ -81,9 +81,12 @@
   },
   "orgChart": {
     "title": "Organization chart",
-    "subtitle": "All of Mebisoft — headcount by department",
-    "bod": "BOD",
-    "ceo": "CEO"
+    "empty": "No organization chart data yet",
+    "zoom": {
+      "in": "Zoom in",
+      "out": "Zoom out",
+      "fit": "Fit to view"
+    }
   },
   "structure": {
     "title": "Headcount by department",

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getMockDb } from "@/app/api/_mock-db/store";
-import type { BodUpsertPayload } from "@/features/org-chart";
+import type { BodUpsertPayload } from "@/app/api/_mock-db/org-chart-bod.type";
 
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as Partial<BodUpsertPayload>;
