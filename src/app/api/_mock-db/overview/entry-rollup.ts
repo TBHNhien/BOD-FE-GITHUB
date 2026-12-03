@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   AccountingBctcSnapshot,
   AccountingFundsSnapshot,
   AccountingPlannedExpenseSnapshot,
@@ -21,7 +21,7 @@ import type {
   SaasTopProductEntry,
 } from "@/features/dashboard";
 import type { SaasPlanTier, SaasSubscriptionRecord } from "@/features/data-entry";
-import type { DataEntryMockState, StoredAccountingMonth } from "../data-entry.mock";
+import type { DataEntryState, StoredAccountingMonth } from "../../_bff/data-entry-model";
 
 const BILLION = 1_000_000_000;
 const DEFAULT_TAX_RATE_PERCENT = 20;
@@ -319,7 +319,7 @@ interface SingleFinanceWindow {
 }
 
 const rollupFinanceWindow = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   months: readonly string[],
 ): SingleFinanceWindow => {
   const revProjectList = months.map((m) => state.financeByMonth[m]?.revenue.project ?? null);
@@ -369,7 +369,7 @@ const rollupFinanceWindow = (
 };
 
 export const rollupFinance = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
 ): { enteredFinance: EnteredFinanceRollup; profitability: ProfitabilitySnapshot } => {
   const cur = rollupFinanceWindow(state, resolved.months);
@@ -500,7 +500,7 @@ const mapClosingStatus = (
 };
 
 export const rollupAccounting = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
 ): { bctc: AccountingBctcSnapshot; funds: AccountingFundsSnapshot } => {
   const curBctcPick = pickStock(
@@ -618,7 +618,7 @@ export const rollupAccounting = (
 /* ── 3. Planned Expenses rollup ── */
 
 export const rollupPlannedExpenses = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
 ): AccountingPlannedExpenseSnapshot => {
   const inPeriod = state.plannedExpenses.filter(
@@ -675,7 +675,7 @@ export const rollupPlannedExpenses = (
 /* ── 4. Payment Milestones / Receivables rollup ── */
 
 export const rollupReceivables = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
 ): { receivables: ReceivablesSnapshot; cashflowEntry: EnteredCashflowSummary } => {
   const refDate =
@@ -742,7 +742,7 @@ export const rollupReceivables = (
 /* ── 5. HR rollup ── */
 
 export const rollupHr = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
   hiresActual: number,
 ): { highlights: HrHighlights; personnelCost: HrPersonnelCostSummary } => {
@@ -893,7 +893,7 @@ export interface SaasRollupResult {
 }
 
 export const rollupSaas = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   resolved: ResolvedPeriod,
   seedPillar: SaasPillarMock,
 ): SaasRollupResult => {
@@ -1097,7 +1097,7 @@ export const rollupSaas = (
 /* ── 3 BFF Overview Builders ── */
 
 export const buildExecutiveFromEntry = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   params: RollupPeriodParams,
   seed: ExecutiveExtraData,
 ): ExecutiveExtraData => {
@@ -1196,7 +1196,7 @@ export const buildExecutiveFromEntry = (
 };
 
 export const buildHrFromEntry = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   params: RollupPeriodParams,
   seed: HrDashboardData,
 ): HrDashboardData => {
@@ -1211,7 +1211,7 @@ export const buildHrFromEntry = (
 };
 
 export const buildGeneralFromEntry = (
-  state: DataEntryMockState,
+  state: DataEntryState,
   params: RollupPeriodParams,
   seed: GeneralMockData,
 ): GeneralMockData => {
