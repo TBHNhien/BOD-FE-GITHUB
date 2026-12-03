@@ -1,23 +1,41 @@
-import type { ExpenseCategory } from "../types/company-expense.type";
+import type { ExpenseCategorySeedCode } from "../types/company-expense.type";
 
-/** Thứ tự cố định theo hợp đồng BE — màu biểu đồ gắn theo mã nên ổn định giữa các kỳ. */
-export const EXPENSE_CATEGORIES: readonly ExpenseCategory[] = [
+export const EXPENSE_CATEGORY_SEED_CODES = [
   "PERSONNEL",
   "INFRASTRUCTURE_CLOUD",
   "EQUIPMENT_IOT",
   "OPERATIONS",
   "OTHER",
-];
+] as const satisfies readonly ExpenseCategorySeedCode[];
 
-export const isExpenseCategory = (value: string): value is ExpenseCategory =>
-  (EXPENSE_CATEGORIES as readonly string[]).includes(value);
+export const isExpenseCategorySeedCode = (value: string): value is ExpenseCategorySeedCode =>
+  (EXPENSE_CATEGORY_SEED_CODES as readonly string[]).includes(value);
 
-export const EXPENSE_CATEGORY_COLORS: Record<ExpenseCategory, string> = {
+export const EXPENSE_CATEGORY_SEED_COLORS: Record<ExpenseCategorySeedCode, string> = {
   PERSONNEL: "var(--chart-1)",
   INFRASTRUCTURE_CLOUD: "var(--chart-3)",
   EQUIPMENT_IOT: "var(--chart-4)",
   OPERATIONS: "var(--chart-5)",
   OTHER: "var(--muted-foreground)",
+};
+
+export const EXPENSE_CATEGORY_COLORS = EXPENSE_CATEGORY_SEED_COLORS;
+
+const FALLBACK_PALETTE = [
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--muted-foreground)",
+] as const;
+
+export const resolveExpenseCategoryColor = (categoryId: number, categoryCode?: string): string => {
+  if (categoryCode && isExpenseCategorySeedCode(categoryCode)) {
+    return EXPENSE_CATEGORY_SEED_COLORS[categoryCode];
+  }
+  const index = Math.abs(categoryId) % FALLBACK_PALETTE.length;
+  return FALLBACK_PALETTE[index] ?? FALLBACK_PALETTE[0];
 };
 
 export const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1));

@@ -99,6 +99,19 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt                 |
 | **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                                           |
 
+## Chi phí doanh nghiệp — `/company-expenses`
+
+| Thao tác                              | API                                                      | Policy                             | Khi thiếu quyền                                       |
+| ------------------------------------- | -------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------- |
+| Lưới năm + summary (donut/bar)        | `GET /company-expenses`, `GET /company-expenses/summary` | `CompanyExpense.ReadAll`           | ẩn tab Chi phí DN                                     |
+| Hàng lưới / dropdown nhóm             | `GET /company-expense-categories?isActive=true`          | `CompanyExpenseCategory.ReadAll`   | không gọi; lưới rỗng / báo thiếu quyền                |
+| **Lưu ô** (POST tạo / PUT sửa từng ô) | `POST` / `PUT /company-expenses…`                        | `CompanyExpense.Create` / `Update` | ẩn nút Lưu / lưới chỉ đọc                             |
+| Tab **Danh mục nhóm**                 | `GET /company-expense-categories`                        | `CompanyExpenseCategory.ReadAll`   | ẩn tab Danh mục nhóm                                  |
+| Mở drawer sửa nhóm                    | `GET /company-expense-categories/{id}`                   | `CompanyExpenseCategory.Read`      | dùng dữ liệu dòng list; form chỉ xem nếu thiếu Update |
+| **Thêm nhóm**                         | `POST /company-expense-categories`                       | `CompanyExpenseCategory.Create`    | ẩn nút Thêm                                           |
+| **Lưu nhóm** / kích hoạt / ngừng      | `PUT /company-expense-categories/{id}`                   | `CompanyExpenseCategory.Update`    | form chỉ xem; ẩn mục kích hoạt/ngừng                  |
+| **Xoá nhóm**                          | `DELETE /company-expense-categories/{id}`                | `CompanyExpenseCategory.Delete`    | ẩn mục Xoá                                            |
+
 ## Vai trò — `/roles`
 
 | Thao tác                            | API                  | Policy                               | Khi thiếu quyền                                                                 |

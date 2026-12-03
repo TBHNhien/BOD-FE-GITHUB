@@ -3,7 +3,19 @@ import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import type { CompanyExpenseSummary } from "@/features/company-expenses";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-const FILTER_KEYS = ["year", "quarter", "month", "periodType", "category", "search"] as const;
+const FILTER_KEYS = [
+  "year",
+  "quarter",
+  "month",
+  "periodType",
+  "categoryId",
+  "search",
+  "fromDate",
+  "toDate",
+  "minAmount",
+  "maxAmount",
+  "hasAmount",
+] as const;
 
 const buildQuery = (sp: URLSearchParams): string => {
   const forwarded = new URLSearchParams();

@@ -74,6 +74,10 @@ export const ApiRouters = {
     SUMMARY: "/api/company-expenses/summary",
     DETAIL: (id: string | number) => `/api/company-expenses/${id}`,
   },
+  COMPANY_EXPENSE_CATEGORIES: {
+    ROOT: "/api/company-expense-categories",
+    DETAIL: (id: string | number) => `/api/company-expense-categories/${id}`,
+  },
   /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
     ORG_CHART: "/api/mock/settings/org-chart",
@@ -173,6 +177,10 @@ export const BackendApiPaths = {
     ROOT: "/api/company-expenses",
     SUMMARY: "/api/company-expenses/summary",
     DETAIL: (id: string | number) => `/api/company-expenses/${id}`,
+  },
+  COMPANY_EXPENSE_CATEGORIES: {
+    ROOT: "/api/company-expense-categories",
+    DETAIL: (id: string | number) => `/api/company-expense-categories/${id}`,
   },
   PARTNERS: {
     ROOT: "/api/partners",

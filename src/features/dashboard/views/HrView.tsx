@@ -68,7 +68,7 @@ export const HrView = () => {
   const realCost = expenseSummary.data;
   const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
   const realPersonnel = hasRealCost
-    ? realCost!.byCategory.find((c) => c.category === "PERSONNEL")
+    ? realCost!.byCategory.find((c) => c.categoryCode === "PERSONNEL")
     : undefined;
   const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
   const realPersonnelAmountVnd = hasRealPersonnel

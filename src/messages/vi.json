@@ -1969,6 +1969,52 @@
   },
   "companyExpenses": {
     "subtitle": "Nhập chi phí doanh nghiệp theo nhóm và kỳ — nguồn của “Cơ cấu chi phí” ở Tổng quan điều hành.",
+    "tabs": {
+      "expenses": "Số liệu chi phí",
+      "categories": "Danh mục nhóm"
+    },
+    "manageCategories": "Quản lý danh mục nhóm",
+    "categories": {
+      "subtitle": "Quản lý danh mục nhóm chi phí dùng cho lưới năm và Cơ cấu chi phí.",
+      "createButton": "Thêm nhóm chi phí",
+      "createTitle": "Thêm nhóm chi phí",
+      "createDescription": "Nhóm mới dùng ngay cho lưới chi phí năm.",
+      "editTitle": "Chỉnh sửa nhóm chi phí",
+      "searchPlaceholder": "Tìm theo mã hoặc tên nhóm...",
+      "createdSuccess": "Đã thêm nhóm chi phí.",
+      "updatedSuccess": "Đã cập nhật nhóm chi phí.",
+      "deletedSuccess": "Đã xoá nhóm chi phí khỏi danh mục.",
+      "activatedSuccess": "Đã kích hoạt lại nhóm chi phí.",
+      "deactivatedSuccess": "Đã ngừng sử dụng nhóm chi phí.",
+      "deleteTitle": "Xoá nhóm chi phí “{name}”?",
+      "deleteDescription": "Nhóm sẽ biến mất khỏi danh mục và khỏi các khoản chi phí đang gắn. Nếu chỉ muốn tạm ngừng, hãy chọn “Ngừng sử dụng”.",
+      "sortOrderLabel": "Thứ tự hiển thị: {value}",
+      "noReadPermission": "Tài khoản chưa có quyền xem danh mục nhóm chi phí.",
+      "fields": {
+        "code": "Mã nhóm",
+        "name": "Tên nhóm",
+        "sortOrder": "Thứ tự hiển thị",
+        "isActive": "Đang sử dụng"
+      },
+      "placeholders": {
+        "name": "VD: Nhân sự"
+      },
+      "hints": {
+        "isActive": "Tắt để ngừng sử dụng. Các khoản chi phí đã gắn vẫn giữ liên kết."
+      },
+      "status": {
+        "active": "Đang sử dụng",
+        "inactive": "Ngừng sử dụng"
+      },
+      "filters": {
+        "status": "Trạng thái",
+        "allStatuses": "Tất cả trạng thái"
+      },
+      "actions": {
+        "activate": "Kích hoạt lại",
+        "deactivate": "Ngừng sử dụng"
+      }
+    },
     "createButton": "Thêm khoản chi phí",
     "createTitle": "Thêm khoản chi phí",
     "createDescription": "Mỗi nhóm chi phí chỉ có một khoản cho mỗi kỳ.",
