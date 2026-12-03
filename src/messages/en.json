@@ -1969,6 +1969,52 @@
   },
   "companyExpenses": {
     "subtitle": "Enter company expenses by category and period — the source of “Cost structure” on the executive overview.",
+    "tabs": {
+      "expenses": "Expense figures",
+      "categories": "Category catalog"
+    },
+    "manageCategories": "Manage categories",
+    "categories": {
+      "subtitle": "Manage expense category catalog used by the year grid and cost structure.",
+      "createButton": "Add category",
+      "createTitle": "Add expense category",
+      "createDescription": "New categories are available immediately in the year grid.",
+      "editTitle": "Edit expense category",
+      "searchPlaceholder": "Search by code or name...",
+      "createdSuccess": "Expense category added.",
+      "updatedSuccess": "Expense category updated.",
+      "deletedSuccess": "Expense category removed from the catalog.",
+      "activatedSuccess": "Expense category reactivated.",
+      "deactivatedSuccess": "Expense category deactivated.",
+      "deleteTitle": "Delete category “{name}”?",
+      "deleteDescription": "The category will disappear from the catalog and from linked expense entries. To pause it temporarily, choose “Deactivate” instead.",
+      "sortOrderLabel": "Display order: {value}",
+      "noReadPermission": "Your account cannot view the expense category catalog.",
+      "fields": {
+        "code": "Category code",
+        "name": "Category name",
+        "sortOrder": "Display order",
+        "isActive": "Active"
+      },
+      "placeholders": {
+        "name": "e.g. Personnel"
+      },
+      "hints": {
+        "isActive": "Turn off to deactivate. Linked expense entries keep their link."
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "status": "Status",
+        "allStatuses": "All statuses"
+      },
+      "actions": {
+        "activate": "Reactivate",
+        "deactivate": "Deactivate"
+      }
+    },
     "createButton": "Add expense",
     "createTitle": "Add expense",
     "createDescription": "Each category can have one entry per period.",

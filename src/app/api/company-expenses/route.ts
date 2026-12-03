@@ -12,7 +12,21 @@ interface BackendPagedExpenses {
   items: CompanyExpenseRecord[];
 }
 
-const FILTER_KEYS = ["year", "quarter", "month", "periodType", "category", "search"] as const;
+const FILTER_KEYS = [
+  "year",
+  "quarter",
+  "month",
+  "periodType",
+  "categoryId",
+  "search",
+  "fromDate",
+  "toDate",
+  "minAmount",
+  "maxAmount",
+  "hasAmount",
+  "sortBy",
+  "sortDir",
+] as const;
 
 const buildQuery = (sp: URLSearchParams): string => {
   const forwarded = new URLSearchParams();

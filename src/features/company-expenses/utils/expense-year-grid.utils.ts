@@ -1,23 +1,30 @@
-import { EXPENSE_CATEGORIES, MONTHS } from "../constants/company-expense.constants";
+import { MONTHS } from "../constants/company-expense.constants";
 import type {
+  CompanyExpenseCategory,
   CompanyExpenseRecord,
   CompanyExpenseUpsertPayload,
-  ExpenseCategory,
 } from "../types/company-expense.type";
 
-export type ExpenseGridCellKey = `${ExpenseCategory}:${string}`;
+export type ExpenseGridCellKey = `${number}:${string}`;
 
-export interface ExpenseGridCell {
+export interface ExpenseGridRowMeta {
+  categoryId: number;
+  categoryCode: string;
+  categoryName: string;
+  categoryIsActive: boolean;
+  categoryIsDeleted: boolean;
+}
+
+export interface ExpenseGridCell extends ExpenseGridRowMeta {
   key: ExpenseGridCellKey;
-  category: ExpenseCategory;
   month: number;
   recordId: number | null;
   amount: string;
   notes: string;
 }
 
-export const cellKey = (category: ExpenseCategory, month: number): ExpenseGridCellKey =>
-  `${category}:${month}`;
+export const cellKey = (categoryId: number, month: number): ExpenseGridCellKey =>
+  `${categoryId}:${month}`;
 
 export const periodStartFor = (year: number, month: number): string =>
   `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-01`;
@@ -26,11 +33,31 @@ export const periodStartFor = (year: number, month: number): string =>
 export const normalizeAmountInput = (amount: string | null): string =>
   amount === null ? "" : amount.replace(/\.0+$/, "");
 
-/** Dựng 5×12 ô từ bản ghi tháng của năm; ô thiếu = chưa nhập. */
+const toRowMeta = (
+  category: Pick<CompanyExpenseCategory, "id" | "code" | "name" | "isActive"> & {
+    isDeleted?: boolean;
+  },
+): ExpenseGridRowMeta => ({
+  categoryId: category.id,
+  categoryCode: category.code,
+  categoryName: category.name,
+  categoryIsActive: category.isActive,
+  categoryIsDeleted: category.isDeleted ?? false,
+});
+
+const toRowMetaFromRecord = (record: CompanyExpenseRecord): ExpenseGridRowMeta => ({
+  categoryId: record.categoryId,
+  categoryCode: record.categoryCode,
+  categoryName: record.categoryName,
+  categoryIsActive: record.categoryIsActive,
+  categoryIsDeleted: record.categoryIsDeleted,
+});
+
 export const buildYearGridCells = (
   year: number,
+  categories: readonly CompanyExpenseCategory[],
   records: readonly CompanyExpenseRecord[],
-): Record<ExpenseGridCellKey, ExpenseGridCell> => {
+): { rows: ExpenseGridRowMeta[]; cells: Record<ExpenseGridCellKey, ExpenseGridCell> } => {
   const byKey = new Map<ExpenseGridCellKey, CompanyExpenseRecord>();
   for (const record of records) {
     if (record.periodType !== "MONTH") continue;
@@ -38,18 +65,28 @@ export const buildYearGridCells = (
     if (Number(recordYear) !== year) continue;
     const month = Number(recordMonth);
     if (!Number.isInteger(month) || month < 1 || month > 12) continue;
-    byKey.set(cellKey(record.category, month), record);
+    byKey.set(cellKey(record.categoryId, month), record);
   }
 
+  const activeIds = new Set(categories.map((c) => c.id));
+  const rows: ExpenseGridRowMeta[] = categories.map((c) => toRowMeta(c));
+
+  const historyById = new Map<number, ExpenseGridRowMeta>();
+  for (const record of byKey.values()) {
+    if (activeIds.has(record.categoryId) || historyById.has(record.categoryId)) continue;
+    historyById.set(record.categoryId, toRowMetaFromRecord(record));
+  }
+  rows.push(...historyById.values());
+
   const cells = {} as Record<ExpenseGridCellKey, ExpenseGridCell>;
-  for (const category of EXPENSE_CATEGORIES) {
+  for (const row of rows) {
     for (const monthText of MONTHS) {
       const month = Number(monthText);
-      const key = cellKey(category, month);
+      const key = cellKey(row.categoryId, month);
       const record = byKey.get(key);
       cells[key] = {
+        ...row,
         key,
-        category,
         month,
         recordId: record?.id ?? null,
         amount: normalizeAmountInput(record?.amount ?? null),
@@ -57,7 +94,7 @@ export const buildYearGridCells = (
       };
     }
   }
-  return cells;
+  return { rows, cells };
 };
 
 export const sumAmountStrings = (values: readonly string[]): number =>
@@ -72,11 +109,13 @@ export const toMonthUpsert = (
 ): CompanyExpenseUpsertPayload => ({
   periodType: "MONTH",
   periodStart: periodStartFor(year, cell.month),
-  category: cell.category,
+  categoryId: cell.categoryId,
   amount: cell.amount === "" ? null : Number(cell.amount),
   notes: cell.notes.trim() || null,
 });
 
-/** Nhóm “Khác” có số tiền > 0 bắt buộc ghi chú (khớp schema form đơn). */
 export const otherNeedsNotes = (cell: ExpenseGridCell): boolean =>
-  cell.category === "OTHER" && cell.amount !== "" && Number(cell.amount) > 0 && !cell.notes.trim();
+  cell.categoryCode === "OTHER" &&
+  cell.amount !== "" &&
+  Number(cell.amount) > 0 &&
+  !cell.notes.trim();

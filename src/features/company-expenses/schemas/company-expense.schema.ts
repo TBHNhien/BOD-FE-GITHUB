@@ -13,7 +13,8 @@ export const companyExpenseSchema = z
     periodType: z.enum(["MONTH", "YEAR"]),
     year: z.string().min(1, "Vui lòng chọn năm."),
     month: z.string(),
-    category: z.enum(["PERSONNEL", "INFRASTRUCTURE_CLOUD", "EQUIPMENT_IOT", "OPERATIONS", "OTHER"]),
+    categoryId: z.string().min(1, "Vui lòng chọn nhóm chi phí."),
+    categoryCode: z.string(),
     amount: z
       .string()
       .trim()
@@ -28,7 +29,7 @@ export const companyExpenseSchema = z
     if (v.periodType === "MONTH" && !v.month) {
       ctx.addIssue({ code: "custom", path: ["month"], message: "Vui lòng chọn tháng." });
     }
-    if (v.category === "OTHER" && Number(v.amount || 0) > 0 && !v.notes) {
+    if (v.categoryCode === "OTHER" && Number(v.amount || 0) > 0 && !v.notes) {
       ctx.addIssue({
         code: "custom",
         path: ["notes"],
@@ -43,7 +44,8 @@ export const COMPANY_EXPENSE_FORM_DEFAULTS: CompanyExpenseFormValues = {
   periodType: "MONTH",
   year: String(new Date().getFullYear()),
   month: String(new Date().getMonth() + 1),
-  category: "PERSONNEL",
+  categoryId: "",
+  categoryCode: "",
   amount: "",
   notes: "",
 };
@@ -51,7 +53,7 @@ export const COMPANY_EXPENSE_FORM_DEFAULTS: CompanyExpenseFormValues = {
 export const COMPANY_EXPENSE_FORM_FIELD_MAP: Record<string, Path<CompanyExpenseFormValues>> = {
   PeriodType: "periodType",
   PeriodStart: "year",
-  Category: "category",
+  CategoryId: "categoryId",
   Amount: "amount",
   Notes: "notes",
 };
@@ -64,8 +66,8 @@ export const toCompanyExpenseFormValues = (
     periodType: record.periodType,
     year,
     month: record.periodType === "MONTH" ? String(Number(month)) : "",
-    category: record.category,
-    // "12000000.00" → "12000000" để ô nhập tiền hiển thị gọn.
+    categoryId: String(record.categoryId),
+    categoryCode: record.categoryCode,
     amount: record.amount === null ? "" : record.amount.replace(/\.0+$/, ""),
     notes: record.notes ?? "",
   };
@@ -80,7 +82,7 @@ export const toCompanyExpenseUpsert = (
   return {
     periodType: values.periodType,
     periodStart: `${values.year.padStart(4, "0")}-${month}-01`,
-    category: values.category,
+    categoryId: Number(values.categoryId),
     amount: values.amount === "" ? null : Number(values.amount),
     notes: values.notes || null,
   };

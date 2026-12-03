@@ -1,14 +1,33 @@
 export type ExpensePeriodType = "MONTH" | "YEAR";
 
-export type ExpenseCategory =
+export type ExpenseCategorySeedCode =
   "PERSONNEL" | "INFRASTRUCTURE_CLOUD" | "EQUIPMENT_IOT" | "OPERATIONS" | "OTHER";
 
-export interface CompanyExpenseRecord {
+export interface CompanyExpenseCategoryRef {
+  categoryId: number;
+  categoryCode: string;
+  categoryName: string;
+  categoryIsActive: boolean;
+  categoryIsDeleted: boolean;
+}
+
+export interface CompanyExpenseCategory {
+  id: number;
+  code: string;
+  name: string;
+  sortOrder: number;
+  isActive: boolean;
+  creatorId?: number | null;
+  createdAt?: string | null;
+  lastModifierId?: number | null;
+  lastModifiedAt?: string | null;
+}
+
+export interface CompanyExpenseRecord extends CompanyExpenseCategoryRef {
   id: number;
   periodType: ExpensePeriodType;
   /** `YYYY-MM-DD` — ngày đầu tháng (MONTH) hoặc 01/01 (YEAR). */
   periodStart: string;
-  category: ExpenseCategory;
   /** Chuỗi thập phân; `null` = chưa nhập, `"0.00"` = đã xác nhận không phát sinh. */
   amount: string | null;
   currency: string;
@@ -33,7 +52,7 @@ export interface CompanyExpenseFilter {
   quarter?: number;
   month?: number;
   periodType?: ExpensePeriodType;
-  category?: ExpenseCategory;
+  categoryId?: number;
   search?: string;
 }
 
@@ -45,7 +64,7 @@ export interface CompanyExpenseListParams extends CompanyExpenseFilter {
 export interface CompanyExpenseUpsertPayload {
   periodType: ExpensePeriodType;
   periodStart: string;
-  category: ExpenseCategory;
+  categoryId: number;
   amount: number | null;
   notes: string | null;
 }
@@ -59,10 +78,26 @@ export interface ExpenseTotals {
   unrecordedCount: number;
 }
 
+export interface CompanyExpenseCategorySummary extends CompanyExpenseCategoryRef {
+  totals: ExpenseTotals;
+  sharePercent: number | null;
+}
+
 export interface CompanyExpenseSummary {
   currency: string;
   totals: ExpenseTotals;
-  byCategory: { category: ExpenseCategory; totals: ExpenseTotals; sharePercent: number | null }[];
+  byCategory: CompanyExpenseCategorySummary[];
   monthlyTrend: { periodStart: string; totals: ExpenseTotals }[];
   yearlyTrend: { periodStart: string; totals: ExpenseTotals }[];
+}
+
+export interface CompanyExpenseCategoryListParams {
+  q?: string;
+  isActive?: boolean;
+}
+
+export interface CompanyExpenseCategoryUpsertPayload {
+  name: string;
+  sortOrder: number;
+  isActive: boolean;
 }

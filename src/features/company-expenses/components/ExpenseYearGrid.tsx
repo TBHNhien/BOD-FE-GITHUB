@@ -6,25 +6,22 @@ import { useTranslations } from "next-intl";
 import { AppButton, NumericInput, SectionCard, TruncatedText } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
-import {
-  EXPENSE_CATEGORIES,
-  EXPENSE_CATEGORY_COLORS,
-  MONTHS,
-} from "../constants/company-expense.constants";
-import type { ExpenseCategory } from "../types/company-expense.type";
+import { MONTHS, resolveExpenseCategoryColor } from "../constants/company-expense.constants";
 import {
   cellKey,
   otherNeedsNotes,
   sumAmountStrings,
   type ExpenseGridCell,
   type ExpenseGridCellKey,
+  type ExpenseGridRowMeta,
 } from "../utils/expense-year-grid.utils";
 
 interface ExpenseYearGridProps {
   year: number;
+  rows: readonly ExpenseGridRowMeta[];
   cells: Record<ExpenseGridCellKey, ExpenseGridCell>;
   dirtyKeys: ReadonlySet<ExpenseGridCellKey>;
-  highlightCategory?: ExpenseCategory;
+  highlightCategoryId?: number;
   canEdit: boolean;
   saving: boolean;
   onChangeCell: (
@@ -45,9 +42,10 @@ const STICKY_CATEGORY_HEAD =
 /** Lưới Excel-like: 5 nhóm × 12 tháng, ô thấp, viền ô, tiêu đề “Tháng N”. */
 export const ExpenseYearGrid = ({
   year,
+  rows,
   cells,
   dirtyKeys,
-  highlightCategory,
+  highlightCategoryId,
   canEdit,
   saving,
   onChangeCell,
@@ -58,18 +56,16 @@ export const ExpenseYearGrid = ({
   const tCommon = useTranslations("common");
   const [notesKey, setNotesKey] = useState<ExpenseGridCellKey | null>(null);
 
-  const visibleCategories = useMemo(
+  const visibleRows = useMemo(
     () =>
-      highlightCategory
-        ? EXPENSE_CATEGORIES.filter((category) => category === highlightCategory)
-        : EXPENSE_CATEGORIES,
-    [highlightCategory],
+      highlightCategoryId ? rows.filter((row) => row.categoryId === highlightCategoryId) : rows,
+    [highlightCategoryId, rows],
   );
 
   const monthTotals = MONTHS.map((monthText) => {
     const month = Number(monthText);
     return sumAmountStrings(
-      visibleCategories.map((category) => cells[cellKey(category, month)]?.amount ?? ""),
+      visibleRows.map((row) => cells[cellKey(row.categoryId, month)]?.amount ?? ""),
     );
   });
   const yearTotal = monthTotals.reduce((sum, value) => sum + value, 0);
@@ -116,7 +112,7 @@ export const ExpenseYearGrid = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-foreground text-xs font-semibold">
                 {t("notesForCell", {
-                  category: t(`category.${notesCell!.category}`),
+                  category: notesCell!.categoryName,
                   month: notesCell!.month,
                   year,
                 })}
@@ -188,13 +184,14 @@ export const ExpenseYearGrid = ({
               </tr>
             </thead>
             <tbody>
-              {visibleCategories.map((category) => {
+              {visibleRows.map((row) => {
                 const rowAmounts = MONTHS.map(
-                  (month) => cells[cellKey(category, Number(month))]?.amount ?? "",
+                  (month) => cells[cellKey(row.categoryId, Number(month))]?.amount ?? "",
                 );
                 const rowTotal = sumAmountStrings(rowAmounts);
+                const color = resolveExpenseCategoryColor(row.categoryId, row.categoryCode);
                 return (
-                  <tr key={category}>
+                  <tr key={row.categoryId}>
                     <th
                       scope="row"
                       className={cn(
@@ -206,14 +203,14 @@ export const ExpenseYearGrid = ({
                       <span className="inline-flex max-w-40 items-center gap-1.5">
                         <span
                           className="size-2 shrink-0 rounded-xs"
-                          style={{ background: EXPENSE_CATEGORY_COLORS[category] }}
+                          style={{ background: color }}
                         />
-                        <TruncatedText text={t(`category.${category}`)} lines={1} />
+                        <TruncatedText text={row.categoryName} lines={1} />
                       </span>
                     </th>
                     {MONTHS.map((monthText) => {
                       const month = Number(monthText);
-                      const key = cellKey(category, month);
+                      const key = cellKey(row.categoryId, month);
                       const cell = cells[key];
                       const dirty = dirtyKeys.has(key);
                       const needsNotes = otherNeedsNotes(cell);
@@ -239,7 +236,7 @@ export const ExpenseYearGrid = ({
                                 disabled={!canEdit || saving}
                                 maxFractionDigits={0}
                                 maxIntegerDigits={17}
-                                aria-label={`${t(`category.${category}`)} — ${t("monthOption", { month })}/${year}`}
+                                aria-label={`${row.categoryName} — ${t("monthOption", { month })}/${year}`}
                                 onFocus={() => {
                                   if (notesKey !== null && notesKey !== key) setNotesKey(null);
                                 }}

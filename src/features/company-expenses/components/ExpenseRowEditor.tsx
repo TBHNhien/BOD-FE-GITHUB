@@ -3,12 +3,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, X, Zap } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { AppButton, InputField, MoneyField, SelectField } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { EXPENSE_CATEGORIES, MONTHS, yearOptions } from "../constants/company-expense.constants";
+import { MONTHS, yearOptions } from "../constants/company-expense.constants";
 import { refreshCompanyExpenses } from "../queries/company-expense.queries";
 import {
   COMPANY_EXPENSE_FORM_DEFAULTS,
@@ -19,20 +20,17 @@ import {
   type CompanyExpenseFormValues,
 } from "../schemas/company-expense.schema";
 import { createCompanyExpense, updateCompanyExpense } from "../services/company-expense.service";
-import type { CompanyExpenseRecord } from "../types/company-expense.type";
+import type { CompanyExpenseCategory, CompanyExpenseRecord } from "../types/company-expense.type";
 import { buildCompanyExpenseAutofillValues } from "../utils/company-expense.autofill";
 
 interface ExpenseRowEditorProps {
-  /** Khoản đang sửa; `null` = dòng mới. */
   record: CompanyExpenseRecord | null;
+  categories: readonly CompanyExpenseCategory[];
   onClose: () => void;
 }
 
-/**
- * Dòng nhập ngay trong danh sách (không mở modal): kỳ · nhóm · số tiền · ghi chú · Lưu/Huỷ.
- * Màn Chi phí doanh nghiệp được miễn luật "form trong drawer" theo yêu cầu.
- */
-export const ExpenseRowEditor = ({ record, onClose }: ExpenseRowEditorProps) => {
+/** Legacy dòng nhập đơn — giữ để compile; màn chính dùng lưới năm. */
+export const ExpenseRowEditor = ({ record, categories, onClose }: ExpenseRowEditorProps) => {
   const t = useTranslations("companyExpenses");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
@@ -43,6 +41,12 @@ export const ExpenseRowEditor = ({ record, onClose }: ExpenseRowEditorProps) => 
     defaultValues: record ? toCompanyExpenseFormValues(record) : COMPANY_EXPENSE_FORM_DEFAULTS,
   });
   const periodType = useWatch({ control: form.control, name: "periodType" });
+  const categoryId = useWatch({ control: form.control, name: "categoryId" });
+
+  useEffect(() => {
+    const match = categories.find((c) => String(c.id) === categoryId);
+    form.setValue("categoryCode", match?.code ?? "", { shouldValidate: true });
+  }, [categories, categoryId, form]);
 
   const { submitForm, isPending } = useFormAction({
     form,
@@ -95,10 +99,10 @@ export const ExpenseRowEditor = ({ record, onClose }: ExpenseRowEditorProps) => 
             <span aria-hidden className="hidden md:block" />
           )}
           <SelectField<CompanyExpenseFormValues>
-            name="category"
+            name="categoryId"
             label={t("fields.category")}
             required
-            options={EXPENSE_CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))}
+            options={categories.map((c) => ({ value: String(c.id), label: c.name }))}
           />
           <MoneyField<CompanyExpenseFormValues> name="amount" label={t("fields.amount")} />
           <div className="col-span-2 md:col-span-1">
@@ -110,7 +114,7 @@ export const ExpenseRowEditor = ({ record, onClose }: ExpenseRowEditorProps) => 
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {ENV.IS_LOCAL && !isEdit && (
+          {ENV.IS_LOCAL && !isEdit && categories[0] ? (
             <AppButton
               type="button"
               variant="outline"
@@ -118,13 +122,20 @@ export const ExpenseRowEditor = ({ record, onClose }: ExpenseRowEditorProps) => 
               className="mr-auto"
               disabled={isPending}
               leftIcon={<Zap className="text-warning size-4" />}
-              onClick={() =>
-                form.reset(buildCompanyExpenseAutofillValues(), { keepDefaultValues: false })
-              }
+              onClick={() => {
+                const pick = categories[Math.floor(Math.random() * categories.length)]!;
+                form.reset(
+                  buildCompanyExpenseAutofillValues({
+                    categoryId: pick.id,
+                    categoryCode: pick.code,
+                  }),
+                  { keepDefaultValues: false },
+                );
+              }}
             >
               {tCommon("autofill")}
             </AppButton>
-          )}
+          ) : null}
           <AppButton
             type="button"
             variant="outline"

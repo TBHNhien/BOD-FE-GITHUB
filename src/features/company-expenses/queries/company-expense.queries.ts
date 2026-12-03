@@ -5,12 +5,17 @@ import {
   getCompanyExpenseList,
   getCompanyExpenseSummary,
 } from "../services/company-expense.service";
-import type { CompanyExpenseFilter, CompanyExpenseListParams } from "../types/company-expense.type";
+import type {
+  CompanyExpenseFilter,
+  CompanyExpenseListParams,
+  CompanyExpenseRecord,
+} from "../types/company-expense.type";
 
 export const companyExpenseKeys = {
   all: ["company-expenses"] as const,
   lists: () => [...companyExpenseKeys.all, "list"] as const,
   list: (params: CompanyExpenseListParams) => [...companyExpenseKeys.lists(), params] as const,
+  yearMonths: (year: number) => [...companyExpenseKeys.all, "year-months", year] as const,
   summary: (filter: CompanyExpenseFilter) =>
     [...companyExpenseKeys.all, "summary", filter] as const,
   detail: (id: string) => [...companyExpenseKeys.all, "detail", id] as const,
@@ -20,12 +25,36 @@ export const companyExpenseKeys = {
 export const refreshCompanyExpenses = (queryClient: QueryClient) =>
   queryClient.invalidateQueries({ queryKey: companyExpenseKeys.all });
 
+const fetchAllMonthRecords = async (
+  year: number,
+  signal?: AbortSignal,
+): Promise<CompanyExpenseRecord[]> => {
+  const pageSize = 100;
+  let page = 1;
+  let totalPages = 1;
+  const items: CompanyExpenseRecord[] = [];
+  while (page <= totalPages) {
+    const data = unwrapApiResult(
+      await getCompanyExpenseList({ year, periodType: "MONTH", page, pageSize }, { signal }),
+    );
+    items.push(...data.items);
+    totalPages = Math.max(1, data.totalPages);
+    page += 1;
+  }
+  return items;
+};
+
 export const companyExpenseQueries = {
   list: (params: CompanyExpenseListParams) =>
     queryOptions({
       queryKey: companyExpenseKeys.list(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getCompanyExpenseList(params, { signal })),
+    }),
+  yearMonths: (year: number) =>
+    queryOptions({
+      queryKey: companyExpenseKeys.yearMonths(year),
+      queryFn: async ({ signal }) => fetchAllMonthRecords(year, signal),
     }),
   summary: (filter: CompanyExpenseFilter) =>
     queryOptions({

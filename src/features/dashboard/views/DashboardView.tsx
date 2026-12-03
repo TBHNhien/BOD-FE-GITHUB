@@ -5,7 +5,7 @@ import { Briefcase, ChartPie, Landmark, ReceiptText, Users } from "lucide-react"
 import { useTranslations } from "next-intl";
 import {
   companyExpenseQueries,
-  EXPENSE_CATEGORY_COLORS,
+  resolveExpenseCategoryColor,
   toAmountNumber,
 } from "@/features/company-expenses";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -66,7 +66,6 @@ export const DashboardView = () => {
   const extraQuery = useQuery(executiveExtraQuery());
 
   // Cơ cấu chi phí: lấy từ khoản chi phí doanh nghiệp đã nhập (6.3); chưa có số liệu → giữ dữ liệu mẫu.
-  const tExpense = useTranslations("companyExpenses");
   const { can } = usePermissions();
   const expenseSummary = useQuery({
     ...companyExpenseQueries.summary(
@@ -80,15 +79,15 @@ export const DashboardView = () => {
   const hasRealCost = Boolean(realCost) && realCost!.totals.totalAmount !== null;
   const costItems = hasRealCost
     ? realCost!.byCategory.map((c) => ({
-        key: c.category,
-        label: tExpense(`category.${c.category}`),
+        key: String(c.categoryId),
+        label: c.categoryName,
         valueBillion: toAmountNumber(c.totals.totalAmount) / 1e9,
         percent: c.sharePercent ?? 0,
       }))
     : undefined;
 
   const realPersonnel = hasRealCost
-    ? realCost!.byCategory.find((c) => c.category === "PERSONNEL")
+    ? realCost!.byCategory.find((c) => c.categoryCode === "PERSONNEL")
     : undefined;
   const hasRealPersonnel = Boolean(realPersonnel) && realPersonnel!.totals.totalAmount !== null;
 
@@ -180,7 +179,9 @@ export const DashboardView = () => {
                   items={costItems ?? extra!.costStructure}
                   colors={
                     realCost && costItems
-                      ? realCost.byCategory.map((c) => EXPENSE_CATEGORY_COLORS[c.category])
+                      ? realCost.byCategory.map((c) =>
+                          resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
+                        )
                       : COST_COLORS
                   }
                   mock={!costItems}
