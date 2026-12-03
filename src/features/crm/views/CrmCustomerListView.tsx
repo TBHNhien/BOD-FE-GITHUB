@@ -23,6 +23,7 @@ import { PATHS } from "@/shared/config/paths";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -123,6 +124,8 @@ export const CrmCustomerListView = () => {
       }
     >
       <div className="space-y-6">
+        <PartnerSectionTabs />
+
         <FilterToolbar
           searchValue={params.q}
           onSearchChange={(q) => void setParams({ q: q || null, page: 1 })}

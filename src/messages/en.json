@@ -83,6 +83,7 @@
   },
   "nav": {
     "sectionOperations": "OPERATIONS",
+    "financeAccounting": "Finance - Accounting",
     "overview": "Overview",
     "projects": "Project management",
     "products": "Products",
@@ -102,14 +103,18 @@
     "users": "Accounts",
     "audits": "Audit Log",
     "overviewGroup": "Overview",
-    "overviewExecutive": "Executive overview",
+    "overviewExecutive": "Overview",
     "overviewStrategy": "Strategy & OKR",
     "overviewOperations": "Operations & finance",
-    "overviewHr": "Human resources",
+    "overviewHr": "Human Resources",
     "overviewGeneral": "Business",
     "overviewRisk": "Risks & decisions",
-    "saas": "SaaS & MebiOS",
-    "projectBase": "Project Base",
+    "saas": "SaaS",
+    "projectBase": "Projects",
+    "documents": "Documents (SaaS, Solution)",
+    "documentsAi": "AI Interaction",
+    "subOverview": "Overview",
+    "subDetail": "Details",
     "settingsAccess": "Users & permissions",
     "settingsCatalog": "Catalogs & dictionaries",
     "settingsAudit": "Audit & security",
@@ -2867,5 +2872,13 @@
       "emptyTitle": "No SaaS subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share."
     }
+  },
+  "documents": {
+    "overviewTitle": "Overview — Documents (SaaS, Solution)",
+    "overviewSubtitle": "SaaS product library, packaged solution catalog, and commercial pricing sheets.",
+    "aiTitle": "AI Interaction — Documents (SaaS, Solution)",
+    "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
+    "developingTitle": "Under development",
+    "developingDescription": "This screen is currently under development and will be available soon."
   }
 }

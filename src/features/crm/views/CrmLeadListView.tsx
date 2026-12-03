@@ -33,6 +33,7 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 const LIST_PARSERS = {
@@ -272,7 +273,10 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
     </SettingsSectionPage>
   ) : (
     <Page title={t("leads.title")} subtitle={t("leads.subtitle")} titleIcon={UserPlus}>
-      {content}
+      <div className="space-y-5">
+        <PartnerSectionTabs />
+        {content}
+      </div>
     </Page>
   );
 

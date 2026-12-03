@@ -39,6 +39,7 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
+import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type {
@@ -522,7 +523,10 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
       subtitle={t("opportunities.subtitle")}
       titleIcon={BriefcaseBusiness}
     >
-      {content}
+      <div className="space-y-5">
+        <PartnerSectionTabs />
+        {content}
+      </div>
     </Page>
   );
 

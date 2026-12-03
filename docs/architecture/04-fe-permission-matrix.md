@@ -185,9 +185,9 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 
 Người chỉ có `Read`/`Create` mà không có `ReadAll` không có danh sách để quay về, nên: ẩn nút **Quay lại** và bỏ link breadcrumb tới danh sách; sau khi **tạo mới** thì ở lại form (đã xoá trắng) thay vì chuyển về danh sách.
 
-## SaaS & MebiOS — `/saas` (danh mục) & `/saas/[id]` (chi tiết, 100% mock)
+## SaaS — `/saas` (Tổng Quan) & `/saas/[id]` (Chi Tiết, 100% mock)
 
-Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portfolio / Chi tiết). Mọi thẻ KPI, biểu đồ và thẻ sản phẩm đều mang `data-mock` (viền đứt vàng). Route dùng tạm `Product.ReadAll` (danh mục) và `Product.Read` (chi tiết).
+Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portfolio / Chi tiết). Mọi thẻ KPI, biểu đồ và thẻ sản phẩm đều mang `data-mock` (viền đứt vàng). Route dùng tạm `Product.ReadAll` (Tổng Quan) và `Product.Read` (Chi Tiết).
 
 | Thao tác                                       | API / nguồn             | Policy                          | Khi thiếu quyền                              |
 | ---------------------------------------------- | ----------------------- | ------------------------------- | -------------------------------------------- |
@@ -195,9 +195,13 @@ Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portf
 | Bấm thẻ sản phẩm vào thẳng chi tiết            | điều hướng `/saas/{id}` | `Product.Read`                  | không điều hướng                             |
 | Xem chi tiết (8 tab `?tab=`), đổi sản phẩm     | `GET /api/mock/saas`    | `Product.Read` (route)          | thiếu `Product.ReadAll`: ẩn picker/Prev-Next |
 
-## Đối tác & Khách hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`, `/partners`)
+## Tài Liệu (SaaS, Solution) — `/documents` (Tổng Quan) & `/documents/ai` (Tương Tác AI)
 
-Menu sidebar **Đối tác & Khách hàng** (chỉ xem): Tổng quan (`/crm`), Lead (`/crm/leads`), Cơ hội (`/crm/opportunities`), Khách hàng (`/crm/customers`), Đối tác (`/crm/partners`). CRUD Lead / Cơ hội / Đối tác nằm tab **Danh mục** Cấu hình. Menu CRM hiện khi có ≥1 trong 5 quyền list tương ứng.
+Hai màn hình placeholder ("Đang phát triển") khi BE chưa cấp policy `Document.*`; hiển thị cho mọi tài khoản đã đăng nhập.
+
+## Đối Tác & Khách Hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`, `/partners`)
+
+Menu sidebar **Đối Tác & Khách Hàng** gồm 2 mục con: **Tổng Quan** (`/crm`) và **Chi Tiết** (gom 4 tab trên đầu trang: Khách hàng `/crm/customers`, Đối tác `/crm/partners`, Khách hàng tiềm năng `/crm/leads`, Cơ hội & Pipeline `/crm/opportunities`). CRUD Lead / Cơ hội / Đối tác nằm tab **Danh mục** Cấu hình. Menu CRM hiện khi có ≥1 trong 5 quyền list tương ứng.
 
 | Thao tác trên giao diện                                       | API (BFF → BE)                                        | Policy                                                                   | Khi thiếu quyền                                            |
 | ------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
