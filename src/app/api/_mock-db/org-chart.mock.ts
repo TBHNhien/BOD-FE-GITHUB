@@ -1,5 +1,4 @@
-import type { HrDepartment } from "@/features/dashboard";
-import type { BodMember } from "./org-chart-bod.type";
+﻿import type { BodMember } from "./org-chart-bod.type";
 
 /** MOCK 6.1 — danh sách BOD ban đầu (FE sửa được, lưu tạm trong bộ nhớ BFF). */
 export const INITIAL_BOD_MEMBERS: BodMember[] = [
@@ -9,7 +8,7 @@ export const INITIAL_BOD_MEMBERS: BodMember[] = [
 ];
 
 /** MOCK — phòng ban đồng bộ từ HRM (khớp màn 1.4); BE sẽ trả khi tích hợp xong. */
-export const HRM_DEPARTMENTS_MOCK: HrDepartment[] = [
+export const HRM_DEPARTMENTS_MOCK: { code: string; headcount: number; delta: number }[] = [
   { code: "KD", headcount: 12, delta: 2 },
   { code: "SP", headcount: 13, delta: 1 },
   { code: "CN", headcount: 32, delta: 2 },

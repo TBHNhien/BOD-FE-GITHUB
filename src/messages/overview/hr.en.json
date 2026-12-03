@@ -34,6 +34,10 @@
     "coreStaff": "Core team (≥ 2 years)",
     "productivity": "Productivity (revenue/employee)"
   },
+  "noData": {
+    "title": "No HR data yet",
+    "description": "No employees have been synced from the HRM for this period. Headcount, hires, leavers, departments and tenure appear here once data is synced."
+  },
   "hiresLeavers": {
     "title": "Hiring & Attrition",
     "hires": "New hires",

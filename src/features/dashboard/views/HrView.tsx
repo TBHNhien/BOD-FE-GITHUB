@@ -8,6 +8,7 @@ import { orgChartQueries } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   DashboardSkeleton,
+  EmptyState,
   ErrorState,
   FilterPillSelect,
   Page,
@@ -44,7 +45,6 @@ export const HrView = () => {
   const t = useTranslations("overview.hr");
   const tFilters = useTranslations("overview.executive.filters");
   const tPeriod = useTranslations("dashboard");
-  const tDept = useTranslations("overview.hr.departments");
   const tTenure = useTranslations("overview.hr.tenures");
   const { can } = usePermissions();
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
@@ -113,6 +113,20 @@ export const HrView = () => {
   };
 
   const headcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
+  // Hiệu suất = doanh thu kỳ / quân số cuối kỳ; thiếu một trong hai thì không hiện ô này.
+  const kpis = data
+    ? headcount > 0 && effectiveRevenueVnd > 0
+      ? [
+          ...data.kpis,
+          {
+            key: "productivity" as const,
+            value: Math.round(effectiveRevenueVnd / headcount),
+            delta: null,
+            deltaUnit: "none" as const,
+          },
+        ]
+      : data.kpis
+    : [];
 
   // "So với": kỳ liền trước của kỳ đang chọn.
   const previous =
@@ -157,7 +171,10 @@ export const HrView = () => {
         <div className="space-y-7">
           {/* Khối chính: Nhân sự */}
           <div className="space-y-5">
-            <HrKpiStrip kpis={data!.kpis} />
+            {!data!.hasData && (
+              <EmptyState title={t("noData.title")} description={t("noData.description")} />
+            )}
+            <HrKpiStrip kpis={kpis} />
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
               <HrTurnoverCard monthly={data!.monthly} />
@@ -172,7 +189,7 @@ export const HrView = () => {
                 subtitle={t("structure.subtitle")}
                 centerLabel={t("structure.center")}
                 ariaLabel={t("structure.aria")}
-                rows={data!.departments.map((row) => ({ ...row, label: tDept(row.code) }))}
+                rows={data!.departments.map((row) => ({ ...row, label: row.name }))}
               />
               <HrDonutCard
                 titleIcon={CalendarDays}

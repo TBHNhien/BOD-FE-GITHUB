@@ -34,6 +34,10 @@
     "coreStaff": "Đội ngũ nòng cốt (≥ 2 năm)",
     "productivity": "Hiệu suất nhân sự (Doanh thu/nhân sự)"
   },
+  "noData": {
+    "title": "Chưa có dữ liệu nhân sự",
+    "description": "Hệ thống chưa đồng bộ nhân sự nào từ HRM trong kỳ này. Khi có dữ liệu đồng bộ, quân số, tuyển mới, nghỉ việc, phòng ban và thâm niên sẽ hiện ở đây."
+  },
   "hiresLeavers": {
     "title": "Tuyển dụng & Nghỉ việc",
     "hires": "Tuyển mới",

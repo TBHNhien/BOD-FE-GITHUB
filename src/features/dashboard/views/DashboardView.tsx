@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Briefcase, ChartPie, Landmark, ReceiptText, Users } from "lucide-react";
@@ -270,7 +270,14 @@ export const DashboardView = () => {
                 {Boolean(hrQuery.error) && (
                   <ErrorState error={hrQuery.error} onRetry={() => void hrQuery.refetch()} />
                 )}
-                {Boolean(hrData) && <HrOverviewCard data={hrData!} />}
+                {Boolean(hrData) && (
+                  <HrOverviewCard
+                    data={hrData!}
+                    revenueVnd={
+                      effectiveFinance?.revenueVnd ?? overview?.financialPerformance.revenue ?? 0
+                    }
+                  />
+                )}
                 <HrCostSummaryCard
                   amountVnd={hrCostResolved.amountVnd}
                   shareOfTotalCostPercent={hrCostResolved.shareOfTotalCostPercent}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ChartColumnIncreasing } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -59,7 +59,6 @@ export const HrTurnoverCard = ({ monthly, className }: HrTurnoverCardProps) => {
 
   return (
     <SectionCard
-      mock
       stretch
       titleIcon={ChartColumnIncreasing}
       title={t("title")}
