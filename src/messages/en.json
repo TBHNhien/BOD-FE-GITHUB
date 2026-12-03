@@ -1785,6 +1785,7 @@
       "filters": {
         "time": "Period",
         "year": "Year 2026",
+        "yearOption": "Year {year}",
         "sector": "Sector",
         "client": "Client",
         "pm": "Project manager",
@@ -1795,7 +1796,7 @@
         "inProgress": "In progress",
         "completed": "Completed",
         "delayed": "Delayed",
-        "avgMargin": "Avg. margin"
+        "avgMargin": "Avg. margin (%)"
       },
       "sectorCard": {
         "title": "Projects by sector",
@@ -1836,7 +1837,9 @@
         "contract": "Contract",
         "revenue": "Revenue",
         "cost": "Cost",
-        "profit": "Profit"
+        "profit": "Profit",
+        "noCustomer": "No customer linked",
+        "noIndustry": "Unassigned"
       }
     },
     "detail": {
