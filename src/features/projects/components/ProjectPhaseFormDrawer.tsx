@@ -82,10 +82,12 @@ export const ProjectPhaseFormDrawer = ({
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) =>
-      isEdit
-        ? updateProjectPhase(projectId, phase.id, toPhaseUpdate(values))
-        : createProjectPhase(projectId, toPhaseCreate(values)),
+    action: (values) => {
+      const revision = project.projectRevision ?? 0;
+      return isEdit
+        ? updateProjectPhase(projectId, phase.id, toPhaseUpdate(values, revision))
+        : createProjectPhase(projectId, toPhaseCreate(values, revision));
+    },
     fieldMapping: PHASE_FORM_FIELD_MAP,
     successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
     onSuccess: async () => {

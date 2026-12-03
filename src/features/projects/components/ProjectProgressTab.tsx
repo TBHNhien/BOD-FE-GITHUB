@@ -123,7 +123,8 @@ const ProgressWriteForm = ({ project }: { project: ProjectDetail }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => createProgressReport(projectId, toProgressWrite(values)),
+    action: (values) =>
+      createProgressReport(projectId, toProgressWrite(values, project.projectRevision ?? 0)),
     successMessage: tProjects("progressSaved"),
     onSuccess: async (report) => {
       form.reset(toProgressFormValues(report));

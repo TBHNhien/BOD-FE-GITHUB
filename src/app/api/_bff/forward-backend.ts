@@ -64,6 +64,12 @@ const buildForwardedHeaders = (
   return headers;
 };
 
+const resolveRequestBody = (body: unknown, hasBody: boolean): BodyInit | undefined => {
+  if (!hasBody) return undefined;
+  if (body instanceof FormData) return body;
+  return JSON.stringify(body);
+};
+
 const safeParseBody = async (
   response: Response,
 ): Promise<{ hasBody: boolean; parsed: unknown }> => {
@@ -128,8 +134,10 @@ export const forwardBackendJson = async <TRaw = unknown, TOut = TRaw>(
     alreadyRefreshed = true;
   }
 
-  const hasJsonBody = method !== "GET" && body !== undefined;
-  const serializedBody = hasJsonBody ? JSON.stringify(body) : undefined;
+  const hasRequestBody = method !== "GET" && body !== undefined;
+  const isFormData = body instanceof FormData;
+  const hasJsonBody = hasRequestBody && !isFormData;
+  const serializedBody = resolveRequestBody(body, hasRequestBody);
   const targetUrl = `${BACKEND_API_URL}${backendPath}`;
 
   const sendOnce = async (token: string): Promise<Response> =>

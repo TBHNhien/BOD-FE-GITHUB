@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleDollarSign, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { BadgeCheck, CircleDollarSign, Layers, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import {
@@ -21,14 +21,18 @@ import {
   PROJECT_PHASE_STATUS,
   type ProjectPhaseStatus,
 } from "../constants/project.constants";
+import type { ProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { canDeletePhase } from "../schemas/project.schema";
 import { deleteProjectPhase } from "../services/project.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
 import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
+import { ProjectAllocationsPanel } from "./ProjectAllocationsPanel";
+import { ProjectPhaseAcceptDrawer } from "./ProjectPhaseAcceptDrawer";
 import { ProjectPhaseFinanceDrawer } from "./ProjectPhaseFinanceDrawer";
 import { ProjectPhaseFormDrawer } from "./ProjectPhaseFormDrawer";
+import { ProjectPhaseReopenDrawer } from "./ProjectPhaseReopenDrawer";
 
 const PHASE_TONE: Record<
   ProjectPhaseStatus,
@@ -44,12 +48,13 @@ const PHASE_TONE: Record<
 
 export const ProjectPhasesTab = ({
   project,
-  canUpdate,
+  permissions: { canUpdate, canConfirm, canCorrect, canFinanceUpdate },
 }: {
   project: ProjectDetail;
-  canUpdate: boolean;
+  permissions: ProjectDossierPermissions;
 }) => {
   const t = useTranslations("projects.phases");
+  const tDossier = useTranslations("projects.dossier");
   const tStatus = useTranslations("projects.phaseStatus");
   const tFinance = useTranslations("projects.phaseFinance");
   const { confirmDestructive } = useConfirm();
@@ -63,6 +68,8 @@ export const ProjectPhasesTab = ({
     phase: null,
   });
   const [financePhase, setFinancePhase] = useState<ProjectPhase | null>(null);
+  const [acceptingPhase, setAcceptingPhase] = useState<ProjectPhase | null>(null);
+  const [reopeningPhase, setReopeningPhase] = useState<ProjectPhase | null>(null);
 
   const phases = [...(phasesQuery.data ?? [])].sort((a, b) => a.sequence - b.sequence);
   const nextSequence = phases.reduce((max, phase) => Math.max(max, phase.sequence), 0) + 1 || 1;
@@ -73,7 +80,7 @@ export const ProjectPhasesTab = ({
       description: t("deleteDescription"),
       confirmText: t("deleteConfirm"),
       onConfirm: async () => {
-        const res = await deleteProjectPhase(projectId, phase.id);
+        const res = await deleteProjectPhase(projectId, phase.id, project.projectRevision ?? 0);
         if (
           handleApiResponse(res, {
             successMessage: t("deletedSuccess"),
@@ -132,6 +139,9 @@ export const ProjectPhasesTab = ({
               phase.latestFinance?.allocatedValue ?? null,
               phase.latestFinance?.currency ?? "VND",
             );
+            // Phân bổ lại giai đoạn đã huỷ đi qua PUT phase-allocations (Update); còn lại là FinanceUpdate.
+            const canRecordFinance =
+              phase.status === PROJECT_PHASE_STATUS.CANCELLED ? canUpdate : canFinanceUpdate;
             return (
               <li
                 key={phase.id}
@@ -190,33 +200,37 @@ export const ProjectPhasesTab = ({
                   />
                 )}
 
-                {canUpdate && (
+                {(canUpdate || canRecordFinance) && (
                   <div className="flex flex-wrap gap-2">
-                    <AppButton
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      leftIcon={<Pencil className="size-3.5" />}
-                      onClick={() => setEditor({ open: true, phase })}
-                    >
-                      {t("edit")}
-                    </AppButton>
-                    <AppButton
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      leftIcon={<CircleDollarSign className="size-3.5" />}
-                      onClick={() => setFinancePhase(phase)}
-                      disabled={
-                        phase.status === PROJECT_PHASE_STATUS.CANCELLED &&
-                        phase.latestFinance === null
-                      }
-                    >
-                      {phase.status === PROJECT_PHASE_STATUS.CANCELLED
-                        ? tFinance("adjust")
-                        : tFinance("record")}
-                    </AppButton>
-                    {!projectAccepted && canDeletePhase(phase) && (
+                    {canUpdate && (
+                      <AppButton
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        leftIcon={<Pencil className="size-3.5" />}
+                        onClick={() => setEditor({ open: true, phase })}
+                      >
+                        {t("edit")}
+                      </AppButton>
+                    )}
+                    {canRecordFinance && (
+                      <AppButton
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        leftIcon={<CircleDollarSign className="size-3.5" />}
+                        onClick={() => setFinancePhase(phase)}
+                        disabled={
+                          phase.status === PROJECT_PHASE_STATUS.CANCELLED &&
+                          phase.latestFinance === null
+                        }
+                      >
+                        {phase.status === PROJECT_PHASE_STATUS.CANCELLED
+                          ? tFinance("adjust")
+                          : tFinance("record")}
+                      </AppButton>
+                    )}
+                    {canUpdate && !projectAccepted && canDeletePhase(phase) && (
                       <AppButton
                         type="button"
                         size="sm"
@@ -229,11 +243,40 @@ export const ProjectPhasesTab = ({
                     )}
                   </div>
                 )}
+
+                {canConfirm && phase.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE && (
+                  <div className="flex flex-wrap gap-2">
+                    <AppButton
+                      type="button"
+                      size="sm"
+                      leftIcon={<BadgeCheck className="size-3.5" />}
+                      onClick={() => setAcceptingPhase(phase)}
+                    >
+                      {tDossier("phaseAccept.button")}
+                    </AppButton>
+                  </div>
+                )}
+
+                {canCorrect && phase.status === PROJECT_PHASE_STATUS.ACCEPTED && (
+                  <div className="flex flex-wrap gap-2">
+                    <AppButton
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      leftIcon={<Undo2 className="size-3.5" />}
+                      onClick={() => setReopeningPhase(phase)}
+                    >
+                      {tDossier("phaseReopen.button")}
+                    </AppButton>
+                  </div>
+                )}
               </li>
             );
           })}
         </ul>
       )}
+
+      <ProjectAllocationsPanel project={project} canUpdate={canUpdate} />
 
       <ProjectPhaseFormDrawer
         open={editor.open}
@@ -250,7 +293,26 @@ export const ProjectPhasesTab = ({
           if (!open) setFinancePhase(null);
         }}
         projectId={projectId}
+        projectRevision={project.projectRevision ?? 0}
         phase={financePhase}
+      />
+
+      <ProjectPhaseAcceptDrawer
+        open={acceptingPhase !== null}
+        onOpenChange={(open) => {
+          if (!open) setAcceptingPhase(null);
+        }}
+        project={project}
+        phase={acceptingPhase}
+      />
+
+      <ProjectPhaseReopenDrawer
+        open={reopeningPhase !== null}
+        onOpenChange={(open) => {
+          if (!open) setReopeningPhase(null);
+        }}
+        project={project}
+        phase={reopeningPhase}
       />
     </div>
   );

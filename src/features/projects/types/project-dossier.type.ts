@@ -1,0 +1,580 @@
+import type {
+  ProjectContractStatus,
+  ProjectLifecycleStatus,
+  ProjectPhaseStatus,
+} from "../constants/project.constants";
+import type { ProjectContract, ProjectPhase, ProjectPhaseFinance } from "./project.type";
+
+export type UpdateOrigin = "MANUAL" | "ACCEPTANCE" | "ADDENDUM" | "SYSTEM";
+
+export type DossierDocumentStatus =
+  | "DRAFT"
+  | "SUBMITTED"
+  | "PENDING_SIGNATURE"
+  | "PENDING_CONFIRMATION"
+  | "SIGNED"
+  | "CONFIRMED"
+  | "CANCELLED"
+  | "VOIDED"
+  | "SUPERSEDED";
+
+export interface ExpectedRevisionPayload {
+  expectedProjectRevision: number;
+}
+
+export interface ProjectDossierMutationResult {
+  id: number;
+  projectRevision: number;
+  status: string;
+  details?: unknown;
+}
+
+export interface DossierTransitionPayload extends ExpectedRevisionPayload {
+  reason?: string | null;
+}
+
+export type DocumentFileRole = "DRAFT" | "SIGNED_COPY" | "CONFIRMATION_EVIDENCE" | "SUPPORTING";
+
+export type DossierLifecycleAction =
+  "submit" | "returnToDraft" | "cancel" | "void" | "replacementDraft";
+
+export type DossierLifecycleTarget =
+  | { kind: "addendum"; addendumId: number }
+  | { kind: "acceptance"; acceptanceId: number }
+  | { kind: "sowVersion"; sowId: number; versionId: number };
+
+export interface DocumentFileAttachment {
+  fileAttachmentId: number;
+  fileRole: DocumentFileRole;
+  caption: string | null;
+  fileName: string;
+  size?: number | null;
+  sizeBytes?: number | null;
+  contentType: string;
+  attachedByUserId: number | null;
+  attachedAt: string;
+  downloadUrl?: string | null;
+}
+
+/** Tệp vừa tải lên kho hồ sơ, chờ gắn vào chứng từ bằng `attach*File`. */
+export interface UploadedDocumentFile {
+  fileAttachmentId: number;
+  fileName?: string;
+  contentType?: string;
+  size?: number | null;
+  sizeBytes?: number | null;
+}
+
+export interface DocumentFilesUploadResult {
+  projectRevision: number;
+  files: UploadedDocumentFile[];
+}
+
+export interface AttachFilePayload extends ExpectedRevisionPayload {
+  fileRole: DocumentFileRole;
+  caption?: string | null;
+}
+
+export type DocumentFileTarget =
+  | { kind: "contract" }
+  | { kind: "addendum"; addendumId: number }
+  | { kind: "acceptance"; acceptanceId: number }
+  | { kind: "sowVersion"; sowId: number; versionId: number };
+
+export interface AttachFileResult {
+  projectRevision?: number | null;
+}
+
+export interface DossierListParams {
+  q?: string;
+  status?: string;
+  phaseId?: number;
+  fromDate?: string;
+  toDate?: string;
+  missingSignedCopy?: boolean;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface DossierListResult<T> {
+  items: T[];
+  page: number;
+  size: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface ProjectOverviewContract {
+  contractNumber: string | null;
+  status: ProjectContractStatus | null;
+  baselineContractValue: string | null;
+  addendumValueDelta: string | null;
+  currentContractValue: string | null;
+  currency: string;
+  termsAsOfDate: string | null;
+  missingSignedCopy: boolean;
+}
+
+export interface ProjectOverviewTerms {
+  contractValue: string | number | null;
+  taxAmount: string | number | null;
+  currency: string | null;
+  expiryDate: string | null;
+  paymentTerms: string | null;
+  asOfDate: string | null;
+  appliedAddendumIds: number[];
+}
+
+export interface ProjectOverviewLatestFinance {
+  recognizedRevenueCumulative: string | number | null;
+  actualCostCumulative: string | number | null;
+  estimatedRemainingCost: string | number | null;
+  receivedAmountCumulative: string | number | null;
+  paidCostCumulative: string | number | null;
+  budgetCost: string | number | null;
+  recordedAt: string | null;
+  termsAsOfDate: string | null;
+  isComplete?: boolean | null;
+}
+
+export interface ProjectOverview {
+  projectId: number;
+  code: string;
+  name: string;
+  status: ProjectLifecycleStatus;
+  progressPercent: number;
+  projectRevision: number;
+  terms: ProjectOverviewTerms | null;
+  acceptedAmount: string | number | null;
+  latestFinance: ProjectOverviewLatestFinance | null;
+  currentForecastPnL: string | number | null;
+  knownAllocatedValue: string | number | null;
+  allocationComplete: boolean;
+  addendumCount: number;
+  sowCount: number;
+  acceptanceCount: number;
+  pendingSignatureCount: number;
+  warnings: string[];
+}
+
+export interface ProjectContractSigner {
+  ourSignerName: string | null;
+  ourSignerTitle: string | null;
+  customerSignerName: string | null;
+  customerSignerTitle: string | null;
+}
+
+export interface ProjectContractSignPayload
+  extends ExpectedRevisionPayload, Partial<ProjectContractSigner> {
+  signedDate: string;
+  effectiveDate?: string | null;
+  expiryDate?: string | null;
+  fileIds?: number[];
+  missingSignedCopyReason?: string | null;
+}
+
+/** BE §5.3: `contractValue` là giá trị HĐ gốc; không có `description` / `notes` / `currency` / `files`. */
+export interface ProjectContractCorrectionPayload
+  extends ExpectedRevisionPayload, Partial<ProjectContractSigner> {
+  reason: string;
+  contractNumber?: string;
+  name?: string;
+  contractValue?: number;
+  taxAmount?: number | null;
+  signedDate?: string | null;
+  effectiveDate?: string | null;
+  expiryDate?: string | null;
+  paymentTerms?: string | null;
+  missingSignedCopyReason?: string | null;
+}
+
+export interface ProjectContractStatusPayload extends ExpectedRevisionPayload {
+  status: ProjectContractStatus;
+  reason?: string | null;
+  effectiveDate?: string | null;
+}
+
+export interface ProjectContractTerms extends Pick<
+  ProjectContract,
+  "contractValue" | "taxAmount" | "totalValue" | "currency" | "paymentTerms" | "expiryDate"
+> {
+  baselineContractValue: string | null;
+  addendumValueDelta: string | null;
+  termsAsOfDate: string | null;
+  appliedAddendumIds: number[];
+  projectRevision?: number | null;
+}
+
+export interface ProjectContractTermsParams {
+  asOfDate?: string;
+}
+
+/** BE §6.2 — alias cũ giữ optional để không vỡ nếu BE còn trả tên cũ. */
+export interface PhaseAllocationItem {
+  phaseId: number;
+  code?: string | null;
+  name?: string | null;
+  phaseCode?: string | null;
+  phaseName?: string | null;
+  sequence?: number | null;
+  status: ProjectPhaseStatus;
+  allocatedValue: string | number | null;
+  allocatedPercent?: number | null;
+  paymentCondition?: string | null;
+  acceptedAmount?: string | number | null;
+  acceptedAmountCumulative?: string | number | null;
+}
+
+export interface PhaseAllocationsData {
+  projectRevision: number;
+  contractValue: string | number | null;
+  currency?: string | null;
+  knownAllocatedValue?: string | number | null;
+  allocatedTotal?: string | number | null;
+  unallocatedValue: string | number | null;
+  isComplete?: boolean;
+  items: PhaseAllocationItem[];
+}
+
+/** BE §6.2: chỉ `phaseId` + `allocatedValue` (`null` = chưa xác định). */
+export interface PhaseAllocationWriteItem {
+  phaseId: number;
+  allocatedValue: number | null;
+}
+
+export interface PhaseAllocationsWritePayload extends ExpectedRevisionPayload {
+  items: PhaseAllocationWriteItem[];
+  reason?: string | null;
+}
+
+export type AddendumAffectedScope = "WHOLE_PROJECT" | "SELECTED_PHASES";
+
+export interface AddendumPhaseRef {
+  phaseId: number;
+  notes?: string | null;
+}
+
+export interface ProjectAddendumListItem {
+  id: number;
+  /** BE `number` — alias cũ `addendumNumber` nếu có. */
+  number: string;
+  addendumNumber?: string | null;
+  name: string;
+  title?: string | null;
+  status: DossierDocumentStatus;
+  displayStatus?: string | null;
+  valueDelta: string | null;
+  currency: string;
+  signedDate: string | null;
+  effectiveDate: string | null;
+  missingSignedCopy: boolean;
+  fileCount: number;
+  replacesAddendumId: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectAddendum extends ProjectAddendumListItem {
+  projectId: number;
+  projectRevision: number | null;
+  summary?: string | null;
+  changeSummary?: string | null;
+  description?: string | null;
+  reason?: string | null;
+  affectsScope?: boolean;
+  affectsValue?: boolean;
+  affectsTax?: boolean;
+  affectsSchedule?: boolean;
+  affectsPaymentTerms?: boolean;
+  affectsOther?: boolean;
+  taxDelta?: string | number | null;
+  newExpiryDate: string | null;
+  newPaymentTerms: string | null;
+  affectedScope?: AddendumAffectedScope | null;
+  phases?: AddendumPhaseRef[];
+  phaseAllocationChanges: PhaseAllocationWriteItem[];
+  missingSignedCopyReason: string | null;
+  signer: ProjectContractSigner | null;
+  files: DocumentFileAttachment[];
+  createdByUserId: number | null;
+}
+
+export interface AddendumWritePayload extends ExpectedRevisionPayload {
+  number: string;
+  name: string;
+  summary?: string | null;
+  affectsScope: boolean;
+  affectsValue: boolean;
+  affectsTax: boolean;
+  affectsSchedule: boolean;
+  affectsPaymentTerms: boolean;
+  affectsOther: boolean;
+  changeSummary?: string | null;
+  valueDelta: number;
+  taxDelta?: number | null;
+  effectiveDate?: string | null;
+  newExpiryDate?: string | null;
+  newPaymentTerms?: string | null;
+  affectedScope: AddendumAffectedScope;
+  phases: AddendumPhaseRef[];
+}
+
+export type AddendumPatchPayload = ExpectedRevisionPayload &
+  Partial<Omit<AddendumWritePayload, "expectedProjectRevision">>;
+
+/** BE §7.2: ngày hiệu lực nằm trên PL (create/PATCH), không gửi trong body ký/preview. */
+export interface AddendumSignPayload
+  extends ExpectedRevisionPayload, Partial<ProjectContractSigner> {
+  signedDate: string;
+  missingSignedCopyReason?: string | null;
+  reason?: string | null;
+  allocations?: PhaseAllocationWriteItem[];
+  reopenPhaseIds?: number[];
+  reopenProject?: boolean;
+  fileIds?: number[];
+}
+
+/** Điều khoản HĐ trước/sau khi ký PL (BE §7.2). */
+export interface SignPreviewTerms {
+  contractValue?: string | number | null;
+  taxAmount?: string | number | null;
+  currency?: string | null;
+  expiryDate?: string | null;
+  paymentTerms?: string | null;
+  asOfDate?: string | null;
+  appliedAddendumIds?: number[];
+}
+
+export interface SignPreviewResult {
+  /** BE trả `canConfirm`; `canSign` chỉ tương thích cũ nếu có. */
+  canConfirm?: boolean;
+  canSign?: boolean;
+  warnings: string[];
+  blockers: string[];
+  projectRevision: number;
+  before?: SignPreviewTerms | null;
+  after?: SignPreviewTerms | null;
+  /** Alias phẳng (BBNT / payload cũ). */
+  contractValueBefore?: string | number | null;
+  contractValueAfter?: string | number | null;
+  acceptedAmountBefore?: string | number | null;
+  acceptedAmountAfter?: string | number | null;
+  affectedPhaseIds?: number[];
+  financeChanges?: Partial<ProjectPhaseFinance>[];
+}
+
+export interface SowVersionPhase {
+  phaseId: number;
+  phaseCode?: string | null;
+  phaseName?: string | null;
+  notes?: string | null;
+}
+
+/** Phiên bản SOW theo BE §8 — tên, trạng thái, giai đoạn và nội dung phạm vi nằm ở đây, không ở gốc SOW. */
+export interface SowVersion {
+  id: number;
+  sowId?: number;
+  versionNumber: number;
+  projectRevision?: number | null;
+  status: DossierDocumentStatus;
+  displayStatus?: string | null;
+  name: string;
+  summary?: string | null;
+  scopeText?: string | null;
+  deliverablesText?: string | null;
+  acceptanceCriteriaText?: string | null;
+  outOfScopeText?: string | null;
+  customerResponsibilitiesText?: string | null;
+  plannedStartDate?: string | null;
+  plannedEndDate?: string | null;
+  basisAddendumId?: number | null;
+  phases?: SowVersionPhase[];
+  confirmationDate?: string | null;
+  confirmationMethod?: string | null;
+  confirmedByName?: string | null;
+  missingSignedCopy?: boolean;
+  missingSignedCopyReason?: string | null;
+  files?: DocumentFileAttachment[];
+  createdAt?: string;
+  updatedAt?: string;
+  /** Alias cũ — chỉ để chuyển dần, BE không trả. */
+  title?: string | null;
+  scopeSummary?: string | null;
+  deliverables?: string | null;
+  assumptions?: string | null;
+  exclusions?: string | null;
+  effectiveDate?: string | null;
+  confirmedDate?: string | null;
+}
+
+/** SOW theo BE §8: gốc chỉ có số, phiên bản hiện hành và danh sách phiên bản. */
+export interface ProjectSow {
+  id: number;
+  number: string;
+  currentVersionId: number | null;
+  versions: SowVersion[];
+  projectRevision?: number | null;
+  projectId?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  /** Alias cũ của `number` — chỉ để tương thích. */
+  code?: string | null;
+}
+
+export interface SowPhaseRef {
+  phaseId: number;
+  notes?: string | null;
+}
+
+/** BE §8.2: nội dung ghi của một version SoW (tạo SoW, tạo version, PATCH version). */
+export interface SowVersionWriteFields {
+  name: string;
+  summary?: string | null;
+  scopeText: string;
+  deliverablesText: string;
+  acceptanceCriteriaText: string;
+  outOfScopeText?: string | null;
+  customerResponsibilitiesText?: string | null;
+  plannedStartDate?: string | null;
+  plannedEndDate?: string | null;
+  basisAddendumId?: number | null;
+  phases: SowPhaseRef[];
+}
+
+/** `number` chỉ gửi khi tạo SoW gốc; bỏ trống để BE tự sinh (`SOW-01`…). */
+export interface SowCreatePayload extends ExpectedRevisionPayload, SowVersionWriteFields {
+  number?: string | null;
+}
+
+export type SowVersionCreatePayload = ExpectedRevisionPayload & SowVersionWriteFields;
+
+export type SowConfirmationMethod = "SIGNED_DOCUMENT" | "EMAIL" | "OTHER";
+
+/** BE §8.3 V2: không gửi `number` / `versionNumber`; BE tự cấp số SoW khi còn trống. */
+export interface SowConfirmPayload extends ExpectedRevisionPayload {
+  confirmationMethod: SowConfirmationMethod;
+  confirmationDate: string;
+  confirmationDescription?: string | null;
+  signedDate?: string | null;
+  missingSignedCopyReason?: string | null;
+  fileIds?: number[];
+}
+
+export type AcceptanceValueKind = "MONETARY" | "TECHNICAL_ONLY";
+
+export interface AcceptancePhaseLine {
+  phaseId: number;
+  phaseCode?: string;
+  phaseName?: string;
+  acceptedContent: string | null;
+  valueKind: AcceptanceValueKind;
+  acceptedValue: string | number | null;
+  completesPhaseScope: boolean;
+  remainingIssues?: string | null;
+  issueDueDate?: string | null;
+  sowVersionIds: number[];
+}
+
+export interface ProjectAcceptanceListItem {
+  id: number;
+  number: string;
+  name: string;
+  status: DossierDocumentStatus;
+  displayStatus?: string | null;
+  acceptanceDate: string | null;
+  acceptedValueThisTime: string | number | null;
+  currency: string;
+  isCurrent?: boolean;
+  missingSignedCopy: boolean;
+  fileCount?: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ProjectAcceptance extends ProjectAcceptanceListItem {
+  projectId?: number;
+  projectRevision: number | null;
+  summary?: string | null;
+  resultSummary?: string | null;
+  openIssues?: string | null;
+  reportedCumulativeAmount?: string | number | null;
+  basisAddendumIds?: number[];
+  phases: AcceptancePhaseLine[];
+  missingSignedCopyReason: string | null;
+  ownerUserId?: number | null;
+  ourSignerName?: string | null;
+  ourSignerTitle?: string | null;
+  customerSignerName?: string | null;
+  customerSignerTitle?: string | null;
+  files?: DocumentFileAttachment[];
+}
+
+export interface AcceptancePhaseLineWriteItem {
+  phaseId: number;
+  acceptedContent: string;
+  valueKind: AcceptanceValueKind;
+  acceptedValue: number | null;
+  completesPhaseScope: boolean;
+  remainingIssues?: string | null;
+  issueDueDate?: string | null;
+  sowVersionIds: number[];
+}
+
+export interface AcceptanceWritePayload extends ExpectedRevisionPayload {
+  number: string;
+  name: string;
+  summary?: string | null;
+  acceptanceDate?: string | null;
+  resultSummary?: string | null;
+  openIssues?: string | null;
+  reportedCumulativeAmount?: number | null;
+  basisAddendumIds?: number[];
+  ownerUserId?: number | null;
+  ourSignerName?: string | null;
+  ourSignerTitle?: string | null;
+  customerSignerName?: string | null;
+  customerSignerTitle?: string | null;
+  phases: AcceptancePhaseLineWriteItem[];
+}
+
+export interface AcceptanceSignPayload
+  extends ExpectedRevisionPayload, Partial<ProjectContractSigner> {
+  signedDate: string;
+  missingSignedCopyReason?: string | null;
+  reason?: string | null;
+  reopenPhaseIds?: number[];
+  reopenProject?: boolean;
+  fileIds?: number[];
+}
+
+export interface PhaseAcceptPayload extends ExpectedRevisionPayload {
+  acceptanceId: number;
+}
+
+export interface PhaseReopenPayload extends ExpectedRevisionPayload {
+  reason: string;
+}
+
+export interface PhaseFinanceUpdatePayload extends ExpectedRevisionPayload {
+  expectedPaymentCondition?: string | null;
+  budgetCost?: number | null;
+  actualCostCumulative?: number | null;
+  estimatedRemainingCost?: number | null;
+  recognizedRevenueCumulative?: number | null;
+  receivedAmountCumulative?: number | null;
+  paidCostCumulative?: number | null;
+  expectedPaymentDate?: string | null;
+  expectedPaymentAmount?: number | null;
+  recordedAt?: string | null;
+  notes?: string | null;
+}
+
+export interface PhaseDossier {
+  phase: ProjectPhase;
+  projectRevision: number;
+  allocation: PhaseAllocationItem | null;
+  latestFinance: ProjectPhaseFinance | null;
+  sows: ProjectSow[];
+  acceptances: ProjectAcceptanceListItem[];
+  addenda: ProjectAddendumListItem[];
+}

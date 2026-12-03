@@ -14,6 +14,12 @@ import {
   type MoneyInputIssue,
 } from "../utils/project.money";
 import type {
+  PhaseAllocationItem,
+  PhaseAllocationsWritePayload,
+  PhaseAllocationWriteItem,
+  PhaseFinanceUpdatePayload,
+} from "../types/project-dossier.type";
+import type {
   ProjectContract,
   ProjectContractWritePayload,
   ProjectCreatePayload,
@@ -21,7 +27,6 @@ import type {
   ProjectPhase,
   ProjectPhaseCreatePayload,
   ProjectPhaseFinance,
-  ProjectPhaseFinanceWritePayload,
   ProjectPhaseUpdatePayload,
   ProjectProgressWritePayload,
   ProjectUpdatePayload,
@@ -197,8 +202,9 @@ export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload
 export const toProjectUpdate = (
   values: ProjectFormValues,
   current: ProjectDetail,
+  expectedProjectRevision: number,
 ): ProjectUpdatePayload => {
-  const base = profileFieldsOf(values);
+  const base = { ...profileFieldsOf(values), expectedProjectRevision };
   if (!current.customerPartnerId && values.customerPartnerId !== "none") {
     return { ...base, customerPartnerId: Number(values.customerPartnerId) };
   }
@@ -357,14 +363,18 @@ export const toContractFormValues = (contract: ProjectContract | null): Contract
   };
 };
 
-export const toContractWrite = (values: ContractFormValues): ProjectContractWritePayload => ({
+export const toContractWrite = (
+  values: ContractFormValues,
+  expectedProjectRevision: number,
+): ProjectContractWritePayload => ({
+  expectedProjectRevision,
   contractNumber: values.contractNumber.trim(),
   name: values.name.trim(),
   description: emptyToNull(values.description),
   contractValue: toApiNumber(values.contractValue),
   taxAmount: toOptionalApiNumber(values.taxAmount),
   currency: values.currency,
-  status: values.status,
+  status: "DRAFT",
   signedDate: emptyToNull(values.signedDate),
   effectiveDate: emptyToNull(values.effectiveDate),
   expiryDate: emptyToNull(values.expiryDate),
@@ -528,7 +538,11 @@ export const toPhaseFormValues = (phase: ProjectPhase): PhaseFormValues => ({
   acceptedDate: phase.acceptedDate ?? "",
 });
 
-export const toPhaseCreate = (values: PhaseFormValues): ProjectPhaseCreatePayload => ({
+export const toPhaseCreate = (
+  values: PhaseFormValues,
+  expectedProjectRevision: number,
+): ProjectPhaseCreatePayload => ({
+  expectedProjectRevision,
   code: values.code.trim(),
   name: values.name.trim(),
   sequence: values.sequence,
@@ -543,15 +557,15 @@ export const toPhaseCreate = (values: PhaseFormValues): ProjectPhaseCreatePayloa
   acceptedDate: emptyToNull(values.acceptedDate),
 });
 
-export const toPhaseUpdate = (values: PhaseFormValues): ProjectPhaseUpdatePayload =>
-  toPhaseCreate(values);
+export const toPhaseUpdate = (
+  values: PhaseFormValues,
+  expectedProjectRevision: number,
+): ProjectPhaseUpdatePayload => toPhaseCreate(values, expectedProjectRevision);
 
 const PHASE_MONEY_FIELDS = [
-  "allocatedValue",
   "budgetCost",
   "actualCostCumulative",
   "estimatedRemainingCost",
-  "acceptedAmountCumulative",
   "recognizedRevenueCumulative",
   "receivedAmountCumulative",
   "paidCostCumulative",
@@ -560,11 +574,9 @@ const PHASE_MONEY_FIELDS = [
 
 export const phaseFinanceSchema = z
   .object({
-    allocatedValue: z.string().trim(),
     budgetCost: z.string().trim(),
     actualCostCumulative: z.string().trim(),
     estimatedRemainingCost: z.string().trim(),
-    acceptedAmountCumulative: z.string().trim(),
     recognizedRevenueCumulative: z.string().trim(),
     receivedAmountCumulative: z.string().trim(),
     paidCostCumulative: z.string().trim(),
@@ -592,11 +604,9 @@ export const phaseFinanceSchema = z
 export type PhaseFinanceFormValues = z.infer<typeof phaseFinanceSchema>;
 
 export const PHASE_FINANCE_FORM_DEFAULTS: PhaseFinanceFormValues = {
-  allocatedValue: "",
   budgetCost: "",
   actualCostCumulative: "",
   estimatedRemainingCost: "",
-  acceptedAmountCumulative: "",
   recognizedRevenueCumulative: "",
   receivedAmountCumulative: "",
   paidCostCumulative: "",
@@ -606,11 +616,9 @@ export const PHASE_FINANCE_FORM_DEFAULTS: PhaseFinanceFormValues = {
 };
 
 export const PHASE_FINANCE_FORM_FIELD_MAP: Record<string, Path<PhaseFinanceFormValues>> = {
-  AllocatedValue: "allocatedValue",
   BudgetCost: "budgetCost",
   ActualCostCumulative: "actualCostCumulative",
   EstimatedRemainingCost: "estimatedRemainingCost",
-  AcceptedAmountCumulative: "acceptedAmountCumulative",
   RecognizedRevenueCumulative: "recognizedRevenueCumulative",
   ReceivedAmountCumulative: "receivedAmountCumulative",
   PaidCostCumulative: "paidCostCumulative",
@@ -624,11 +632,9 @@ export const toPhaseFinanceFormValues = (
 ): PhaseFinanceFormValues => {
   if (!latest) return PHASE_FINANCE_FORM_DEFAULTS;
   return {
-    allocatedValue: apiMoneyToInput(latest.allocatedValue),
     budgetCost: apiMoneyToInput(latest.budgetCost),
     actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
     estimatedRemainingCost: apiMoneyToInput(latest.estimatedRemainingCost),
-    acceptedAmountCumulative: apiMoneyToInput(latest.acceptedAmountCumulative),
     recognizedRevenueCumulative: apiMoneyToInput(latest.recognizedRevenueCumulative),
     receivedAmountCumulative: apiMoneyToInput(latest.receivedAmountCumulative),
     paidCostCumulative: apiMoneyToInput(latest.paidCostCumulative),
@@ -638,14 +644,17 @@ export const toPhaseFinanceFormValues = (
   };
 };
 
+/** Phân bổ và nghiệm thu lũy kế do BE quản lý nên không gửi trong cập nhật tài chính. */
 export const toPhaseFinanceWrite = (
   values: PhaseFinanceFormValues,
-): ProjectPhaseFinanceWritePayload => ({
-  allocatedValue: toOptionalApiNumber(values.allocatedValue),
+  expectedProjectRevision: number,
+  expectedPaymentCondition?: string | null,
+): PhaseFinanceUpdatePayload => ({
+  expectedProjectRevision,
+  ...(expectedPaymentCondition !== undefined && { expectedPaymentCondition }),
   budgetCost: toOptionalApiNumber(values.budgetCost),
   actualCostCumulative: toOptionalApiNumber(values.actualCostCumulative),
   estimatedRemainingCost: toOptionalApiNumber(values.estimatedRemainingCost),
-  acceptedAmountCumulative: toOptionalApiNumber(values.acceptedAmountCumulative),
   recognizedRevenueCumulative: toOptionalApiNumber(values.recognizedRevenueCumulative),
   receivedAmountCumulative: toOptionalApiNumber(values.receivedAmountCumulative),
   paidCostCumulative: toOptionalApiNumber(values.paidCostCumulative),
@@ -669,12 +678,33 @@ export const cancelledPhaseFinanceSchema = z
 
 export type CancelledPhaseFinanceFormValues = z.infer<typeof cancelledPhaseFinanceSchema>;
 
-export const toCancelledPhaseFinanceWrite = (
+/** Giữ nguyên phân bổ của các giai đoạn khác; chỉ thay giá trị của giai đoạn đã hủy. */
+export const toCancelledPhaseAllocationWrite = (
   values: CancelledPhaseFinanceFormValues,
-): ProjectPhaseFinanceWritePayload => ({
-  allocatedValue: toApiNumber(values.allocatedValue),
-  notes: values.notes.trim(),
-});
+  options: {
+    phaseId: number;
+    expectedProjectRevision: number;
+    existingItems: readonly PhaseAllocationItem[];
+  },
+): PhaseAllocationsWritePayload => {
+  const others: PhaseAllocationWriteItem[] = options.existingItems
+    .filter((item) => item.phaseId !== options.phaseId)
+    .map((item) => ({
+      phaseId: item.phaseId,
+      allocatedValue: item.allocatedValue === null ? null : Number(item.allocatedValue),
+    }));
+  return {
+    expectedProjectRevision: options.expectedProjectRevision,
+    items: [
+      ...others,
+      {
+        phaseId: options.phaseId,
+        allocatedValue: toApiNumber(values.allocatedValue),
+      },
+    ],
+    reason: values.notes.trim(),
+  };
+};
 
 export const progressSchema = z.object({
   progressPercent: z
@@ -712,7 +742,11 @@ export const toProgressFormValues = (
   blockers: "",
 });
 
-export const toProgressWrite = (values: ProgressFormValues): ProjectProgressWritePayload => ({
+export const toProgressWrite = (
+  values: ProgressFormValues,
+  expectedProjectRevision: number,
+): ProjectProgressWritePayload => ({
+  expectedProjectRevision,
   progressPercent: Math.round(values.progressPercent * 100) / 100,
   scheduleStatus: values.scheduleStatus,
   summary: values.summary.trim(),

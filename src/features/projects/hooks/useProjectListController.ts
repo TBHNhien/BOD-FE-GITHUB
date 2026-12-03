@@ -163,7 +163,7 @@ export const useProjectListController = () => {
     (record: ProjectListItem) => {
       confirmDestructive({
         onConfirm: async () => {
-          const res = await deleteProject(record.id);
+          const res = await deleteProject(record.id, record.projectRevision ?? 0);
           if (handleApiResponse(res, { successMessage: tProjects("deletedSuccess") })) {
             await queryClient.invalidateQueries({ queryKey: projectKeys.all });
           }
@@ -183,7 +183,10 @@ export const useProjectListController = () => {
       setCountsBeforeMove(countsQuery.data);
       setMoving({ project, to: nextStatus });
       try {
-        const res = await updateProjectStatus(project.id, { status: nextStatus });
+        const res = await updateProjectStatus(project.id, {
+          status: nextStatus,
+          expectedProjectRevision: project.projectRevision ?? 0,
+        });
         if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
           // Đợi dữ liệu thật về xong mới mở khoá: thẻ, số đếm đều lấy từ BE.
           await queryClient.invalidateQueries({ queryKey: projectKeys.all });

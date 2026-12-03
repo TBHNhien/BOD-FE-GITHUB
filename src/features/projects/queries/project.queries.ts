@@ -15,7 +15,21 @@ import {
   getProjectStatusCounts,
   searchProductOptions,
 } from "../services/project.service";
+import {
+  getAcceptance,
+  getAcceptances,
+  getAddenda,
+  getAddendum,
+  getPhaseAllocations,
+  getPhaseDossier,
+  getProjectContractTerms,
+  getProjectOverview,
+  getSow,
+  getSowVersion,
+  getSows,
+} from "../services/project-dossier.service";
 import type { ProjectLifecycleStatus } from "../constants/project.constants";
+import type { DossierListParams, ProjectContractTermsParams } from "../types/project-dossier.type";
 import type {
   ProjectCountQuery,
   ProjectKanbanFilters,
@@ -47,6 +61,28 @@ export const projectKeys = {
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
   productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
+  overview: (id: string) => [...projectKeys.detail(id), "overview"] as const,
+  contractTerms: (id: string, params: ProjectContractTermsParams) =>
+    [...projectKeys.detail(id), "contract-terms", params] as const,
+  addenda: (id: string) => [...projectKeys.detail(id), "addenda"] as const,
+  addendaList: (id: string, params: DossierListParams) =>
+    [...projectKeys.addenda(id), "list", params] as const,
+  addendum: (id: string, addendumId: string) =>
+    [...projectKeys.addenda(id), "detail", addendumId] as const,
+  allocations: (id: string) => [...projectKeys.detail(id), "phase-allocations"] as const,
+  sows: (id: string) => [...projectKeys.detail(id), "sows"] as const,
+  sowsList: (id: string, params: DossierListParams) =>
+    [...projectKeys.sows(id), "list", params] as const,
+  sow: (id: string, sowId: string) => [...projectKeys.sows(id), "detail", sowId] as const,
+  sowVersion: (id: string, sowId: string, versionId: string) =>
+    [...projectKeys.sow(id, sowId), "version", versionId] as const,
+  acceptances: (id: string) => [...projectKeys.detail(id), "acceptances"] as const,
+  acceptancesList: (id: string, params: DossierListParams) =>
+    [...projectKeys.acceptances(id), "list", params] as const,
+  acceptance: (id: string, acceptanceId: string) =>
+    [...projectKeys.acceptances(id), "detail", acceptanceId] as const,
+  phaseDossier: (id: string, phaseId: string) =>
+    [...projectKeys.phase(id, phaseId), "dossier"] as const,
 };
 
 interface PageMeta {
@@ -193,5 +229,64 @@ export const projectQueries = {
         unwrapApiResult(await searchProductOptions(search, pageParam, { signal })),
       getNextPageParam: nextPageOf,
       staleTime: 30_000,
+    }),
+  overview: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.overview(id),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProjectOverview(id, { signal })),
+    }),
+  contractTerms: (id: string, params: ProjectContractTermsParams = {}) =>
+    queryOptions({
+      queryKey: projectKeys.contractTerms(id, params),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectContractTerms(id, params, { signal })),
+    }),
+  addenda: (id: string, params: DossierListParams = {}) =>
+    queryOptions({
+      queryKey: projectKeys.addendaList(id, params),
+      queryFn: async ({ signal }) => unwrapApiResult(await getAddenda(id, params, { signal })),
+    }),
+  addendum: (id: string, addendumId: string) =>
+    queryOptions({
+      queryKey: projectKeys.addendum(id, addendumId),
+      queryFn: async ({ signal }) => unwrapApiResult(await getAddendum(id, addendumId, { signal })),
+    }),
+  allocations: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.allocations(id),
+      queryFn: async ({ signal }) => unwrapApiResult(await getPhaseAllocations(id, { signal })),
+    }),
+  sows: (id: string, params: DossierListParams = {}) =>
+    queryOptions({
+      queryKey: projectKeys.sowsList(id, params),
+      queryFn: async ({ signal }) => unwrapApiResult(await getSows(id, params, { signal })),
+    }),
+  sow: (id: string, sowId: string) =>
+    queryOptions({
+      queryKey: projectKeys.sow(id, sowId),
+      queryFn: async ({ signal }) => unwrapApiResult(await getSow(id, sowId, { signal })),
+    }),
+  sowVersion: (id: string, sowId: string, versionId: string) =>
+    queryOptions({
+      queryKey: projectKeys.sowVersion(id, sowId, versionId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getSowVersion(id, sowId, versionId, { signal })),
+    }),
+  acceptances: (id: string, params: DossierListParams = {}) =>
+    queryOptions({
+      queryKey: projectKeys.acceptancesList(id, params),
+      queryFn: async ({ signal }) => unwrapApiResult(await getAcceptances(id, params, { signal })),
+    }),
+  acceptance: (id: string, acceptanceId: string) =>
+    queryOptions({
+      queryKey: projectKeys.acceptance(id, acceptanceId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getAcceptance(id, acceptanceId, { signal })),
+    }),
+  phaseDossier: (id: string, phaseId: string) =>
+    queryOptions({
+      queryKey: projectKeys.phaseDossier(id, phaseId),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getPhaseDossier(id, phaseId, { signal })),
     }),
 };

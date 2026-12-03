@@ -22,13 +22,18 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { ProjectAcceptancesTab } from "../components/ProjectAcceptancesTab";
+import { ProjectAddendaTab } from "../components/ProjectAddendaTab";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
+import { ProjectOverviewCard } from "../components/ProjectOverviewCard";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectProgressTab } from "../components/ProjectProgressTab";
+import { ProjectSowsTab } from "../components/ProjectSowsTab";
+import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
 import { updateProject } from "../services/project.service";
@@ -39,7 +44,17 @@ import {
   toProjectUpdate,
 } from "../utils/project.form";
 
-const DETAIL_TABS = ["info", "contract", "phases", "finance", "progress"] as const;
+const DETAIL_TABS = [
+  "info",
+  "overview",
+  "contract",
+  "addenda",
+  "phases",
+  "sows",
+  "acceptances",
+  "finance",
+  "progress",
+] as const;
 
 export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -52,6 +67,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const { can } = usePermissions();
 
   const canUpdate = can("Project.Update");
+  const dossierPermissions = useProjectDossierPermissions();
   const contractSubmitRef = useRef<(() => void) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
@@ -79,7 +95,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => updateProject(id, toProjectUpdate(values, query.data!)),
+    action: (values) => {
+      const current = query.data!;
+      return updateProject(id, toProjectUpdate(values, current, current.projectRevision ?? 0));
+    },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
@@ -92,7 +111,9 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     contractSubmitRef.current = submit;
   }, []);
 
-  const showHeaderSave = canUpdate && (activeTab === "info" || activeTab === "contract");
+  const contractLocked = Boolean(query.data?.contract) && query.data?.contract?.status !== "DRAFT";
+  const showHeaderSave =
+    canUpdate && (activeTab === "info" || (activeTab === "contract" && !contractLocked));
 
   return (
     <Page
@@ -154,8 +175,12 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           >
             <TabsList>
               <TabsTrigger value="info">{tTabs("info")}</TabsTrigger>
+              <TabsTrigger value="overview">{tTabs("overview")}</TabsTrigger>
               <TabsTrigger value="contract">{tTabs("contract")}</TabsTrigger>
+              <TabsTrigger value="addenda">{tTabs("addenda")}</TabsTrigger>
               <TabsTrigger value="phases">{tTabs("phases")}</TabsTrigger>
+              <TabsTrigger value="sows">{tTabs("sows")}</TabsTrigger>
+              <TabsTrigger value="acceptances">{tTabs("acceptances")}</TabsTrigger>
               <TabsTrigger value="finance">{tTabs("finance")}</TabsTrigger>
               <TabsTrigger value="progress">{tTabs("progress")}</TabsTrigger>
             </TabsList>
@@ -174,16 +199,34 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />
             </TabsContent>
 
+            <TabsContent value="overview" className="mt-4">
+              <ProjectOverviewCard projectId={id} />
+            </TabsContent>
+
             <TabsContent value="contract" className="mt-4">
               <ProjectContractTab
                 project={query.data!}
                 canUpdate={canUpdate}
+                canConfirm={dossierPermissions.canConfirm}
+                canCorrect={dossierPermissions.canCorrect}
                 onBindSubmit={bindContractSubmit}
               />
             </TabsContent>
 
+            <TabsContent value="addenda" className="mt-4">
+              <ProjectAddendaTab project={query.data!} permissions={dossierPermissions} />
+            </TabsContent>
+
             <TabsContent value="phases" className="mt-4">
-              <ProjectPhasesTab project={query.data!} canUpdate={canUpdate} />
+              <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
+            </TabsContent>
+
+            <TabsContent value="sows" className="mt-4">
+              <ProjectSowsTab project={query.data!} permissions={dossierPermissions} />
+            </TabsContent>
+
+            <TabsContent value="acceptances" className="mt-4">
+              <ProjectAcceptancesTab project={query.data!} permissions={dossierPermissions} />
             </TabsContent>
 
             <TabsContent value="finance" className="mt-4">

@@ -36,14 +36,102 @@ export const ApiRouters = {
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
+    OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
     CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
+    CONTRACT_SIGN: (id: string | number) => `/api/projects/${id}/contract/sign`,
+    CONTRACT_CORRECTIONS: (id: string | number) => `/api/projects/${id}/contract/corrections`,
+    CONTRACT_STATUS: (id: string | number) => `/api/projects/${id}/contract/status`,
+    CONTRACT_TERMS: (id: string | number) => `/api/projects/${id}/contract/terms`,
+    CONTRACT_FILES: (id: string | number, fileId: string | number) =>
+      `/api/projects/${id}/contract/files/${fileId}`,
+    ADDENDA: (id: string | number) => `/api/projects/${id}/contract/addenda`,
+    ADDENDUM: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}`,
+    ADDENDUM_SIGN_PREVIEW: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/sign-preview`,
+    ADDENDUM_SIGN: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/sign`,
+    ADDENDUM_SUBMIT: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/submit`,
+    ADDENDUM_CANCEL: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/cancel`,
+    ADDENDUM_RETURN_TO_DRAFT: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/return-to-draft`,
+    ADDENDUM_VOID: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/void`,
+    ADDENDUM_REPLACEMENT_DRAFTS: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/replacement-drafts`,
+    ADDENDUM_FILES: (id: string | number, addendumId: string | number, fileId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/files/${fileId}`,
     PHASES: (id: string | number) => `/api/projects/${id}/phases`,
     PHASE: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_ALLOCATIONS: (id: string | number) => `/api/projects/${id}/phase-allocations`,
+    PHASE_ACCEPT: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/accept`,
+    PHASE_REOPEN_ACCEPTANCE: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/reopen-acceptance`,
     PHASE_FINANCES: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/finances`,
     PHASE_FINANCE_LATEST: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/finances/latest`,
+    PHASE_FINANCE_UPDATES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finance-updates`,
+    PHASE_DOSSIER: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/dossier`,
+    SOWS: (id: string | number) => `/api/projects/${id}/sows`,
+    SOW: (id: string | number, sowId: string | number) => `/api/projects/${id}/sows/${sowId}`,
+    SOW_VERSIONS: (id: string | number, sowId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions`,
+    SOW_VERSION: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}`,
+    SOW_VERSION_CONFIRM: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/confirm`,
+    SOW_VERSION_SUBMIT: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/submit`,
+    SOW_VERSION_CANCEL: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/cancel`,
+    SOW_VERSION_RETURN_TO_DRAFT: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/return-to-draft`,
+    SOW_VERSION_VOID: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/void`,
+    SOW_VERSION_FILES: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+      fileId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/files/${fileId}`,
+    ACCEPTANCES: (id: string | number) => `/api/projects/${id}/acceptances`,
+    ACCEPTANCE: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}`,
+    ACCEPTANCE_SIGN_PREVIEW: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/sign-preview`,
+    ACCEPTANCE_SIGN: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/sign`,
+    ACCEPTANCE_SUBMIT: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/submit`,
+    ACCEPTANCE_CANCEL: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/cancel`,
+    ACCEPTANCE_RETURN_TO_DRAFT: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/return-to-draft`,
+    ACCEPTANCE_VOID: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/void`,
+    ACCEPTANCE_REPLACEMENT_DRAFTS: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/replacement-drafts`,
+    ACCEPTANCE_FILES: (
+      id: string | number,
+      acceptanceId: string | number,
+      fileId: string | number,
+    ) => `/api/projects/${id}/acceptances/${acceptanceId}/files/${fileId}`,
+    DOCUMENT_FILES: (id: string | number) => `/api/projects/${id}/document-files`,
+    DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
+      `/api/projects/${id}/document-files/${fileId}/download`,
     FINANCES: (id: string | number) => `/api/projects/${id}/finances`,
     FINANCE_LATEST: (id: string | number) => `/api/projects/${id}/finances/latest`,
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,
@@ -250,14 +338,102 @@ export const BackendApiPaths = {
     STATUS: (id: string | number) => `/api/projects/${id}/status`,
     LOOKUPS: "/api/projects/lookups",
     STATUS_COUNTS: "/api/projects/status-counts",
+    OVERVIEW: (id: string | number) => `/api/projects/${id}/overview`,
     CONTRACT: (id: string | number) => `/api/projects/${id}/contract`,
+    CONTRACT_SIGN: (id: string | number) => `/api/projects/${id}/contract/sign`,
+    CONTRACT_CORRECTIONS: (id: string | number) => `/api/projects/${id}/contract/corrections`,
+    CONTRACT_STATUS: (id: string | number) => `/api/projects/${id}/contract/status`,
+    CONTRACT_TERMS: (id: string | number) => `/api/projects/${id}/contract/terms`,
+    CONTRACT_FILES: (id: string | number, fileId: string | number) =>
+      `/api/projects/${id}/contract/files/${fileId}`,
+    ADDENDA: (id: string | number) => `/api/projects/${id}/contract/addenda`,
+    ADDENDUM: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}`,
+    ADDENDUM_SIGN_PREVIEW: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/sign-preview`,
+    ADDENDUM_SIGN: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/sign`,
+    ADDENDUM_SUBMIT: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/submit`,
+    ADDENDUM_CANCEL: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/cancel`,
+    ADDENDUM_RETURN_TO_DRAFT: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/return-to-draft`,
+    ADDENDUM_VOID: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/void`,
+    ADDENDUM_REPLACEMENT_DRAFTS: (id: string | number, addendumId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/replacement-drafts`,
+    ADDENDUM_FILES: (id: string | number, addendumId: string | number, fileId: string | number) =>
+      `/api/projects/${id}/contract/addenda/${addendumId}/files/${fileId}`,
     PHASES: (id: string | number) => `/api/projects/${id}/phases`,
     PHASE: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_ALLOCATIONS: (id: string | number) => `/api/projects/${id}/phase-allocations`,
+    PHASE_ACCEPT: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/accept`,
+    PHASE_REOPEN_ACCEPTANCE: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/reopen-acceptance`,
     PHASE_FINANCES: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/finances`,
     PHASE_FINANCE_LATEST: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/finances/latest`,
+    PHASE_FINANCE_UPDATES: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/finance-updates`,
+    PHASE_DOSSIER: (id: string | number, phaseId: string | number) =>
+      `/api/projects/${id}/phases/${phaseId}/dossier`,
+    SOWS: (id: string | number) => `/api/projects/${id}/sows`,
+    SOW: (id: string | number, sowId: string | number) => `/api/projects/${id}/sows/${sowId}`,
+    SOW_VERSIONS: (id: string | number, sowId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions`,
+    SOW_VERSION: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}`,
+    SOW_VERSION_CONFIRM: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/confirm`,
+    SOW_VERSION_SUBMIT: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/submit`,
+    SOW_VERSION_CANCEL: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/cancel`,
+    SOW_VERSION_RETURN_TO_DRAFT: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/return-to-draft`,
+    SOW_VERSION_VOID: (id: string | number, sowId: string | number, versionId: string | number) =>
+      `/api/projects/${id}/sows/${sowId}/versions/${versionId}/void`,
+    SOW_VERSION_FILES: (
+      id: string | number,
+      sowId: string | number,
+      versionId: string | number,
+      fileId: string | number,
+    ) => `/api/projects/${id}/sows/${sowId}/versions/${versionId}/files/${fileId}`,
+    ACCEPTANCES: (id: string | number) => `/api/projects/${id}/acceptances`,
+    ACCEPTANCE: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}`,
+    ACCEPTANCE_SIGN_PREVIEW: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/sign-preview`,
+    ACCEPTANCE_SIGN: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/sign`,
+    ACCEPTANCE_SUBMIT: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/submit`,
+    ACCEPTANCE_CANCEL: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/cancel`,
+    ACCEPTANCE_RETURN_TO_DRAFT: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/return-to-draft`,
+    ACCEPTANCE_VOID: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/void`,
+    ACCEPTANCE_REPLACEMENT_DRAFTS: (id: string | number, acceptanceId: string | number) =>
+      `/api/projects/${id}/acceptances/${acceptanceId}/replacement-drafts`,
+    ACCEPTANCE_FILES: (
+      id: string | number,
+      acceptanceId: string | number,
+      fileId: string | number,
+    ) => `/api/projects/${id}/acceptances/${acceptanceId}/files/${fileId}`,
+    DOCUMENT_FILES: (id: string | number) => `/api/projects/${id}/document-files`,
+    DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
+      `/api/projects/${id}/document-files/${fileId}/download`,
     FINANCES: (id: string | number) => `/api/projects/${id}/finances`,
     FINANCE_LATEST: (id: string | number) => `/api/projects/${id}/finances/latest`,
     PROGRESS_REPORTS: (id: string | number) => `/api/projects/${id}/progress-reports`,

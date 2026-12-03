@@ -1,7 +1,17 @@
 export const POLICY_CATALOG = {
   Menu: ["Dashboard", "Project", "Product", "AiAgent", "Partner"] as const,
   Dashboard: ["ExecutiveRead"] as const,
-  Project: ["ReadAll", "Read", "Create", "Update", "Delete", "Export"] as const,
+  Project: [
+    "ReadAll",
+    "Read",
+    "Create",
+    "Update",
+    "Delete",
+    "Export",
+    "DocumentConfirm",
+    "DocumentCorrect",
+    "FinanceUpdate",
+  ] as const,
   Product: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   AiAgent: ["ReadAll", "Read", "Update"] as const,
   Partner: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,

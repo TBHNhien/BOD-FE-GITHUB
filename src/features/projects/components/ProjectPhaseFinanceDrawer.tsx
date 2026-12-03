@@ -22,15 +22,17 @@ import {
   PHASE_FINANCE_FORM_DEFAULTS,
   PHASE_FINANCE_FORM_FIELD_MAP,
   phaseFinanceSchema,
-  toCancelledPhaseFinanceWrite,
+  toCancelledPhaseAllocationWrite,
   toPhaseFinanceFormValues,
   toPhaseFinanceWrite,
   type CancelledPhaseFinanceFormValues,
   type PhaseFinanceFormValues,
 } from "../schemas/project.schema";
-import { createPhaseFinance } from "../services/project.service";
+import { putPhaseAllocations } from "../services/project-dossier.service";
+import { updatePhaseFinance } from "../services/project.service";
 import type { ProjectPhase } from "../types/project.type";
-import { apiMoneyToInput, DEFAULT_CURRENCY } from "../utils/project.money";
+import { EM_DASH } from "../utils/project.metrics";
+import { apiMoneyToInput, DEFAULT_CURRENCY, formatProjectMoney } from "../utils/project.money";
 
 const FORM_ID = "project-phase-finance-form";
 
@@ -38,11 +40,13 @@ export const ProjectPhaseFinanceDrawer = ({
   open,
   onOpenChange,
   projectId,
+  projectRevision,
   phase,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   projectId: string;
+  projectRevision: number;
   phase: ProjectPhase | null;
 }) => {
   const t = useTranslations("projects.phaseFinance");
@@ -55,6 +59,11 @@ export const ProjectPhaseFinanceDrawer = ({
   const latest = useQuery({
     ...projectQueries.phaseFinanceLatest(projectId, phaseId),
     enabled: open && Boolean(phase) && !isCancelledAdjust,
+  });
+
+  const allocations = useQuery({
+    ...projectQueries.allocations(projectId),
+    enabled: open && isCancelledAdjust,
   });
 
   const fullForm = useForm<PhaseFinanceFormValues>({
@@ -87,7 +96,8 @@ export const ProjectPhaseFinanceDrawer = ({
 
   const fullAction = useFormAction({
     form: fullForm,
-    action: (values) => createPhaseFinance(projectId, phaseId, toPhaseFinanceWrite(values)),
+    action: (values) =>
+      updatePhaseFinance(projectId, phaseId, toPhaseFinanceWrite(values, projectRevision)),
     fieldMapping: PHASE_FINANCE_FORM_FIELD_MAP,
     successMessage: t("saved"),
     onSuccess: async () => {
@@ -111,11 +121,19 @@ export const ProjectPhaseFinanceDrawer = ({
   const cancelledAction = useFormAction({
     form: cancelledForm,
     action: (values) =>
-      createPhaseFinance(projectId, phaseId, toCancelledPhaseFinanceWrite(values)),
+      putPhaseAllocations(
+        projectId,
+        toCancelledPhaseAllocationWrite(values, {
+          phaseId: Number(phaseId),
+          expectedProjectRevision: projectRevision,
+          existingItems: allocations.data?.items ?? [],
+        }),
+      ),
     successMessage: t("saved"),
     onSuccess: async () => {
       onOpenChange(false);
       await Promise.all([
+        queryClient.invalidateQueries({ queryKey: projectKeys.allocations(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.phases(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.finances(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.financeLatest(projectId) }),
@@ -126,6 +144,8 @@ export const ProjectPhaseFinanceDrawer = ({
 
   const currency = phase?.latestFinance?.currency ?? DEFAULT_CURRENCY;
   const isPending = fullAction.isPending || cancelledAction.isPending;
+  const readOnlyFinance = latest.data ?? phase?.latestFinance ?? null;
+  const submitBlocked = isCancelledAdjust && !allocations.isSuccess;
 
   return (
     <FormDrawer
@@ -144,6 +164,7 @@ export const ProjectPhaseFinanceDrawer = ({
             form={FORM_ID}
             size="lg"
             loading={isPending}
+            disabled={submitBlocked}
             leftIcon={<Save className="size-4" />}
           >
             {t("save")}
@@ -188,12 +209,28 @@ export const ProjectPhaseFinanceDrawer = ({
           >
             {latest.isPending && <Skeleton className="h-24 w-full rounded-xl" />}
             <p className="text-muted-foreground text-xs">{t("hint")}</p>
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1">
+                <dt className="text-muted-foreground text-xs font-medium">
+                  {t("fields.allocatedValue")}
+                </dt>
+                <dd className="text-foreground text-sm font-semibold tabular-nums">
+                  {formatProjectMoney(readOnlyFinance?.allocatedValue ?? null, currency) ?? EM_DASH}
+                </dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-muted-foreground text-xs font-medium">
+                  {t("fields.acceptedAmountCumulative")}
+                </dt>
+                <dd className="text-foreground text-sm font-semibold tabular-nums">
+                  {formatProjectMoney(
+                    readOnlyFinance?.acceptedAmountCumulative ?? null,
+                    currency,
+                  ) ?? EM_DASH}
+                </dd>
+              </div>
+            </dl>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <MoneyField<PhaseFinanceFormValues>
-                name="allocatedValue"
-                label={t("fields.allocatedValue")}
-                currency={currency}
-              />
               <MoneyField<PhaseFinanceFormValues>
                 name="budgetCost"
                 label={t("fields.budgetCost")}
@@ -207,11 +244,6 @@ export const ProjectPhaseFinanceDrawer = ({
               <MoneyField<PhaseFinanceFormValues>
                 name="estimatedRemainingCost"
                 label={t("fields.estimatedRemainingCost")}
-                currency={currency}
-              />
-              <MoneyField<PhaseFinanceFormValues>
-                name="acceptedAmountCumulative"
-                label={t("fields.acceptedAmountCumulative")}
                 currency={currency}
               />
               <MoneyField<PhaseFinanceFormValues>
