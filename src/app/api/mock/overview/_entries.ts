@@ -9,7 +9,12 @@ export const loadEntriesForPeriod = (
   request: Request,
   params: RollupPeriodParams,
 ): Promise<DataEntryAccess> => {
-  const lastMonth = params.period === "quarter" ? (params.quarter ?? 1) * 3 : 12;
+  const lastMonth =
+    params.period === "month"
+      ? (params.month ?? 12)
+      : params.period === "quarter"
+        ? (params.quarter ?? 1) * 3
+        : 12;
   return openDashboardEntries(
     request,
     `${params.year - 1}-01`,

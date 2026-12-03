@@ -55,6 +55,7 @@ export const useProductAnalyticsSearchParams = () => {
   ).length;
 
   const setPeriod = (next: DashboardUiPeriod) => {
+    if (next === "month") return;
     void setParams({
       period: next,
       ...(next === "year" ? { quarter: null } : {}),

@@ -14,6 +14,7 @@ import {
   TextareaField,
   useConfirm,
 } from "@/shared/components";
+import { HR_WORKFORCE_KEYS } from "../constants/data-entry.constants";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshHrMonth } from "../queries/data-entry.queries";
@@ -25,7 +26,7 @@ import {
   type HrFormValues,
 } from "../schemas/data-entry.schema";
 import { saveHrMonth } from "../services/data-entry.service";
-import type { ActiveTabController } from "../types/data-entry.type";
+import type { ActiveTabController, HrWorkforceKey } from "../types/data-entry.type";
 import { buildHrAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
@@ -129,6 +130,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
       prev.metrics.mandatoryTrainingPercent,
       prev.metrics.enps,
       prev.metrics.headcount,
+      ...Object.values(prev.metrics.workforce),
       prev.hiringPlan.plannedHires,
       prev.personnelCost.baseSalary,
       prev.personnelCost.bonusAllowance,
@@ -146,6 +148,12 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           ),
           enps: nullableNumberToCanonical(prev.metrics.enps),
           headcount: nullableNumberToCanonical(prev.metrics.headcount),
+          ...(Object.fromEntries(
+            HR_WORKFORCE_KEYS.map((key) => [
+              key,
+              nullableNumberToCanonical(prev.metrics.workforce[key]),
+            ]),
+          ) as Record<HrWorkforceKey, string>),
           plannedHires: nullableNumberToCanonical(prev.hiringPlan.plannedHires),
           hiringNotes: prev.hiringPlan.notes ?? "",
           baseSalary: nullableNumberToCanonical(prev.personnelCost.baseSalary),
@@ -346,6 +354,127 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                 rows={3}
                 placeholder={t("hr.placeholders.hiringNotes")}
               />
+            </div>
+          </SectionCard>
+        </div>
+
+        {/* Biến động và cơ cấu nhân sự: nguồn của màn Nhân sự 1.2 */}
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+          <SectionCard titleIcon={Users} title={t("hr.flowCard")}>
+            <div className="@container">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                <DataEntryNumericField<HrFormValues>
+                  name="hires"
+                  label={t("hr.fields.hires")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.hires ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="leavers"
+                  label={t("hr.fields.leavers")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.leavers ?? null}
+                />
+              </div>
+            </div>
+          </SectionCard>
+          <SectionCard titleIcon={Users} title={t("hr.tenureCard")}>
+            <div className="@container">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                <DataEntryNumericField<HrFormValues>
+                  name="tenureUnder1"
+                  label={t("hr.fields.tenureUnder1")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.tenureUnder1 ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="tenureFrom1To2"
+                  label={t("hr.fields.tenureFrom1To2")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.tenureFrom1To2 ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="tenureOver2"
+                  label={t("hr.fields.tenureOver2")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.tenureOver2 ?? null}
+                />
+              </div>
+            </div>
+          </SectionCard>
+          <SectionCard titleIcon={Users} title={t("hr.departmentCard")}>
+            <div className="@container">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                <DataEntryNumericField<HrFormValues>
+                  name="deptKD"
+                  label={t("hr.fields.deptKD")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptKD ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="deptSP"
+                  label={t("hr.fields.deptSP")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptSP ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="deptCN"
+                  label={t("hr.fields.deptCN")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptCN ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="deptTK"
+                  label={t("hr.fields.deptTK")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptTK ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="deptVH"
+                  label={t("hr.fields.deptVH")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptVH ?? null}
+                />
+                <DataEntryNumericField<HrFormValues>
+                  name="deptTC"
+                  label={t("hr.fields.deptTC")}
+                  mode="number"
+                  unit={t("hr.units.people")}
+                  maxFractionDigits={0}
+                  maxIntegerDigits={5}
+                  previousValue={prev?.metrics.workforce.deptTC ?? null}
+                />
+              </div>
             </div>
           </SectionCard>
         </div>

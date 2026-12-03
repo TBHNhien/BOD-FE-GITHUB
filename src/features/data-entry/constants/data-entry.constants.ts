@@ -1,11 +1,27 @@
 import type {
   ClosingStatus,
   DataEntryTabKey,
+  HrWorkforceKey,
   PaymentMilestoneStatus,
   PlannedExpenseApprovalStatus,
   SaasPlanTier,
   SaasSubscriptionStatus,
 } from "../types/data-entry.type";
+
+/** Thứ tự các ô nhập "Biến động & cơ cấu nhân sự". */
+export const HR_WORKFORCE_KEYS: readonly HrWorkforceKey[] = [
+  "hires",
+  "leavers",
+  "tenureUnder1",
+  "tenureFrom1To2",
+  "tenureOver2",
+  "deptKD",
+  "deptSP",
+  "deptCN",
+  "deptTK",
+  "deptVH",
+  "deptTC",
+];
 
 export const DATA_ENTRY_TABS: readonly DataEntryTabKey[] = [
   "finance",

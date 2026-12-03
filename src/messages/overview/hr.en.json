@@ -1,5 +1,5 @@
 {
-  "title": "Human resources",
+  "title": "Human Resources",
   "subtitle": "Workforce overview, organization structure, allocation, skills and people risks",
   "filters": {
     "compare": "Compare",
@@ -28,11 +28,12 @@
   },
   "kpi": {
     "headcount": "Total headcount",
-    "hires": "New hires (YTD)",
-    "leavers": "Leavers (YTD)",
+    "hires": "New hires",
+    "leavers": "Leavers",
     "attritionRate": "Attrition rate",
+    "avgCost": "Avg personnel cost (monthly)",
     "coreStaff": "Core team (≥ 2 years)",
-    "productivity": "Productivity (revenue/employee)"
+    "productivity": "Avg revenue / employee"
   },
   "noData": {
     "title": "No HR data yet",
@@ -218,5 +219,25 @@
       "benefits": "Insurance & benefits",
       "trainingRecruit": "Training & recruitment"
     }
+  },
+  "sections": {
+    "info": "Workforce Metrics & Averages",
+    "structure": "Structure & Classification",
+    "orgChart": "Organization Chart"
+  },
+  "divisions": {
+    "project": "Project Division",
+    "saas": "SaaS Division",
+    "backoffice": "HR – Accounting – Legal",
+    "bod": "Executive Board"
+  },
+  "levels": {
+    "title": "Classification by Level",
+    "subtitle": "Company-wide seniority level distribution",
+    "lead": "Lead / Manager",
+    "senior": "Senior",
+    "middle": "Middle",
+    "junior": "Junior",
+    "fresher": "Fresher / Intern"
   }
 }

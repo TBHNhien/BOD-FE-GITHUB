@@ -8,8 +8,8 @@ import type { GeneralMonthlyRevenue } from "../../types/general.type";
 
 const BILLION = 1_000_000_000;
 const W = 640;
-const H = 256;
-const PAD = { left: 36, right: 40, top: 30, bottom: 28 } as const;
+const H = 270;
+const PAD = { left: 36, right: 40, top: 44, bottom: 28 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
@@ -95,10 +95,10 @@ export const GeneralRevenueChartCard = ({
             aria-label={t("title")}
             className="mx-auto h-auto w-full max-w-2xl"
           >
-            <text x={0} y={14} className="fill-foreground text-xs font-semibold">
+            <text x={0} y={16} className="fill-foreground text-xs font-semibold">
               {t("unit")}
             </text>
-            <text x={W} y={14} textAnchor="end" className="fill-foreground text-xs font-semibold">
+            <text x={W} y={16} textAnchor="end" className="fill-foreground text-xs font-semibold">
               {t("unitCumulative")}
             </text>
             {TICKS.map((i) => {

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { DonutChart, SectionCard } from "@/shared/components";
@@ -34,6 +34,7 @@ interface HrDonutCardProps {
    * `count`: `Tên (số)` một dòng. `countPercent`: tên một dòng, dòng dưới `số (xx,x%)` — kiểu "Cơ cấu thâm niên" của sếp.
    */
   detail?: "count" | "countPercent";
+  mock?: boolean;
   className?: string;
 }
 
@@ -48,6 +49,7 @@ export const HrDonutCard = ({
   sortDesc = false,
   palette = DEFAULT_PALETTE,
   detail = "count",
+  mock = false,
   className,
 }: HrDonutCardProps) => {
   const total = rows.reduce((sum, row) => sum + row.headcount, 0);
@@ -55,7 +57,14 @@ export const HrDonutCard = ({
   const colorOf = (index: number) => palette[index % palette.length];
 
   return (
-    <SectionCard title={title} titleIcon={titleIcon} subtitle={subtitle} className={className}>
+    <SectionCard
+      mock={mock}
+      centerBody
+      title={title}
+      titleIcon={titleIcon}
+      subtitle={subtitle}
+      className={className}
+    >
       <div className="flex items-center gap-4">
         <div className="w-1/2 max-w-44 min-w-24 shrink">
           <DonutChart

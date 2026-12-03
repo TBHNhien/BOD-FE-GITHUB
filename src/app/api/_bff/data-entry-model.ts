@@ -1,4 +1,6 @@
-﻿import type {
+﻿import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
+import type {
+  HrWorkforceKey,
   AccountingMonthData,
   DataEntryAuditMeta,
   DataEntryStatusResponse,
@@ -118,6 +120,12 @@ export const buildEmptyAccounting = (month: string): StoredAccountingMonth => ({
   updatedBy: null,
 });
 
+export const emptyWorkforce = (): Record<HrWorkforceKey, number | null> =>
+  Object.fromEntries(HR_WORKFORCE_KEYS.map((key) => [key, null])) as Record<
+    HrWorkforceKey,
+    number | null
+  >;
+
 export const buildEmptyHr = (month: string): StoredHrMonth => ({
   periodStart: `${month}-01`,
   metrics: {
@@ -125,6 +133,7 @@ export const buildEmptyHr = (month: string): StoredHrMonth => ({
     mandatoryTrainingPercent: null,
     enps: null,
     headcount: null,
+    workforce: emptyWorkforce(),
   },
   hiringPlan: {
     plannedHires: null,

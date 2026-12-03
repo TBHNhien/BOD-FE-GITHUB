@@ -9,6 +9,7 @@ import {
   UserMinus,
   UserPlus,
   Users,
+  Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
@@ -34,6 +35,7 @@ const ICONS: Record<HrKpiKey, ComponentType<{ className?: string }>> = {
   hires: UserPlus,
   leavers: UserMinus,
   attritionRate: RefreshCw,
+  avgCost: Wallet,
   productivity: PeopleGrowthIcon,
 };
 
@@ -43,6 +45,7 @@ const ICON_COLORS: Record<HrKpiKey, string> = {
   hires: "text-success",
   leavers: "text-warning",
   attritionRate: "text-success",
+  avgCost: "text-primary",
   productivity: "text-success",
 };
 
@@ -64,7 +67,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
     if (kpi.key === "attritionRate") {
       return `${formatDecimal(kpi.value)}%`;
     }
-    if (kpi.key === "productivity") return formatVndCurrency(kpi.value);
+    if (kpi.key === "productivity" || kpi.key === "avgCost") return formatVndCurrency(kpi.value);
     return formatNumber(kpi.value);
   };
 
@@ -84,7 +87,11 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
         return (
           <article
             key={kpi.key}
-            className="border-border bg-card flex flex-col items-start rounded-2xl border p-3 shadow-2xs"
+            data-mock={kpi.mock ? "" : undefined}
+            className={cn(
+              "bg-card flex flex-col items-start rounded-2xl border p-3 shadow-2xs",
+              kpi.mock ? "border-warning/90 bg-warning-soft/25 border-dashed" : "border-border",
+            )}
           >
             <div className="flex w-full items-start gap-2">
               <span

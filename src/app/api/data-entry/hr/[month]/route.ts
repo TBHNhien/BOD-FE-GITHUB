@@ -6,7 +6,11 @@ import {
   prevMonthKey,
   type StoredHrMonth,
 } from "@/app/api/_bff/data-entry-model";
-import type { HrMonthRecord, HrMonthUpsertPayload } from "@/features/data-entry";
+import {
+  HR_WORKFORCE_KEYS,
+  type HrMonthRecord,
+  type HrMonthUpsertPayload,
+} from "@/features/data-entry";
 import {
   badMonthResponse,
   normalizeNullableNonNegative,
@@ -66,6 +70,12 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     ),
     enps: normalizeNullableNumber(m?.enps, "enps", -100, 100, errors),
     headcount: normalizeNullableNonNegative(m?.headcount, "headcount", errors),
+    workforce: Object.fromEntries(
+      HR_WORKFORCE_KEYS.map((key) => [
+        key,
+        normalizeNullableNonNegative(m?.workforce?.[key], key, errors),
+      ]),
+    ) as HrMonthUpsertPayload["metrics"]["workforce"],
   };
 
   const hiringPlan = {

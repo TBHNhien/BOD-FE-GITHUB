@@ -57,7 +57,10 @@
     "totalContract": "Total contract value"
   },
   "groups": {
-    "financeAccounting": "Financial health",
+    "finance": "Finance",
+    "accounting": "Accounting",
+    "cashflow": "Cash Flow",
+    "financeAccounting": "Finance",
     "hr": "Human Resources",
     "business": "Business",
     "viewDetails": "View details",
@@ -161,5 +164,69 @@
     "high": "High",
     "medium": "Medium",
     "low": "Low"
+  },
+  "pnlOverview": {
+    "title": "P&L Overview",
+    "centerRevenue": "Revenue",
+    "revenue": "Revenue",
+    "totalCost": "Total cost",
+    "tax": "Corporate tax",
+    "profitBeforeTax": "Profit before tax",
+    "profitAfterTax": "Profit after tax",
+    "netMarginLabel": "Net margin",
+    "marginBadge": "Net margin {value}%"
+  },
+  "revenueSources": {
+    "saas": "SaaS",
+    "project": "Projects",
+    "digitalTransformation": "Digital transformation",
+    "other": "Other"
+  },
+  "costCategories": {
+    "personnel": "Personnel",
+    "office": "Office",
+    "tax": "Tax",
+    "insurance": "Social insurance",
+    "operations": "Operations",
+    "infrastructure": "Infrastructure",
+    "other": "Other"
+  },
+  "accountingSection": {
+    "obligationsTitle": "12-Month Accounting Obligations & Costs",
+    "obligationsSubtitle": "Monthly stacked breakdown across 5 core accounting categories",
+    "buckets": {
+      "salary": "Payroll",
+      "operations": "Operations / Office",
+      "tax": "Tax",
+      "insurance": "Social insurance",
+      "other": "Other / Ad-hoc"
+    },
+    "documentsTitle": "Financial Statements & Filings",
+    "documentsSubtitle": "Select a filing to preview the scanned PDF in a half-screen pane",
+    "viewPdf": "Preview PDF",
+    "docStatus": {
+      "closed": "Closed",
+      "reconciling": "Reconciling"
+    },
+    "sampleDocs": {
+      "bctcQ4": "Q4/{year} Financial Statement",
+      "taxNov": "Nov/{year} Tax & Social Insurance Filing",
+      "bctcQ3": "Q3/{year} Financial Statement",
+      "reconcileH1": "H1/{year} Accounting Settlement Report"
+    },
+    "preview": {
+      "updatedLabel": "Last updated",
+      "totalAssets": "Total assets",
+      "totalLiabilities": "Total liabilities",
+      "equity": "Shareholders' equity",
+      "placeholderHint": "Read-only scanned PDF preview pane for the Executive Board. Once Backend connects document storage, the original PDF stream renders directly here."
+    }
+  },
+  "cashflowSection": {
+    "title": "Monthly Actual Cash In vs Cash Out",
+    "subtitle": "Direct monthly comparison of actual receipts and disbursements (excluding planned expenses and carry-over receivables)",
+    "actualIn": "Actual cash in",
+    "actualOut": "Actual cash out",
+    "netDiff": "Net cash flow"
   }
 }

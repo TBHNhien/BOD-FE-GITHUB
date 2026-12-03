@@ -5,7 +5,9 @@ import {
   SAAS_PLAN_TIERS,
   SAAS_SUBSCRIPTION_STATUSES,
 } from "../constants/data-entry.constants";
+import { HR_WORKFORCE_KEYS } from "../constants/data-entry.constants";
 import type {
+  HrWorkforceKey,
   AccountingMonthRecord,
   AccountingMonthUpsertPayload,
   FinanceMonthRecord,
@@ -331,7 +333,21 @@ export const toPaymentMilestonePayload = (
 
 /* ── 5. Nhân sự ── */
 
+const workforceField = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v), "Giá trị phải là số nguyên từ 0.");
+
+const workforceShape = Object.fromEntries(
+  HR_WORKFORCE_KEYS.map((key) => [key, workforceField]),
+) as Record<HrWorkforceKey, typeof workforceField>;
+
+const EMPTY_WORKFORCE_FORM = Object.fromEntries(
+  HR_WORKFORCE_KEYS.map((key) => [key, ""]),
+) as Record<HrWorkforceKey, string>;
+
 export const hrFormSchema = z.object({
+  ...workforceShape,
   trainingHours: z
     .string()
     .trim()
@@ -379,6 +395,7 @@ export const hrFormSchema = z.object({
 export type HrFormValues = z.infer<typeof hrFormSchema>;
 
 export const EMPTY_HR_FORM: HrFormValues = {
+  ...EMPTY_WORKFORCE_FORM,
   trainingHours: "",
   mandatoryTrainingPercent: "",
   enps: "",
@@ -393,6 +410,9 @@ export const EMPTY_HR_FORM: HrFormValues = {
 };
 
 export const toHrFormValues = (record: HrMonthRecord): HrFormValues => ({
+  ...(Object.fromEntries(
+    HR_WORKFORCE_KEYS.map((key) => [key, nullableNumberToCanonical(record.metrics.workforce[key])]),
+  ) as Record<HrWorkforceKey, string>),
   trainingHours: nullableNumberToCanonical(record.metrics.trainingHours),
   mandatoryTrainingPercent: nullableNumberToCanonical(record.metrics.mandatoryTrainingPercent),
   enps: nullableNumberToCanonical(record.metrics.enps),
@@ -413,6 +433,9 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
     mandatoryTrainingPercent: canonicalToNullableNumber(values.mandatoryTrainingPercent),
     enps: canonicalToNullableNumber(values.enps),
     headcount: canonicalToNullableNumber(values.headcount),
+    workforce: Object.fromEntries(
+      HR_WORKFORCE_KEYS.map((key) => [key, canonicalToNullableNumber(values[key])]),
+    ) as HrMonthUpsertPayload["metrics"]["workforce"],
   },
   hiringPlan: {
     plannedHires: canonicalToNullableNumber(values.plannedHires),

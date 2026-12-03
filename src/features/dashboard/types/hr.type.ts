@@ -1,10 +1,11 @@
-﻿import type { BlockDataStatus } from "./dashboard.type";
+import type { BlockDataStatus } from "./dashboard.type";
 
 /** Màn 1.2 — quân số, tuyển/nghỉ, phòng ban, thâm niên lấy từ BE (`hr-overview`); điểm nhấn và chi phí lấy từ Nhập số liệu. */
 
 export type HrTenureCode = "over2" | "from1to2" | "under1";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
-export type HrKpiKey = "headcount" | "hires" | "leavers" | "attritionRate" | "productivity";
+export type HrKpiKey =
+  "headcount" | "hires" | "leavers" | "attritionRate" | "avgCost" | "productivity";
 export type HrDeltaUnit = "count" | "percent" | "points" | "none";
 
 export interface HrCostRatioItem {
@@ -17,10 +18,11 @@ export interface HrKpi {
   key: HrKpiKey;
   /** Số thô: người / % / VND. */
   value: number;
-  /** 
-ull khi kỳ trước chưa có số để so. */
+  /** null khi kỳ trước chưa có số để so. */
   delta: number | null;
   deltaUnit: HrDeltaUnit;
+  /** Đánh dấu dữ liệu mẫu khi BE/nhập liệu chưa có số cho chỉ số này. */
+  mock?: boolean;
 }
 
 export interface HrDepartment {

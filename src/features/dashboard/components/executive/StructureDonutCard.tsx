@@ -31,7 +31,7 @@ export const StructureDonutCard = ({
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
 
   return (
-    <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
+    <SectionCard mock={mock} centerBody titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
         <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
           <div className="w-2/5 max-w-40 min-w-28 shrink">

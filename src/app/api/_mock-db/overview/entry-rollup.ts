@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   AccountingBctcSnapshot,
   AccountingFundsSnapshot,
   AccountingPlannedExpenseSnapshot,
@@ -20,24 +20,26 @@
   SaasPricingTierSummary,
   SaasTopProductEntry,
 } from "@/features/dashboard";
-import type { SaasPlanTier, SaasSubscriptionRecord } from "@/features/data-entry";
+import type { HrWorkforceKey, SaasPlanTier, SaasSubscriptionRecord } from "@/features/data-entry";
 import type { DataEntryState, StoredAccountingMonth } from "../../_bff/data-entry-model";
 
 const BILLION = 1_000_000_000;
 const DEFAULT_TAX_RATE_PERCENT = 20;
 
 export interface RollupPeriodParams {
-  period: "quarter" | "year";
+  period: "month" | "quarter" | "year";
   year: number;
   quarter?: number;
+  month?: number;
   /** Ngày tham chiếu `YYYY-MM-DD` cho tính quá hạn / sắp thu (mặc định ngày hiện tại giờ VN). */
   todayIso?: string;
 }
 
 export interface PeriodWindow {
-  period: "quarter" | "year";
+  period: "month" | "quarter" | "year";
   year: number;
   quarter: number | null;
+  month?: number | null;
   months: string[];
   fromDate: string;
   toDate: string;
@@ -104,12 +106,30 @@ const formatDateDdMm = (isoDate: string): string => {
 };
 
 const clampQuarter = (quarter: number): number => Math.min(4, Math.max(1, Math.trunc(quarter)));
+const clampMonth = (month: number): number => Math.min(12, Math.max(1, Math.trunc(month)));
 
 const buildPeriodWindow = (
-  period: "quarter" | "year",
+  period: "month" | "quarter" | "year",
   year: number,
   quarter?: number,
+  month?: number,
 ): PeriodWindow => {
+  if (period === "month") {
+    const m = clampMonth(month ?? 1);
+    const mm = String(m).padStart(2, "0");
+    const monthKey = `${year}-${mm}`;
+    return {
+      period: "month",
+      year,
+      quarter: null,
+      month: m,
+      months: [monthKey],
+      fromDate: `${monthKey}-01`,
+      toDate: monthEndDateIso(monthKey),
+      label: `T${m}/${year}`,
+    };
+  }
+
   if (period === "quarter") {
     const q = clampQuarter(quarter ?? 1);
     const startMonth = (q - 1) * 3 + 1;
@@ -120,6 +140,7 @@ const buildPeriodWindow = (
       period: "quarter",
       year,
       quarter: q,
+      month: null,
       months,
       fromDate: `${months[0]}-01`,
       toDate: monthEndDateIso(months[2]),
@@ -135,6 +156,7 @@ const buildPeriodWindow = (
     period: "year",
     year,
     quarter: null,
+    month: null,
     months,
     fromDate: `${year}-01-01`,
     toDate: `${year}-12-31`,
@@ -143,9 +165,15 @@ const buildPeriodWindow = (
 };
 
 export const resolvePeriod = (params: RollupPeriodParams): ResolvedPeriod => {
-  const current = buildPeriodWindow(params.period, params.year, params.quarter);
+  const current = buildPeriodWindow(params.period, params.year, params.quarter, params.month);
   let previous: PeriodWindow;
-  if (current.period === "quarter") {
+  if (current.period === "month") {
+    const m = current.month ?? 1;
+    previous =
+      m === 1
+        ? buildPeriodWindow("month", current.year - 1, undefined, 12)
+        : buildPeriodWindow("month", current.year, undefined, m - 1);
+  } else if (current.period === "quarter") {
     const q = current.quarter ?? 1;
     if (q === 1) {
       previous = buildPeriodWindow("quarter", current.year - 1, 4);
@@ -163,7 +191,7 @@ export const resolvePeriod = (params: RollupPeriodParams): ResolvedPeriod => {
   };
 };
 
-/** Đọc tham số kỳ từ URL query (chấp nhận cả `period=quarter|year` và `periodType=3|4` + `year`/`quarter`). */
+/** Đọc tham số kỳ từ URL query (chấp nhận cả `period=month|quarter|year` và `periodType=2|3|4`). */
 export const parsePeriodQuery = (
   searchParams: URLSearchParams,
   todayIso = getTodayIsoVn(),
@@ -179,8 +207,10 @@ export const parsePeriodQuery = (
     ""
   ).toLowerCase();
 
-  let period: "quarter" | "year" = "quarter";
-  if (rawPeriod === "year" || rawPeriodType === "4" || rawPeriodType === "year") {
+  let period: "month" | "quarter" | "year" = "quarter";
+  if (rawPeriod === "month" || rawPeriodType === "2" || rawPeriodType === "month") {
+    period = "month";
+  } else if (rawPeriod === "year" || rawPeriodType === "4" || rawPeriodType === "year") {
     period = "year";
   } else if (rawPeriod === "quarter" || rawPeriodType === "3" || rawPeriodType === "quarter") {
     period = "quarter";
@@ -196,10 +226,15 @@ export const parsePeriodQuery = (
       ? rawQuarter
       : defaultQuarter;
 
+  const rawMonth = Number(searchParams.get("month") ?? searchParams.get("Month"));
+  const month =
+    Number.isInteger(rawMonth) && rawMonth >= 1 && rawMonth <= 12 ? rawMonth : defaultMonth;
+
   return {
     period,
     year,
     quarter: period === "quarter" ? quarter : undefined,
+    month: period === "month" ? month : undefined,
     todayIso,
   };
 };
@@ -1195,16 +1230,134 @@ export const buildExecutiveFromEntry = (
   };
 };
 
+type HrBase = Omit<HrDashboardData, "highlights" | "personnelCost">;
+
+/**
+ * Quân số, tuyển/nghỉ, thâm niên, phòng ban nhập tay (mục HR_METRICS) thay cho số đồng bộ HRM khi kỳ
+ * đang xem có nhập; chưa nhập gì thì giữ nguyên số của HRM.
+ */
+const overlayHrWorkforce = (
+  state: DataEntryState,
+  resolved: ResolvedPeriod,
+  base: HrBase,
+): HrBase => {
+  const cur = resolved.months;
+  const prev = resolved.previous.months;
+  const metricsOf = (month: string) => state.hrByMonth[month]?.metrics;
+  const flow = (months: readonly string[], key: "hires" | "leavers") =>
+    sumFlow(months.map((m) => metricsOf(m)?.workforce[key] ?? null)).total;
+  const stockHeadcount = (months: readonly string[]) =>
+    pickStock(months, state.hrByMonth, (rec) => rec.metrics.headcount !== null).record?.metrics
+      .headcount ?? null;
+
+  const hiresCur = flow(cur, "hires");
+  const leaversCur = flow(cur, "leavers");
+  const headcountCur = stockHeadcount(cur);
+  if (hiresCur === null && leaversCur === null && headcountCur === null) return base;
+
+  const hiresPrev = flow(prev, "hires");
+  const leaversPrev = flow(prev, "leavers");
+  const headcountPrev = stockHeadcount(prev);
+  const attrition = (leavers: number | null, headcount: number | null): number | null =>
+    leavers !== null && headcount !== null && headcount > 0
+      ? round1((leavers / headcount) * 100)
+      : null;
+  const attritionCur = attrition(leaversCur, headcountCur);
+
+  const lastWithWorkforce = (months: readonly string[], keys: readonly HrWorkforceKey[]) =>
+    pickStock(months, state.hrByMonth, (rec) => keys.some((k) => rec.metrics.workforce[k] !== null))
+      .record?.metrics.workforce ?? null;
+
+  const tenureKeys = ["tenureOver2", "tenureFrom1To2", "tenureUnder1"] as const;
+  const tenureCodes: Record<
+    (typeof tenureKeys)[number],
+    HrDashboardData["tenures"][number]["code"]
+  > = {
+    tenureOver2: "over2",
+    tenureFrom1To2: "from1to2",
+    tenureUnder1: "under1",
+  };
+  const tenureNow = lastWithWorkforce(cur, tenureKeys);
+
+  const deptKeys = ["deptKD", "deptSP", "deptCN", "deptTK", "deptVH", "deptTC"] as const;
+  const deptNow = lastWithWorkforce(cur, deptKeys);
+  const deptBefore = lastWithWorkforce(prev, deptKeys);
+
+  return {
+    ...base,
+    hasData: true,
+    kpis: [
+      {
+        key: "headcount",
+        value: headcountCur ?? 0,
+        delta: calcDeltaPercent(headcountCur, headcountPrev),
+        deltaUnit: "percent",
+      },
+      {
+        key: "hires",
+        value: hiresCur ?? 0,
+        delta: calcDeltaPercent(hiresCur, hiresPrev),
+        deltaUnit: "percent",
+      },
+      {
+        key: "leavers",
+        value: leaversCur ?? 0,
+        delta: calcDeltaPercent(leaversCur, leaversPrev),
+        deltaUnit: "percent",
+      },
+      {
+        key: "attritionRate",
+        value: attritionCur ?? 0,
+        delta: calcDeltaPoints(attritionCur, attrition(leaversPrev, headcountPrev)),
+        deltaUnit: "points",
+      },
+    ],
+    hiresLeavers: {
+      hiresPrevious: hiresPrev ?? 0,
+      hiresCurrent: hiresCur ?? 0,
+      hiresDeltaPercent: calcDeltaPercent(hiresCur, hiresPrev),
+      leaversPrevious: leaversPrev ?? 0,
+      leaversCurrent: leaversCur ?? 0,
+      leaversDeltaPercent: calcDeltaPercent(leaversCur, leaversPrev),
+    },
+    monthly: cur.map((m) => {
+      const headcount = stockHeadcount([m]) ?? 0;
+      const leavers = metricsOf(m)?.workforce.leavers ?? 0;
+      return {
+        label: `T${Number(m.slice(5, 7))}`,
+        headcount,
+        hires: metricsOf(m)?.workforce.hires ?? 0,
+        leavers,
+        attritionPercent: attrition(leavers, headcount) ?? 0,
+      };
+    }),
+    tenures: tenureNow
+      ? tenureKeys.map((key) => ({ code: tenureCodes[key], headcount: tenureNow[key] ?? 0 }))
+      : [],
+    departments: deptNow
+      ? deptKeys
+          .filter((key) => deptNow[key] !== null)
+          .map((key) => ({
+            code: key.slice(4),
+            name: key.slice(4),
+            headcount: deptNow[key] ?? 0,
+            delta: deptBefore?.[key] != null ? (deptNow[key] ?? 0) - deptBefore[key] : 0,
+          }))
+      : [],
+  };
+};
+
 export const buildHrFromEntry = (
   state: DataEntryState,
   params: RollupPeriodParams,
-  seed: Omit<HrDashboardData, "highlights" | "personnelCost">,
+  seed: HrBase,
 ): HrDashboardData => {
   const resolved = resolvePeriod(params);
-  const { highlights, personnelCost } = rollupHr(state, resolved, seed.hiresLeavers.hiresCurrent);
+  const base = overlayHrWorkforce(state, resolved, seed);
+  const { highlights, personnelCost } = rollupHr(state, resolved, base.hiresLeavers.hiresCurrent);
 
   return {
-    ...seed,
+    ...base,
     highlights,
     personnelCost,
   };
