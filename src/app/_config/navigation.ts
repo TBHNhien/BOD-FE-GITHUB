@@ -96,7 +96,7 @@ const CRM_DETAIL_TABS: readonly SettingsTab[] = [
 
 export const APP_NAVIGATION: NavigationItem[] = [
   {
-    // 1. Tài Chính - Kế Toán: Tổng Quan | Nhân Sự | Kinh Doanh
+    // 1. Tài Chính - Kế Toán: Điều Hành | Nhân Sự | Kinh Doanh
     key: "overview",
     href: PATHS.HOME,
     labelKey: "financeAccounting",
