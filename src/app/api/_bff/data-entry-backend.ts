@@ -1,13 +1,5 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
-import {
-  buildEmptyAccounting,
-  buildEmptyFinance,
-  buildEmptyHr,
-  buildEmptySaasCosts,
-  type DataEntryMockState,
-} from "@/app/api/_mock-db/data-entry.mock";
-import { getMockDb } from "@/app/api/_mock-db/store";
 import type {
   AccountingMonthData,
   ClosingStatus,
@@ -21,12 +13,18 @@ import type {
 } from "@/features/data-entry";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 import type { ApiResponse } from "@/shared/types/api.type";
+import {
+  buildEmptyAccounting,
+  buildEmptyFinance,
+  buildEmptyHr,
+  buildEmptySaasCosts,
+  type DataEntryState,
+} from "./data-entry-model";
 
 /**
  * Cầu nối màn Nhập số liệu ⇄ BE (`/api/monthly-metrics`, `/api/planned-expenses`, `/api/payment-milestones`,
  * `/api/saas-subscriptions`, `/api/v1/dashboard/executive/manual-entries`).
- * BE chưa triển khai các API này (trả 404) thì tự lùi về kho mock trong bộ nhớ để màn vẫn dùng được;
- * mọi lỗi khác (401, 403, 5xx, mất mạng) trả nguyên về trình duyệt, KHÔNG lùi về mock.
+ * Mọi lỗi của BE (401, 403, 404, 5xx, mất mạng) được trả nguyên về trình duyệt.
  */
 
 type BackendSection =
@@ -75,10 +73,8 @@ type BackendMethod = "GET" | "POST" | "PUT" | "DELETE";
 type BackendResult<T> =
   { ok: true; data: T } | { ok: false; status: number; response: NextResponse };
 
-export type DataEntrySource = "backend" | "mock";
-
 export type DataEntryAccess =
-  { kind: "error"; response: NextResponse } | { kind: DataEntrySource; state: DataEntryMockState };
+  { kind: "error"; response: NextResponse } | { kind: "backend"; state: DataEntryState };
 
 const callBackend = async <T>(
   request: Request,
@@ -92,33 +88,6 @@ const callBackend = async <T>(
     if (payload.result) return { ok: true, data: payload.data as T };
   }
   return { ok: false, status: response.status, response };
-};
-
-/* ── Nguồn dữ liệu: BE có API hay chưa ── */
-
-const BACKEND_PRESENT_TTL_MS = 5 * 60_000;
-const BACKEND_MISSING_TTL_MS = 60_000;
-let sourceCache: { source: DataEntrySource; expiresAt: number } | null = null;
-
-const rememberSource = (source: DataEntrySource): DataEntrySource => {
-  const ttl = source === "backend" ? BACKEND_PRESENT_TTL_MS : BACKEND_MISSING_TTL_MS;
-  sourceCache = { source, expiresAt: Date.now() + ttl };
-  return source;
-};
-
-/** 404 trên một endpoint danh sách nghĩa là BE chưa có route; 403 nghĩa là có route nhưng thiếu quyền. */
-export const resolveDataEntrySource = async (
-  request: Request,
-): Promise<DataEntrySource | NextResponse> => {
-  if (sourceCache && Date.now() < sourceCache.expiresAt) return sourceCache.source;
-
-  const probe = await callBackend<unknown>(
-    request,
-    `${BackendApiPaths.DATA_ENTRY.MONTHLY_METRICS}?from=2000-01-01&to=2000-01-01`,
-  );
-  if (probe.ok || probe.status === 403) return rememberSource("backend");
-  if (probe.status === 404) return rememberSource("mock");
-  return probe.response;
 };
 
 /* ── Sheet BE ⇄ kiểu của màn nhập liệu ── */
@@ -142,7 +111,7 @@ const auditOf = (sheets: (BackendSheet | undefined)[]): DataEntryAuditMeta => ({
   updatedBy: null,
 });
 
-const emptyState = (): DataEntryMockState => ({
+const emptyState = (): DataEntryState => ({
   financeByMonth: {},
   accountingByMonth: {},
   hrByMonth: {},
@@ -152,7 +121,7 @@ const emptyState = (): DataEntryMockState => ({
   subscriptions: [],
 });
 
-const applySheets = (state: DataEntryMockState, sheets: BackendSheet[]): void => {
+const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
   const byMonth = new Map<string, Partial<Record<BackendSection, BackendSheet>>>();
   for (const sheet of sheets) {
     const month = sheet.periodStart.slice(0, 7);
@@ -321,10 +290,6 @@ export const openDataEntry = async (
   request: Request,
   { fromMonth, toMonth, lists = false }: OpenOptions,
 ): Promise<DataEntryAccess> => {
-  const source = await resolveDataEntrySource(request);
-  if (source instanceof NextResponse) return { kind: "error", response: source };
-  if (source === "mock") return { kind: "mock", state: getMockDb().dataEntry };
-
   const sheets = await callBackend<BackendSheet[]>(
     request,
     `${BackendApiPaths.DATA_ENTRY.MONTHLY_METRICS}?from=${fromMonth}-01&to=${toMonth}-01`,
@@ -369,21 +334,12 @@ export const openDashboardEntries = async (
   fromMonth: string,
   toMonth: string,
 ): Promise<DataEntryAccess> => {
-  if (sourceCache?.source === "mock" && Date.now() < sourceCache.expiresAt) {
-    return { kind: "mock", state: getMockDb().dataEntry };
-  }
-
   const feed = await callBackend<BackendManualEntries>(
     request,
     `${BackendApiPaths.DASHBOARD.MANUAL_ENTRIES}?from=${fromMonth}-01&to=${toMonth}-01`,
   );
-  if (!feed.ok) {
-    if (feed.status !== 404) return { kind: "error", response: feed.response };
-    rememberSource("mock");
-    return { kind: "mock", state: getMockDb().dataEntry };
-  }
+  if (!feed.ok) return { kind: "error", response: feed.response };
 
-  rememberSource("backend");
   const state = emptyState();
   applySheets(state, feed.data.sheets);
   state.plannedExpenses = feed.data.plannedExpenses.map(toPlannedExpenseRecord);

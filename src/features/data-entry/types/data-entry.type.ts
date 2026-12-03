@@ -1,4 +1,4 @@
-export type DataEntryTabKey =
+﻿export type DataEntryTabKey =
   "finance" | "accounting" | "planned-expenses" | "payment-milestones" | "hr" | "saas";
 
 export type TabCompletionStatus = "complete" | "partial" | "empty";
@@ -33,8 +33,6 @@ export interface DataEntryStatusResponse {
   completedTabs: number;
   totalTabs: number;
   yearOverview: YearMonthOverviewItem[];
-  /** Nguồn dữ liệu: BE thật hay kho tạm trong bộ nhớ khi BE chưa có API. */
-  source?: "backend" | "mock";
 }
 
 /* ── 1. Tài chính — mục FINANCE ── */

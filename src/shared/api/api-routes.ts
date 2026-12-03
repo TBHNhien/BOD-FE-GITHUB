@@ -1,4 +1,4 @@
-/** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
+﻿/** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
   AUTH: {
     LOGIN: "/api/auth/login",
@@ -83,22 +83,21 @@ export const ApiRouters = {
    * triển khai API (404) thì tự lùi về kho mock trong bộ nhớ. Đường dẫn còn chữ `mock` vì lý do lịch sử.
    */
   DATA_ENTRY: {
-    STATUS: "/api/mock/data-entry/status",
-    FINANCE_MONTH: (month: string) => `/api/mock/data-entry/finance/${month}`,
-    ACCOUNTING_MONTH: (month: string) => `/api/mock/data-entry/accounting/${month}`,
-    PLANNED_EXPENSES: "/api/mock/data-entry/planned-expenses",
-    PLANNED_EXPENSE_DETAIL: (id: string | number) => `/api/mock/data-entry/planned-expenses/${id}`,
+    STATUS: "/api/data-entry/status",
+    FINANCE_MONTH: (month: string) => `/api/data-entry/finance/${month}`,
+    ACCOUNTING_MONTH: (month: string) => `/api/data-entry/accounting/${month}`,
+    PLANNED_EXPENSES: "/api/data-entry/planned-expenses",
+    PLANNED_EXPENSE_DETAIL: (id: string | number) => `/api/data-entry/planned-expenses/${id}`,
     PLANNED_EXPENSE_APPROVE: (id: string | number) =>
-      `/api/mock/data-entry/planned-expenses/${id}/approve`,
+      `/api/data-entry/planned-expenses/${id}/approve`,
     PLANNED_EXPENSE_REJECT: (id: string | number) =>
-      `/api/mock/data-entry/planned-expenses/${id}/reject`,
-    PAYMENT_MILESTONES: "/api/mock/data-entry/payment-milestones",
-    PAYMENT_MILESTONE_DETAIL: (id: string | number) =>
-      `/api/mock/data-entry/payment-milestones/${id}`,
-    HR_MONTH: (month: string) => `/api/mock/data-entry/hr/${month}`,
-    SUBSCRIPTIONS: "/api/mock/data-entry/subscriptions",
-    SUBSCRIPTION_DETAIL: (id: string | number) => `/api/mock/data-entry/subscriptions/${id}`,
-    SAAS_COSTS_MONTH: (month: string) => `/api/mock/data-entry/saas-costs/${month}`,
+      `/api/data-entry/planned-expenses/${id}/reject`,
+    PAYMENT_MILESTONES: "/api/data-entry/payment-milestones",
+    PAYMENT_MILESTONE_DETAIL: (id: string | number) => `/api/data-entry/payment-milestones/${id}`,
+    HR_MONTH: (month: string) => `/api/data-entry/hr/${month}`,
+    SUBSCRIPTIONS: "/api/data-entry/subscriptions",
+    SUBSCRIPTION_DETAIL: (id: string | number) => `/api/data-entry/subscriptions/${id}`,
+    SAAS_COSTS_MONTH: (month: string) => `/api/data-entry/saas-costs/${month}`,
   },
   ORG_CHART: {
     ROOT: "/api/org-chart",
