@@ -14,6 +14,7 @@ interface BusinessByFieldCardProps {
   overview: ExecutiveOverviewData;
   portfolio: ExecutivePortfolioData;
   extra: ExecutiveExtraData;
+  effectiveRevenueVnd?: number;
   className?: string;
 }
 
@@ -23,18 +24,34 @@ const ROW =
 const MOCK_ROW = "border-warning/90 border border-dashed";
 
 /**
- * "Kinh doanh theo lĩnh vực": dự án triển khai (THẬT), SaaS & MebiOS (số sản phẩm + ARR THẬT, số khách hàng MẪU),
- * khách hàng (MẪU, BE chưa có bảng khách hàng). Mỗi hàng là link sang module tương ứng.
+ * "Kinh doanh theo lĩnh vực": dự án triển khai (THẬT), SaaS & MebiOS (ưu tiên BE ARR → thuê bao đã nhập),
+ * khách hàng (chưa có bảng khách hàng hợp nhất trên BE → giữ mock).
  */
 export const BusinessByFieldCard = ({
   overview,
   portfolio,
   extra,
+  effectiveRevenueVnd,
   className,
 }: BusinessByFieldCardProps) => {
   const t = useTranslations("overview.executive.business");
-  const arrTotal = portfolio.saasProducts.reduce((sum, p) => sum + p.arr, 0);
+  const beArrTotal = portfolio.saasProducts.reduce((sum, p) => sum + p.arr, 0);
+  const hasEnteredSaas = extra.saasSummary.dataStatus !== "none";
+  const effectiveArr = beArrTotal > 0 ? beArrTotal : (extra.saasSummary.arrVnd ?? 0);
+  const hasAnyArr = beArrTotal > 0 || extra.saasSummary.arrVnd !== null;
+  const saasCustomers =
+    hasEnteredSaas && extra.saasSummary.activeCustomers !== null
+      ? extra.saasSummary.activeCustomers
+      : null;
+  const saasRowMock = !(beArrTotal > 0 || extra.saasSummary.dataStatus === "actual");
+
   const pipeline = portfolio.summary.totalPipelineRevenue;
+  const pillarSum = pipeline + effectiveArr;
+
+  const customerRevenueDisplay =
+    effectiveRevenueVnd !== undefined && effectiveRevenueVnd > 0
+      ? formatVndCurrency(effectiveRevenueVnd)
+      : formatBillionVnd(extra.business.customerRevenueBillion);
 
   const rows = [
     {
@@ -46,21 +63,23 @@ export const BusinessByFieldCard = ({
       title: t("projects"),
       hint: t("projectsHint", { count: formatNumber(overview.projectsKpi.activeCount) }),
       value: formatVndCurrency(pipeline),
-      valueHint: `(${pipeline + arrTotal > 0 ? Math.round((pipeline / (pipeline + arrTotal)) * 100) : 0}%)`,
+      valueHint: `(${pillarSum > 0 ? Math.round((pipeline / pillarSum) * 100) : 0}%)`,
     },
     {
       key: "saas",
       href: PATHS.PRODUCTS.ROOT,
       icon: MonitorSmartphone,
-      tint: "bg-chart-4/10",
-      mock: true,
+      tint: saasRowMock ? "bg-chart-4/10" : "border border-chart-4/50 bg-chart-4/10",
+      mock: saasRowMock,
       title: t("saas"),
       hint: t("saasHint", {
         products: formatNumber(overview.saasProductsKpi.totalCount),
-        customers: formatNumber(extra.business.saasCustomers),
+        customers: saasCustomers !== null ? formatNumber(saasCustomers) : "—",
       }),
-      value: formatVndCurrency(arrTotal),
-      valueHint: `(${pipeline + arrTotal > 0 ? Math.round((arrTotal / (pipeline + arrTotal)) * 100) : 0}%)`,
+      value: hasAnyArr ? formatVndCurrency(effectiveArr) : "—",
+      valueHint: hasAnyArr
+        ? `(${pillarSum > 0 ? Math.round((effectiveArr / pillarSum) * 100) : 0}%)`
+        : "—",
     },
     {
       key: "customers",
@@ -70,7 +89,7 @@ export const BusinessByFieldCard = ({
       mock: true,
       title: t("customers"),
       hint: t("customersHint", { count: formatNumber(extra.business.customers) }),
-      value: formatBillionVnd(extra.business.customerRevenueBillion),
+      value: customerRevenueDisplay,
       valueHint: t("customersTotal"),
     },
   ];

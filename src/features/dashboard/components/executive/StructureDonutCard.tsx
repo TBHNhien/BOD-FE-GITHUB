@@ -13,7 +13,7 @@ interface StructureDonutCardProps {
   /** Màu từng phần theo thứ tự (token). */
   colors: readonly string[];
   className?: string;
-  /** Mặc định là dữ liệu mẫu; chỉ tắt khi số liệu lấy từ BE thật. */
+  /** Mặc định là dữ liệu mẫu; chỉ tắt khi số liệu thật/nhập đủ kỳ. */
   mock?: boolean;
 }
 
@@ -27,7 +27,8 @@ export const StructureDonutCard = ({
   className,
   mock = true,
 }: StructureDonutCardProps) => {
-  const total = items.reduce((sum, item) => sum + item.valueBillion, 0);
+  const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
+  const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
 
   return (
     <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
@@ -38,17 +39,17 @@ export const StructureDonutCard = ({
               fluid
               size={160}
               thickness={32}
-              showPercent
+              showPercent={hasAnyValue}
               ariaLabel={title}
               segments={items.map((item, i) => ({
                 label: item.label,
-                value: item.valueBillion,
+                value: item.valueBillion ?? 0,
                 color: colors[i % colors.length],
               }))}
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                    {formatBillionVnd(total)}
+                    {hasAnyValue ? formatBillionVnd(total) : "—"}
                   </span>
                   <span className="text-muted-foreground text-xs">{centerLabel}</span>
                 </>
@@ -66,8 +67,16 @@ export const StructureDonutCard = ({
                   <TruncatedText text={item.label} lines={1} className="text-foreground" />
                 </span>
                 <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                  {formatBillionVnd(item.valueBillion)}{" "}
-                  <span className="text-muted-foreground font-medium">({item.percent}%)</span>
+                  {item.valueBillion !== null ? (
+                    <>
+                      {formatBillionVnd(item.valueBillion)}{" "}
+                      <span className="text-muted-foreground font-medium">
+                        ({item.percent ?? 0}%)
+                      </span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </span>
               </li>
             ))}

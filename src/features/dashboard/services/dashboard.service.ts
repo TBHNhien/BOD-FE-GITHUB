@@ -19,6 +19,8 @@ const toBackendQuery = (
   if (params.month !== undefined) query.Month = params.month;
   if (params.quarter !== undefined) query.Quarter = params.quarter;
   if (params.year !== undefined) query.Year = params.year;
+  // Ô "So với" trên màn hình là kỳ liền trước; mặc định của BE là cùng kỳ năm trước.
+  query.CompareMode = "PreviousPeriod";
   return query;
 };
 

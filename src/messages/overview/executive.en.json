@@ -79,7 +79,8 @@
       "title": "Financial Statements (FS)",
       "status": {
         "closed": "Closed",
-        "reconciling": "Reconciling"
+        "reconciling": "Reconciling",
+        "open": "Not closed"
       },
       "totalAssets": "Total assets",
       "currentAssetsHint": "Current {value}",
@@ -94,6 +95,7 @@
       "totalLabel": "Upcoming total",
       "approvedRatio": "{value}% approved",
       "progressAria": "Share of planned disbursements approved",
+      "empty": "No planned expenses in this period",
       "items": {
         "payroll": "December payroll & bonus",
         "cloudLicense": "Cloud & software licenses",

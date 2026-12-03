@@ -1,5 +1,5 @@
-import type { DashboardPeriod } from "../types/dashboard.type";
-import type { HrCostCategoryKey, HrCostRatioItem } from "../types/hr.type";
+import type { BlockDataStatus, DashboardPeriod } from "../types/dashboard.type";
+import type { HrCostCategoryKey, HrCostRatioItem, HrPersonnelCostSummary } from "../types/hr.type";
 
 export interface DerivedHrCostItem {
   key: HrCostCategoryKey;
@@ -8,26 +8,127 @@ export interface DerivedHrCostItem {
 }
 
 export interface DerivedHrCostMetrics {
-  totalCostVnd: number;
-  costPerEmployeePeriodVnd: number;
-  costPerEmployeeMonthlyVnd: number;
-  items: DerivedHrCostItem[];
+  totalCostVnd: number | null;
+  costPerEmployeePeriodVnd: number | null;
+  costPerEmployeeMonthlyVnd: number | null;
+  items: DerivedHrCostItem[] | null;
+  dataStatus: BlockDataStatus;
+}
+
+export interface ResolvedHrPersonnelCost {
+  amountVnd: number | null;
+  shareOfTotalCostPercent: number | null;
+  shareOfRevenuePercent: number | null;
+  dataStatus: BlockDataStatus;
 }
 
 /**
- * Suy ra chi phí bình quân / nhân sự và cơ cấu đãi ngộ từ tổng chi phí nhân sự hiện hành (ưu tiên số THẬT
- * từ hạng mục `PERSONNEL`, fallback số mẫu) + tổng nhân sự trên cùng màn hình để tổng các hạng mục luôn khớp 100%.
+ * Thứ tự ưu tiên chi phí nhân sự (mục 4.6 kế hoạch BE):
+ * 1. `hr.personnelCost` đã nhập trong Nhập số liệu
+ * 2. `CompanyExpense` nhóm `Code = PERSONNEL` từ BE thật
+ * 3. Không có cả hai ⇒ `null` + `dataStatus: "none"` (hiển thị "—").
+ * KHÔNG cộng trùng cả hai.
+ */
+export const resolveHrPersonnelCost = ({
+  entered,
+  bePersonnelVnd,
+  bePersonnelSharePercent,
+  beTotalCompanyExpenseVnd,
+  effectiveRevenueVnd,
+}: {
+  entered?: HrPersonnelCostSummary;
+  bePersonnelVnd: number | null;
+  bePersonnelSharePercent: number | null;
+  beTotalCompanyExpenseVnd: number | null;
+  effectiveRevenueVnd: number;
+}): ResolvedHrPersonnelCost => {
+  if (entered && entered.dataStatus !== "none" && entered.totalVnd !== null) {
+    const amountVnd = entered.totalVnd;
+    let shareOfTotalCostPercent: number | null = null;
+    if (beTotalCompanyExpenseVnd !== null && beTotalCompanyExpenseVnd > 0) {
+      const nonPersonnelExpense = Math.max(0, beTotalCompanyExpenseVnd - (bePersonnelVnd ?? 0));
+      const adjustedTotalCost = nonPersonnelExpense + amountVnd;
+      shareOfTotalCostPercent =
+        adjustedTotalCost > 0 ? (amountVnd / adjustedTotalCost) * 100 : null;
+    }
+    const shareOfRevenuePercent =
+      effectiveRevenueVnd > 0 ? (amountVnd / effectiveRevenueVnd) * 100 : null;
+
+    return {
+      amountVnd,
+      shareOfTotalCostPercent,
+      shareOfRevenuePercent,
+      dataStatus: entered.dataStatus,
+    };
+  }
+
+  if (bePersonnelVnd !== null) {
+    return {
+      amountVnd: bePersonnelVnd,
+      shareOfTotalCostPercent: bePersonnelSharePercent,
+      shareOfRevenuePercent:
+        effectiveRevenueVnd > 0 ? (bePersonnelVnd / effectiveRevenueVnd) * 100 : null,
+      dataStatus: "actual",
+    };
+  }
+
+  return {
+    amountVnd: null,
+    shareOfTotalCostPercent: null,
+    shareOfRevenuePercent: null,
+    dataStatus: "none",
+  };
+};
+
+/**
+ * Chi phí bình quân / nhân sự và cơ cấu đãi ngộ 4 mục:
+ * - Nếu có `entered.breakdown` từ Nhập số liệu ⇒ dùng trực tiếp 4 khoản đã gộp (khớp 100% tay).
+ * - Nếu chỉ có tổng `PERSONNEL` từ BE ⇒ chia tạm theo tỷ lệ tham chiếu (`dataStatus: "partial"`).
+ * - Nếu chưa có dữ liệu ⇒ trả `null` + `dataStatus: "none"` (hiển thị "—").
  */
 export const deriveHrCostMetrics = (
-  effectiveCostVnd: number,
+  entered: HrPersonnelCostSummary | undefined,
+  fallbackBePersonnelVnd: number | null,
   headcount: number,
   period: DashboardPeriod,
   ratios: readonly HrCostRatioItem[],
 ): DerivedHrCostMetrics => {
-  const safeCost = effectiveCostVnd > 0 ? effectiveCostVnd : 0;
-  const months = period === "quarter" ? 3 : 12;
-  const costPerEmployeePeriodVnd = headcount > 0 ? safeCost / headcount : 0;
-  const costPerEmployeeMonthlyVnd = costPerEmployeePeriodVnd / months;
+  const periodMonths = period === "quarter" ? 3 : 12;
+
+  if (entered && entered.dataStatus !== "none" && entered.totalVnd !== null && entered.breakdown) {
+    const totalCostVnd = entered.totalVnd;
+    const monthsDivisor = entered.enteredMonths > 0 ? entered.enteredMonths : periodMonths;
+    const costPerEmployeePeriodVnd = headcount > 0 ? totalCostVnd / headcount : null;
+    const costPerEmployeeMonthlyVnd =
+      costPerEmployeePeriodVnd !== null ? costPerEmployeePeriodVnd / monthsDivisor : null;
+
+    return {
+      totalCostVnd,
+      costPerEmployeePeriodVnd,
+      costPerEmployeeMonthlyVnd,
+      items: entered.breakdown.map((item) => ({
+        key: item.key,
+        percent: item.percent,
+        amountVnd: item.amountVnd,
+      })),
+      dataStatus: entered.dataStatus,
+    };
+  }
+
+  if (fallbackBePersonnelVnd === null || fallbackBePersonnelVnd <= 0) {
+    return {
+      totalCostVnd: null,
+      costPerEmployeePeriodVnd: null,
+      costPerEmployeeMonthlyVnd: null,
+      items: null,
+      dataStatus: "none",
+    };
+  }
+
+  const safeCost = fallbackBePersonnelVnd;
+  const costPerEmployeePeriodVnd = headcount > 0 ? safeCost / headcount : null;
+  const costPerEmployeeMonthlyVnd =
+    costPerEmployeePeriodVnd !== null ? costPerEmployeePeriodVnd / periodMonths : null;
 
   const totalRatio = ratios.reduce((sum, r) => sum + r.percent, 0);
   if (ratios.length === 0 || totalRatio <= 0) {
@@ -36,6 +137,7 @@ export const deriveHrCostMetrics = (
       costPerEmployeePeriodVnd,
       costPerEmployeeMonthlyVnd,
       items: [],
+      dataStatus: "partial",
     };
   }
 
@@ -59,5 +161,6 @@ export const deriveHrCostMetrics = (
     costPerEmployeePeriodVnd,
     costPerEmployeeMonthlyVnd,
     items,
+    dataStatus: "partial",
   };
 };

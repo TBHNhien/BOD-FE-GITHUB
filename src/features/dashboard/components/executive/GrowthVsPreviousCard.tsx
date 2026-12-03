@@ -5,31 +5,35 @@ import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
-import type { ExecutiveOverviewData } from "../../types/dashboard.type";
 import type { ExecutiveExtraData } from "../../types/executive.type";
+import type { ExecutiveEffectiveFinance } from "../../utils/profitability.utils";
 
 /**
- * "Tăng trưởng so với cùng kỳ": doanh thu và lợi nhuận THẬT (`revenueGrowthPercent`, `pnlGrowthPercent`);
- * tăng trưởng chi phí và biên lợi nhuận BE chưa trả nên lấy từ mock → cả khối đánh dấu mock.
+ * "Tăng trưởng so với cùng kỳ": doanh thu và lợi nhuận theo số hợp nhất;
+ * tăng trưởng chi phí và biên lợi nhuận BE chưa trả nên lấy từ mock → khối đánh dấu mock.
  */
 export const GrowthVsPreviousCard = ({
-  finance,
+  effectiveFinance,
   growth,
   className,
 }: {
-  finance: ExecutiveOverviewData["financialPerformance"];
+  effectiveFinance: ExecutiveEffectiveFinance;
   growth: ExecutiveExtraData["growth"];
   className?: string;
 }) => {
   const t = useTranslations("overview.executive.growth");
 
+  const marginPoints = growth.marginPoints;
   const rows = [
     {
       key: "revenue",
       icon: Layers,
       label: t("revenue"),
-      value: finance.revenueGrowthPercent,
-      text: formatSignedPercent(finance.revenueGrowthPercent),
+      value: effectiveFinance.revenueGrowthPercent,
+      text:
+        effectiveFinance.revenueGrowthPercent !== null
+          ? formatSignedPercent(effectiveFinance.revenueGrowthPercent)
+          : "—",
       badIfUp: false,
     },
     {
@@ -37,25 +41,31 @@ export const GrowthVsPreviousCard = ({
       icon: Layers,
       label: t("cost"),
       value: growth.costPercent,
-      text: formatSignedPercent(growth.costPercent),
+      text: growth.costPercent !== null ? formatSignedPercent(growth.costPercent) : "—",
       badIfUp: true,
     },
     {
       key: "profit",
       icon: ChartColumn,
       label: t("profit"),
-      value: finance.pnlGrowthPercent,
-      text: formatSignedPercent(finance.pnlGrowthPercent),
+      value: effectiveFinance.profitGrowthPercent,
+      text:
+        effectiveFinance.profitGrowthPercent !== null
+          ? formatSignedPercent(effectiveFinance.profitGrowthPercent)
+          : "—",
       badIfUp: false,
     },
     {
       key: "margin",
       icon: Percent,
       label: t("margin"),
-      value: growth.marginPoints,
-      text: t("points", {
-        value: `${growth.marginPoints >= 0 ? "+" : "−"}${formatDecimal(Math.abs(growth.marginPoints))}`,
-      }),
+      value: marginPoints,
+      text:
+        marginPoints !== null
+          ? t("points", {
+              value: `${marginPoints >= 0 ? "+" : "−"}${formatDecimal(Math.abs(marginPoints))}`,
+            })
+          : "—",
       badIfUp: false,
     },
   ];
@@ -65,7 +75,13 @@ export const GrowthVsPreviousCard = ({
       <ul className="space-y-2.5">
         {rows.map((row) => {
           const Icon = row.icon;
-          const good = row.badIfUp ? row.value <= 0 : row.value >= 0;
+          let pillClass = "bg-muted text-muted-foreground";
+          if (row.value !== null) {
+            const good = row.badIfUp ? row.value <= 0 : row.value >= 0;
+            pillClass = good
+              ? "bg-success-soft text-success"
+              : "bg-destructive/10 text-destructive";
+          }
           return (
             <li key={row.key} className="flex items-center gap-3">
               <Icon className="text-warning size-5 shrink-0" />
@@ -73,7 +89,7 @@ export const GrowthVsPreviousCard = ({
               <span
                 className={cn(
                   "min-w-24 rounded-lg px-3 py-1.5 text-right text-sm font-bold tabular-nums",
-                  good ? "bg-success-soft text-success" : "bg-destructive/10 text-destructive",
+                  pillClass,
                 )}
               >
                 {row.text}

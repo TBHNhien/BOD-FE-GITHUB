@@ -13,12 +13,12 @@ import { useTranslations } from "next-intl";
 import { ProgressBar, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import {
-  formatBillionVnd,
   formatDecimal,
   formatNumber,
   formatSignedPercent,
   formatVndCurrency,
 } from "@/shared/utils/format.utils";
+import type { BlockDataStatus } from "../../types/dashboard.type";
 import type { HrDashboardData, HrKpi, HrKpiKey } from "../../types/hr.type";
 
 const findHrKpi = (kpis: HrDashboardData["kpis"], key: HrKpiKey): HrKpi | undefined =>
@@ -32,7 +32,7 @@ interface HrOverviewCardProps {
   className?: string;
 }
 
-/** MOCK: tái sử dụng dữ liệu màn 1.4 (`hrQueries.detail`) cho nhóm phụ "2 · Nhân sự" trên màn 1.1. */
+/** MOCK: tái sử dụng dữ liệu màn 1.2 (`hrQueries.detail`) cho nhóm phụ "2 · Nhân sự" trên màn 1.1. */
 export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
   const t = useTranslations("overview.executive.hrSummary");
 
@@ -151,64 +151,59 @@ export const HrOverviewCard = ({ data, className }: HrOverviewCardProps) => {
 };
 
 interface HrCostSummaryCardProps {
-  /** Số tiền chi phí nhân sự thật (VND) từ CompanyExpense `PERSONNEL`, nếu BE có dữ liệu. */
-  realAmountVnd?: number;
-  realSharePercent?: number;
-  /** Tổng doanh thu thật (VND) để tính tỷ trọng trên doanh thu khi có dữ liệu thật. */
-  realRevenueVnd?: number;
-  /** Dữ liệu mẫu fallback từ `extra.costStructure` mục `people`. */
-  fallbackBillion: number;
-  fallbackSharePercent: number;
-  fallbackRevenueBillion: number;
+  /** Tổng chi phí nhân sự kỳ (VND) theo thứ tự ưu tiên: `hr.personnelCost` → `CompanyExpense(PERSONNEL)`; null = chưa nhập. */
+  amountVnd: number | null;
+  /** % trên tổng chi phí doanh nghiệp kỳ; null nếu không có mẫu số. */
+  shareOfTotalCostPercent: number | null;
+  /** % trên tổng doanh thu kỳ; null nếu không có mẫu số. */
+  shareOfRevenuePercent: number | null;
+  dataStatus: BlockDataStatus;
   className?: string;
 }
 
-const computeRatioPercent = (numerator: number, denominator: number): number =>
-  denominator > 0 ? (numerator / denominator) * 100 : 0;
-
-/** Chi phí nhân sự: THẬT khi có khoản `PERSONNEL` từ `companyExpenseQueries.summary`, ngược lại dùng MOCK. */
+/** Chi phí nhân sự: ưu tiên tổng `hr.personnelCost` đã nhập trong kỳ, kế đến `CompanyExpense(PERSONNEL)`. */
 export const HrCostSummaryCard = ({
-  realAmountVnd,
-  realSharePercent,
-  realRevenueVnd,
-  fallbackBillion,
-  fallbackSharePercent,
-  fallbackRevenueBillion,
+  amountVnd,
+  shareOfTotalCostPercent,
+  shareOfRevenuePercent,
+  dataStatus,
   className,
 }: HrCostSummaryCardProps) => {
   const t = useTranslations("overview.executive.hrSummary");
-  const isReal = realAmountVnd !== undefined && realSharePercent !== undefined;
-
-  const displayAmount = isReal
-    ? formatVndCurrency(realAmountVnd)
-    : formatBillionVnd(fallbackBillion);
-  const sharePercent = isReal ? realSharePercent : fallbackSharePercent;
-  const revenueSharePercent = isReal
-    ? computeRatioPercent(realAmountVnd, realRevenueVnd ?? 0)
-    : computeRatioPercent(fallbackBillion, fallbackRevenueBillion);
 
   return (
-    <SectionCard mock={!isReal} titleIcon={Wallet} title={t("costTitle")} className={className}>
+    <SectionCard
+      mock={dataStatus !== "actual"}
+      titleIcon={Wallet}
+      title={t("costTitle")}
+      className={className}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="text-muted-foreground text-xs font-medium">{t("personnelCost")}</p>
           <p className="text-foreground mt-1 text-2xl leading-tight font-bold tracking-[-0.025em] tabular-nums">
-            {displayAmount}
+            {amountVnd !== null ? formatVndCurrency(amountVnd) : "—"}
           </p>
         </div>
         <span className="text-foreground text-xs font-semibold tabular-nums">
-          {t("shareOfTotalCost", { value: formatDecimal(sharePercent) })}
+          {shareOfTotalCostPercent !== null
+            ? t("shareOfTotalCost", { value: formatDecimal(shareOfTotalCostPercent) })
+            : "—"}
         </span>
       </div>
 
       <div className="mt-3">
-        <ProgressBar value={sharePercent} tone="brand" ariaLabel={t("progressAria")} />
+        <ProgressBar
+          value={Math.min(100, Math.max(0, shareOfTotalCostPercent ?? 0))}
+          tone="brand"
+          ariaLabel={t("progressAria")}
+        />
       </div>
 
       <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
         <span className="text-muted-foreground">{t("shareOfRevenue")}</span>
         <span className="text-foreground font-semibold tabular-nums">
-          {`${formatDecimal(revenueSharePercent)}%`}
+          {shareOfRevenuePercent !== null ? `${formatDecimal(shareOfRevenuePercent)}%` : "—"}
         </span>
       </div>
     </SectionCard>

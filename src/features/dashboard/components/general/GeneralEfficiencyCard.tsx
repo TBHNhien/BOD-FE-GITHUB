@@ -23,19 +23,42 @@ export const GeneralEfficiencyCard = ({
     {
       key: "revenue",
       icon: ChartColumnIncreasing,
-      value: formatSignedPercent(finance.revenueGrowthPercent),
+      value:
+        finance.revenueGrowthPercent !== 0
+          ? formatSignedPercent(finance.revenueGrowthPercent)
+          : "—",
     },
-    { key: "customers", icon: Coins, value: formatSignedPercent(efficiency.customerGrowthPercent) },
-    { key: "renewal", icon: RefreshCw, value: `${formatDecimal(efficiency.renewalRatePercent)}%` },
+    {
+      key: "customers",
+      icon: Coins,
+      value:
+        efficiency.customerGrowthPercent !== null
+          ? formatSignedPercent(efficiency.customerGrowthPercent)
+          : "—",
+    },
+    {
+      key: "renewal",
+      icon: RefreshCw,
+      value:
+        efficiency.renewalRatePercent !== null
+          ? `${formatDecimal(efficiency.renewalRatePercent)}%`
+          : "—",
+    },
     {
       key: "conversion",
       icon: Target,
-      value: `${formatDecimal(efficiency.leadConversionPercent)}%`,
+      value:
+        efficiency.leadConversionPercent !== null
+          ? `${formatDecimal(efficiency.leadConversionPercent)}%`
+          : "—",
     },
     {
       key: "avg",
       icon: Layers,
-      value: t("million", { value: formatDecimal(efficiency.avgRevenuePerCustomerMillion) }),
+      value:
+        efficiency.avgRevenuePerCustomerMillion !== null
+          ? t("million", { value: formatDecimal(efficiency.avgRevenuePerCustomerMillion) })
+          : "—",
     },
   ] as const;
 

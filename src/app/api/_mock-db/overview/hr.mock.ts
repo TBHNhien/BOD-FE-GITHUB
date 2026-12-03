@@ -1,6 +1,6 @@
 import type { HrDashboardData } from "@/features/dashboard";
 
-/** Dữ liệu mẫu màn 1.4 (BE chưa có module nhân sự). Tổng 90 người khớp mọi biểu đồ. */
+/** Dữ liệu mẫu màn 1.2 (BE chưa có module HRIS; phần highlights & personnelCost sẽ được ghi đè bởi Nhập số liệu). */
 export const HR_MOCK = {
   kpis: [
     { key: "headcount", value: 90, delta: 12.5, deltaUnit: "percent" },
@@ -19,13 +19,21 @@ export const HR_MOCK = {
     leaversDeltaPercent: -14.3,
   },
   highlights: {
+    dataStatus: "none",
     hiresActual: 14,
-    hiresPlan: 18,
-    trainingHours: 420,
-    trainingDeltaPercent: 35.5,
-    mandatoryTrainingPercent: 96,
-    enps: 72,
-    enpsDeltaPoints: 6,
+    hiresPlan: null,
+    trainingHours: null,
+    trainingDeltaPercent: null,
+    mandatoryTrainingPercent: null,
+    enps: null,
+    enpsDeltaPoints: null,
+  },
+  personnelCost: {
+    dataStatus: "none",
+    totalVnd: null,
+    enteredMonths: 0,
+    headcount: null,
+    breakdown: null,
   },
   departments: [
     { code: "KD", headcount: 12, delta: 2 },

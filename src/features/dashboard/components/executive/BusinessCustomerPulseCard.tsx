@@ -16,13 +16,38 @@ import type { GeneralMockData } from "../../types/general.type";
 
 interface BusinessCustomerPulseCardProps {
   data: GeneralMockData;
+  beProjectRevenueVnd?: number;
   className?: string;
 }
 
-/** MOCK: tái sử dụng dữ liệu khách hàng & hiệu quả từ màn 1.5 (`generalQueries.mock`). */
-export const BusinessCustomerPulseCard = ({ data, className }: BusinessCustomerPulseCardProps) => {
+/** Tái sử dụng dữ liệu khách hàng & hiệu quả từ màn 1.3 (`generalQueries.mock`). */
+export const BusinessCustomerPulseCard = ({
+  data,
+  beProjectRevenueVnd = 0,
+  className,
+}: BusinessCustomerPulseCardProps) => {
   const t = useTranslations("overview.executive.businessSummary");
-  const recurringSign = data.recurringRevenue.deltaPoints >= 0 ? "+" : "−";
+  const saasRevenueVnd = data.saasPillar.pnl.revenueVnd ?? data.enteredFinance.saasVnd;
+  const totalRevenueVnd =
+    beProjectRevenueVnd +
+    (data.enteredFinance.projectAdjVnd ?? 0) +
+    (saasRevenueVnd ?? 0) +
+    (data.enteredFinance.serviceVnd ?? 0) +
+    (data.enteredFinance.otherVnd ?? 0);
+  const recurringPercent =
+    saasRevenueVnd !== null && totalRevenueVnd > 0
+      ? Math.round((saasRevenueVnd / totalRevenueVnd) * 1000) / 10
+      : data.recurringRevenue.percent;
+
+  const prevSaas = data.enteredFinance.prevSaasMrrSumVnd;
+  const prevTotal = data.enteredFinance.prevEnteredTotalVnd;
+  const prevRecurringPercent =
+    prevSaas !== null && prevTotal !== null && prevTotal > 0 ? (prevSaas / prevTotal) * 100 : null;
+  const recurringPoints =
+    recurringPercent !== null && prevRecurringPercent !== null
+      ? Math.round((recurringPercent - prevRecurringPercent) * 10) / 10
+      : null;
+  const recurringSign = (recurringPoints ?? 0) >= 0 ? "+" : "−";
 
   const stats = [
     {
@@ -30,16 +55,22 @@ export const BusinessCustomerPulseCard = ({ data, className }: BusinessCustomerP
       icon: UsersRound,
       iconTone: "text-chart-4",
       label: t("totalCustomers"),
-      value: formatNumber(data.customers.value),
+      value: data.customers.value !== null ? formatNumber(data.customers.value) : "—",
       delta: data.customers.deltaPercent,
-      deltaText: formatSignedPercent(data.customers.deltaPercent),
+      deltaText:
+        data.customers.deltaPercent !== null
+          ? formatSignedPercent(data.customers.deltaPercent)
+          : null,
     },
     {
       key: "renewal",
       icon: RefreshCw,
       iconTone: "text-success",
       label: t("renewalRate"),
-      value: `${formatDecimal(data.efficiency.renewalRatePercent)}%`,
+      value:
+        data.efficiency.renewalRatePercent !== null
+          ? `${formatDecimal(data.efficiency.renewalRatePercent)}%`
+          : "—",
       delta: null,
       deltaText: null,
     },
@@ -48,16 +79,22 @@ export const BusinessCustomerPulseCard = ({ data, className }: BusinessCustomerP
       icon: ChartColumnIncreasing,
       iconTone: "text-primary",
       label: t("recurringRevenue"),
-      value: `${formatDecimal(data.recurringRevenue.percent)}%`,
-      delta: data.recurringRevenue.deltaPoints,
-      deltaText: `${recurringSign}${formatDecimal(Math.abs(data.recurringRevenue.deltaPoints))} ${t("pointsUnit")}`,
+      value: recurringPercent !== null ? `${formatDecimal(recurringPercent)}%` : "—",
+      delta: recurringPoints,
+      deltaText:
+        recurringPoints !== null
+          ? `${recurringSign}${formatDecimal(Math.abs(recurringPoints))} ${t("pointsUnit")}`
+          : null,
     },
     {
       key: "conversion",
       icon: Target,
       iconTone: "text-warning",
       label: t("leadConversion"),
-      value: `${formatDecimal(data.efficiency.leadConversionPercent)}%`,
+      value:
+        data.efficiency.leadConversionPercent !== null
+          ? `${formatDecimal(data.efficiency.leadConversionPercent)}%`
+          : "—",
       delta: null,
       deltaText: null,
     },
@@ -116,7 +153,9 @@ export const BusinessCustomerPulseCard = ({ data, className }: BusinessCustomerP
       <div className="border-border mt-4 flex items-center justify-between gap-2 border-t pt-3 text-xs">
         <span className="text-muted-foreground">{t("avgRevenue")}</span>
         <span className="text-foreground font-semibold tabular-nums">
-          {t("million", { value: formatDecimal(data.efficiency.avgRevenuePerCustomerMillion) })}
+          {data.efficiency.avgRevenuePerCustomerMillion !== null
+            ? t("million", { value: formatDecimal(data.efficiency.avgRevenuePerCustomerMillion) })
+            : "—"}
         </span>
       </div>
     </SectionCard>

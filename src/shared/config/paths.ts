@@ -37,6 +37,9 @@ export const PATHS = {
   },
   /** Đường dẫn cũ của menu "AI Agent" — chuyển hướng sang `AI.AGENTS`. */
   LEGACY_AI_AGENTS: "/ai-agents",
+  DATA_ENTRY: {
+    ROOT: "/data-entry",
+  },
   INDUSTRIES: {
     ROOT: "/industries",
   },

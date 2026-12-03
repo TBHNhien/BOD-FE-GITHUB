@@ -15,30 +15,34 @@ export const GeneralFieldGrowthCard = ({
   className?: string;
 }) => {
   const t = useTranslations("overview.general.fields");
-  const max = Math.max(...items.map((i) => i.amountBillion));
+  const max = Math.max(0, ...items.map((i) => i.amountBillion ?? 0));
 
   return (
     <SectionCard mock titleIcon={TrendingUp} title={t("title")} className={className}>
       <ul className="space-y-3">
-        {items.map((item, idx) => (
-          <li key={item.code} className="grid grid-cols-[7.25rem_1fr_4rem] items-center gap-3">
-            <span className="text-foreground text-xs leading-snug text-balance">
-              {t(item.code)}
-            </span>
-            <span className="bg-muted h-5 overflow-hidden rounded-r-md">
-              <span
-                className="block h-full rounded-r-md bg-(--chart-1)"
-                style={{
-                  width: `${(item.amountBillion / max) * 100}%`,
-                  opacity: 1 - idx * 0.14,
-                }}
-              />
-            </span>
-            <span className="text-foreground text-right text-xs font-bold tabular-nums">
-              {formatBillionVnd(item.amountBillion)}
-            </span>
-          </li>
-        ))}
+        {items.map((item, idx) => {
+          const val = item.amountBillion;
+          const widthPct = val !== null && max > 0 ? (val / max) * 100 : 0;
+          return (
+            <li key={item.code} className="grid grid-cols-[7.25rem_1fr_4rem] items-center gap-3">
+              <span className="text-foreground text-xs leading-snug text-balance">
+                {t(item.code)}
+              </span>
+              <span className="bg-muted h-5 overflow-hidden rounded-r-md">
+                <span
+                  className="block h-full rounded-r-md bg-(--chart-1)"
+                  style={{
+                    width: `${widthPct}%`,
+                    opacity: 1 - idx * 0.14,
+                  }}
+                />
+              </span>
+              <span className="text-foreground text-right text-xs font-bold tabular-nums">
+                {val !== null ? formatBillionVnd(val) : "—"}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </SectionCard>
   );

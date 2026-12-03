@@ -13,10 +13,16 @@ export type SettingsTabLabelKey =
   | "leads"
   | "opportunities"
   | "partners"
+  | "dataEntry"
   | "audits";
 
 export type SettingsGroupLabelKey =
-  "settingsOrg" | "settingsWorkflow" | "settingsAccess" | "settingsCatalog" | "settingsAudit";
+  | "settingsOrg"
+  | "settingsWorkflow"
+  | "settingsAccess"
+  | "settingsCatalog"
+  | "dataEntry"
+  | "settingsAudit";
 
 export interface SettingsTab {
   href: string;
@@ -69,6 +75,14 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         policy: "CrmOpportunity.ReadAll",
       },
       { href: PATHS.PARTNERS.ROOT, labelKey: "partners", policy: "Partner.ReadAll" },
+    ],
+  },
+  {
+    key: "dataEntry",
+    labelKey: "dataEntry",
+    // Menu chỉ gate được một quyền; BE vẫn chặn theo quyền riêng của từng tab.
+    tabs: [
+      { href: PATHS.DATA_ENTRY.ROOT, labelKey: "dataEntry", policy: "CompanyExpense.ReadAll" },
     ],
   },
   {

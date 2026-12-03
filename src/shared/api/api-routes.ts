@@ -78,6 +78,28 @@ export const ApiRouters = {
     ROOT: "/api/company-expense-categories",
     DETAIL: (id: string | number) => `/api/company-expense-categories/${id}`,
   },
+  /**
+   * Màn Nhập số liệu phân hệ 1. Các route này gọi BE thật (`BackendApiPaths.DATA_ENTRY`); khi BE chưa
+   * triển khai API (404) thì tự lùi về kho mock trong bộ nhớ. Đường dẫn còn chữ `mock` vì lý do lịch sử.
+   */
+  DATA_ENTRY: {
+    STATUS: "/api/mock/data-entry/status",
+    FINANCE_MONTH: (month: string) => `/api/mock/data-entry/finance/${month}`,
+    ACCOUNTING_MONTH: (month: string) => `/api/mock/data-entry/accounting/${month}`,
+    PLANNED_EXPENSES: "/api/mock/data-entry/planned-expenses",
+    PLANNED_EXPENSE_DETAIL: (id: string | number) => `/api/mock/data-entry/planned-expenses/${id}`,
+    PLANNED_EXPENSE_APPROVE: (id: string | number) =>
+      `/api/mock/data-entry/planned-expenses/${id}/approve`,
+    PLANNED_EXPENSE_REJECT: (id: string | number) =>
+      `/api/mock/data-entry/planned-expenses/${id}/reject`,
+    PAYMENT_MILESTONES: "/api/mock/data-entry/payment-milestones",
+    PAYMENT_MILESTONE_DETAIL: (id: string | number) =>
+      `/api/mock/data-entry/payment-milestones/${id}`,
+    HR_MONTH: (month: string) => `/api/mock/data-entry/hr/${month}`,
+    SUBSCRIPTIONS: "/api/mock/data-entry/subscriptions",
+    SUBSCRIPTION_DETAIL: (id: string | number) => `/api/mock/data-entry/subscriptions/${id}`,
+    SAAS_COSTS_MONTH: (month: string) => `/api/mock/data-entry/saas-costs/${month}`,
+  },
   /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
     ORG_CHART: "/api/mock/settings/org-chart",
@@ -153,6 +175,8 @@ export const BackendApiPaths = {
   DASHBOARD: {
     OVERVIEW: "/api/v1/dashboard/executive/overview",
     PORTFOLIO: "/api/v1/dashboard/executive/portfolio",
+    /** Số liệu nhập tay mà dashboard đọc (quyền `Dashboard.ExecutiveRead`). */
+    MANUAL_ENTRIES: "/api/v1/dashboard/executive/manual-entries",
   },
   PRODUCTS: {
     ROOT: "/api/products",
@@ -181,6 +205,18 @@ export const BackendApiPaths = {
   COMPANY_EXPENSE_CATEGORIES: {
     ROOT: "/api/company-expense-categories",
     DETAIL: (id: string | number) => `/api/company-expense-categories/${id}`,
+  },
+  /** Nhập số liệu phân hệ 1: số theo tháng (một sheet / tháng / mục) và ba danh sách. */
+  DATA_ENTRY: {
+    MONTHLY_METRICS: "/api/monthly-metrics",
+    MONTHLY_METRIC_SECTION: (periodStart: string, section: string) =>
+      `/api/monthly-metrics/${periodStart}/${section}`,
+    PLANNED_EXPENSES: "/api/planned-expenses",
+    PLANNED_EXPENSE: (id: string | number) => `/api/planned-expenses/${id}`,
+    PAYMENT_MILESTONES: "/api/payment-milestones",
+    PAYMENT_MILESTONE: (id: string | number) => `/api/payment-milestones/${id}`,
+    SAAS_SUBSCRIPTIONS: "/api/saas-subscriptions",
+    SAAS_SUBSCRIPTION: (id: string | number) => `/api/saas-subscriptions/${id}`,
   },
   PARTNERS: {
     ROOT: "/api/partners",

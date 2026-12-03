@@ -1,3 +1,5 @@
+import type { BlockDataStatus } from "./dashboard.type";
+
 /** Màn 1.4 — BE chưa có module nhân sự: toàn bộ kiểu dưới đây là hợp đồng đề xuất, đang do mock BFF trả. */
 
 export type HrDeptCode = "KD" | "SP" | "CN" | "TK" | "VH" | "TC";
@@ -50,20 +52,38 @@ export interface HrHiresLeavers {
   leaversDeltaPercent: number;
 }
 
-/** Các chỉ số nhân sự nổi bật. */
+/** Các chỉ số nhân sự nổi bật; số chưa nhập là `null`. */
 export interface HrHighlights {
+  dataStatus: BlockDataStatus;
   hiresActual: number;
-  hiresPlan: number;
-  trainingHours: number;
-  trainingDeltaPercent: number;
-  mandatoryTrainingPercent: number;
-  enps: number;
-  enpsDeltaPoints: number;
+  hiresPlan: number | null;
+  trainingHours: number | null;
+  trainingDeltaPercent: number | null;
+  mandatoryTrainingPercent: number | null;
+  enps: number | null;
+  enpsDeltaPoints: number | null;
+}
+
+export interface HrPersonnelCostBreakdownItem {
+  key: HrCostCategoryKey;
+  amountVnd: number;
+  percent: number;
+}
+
+/** Chi phí nhân sự trong kỳ từ mục Nhân sự đã nhập (đồng). */
+export interface HrPersonnelCostSummary {
+  dataStatus: BlockDataStatus;
+  totalVnd: number | null;
+  /** Số tháng trong kỳ đã nhập ít nhất một khoản. */
+  enteredMonths: number;
+  headcount: number | null;
+  breakdown: HrPersonnelCostBreakdownItem[] | null;
 }
 
 export interface HrDashboardData {
   hiresLeavers: HrHiresLeavers;
   highlights: HrHighlights;
+  personnelCost: HrPersonnelCostSummary;
   kpis: HrKpi[];
   departments: HrDepartment[];
   monthly: HrMonthlyPoint[];

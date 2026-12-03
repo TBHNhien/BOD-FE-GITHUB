@@ -209,6 +209,20 @@ Menu sidebar **Đối tác & Khách hàng** (chỉ xem): Tổng quan (`/crm`), L
 | **Tạo Cross-sell / Upsell** từ Customer 360                   | `POST /api/crm/customers/{id}/cross-sell`             | `CrmOpportunity.Create`                                                  | ẩn nút Tạo Cross-sell / Upsell                             |
 | Bộ lọc & dropdown chéo (Lĩnh vực / Nhân sự / Đối tác / Dự án) | `GET /industries`, `/users`, `/partners`, `/projects` | `Industry.ReadAll`, `User.ReadAll`, `Partner.ReadAll`, `Project.ReadAll` | không gọi API thiếu quyền; ẩn bộ lọc / giữ option mặc định |
 
+## Nhập số liệu phân hệ 1 — `/data-entry`
+
+> **Lưu ý:** Toàn bộ policy dưới đây là **tạm, sẽ thay bằng `Finance.*` / `Accounting.*` / `HrMetric.*` / `Subscription.*` khi BE cấp**. Dữ liệu hiện đi qua BFF mock `/api/mock/data-entry/*`.
+
+| Thao tác trên giao diện                                         | API (BFF mock → BE đề xuất)                                                       | Policy tạm                                           | Khi thiếu quyền                                                  |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| Mở màn Nhập số liệu, xem tình trạng nhập 12 tháng & 6 tab       | `GET /api/mock/data-entry/*`                                                      | `CompanyExpense.ReadAll`                             | ẩn menu, trang báo thiếu quyền                                   |
+| Lưu form theo tháng (Tài chính, Kế toán, Nhân sự, Chi phí SaaS) | `PUT /api/mock/data-entry/{finance\|accounting\|hr\|saas-costs}/{yyyy-MM}`        | `CompanyExpense.Create` hoặc `CompanyExpense.Update` | form chỉ xem, ẩn nút Lưu, Sao chép tháng trước, Đặt về chưa nhập |
+| Thêm dòng mới (Dự chi, Thu tiền, Thuê bao SaaS)                 | `POST /api/mock/data-entry/{planned-expenses\|payment-milestones\|subscriptions}` | `CompanyExpense.Create`                              | ẩn nút Thêm dòng                                                 |
+| Sửa dòng & Duyệt / Từ chối dự chi                               | `PUT /api/mock/data-entry/*/{id}`, `POST .../approve`, `POST .../reject`          | `CompanyExpense.Update`                              | ẩn mục Sửa, ẩn nút Duyệt / Từ chối, tắt double-click             |
+| Xoá dòng (Dự chi, Thu tiền, Thuê bao SaaS)                      | `DELETE /api/mock/data-entry/*/{id}`                                              | `CompanyExpense.Delete`                              | ẩn mục Xoá                                                       |
+| Chọn dự án thật ở tab Thu tiền                                  | `GET /api/projects`                                                               | `Project.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên dự án thủ công             |
+| Chọn sản phẩm thật ở tab SaaS                                   | `GET /api/products`                                                               | `Product.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên sản phẩm thủ công          |
+
 ## Chưa khớp với BE (cần hỏi BE)
 
 | Mục                   | Hiện trạng                                                                                 | Hệ quả                              |

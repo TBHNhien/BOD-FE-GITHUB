@@ -7,6 +7,7 @@ import {
   type MockAiProductUsage,
 } from "./ai-usage.seeds";
 import { INITIAL_WORKFLOWS } from "./approval-workflow.mock";
+import { INITIAL_DATA_ENTRY_STATE, type DataEntryMockState } from "./data-entry.mock";
 import { INITIAL_BOD_MEMBERS } from "./org-chart.mock";
 import { INITIAL_AI_AGENTS, INITIAL_NOTIFICATIONS } from "./seeds";
 import type { MockAiAgent, MockNotification } from "./types";
@@ -20,10 +21,11 @@ interface MockDbShape {
   notifications: MockNotification[];
   bodMembers: BodMember[];
   workflows: WorkflowProcess[];
+  dataEntry: DataEntryMockState;
 }
 
-/** Tăng số này mỗi khi đổi dữ liệu seed (BOD, quy trình…) để server dev đang chạy tự nạp lại. */
-const MOCK_SEED_VERSION = 3;
+/** Tăng số này mỗi khi đổi dữ liệu seed (BOD, quy trình, nhập liệu…) để server dev đang chạy tự nạp lại. */
+const MOCK_SEED_VERSION = 5;
 
 const globalForMockDb = globalThis as unknown as {
   __mebiMockDb?: MockDbShape;
@@ -41,6 +43,7 @@ export const getMockDb = (): MockDbShape => {
       notifications: structuredClone(INITIAL_NOTIFICATIONS),
       bodMembers: structuredClone(INITIAL_BOD_MEMBERS),
       workflows: structuredClone(INITIAL_WORKFLOWS),
+      dataEntry: structuredClone(INITIAL_DATA_ENTRY_STATE),
     };
   }
   return globalForMockDb.__mebiMockDb as MockDbShape;
