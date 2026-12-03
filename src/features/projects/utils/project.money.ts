@@ -4,8 +4,8 @@ export const DEFAULT_CURRENCY = "VND";
 const MAX_INTEGER_DIGITS = 17;
 const MAX_FRACTION_DIGITS = 2;
 
-export const isVndCurrency = (currency: string): boolean =>
-  currency.trim().toUpperCase() === DEFAULT_CURRENCY;
+export const isVndCurrency = (currency: string | null | undefined): boolean =>
+  (currency ?? DEFAULT_CURRENCY).trim().toUpperCase() === DEFAULT_CURRENCY;
 
 /**
  * Ô tiền nhập theo đơn vị gốc của `currency` (VND: đồng, hiển thị `1.000.000.000`),
@@ -58,17 +58,18 @@ const foreignFormatter = (currency: string) => {
 /** Hiển thị tiền theo loại tiền của snapshot. VND rút gọn thành tỷ; loại khác giữ nguyên đơn vị. */
 export const formatProjectMoney = (
   raw: string | number | null | undefined,
-  currency: string,
+  currency: string | null | undefined,
   options: { signed?: boolean } = {},
 ): string | null => {
   if (raw === null || raw === undefined) return null;
   if (typeof raw === "string" && raw.trim().length === 0) return null;
   const value = typeof raw === "number" ? raw : Number(raw);
   if (!Number.isFinite(value)) return null;
-  if (isVndCurrency(currency)) {
+  const code = currency?.trim() || DEFAULT_CURRENCY;
+  if (isVndCurrency(code)) {
     return `${signOf(value, Boolean(options.signed))}${formatVndAmount(Math.abs(value))}`;
   }
-  const formatted = foreignFormatter(currency).format(value);
+  const formatted = foreignFormatter(code).format(value);
   return options.signed && value > 0 ? `+${formatted}` : formatted;
 };
 

@@ -50,9 +50,13 @@ export const callApi = async <T>(
   const finalUrl =
     method === "get" && isRecord(payload) ? `${url}${buildQueryString(payload)}` : url;
 
+  const isFormData = payload instanceof FormData;
+  const hasBody = method !== "get" && payload !== undefined;
+
   const response = await httpClient(finalUrl, {
     method,
-    json: method !== "get" && payload !== undefined ? payload : undefined,
+    json: hasBody && !isFormData ? payload : undefined,
+    body: hasBody && isFormData ? payload : undefined,
     signal: options?.signal,
     headers: options?.headers,
   });
@@ -127,6 +131,27 @@ export const callRaw = async <T>(
   }
 
   return (await response.json()) as T;
+};
+
+export const callBlob = async (url: string, options?: RequestOptions): Promise<Blob> => {
+  const response = await httpClient(url, {
+    method: "get",
+    signal: options?.signal,
+    headers: options?.headers,
+  });
+
+  if (!response.ok) {
+    let message = `Lỗi máy chủ (${response.status})`;
+    try {
+      const parsed: unknown = await response.json();
+      if (isApiResponseShape(parsed) && parsed.message) {
+        message = parsed.message;
+      }
+    } catch {}
+    throw new Error(message);
+  }
+
+  return response.blob();
 };
 
 export const unwrapApiResult = <T>(response: ApiResponse<T>): T => {

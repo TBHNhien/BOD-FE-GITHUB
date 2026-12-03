@@ -6,6 +6,7 @@ import type {
   ProjectPhaseStatus,
   ProjectScheduleStatus,
 } from "../constants/project.constants";
+import type { DocumentFileAttachment, UpdateOrigin } from "./project-dossier.type";
 
 export interface ProjectIndustry {
   id: number;
@@ -103,6 +104,7 @@ export interface ProjectListItem {
   actualEndDate: string | null;
   createdAt: string | null;
   updatedAt: string | null;
+  projectRevision?: number | null;
   contract?: ProjectContractSummary | null;
   phaseCount?: number;
   acceptedPhaseCount?: number;
@@ -147,6 +149,7 @@ export interface ProjectCreatePayload extends ProjectProfileWriteFields {
 }
 
 export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
+  expectedProjectRevision: number;
   customerPartnerId?: number;
   configuration?: ProjectConfiguration;
 }
@@ -158,10 +161,12 @@ export interface ProjectProgressWritePayload {
   scheduleStatus: ProjectScheduleStatus;
   summary: string;
   blockers: string | null;
+  expectedProjectRevision: number;
 }
 
 export interface ProjectStatusWritePayload {
   status: ProjectLifecycleStatus;
+  expectedProjectRevision: number;
 }
 
 export interface ProjectProductLinkWriteItem {
@@ -186,6 +191,19 @@ export interface ProjectContract {
   expiryDate: string | null;
   paymentTerms: string | null;
   notes: string | null;
+  baselineContractValue?: string | null;
+  addendumValueDelta?: string | null;
+  termsAsOfDate?: string | null;
+  appliedAddendumIds?: number[];
+  ownerUserId?: number | null;
+  ourSignerName?: string | null;
+  ourSignerTitle?: string | null;
+  customerSignerName?: string | null;
+  customerSignerTitle?: string | null;
+  files?: DocumentFileAttachment[];
+  missingSignedCopy?: boolean;
+  missingSignedCopyReason?: string | null;
+  projectRevision?: number | null;
 }
 
 export interface ProjectContractWritePayload {
@@ -201,6 +219,8 @@ export interface ProjectContractWritePayload {
   expiryDate: string | null;
   paymentTerms: string | null;
   notes: string | null;
+  expectedProjectRevision: number;
+  ownerUserId?: number | null;
 }
 
 export interface ProjectPhaseFinance {
@@ -225,9 +245,17 @@ export interface ProjectPhaseFinance {
   forecastPnL: string | null;
   budgetUsagePercent: number | null;
   netCashFlow: string | null;
+  updateOrigin?: UpdateOrigin | null;
+  lastManualUpdatedAt?: string | null;
+  projectRevision?: number | null;
+  sourceAcceptanceId?: number | null;
+  sourceAddendumId?: number | null;
+  changeSetId?: number | null;
 }
 
 export interface ProjectPhaseFinanceWritePayload {
+  expectedProjectRevision: number;
+  expectedPaymentCondition?: string | null;
   allocatedValue?: number | null;
   budgetCost?: number | null;
   actualCostCumulative?: number | null;
@@ -260,9 +288,18 @@ export interface ProjectPhase {
   createdAt: string;
   updatedAt: string;
   latestFinance: ProjectPhaseFinance | null;
+  ownerUserId?: number | null;
+  blockerSummary?: string | null;
+  nextAction?: string | null;
+  nextActionDueDate?: string | null;
+  situationUpdatedAt?: string | null;
+  situationUpdatedByUserId?: number | null;
+  finalAcceptanceId?: number | null;
 }
 
 export interface ProjectPhaseCreatePayload {
+  expectedProjectRevision: number;
+  ownerUserId?: number | null;
   code: string;
   name: string;
   sequence: number;
@@ -277,7 +314,11 @@ export interface ProjectPhaseCreatePayload {
   acceptedDate?: string | null;
 }
 
-export type ProjectPhaseUpdatePayload = Partial<{
+export type ProjectPhaseUpdatePayload = { expectedProjectRevision: number } & Partial<{
+  ownerUserId: number | null;
+  blockerSummary: string | null;
+  nextAction: string | null;
+  nextActionDueDate: string | null;
   code: string;
   name: string;
   sequence: number;
