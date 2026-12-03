@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Handshake, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,7 +24,13 @@ import type { PartnerListItem } from "../types/partner.type";
 
 export type PartnerListMode = "view" | "manage";
 
-export const PartnerListView = ({ mode = "view" }: { mode?: PartnerListMode }) => {
+export const PartnerListView = ({
+  mode = "view",
+  topSlot,
+}: {
+  mode?: PartnerListMode;
+  topSlot?: ReactNode;
+}) => {
   const router = useRouter();
   const tPartners = useTranslations("partners");
   const tSort = useTranslations("partners.sort");
@@ -148,7 +155,14 @@ export const PartnerListView = ({ mode = "view" }: { mode?: PartnerListMode }) =
   return (
     <>
       <Page title={tPartners("title")} subtitle={tPartners("subtitle")} titleIcon={Handshake}>
-        {content}
+        {topSlot ? (
+          <div className="space-y-5">
+            {topSlot}
+            {content}
+          </div>
+        ) : (
+          content
+        )}
       </Page>
       <FilterDrawer
         open={isFilterDrawerOpen}

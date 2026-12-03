@@ -9,11 +9,14 @@ import {
 export type NavLabelKey =
   | SettingsGroupLabelKey
   | "companyExpenses"
+  | "financeAccounting"
   | "overview"
   | "projects"
   | "projectBase"
   | "products"
   | "saas"
+  | "documents"
+  | "documentsAi"
   | "crm"
   | "industries"
   | "settings"
@@ -25,6 +28,8 @@ export type NavLabelKey =
   | "overviewExecutive"
   | "overviewHr"
   | "overviewGeneral"
+  | "subOverview"
+  | "subDetail"
   | "crmOverview"
   | "crmLeads"
   | "crmOpportunities"
@@ -36,10 +41,12 @@ export interface NavigationItem {
   href: string;
   labelKey: NavLabelKey;
   iconName:
+    | "landmark"
     | "chart"
     | "folder"
     | "box"
     | "layers"
+    | "file"
     | "shield"
     | "users"
     | "bot"
@@ -50,7 +57,7 @@ export interface NavigationItem {
   /** Prefix path kích hoạt menu (VD settings gồm `/roles`, `/users`, `/industries`, `/audits`). */
   matchPrefixes?: readonly string[];
   hidden?: boolean;
-  /** Màn con (phân hệ 1.x) — hiện dưới viên thuốc khi menu cha đang active. */
+  /** Màn con — hiện dưới viên thuốc khi menu cha đang active. */
   children?: readonly NavigationChild[];
 }
 
@@ -58,11 +65,15 @@ export interface NavigationChild {
   key: string;
   href: string;
   labelKey: NavLabelKey;
-  /** Quyền bắt buộc để hiện menu con đơn (CRM). */
+  /** Quyền bắt buộc để hiện menu con đơn. */
   policy?: PolicyCode;
   /** Active cả khi đang ở trang con/chi tiết (`${href}/...`). */
   matchPrefix?: boolean;
-  /** Menu con gom nhiều màn (Cấu hình hệ thống): hiện khi có quyền xem ≥1 màn, link tới màn đầu có quyền. */
+  /** Danh sách prefix kích hoạt menu con (VD `/project-base/[id]`, `/saas/[id]`). */
+  matchPrefixes?: readonly string[];
+  /** Các đường dẫn loại trừ khỏi `matchPrefixes` (VD trang Tổng quan của cùng phân hệ). */
+  excludeExact?: readonly string[];
+  /** Menu con gom nhiều màn: hiện khi có quyền xem ≥1 màn, link tới màn đầu có quyền. */
   tabs?: readonly SettingsTab[];
 }
 
@@ -76,12 +87,20 @@ const visibleWhen = (menu: PolicyCode[], routePolicy: PolicyCode): PolicyCode[] 
   routePolicy,
 ];
 
+const CRM_DETAIL_TABS: readonly SettingsTab[] = [
+  { href: PATHS.CRM.CUSTOMERS, labelKey: "partners", policy: "CrmCustomer.ReadAll" },
+  { href: PATHS.CRM.PARTNERS, labelKey: "partners", policy: "Partner.ReadAll" },
+  { href: PATHS.CRM.LEADS, labelKey: "leads", policy: "CrmLead.ReadAll" },
+  { href: PATHS.CRM.OPPORTUNITIES, labelKey: "opportunities", policy: "CrmOpportunity.ReadAll" },
+];
+
 export const APP_NAVIGATION: NavigationItem[] = [
   {
+    // 1. Tài Chính - Kế Toán: Tổng Quan | Nhân Sự | Kinh Doanh
     key: "overview",
     href: PATHS.HOME,
-    labelKey: "overview",
-    iconName: "chart",
+    labelKey: "financeAccounting",
+    iconName: "landmark",
     policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.DASHBOARD), "Dashboard.ExecutiveRead"),
     matchPrefixes: [PATHS.HOME, "/overview"],
     children: [
@@ -91,23 +110,79 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    // Phân hệ 2 — Dự án: Danh mục dự án (2.1) + Chi tiết dự án 360 (2.2, mở từ danh mục).
+    // 2. Dự Án: Tổng Quan | Chi Tiết
     key: "projectBase",
     href: PATHS.PROJECT_BASE.PORTFOLIO,
     labelKey: "projectBase",
     iconName: "folder",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PROJECT), "Project.ReadAll"),
+    policies: [...menuPolicies(MENU_POLICY_KEYS.PROJECT), "Project.ReadAll", "Project.Read"],
     matchPrefixes: [PATHS.PROJECT_BASE.ROOT],
+    children: [
+      {
+        key: "projectOverview",
+        href: PATHS.PROJECT_BASE.PORTFOLIO,
+        labelKey: "subOverview",
+        policy: "Project.ReadAll",
+      },
+      {
+        key: "projectDetail",
+        href: PATHS.PROJECT_BASE.DEFAULT_DETAIL,
+        labelKey: "subDetail",
+        policy: "Project.Read",
+        matchPrefixes: [PATHS.PROJECT_BASE.ROOT],
+        excludeExact: [PATHS.PROJECT_BASE.ROOT, PATHS.PROJECT_BASE.PORTFOLIO],
+      },
+    ],
   },
   {
+    // 3. SaaS: Tổng Quan | Chi Tiết
     key: "saas",
     href: PATHS.SAAS.ROOT,
     labelKey: "saas",
     iconName: "layers",
-    policies: visibleWhen(menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll"),
+    policies: [...menuPolicies(MENU_POLICY_KEYS.PRODUCT), "Product.ReadAll", "Product.Read"],
     matchPrefixes: [PATHS.SAAS.ROOT],
+    children: [
+      {
+        key: "saasOverview",
+        href: PATHS.SAAS.ROOT,
+        labelKey: "subOverview",
+        policy: "Product.ReadAll",
+      },
+      {
+        key: "saasDetail",
+        href: PATHS.SAAS.DEFAULT_DETAIL,
+        labelKey: "subDetail",
+        policy: "Product.Read",
+        matchPrefixes: [PATHS.SAAS.ROOT],
+        excludeExact: [PATHS.SAAS.ROOT],
+      },
+    ],
   },
   {
+    // 4. Tài Liệu (SaaS, Solution): Tổng Quan | Tương Tác AI
+    // shortcut: BE chưa có policy Document — hiển thị cho mọi tài khoản đã đăng nhập cho tới khi BE cấp quyền.
+    key: "documents",
+    href: PATHS.DOCUMENTS.ROOT,
+    labelKey: "documents",
+    iconName: "file",
+    matchPrefixes: [PATHS.DOCUMENTS.ROOT],
+    children: [
+      {
+        key: "documentsOverview",
+        href: PATHS.DOCUMENTS.ROOT,
+        labelKey: "subOverview",
+      },
+      {
+        key: "documentsAi",
+        href: PATHS.DOCUMENTS.AI,
+        labelKey: "documentsAi",
+        matchPrefix: true,
+      },
+    ],
+  },
+  {
+    // 5. Đối Tác & Khách Hàng: Tổng Quan | Chi Tiết
     key: "crm",
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
@@ -115,46 +190,24 @@ export const APP_NAVIGATION: NavigationItem[] = [
     policies: [
       ...menuPolicies(MENU_POLICY_KEYS.PARTNER),
       "CrmAnalytics.FunnelRead",
-      "CrmLead.ReadAll",
-      "CrmOpportunity.ReadAll",
       "CrmCustomer.ReadAll",
       "Partner.ReadAll",
+      "CrmLead.ReadAll",
+      "CrmOpportunity.ReadAll",
     ],
     matchPrefixes: [PATHS.CRM.ROOT],
     children: [
       {
         key: "crmOverview",
         href: PATHS.CRM.ROOT,
-        labelKey: "crmOverview",
+        labelKey: "subOverview",
         policy: "CrmAnalytics.FunnelRead",
       },
       {
-        key: "crmLeads",
-        href: PATHS.CRM.LEADS,
-        labelKey: "crmLeads",
-        policy: "CrmLead.ReadAll",
-        matchPrefix: true,
-      },
-      {
-        key: "crmOpportunities",
-        href: PATHS.CRM.OPPORTUNITIES,
-        labelKey: "crmOpportunities",
-        policy: "CrmOpportunity.ReadAll",
-        matchPrefix: true,
-      },
-      {
-        key: "crmCustomers",
+        key: "crmDetail",
         href: PATHS.CRM.CUSTOMERS,
-        labelKey: "crmCustomers",
-        policy: "CrmCustomer.ReadAll",
-        matchPrefix: true,
-      },
-      {
-        key: "crmPartners",
-        href: PATHS.CRM.PARTNERS,
-        labelKey: "crmPartners",
-        policy: "Partner.ReadAll",
-        matchPrefix: true,
+        labelKey: "subDetail",
+        tabs: CRM_DETAIL_TABS,
       },
     ],
   },
@@ -167,7 +220,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     hidden: true,
   },
   {
-    // Phân hệ 6 — Cấu hình hệ thống: gom Phân quyền (6.2), Tài khoản (6.2), Lĩnh vực (6.3), Nhật ký (6.6).
+    // 6. Cấu Hình Hệ Thống
     key: "settings",
     href: PATHS.ROLES.ROOT,
     labelKey: "settings",
@@ -185,20 +238,30 @@ export const APP_NAVIGATION: NavigationItem[] = [
 
 const CRM_ENTRY_TABS: readonly { href: string; policy: PolicyCode }[] = [
   { href: PATHS.CRM.ROOT, policy: "CrmAnalytics.FunnelRead" },
-  { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
-  { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
   { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
   { href: PATHS.CRM.PARTNERS, policy: "Partner.ReadAll" },
+  { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
+  { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
 ];
 
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>
   tabs.find((tab) => can(tab.policy));
 
-/** Href thực tế khi click menu — settings & crm mở màn đầu tiên mà tài khoản có quyền xem. */
+/** Href thực tế khi click menu cha — tự chọn màn con đầu tiên mà tài khoản có quyền xem. */
 export const resolveNavHref = (
   item: NavigationItem,
   can: (policy: PolicyCode) => boolean,
 ): string => {
+  if (item.key === "projectBase") {
+    if (can("Project.ReadAll")) return PATHS.PROJECT_BASE.PORTFOLIO;
+    if (can("Project.Read")) return PATHS.PROJECT_BASE.DEFAULT_DETAIL;
+    return item.href;
+  }
+  if (item.key === "saas") {
+    if (can("Product.ReadAll")) return PATHS.SAAS.ROOT;
+    if (can("Product.Read")) return PATHS.SAAS.DEFAULT_DETAIL;
+    return item.href;
+  }
   if (item.key === "crm") {
     return CRM_ENTRY_TABS.find((tab) => can(tab.policy))?.href ?? item.href;
   }
@@ -210,7 +273,7 @@ export const resolveNavHref = (
   return tab?.href ?? item.href;
 };
 
-/** Menu con chỉ hiện khi có quyền (menu con thường không khai báo `tabs`/`policy` → luôn hiện). */
+/** Menu con chỉ hiện khi có quyền (menu con không khai báo `tabs`/`policy` → luôn hiện). */
 export const isNavChildVisible = (
   child: NavigationChild,
   can: (policy: PolicyCode) => boolean,
@@ -228,6 +291,12 @@ export const resolveNavChildHref = (
 export const isNavChildActive = (child: NavigationChild, pathname: string): boolean => {
   if (child.tabs) {
     return child.tabs.some((tab) => pathname === tab.href || pathname.startsWith(`${tab.href}/`));
+  }
+  if (child.matchPrefixes) {
+    if (child.excludeExact?.includes(pathname)) return false;
+    return child.matchPrefixes.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    );
   }
   if (child.matchPrefix) {
     return pathname === child.href || pathname.startsWith(`${child.href}/`);

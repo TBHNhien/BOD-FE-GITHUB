@@ -8,14 +8,17 @@ import {
   BriefcaseBusiness,
   Building2,
   FilePenLine,
+  FileText,
   FolderKanban,
   Handshake,
+  Landmark,
   Layers,
   Network,
   Package,
   ScrollText,
   Settings,
   ShieldCheck,
+  Sparkles,
   TrendingUp,
   Users,
   Workflow,
@@ -38,10 +41,12 @@ import { cn } from "@/shared/utils/cn";
 import { SidebarBrandFooter } from "./SidebarBrandFooter";
 
 const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
+  landmark: Landmark,
   chart: TrendingUp,
   folder: FolderKanban,
   box: Package,
   layers: Layers,
+  file: FileText,
   shield: ShieldCheck,
   users: Users,
   bot: BrainCircuit,
@@ -52,6 +57,12 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
 
 const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   ...OVERVIEW_ICONS,
+  projectOverview: TrendingUp,
+  projectDetail: FileText,
+  saasOverview: TrendingUp,
+  saasDetail: Package,
+  documentsOverview: FileText,
+  documentsAi: Sparkles,
   org: Network,
   workflow: Workflow,
   access: Users,
@@ -59,6 +70,7 @@ const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   dataEntry: FilePenLine,
   audit: ScrollText,
   crmOverview: TrendingUp,
+  crmDetail: Building2,
   crmLeads: Users,
   crmOpportunities: BriefcaseBusiness,
   crmCustomers: Building2,
@@ -66,6 +78,8 @@ const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
 };
 
 const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
+  landmark:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   chart:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   folder:
@@ -73,6 +87,7 @@ const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
   box: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   layers:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  file: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   shield:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   users:
@@ -292,7 +307,7 @@ export const AppSidebar = () => {
             onMouseLeave={endPeek}
             className={cn(
               "border-sidebar-border bg-sidebar fixed top-[4.5rem] bottom-2 left-2 z-50 hidden overflow-visible rounded-2xl border shadow-xl lg:block",
-              collapsed ? "w-18" : "w-60",
+              collapsed ? "w-18" : "w-68",
             )}
           >
             <div className="h-full overflow-hidden rounded-2xl">
@@ -308,7 +323,7 @@ export const AppSidebar = () => {
     <aside
       className={cn(
         "border-sidebar-border bg-sidebar relative hidden shrink-0 border-r lg:block",
-        collapsed ? "w-18" : "w-60",
+        collapsed ? "w-18" : "w-68",
       )}
     >
       <div className="sticky top-16 h-[calc(100dvh-4rem)]">

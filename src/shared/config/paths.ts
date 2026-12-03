@@ -16,6 +16,7 @@ export const PATHS = {
   PROJECT_BASE: {
     ROOT: "/project-base",
     PORTFOLIO: "/project-base/portfolio",
+    DEFAULT_DETAIL: "/project-base/pb-2026-014",
     DETAIL: (id: string) => `/project-base/${id}`,
   },
   PRODUCTS: {
@@ -25,7 +26,12 @@ export const PATHS = {
   },
   SAAS: {
     ROOT: "/saas",
+    DEFAULT_DETAIL: "/saas/crm-callcenter",
     DETAIL: (id: string | number) => `/saas/${id}`,
+  },
+  DOCUMENTS: {
+    ROOT: "/documents",
+    AI: "/documents/ai",
   },
   AI: {
     ROOT: "/ai",
