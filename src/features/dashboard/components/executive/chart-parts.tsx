@@ -6,25 +6,6 @@ export const CHART_COLORS = [
   "var(--chart-5)",
 ] as const;
 
-interface DonutLegendProps {
-  items: readonly { label: string; value: string; color: string }[];
-}
-
-/** Chú giải đứng cạnh biểu đồ vòng: chấm màu + nhãn + giá trị. */
-export const DonutLegend = ({ items }: DonutLegendProps) => (
-  <ul className="min-w-0 flex-1 space-y-2.5 text-xs">
-    {items.map((item) => (
-      <li key={item.label} className="flex items-center justify-between gap-3">
-        <span className="text-foreground inline-flex items-center gap-2">
-          <span className="size-2.5 shrink-0 rounded-xs" style={{ background: item.color }} />
-          {item.label}
-        </span>
-        <span className="text-foreground font-semibold tabular-nums">{item.value}</span>
-      </li>
-    ))}
-  </ul>
-);
-
 interface LineLegendProps {
   items: readonly { label: string; color: string; shape?: "square" | "dot" }[];
 }

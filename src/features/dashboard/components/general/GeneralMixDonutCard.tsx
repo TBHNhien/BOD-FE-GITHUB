@@ -1,7 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { DonutChart, SectionCard } from "@/shared/components";
+import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import type { GeneralAmount, GeneralRevenueCode } from "../../types/general.type";
 
@@ -39,7 +39,7 @@ export const GeneralMixDonutCard = ({
   return (
     <SectionCard mock={mock} titleIcon={titleIcon} title={title} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-4 @min-[20rem]:flex-row">
+        <div className="flex flex-col items-center justify-center gap-4 @min-[20rem]:flex-row @min-[20rem]:gap-6">
           <div className="w-1/2 max-w-40 min-w-36 shrink-0">
             <DonutChart
               fluid
@@ -64,35 +64,18 @@ export const GeneralMixDonutCard = ({
               }
             />
           </div>
-          <ul className="w-full min-w-0 flex-1 space-y-2 text-xs">
-            {items.map((i) => {
-              const pct =
-                i.amountBillion !== null && total > 0
-                  ? Math.round((i.amountBillion / total) * 100)
-                  : null;
-              return (
-                <li key={i.code} className="flex items-center justify-between gap-2">
-                  <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                    <span
-                      className="size-2.5 shrink-0 rounded-xs"
-                      style={{ background: COLORS[i.code] }}
-                    />
-                    {labelOf(i.code)}
-                  </span>
-                  <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                    {i.amountBillion !== null ? (
-                      <>
-                        {formatBillionVnd(i.amountBillion)}{" "}
-                        <span className="text-muted-foreground font-medium">({pct ?? 0}%)</span>
-                      </>
-                    ) : (
-                      "—"
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <DonutLegend
+            items={items.map((i) => ({
+              key: i.code,
+              label: labelOf(i.code),
+              color: COLORS[i.code],
+              value: i.amountBillion !== null ? formatBillionVnd(i.amountBillion) : "—",
+              share:
+                i.amountBillion !== null
+                  ? `${total > 0 ? Math.round((i.amountBillion / total) * 100) : 0}%`
+                  : undefined,
+            }))}
+          />
         </div>
       </div>
     </SectionCard>

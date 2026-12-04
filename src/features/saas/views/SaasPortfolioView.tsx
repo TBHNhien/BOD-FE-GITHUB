@@ -345,7 +345,7 @@ export const SaasPortfolioView = () => {
                   stretch
                 >
                   <div className="@container my-auto">
-                    <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
                         <DonutChart
                           fluid
@@ -366,7 +366,7 @@ export const SaasPortfolioView = () => {
                           }
                         />
                       </div>
-                      <div className="w-full min-w-0 flex-1">
+                      <div className="min-w-0">
                         <SaasDonutLegend segments={revenueSegments} />
                       </div>
                     </div>
@@ -375,7 +375,7 @@ export const SaasPortfolioView = () => {
 
                 <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock stretch>
                   <div className="@container my-auto">
-                    <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+                    <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
                         <DonutChart
                           fluid
@@ -396,7 +396,7 @@ export const SaasPortfolioView = () => {
                           }
                         />
                       </div>
-                      <div className="w-full min-w-0 flex-1">
+                      <div className="min-w-0">
                         <SaasDonutLegend segments={customerSegments} />
                       </div>
                     </div>

@@ -291,7 +291,6 @@ export const HrView = () => {
                 centerLabel={t("structure.center")}
                 ariaLabel={t("structure.aria")}
                 rows={structureRows}
-                detail="countPercent"
               />
               <HrDonutCard
                 titleIcon={Award}
@@ -302,7 +301,6 @@ export const HrView = () => {
                 ariaLabel={t("levels.title")}
                 rows={levelRows}
                 palette={LEVEL_COLORS}
-                detail="countPercent"
               />
               <HrDonutCard
                 titleIcon={CalendarDays}
@@ -312,7 +310,6 @@ export const HrView = () => {
                 ariaLabel={t("tenures.aria")}
                 rows={tenureRows}
                 palette={TENURE_COLORS}
-                detail="countPercent"
               />
             </div>
           </OverviewGroup>

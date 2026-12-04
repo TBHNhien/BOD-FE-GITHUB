@@ -2,7 +2,7 @@
 
 import { Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, SectionCard } from "@/shared/components";
+import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
 
@@ -96,7 +96,7 @@ export const ExecutivePnlDonutCard = ({
   return (
     <SectionCard mock={mock} centerBody titleIcon={Scale} title={t("title")} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+        <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-6">
           <div className="w-2/5 max-w-40 min-w-28 shrink">
             <DonutChart
               fluid
@@ -116,34 +116,25 @@ export const ExecutivePnlDonutCard = ({
             />
           </div>
 
-          <div className="w-full min-w-0 flex-1">
-            <ul className="space-y-2 text-xs">
-              {sliceRows.map((row) => (
-                <li key={row.key} className="flex items-center justify-between gap-2">
-                  <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                    <span
-                      className="size-2.5 shrink-0 rounded-xs"
-                      style={{ background: row.dotColor }}
-                    />
-                    <span>{row.label}</span>
+          <div className="min-w-0">
+            <DonutLegend
+              items={sliceRows.map((row) => ({
+                key: row.key,
+                label: row.label,
+                color: row.dotColor,
+                value: (
+                  <span
+                    className={cn(
+                      row.negative && "text-destructive",
+                      !row.negative && row.highlight && "text-success font-bold",
+                    )}
+                  >
+                    {row.value}
                   </span>
-                  <span className="shrink-0 font-semibold tabular-nums">
-                    <span
-                      className={cn(
-                        row.negative
-                          ? "text-destructive"
-                          : row.highlight
-                            ? "text-success font-bold"
-                            : "text-foreground",
-                      )}
-                    >
-                      {row.value}
-                    </span>{" "}
-                    <span className="text-muted-foreground font-medium">({row.percent}%)</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+                ),
+                share: `${row.percent}%`,
+              }))}
+            />
 
             <div className="border-border mt-3 space-y-1.5 border-t pt-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
