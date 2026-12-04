@@ -1,4 +1,5 @@
 export { Page, type BreadcrumbItem, type PageProps } from "./layout/Page";
+export { OverviewGroup, type OverviewGroupProps } from "./layout/OverviewGroup";
 export { BrandMark } from "./layout/BrandMark";
 export { ThemeToggle } from "./layout/ThemeToggle";
 export { NotificationBell } from "./layout/NotificationBell";

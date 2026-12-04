@@ -2,6 +2,8 @@ export { DashboardView } from "./views/DashboardView";
 export { DashboardPeriodFilter } from "./components/DashboardPeriodFilter";
 export {
   DASHBOARD_UI_PERIOD_VALUES,
+  MONTH_YEAR_PERIOD_VALUES,
+  useDashboardSearchParams,
   type DashboardSearchParams,
 } from "./hooks/useDashboardSearchParams";
 export {

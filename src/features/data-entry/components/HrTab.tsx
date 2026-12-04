@@ -359,7 +359,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         </div>
 
         {/* Biến động và cơ cấu nhân sự: nguồn của màn Nhân sự 1.2 */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           <SectionCard titleIcon={Users} title={t("hr.flowCard")}>
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
@@ -413,66 +413,6 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                   maxFractionDigits={0}
                   maxIntegerDigits={5}
                   previousValue={prev?.metrics.workforce.tenureOver2 ?? null}
-                />
-              </div>
-            </div>
-          </SectionCard>
-          <SectionCard titleIcon={Users} title={t("hr.departmentCard")}>
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<HrFormValues>
-                  name="deptKD"
-                  label={t("hr.fields.deptKD")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptKD ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="deptSP"
-                  label={t("hr.fields.deptSP")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptSP ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="deptCN"
-                  label={t("hr.fields.deptCN")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptCN ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="deptTK"
-                  label={t("hr.fields.deptTK")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptTK ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="deptVH"
-                  label={t("hr.fields.deptVH")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptVH ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="deptTC"
-                  label={t("hr.fields.deptTC")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.deptTC ?? null}
                 />
               </div>
             </div>

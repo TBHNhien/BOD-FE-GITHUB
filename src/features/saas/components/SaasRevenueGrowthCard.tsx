@@ -3,7 +3,7 @@
 import { TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
-import { formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
+import { formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
 
 interface SaasRevenueGrowthCardProps {
   labels: readonly string[];
@@ -13,8 +13,8 @@ interface SaasRevenueGrowthCardProps {
 }
 
 const W = 640;
-const H = 560;
-const PAD = { left: 48, right: 48, top: 40, bottom: 52 } as const;
+const H = 310;
+const PAD = { left: 46, right: 48, top: 46, bottom: 38 } as const;
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 
@@ -24,13 +24,14 @@ const COLORS = {
 } as const;
 
 const niceCeil = (value: number): number => {
-  const magnitude = 10 ** Math.floor(Math.log10(Math.max(1e-9, value)));
-  const normalized = value / magnitude;
-  const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((s) => normalized <= s) ?? 10;
-  return step * magnitude;
+  const safe = Math.max(0.4, value);
+  const magnitude = 10 ** Math.floor(Math.log10(safe));
+  const normalized = safe / magnitude;
+  const step = [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find((s) => normalized <= s) ?? 10;
+  return Math.round(step * magnitude * 100) / 100;
 };
 
-/** Biểu đồ cột doanh thu + đường tăng trưởng SaaS theo khuôn `HrTurnoverCard` (2 trục Y, nhãn giá trị cuối). */
+/** Biểu đồ cột doanh thu + đường tăng trưởng SaaS 12 tháng (2 trục Y, `PAD.top = 46` không đụng nhãn trục). */
 export const SaasRevenueGrowthCard = ({
   labels,
   revenueValues,
@@ -41,14 +42,14 @@ export const SaasRevenueGrowthCard = ({
   const tAxis = useTranslations("common.chartAxis");
 
   const count = Math.max(1, labels.length);
-  const revCeiling = niceCeil(Math.max(1, ...revenueValues));
-  const revTicks = [0, 1, 2, 3, 4].map((i) => Math.round((revCeiling / 4) * i));
+  const revCeiling = niceCeil(Math.max(0.4, ...revenueValues));
+  const revTicks = [0, 1, 2, 3, 4].map((i) => Math.round((revCeiling / 4) * i * 100) / 100);
 
   const growthCeiling = niceCeil(Math.max(10, ...growthValues));
   const growthTicks = [0, 1, 2, 3, 4].map((i) => Math.round((growthCeiling / 4) * i));
 
   const band = PLOT_W / count;
-  const barW = band * 0.62;
+  const barW = band * 0.56;
   const cx = (i: number) => PAD.left + i * band + band / 2;
   const yRev = (v: number) => PAD.top + PLOT_H * (1 - v / revCeiling);
   const yGrowth = (v: number) => PAD.top + PLOT_H * (1 - v / growthCeiling);
@@ -59,7 +60,7 @@ export const SaasRevenueGrowthCard = ({
   const badgeText = formatSignedPercent(lastGrowth);
   const badgeW = Math.max(52, badgeText.length * 8 + 14);
   const badgeX = Math.min(cx(lastIndex) - badgeW / 2, W - PAD.right - badgeW);
-  const badgeY = Math.max(PAD.top - 16, yGrowth(lastGrowth) - 32);
+  const badgeY = Math.max(PAD.top - 18, yGrowth(lastGrowth) - 28);
 
   return (
     <SectionCard
@@ -73,13 +74,13 @@ export const SaasRevenueGrowthCard = ({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={t("revenueTitle")}
-        className="mx-auto h-auto w-full max-w-lg xl:max-w-none"
+        className="mx-auto h-auto w-full"
       >
         {revTicks.map((tick, idx) => {
           const lineY = yRev(tick);
           const rightTick = growthTicks[idx];
           return (
-            <g key={tick}>
+            <g key={`tick-${idx}`}>
               <line
                 x1={PAD.left}
                 x2={W - PAD.right}
@@ -90,18 +91,18 @@ export const SaasRevenueGrowthCard = ({
               />
               <text
                 x={PAD.left - 6}
-                y={lineY + 5}
+                y={lineY + 4}
                 textAnchor="end"
-                className="fill-muted-foreground text-base tabular-nums"
+                className="fill-muted-foreground text-xs tabular-nums"
               >
-                {formatNumber(tick)}
+                {formatDecimal(tick)}
               </text>
               {rightTick !== undefined && (
                 <text
                   x={W - PAD.right + 6}
-                  y={lineY + 5}
+                  y={lineY + 4}
                   textAnchor="start"
-                  className="fill-muted-foreground text-base tabular-nums"
+                  className="fill-muted-foreground text-xs tabular-nums"
                 >
                   {rightTick}%
                 </text>
@@ -120,14 +121,14 @@ export const SaasRevenueGrowthCard = ({
                 y={barTop}
                 width={barW}
                 height={Math.max(1, PAD.top + PLOT_H - barTop)}
-                rx={2}
+                rx={3}
                 fill={COLORS.revenue}
               />
               <text
                 x={cx(i)}
-                y={H - 28}
+                y={H - 14}
                 textAnchor="middle"
-                className="fill-muted-foreground text-base"
+                className="fill-muted-foreground text-xs"
               >
                 {label}
               </text>
@@ -135,10 +136,10 @@ export const SaasRevenueGrowthCard = ({
           );
         })}
 
-        <text x={0} y={16} textAnchor="start" className="fill-foreground text-sm font-semibold">
+        <text x={0} y={16} textAnchor="start" className="fill-foreground text-xs font-semibold">
           {tAxis("billionVnd")}
         </text>
-        <text x={W} y={16} textAnchor="end" className="fill-foreground text-sm font-semibold">
+        <text x={W} y={16} textAnchor="end" className="fill-foreground text-xs font-semibold">
           {tAxis("percent")}
         </text>
 
@@ -163,13 +164,13 @@ export const SaasRevenueGrowthCard = ({
               />
             ))}
 
-            <rect x={badgeX} y={badgeY} width={badgeW} height={22} rx={5} fill={COLORS.growth} />
+            <rect x={badgeX} y={badgeY} width={badgeW} height={20} rx={5} fill={COLORS.growth} />
             <text
               x={badgeX + badgeW / 2}
-              y={badgeY + 11}
+              y={badgeY + 10}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-white text-sm font-bold tabular-nums"
+              className="fill-white text-xs font-bold tabular-nums"
             >
               {badgeText}
             </text>
@@ -177,7 +178,7 @@ export const SaasRevenueGrowthCard = ({
         )}
       </svg>
 
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-2.5 overflow-x-auto">
         <ul className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-5 text-xs font-medium whitespace-nowrap">
           <li className="inline-flex shrink-0 items-center gap-1.5">
             <span

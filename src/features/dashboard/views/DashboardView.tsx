@@ -10,10 +10,9 @@ import {
   type CompanyExpenseRecord,
 } from "@/features/company-expenses";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
+import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
-import { OverviewGroup } from "../components/OverviewGroupHeader";
 import { AccountingDocumentsCard } from "../components/executive/AccountingDocumentsCard";
 import {
   AccountingObligationsChartCard,
@@ -29,18 +28,13 @@ import {
 } from "../components/executive/ExecutivePnlDonutCard";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
 import {
-  OVERVIEW_UI_PERIOD_VALUES,
+  MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import type { RevenueStructureItem } from "../types/executive.type";
-import {
-  clampMonth,
-  getBusinessTodayParts,
-  shiftMonth,
-  shiftQuarter,
-} from "../utils/dashboard-period.utils";
+import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.utils";
 import { deriveExecutiveFinance, deriveProfitabilityFromEntry } from "../utils/profitability.utils";
 
 const BILLION = 1_000_000_000;
@@ -146,9 +140,11 @@ const buildObligationsFromRecords = (
  */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
-  const tPeriod = useTranslations("dashboard");
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
-    useDashboardSearchParams({ allowedPeriods: OVERVIEW_UI_PERIOD_VALUES });
+    useDashboardSearchParams({
+      allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
+      defaultPeriod: "year",
+    });
 
   const [overviewQuery, portfolioQuery] = useQueries({
     queries: [dashboardQueries.overview(filterParams), dashboardQueries.portfolio(filterParams)],
@@ -193,19 +189,7 @@ export const DashboardView = () => {
     void extraQuery.refetch();
   };
 
-  // Nhãn "So với" theo Tháng / Quý / Năm
-  let compareLabel: string;
-  if (params.period === "month") {
-    const prevM = shiftMonth({ year: params.year, month: activeMonth }, -1);
-    compareLabel = tPeriod("monthLabel", { month: prevM.month, year: prevM.year });
-  } else if (params.period === "quarter") {
-    const prevQ = shiftQuarter({ year: params.year, quarter: params.quarter }, -1);
-    compareLabel = tPeriod("quarterLabel", { quarter: prevQ.quarter, year: prevQ.year });
-  } else {
-    compareLabel = tPeriod("yearLabel", { year: params.year - 1 });
-  }
-
-  const periodScale = params.period === "month" ? 1 / 12 : params.period === "quarter" ? 0.25 : 1;
+  const periodScale = params.period === "month" ? 1 / 12 : 1;
 
   // ── Section 1: 3 Biểu đồ tròn Tài chính ──
   let pnlFigures: PnlOverviewFigures | null = null;
@@ -394,26 +378,19 @@ export const DashboardView = () => {
       titleIcon={OVERVIEW_ICONS.executive}
       title={t("pageTitle")}
       actions={
-        <div className="flex flex-wrap items-center gap-3">
-          <DashboardPeriodFilter
-            variant="pill"
-            hideLabel
-            modes={OVERVIEW_UI_PERIOD_VALUES}
-            params={params}
-            canStepNext={canStepNext}
-            onPeriodChange={setPeriod}
-            onStep={stepPeriod}
-            onSelectMonth={(year, month) => void setParams({ year, month })}
-            onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
-            onSelectYear={(year) => void setParams({ year })}
-            onGoCurrent={goToCurrent}
-          />
-          <FilterPillSelect
-            label={t("filters.compare")}
-            value="previous"
-            options={[{ value: "previous", label: compareLabel }]}
-          />
-        </div>
+        <DashboardPeriodFilter
+          variant="pill"
+          hideLabel
+          modes={MONTH_YEAR_PERIOD_VALUES}
+          params={params}
+          canStepNext={canStepNext}
+          onPeriodChange={setPeriod}
+          onStep={stepPeriod}
+          onSelectMonth={(year, month) => void setParams({ year, month })}
+          onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
+          onSelectYear={(year) => void setParams({ year })}
+          onGoCurrent={goToCurrent}
+        />
       }
     >
       {isLoading && <DashboardSkeleton />}

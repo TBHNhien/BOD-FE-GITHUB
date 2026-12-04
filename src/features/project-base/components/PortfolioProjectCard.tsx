@@ -95,7 +95,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
 
   return (
     <Link
-      href={PATHS.PROJECTS.DETAIL(project.id)}
+      href={PATHS.PROJECT_BASE.DETAIL(String(project.id))}
       className="border-border bg-card hover:border-primary/40 focus-visible:ring-ring/50 @container block rounded-2xl border p-5 shadow-2xs transition outline-none focus-visible:ring-2"
     >
       <div className="flex items-start gap-3">
@@ -145,12 +145,12 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
         <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
       </div>
 
-      <div className="mt-3 flex items-end gap-3">
-        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2 @min-[28rem]:grid-cols-4">
+      <div className="mt-3 flex flex-col gap-3 @min-[26rem]:flex-row @min-[26rem]:items-end">
+        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-2.5 @min-[28rem]:grid-cols-4">
           {metrics.map((metric) => (
-            <div key={metric.label} className="min-w-0 text-center">
-              <metric.icon aria-hidden className="text-primary mx-auto size-4" />
-              <dd className="text-foreground mt-0.5 text-sm font-bold whitespace-nowrap tabular-nums">
+            <div key={metric.label} className="min-w-0 text-left @min-[28rem]:text-center">
+              <metric.icon aria-hidden className="text-primary size-4 @min-[28rem]:mx-auto" />
+              <dd className="text-foreground mt-0.5 text-sm font-bold tabular-nums">
                 {formatVndCurrency(metric.value)}
               </dd>
               <dt className="text-muted-foreground text-xs leading-tight">{metric.label}</dt>
@@ -159,7 +159,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
         </dl>
         <p
           className={cn(
-            "flex shrink-0 flex-col items-center text-xs font-semibold",
+            "inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold @min-[26rem]:flex-col @min-[26rem]:gap-0.5",
             SCHEDULE_TONE[project.scheduleStatus] === "danger" && "text-destructive",
             SCHEDULE_TONE[project.scheduleStatus] === "warning" && "text-warning",
             SCHEDULE_TONE[project.scheduleStatus] === "success" && "text-success",

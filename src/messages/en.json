@@ -1775,6 +1775,9 @@
       "moduleOther": "Other",
       "selectModule": "Select group",
       "clearModule": "Clear group",
+      "selectSection": "Select sidebar section",
+      "clearSection": "Clear sidebar section",
+      "sidebarHint": "Grouped like the sidebar: tick a section to grant the whole block, or tick individual policies inside.",
       "matrixModule": "Module",
       "rowSelected": "{selected}/{total}",
       "actionColumns": {
@@ -1785,20 +1788,42 @@
         "Delete": "Delete",
         "Export": "Export",
         "ExecutiveRead": "Executive",
+        "Approve": "Approve",
+        "Convert": "Convert",
+        "Close": "Close",
+        "Sync": "Sync",
+        "FunnelRead": "Funnel",
+        "DocumentConfirm": "Confirm docs",
+        "DocumentCorrect": "Correct docs",
+        "FinanceUpdate": "Edit finance",
         "all": "All"
       },
       "modules": {
         "AuditLog": "System audit log",
-        "Dashboard": "Dashboard",
+        "Dashboard": "Executive / Overview",
+        "Hr": "Human resources",
         "Project": "Projects",
         "Product": "Products",
         "Partner": "Partners",
         "Industry": "Industries",
         "CompanyExpense": "Company expenses",
+        "CompanyExpenseCategory": "Expense categories",
+        "MonthlyMetric": "Monthly figures",
+        "PlannedExpense": "Planned expenses",
+        "PaymentMilestone": "Payment milestones",
+        "SaasSubscription": "SaaS subscriptions",
+        "OrgUnit": "Org chart",
         "Role": "Permissions",
         "User": "Accounts",
+        "UserGroup": "User groups",
+        "Setting": "System settings",
         "Menu": "Menu",
-        "AiAgent": "AI Agents"
+        "AiAgent": "AI Agents",
+        "CrmLead": "CRM leads",
+        "CrmOpportunity": "CRM opportunities",
+        "CrmCustomer": "CRM customers",
+        "CrmAnalytics": "CRM analytics",
+        "DigitalTransformationRevenue": "Digital transformation revenue"
       }
     },
     "status": {
@@ -1909,8 +1934,13 @@
     "tierFilter": "Customers",
     "tier": {
       "all": "All",
-      "key": "Key (≥50)",
-      "growing": "Growing (<50)"
+      "key": "Key (≥20)",
+      "growing": "Growing (<20)"
+    },
+    "sections": {
+      "overview": "SaaS Portfolio Overview",
+      "growthAndCustomers": "Revenue Growth & Customer Groups",
+      "productList": "SaaS Product List"
     },
     "searchPlaceholder": "Search products...",
     "status": {
@@ -1976,9 +2006,16 @@
     },
     "detail": {
       "pageTitle": "SaaS Detail – Product Details",
+      "backToPortfolio": "SaaS Portfolio",
       "productPicker": "Product",
       "prev": "Previous product",
       "next": "Next product",
+      "sections": {
+        "product360": "Product 360°",
+        "customer360": "Customer 360°",
+        "pnl": "P&L",
+        "cashflow": "Cash Flow"
+      },
       "heroLabel": "Product overview",
       "versionBadge": "Version: {version}",
       "kpiFinancialLabel": "Product financial indicators",
@@ -2011,11 +2048,20 @@
       },
       "product360": "Product info",
       "fields": {
+        "code": "Product code",
         "group": "Product group",
         "pricingModel": "Revenue model",
         "currentVersion": "Current version",
         "status": "Status",
         "roadmap": "Roadmap"
+      },
+      "roadmapCardTitle": "Versions & Product Roadmap",
+      "customerGroupTitle": "Customer groups (click to filter)",
+      "customer360ListTitle": "Key customer profiles (Customer 360°)",
+      "customerCard": {
+        "plan": "Plan",
+        "expiry": "Expires: {date}",
+        "contact": "Contact"
       },
       "customer360": "Customer profile",
       "customer360Fields": {
@@ -2028,10 +2074,31 @@
       "pnlTitle": "PnL – Product performance",
       "pnl": {
         "revenue": "Revenue",
+        "totalCost": "Total cost",
         "directCost": "Direct cost",
         "opex": "Operating cost",
         "profit": "Profit",
         "margin": "Profit margin"
+      },
+      "cashflow": {
+        "barTitle": "12-month subscription cash in & cash out",
+        "actualIn": "Cash in",
+        "actualOut": "Cash out",
+        "upcomingRenewal": "Upcoming renewals",
+        "docsTitle": "Legal documents & PDF vouchers",
+        "viewPdf": "View PDF",
+        "fileCount": "{count} files",
+        "activeStatus": "Active",
+        "confirmedStatus": "Accepted",
+        "reconcilingStatus": "Reconciling",
+        "updatedLabel": "Updated",
+        "placeholderHint": "Document summary preview. Original scanned PDF files will render directly here once backend document storage is connected.",
+        "docs": {
+          "contract": "Subscription contracts – {name}",
+          "addendum": "Pricing & SLA addenda – {name}",
+          "acceptance": "Service acceptance records – {name}",
+          "invoice": "VAT invoices & payment vouchers – {name}"
+        }
       },
       "revenueTitle": "Monthly revenue",
       "revenueSubtitle": "Bars: Revenue (VND billion) · Line: Margin (~{margin}%)",
@@ -2085,6 +2152,11 @@
     "portfolio": {
       "title": "Project Portfolio",
       "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
+      "sections": {
+        "overview": "Project Portfolio Overview",
+        "pnl": "Financial Performance (P&L)",
+        "list": "Project Directory"
+      },
       "filters": {
         "time": "Period",
         "year": "Year 2026",
@@ -2153,6 +2225,12 @@
       "prev": "Previous project",
       "next": "Next project",
       "notFound": "Project not found.",
+      "sections": {
+        "project360": "Project 360°",
+        "customer360": "Customer 360°",
+        "pnl": "P&L",
+        "cashflow": "Cash Flow"
+      },
       "head": {
         "client": "Client: {value}",
         "days": "{start} – {end} ({days} days)",
@@ -2186,8 +2264,11 @@
       },
       "p360": {
         "title": "Project 360 – {name}",
+        "cardTitle": "Project profile",
         "code": "Project code",
         "name": "Project name",
+        "client": "Client",
+        "pm": "Project manager",
         "goal": "Objective",
         "value": "Contract value",
         "form": "Engagement",
@@ -2255,6 +2336,11 @@
       },
       "cash": {
         "title": "Project cash flow",
+        "barTitle": "Monthly project cash in & cash out",
+        "barAria": "Monthly project cash in and cash out bar chart",
+        "actualIn": "Cash in",
+        "actualOut": "Cash out",
+        "remainingIn": "Remaining receivable",
         "total": "Total value",
         "states": {
           "received": "Received",
@@ -2263,7 +2349,21 @@
         }
       },
       "docs": {
-        "title": "Project documents",
+        "title": "Legal documents & PDF vouchers",
+        "viewPdf": "View PDF",
+        "fileCount": "{count} files",
+        "fileCountLabel": "Document count",
+        "signed": "Signed",
+        "confirmed": "Confirmed",
+        "reconciling": "Reconciling",
+        "updatedLabel": "Updated",
+        "placeholderHint": "Project legal dossier summary. Original scanned PDF attachments from the backend repository will render directly here.",
+        "items": {
+          "contract": "Master contract ({code})",
+          "addendum": "Contract addenda ({code})",
+          "sow": "Statement of Work SoW ({code})",
+          "acceptance": "Acceptance & Invoices ({code})"
+        },
         "types": {
           "contract": "Contracts",
           "appendix": "Appendices",
@@ -3081,7 +3181,6 @@
       "hiringCard": "Hiring plan",
       "flowCard": "Hires & leavers this month",
       "tenureCard": "Tenure structure (month end)",
-      "departmentCard": "Department structure (month end)",
       "costCard": "Monthly personnel costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
@@ -3094,12 +3193,6 @@
         "tenureUnder1": "Tenure under 1 year",
         "tenureFrom1To2": "Tenure 1 – 2 years",
         "tenureOver2": "Tenure 2+ years",
-        "deptKD": "Sales",
-        "deptSP": "Product",
-        "deptCN": "Technology",
-        "deptTK": "Delivery",
-        "deptVH": "Operations",
-        "deptTC": "Finance",
         "plannedHires": "Planned hires",
         "hiringNotes": "Hiring plan notes",
         "baseSalary": "Base salary",

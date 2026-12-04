@@ -1279,10 +1279,6 @@ const overlayHrWorkforce = (
   };
   const tenureNow = lastWithWorkforce(cur, tenureKeys);
 
-  const deptKeys = ["deptKD", "deptSP", "deptCN", "deptTK", "deptVH", "deptTC"] as const;
-  const deptNow = lastWithWorkforce(cur, deptKeys);
-  const deptBefore = lastWithWorkforce(prev, deptKeys);
-
   return {
     ...base,
     hasData: true,
@@ -1333,16 +1329,6 @@ const overlayHrWorkforce = (
     }),
     tenures: tenureNow
       ? tenureKeys.map((key) => ({ code: tenureCodes[key], headcount: tenureNow[key] ?? 0 }))
-      : [],
-    departments: deptNow
-      ? deptKeys
-          .filter((key) => deptNow[key] !== null)
-          .map((key) => ({
-            code: key.slice(4),
-            name: key.slice(4),
-            headcount: deptNow[key] ?? 0,
-            delta: deptBefore?.[key] != null ? (deptNow[key] ?? 0) - deptBefore[key] : 0,
-          }))
       : [],
   };
 };

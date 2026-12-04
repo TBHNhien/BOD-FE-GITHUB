@@ -20,6 +20,7 @@ import {
 
 export const DASHBOARD_UI_PERIOD_VALUES = ["quarter", "year"] as const;
 export const OVERVIEW_UI_PERIOD_VALUES = ["month", "quarter", "year"] as const;
+export const MONTH_YEAR_PERIOD_VALUES = ["month", "year"] as const;
 
 const { year: defaultYear, quarter: defaultQuarter, month: defaultMonth } = getBusinessTodayParts();
 
