@@ -15,6 +15,7 @@ export type NavLabelKey =
   | "projectBase"
   | "products"
   | "saas"
+  | "govDigitalTransform"
   | "documents"
   | "documentsAi"
   | "crm"
@@ -47,6 +48,7 @@ export interface NavigationItem {
     | "folder"
     | "box"
     | "layers"
+    | "building"
     | "file"
     | "shield"
     | "users"
@@ -154,7 +156,27 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    // 4. Tài Liệu (SaaS, Solution): Tổng Quan | Tương Tác AI
+    key: "govDx",
+    href: PATHS.GOV_DX.ROOT,
+    labelKey: "govDigitalTransform",
+    iconName: "building",
+    matchPrefixes: [PATHS.GOV_DX.ROOT],
+    children: [
+      {
+        key: "govDxOverview",
+        href: PATHS.GOV_DX.ROOT,
+        labelKey: "subOverview",
+      },
+      {
+        key: "govDxDetail",
+        href: PATHS.GOV_DX.DEFAULT_DETAIL,
+        labelKey: "subDetail",
+        matchPrefixes: [PATHS.GOV_DX.ROOT],
+        excludeExact: [PATHS.GOV_DX.ROOT],
+      },
+    ],
+  },
+  {
     // shortcut: BE chưa có policy Document — hiển thị cho mọi tài khoản đã đăng nhập cho tới khi BE cấp quyền.
     key: "documents",
     href: PATHS.DOCUMENTS.ROOT,

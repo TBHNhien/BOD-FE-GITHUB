@@ -112,6 +112,7 @@
     "overviewRisk": "Risks & decisions",
     "saas": "SaaS",
     "projectBase": "Projects",
+    "govDigitalTransform": "Gov Digital Transformation",
     "documents": "Documents (SaaS, Solution)",
     "documentsAi": "AI Interaction",
     "subOverview": "Overview",
@@ -3383,6 +3384,12 @@
     "overviewSubtitle": "SaaS product library, packaged solution catalog, and commercial pricing sheets.",
     "aiTitle": "AI Interaction — Documents (SaaS, Solution)",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
+    "developingTitle": "Under Development",
+    "developingDescription": "This screen is currently under development and will be available soon."
+  },
+  "govDx": {
+    "overviewTitle": "Overview — Gov Digital Transformation",
+    "detailTitle": "Details — Gov Digital Transformation",
     "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon."
   }
