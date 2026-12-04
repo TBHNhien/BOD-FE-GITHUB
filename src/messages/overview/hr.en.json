@@ -31,7 +31,7 @@
     "hires": "New hires",
     "leavers": "Leavers",
     "attritionRate": "Attrition rate",
-    "avgCost": "Avg personnel cost (monthly)",
+    "avgCost": "Average personnel cost",
     "coreStaff": "Core team (≥ 2 years)",
     "productivity": "Avg revenue / employee"
   },
@@ -85,8 +85,8 @@
     "TC": "Finance"
   },
   "orgChart": {
-    "title": "Organization Chart",
-    "cardTitle": "Organization Chart",
+    "title": "Org Chart",
+    "cardTitle": "Org Chart",
     "empty": "No organization chart data yet",
     "zoom": {
       "in": "Zoom in",
@@ -95,7 +95,7 @@
     }
   },
   "structure": {
-    "title": "Headcount By Department",
+    "title": "Department Structure",
     "subtitle": "By department",
     "center": "People",
     "aria": "Donut chart of headcount by department"
@@ -139,19 +139,20 @@
     "ops": "Operations & Support"
   },
   "levels": {
-    "title": "Classification By Level",
+    "title": "Level Structure",
     "subtitle": "Company-wide seniority level distribution",
-    "executive": "Executive / Board",
-    "manager": "Manager",
+    "executive": "Executive board",
+    "manager": "Managers",
     "staff": "Staff"
   },
   "tenures": {
     "title": "Tenure Structure",
     "subtitle": "By length of service",
     "aria": "Donut chart of headcount by tenure",
-    "over2": "≥ 2 years",
-    "from1to2": "1 – 2 years",
-    "under1": "< 1 year"
+    "under3m": "< 3 months",
+    "from3to6m": "3 – < 6 months",
+    "from6to12m": "6 – < 12 months",
+    "over1y": "≥ 1 year"
   },
   "openings": {
     "title": "Open Positions (Top 5)",
@@ -224,9 +225,18 @@
     "orgChart": "Organization Chart"
   },
   "divisions": {
-    "project": "Project Division",
-    "saas": "SaaS Division",
+    "project": "Projects",
+    "saas": "SaaS Products",
     "backoffice": "HR – Accounting – Legal",
-    "bod": "Executive Board"
+    "bod": "Executive board"
+  },
+  "headcountFlow": {
+    "title": "Headcount Overview",
+    "aria": "Donut of headcount, new hires and leavers",
+    "existing": "Existing",
+    "hires": "New hires",
+    "leavers": "Leavers",
+    "avgCostLabel": "Average personnel cost",
+    "avgCostUnit": "/ person / month"
   }
 }

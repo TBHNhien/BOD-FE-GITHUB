@@ -167,42 +167,26 @@
   },
   "pnlOverview": {
     "title": "P&L Overview",
-    "centerRevenue": "Revenue",
     "revenue": "Revenue",
-    "totalCost": "Total cost",
-    "tax": "Corporate tax",
-    "profitBeforeTax": "Profit before tax",
-    "profitAfterTax": "Profit after tax",
-    "netMarginLabel": "Net margin",
-    "marginBadge": "Net margin {value}%"
+    "cost": "Cost",
+    "grossProfit": "Gross profit",
+    "tax": "Tax",
+    "profitAfterTax": "Profit after tax"
   },
   "revenueSources": {
-    "saas": "SaaS",
+    "saas": "SaaS products",
     "project": "Projects",
     "digitalTransformation": "Digital transformation",
     "other": "Other"
   },
   "costCategories": {
     "personnel": "Personnel",
-    "office": "Office",
-    "tax": "Tax",
-    "insurance": "Social insurance",
+    "infrastructure": "Infrastructure (Cloud)",
     "operations": "Operations",
-    "infrastructure": "Infrastructure",
     "other": "Other"
   },
   "accountingSection": {
-    "obligationsTitle": "12-Month Accounting Obligations & Costs",
-    "obligationsSubtitle": "Monthly stacked breakdown across 5 core accounting categories",
-    "buckets": {
-      "salary": "Payroll",
-      "operations": "Operations / Office",
-      "tax": "Tax",
-      "insurance": "Social insurance",
-      "other": "Other / Ad-hoc"
-    },
-    "documentsTitle": "Financial Statements & Filings",
-    "documentsSubtitle": "Select a filing to preview the scanned PDF in a half-screen pane",
+    "documentsTitle": "Accounting Documents",
     "viewPdf": "Preview PDF",
     "docStatus": {
       "closed": "Closed",
@@ -210,16 +194,31 @@
     },
     "sampleDocs": {
       "bctcQ4": "Q4/{year} Financial Statement",
-      "taxNov": "Nov/{year} Tax & Social Insurance Filing",
       "bctcQ3": "Q3/{year} Financial Statement",
-      "reconcileH1": "H1/{year} Accounting Settlement Report"
+      "insuranceNov": "Social insurance reconciliation Nov/{year}",
+      "vatNov": "VAT return Nov/{year}",
+      "citYear": "Corporate income tax finalization {year}"
     },
     "preview": {
       "updatedLabel": "Last updated",
       "totalAssets": "Total assets",
       "totalLiabilities": "Total liabilities",
       "equity": "Shareholders' equity",
-      "placeholderHint": "Read-only scanned PDF preview pane for the Executive Board. Once Backend connects document storage, the original PDF stream renders directly here."
+      "placeholderHint": "Read-only scanned PDF preview pane for the Executive Board. Once Backend connects document storage, the original PDF stream renders directly here.",
+      "insuranceAmount": "Social insurance payable",
+      "insuredPeople": "Insured employees",
+      "taxAmount": "Tax payable"
+    },
+    "revenueCostTitle": "Revenue And Cost",
+    "rangeAria": "Choose the chart range",
+    "rangeQuarter": "Quarter",
+    "rangeYear": "Year",
+    "revenue": "Revenue",
+    "cost": "Cost",
+    "docGroups": {
+      "bctc": "Financial statements",
+      "insurance": "Social insurance",
+      "tax": "Tax"
     }
   },
   "cashflowSection": {

@@ -4,28 +4,27 @@ import { Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatBillionVnd, formatDecimal } from "@/shared/utils/format.utils";
+import { formatBillionVnd } from "@/shared/utils/format.utils";
 
 export interface PnlOverviewFigures {
   revenueBillion: number;
   totalCostBillion: number;
-  profitBeforeTaxBillion: number;
+  /** Doanh thu − giá vốn; `null` khi kỳ chưa nhập giá vốn. */
+  grossProfitBillion: number | null;
   profitAfterTaxBillion: number;
   taxBillion: number;
-  netMarginPercent: number;
   mock: boolean;
 }
 
 const SEGMENT_COLORS = {
   cost: "var(--chart-2)",
-  netProfit: "var(--chart-1)",
   tax: "var(--chart-5)",
+  netProfit: "var(--chart-1)",
 } as const;
 
 /**
- * Biểu đồ tròn 1 (Section Tài chính — 1.1 Điều hành):
- * Tâm vòng neo Doanh thu (100%); 3 cung trên vòng tương ứng đúng 3 dòng có ô màu bên phải
- * (Tổng chi phí + Lợi nhuận sau thuế + Thuế TNDN = Doanh thu); phần chân hiển thị Lợi nhuận trước thuế & Biên LN ròng.
+ * Chart 1 Tài chính (họp BOD 04/12/2026): cả vòng = Doanh thu (100%), chia Chi phí · Thuế ·
+ * Lợi nhuận sau thuế; chú giải ghi Chi phí, Lợi nhuận gộp, Thuế; dòng chốt đáy là Lợi nhuận sau thuế.
  */
 export const ExecutivePnlDonutCard = ({
   figures,
@@ -38,60 +37,15 @@ export const ExecutivePnlDonutCard = ({
   const {
     revenueBillion,
     totalCostBillion,
-    profitBeforeTaxBillion,
+    grossProfitBillion,
     profitAfterTaxBillion,
     taxBillion,
-    netMarginPercent,
     mock,
   } = figures;
 
   const hasData = revenueBillion > 0 || totalCostBillion > 0;
   const pctOfRev = (val: number) =>
-    revenueBillion > 0 ? Math.max(0, Math.round((val / revenueBillion) * 100)) : 0;
-
-  const segments = [
-    {
-      label: t("totalCost"),
-      value: Math.max(0, totalCostBillion),
-      color: SEGMENT_COLORS.cost,
-    },
-    {
-      label: t("profitAfterTax"),
-      value: Math.max(0, profitAfterTaxBillion),
-      color: SEGMENT_COLORS.netProfit,
-    },
-    {
-      label: t("tax"),
-      value: Math.max(0, taxBillion),
-      color: SEGMENT_COLORS.tax,
-    },
-  ];
-
-  const sliceRows = [
-    {
-      key: "cost",
-      label: t("totalCost"),
-      value: formatBillionVnd(totalCostBillion),
-      percent: pctOfRev(totalCostBillion),
-      dotColor: SEGMENT_COLORS.cost,
-    },
-    {
-      key: "eat",
-      label: t("profitAfterTax"),
-      value: formatBillionVnd(profitAfterTaxBillion),
-      percent: pctOfRev(profitAfterTaxBillion),
-      dotColor: SEGMENT_COLORS.netProfit,
-      highlight: true,
-      negative: profitAfterTaxBillion < 0,
-    },
-    {
-      key: "tax",
-      label: t("tax"),
-      value: formatBillionVnd(taxBillion),
-      percent: pctOfRev(taxBillion),
-      dotColor: SEGMENT_COLORS.tax,
-    },
-  ];
+    revenueBillion > 0 ? `${Math.round((val / revenueBillion) * 100)}%` : "0%";
 
   return (
     <SectionCard mock={mock} centerBody titleIcon={Scale} title={t("title")} className={className}>
@@ -104,61 +58,77 @@ export const ExecutivePnlDonutCard = ({
               thickness={32}
               showPercent={hasData}
               ariaLabel={t("title")}
-              segments={segments}
+              segments={[
+                {
+                  label: t("cost"),
+                  value: Math.max(0, totalCostBillion),
+                  color: SEGMENT_COLORS.cost,
+                },
+                { label: t("tax"), value: Math.max(0, taxBillion), color: SEGMENT_COLORS.tax },
+                {
+                  label: t("profitAfterTax"),
+                  value: Math.max(0, profitAfterTaxBillion),
+                  color: SEGMENT_COLORS.netProfit,
+                },
+              ]}
               center={
                 <>
                   <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
                     {hasData ? formatBillionVnd(revenueBillion) : "—"}
                   </span>
-                  <span className="text-muted-foreground text-xs">{t("centerRevenue")}</span>
+                  <span className="text-muted-foreground text-xs">{t("revenue")}</span>
                 </>
               }
             />
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-3">
             <DonutLegend
-              items={sliceRows.map((row) => ({
-                key: row.key,
-                label: row.label,
-                color: row.dotColor,
-                value: (
-                  <span
-                    className={cn(
-                      row.negative && "text-destructive",
-                      !row.negative && row.highlight && "text-success font-bold",
-                    )}
-                  >
-                    {row.value}
-                  </span>
-                ),
-                share: `${row.percent}%`,
-              }))}
+              items={[
+                {
+                  key: "cost",
+                  label: t("cost"),
+                  color: SEGMENT_COLORS.cost,
+                  value: formatBillionVnd(totalCostBillion),
+                  share: pctOfRev(totalCostBillion),
+                },
+                {
+                  // Lợi nhuận gộp là chỉ số biên, không phải một phần riêng trên vòng (ô màu để trống).
+                  key: "gross",
+                  label: t("grossProfit"),
+                  value: grossProfitBillion !== null ? formatBillionVnd(grossProfitBillion) : "—",
+                  share: grossProfitBillion !== null ? pctOfRev(grossProfitBillion) : undefined,
+                },
+                {
+                  key: "tax",
+                  label: t("tax"),
+                  color: SEGMENT_COLORS.tax,
+                  value: formatBillionVnd(taxBillion),
+                  share: pctOfRev(taxBillion),
+                },
+              ]}
             />
-
-            <div className="border-border mt-3 space-y-1.5 border-t pt-2.5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">{t("profitBeforeTax")}</span>
-                <span
-                  className={cn(
-                    "font-semibold tabular-nums",
-                    profitBeforeTaxBillion < 0 ? "text-destructive" : "text-foreground",
-                  )}
-                >
-                  {formatBillionVnd(profitBeforeTaxBillion)}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">{t("netMarginLabel")}</span>
-                <span
-                  className={cn(
-                    "font-bold tabular-nums",
-                    netMarginPercent < 0 ? "text-destructive" : "text-success",
-                  )}
-                >
-                  {formatDecimal(netMarginPercent)}%
-                </span>
-              </div>
+            <div className="border-border border-t pt-2.5">
+              <DonutLegend
+                items={[
+                  {
+                    key: "eat",
+                    label: t("profitAfterTax"),
+                    color: SEGMENT_COLORS.netProfit,
+                    value: (
+                      <span
+                        className={cn(
+                          "font-bold",
+                          profitAfterTaxBillion < 0 ? "text-destructive" : "text-success",
+                        )}
+                      >
+                        {formatBillionVnd(profitAfterTaxBillion)}
+                      </span>
+                    ),
+                    share: pctOfRev(profitAfterTaxBillion),
+                  },
+                ]}
+              />
             </div>
           </div>
         </div>

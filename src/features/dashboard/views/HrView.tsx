@@ -1,16 +1,16 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Award, CalendarDays, ChartPie, Network, Users } from "lucide-react";
+import { Award, CalendarDays, ChartPie, Network, Users, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
 import { orgChartQueries, resolveOrgNodeLabel, type OrgChartNode } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
+import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
-import { HrKpiStrip } from "../components/hr/HrKpiStrip";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
 import {
   MONTH_YEAR_PERIOD_VALUES,
@@ -24,7 +24,14 @@ import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.uti
 import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
 import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
-const TENURE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
+const TENURE_COLORS = [
+  "var(--chart-2)",
+  "var(--chart-5)",
+  "var(--chart-4)",
+  "var(--chart-1)",
+] as const;
+/** Hiện hữu · Tuyển mới (xanh) · Nghỉ việc (đỏ). */
+const FLOW_COLORS = ["var(--chart-4)", "var(--success)", "var(--destructive)"] as const;
 const LEVEL_COLORS = ["var(--chart-3)", "var(--chart-1)", "var(--chart-4)"] as const;
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
@@ -92,8 +99,9 @@ const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
 
 /**
  * 1.2 Nhân sự — 3 Section tiêu chuẩn theo biên bản họp BOD 03/12/2026:
- * 1. Thông tin nhân sự: Thẻ biến động (Tổng, Mới, Nghỉ, Tỷ lệ nghỉ) & Chỉ số bình quân (Chi phí BQ, Doanh thu BQ)
- * 2. Cơ cấu & Phân loại: 3 biểu đồ tròn trên cùng 1 hàng (Cơ cấu khối, Phân loại theo Level, Phân loại theo Thâm niên)
+ * (cập nhật họp BOD 04/12/2026: lọc Tháng/Năm mặc định tháng hiện tại)
+ * 1. Cơ cấu & Phân loại: 4 biểu đồ tròn (Tổng/Mới/Nghỉ kèm chi phí bình quân — thay dải thẻ KPI,
+ *    Cơ cấu phòng ban, Cơ cấu cấp độ, Cơ cấu thâm niên 4 mốc)
  * 3. Sơ đồ tổ chức: Org Chart phân nhánh theo cơ cấu kèm số lượng nhân sự
  */
 export const HrView = () => {
@@ -104,7 +112,8 @@ export const HrView = () => {
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams({
       allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
-      defaultPeriod: "year",
+      // Họp BOD 04/12: không chọn gì thì xem tháng hiện tại.
+      defaultPeriod: "month",
     });
 
   const query = useQuery(hrQueries.detail(filterParams));
@@ -163,32 +172,26 @@ export const HrView = () => {
   const periodMonths = params.period === "month" ? 1 : params.period === "quarter" ? 3 : 12;
   const rawHeadcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
 
-  // Section 1: số BE thật (kể cả 0). Thiếu mẫu số để tính bình quân → "—", không bù số mẫu.
-  let kpis: HrKpi[] = [];
-  if (data) {
-    const costVnd = hrCostResolved.amountVnd;
-    kpis = [
-      ...data.kpis,
-      {
-        key: "avgCost",
-        value:
-          costVnd !== null && costVnd > 0 && rawHeadcount > 0
-            ? Math.round(costVnd / rawHeadcount / periodMonths)
-            : null,
-        delta: null,
-        deltaUnit: "none",
-      },
-      {
-        key: "productivity",
-        value:
-          rawHeadcount > 0 && effectiveRevenueVnd > 0
-            ? Math.round(effectiveRevenueVnd / rawHeadcount)
-            : null,
-        delta: null,
-        deltaUnit: "none",
-      },
-    ];
-  }
+  // Chi phí nhân sự bình quân / người / tháng; thiếu mẫu số → "—", không bù số mẫu.
+  const costVnd = hrCostResolved.amountVnd;
+  const avgCostVnd =
+    costVnd !== null && costVnd > 0 && rawHeadcount > 0
+      ? Math.round(costVnd / rawHeadcount / periodMonths)
+      : null;
+  const kpiOf = (key: HrKpi["key"]) => data?.kpis.find((k) => k.key === key);
+
+  // Chart 1 (thay dải thẻ KPI): Tổng = Hiện hữu + Tuyển mới (xanh); Nghỉ việc (đỏ); chân thẻ là chi phí bình quân.
+  const hiresNow = kpiOf("hires")?.value ?? 0;
+  const leaversNow = kpiOf("leavers")?.value ?? 0;
+  const flowRows: HrDonutRow[] = [
+    {
+      code: "existing",
+      label: t("headcountFlow.existing"),
+      headcount: Math.max(0, rawHeadcount - hiresNow),
+    },
+    { code: "hires", label: t("headcountFlow.hires"), headcount: hiresNow },
+    { code: "leavers", label: t("headcountFlow.leavers"), headcount: leaversNow },
+  ];
 
   // Section 2: 3 Biểu đồ tròn (Cơ cấu khối · Level · Thâm niên)
   const divisionRows = buildDivisionRows(data?.departments ?? [], {
@@ -249,12 +252,36 @@ export const HrView = () => {
       )}
       {!query.isLoading && !query.error && Boolean(data) && (
         <div className="space-y-7">
-          <OverviewGroup title={t("sections.info")} icon={Users} tier="primary">
-            <HrKpiStrip kpis={kpis} />
-          </OverviewGroup>
-
           <OverviewGroup title={t("sections.structure")} icon={ChartPie} tier="primary">
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-4">
+              <HrDonutCard
+                titleIcon={Users}
+                title={t("headcountFlow.title")}
+                subtitle=""
+                centerLabel={t("structure.center")}
+                ariaLabel={t("headcountFlow.aria")}
+                rows={flowRows}
+                palette={FLOW_COLORS}
+                footer={
+                  <>
+                    <p className="text-muted-foreground inline-flex items-center gap-1.5">
+                      <Wallet aria-hidden className="text-primary size-4 shrink-0" />
+                      {t("headcountFlow.avgCostLabel")}
+                    </p>
+                    <p className="mt-0.5">
+                      <span className="text-foreground text-base font-bold tabular-nums">
+                        {avgCostVnd !== null ? formatVndCurrency(avgCostVnd) : "—"}
+                      </span>
+                      {avgCostVnd !== null && (
+                        <span className="text-muted-foreground">
+                          {" "}
+                          {t("headcountFlow.avgCostUnit")}
+                        </span>
+                      )}
+                    </p>
+                  </>
+                }
+              />
               <HrDonutCard
                 titleIcon={ChartPie}
                 sortDesc

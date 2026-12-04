@@ -76,9 +76,10 @@ export const buildHrAutofill = (): HrFormValues => {
   return {
     hires: String(randomInt(1, 4)),
     leavers: String(randomInt(0, 3)),
-    tenureUnder1: String(randomInt(10, 18)),
-    tenureFrom1To2: String(randomInt(20, 28)),
-    tenureOver2: String(randomInt(50, 60)),
+    tenureUnder3Months: String(randomInt(3, 6)),
+    tenure3To6Months: String(randomInt(4, 8)),
+    tenure6To12Months: String(randomInt(8, 14)),
+    tenureOver1Year: String(randomInt(60, 75)),
     levelExecutive: String(levelExecutive),
     levelManager: String(levelManager),
     levelStaff: String(levelStaff),

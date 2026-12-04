@@ -3,21 +3,13 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { ChartPie, Landmark, ReceiptText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  companyExpenseQueries,
-  resolveExpenseCategoryColor,
-  toAmountNumber,
-  type CompanyExpenseRecord,
-} from "@/features/company-expenses";
+import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { AccountingDocumentsCard } from "../components/executive/AccountingDocumentsCard";
-import {
-  AccountingObligationsChartCard,
-  type MonthlyAccountingObligation,
-} from "../components/executive/AccountingObligationsChartCard";
+import { AccountingRevenueCostCard } from "../components/executive/AccountingRevenueCostCard";
 import {
   ExecutiveCashflowBarCard,
   type MonthlyCashflowPoint,
@@ -46,67 +38,36 @@ const REVENUE_4_COLORS = [
   "var(--chart-5)",
 ] as const;
 
-const COST_7_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-4)",
-  "var(--chart-2)",
-  "var(--chart-5)",
-  "var(--chart-3)",
-  "var(--primary)",
-  "var(--muted-foreground)",
-] as const;
+type CostGroup = "personnel" | "infrastructure" | "operations" | "other";
 
-const buildObligationsFromRecords = (
-  records: readonly CompanyExpenseRecord[],
-): { months: MonthlyAccountingObligation[]; hasReal: boolean } => {
-  const buckets: MonthlyAccountingObligation[] = Array.from({ length: 12 }, (_, idx) => ({
-    label: `T${idx + 1}`,
-    salary: 0,
-    operations: 0,
-    tax: 0,
-    insurance: 0,
-    other: 0,
-  }));
+/** 4 nhóm chi phí chốt trong họp BOD 04/12/2026 (đồng bộ báo cáo kế toán tháng). */
+const COST_GROUPS: readonly { key: CostGroup; color: string }[] = [
+  { key: "personnel", color: "var(--chart-1)" },
+  { key: "infrastructure", color: "var(--chart-3)" },
+  { key: "operations", color: "var(--chart-5)" },
+  { key: "other", color: "var(--muted-foreground)" },
+];
 
-  let hasReal = false;
-  for (const rec of records) {
-    if (rec.amount === null) continue;
-    const valBillion = toAmountNumber(rec.amount) / BILLION;
-    if (!(valBillion > 0)) continue;
-    const monthNum = Number(rec.periodStart.slice(5, 7));
-    if (monthNum < 1 || monthNum > 12) continue;
-
-    hasReal = true;
-    const code = rec.categoryCode.toUpperCase();
-    const name = rec.categoryName.toLowerCase();
-    const row = buckets[monthNum - 1];
-
-    if (code === "PERSONNEL" || name.includes("lương") || name.includes("nhân sự")) {
-      row.salary += valBillion;
-    } else if (code.includes("TAX") || name.includes("thuế")) {
-      row.tax += valBillion;
-    } else if (code.includes("INSURANCE") || name.includes("bhxh") || name.includes("bảo hiểm")) {
-      row.insurance += valBillion;
-    } else if (
-      code === "OPERATIONS" ||
-      code === "INFRASTRUCTURE_CLOUD" ||
-      name.includes("vận hành") ||
-      name.includes("văn phòng")
-    ) {
-      row.operations += valBillion;
-    } else {
-      row.other += valBillion;
-    }
+/** Danh mục chi phí → nhóm lớn; danh mục tự tạo không thuộc nhóm nào thì vào "Khác". */
+const costGroupOf = (categoryCode: string): CostGroup => {
+  switch (categoryCode.toUpperCase()) {
+    case "PERSONNEL":
+      return "personnel";
+    case "INFRASTRUCTURE_CLOUD":
+    case "EQUIPMENT_IOT":
+      return "infrastructure";
+    case "OPERATIONS":
+      return "operations";
+    default:
+      return "other";
   }
-
-  return { months: buckets, hasReal };
 };
 
 /**
- * 1.1 Điều hành (Tài chính – Kế toán) — 3 Section gọn theo biên bản họp BOD 03/12/2026:
- * 1. Tài chính: 3 biểu đồ tròn (Tổng quan P&L, Cơ cấu doanh thu 4 nguồn, Cơ cấu chi phí 7 nhóm)
- * 2. Kế toán: Cột chồng 5 màu 12 tháng + Danh sách file PDF BCTC (xem preview nửa màn hình)
- * 3. Dòng tiền: 1 Biểu đồ cột so sánh Thực thu & Thực chi theo tháng (không gộp Dự chi hay Công nợ)
+ * 1.1 Điều hành — 3 Section theo biên bản họp BOD 04/12/2026 (mỗi section một khung card):
+ * 1. Tài chính: 3 biểu đồ tròn (Tổng quan P&L, Cơ cấu doanh thu 4 mảng, Cơ cấu chi phí 4 nhóm)
+ * 2. Kế toán: Doanh thu và Chi phí (2 cột, lọc Quý/Năm) + Hồ sơ kế toán 3 nhóm (BCTC, BHXH, Thuế)
+ * 3. Dòng tiền: biểu đồ cột Thực thu & Thực chi theo tháng (giữ như cũ — bỏ yêu cầu Chu kỳ dòng tiền)
  */
 export const DashboardView = () => {
   const t = useTranslations("overview.executive");
@@ -136,10 +97,6 @@ export const DashboardView = () => {
     ...companyExpenseQueries.summary(expenseFilter),
     enabled: canReadExpense,
   });
-  const yearExpenseQuery = useQuery({
-    ...companyExpenseQueries.yearMonths(params.year),
-    enabled: canReadExpense,
-  });
 
   const realCost = expenseSummary.data;
   const hasRealCost =
@@ -164,7 +121,6 @@ export const DashboardView = () => {
   let revenueItems: RevenueStructureItem[] = [];
   let revenueMock = false;
   let costItems: RevenueStructureItem[] = [];
-  let costColors: readonly string[] = COST_7_COLORS;
 
   if (overview && extra) {
     const effectiveFinance = deriveExecutiveFinance(
@@ -191,10 +147,9 @@ export const DashboardView = () => {
     pnlFigures = {
       revenueBillion: realRevBillion,
       totalCostBillion: realCostBillion,
-      profitBeforeTaxBillion: ebt,
+      grossProfitBillion: profitability.grossProfitBillion,
       profitAfterTaxBillion: eat,
       taxBillion: Math.max(0, tax),
-      netMarginPercent: realRevBillion > 0 ? (eat / realRevBillion) * 100 : 0,
       mock: false,
     };
 
@@ -239,23 +194,26 @@ export const DashboardView = () => {
     }
     // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
-    // Biểu đồ 3: Cơ cấu chi phí (7 nhóm chuẩn bảng trắng, ưu tiên số thật từ CompanyExpense nếu có)
+    // Biểu đồ 3: Cơ cấu chi phí gom đúng 4 nhóm (Nhân sự, Hạ tầng Cloud, Vận hành, Khác) từ chi phí thật.
     if (hasRealCost && realCost) {
-      costItems = realCost.byCategory.map((c) => ({
-        key: String(c.categoryId),
-        label: c.categoryName,
-        valueBillion: toAmountNumber(c.totals.totalAmount) / BILLION,
-        percent: Math.round(c.sharePercent ?? 0),
-      }));
-      costColors = realCost.byCategory.map((c) =>
-        resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
-      );
+      const totals = new Map<CostGroup, number>();
+      for (const c of realCost.byCategory) {
+        const group = costGroupOf(c.categoryCode);
+        totals.set(group, (totals.get(group) ?? 0) + toAmountNumber(c.totals.totalAmount));
+      }
+      const totalVnd = [...totals.values()].reduce((sum, v) => sum + v, 0);
+      costItems = COST_GROUPS.map(({ key }) => {
+        const vnd = totals.get(key) ?? 0;
+        return {
+          key,
+          label: t(`costCategories.${key}`),
+          valueBillion: vnd / BILLION,
+          percent: totalVnd > 0 ? Math.round((vnd / totalVnd) * 100) : 0,
+        };
+      });
     }
     // Chưa có khoản chi nào trong kỳ (hoặc không có quyền xem chi phí) → thẻ rỗng, không bù số mẫu.
   }
-
-  // ── Section 2: Cột chồng 5 màu 12 tháng — chi phí doanh nghiệp thật (tháng chưa có = 0) ──
-  const obligationMonths = buildObligationsFromRecords(yearExpenseQuery.data ?? []).months;
 
   // ── Section 3: Dòng tiền Thực thu & Thực chi theo tháng — xu hướng BE thật (tháng chưa có = 0) ──
   const cashflowPoints: readonly MonthlyCashflowPoint[] = (overview?.monthlyTrend ?? []).map(
@@ -307,20 +265,20 @@ export const DashboardView = () => {
                 title={t("costStructure.title")}
                 centerLabel={t("costStructure.center")}
                 items={costItems}
-                colors={costColors}
+                colors={COST_GROUPS.map((g) => g.color)}
               />
             </div>
           </OverviewGroup>
 
-          {/* Section 2: Kế toán (Cột chồng 5 màu 12 tháng + Danh sách file PDF BCTC) */}
+          {/* Section 2: Kế toán (Doanh thu và Chi phí 2 cột + Hồ sơ kế toán 3 nhóm) */}
           <OverviewGroup title={t("groups.accounting")} icon={ReceiptText} tier="primary">
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-              <AccountingObligationsChartCard months={obligationMonths} />
+              <AccountingRevenueCostCard year={params.year} month={activeMonth} />
               <AccountingDocumentsCard year={params.year} bctc={extra!.accounting.bctc} />
             </div>
           </OverviewGroup>
 
-          {/* Section 3: Dòng tiền (1 Biểu đồ cột Thực thu / Thực chi) */}
+          {/* Section 3: Dòng tiền (Thực thu / Thực chi theo tháng) */}
           <OverviewGroup title={t("groups.cashflow")} icon={Wallet} tier="primary">
             <ExecutiveCashflowBarCard points={cashflowPoints} />
           </OverviewGroup>

@@ -406,33 +406,25 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           <SectionCard titleIcon={Users} title={t("hr.tenureCard")}>
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<HrFormValues>
-                  name="tenureUnder1"
-                  label={t("hr.fields.tenureUnder1")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.tenureUnder1 ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="tenureFrom1To2"
-                  label={t("hr.fields.tenureFrom1To2")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.tenureFrom1To2 ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="tenureOver2"
-                  label={t("hr.fields.tenureOver2")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.tenureOver2 ?? null}
-                />
+                {(
+                  [
+                    "tenureUnder3Months",
+                    "tenure3To6Months",
+                    "tenure6To12Months",
+                    "tenureOver1Year",
+                  ] as const
+                ).map((key) => (
+                  <DataEntryNumericField<HrFormValues>
+                    key={key}
+                    name={key}
+                    label={t(`hr.fields.${key}`)}
+                    mode="number"
+                    unit={t("hr.units.people")}
+                    maxFractionDigits={0}
+                    maxIntegerDigits={7}
+                    previousValue={prev?.metrics.workforce[key] ?? null}
+                  />
+                ))}
               </div>
             </div>
           </SectionCard>

@@ -32,10 +32,12 @@ export interface BackendHrOverview {
   tenures: { code: string; employeeCount: number }[];
 }
 
+// shortcut: HRM chỉ trả 3 mốc cũ (<1 năm, 1–2 năm, ≥2 năm) không ghép được vào 4 mốc mới — bỏ qua tới khi BE trả mã 4 mốc (tên mã dưới đây là dự kiến).
 const TENURE_CODES: Record<string, HrTenureCode> = {
-  Over2Years: "over2",
-  From1To2Years: "from1to2",
-  Under1Year: "under1",
+  Under3Months: "under3m",
+  From3To6Months: "from3to6m",
+  From6To12Months: "from6to12m",
+  Over1Year: "over1y",
 };
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;

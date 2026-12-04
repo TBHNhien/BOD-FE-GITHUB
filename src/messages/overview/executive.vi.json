@@ -69,7 +69,7 @@
   },
   "profitability": {
     "title": "Biên Gộp & Lợi Nhuận Trước / Sau Thuế",
-    "grossMargin": "Biên lợi nhuận gộp (Gross Margin)",
+    "grossMargin": "Biên lợi nhuận gộp",
     "grossProfitHint": "Lợi nhuận gộp {value}",
     "profitBeforeTax": "Lợi nhuận trước thuế",
     "ebtMarginHint": "{value}% doanh thu",
@@ -167,42 +167,26 @@
   },
   "pnlOverview": {
     "title": "Tổng Quan P&L",
-    "centerRevenue": "Doanh thu",
     "revenue": "Doanh thu",
-    "totalCost": "Tổng chi phí",
-    "tax": "Thuế TNDN",
-    "profitBeforeTax": "Lợi nhuận trước thuế",
-    "profitAfterTax": "Lợi nhuận sau thuế",
-    "netMarginLabel": "Biên LN ròng",
-    "marginBadge": "Biên LN ròng {value}%"
+    "cost": "Chi phí",
+    "grossProfit": "Lợi nhuận gộp",
+    "tax": "Thuế",
+    "profitAfterTax": "Lợi nhuận sau thuế"
   },
   "revenueSources": {
-    "saas": "SaaS",
+    "saas": "Sản phẩm SaaS",
     "project": "Dự án",
     "digitalTransformation": "Chuyển đổi số",
     "other": "Khác"
   },
   "costCategories": {
     "personnel": "Nhân sự",
-    "office": "Văn phòng",
-    "tax": "Thuế",
-    "insurance": "BHXH",
+    "infrastructure": "Hạ tầng (Cloud)",
     "operations": "Vận hành",
-    "infrastructure": "Hạ tầng",
     "other": "Khác"
   },
   "accountingSection": {
-    "obligationsTitle": "Chi Phí & Nghĩa Vụ Kế Toán 12 Tháng",
-    "obligationsSubtitle": "Phân bổ 5 nhóm chi phí và nghĩa vụ nộp ngân sách theo tháng",
-    "buckets": {
-      "salary": "Lương",
-      "operations": "Vận hành / Văn phòng",
-      "tax": "Thuế",
-      "insurance": "BHXH",
-      "other": "Khác / Phát sinh"
-    },
-    "documentsTitle": "Báo Cáo Tài Chính & Hồ Sơ",
-    "documentsSubtitle": "Bấm vào tài liệu để xem trước bản scan PDF nửa màn hình",
+    "documentsTitle": "Hồ Sơ Kế Toán",
     "viewPdf": "Xem PDF",
     "docStatus": {
       "closed": "Đã chốt sổ",
@@ -210,16 +194,31 @@
     },
     "sampleDocs": {
       "bctcQ4": "Báo cáo tài chính Quý 4/{year}",
-      "taxNov": "Tờ khai Thuế & Đối chiếu BHXH Tháng 11/{year}",
       "bctcQ3": "Báo cáo tài chính Quý 3/{year}",
-      "reconcileH1": "Biên bản quyết toán kế toán 6 tháng đầu năm {year}"
+      "insuranceNov": "Đối chiếu BHXH tháng 11/{year}",
+      "vatNov": "Tờ khai thuế GTGT tháng 11/{year}",
+      "citYear": "Quyết toán thuế TNDN năm {year}"
     },
     "preview": {
       "updatedLabel": "Cập nhật lần cuối",
       "totalAssets": "Tổng tài sản",
       "totalLiabilities": "Nợ phải trả",
       "equity": "Vốn chủ sở hữu",
-      "placeholderHint": "Khung xem trước bản scan PDF dành cho Ban Điều Hành (chế độ chỉ xem). Khi Backend kết nối kho lưu trữ chứng từ PDF, tài liệu gốc sẽ hiển thị trực tiếp tại đây."
+      "placeholderHint": "Khung xem trước bản scan PDF dành cho Ban Điều Hành (chế độ chỉ xem). Khi Backend kết nối kho lưu trữ chứng từ PDF, tài liệu gốc sẽ hiển thị trực tiếp tại đây.",
+      "insuranceAmount": "Số tiền BHXH phải nộp",
+      "insuredPeople": "Số người tham gia",
+      "taxAmount": "Số thuế phải nộp"
+    },
+    "revenueCostTitle": "Doanh Thu Và Chi Phí",
+    "rangeAria": "Chọn khoảng thời gian của biểu đồ",
+    "rangeQuarter": "Quý",
+    "rangeYear": "Năm",
+    "revenue": "Doanh thu",
+    "cost": "Chi phí",
+    "docGroups": {
+      "bctc": "Báo cáo tài chính (BCTC)",
+      "insurance": "Bảo hiểm xã hội (BHXH)",
+      "tax": "Thuế"
     }
   },
   "cashflowSection": {

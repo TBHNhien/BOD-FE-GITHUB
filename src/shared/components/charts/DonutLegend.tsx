@@ -23,46 +23,45 @@ interface DonutLegendProps {
 /**
  * Chú giải chuẩn của mọi biểu đồ tròn (Donut Legend Rule): lưới 2 cột vừa nội dung —
  * cột số đứng ngay sau nhãn dài nhất và thẳng cột, không bị đẩy ra mép card.
+ * Dòng dùng `display: contents` (không cần `subgrid`) để chạy cả trên trình duyệt/điện thoại cũ.
  */
 export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps) => (
   <ul
     className={cn(
-      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] gap-x-4 gap-y-2 text-xs",
+      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-4 gap-y-2 text-xs",
       className,
     )}
   >
     {items.map((item) => {
-      const cells = (
+      const label = (
         <>
-          <span className="inline-flex min-w-0 items-center gap-2">
-            <span
-              aria-hidden
-              className="size-2.5 shrink-0 rounded-xs"
-              style={{ backgroundColor: item.color ?? "transparent" }}
-            />
-            <TruncatedText text={item.label} lines={1} className="text-foreground" />
-          </span>
+          <span
+            aria-hidden
+            className="size-2.5 shrink-0 rounded-xs"
+            style={{ backgroundColor: item.color ?? "transparent" }}
+          />
+          <TruncatedText text={item.label} lines={1} className="text-foreground" />
+        </>
+      );
+      return (
+        <li key={item.key} className="contents">
+          {onItemClick ? (
+            <button
+              type="button"
+              onClick={() => onItemClick(item.key)}
+              className="hover:bg-muted/40 focus-visible:ring-ring -mx-1 inline-flex min-w-0 items-center gap-2 rounded-lg px-1 py-0.5 text-left outline-none focus-visible:ring-2"
+            >
+              {label}
+            </button>
+          ) : (
+            <span className="inline-flex min-w-0 items-center gap-2">{label}</span>
+          )}
           <span className="text-foreground text-right font-semibold whitespace-nowrap tabular-nums">
             {item.value}
             {item.share !== undefined && (
               <span className="text-muted-foreground font-medium"> ({item.share})</span>
             )}
           </span>
-        </>
-      );
-      return (
-        <li key={item.key} className="col-span-2 grid grid-cols-subgrid items-center">
-          {onItemClick ? (
-            <button
-              type="button"
-              onClick={() => onItemClick(item.key)}
-              className="hover:bg-muted/40 focus-visible:ring-ring col-span-2 -mx-1 grid grid-cols-subgrid items-center rounded-lg px-1 py-0.5 text-left outline-none focus-visible:ring-2"
-            >
-              {cells}
-            </button>
-          ) : (
-            cells
-          )}
         </li>
       );
     })}

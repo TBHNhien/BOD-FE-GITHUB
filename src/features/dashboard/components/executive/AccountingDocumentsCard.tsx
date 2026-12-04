@@ -8,15 +8,20 @@ import {
   DetailSheet,
   SectionCard,
   StatusBadge,
-  TruncatedText,
   type StatusTone,
 } from "@/shared/components";
 import { formatBillionVnd } from "@/shared/utils/format.utils";
 import { cn } from "@/shared/utils/cn";
 import type { AccountingBctcSnapshot } from "../../types/executive.type";
 
+type DocumentGroup = "bctc" | "insurance" | "tax";
+
+/** 3 nhóm hồ sơ kế toán chốt trong họp BOD 04/12/2026. */
+const DOCUMENT_GROUPS: readonly DocumentGroup[] = ["bctc", "insurance", "tax"];
+
 export interface AccountingPdfDocumentItem {
   id: string;
+  group: DocumentGroup;
   title: string;
   fileName: string;
   periodLabel: string;
@@ -59,6 +64,7 @@ export const AccountingDocumentsCard = ({
   const documents: AccountingPdfDocumentItem[] = [
     {
       id: `bctc-q4-${year}`,
+      group: "bctc",
       title: t("sampleDocs.bctcQ4", { year }),
       fileName: `BCTC_Quy_4_${year}_Mebisoft.pdf`,
       periodLabel: `Q4/${year}`,
@@ -72,21 +78,8 @@ export const AccountingDocumentsCard = ({
       ],
     },
     {
-      id: `tax-t11-${year}`,
-      title: t("sampleDocs.taxNov", { year }),
-      fileName: `To_Khai_Thue_BHXH_T11_${year}.pdf`,
-      periodLabel: `T11/${year}`,
-      updatedAt: `28/11/${year}`,
-      sizeLabel: "1,8 MB",
-      status: "closed",
-      summaryRows: [
-        { label: t("buckets.tax"), value: "0,42 tỷ" },
-        { label: t("buckets.insurance"), value: "0,31 tỷ" },
-        { label: t("buckets.salary"), value: "1,48 tỷ" },
-      ],
-    },
-    {
       id: `bctc-q3-${year}`,
+      group: "bctc",
       title: t("sampleDocs.bctcQ3", { year }),
       fileName: `BCTC_Quy_3_${year}_Mebisoft.pdf`,
       periodLabel: `Q3/${year}`,
@@ -100,18 +93,40 @@ export const AccountingDocumentsCard = ({
       ],
     },
     {
-      id: `audit-h1-${year}`,
-      title: t("sampleDocs.reconcileH1", { year }),
-      fileName: `Bien_Ban_Quyet_Toan_6T_${year}.pdf`,
-      periodLabel: `6T/${year}`,
-      updatedAt: `20/07/${year}`,
-      sizeLabel: "3,1 MB",
+      id: `insurance-t11-${year}`,
+      group: "insurance",
+      title: t("sampleDocs.insuranceNov", { year }),
+      fileName: `Doi_Chieu_BHXH_Thang_11_${year}_Mebisoft.pdf`,
+      periodLabel: `T11/${year}`,
+      updatedAt: `28/11/${year}`,
+      sizeLabel: "1,2 MB",
       status: "closed",
       summaryRows: [
-        { label: t("preview.totalAssets"), value: "25,2 tỷ" },
-        { label: t("preview.totalLiabilities"), value: "7,8 tỷ" },
-        { label: t("preview.equity"), value: "17,4 tỷ" },
+        { label: t("preview.insuranceAmount"), value: "0,31 tỷ" },
+        { label: t("preview.insuredPeople"), value: "86" },
       ],
+    },
+    {
+      id: `tax-vat-t11-${year}`,
+      group: "tax",
+      title: t("sampleDocs.vatNov", { year }),
+      fileName: `To_Khai_Thue_GTGT_Thang_11_${year}_Mebisoft.pdf`,
+      periodLabel: `T11/${year}`,
+      updatedAt: `20/11/${year}`,
+      sizeLabel: "0,9 MB",
+      status: "closed",
+      summaryRows: [{ label: t("preview.taxAmount"), value: "0,42 tỷ" }],
+    },
+    {
+      id: `tax-cit-${year}`,
+      group: "tax",
+      title: t("sampleDocs.citYear", { year: year - 1 }),
+      fileName: `Quyet_Toan_Thue_TNDN_Nam_${year - 1}_Mebisoft.pdf`,
+      periodLabel: String(year - 1),
+      updatedAt: `28/03/${year}`,
+      sizeLabel: "1,6 MB",
+      status: "closed",
+      summaryRows: [{ label: t("preview.taxAmount"), value: "1,05 tỷ" }],
     },
   ];
 
@@ -123,45 +138,56 @@ export const AccountingDocumentsCard = ({
         title={t("documentsTitle")}
         className={cn("h-full", className)}
       >
-        <ul className="divide-border divide-y">
-          {documents.map((doc) => (
-            <li
-              key={doc.id}
-              className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-            >
-              <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                <FileText className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-                <div className="min-w-0 flex-1">
-                  <TruncatedText
-                    text={doc.title}
-                    lines={1}
-                    className="text-foreground text-sm font-medium"
-                  />
-                  <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs tabular-nums">
-                    <span>{doc.periodLabel}</span>
-                    <span>{doc.sizeLabel}</span>
-                    <span>{doc.updatedAt}</span>
-                  </div>
-                </div>
-              </div>
+        <div className="space-y-4">
+          {DOCUMENT_GROUPS.map((group) => (
+            <section key={group} aria-label={t(`docGroups.${group}`)} className="space-y-2">
+              <h3 className="text-foreground text-xs font-bold">{t(`docGroups.${group}`)}</h3>
+              <ul className="divide-border divide-y">
+                {documents
+                  .filter((doc) => doc.group === group)
+                  .map((doc) => (
+                    <li
+                      key={doc.id}
+                      className="flex flex-wrap items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                    >
+                      {/* Tên tài liệu và tên file luôn xuống dòng đủ chữ, không cắt "..." (họp BOD 04/12). */}
+                      <div className="flex min-w-0 flex-1 basis-56 items-start gap-2.5">
+                        <FileText className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-foreground text-sm font-medium wrap-break-word">
+                            {doc.title}
+                          </p>
+                          <p className="text-muted-foreground mt-0.5 text-xs break-all">
+                            {doc.fileName}
+                          </p>
+                          <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs tabular-nums">
+                            <span>{doc.periodLabel}</span>
+                            <span>{doc.sizeLabel}</span>
+                            <span>{doc.updatedAt}</span>
+                          </div>
+                        </div>
+                      </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <StatusBadge tone={STATUS_TONE[doc.status]} dot>
-                  {t(`docStatus.${doc.status}`)}
-                </StatusBadge>
-                <AppButton
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedDoc(doc)}
-                  leftIcon={<Eye className="size-3.5" />}
-                >
-                  {t("viewPdf")}
-                </AppButton>
-              </div>
-            </li>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <StatusBadge tone={STATUS_TONE[doc.status]} dot>
+                          {t(`docStatus.${doc.status}`)}
+                        </StatusBadge>
+                        <AppButton
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setSelectedDoc(doc)}
+                          leftIcon={<Eye className="size-3.5" />}
+                        >
+                          {t("viewPdf")}
+                        </AppButton>
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </SectionCard>
 
       <DetailSheet

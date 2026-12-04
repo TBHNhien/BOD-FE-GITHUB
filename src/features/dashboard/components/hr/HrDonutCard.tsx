@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
@@ -33,6 +34,8 @@ interface HrDonutCardProps {
   palette?: readonly string[];
   mock?: boolean;
   className?: string;
+  /** Dòng chốt dưới biểu đồ (VD "Bình quân nhân sự: …"). */
+  footer?: ReactNode;
 }
 
 /** Vòng bên trái, chú giải `số (xx,x%)` bên phải; xếp dọc khi card hẹp. */
@@ -47,6 +50,7 @@ export const HrDonutCard = ({
   palette = DEFAULT_PALETTE,
   mock = false,
   className,
+  footer,
 }: HrDonutCardProps) => {
   const tCommon = useTranslations("common");
   const total = rows.reduce((sum, row) => sum + row.headcount, 0);
@@ -54,9 +58,9 @@ export const HrDonutCard = ({
   const colorOf = (index: number) => palette[index % palette.length];
 
   return (
+    // Canh trên (không centerBody) để vòng của các thẻ cùng hàng thẳng nhau dù thẻ có/không có chân.
     <SectionCard
       mock={mock}
-      centerBody
       title={title}
       titleIcon={titleIcon}
       subtitle={subtitle}
@@ -66,8 +70,9 @@ export const HrDonutCard = ({
         <p className="text-muted-foreground py-8 text-center text-sm">{tCommon("emptyTitle")}</p>
       ) : (
         <div className="@container">
-          <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-6">
-            <div className="w-1/2 max-w-44 min-w-28 shrink">
+          {/* Thẻ hẹp (4 thẻ/hàng): chú thích xuống dưới vòng cỡ cố định để tên không bị cắt và vòng các thẻ bằng nhau. */}
+          <div className="flex flex-col items-center justify-center gap-4 @min-[24rem]:flex-row @min-[24rem]:gap-6">
+            <div className="w-40 shrink-0 @min-[24rem]:w-1/2 @min-[24rem]:max-w-44 @min-[24rem]:min-w-28 @min-[24rem]:shrink">
               <DonutChart
                 fluid
                 size={170}
@@ -100,6 +105,11 @@ export const HrDonutCard = ({
               }))}
             />
           </div>
+        </div>
+      )}
+      {Boolean(footer) && (
+        <div className="bg-muted/40 border-border mt-4 rounded-xl border px-3 py-2.5 text-center text-xs">
+          {footer}
         </div>
       )}
     </SectionCard>
