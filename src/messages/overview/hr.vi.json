@@ -36,11 +36,11 @@
     "productivity": "Doanh thu bình quân / nhân sự"
   },
   "noData": {
-    "title": "Chưa có dữ liệu nhân sự",
+    "title": "Chưa Có Dữ Liệu Nhân Sự",
     "description": "Hệ thống chưa đồng bộ nhân sự nào từ HRM trong kỳ này. Khi có dữ liệu đồng bộ, quân số, tuyển mới, nghỉ việc, phòng ban và thâm niên sẽ hiện ở đây."
   },
   "hiresLeavers": {
-    "title": "Tuyển dụng & Nghỉ việc",
+    "title": "Tuyển Dụng & Nghỉ Việc",
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
     "previous": {
@@ -53,7 +53,7 @@
     }
   },
   "highlights": {
-    "title": "Các chỉ số nhân sự nổi bật",
+    "title": "Các Chỉ Số Nhân Sự Nổi Bật",
     "hiring": "Tuyển dụng: {actual} / Kế hoạch {plan}",
     "training": "Đào tạo & Phát triển",
     "hours": "{value} giờ",
@@ -85,8 +85,8 @@
     "TC": "Tài chính"
   },
   "orgChart": {
-    "title": "Sơ đồ tổ chức (Org Chart)",
-    "cardTitle": "Sơ đồ tổ chức (Org Chart)",
+    "title": "Sơ Đồ Tổ Chức (Org Chart)",
+    "cardTitle": "Sơ Đồ Tổ Chức (Org Chart)",
     "empty": "Chưa có dữ liệu sơ đồ tổ chức",
     "zoom": {
       "in": "Phóng to",
@@ -95,13 +95,13 @@
     }
   },
   "structure": {
-    "title": "Cơ cấu nhân sự theo phòng ban",
+    "title": "Cơ Cấu Nhân Sự Theo Phòng Ban",
     "subtitle": "Theo phòng ban",
     "center": "Nhân sự",
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
   },
   "activities": {
-    "title": "Phân bổ nhân sự theo hoạt động",
+    "title": "Phân Bổ Nhân Sự Theo Hoạt Động",
     "subtitle": "Nguồn lực đang dành cho từng mảng việc",
     "aria": "Biểu đồ vòng phân bổ nhân sự theo hoạt động",
     "project": "Dự án (Project Base)",
@@ -111,14 +111,14 @@
     "ops": "Vận hành nội bộ"
   },
   "projectStaffing": {
-    "title": "Phân bổ nhân sự theo dự án (Top 5)",
+    "title": "Phân Bổ Nhân Sự Theo Dự Án (Top 5)",
     "share": "{value}% tổng nhân sự",
     "aria": "Tỷ trọng nhân sự của dự án",
     "viewAll": "Xem tất cả",
     "statusPlanned": "Chuẩn bị"
   },
   "turnover": {
-    "title": "Biến động nhân sự theo tháng",
+    "title": "Biến Động Nhân Sự Theo Tháng",
     "subtitle": "Quy mô, tuyển mới, nghỉ việc và tỷ lệ nghỉ việc",
     "headcount": "Tổng nhân sự",
     "opening": "Nhân sự đầu kỳ",
@@ -128,7 +128,7 @@
     "aria": "Biểu đồ cột và đường biến động nhân sự 12 tháng"
   },
   "skills": {
-    "title": "Cơ cấu năng lực (Skill)",
+    "title": "Cơ Cấu Năng Lực (Skill)",
     "subtitle": "Mức độ đáp ứng theo nhóm năng lực",
     "aria": "Mức đáp ứng năng lực",
     "software": "Phát triển phần mềm",
@@ -139,17 +139,16 @@
     "ops": "Vận hành & Hỗ trợ"
   },
   "levels": {
-    "title": "Cơ cấu cấp bậc",
-    "subtitle": "Theo cấp bậc chuyên môn",
-    "aria": "Biểu đồ vòng cơ cấu cấp bậc",
-    "leader": "Lãnh đạo (BOD/CEO/GM)",
-    "manager": "Quản lý (Manager/Lead)",
-    "senior": "Chuyên gia (Senior)",
-    "mid": "Chính thức (Mid-level)",
-    "junior": "Mới / Junior"
+    "title": "Phân Loại Theo Cấp Bậc",
+    "subtitle": "Cơ cấu Level nhân sự toàn công ty",
+    "lead": "Lead / Quản lý",
+    "senior": "Senior",
+    "middle": "Middle",
+    "junior": "Junior",
+    "fresher": "Fresher / Thực tập"
   },
   "tenures": {
-    "title": "Cơ cấu thâm niên",
+    "title": "Cơ Cấu Thâm Niên",
     "subtitle": "Theo thời gian gắn bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
     "over2": "≥ 2 năm",
@@ -157,7 +156,7 @@
     "under1": "< 1 năm"
   },
   "openings": {
-    "title": "Vị trí đang tuyển (Top 5)",
+    "title": "Vị Trí Đang Tuyển (Top 5)",
     "quantity": "{count} vị trí",
     "priority": {
       "high": "Cao",
@@ -165,34 +164,34 @@
     }
   },
   "keyPeople": {
-    "title": "Nhân sự chủ chốt (Key People)",
+    "title": "Nhân Sự Chủ Chốt (Key People)",
     "tenure": "{years} năm",
     "rating": "Đánh giá {value}"
   },
   "alerts": {
-    "title": "Cảnh báo & Rủi ro nhân sự",
+    "title": "Cảnh Báo & Rủi Ro Nhân Sự",
     "attritionRisk": {
-      "title": "Nguy cơ nghỉ việc cao",
+      "title": "Nguy Cơ Nghỉ Việc Cao",
       "badge": "{value} nhân sự",
       "detail": "Tỷ lệ rủi ro > 70% (dựa trên gắn kết, lịch sử, workload)"
     },
     "projectShortage": {
-      "title": "Thiếu nguồn lực dự án",
+      "title": "Thiếu Nguồn Lực Dự Án",
       "badge": "{value} dự án",
       "detail": "Thiếu 5 nhân sự (Dev: 3, BA: 1, QC: 1)"
     },
     "overload": {
-      "title": "Vượt tải nguồn lực",
+      "title": "Vượt Tải Nguồn Lực",
       "badge": "{value} nhân sự",
       "detail": "Đang > 120% công suất (Utilization)"
     },
     "attritionRise": {
-      "title": "Tỷ lệ nghỉ việc tăng",
+      "title": "Tỷ Lệ Nghỉ Việc Tăng",
       "badge": "+{value} điểm %",
       "detail": "Từ 1,9% (Q3) lên 3,3% (Q4)"
     },
     "keyPosition": {
-      "title": "Vị trí trọng yếu chưa có kế thừa",
+      "title": "Vị Trí Trọng Yếu Chưa Có Kế Thừa",
       "badge": "{value} vị trí",
       "detail": "CTO, Head of Delivery chưa có người kế cận"
     },
@@ -203,7 +202,7 @@
     }
   },
   "insights": {
-    "title": "Tóm tắt & Đề xuất cho BOD",
+    "title": "Tóm Tắt & Đề Xuất Cho BOD",
     "stable": "Nhân sự tăng trưởng ổn định: +{value}% so với Q3.",
     "fillRate": "Tỷ lệ lấp đầy {value}%, mức gắn kết 8,4/10 (tốt).",
     "rebalance": "Cân bổ sung {value} nhân sự cho dự án trọng điểm.",
@@ -211,7 +210,7 @@
     "succession": "Xây dựng kế hoạch kế thừa cho các vị trí chủ chốt."
   },
   "costBreakdown": {
-    "title": "Chi phí bình quân & Cơ cấu đãi ngộ",
+    "title": "Chi Phí Bình Quân & Cơ Cấu Đãi Ngộ",
     "perEmployeePeriod": "Chi phí bình quân / nhân sự (kỳ)",
     "perEmployeeMonthly": "Bình quân / người / tháng",
     "categories": {
@@ -222,23 +221,14 @@
     }
   },
   "sections": {
-    "info": "Thông tin nhân sự",
-    "structure": "Cơ cấu & Phân loại",
-    "orgChart": "Sơ đồ tổ chức"
+    "info": "Thông Tin Nhân Sự",
+    "structure": "Cơ Cấu & Phân Loại",
+    "orgChart": "Sơ Đồ Tổ Chức"
   },
   "divisions": {
     "project": "Nhóm Dự án",
     "saas": "Nhóm SaaS",
     "backoffice": "Khối HCNS – Kế toán – Legal",
     "bod": "Ban Điều hành"
-  },
-  "levels": {
-    "title": "Phân loại theo cấp bậc",
-    "subtitle": "Cơ cấu Level nhân sự toàn công ty",
-    "lead": "Lead / Quản lý",
-    "senior": "Senior",
-    "middle": "Middle",
-    "junior": "Junior",
-    "fresher": "Fresher / Thực tập"
   }
 }

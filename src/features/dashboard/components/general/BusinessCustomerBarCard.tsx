@@ -27,8 +27,8 @@ const niceCeil = (value: number): number => {
 };
 
 /**
- * Biểu đồ cột phân bổ Khách hàng (Customer) giữa 3 mảng chính (1.3 Kinh doanh):
- * Dự án · SaaS · Chuyển đổi số — giúp BOD nhận diện ngay mảng nào thu hút nhiều khách hàng nhất.
+ * Biểu đồ đường phân bổ Khách hàng (Customer) giữa 3 mảng chính (1.3 Kinh doanh):
+ * Dự án · SaaS · Chuyển đổi số — mỗi mảng là một điểm (màu theo mảng), nối bằng một đường.
  */
 export const BusinessCustomerBarCard = ({
   items,
@@ -44,9 +44,11 @@ export const BusinessCustomerBarCard = ({
   const ceiling = niceCeil(Math.max(1, ...items.map((item) => item.count)));
   const n = Math.max(1, items.length);
   const band = PLOT_W / n;
-  const barW = Math.min(72, band * 0.42);
   const cx = (i: number) => PAD.left + band * i + band / 2;
   const yAt = (ratio: number) => PAD.top + (1 - ratio) * PLOT_H;
+  const baseY = yAt(0);
+  const points = items.map((item, i) => ({ x: cx(i), y: yAt(item.count / ceiling) }));
+  const linePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
     <SectionCard
@@ -95,15 +97,49 @@ export const BusinessCustomerBarCard = ({
             );
           })}
 
+          {/* Vùng tô nhạt dưới đường + đường nối các mảng. */}
+          {points.length > 1 && (
+            <>
+              <polygon
+                points={`${points[0].x},${baseY} ${linePoints} ${points[points.length - 1].x},${baseY}`}
+                fill="var(--chart-1)"
+                opacity={0.08}
+              />
+              <polyline
+                points={linePoints}
+                fill="none"
+                stroke="var(--chart-1)"
+                strokeWidth={2.5}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+
           {items.map((item, i) => {
-            const y = yAt(item.count / ceiling);
-            const h = Math.max(2, PAD.top + PLOT_H - y);
+            const { x, y } = points[i];
             return (
               <g key={item.key}>
-                <rect x={cx(i) - barW / 2} y={y} width={barW} height={h} rx={6} fill={item.color} />
+                <line
+                  x1={x}
+                  x2={x}
+                  y1={y}
+                  y2={baseY}
+                  stroke={item.color}
+                  strokeOpacity={0.35}
+                  strokeDasharray="2 4"
+                />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={7}
+                  fill="var(--card)"
+                  stroke={item.color}
+                  strokeWidth={3}
+                />
                 <text
-                  x={cx(i)}
-                  y={y - 7}
+                  x={x}
+                  y={y - 14}
                   textAnchor="middle"
                   className="fill-foreground text-sm font-bold tabular-nums"
                 >

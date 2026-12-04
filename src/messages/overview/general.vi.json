@@ -12,7 +12,7 @@
     "pointsUnit": "điểm %"
   },
   "monthly": {
-    "title": "Doanh thu theo tháng",
+    "title": "Doanh Thu Theo Tháng",
     "unit": "Tỷ đồng",
     "unitCumulative": "Tỷ đồng (Lũy kế)",
     "project": "Dự án",
@@ -21,7 +21,7 @@
     "cumulative": "Lũy kế"
   },
   "revenueMix": {
-    "title": "Cơ cấu doanh thu",
+    "title": "Cơ Cấu Doanh Thu",
     "center": "Doanh thu",
     "aria": "Biểu đồ vòng cơ cấu doanh thu",
     "project": "Dự án",
@@ -29,19 +29,19 @@
     "other": "Dịch vụ khác"
   },
   "contractMix": {
-    "title": "Cơ cấu giá trị hợp đồng",
+    "title": "Cơ Cấu Giá Trị Hợp Đồng",
     "center": "Hợp đồng mới",
     "aria": "Biểu đồ vòng cơ cấu giá trị hợp đồng"
   },
   "link": {
-    "title": "Liên kết Dự án – SaaS – Khách hàng",
+    "title": "Liên Kết Dự Án – SaaS – Khách Hàng",
     "project": "Dự án",
     "saas": "SaaS & MebiOS",
     "other": "Dịch vụ khác",
     "customers": "Khách hàng"
   },
   "fields": {
-    "title": "Tăng trưởng doanh thu theo lĩnh vực",
+    "title": "Tăng Trưởng Doanh Thu Theo Lĩnh Vực",
     "agri": "Nông nghiệp & Thủy sản",
     "manufacturing": "Sản xuất",
     "commerce": "Thương mại & Dịch vụ",
@@ -49,7 +49,7 @@
     "otherField": "Lĩnh vực khác"
   },
   "efficiency": {
-    "title": "Hiệu quả kinh doanh",
+    "title": "Hiệu Quả Kinh Doanh",
     "revenue": "Tăng trưởng doanh thu",
     "customers": "Tăng trưởng khách hàng",
     "renewal": "Tỷ lệ gia hạn SaaS",
@@ -67,14 +67,14 @@
       "attentionHint": "{atRisk} rủi ro · {delayed} chậm"
     },
     "pnlCard": {
-      "title": "P&L dự án & Nghiệm thu · Hồ sơ",
+      "title": "P&L Dự Án & Nghiệm Thu · Hồ Sơ",
       "revenue": "Doanh thu dự án",
       "cost": "Chi phí triển khai",
       "profit": "Lợi nhuận dự án",
       "marginHint": "Biên lợi nhuận {value}%",
-      "acceptanceTitle": "Tỷ lệ nghiệm thu trên tổng HĐ",
+      "acceptanceTitle": "Tỷ Lệ Nghiệm Thu Trên Tổng HĐ",
       "acceptanceAria": "Tỷ lệ nghiệm thu dự án",
-      "docsTitle": "Hồ sơ dự án",
+      "docsTitle": "Hồ Sơ Dự Án",
       "docs": {
         "contract": "HĐ",
         "appendix": "PL",
@@ -83,12 +83,12 @@
       }
     },
     "crmCard": {
-      "title": "CRM theo dự án & Tiến độ danh mục",
+      "title": "CRM Theo Dự Án & Tiến Độ Danh Mục",
       "openOpps": "Cơ hội dự án đang mở",
       "pipelineValue": "Giá trị pipeline dự án",
       "winRate": "Tỷ lệ thắng thầu",
       "wonInPeriod": "Thắng thầu trong kỳ",
-      "scheduleTitle": "Trạng thái tiến độ dự án",
+      "scheduleTitle": "Trạng Thái Tiến Độ Dự Án",
       "onTrack": "Đúng tiến độ",
       "atRisk": "Có rủi ro",
       "delayed": "Chậm tiến độ",
@@ -98,17 +98,17 @@
   },
   "saasPillar": {
     "portfolioCard": {
-      "title": "Danh mục sản phẩm SaaS",
+      "title": "Danh Mục Sản Phẩm SaaS",
       "totalProducts": "Sản phẩm SaaS",
       "revenueProductsHint": "{count} có doanh thu",
       "totalArr": "Tổng ARR",
       "growth": "Tăng trưởng",
-      "topTitle": "Sản phẩm dẫn đầu theo ARR",
+      "topTitle": "Sản Phẩm Dẫn Đầu Theo ARR",
       "emptyProducts": "Chưa có sản phẩm phát sinh ARR trong kỳ.",
       "linkedUnits": "{count} triển khai"
     },
     "customerGroupCard": {
-      "title": "Nhóm khách hàng SaaS",
+      "title": "Nhóm Khách Hàng SaaS",
       "current": "Hiện tại",
       "new": "Mới",
       "renewed": "Gia hạn",
@@ -117,12 +117,12 @@
       "nrr": "Giữ chân ròng (NRR)"
     },
     "pnlPricingCard": {
-      "title": "P&L sản phẩm & Bảng giá",
+      "title": "P&L Sản Phẩm & Bảng Giá",
       "revenue": "Doanh thu sản phẩm",
       "cost": "Chi phí vận hành",
       "profit": "Lợi nhuận gộp",
       "marginHint": "Biên gộp {value}%",
-      "pricingTitle": "Phân loại theo gói bảng giá",
+      "pricingTitle": "Phân Loại Theo Gói Bảng Giá",
       "customersCount": "{count} KH",
       "tiers": {
         "starter": "Gói Starter",
@@ -132,13 +132,13 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Doanh thu chi tiết 3 mảng",
-    "customerDistribution": "Phân bổ khách hàng theo mảng"
+    "revenueByPillar": "Doanh Thu Chi Tiết",
+    "customerDistribution": "Phân Bổ Khách Hàng Theo Mảng"
   },
   "pillars": {
-    "projectTitle": "Mảng Dự án",
+    "projectTitle": "Mảng Dự Án",
     "saasTitle": "Mảng SaaS",
-    "dxProvinceTitle": "Chuyển đổi số theo Tỉnh/Thành",
+    "dxProvinceTitle": "Chuyển Đổi Số Theo Tỉnh/Thành",
     "centerRevenue": "Doanh thu",
     "otherProjects": "Dự án khác",
     "otherProducts": "Sản phẩm khác",
@@ -153,7 +153,7 @@
     "canTho": "Cần Thơ"
   },
   "customerDistribution": {
-    "title": "Số lượng khách hàng giữa 3 mảng chính",
+    "title": "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
     "subtitle": "So sánh quy mô tệp khách hàng đang phục vụ theo từng mảng kinh doanh",
     "totalLabel": "Tổng lượt KH theo mảng",
     "customerUnit": "{count} khách hàng"

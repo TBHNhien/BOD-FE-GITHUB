@@ -23,22 +23,22 @@
     "netCashflow": "Net cash flow"
   },
   "trend": {
-    "title": "Revenue – Profit by month",
+    "title": "Revenue – Profit By Month",
     "unit": "Billion VND",
     "revenue": "Revenue",
     "profit": "Profit",
     "margin": "Profit margin"
   },
   "revenueStructure": {
-    "title": "Revenue structure",
+    "title": "Revenue Structure",
     "center": "Revenue"
   },
   "costStructure": {
-    "title": "Cost structure",
+    "title": "Cost Structure",
     "center": "Cost"
   },
   "business": {
-    "title": "Business by segment",
+    "title": "Business By Segment",
     "projects": "Delivery projects",
     "projectsHint": "{count} projects in progress",
     "saas": "SaaS & MebiOS",
@@ -48,7 +48,7 @@
     "customersTotal": "Total revenue"
   },
   "cashflow": {
-    "title": "Receivables & Cash collection",
+    "title": "Receivables & Cash Collection",
     "collected": "Collected",
     "upcoming": "Upcoming",
     "upcomingHint": "(≤ 90 days)",
@@ -146,14 +146,14 @@
     "pointsUnit": "pts"
   },
   "financialTrend": {
-    "title": "Financial trend",
+    "title": "Financial Trend",
     "unit": "Billion VND",
     "revenue": "Revenue",
     "cost": "Cost",
     "profit": "Profit"
   },
   "growth": {
-    "title": "Growth vs same period",
+    "title": "Growth Vs Same Period",
     "revenue": "Revenue",
     "cost": "Cost",
     "profit": "Profit",
@@ -223,7 +223,7 @@
     }
   },
   "cashflowSection": {
-    "title": "Monthly Actual Cash In vs Cash Out",
+    "title": "Monthly Actual Cash In Vs Cash Out",
     "subtitle": "Direct monthly comparison of actual receipts and disbursements (excluding planned expenses and carry-over receivables)",
     "actualIn": "Actual cash in",
     "actualOut": "Actual cash out",

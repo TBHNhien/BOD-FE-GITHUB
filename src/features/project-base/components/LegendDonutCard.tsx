@@ -17,6 +17,10 @@ export interface LegendRow {
   /** Chuỗi hiển thị bên phải chú giải (đã format). */
   text: string;
   color?: string;
+  /** Chỉ hiện ở chú giải (VD dòng "Tổng"), không vẽ phần vòng và không có ô màu. */
+  legendOnly?: boolean;
+  /** Chỉ vẽ phần vòng (VD phần "còn lại"), không ghi chú giải. */
+  hideInLegend?: boolean;
 }
 
 interface LegendDonutCardProps {
@@ -55,23 +59,25 @@ export const LegendDonutCard = ({
               thickness={32}
               showPercent
               ariaLabel={ariaLabel}
-              segments={colored}
+              segments={colored.filter((row) => !row.legendOnly)}
               center={center}
             />
           </div>
           <ul className="w-full min-w-0 flex-1 space-y-2">
-            {colored.map((row) => (
-              <li key={row.label} className="flex items-center gap-2 text-xs">
-                <span
-                  className="size-2.5 shrink-0 rounded-xs"
-                  style={{ backgroundColor: row.color }}
-                />
-                <span className="text-foreground min-w-0 flex-1 leading-snug">{row.label}</span>
-                <span className="text-foreground shrink-0 text-right font-semibold tabular-nums">
-                  {row.text}
-                </span>
-              </li>
-            ))}
+            {colored
+              .filter((row) => !row.hideInLegend)
+              .map((row) => (
+                <li key={row.label} className="flex items-center gap-2 text-xs">
+                  <span
+                    className="size-2.5 shrink-0 rounded-xs"
+                    style={{ backgroundColor: row.legendOnly ? "transparent" : row.color }}
+                  />
+                  <span className="text-foreground min-w-0 flex-1 leading-snug">{row.label}</span>
+                  <span className="text-foreground shrink-0 text-right font-semibold tabular-nums">
+                    {row.text}
+                  </span>
+                </li>
+              ))}
           </ul>
         </div>
       </div>

@@ -48,6 +48,14 @@ export interface ProjectDashboardIndustryBreakdown {
   percentage: number;
 }
 
+/** Số dự án theo khách hàng chính; `customerPartnerId` null = chưa gán khách hàng (BE luôn để cuối). */
+export interface ProjectDashboardCustomerBreakdown {
+  customerPartnerId: number | null;
+  name: string;
+  projectCount: number;
+  percentage: number;
+}
+
 export interface ProjectDashboardProgressPoint {
   label: string;
   year: number;
@@ -144,6 +152,8 @@ export interface ProjectDashboardData {
   periodInfo: ProjectDashboardPeriodInfo;
   summary: ProjectDashboardSummary;
   industryBreakdown: ProjectDashboardIndustryBreakdown[];
+  /** BE cũ chưa trả → không có trường này. */
+  customerBreakdown?: ProjectDashboardCustomerBreakdown[];
   overallProgress: ProjectDashboardOverallProgress;
   financialOverview: ProjectDashboardFinancialOverview;
   financialTrend: ProjectDashboardFinancialTrendPoint[];

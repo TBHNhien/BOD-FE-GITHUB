@@ -23,22 +23,22 @@
     "netCashflow": "Dòng tiền thuần"
   },
   "trend": {
-    "title": "Doanh thu – Lợi nhuận theo tháng",
+    "title": "Doanh Thu – Lợi Nhuận Theo Tháng",
     "unit": "Tỷ đồng",
     "revenue": "Doanh thu",
     "profit": "Lợi nhuận",
     "margin": "Biên lợi nhuận"
   },
   "revenueStructure": {
-    "title": "Cơ cấu doanh thu",
+    "title": "Cơ Cấu Doanh Thu",
     "center": "Doanh thu"
   },
   "costStructure": {
-    "title": "Cơ cấu chi phí",
+    "title": "Cơ Cấu Chi Phí",
     "center": "Chi phí"
   },
   "business": {
-    "title": "Kinh doanh theo lĩnh vực",
+    "title": "Kinh Doanh Theo Lĩnh Vực",
     "projects": "Dự án triển khai",
     "projectsHint": "{count} dự án đang thực hiện",
     "saas": "SaaS & MebiOS",
@@ -48,7 +48,7 @@
     "customersTotal": "Tổng doanh thu"
   },
   "cashflow": {
-    "title": "Công nợ & Dòng tiền",
+    "title": "Công Nợ & Dòng Tiền",
     "collected": "Đã thu",
     "upcoming": "Sắp thu",
     "upcomingHint": "(≤ 90 ngày)",
@@ -57,9 +57,9 @@
     "totalContract": "Tổng giá trị hợp đồng"
   },
   "groups": {
-    "finance": "Tài chính",
-    "accounting": "Kế toán",
-    "cashflow": "Dòng tiền",
+    "finance": "Tài Chính",
+    "accounting": "Kế Toán",
+    "cashflow": "Dòng Tiền",
     "financeAccounting": "Tài chính",
     "hr": "Nhân sự",
     "business": "Kinh doanh",
@@ -68,7 +68,7 @@
     "expand": "Mở rộng"
   },
   "profitability": {
-    "title": "Biên gộp & Lợi nhuận trước / sau thuế",
+    "title": "Biên Gộp & Lợi Nhuận Trước / Sau Thuế",
     "grossMargin": "Biên lợi nhuận gộp (Gross Margin)",
     "grossProfitHint": "Lợi nhuận gộp {value}",
     "profitBeforeTax": "Lợi nhuận trước thuế",
@@ -79,7 +79,7 @@
   },
   "accounting": {
     "bctc": {
-      "title": "Báo cáo tài chính (BCTC)",
+      "title": "Báo Cáo Tài Chính (BCTC)",
       "status": {
         "closed": "Đã chốt kỳ",
         "reconciling": "Đang đối soát",
@@ -94,7 +94,7 @@
       "currentRatio": "Thanh toán ngắn hạn {value}x"
     },
     "plannedExpense": {
-      "title": "Dự chi",
+      "title": "Dự Chi",
       "totalLabel": "Tổng dự chi kỳ tới",
       "approvedRatio": "{value}% đã duyệt",
       "progressAria": "Tỷ lệ khoản dự chi đã được phê duyệt",
@@ -110,7 +110,7 @@
       }
     },
     "funds": {
-      "title": "Quỹ tiền mặt & Ngân hàng",
+      "title": "Quỹ Tiền Mặt & Ngân Hàng",
       "totalLabel": "Tổng số dư quỹ",
       "bank": "Tiền gửi ngân hàng",
       "cash": "Tiền mặt tại quỹ",
@@ -121,8 +121,8 @@
     }
   },
   "hrSummary": {
-    "headcountTitle": "Tình hình nhân sự",
-    "costTitle": "Chi phí nhân sự",
+    "headcountTitle": "Tình Hình Nhân Sự",
+    "costTitle": "Chi Phí Nhân Sự",
     "headcount": "Tổng nhân sự",
     "hires": "Tuyển mới (YTD)",
     "leavers": "Nghỉ việc (YTD)",
@@ -136,7 +136,7 @@
     "pointsUnit": "điểm %"
   },
   "businessSummary": {
-    "customerTitle": "Khách hàng & Hiệu quả kinh doanh",
+    "customerTitle": "Khách Hàng & Hiệu Quả Kinh Doanh",
     "totalCustomers": "Tổng khách hàng",
     "renewalRate": "Tỷ lệ gia hạn SaaS",
     "recurringRevenue": "Doanh thu lặp lại",
@@ -146,14 +146,14 @@
     "pointsUnit": "điểm %"
   },
   "financialTrend": {
-    "title": "Xu hướng tài chính",
+    "title": "Xu Hướng Tài Chính",
     "unit": "Tỷ đồng",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "profit": "Lợi nhuận"
   },
   "growth": {
-    "title": "Tăng trưởng so với cùng kỳ",
+    "title": "Tăng Trưởng So Với Cùng Kỳ",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "profit": "Lợi nhuận",
@@ -166,7 +166,7 @@
     "low": "Thấp"
   },
   "pnlOverview": {
-    "title": "Tổng quan P&L",
+    "title": "Tổng Quan P&L",
     "centerRevenue": "Doanh thu",
     "revenue": "Doanh thu",
     "totalCost": "Tổng chi phí",
@@ -192,7 +192,7 @@
     "other": "Khác"
   },
   "accountingSection": {
-    "obligationsTitle": "Chi phí & Nghĩa vụ kế toán 12 tháng",
+    "obligationsTitle": "Chi Phí & Nghĩa Vụ Kế Toán 12 Tháng",
     "obligationsSubtitle": "Phân bổ 5 nhóm chi phí và nghĩa vụ nộp ngân sách theo tháng",
     "buckets": {
       "salary": "Lương",
@@ -201,7 +201,7 @@
       "insurance": "BHXH",
       "other": "Khác / Phát sinh"
     },
-    "documentsTitle": "Báo cáo tài chính & Hồ sơ",
+    "documentsTitle": "Báo Cáo Tài Chính & Hồ Sơ",
     "documentsSubtitle": "Bấm vào tài liệu để xem trước bản scan PDF nửa màn hình",
     "viewPdf": "Xem PDF",
     "docStatus": {
@@ -223,7 +223,7 @@
     }
   },
   "cashflowSection": {
-    "title": "Thực thu & Thực chi theo tháng",
+    "title": "Thực Thu & Thực Chi Theo Tháng",
     "subtitle": "Đối chiếu dòng tiền thực tế phát sinh từng tháng (không gộp dự chi và công nợ cũ)",
     "actualIn": "Thực thu",
     "actualOut": "Thực chi",

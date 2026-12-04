@@ -12,7 +12,7 @@
     "pointsUnit": "pts"
   },
   "monthly": {
-    "title": "Revenue by month",
+    "title": "Revenue By Month",
     "unit": "Billion VND",
     "unitCumulative": "Billion VND (cumulative)",
     "project": "Projects",
@@ -21,7 +21,7 @@
     "cumulative": "Cumulative"
   },
   "revenueMix": {
-    "title": "Revenue structure",
+    "title": "Revenue Structure",
     "center": "Revenue",
     "aria": "Donut chart of revenue structure",
     "project": "Projects",
@@ -29,19 +29,19 @@
     "other": "Other services"
   },
   "contractMix": {
-    "title": "Contract value structure",
+    "title": "Contract Value Structure",
     "center": "New contracts",
     "aria": "Donut chart of contract value structure"
   },
   "link": {
-    "title": "Projects – SaaS – Customers link",
+    "title": "Projects – SaaS – Customers Link",
     "project": "Projects",
     "saas": "SaaS & MebiOS",
     "other": "Other services",
     "customers": "Customers"
   },
   "fields": {
-    "title": "Revenue growth by industry",
+    "title": "Revenue Growth By Industry",
     "agri": "Agriculture & Seafood",
     "manufacturing": "Manufacturing",
     "commerce": "Trade & Services",
@@ -49,7 +49,7 @@
     "otherField": "Other industries"
   },
   "efficiency": {
-    "title": "Business performance",
+    "title": "Business Performance",
     "revenue": "Revenue growth",
     "customers": "Customer growth",
     "renewal": "SaaS renewal rate",
@@ -72,9 +72,9 @@
       "cost": "Delivery cost",
       "profit": "Project profit",
       "marginHint": "{value}% margin",
-      "acceptanceTitle": "Acceptance rate of total contracts",
+      "acceptanceTitle": "Acceptance Rate Of Total Contracts",
       "acceptanceAria": "Project acceptance rate",
-      "docsTitle": "Project documentation",
+      "docsTitle": "Project Documentation",
       "docs": {
         "contract": "Contract",
         "appendix": "Appendix",
@@ -83,12 +83,12 @@
       }
     },
     "crmCard": {
-      "title": "Project CRM & Portfolio health",
+      "title": "Project CRM & Portfolio Health",
       "openOpps": "Open project opportunities",
       "pipelineValue": "Project pipeline value",
       "winRate": "Win rate",
       "wonInPeriod": "Won in period",
-      "scheduleTitle": "Project schedule status",
+      "scheduleTitle": "Project Schedule Status",
       "onTrack": "On track",
       "atRisk": "At risk",
       "delayed": "Delayed",
@@ -98,17 +98,17 @@
   },
   "saasPillar": {
     "portfolioCard": {
-      "title": "SaaS product portfolio",
+      "title": "SaaS Product Portfolio",
       "totalProducts": "SaaS products",
       "revenueProductsHint": "{count} revenue-generating",
       "totalArr": "Total ARR",
       "growth": "Growth",
-      "topTitle": "Top products by ARR",
+      "topTitle": "Top Products By ARR",
       "emptyProducts": "No products with ARR in this period.",
       "linkedUnits": "{count} deployments"
     },
     "customerGroupCard": {
-      "title": "SaaS customer groups",
+      "title": "SaaS Customer Groups",
       "current": "Current",
       "new": "New",
       "renewed": "Renewed",
@@ -117,12 +117,12 @@
       "nrr": "Net retention (NRR)"
     },
     "pnlPricingCard": {
-      "title": "Product P&L & Pricing tiers",
+      "title": "Product P&L & Pricing Tiers",
       "revenue": "Product revenue",
       "cost": "Operating cost",
       "profit": "Gross profit",
       "marginHint": "{value}% gross margin",
-      "pricingTitle": "Breakdown by pricing tier",
+      "pricingTitle": "Breakdown By Pricing Tier",
       "customersCount": "{count} cust",
       "tiers": {
         "starter": "Starter",
@@ -132,13 +132,13 @@
     }
   },
   "sections": {
-    "revenueByPillar": "Detailed Revenue by Business Pillar",
-    "customerDistribution": "Customer Distribution by Pillar"
+    "revenueByPillar": "Revenue Detail",
+    "customerDistribution": "Customer Distribution By Pillar"
   },
   "pillars": {
     "projectTitle": "Projects Pillar",
     "saasTitle": "SaaS Pillar",
-    "dxProvinceTitle": "Digital Transformation by Province",
+    "dxProvinceTitle": "Digital Transformation By Province",
     "centerRevenue": "Revenue",
     "otherProjects": "Other projects",
     "otherProducts": "Other products",
