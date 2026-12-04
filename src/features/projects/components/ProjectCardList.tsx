@@ -53,6 +53,12 @@ export const ProjectCardList = ({
       {items.map((project) => {
         const figures = readProjectFigures(project);
         const usage = figures.budgetUsagePercent;
+        const industry = industryLabel(project.industries);
+        const customerCode = project.customer?.code?.trim() ?? "";
+        const subtitle =
+          customerCode && industry !== EM_DASH
+            ? `${customerCode} · ${industry}`
+            : customerCode || industry;
         const endLabel = formatDisplayDate(
           project.plannedAcceptanceDate || project.plannedEndDate || "",
         );
@@ -81,7 +87,7 @@ export const ProjectCardList = ({
                     {project.name}
                   </h3>
                   <TruncatedText
-                    text={industryLabel(project.industries)}
+                    text={subtitle}
                     lines={1}
                     className="text-muted-foreground text-xs"
                   />

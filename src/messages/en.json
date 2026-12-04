@@ -597,6 +597,7 @@
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
       "usagePlaceholder": "Which problem does the system solve for users, and how well?",
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
+      "codeOptional": "Leave blank and the system will generate a code. If you type one: 3–24 characters, uppercase letters, digits, hyphen or underscore.",
       "noManager": "Unassigned",
       "noCustomer": "No customer selected",
       "customerLocked": "Customer cannot change after a contract or finance snapshot exists.",

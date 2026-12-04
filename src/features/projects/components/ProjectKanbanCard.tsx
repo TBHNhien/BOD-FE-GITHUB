@@ -106,7 +106,13 @@ export const ProjectKanbanCard = ({
         )}
       </h4>
       <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
-        {industryLabel(project.industries)} • {project.managerName || EM_DASH}
+        {[
+          project.customer?.code?.trim(),
+          industryLabel(project.industries),
+          project.managerName?.trim(),
+        ]
+          .filter((part) => part && part !== EM_DASH)
+          .join(" · ") || EM_DASH}
       </p>
       <div className="mt-2">
         <StatusBadge tone={SCHEDULE_TONE[project.scheduleStatus]} className="whitespace-nowrap">

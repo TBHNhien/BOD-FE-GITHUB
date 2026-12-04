@@ -597,6 +597,7 @@
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
       "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
+      "codeOptional": "Để trống để hệ thống tự tạo. Nếu nhập: 3–24 ký tự, chữ in hoa, số, gạch ngang hoặc gạch dưới.",
       "noManager": "Chưa phân công",
       "noCustomer": "Chưa chọn khách hàng",
       "customerLocked": "Không đổi khách hàng sau khi đã có hợp đồng hoặc bản chụp tài chính.",

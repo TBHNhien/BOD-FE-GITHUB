@@ -103,7 +103,7 @@ export const ProjectCreateView = () => {
             submitForm();
           }}
         >
-          <ProjectFormFields mode="create" />
+          <ProjectFormFields />
         </form>
       </FormProvider>
     </Page>

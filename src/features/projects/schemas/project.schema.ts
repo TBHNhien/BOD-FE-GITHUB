@@ -3,6 +3,7 @@ import { z } from "zod";
 import { CODE_PATTERN } from "@/shared/config/input-pattern";
 import {
   PROJECT_CONTRACT_STATUS_LIST,
+  PROJECT_LIFECYCLE_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_STATUS_LIST,
   PROJECT_SCHEDULE_LIST,
@@ -74,6 +75,7 @@ export const projectSchema = z
       .int("Số ngày cảnh báo phải là số nguyên.")
       .min(0, "Không được âm."),
     notificationEnabled: z.boolean(),
+    status: z.enum(PROJECT_LIFECYCLE_LIST, "Vui lòng chọn trạng thái dự án."),
   })
   .refine((data) => !data.plannedEndDate || data.plannedEndDate >= data.startDate, {
     message: "Ngày kết thúc dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
@@ -106,6 +108,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   progressMethod: "MANUAL",
   delayWarningDays: 7,
   notificationEnabled: true,
+  status: "PLANNED",
 };
 
 export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
@@ -131,6 +134,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   "configuration.progressMethod": "progressMethod",
   "configuration.delayWarningDays": "delayWarningDays",
   "configuration.notificationEnabled": "notificationEnabled",
+  Status: "status",
 };
 
 const emptyToNull = (value: string): string | null => {
@@ -139,6 +143,7 @@ const emptyToNull = (value: string): string | null => {
 };
 
 const profileFieldsOf = (values: ProjectFormValues) => ({
+  code: emptyToNull(values.code),
   name: values.name,
   description: emptyToNull(values.description),
   managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
@@ -177,6 +182,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
     record.configuration?.delayWarningDays ?? PROJECT_FORM_DEFAULTS.delayWarningDays,
   notificationEnabled:
     record.configuration?.notificationEnabled ?? PROJECT_FORM_DEFAULTS.notificationEnabled,
+  status: record.status,
 });
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
