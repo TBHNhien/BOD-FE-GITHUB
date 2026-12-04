@@ -1,93 +1,97 @@
 /**
- * Thứ tự nhóm quyền trên ma trận = thứ tự sidebar (APP_NAVIGATION + SETTINGS_GROUPS).
- * Module không nằm trong danh sách → nhóm "Khác" cuối bảng.
+ * Cây phân quyền = cây sidebar: Phân hệ (menu cha) → Màn (menu con) → nhóm quyền BE (`module`).
+ * Thứ tự phân hệ và màn đúng thứ tự trên sidebar (APP_NAVIGATION + SETTINGS_GROUPS).
+ * Module BE không nằm trong cây → phân hệ "Khác" cuối danh sách.
  */
-export type PolicySidebarNavKey =
-  | "financeAccounting"
-  | "projectBase"
-  | "saas"
-  | "documents"
-  | "crm"
-  | "settingsOrg"
-  | "settingsAccess"
-  | "settingsCatalog"
-  | "dataEntry"
-  | "settingsWorkflow"
-  | "settingsAudit";
+export type PolicyAreaKey =
+  "financeAccounting" | "projectBase" | "saas" | "documents" | "crm" | "settings";
 
-export interface PolicySidebarSectionDef {
+export type PolicyAreaIcon = "landmark" | "folder" | "layers" | "file" | "handshake" | "settings";
+
+export interface PolicyScreenDef {
+  /** Khóa `roles.policies.screens.*`. */
   key: string;
-  /** Khóa `nav.*` — null = nhãn "Khác" trong roles.policies. */
-  navKey: PolicySidebarNavKey | null;
+  /** Mã nhóm quyền BE (`module`), theo thứ tự hiển thị. Rỗng = màn chưa có quyền riêng. */
   modules: readonly string[];
 }
 
-export const POLICY_SIDEBAR_SECTIONS: readonly PolicySidebarSectionDef[] = [
+export interface PolicyAreaDef {
+  /** Trùng khóa `nav.*` của menu cha trên sidebar. */
+  key: PolicyAreaKey;
+  icon: PolicyAreaIcon;
+  screens: readonly PolicyScreenDef[];
+}
+
+export const POLICY_AREAS: readonly PolicyAreaDef[] = [
   {
     key: "financeAccounting",
-    navKey: "financeAccounting",
-    modules: ["Dashboard", "Hr", "DigitalTransformationRevenue"],
+    icon: "landmark",
+    screens: [
+      { key: "dashboards", modules: ["Dashboard"] },
+      { key: "hr", modules: ["Hr"] },
+      { key: "general", modules: ["DigitalTransformationRevenue"] },
+    ],
   },
   {
     key: "projectBase",
-    navKey: "projectBase",
-    modules: ["Project"],
+    icon: "folder",
+    screens: [{ key: "projects", modules: ["Project"] }],
   },
   {
     key: "saas",
-    navKey: "saas",
-    modules: ["Product", "AiAgent"],
+    icon: "layers",
+    screens: [
+      { key: "products", modules: ["Product"] },
+      { key: "aiAgents", modules: ["AiAgent"] },
+    ],
   },
   {
     key: "documents",
-    navKey: "documents",
-    // shortcut: BE chưa có Document.* — giữ slot để sau này gắn quyền.
-    modules: [],
+    icon: "file",
+    // shortcut: BE chưa có Document.* — phân hệ hiện cho mọi tài khoản, gắn quyền khi BE cấp.
+    screens: [{ key: "documents", modules: [] }],
   },
   {
     key: "crm",
-    navKey: "crm",
-    modules: ["CrmLead", "CrmOpportunity", "CrmCustomer", "CrmAnalytics", "Partner"],
+    icon: "handshake",
+    screens: [
+      { key: "crmOverview", modules: ["CrmAnalytics"] },
+      { key: "crmDetail", modules: ["CrmCustomer", "Partner", "CrmLead", "CrmOpportunity"] },
+    ],
   },
   {
-    key: "settingsOrg",
-    navKey: "settingsOrg",
-    modules: ["OrgUnit"],
-  },
-  {
-    key: "settingsAccess",
-    navKey: "settingsAccess",
-    modules: ["User", "UserGroup", "Role"],
-  },
-  {
-    key: "settingsCatalog",
-    navKey: "settingsCatalog",
-    modules: ["Industry", "CompanyExpense", "CompanyExpenseCategory"],
-  },
-  {
-    key: "dataEntry",
-    navKey: "dataEntry",
-    modules: ["MonthlyMetric", "PlannedExpense", "PaymentMilestone", "SaasSubscription"],
-  },
-  {
-    key: "settingsWorkflow",
-    navKey: "settingsWorkflow",
-    // shortcut: BE chưa có Workflow.* — slot trống cho tới khi BE cấp quyền riêng.
-    modules: [],
-  },
-  {
-    key: "settingsAudit",
-    navKey: "settingsAudit",
-    modules: ["AuditLog", "Setting", "Menu"],
+    key: "settings",
+    icon: "settings",
+    screens: [
+      { key: "settingsOrg", modules: ["OrgUnit"] },
+      { key: "settingsAccess", modules: ["User", "UserGroup", "Role"] },
+      { key: "settingsCatalog", modules: ["Industry", "CompanyExpenseCategory", "CompanyExpense"] },
+      {
+        key: "dataEntry",
+        modules: ["MonthlyMetric", "PlannedExpense", "PaymentMilestone", "SaasSubscription"],
+      },
+      // shortcut: BE chưa có Workflow.* — màn đang mở theo quyền Role.ReadAll.
+      { key: "settingsWorkflow", modules: [] },
+      { key: "settingsAudit", modules: ["AuditLog", "Setting", "Menu"] },
+    ],
   },
 ];
 
-export const POLICY_MODULE_SECTION_INDEX: ReadonlyMap<string, number> = (() => {
-  const map = new Map<string, number>();
-  POLICY_SIDEBAR_SECTIONS.forEach((section, sectionIndex) => {
-    section.modules.forEach((module, moduleIndex) => {
-      map.set(module, sectionIndex * 100 + moduleIndex);
-    });
-  });
-  return map;
-})();
+/** Thứ tự thao tác trong một nhóm quyền: xem → thêm/sửa/xoá → nghiệp vụ riêng. */
+export const POLICY_ACTION_ORDER: readonly string[] = [
+  "ReadAll",
+  "Read",
+  "Create",
+  "Update",
+  "Delete",
+  "Export",
+  "ExecutiveRead",
+  "Approve",
+  "Convert",
+  "Close",
+  "Sync",
+  "FunnelRead",
+  "DocumentConfirm",
+  "DocumentCorrect",
+  "FinanceUpdate",
+];

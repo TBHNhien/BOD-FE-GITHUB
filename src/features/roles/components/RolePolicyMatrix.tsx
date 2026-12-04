@@ -1,10 +1,21 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState } from "react";
+import {
+  FileText,
+  FolderKanban,
+  Handshake,
+  Landmark,
+  Layers,
+  Settings,
+  ShieldQuestion,
+  type LucideIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 import { AppButton } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import type { PolicyAreaIcon } from "../constants/role.policy-sections";
 import type { RoleFormValues } from "../schemas/role.schema";
 import type { RolePolicyCatalogItem } from "../types/role.type";
 import {
@@ -12,8 +23,20 @@ import {
   moduleDisplayName,
   policyDisplayName,
 } from "../utils/role.display";
-import { buildRolePolicyMatrix } from "../utils/role.matrix";
-import { groupPoliciesBySidebar } from "../utils/role.policies";
+import { groupPoliciesByArea, policyAction, type RolePolicyArea } from "../utils/role.policies";
+
+/** Cùng bộ icon với menu cha trên sidebar để người dùng nhận ra phân hệ. */
+const AREA_ICONS: Record<PolicyAreaIcon, LucideIcon> = {
+  landmark: Landmark,
+  folder: FolderKanban,
+  layers: Layers,
+  file: FileText,
+  handshake: Handshake,
+  settings: Settings,
+};
+
+const CHECKBOX_CLASS =
+  "border-border accent-primary focus-visible:ring-ring size-4 shrink-0 rounded focus-visible:ring-2 focus-visible:outline-none";
 
 interface RolePolicyMatrixProps {
   catalog: RolePolicyCatalogItem[];
@@ -21,330 +44,271 @@ interface RolePolicyMatrixProps {
 }
 
 export const RolePolicyMatrix = ({ catalog, disabled = false }: RolePolicyMatrixProps) => {
-  const t = useTranslations("roles");
+  const t = useTranslations("roles.policies");
   const tNav = useTranslations("nav");
-  const locale = useLocale();
   const tModules = useTranslations("roles.policies.modules");
   const tActions = useTranslations("roles.policies.actionColumns");
+  const tScreens = useTranslations("roles.policies.screens");
+  const locale = useLocale();
   const { watch, setValue, formState } = useFormContext<RoleFormValues>();
   const selectedIds = watch("selectedPolicyIds");
   const isDisabled = Boolean(disabled || formState.disabled);
   const selectedSet = new Set(selectedIds);
-  const matrix = buildRolePolicyMatrix(catalog);
-  const sections = groupPoliciesBySidebar(catalog);
-  const catalogIdSet = new Set(catalog.map((item) => item.id));
-  const selectedCount = selectedIds.filter((id) => catalogIdSet.has(id)).length;
-  const colCount = matrix.actions.length + 2;
+  const areas = groupPoliciesByArea(catalog);
+  const [activeKey, setActiveKey] = useState<string>(areas[0]?.key ?? "other");
+  const active = areas.find((area) => (area.key ?? "other") === activeKey) ?? areas[0];
+  const selectedTotal = catalog.filter((item) => selectedSet.has(item.id)).length;
 
-  const toggleId = (id: number, checked: boolean) => {
-    if (isDisabled) return;
-    const next = checked
-      ? [...new Set([...selectedIds, id])]
-      : selectedIds.filter((value) => value !== id);
-    setValue("selectedPolicyIds", next, { shouldDirty: true, shouldTouch: true });
-  };
+  const countSelected = (items: RolePolicyCatalogItem[]) =>
+    items.filter((item) => selectedSet.has(item.id)).length;
 
-  const setModuleIds = (items: RolePolicyCatalogItem[], selectAll: boolean) => {
+  const setMany = (items: RolePolicyCatalogItem[], select: boolean) => {
     if (isDisabled) return;
-    const moduleIds = items.map((item) => item.id);
-    const withoutModule = selectedIds.filter((id) => !moduleIds.includes(id));
-    setValue("selectedPolicyIds", selectAll ? [...withoutModule, ...moduleIds] : withoutModule, {
+    const ids = new Set(items.map((item) => item.id));
+    const rest = selectedIds.filter((id) => !ids.has(id));
+    setValue("selectedPolicyIds", select ? [...rest, ...ids] : rest, {
       shouldDirty: true,
       shouldTouch: true,
     });
   };
 
-  const setSectionIds = (items: RolePolicyCatalogItem[], selectAll: boolean) => {
-    if (isDisabled) return;
-    const sectionIds = items.map((item) => item.id);
-    const withoutSection = selectedIds.filter((id) => !sectionIds.includes(id));
-    setValue("selectedPolicyIds", selectAll ? [...withoutSection, ...sectionIds] : withoutSection, {
-      shouldDirty: true,
-      shouldTouch: true,
-    });
+  const areaLabel = (area: RolePolicyArea) => (area.key ? tNav(area.key) : t("moduleOther"));
+  const actionLabel = (code: string) => {
+    const action = policyAction(code);
+    return tActions.has(action as never) ? tActions(action as never) : action;
   };
-
-  const actionLabel = (action: string): string =>
-    tActions.has(action as never) ? tActions(action as never) : action;
-
-  const sectionLabel = (navKey: string | null): string => {
-    if (!navKey) return t("policies.moduleOther");
-    return tNav.has(navKey as never) ? tNav(navKey as never) : navKey;
-  };
-
-  // Tên phân hệ từ BE; BE cũ chưa trả → file dịch FE → mã phân hệ → "Khác".
-  const labelForModule = (moduleKey: string, items: RolePolicyCatalogItem[]): string =>
+  // Tên nhóm quyền từ BE; BE cũ chưa trả → file dịch FE → mã nhóm.
+  const moduleLabel = (module: string, items: RolePolicyCatalogItem[]) =>
     moduleDisplayName(items[0], locale, () => {
-      if (!moduleKey) return t("policies.moduleOther");
-      return tModules.has(moduleKey as never) ? tModules(moduleKey as never) : moduleKey;
+      if (!module) return t("moduleOther");
+      return tModules.has(module as never) ? tModules(module as never) : module;
     });
 
-  if (catalog.length === 0) {
-    return <p className="text-muted-foreground text-sm">{t("policies.emptyCatalog")}</p>;
+  if (catalog.length === 0 || !active) {
+    return <p className="text-muted-foreground text-sm">{t("emptyCatalog")}</p>;
   }
 
+  const ActiveIcon = active.icon ? AREA_ICONS[active.icon] : ShieldQuestion;
+  const activeSelected = countSelected(active.policies);
+  const activeAll = active.policies.length > 0 && activeSelected === active.policies.length;
+
   return (
-    <div className="space-y-5">
-      <p className="text-muted-foreground text-xs font-medium tabular-nums">
-        {t("policies.selectedCount", { count: selectedCount })}
+    <div className="space-y-3">
+      <p className="text-muted-foreground text-xs leading-relaxed">
+        <span className="text-foreground font-semibold tabular-nums">
+          {t("selectedCount", { count: selectedTotal })}
+        </span>{" "}
+        · {t("areaHint")}
       </p>
-      <p className="text-muted-foreground text-xs leading-relaxed">{t("policies.sidebarHint")}</p>
 
-      <div className="border-border relative hidden overflow-x-auto rounded-2xl border md:block">
-        <table className="w-full min-w-160 border-collapse text-sm">
-          <thead>
-            <tr className="bg-muted/40 border-border border-b">
-              <th
-                scope="col"
-                className="text-muted-foreground bg-muted sticky left-0 z-10 px-4 py-3 text-left text-xs font-bold tracking-wider uppercase"
+      <div className="border-border grid overflow-hidden rounded-2xl border md:grid-cols-[15rem_minmax(0,1fr)]">
+        {/* Danh sách phân hệ theo đúng thứ tự sidebar */}
+        <nav
+          aria-label={t("areasLabel")}
+          className="border-border bg-muted/30 flex gap-1.5 overflow-x-auto border-b p-2 md:flex-col md:overflow-visible md:border-r md:border-b-0"
+        >
+          {areas.map((area) => {
+            const key = area.key ?? "other";
+            const Icon = area.icon ? AREA_ICONS[area.icon] : ShieldQuestion;
+            const selected = countSelected(area.policies);
+            const total = area.policies.length;
+            const isActive = key === (active.key ?? "other");
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => setActiveKey(key)}
+                className={cn(
+                  "focus-visible:ring-ring flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pr-3 pl-1.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none md:w-full",
+                  isActive
+                    ? "border-[#ffd8c7] bg-[#fff5f0] font-semibold text-[#f53d00] dark:border-white/15 dark:bg-white/10 dark:text-[#ff9b73]"
+                    : "text-foreground/75 hover:bg-card border-transparent",
+                )}
               >
-                {t("policies.matrixModule")}
-              </th>
-              {matrix.actions.map((action) => (
-                <th
-                  key={action}
-                  scope="col"
-                  className="text-muted-foreground px-2 py-3 text-center text-xs font-bold tracking-wider uppercase xl:px-3"
+                <span
+                  className={cn(
+                    "flex size-7 shrink-0 items-center justify-center rounded-full",
+                    isActive ? "bg-card" : "bg-[#fff4ed] text-[#f19768] dark:bg-white/5",
+                  )}
                 >
-                  {actionLabel(action)}
-                </th>
-              ))}
-              <th
-                scope="col"
-                className="text-muted-foreground px-2 py-3 text-center text-xs font-bold tracking-wider uppercase xl:px-3"
-              >
-                {t("policies.actionColumns.all")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {matrix.sections.map((section) => {
-              const sectionPolicies = section.rows.flatMap((row) => row.policies);
-              const selectedInSection = sectionPolicies.filter((item) =>
-                selectedSet.has(item.id),
-              ).length;
-              const allSectionSelected =
-                sectionPolicies.length > 0 && selectedInSection === sectionPolicies.length;
-              const someSectionSelected = selectedInSection > 0 && !allSectionSelected;
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 truncate">{areaLabel(area)}</span>
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 text-xs font-semibold tabular-nums",
+                    total === 0
+                      ? "text-muted-foreground"
+                      : selected === total
+                        ? "bg-success-soft text-success"
+                        : selected > 0
+                          ? "bg-warning-soft text-warning"
+                          : "text-muted-foreground",
+                  )}
+                >
+                  {total === 0 ? "—" : `${selected}/${total}`}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
 
+        {/* Chi tiết quyền của phân hệ đang chọn */}
+        <section aria-labelledby="role-policy-area-title" className="min-w-0">
+          <header className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3.5 md:px-5">
+            <span className="bg-success-soft text-success flex size-9 shrink-0 items-center justify-center rounded-full">
+              <ActiveIcon className="size-4.5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-muted-foreground text-xs">{t("editingFor")}</p>
+              <h3
+                id="role-policy-area-title"
+                className="text-foreground text-base leading-tight font-bold tracking-tight"
+              >
+                {areaLabel(active)}
+              </h3>
+            </div>
+            {active.policies.length > 0 && (
+              <AppButton
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isDisabled}
+                onClick={() => setMany(active.policies, !activeAll)}
+              >
+                {activeAll ? t("clearArea") : t("selectArea")}
+              </AppButton>
+            )}
+          </header>
+
+          <div className="divide-border divide-y">
+            {active.screens.map((screen) => {
+              const screenPolicies = screen.groups.flatMap((group) => group.items);
+              const screenSelected = countSelected(screenPolicies);
+              const screenAll =
+                screenPolicies.length > 0 && screenSelected === screenPolicies.length;
               return (
-                <FragmentSection key={section.key}>
-                  <tr className="bg-muted/55 border-border border-b">
-                    <th
-                      colSpan={colCount - 1}
-                      scope="colgroup"
-                      className="text-foreground sticky left-0 z-10 px-4 py-2.5 text-left text-xs font-bold tracking-wide uppercase"
-                    >
-                      {sectionLabel(section.navKey)}
-                    </th>
-                    <td className="px-2 py-2.5 text-center xl:px-3">
-                      <input
-                        type="checkbox"
-                        className="border-border text-primary focus-visible:ring-ring accent-primary size-4 rounded focus-visible:ring-2 focus-visible:outline-none"
-                        checked={allSectionSelected}
-                        ref={(node) => {
-                          if (node) node.indeterminate = someSectionSelected;
-                        }}
-                        disabled={isDisabled || sectionPolicies.length === 0}
-                        aria-label={t("policies.selectSection")}
-                        onChange={() => setSectionIds(sectionPolicies, !allSectionSelected)}
-                      />
-                    </td>
-                  </tr>
-                  {section.rows.map((row) => {
-                    const moduleKey = row.module;
-                    const moduleLabel = labelForModule(moduleKey, row.policies);
-                    const selectedInRow = row.policies.filter((item) =>
-                      selectedSet.has(item.id),
-                    ).length;
-                    const totalInRow = row.policies.length;
-                    const allSelected = totalInRow > 0 && selectedInRow === totalInRow;
-                    const someSelected = selectedInRow > 0 && !allSelected;
-
-                    return (
-                      <tr
-                        key={`${section.key}:${moduleKey || "other"}`}
-                        className="border-border border-b last:border-b-0"
-                      >
-                        <th
-                          scope="row"
-                          className="bg-background sticky left-0 z-10 px-4 py-3.5 text-left align-middle"
-                        >
-                          <div className="min-w-40 pl-2">
-                            <p className="text-foreground text-sm font-bold tracking-tight">
-                              {moduleLabel}
-                            </p>
-                            <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
-                              {t("policies.rowSelected", {
-                                selected: selectedInRow,
-                                total: totalInRow,
-                              })}
-                            </p>
-                          </div>
-                        </th>
-                        {matrix.actions.map((action) => {
-                          const cell = row.cells[action];
-                          if (!cell) {
-                            return (
-                              <td
-                                key={action}
-                                className="px-2 py-3.5 text-center align-middle xl:px-3"
-                              >
-                                <span className="text-muted-foreground/50 text-xs">·</span>
-                              </td>
-                            );
-                          }
-                          const { policy } = cell;
-                          const checked = selectedSet.has(policy.id);
-                          const inputId = `role-policy-matrix-${policy.id}`;
-                          const policyName = policyDisplayName(policy, locale);
-                          const tip = `${policyName} · ${policy.code} · ${formatPolicyDescription(policy.description)}`;
-                          return (
-                            <td
-                              key={action}
-                              className="px-2 py-3.5 text-center align-middle xl:px-3"
-                            >
-                              <label
-                                htmlFor={inputId}
-                                title={tip}
-                                className={cn(
-                                  "relative inline-flex cursor-pointer items-center justify-center",
-                                  isDisabled && "cursor-not-allowed opacity-70",
-                                )}
-                              >
-                                <span className="sr-only">{policyName}</span>
-                                <input
-                                  id={inputId}
-                                  type="checkbox"
-                                  className="border-border text-primary focus-visible:ring-ring accent-primary size-4 rounded focus-visible:ring-2 focus-visible:outline-none"
-                                  checked={checked}
-                                  disabled={isDisabled}
-                                  onChange={(event) => toggleId(policy.id, event.target.checked)}
-                                />
-                              </label>
-                            </td>
-                          );
-                        })}
-                        <td className="px-2 py-3.5 text-center align-middle xl:px-3">
-                          <input
-                            type="checkbox"
-                            className="border-border text-primary focus-visible:ring-ring accent-primary size-4 rounded focus-visible:ring-2 focus-visible:outline-none"
-                            checked={allSelected}
-                            ref={(node) => {
-                              if (node) node.indeterminate = someSelected;
-                            }}
-                            disabled={isDisabled || totalInRow === 0}
-                            aria-label={t("policies.selectModule")}
-                            onChange={() => setModuleIds(row.policies, !allSelected)}
-                          />
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </FragmentSection>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="space-y-6 md:hidden">
-        {sections.map((section) => {
-          const sectionPolicies = section.groups.flatMap((group) => group.items);
-          const allSelected = sectionPolicies.every((item) => selectedSet.has(item.id));
-          const someSelected = sectionPolicies.some((item) => selectedSet.has(item.id));
-
-          return (
-            <div key={section.key} className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-foreground text-sm font-bold tracking-tight uppercase">
-                  {sectionLabel(section.navKey)}
-                </h3>
-                <AppButton
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={isDisabled}
-                  onClick={() => setSectionIds(sectionPolicies, !allSelected)}
-                >
-                  {allSelected || someSelected
-                    ? t("policies.clearSection")
-                    : t("policies.selectSection")}
-                </AppButton>
-              </div>
-
-              {section.groups.map((group) => {
-                const moduleKey = group.module;
-                const moduleLabel = labelForModule(moduleKey, group.items);
-                const moduleAll = group.items.every((item) => selectedSet.has(item.id));
-                const moduleSome = group.items.some((item) => selectedSet.has(item.id));
-
-                return (
-                  <div key={`${section.key}:${moduleKey || "other"}`} className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-foreground text-sm font-semibold tracking-tight">
-                        {moduleLabel}
+                <div key={screen.key} className="space-y-2.5 px-4 py-4 md:px-5">
+                  <div className="flex flex-wrap items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-foreground text-sm font-semibold">
+                        {tScreens.has(screen.key as never)
+                          ? tScreens(screen.key as never)
+                          : screen.key}
+                        {screenPolicies.length > 0 && (
+                          <span className="text-muted-foreground ml-2 text-xs font-normal tabular-nums">
+                            {t("rowSelected", {
+                              selected: screenSelected,
+                              total: screenPolicies.length,
+                            })}
+                          </span>
+                        )}
                       </h4>
-                      <AppButton
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        disabled={isDisabled}
-                        onClick={() => setModuleIds(group.items, !moduleAll)}
-                      >
-                        {moduleAll || moduleSome
-                          ? t("policies.clearModule")
-                          : t("policies.selectModule")}
-                      </AppButton>
+                      {screen.key === "settingsCatalog" && (
+                        <p className="text-muted-foreground mt-0.5 text-xs">{t("catalogNote")}</p>
+                      )}
                     </div>
+                    {screenPolicies.length > 0 && (
+                      <label
+                        className={cn(
+                          "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
+                          screenAll
+                            ? "border-success/50 bg-success-soft text-success"
+                            : "border-border text-foreground/80 hover:bg-muted/50",
+                          isDisabled && "cursor-not-allowed opacity-70",
+                        )}
+                      >
+                        <input
+                          type="checkbox"
+                          className={CHECKBOX_CLASS}
+                          checked={screenAll}
+                          ref={(node) => {
+                            if (node) node.indeterminate = screenSelected > 0 && !screenAll;
+                          }}
+                          disabled={isDisabled}
+                          onChange={() => setMany(screenPolicies, !screenAll)}
+                        />
+                        {t("selectScreen")}
+                      </label>
+                    )}
+                  </div>
 
-                    <ul className="divide-border/70 border-border divide-y rounded-xl border">
-                      {group.items.map((policy) => {
-                        const checked = selectedSet.has(policy.id);
-                        const inputId = `role-policy-mobile-${policy.id}`;
+                  {screen.groups.length === 0 ? (
+                    <p className="text-muted-foreground bg-muted/40 rounded-xl px-3 py-2.5 text-xs">
+                      {t("noScreenPolicies")}
+                    </p>
+                  ) : (
+                    <ul className="border-border divide-border/70 divide-y rounded-xl border">
+                      {screen.groups.map((group) => {
+                        const selected = countSelected(group.items);
+                        const all = selected === group.items.length;
+                        const label = moduleLabel(group.module, group.items);
                         return (
-                          <li key={policy.id}>
-                            <label
-                              htmlFor={inputId}
-                              className={cn(
-                                "flex cursor-pointer items-start gap-3 px-4 py-3",
-                                isDisabled && "cursor-not-allowed opacity-70",
-                              )}
-                            >
-                              <input
-                                id={inputId}
-                                type="checkbox"
-                                className="border-border text-primary focus-visible:ring-ring accent-primary mt-0.5 size-4 shrink-0 rounded focus-visible:ring-2 focus-visible:outline-none"
-                                checked={checked}
+                          <li
+                            key={group.module || "other"}
+                            className="flex flex-col gap-2.5 px-3 py-3 lg:flex-row lg:items-center"
+                          >
+                            <div className="min-w-0 lg:w-48 lg:shrink-0">
+                              <p className="text-foreground text-sm font-medium">{label}</p>
+                              <p className="text-muted-foreground text-xs tabular-nums">
+                                {t("rowSelected", { selected, total: group.items.length })}
+                              </p>
+                            </div>
+
+                            <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+                              {group.items.map((policy) => {
+                                const checked = selectedSet.has(policy.id);
+                                const name = policyDisplayName(policy, locale);
+                                return (
+                                  <label
+                                    key={policy.id}
+                                    title={`${name} · ${policy.code} · ${formatPolicyDescription(policy.description)}`}
+                                    className={cn(
+                                      "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                                      checked
+                                        ? "border-success/50 bg-success-soft text-success"
+                                        : "border-border text-foreground/80 hover:bg-muted/50",
+                                      isDisabled && "cursor-not-allowed opacity-70",
+                                    )}
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      className={CHECKBOX_CLASS}
+                                      checked={checked}
+                                      disabled={isDisabled}
+                                      aria-label={`${label}: ${name}`}
+                                      onChange={(event) => setMany([policy], event.target.checked)}
+                                    />
+                                    {actionLabel(policy.code)}
+                                  </label>
+                                );
+                              })}
+                            </div>
+
+                            {group.items.length > 1 && (
+                              <AppButton
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="self-start lg:self-center"
                                 disabled={isDisabled}
-                                onChange={(event) => toggleId(policy.id, event.target.checked)}
-                              />
-                              <span className="min-w-0 space-y-0.5">
-                                <span className="text-foreground block text-sm font-medium">
-                                  {policyDisplayName(policy, locale)}
-                                </span>
-                                <span className="text-primary block font-mono text-xs font-semibold">
-                                  {policy.code}
-                                </span>
-                                <span className="text-muted-foreground block text-xs leading-relaxed">
-                                  {formatPolicyDescription(policy.description)}
-                                </span>
-                              </span>
-                            </label>
+                                onClick={() => setMany(group.items, !all)}
+                              >
+                                {all ? t("clearModule") : t("selectModule")}
+                              </AppButton>
+                            )}
                           </li>
                         );
                       })}
                     </ul>
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );
 };
-
-/** Tránh fragment ẩn key khi map section + rows. */
-const FragmentSection = ({ children }: { children: ReactNode }) => <>{children}</>;

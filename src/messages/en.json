@@ -1775,10 +1775,6 @@
       "moduleOther": "Other",
       "selectModule": "Select group",
       "clearModule": "Clear group",
-      "selectSection": "Select sidebar section",
-      "clearSection": "Clear sidebar section",
-      "sidebarHint": "Grouped like the sidebar: tick a section to grant the whole block, or tick individual policies inside.",
-      "matrixModule": "Module",
       "rowSelected": "{selected}/{total}",
       "actionColumns": {
         "ReadAll": "List",
@@ -1795,8 +1791,7 @@
         "FunnelRead": "Funnel",
         "DocumentConfirm": "Confirm docs",
         "DocumentCorrect": "Correct docs",
-        "FinanceUpdate": "Edit finance",
-        "all": "All"
+        "FinanceUpdate": "Edit finance"
       },
       "modules": {
         "AuditLog": "System audit log",
@@ -1824,6 +1819,32 @@
         "CrmCustomer": "CRM customers",
         "CrmAnalytics": "CRM analytics",
         "DigitalTransformationRevenue": "Digital transformation revenue"
+      },
+      "areaHint": "Pick a module on the left, matching the sidebar, then tick single actions or a whole group / module.",
+      "areasLabel": "Modules",
+      "editingFor": "Assigning permissions for",
+      "selectScreen": "Select all",
+      "selectArea": "Select whole module",
+      "clearArea": "Clear module",
+      "noScreenPolicies": "This screen has no dedicated permission yet, so nothing to tick; access follows the default rule.",
+      "catalogNote": "Project, Product, Lead, Opportunity and Partner catalogs use the permissions of their own module.",
+      "screens": {
+        "dashboards": "View the 3 overview screens (Executive · HR · Business)",
+        "hr": "HR – HRM data",
+        "general": "Business – digital transformation revenue",
+        "projects": "Projects (Overview · Detail)",
+        "products": "SaaS products (Overview · Detail)",
+        "aiAgents": "AI Agent",
+        "documents": "Documents (Overview · AI chat)",
+        "crmOverview": "Overview (CRM funnel)",
+        "crmDetail": "Detail (Customers · Partners · Leads · Opportunities)",
+        "settingsOrg": "Organization & Org Chart",
+        "settingsAccess": "Users & permissions",
+        "settingsCatalog": "Catalogs & dictionaries",
+        "dataEntry": "Data entry",
+        "settingsWorkflow": "Workflow & approvals",
+        "settingsAudit": "Logs & security",
+        "other": "Permissions not yet placed in a module"
       }
     },
     "status": {

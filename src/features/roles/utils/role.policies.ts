@@ -1,90 +1,94 @@
 import {
-  POLICY_MODULE_SECTION_INDEX,
-  POLICY_SIDEBAR_SECTIONS,
-  type PolicySidebarNavKey,
+  POLICY_ACTION_ORDER,
+  POLICY_AREAS,
+  type PolicyAreaIcon,
+  type PolicyAreaKey,
 } from "../constants/role.policy-sections";
 import type { RoleDetail, RolePolicyCatalogItem } from "../types/role.type";
 
 export interface RolePolicyModuleGroup {
   module: string;
+  /** Đã sắp theo thứ tự thao tác (xem → thêm/sửa/xoá → nghiệp vụ). */
   items: RolePolicyCatalogItem[];
 }
 
-export interface RolePolicySidebarSection {
+export interface RolePolicyScreen {
   key: string;
-  navKey: PolicySidebarNavKey | null;
   groups: RolePolicyModuleGroup[];
 }
 
-export const groupPoliciesByModule = (
-  catalog: RolePolicyCatalogItem[],
-): RolePolicyModuleGroup[] => {
+export interface RolePolicyArea {
+  /** `null` = phân hệ "Khác" (module BE chưa xếp vào sidebar). */
+  key: PolicyAreaKey | null;
+  icon: PolicyAreaIcon | null;
+  screens: RolePolicyScreen[];
+  policies: RolePolicyCatalogItem[];
+}
+
+/** Phần sau dấu chấm của mã quyền: `Project.ReadAll` → `ReadAll`. */
+export const policyAction = (code: string): string => {
+  const dot = code.indexOf(".");
+  return dot > 0 ? code.slice(dot + 1) : code;
+};
+
+const actionRank = (code: string): number => {
+  const index = POLICY_ACTION_ORDER.indexOf(policyAction(code));
+  return index >= 0 ? index : POLICY_ACTION_ORDER.length;
+};
+
+const byModule = (catalog: RolePolicyCatalogItem[]): Map<string, RolePolicyCatalogItem[]> => {
   const map = new Map<string, RolePolicyCatalogItem[]>();
   for (const item of catalog) {
     const key = item.module?.trim() || "";
-    const bucket = map.get(key);
-    if (bucket) bucket.push(item);
-    else map.set(key, [item]);
+    map.set(key, [...(map.get(key) ?? []), item]);
   }
-
-  const orderOf = (module: string, items: RolePolicyCatalogItem[]): number => {
-    const sidebarOrder = POLICY_MODULE_SECTION_INDEX.get(module);
-    if (sidebarOrder !== undefined) return sidebarOrder;
-    return 10_000 + (items[0]?.moduleOrder ?? Number.MAX_SAFE_INTEGER);
-  };
-
-  return [...map.entries()]
-    .sort(([a, aItems], [b, bItems]) => {
-      if (a === "") return 1;
-      if (b === "") return -1;
-      return orderOf(a, aItems) - orderOf(b, bItems) || a.localeCompare(b, "vi");
-    })
-    .map(([module, items]) => ({ module, items }));
+  for (const items of map.values()) {
+    items.sort((a, b) => actionRank(a.code) - actionRank(b.code) || a.code.localeCompare(b.code));
+  }
+  return map;
 };
 
-/** Gom module theo nhóm sidebar; module lạ → "other". Bỏ section không có quyền nào. */
-export const groupPoliciesBySidebar = (
-  catalog: RolePolicyCatalogItem[],
-): RolePolicySidebarSection[] => {
-  const byModule = groupPoliciesByModule(catalog);
+/** Gom catalog quyền theo cây sidebar; mọi quyền xuất hiện đúng một lần. */
+export const groupPoliciesByArea = (catalog: RolePolicyCatalogItem[]): RolePolicyArea[] => {
+  const modules = byModule(catalog);
   const used = new Set<string>();
-  const sections: RolePolicySidebarSection[] = [];
 
-  for (const def of POLICY_SIDEBAR_SECTIONS) {
-    const groups = def.modules
-      .map((module) => byModule.find((group) => group.module === module))
-      .filter((group): group is RolePolicyModuleGroup => Boolean(group));
-    for (const group of groups) used.add(group.module);
-    if (groups.length === 0) continue;
-    sections.push({ key: def.key, navKey: def.navKey, groups });
+  const areas: RolePolicyArea[] = POLICY_AREAS.map((def) => {
+    const screens = def.screens.map((screen) => ({
+      key: screen.key,
+      groups: screen.modules.flatMap((module) => {
+        const items = modules.get(module);
+        if (!items) return [];
+        used.add(module);
+        return [{ module, items }];
+      }),
+    }));
+    return {
+      key: def.key,
+      icon: def.icon,
+      screens,
+      policies: screens.flatMap((s) => s.groups.flatMap((g) => g.items)),
+    };
+  });
+
+  const leftovers = [...modules.entries()]
+    .filter(([module]) => !used.has(module))
+    .sort(([a], [b]) => (a === "" ? 1 : b === "" ? -1 : a.localeCompare(b)))
+    .map(([module, items]) => ({ module, items }));
+  if (leftovers.length > 0) {
+    areas.push({
+      key: null,
+      icon: null,
+      screens: [{ key: "other", groups: leftovers }],
+      policies: leftovers.flatMap((g) => g.items),
+    });
   }
 
-  const leftovers = byModule.filter((group) => group.module && !used.has(group.module));
-  const unknown = byModule.filter((group) => !group.module);
-  const otherGroups = [...leftovers, ...unknown];
-  if (otherGroups.length > 0) {
-    sections.push({ key: "other", navKey: null, groups: otherGroups });
+  const total = areas.reduce((sum, area) => sum + area.policies.length, 0);
+  if (total !== catalog.length) {
+    throw new Error(`Policy grouping mismatch: grouped=${total} catalog=${catalog.length}`);
   }
-
-  // Mọi policy trong catalog phải xuất hiện đúng một lần.
-  const seen = new Set<number>();
-  for (const section of sections) {
-    for (const group of section.groups) {
-      for (const item of group.items) {
-        if (seen.has(item.id)) {
-          throw new Error(`Duplicate policy id ${item.id} in sidebar grouping`);
-        }
-        seen.add(item.id);
-      }
-    }
-  }
-  if (seen.size !== catalog.length) {
-    throw new Error(
-      `Sidebar grouping lost policies: grouped=${seen.size} catalog=${catalog.length}`,
-    );
-  }
-
-  return sections;
+  return areas;
 };
 
 export const resolveSelectedPolicyIds = (

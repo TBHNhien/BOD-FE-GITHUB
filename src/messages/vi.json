@@ -1775,10 +1775,6 @@
       "moduleOther": "Khác",
       "selectModule": "Chọn cả nhóm",
       "clearModule": "Bỏ chọn nhóm",
-      "selectSection": "Chọn cả mục sidebar",
-      "clearSection": "Bỏ chọn mục sidebar",
-      "sidebarHint": "Nhóm theo menu sidebar: tick mục lớn để cấp cả khối, hoặc tick từng dòng quyền bên trong.",
-      "matrixModule": "Phân hệ",
       "rowSelected": "{selected}/{total}",
       "actionColumns": {
         "ReadAll": "Xem DS",
@@ -1795,8 +1791,7 @@
         "FunnelRead": "Phễu",
         "DocumentConfirm": "Xác nhận HS",
         "DocumentCorrect": "Sửa HS",
-        "FinanceUpdate": "Sửa tài chính",
-        "all": "Tất cả"
+        "FinanceUpdate": "Sửa tài chính"
       },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
@@ -1824,6 +1819,32 @@
         "CrmCustomer": "Khách hàng CRM",
         "CrmAnalytics": "Phân tích CRM",
         "DigitalTransformationRevenue": "Doanh thu chuyển đổi số"
+      },
+      "areaHint": "Chọn phân hệ bên trái giống menu sidebar, rồi tick từng thao tác hoặc chọn cả nhóm / cả phân hệ.",
+      "areasLabel": "Phân hệ",
+      "editingFor": "Đang phân quyền cho phân hệ",
+      "selectScreen": "Chọn tất cả",
+      "selectArea": "Chọn cả phân hệ",
+      "clearArea": "Bỏ chọn phân hệ",
+      "noScreenPolicies": "Màn này chưa có quyền riêng từ hệ thống nên không cần tick; truy cập đang theo quy tắc mặc định.",
+      "catalogNote": "Danh mục Dự án, Sản phẩm, Lead, Cơ hội, Đối tác dùng quyền ở phân hệ tương ứng.",
+      "screens": {
+        "dashboards": "Xem 3 màn tổng quan (Điều hành · Nhân sự · Kinh doanh)",
+        "hr": "Nhân sự – dữ liệu HRM",
+        "general": "Kinh doanh – doanh thu chuyển đổi số",
+        "projects": "Dự án (Tổng quan · Chi tiết)",
+        "products": "Sản phẩm SaaS (Tổng quan · Chi tiết)",
+        "aiAgents": "AI Agent",
+        "documents": "Tài liệu (Tổng quan · Tương tác AI)",
+        "crmOverview": "Tổng quan (phễu CRM)",
+        "crmDetail": "Chi tiết (Khách hàng · Đối tác · Lead · Cơ hội)",
+        "settingsOrg": "Tổ chức & Org Chart",
+        "settingsAccess": "Người dùng & phân quyền",
+        "settingsCatalog": "Danh mục & từ điển",
+        "dataEntry": "Nhập số liệu",
+        "settingsWorkflow": "Workflow & Phê duyệt",
+        "settingsAudit": "Nhật ký & bảo mật",
+        "other": "Quyền chưa xếp vào phân hệ"
       }
     },
     "status": {
