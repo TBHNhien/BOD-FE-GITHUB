@@ -2,7 +2,7 @@
 
 import { Building2, Layers, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DonutChart, SectionCard, TruncatedText } from "@/shared/components";
+import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveStatusBreakdownColor } from "../constants/crm.constants";
 import type {
@@ -39,7 +39,7 @@ const StatusDonutCard = ({
         <p className="text-muted-foreground text-xs">{t("overview.statusBreakdown.empty")}</p>
       ) : (
         <div className="@container">
-          <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
+          <div className="flex flex-col items-center justify-center gap-4 @min-[18rem]:flex-row @min-[18rem]:gap-6">
             <div className="w-2/5 max-w-40 min-w-28 shrink">
               <DonutChart
                 fluid
@@ -64,44 +64,19 @@ const StatusDonutCard = ({
                 }
               />
             </div>
-            <ul className="w-full min-w-0 flex-1 space-y-2 text-xs">
-              {items.map((item) => {
-                const extra =
+            <DonutLegend
+              items={items.map((item) => ({
+                key: item.status,
+                label: `${item.label} (${formatNumber(item.count)})`,
+                color: resolveStatusBreakdownColor(bucket, item.status),
+                value:
                   valueFormatter?.(item) ??
                   (`totalValue` in item && typeof item.totalValue === "number"
                     ? formatVndCurrency(item.totalValue)
-                    : null);
-                return (
-                  <li key={item.status} className="flex items-center justify-between gap-2">
-                    <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                      <span
-                        className="size-2.5 shrink-0 rounded-xs"
-                        style={{
-                          background: resolveStatusBreakdownColor(bucket, item.status),
-                        }}
-                      />
-                      <TruncatedText
-                        text={`${item.label} (${formatNumber(item.count)})`}
-                        lines={1}
-                        className="text-foreground"
-                      />
-                    </span>
-                    <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                      {extra ? (
-                        <>
-                          {extra}{" "}
-                          <span className="text-muted-foreground font-medium">
-                            ({item.percentage}%)
-                          </span>
-                        </>
-                      ) : (
-                        <span className="text-muted-foreground">({item.percentage}%)</span>
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+                    : null),
+                share: `${item.percentage}%`,
+              }))}
+            />
           </div>
         </div>
       )}

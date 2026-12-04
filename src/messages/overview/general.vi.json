@@ -156,6 +156,7 @@
     "title": "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
     "subtitle": "So sánh quy mô tệp khách hàng đang phục vụ theo từng mảng kinh doanh",
     "totalLabel": "Tổng lượt KH theo mảng",
-    "customerUnit": "{count} khách hàng"
+    "customerUnit": "{count} khách hàng",
+    "provinceUnit": "{count} tỉnh"
   }
 }

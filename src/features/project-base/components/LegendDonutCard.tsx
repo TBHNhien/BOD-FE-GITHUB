@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { DonutChart, SectionCard } from "@/shared/components";
+import { DonutChart, DonutLegend, SectionCard } from "@/shared/components";
 
 export const PB_PALETTE = [
   "var(--chart-1)",
@@ -51,7 +51,7 @@ export const LegendDonutCard = ({
   return (
     <SectionCard mock={mock} title={title} titleIcon={titleIcon} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+        <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
           <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
             <DonutChart
               fluid
@@ -63,22 +63,16 @@ export const LegendDonutCard = ({
               center={center}
             />
           </div>
-          <ul className="w-full min-w-0 flex-1 space-y-2">
-            {colored
+          <DonutLegend
+            items={colored
               .filter((row) => !row.hideInLegend)
-              .map((row) => (
-                <li key={row.label} className="flex items-center gap-2 text-xs">
-                  <span
-                    className="size-2.5 shrink-0 rounded-xs"
-                    style={{ backgroundColor: row.legendOnly ? "transparent" : row.color }}
-                  />
-                  <span className="text-foreground min-w-0 flex-1 leading-snug">{row.label}</span>
-                  <span className="text-foreground shrink-0 text-right font-semibold tabular-nums">
-                    {row.text}
-                  </span>
-                </li>
-              ))}
-          </ul>
+              .map((row) => ({
+                key: row.label,
+                label: row.label,
+                color: row.legendOnly ? undefined : row.color,
+                value: row.text,
+              }))}
+          />
         </div>
       </div>
     </SectionCard>

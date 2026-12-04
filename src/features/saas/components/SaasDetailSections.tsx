@@ -206,7 +206,7 @@ export const SaasProduct360Section = ({
           {/* shortcut: BE chưa tách gói thuê bao (Enterprise/Pro/Standard) — hiển thị cơ cấu gói mẫu kèm data-mock. */}
           <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} mock stretch>
             <div className="@container my-auto">
-              <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+              <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                 <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
                   <DonutChart
                     fluid
@@ -227,7 +227,7 @@ export const SaasProduct360Section = ({
                     }
                   />
                 </div>
-                <div className="w-full min-w-0 flex-1">
+                <div className="min-w-0">
                   <SaasDonutLegend segments={packageSegments} />
                 </div>
               </div>
@@ -236,7 +236,7 @@ export const SaasProduct360Section = ({
 
           <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} mock stretch>
             <div className="@container my-auto">
-              <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+              <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                 <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
                   <DonutChart
                     fluid
@@ -257,7 +257,7 @@ export const SaasProduct360Section = ({
                     }
                   />
                 </div>
-                <div className="w-full min-w-0 flex-1">
+                <div className="min-w-0">
                   <SaasDonutLegend segments={industrySegments} />
                 </div>
               </div>
@@ -550,7 +550,7 @@ export const SaasPnlSection = ({
         titleIcon={Coins}
       >
         <div className="@container flex h-full flex-col justify-between">
-          <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+          <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
             <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
               <DonutChart
                 fluid
@@ -569,7 +569,7 @@ export const SaasPnlSection = ({
                 }
               />
             </div>
-            <div className="w-full min-w-0 flex-1">
+            <div className="min-w-0">
               <SaasDonutLegend segments={pnlSegments} />
             </div>
           </div>

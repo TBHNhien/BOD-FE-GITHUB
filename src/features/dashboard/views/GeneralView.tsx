@@ -10,7 +10,7 @@ import {
   fromOverviewPeriod,
 } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
+import { DashboardSkeleton, ErrorState, OverviewGroup, Page, Skeleton } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
@@ -24,7 +24,11 @@ import {
 } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { generalQueries } from "../queries/general.queries";
-import type { ProjectPortfolioItem, SaasProductItem } from "../types/dashboard.type";
+import type {
+  CustomerSegmentCode,
+  ProjectPortfolioItem,
+  SaasProductItem,
+} from "../types/dashboard.type";
 import type { RevenueStructureItem } from "../types/executive.type";
 import type { SaasTopProductEntry } from "../types/general.type";
 
@@ -114,7 +118,7 @@ const buildSaasItems = (
  * 1.3 Kinh doanh — theo biên bản họp BOD 03/12/2026:
  * - Bộ lọc chung: Tháng / Năm
  * - Section 1: 3 Biểu đồ tròn chi tiết doanh thu 3 mảng (Dự án · SaaS · Chuyển đổi số theo Tỉnh/Thành) kèm giải thích bên cạnh
- * - Section 2: 1 Biểu đồ cột so sánh số lượng Khách hàng giữa 3 mảng chính
+ * - Section 2: Biểu đồ đường số lượng Khách hàng giữa 3 mảng chính (`/customer-segments`)
  */
 export const GeneralView = () => {
   const t = useTranslations("overview.general");
@@ -149,6 +153,8 @@ export const GeneralView = () => {
     [params.month, params.period, params.quarter, params.year],
   );
 
+  const segmentsQuery = useQuery(dashboardQueries.customerSegments(filterParams));
+
   const dxSummaryQuery = useQuery({
     ...dxRevenueQueries.summary(dxPeriodParams),
     enabled: canReadDx,
@@ -164,6 +170,7 @@ export const GeneralView = () => {
     void overviewQuery.refetch();
     void portfolioQuery.refetch();
     void mockQuery.refetch();
+    void segmentsQuery.refetch();
     if (canReadDx) void dxSummaryQuery.refetch();
   };
 
@@ -207,33 +214,21 @@ export const GeneralView = () => {
     };
   })();
 
-  const realSaasCustomers =
-    mock?.saasPillar.portfolio.activeCustomers ??
-    portfolio?.saasProducts.reduce((sum, p) => sum + p.customerCount, 0) ??
-    0;
-  const realProjectCount = portfolio?.projects.length ?? 0;
-
-  const customerPillars: CustomerPillarItem[] = [
-    {
-      key: "project",
-      label: t("pillars.projectShort"),
-      count: realProjectCount,
-      color: "var(--chart-1)",
-    },
-    {
-      key: "saas",
-      label: t("pillars.saasShort"),
-      count: realSaasCustomers,
-      color: "var(--chart-4)",
-    },
-    {
-      key: "digitalTransformation",
-      label: t("pillars.dxShort"),
-      // shortcut: BE chưa có số khách hàng mảng Chuyển đổi số — số mẫu, thẻ giữ viền mock tới khi BE có.
-      count: params.period === "month" ? 9 : 19,
-      color: "var(--chart-2)",
-    },
-  ];
+  const segmentStyle: Record<CustomerSegmentCode, { label: string; color: string }> = {
+    PROJECT: { label: t("pillars.projectShort"), color: "var(--chart-1)" },
+    SAAS: { label: t("pillars.saasShort"), color: "var(--chart-4)" },
+    DIGITAL_TRANSFORMATION: { label: t("pillars.dxShort"), color: "var(--chart-2)" },
+  };
+  const customerPillars: CustomerPillarItem[] = (segmentsQuery.data?.segments ?? []).map(
+    (item) => ({
+      key: item.segment,
+      label: segmentStyle[item.segment]?.label ?? item.label,
+      count: item.count,
+      percent: item.percentage,
+      unit: item.unit,
+      color: segmentStyle[item.segment]?.color ?? "var(--chart-3)",
+    }),
+  );
 
   return (
     <Page
@@ -303,7 +298,19 @@ export const GeneralView = () => {
             icon={UsersRound}
             tier="primary"
           >
-            <BusinessCustomerBarCard items={customerPillars} mock />
+            {segmentsQuery.isLoading && <Skeleton className="h-72 w-full rounded-2xl" />}
+            {segmentsQuery.isError && (
+              <ErrorState
+                error={segmentsQuery.error}
+                onRetry={() => void segmentsQuery.refetch()}
+              />
+            )}
+            {segmentsQuery.isSuccess && (
+              <BusinessCustomerBarCard
+                items={customerPillars}
+                total={segmentsQuery.data.totalCount}
+              />
+            )}
           </OverviewGroup>
         </div>
       )}

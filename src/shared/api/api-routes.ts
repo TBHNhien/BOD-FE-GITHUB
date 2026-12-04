@@ -18,6 +18,7 @@ export const ApiRouters = {
   DASHBOARD: {
     OVERVIEW: "/api/dashboard/executive/overview",
     PORTFOLIO: "/api/dashboard/executive/portfolio",
+    CUSTOMER_SEGMENTS: "/api/dashboard/executive/customer-segments",
   },
   /** Phân hệ 1.x — BE chưa có API: toàn bộ đang trỏ về BFF mock `/api/mock/overview/*`. Khi BE xong đổi sang `/api/overview/*`. */
   OVERVIEW: {
@@ -284,6 +285,7 @@ export const BackendApiPaths = {
     /** Số liệu nhập tay mà dashboard đọc (quyền `Dashboard.ExecutiveRead`). */
     MANUAL_ENTRIES: "/api/v1/dashboard/executive/manual-entries",
     HR_OVERVIEW: "/api/v1/dashboard/executive/hr-overview",
+    CUSTOMER_SEGMENTS: "/api/v1/dashboard/executive/customer-segments",
   },
   PRODUCTS: {
     ROOT: "/api/products",

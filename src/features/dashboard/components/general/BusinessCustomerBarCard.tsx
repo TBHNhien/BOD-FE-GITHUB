@@ -6,9 +6,13 @@ import { SectionCard } from "@/shared/components";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
 export interface CustomerPillarItem {
-  key: "project" | "saas" | "digitalTransformation";
+  key: string;
   label: string;
   count: number;
+  /** % do BE tính trên tổng. */
+  percent: number;
+  /** Chuyển đổi số đếm theo tỉnh, không theo khách hàng. */
+  unit: "CUSTOMER" | "PROVINCE";
   color: string;
 }
 
@@ -32,15 +36,16 @@ const niceCeil = (value: number): number => {
  */
 export const BusinessCustomerBarCard = ({
   items,
+  total,
   mock = false,
 }: {
   items: readonly CustomerPillarItem[];
+  total: number;
   mock?: boolean;
 }) => {
   const t = useTranslations("overview.general.customerDistribution");
   const tAxis = useTranslations("common.chartAxis");
 
-  const totalCustomers = items.reduce((sum, item) => sum + item.count, 0);
   const ceiling = niceCeil(Math.max(1, ...items.map((item) => item.count)));
   const n = Math.max(1, items.length);
   const band = PLOT_W / n;
@@ -58,7 +63,7 @@ export const BusinessCustomerBarCard = ({
       headerRight={
         <span className="text-xs tabular-nums">
           <span className="text-muted-foreground">{t("totalLabel")}: </span>
-          <strong className="text-foreground font-bold">{formatNumber(totalCustomers)}</strong>
+          <strong className="text-foreground font-bold">{formatNumber(total)}</strong>
         </span>
       }
     >
@@ -70,7 +75,7 @@ export const BusinessCustomerBarCard = ({
           className="mx-auto h-auto w-full max-w-2xl"
         >
           <text x={0} y={16} className="fill-foreground text-sm font-semibold">
-            {tAxis("people")}
+            {tAxis("count")}
           </text>
 
           {TICKS.map((i) => {
@@ -159,30 +164,29 @@ export const BusinessCustomerBarCard = ({
         </svg>
 
         <ul className="divide-border divide-y text-xs">
-          {items.map((item) => {
-            const share = totalCustomers > 0 ? (item.count / totalCustomers) * 100 : 0;
-            return (
-              <li
-                key={item.key}
-                className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <span
-                    className="size-2.5 shrink-0 rounded-xs"
-                    style={{ backgroundColor: item.color }}
-                    aria-hidden
-                  />
-                  <span className="text-foreground">{item.label}</span>
-                </span>
-                <span className="text-right tabular-nums">
-                  <strong className="text-foreground font-semibold">
-                    {t("customerUnit", { count: formatNumber(item.count) })}
-                  </strong>{" "}
-                  <span className="text-muted-foreground">({formatDecimal(share)}%)</span>
-                </span>
-              </li>
-            );
-          })}
+          {items.map((item) => (
+            <li
+              key={item.key}
+              className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span
+                  className="size-2.5 shrink-0 rounded-xs"
+                  style={{ backgroundColor: item.color }}
+                  aria-hidden
+                />
+                <span className="text-foreground">{item.label}</span>
+              </span>
+              <span className="text-right tabular-nums">
+                <strong className="text-foreground font-semibold">
+                  {t(item.unit === "PROVINCE" ? "provinceUnit" : "customerUnit", {
+                    count: formatNumber(item.count),
+                  })}
+                </strong>{" "}
+                <span className="text-muted-foreground">({formatDecimal(item.percent)}%)</span>
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     </SectionCard>

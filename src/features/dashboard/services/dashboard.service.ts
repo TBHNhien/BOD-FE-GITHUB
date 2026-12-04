@@ -2,6 +2,7 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
+  ExecutiveCustomerSegmentsData,
   ExecutiveDashboardFilterParams,
   ExecutiveOverviewData,
   ExecutivePortfolioData,
@@ -30,6 +31,17 @@ export const getExecutiveOverview = (
 ) =>
   callApi<ExecutiveOverviewData>(
     ApiRouters.DASHBOARD.OVERVIEW,
+    toBackendQuery(params),
+    "get",
+    options,
+  );
+
+export const getExecutiveCustomerSegments = (
+  params: ExecutiveDashboardFilterParams,
+  options?: RequestOptions,
+) =>
+  callApi<ExecutiveCustomerSegmentsData>(
+    ApiRouters.DASHBOARD.CUSTOMER_SEGMENTS,
     toBackendQuery(params),
     "get",
     options,

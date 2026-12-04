@@ -1,6 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
 import { unwrapApiResult } from "@/shared/api/handle-api";
-import { getExecutiveOverview, getExecutivePortfolio } from "../services/dashboard.service";
+import {
+  getExecutiveCustomerSegments,
+  getExecutiveOverview,
+  getExecutivePortfolio,
+} from "../services/dashboard.service";
 import type { ExecutiveDashboardFilterParams } from "../types/dashboard.type";
 
 export const dashboardKeys = {
@@ -9,6 +13,8 @@ export const dashboardKeys = {
     [...dashboardKeys.all, "overview", params] as const,
   portfolio: (params: ExecutiveDashboardFilterParams) =>
     [...dashboardKeys.all, "portfolio", params] as const,
+  customerSegments: (params: ExecutiveDashboardFilterParams) =>
+    [...dashboardKeys.all, "customer-segments", params] as const,
 };
 
 export const dashboardQueries = {
@@ -23,5 +29,11 @@ export const dashboardQueries = {
       queryKey: dashboardKeys.portfolio(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutivePortfolio(params, { signal })),
+    }),
+  customerSegments: (params: ExecutiveDashboardFilterParams) =>
+    queryOptions({
+      queryKey: dashboardKeys.customerSegments(params),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getExecutiveCustomerSegments(params, { signal })),
     }),
 };
