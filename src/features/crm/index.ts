@@ -1,4 +1,3 @@
-export { PartnerSectionTabs } from "./components/PartnerSectionTabs";
 export { CrmFunnelView } from "./views/CrmFunnelView";
 export { CrmLeadListView } from "./views/CrmLeadListView";
 export { CrmLeadDetailView } from "./views/CrmLeadDetailView";

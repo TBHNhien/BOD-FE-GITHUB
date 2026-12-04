@@ -56,7 +56,10 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     icon: "handshake",
     screens: [
       { key: "crmOverview", modules: ["CrmAnalytics"] },
-      { key: "crmDetail", modules: ["CrmCustomer", "Partner", "CrmLead", "CrmOpportunity"] },
+      { key: "crmLeads", modules: ["CrmLead"] },
+      { key: "crmOpportunities", modules: ["CrmOpportunity"] },
+      { key: "crmCustomers", modules: ["CrmCustomer"] },
+      { key: "crmPartners", modules: ["Partner"] },
     ],
   },
   {

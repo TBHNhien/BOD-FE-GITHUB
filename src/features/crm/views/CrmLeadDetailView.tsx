@@ -41,11 +41,12 @@ import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 
+/** @deprecated mode ignored — CRUD lives under /crm/leads. */
 export type CrmLeadDetailMode = "view" | "manage";
 
 export const CrmLeadDetailView = ({
   id,
-  mode = "view",
+  mode: _mode = "view",
 }: {
   id: string;
   mode?: CrmLeadDetailMode;
@@ -56,8 +57,8 @@ export const CrmLeadDetailView = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canManage = mode === "manage";
-  const listHref = canManage ? PATHS.LEADS.ROOT : PATHS.CRM.LEADS;
+  const canManage = true;
+  const listHref = PATHS.CRM.LEADS;
 
   const [editOpen, setEditOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);

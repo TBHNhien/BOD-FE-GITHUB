@@ -33,9 +33,10 @@ import { formatVndCurrency } from "@/shared/utils/format.utils";
 import {
   CRM_OPEN_STAGES,
   CRM_OPPORTUNITY_TYPE_TONE,
+  CRM_PROGRESS_STEPS,
   CRM_STAGE_DEFAULT_PROBABILITY,
   CRM_STAGE_TONE,
-  CRM_WORKFLOW_STEPS,
+  resolveCrmProgressStepIndex,
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { OpportunityCloseDrawer } from "../components/OpportunityCloseDrawer";
@@ -48,7 +49,7 @@ export type CrmOpportunityDetailMode = "view" | "manage";
 
 export const CrmOpportunityDetailView = ({
   id,
-  mode = "view",
+  mode: _mode = "view",
 }: {
   id: string;
   mode?: CrmOpportunityDetailMode;
@@ -59,8 +60,8 @@ export const CrmOpportunityDetailView = ({
   const queryClient = useQueryClient();
   const { can } = usePermissions();
   const { confirmDestructive } = useConfirm();
-  const canManage = mode === "manage";
-  const listHref = canManage ? PATHS.OPPORTUNITIES.ROOT : PATHS.CRM.OPPORTUNITIES;
+  const canManage = true;
+  const listHref = PATHS.CRM.OPPORTUNITIES;
 
   const [editOpen, setEditOpen] = useState(false);
   const [closeMode, setCloseMode] = useState<"won" | "lost" | null>(null);
@@ -70,7 +71,7 @@ export const CrmOpportunityDetailView = ({
 
   const canReadList = can("CrmOpportunity.ReadAll");
   const breadcrumb = [
-    ...(can("CrmAnalytics.FunnelRead") && !canManage
+    ...(can("CrmAnalytics.FunnelRead")
       ? [{ label: t("breadcrumbRoot"), href: PATHS.CRM.ROOT }]
       : []),
     ...(canReadList ? [{ label: t("subNav.opportunities"), href: listHref }] : []),
@@ -134,7 +135,7 @@ export const CrmOpportunityDetailView = ({
   }
 
   const isClosed = opty.stage === "CLOSED_WON" || opty.stage === "CLOSED_LOST";
-  const currentStepIdx = CRM_WORKFLOW_STEPS.indexOf(opty.workflowStep);
+  const currentStepIdx = resolveCrmProgressStepIndex(opty.stage);
 
   const handleDelete = () => {
     confirmDestructive({
@@ -216,7 +217,7 @@ export const CrmOpportunityDetailView = ({
             <div className="relative">
               <div
                 aria-hidden
-                className="bg-muted absolute top-5 right-[12.5%] left-[12.5%] hidden h-1 overflow-hidden rounded-full md:block"
+                className="bg-muted absolute top-5 right-[10%] left-[10%] hidden h-1 overflow-hidden rounded-full md:block"
               >
                 <div
                   className="bg-success h-full rounded-full transition-all duration-500 ease-out"
@@ -226,21 +227,25 @@ export const CrmOpportunityDetailView = ({
                         ? 100
                         : opty.stage === "CLOSED_LOST"
                           ? 0
-                          : (Math.max(0, currentStepIdx) / (CRM_WORKFLOW_STEPS.length - 1)) * 100
+                          : (Math.max(0, currentStepIdx) / (CRM_PROGRESS_STEPS.length - 1)) * 100
                     }%`,
                   }}
                 />
               </div>
 
-              <ol className="relative grid grid-cols-2 gap-4 md:grid-cols-4">
-                {CRM_WORKFLOW_STEPS.map((step, idx) => {
+              <ol className="relative grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+                {CRM_PROGRESS_STEPS.map((step, idx) => {
                   const isDone =
                     opty.stage === "CLOSED_WON" ||
-                    (opty.stage !== "CLOSED_LOST" && idx < currentStepIdx);
+                    (opty.stage !== "CLOSED_LOST" && currentStepIdx >= 0 && idx < currentStepIdx);
                   const isCurrent =
                     opty.stage !== "CLOSED_WON" &&
                     opty.stage !== "CLOSED_LOST" &&
                     idx === currentStepIdx;
+                  const stepLabel =
+                    step === "CONTRACT"
+                      ? t("enums.workflowStep.CONTRACT")
+                      : t(`enums.stage.${step}`);
                   return (
                     <li
                       key={step}
@@ -264,7 +269,7 @@ export const CrmOpportunityDetailView = ({
                           !isDone && !isCurrent ? "text-muted-foreground" : "text-foreground",
                         )}
                       >
-                        {t(`enums.workflowStep.${step}`)}
+                        {stepLabel}
                       </span>
                       <span
                         className={cn(

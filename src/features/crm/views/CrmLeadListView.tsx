@@ -18,7 +18,6 @@ import {
   FilterSelect,
   FilterToolbar,
   Page,
-  SettingsSectionPage,
   StatusBadge,
   TruncatedText,
 } from "@/shared/components";
@@ -33,7 +32,6 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 
 const LIST_PARSERS = {
@@ -47,15 +45,14 @@ const LIST_PARSERS = {
   pageSize: parseAsInteger.withDefault(10),
 };
 
+/** @deprecated mode ignored — CRUD lives under /crm/leads. */
 export type CrmLeadListMode = "view" | "manage";
 
-export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) => {
+export const CrmLeadListView = ({ mode: _mode = "view" }: { mode?: CrmLeadListMode }) => {
   const t = useTranslations("crm");
   const router = useRouter();
   const { can } = usePermissions();
-  const canManage = mode === "manage";
-  const detailHref = (id: string | number) =>
-    canManage ? PATHS.LEADS.DETAIL(id) : PATHS.CRM.LEAD_DETAIL(id);
+  const detailHref = (id: string | number) => PATHS.CRM.LEAD_DETAIL(id);
 
   const [params, setParams] = useQueryStates(LIST_PARSERS, {
     history: "replace",
@@ -144,7 +141,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
     setFilterOpen(false);
   };
 
-  const createAction = canManage ? (
+  const createAction = (
     <Can policy="CrmLead.Create">
       <AppButton
         variant="default"
@@ -154,7 +151,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
         {t("leads.createButton")}
       </AppButton>
     </Can>
-  ) : undefined;
+  );
 
   const content = (
     <div className="space-y-6">
@@ -267,22 +264,11 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
     </div>
   );
 
-  const shell = canManage ? (
-    <SettingsSectionPage subtitle={t("leads.subtitle")} actions={createAction}>
-      {content}
-    </SettingsSectionPage>
-  ) : (
-    <Page title={t("leads.title")} subtitle={t("leads.subtitle")} titleIcon={UserPlus}>
-      <div className="space-y-5">
-        <PartnerSectionTabs />
-        {content}
-      </div>
-    </Page>
-  );
-
   return (
     <>
-      {shell}
+      <Page title={t("leads.title")} titleIcon={UserPlus} actions={createAction}>
+        <div className="space-y-5">{content}</div>
+      </Page>
 
       <FilterDrawer
         open={filterOpen}
@@ -348,7 +334,7 @@ export const CrmLeadListView = ({ mode = "view" }: { mode?: CrmLeadListMode }) =
         </div>
       </FilterDrawer>
 
-      {canManage && <LeadFormDrawer open={formOpen} onOpenChange={setFormOpen} lead={null} />}
+      <LeadFormDrawer open={formOpen} onOpenChange={setFormOpen} lead={null} />
     </>
   );
 };

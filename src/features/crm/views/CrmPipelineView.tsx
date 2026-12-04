@@ -19,7 +19,6 @@ import {
   FilterToolbar,
   KanbanSkeleton,
   Page,
-  SettingsSectionPage,
   StatusBadge,
   TruncatedText,
   ViewModeToggle,
@@ -39,7 +38,6 @@ import {
 } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { OpportunityFormDrawer } from "../components/OpportunityFormDrawer";
-import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
 import type {
@@ -67,16 +65,14 @@ const PIPELINE_PARSERS = {
 
 export type CrmPipelineMode = "view" | "manage";
 
-export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) => {
+export const CrmPipelineView = ({ mode: _mode = "view" }: { mode?: CrmPipelineMode }) => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
-  const canManage = mode === "manage";
-  const canUpdateStage = canManage && can("CrmOpportunity.Update");
-  const detailHref = (id: string | number) =>
-    canManage ? PATHS.OPPORTUNITIES.DETAIL(id) : PATHS.CRM.OPPORTUNITY_DETAIL(id);
+  const canUpdateStage = can("CrmOpportunity.Update");
+  const detailHref = (id: string | number) => PATHS.CRM.OPPORTUNITY_DETAIL(id);
 
   const [params, setParams] = useQueryStates(PIPELINE_PARSERS, {
     history: "replace",
@@ -248,14 +244,14 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
     );
   });
 
-  const createAction = canManage ? (
+  const createAction = (
     <Can policy="CrmOpportunity.Create">
       <AppButton variant="default" onClick={() => setCreateOpen(true)}>
         <Plus className="size-4" aria-hidden />
         {t("opportunities.createButton")}
       </AppButton>
     </Can>
-  ) : undefined;
+  );
 
   const content = (
     <div className="space-y-6">
@@ -513,26 +509,11 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
     </div>
   );
 
-  const shell = canManage ? (
-    <SettingsSectionPage subtitle={t("opportunities.subtitle")} actions={createAction}>
-      {content}
-    </SettingsSectionPage>
-  ) : (
-    <Page
-      title={t("opportunities.title")}
-      subtitle={t("opportunities.subtitle")}
-      titleIcon={BriefcaseBusiness}
-    >
-      <div className="space-y-5">
-        <PartnerSectionTabs />
-        {content}
-      </div>
-    </Page>
-  );
-
   return (
     <>
-      {shell}
+      <Page title={t("opportunities.title")} titleIcon={BriefcaseBusiness} actions={createAction}>
+        <div className="space-y-5">{content}</div>
+      </Page>
 
       <FilterDrawer
         open={filterOpen}
@@ -588,7 +569,7 @@ export const CrmPipelineView = ({ mode = "view" }: { mode?: CrmPipelineMode }) =
         </div>
       </FilterDrawer>
 
-      {canManage && <OpportunityFormDrawer open={createOpen} onOpenChange={setCreateOpen} />}
+      <OpportunityFormDrawer open={createOpen} onOpenChange={setCreateOpen} />
     </>
   );
 };
