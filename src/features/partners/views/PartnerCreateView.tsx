@@ -46,7 +46,6 @@ export const PartnerCreateView = () => {
   return (
     <Page
       title={tPartners("createTitle")}
-      subtitle={tPartners("subtitle")}
       breadcrumb={[
         { label: tCrm("subNav.partners"), href: canList ? PATHS.PARTNERS.ROOT : undefined },
         { label: tPartners("createTitle") },

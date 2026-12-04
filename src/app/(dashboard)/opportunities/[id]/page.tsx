@@ -1,8 +1,5 @@
-import { Suspense } from "react";
-import { CrmOpportunityDetailView } from "@/features/crm";
-import { PolicyGuard } from "@/shared/auth/PolicyGuard";
-import { PageLoading } from "@/shared/components";
-import { buildPolicy } from "@/shared/config/policies";
+import { redirect } from "next/navigation";
+import { PATHS } from "@/shared/config/paths";
 
 export default async function OpportunityManageDetailPage({
   params,
@@ -10,13 +7,5 @@ export default async function OpportunityManageDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const fallback = <PageLoading variant="detail" withHeader />;
-
-  return (
-    <PolicyGuard policies={[buildPolicy("CrmOpportunity", "Read")]} loadingFallback={fallback}>
-      <Suspense fallback={fallback}>
-        <CrmOpportunityDetailView id={id} mode="manage" />
-      </Suspense>
-    </PolicyGuard>
-  );
+  redirect(PATHS.CRM.OPPORTUNITY_DETAIL(id));
 }

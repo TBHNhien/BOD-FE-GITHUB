@@ -126,12 +126,12 @@
     "orgChart": "Org chart",
     "settingsWorkflow": "Workflow & Approvals",
     "crmOverview": "Overview",
-    "crmLeads": "Leads",
-    "crmOpportunities": "Opportunities & Pipeline",
-    "crmCustomers": "Customers",
+    "crmLeads": "Lead",
+    "crmOpportunities": "Opty",
+    "crmCustomers": "Customer",
     "crmPartners": "Partners",
-    "leads": "Leads",
-    "opportunities": "Opportunities",
+    "leads": "Lead",
+    "opportunities": "Opty",
     "workflows": "Request workflows"
   },
   "settings": {
@@ -1839,7 +1839,10 @@
         "aiAgents": "AI Agent",
         "documents": "Documents (Overview · AI chat)",
         "crmOverview": "Overview (CRM funnel)",
-        "crmDetail": "Detail (Customers · Partners · Leads · Opportunities)",
+        "crmLeads": "Lead",
+        "crmOpportunities": "Opty",
+        "crmCustomers": "Customer",
+        "crmPartners": "Partners",
         "settingsOrg": "Organization & Org Chart",
         "settingsAccess": "Users & permissions",
         "settingsCatalog": "Catalogs & dictionaries",
@@ -2658,11 +2661,13 @@
         "wonLost": "Closed deal results"
       },
       "statusBreakdown": {
-        "title": "CRM Status Breakdown",
-        "leads": "Leads By Status",
-        "opportunities": "Opportunities By Stage",
-        "customers": "Customers By Status",
-        "totalLabel": "Total",
+        "title": "Lead · Opty · Customer Structure",
+        "leads": "Lead Structure",
+        "opportunities": "Opty Structure",
+        "customers": "Customer Structure",
+        "leadsCenter": "Lead",
+        "opportunitiesCenter": "Opty",
+        "customersCenter": "Customers",
         "empty": "No data for the selected period."
       }
     },

@@ -88,13 +88,6 @@ const visibleWhen = (menu: PolicyCode[], routePolicy: PolicyCode): PolicyCode[] 
   routePolicy,
 ];
 
-const CRM_DETAIL_TABS: readonly SettingsTab[] = [
-  { href: PATHS.CRM.CUSTOMERS, labelKey: "partners", policy: "CrmCustomer.ReadAll" },
-  { href: PATHS.CRM.PARTNERS, labelKey: "partners", policy: "Partner.ReadAll" },
-  { href: PATHS.CRM.LEADS, labelKey: "leads", policy: "CrmLead.ReadAll" },
-  { href: PATHS.CRM.OPPORTUNITIES, labelKey: "opportunities", policy: "CrmOpportunity.ReadAll" },
-];
-
 export const APP_NAVIGATION: NavigationItem[] = [
   {
     // 1. Tài Chính - Kế Toán: Điều Hành | Nhân Sự | Kinh Doanh
@@ -183,7 +176,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
-    // 5. Đối Tác & Khách Hàng: Tổng Quan | Chi Tiết
     key: "crm",
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
@@ -192,7 +184,6 @@ export const APP_NAVIGATION: NavigationItem[] = [
       ...menuPolicies(MENU_POLICY_KEYS.PARTNER),
       "CrmAnalytics.FunnelRead",
       "CrmCustomer.ReadAll",
-      "Partner.ReadAll",
       "CrmLead.ReadAll",
       "CrmOpportunity.ReadAll",
     ],
@@ -205,10 +196,25 @@ export const APP_NAVIGATION: NavigationItem[] = [
         policy: "CrmAnalytics.FunnelRead",
       },
       {
-        key: "crmDetail",
+        key: "crmLeads",
+        href: PATHS.CRM.LEADS,
+        labelKey: "crmLeads",
+        policy: "CrmLead.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmOpportunities",
+        href: PATHS.CRM.OPPORTUNITIES,
+        labelKey: "crmOpportunities",
+        policy: "CrmOpportunity.ReadAll",
+        matchPrefix: true,
+      },
+      {
+        key: "crmCustomers",
         href: PATHS.CRM.CUSTOMERS,
-        labelKey: "subDetail",
-        tabs: CRM_DETAIL_TABS,
+        labelKey: "crmCustomers",
+        policy: "CrmCustomer.ReadAll",
+        matchPrefix: true,
       },
     ],
   },
@@ -239,10 +245,9 @@ export const APP_NAVIGATION: NavigationItem[] = [
 
 const CRM_ENTRY_TABS: readonly { href: string; policy: PolicyCode }[] = [
   { href: PATHS.CRM.ROOT, policy: "CrmAnalytics.FunnelRead" },
-  { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
-  { href: PATHS.CRM.PARTNERS, policy: "Partner.ReadAll" },
   { href: PATHS.CRM.LEADS, policy: "CrmLead.ReadAll" },
   { href: PATHS.CRM.OPPORTUNITIES, policy: "CrmOpportunity.ReadAll" },
+  { href: PATHS.CRM.CUSTOMERS, policy: "CrmCustomer.ReadAll" },
 ];
 
 const firstAllowedTab = (tabs: readonly SettingsTab[], can: (policy: PolicyCode) => boolean) =>

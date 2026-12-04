@@ -65,6 +65,25 @@ export const CRM_WORKFLOW_STEPS: readonly CrmWorkflowStep[] = [
   "CONTRACT",
 ];
 
+export type CrmProgressStep = CrmOpenPipelineStage | Extract<CrmWorkflowStep, "CONTRACT">;
+
+export const CRM_PROGRESS_STEPS: readonly CrmProgressStep[] = [
+  "DISCOVERY",
+  "EVALUATION",
+  "PROPOSAL",
+  "NEGOTIATION",
+  "CONTRACT",
+];
+
+export const resolveCrmProgressStepIndex = (stage: CrmPipelineStage): number => {
+  if (stage === "DISCOVERY") return 0;
+  if (stage === "EVALUATION") return 1;
+  if (stage === "PROPOSAL") return 2;
+  if (stage === "NEGOTIATION") return 3;
+  if (stage === "CLOSED_WON") return 4;
+  return -1;
+};
+
 export const CRM_STAGE_DEFAULT_PROBABILITY: Record<CrmPipelineStage, number> = {
   DISCOVERY: 20,
   EVALUATION: 40,
@@ -113,13 +132,12 @@ export const CRM_LEAD_STATUS_COLOR: Record<CrmLeadStatus, string> = {
   DISQUALIFIED: "var(--muted-foreground)",
 };
 
-/** Màu cố định theo stage Opportunity (status-breakdown). */
 export const CRM_PIPELINE_STAGE_COLOR: Record<CrmPipelineStage, string> = {
   DISCOVERY: "var(--chart-4)",
-  EVALUATION: "var(--chart-2)",
-  PROPOSAL: "var(--chart-3)",
-  NEGOTIATION: "var(--chart-5)",
-  CLOSED_WON: "var(--chart-1)",
+  EVALUATION: "var(--chart-5)",
+  PROPOSAL: "var(--chart-2)",
+  NEGOTIATION: "var(--chart-1)",
+  CLOSED_WON: "var(--success)",
   CLOSED_LOST: "var(--destructive)",
 };
 

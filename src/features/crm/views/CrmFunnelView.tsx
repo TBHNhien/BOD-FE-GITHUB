@@ -120,7 +120,6 @@ export const CrmFunnelView = () => {
   };
 
   const funnelQuery = useQuery(crmQueries.funnel(queryParams));
-  const statusBreakdownQuery = useQuery(crmQueries.statusBreakdown(queryParams));
   const data = funnelQuery.data;
 
   const priorityLeadsQuery = useQuery({
@@ -185,7 +184,7 @@ export const CrmFunnelView = () => {
       count: leadCount,
       widthPct: toFunnelWidth(leadCount),
       href: canReadLeads ? PATHS.CRM.LEADS : undefined,
-      barClass: "bg-success text-primary-foreground",
+      barClass: "bg-chart-4 text-primary-foreground",
     },
     {
       key: "opportunities",
@@ -193,7 +192,7 @@ export const CrmFunnelView = () => {
       count: opportunityCount,
       widthPct: toFunnelWidth(opportunityCount),
       href: canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined,
-      barClass: "bg-warning text-foreground",
+      barClass: "bg-chart-3 text-primary-foreground",
     },
     {
       key: "customers",
@@ -201,7 +200,7 @@ export const CrmFunnelView = () => {
       count: customerCount,
       widthPct: toFunnelWidth(customerCount),
       href: canReadCustomers ? PATHS.CRM.CUSTOMERS : undefined,
-      barClass: "bg-primary text-primary-foreground",
+      barClass: "bg-chart-1 text-primary-foreground",
     },
   ];
 
@@ -298,17 +297,6 @@ export const CrmFunnelView = () => {
                 href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
               />
             </section>
-
-            {statusBreakdownQuery.isLoading && <DataCardSkeleton count={3} columns={3} />}
-            {Boolean(statusBreakdownQuery.error) && (
-              <ErrorState
-                error={statusBreakdownQuery.error}
-                onRetry={() => void statusBreakdownQuery.refetch()}
-              />
-            )}
-            {Boolean(statusBreakdownQuery.data) && (
-              <CrmStatusBreakdownSection data={statusBreakdownQuery.data!} />
-            )}
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <SectionCard
@@ -432,6 +420,8 @@ export const CrmFunnelView = () => {
                 </div>
               </SectionCard>
             </div>
+
+            {Boolean(data) && <CrmStatusBreakdownSection data={data!} />}
 
             {canReadLeads && (
               <SectionCard

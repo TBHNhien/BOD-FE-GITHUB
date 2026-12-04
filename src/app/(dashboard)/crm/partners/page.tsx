@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PartnerSectionTabs } from "@/features/crm";
 import { PartnerListView } from "@/features/partners";
 import { PolicyGuard } from "@/shared/auth/PolicyGuard";
 import { PageLoading } from "@/shared/components";
@@ -11,7 +10,7 @@ export default function CrmPartnersPage() {
   return (
     <PolicyGuard policies={[buildPolicy("Partner", "ReadAll")]} loadingFallback={fallback}>
       <Suspense fallback={fallback}>
-        <PartnerListView mode="view" topSlot={<PartnerSectionTabs />} />
+        <PartnerListView mode="view" />
       </Suspense>
     </PolicyGuard>
   );

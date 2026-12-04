@@ -94,6 +94,7 @@ export const PATHS = {
     CUSTOMERS: "/crm/customers",
     CUSTOMER_DETAIL: (id: string | number) => `/crm/customers/${id}`,
     PARTNERS: "/crm/partners",
+    PARTNER_CREATE: "/crm/partners/create",
     PARTNER_DETAIL: (id: string | number) => `/crm/partners/${id}`,
   },
   AUDITS: {

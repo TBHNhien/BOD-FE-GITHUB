@@ -133,9 +133,7 @@ export const PartnerListView = ({
   if (canManage) {
     return (
       <>
-        <SettingsSectionPage subtitle={tPartners("subtitle")} actions={createButton}>
-          {content}
-        </SettingsSectionPage>
+        <SettingsSectionPage actions={createButton}>{content}</SettingsSectionPage>
         <FilterDrawer
           open={isFilterDrawerOpen}
           onOpenChange={setFilterDrawerOpen}
@@ -154,7 +152,7 @@ export const PartnerListView = ({
 
   return (
     <>
-      <Page title={tPartners("title")} subtitle={tPartners("subtitle")} titleIcon={Handshake}>
+      <Page title={tPartners("title")} titleIcon={Handshake}>
         {topSlot ? (
           <div className="space-y-5">
             {topSlot}

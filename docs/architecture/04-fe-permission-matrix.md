@@ -236,7 +236,7 @@ Hai màn hình placeholder ("Đang phát triển") khi BE chưa cấp policy `Do
 
 ## Đối Tác & Khách Hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`, `/partners`)
 
-Menu sidebar **Đối Tác & Khách Hàng** gồm 2 mục con: **Tổng Quan** (`/crm`) và **Chi Tiết** (gom 4 tab trên đầu trang: Khách hàng `/crm/customers`, Đối tác `/crm/partners`, Khách hàng tiềm năng `/crm/leads`, Cơ hội & Pipeline `/crm/opportunities`). CRUD Lead / Cơ hội / Đối tác nằm tab **Danh mục** Cấu hình. Menu CRM hiện khi có ≥1 trong 5 quyền list tương ứng.
+Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (`/crm`), **Lead** (`/crm/leads`), **Opty** (`/crm/opportunities`), **Customer** (`/crm/customers`). CRUD Lead/Opty nằm dưới CRM; **Đối tác** CRUD vẫn ở Cấu hình «Danh mục» (`/partners`). Route cũ `/leads`, `/opportunities` redirect sang `/crm/*`. Menu CRM hiện khi có ≥1 quyền list tương ứng.
 
 | Thao tác trên giao diện                                       | API (BFF → BE)                                        | Policy                                                                   | Khi thiếu quyền                                            |
 | ------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
