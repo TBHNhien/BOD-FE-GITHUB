@@ -1,8 +1,12 @@
 import dayjs from "dayjs";
 import { URL_DATE_FORMAT } from "@/shared/utils/date.utils";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import { PROJECT_ARCHITECTURE_LIST, TECH_STACK_PRESETS } from "../constants/project.constants";
-import type { ProjectFormValues } from "../schemas/project.schema";
+import {
+  PROJECT_ARCHITECTURE_LIST,
+  PROJECT_PHASE_STATUS,
+  TECH_STACK_PRESETS,
+} from "../constants/project.constants";
+import type { PhaseFormValues, ProjectFormValues } from "../schemas/project.schema";
 
 const PROJECT_THEMES = [
   "MebiChain Supply Hub",
@@ -42,5 +46,32 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     progressMethod: "MANUAL",
     delayWarningDays: 7,
     notificationEnabled: true,
+  };
+};
+
+const PHASE_NAMES = [
+  "Khảo sát nghiệp vụ",
+  "Thiết kế giải pháp",
+  "Phát triển phân hệ",
+  "Kiểm thử nghiệm thu",
+  "Đào tạo bàn giao",
+] as const;
+
+export const buildPhaseAutofillValues = (sequence: number): PhaseFormValues => {
+  const suffix = uniqueSuffix();
+  const start = dayjs();
+  return {
+    code: `GD-${suffix}`,
+    name: `${getRandomItem(PHASE_NAMES)} ${suffix.slice(0, 2)}`,
+    sequence,
+    status: PROJECT_PHASE_STATUS.PLANNED,
+    progressPercent: 0,
+    description: "Bản ghi mẫu để kiểm tra giai đoạn trên máy local.",
+    notes: "",
+    plannedStartDate: start.format(URL_DATE_FORMAT),
+    plannedEndDate: start.add(randomInt(1, 3), "month").format(URL_DATE_FORMAT),
+    actualStartDate: "",
+    actualEndDate: "",
+    acceptedDate: "",
   };
 };
