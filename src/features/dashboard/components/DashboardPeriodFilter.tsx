@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useState } from "react";
 import { Calendar, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppButton } from "@/shared/components";
+import { AppButton, AppPopover } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import type { DashboardSearchParams } from "../hooks/useDashboardSearchParams";
 import {
@@ -18,7 +18,14 @@ import {
 
 const MIN_SELECTABLE_YEAR = 2000;
 
-const decadeStartOf = (year: number) => Math.floor(year / 10) * 10;
+/** Một trang 12 năm (lưới 3×4 đầy) kết thúc ở năm hiện tại: không bày ô năm tương lai bị khoá. */
+const YEARS_PER_PAGE = 12;
+
+const pageEndFor = (year: number, currentYear: number) => {
+  let end = currentYear;
+  while (year < end - (YEARS_PER_PAGE - 1)) end -= YEARS_PER_PAGE;
+  return end;
+};
 
 interface YearDecadePickerProps {
   selectedYear: number;
@@ -28,11 +35,12 @@ interface YearDecadePickerProps {
 const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => {
   const t = useTranslations("dashboard");
   const currentYear = getBusinessTodayParts().year;
-  const [decadeStart, setDecadeStart] = useState(() => decadeStartOf(selectedYear));
+  const [pageEnd, setPageEnd] = useState(() => pageEndFor(selectedYear, currentYear));
 
-  const years = Array.from({ length: 10 }, (_, index) => decadeStart + index);
-  const canPrevDecade = decadeStart - 10 >= MIN_SELECTABLE_YEAR;
-  const canNextDecade = decadeStart + 10 <= currentYear;
+  const pageStart = Math.max(MIN_SELECTABLE_YEAR, pageEnd - (YEARS_PER_PAGE - 1));
+  const years = Array.from({ length: pageEnd - pageStart + 1 }, (_, index) => pageStart + index);
+  const canPrevPage = pageStart > MIN_SELECTABLE_YEAR;
+  const canNextPage = pageEnd < currentYear;
 
   return (
     <div className="space-y-3">
@@ -42,21 +50,21 @@ const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => 
           variant="ghost"
           size="icon-sm"
           aria-label={t("previousDecade")}
-          disabled={!canPrevDecade}
-          onClick={() => setDecadeStart((prev) => prev - 10)}
+          disabled={!canPrevPage}
+          onClick={() => setPageEnd((prev) => prev - YEARS_PER_PAGE)}
         >
           <ChevronLeft className="size-3.5" />
         </AppButton>
         <span className="text-foreground text-xs font-semibold tabular-nums">
-          {decadeStart} – {decadeStart + 9}
+          {pageStart} – {pageEnd}
         </span>
         <AppButton
           type="button"
           variant="ghost"
           size="icon-sm"
           aria-label={t("nextDecade")}
-          disabled={!canNextDecade}
-          onClick={() => setDecadeStart((prev) => prev + 10)}
+          disabled={!canNextPage}
+          onClick={() => setPageEnd((prev) => Math.min(currentYear, prev + YEARS_PER_PAGE))}
         >
           <ChevronRight className="size-3.5" />
         </AppButton>
@@ -72,6 +80,7 @@ const YearDecadePicker = ({ selectedYear, onSelect }: YearDecadePickerProps) => 
               key={year}
               type="button"
               disabled={disabled}
+              aria-pressed={selected}
               onClick={() => onSelect(year)}
               className={cn(
                 "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-1.5 text-xs font-semibold tabular-nums transition-colors",
@@ -130,30 +139,13 @@ export const DashboardPeriodFilter = ({
   const t = useTranslations("dashboard");
   const [open, setOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(params.year);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const panelId = useId();
   const activeMonth = params.month ?? getBusinessTodayParts().month;
 
-  const toggleOpen = () => {
-    if (!open) setPickerYear(params.year);
-    setOpen(!open);
+  // Popover tự đóng khi bấm ra ngoài / Esc và tự né mép màn hình.
+  const handleOpenChange = (next: boolean) => {
+    if (next) setPickerYear(params.year);
+    setOpen(next);
   };
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
 
   const allModeOptions: Record<DashboardUiPeriod, string> = {
     month: t("periodMonth"),
@@ -240,42 +232,53 @@ export const DashboardPeriodFilter = ({
     );
 
   if (variant === "pill") {
+    // Một viên thuốc gồm: lùi kỳ · mở bảng chọn · tiến kỳ — đổi kỳ liền kề không cần mở bảng.
     return (
-      <div ref={rootRef} className="relative shrink-0">
-        <button
+      <div className="border-input bg-card inline-flex h-10 shrink-0 items-center rounded-full border p-1 shadow-2xs">
+        <AppButton
           type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={toggleOpen}
-          className={cn(
-            "border-input bg-card hover:border-foreground/25 focus-visible:ring-ring/50 inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs shadow-2xs transition-colors outline-none focus-visible:ring-[3px]",
-            open && "border-primary",
-          )}
+          variant="ghost"
+          size="icon-sm"
+          className="rounded-full"
+          aria-label={t("previousPeriod")}
+          onClick={() => onStep(-1)}
         >
-          <Calendar className="text-primary size-4 shrink-0" />
-          {!hideLabel && (
-            <span className="text-muted-foreground font-medium">{t("periodFilterLabel")}:</span>
-          )}
-          <span className="text-foreground font-semibold tabular-nums">{centerLabel}</span>
-          <ChevronDown
-            className={cn(
-              "text-muted-foreground size-4 transition-transform",
-              open && "rotate-180",
-            )}
-          />
-        </button>
+          <ChevronLeft className="size-3.5" />
+        </AppButton>
 
-        {open && (
-          <div
-            id={panelId}
-            role="dialog"
-            aria-label={t("periodPickerTitle")}
-            className="border-border bg-card absolute top-[calc(100%+0.5rem)] left-0 z-50 w-74 rounded-2xl border p-4 shadow-md"
-          >
+        <AppPopover
+          open={open}
+          onOpenChange={handleOpenChange}
+          ariaLabel={t("periodPickerTitle")}
+          className="w-[19rem]"
+          trigger={
+            <button
+              type="button"
+              className={cn(
+                "hover:bg-muted/60 focus-visible:ring-ring/50 inline-flex h-8 items-center gap-2 rounded-full px-2.5 text-xs transition-colors outline-none focus-visible:ring-[3px]",
+                open && "bg-accent text-primary",
+              )}
+            >
+              <Calendar className="text-primary size-4 shrink-0" />
+              {!hideLabel && (
+                <span className="text-muted-foreground font-medium">{t("periodFilterLabel")}:</span>
+              )}
+              <span className="text-foreground font-semibold tabular-nums">{centerLabel}</span>
+              <ChevronDown
+                className={cn(
+                  "text-muted-foreground size-4 transition-transform",
+                  open && "rotate-180",
+                )}
+              />
+            </button>
+          }
+        >
+          {modeOptions.length > 1 && (
             <div
               role="group"
               aria-label={t("periodFilterLabel")}
-              className="border-border bg-card mb-3 inline-flex h-9 items-center rounded-full border p-1"
+              className="border-border bg-muted/40 mb-4 grid h-9 items-center rounded-full border p-1"
+              style={{ gridTemplateColumns: `repeat(${modeOptions.length}, minmax(0, 1fr))` }}
             >
               {modeOptions.map((opt) => {
                 const active = params.period === opt.value;
@@ -286,7 +289,7 @@ export const DashboardPeriodFilter = ({
                     aria-pressed={active}
                     onClick={() => onPeriodChange(opt.value)}
                     className={cn(
-                      "cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-150",
+                      "h-full cursor-pointer rounded-full text-xs font-semibold transition-all duration-150",
                       active
                         ? "bg-primary text-primary-foreground shadow-xs"
                         : "text-muted-foreground hover:text-foreground",
@@ -297,9 +300,21 @@ export const DashboardPeriodFilter = ({
                 );
               })}
             </div>
-            {panelContent}
-          </div>
-        )}
+          )}
+          {panelContent}
+        </AppPopover>
+
+        <AppButton
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="rounded-full"
+          aria-label={t("nextPeriod")}
+          disabled={!canStepNext}
+          onClick={() => onStep(1)}
+        >
+          <ChevronRight className="size-3.5" />
+        </AppButton>
       </div>
     );
   }
@@ -335,7 +350,7 @@ export const DashboardPeriodFilter = ({
         })}
       </div>
 
-      <div ref={rootRef} className="relative flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1">
         <AppButton
           type="button"
           variant="outline"
@@ -346,24 +361,31 @@ export const DashboardPeriodFilter = ({
           <ChevronLeft className="size-3.5" />
         </AppButton>
 
-        <AppButton
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-expanded={open}
-          aria-controls={panelId}
-          className={cn(
-            "min-w-[10.5rem] justify-center gap-2 tabular-nums",
-            open && "border-primary text-primary",
-          )}
-          onClick={toggleOpen}
-          leftIcon={<Calendar className="size-3.5" />}
+        <AppPopover
+          open={open}
+          onOpenChange={handleOpenChange}
+          ariaLabel={t("periodPickerTitle")}
+          className="w-[19rem]"
+          trigger={
+            <AppButton
+              type="button"
+              variant="outline"
+              size="sm"
+              className={cn(
+                "min-w-42 justify-center gap-2 tabular-nums",
+                open && "border-primary text-primary",
+              )}
+              leftIcon={<Calendar className="size-3.5" />}
+            >
+              <span className="text-center">{centerLabel}</span>
+              <ChevronDown
+                className={cn("size-3.5 opacity-70 transition-transform", open && "rotate-180")}
+              />
+            </AppButton>
+          }
         >
-          <span className="text-center">{centerLabel}</span>
-          <ChevronDown
-            className={cn("size-3.5 opacity-70 transition-transform", open && "rotate-180")}
-          />
-        </AppButton>
+          {panelContent}
+        </AppPopover>
 
         <AppButton
           type="button"
@@ -375,17 +397,6 @@ export const DashboardPeriodFilter = ({
         >
           <ChevronRight className="size-3.5" />
         </AppButton>
-
-        {open && (
-          <div
-            id={panelId}
-            role="dialog"
-            aria-label={t("periodPickerTitle")}
-            className="border-border bg-card absolute top-[calc(100%+0.5rem)] right-0 z-50 w-[18.5rem] rounded-2xl border p-4 shadow-md"
-          >
-            {panelContent}
-          </div>
-        )}
       </div>
     </div>
   );
@@ -440,7 +451,7 @@ const QuarterPickerPanel = ({
             aria-expanded={pickingYear}
             aria-label={t("selectYear")}
             className={cn(
-              "min-w-[6.5rem] justify-center gap-1.5 tabular-nums",
+              "min-w-26 justify-center gap-1.5 tabular-nums",
               pickingYear && "border-primary text-primary",
             )}
             onClick={() => setPickingYear((prev) => !prev)}
@@ -620,7 +631,7 @@ const MonthPickerPanel = ({
             aria-expanded={pickingYear}
             aria-label={t("selectYear")}
             className={cn(
-              "min-w-[6.5rem] justify-center gap-1.5 tabular-nums",
+              "min-w-26 justify-center gap-1.5 tabular-nums",
               pickingYear && "border-primary text-primary",
             )}
             onClick={() => setPickingYear((prev) => !prev)}

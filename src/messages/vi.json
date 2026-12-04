@@ -20,13 +20,13 @@
     "exportExcel": "Xuất báo cáo",
     "exportPreparing": "Đang chuẩn bị tệp báo cáo danh mục dự án...",
     "loading": "Đang tải dữ liệu...",
-    "emptyTitle": "Chưa có dữ liệu",
+    "emptyTitle": "Chưa Có Dữ Liệu",
     "emptyDescription": "Không tìm thấy bản ghi phù hợp với điều kiện lọc hiện tại.",
-    "errorTitle": "Không thể tải dữ liệu",
+    "errorTitle": "Không Thể Tải Dữ Liệu",
     "errorDescription": "Đã xảy ra sự cố khi kết nối máy chủ. Vui lòng thử lại sau.",
-    "forbiddenTitle": "Bạn không có quyền truy cập",
+    "forbiddenTitle": "Bạn Không Có Quyền Truy Cập",
     "forbiddenDescription": "Tài khoản của bạn chưa được cấp quyền xem dữ liệu này. Vui lòng liên hệ quản trị viên hệ thống.",
-    "confirmDeleteTitle": "Xác nhận xoá bản ghi",
+    "confirmDeleteTitle": "Xác Nhận Xoá Bản Ghi",
     "confirmDeleteDescription": "Thao tác này không thể hoàn tác. Bạn có chắc chắn muốn tiếp tục?",
     "confirmOk": "Xoá vĩnh viễn",
     "readOnlyBanner": "Chế độ chỉ xem — Tài khoản của bạn chỉ có quyền đọc, không có quyền chỉnh sửa bản ghi này.",
@@ -133,14 +133,14 @@
     "workflows": "Quy trình xử lý hồ sơ"
   },
   "settings": {
-    "title": "Cấu hình hệ thống",
+    "title": "Cấu Hình Hệ Thống",
     "subtitle": "Quản trị phân quyền, tài khoản, danh mục dùng chung và nhật ký hệ thống."
   },
   "audits": {
-    "title": "Nhật ký hệ thống",
+    "title": "Nhật Ký Hệ Thống",
     "subtitle": "Theo dõi thao tác đăng nhập và thay đổi dữ liệu (chỉ xem).",
     "searchPlaceholder": "Tìm theo bảng, trường, giá trị, IP hoặc người thực hiện...",
-    "detailTitle": "Chi tiết thay đổi",
+    "detailTitle": "Chi Tiết Thay Đổi",
     "maskedActor": "Không xác định",
     "maskedValue": "Đã che",
     "categories": {
@@ -196,7 +196,7 @@
     }
   },
   "notifications": {
-    "title": "Thông báo điều hành",
+    "title": "Thông Báo Điều Hành",
     "titleWithUnread": "Thông báo ({count} chưa đọc)",
     "markAllRead": "Đánh dấu đã đọc",
     "tabAll": "Tất cả ({count})",
@@ -204,7 +204,7 @@
     "emptyUnread": "Bạn đã xem hết tất cả thông báo chưa đọc."
   },
   "auth": {
-    "title": "Đăng nhập Mebisoft OS",
+    "title": "Đăng Nhập Mebisoft OS",
     "subtitle": "Hệ điều hành quản trị doanh nghiệp, sản phẩm SaaS và điều phối AI Agent",
     "loginHeading": "Đăng nhập",
     "changePasswordHeading": "Đổi mật khẩu",
@@ -234,7 +234,7 @@
     "periodQuarter": "Quý",
     "periodYear": "Năm",
     "periodFilterLabel": "Kỳ báo cáo",
-    "periodPickerTitle": "Chọn kỳ báo cáo",
+    "periodPickerTitle": "Chọn Kỳ Báo Cáo",
     "monthOption": "Tháng {month}",
     "monthLabel": "Tháng {month} / {year}",
     "quarterOption": "Quý {quarter}",
@@ -257,7 +257,7 @@
     "goPreviousYear": "Năm trước",
     "goCurrentPeriod": "Về kỳ hiện tại",
     "finance": {
-      "title": "Hiệu quả tài chính",
+      "title": "Hiệu Quả Tài Chính",
       "subtitle": "Doanh thu, chi phí và lợi nhuận theo kỳ lọc",
       "revenue": "Doanh thu",
       "cost": "Chi phí",
@@ -266,7 +266,7 @@
       "percentOfRevenue": "{value} doanh thu"
     },
     "margin": {
-      "title": "Biên lợi nhuận",
+      "title": "Biên Lợi Nhuận",
       "subtitle": "Thực tế so với mục tiêu",
       "netMargin": "Net margin",
       "annualTarget": "Mục tiêu năm",
@@ -278,9 +278,9 @@
       "netProfit": "Lợi nhuận ròng"
     },
     "portfolio": {
-      "title": "Danh mục dự án",
+      "title": "Danh Mục Dự Án",
       "subtitle": "Dự án khởi chạy trong kỳ (theo ngày bắt đầu)",
-      "emptyTitle": "Không có dự án khởi chạy",
+      "emptyTitle": "Không Có Dự Án Khởi Chạy",
       "emptyDescription": "Không có dự án nào có ngày bắt đầu nằm trong kỳ đã chọn.",
       "viewAll": "Xem tất cả {count} dự án",
       "colProject": "DỰ ÁN / LĨNH VỰC",
@@ -292,7 +292,7 @@
       "risksPending": "Rủi ro cần xử lý"
     },
     "productPerf": {
-      "title": "Hiệu quả sản phẩm",
+      "title": "Hiệu Quả Sản Phẩm",
       "subtitle": "ARR và tăng trưởng khách hàng",
       "customersCount": "{count} khách hàng"
     },
@@ -309,19 +309,19 @@
       "comingSoonDescription": "Phân hệ điều phối AI Agent đang được phát triển và sẽ sớm ra mắt."
     },
     "topPartners": {
-      "title": "Đối tác nổi bật",
+      "title": "Đối Tác Nổi Bật",
       "subtitle": "{count} đối tác trong hệ sinh thái",
       "manage": "Quản lý",
       "projectsCount": "{count} dự án",
-      "coverageTitle": "Độ phủ hệ sinh thái",
+      "coverageTitle": "Độ Phủ Hệ Sinh Thái",
       "coverageIndustries": "{current} / {total} ngành mục tiêu",
       "coverageGrowth": "+2 ngành mới so với đầu năm"
     }
   },
   "projects": {
-    "title": "Quản lý Dự án",
+    "title": "Quản Lý Dự Án",
     "subtitle": "Chuẩn hoá tài sản dự án trọng điểm làm tiền đề nhân rộng sản phẩm SaaS",
-    "createTitle": "Khởi tạo Dự án mới",
+    "createTitle": "Khởi Tạo Dự Án Mới",
     "createButton": "Tạo dự án",
     "createdSuccess": "Khởi tạo dự án thành công!",
     "updatedSuccess": "Cập nhật thông tin dự án thành công!",
@@ -357,9 +357,9 @@
       "previewCostUsed": "Đã chi",
       "costPerManMonth": "≈ {value} triệu / man-month",
       "effortNote": "{headcount} nhân sự, {manMonths} man-month",
-      "emptyTitle": "Chưa có dữ liệu tài chính",
+      "emptyTitle": "Chưa Có Dữ Liệu Tài Chính",
       "emptyDescription": "Tài chính dự án được tổng hợp từ bản chụp theo giai đoạn.",
-      "historyTitle": "Lịch sử bản chụp",
+      "historyTitle": "Lịch Sử Bản Chụp",
       "currencyNote": "Đơn vị tỷ đồng",
       "actual": "Chi phí thực tế lũy kế",
       "estimatedRemainingCost": "Chi phí ước tính còn lại",
@@ -369,7 +369,7 @@
       "breakEven": "0 đ · Hòa vốn",
       "notes": "Ghi chú",
       "save": "Ghi nhận bản chụp",
-      "saveTitle": "Cập nhật tài chính",
+      "saveTitle": "Cập Nhật Tài Chính",
       "saveDescription": "Mỗi lần lưu tạo một bản chụp mới. Bản cũ được giữ nguyên.",
       "contractRevenue": "Doanh thu hợp đồng",
       "actualShort": "Thực chi lũy kế",
@@ -396,10 +396,10 @@
       "goToPhases": "Mở tab Giai đoạn"
     },
     "contract": {
-      "emptyTitle": "Chưa có hợp đồng",
+      "emptyTitle": "Chưa Có Hợp Đồng",
       "emptyDescription": "Mỗi dự án có tối đa một hợp đồng chính. Thêm hợp đồng trước khi ghi tài chính giai đoạn.",
       "add": "Thêm hợp đồng",
-      "formTitle": "Hợp đồng chính",
+      "formTitle": "Hợp Đồng Chính",
       "save": "Lưu hợp đồng",
       "taxHint": "Để trống nếu chưa xác định. Nhập 0 nếu thuế bằng 0.",
       "totalHint": "Tổng gồm thuế (chỉ đọc)",
@@ -429,14 +429,14 @@
       "TERMINATED": "Đã chấm dứt"
     },
     "phases": {
-      "listTitle": "Giai đoạn dự án",
-      "emptyTitle": "Chưa có giai đoạn",
+      "listTitle": "Giai Đoạn Dự Án",
+      "emptyTitle": "Chưa Có Giai Đoạn",
       "emptyDescription": "Thêm các giai đoạn theo thứ tự thực hiện trước khi ghi tài chính.",
       "add": "Thêm giai đoạn",
       "edit": "Sửa",
       "delete": "Xoá",
-      "createTitle": "Thêm giai đoạn",
-      "editTitle": "Sửa giai đoạn",
+      "createTitle": "Thêm Giai Đoạn",
+      "editTitle": "Sửa Giai Đoạn",
       "createdSuccess": "Đã thêm giai đoạn dự án.",
       "updatedSuccess": "Đã cập nhật giai đoạn dự án.",
       "deletedSuccess": "Đã xoá giai đoạn dự án.",
@@ -468,8 +468,8 @@
       "CANCELLED": "Đã hủy"
     },
     "phaseFinance": {
-      "title": "Ghi tài chính giai đoạn",
-      "adjustTitle": "Điều chỉnh phân bổ giai đoạn đã hủy",
+      "title": "Ghi Tài Chính Giai Đoạn",
+      "adjustTitle": "Điều Chỉnh Phân Bổ Giai Đoạn Đã Hủy",
       "record": "Ghi tài chính",
       "adjust": "Điều chỉnh phân bổ",
       "save": "Ghi nhận bản chụp",
@@ -576,16 +576,16 @@
       "ai_agent_platform": "Nền tảng AI Agent"
     },
     "sections": {
-      "generalTitle": "Thông tin chung",
+      "generalTitle": "Thông Tin Chung",
       "generalDescription": "Định danh, lĩnh vực triển khai và tình trạng vận hành.",
-      "profileTitle": "Thông tin dự án",
+      "profileTitle": "Thông Tin Dự Án",
       "profileDescription": "Kỹ thuật, mục tiêu – công dụng và nguồn lực man-month.",
-      "groupTech": "Kỹ thuật",
-      "groupGoal": "Mục tiêu & công dụng",
-      "groupPeople": "Nguồn lực",
-      "financeTitle": "Tài chính dự án",
+      "groupTech": "Kỹ Thuật",
+      "groupGoal": "Mục Tiêu & Công Dụng",
+      "groupPeople": "Nguồn Lực",
+      "financeTitle": "Tài Chính Dự Án",
       "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
-      "planTitle": "Lịch trình và cấu hình",
+      "planTitle": "Lịch Trình Và Cấu Hình",
       "planDescription": "Ngày nghiệm thu, phương thức cập nhật tiến độ và cảnh báo trễ.",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
@@ -638,22 +638,22 @@
       "blockers": "Vướng mắc",
       "empty": "Chưa có báo cáo tiến độ.",
       "save": "Ghi nhận tiến độ",
-      "saveTitle": "Báo cáo tiến độ",
+      "saveTitle": "Báo Cáo Tiến Độ",
       "saveDescription": "Báo cáo cập nhật phần trăm và trạng thái tiến độ, không đổi vòng đời dự án.",
-      "historyTitle": "Lịch sử tiến độ",
+      "historyTitle": "Lịch Sử Tiến Độ",
       "unknownAuthor": "Không có thông tin"
     },
     "progressMethod": {
       "MANUAL": "Nhập tay"
     },
     "links": {
-      "products": "Sản phẩm liên kết",
+      "products": "Sản Phẩm Liên Kết",
       "saveLinks": "Lưu liên kết",
       "relation": "Vai trò trong dự án",
       "removeLink": "Gỡ {name} khỏi dự án",
       "unsavedHint": "Thay đổi chỉ được lưu khi bấm Lưu liên kết.",
       "savedProducts": "Đã lưu sản phẩm liên kết.",
-      "addProductTitle": "Thêm sản phẩm",
+      "addProductTitle": "Thêm Sản Phẩm",
       "searchProductPlaceholder": "Tìm theo mã hoặc tên sản phẩm...",
       "noProductFound": "Không tìm thấy sản phẩm phù hợp.",
       "noProductPermission": "Tài khoản chưa có quyền xem danh mục sản phẩm (Product.ReadAll) nên không thể thêm mới. Bạn vẫn có thể đổi vai trò hoặc gỡ các liên kết hiện có.",
@@ -701,7 +701,7 @@
         "missingSignedCopyHint": "Chưa đính kèm được bản ký? Nêu lý do để hệ thống ghi nhận chứng từ đang thiếu bản ký."
       },
       "files": {
-        "title": "Tệp đính kèm",
+        "title": "Tệp Đính Kèm",
         "empty": "Chưa có tệp đính kèm.",
         "pick": "Chọn tệp",
         "selected": "Đã chọn {count} tệp",
@@ -746,11 +746,11 @@
       "signPreview": {
         "loading": "Đang kiểm tra tác động…",
         "noPermission": "Bạn không có quyền ký / xác nhận chứng từ này.",
-        "blockersTitle": "Không thể ký",
-        "blockedTitle": "Chưa thể ký",
+        "blockersTitle": "Không Thể Ký",
+        "blockedTitle": "Chưa Thể Ký",
         "blockedNoReason": "Hệ thống chưa cho phép ký chứng từ này.",
-        "warningsTitle": "Cần lưu ý",
-        "impactTitle": "Tác động sau khi ký (trước → sau)",
+        "warningsTitle": "Cần Lưu Ý",
+        "impactTitle": "Tác Động Sau Khi Ký (Trước → Sau)",
         "contractValue": "Giá trị hợp đồng",
         "acceptedAmount": "Giá trị nghiệm thu được công nhận",
         "arrow": "chuyển thành",
@@ -760,21 +760,21 @@
       },
       "contractCorrection": {
         "button": "Sửa sai hợp đồng",
-        "title": "Sửa sai hợp đồng đã ký",
+        "title": "Sửa Sai Hợp Đồng Đã Ký",
         "reason": "Lý do sửa sai",
         "noChanges": "Chưa có trường nào thay đổi — chỉ chỉnh các trường cần sửa.",
         "changedCount": "Sẽ gửi {count} trường thay đổi.",
         "baselineContractValue": "Giá trị gốc (chưa thuế)",
         "ourSignerName": "Người ký bên mình",
-        "ourSignerTitle": "Chức danh bên mình",
+        "ourSignerTitle": "Chức Danh Bên Mình",
         "customerSignerName": "Người ký bên khách hàng",
-        "customerSignerTitle": "Chức danh bên khách hàng",
+        "customerSignerTitle": "Chức Danh Bên Khách Hàng",
         "submit": "Lưu sửa sai",
         "success": "Đã ghi nhận sửa sai hợp đồng."
       },
       "contractSign": {
         "button": "Ghi nhận ký",
-        "title": "Ghi nhận ký hợp đồng",
+        "title": "Ghi Nhận Ký Hợp Đồng",
         "success": "Đã ghi nhận ký hợp đồng.",
         "saveFirst": "Lưu các thay đổi của hợp đồng trước khi ghi nhận ký."
       },
@@ -785,7 +785,7 @@
       },
       "phaseAccept": {
         "button": "Nghiệm thu hoàn tất",
-        "title": "Nghiệm thu hoàn tất giai đoạn",
+        "title": "Nghiệm Thu Hoàn Tất Giai Đoạn",
         "pick": "Chọn biên bản nghiệm thu đã ký có đánh dấu hoàn tất phạm vi giai đoạn này.",
         "empty": "Chưa có biên bản nghiệm thu đã ký nào hoàn tất phạm vi giai đoạn này.",
         "amount": "Giá trị nghiệm thu",
@@ -794,14 +794,14 @@
       },
       "phaseReopen": {
         "button": "Mở lại nghiệm thu",
-        "title": "Mở lại nghiệm thu giai đoạn",
+        "title": "Mở Lại Nghiệm Thu Giai Đoạn",
         "reason": "Lý do mở lại",
         "submit": "Mở lại nghiệm thu",
         "success": "Đã mở lại nghiệm thu giai đoạn."
       }
     },
     "overview": {
-      "title": "Tổng quan hồ sơ dự án",
+      "title": "Tổng Quan Hồ Sơ Dự Án",
       "allocationComplete": "Phân bổ đủ dòng",
       "metrics": {
         "contractValue": "HĐ hiện hành (chưa thuế)",
@@ -822,7 +822,7 @@
       }
     },
     "allocations": {
-      "title": "Phân bổ giá trị theo giai đoạn",
+      "title": "Phân Bổ Giá Trị Theo Giai Đoạn",
       "save": "Lưu phân bổ",
       "saved": "Đã lưu phân bổ giá trị theo giai đoạn.",
       "contractValue": "Giá trị hợp đồng",
@@ -838,17 +838,17 @@
       }
     },
     "addenda": {
-      "listTitle": "Phụ lục hợp đồng",
-      "emptyTitle": "Chưa có phụ lục",
+      "listTitle": "Phụ Lục Hợp Đồng",
+      "emptyTitle": "Chưa Có Phụ Lục",
       "emptyDescription": "Dùng phụ lục để thay đổi giá trị hoặc điều khoản của hợp đồng đã ký.",
       "add": "Thêm phụ lục",
-      "createTitle": "Thêm phụ lục",
-      "editTitle": "Sửa phụ lục",
-      "viewTitle": "Chi tiết phụ lục",
+      "createTitle": "Thêm Phụ Lục",
+      "editTitle": "Sửa Phụ Lục",
+      "viewTitle": "Chi Tiết Phụ Lục",
       "createdSuccess": "Đã tạo phụ lục (bản nháp).",
       "updatedSuccess": "Đã cập nhật phụ lục.",
       "sign": "Ghi nhận ký",
-      "signTitle": "Ghi nhận ký phụ lục",
+      "signTitle": "Ghi Nhận Ký Phụ Lục",
       "signedSuccess": "Đã ghi nhận ký phụ lục.",
       "valueDelta": "Giá trị điều chỉnh",
       "signedDate": "Ngày ký",
@@ -869,8 +869,8 @@
       }
     },
     "sows": {
-      "listTitle": "Phạm vi công việc (SOW)",
-      "emptyTitle": "Chưa có SOW",
+      "listTitle": "Phạm Vi Công Việc (SOW)",
+      "emptyTitle": "Chưa Có SOW",
       "emptyDescription": "Lập SOW để chốt phạm vi và sản phẩm bàn giao của dự án hoặc từng giai đoạn.",
       "add": "Thêm SOW",
       "createTitle": "Thêm SOW",
@@ -881,17 +881,17 @@
       "noConfirmedYet": "Chưa có bản xác nhận",
       "plannedStartDate": "Bắt đầu dự kiến",
       "confirm": "Xác nhận phiên bản v{number}",
-      "confirmTitle": "Xác nhận phiên bản SOW",
+      "confirmTitle": "Xác Nhận Phiên Bản SOW",
       "confirmedSuccess": "Đã xác nhận phiên bản SOW.",
       "scope": "Phạm vi áp dụng",
       "wholeProject": "Toàn dự án",
       "versionsButton": "Phiên bản & tệp",
-      "versionsTitle": "Phiên bản SOW",
+      "versionsTitle": "Phiên Bản SOW",
       "versionsEmpty": "SOW chưa có phiên bản nào.",
       "addVersion": "Thêm phiên bản",
       "editVersion": "Sửa",
-      "createVersionTitle": "Thêm phiên bản SOW",
-      "editVersionTitle": "Sửa phiên bản v{number}",
+      "createVersionTitle": "Thêm Phiên Bản SOW",
+      "editVersionTitle": "Sửa Phiên Bản v{number}",
       "versionCreatedSuccess": "Đã tạo phiên bản SOW (bản nháp).",
       "versionUpdatedSuccess": "Đã cập nhật phiên bản SOW.",
       "effectiveDate": "Ngày hiệu lực",
@@ -917,22 +917,22 @@
       }
     },
     "acceptances": {
-      "listTitle": "Biên bản nghiệm thu",
-      "emptyTitle": "Chưa có biên bản nghiệm thu",
+      "listTitle": "Biên Bản Nghiệm Thu",
+      "emptyTitle": "Chưa Có Biên Bản Nghiệm Thu",
       "emptyDescription": "Lập biên bản nghiệm thu theo từng giai đoạn, sau đó ghi nhận ký để tính vào giá trị đã nghiệm thu.",
       "add": "Thêm biên bản",
-      "createTitle": "Thêm biên bản nghiệm thu",
-      "editTitle": "Sửa biên bản nghiệm thu",
-      "viewTitle": "Chi tiết biên bản nghiệm thu",
+      "createTitle": "Thêm Biên Bản Nghiệm Thu",
+      "editTitle": "Sửa Biên Bản Nghiệm Thu",
+      "viewTitle": "Chi Tiết Biên Bản Nghiệm Thu",
       "createdSuccess": "Đã tạo biên bản nghiệm thu (bản nháp).",
       "updatedSuccess": "Đã cập nhật biên bản nghiệm thu.",
       "sign": "Ghi nhận ký",
-      "signTitle": "Ghi nhận ký biên bản nghiệm thu",
+      "signTitle": "Ghi Nhận Ký Biên Bản Nghiệm Thu",
       "signedSuccess": "Đã ghi nhận ký biên bản nghiệm thu.",
       "acceptedValueThisTime": "Giá trị nghiệm thu lần này",
       "acceptanceDate": "Ngày nghiệm thu",
       "phases": "Giai đoạn",
-      "linesTitle": "Giai đoạn nghiệm thu",
+      "linesTitle": "Giai Đoạn Nghiệm Thu",
       "addLine": "Thêm giai đoạn",
       "removeLine": "Bỏ giai đoạn",
       "lockedHint": "Chỉ biên bản ở trạng thái nháp mới sửa được.",
@@ -961,9 +961,9 @@
     }
   },
   "products": {
-    "title": "Danh mục Sản phẩm SaaS",
+    "title": "Danh Mục Sản Phẩm SaaS",
     "subtitle": "Quản trị danh mục sản phẩm phần mềm, mô hình định giá, người phụ trách và bản chạy thử",
-    "createTitle": "Khởi tạo Sản phẩm mới",
+    "createTitle": "Khởi Tạo Sản Phẩm Mới",
     "createButton": "Tạo sản phẩm",
     "detailSubtitle": "Mã định danh {code}",
     "createdSuccess": "Khởi tạo sản phẩm thành công!",
@@ -1011,9 +1011,9 @@
       "Enterprise": "Hợp đồng doanh nghiệp (Enterprise)"
     },
     "sections": {
-      "generalTitle": "Thông tin định danh & phân loại",
+      "generalTitle": "Thông Tin Định Danh & Phân Loại",
       "generalDescription": "Mã sản phẩm duy nhất, tên thương mại, trạng thái, mô hình định giá và người phụ trách.",
-      "detailsTitle": "Mô tả & Liên kết bản chạy thử",
+      "detailsTitle": "Mô Tả & Liên Kết Bản Chạy Thử",
       "detailsDescription": "Tóm tắt giá trị cốt lõi của sản phẩm và đường dẫn truy cập môi trường Demo."
     },
     "hints": {
@@ -1063,7 +1063,7 @@
           "tokens": "Token AI",
           "cost": "Chi phí AI"
         },
-        "emptyTitle": "Chưa có sản phẩm phù hợp",
+        "emptyTitle": "Chưa Có Sản Phẩm Phù Hợp",
         "emptyDescription": "Thay đổi bộ lọc hiện tại hoặc khởi tạo sản phẩm mới.",
         "partnersCount": "{count} đối tác",
         "modelsCount": "{active}/{total} AI model",
@@ -1098,20 +1098,20 @@
       "preview": {
         "description": "Tóm tắt trong {period}",
         "openDetail": "Mở chi tiết sản phẩm",
-        "trendTitle": "Tiêu thụ AI theo tháng",
+        "trendTitle": "Tiêu Thụ AI Theo Tháng",
         "trendSubtitle": "Token của sản phẩm trong từng tháng của kỳ đã chọn",
         "trendEmpty": "Chưa có lượt gọi AI trong kỳ này.",
         "barTokens": "Token: {value}",
         "industries": "Lĩnh vực"
       },
       "trend": {
-        "title": "Xu hướng tiêu thụ AI theo Sản phẩm",
+        "title": "Xu Hướng Tiêu Thụ AI Theo Sản Phẩm",
         "subtitle": "Tổng hợp theo từng mốc thời gian trong kỳ đã chọn",
         "metrics": {
           "tokens": "Token",
           "costUsd": "Chi phí (USD)"
         },
-        "emptyTitle": "Chưa có phát sinh tiêu thụ AI trong kỳ",
+        "emptyTitle": "Chưa Có Phát Sinh Tiêu Thụ AI Trong Kỳ",
         "emptyDescription": "Vào Tab AI của từng sản phẩm để nhập số liệu tiêu thụ.",
         "tooltipRequests": "{count} lượt gọi",
         "tooltipTokens": "Token: {value}",
@@ -1119,13 +1119,13 @@
       },
       "breakdowns": {
         "empty": "Chưa có dữ liệu trong kỳ này.",
-        "industryTitle": "Cơ cấu theo Lĩnh vực",
+        "industryTitle": "Cơ Cấu Theo Lĩnh Vực",
         "industrySubtitle": "Số sản phẩm, doanh thu dự án và tiêu thụ AI",
         "industryCount": "{count} SP ({ai} có AI)",
         "modelTitle": "Hãng & Model AI",
         "modelSubtitle": "Tỷ trọng token và chi phí theo từng model",
         "modelUnit": "model",
-        "tasksTitle": "Top Tác vụ AI",
+        "tasksTitle": "Top Tác Vụ AI",
         "tasksSubtitle": "Các tác vụ tiêu tốn nhiều token nhất trong kỳ",
         "taskCalls": "{count} lượt gọi",
         "taskErrors": "{count} lỗi"
@@ -1151,14 +1151,14 @@
         "avgPer1k": "TB {value} / 1.000 lượt"
       },
       "analytics": {
-        "title": "Phân tích AI",
+        "title": "Phân Tích AI",
         "subtitle": "Số liệu trong {period}, theo kỳ và AI model đang lọc",
         "empty": {
-          "title": "Chưa có dữ liệu AI trong kỳ",
+          "title": "Chưa Có Dữ Liệu AI Trong Kỳ",
           "description": "Ghi nhận số liệu tiêu thụ hoặc đổi kỳ lọc để xem phân tích."
         },
         "trend": {
-          "title": "Chi phí & lượt gọi theo thời gian",
+          "title": "Chi Phí & Lượt Gọi Theo Thời Gian",
           "subtitle": "Chi phí tách theo Input, Cached input và Output",
           "modes": {
             "cost": "Chi phí",
@@ -1168,7 +1168,7 @@
           "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
         },
         "tasks": {
-          "title": "Chi phí theo tác vụ",
+          "title": "Chi Phí Theo Tác Vụ",
           "subtitle": "Các tác vụ tiêu tốn nhiều ngân sách AI nhất",
           "empty": "Chưa có tác vụ trong kỳ",
           "requests": "{count} lượt gọi · {errors} lỗi",
@@ -1176,7 +1176,7 @@
           "share": "{value}% chi phí"
         },
         "tiers": {
-          "title": "Cơ cấu Input · Cached · Output",
+          "title": "Cơ Cấu Input · Cached · Output",
           "subtitle": "So sánh tỷ trọng token với tỷ trọng chi phí của từng nhóm",
           "empty": "Chưa có dữ liệu token trong kỳ",
           "INPUT": "Input",
@@ -1187,7 +1187,7 @@
           "costShare": "Tỷ trọng chi phí"
         },
         "models": {
-          "title": "Chi phí theo AI model",
+          "title": "Chi Phí Theo AI Model",
           "subtitle": "Chi phí 3 chiều của từng model",
           "empty": "Chưa có AI model trong kỳ",
           "meta": "{requests} lượt gọi · Cache hit {cacheHit} · Tiết kiệm {savings}",
@@ -1200,7 +1200,7 @@
         "DEPRECATED": "Ngừng hỗ trợ"
       },
       "models": {
-        "title": "AI model đã gắn",
+        "title": "AI Model Đã Gắn",
         "description": "Cấu hình AI sử dụng cho sản phẩm và đơn giá tham chiếu trên 1 triệu token.",
         "add": "Thêm AI",
         "empty": "Sản phẩm chưa gắn AI model nào.",
@@ -1212,7 +1212,7 @@
         "deletedSuccess": "Đã gỡ AI model khỏi sản phẩm."
       },
       "usage": {
-        "title": "Nhật ký tiêu thụ",
+        "title": "Nhật Ký Tiêu Thụ",
         "description": "Số liệu theo ngày và tác vụ. Để trống chi phí để hệ thống tự ước tính theo đơn giá model.",
         "add": "Nhập số liệu",
         "empty": "Chưa có dữ liệu tiêu thụ trong bộ lọc này.",
@@ -1235,12 +1235,12 @@
         "from": "Từ ngày",
         "to": "Đến ngày",
         "search": "Tìm tác vụ, model, ghi chú...",
-        "title": "Bộ lọc tiêu thụ AI",
+        "title": "Bộ Lọc Tiêu Thụ AI",
         "description": "Áp dụng cho KPI, danh sách model và nhật ký tiêu thụ"
       },
       "modelForm": {
-        "createTitle": "Thêm AI model",
-        "editTitle": "Sửa AI model",
+        "createTitle": "Thêm AI Model",
+        "editTitle": "Sửa AI Model",
         "createDescription": "Khai báo AI được sử dụng trong sản phẩm này.",
         "editDescription": "Cập nhật cấu hình và đơn giá tham chiếu.",
         "fields": {
@@ -1265,8 +1265,8 @@
         }
       },
       "usageForm": {
-        "createTitle": "Nhập số liệu tiêu thụ",
-        "editTitle": "Sửa số liệu tiêu thụ",
+        "createTitle": "Nhập Số Liệu Tiêu Thụ",
+        "editTitle": "Sửa Số Liệu Tiêu Thụ",
         "createDescription": "Mỗi dòng là 1 AI model trong 1 ngày và 1 tác vụ.",
         "editDescription": "Cập nhật số liệu đã ghi nhận.",
         "fields": {
@@ -1350,30 +1350,30 @@
     "overview": {
       "setBudget": "Thiết lập ngân sách",
       "dailyChart": {
-        "title": "Chi phí AI theo ngày",
+        "title": "Chi Phí AI Theo Ngày",
         "weekday": "Ngày làm việc",
         "weekend": "Cuối tuần",
         "dailyBudget": "Ngân sách/ngày {value}"
       },
       "monthBudget": {
-        "title": "Ngân sách AI tháng này",
+        "title": "Ngân Sách AI Tháng Này",
         "subtitle": "Tổng ngân sách của các sản phẩm trong phạm vi lọc",
         "forecast": "Dự báo cuối tháng:",
         "forecastOver": "vượt {value}",
         "noBudget": "Chưa đặt ngân sách cho sản phẩm trong phạm vi lọc."
       },
       "ranking": {
-        "title": "Chi phí AI theo sản phẩm",
+        "title": "Chi Phí AI Theo Sản Phẩm",
         "subtitle": "Bấm vào sản phẩm để xem chi tiết theo model và khách hàng"
       },
       "alerts": {
-        "title": "Cảnh báo gần đây",
+        "title": "Cảnh Báo Gần Đây",
         "subtitle": "Ngân sách sản phẩm và hạn mức gói license",
         "viewAll": "Xem tất cả"
       }
     },
     "stageBreakdown": {
-      "title": "Chi phí theo giai đoạn khách hàng",
+      "title": "Chi Phí Theo Giai Đoạn Khách Hàng",
       "nonRevenueNote": "Demo + Trial: {value} — chi phí AI chưa tạo doanh thu."
     },
     "alerts": {
@@ -1434,11 +1434,11 @@
         "budgetHint": "{used} / {budget} · dự báo {forecast}"
       },
       "models": {
-        "title": "Chi phí theo nhà cung cấp/model",
+        "title": "Chi Phí Theo Nhà Cung Cấp/Model",
         "subtitle": "Phân bổ chi phí của sản phẩm theo model AI đang gọi"
       },
       "tenants": {
-        "title": "Chi phí AI theo khách hàng (tenant)",
+        "title": "Chi Phí AI Theo Khách Hàng (Tenant)",
         "subtitle": "So sánh với hạn mức AI của gói license khách hàng đang dùng"
       },
       "tenantColumns": {
@@ -1471,7 +1471,7 @@
       }
     },
     "budgets": {
-      "productTitle": "Ngân sách AI theo sản phẩm · Tháng {month}",
+      "productTitle": "Ngân Sách AI Theo Sản Phẩm · Tháng {month}",
       "forecastNote": "Dự báo cuối tháng = chi phí hiện tại ÷ {elapsed} ngày đã qua × {total} ngày của tháng.",
       "edit": "Sửa",
       "setBudget": "Đặt ngân sách",
@@ -1484,7 +1484,7 @@
         "status": "Trạng thái",
         "overBudgetAction": "Khi vượt ngân sách"
       },
-      "planTitle": "Hạn mức AI theo gói license",
+      "planTitle": "Hạn Mức AI Theo Gói License",
       "planSubtitle": "Áp dụng cho từng khách hàng (tenant); khách hàng vượt hạn mức xem trong chi tiết sản phẩm.",
       "planColumns": {
         "plan": "Gói",
@@ -1496,10 +1496,10 @@
       "quotaPerMonth": "{value} / tenant / tháng",
       "quotaPerTrial": "{value} / tenant / kỳ dùng thử",
       "overQuotaTenants": "{count} tenant",
-      "historyTitle": "Lịch sử cảnh báo",
+      "historyTitle": "Lịch Sử Cảnh Báo",
       "historySubtitle": "Tháng {month}",
       "rules": {
-        "title": "Quy tắc cảnh báo",
+        "title": "Quy Tắc Cảnh Báo",
         "subtitle": "Gửi qua chuông thông báo và email",
         "savedSuccess": "Đã lưu quy tắc cảnh báo.",
         "enabled": "Đang bật",
@@ -1508,28 +1508,28 @@
     },
     "alertRules": {
       "budget80Percent": {
-        "title": "Cảnh báo khi đạt 80% ngân sách",
+        "title": "Cảnh Báo Khi Đạt 80% Ngân Sách",
         "description": "Gửi thông báo cho Product Owner của sản phẩm."
       },
       "budget100Percent": {
-        "title": "Cảnh báo khi vượt 100% ngân sách",
+        "title": "Cảnh Báo Khi Vượt 100% Ngân Sách",
         "description": "Gửi BOD và Product Owner; áp dụng hành động khi vượt của từng sản phẩm."
       },
       "forecastOverBudget": {
-        "title": "Cảnh báo sớm theo dự báo",
+        "title": "Cảnh Báo Sớm Theo Dự Báo",
         "description": "Khi dự báo chi phí cuối tháng vượt 110% ngân sách."
       },
       "tenantOverQuota": {
-        "title": "Khách hàng vượt hạn mức gói license",
+        "title": "Khách Hàng Vượt Hạn Mức Gói License",
         "description": "Thông báo cho Account Manager phụ trách khách hàng."
       },
       "errorRateSpike": {
-        "title": "Tỷ lệ lỗi request trên 3% trong 1 giờ",
+        "title": "Tỷ Lệ Lỗi Request Trên 3% Trong 1 Giờ",
         "description": "Báo đội kỹ thuật kiểm tra nhà cung cấp/model."
       }
     },
     "budgetForm": {
-      "title": "Ngân sách AI tháng",
+      "title": "Ngân Sách AI Tháng",
       "savedSuccess": "Đã lưu ngân sách AI.",
       "currentUsage": "Tháng này đã dùng {used}, dự báo cuối tháng {forecast}.",
       "monthlyBudget": "Ngân sách tháng",
@@ -1539,7 +1539,7 @@
     }
   },
   "aiAgents": {
-    "title": "Điều phối AI Agent (MebiOS)",
+    "title": "Điều Phối AI Agent (MebiOS)",
     "subtitle": "Quản trị định nghĩa Agent, kỹ năng, tri thức và giao thức phối hợp liên doanh nghiệp",
     "protocolPlaceholder": "Giao thức MebiOS",
     "protocolOrgToOrg": "Org-to-Org (Liên doanh nghiệp)",
@@ -1556,9 +1556,9 @@
     "aiCost": "Model {model} · {cost}/tháng"
   },
   "partners": {
-    "title": "Hệ sinh thái Đối tác",
+    "title": "Hệ Sinh Thái Đối Tác",
     "subtitle": "Danh mục khách hàng, đối tác triển khai và nhà cung cấp gắn với các dự án",
-    "createTitle": "Thêm đối tác mới",
+    "createTitle": "Thêm Đối Tác Mới",
     "createButton": "Thêm đối tác",
     "detailSubtitle": "Mã đối tác {code}",
     "createdSuccess": "Đã thêm đối tác.",
@@ -1607,9 +1607,9 @@
       "INACTIVE": "Ngừng hợp tác"
     },
     "sections": {
-      "generalTitle": "Thông tin đối tác",
+      "generalTitle": "Thông Tin Đối Tác",
       "generalDescription": "Mã định danh, tên, loại đối tác và trạng thái hợp tác.",
-      "contactTitle": "Liên hệ & ghi chú",
+      "contactTitle": "Liên Hệ & Ghi Chú",
       "contactDescription": "Đầu mối liên hệ và những điều cần lưu ý khi làm việc với đối tác."
     },
     "hints": {
@@ -1631,14 +1631,14 @@
       "SUPPLIER": "Nhà cung cấp"
     },
     "links": {
-      "title": "Đối tác liên kết",
+      "title": "Đối Tác Liên Kết",
       "saved": "Đã cập nhật đối tác liên kết.",
       "saveLinks": "Lưu liên kết",
       "relation": "Vai trò",
       "notes": "Ghi chú",
       "notesPlaceholder": "VD: Đối tác chính, phụ trách triển khai giai đoạn 1",
       "removeLink": "Gỡ {name}",
-      "addPartnerTitle": "Thêm đối tác",
+      "addPartnerTitle": "Thêm Đối Tác",
       "searchPartnerPlaceholder": "Tìm đối tác theo mã hoặc tên...",
       "noPartnerFound": "Không tìm thấy đối tác phù hợp.",
       "noPartnerPermission": "Tài khoản chưa có quyền xem danh mục đối tác nên chưa thể thêm đối tác mới. Bạn vẫn có thể sửa vai trò, ghi chú hoặc gỡ liên kết hiện có.",
@@ -1657,19 +1657,19 @@
       "none": "Chưa tham gia",
       "products": "{count} sản phẩm",
       "projects": "{count} dự án",
-      "productsTitle": "Sản phẩm sử dụng",
-      "projectsTitle": "Dự án tham gia",
+      "productsTitle": "Sản Phẩm Sử Dụng",
+      "projectsTitle": "Dự Án Tham Gia",
       "noProducts": "Chưa gắn với sản phẩm nào.",
       "noProjects": "Chưa gắn với dự án nào."
     }
   },
   "industries": {
-    "title": "Lĩnh vực triển khai",
+    "title": "Lĩnh Vực Triển Khai",
     "subtitle": "Danh mục lĩnh vực dùng chung cho dự án và sản phẩm.",
     "createButton": "Thêm lĩnh vực",
-    "createTitle": "Thêm lĩnh vực",
+    "createTitle": "Thêm Lĩnh Vực",
     "createDescription": "Lĩnh vực mới dùng được ngay cho dự án và sản phẩm.",
-    "editTitle": "Chỉnh sửa lĩnh vực",
+    "editTitle": "Chỉnh Sửa Lĩnh Vực",
     "searchPlaceholder": "Tìm theo mã hoặc tên lĩnh vực...",
     "createdSuccess": "Đã thêm lĩnh vực.",
     "updatedSuccess": "Đã cập nhật lĩnh vực.",
@@ -1715,11 +1715,11 @@
     }
   },
   "roles": {
-    "title": "Phân quyền",
+    "title": "Phân Quyền",
     "subtitle": "Quản trị vai trò hệ thống và gắn quyền theo từng module.",
     "createButton": "Tạo vai trò",
-    "createTitle": "Tạo vai trò mới",
-    "editTitle": "Chỉnh sửa vai trò",
+    "createTitle": "Tạo Vai Trò Mới",
+    "editTitle": "Chỉnh Sửa Vai Trò",
     "detailSubtitle": "Mã {code}",
     "searchPlaceholder": "Tìm theo mã hoặc tên vai trò...",
     "createdSuccess": "Đã tạo vai trò. Tải lại danh sách để lấy ID mới.",
@@ -1731,7 +1731,7 @@
     "deleteDescription": "Không thể xoá nếu vẫn còn người dùng được gán trực tiếp. Role hệ thống như SUPERADMINISTRATOR cũng không xoá được. Nếu chỉ muốn tạm dừng, hãy chọn “Khoá”.",
     "fullAccessBadge": "Toàn quyền",
     "systemRoleBanner": "Vai trò hệ thống — chỉ xem chi tiết. Không thể sửa, khoá hoặc xoá.",
-    "notFoundTitle": "Không mở được vai trò này",
+    "notFoundTitle": "Không Mở Được Vai Trò Này",
     "notFoundDescription": "Vai trò không tồn tại, đã bị xoá, hoặc tài khoản của bạn không được xem chi tiết (ví dụ vai trò hệ thống).",
     "fields": {
       "code": "Mã vai trò",
@@ -1760,11 +1760,11 @@
       "unmappedPolicies": "Chi tiết có quyền không còn trong danh mục — không gửi lưu quyền cho đến khi khớp lại."
     },
     "sections": {
-      "generalTitle": "Thông tin vai trò",
+      "generalTitle": "Thông Tin Vai Trò",
       "generalDescription": "Mã định danh, tên hiển thị và trạng thái hoạt động.",
-      "policiesTitle": "Gắn quyền",
+      "policiesTitle": "Gắn Quyền",
       "policiesDescription": "Nhóm theo module. ReadAll và Read là hai quyền độc lập. Lưu sẽ thay toàn bộ quyền đang chọn.",
-      "assignedPoliciesTitle": "Quyền đang gắn",
+      "assignedPoliciesTitle": "Quyền Đang Gắn",
       "assignedPoliciesDescription": "Danh sách quyền lấy từ chi tiết role (không có lưới checkbox).",
       "systemPoliciesDescription": "Toàn quyền — chỉ xem. Không thể chỉnh sửa quyền."
     },
@@ -1865,11 +1865,11 @@
     }
   },
   "users": {
-    "title": "Tài khoản",
+    "title": "Tài Khoản",
     "subtitle": "Quản trị tài khoản đăng nhập hệ thống và gán vai trò.",
     "createButton": "Tạo tài khoản",
-    "createTitle": "Tạo tài khoản mới",
-    "editTitle": "Chỉnh sửa tài khoản",
+    "createTitle": "Tạo Tài Khoản Mới",
+    "editTitle": "Chỉnh Sửa Tài Khoản",
     "detailSubtitle": "Tài khoản {username}",
     "searchPlaceholder": "Tìm theo email, họ tên hoặc SĐT...",
     "systemUserBadge": "Hệ thống",
@@ -1919,9 +1919,9 @@
       "readOnly": "Chỉ xem thông tin. Cần User.Update để chỉnh sửa."
     },
     "sections": {
-      "accountTitle": "Thông tin tài khoản",
+      "accountTitle": "Thông Tin Tài Khoản",
       "accountDescription": "Định danh đăng nhập và thông tin cá nhân cơ bản.",
-      "accessTitle": "Vai trò & truy cập",
+      "accessTitle": "Vai Trò & Truy Cập",
       "accessDescription": "Mỗi tài khoản gán đúng một vai trò đang hoạt động. Không gán SUPERADMINISTRATOR từ form này."
     },
     "status": {
@@ -1944,7 +1944,7 @@
     }
   },
   "saas": {
-    "title": "SaaS Portfolio – Danh mục sản phẩm",
+    "title": "SaaS Portfolio – Danh Mục Sản Phẩm",
     "subtitle": "Doanh thu, khách hàng và tình trạng kinh doanh của toàn bộ danh mục SaaS & MebiOS.",
     "periodLabel": "Kỳ báo cáo",
     "periodYear": "Năm {year}",
@@ -1959,9 +1959,9 @@
       "growing": "Tăng trưởng (<20 KH)"
     },
     "sections": {
-      "overview": "Tổng quan danh mục SaaS",
-      "growthAndCustomers": "Tăng trưởng doanh thu & Phân nhóm khách hàng",
-      "productList": "Danh sách sản phẩm SaaS"
+      "overview": "Tổng Quan Danh Mục SaaS",
+      "growthAndCustomers": "Tăng Trưởng Doanh Thu & Phân Nhóm Khách Hàng",
+      "productList": "Danh Sách Sản Phẩm SaaS"
     },
     "searchPlaceholder": "Tìm sản phẩm...",
     "status": {
@@ -1982,17 +1982,17 @@
       "billionValue": "{value} tỷ"
     },
     "chart": {
-      "revenueTitle": "Tăng trưởng Doanh thu SaaS theo tháng",
+      "revenueTitle": "Tăng Trưởng Doanh Thu SaaS Theo Tháng",
       "revenueSubtitle": "Cột: Doanh thu SaaS (tỷ đồng)",
       "revenueSeries": "Doanh thu SaaS",
       "growthSeries": "Tăng trưởng (%)",
-      "productMixTitle": "Cơ cấu doanh thu SaaS",
+      "productMixTitle": "Cơ Cấu Doanh Thu SaaS",
       "revenueLabel": "Doanh thu",
-      "customerMixTitle": "Cơ cấu khách hàng",
+      "customerMixTitle": "Cơ Cấu Khách Hàng",
       "customerLabel": "Khách hàng"
     },
     "customerStatus": {
-      "title": "Tình trạng khách hàng SaaS",
+      "title": "Tình Trạng Khách Hàng SaaS",
       "active": "KH hiện có",
       "new": "KH mới",
       "renewal": "Cần gia hạn",
@@ -2010,7 +2010,7 @@
     },
     "preview": {
       "openDetail": "Mở chi tiết",
-      "monthlyTrendTitle": "Doanh thu 12 tháng gần nhất (tỷ đồng)",
+      "monthlyTrendTitle": "Doanh Thu 12 Tháng Gần Nhất (Tỷ Đồng)",
       "group": "Nhóm sản phẩm",
       "customers": "Khách hàng sử dụng",
       "revenue": "Doanh thu lũy kế",
@@ -2022,11 +2022,11 @@
       "label": "Danh sách sản phẩm SaaS"
     },
     "empty": {
-      "title": "Chưa có sản phẩm SaaS",
+      "title": "Chưa Có Sản Phẩm SaaS",
       "description": "Không có sản phẩm nào khớp bộ lọc hiện tại."
     },
     "detail": {
-      "pageTitle": "SaaS Detail – Chi tiết sản phẩm",
+      "pageTitle": "SaaS Detail – Chi Tiết Sản Phẩm",
       "backToPortfolio": "Danh mục SaaS",
       "productPicker": "Sản phẩm",
       "prev": "Sản phẩm trước",
@@ -2035,14 +2035,14 @@
         "product360": "Product 360°",
         "customer360": "Customer 360°",
         "pnl": "P&L",
-        "cashflow": "Dòng tiền"
+        "cashflow": "Dòng Tiền"
       },
       "heroLabel": "Thông tin tổng quan sản phẩm",
       "versionBadge": "Phiên bản: {version}",
       "kpiFinancialLabel": "Chỉ số tài chính sản phẩm",
       "kpiCustomerLabel": "Chỉ số khách hàng sản phẩm",
       "marginDelta": "+{value} điểm %",
-      "notFoundTitle": "Không tìm thấy sản phẩm SaaS",
+      "notFoundTitle": "Không Tìm Thấy Sản Phẩm SaaS",
       "notFoundDescription": "Sản phẩm không tồn tại trong danh mục hiện tại.",
       "viewCustomer360": "Xem hồ sơ khách hàng",
       "openDoc": "Mở tài liệu",
@@ -2067,7 +2067,7 @@
         "renewalDue": "Cần gia hạn",
         "churned": "Ngưng sử dụng"
       },
-      "product360": "Thông tin sản phẩm",
+      "product360": "Thông Tin Sản Phẩm",
       "fields": {
         "code": "Mã sản phẩm",
         "group": "Nhóm sản phẩm",
@@ -2076,9 +2076,9 @@
         "status": "Trạng thái",
         "roadmap": "Lộ trình"
       },
-      "roadmapCardTitle": "Phiên bản & Lộ trình phát triển",
-      "customerGroupTitle": "Phân nhóm khách hàng (chọn nhóm để lọc)",
-      "customer360ListTitle": "Hồ sơ khách hàng tiêu biểu (Customer 360°)",
+      "roadmapCardTitle": "Phiên Bản & Lộ Trình Phát Triển",
+      "customerGroupTitle": "Phân Nhóm Khách Hàng (Chọn Nhóm Để Lọc)",
+      "customer360ListTitle": "Hồ Sơ Khách Hàng Tiêu Biểu (Customer 360°)",
       "customerCard": {
         "plan": "Gói cước",
         "expiry": "Hạn thuê bao: {date}",
@@ -2092,7 +2092,7 @@
         "products": "Sản phẩm",
         "since": "Thời gian hợp tác"
       },
-      "pnlTitle": "PnL – Hiệu quả sản phẩm",
+      "pnlTitle": "PnL – Hiệu Quả Sản Phẩm",
       "pnl": {
         "revenue": "Doanh thu",
         "totalCost": "Tổng chi phí",
@@ -2102,11 +2102,11 @@
         "margin": "Biên lợi nhuận"
       },
       "cashflow": {
-        "barTitle": "Thực thu & Thực chi thuê bao 12 tháng",
+        "barTitle": "Thực Thu & Thực Chi Thuê Bao 12 Tháng",
         "actualIn": "Thực thu",
         "actualOut": "Thực chi",
         "upcomingRenewal": "Gia hạn sắp thu",
-        "docsTitle": "Hồ sơ pháp lý & Chứng từ PDF",
+        "docsTitle": "Hồ Sơ Pháp Lý & Chứng Từ PDF",
         "viewPdf": "Xem PDF",
         "fileCount": "{count} tệp",
         "activeStatus": "Đang hiệu lực",
@@ -2121,21 +2121,21 @@
           "invoice": "Hóa đơn GTGT & Chứng từ thu – {name}"
         }
       },
-      "revenueTitle": "Doanh thu theo tháng",
+      "revenueTitle": "Doanh Thu Theo Tháng",
       "revenueSubtitle": "Cột: Doanh thu (tỷ đồng) · Đường: Biên lợi nhuận (~{margin}%)",
       "revenueSeries": "Doanh thu",
-      "packageTitle": "Cơ cấu doanh thu theo gói",
+      "packageTitle": "Cơ Cấu Doanh Thu Theo Gói",
       "revenueLabel": "Doanh thu",
-      "industryTitle": "Khách hàng theo ngành",
-      "customerHealthTitle": "Tình hình khách hàng sản phẩm",
-      "contractsTitle": "Hợp đồng & Doanh thu",
+      "industryTitle": "Khách Hàng Theo Ngành",
+      "customerHealthTitle": "Tình Hình Khách Hàng Sản Phẩm",
+      "contractsTitle": "Hợp Đồng & Doanh Thu",
       "contracts": {
         "total": "Tổng số hợp đồng",
         "active": "Đang hiệu lực",
         "activeValue": "Giá trị hợp đồng (đang hiệu lực)",
         "revenue2026": "Doanh thu 2026 (YTD)"
       },
-      "docsTitle": "Tài liệu & Liên kết",
+      "docsTitle": "Tài Liệu & Liên Kết",
       "usage": {
         "activeUsers": "Người dùng hoạt động (MAU)",
         "uptime": "Tỷ lệ ổn định (Uptime)",
@@ -2171,12 +2171,12 @@
       "other": "Khác"
     },
     "portfolio": {
-      "title": "Danh mục dự án",
+      "title": "Danh Mục Dự Án",
       "subtitle": "Toàn cảnh danh mục dự án: cơ cấu, tiến độ, tài chính và tình trạng từng dự án.",
       "sections": {
-        "overview": "Tổng quan danh mục dự án",
-        "pnl": "Hiệu quả tài chính (P&L)",
-        "list": "Danh sách dự án triển khai"
+        "overview": "Tổng Quan",
+        "pnl": "Hiệu Quả Tài Chính (P&L)",
+        "list": "Danh Sách Dự Án Triển Khai"
       },
       "filters": {
         "time": "Thời gian",
@@ -2190,17 +2190,22 @@
       "kpi": {
         "total": "Tổng dự án",
         "inProgress": "Đang triển khai",
-        "completed": "Hoàn thành",
+        "completed": "Đã hoàn thành",
         "delayed": "Chậm tiến độ",
-        "avgMargin": "Lợi nhuận TB (%)"
+        "avgMargin": "Lợi Nhuận TB (%)",
+        "lifecycleTitle": "Giai Đoạn",
+        "marginCenter": "Biên LN TB",
+        "marginProfit": "Lợi nhuận / doanh thu",
+        "marginCost": "Chi phí / doanh thu",
+        "totalCount": "Tổng số lượng"
       },
       "sectorCard": {
-        "title": "Cơ cấu dự án theo lĩnh vực",
+        "title": "Lĩnh Vực",
         "center": "Dự án",
-        "aria": "Cơ cấu dự án theo lĩnh vực"
+        "aria": "Lĩnh vực"
       },
       "progressCard": {
-        "title": "Tiến độ triển khai tổng thể",
+        "title": "Tiến Độ Triển Khai Tổng Thể",
         "aria": "Tiến độ kế hoạch và thực tế theo tháng",
         "avg": "Tiến độ TB",
         "plan": "Kế hoạch",
@@ -2208,26 +2213,26 @@
         "actual": "Thực tế"
       },
       "financeCard": {
-        "title": "Tổng quan tài chính danh mục",
+        "title": "Tổng Quan Tài Chính Danh Mục",
         "contract": "Giá trị HĐ",
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
         "grossProfit": "Lợi nhuận gộp"
       },
       "pnlCard": {
-        "title": "Doanh thu – Chi phí – Lợi nhuận",
+        "title": "Doanh Thu – Chi Phí – Lợi Nhuận",
         "aria": "Doanh thu, chi phí và lợi nhuận theo tháng",
         "revenue": "Doanh thu",
         "cost": "Chi phí",
         "profit": "Lợi nhuận"
       },
       "statusCard": {
-        "title": "Tình trạng dự án",
+        "title": "Tình Trạng Tiến Độ",
         "center": "Dự án",
-        "aria": "Tình trạng dự án"
+        "aria": "Tình trạng tiến độ"
       },
       "list": {
-        "title": "Danh mục dự án nổi bật",
+        "title": "Danh Mục Dự Án Nổi Bật",
         "tabAll": "Tất cả",
         "empty": "Không có dự án nào ở trạng thái này.",
         "contract": "Giá trị HĐ",
@@ -2236,10 +2241,15 @@
         "profit": "Lợi nhuận",
         "noCustomer": "Chưa gắn khách hàng",
         "noIndustry": "Chưa phân loại"
+      },
+      "customerCard": {
+        "title": "Dự Án Theo Khách Hàng",
+        "others": "Khách hàng khác ({count})",
+        "none": "Chưa có khách hàng"
       }
     },
     "detail": {
-      "title": "Chi tiết dự án 360",
+      "title": "Chi Tiết Dự Án 360",
       "subtitle": "Hồ sơ 360° của một dự án: khách hàng, nhân sự, tài chính, nghiệm thu và tài liệu.",
       "backToPortfolio": "Danh mục dự án",
       "pick": "Dự án",
@@ -2250,7 +2260,7 @@
         "project360": "Project 360°",
         "customer360": "Customer 360°",
         "pnl": "P&L",
-        "cashflow": "Dòng tiền"
+        "cashflow": "Dòng Tiền"
       },
       "head": {
         "client": "Khách hàng: {value}",
@@ -2272,20 +2282,20 @@
         "representative": "Đại diện"
       },
       "relation": {
-        "title": "Quan hệ hợp tác với Mebisoft",
+        "title": "Quan Hệ Hợp Tác Với Mebisoft",
         "projects": "Dự án",
         "totalValue": "Tổng giá trị HĐ",
         "recognizedRevenue": "Doanh thu đã ghi nhận",
         "receivable": "Công nợ (AR)"
       },
       "clientPortfolio": {
-        "title": "Danh mục dự án của {name}",
+        "title": "Danh Mục Dự Án Của {name}",
         "center": "Tổng giá trị",
         "aria": "Danh mục dự án theo giá trị hợp đồng"
       },
       "p360": {
         "title": "Project 360 – {name}",
-        "cardTitle": "Hồ sơ tổng quan dự án",
+        "cardTitle": "Hồ Sơ Tổng Quan Dự Án",
         "code": "Mã dự án",
         "name": "Tên dự án",
         "client": "Khách hàng",
@@ -2298,7 +2308,7 @@
         "periodValue": "{start} – {end} ({days} ngày)"
       },
       "team": {
-        "title": "Cơ cấu nhân sự dự án ({count} nhân sự)",
+        "title": "Cơ Cấu Nhân Sự Dự Án ({count} Nhân Sự)",
         "center": "Nhân sự",
         "aria": "Cơ cấu nhân sự theo vai trò",
         "roles": {
@@ -2311,7 +2321,7 @@
         }
       },
       "workstream": {
-        "title": "Workstream / Sản phẩm triển khai",
+        "title": "Workstream / Sản Phẩm Triển Khai",
         "names": {
           "crm": "CRM Core",
           "callcenter": "CallCenter",
@@ -2322,7 +2332,7 @@
         }
       },
       "pnl": {
-        "title": "Hiệu quả tài chính dự án (PnL)",
+        "title": "Hiệu Quả Tài Chính Dự Án (PnL)",
         "contract": "Giá trị hợp đồng",
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
@@ -2335,7 +2345,7 @@
         "profitLegend": "Lợi nhuận"
       },
       "costs": {
-        "title": "Cơ cấu chi phí",
+        "title": "Cơ Cấu Chi Phí",
         "center": "Chi phí",
         "aria": "Cơ cấu chi phí dự án",
         "groups": {
@@ -2348,7 +2358,7 @@
         }
       },
       "acceptance": {
-        "title": "Nghiệm thu & Thanh toán",
+        "title": "Nghiệm Thu & Thanh Toán",
         "states": {
           "accepted": "Đã nghiệm thu",
           "inProgress": "Đang thực hiện",
@@ -2356,8 +2366,8 @@
         }
       },
       "cash": {
-        "title": "Dòng tiền dự án",
-        "barTitle": "Thực thu & Thực chi dự án theo tháng",
+        "title": "Dòng Tiền Dự Án",
+        "barTitle": "Thực Thu & Thực Chi Dự Án Theo Tháng",
         "barAria": "Biểu đồ cột thực thu và thực chi dự án theo tháng",
         "actualIn": "Thực thu",
         "actualOut": "Thực chi",
@@ -2370,7 +2380,7 @@
         }
       },
       "docs": {
-        "title": "Hồ sơ pháp lý & Chứng từ PDF",
+        "title": "Hồ Sơ Pháp Lý & Chứng Từ PDF",
         "viewPdf": "Xem PDF",
         "fileCount": "{count} tệp",
         "fileCountLabel": "Số lượng hồ sơ",
@@ -2404,9 +2414,9 @@
     "categories": {
       "subtitle": "Quản lý danh mục nhóm chi phí dùng cho lưới năm và Cơ cấu chi phí.",
       "createButton": "Thêm nhóm chi phí",
-      "createTitle": "Thêm nhóm chi phí",
+      "createTitle": "Thêm Nhóm Chi Phí",
       "createDescription": "Nhóm mới dùng ngay cho lưới chi phí năm.",
-      "editTitle": "Chỉnh sửa nhóm chi phí",
+      "editTitle": "Chỉnh Sửa Nhóm Chi Phí",
       "searchPlaceholder": "Tìm theo mã hoặc tên nhóm...",
       "createdSuccess": "Đã thêm nhóm chi phí.",
       "updatedSuccess": "Đã cập nhật nhóm chi phí.",
@@ -2443,23 +2453,23 @@
       }
     },
     "createButton": "Thêm khoản chi phí",
-    "createTitle": "Thêm khoản chi phí",
+    "createTitle": "Thêm Khoản Chi Phí",
     "createDescription": "Mỗi nhóm chi phí chỉ có một khoản cho mỗi kỳ.",
-    "editTitle": "Chỉnh sửa khoản chi phí",
+    "editTitle": "Chỉnh Sửa Khoản Chi Phí",
     "createdSuccess": "Đã thêm khoản chi phí.",
     "updatedSuccess": "Đã cập nhật khoản chi phí.",
     "deletedSuccess": "Đã xoá khoản chi phí.",
     "deleteTitle": "Xoá chi phí “{category}” — {period}?",
     "deleteDescription": "Số liệu này sẽ không còn được tính vào Cơ cấu chi phí. Thao tác không thể hoàn tác.",
     "notEntered": "Chưa nhập",
-    "summaryTitle": "Cơ cấu chi phí",
+    "summaryTitle": "Cơ Cấu Chi Phí",
     "noSummary": "Chưa có số liệu cho kỳ đã chọn.",
     "totalLabel": "Tổng chi phí",
     "yearOption": "Năm {year}",
     "monthOption": "Tháng {month}",
     "monthShort": "T{month}",
     "monthHeader": "Tháng",
-    "gridTitle": "Chi phí năm {year}",
+    "gridTitle": "Chi Phí Năm {year}",
     "gridHint": "Nhập đủ 5 nhóm × 12 tháng. Ô trống = chưa nhập; nhập 0 = không phát sinh. Nhóm “Khác” có số tiền cần ghi chú.",
     "gridLoadError": "Không tải được lưới chi phí năm.",
     "retry": "Thử lại",
@@ -2511,7 +2521,7 @@
     "placeholders": {
       "notes": "Nội dung khoản chi (bắt buộc với nhóm “Khác” có số tiền)."
     },
-    "monthlyTitle": "Chi phí theo tháng",
+    "monthlyTitle": "Chi Phí Theo Tháng",
     "history": {
       "created": "Thêm lúc {time}",
       "modified": "Sửa lúc {time}"
@@ -2544,7 +2554,7 @@
       "selfDefaultOption": "Mặc định (tài khoản đang đăng nhập)"
     },
     "notFound": {
-      "title": "Không tìm thấy bản ghi",
+      "title": "Không Tìm Thấy Bản Ghi",
       "description": "Dữ liệu bạn yêu cầu không tồn tại hoặc đã bị xóa."
     },
     "enums": {
@@ -2590,10 +2600,10 @@
       }
     },
     "overview": {
-      "title": "Đối tác & Khách hàng",
+      "title": "Đối Tác & Khách Hàng",
       "subtitle": "Tổng quan phễu chuyển đổi, cơ hội kinh doanh và danh mục khách hàng dành cho Ban Điều Hành.",
       "kpiAria": "Chỉ số điều hành Đối tác & Khách hàng",
-      "filterTitle": "Lọc phễu chuyển đổi",
+      "filterTitle": "Lọc Phễu Chuyển Đổi",
       "filters": {
         "fromDate": "Từ ngày",
         "toDate": "Đến ngày"
@@ -2611,68 +2621,68 @@
         "wonCount": "{won} thắng · {lost} thua"
       },
       "funnel": {
-        "title": "Phễu chuyển đổi khách hàng",
+        "title": "Phễu Chuyển Đổi Khách Hàng",
         "leads": "Tiềm năng",
         "opportunities": "Cơ hội",
         "customers": "Khách hàng",
         "note": "Tỷ lệ chuyển đổi được tính theo kỳ báo cáo đang chọn."
       },
       "pipeline": {
-        "title": "Cơ hội theo giai đoạn bán hàng",
+        "title": "Cơ Hội Theo Giai Đoạn Bán Hàng",
         "open": "Xem tất cả cơ hội",
         "note": "Độ dài từng đoạn tương ứng với tỷ trọng giá trị của giai đoạn."
       },
       "priorityLeads": {
-        "title": "Khách hàng tiềm năng ưu tiên",
+        "title": "Khách Hàng Tiềm Năng Ưu Tiên",
         "viewAll": "Xem toàn bộ",
         "empty": "Chưa có khách hàng tiềm năng ưu tiên cao."
       },
       "portfolio": {
-        "title": "Danh mục khách hàng",
+        "title": "Danh Mục Khách Hàng",
         "total": "Tổng khách hàng",
         "new": "Khách hàng mới",
         "newValue": "+{count}",
         "open": "Mở danh mục khách hàng"
       },
       "conversion": {
-        "title": "Hiệu suất chuyển đổi & Pipeline",
+        "title": "Hiệu Suất Chuyển Đổi & Pipeline",
         "convertedLeads": "Lead đã chuyển thành cơ hội",
         "openPipeline": "Cơ hội đang mở",
         "weightedValue": "Pipeline có trọng số",
         "wonLost": "Kết quả chốt deal"
       },
       "statusBreakdown": {
-        "title": "Phân bổ trạng thái CRM",
-        "leads": "Lead theo trạng thái",
-        "opportunities": "Cơ hội theo giai đoạn",
-        "customers": "Khách hàng theo trạng thái",
+        "title": "Phân Bổ Trạng Thái CRM",
+        "leads": "Lead Theo Trạng Thái",
+        "opportunities": "Cơ Hội Theo Giai Đoạn",
+        "customers": "Khách Hàng Theo Trạng Thái",
         "totalLabel": "Tổng",
         "empty": "Chưa có dữ liệu trong kỳ lọc."
       }
     },
     "leads": {
-      "title": "Khách hàng tiềm năng",
+      "title": "Khách Hàng Tiềm Năng",
       "subtitle": "Tiếp nhận nhu cầu, phân loại độ ưu tiên và chuyển đổi sang cơ hội kinh doanh.",
-      "detailTitle": "Chi tiết khách hàng tiềm năng",
+      "detailTitle": "Chi Tiết Khách Hàng Tiềm Năng",
       "searchPlaceholder": "Tìm theo tên công ty, mã, email, số điện thoại...",
       "createButton": "Tạo Lead",
-      "createTitle": "Tạo khách hàng tiềm năng mới",
+      "createTitle": "Tạo Khách Hàng Tiềm Năng Mới",
       "createDescription": "Nhập thông tin doanh nghiệp và nhu cầu ban đầu.",
-      "editTitle": "Cập nhật khách hàng tiềm năng",
-      "filterTitle": "Lọc khách hàng tiềm năng",
-      "emptyTitle": "Chưa có khách hàng tiềm năng",
+      "editTitle": "Cập Nhật Khách Hàng Tiềm Năng",
+      "filterTitle": "Lọc Khách Hàng Tiềm Năng",
+      "emptyTitle": "Chưa Có Khách Hàng Tiềm Năng",
       "emptyDescription": "Không tìm thấy Lead nào khớp với điều kiện lọc hiện tại.",
       "backToList": "Quay lại danh sách Lead",
-      "infoSection": "Thông tin doanh nghiệp & Liên hệ",
-      "needAndNotes": "Nhu cầu & Ghi chú",
-      "linkedOpportunities": "Cơ hội đã chuyển đổi",
+      "infoSection": "Thông Tin Doanh Nghiệp & Liên Hệ",
+      "needAndNotes": "Nhu Cầu & Ghi Chú",
+      "linkedOpportunities": "Cơ Hội Đã Chuyển Đổi",
       "noOpportunities": "Lead này chưa được chuyển sang cơ hội kinh doanh nào.",
       "convertButton": "Chuyển sang Cơ hội",
-      "convertTitle": "Chuyển Lead sang Cơ hội",
+      "convertTitle": "Chuyển Lead Sang Cơ Hội",
       "convertSubmit": "Xác nhận chuyển đổi",
       "convertSuccess": "Đã chuyển đổi Lead sang Cơ hội thành công.",
       "convertToCustomerButton": "Chuyển thành Khách hàng",
-      "convertToCustomerTitle": "Chuyển Lead thành Khách hàng",
+      "convertToCustomerTitle": "Chuyển Lead Thành Khách Hàng",
       "convertToCustomerSubmit": "Xác nhận chuyển thành khách",
       "convertToCustomerSuccess": "Đã chuyển Lead thành Khách hàng thành công.",
       "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên không thể chỉnh sửa hoặc xóa.",
@@ -2681,7 +2691,7 @@
       "deleteTitle": "Xóa khách hàng tiềm năng?",
       "deleteDescription": "Bạn có chắc muốn xóa Lead \"{name}\"? Thao tác này không thể hoàn tác.",
       "deleteSuccess": "Đã xóa khách hàng tiềm năng.",
-      "duplicateTitle": "Lead có thể đã tồn tại",
+      "duplicateTitle": "Lead Có Thể Đã Tồn Tại",
       "duplicateDescription": "Tên công ty hoặc email này đã có trong hệ thống. Bạn có muốn tiếp tục tạo trùng không?",
       "duplicateConfirm": "Vẫn tạo mới",
       "fields": {
@@ -2712,15 +2722,15 @@
       "openConvertedOpportunity": "Mở cơ hội đã chuyển đổi"
     },
     "opportunities": {
-      "title": "Cơ hội & Pipeline",
+      "title": "Cơ Hội & Pipeline",
       "subtitle": "Quản trị cơ hội theo 4 giai đoạn mở, kéo thả cập nhật tiến độ và chốt hợp đồng.",
-      "detailTitle": "Chi tiết cơ hội kinh doanh",
+      "detailTitle": "Chi Tiết Cơ Hội Kinh Doanh",
       "searchPlaceholder": "Tìm theo tên cơ hội, mã, khách hàng...",
       "createButton": "Tạo cơ hội",
-      "createTitle": "Tạo cơ hội kinh doanh mới",
+      "createTitle": "Tạo Cơ Hội Kinh Doanh Mới",
       "createDescription": "Khởi tạo cơ hội mới trên bảng Pipeline.",
-      "editTitle": "Cập nhật cơ hội kinh doanh",
-      "filterTitle": "Lọc cơ hội kinh doanh",
+      "editTitle": "Cập Nhật Cơ Hội Kinh Doanh",
+      "filterTitle": "Lọc Cơ Hội Kinh Doanh",
       "kpiAria": "Chỉ số Pipeline",
       "kpi": {
         "openCount": "Cơ hội đang mở",
@@ -2728,13 +2738,13 @@
         "weightedValue": "Giá trị kỳ vọng (có trọng số)"
       },
       "weightedShort": "Kỳ vọng: {value}",
-      "emptyTitle": "Chưa có cơ hội nào đang mở",
+      "emptyTitle": "Chưa Có Cơ Hội Nào Đang Mở",
       "emptyDescription": "Hãy tạo cơ hội mới hoặc chuyển đổi từ Khách hàng tiềm năng.",
       "backToList": "Quay lại Pipeline",
-      "workflowTitle": "Tiến trình chốt hợp đồng",
+      "workflowTitle": "Tiến Trình Chốt Hợp Đồng",
       "quickMoveStage": "Chuyển nhanh giai đoạn",
-      "infoSection": "Thông tin cơ hội",
-      "stageHistoryTitle": "Lịch sử chuyển giai đoạn",
+      "infoSection": "Thông Tin Cơ Hội",
+      "stageHistoryTitle": "Lịch Sử Chuyển Giai Đoạn",
       "noStageHistory": "Chưa có lịch sử chuyển giai đoạn.",
       "stageUpdated": "Đã cập nhật giai đoạn cơ hội.",
       "createSuccess": "Đã tạo cơ hội kinh doanh mới.",
@@ -2743,12 +2753,12 @@
       "deleteDescription": "Bạn có chắc muốn xóa cơ hội \"{name}\"?",
       "deleteSuccess": "Đã xóa cơ hội kinh doanh.",
       "closeWonButton": "Chốt thắng",
-      "closeWonTitle": "Chốt thắng hợp đồng (Close Won)",
+      "closeWonTitle": "Chốt Thắng Hợp Đồng (Close Won)",
       "closeWonSubmit": "Xác nhận chốt thắng",
       "closeWonSuccess": "Đã chốt thắng cơ hội thành công.",
       "closeWonCreated": "Đã chốt thắng và tự động khởi tạo khách hàng \"{name}\".",
       "closeLostButton": "Đóng thất bại",
-      "closeLostTitle": "Đóng cơ hội thất bại (Close Lost)",
+      "closeLostTitle": "Đóng Cơ Hội Thất Bại (Close Lost)",
       "closeLostSubmit": "Xác nhận đóng thất bại",
       "closeLostSuccess": "Đã cập nhật trạng thái thất bại cho cơ hội.",
       "fields": {
@@ -2776,16 +2786,16 @@
       }
     },
     "customers": {
-      "title": "Danh mục Khách hàng",
+      "title": "Danh Mục Khách Hàng",
       "subtitle": "Theo dõi doanh thu, dự án triển khai, sản phẩm SaaS và cơ hội bán chéo của khách hàng.",
-      "detailTitle": "Hồ sơ khách hàng 360",
+      "detailTitle": "Hồ Sơ Khách Hàng 360",
       "searchPlaceholder": "Tìm theo tên khách hàng, mã, mã số thuế, liên hệ...",
-      "filterTitle": "Lọc danh mục khách hàng",
+      "filterTitle": "Lọc Danh Mục Khách Hàng",
       "createButton": "Thêm khách hàng",
-      "createTitle": "Thêm khách hàng CRM",
+      "createTitle": "Thêm Khách Hàng CRM",
       "createSubmit": "Tạo khách hàng",
       "createSuccess": "Đã tạo khách hàng CRM thành công.",
-      "editTitle": "Chỉnh sửa khách hàng",
+      "editTitle": "Chỉnh Sửa Khách Hàng",
       "updateSuccess": "Đã cập nhật khách hàng CRM.",
       "yearLabel": "Năm",
       "yearOption": "Năm {year}",
@@ -2808,7 +2818,7 @@
         "ACTIVE": "Đang hoạt động",
         "INACTIVE": "Ngưng hoạt động"
       },
-      "emptyTitle": "Chưa có khách hàng nào",
+      "emptyTitle": "Chưa Có Khách Hàng Nào",
       "emptyDescription": "Không tìm thấy khách hàng phù hợp với bộ lọc hiện tại.",
       "backToList": "Quay lại danh mục khách hàng",
       "tabs": {
@@ -2818,17 +2828,17 @@
         "opportunities": "Cơ hội & Cross-sell ({count})",
         "leads": "Leads ({count})"
       },
-      "profileSection": "Thông tin hồ sơ khách hàng",
-      "projectsSection": "Dự án triển khai",
-      "saasSection": "Sản phẩm SaaS đang sử dụng",
-      "opportunitiesSection": "Cơ hội kinh doanh & Bán chéo",
-      "leadsSection": "Lịch sử Khách hàng tiềm năng",
+      "profileSection": "Thông Tin Hồ Sơ Khách Hàng",
+      "projectsSection": "Dự Án Triển Khai",
+      "saasSection": "Sản Phẩm SaaS Đang Sử Dụng",
+      "opportunitiesSection": "Cơ Hội Kinh Doanh & Bán Chéo",
+      "leadsSection": "Lịch Sử Khách Hàng Tiềm Năng",
       "emptyProjects": "Khách hàng này chưa có dự án liên kết.",
       "emptySaas": "Khách hàng này chưa sử dụng sản phẩm SaaS nào.",
       "emptyOpportunities": "Chưa có cơ hội kinh doanh nào cho khách hàng này.",
       "emptyLeads": "Chưa có bản ghi Lead nào gắn với khách hàng này.",
       "crossSellButton": "Tạo Cross-sell / Upsell",
-      "crossSellTitle": "Tạo cơ hội Bán chéo / Nâng cấp",
+      "crossSellTitle": "Tạo Cơ Hội Bán Chéo / Nâng Cấp",
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
       "fields": {
         "name": "Tên khách hàng",
@@ -2845,13 +2855,13 @@
     }
   },
   "orgChart": {
-    "treeTitle": "Sơ đồ tổ chức",
-    "unitsTitle": "Danh sách đơn vị",
+    "treeTitle": "Sơ Đồ Tổ Chức",
+    "unitsTitle": "Danh Sách Đơn Vị",
     "createButton": "Thêm đơn vị",
-    "createTitle": "Thêm đơn vị / phòng ban",
+    "createTitle": "Thêm Đơn Vị / Phòng Ban",
     "createDescription": "Đơn vị mới hiện ngay trên sơ đồ và danh sách.",
-    "editTitle": "Chỉnh sửa đơn vị",
-    "headcountTitle": "Cập nhật nhân sự",
+    "editTitle": "Chỉnh Sửa Đơn Vị",
+    "headcountTitle": "Cập Nhật Nhân Sự",
     "searchPlaceholder": "Tìm theo mã hoặc tên đơn vị...",
     "emptyTree": "Chưa có dữ liệu sơ đồ tổ chức.",
     "emptyDepartments": "Chưa có phòng ban dưới CEO.",
@@ -2904,7 +2914,7 @@
   "approvalWorkflows": {
     "subtitle": "Quy trình xử lý hồ sơ khách hàng: Tiếp nhận đề xuất → Soạn tài liệu → Báo giá → Hợp đồng → Triển khai (dữ liệu mẫu).",
     "createButton": "Thêm quy trình",
-    "createTitle": "Thêm quy trình mới",
+    "createTitle": "Thêm Quy Trình Mới",
     "createDescription": "Nhập khách hàng và tên đề xuất; các bước còn lại điền dần trong trang chi tiết.",
     "progress": "{done}/{total} bước hoàn thành",
     "currentStep": "Đang ở bước: {step}",
@@ -2925,23 +2935,23 @@
     },
     "steps": {
       "PROPOSAL": {
-        "title": "Tiếp nhận đề xuất",
+        "title": "Tiếp Nhận Đề Xuất",
         "hint": "Ghi nhận đề xuất từ phía khách hàng."
       },
       "DOCUMENTS": {
-        "title": "Soạn tài liệu",
+        "title": "Soạn Tài Liệu",
         "hint": "Danh sách tài liệu cần soạn và tình trạng."
       },
       "QUOTATION": {
-        "title": "Gửi báo giá",
+        "title": "Gửi Báo Giá",
         "hint": "Báo giá kèm chi phí từng hạng mục theo nhóm chi phí."
       },
       "CONTRACT": {
-        "title": "Hợp đồng",
+        "title": "Hợp Đồng",
         "hint": "Soạn và duyệt hợp đồng trước khi triển khai."
       },
       "DEPLOYMENT": {
-        "title": "Triển khai dự án",
+        "title": "Triển Khai Dự Án",
         "hint": "Thông tin dự án sau khi hợp đồng được duyệt."
       }
     },
@@ -3004,7 +3014,7 @@
     "deletedSuccess": "Đã xoá quy trình.",
     "deleteTitle": "Xoá quy trình “{name}”?",
     "deleteDescription": "Toàn bộ dữ liệu các bước sẽ bị xoá. Thao tác không thể hoàn tác.",
-    "pipelineTitle": "Hồ sơ theo bước",
+    "pipelineTitle": "Hồ Sơ Theo Bước",
     "kpi": {
       "running": "Đang xử lý",
       "awaitingApproval": "Chờ duyệt hợp đồng",
@@ -3012,11 +3022,11 @@
       "totalValue": "Tổng giá trị báo giá"
     },
     "durationDays": "{days} ngày",
-    "contractValueTitle": "Giá trị hợp đồng theo báo giá",
+    "contractValueTitle": "Giá Trị Hợp Đồng Theo Báo Giá",
     "pipelineCenter": "hồ sơ"
   },
   "dataEntry": {
-    "title": "Nhập số liệu",
+    "title": "Nhập Số Liệu",
     "monthLabel": "Tháng {month}/{year}",
     "shortMonth": "T{month}",
     "prevMonth": "Tháng trước",
@@ -3040,7 +3050,7 @@
     "applyPrevValue": "Điền số tháng trước ({value}) cho “{label}”",
     "prevMonthHint": "Tháng trước: {value}",
     "prevMonthEmpty": "Tháng trước: chưa nhập",
-    "discardTitle": "Có thay đổi chưa được lưu",
+    "discardTitle": "Có Thay Đổi Chưa Được Lưu",
     "discardDescription": "Bạn đang có số liệu chưa lưu. Nếu chuyển đi ngay bây giờ, các thay đổi vừa nhập sẽ bị mất.",
     "discardConfirm": "Bỏ thay đổi",
     "stayHere": "Ở lại nhập tiếp",
@@ -3066,9 +3076,9 @@
       "saas": "SaaS"
     },
     "finance": {
-      "revenueCard": "Doanh thu theo nguồn",
-      "cogsCard": "Giá vốn theo nguồn",
-      "taxNotesCard": "Thuế TNDN & ghi chú",
+      "revenueCard": "Doanh Thu Theo Nguồn",
+      "cogsCard": "Giá Vốn Theo Nguồn",
+      "taxNotesCard": "Thuế TNDN & Ghi Chú",
       "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
       "fields": {
         "revProject": "Dự án (điều chỉnh)",
@@ -3095,8 +3105,8 @@
       }
     },
     "accounting": {
-      "balanceSheetCard": "Bảng cân đối kế toán",
-      "cashFundCard": "Quỹ tiền mặt & ngân hàng",
+      "balanceSheetCard": "Bảng Cân Đối Kế Toán",
+      "cashFundCard": "Quỹ Tiền Mặt & Ngân Hàng",
       "asOfDate": "Tại ngày {date}",
       "savedSuccess": "Đã lưu số liệu kế toán tháng {month}.",
       "closingStatus": {
@@ -3133,7 +3143,7 @@
       "imbalanceWarning": "Tổng tài sản ({assets}) đang lệch {diff} so với Tổng nợ + Vốn chủ ({rhs}). Vẫn có thể lưu nhưng nên rà soát lại."
     },
     "plannedExpenses": {
-      "cardTitle": "Danh sách khoản dự chi",
+      "cardTitle": "Danh Sách Khoản Dự Chi",
       "scopeMonth": "Trong tháng {month}/{year}",
       "scopeAll": "Tất cả",
       "allStatuses": "Mọi trạng thái",
@@ -3176,11 +3186,11 @@
       "deletedSuccess": "Đã xoá khoản dự chi.",
       "approvedSuccess": "Đã duyệt khoản dự chi.",
       "rejectedSuccess": "Đã từ chối khoản dự chi.",
-      "emptyTitle": "Chưa có khoản dự chi nào",
+      "emptyTitle": "Chưa Có Khoản Dự Chi Nào",
       "emptyDescription": "Thêm khoản dự chi sắp tới để theo dõi kế hoạch dòng tiền."
     },
     "paymentMilestones": {
-      "cardTitle": "Lịch thu tiền theo hợp đồng",
+      "cardTitle": "Lịch Thu Tiền Theo Hợp Đồng",
       "scopeMonth": "Hạn thu tháng {month}/{year}",
       "scopeAll": "Tất cả",
       "allStatuses": "Mọi trạng thái",
@@ -3216,15 +3226,15 @@
       "createdSuccess": "Đã thêm đợt thu tiền.",
       "updatedSuccess": "Đã cập nhật đợt thu tiền.",
       "deletedSuccess": "Đã xoá đợt thu tiền.",
-      "emptyTitle": "Chưa có đợt thu tiền nào",
+      "emptyTitle": "Chưa Có Đợt Thu Tiền Nào",
       "emptyDescription": "Ghi nhận lịch thu theo hợp đồng để tổng hợp dòng tiền và công nợ."
     },
     "hr": {
-      "metricsCard": "Chỉ số nhân sự",
-      "hiringCard": "Kế hoạch tuyển dụng",
-      "flowCard": "Tuyển mới & nghỉ việc trong tháng",
-      "tenureCard": "Cơ cấu thâm niên (cuối tháng)",
-      "costCard": "Chi phí nhân sự theo tháng",
+      "metricsCard": "Chỉ Số Nhân Sự",
+      "hiringCard": "Kế Hoạch Tuyển Dụng",
+      "flowCard": "Tuyển Mới & Nghỉ Việc Trong Tháng",
+      "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
+      "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
         "trainingHours": "Tổng giờ đào tạo",
@@ -3268,8 +3278,8 @@
       "noHeadcountHint": "Nhập quân số để tự tính bình quân/người"
     },
     "saas": {
-      "subscriptionsCard": "Danh sách thuê bao SaaS",
-      "costsCard": "Chi phí vận hành sản phẩm theo tháng",
+      "subscriptionsCard": "Danh Sách Thuê Bao SaaS",
+      "costsCard": "Chi Phí Vận Hành Sản Phẩm Theo Tháng",
       "costsSavedSuccess": "Đã lưu chi phí sản phẩm SaaS tháng {month}.",
       "allStatuses": "Mọi trạng thái",
       "tiers": {
@@ -3316,7 +3326,7 @@
       "createdSuccess": "Đã thêm thuê bao SaaS.",
       "updatedSuccess": "Đã cập nhật thuê bao SaaS.",
       "deletedSuccess": "Đã xoá thuê bao SaaS.",
-      "emptyTitle": "Chưa có thuê bao SaaS nào",
+      "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
     }
   },
@@ -3325,7 +3335,7 @@
     "overviewSubtitle": "Thư viện tài liệu sản phẩm SaaS, danh mục giải pháp đóng gói và bảng giá thương mại.",
     "aiTitle": "Tương Tác AI — Tài Liệu (SaaS, Solution)",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
-    "developingTitle": "Đang phát triển",
+    "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
   }
 }

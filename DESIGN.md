@@ -165,6 +165,8 @@ Mebisoft BOD Dashboard pairs the original Mebisoft Emerald-and-Coral executive i
 
 **The Tabular Numerals Rule.** Every currency value, percentage, KPI count, progress label, date range, and table cell must apply `tabular-nums`.
 
+**The Title Case Heading Rule.** Every title — page titles, section/group titles (`OverviewGroup`, `FormSection`), card titles (`SectionCard`, chart and donut cards), and their i18n strings in both `vi` and `en` — capitalizes the first letter of every word: "Doanh Thu Chi Tiết", "Tổng Quan", "Giai Đoạn Dự Án"; "Revenue Detail", "Project Stage". Keep code-like tokens and brand spellings as written (`SaaS`, `MebiOS`, `AI`, `CRM`). Body copy, subtitles, helper text, button labels, legend items, and table cells stay in sentence case.
+
 ## Layout & Elevation
 
 - **Page Header to Content:** `24px` (`space-y-6`).

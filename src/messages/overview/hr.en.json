@@ -36,7 +36,7 @@
     "productivity": "Avg revenue / employee"
   },
   "noData": {
-    "title": "No HR data yet",
+    "title": "No HR Data Yet",
     "description": "No employees have been synced from the HRM for this period. Headcount, hires, leavers, departments and tenure appear here once data is synced."
   },
   "hiresLeavers": {
@@ -53,7 +53,7 @@
     }
   },
   "highlights": {
-    "title": "Key people metrics",
+    "title": "Key People Metrics",
     "hiring": "Hiring: {actual} / Plan {plan}",
     "training": "Training & Development",
     "hours": "{value} hours",
@@ -85,8 +85,8 @@
     "TC": "Finance"
   },
   "orgChart": {
-    "title": "Organization chart",
-    "cardTitle": "Organization chart",
+    "title": "Organization Chart",
+    "cardTitle": "Organization Chart",
     "empty": "No organization chart data yet",
     "zoom": {
       "in": "Zoom in",
@@ -95,13 +95,13 @@
     }
   },
   "structure": {
-    "title": "Headcount by department",
+    "title": "Headcount By Department",
     "subtitle": "By department",
     "center": "People",
     "aria": "Donut chart of headcount by department"
   },
   "activities": {
-    "title": "Headcount by activity",
+    "title": "Headcount By Activity",
     "subtitle": "Capacity spent on each line of work",
     "aria": "Donut chart of headcount by activity",
     "project": "Projects (Project Base)",
@@ -111,14 +111,14 @@
     "ops": "Internal operations"
   },
   "projectStaffing": {
-    "title": "Headcount by project (Top 5)",
+    "title": "Headcount By Project (Top 5)",
     "share": "{value}% of headcount",
     "aria": "Project share of headcount",
     "viewAll": "View all",
     "statusPlanned": "Preparing"
   },
   "turnover": {
-    "title": "Workforce movement by month",
+    "title": "Workforce Movement By Month",
     "subtitle": "Headcount, hires, leavers and attrition rate",
     "headcount": "Headcount",
     "opening": "Opening headcount",
@@ -128,7 +128,7 @@
     "aria": "Bar and line chart of 12-month workforce movement"
   },
   "skills": {
-    "title": "Skill mix",
+    "title": "Skill Mix",
     "subtitle": "Coverage by skill group",
     "aria": "Skill coverage",
     "software": "Software development",
@@ -139,17 +139,16 @@
     "ops": "Operations & Support"
   },
   "levels": {
-    "title": "Seniority levels",
-    "subtitle": "By professional level",
-    "aria": "Donut chart of seniority levels",
-    "leader": "Leadership (BOD/CEO/GM)",
-    "manager": "Management (Manager/Lead)",
-    "senior": "Experts (Senior)",
-    "mid": "Regular (Mid-level)",
-    "junior": "New / Junior"
+    "title": "Classification By Level",
+    "subtitle": "Company-wide seniority level distribution",
+    "lead": "Lead / Manager",
+    "senior": "Senior",
+    "middle": "Middle",
+    "junior": "Junior",
+    "fresher": "Fresher / Intern"
   },
   "tenures": {
-    "title": "Tenure structure",
+    "title": "Tenure Structure",
     "subtitle": "By length of service",
     "aria": "Donut chart of headcount by tenure",
     "over2": "≥ 2 years",
@@ -157,7 +156,7 @@
     "under1": "< 1 year"
   },
   "openings": {
-    "title": "Open positions (Top 5)",
+    "title": "Open Positions (Top 5)",
     "quantity": "{count} openings",
     "priority": {
       "high": "High",
@@ -165,34 +164,34 @@
     }
   },
   "keyPeople": {
-    "title": "Key people",
+    "title": "Key People",
     "tenure": "{years} years",
     "rating": "Rating {value}"
   },
   "alerts": {
-    "title": "HR alerts & risks",
+    "title": "HR Alerts & Risks",
     "attritionRisk": {
-      "title": "High attrition risk",
+      "title": "High Attrition Risk",
       "badge": "{value} people",
       "detail": "Risk score > 70% (based on engagement, history, workload)"
     },
     "projectShortage": {
-      "title": "Project staffing shortage",
+      "title": "Project Staffing Shortage",
       "badge": "{value} projects",
       "detail": "Short by 5 people (Dev: 3, BA: 1, QC: 1)"
     },
     "overload": {
-      "title": "Capacity overload",
+      "title": "Capacity Overload",
       "badge": "{value} people",
       "detail": "Above 120% utilization"
     },
     "attritionRise": {
-      "title": "Attrition rate rising",
+      "title": "Attrition Rate Rising",
       "badge": "+{value} pp",
       "detail": "From 1.9% (Q3) to 3.3% (Q4)"
     },
     "keyPosition": {
-      "title": "Key roles without successors",
+      "title": "Key Roles Without Successors",
       "badge": "{value} roles",
       "detail": "CTO and Head of Delivery have no successor yet"
     },
@@ -203,7 +202,7 @@
     }
   },
   "insights": {
-    "title": "Summary & recommendations for the BOD",
+    "title": "Summary & Recommendations For The BOD",
     "stable": "Headcount is growing steadily: +{value}% versus Q3.",
     "fillRate": "Fill rate is {value}%, engagement 8.4/10 (good).",
     "rebalance": "Rebalance {value} more people to priority projects.",
@@ -211,7 +210,7 @@
     "succession": "Build a succession plan for the key roles."
   },
   "costBreakdown": {
-    "title": "Cost per employee & Compensation mix",
+    "title": "Cost Per Employee & Compensation Mix",
     "perEmployeePeriod": "Avg cost / employee (period)",
     "perEmployeeMonthly": "Avg / employee / month",
     "categories": {
@@ -231,14 +230,5 @@
     "saas": "SaaS Division",
     "backoffice": "HR – Accounting – Legal",
     "bod": "Executive Board"
-  },
-  "levels": {
-    "title": "Classification by Level",
-    "subtitle": "Company-wide seniority level distribution",
-    "lead": "Lead / Manager",
-    "senior": "Senior",
-    "middle": "Middle",
-    "junior": "Junior",
-    "fresher": "Fresher / Intern"
   }
 }

@@ -20,13 +20,13 @@
     "exportExcel": "Export report",
     "exportPreparing": "Preparing project portfolio export...",
     "loading": "Loading data...",
-    "emptyTitle": "No records found",
+    "emptyTitle": "No Records Found",
     "emptyDescription": "No items match your current search or filter criteria.",
-    "errorTitle": "Unable to load data",
+    "errorTitle": "Unable To Load Data",
     "errorDescription": "An error occurred while reaching the server. Please try again.",
     "forbiddenTitle": "Access Denied",
     "forbiddenDescription": "Your account does not have permission to view this resource. Please contact your administrator.",
-    "confirmDeleteTitle": "Confirm deletion",
+    "confirmDeleteTitle": "Confirm Deletion",
     "confirmDeleteDescription": "This action cannot be undone. Are you sure you want to proceed?",
     "confirmOk": "Delete permanently",
     "readOnlyBanner": "Read-only mode — Your account has view permission only and cannot modify this record.",
@@ -137,10 +137,10 @@
     "subtitle": "Manage system permissions, login accounts, shared catalogs, and audit logs."
   },
   "audits": {
-    "title": "System audit log",
+    "title": "System Audit Log",
     "subtitle": "Track sign-in events and data changes (read-only).",
     "searchPlaceholder": "Search table, field, value, IP, or actor...",
-    "detailTitle": "Change details",
+    "detailTitle": "Change Details",
     "maskedActor": "Unknown",
     "maskedValue": "Masked",
     "categories": {
@@ -204,7 +204,7 @@
     "emptyUnread": "You have read all unread executive alerts."
   },
   "auth": {
-    "title": "Sign in to Mebisoft OS",
+    "title": "Sign In To Mebisoft OS",
     "subtitle": "Enterprise SaaS portfolio & autonomous AI Agent orchestration platform",
     "loginHeading": "Sign In",
     "changePasswordHeading": "Change Password",
@@ -234,7 +234,7 @@
     "periodQuarter": "Quarter",
     "periodYear": "Year",
     "periodFilterLabel": "Report period",
-    "periodPickerTitle": "Select report period",
+    "periodPickerTitle": "Select Report Period",
     "monthOption": "M{month}",
     "monthLabel": "Month {month} / {year}",
     "quarterOption": "Q{quarter}",
@@ -280,7 +280,7 @@
     "portfolio": {
       "title": "Priority Project Portfolio",
       "subtitle": "Projects started in the selected period (by start date)",
-      "emptyTitle": "No projects started",
+      "emptyTitle": "No Projects Started",
       "emptyDescription": "No projects have a start date within the selected period.",
       "viewAll": "View all {count} projects",
       "colProject": "PROJECT / DOMAIN",
@@ -357,9 +357,9 @@
       "previewCostUsed": "Spent",
       "costPerManMonth": "≈ {value} million / man-month",
       "effortNote": "{headcount} people, {manMonths} man-months",
-      "emptyTitle": "No finance data yet",
+      "emptyTitle": "No Finance Data Yet",
       "emptyDescription": "Project finance is rolled up from phase snapshots.",
-      "historyTitle": "Snapshot history",
+      "historyTitle": "Snapshot History",
       "currencyNote": "Figures in billion VND",
       "actual": "Actual cumulative cost",
       "estimatedRemainingCost": "Estimated remaining cost",
@@ -369,7 +369,7 @@
       "breakEven": "0 ₫ · Break-even",
       "notes": "Notes",
       "save": "Record snapshot",
-      "saveTitle": "Update finance",
+      "saveTitle": "Update Finance",
       "saveDescription": "Each save appends a new snapshot. Earlier snapshots stay unchanged.",
       "contractRevenue": "Contract revenue",
       "actualShort": "Actual cumulative",
@@ -396,10 +396,10 @@
       "goToPhases": "Open Phases tab"
     },
     "contract": {
-      "emptyTitle": "No contract yet",
+      "emptyTitle": "No Contract Yet",
       "emptyDescription": "Each project has at most one primary contract. Add a contract before recording phase finance.",
       "add": "Add contract",
-      "formTitle": "Primary contract",
+      "formTitle": "Primary Contract",
       "save": "Save contract",
       "taxHint": "Leave blank if unknown. Enter 0 when tax is zero.",
       "totalHint": "Total including tax (read-only)",
@@ -429,14 +429,14 @@
       "TERMINATED": "Terminated"
     },
     "phases": {
-      "listTitle": "Project phases",
-      "emptyTitle": "No phases yet",
+      "listTitle": "Project Phases",
+      "emptyTitle": "No Phases Yet",
       "emptyDescription": "Add phases in execution order before recording finance.",
       "add": "Add phase",
       "edit": "Edit",
       "delete": "Delete",
-      "createTitle": "Add phase",
-      "editTitle": "Edit phase",
+      "createTitle": "Add Phase",
+      "editTitle": "Edit Phase",
       "createdSuccess": "Phase created.",
       "updatedSuccess": "Phase updated.",
       "deletedSuccess": "Phase deleted.",
@@ -468,8 +468,8 @@
       "CANCELLED": "Cancelled"
     },
     "phaseFinance": {
-      "title": "Record phase finance",
-      "adjustTitle": "Adjust cancelled phase allocation",
+      "title": "Record Phase Finance",
+      "adjustTitle": "Adjust Cancelled Phase Allocation",
       "record": "Record finance",
       "adjust": "Adjust allocation",
       "save": "Record snapshot",
@@ -576,16 +576,16 @@
       "ai_agent_platform": "AI Agent platform"
     },
     "sections": {
-      "generalTitle": "General information",
+      "generalTitle": "General Information",
       "generalDescription": "Identity, industry domain and delivery status.",
-      "profileTitle": "Project profile",
+      "profileTitle": "Project Profile",
       "profileDescription": "Technology, objective – use case and man-month resources.",
       "groupTech": "Technology",
-      "groupGoal": "Objective & use case",
+      "groupGoal": "Objective & Use Case",
       "groupPeople": "Resources",
-      "financeTitle": "Project finance",
+      "financeTitle": "Project Finance",
       "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
-      "planTitle": "Schedule and settings",
+      "planTitle": "Schedule And Settings",
       "planDescription": "Acceptance date, progress method and delay warning.",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
@@ -638,22 +638,22 @@
       "blockers": "Blockers",
       "empty": "No progress reports yet.",
       "save": "Record progress",
-      "saveTitle": "Progress report",
+      "saveTitle": "Progress Report",
       "saveDescription": "A report updates percent and schedule status. It does not change the project lifecycle.",
-      "historyTitle": "Progress history",
+      "historyTitle": "Progress History",
       "unknownAuthor": "Unknown"
     },
     "progressMethod": {
       "MANUAL": "Manual entry"
     },
     "links": {
-      "products": "Linked products",
+      "products": "Linked Products",
       "saveLinks": "Save links",
       "relation": "Role in project",
       "removeLink": "Remove {name} from the project",
       "unsavedHint": "Changes are only stored when you click Save links.",
       "savedProducts": "Linked products saved.",
-      "addProductTitle": "Add product",
+      "addProductTitle": "Add Product",
       "searchProductPlaceholder": "Search by product code or name...",
       "noProductFound": "No matching products.",
       "noProductPermission": "Your account cannot read the product catalog (Product.ReadAll), so new products cannot be added. You can still change roles or remove existing links.",
@@ -746,11 +746,11 @@
       "signPreview": {
         "loading": "Checking impact…",
         "noPermission": "You do not have permission to sign / confirm this document.",
-        "blockersTitle": "Cannot sign",
-        "blockedTitle": "Cannot sign yet",
+        "blockersTitle": "Cannot Sign",
+        "blockedTitle": "Cannot Sign Yet",
         "blockedNoReason": "The system does not allow signing this document yet.",
-        "warningsTitle": "Please note",
-        "impactTitle": "Impact after signing (before → after)",
+        "warningsTitle": "Please Note",
+        "impactTitle": "Impact After Signing (Before → After)",
         "contractValue": "Contract value",
         "acceptedAmount": "Recognised accepted amount",
         "arrow": "becomes",
@@ -760,21 +760,21 @@
       },
       "contractCorrection": {
         "button": "Correct contract",
-        "title": "Correct signed contract",
+        "title": "Correct Signed Contract",
         "reason": "Reason for correction",
         "noChanges": "No field changed yet — edit only the fields that need correcting.",
         "changedCount": "{count} changed field(s) will be sent.",
         "baselineContractValue": "Baseline value (excl. tax)",
         "ourSignerName": "Our signer",
-        "ourSignerTitle": "Our signer's title",
+        "ourSignerTitle": "Our Signer's Title",
         "customerSignerName": "Customer signer",
-        "customerSignerTitle": "Customer signer's title",
+        "customerSignerTitle": "Customer Signer's Title",
         "submit": "Save correction",
         "success": "Contract correction recorded."
       },
       "contractSign": {
         "button": "Record signing",
-        "title": "Record contract signing",
+        "title": "Record Contract Signing",
         "success": "Contract signing recorded.",
         "saveFirst": "Save your contract changes before recording the signing."
       },
@@ -785,7 +785,7 @@
       },
       "phaseAccept": {
         "button": "Complete acceptance",
-        "title": "Complete phase acceptance",
+        "title": "Complete Phase Acceptance",
         "pick": "Pick a signed acceptance record that is marked as completing this phase's scope.",
         "empty": "No signed acceptance record completes this phase's scope yet.",
         "amount": "Accepted value",
@@ -794,14 +794,14 @@
       },
       "phaseReopen": {
         "button": "Reopen acceptance",
-        "title": "Reopen phase acceptance",
+        "title": "Reopen Phase Acceptance",
         "reason": "Reason for reopening",
         "submit": "Reopen acceptance",
         "success": "Phase acceptance reopened."
       }
     },
     "overview": {
-      "title": "Project dossier overview",
+      "title": "Project Dossier Overview",
       "allocationComplete": "All phases have an allocation",
       "metrics": {
         "contractValue": "Current contract (ex-tax)",
@@ -822,7 +822,7 @@
       }
     },
     "allocations": {
-      "title": "Value Allocation by Phase",
+      "title": "Value Allocation By Phase",
       "save": "Save allocation",
       "saved": "Phase value allocation saved.",
       "contractValue": "Contract value",
@@ -839,16 +839,16 @@
     },
     "addenda": {
       "listTitle": "Contract Addenda",
-      "emptyTitle": "No addenda yet",
+      "emptyTitle": "No Addenda Yet",
       "emptyDescription": "Use addenda to change the value or terms of a signed contract.",
       "add": "Add addendum",
-      "createTitle": "Add addendum",
-      "editTitle": "Edit addendum",
-      "viewTitle": "Addendum details",
+      "createTitle": "Add Addendum",
+      "editTitle": "Edit Addendum",
+      "viewTitle": "Addendum Details",
       "createdSuccess": "Addendum created (draft).",
       "updatedSuccess": "Addendum updated.",
       "sign": "Record signing",
-      "signTitle": "Record addendum signing",
+      "signTitle": "Record Addendum Signing",
       "signedSuccess": "Addendum signing recorded.",
       "valueDelta": "Value adjustment",
       "signedDate": "Signed date",
@@ -869,8 +869,8 @@
       }
     },
     "sows": {
-      "listTitle": "Statements of Work (SOW)",
-      "emptyTitle": "No SOWs yet",
+      "listTitle": "Statements Of Work (SOW)",
+      "emptyTitle": "No SOWs Yet",
       "emptyDescription": "Create a SOW to lock the scope and deliverables of the project or a phase.",
       "add": "Add SOW",
       "createTitle": "Add SOW",
@@ -881,17 +881,17 @@
       "noConfirmedYet": "Not confirmed yet",
       "plannedStartDate": "Planned start",
       "confirm": "Confirm version v{number}",
-      "confirmTitle": "Confirm SOW version",
+      "confirmTitle": "Confirm SOW Version",
       "confirmedSuccess": "SOW version confirmed.",
       "scope": "Applies to",
       "wholeProject": "Whole project",
       "versionsButton": "Versions & files",
-      "versionsTitle": "SOW versions",
+      "versionsTitle": "SOW Versions",
       "versionsEmpty": "This SOW has no versions yet.",
       "addVersion": "Add version",
       "editVersion": "Edit",
-      "createVersionTitle": "Add SOW version",
-      "editVersionTitle": "Edit version v{number}",
+      "createVersionTitle": "Add SOW Version",
+      "editVersionTitle": "Edit Version v{number}",
       "versionCreatedSuccess": "SOW version created (draft).",
       "versionUpdatedSuccess": "SOW version updated.",
       "effectiveDate": "Effective date",
@@ -918,21 +918,21 @@
     },
     "acceptances": {
       "listTitle": "Acceptance Records",
-      "emptyTitle": "No acceptance records yet",
+      "emptyTitle": "No Acceptance Records Yet",
       "emptyDescription": "Draft an acceptance record per phase, then record its signing to count it as accepted value.",
       "add": "Add record",
-      "createTitle": "Add acceptance record",
-      "editTitle": "Edit acceptance record",
-      "viewTitle": "Acceptance record details",
+      "createTitle": "Add Acceptance Record",
+      "editTitle": "Edit Acceptance Record",
+      "viewTitle": "Acceptance Record Details",
       "createdSuccess": "Acceptance record created (draft).",
       "updatedSuccess": "Acceptance record updated.",
       "sign": "Record signing",
-      "signTitle": "Record acceptance signing",
+      "signTitle": "Record Acceptance Signing",
       "signedSuccess": "Acceptance signing recorded.",
       "acceptedValueThisTime": "Accepted value this time",
       "acceptanceDate": "Acceptance date",
       "phases": "Phases",
-      "linesTitle": "Accepted phases",
+      "linesTitle": "Accepted Phases",
       "addLine": "Add phase",
       "removeLine": "Remove phase",
       "lockedHint": "Only draft acceptance records can be edited.",
@@ -1011,9 +1011,9 @@
       "Enterprise": "Enterprise contract"
     },
     "sections": {
-      "generalTitle": "Identity & classification",
+      "generalTitle": "Identity & Classification",
       "generalDescription": "Unique product code, commercial title, status, pricing model, and product owner.",
-      "detailsTitle": "Description & demo environment",
+      "detailsTitle": "Description & Demo Environment",
       "detailsDescription": "Core value proposition summary and live demo environment link."
     },
     "hints": {
@@ -1063,7 +1063,7 @@
           "tokens": "AI tokens",
           "cost": "AI cost"
         },
-        "emptyTitle": "No matching products",
+        "emptyTitle": "No Matching Products",
         "emptyDescription": "Adjust the current filters or create a new product.",
         "partnersCount": "{count} partners",
         "modelsCount": "{active}/{total} AI models",
@@ -1098,20 +1098,20 @@
       "preview": {
         "description": "Summary for {period}",
         "openDetail": "Open product details",
-        "trendTitle": "AI usage by month",
+        "trendTitle": "AI Usage By Month",
         "trendSubtitle": "Product tokens for each month in the selected period",
         "trendEmpty": "No AI calls in this period.",
         "barTokens": "Tokens: {value}",
         "industries": "Industries"
       },
       "trend": {
-        "title": "AI Consumption Trend by Product",
+        "title": "AI Consumption Trend By Product",
         "subtitle": "Aggregated across time buckets in the selected period",
         "metrics": {
           "tokens": "Tokens",
           "costUsd": "Cost (USD)"
         },
-        "emptyTitle": "No AI usage recorded in this period",
+        "emptyTitle": "No AI Usage Recorded In This Period",
         "emptyDescription": "Open a product's AI tab to log usage data.",
         "tooltipRequests": "{count} requests",
         "tooltipTokens": "Tokens: {value}",
@@ -1119,7 +1119,7 @@
       },
       "breakdowns": {
         "empty": "No data available for this period.",
-        "industryTitle": "Breakdown by Industry",
+        "industryTitle": "Breakdown By Industry",
         "industrySubtitle": "Product count, project revenue, and AI usage",
         "industryCount": "{count} products ({ai} with AI)",
         "modelTitle": "AI Providers & Models",
@@ -1151,14 +1151,14 @@
         "avgPer1k": "Avg {value} / 1,000 calls"
       },
       "analytics": {
-        "title": "AI analytics",
+        "title": "AI Analytics",
         "subtitle": "Figures for {period}, filtered by the period and AI model above",
         "empty": {
-          "title": "No AI data in this period",
+          "title": "No AI Data In This Period",
           "description": "Log usage data or change the period to see the analytics."
         },
         "trend": {
-          "title": "Cost & calls over time",
+          "title": "Cost & Calls Over Time",
           "subtitle": "Cost split into input, cached input and output",
           "modes": {
             "cost": "Cost",
@@ -1168,7 +1168,7 @@
           "tooltipCost": "Input {input} · Cached {cached} · Output {output}"
         },
         "tasks": {
-          "title": "Cost by task",
+          "title": "Cost By Task",
           "subtitle": "Tasks consuming the most AI budget",
           "empty": "No tasks in this period",
           "requests": "{count} calls · {errors} errors",
@@ -1176,7 +1176,7 @@
           "share": "{value}% of cost"
         },
         "tiers": {
-          "title": "Input · Cached · Output mix",
+          "title": "Input · Cached · Output Mix",
           "subtitle": "Compare each tier's share of tokens with its share of cost",
           "empty": "No token data in this period",
           "INPUT": "Input",
@@ -1187,7 +1187,7 @@
           "costShare": "Cost share"
         },
         "models": {
-          "title": "Cost by AI model",
+          "title": "Cost By AI Model",
           "subtitle": "Three-tier cost of each model",
           "empty": "No AI model in this period",
           "meta": "{requests} calls · Cache hit {cacheHit} · Saved {savings}",
@@ -1200,7 +1200,7 @@
         "DEPRECATED": "Deprecated"
       },
       "models": {
-        "title": "Linked AI models",
+        "title": "Linked AI Models",
         "description": "AI configurations used by this product and reference prices per 1 million tokens.",
         "add": "Add AI",
         "empty": "This product has no AI model linked yet.",
@@ -1212,7 +1212,7 @@
         "deletedSuccess": "AI model removed from the product."
       },
       "usage": {
-        "title": "Usage log",
+        "title": "Usage Log",
         "description": "Figures by day and task. Leave cost empty to let the system estimate it from the model pricing.",
         "add": "Log usage",
         "empty": "No usage data matches this filter.",
@@ -1235,12 +1235,12 @@
         "from": "From date",
         "to": "To date",
         "search": "Search task, model, notes...",
-        "title": "AI usage filters",
+        "title": "AI Usage Filters",
         "description": "Applies to KPIs, the model list and the usage log"
       },
       "modelForm": {
-        "createTitle": "Add AI model",
-        "editTitle": "Edit AI model",
+        "createTitle": "Add AI Model",
+        "editTitle": "Edit AI Model",
         "createDescription": "Declare an AI used in this product.",
         "editDescription": "Update the configuration and reference prices.",
         "fields": {
@@ -1265,8 +1265,8 @@
         }
       },
       "usageForm": {
-        "createTitle": "Log usage data",
-        "editTitle": "Edit usage data",
+        "createTitle": "Log Usage Data",
+        "editTitle": "Edit Usage Data",
         "createDescription": "Each row is 1 AI model, 1 day and 1 task.",
         "editDescription": "Update the recorded figures.",
         "fields": {
@@ -1350,30 +1350,30 @@
     "overview": {
       "setBudget": "Set budgets",
       "dailyChart": {
-        "title": "Daily AI cost",
+        "title": "Daily AI Cost",
         "weekday": "Weekday",
         "weekend": "Weekend",
         "dailyBudget": "Daily budget {value}"
       },
       "monthBudget": {
-        "title": "AI budget this month",
+        "title": "AI Budget This Month",
         "subtitle": "Combined budget of products in the current filter",
         "forecast": "Month-end forecast:",
         "forecastOver": "over by {value}",
         "noBudget": "No budget set for products in the current filter."
       },
       "ranking": {
-        "title": "AI cost by product",
+        "title": "AI Cost By Product",
         "subtitle": "Click a product for its model and customer breakdown"
       },
       "alerts": {
-        "title": "Recent alerts",
+        "title": "Recent Alerts",
         "subtitle": "Product budgets and license plan quotas",
         "viewAll": "View all"
       }
     },
     "stageBreakdown": {
-      "title": "Cost by customer stage",
+      "title": "Cost By Customer Stage",
       "nonRevenueNote": "Demo + Trial: {value} — AI cost not yet generating revenue."
     },
     "alerts": {
@@ -1434,11 +1434,11 @@
         "budgetHint": "{used} / {budget} · forecast {forecast}"
       },
       "models": {
-        "title": "Cost by provider/model",
+        "title": "Cost By Provider/Model",
         "subtitle": "How this product's AI cost splits across models"
       },
       "tenants": {
-        "title": "AI cost by customer (tenant)",
+        "title": "AI Cost By Customer (Tenant)",
         "subtitle": "Compared with the AI quota of each customer's license plan"
       },
       "tenantColumns": {
@@ -1471,7 +1471,7 @@
       }
     },
     "budgets": {
-      "productTitle": "AI budget by product · {month}",
+      "productTitle": "AI Budget By Product · {month}",
       "forecastNote": "Month-end forecast = current cost ÷ {elapsed} elapsed days × {total} days in month.",
       "edit": "Edit",
       "setBudget": "Set budget",
@@ -1484,7 +1484,7 @@
         "status": "Status",
         "overBudgetAction": "When over budget"
       },
-      "planTitle": "AI quota by license plan",
+      "planTitle": "AI Quota By License Plan",
       "planSubtitle": "Applied per customer (tenant); see over-quota customers in each product's details.",
       "planColumns": {
         "plan": "Plan",
@@ -1496,10 +1496,10 @@
       "quotaPerMonth": "{value} / tenant / month",
       "quotaPerTrial": "{value} / tenant / trial",
       "overQuotaTenants": "{count} tenant(s)",
-      "historyTitle": "Alert history",
+      "historyTitle": "Alert History",
       "historySubtitle": "{month}",
       "rules": {
-        "title": "Alert rules",
+        "title": "Alert Rules",
         "subtitle": "Delivered via notification bell and email",
         "savedSuccess": "Alert rules saved.",
         "enabled": "On",
@@ -1508,28 +1508,28 @@
     },
     "alertRules": {
       "budget80Percent": {
-        "title": "Alert at 80% of budget",
+        "title": "Alert At 80% Of Budget",
         "description": "Notify the product's Product Owner."
       },
       "budget100Percent": {
-        "title": "Alert when budget is exceeded",
+        "title": "Alert When Budget Is Exceeded",
         "description": "Notify BOD and Product Owner; apply each product's over-budget action."
       },
       "forecastOverBudget": {
-        "title": "Early warning from forecast",
+        "title": "Early Warning From Forecast",
         "description": "When the month-end forecast exceeds 110% of budget."
       },
       "tenantOverQuota": {
-        "title": "Customer exceeds license plan quota",
+        "title": "Customer Exceeds License Plan Quota",
         "description": "Notify the customer's Account Manager."
       },
       "errorRateSpike": {
-        "title": "Request error rate above 3% within 1 hour",
+        "title": "Request Error Rate Above 3% Within 1 Hour",
         "description": "Notify engineering to check the provider/model."
       }
     },
     "budgetForm": {
-      "title": "Monthly AI budget",
+      "title": "Monthly AI Budget",
       "savedSuccess": "AI budget saved.",
       "currentUsage": "Used {used} this month, month-end forecast {forecast}.",
       "monthlyBudget": "Monthly budget",
@@ -1558,7 +1558,7 @@
   "partners": {
     "title": "Partner Ecosystem",
     "subtitle": "Customers, implementation partners and suppliers linked to projects",
-    "createTitle": "Add a partner",
+    "createTitle": "Add A Partner",
     "createButton": "Add partner",
     "detailSubtitle": "Partner code {code}",
     "createdSuccess": "Partner added.",
@@ -1607,9 +1607,9 @@
       "INACTIVE": "Inactive"
     },
     "sections": {
-      "generalTitle": "Partner details",
+      "generalTitle": "Partner Details",
       "generalDescription": "Identifier, name, partner type and partnership status.",
-      "contactTitle": "Contact & notes",
+      "contactTitle": "Contact & Notes",
       "contactDescription": "Main contact and anything worth knowing when working with this partner."
     },
     "hints": {
@@ -1631,14 +1631,14 @@
       "SUPPLIER": "Supplier"
     },
     "links": {
-      "title": "Linked partners",
+      "title": "Linked Partners",
       "saved": "Linked partners updated.",
       "saveLinks": "Save links",
       "relation": "Role",
       "notes": "Notes",
       "notesPlaceholder": "e.g. Main partner, phase 1 implementation",
       "removeLink": "Remove {name}",
-      "addPartnerTitle": "Add partner",
+      "addPartnerTitle": "Add Partner",
       "searchPartnerPlaceholder": "Search partners by code or name...",
       "noPartnerFound": "No matching partners.",
       "noPartnerPermission": "Your account cannot read the partner catalog, so new partners cannot be added. You can still change roles, notes or remove existing links.",
@@ -1667,9 +1667,9 @@
     "title": "Industries",
     "subtitle": "Shared industry catalog for projects and products.",
     "createButton": "Add industry",
-    "createTitle": "Add industry",
+    "createTitle": "Add Industry",
     "createDescription": "New industries are available to projects and products right away.",
-    "editTitle": "Edit industry",
+    "editTitle": "Edit Industry",
     "searchPlaceholder": "Search by industry code or name...",
     "createdSuccess": "Industry added.",
     "updatedSuccess": "Industry updated.",
@@ -1718,8 +1718,8 @@
     "title": "Permissions",
     "subtitle": "Manage system roles and attach module policies.",
     "createButton": "Create role",
-    "createTitle": "Create new role",
-    "editTitle": "Edit role",
+    "createTitle": "Create New Role",
+    "editTitle": "Edit Role",
     "detailSubtitle": "Code {code}",
     "searchPlaceholder": "Search by role code or name...",
     "createdSuccess": "Role created. Refresh the list to pick up the new ID.",
@@ -1731,7 +1731,7 @@
     "deleteDescription": "Deletion fails while users are still assigned directly, and system roles such as SUPERADMINISTRATOR cannot be deleted. To pause it instead, choose “Lock”.",
     "fullAccessBadge": "Full access",
     "systemRoleBanner": "System role — view only. Editing, locking, and deletion are not allowed.",
-    "notFoundTitle": "This role cannot be opened",
+    "notFoundTitle": "This Role Cannot Be Opened",
     "notFoundDescription": "The role is missing, was removed, or your account cannot view its detail (for example a system role).",
     "fields": {
       "code": "Role code",
@@ -1760,11 +1760,11 @@
       "unmappedPolicies": "Detail includes policies missing from the catalog — policy save stays locked until they match."
     },
     "sections": {
-      "generalTitle": "Role details",
+      "generalTitle": "Role Details",
       "generalDescription": "Identifier, display names, and active status.",
-      "policiesTitle": "Attach policies",
+      "policiesTitle": "Attach Policies",
       "policiesDescription": "Grouped by module. ReadAll and Read are independent. Saving replaces the full selected set.",
-      "assignedPoliciesTitle": "Attached policies",
+      "assignedPoliciesTitle": "Attached Policies",
       "assignedPoliciesDescription": "Policies from role detail (no checkbox grid).",
       "systemPoliciesDescription": "Full access — view only. Policies cannot be edited."
     },
@@ -1868,8 +1868,8 @@
     "title": "Accounts",
     "subtitle": "Manage system login accounts and assign roles.",
     "createButton": "Create account",
-    "createTitle": "Create account",
-    "editTitle": "Edit account",
+    "createTitle": "Create Account",
+    "editTitle": "Edit Account",
     "detailSubtitle": "Account {username}",
     "searchPlaceholder": "Search by email, name, or phone...",
     "systemUserBadge": "System",
@@ -1919,9 +1919,9 @@
       "readOnly": "View only. User.Update is required to edit."
     },
     "sections": {
-      "accountTitle": "Account details",
+      "accountTitle": "Account Details",
       "accountDescription": "Login identity and basic personal fields.",
-      "accessTitle": "Role & access",
+      "accessTitle": "Role & Access",
       "accessDescription": "Each account gets exactly one active role. SUPERADMINISTRATOR is not assignable here."
     },
     "status": {
@@ -1982,17 +1982,17 @@
       "billionValue": "{value}B"
     },
     "chart": {
-      "revenueTitle": "Monthly SaaS revenue growth",
+      "revenueTitle": "Monthly SaaS Revenue Growth",
       "revenueSubtitle": "Bars: SaaS revenue (VND billion)",
       "revenueSeries": "SaaS revenue",
       "growthSeries": "Growth (%)",
-      "productMixTitle": "SaaS revenue breakdown",
+      "productMixTitle": "SaaS Revenue Breakdown",
       "revenueLabel": "Revenue",
-      "customerMixTitle": "Customer breakdown",
+      "customerMixTitle": "Customer Breakdown",
       "customerLabel": "Customers"
     },
     "customerStatus": {
-      "title": "SaaS customer status",
+      "title": "SaaS Customer Status",
       "active": "Active customers",
       "new": "New customers",
       "renewal": "Renewal due",
@@ -2010,7 +2010,7 @@
     },
     "preview": {
       "openDetail": "Open details",
-      "monthlyTrendTitle": "12-month revenue trend (VND billion)",
+      "monthlyTrendTitle": "12-Month Revenue Trend (VND Billion)",
       "group": "Product group",
       "customers": "Active customers",
       "revenue": "Cumulative revenue",
@@ -2022,7 +2022,7 @@
       "label": "SaaS product list"
     },
     "empty": {
-      "title": "No SaaS products",
+      "title": "No SaaS Products",
       "description": "No products match the current filters."
     },
     "detail": {
@@ -2042,7 +2042,7 @@
       "kpiFinancialLabel": "Product financial indicators",
       "kpiCustomerLabel": "Product customer indicators",
       "marginDelta": "+{value} pts",
-      "notFoundTitle": "SaaS product not found",
+      "notFoundTitle": "SaaS Product Not Found",
       "notFoundDescription": "The product does not exist in the current catalog.",
       "viewCustomer360": "View customer profile",
       "openDoc": "Open document",
@@ -2067,7 +2067,7 @@
         "renewalDue": "Renewal due",
         "churned": "Churned"
       },
-      "product360": "Product info",
+      "product360": "Product Info",
       "fields": {
         "code": "Product code",
         "group": "Product group",
@@ -2077,8 +2077,8 @@
         "roadmap": "Roadmap"
       },
       "roadmapCardTitle": "Versions & Product Roadmap",
-      "customerGroupTitle": "Customer groups (click to filter)",
-      "customer360ListTitle": "Key customer profiles (Customer 360°)",
+      "customerGroupTitle": "Customer Groups (Click To Filter)",
+      "customer360ListTitle": "Key Customer Profiles (Customer 360°)",
       "customerCard": {
         "plan": "Plan",
         "expiry": "Expires: {date}",
@@ -2092,7 +2092,7 @@
         "products": "Products",
         "since": "Customer since"
       },
-      "pnlTitle": "PnL – Product performance",
+      "pnlTitle": "PnL – Product Performance",
       "pnl": {
         "revenue": "Revenue",
         "totalCost": "Total cost",
@@ -2102,11 +2102,11 @@
         "margin": "Profit margin"
       },
       "cashflow": {
-        "barTitle": "12-month subscription cash in & cash out",
+        "barTitle": "12-Month Subscription Cash In & Cash Out",
         "actualIn": "Cash in",
         "actualOut": "Cash out",
         "upcomingRenewal": "Upcoming renewals",
-        "docsTitle": "Legal documents & PDF vouchers",
+        "docsTitle": "Legal Documents & PDF Vouchers",
         "viewPdf": "View PDF",
         "fileCount": "{count} files",
         "activeStatus": "Active",
@@ -2121,13 +2121,13 @@
           "invoice": "VAT invoices & payment vouchers – {name}"
         }
       },
-      "revenueTitle": "Monthly revenue",
+      "revenueTitle": "Monthly Revenue",
       "revenueSubtitle": "Bars: Revenue (VND billion) · Line: Margin (~{margin}%)",
       "revenueSeries": "Revenue",
-      "packageTitle": "Revenue by package",
+      "packageTitle": "Revenue By Package",
       "revenueLabel": "Revenue",
-      "industryTitle": "Customers by industry",
-      "customerHealthTitle": "Product customer health",
+      "industryTitle": "Customers By Industry",
+      "customerHealthTitle": "Product Customer Health",
       "contractsTitle": "Contracts & Revenue",
       "contracts": {
         "total": "Total contracts",
@@ -2174,7 +2174,7 @@
       "title": "Project Portfolio",
       "subtitle": "Portfolio overview: mix, progress, finance and status of every project.",
       "sections": {
-        "overview": "Project Portfolio Overview",
+        "overview": "Overview",
         "pnl": "Financial Performance (P&L)",
         "list": "Project Directory"
       },
@@ -2192,15 +2192,20 @@
         "inProgress": "In progress",
         "completed": "Completed",
         "delayed": "Delayed",
-        "avgMargin": "Avg. margin (%)"
+        "avgMargin": "Avg. Margin (%)",
+        "lifecycleTitle": "Stage",
+        "marginCenter": "Avg margin",
+        "marginProfit": "Profit / revenue",
+        "marginCost": "Cost / revenue",
+        "totalCount": "Total projects"
       },
       "sectorCard": {
-        "title": "Projects by sector",
+        "title": "Sectors",
         "center": "Projects",
-        "aria": "Projects by sector"
+        "aria": "Sectors"
       },
       "progressCard": {
-        "title": "Overall delivery progress",
+        "title": "Overall Delivery Progress",
         "aria": "Planned vs actual progress by month",
         "avg": "Avg. progress",
         "plan": "Plan",
@@ -2208,7 +2213,7 @@
         "actual": "Actual"
       },
       "financeCard": {
-        "title": "Portfolio financial overview",
+        "title": "Portfolio Financial Overview",
         "contract": "Contract value",
         "revenue": "Recognized revenue",
         "cost": "Total cost",
@@ -2222,12 +2227,12 @@
         "profit": "Profit"
       },
       "statusCard": {
-        "title": "Project status",
+        "title": "Schedule Health",
         "center": "Projects",
-        "aria": "Project status"
+        "aria": "Schedule health"
       },
       "list": {
-        "title": "Featured projects",
+        "title": "Featured Projects",
         "tabAll": "All",
         "empty": "No projects in this status.",
         "contract": "Contract",
@@ -2236,6 +2241,11 @@
         "profit": "Profit",
         "noCustomer": "No customer linked",
         "noIndustry": "Unassigned"
+      },
+      "customerCard": {
+        "title": "Projects By Customer",
+        "others": "Other customers ({count})",
+        "none": "No customer yet"
       }
     },
     "detail": {
@@ -2272,20 +2282,20 @@
         "representative": "Representative"
       },
       "relation": {
-        "title": "Partnership with Mebisoft",
+        "title": "Partnership With Mebisoft",
         "projects": "Projects",
         "totalValue": "Total contract value",
         "recognizedRevenue": "Recognized revenue",
         "receivable": "Receivables (AR)"
       },
       "clientPortfolio": {
-        "title": "{name} project portfolio",
+        "title": "{name} Project Portfolio",
         "center": "Total value",
         "aria": "Projects by contract value"
       },
       "p360": {
         "title": "Project 360 – {name}",
-        "cardTitle": "Project profile",
+        "cardTitle": "Project Profile",
         "code": "Project code",
         "name": "Project name",
         "client": "Client",
@@ -2298,7 +2308,7 @@
         "periodValue": "{start} – {end} ({days} days)"
       },
       "team": {
-        "title": "Project team ({count} people)",
+        "title": "Project Team ({count} People)",
         "center": "People",
         "aria": "Team by role",
         "roles": {
@@ -2311,7 +2321,7 @@
         }
       },
       "workstream": {
-        "title": "Workstreams / Delivered products",
+        "title": "Workstreams / Delivered Products",
         "names": {
           "crm": "CRM Core",
           "callcenter": "CallCenter",
@@ -2322,20 +2332,20 @@
         }
       },
       "pnl": {
-        "title": "Project financial performance (P&L)",
+        "title": "Project Financial Performance (P&L)",
         "contract": "Contract value",
         "revenue": "Recognized revenue",
         "cost": "Total cost",
         "grossProfit": "Gross profit",
         "margin": "Profit margin",
-        "chartTitle": "Revenue – Cost – Profit (cumulative)",
+        "chartTitle": "Revenue – Cost – Profit (Cumulative)",
         "aria": "Cumulative revenue, cost and profit by month",
         "revenueLegend": "Revenue",
         "costLegend": "Cost",
         "profitLegend": "Profit"
       },
       "costs": {
-        "title": "Cost structure",
+        "title": "Cost Structure",
         "center": "Cost",
         "aria": "Project cost structure",
         "groups": {
@@ -2356,8 +2366,8 @@
         }
       },
       "cash": {
-        "title": "Project cash flow",
-        "barTitle": "Monthly project cash in & cash out",
+        "title": "Project Cash Flow",
+        "barTitle": "Monthly Project Cash In & Cash Out",
         "barAria": "Monthly project cash in and cash out bar chart",
         "actualIn": "Cash in",
         "actualOut": "Cash out",
@@ -2370,7 +2380,7 @@
         }
       },
       "docs": {
-        "title": "Legal documents & PDF vouchers",
+        "title": "Legal Documents & PDF Vouchers",
         "viewPdf": "View PDF",
         "fileCount": "{count} files",
         "fileCountLabel": "Document count",
@@ -2404,9 +2414,9 @@
     "categories": {
       "subtitle": "Manage expense category catalog used by the year grid and cost structure.",
       "createButton": "Add category",
-      "createTitle": "Add expense category",
+      "createTitle": "Add Expense Category",
       "createDescription": "New categories are available immediately in the year grid.",
-      "editTitle": "Edit expense category",
+      "editTitle": "Edit Expense Category",
       "searchPlaceholder": "Search by code or name...",
       "createdSuccess": "Expense category added.",
       "updatedSuccess": "Expense category updated.",
@@ -2443,23 +2453,23 @@
       }
     },
     "createButton": "Add expense",
-    "createTitle": "Add expense",
+    "createTitle": "Add Expense",
     "createDescription": "Each category can have one entry per period.",
-    "editTitle": "Edit expense",
+    "editTitle": "Edit Expense",
     "createdSuccess": "Expense added.",
     "updatedSuccess": "Expense updated.",
     "deletedSuccess": "Expense deleted.",
     "deleteTitle": "Delete “{category}” expense — {period}?",
     "deleteDescription": "This figure will no longer count in the cost structure. This cannot be undone.",
     "notEntered": "Not entered",
-    "summaryTitle": "Cost structure",
+    "summaryTitle": "Cost Structure",
     "noSummary": "No data for the selected period.",
     "totalLabel": "Total expenses",
     "yearOption": "Year {year}",
     "monthOption": "Month {month}",
     "monthShort": "M{month}",
     "monthHeader": "Month",
-    "gridTitle": "Expenses for {year}",
+    "gridTitle": "Expenses For {year}",
     "gridHint": "Enter all 5 categories × 12 months. Empty = not entered; 0 = no expense. “Other” with an amount requires a note.",
     "gridLoadError": "Could not load the yearly expense grid.",
     "retry": "Retry",
@@ -2511,7 +2521,7 @@
     "placeholders": {
       "notes": "What the expense is for (required for “Other” with an amount)."
     },
-    "monthlyTitle": "Monthly expenses",
+    "monthlyTitle": "Monthly Expenses",
     "history": {
       "created": "Added {time}",
       "modified": "Edited {time}"
@@ -2544,7 +2554,7 @@
       "selfDefaultOption": "Default (current account)"
     },
     "notFound": {
-      "title": "Record not found",
+      "title": "Record Not Found",
       "description": "The requested record does not exist or has been deleted."
     },
     "enums": {
@@ -2593,7 +2603,7 @@
       "title": "Partners & Customers",
       "subtitle": "Sales funnel overview, opportunities and customer portfolio for the Executive Board.",
       "kpiAria": "Partners & Customers executive metrics",
-      "filterTitle": "Filter conversion funnel",
+      "filterTitle": "Filter Conversion Funnel",
       "filters": {
         "fromDate": "From date",
         "toDate": "To date"
@@ -2611,24 +2621,24 @@
         "wonCount": "{won} won · {lost} lost"
       },
       "funnel": {
-        "title": "Customer conversion funnel",
+        "title": "Customer Conversion Funnel",
         "leads": "Leads",
         "opportunities": "Opportunities",
         "customers": "Customers",
         "note": "Conversion rates are calculated for the selected report period."
       },
       "pipeline": {
-        "title": "Opportunities by sales stage",
+        "title": "Opportunities By Sales Stage",
         "open": "View all opportunities",
         "note": "Each segment's length reflects its share of the stage's value."
       },
       "priorityLeads": {
-        "title": "Priority leads",
+        "title": "Priority Leads",
         "viewAll": "View all",
         "empty": "No high-priority leads yet."
       },
       "portfolio": {
-        "title": "Customer portfolio",
+        "title": "Customer Portfolio",
         "total": "Total customers",
         "new": "New customers",
         "newValue": "+{count}",
@@ -2642,10 +2652,10 @@
         "wonLost": "Closed deal results"
       },
       "statusBreakdown": {
-        "title": "CRM status breakdown",
-        "leads": "Leads by status",
-        "opportunities": "Opportunities by stage",
-        "customers": "Customers by status",
+        "title": "CRM Status Breakdown",
+        "leads": "Leads By Status",
+        "opportunities": "Opportunities By Stage",
+        "customers": "Customers By Status",
         "totalLabel": "Total",
         "empty": "No data for the selected period."
       }
@@ -2656,11 +2666,11 @@
       "detailTitle": "Lead Details",
       "searchPlaceholder": "Search by company, code, email, phone...",
       "createButton": "Create Lead",
-      "createTitle": "Create new Lead",
+      "createTitle": "Create New Lead",
       "createDescription": "Enter company details and initial requirement.",
       "editTitle": "Edit Lead",
       "filterTitle": "Filter Leads",
-      "emptyTitle": "No leads found",
+      "emptyTitle": "No Leads Found",
       "emptyDescription": "No leads match the current filters.",
       "backToList": "Back to leads",
       "infoSection": "Company & Contact Info",
@@ -2668,11 +2678,11 @@
       "linkedOpportunities": "Converted Opportunities",
       "noOpportunities": "This lead has not been converted to any opportunity yet.",
       "convertButton": "Convert to Opportunity",
-      "convertTitle": "Convert Lead to Opportunity",
+      "convertTitle": "Convert Lead To Opportunity",
       "convertSubmit": "Confirm conversion",
       "convertSuccess": "Lead converted to opportunity successfully.",
       "convertToCustomerButton": "Convert to Customer",
-      "convertToCustomerTitle": "Convert Lead to Customer",
+      "convertToCustomerTitle": "Convert Lead To Customer",
       "convertToCustomerSubmit": "Confirm convert to customer",
       "convertToCustomerSuccess": "Lead converted to customer successfully.",
       "convertedLockedNotice": "This lead has already been converted to an opportunity and can no longer be edited or deleted.",
@@ -2681,7 +2691,7 @@
       "deleteTitle": "Delete lead?",
       "deleteDescription": "Are you sure you want to delete lead \"{name}\"? This cannot be undone.",
       "deleteSuccess": "Lead deleted successfully.",
-      "duplicateTitle": "Possible duplicate lead",
+      "duplicateTitle": "Possible Duplicate Lead",
       "duplicateDescription": "A lead with this company name or email already exists. Create anyway?",
       "duplicateConfirm": "Create anyway",
       "fields": {
@@ -2717,7 +2727,7 @@
       "detailTitle": "Opportunity Details",
       "searchPlaceholder": "Search by opportunity name, code, customer...",
       "createButton": "Create Opportunity",
-      "createTitle": "Create new Opportunity",
+      "createTitle": "Create New Opportunity",
       "createDescription": "Add a new deal to the pipeline board.",
       "editTitle": "Edit Opportunity",
       "filterTitle": "Filter Opportunities",
@@ -2728,7 +2738,7 @@
         "weightedValue": "Weighted pipeline value"
       },
       "weightedShort": "Weighted: {value}",
-      "emptyTitle": "No open opportunities",
+      "emptyTitle": "No Open Opportunities",
       "emptyDescription": "Create a new opportunity or convert an existing lead.",
       "backToList": "Back to pipeline",
       "workflowTitle": "Deal Workflow Progress",
@@ -2743,12 +2753,12 @@
       "deleteDescription": "Are you sure you want to delete opportunity \"{name}\"?",
       "deleteSuccess": "Opportunity deleted successfully.",
       "closeWonButton": "Close Won",
-      "closeWonTitle": "Close Opportunity as Won",
+      "closeWonTitle": "Close Opportunity As Won",
       "closeWonSubmit": "Confirm Close Won",
       "closeWonSuccess": "Opportunity closed as won.",
       "closeWonCreated": "Opportunity closed won and customer \"{name}\" was created automatically.",
       "closeLostButton": "Close Lost",
-      "closeLostTitle": "Close Opportunity as Lost",
+      "closeLostTitle": "Close Opportunity As Lost",
       "closeLostSubmit": "Confirm Close Lost",
       "closeLostSuccess": "Opportunity closed as lost.",
       "fields": {
@@ -2780,12 +2790,12 @@
       "subtitle": "Track customer revenue, active projects, SaaS adoption and cross-sell opportunities.",
       "detailTitle": "Customer 360 Profile",
       "searchPlaceholder": "Search by customer name, code, tax code, contact...",
-      "filterTitle": "Filter customers",
+      "filterTitle": "Filter Customers",
       "createButton": "Add customer",
-      "createTitle": "Add CRM customer",
+      "createTitle": "Add CRM Customer",
       "createSubmit": "Create customer",
       "createSuccess": "CRM customer created successfully.",
-      "editTitle": "Edit customer",
+      "editTitle": "Edit Customer",
       "updateSuccess": "CRM customer updated successfully.",
       "yearLabel": "Year",
       "yearOption": "Year {year}",
@@ -2808,7 +2818,7 @@
         "ACTIVE": "Active",
         "INACTIVE": "Inactive"
       },
-      "emptyTitle": "No customers found",
+      "emptyTitle": "No Customers Found",
       "emptyDescription": "No customers match the current filters.",
       "backToList": "Back to customer portfolio",
       "tabs": {
@@ -2845,13 +2855,13 @@
     }
   },
   "orgChart": {
-    "treeTitle": "Organization chart",
-    "unitsTitle": "Organization units",
+    "treeTitle": "Organization Chart",
+    "unitsTitle": "Organization Units",
     "createButton": "Add unit",
-    "createTitle": "Add unit / department",
+    "createTitle": "Add Unit / Department",
     "createDescription": "The new unit appears on the chart and in the list right away.",
-    "editTitle": "Edit unit",
-    "headcountTitle": "Update headcount",
+    "editTitle": "Edit Unit",
+    "headcountTitle": "Update Headcount",
     "searchPlaceholder": "Search by code or name...",
     "emptyTree": "No organization chart data yet.",
     "emptyDepartments": "No departments under the CEO yet.",
@@ -2904,7 +2914,7 @@
   "approvalWorkflows": {
     "subtitle": "Customer request flow: Intake → Documents → Quotation → Contract → Project delivery (sample data).",
     "createButton": "Add workflow",
-    "createTitle": "Add workflow",
+    "createTitle": "Add Workflow",
     "createDescription": "Enter the customer and proposal name; fill in the other steps on the detail page.",
     "progress": "{done}/{total} steps done",
     "currentStep": "Current step: {step}",
@@ -2925,15 +2935,15 @@
     },
     "steps": {
       "PROPOSAL": {
-        "title": "Proposal intake",
+        "title": "Proposal Intake",
         "hint": "Record the customer's proposal."
       },
       "DOCUMENTS": {
-        "title": "Prepare documents",
+        "title": "Prepare Documents",
         "hint": "Documents to prepare and their status."
       },
       "QUOTATION": {
-        "title": "Send quotation",
+        "title": "Send Quotation",
         "hint": "Quotation with cost per line item and category."
       },
       "CONTRACT": {
@@ -2941,7 +2951,7 @@
         "hint": "Draft and approve the contract before delivery."
       },
       "DEPLOYMENT": {
-        "title": "Project delivery",
+        "title": "Project Delivery",
         "hint": "Project details once the contract is approved."
       }
     },
@@ -3004,7 +3014,7 @@
     "deletedSuccess": "Workflow deleted.",
     "deleteTitle": "Delete workflow “{name}”?",
     "deleteDescription": "All step data will be deleted. This cannot be undone.",
-    "pipelineTitle": "Requests by step",
+    "pipelineTitle": "Requests By Step",
     "kpi": {
       "running": "In progress",
       "awaitingApproval": "Awaiting contract approval",
@@ -3012,11 +3022,11 @@
       "totalValue": "Total quotation value"
     },
     "durationDays": "{days} days",
-    "contractValueTitle": "Contract value per quotation",
+    "contractValueTitle": "Contract Value Per Quotation",
     "pipelineCenter": "requests"
   },
   "dataEntry": {
-    "title": "Data entry",
+    "title": "Data Entry",
     "monthLabel": "Month {month}/{year}",
     "shortMonth": "M{month}",
     "prevMonth": "Previous month",
@@ -3040,7 +3050,7 @@
     "applyPrevValue": "Fill previous month value ({value}) for “{label}”",
     "prevMonthHint": "Prev month: {value}",
     "prevMonthEmpty": "Prev month: not entered",
-    "discardTitle": "Unsaved changes",
+    "discardTitle": "Unsaved Changes",
     "discardDescription": "You have unsaved changes. Leaving now will discard the values you entered.",
     "discardConfirm": "Discard changes",
     "stayHere": "Stay here",
@@ -3066,9 +3076,9 @@
       "saas": "SaaS"
     },
     "finance": {
-      "revenueCard": "Revenue by stream",
-      "cogsCard": "Cost of goods by stream",
-      "taxNotesCard": "Corporate tax & notes",
+      "revenueCard": "Revenue By Stream",
+      "cogsCard": "Cost Of Goods By Stream",
+      "taxNotesCard": "Corporate Tax & Notes",
       "savedSuccess": "Saved finance data for {month}.",
       "fields": {
         "revProject": "Projects (adjustment)",
@@ -3095,8 +3105,8 @@
       }
     },
     "accounting": {
-      "balanceSheetCard": "Balance sheet",
-      "cashFundCard": "Cash & bank funds",
+      "balanceSheetCard": "Balance Sheet",
+      "cashFundCard": "Cash & Bank Funds",
       "asOfDate": "As of {date}",
       "savedSuccess": "Saved accounting data for {month}.",
       "closingStatus": {
@@ -3133,7 +3143,7 @@
       "imbalanceWarning": "Total assets ({assets}) differ by {diff} from Liabilities + Equity ({rhs}). You can still save, but please review."
     },
     "plannedExpenses": {
-      "cardTitle": "Planned expenses",
+      "cardTitle": "Planned Expenses",
       "scopeMonth": "In {month}/{year}",
       "scopeAll": "All",
       "allStatuses": "All statuses",
@@ -3176,11 +3186,11 @@
       "deletedSuccess": "Planned expense deleted.",
       "approvedSuccess": "Planned expense approved.",
       "rejectedSuccess": "Planned expense rejected.",
-      "emptyTitle": "No planned expenses",
+      "emptyTitle": "No Planned Expenses",
       "emptyDescription": "Add upcoming expenses to track cash outflow planning."
     },
     "paymentMilestones": {
-      "cardTitle": "Contract payment milestones",
+      "cardTitle": "Contract Payment Milestones",
       "scopeMonth": "Due in {month}/{year}",
       "scopeAll": "All",
       "allStatuses": "All statuses",
@@ -3216,15 +3226,15 @@
       "createdSuccess": "Payment milestone added.",
       "updatedSuccess": "Payment milestone updated.",
       "deletedSuccess": "Payment milestone deleted.",
-      "emptyTitle": "No payment milestones",
+      "emptyTitle": "No Payment Milestones",
       "emptyDescription": "Track contract billing milestones to compute receivables and cashflow."
     },
     "hr": {
-      "metricsCard": "HR metrics",
-      "hiringCard": "Hiring plan",
-      "flowCard": "Hires & leavers this month",
-      "tenureCard": "Tenure structure (month end)",
-      "costCard": "Monthly personnel costs",
+      "metricsCard": "HR Metrics",
+      "hiringCard": "Hiring Plan",
+      "flowCard": "Hires & Leavers This Month",
+      "tenureCard": "Tenure Structure (Month End)",
+      "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
         "trainingHours": "Total training hours",
@@ -3268,8 +3278,8 @@
       "noHeadcountHint": "Enter headcount to compute cost per person"
     },
     "saas": {
-      "subscriptionsCard": "SaaS subscriptions",
-      "costsCard": "Monthly product operating costs",
+      "subscriptionsCard": "SaaS Subscriptions",
+      "costsCard": "Monthly Product Operating Costs",
       "costsSavedSuccess": "Saved SaaS product costs for {month}.",
       "allStatuses": "All statuses",
       "tiers": {
@@ -3316,7 +3326,7 @@
       "createdSuccess": "Subscription added.",
       "updatedSuccess": "Subscription updated.",
       "deletedSuccess": "Subscription deleted.",
-      "emptyTitle": "No SaaS subscriptions",
+      "emptyTitle": "No SaaS Subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share."
     }
   },
@@ -3325,7 +3335,7 @@
     "overviewSubtitle": "SaaS product library, packaged solution catalog, and commercial pricing sheets.",
     "aiTitle": "AI Interaction — Documents (SaaS, Solution)",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
-    "developingTitle": "Under development",
+    "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon."
   }
 }

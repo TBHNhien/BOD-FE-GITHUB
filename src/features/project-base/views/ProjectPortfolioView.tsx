@@ -3,24 +3,19 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Activity,
   Building2,
   ChartColumnIncreasing,
   ChartPie,
-  CheckCircle2,
-  CircleAlert,
-  Clock,
   Coins,
   FolderKanban,
   Layers,
   Percent,
   Target,
   TrendingUp,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { parseAsStringLiteral, useQueryStates } from "nuqs";
 import {
   clampMonth,
   DashboardPeriodFilter,
@@ -28,14 +23,10 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { projectQueries } from "@/features/projects";
-import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   ComboChart,
   DashboardSkeleton,
   ErrorState,
-  FilterPillSelect,
-  KpiTile,
   OverviewGroup,
   Page,
   SectionCard,
@@ -49,19 +40,13 @@ import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioProjectCard } from "../components/PortfolioProjectCard";
 import {
   FEATURED_TAB_VALUES,
-  SCHEDULE_COLOR,
   toBillionVnd,
   type FeaturedTabUi,
 } from "../constants/project-dashboard.constants";
 import { pbQueries } from "../queries/project-base.queries";
 import type { ProjectDashboardFilter } from "../types/project-dashboard.type";
 
-const ALL = "all";
-
 const filterParsers = {
-  industryId: parseAsString.withDefault(""),
-  customerPartnerId: parseAsString.withDefault(""),
-  managerUserId: parseAsString.withDefault(""),
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
 };
 
@@ -93,8 +78,6 @@ const formatSignedPercent = (value: number): string => {
 
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
-  const tProjects = useTranslations("projects");
-  const { can } = usePermissions();
 
   const {
     params: periodParams,
@@ -115,129 +98,138 @@ export const ProjectPortfolioView = () => {
 
   const activeMonth = clampMonth(periodParams.month ?? getBusinessTodayParts().month);
 
-  const dashboardFilter = useMemo((): ProjectDashboardFilter => {
-    const filter: ProjectDashboardFilter = {
+  const dashboardFilter = useMemo(
+    (): ProjectDashboardFilter => ({
       periodType: periodParams.period === "month" ? "Month" : "Year",
       year: periodParams.year,
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
       featuredTab: params.featuredTab,
       featuredLimit: 12,
-    };
-    const industryId = Number(params.industryId);
-    if (params.industryId && Number.isFinite(industryId)) filter.industryId = industryId;
-    const customerPartnerId = Number(params.customerPartnerId);
-    if (params.customerPartnerId && Number.isFinite(customerPartnerId)) {
-      filter.customerPartnerId = customerPartnerId;
-    }
-    const managerUserId = Number(params.managerUserId);
-    if (params.managerUserId && Number.isFinite(managerUserId)) {
-      filter.managerUserId = managerUserId;
-    }
-    return filter;
-  }, [periodParams.period, periodParams.year, activeMonth, params]);
+    }),
+    [periodParams.period, periodParams.year, activeMonth, params.featuredTab],
+  );
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
-  const lookups = useQuery({
-    ...projectQueries.lookups(),
-    enabled: can("Project.ReadAll"),
-  });
   const data = query.data;
-
-  const allOption = { value: ALL, label: t("allValue") };
-  const industryOptions = [
-    allOption,
-    ...(lookups.data?.industries ?? []).map((item) => ({
-      value: String(item.id),
-      label: item.name,
-    })),
-  ];
-  const customerOptions = [
-    allOption,
-    ...(lookups.data?.customers ?? []).map((item) => ({
-      value: String(item.id),
-      label: item.name,
-    })),
-  ];
-  const managerOptions = [
-    allOption,
-    ...(lookups.data?.managers ?? []).map((item) => ({
-      value: String(item.id),
-      label: item.name,
-    })),
-  ];
 
   const setFeaturedTab = (tab: FeaturedTabUi) => {
     void setParams({ featuredTab: tab });
   };
 
-  const scheduleRows = useMemo(() => {
-    if (!data) return [];
-    if (data.scheduleHealth.items.length > 0) return data.scheduleHealth.items;
-    return [
-      {
-        scheduleStatus: "ON_TRACK" as const,
-        count: data.scheduleHealth.onTrackCount,
-        percentage: data.scheduleHealth.onTrackPercent,
-      },
-      {
-        scheduleStatus: "AT_RISK" as const,
-        count: data.scheduleHealth.atRiskCount,
-        percentage: data.scheduleHealth.atRiskPercent,
-      },
-      {
-        scheduleStatus: "DELAYED" as const,
-        count: data.scheduleHealth.delayedCount,
-        percentage: data.scheduleHealth.delayedPercent,
-      },
-      {
-        scheduleStatus: "NOT_ASSESSED" as const,
-        count: data.scheduleHealth.notAssessedCount,
-        percentage: data.scheduleHealth.notAssessedPercent,
-      },
-    ];
-  }, [data]);
+  const summary = data?.summary ?? {
+    totalProjects: 0,
+    inProgressProjects: 0,
+    completedProjects: 0,
+    delayedProjects: 0,
+    plannedProjects: 0,
+    onHoldProjects: 0,
+    cancelledProjects: 0,
+    averageProfitMarginPercent: 0,
+  };
+  const percentOfTotal = (count: number) =>
+    summary.totalProjects > 0 ? (count / summary.totalProjects) * 100 : 0;
+  // Giai đoạn: chỉ Tổng · Chậm tiến độ · Đã hoàn thành; phần vòng còn lại (các dự án khác) không ghi chú giải.
+  const restStage = Math.max(
+    0,
+    summary.totalProjects - summary.completedProjects - summary.delayedProjects,
+  );
+  const stageRows = [
+    {
+      label: t("portfolio.kpi.totalCount"),
+      value: 0,
+      text: String(summary.totalProjects),
+      legendOnly: true,
+    },
+    {
+      label: t("portfolio.kpi.delayed"),
+      value: summary.delayedProjects,
+      color: "var(--destructive)",
+      text: `${summary.delayedProjects} (${formatDecimal(percentOfTotal(summary.delayedProjects))}%)`,
+    },
+    {
+      label: t("portfolio.kpi.completed"),
+      value: summary.completedProjects,
+      color: "var(--chart-1)",
+      text: `${summary.completedProjects} (${formatDecimal(percentOfTotal(summary.completedProjects))}%)`,
+    },
+    {
+      label: "rest",
+      value: restStage,
+      color: "var(--muted)",
+      text: "",
+      hideInLegend: true,
+    },
+  ];
+  // Theo khách hàng: 4 khách nhiều dự án nhất, phần còn lại gộp "Khác"; dự án chưa có khách để cuối.
+  const CUSTOMER_TOP = 4;
+  const customerItems = data?.customerBreakdown ?? [];
+  const assignedCustomers = customerItems.filter((item) => item.customerPartnerId !== null);
+  const restCustomers = assignedCustomers.slice(CUSTOMER_TOP);
+  const restCount = restCustomers.reduce((sum, item) => sum + item.projectCount, 0);
+  const noCustomer = customerItems.find((item) => item.customerPartnerId === null);
+  const customerRows = [
+    ...assignedCustomers.slice(0, CUSTOMER_TOP).map((item) => ({
+      label: item.name,
+      value: item.projectCount,
+      text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
+    })),
+    ...(restCount > 0
+      ? [
+          {
+            label: t("portfolio.customerCard.others", { count: restCustomers.length }),
+            value: restCount,
+            color: "var(--chart-5)",
+            text: `${restCount} (${formatDecimal(percentOfTotal(restCount))}%)`,
+          },
+        ]
+      : []),
+    ...(noCustomer
+      ? [
+          {
+            label: t("portfolio.customerCard.none"),
+            value: noCustomer.projectCount,
+            color: "var(--muted-foreground)",
+            text: `${noCustomer.projectCount} (${formatDecimal(noCustomer.percentage)}%)`,
+          },
+        ]
+      : []),
+  ];
+
+  // Vòng biên lợi nhuận: phần lợi nhuận và phần chi phí trên 100% doanh thu (âm thì vẽ 0%).
+  const marginShare = Math.min(100, Math.max(0, summary.averageProfitMarginPercent));
+  const marginRows = [
+    {
+      label: t("portfolio.kpi.marginProfit"),
+      value: marginShare,
+      color: "var(--chart-1)",
+      text: `${formatDecimal(summary.averageProfitMarginPercent)}%`,
+    },
+    {
+      label: t("portfolio.kpi.marginCost"),
+      value: 100 - marginShare,
+      color: "var(--muted-foreground)",
+      text: `${formatDecimal(100 - marginShare)}%`,
+    },
+  ];
 
   return (
     <Page
       titleIcon={FolderKanban}
       title={t("portfolio.title")}
       actions={
-        <div className="flex flex-wrap items-center gap-2.5">
-          <DashboardPeriodFilter
-            variant="pill"
-            hideLabel
-            modes={MONTH_YEAR_PERIOD_VALUES}
-            params={periodParams}
-            canStepNext={canStepNext}
-            onPeriodChange={setPeriod}
-            onStep={stepPeriod}
-            onSelectMonth={(year, month) => void setPeriodParams({ year, month })}
-            onSelectQuarter={(year, quarter) => void setPeriodParams({ year, quarter })}
-            onSelectYear={(year) => void setPeriodParams({ year })}
-            onGoCurrent={goToCurrent}
-          />
-          <FilterPillSelect
-            icon={Layers}
-            label={t("portfolio.filters.sector")}
-            value={params.industryId || ALL}
-            onChange={(next) => void setParams({ industryId: next === ALL ? "" : next })}
-            options={industryOptions}
-          />
-          <FilterPillSelect
-            icon={Building2}
-            label={t("portfolio.filters.client")}
-            value={params.customerPartnerId || ALL}
-            onChange={(next) => void setParams({ customerPartnerId: next === ALL ? "" : next })}
-            options={customerOptions}
-          />
-          <FilterPillSelect
-            icon={Users}
-            label={t("portfolio.filters.pm")}
-            value={params.managerUserId || ALL}
-            onChange={(next) => void setParams({ managerUserId: next === ALL ? "" : next })}
-            options={managerOptions}
-          />
-        </div>
+        <DashboardPeriodFilter
+          variant="pill"
+          hideLabel
+          modes={MONTH_YEAR_PERIOD_VALUES}
+          params={periodParams}
+          canStepNext={canStepNext}
+          onPeriodChange={setPeriod}
+          onStep={stepPeriod}
+          onSelectMonth={(year, month) => void setPeriodParams({ year, month })}
+          onSelectQuarter={(year, quarter) => void setPeriodParams({ year, quarter })}
+          onSelectYear={(year) => void setPeriodParams({ year })}
+          onGoCurrent={goToCurrent}
+        />
       }
     >
       {query.isLoading && <DashboardSkeleton />}
@@ -252,40 +244,70 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
-              <KpiTile
-                icon={<FolderKanban className="size-4" />}
-                label={t("portfolio.kpi.total")}
-                value={String(data!.summary.totalProjects)}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <LegendDonutCard
+                title={t("portfolio.kpi.lifecycleTitle")}
+                titleIcon={FolderKanban}
+                ariaLabel={t("portfolio.kpi.lifecycleTitle")}
+                rows={stageRows}
+                center={
+                  <>
+                    <span className="text-foreground text-lg font-extrabold tabular-nums">
+                      {summary.totalProjects}
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("portfolio.kpi.total")}
+                    </span>
+                  </>
+                }
               />
-              <KpiTile
-                icon={<Clock className="size-4" />}
-                label={t("portfolio.kpi.inProgress")}
-                value={String(data!.summary.inProgressProjects)}
+
+              <LegendDonutCard
+                title={t("portfolio.kpi.avgMargin")}
+                titleIcon={Target}
+                ariaLabel={t("portfolio.kpi.avgMargin")}
+                rows={marginRows}
+                center={
+                  <>
+                    <span
+                      className={cn(
+                        "text-lg font-extrabold tabular-nums",
+                        summary.averageProfitMarginPercent < 0
+                          ? "text-destructive"
+                          : "text-foreground",
+                      )}
+                    >
+                      {formatDecimal(summary.averageProfitMarginPercent)}%
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("portfolio.kpi.marginCenter")}
+                    </span>
+                  </>
+                }
               />
-              <KpiTile
-                icon={<CheckCircle2 className="size-4" />}
-                label={t("portfolio.kpi.completed")}
-                value={String(data!.summary.completedProjects)}
+
+              <LegendDonutCard
+                className="md:col-span-2 xl:col-span-1"
+                title={t("portfolio.customerCard.title")}
+                titleIcon={Building2}
+                ariaLabel={t("portfolio.customerCard.title")}
+                rows={customerRows}
+                center={
+                  <>
+                    <span className="text-foreground text-lg font-extrabold tabular-nums">
+                      {summary.totalProjects}
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("portfolio.sectorCard.center")}
+                    </span>
+                  </>
+                }
               />
-              <KpiTile
-                icon={<CircleAlert className="size-4" />}
-                label={t("portfolio.kpi.delayed")}
-                value={String(data!.summary.delayedProjects)}
-                accent="warning"
-              />
-              <div className="col-span-2 md:col-span-1">
-                <KpiTile
-                  icon={<Target className="size-4" />}
-                  label={t("portfolio.kpi.avgMargin")}
-                  value={`${formatDecimal(data!.summary.averageProfitMarginPercent)}%`}
-                />
-              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
               <LegendDonutCard
-                className="xl:col-span-4"
+                className="xl:col-span-5"
                 title={t("portfolio.sectorCard.title")}
                 titleIcon={ChartPie}
                 ariaLabel={t("portfolio.sectorCard.aria")}
@@ -306,31 +328,8 @@ export const ProjectPortfolioView = () => {
                 }
               />
 
-              <LegendDonutCard
-                className="xl:col-span-4"
-                title={t("portfolio.statusCard.title")}
-                titleIcon={Activity}
-                ariaLabel={t("portfolio.statusCard.aria")}
-                rows={scheduleRows.map((item) => ({
-                  label: tProjects(`schedule.${item.scheduleStatus}`),
-                  value: item.count,
-                  color: SCHEDULE_COLOR[item.scheduleStatus],
-                  text: `${item.count} (${formatDecimal(item.percentage)}%)`,
-                }))}
-                center={
-                  <>
-                    <span className="text-foreground text-lg font-extrabold tabular-nums">
-                      {data!.scheduleHealth.totalProjects}
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {t("portfolio.statusCard.center")}
-                    </span>
-                  </>
-                }
-              />
-
               <SectionCard
-                className="md:col-span-2 xl:col-span-4"
+                className="xl:col-span-7"
                 title={t("portfolio.progressCard.title")}
                 titleIcon={TrendingUp}
               >
