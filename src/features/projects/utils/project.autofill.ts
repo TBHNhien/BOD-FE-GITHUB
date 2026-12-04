@@ -21,7 +21,7 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
   const start = dayjs().startOf("month");
 
   return {
-    code: "",
+    code: `PRJ-${suffix}`,
     name: `${theme} ${suffix.slice(0, 2)}`,
     description: "Bản ghi mẫu để kiểm tra biểu mẫu trên máy local.",
     customerPartnerId: "none",
@@ -42,5 +42,6 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     progressMethod: "MANUAL",
     delayWarningDays: 7,
     notificationEnabled: true,
+    status: "PLANNED",
   };
 };

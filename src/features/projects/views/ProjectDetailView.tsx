@@ -36,7 +36,7 @@ import { ProjectSowsTab } from "../components/ProjectSowsTab";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
-import { updateProject } from "../services/project.service";
+import { getProjectById, updateProject, updateProjectStatus } from "../services/project.service";
 import {
   PROJECT_FORM_DEFAULTS,
   PROJECT_FORM_FIELD_MAP,
@@ -95,9 +95,22 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => {
+    action: async (values) => {
       const current = query.data!;
-      return updateProject(id, toProjectUpdate(values, current, current.projectRevision ?? 0));
+      let revision = current.projectRevision ?? 0;
+      let snapshot = current;
+      if (values.status !== current.status) {
+        const statusRes = await updateProjectStatus(id, {
+          status: values.status,
+          expectedProjectRevision: revision,
+        });
+        if (!statusRes.result) return statusRes;
+        const fresh = await getProjectById(id);
+        if (!fresh.result || !fresh.data) return fresh;
+        snapshot = fresh.data;
+        revision = fresh.data.projectRevision ?? revision;
+      }
+      return updateProject(id, toProjectUpdate(values, snapshot, revision));
     },
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
@@ -193,7 +206,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                     if (canUpdate) submitForm();
                   }}
                 >
-                  <ProjectFormFields mode="edit" project={query.data!} />
+                  <ProjectFormFields project={query.data!} />
                 </form>
               </FormProvider>
               <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />

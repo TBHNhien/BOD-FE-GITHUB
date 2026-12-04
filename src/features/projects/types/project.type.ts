@@ -127,6 +127,8 @@ export interface ProjectCreatedResult {
 
 /** Trường hồ sơ dùng chung khi tạo / sửa (không gồm khách hàng & cấu hình). */
 export interface ProjectProfileWriteFields {
+  /** `null` = để hệ thống tự sinh mã. */
+  code: string | null;
   name: string;
   description: string | null;
   managerUserId: number | null;
