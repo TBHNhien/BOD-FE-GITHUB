@@ -37,6 +37,28 @@ export interface DashboardPeriodInfo {
   displayText: string;
 }
 
+// ===== Phân bổ khách hàng theo mảng (`/customer-segments`) =====
+export type CustomerSegmentCode = "PROJECT" | "SAAS" | "DIGITAL_TRANSFORMATION";
+/** `PROVINCE`: mảng Chuyển đổi số đếm số tỉnh có doanh thu, không phải số khách hàng. */
+export type CustomerSegmentUnit = "CUSTOMER" | "PROVINCE";
+
+export interface ExecutiveCustomerSegmentItem {
+  segment: CustomerSegmentCode;
+  label: string;
+  count: number;
+  /** % trên `totalCount`, BE đã làm tròn 1 chữ số. */
+  percentage: number;
+  unit: CustomerSegmentUnit;
+}
+
+export interface ExecutiveCustomerSegmentsData {
+  /** `null` khi không truyền kỳ lọc (toàn thời gian). */
+  periodInfo: DashboardPeriodInfo | null;
+  totalCount: number;
+  /** Luôn đủ 3 phần tử theo thứ tự Dự án → SaaS → Chuyển đổi số. */
+  segments: ExecutiveCustomerSegmentItem[];
+}
+
 // ===== Screen 1: Overview =====
 export interface FinancialPerformance {
   revenue: number;

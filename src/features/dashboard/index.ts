@@ -22,6 +22,7 @@ export type {
   DashboardPeriod,
   ExecutiveDashboardFilterParams,
   ExecutiveOverviewData,
+  ExecutiveCustomerSegmentsData,
   ExecutivePortfolioData,
   ProjectPortfolioItem,
   SaasProductItem,

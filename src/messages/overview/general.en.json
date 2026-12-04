@@ -156,6 +156,7 @@
     "title": "Customer Count Across 3 Core Pillars",
     "subtitle": "Compare active customer reach across Projects, SaaS, and Digital Transformation",
     "totalLabel": "Total customers across pillars",
-    "customerUnit": "{count} customers"
+    "customerUnit": "{count} customers",
+    "provinceUnit": "{count} provinces"
   }
 }
