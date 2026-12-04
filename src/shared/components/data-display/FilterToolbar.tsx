@@ -9,9 +9,11 @@ import { AppSearchInput } from "./AppSearchInput";
 
 export interface FilterToolbarProps {
   start?: ReactNode;
-  searchValue: string;
-  onSearchChange: (nextValue: string) => void;
+  searchValue?: string;
+  onSearchChange?: (nextValue: string) => void;
   searchPlaceholder?: string;
+  /** Mặc định hiện ô tìm; tắt khi màn chỉ cần pill filter (VD chọn tỉnh). */
+  showSearch?: boolean;
   inlineFilters?: ReactNode;
   activeFilterCount?: number;
   onOpenFilter?: () => void;
@@ -20,9 +22,10 @@ export interface FilterToolbarProps {
 
 export const FilterToolbar = ({
   start,
-  searchValue,
+  searchValue = "",
   onSearchChange,
   searchPlaceholder,
+  showSearch = true,
   inlineFilters,
   activeFilterCount = 0,
   onOpenFilter,
@@ -40,11 +43,13 @@ export const FilterToolbar = ({
       <div className="flex flex-col gap-2.5 sm:flex-1 sm:flex-row sm:flex-wrap sm:items-center">
         {Boolean(start) && <div className="flex items-center gap-2">{start}</div>}
 
-        <AppSearchInput
-          value={searchValue}
-          onDebouncedValueChange={onSearchChange}
-          placeholder={searchPlaceholder}
-        />
+        {showSearch && (
+          <AppSearchInput
+            value={searchValue}
+            onDebouncedValueChange={onSearchChange ?? (() => undefined)}
+            placeholder={searchPlaceholder}
+          />
+        )}
 
         {showInlineFilters && (
           <div className="flex flex-wrap items-center gap-2.5">{inlineFilters}</div>

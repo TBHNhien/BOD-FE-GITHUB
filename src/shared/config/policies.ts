@@ -19,6 +19,7 @@ export const POLICY_CATALOG = {
   CrmOpportunity: ["ReadAll", "Read", "Create", "Update", "Delete", "Close"] as const,
   CrmCustomer: ["ReadAll", "Read", "Create", "Update"] as const,
   CrmAnalytics: ["FunnelRead"] as const,
+  DigitalTransformationRevenue: ["Read", "Create", "Update", "Delete"] as const,
   Industry: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   OrgUnit: ["Read", "Create", "Update", "Delete"] as const,
   CompanyExpense: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,

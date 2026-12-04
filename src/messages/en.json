@@ -120,6 +120,7 @@
     "settingsAudit": "Audit & security",
     "companyExpenses": "Company expenses",
     "dataEntry": "Data entry",
+    "digitalTransformRevenue": "Digital transformation revenue",
     "settingsOrg": "Organization & Org Chart",
     "orgChart": "Org chart",
     "settingsWorkflow": "Workflow & Approvals",
@@ -3328,6 +3329,36 @@
       "deletedSuccess": "Subscription deleted.",
       "emptyTitle": "No SaaS Subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share."
+    }
+  },
+  "digitalTransformRevenue": {
+    "title": "Digital transformation revenue by province",
+    "drillTitle": "Monthly breakdown",
+    "addProvinceButton": "Add province",
+    "addProvinceTitle": "Add province — enter 12 months",
+    "addProvinceHint": "Pick one province, enter monthly revenue, then save once.",
+    "editProvinceTitle": "Edit monthly revenue",
+    "saveProvinceYear": "Save 12 months",
+    "createSuccess": "Province digital transformation revenue added.",
+    "updateSuccess": "Digital transformation revenue updated.",
+    "deleteProvinceTitle": "Delete this province revenue?",
+    "deleteProvinceDescription": "Delete all «{province}» figures for {year}? This cannot be undone.",
+    "deleteProvinceSuccess": "Province revenue for the year deleted.",
+    "searchPlaceholder": "Search by province, code, notes...",
+    "emptyTitle": "No provinces entered yet",
+    "emptyDescription": "Click «Add province» to pick a province and enter 12 months of revenue.",
+    "monthShort": "M{month}",
+    "monthCountLabel": "{count}/12 months with data",
+    "monthsHint": "Leave blank = not entered / clear cell; 0 = zero revenue.",
+    "monthsRequired": "Enter at least one month with a value.",
+    "noChanges": "No changes to save.",
+    "fields": {
+      "province": "Province / City",
+      "periodMonth": "Month",
+      "year": "Year",
+      "months": "Monthly revenue",
+      "revenue": "Year total",
+      "notes": "Shared notes"
     }
   },
   "documents": {

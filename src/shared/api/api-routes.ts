@@ -193,6 +193,16 @@ export const ApiRouters = {
     UNIT_DETAIL: (id: string | number) => `/api/org-chart/units/${id}`,
     UNIT_HEADCOUNT: (id: string | number) => `/api/org-chart/units/${id}/headcount`,
   },
+  PROVINCES: {
+    ROOT: "/api/provinces",
+    WARDS: (provinceId: string | number) => `/api/provinces/${provinceId}/wards`,
+  },
+  DIGITAL_TRANSFORMATION_REVENUES: {
+    ROOT: "/api/digital-transformation-revenues",
+    SUMMARY: "/api/digital-transformation-revenues/summary",
+    BATCH: "/api/digital-transformation-revenues/batch",
+    DETAIL: (id: string | number) => `/api/digital-transformation-revenues/${id}`,
+  },
   /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
     ORG_CHART: "/api/mock/settings/org-chart",
@@ -453,6 +463,16 @@ export const BackendApiPaths = {
     UNITS: "/api/v1/org-chart/units",
     UNIT_DETAIL: (id: string | number) => `/api/v1/org-chart/units/${id}`,
     UNIT_HEADCOUNT: (id: string | number) => `/api/v1/org-chart/units/${id}/headcount`,
+  },
+  PROVINCES: {
+    ROOT: "/provinces",
+    WARDS: (provinceId: string | number) => `/provinces/${provinceId}/wards`,
+  },
+  DIGITAL_TRANSFORMATION_REVENUES: {
+    ROOT: "/api/v1/digital-transformation-revenues",
+    SUMMARY: "/api/v1/digital-transformation-revenues/summary",
+    BATCH: "/api/v1/digital-transformation-revenues/batch",
+    DETAIL: (id: string | number) => `/api/v1/digital-transformation-revenues/${id}`,
   },
   ROLES: {
     ROOT: "/roles",

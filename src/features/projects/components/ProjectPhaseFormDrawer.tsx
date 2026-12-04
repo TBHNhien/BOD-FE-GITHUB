@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { Layers, Save, Zap } from "lucide-react";
+import { Layers, Save } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -14,7 +14,6 @@ import {
   SelectField,
   TextareaField,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
   NEXT_PHASE_STATUSES,
@@ -34,7 +33,6 @@ import {
 } from "../schemas/project.schema";
 import { createProjectPhase, updateProjectPhase } from "../services/project.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
-import { buildPhaseAutofillValues } from "../utils/project.autofill";
 
 const FORM_ID = "project-phase-form";
 
@@ -119,17 +117,6 @@ export const ProjectPhaseFormDrawer = ({
       footer={
         canUpdate ? (
           <>
-            {ENV.IS_LOCAL && !isEdit && (
-              <AppButton
-                type="button"
-                variant="outline"
-                size="lg"
-                leftIcon={<Zap className="text-warning size-4" />}
-                onClick={() => form.reset(buildPhaseAutofillValues(nextSequence))}
-              >
-                {tCommon("autofill")}
-              </AppButton>
-            )}
             <AppButton
               type="button"
               variant="outline"

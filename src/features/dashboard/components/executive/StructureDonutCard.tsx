@@ -15,6 +15,8 @@ interface StructureDonutCardProps {
   className?: string;
   /** Mặc định là dữ liệu mẫu; chỉ tắt khi số liệu thật/nhập đủ kỳ. */
   mock?: boolean;
+  /** Click legend (VD: drill-down Tỉnh). */
+  onItemClick?: (key: string) => void;
 }
 
 /** Cơ cấu doanh thu / chi phí theo hạng mục. Vòng bên trái, chú giải bên phải khi card đủ rộng. */
@@ -26,6 +28,7 @@ export const StructureDonutCard = ({
   colors,
   className,
   mock = true,
+  onItemClick,
 }: StructureDonutCardProps) => {
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);
   const total = items.reduce((sum, item) => sum + (item.valueBillion ?? 0), 0);
@@ -57,29 +60,56 @@ export const StructureDonutCard = ({
             />
           </div>
           <ul className="w-full min-w-0 flex-1 space-y-2 text-xs">
-            {items.map((item, i) => (
-              <li key={item.key} className="flex items-center justify-between gap-2">
-                <span className="text-foreground inline-flex min-w-0 items-center gap-2">
-                  <span
-                    className="size-2.5 shrink-0 rounded-xs"
-                    style={{ background: colors[i % colors.length] }}
-                  />
-                  <TruncatedText text={item.label} lines={1} className="text-foreground" />
-                </span>
-                <span className="text-foreground shrink-0 font-semibold tabular-nums">
-                  {item.valueBillion !== null ? (
-                    <>
-                      {formatBillionVnd(item.valueBillion)}{" "}
-                      <span className="text-muted-foreground font-medium">
-                        ({item.percent ?? 0}%)
+            {items.map((item, i) => {
+              const valueNode =
+                item.valueBillion !== null ? (
+                  <>
+                    {formatBillionVnd(item.valueBillion)}{" "}
+                    <span className="text-muted-foreground font-medium">
+                      ({item.percent ?? 0}%)
+                    </span>
+                  </>
+                ) : (
+                  "—"
+                );
+              const rowClass = "flex w-full items-center justify-between gap-2 text-left";
+              if (onItemClick) {
+                return (
+                  <li key={item.key}>
+                    <button
+                      type="button"
+                      onClick={() => onItemClick(item.key)}
+                      className={`${rowClass} hover:bg-muted/40 focus-visible:ring-ring rounded-lg px-1 py-0.5 outline-none focus-visible:ring-2`}
+                    >
+                      <span className="text-foreground inline-flex min-w-0 items-center gap-2">
+                        <span
+                          className="size-2.5 shrink-0 rounded-xs"
+                          style={{ background: colors[i % colors.length] }}
+                        />
+                        <TruncatedText text={item.label} lines={1} className="text-foreground" />
                       </span>
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </span>
-              </li>
-            ))}
+                      <span className="text-foreground shrink-0 font-semibold tabular-nums">
+                        {valueNode}
+                      </span>
+                    </button>
+                  </li>
+                );
+              }
+              return (
+                <li key={item.key} className={rowClass}>
+                  <span className="text-foreground inline-flex min-w-0 items-center gap-2">
+                    <span
+                      className="size-2.5 shrink-0 rounded-xs"
+                      style={{ background: colors[i % colors.length] }}
+                    />
+                    <TruncatedText text={item.label} lines={1} className="text-foreground" />
+                  </span>
+                  <span className="text-foreground shrink-0 font-semibold tabular-nums">
+                    {valueNode}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

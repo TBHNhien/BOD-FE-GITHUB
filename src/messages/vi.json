@@ -120,6 +120,7 @@
     "settingsAudit": "Nhật ký & bảo mật",
     "companyExpenses": "Chi phí doanh nghiệp",
     "dataEntry": "Nhập số liệu",
+    "digitalTransformRevenue": "Doanh thu chuyển đổi số",
     "settingsOrg": "Tổ chức & Org Chart",
     "orgChart": "Sơ đồ tổ chức",
     "settingsWorkflow": "Workflow & Phê duyệt",
@@ -3328,6 +3329,36 @@
       "deletedSuccess": "Đã xoá thuê bao SaaS.",
       "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
+    }
+  },
+  "digitalTransformRevenue": {
+    "title": "Doanh thu chuyển đổi số theo tỉnh",
+    "drillTitle": "Chi tiết theo tháng",
+    "addProvinceButton": "Thêm tỉnh",
+    "addProvinceTitle": "Thêm tỉnh — nhập 12 tháng",
+    "addProvinceHint": "Chọn một tỉnh, nhập doanh thu từng tháng, rồi lưu một lần.",
+    "editProvinceTitle": "Sửa doanh thu theo tháng",
+    "saveProvinceYear": "Lưu 12 tháng",
+    "createSuccess": "Đã thêm doanh thu chuyển đổi số theo tỉnh.",
+    "updateSuccess": "Đã cập nhật doanh thu chuyển đổi số.",
+    "deleteProvinceTitle": "Xoá doanh thu tỉnh này?",
+    "deleteProvinceDescription": "Xoá toàn bộ số liệu «{province}» năm {year}? Thao tác không hoàn tác.",
+    "deleteProvinceSuccess": "Đã xoá doanh thu của tỉnh trong năm.",
+    "searchPlaceholder": "Tìm theo tỉnh, mã tỉnh, ghi chú...",
+    "emptyTitle": "Chưa có tỉnh nào được nhập",
+    "emptyDescription": "Bấm «Thêm tỉnh» để chọn một tỉnh và nhập doanh thu 12 tháng.",
+    "monthShort": "T{month}",
+    "monthCountLabel": "{count}/12 tháng có số liệu",
+    "monthsHint": "Để trống = chưa nhập / xoá ô; 0 = doanh thu bằng 0.",
+    "monthsRequired": "Nhập ít nhất một tháng có số liệu.",
+    "noChanges": "Không có thay đổi để lưu.",
+    "fields": {
+      "province": "Tỉnh/Thành phố",
+      "periodMonth": "Tháng",
+      "year": "Năm",
+      "months": "Doanh thu theo tháng",
+      "revenue": "Tổng năm",
+      "notes": "Ghi chú chung"
     }
   },
   "documents": {

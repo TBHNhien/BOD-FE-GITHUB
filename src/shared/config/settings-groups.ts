@@ -14,6 +14,7 @@ export type SettingsTabLabelKey =
   | "opportunities"
   | "partners"
   | "dataEntry"
+  | "digitalTransformRevenue"
   | "audits";
 
 export type SettingsGroupLabelKey =
@@ -74,6 +75,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     // Menu chỉ gate được một quyền; BE vẫn chặn theo quyền riêng của từng tab.
     tabs: [
       { href: PATHS.DATA_ENTRY.ROOT, labelKey: "dataEntry", policy: "CompanyExpense.ReadAll" },
+      {
+        href: PATHS.DIGITAL_TRANSFORMATION_REVENUES.ROOT,
+        labelKey: "digitalTransformRevenue",
+        policy: "DigitalTransformationRevenue.Read",
+      },
     ],
   },
   {

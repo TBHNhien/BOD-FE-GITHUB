@@ -46,6 +46,9 @@ export const PATHS = {
   DATA_ENTRY: {
     ROOT: "/data-entry",
   },
+  DIGITAL_TRANSFORMATION_REVENUES: {
+    ROOT: "/digital-transformation-revenues",
+  },
   INDUSTRIES: {
     ROOT: "/industries",
   },

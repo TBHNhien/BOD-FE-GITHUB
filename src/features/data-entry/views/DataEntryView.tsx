@@ -14,7 +14,14 @@ import {
 import { useTranslations } from "next-intl";
 import { parseAsString, useQueryStates } from "nuqs";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { Page, Tabs, TabsContent, TabsList, TabsTrigger, useConfirm } from "@/shared/components";
+import {
+  SettingsSectionPage,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  useConfirm,
+} from "@/shared/components";
 import type { PolicyCode } from "@/shared/config/policies";
 import { AccountingTab } from "../components/AccountingTab";
 import { DataEntryHeaderActions } from "../components/DataEntryHeaderActions";
@@ -202,9 +209,7 @@ export const DataEntryView = () => {
   };
 
   return (
-    <Page
-      title={t("title")}
-      titleIcon={FilePenLine}
+    <SettingsSectionPage
       actions={
         <DataEntryHeaderActions
           month={selectedMonth}
@@ -216,6 +221,11 @@ export const DataEntryView = () => {
       }
     >
       <div className="space-y-5">
+        <div className="flex items-center gap-2">
+          <FilePenLine className="text-primary size-4" aria-hidden />
+          <h2 className="text-foreground text-base font-bold tracking-tight">{t("title")}</h2>
+        </div>
+
         <YearMonthOverviewStrip
           selectedMonth={selectedMonth}
           statusData={statusQuery.data}
@@ -332,6 +342,6 @@ export const DataEntryView = () => {
           </TabsContent>
         </Tabs>
       </div>
-    </Page>
+    </SettingsSectionPage>
   );
 };
