@@ -25,13 +25,7 @@ import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
 import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
 const TENURE_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)"] as const;
-const LEVEL_COLORS = [
-  "var(--chart-3)",
-  "var(--chart-1)",
-  "var(--chart-4)",
-  "var(--chart-2)",
-  "var(--chart-5)",
-] as const;
+const LEVEL_COLORS = ["var(--chart-3)", "var(--chart-1)", "var(--chart-4)"] as const;
 
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
 const buildDivisionRows = (
@@ -94,25 +88,6 @@ const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
   return (bod?.children ?? []).flatMap((exec) =>
     exec.children.length > 0 ? exec.children : [exec],
   );
-};
-
-const buildLevelRows = (
-  baseHeadcount: number,
-  labels: Record<"lead" | "senior" | "middle" | "junior" | "fresher", string>,
-): HrDonutRow[] => {
-  const total = baseHeadcount > 0 ? baseHeadcount : 64;
-  const lead = Math.max(1, Math.round(total * 0.12));
-  const senior = Math.max(1, Math.round(total * 0.25));
-  const middle = Math.max(1, Math.round(total * 0.34));
-  const junior = Math.max(1, Math.round(total * 0.19));
-  const fresher = Math.max(0, total - lead - senior - middle - junior);
-  return [
-    { code: "lead", label: labels.lead, headcount: lead },
-    { code: "senior", label: labels.senior, headcount: senior },
-    { code: "middle", label: labels.middle, headcount: middle },
-    { code: "junior", label: labels.junior, headcount: junior },
-    { code: "fresher", label: labels.fresher, headcount: fresher },
-  ].filter((r) => r.headcount > 0);
 };
 
 /**
@@ -223,14 +198,11 @@ export const HrView = () => {
     bod: t("divisions.bod"),
   });
 
-  // shortcut: BE hr-overview chưa trả phân loại theo Level — tính tỷ trọng mẫu theo tổng quân số kèm data-mock.
-  const levelRows = buildLevelRows(rawHeadcount, {
-    lead: t("levels.lead"),
-    senior: t("levels.senior"),
-    middle: t("levels.middle"),
-    junior: t("levels.junior"),
-    fresher: t("levels.fresher"),
-  });
+  // Cấp bậc: số nhập tay (HR_METRICS) tháng mới nhất trong kỳ; chưa nhập thì thẻ hiện trống.
+  const levelRows: HrDonutRow[] = (data?.levels ?? []).map((row) => ({
+    ...row,
+    label: t(`levels.${row.code}`),
+  }));
 
   // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
   const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
@@ -294,7 +266,6 @@ export const HrView = () => {
               />
               <HrDonutCard
                 titleIcon={Award}
-                mock
                 title={t("levels.title")}
                 subtitle={t("levels.subtitle")}
                 centerLabel={t("structure.center")}

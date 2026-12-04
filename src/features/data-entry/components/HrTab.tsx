@@ -3,7 +3,16 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Banknote, GraduationCap, HeartHandshake, UserCheck, UserPlus, Users } from "lucide-react";
+import {
+  Award,
+  Banknote,
+  GraduationCap,
+  HeartHandshake,
+  TriangleAlert,
+  UserCheck,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
@@ -95,6 +104,12 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     const plannedHires = canonicalToNullableNumber(watched.plannedHires ?? "");
     const enps = canonicalToNullableNumber(watched.enps ?? "");
 
+    const levelTotal = sumNullable(
+      [watched.levelExecutive, watched.levelManager, watched.levelStaff].map((v) =>
+        canonicalToNullableNumber(v ?? ""),
+      ),
+    );
+
     const totalCost = sumNullable([
       baseSalary,
       bonusAllowance,
@@ -110,6 +125,10 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         : "—";
 
     return {
+      headcount,
+      levelTotal,
+      // Chỉ nhắc khi đã nhập cả hai phía; không chặn lưu (BE cho phép lệch).
+      levelMismatch: levelTotal !== null && headcount !== null && levelTotal !== headcount,
       totalCost,
       costPerHead,
       plannedHires,
@@ -359,7 +378,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         </div>
 
         {/* Biến động và cơ cấu nhân sự: nguồn của màn Nhân sự 1.2 */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
           <SectionCard titleIcon={Users} title={t("hr.flowCard")}>
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
@@ -415,6 +434,33 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
                   previousValue={prev?.metrics.workforce.tenureOver2 ?? null}
                 />
               </div>
+            </div>
+          </SectionCard>
+          <SectionCard titleIcon={Award} title={t("hr.levelCard")}>
+            <div className="@container space-y-3">
+              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                {(["levelExecutive", "levelManager", "levelStaff"] as const).map((key) => (
+                  <DataEntryNumericField<HrFormValues>
+                    key={key}
+                    name={key}
+                    label={t(`hr.fields.${key}`)}
+                    mode="number"
+                    unit={t("hr.units.people")}
+                    maxFractionDigits={0}
+                    maxIntegerDigits={7}
+                    previousValue={prev?.metrics.workforce[key] ?? null}
+                  />
+                ))}
+              </div>
+              {live.levelMismatch && (
+                <p role="status" className="text-warning flex items-start gap-2 text-xs">
+                  <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                  {t("hr.levelMismatch", {
+                    total: formatNumber(live.levelTotal ?? 0),
+                    headcount: formatNumber(live.headcount ?? 0),
+                  })}
+                </p>
+              )}
             </div>
           </SectionCard>
         </div>

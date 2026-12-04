@@ -141,11 +141,9 @@
   "levels": {
     "title": "Classification By Level",
     "subtitle": "Company-wide seniority level distribution",
-    "lead": "Lead / Manager",
-    "senior": "Senior",
-    "middle": "Middle",
-    "junior": "Junior",
-    "fresher": "Fresher / Intern"
+    "executive": "Executive / Board",
+    "manager": "Manager",
+    "staff": "Staff"
   },
   "tenures": {
     "title": "Tenure Structure",

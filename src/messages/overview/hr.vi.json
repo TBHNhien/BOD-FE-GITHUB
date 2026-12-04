@@ -140,12 +140,10 @@
   },
   "levels": {
     "title": "Phân Loại Theo Cấp Bậc",
-    "subtitle": "Cơ cấu Level nhân sự toàn công ty",
-    "lead": "Lead / Quản lý",
-    "senior": "Senior",
-    "middle": "Middle",
-    "junior": "Junior",
-    "fresher": "Fresher / Thực tập"
+    "subtitle": "Cơ cấu cấp bậc nhân sự toàn công ty",
+    "executive": "BĐH",
+    "manager": "Quản lý",
+    "staff": "Nhân viên"
   },
   "tenures": {
     "title": "Cơ Cấu Thâm Niên",

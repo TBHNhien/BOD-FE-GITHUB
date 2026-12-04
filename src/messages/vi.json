@@ -3240,6 +3240,8 @@
       "hiringCard": "Kế Hoạch Tuyển Dụng",
       "flowCard": "Tuyển Mới & Nghỉ Việc Trong Tháng",
       "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
+      "levelCard": "Cơ Cấu Cấp Bậc (Cuối Tháng)",
+      "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
@@ -3252,6 +3254,9 @@
         "tenureUnder1": "Thâm niên dưới 1 năm",
         "tenureFrom1To2": "Thâm niên 1 – 2 năm",
         "tenureOver2": "Thâm niên từ 2 năm",
+        "levelExecutive": "Ban điều hành (BĐH)",
+        "levelManager": "Quản lý",
+        "levelStaff": "Nhân viên",
         "plannedHires": "Số lượng dự kiến tuyển",
         "hiringNotes": "Ghi chú kế hoạch tuyển",
         "baseSalary": "Lương cơ bản",

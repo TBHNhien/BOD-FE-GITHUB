@@ -130,6 +130,8 @@ export const buildHrFromBackend = (
     departments,
     monthly,
     tenures,
+    // BE hr-overview không có cấp bậc; buildHrFromEntry lấy từ Nhập số liệu.
+    levels: [],
     costBreakdown: [],
   };
 };

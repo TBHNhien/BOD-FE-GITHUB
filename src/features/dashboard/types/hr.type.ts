@@ -3,6 +3,8 @@ import type { BlockDataStatus } from "./dashboard.type";
 /** Màn 1.2 — quân số, tuyển/nghỉ, phòng ban, thâm niên lấy từ BE (`hr-overview`); điểm nhấn và chi phí lấy từ Nhập số liệu. */
 
 export type HrTenureCode = "over2" | "from1to2" | "under1";
+/** Cấp bậc nhập tay (HR_METRICS `levelExecutive/levelManager/levelStaff`). */
+export type HrLevelCode = "executive" | "manager" | "staff";
 export type HrCostCategoryKey = "salary" | "bonus" | "benefits" | "trainingRecruit";
 export type HrKpiKey =
   "headcount" | "hires" | "leavers" | "attritionRate" | "avgCost" | "productivity";
@@ -93,5 +95,7 @@ export interface HrDashboardData {
   departments: HrDepartment[];
   monthly: HrMonthlyPoint[];
   tenures: HrShare<HrTenureCode>[];
+  /** Rỗng khi kỳ đang xem chưa nhập cấp bậc. */
+  levels: HrShare<HrLevelCode>[];
   costBreakdown: HrCostRatioItem[];
 }
