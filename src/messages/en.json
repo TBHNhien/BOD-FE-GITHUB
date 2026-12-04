@@ -3240,6 +3240,8 @@
       "hiringCard": "Hiring Plan",
       "flowCard": "Hires & Leavers This Month",
       "tenureCard": "Tenure Structure (Month End)",
+      "levelCard": "Level Structure (Month End)",
+      "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
@@ -3252,6 +3254,9 @@
         "tenureUnder1": "Tenure under 1 year",
         "tenureFrom1To2": "Tenure 1 – 2 years",
         "tenureOver2": "Tenure 2+ years",
+        "levelExecutive": "Executive board",
+        "levelManager": "Managers",
+        "levelStaff": "Staff",
         "plannedHires": "Planned hires",
         "hiringNotes": "Hiring plan notes",
         "baseSalary": "Base salary",

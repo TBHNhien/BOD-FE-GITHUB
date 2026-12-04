@@ -69,24 +69,33 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
   };
 };
 
-export const buildHrAutofill = (): HrFormValues => ({
-  hires: String(randomInt(1, 4)),
-  leavers: String(randomInt(0, 3)),
-  tenureUnder1: String(randomInt(10, 18)),
-  tenureFrom1To2: String(randomInt(20, 28)),
-  tenureOver2: String(randomInt(50, 60)),
-  trainingHours: String(randomInt(180, 420)),
-  mandatoryTrainingPercent: String(randomInt(88, 99)),
-  enps: String(randomInt(35, 68)),
-  headcount: String(randomInt(88, 102)),
-  plannedHires: String(randomInt(3, 8)),
-  hiringNotes: "Ưu tiên tuyển 2 kỹ sư Backend .NET và 2 triển khai dự án.",
-  baseSalary: String(randomInt(12, 16) * 100_000_000),
-  bonusAllowance: String(randomInt(2, 4) * 100_000_000),
-  insuranceWelfare: String(randomInt(2, 3) * 100_000_000),
-  trainingRecruiting: String(randomInt(4, 9) * 10_000_000),
-  costNotes: "Bao gồm phụ cấp ăn trưa và thưởng KPI quý.",
-});
+export const buildHrAutofill = (): HrFormValues => {
+  const levelExecutive = randomInt(4, 6);
+  const levelManager = randomInt(12, 18);
+  const levelStaff = randomInt(70, 80);
+  return {
+    hires: String(randomInt(1, 4)),
+    leavers: String(randomInt(0, 3)),
+    tenureUnder1: String(randomInt(10, 18)),
+    tenureFrom1To2: String(randomInt(20, 28)),
+    tenureOver2: String(randomInt(50, 60)),
+    levelExecutive: String(levelExecutive),
+    levelManager: String(levelManager),
+    levelStaff: String(levelStaff),
+    trainingHours: String(randomInt(180, 420)),
+    mandatoryTrainingPercent: String(randomInt(88, 99)),
+    enps: String(randomInt(35, 68)),
+    // Khớp tổng cấp bậc để không bật cảnh báo lệch quân số.
+    headcount: String(levelExecutive + levelManager + levelStaff),
+    plannedHires: String(randomInt(3, 8)),
+    hiringNotes: "Ưu tiên tuyển 2 kỹ sư Backend .NET và 2 triển khai dự án.",
+    baseSalary: String(randomInt(12, 16) * 100_000_000),
+    bonusAllowance: String(randomInt(2, 4) * 100_000_000),
+    insuranceWelfare: String(randomInt(2, 3) * 100_000_000),
+    trainingRecruiting: String(randomInt(4, 9) * 10_000_000),
+    costNotes: "Bao gồm phụ cấp ăn trưa và thưởng KPI quý.",
+  };
+};
 
 export const buildPlannedExpenseAutofill = (
   dueDate: string,

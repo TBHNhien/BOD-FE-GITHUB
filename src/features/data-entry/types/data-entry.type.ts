@@ -181,7 +181,14 @@ export interface PaymentMilestoneListResult {
 
 /** Biến động và cơ cấu nhân sự nhập theo tháng: tuyển, nghỉ (luồng) và thâm niên, phòng ban (tồn cuối tháng). */
 export type HrWorkforceKey =
-  "hires" | "leavers" | "tenureUnder1" | "tenureFrom1To2" | "tenureOver2";
+  | "hires"
+  | "leavers"
+  | "tenureUnder1"
+  | "tenureFrom1To2"
+  | "tenureOver2"
+  | "levelExecutive"
+  | "levelManager"
+  | "levelStaff";
 
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;

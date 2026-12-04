@@ -1232,6 +1232,15 @@ export const buildExecutiveFromEntry = (
 
 type HrBase = Omit<HrDashboardData, "highlights" | "personnelCost">;
 
+const HR_LEVEL_KEYS = [
+  ["levelExecutive", "executive"],
+  ["levelManager", "manager"],
+  ["levelStaff", "staff"],
+] as const satisfies readonly (readonly [
+  HrWorkforceKey,
+  HrDashboardData["levels"][number]["code"],
+])[];
+
 /**
  * Quân số, tuyển/nghỉ, thâm niên, phòng ban nhập tay (mục HR_METRICS) thay cho số đồng bộ HRM khi kỳ
  * đang xem có nhập; chưa nhập gì thì giữ nguyên số của HRM.
@@ -1342,8 +1351,16 @@ export const buildHrFromEntry = (
   const base = overlayHrWorkforce(state, resolved, seed);
   const { highlights, personnelCost } = rollupHr(state, resolved, base.hiresLeavers.hiresCurrent);
 
+  // Cấp bậc là số tồn (Stock): lấy tháng mới nhất trong kỳ có nhập, không cộng dồn các tháng.
+  const levelNow = pickStock(resolved.months, state.hrByMonth, (rec) =>
+    HR_LEVEL_KEYS.some(([key]) => rec.metrics.workforce[key] !== null),
+  ).record?.metrics.workforce;
+
   return {
     ...base,
+    levels: levelNow
+      ? HR_LEVEL_KEYS.map(([key, code]) => ({ code, headcount: levelNow[key] ?? 0 }))
+      : [],
     highlights,
     personnelCost,
   };
