@@ -64,7 +64,6 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
     icon: "settings",
     screens: [
       { key: "settingsOrg", modules: ["OrgUnit"] },
-      { key: "settingsAccess", modules: ["User", "UserGroup", "Role"] },
       { key: "settingsCatalog", modules: ["Industry", "CompanyExpenseCategory", "CompanyExpense"] },
       {
         key: "dataEntry",
@@ -73,6 +72,7 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
       // shortcut: BE chưa có Workflow.* — màn đang mở theo quyền Role.ReadAll.
       { key: "settingsWorkflow", modules: [] },
       { key: "settingsAudit", modules: ["AuditLog", "Setting", "Menu"] },
+      { key: "settingsAccess", modules: ["User", "UserGroup", "Role"] },
     ],
   },
 ];

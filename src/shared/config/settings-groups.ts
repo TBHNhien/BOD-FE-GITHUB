@@ -48,14 +48,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     tabs: [{ href: PATHS.ORG_CHART.ROOT, labelKey: "orgChart", policy: "OrgUnit.Read" }],
   },
   {
-    key: "access",
-    labelKey: "settingsAccess",
-    tabs: [
-      { href: PATHS.USERS.ROOT, labelKey: "users", policy: "User.ReadAll" },
-      { href: PATHS.ROLES.ROOT, labelKey: "roles", policy: "Role.ReadAll" },
-    ],
-  },
-  {
     key: "catalog",
     labelKey: "settingsCatalog",
     tabs: [
@@ -94,6 +86,15 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     key: "audit",
     labelKey: "settingsAudit",
     tabs: [{ href: PATHS.AUDITS.ROOT, labelKey: "audits", policy: "AuditLog.ReadAll" }],
+  },
+  {
+    // Đặt cuối menu Cấu hình hệ thống theo yêu cầu.
+    key: "access",
+    labelKey: "settingsAccess",
+    tabs: [
+      { href: PATHS.USERS.ROOT, labelKey: "users", policy: "User.ReadAll" },
+      { href: PATHS.ROLES.ROOT, labelKey: "roles", policy: "Role.ReadAll" },
+    ],
   },
 ];
 
