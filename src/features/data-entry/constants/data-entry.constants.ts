@@ -12,9 +12,10 @@ import type {
 export const HR_WORKFORCE_KEYS: readonly HrWorkforceKey[] = [
   "hires",
   "leavers",
-  "tenureUnder1",
-  "tenureFrom1To2",
-  "tenureOver2",
+  "tenureUnder3Months",
+  "tenure3To6Months",
+  "tenure6To12Months",
+  "tenureOver1Year",
   "levelExecutive",
   "levelManager",
   "levelStaff",

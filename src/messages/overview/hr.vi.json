@@ -31,7 +31,7 @@
     "hires": "Tuyển mới",
     "leavers": "Nghỉ việc",
     "attritionRate": "Tỷ lệ nghỉ việc",
-    "avgCost": "Chi phí nhân sự bình quân (tháng)",
+    "avgCost": "Chi phí nhân sự bình quân",
     "coreStaff": "Đội ngũ nòng cốt (≥ 2 năm)",
     "productivity": "Doanh thu bình quân / nhân sự"
   },
@@ -85,8 +85,8 @@
     "TC": "Tài chính"
   },
   "orgChart": {
-    "title": "Sơ Đồ Tổ Chức (Org Chart)",
-    "cardTitle": "Sơ Đồ Tổ Chức (Org Chart)",
+    "title": "Sơ Đồ Tổ Chức",
+    "cardTitle": "Sơ Đồ Tổ Chức",
     "empty": "Chưa có dữ liệu sơ đồ tổ chức",
     "zoom": {
       "in": "Phóng to",
@@ -95,7 +95,7 @@
     }
   },
   "structure": {
-    "title": "Cơ Cấu Nhân Sự Theo Phòng Ban",
+    "title": "Cơ Cấu Phòng Ban",
     "subtitle": "Theo phòng ban",
     "center": "Nhân sự",
     "aria": "Biểu đồ vòng cơ cấu nhân sự theo phòng ban"
@@ -139,9 +139,9 @@
     "ops": "Vận hành & Hỗ trợ"
   },
   "levels": {
-    "title": "Phân Loại Theo Cấp Bậc",
+    "title": "Cơ Cấu Cấp Độ",
     "subtitle": "Cơ cấu cấp bậc nhân sự toàn công ty",
-    "executive": "BĐH",
+    "executive": "Ban điều hành",
     "manager": "Quản lý",
     "staff": "Nhân viên"
   },
@@ -149,9 +149,10 @@
     "title": "Cơ Cấu Thâm Niên",
     "subtitle": "Theo thời gian gắn bó",
     "aria": "Biểu đồ vòng cơ cấu thâm niên nhân sự",
-    "over2": "≥ 2 năm",
-    "from1to2": "1 – 2 năm",
-    "under1": "< 1 năm"
+    "under3m": "< 3 tháng",
+    "from3to6m": "3 – < 6 tháng",
+    "from6to12m": "6 – < 12 tháng",
+    "over1y": "≥ 1 năm"
   },
   "openings": {
     "title": "Vị Trí Đang Tuyển (Top 5)",
@@ -224,9 +225,18 @@
     "orgChart": "Sơ Đồ Tổ Chức"
   },
   "divisions": {
-    "project": "Nhóm Dự án",
-    "saas": "Nhóm SaaS",
+    "project": "Dự án",
+    "saas": "Sản phẩm SaaS",
     "backoffice": "Khối HCNS – Kế toán – Legal",
-    "bod": "Ban Điều hành"
+    "bod": "Ban điều hành"
+  },
+  "headcountFlow": {
+    "title": "Tổng Quan Nhân Sự",
+    "aria": "Biểu đồ vòng tổng nhân sự, tuyển mới và nghỉ việc",
+    "existing": "Hiện hữu",
+    "hires": "Tuyển mới",
+    "leavers": "Nghỉ việc",
+    "avgCostLabel": "Chi phí nhân sự bình quân",
+    "avgCostUnit": "/ người / tháng"
   }
 }

@@ -45,8 +45,9 @@ export interface OverviewGroupProps {
 }
 
 /**
- * Thanh phân tách Section chuẩn cho các màn BOD Dashboard ("phân rõ theo section"):
- * dính dưới thanh tiêu đề trang khi cuộn trên cả mobile (<640px: top-14) và desktop (lg:top-30),
+ * Section chuẩn cho các màn BOD Dashboard: một khung card lớn bọc trọn các biểu đồ con
+ * (Section Wrapper Rule — họp BOD 04/12/2026, để vuốt trên điện thoại không lẫn chart giữa các phân khu).
+ * Thanh tiêu đề dính dưới thanh tiêu đề trang khi cuộn (<640px: top-14, md:top-28, lg:top-30),
  * cho phép thu gọn/mở rộng từng section mà vẫn giữ biểu đồ trong DOM.
  */
 export const OverviewGroup = ({
@@ -64,8 +65,16 @@ export const OverviewGroup = ({
   const isPrimary = tier === "primary";
 
   return (
-    <section aria-label={title} className={cn(isPrimary ? "space-y-5" : "space-y-4", className)}>
-      <div className="border-border bg-background/90 sticky top-14 z-10 flex flex-wrap items-center justify-between gap-2.5 border-b py-2 backdrop-blur-sm sm:static md:sticky md:top-28 lg:top-30">
+    <section
+      aria-label={title}
+      className={cn(
+        "bg-card border-border rounded-2xl border px-3 shadow-2xs sm:px-4",
+        expanded && "pb-4",
+        isPrimary ? "space-y-5" : "space-y-4",
+        className,
+      )}
+    >
+      <div className="border-border bg-card/95 sticky top-14 z-10 -mx-3 flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b px-3 py-2.5 backdrop-blur-sm sm:static sm:-mx-4 sm:px-4 md:sticky md:top-28 lg:top-30">
         <h2
           className={cn(
             "text-foreground inline-flex items-center gap-2 tracking-tight",
