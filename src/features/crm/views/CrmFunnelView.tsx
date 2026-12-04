@@ -34,6 +34,7 @@ import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { CRM_OPEN_STAGES, CRM_PRIORITY_TONE } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard } from "../components/crm-ui";
+import { CrmStatusBreakdownSection } from "../components/CrmStatusBreakdownSection";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
 import type { CrmOpenPipelineStage } from "../types/crm.type";
 
@@ -119,6 +120,7 @@ export const CrmFunnelView = () => {
   };
 
   const funnelQuery = useQuery(crmQueries.funnel(queryParams));
+  const statusBreakdownQuery = useQuery(crmQueries.statusBreakdown(queryParams));
   const data = funnelQuery.data;
 
   const priorityLeadsQuery = useQuery({
@@ -296,6 +298,17 @@ export const CrmFunnelView = () => {
                 href={canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined}
               />
             </section>
+
+            {statusBreakdownQuery.isLoading && <DataCardSkeleton count={3} columns={3} />}
+            {Boolean(statusBreakdownQuery.error) && (
+              <ErrorState
+                error={statusBreakdownQuery.error}
+                onRetry={() => void statusBreakdownQuery.refetch()}
+              />
+            )}
+            {Boolean(statusBreakdownQuery.data) && (
+              <CrmStatusBreakdownSection data={statusBreakdownQuery.data!} />
+            )}
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <SectionCard

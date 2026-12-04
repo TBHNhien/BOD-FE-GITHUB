@@ -148,6 +148,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
   const invalidateAfterSave = () => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
   };
 
   const { submitForm, isPending } = useFormAction<LeadFormValues, CrmLeadDetail | null>({

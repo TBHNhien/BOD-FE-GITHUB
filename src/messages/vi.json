@@ -2640,6 +2640,14 @@
         "openPipeline": "Cơ hội đang mở",
         "weightedValue": "Pipeline có trọng số",
         "wonLost": "Kết quả chốt deal"
+      },
+      "statusBreakdown": {
+        "title": "Phân bổ trạng thái CRM",
+        "leads": "Lead theo trạng thái",
+        "opportunities": "Cơ hội theo giai đoạn",
+        "customers": "Khách hàng theo trạng thái",
+        "totalLabel": "Tổng",
+        "empty": "Chưa có dữ liệu trong kỳ lọc."
       }
     },
     "leads": {
@@ -2663,6 +2671,10 @@
       "convertTitle": "Chuyển Lead sang Cơ hội",
       "convertSubmit": "Xác nhận chuyển đổi",
       "convertSuccess": "Đã chuyển đổi Lead sang Cơ hội thành công.",
+      "convertToCustomerButton": "Chuyển thành Khách hàng",
+      "convertToCustomerTitle": "Chuyển Lead thành Khách hàng",
+      "convertToCustomerSubmit": "Xác nhận chuyển thành khách",
+      "convertToCustomerSuccess": "Đã chuyển Lead thành Khách hàng thành công.",
       "convertedLockedNotice": "Lead này đã được chuyển đổi sang Cơ hội kinh doanh nên không thể chỉnh sửa hoặc xóa.",
       "createSuccess": "Đã tạo khách hàng tiềm năng thành công.",
       "updateSuccess": "Đã cập nhật khách hàng tiềm năng.",
@@ -2684,8 +2696,11 @@
         "industry": "Lĩnh vực",
         "owner": "Người phụ trách",
         "partner": "Đối tác liên kết",
+        "project": "Dự án liên kết",
         "needDescription": "Nhu cầu triển khai",
         "notes": "Ghi chú",
+        "finalValue": "Giá trị chốt hợp đồng",
+        "closedAt": "Ngày chốt",
         "createdAt": "Ngày tạo",
         "updatedAt": "Cập nhật gần nhất"
       },
@@ -2766,6 +2781,12 @@
       "detailTitle": "Hồ sơ khách hàng 360",
       "searchPlaceholder": "Tìm theo tên khách hàng, mã, mã số thuế, liên hệ...",
       "filterTitle": "Lọc danh mục khách hàng",
+      "createButton": "Thêm khách hàng",
+      "createTitle": "Thêm khách hàng CRM",
+      "createSubmit": "Tạo khách hàng",
+      "createSuccess": "Đã tạo khách hàng CRM thành công.",
+      "editTitle": "Chỉnh sửa khách hàng",
+      "updateSuccess": "Đã cập nhật khách hàng CRM.",
       "yearLabel": "Năm",
       "yearOption": "Năm {year}",
       "kpiAria": "Chỉ số danh mục khách hàng",
@@ -2810,6 +2831,7 @@
       "crossSellTitle": "Tạo cơ hội Bán chéo / Nâng cấp",
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
       "fields": {
+        "name": "Tên khách hàng",
         "taxCode": "Mã số thuế",
         "status": "Trạng thái",
         "partnerType": "Phân loại",

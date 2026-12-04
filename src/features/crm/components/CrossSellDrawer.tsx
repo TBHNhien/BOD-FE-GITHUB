@@ -116,6 +116,7 @@ export const CrossSellDrawer = ({
       void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+      void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
       onOpenChange(false);
     },
   });

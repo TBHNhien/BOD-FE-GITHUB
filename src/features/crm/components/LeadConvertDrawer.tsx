@@ -125,6 +125,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       void queryClient.invalidateQueries({ queryKey: crmKeys.leadsRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
       void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+      void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
       onOpenChange(false);
       if (data?.opportunityId) {
         router.push(PATHS.CRM.OPPORTUNITY_DETAIL(data.opportunityId));

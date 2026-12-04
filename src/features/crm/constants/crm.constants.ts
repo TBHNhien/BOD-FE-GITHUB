@@ -104,6 +104,47 @@ export const CRM_STAGE_COLOR: Record<CrmOpenPipelineStage, string> = {
   NEGOTIATION: "var(--chart-1)",
 };
 
+/** Màu cố định theo mã trạng thái Lead (status-breakdown). */
+export const CRM_LEAD_STATUS_COLOR: Record<CrmLeadStatus, string> = {
+  NEW: "var(--chart-4)",
+  CONTACTED: "var(--chart-2)",
+  QUALIFIED: "var(--chart-3)",
+  CONVERTED: "var(--chart-1)",
+  DISQUALIFIED: "var(--muted-foreground)",
+};
+
+/** Màu cố định theo stage Opportunity (status-breakdown). */
+export const CRM_PIPELINE_STAGE_COLOR: Record<CrmPipelineStage, string> = {
+  DISCOVERY: "var(--chart-4)",
+  EVALUATION: "var(--chart-2)",
+  PROPOSAL: "var(--chart-3)",
+  NEGOTIATION: "var(--chart-5)",
+  CLOSED_WON: "var(--chart-1)",
+  CLOSED_LOST: "var(--destructive)",
+};
+
+export const CRM_CUSTOMER_STATUS_COLOR: Record<string, string> = {
+  ACTIVE: "var(--chart-1)",
+  INACTIVE: "var(--muted-foreground)",
+};
+
+export const resolveStatusBreakdownColor = (
+  bucket: "leads" | "opportunities" | "customers",
+  status: string,
+): string => {
+  const key = status.trim().toUpperCase();
+  if (bucket === "leads" && key in CRM_LEAD_STATUS_COLOR) {
+    return CRM_LEAD_STATUS_COLOR[key as CrmLeadStatus];
+  }
+  if (bucket === "opportunities" && key in CRM_PIPELINE_STAGE_COLOR) {
+    return CRM_PIPELINE_STAGE_COLOR[key as CrmPipelineStage];
+  }
+  if (bucket === "customers") {
+    return CRM_CUSTOMER_STATUS_COLOR[key] ?? "var(--chart-5)";
+  }
+  return "var(--chart-5)";
+};
+
 export const CRM_OPPORTUNITY_TYPE_TONE: Record<CrmOpportunityType, StatusTone> = {
   NEW_BUSINESS: "info",
   CROSS_SELL: "warning",

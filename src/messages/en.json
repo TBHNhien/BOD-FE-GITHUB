@@ -2640,6 +2640,14 @@
         "openPipeline": "Open opportunities",
         "weightedValue": "Weighted pipeline",
         "wonLost": "Closed deal results"
+      },
+      "statusBreakdown": {
+        "title": "CRM status breakdown",
+        "leads": "Leads by status",
+        "opportunities": "Opportunities by stage",
+        "customers": "Customers by status",
+        "totalLabel": "Total",
+        "empty": "No data for the selected period."
       }
     },
     "leads": {
@@ -2663,6 +2671,10 @@
       "convertTitle": "Convert Lead to Opportunity",
       "convertSubmit": "Confirm conversion",
       "convertSuccess": "Lead converted to opportunity successfully.",
+      "convertToCustomerButton": "Convert to Customer",
+      "convertToCustomerTitle": "Convert Lead to Customer",
+      "convertToCustomerSubmit": "Confirm convert to customer",
+      "convertToCustomerSuccess": "Lead converted to customer successfully.",
       "convertedLockedNotice": "This lead has already been converted to an opportunity and can no longer be edited or deleted.",
       "createSuccess": "Lead created successfully.",
       "updateSuccess": "Lead updated successfully.",
@@ -2684,8 +2696,11 @@
         "industry": "Industry",
         "owner": "Owner",
         "partner": "Linked partner",
+        "project": "Linked project",
         "needDescription": "Requirement",
         "notes": "Notes",
+        "finalValue": "Closed contract value",
+        "closedAt": "Closed date",
         "createdAt": "Created at",
         "updatedAt": "Last updated"
       },
@@ -2766,6 +2781,12 @@
       "detailTitle": "Customer 360 Profile",
       "searchPlaceholder": "Search by customer name, code, tax code, contact...",
       "filterTitle": "Filter customers",
+      "createButton": "Add customer",
+      "createTitle": "Add CRM customer",
+      "createSubmit": "Create customer",
+      "createSuccess": "CRM customer created successfully.",
+      "editTitle": "Edit customer",
+      "updateSuccess": "CRM customer updated successfully.",
       "yearLabel": "Year",
       "yearOption": "Year {year}",
       "kpiAria": "Customer portfolio metrics",
@@ -2810,6 +2831,7 @@
       "crossSellTitle": "Create Cross-sell / Upsell Opportunity",
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
       "fields": {
+        "name": "Customer name",
         "taxCode": "Tax code",
         "status": "Status",
         "partnerType": "Type",

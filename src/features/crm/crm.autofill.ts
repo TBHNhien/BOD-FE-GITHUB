@@ -42,6 +42,50 @@ export const buildRandomLeadForm = (): {
   };
 };
 
+export const buildRandomCustomerForm = (): {
+  name: string;
+  taxCode: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  address: string;
+  notes: string;
+  status: "ACTIVE" | "INACTIVE";
+  onboardedDate: string;
+} => {
+  const suffix = uniqueSuffix();
+  const person = randomPersonName();
+  const company = `${getRandomItem(COMPANY_PREFIXES)} ${getRandomItem(COMPANY_NAMES)} ${suffix}`;
+  return {
+    name: company,
+    taxCode: `0${randomDigits(9)}`,
+    contactName: person.fullName,
+    email: `billing.${suffix.toLowerCase()}@mebisoft-demo.vn`,
+    phone: `09${randomDigits(8)}`,
+    address: "Quận 1, TP. Hồ Chí Minh",
+    notes: "Khách hàng hiện hữu — dữ liệu kiểm thử cục bộ.",
+    status: "ACTIVE",
+    onboardedDate: new Date().toISOString().slice(0, 10),
+  };
+};
+
+export const buildRandomConvertToCustomerForm = (): {
+  taxCode: string;
+  address: string;
+  finalValue: string;
+  closedAt: string;
+  notes: string;
+} => {
+  const closeDate = new Date();
+  return {
+    taxCode: `0${randomDigits(9)}`,
+    address: "Quận 1, TP. Hồ Chí Minh",
+    finalValue: String(randomInt(1, 20) * 100_000_000),
+    closedAt: closeDate.toISOString().slice(0, 10),
+    notes: "Chốt thẳng từ Lead — dữ liệu kiểm thử cục bộ.",
+  };
+};
+
 export const buildRandomOpportunityForm = (): {
   name: string;
   expectedValue: string;
