@@ -1,8 +1,15 @@
 "use client";
 
-import { useQueries } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { FolderKanban, Layers, MapPin, PieChart, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  DxProvinceMonthsDrawer,
+  dxRevenueQueries,
+  fromOverviewPeriod,
+} from "@/features/digital-transform-revenue";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
@@ -134,6 +141,12 @@ const buildSaasItems = (
  */
 export const GeneralView = () => {
   const t = useTranslations("overview.general");
+  const { can } = usePermissions();
+  const canReadDx = can("DigitalTransformationRevenue.Read");
+  const [drillProvince, setDrillProvince] = useState<{
+    id: number;
+    name: string;
+  } | null>(null);
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams({
       allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
@@ -148,6 +161,22 @@ export const GeneralView = () => {
     ],
   });
 
+  const dxPeriodParams = useMemo(
+    () =>
+      fromOverviewPeriod({
+        period: params.period,
+        year: params.year,
+        month: params.month,
+        quarter: params.quarter,
+      }),
+    [params.month, params.period, params.quarter, params.year],
+  );
+
+  const dxSummaryQuery = useQuery({
+    ...dxRevenueQueries.summary(dxPeriodParams),
+    enabled: canReadDx,
+  });
+
   const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || mockQuery.isLoading;
   const error = overviewQuery.error ?? portfolioQuery.error ?? mockQuery.error;
   const overview = overviewQuery.data;
@@ -158,6 +187,7 @@ export const GeneralView = () => {
     void overviewQuery.refetch();
     void portfolioQuery.refetch();
     void mockQuery.refetch();
+    if (canReadDx) void dxSummaryQuery.refetch();
   };
 
   const scale = params.period === "month" ? 1 / 12 : 1;
@@ -176,13 +206,29 @@ export const GeneralView = () => {
       )
     : { items: [], mock: true };
 
-  // shortcut: BE chưa tách doanh thu Chuyển đổi số theo Tỉnh/Thành — hiển thị nhóm Tỉnh mẫu kèm data-mock đúng biên bản BOD.
-  const provinceDonutItems = toShareItems([
-    { key: "tay-ninh", label: t("provinces.tayNinh"), valueBillion: 3.4 * scale },
-    { key: "dong-thap", label: t("provinces.dongThap"), valueBillion: 2.7 * scale },
-    { key: "long-an", label: t("provinces.longAn"), valueBillion: 1.9 * scale },
-    { key: "can-tho", label: t("provinces.canTho"), valueBillion: 1.3 * scale },
-  ]);
+  const provinceDonut = (() => {
+    if (!canReadDx) {
+      return { items: [] as RevenueStructureItem[], mock: true, hide: true };
+    }
+    if (dxSummaryQuery.isLoading || dxSummaryQuery.isError) {
+      return { items: [] as RevenueStructureItem[], mock: false, hide: false };
+    }
+    const provinces = dxSummaryQuery.data?.provinces ?? [];
+    if (provinces.length === 0) {
+      return { items: [] as RevenueStructureItem[], mock: false, hide: false };
+    }
+    return {
+      hide: false,
+      mock: false,
+      items: toShareItems(
+        provinces.map((p) => ({
+          key: String(p.provinceId),
+          label: p.provinceName,
+          valueBillion: p.revenue / BILLION,
+        })),
+      ),
+    };
+  })();
 
   const realSaasCustomers =
     mock?.saasPillar.portfolio.activeCustomers ??
@@ -253,14 +299,26 @@ export const GeneralView = () => {
                 colors={DONUT_PALETTE}
                 mock={saasDonut.mock}
               />
-              <StructureDonutCard
-                titleIcon={MapPin}
-                title={t("pillars.dxProvinceTitle")}
-                centerLabel={t("pillars.centerRevenue")}
-                items={provinceDonutItems}
-                colors={DONUT_PALETTE}
-                mock
-              />
+              {!provinceDonut.hide && (
+                <StructureDonutCard
+                  titleIcon={MapPin}
+                  title={t("pillars.dxProvinceTitle")}
+                  centerLabel={t("pillars.centerRevenue")}
+                  items={provinceDonut.items}
+                  colors={DONUT_PALETTE}
+                  mock={provinceDonut.mock}
+                  onItemClick={(key) => {
+                    const province = dxSummaryQuery.data?.provinces.find(
+                      (p) => String(p.provinceId) === key,
+                    );
+                    if (!province) return;
+                    setDrillProvince({
+                      id: province.provinceId,
+                      name: province.provinceName,
+                    });
+                  }}
+                />
+              )}
             </div>
           </OverviewGroup>
 
@@ -273,6 +331,16 @@ export const GeneralView = () => {
           </OverviewGroup>
         </div>
       )}
+
+      <DxProvinceMonthsDrawer
+        open={Boolean(drillProvince)}
+        onOpenChange={(open) => {
+          if (!open) setDrillProvince(null);
+        }}
+        provinceId={drillProvince?.id ?? null}
+        provinceName={drillProvince?.name ?? ""}
+        periodParams={dxPeriodParams}
+      />
     </Page>
   );
 };
