@@ -43,7 +43,7 @@ export const HrOverviewCard = ({ data, revenueVnd, className }: HrOverviewCardPr
   const leavers = findHrKpi(data.kpis, "leavers");
   const attrition = findHrKpi(data.kpis, "attritionRate");
   const productivityVnd =
-    headcount && headcount.value > 0 && revenueVnd > 0
+    headcount?.value && headcount.value > 0 && revenueVnd > 0
       ? Math.round(revenueVnd / headcount.value)
       : null;
 

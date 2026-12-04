@@ -64,6 +64,7 @@ export const HrKpiStrip = ({ kpis }: HrKpiStripProps) => {
   const t = useTranslations("overview.hr");
 
   const formatValue = (kpi: HrKpi): string => {
+    if (kpi.value === null) return "—";
     if (kpi.key === "attritionRate") {
       return `${formatDecimal(kpi.value)}%`;
     }

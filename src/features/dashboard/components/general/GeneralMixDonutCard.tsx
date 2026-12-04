@@ -30,7 +30,7 @@ export const GeneralMixDonutCard = ({
   ariaLabel,
   items,
   labelOf,
-  mock = true,
+  mock = false,
   className,
 }: GeneralMixDonutCardProps) => {
   const total = items.reduce((sum, i) => sum + (i.amountBillion ?? 0), 0);

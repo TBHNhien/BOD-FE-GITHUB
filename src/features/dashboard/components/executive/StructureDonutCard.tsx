@@ -13,7 +13,7 @@ interface StructureDonutCardProps {
   /** Màu từng phần theo thứ tự (token). */
   colors: readonly string[];
   className?: string;
-  /** Mặc định là dữ liệu mẫu; chỉ tắt khi số liệu thật/nhập đủ kỳ. */
+  /** Chỉ bật khi thẻ đang hiện số mẫu (BE chưa có API) — xem No Mock Fallback Rule. */
   mock?: boolean;
   /** Click legend (VD: drill-down Tỉnh). */
   onItemClick?: (key: string) => void;
@@ -27,7 +27,7 @@ export const StructureDonutCard = ({
   items,
   colors,
   className,
-  mock = true,
+  mock = false,
   onItemClick,
 }: StructureDonutCardProps) => {
   const hasAnyValue = items.some((item) => item.valueBillion !== null && item.valueBillion > 0);

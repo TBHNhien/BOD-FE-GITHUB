@@ -51,7 +51,7 @@ const niceCeil = (value: number): number => {
  */
 export const AccountingObligationsChartCard = ({
   months,
-  mock = true,
+  mock = false,
   className,
 }: {
   months: readonly MonthlyAccountingObligation[];

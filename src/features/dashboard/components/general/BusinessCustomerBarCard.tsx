@@ -32,7 +32,7 @@ const niceCeil = (value: number): number => {
  */
 export const BusinessCustomerBarCard = ({
   items,
-  mock = true,
+  mock = false,
 }: {
   items: readonly CustomerPillarItem[];
   mock?: boolean;

@@ -124,32 +124,26 @@ export const SaasDetailView = ({ id }: { id: string }) => {
 
     if (!realRecord && !analyticsItem) return template;
 
-    const code = realRecord?.code ?? analyticsItem?.code ?? template.code;
-    const name = realRecord?.name ?? analyticsItem?.name ?? template.name;
-    const description =
-      realRecord?.description ?? analyticsItem?.description ?? template.description;
+    // Trường BE có → đúng số BE (trống/0 giữ nguyên); `template` chỉ lấp chỉ số BE chưa có (khách hàng, MRR, roadmap…).
+    const code = realRecord?.code ?? analyticsItem?.code ?? "—";
+    const name = realRecord?.name ?? analyticsItem?.name ?? "—";
+    const description = realRecord?.description ?? analyticsItem?.description ?? "";
     const rawStatus = realRecord?.status ?? analyticsItem?.status ?? "ACTIVE";
-    const pricingModel =
-      realRecord?.pricingModel ?? analyticsItem?.pricingModel ?? template.pricingModel;
+    const pricingModel = realRecord?.pricingModel ?? analyticsItem?.pricingModel ?? "—";
     const industries = realRecord?.industries ?? analyticsItem?.industries ?? [];
-    const group = industries[0]?.name ?? template.group;
+    const group = industries[0]?.name ?? "—";
 
-    const realRevBillion =
-      analyticsItem && analyticsItem.contractRevenue > 0
-        ? Math.round((analyticsItem.contractRevenue / BILLION) * 100) / 100
-        : template.revenueBillion;
-    const mrrMillion = Math.max(10, Math.round(((realRevBillion * 1000) / 12) * 10) / 10);
+    const realRevBillion = analyticsItem
+      ? Math.round((analyticsItem.contractRevenue / BILLION) * 100) / 100
+      : 0;
 
-    const industryMix =
-      industries.length > 0
-        ? industries.map((ind, idx, arr) => ({
-            label: ind.name,
-            value:
-              idx === arr.length - 1
-                ? 100 - Math.floor(100 / arr.length) * (arr.length - 1)
-                : Math.floor(100 / arr.length),
-          }))
-        : template.industryMix;
+    const industryMix = industries.map((ind, idx, arr) => ({
+      label: ind.name,
+      value:
+        idx === arr.length - 1
+          ? 100 - Math.floor(100 / arr.length) * (arr.length - 1)
+          : Math.floor(100 / arr.length),
+    }));
 
     return {
       ...template,
@@ -161,22 +155,13 @@ export const SaasDetailView = ({ id }: { id: string }) => {
       status: mapBeProductStatus(rawStatus),
       pricingModel,
       revenueBillion: realRevBillion,
-      arrBillion: realRevBillion,
-      mrrMillion,
       industryMix,
-      pnl: {
-        ...template.pnl,
-        revenueBillion: realRevBillion,
-        directCostBillion: Math.round(realRevBillion * 0.4 * 100) / 100,
-        opexBillion: Math.round(realRevBillion * 0.21 * 100) / 100,
-        profitBillion: Math.round(realRevBillion * 0.39 * 100) / 100,
-      },
       isRealProduct: true,
     };
   }, [mockProducts, resolvedRealId, id, realDetailQuery.data, realItems]);
 
   const switcherOptions = useMemo(() => {
-    if (realItems.length > 0) {
+    if (canReadAll && analyticsQuery.isSuccess) {
       return realItems.map((item) => ({
         value: String(item.id),
         label: `${item.code} – ${item.name}`,
@@ -186,7 +171,7 @@ export const SaasDetailView = ({ id }: { id: string }) => {
       value: item.id,
       label: item.name,
     }));
-  }, [realItems, mockProducts]);
+  }, [canReadAll, analyticsQuery.isSuccess, realItems, mockProducts]);
 
   const currentSelectValue = resolvedRealId ?? id;
   const activeIndex = switcherOptions.findIndex((opt) => opt.value === currentSelectValue);

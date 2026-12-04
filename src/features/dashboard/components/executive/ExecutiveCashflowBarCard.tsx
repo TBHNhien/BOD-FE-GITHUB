@@ -18,7 +18,7 @@ export interface MonthlyCashflowPoint {
  */
 export const ExecutiveCashflowBarCard = ({
   points,
-  mock = true,
+  mock = false,
 }: {
   points: readonly MonthlyCashflowPoint[];
   mock?: boolean;

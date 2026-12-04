@@ -75,7 +75,8 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
   const mrr = Math.round(product.mrrMillion * scaleFactor * 10) / 10;
   const arr = Math.round(product.arrBillion * 100) / 100;
   const customers = Math.max(1, Math.round(product.customers));
-  const isMock = !product.isRealProduct;
+  // shortcut: BE chưa có khách hàng/MRR/ARR theo sản phẩm — thẻ luôn có số mẫu nên luôn gắn mock.
+  const isMock = true;
 
   return (
     <button

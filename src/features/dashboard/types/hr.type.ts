@@ -16,8 +16,8 @@ export interface HrCostRatioItem {
 
 export interface HrKpi {
   key: HrKpiKey;
-  /** Số thô: người / % / VND. */
-  value: number;
+  /** Số thô: người / % / VND. `null` = API thật chưa có số cho chỉ số này → hiện "—". */
+  value: number | null;
   /** null khi kỳ trước chưa có số để so. */
   delta: number | null;
   deltaUnit: HrDeltaUnit;

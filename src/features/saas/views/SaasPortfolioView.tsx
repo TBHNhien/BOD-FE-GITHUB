@@ -88,31 +88,26 @@ const mapBeProductStatus = (raw: string): SaasProductStatus => {
   return "active";
 };
 
+/**
+ * Sản phẩm BE: các trường BE có (tên, mô tả, nhóm, giá, doanh thu HĐ, tăng trưởng) lấy đúng số BE, kể cả rỗng/0.
+ * `template` chỉ lấp các chỉ số BE chưa có API (khách hàng, MRR/ARR, roadmap…) — thẻ sản phẩm vẫn gắn mock.
+ */
 const mapBeAnalyticsItemToSaas = (
   item: ProductAnalyticsItem,
-  fallback: SaasProductItem,
+  template: SaasProductItem,
 ): SaasProductItem => {
-  const realRevBillion =
-    item.contractRevenue > 0
-      ? Math.round((item.contractRevenue / BILLION) * 100) / 100
-      : fallback.revenueBillion;
-  const mrrMillion = Math.max(10, Math.round(((realRevBillion * 1000) / 12) * 10) / 10);
-  const groupName = item.industries[0]?.name ?? fallback.group;
-
+  const revenueBillion = Math.round((item.contractRevenue / BILLION) * 100) / 100;
   return {
-    ...fallback,
+    ...template,
     id: String(item.id),
     code: item.code,
     name: item.name,
-    description: item.description ?? fallback.description,
-    group: groupName,
+    description: item.description ?? "",
+    group: item.industries[0]?.name ?? "—",
     status: mapBeProductStatus(item.status),
-    pricingModel: item.pricingModel ?? fallback.pricingModel,
-    revenueBillion: realRevBillion,
-    arrBillion: realRevBillion,
-    mrrMillion,
-    revenueGrowthPercent: item.revenueGrowthPercent ?? fallback.revenueGrowthPercent,
-    customers: Math.max(fallback.customers, item.partnerCount + item.totalLinkedProjects * 3),
+    pricingModel: item.pricingModel ?? "—",
+    revenueBillion,
+    revenueGrowthPercent: item.revenueGrowthPercent ?? 0,
     isRealProduct: true,
   };
 };
@@ -178,24 +173,28 @@ export const SaasPortfolioView = () => {
 
   const periodScale = periodParams.period === "month" ? 1 / 12 : 1;
 
+  // BE đã trả danh sách (kể cả rỗng) → chỉ dùng sản phẩm BE; chỉ khi không có quyền/không gọi được mới dùng mẫu.
+  const beLoaded = canReadAll && analyticsQuery.isSuccess;
+
   const allProducts: readonly SaasProductItem[] = useMemo(() => {
     const mockProducts = data?.products ?? [];
+    if (!beLoaded) return mockProducts;
     const beItems = analyticsQuery.data?.products ?? [];
-    if (beItems.length === 0 || mockProducts.length === 0) return mockProducts;
+    if (beItems.length === 0 || mockProducts.length === 0) return [];
 
     const mapped = beItems.map((beItem, idx) =>
       mapBeAnalyticsItemToSaas(beItem, mockProducts[idx % mockProducts.length]),
     );
-    const totalRev = mapped.reduce((s, p) => s + p.revenueBillion, 0) || 1;
-    const totalCust = mapped.reduce((s, p) => s + p.customers, 0) || 1;
+    const totalRev = mapped.reduce((s, p) => s + p.revenueBillion, 0);
+    const totalCust = mapped.reduce((s, p) => s + p.customers, 0);
     return mapped.map((p) => ({
       ...p,
-      revenueSharePercent: Math.max(1, Math.round((p.revenueBillion / totalRev) * 100)),
-      customerSharePercent: Math.max(1, Math.round((p.customers / totalCust) * 100)),
+      revenueSharePercent: totalRev > 0 ? Math.round((p.revenueBillion / totalRev) * 100) : 0,
+      customerSharePercent: totalCust > 0 ? Math.round((p.customers / totalCust) * 100) : 0,
     }));
-  }, [data?.products, analyticsQuery.data?.products]);
+  }, [beLoaded, data?.products, analyticsQuery.data?.products]);
 
-  const hasRealProducts = (analyticsQuery.data?.products.length ?? 0) > 0;
+  const hasRealProducts = beLoaded;
 
   const handleStatusChange = (value: string) => {
     if (isStatusFilter(value)) void setStatus(value);
@@ -230,12 +229,15 @@ export const SaasPortfolioView = () => {
     return true;
   });
 
-  const revenueSegments: SaasDonutLegendItem[] = allProducts.slice(0, 8).map((item, index) => ({
-    label: item.name,
-    value: item.revenueSharePercent,
-    color: CHART_COLORS[index % CHART_COLORS.length],
-    displayValue: `${formatNumber(item.revenueSharePercent)}%`,
-  }));
+  const revenueSegments: SaasDonutLegendItem[] = allProducts
+    .filter((item) => item.revenueSharePercent > 0)
+    .slice(0, 8)
+    .map((item, index) => ({
+      label: item.name,
+      value: item.revenueSharePercent,
+      color: CHART_COLORS[index % CHART_COLORS.length],
+      displayValue: `${formatNumber(item.revenueSharePercent)}%`,
+    }));
 
   const customerSegments: SaasDonutLegendItem[] = allProducts.slice(0, 8).map((item, index) => ({
     label: item.name,
@@ -245,7 +247,7 @@ export const SaasPortfolioView = () => {
   }));
 
   const totalProductsCount = hasRealProducts
-    ? (analyticsQuery.data?.summary.totalProducts ?? allProducts.length)
+    ? (analyticsQuery.data?.summary.totalProducts ?? 0)
     : (data?.summary.totalProducts ?? 0);
 
   const rawTotalRevBillion = hasRealProducts
