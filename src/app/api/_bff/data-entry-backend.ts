@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
 import type {

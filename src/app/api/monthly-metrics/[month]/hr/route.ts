@@ -1,3 +1,4 @@
+/** BFF tab Nhân sự → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/HR_METRICS, /HIRING_PLAN, /PERSONNEL_COST. */
 import type { NextRequest } from "next/server";
 import { hrSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
 import {

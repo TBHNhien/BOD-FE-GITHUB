@@ -1,4 +1,5 @@
-﻿import type { NextRequest } from "next/server";
+/** BFF trạng thái nhập liệu theo tháng/năm → BE GET /api/monthly-metrics?from&to + GET /api/planned-expenses, /api/payment-milestones, /api/saas-subscriptions. */
+import type { NextRequest } from "next/server";
 import { openDataEntry } from "@/app/api/_bff/data-entry-backend";
 import { computeDataEntryStatus, isValidMonthKey } from "@/app/api/_bff/data-entry-model";
 import { badMonthResponse, okResponse } from "../_helpers";

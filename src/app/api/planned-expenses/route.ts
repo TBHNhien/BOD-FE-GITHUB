@@ -1,3 +1,4 @@
+/** BFF = BE 1:1: GET/POST /api/planned-expenses. */
 import type { NextRequest } from "next/server";
 import { backendPlannedExpenses } from "@/app/api/_bff/data-entry-backend";
 

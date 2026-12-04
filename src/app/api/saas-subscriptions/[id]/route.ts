@@ -1,5 +1,6 @@
+/** BFF = BE 1:1: PUT/DELETE /api/saas-subscriptions/{id}. */
 import type { NextRequest } from "next/server";
-import { backendPlannedExpenses } from "@/app/api/_bff/data-entry-backend";
+import { backendSubscriptions } from "@/app/api/_bff/data-entry-backend";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -7,10 +8,10 @@ interface RouteContext {
 
 export async function PUT(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
-  return backendPlannedExpenses.update(request, id, await request.json().catch(() => ({})));
+  return backendSubscriptions.update(request, id, await request.json().catch(() => ({})));
 }
 
 export async function DELETE(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
-  return backendPlannedExpenses.remove(request, id);
+  return backendSubscriptions.remove(request, id);
 }

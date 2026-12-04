@@ -1,4 +1,4 @@
-﻿export type DataEntryTabKey =
+export type DataEntryTabKey =
   "finance" | "accounting" | "planned-expenses" | "payment-milestones" | "hr" | "saas";
 
 export type TabCompletionStatus = "complete" | "partial" | "empty";
