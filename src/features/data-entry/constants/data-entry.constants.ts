@@ -15,12 +15,6 @@ export const HR_WORKFORCE_KEYS: readonly HrWorkforceKey[] = [
   "tenureUnder1",
   "tenureFrom1To2",
   "tenureOver2",
-  "deptKD",
-  "deptSP",
-  "deptCN",
-  "deptTK",
-  "deptVH",
-  "deptTC",
 ];
 
 export const DATA_ENTRY_TABS: readonly DataEntryTabKey[] = [

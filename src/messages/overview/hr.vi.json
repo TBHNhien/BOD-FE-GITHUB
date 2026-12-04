@@ -86,6 +86,7 @@
   },
   "orgChart": {
     "title": "Sơ đồ tổ chức (Org Chart)",
+    "cardTitle": "Sơ đồ tổ chức (Org Chart)",
     "empty": "Chưa có dữ liệu sơ đồ tổ chức",
     "zoom": {
       "in": "Phóng to",

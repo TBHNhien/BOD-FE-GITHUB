@@ -1,6 +1,7 @@
 export { ProductListView } from "./views/ProductListView";
 export { ProductCreateView } from "./views/ProductCreateView";
 export { ProductDetailView } from "./views/ProductDetailView";
+export { productKeys, productQueries } from "./queries/product.queries";
 export type {
   IndustryOption,
   ProductIndustry,

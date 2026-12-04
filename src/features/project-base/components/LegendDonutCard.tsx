@@ -47,8 +47,8 @@ export const LegendDonutCard = ({
   return (
     <SectionCard mock={mock} title={title} titleIcon={titleIcon} className={className}>
       <div className="@container">
-        <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
-          <div className="w-2/5 max-w-40 min-w-28 shrink">
+        <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+          <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
             <DonutChart
               fluid
               size={160}

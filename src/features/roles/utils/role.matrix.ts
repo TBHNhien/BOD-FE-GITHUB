@@ -1,5 +1,5 @@
 import type { RolePolicyCatalogItem } from "../types/role.type";
-import { groupPoliciesByModule } from "./role.policies";
+import { groupPoliciesBySidebar, type RolePolicySidebarSection } from "./role.policies";
 
 const ACTION_ORDER = [
   "ReadAll",
@@ -9,6 +9,14 @@ const ACTION_ORDER = [
   "Delete",
   "Export",
   "ExecutiveRead",
+  "Approve",
+  "Convert",
+  "Close",
+  "Sync",
+  "FunnelRead",
+  "DocumentConfirm",
+  "DocumentCorrect",
+  "FinanceUpdate",
 ] as const;
 
 export interface RolePolicyMatrixCell {
@@ -21,9 +29,15 @@ export interface RolePolicyMatrixRow {
   policies: RolePolicyCatalogItem[];
 }
 
+export interface RolePolicyMatrixSection {
+  key: string;
+  navKey: RolePolicySidebarSection["navKey"];
+  rows: RolePolicyMatrixRow[];
+}
+
 export interface RolePolicyMatrixModel {
   actions: string[];
-  rows: RolePolicyMatrixRow[];
+  sections: RolePolicyMatrixSection[];
 }
 
 const parseAction = (code: string): string | null => {
@@ -45,31 +59,37 @@ const sortActions = (actions: Iterable<string>): string[] => {
   });
 };
 
-// BE (`GET /roles/policies`) là nguồn chuẩn: hiện mọi phân hệ BE trả về, không lọc theo danh sách FE.
-export const buildRolePolicyMatrix = (catalog: RolePolicyCatalogItem[]): RolePolicyMatrixModel => {
-  const groups = groupPoliciesByModule(catalog);
-  const actionSet = new Set<string>();
+const toRow = (
+  module: string,
+  policies: RolePolicyCatalogItem[],
+  actions: string[],
+): RolePolicyMatrixRow => {
+  const cells: Record<string, RolePolicyMatrixCell | undefined> = {};
+  for (const action of actions) cells[action] = undefined;
+  for (const policy of policies) {
+    const action = parseAction(policy.code);
+    if (!action) continue;
+    cells[action] = { policy };
+  }
+  return { module, cells, policies };
+};
 
+// BE (`GET /roles/policies`) là nguồn chuẩn: hiện mọi phân hệ BE trả về, sắp theo sidebar FE.
+export const buildRolePolicyMatrix = (catalog: RolePolicyCatalogItem[]): RolePolicyMatrixModel => {
+  const actionSet = new Set<string>();
   for (const item of catalog) {
     const action = parseAction(item.code);
     if (action) actionSet.add(action);
   }
-
   const actions = sortActions(actionSet);
-  const rows: RolePolicyMatrixRow[] = groups.map((group) => {
-    const cells: Record<string, RolePolicyMatrixCell | undefined> = {};
-    for (const action of actions) cells[action] = undefined;
-    for (const policy of group.items) {
-      const action = parseAction(policy.code);
-      if (!action) continue;
-      cells[action] = { policy };
-    }
-    return {
-      module: group.module,
-      cells,
-      policies: group.items,
-    };
-  });
+  const sidebar = groupPoliciesBySidebar(catalog);
 
-  return { actions, rows };
+  return {
+    actions,
+    sections: sidebar.map((section) => ({
+      key: section.key,
+      navKey: section.navKey,
+      rows: section.groups.map((group) => toRow(group.module, group.items, actions)),
+    })),
+  };
 };

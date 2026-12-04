@@ -31,7 +31,7 @@ const MiniSparkline = ({ values, ariaLabel }: { values: readonly number[]; ariaL
   const pad = 3;
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const span = Math.max(1, max - min);
+  const span = Math.max(0.01, max - min);
   const step = (w - pad * 2) / Math.max(1, values.length - 1);
   const points = values.map((v, i) => {
     const x = pad + i * step;
@@ -66,32 +66,38 @@ interface SaasProductCardProps {
   onOpen: (product: SaasProductItem) => void;
 }
 
-/** Thẻ sản phẩm SaaS 5 cột chỉ số (KH · Doanh thu · MRR · ARR · Sparkline tăng trưởng) theo thiết kế sếp. */
+/** Thẻ sản phẩm SaaS 5 cột chỉ số (KH · Doanh thu · MRR · ARR · Sparkline tăng trưởng) chuẩn thiết kế BOD. */
 export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProductCardProps) => {
   const t = useTranslations("saas.card");
   const tStatus = useTranslations("saas.status");
 
-  const revenue = Math.round(product.revenueBillion * scaleFactor);
+  const revenue = Math.round(product.revenueBillion * scaleFactor * 100) / 100;
   const mrr = Math.round(product.mrrMillion * scaleFactor * 10) / 10;
-  const arr = Math.round(product.arrBillion * scaleFactor);
-  const customers = Math.round(product.customers * scaleFactor);
+  const arr = Math.round(product.arrBillion * 100) / 100;
+  const customers = Math.max(1, Math.round(product.customers));
+  const isMock = !product.isRealProduct;
 
   return (
     <button
       type="button"
-      data-mock
+      data-mock={isMock || undefined}
       onClick={() => onOpen(product)}
-      className="border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 focus-visible:ring-ring @container w-full cursor-pointer space-y-4 rounded-2xl border border-dashed p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+      className={cn(
+        "focus-visible:ring-ring @container w-full cursor-pointer space-y-4 rounded-2xl border p-4 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 sm:p-5",
+        isMock
+          ? "border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 border-dashed"
+          : "border-border bg-card hover:bg-muted/40",
+      )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span
             className={cn(
-              "flex size-10 shrink-0 items-center justify-center",
-              PRODUCT_ICON_COLOR[product.id] ?? "text-success",
+              "flex size-9 shrink-0 items-center justify-center sm:size-10",
+              PRODUCT_ICON_COLOR[product.id] ?? "text-primary",
             )}
           >
-            <SaasProductIcon productId={product.id} className="size-8" />
+            <SaasProductIcon productId={product.id} className="size-7 sm:size-8" />
           </span>
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
@@ -111,7 +117,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
 
       <dl className="border-border/70 grid grid-cols-2 items-start gap-3 border-t pt-3.5 @min-[32rem]:grid-cols-5">
         <div className="flex items-start gap-1.5">
-          <Users className="text-success mt-0.5 size-4 shrink-0" aria-hidden />
+          <Users className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
               {formatNumber(customers)}
@@ -121,17 +127,17 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
         </div>
 
         <div className="flex items-start gap-1.5">
-          <Layers className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />
+          <Layers className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {t("billion", { value: formatNumber(revenue) })}
+              {t("billion", { value: formatDecimal(revenue) })}
             </dd>
             <dt className="text-muted-foreground text-xs leading-snug">{t("revenue")}</dt>
           </div>
         </div>
 
         <div className="flex items-start gap-1.5">
-          <Wallet className="text-success mt-0.5 size-4 shrink-0" aria-hidden />
+          <Wallet className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
               {t("million", { value: formatDecimal(mrr) })}
@@ -143,10 +149,10 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
         </div>
 
         <div className="flex items-start gap-1.5">
-          <BarChart3 className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />
+          <BarChart3 className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {t("billion", { value: formatNumber(arr) })}
+              {t("billion", { value: formatDecimal(arr) })}
             </dd>
             <dt className="text-muted-foreground text-xs leading-snug whitespace-pre-line">
               {breakLabelNote(t("arr"))}

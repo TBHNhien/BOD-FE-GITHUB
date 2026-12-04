@@ -1,11 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
   BarChart3,
   Building2,
-  Calendar,
   CalendarClock,
   CircleDollarSign,
   Cloud,
@@ -19,6 +19,14 @@ import {
 } from "lucide-react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
+import {
+  clampMonth,
+  DashboardPeriodFilter,
+  getBusinessTodayParts,
+  MONTH_YEAR_PERIOD_VALUES,
+  useDashboardSearchParams,
+} from "@/features/dashboard";
+import { productQueries, type ProductAnalyticsItem } from "@/features/products";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppSearchInput,
@@ -27,6 +35,7 @@ import {
   EmptyState,
   ErrorState,
   FilterPillSelect,
+  OverviewGroup,
   Page,
   SectionCard,
   Tabs,
@@ -34,28 +43,23 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
-import { SaasDonutLegend } from "../components/SaasDonutLegend";
-import type { SaasDonutLegendItem } from "../components/SaasDonutLegend";
+import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { SaasDonutLegend, type SaasDonutLegendItem } from "../components/SaasDonutLegend";
 import { SaasKpiCard } from "../components/SaasKpiCard";
 import { SaasProductCard } from "../components/SaasProductCard";
 import { SaasRevenueGrowthCard } from "../components/SaasRevenueGrowthCard";
 import { saasQueries } from "../queries/saas.queries";
+import type { SaasProductItem, SaasProductStatus } from "../saas.mock";
 
+const BILLION = 1_000_000_000;
 const STATUS_FILTERS = ["all", "active", "deploying", "developing"] as const;
 type StatusFilter = (typeof STATUS_FILTERS)[number];
-
-const YEAR_OPTIONS = ["2026", "2025"] as const;
-type YearOption = (typeof YEAR_OPTIONS)[number];
 
 const CUSTOMER_TIERS = ["all", "key", "growing"] as const;
 type CustomerTier = (typeof CUSTOMER_TIERS)[number];
 
 const isStatusFilter = (value: string): value is StatusFilter =>
   (STATUS_FILTERS as readonly string[]).includes(value);
-
-const isYearOption = (value: string): value is YearOption =>
-  (YEAR_OPTIONS as readonly string[]).includes(value);
 
 const isCustomerTier = (value: string): value is CustomerTier =>
   (CUSTOMER_TIERS as readonly string[]).includes(value);
@@ -73,18 +77,70 @@ const CHART_COLORS = [
 
 const MONTH_LABELS = Array.from({ length: 12 }, (_, index) => `T${index + 1}`);
 
+const mapBeProductStatus = (raw: string): SaasProductStatus => {
+  const upper = raw.toUpperCase();
+  if (upper.includes("DEV") || upper.includes("DRAFT") || upper.includes("PLAN")) {
+    return "developing";
+  }
+  if (upper.includes("DEPLOY") || upper.includes("BETA") || upper.includes("PILOT")) {
+    return "deploying";
+  }
+  return "active";
+};
+
+const mapBeAnalyticsItemToSaas = (
+  item: ProductAnalyticsItem,
+  fallback: SaasProductItem,
+): SaasProductItem => {
+  const realRevBillion =
+    item.contractRevenue > 0
+      ? Math.round((item.contractRevenue / BILLION) * 100) / 100
+      : fallback.revenueBillion;
+  const mrrMillion = Math.max(10, Math.round(((realRevBillion * 1000) / 12) * 10) / 10);
+  const groupName = item.industries[0]?.name ?? fallback.group;
+
+  return {
+    ...fallback,
+    id: String(item.id),
+    code: item.code,
+    name: item.name,
+    description: item.description ?? fallback.description,
+    group: groupName,
+    status: mapBeProductStatus(item.status),
+    pricingModel: item.pricingModel ?? fallback.pricingModel,
+    revenueBillion: realRevBillion,
+    arrBillion: realRevBillion,
+    mrrMillion,
+    revenueGrowthPercent: item.revenueGrowthPercent ?? fallback.revenueGrowthPercent,
+    customers: Math.max(fallback.customers, item.partnerCount + item.totalLinkedProjects * 3),
+    isRealProduct: true,
+  };
+};
+
+/**
+ * 3.1 SaaS Portfolio – Tổng quan danh mục sản phẩm SaaS:
+ * - Bộ lọc Tháng – Năm thống nhất (bỏ so sánh năm)
+ * - Nối dữ liệu thật từ `GET /api/products/analytics` khi tài khoản có quyền `Product.ReadAll`, fallback mẫu có `data-mock`
+ * - Phân tách 3 Section rõ ràng: Tổng quan danh mục · Tăng trưởng & Phân nhóm KH · Danh sách sản phẩm.
+ */
 export const SaasPortfolioView = () => {
   const router = useRouter();
   const t = useTranslations("saas");
   const { can } = usePermissions();
-  const canReadDetail = can("Product.Read");
+  const canReadAll = can("Product.ReadAll");
 
-  const [year, setYear] = useQueryState(
-    "year",
-    parseAsStringLiteral(YEAR_OPTIONS)
-      .withDefault("2026")
-      .withOptions({ history: "replace", clearOnDefault: true }),
-  );
+  const {
+    params: periodParams,
+    setParams: setPeriodParams,
+    setPeriod,
+    goToCurrent,
+    stepPeriod,
+    canStepNext,
+  } = useDashboardSearchParams({
+    allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
+    defaultPeriod: "year",
+  });
+
   const [status, setStatus] = useQueryState(
     "status",
     parseAsStringLiteral(STATUS_FILTERS)
@@ -106,25 +162,49 @@ export const SaasPortfolioView = () => {
     parseAsString.withDefault("").withOptions({ history: "replace", clearOnDefault: true }),
   );
 
+  const activeMonth = clampMonth(periodParams.month ?? getBusinessTodayParts().month);
+
+  const analyticsQuery = useQuery({
+    ...productQueries.analytics({
+      periodType: periodParams.period === "month" ? "Month" : "Year",
+      year: periodParams.year,
+      ...(periodParams.period === "month" ? { month: activeMonth } : {}),
+    }),
+    enabled: canReadAll,
+  });
+
   const mockQuery = useQuery(saasQueries.mock());
   const data = mockQuery.data;
 
-  const scaleFactor = year === "2025" ? 0.81 : 1;
-  const compareYearLabel = year === "2026" ? "2025" : "2024";
+  const periodScale = periodParams.period === "month" ? 1 / 12 : 1;
+
+  const allProducts: readonly SaasProductItem[] = useMemo(() => {
+    const mockProducts = data?.products ?? [];
+    const beItems = analyticsQuery.data?.products ?? [];
+    if (beItems.length === 0 || mockProducts.length === 0) return mockProducts;
+
+    const mapped = beItems.map((beItem, idx) =>
+      mapBeAnalyticsItemToSaas(beItem, mockProducts[idx % mockProducts.length]),
+    );
+    const totalRev = mapped.reduce((s, p) => s + p.revenueBillion, 0) || 1;
+    const totalCust = mapped.reduce((s, p) => s + p.customers, 0) || 1;
+    return mapped.map((p) => ({
+      ...p,
+      revenueSharePercent: Math.max(1, Math.round((p.revenueBillion / totalRev) * 100)),
+      customerSharePercent: Math.max(1, Math.round((p.customers / totalCust) * 100)),
+    }));
+  }, [data?.products, analyticsQuery.data?.products]);
+
+  const hasRealProducts = (analyticsQuery.data?.products.length ?? 0) > 0;
 
   const handleStatusChange = (value: string) => {
     if (isStatusFilter(value)) void setStatus(value);
-  };
-
-  const handleYearChange = (value: string) => {
-    if (isYearOption(value)) void setYear(value);
   };
 
   const handleTierChange = (value: string) => {
     if (isCustomerTier(value)) void setTier(value);
   };
 
-  const allProducts = data?.products ?? [];
   const groupOptions = [
     { value: "all", label: t("allGroups") },
     ...Array.from(new Set(allProducts.map((item) => item.group))).map((item) => ({
@@ -137,8 +217,8 @@ export const SaasPortfolioView = () => {
   const filteredProducts = allProducts.filter((item) => {
     if (status !== "all" && item.status !== status) return false;
     if (group !== "all" && item.group !== group) return false;
-    if (tier === "key" && item.customers < 50) return false;
-    if (tier === "growing" && item.customers >= 50) return false;
+    if (tier === "key" && item.customers < 20) return false;
+    if (tier === "growing" && item.customers >= 20) return false;
     if (
       normalizedQuery &&
       !item.name.toLowerCase().includes(normalizedQuery) &&
@@ -150,288 +230,308 @@ export const SaasPortfolioView = () => {
     return true;
   });
 
-  const revenueSegments: SaasDonutLegendItem[] = allProducts.map((item, index) => ({
+  const revenueSegments: SaasDonutLegendItem[] = allProducts.slice(0, 8).map((item, index) => ({
     label: item.name,
     value: item.revenueSharePercent,
     color: CHART_COLORS[index % CHART_COLORS.length],
     displayValue: `${formatNumber(item.revenueSharePercent)}%`,
   }));
 
-  const customerSegments: SaasDonutLegendItem[] = allProducts.map((item, index) => ({
+  const customerSegments: SaasDonutLegendItem[] = allProducts.slice(0, 8).map((item, index) => ({
     label: item.name,
     value: item.customerSharePercent,
     color: CHART_COLORS[index % CHART_COLORS.length],
     displayValue: `${formatNumber(item.customerSharePercent)}%`,
   }));
 
-  const totalRevenue = Math.round((data?.summary.totalRevenueBillion ?? 0) * scaleFactor);
-  const totalCustomers = Math.round((data?.summary.totalCustomers ?? 0) * scaleFactor);
-  const totalMrr = Math.round((data?.summary.mrrMillion ?? 0) * scaleFactor);
-  const totalArr = Math.round((data?.summary.arrBillion ?? 0) * scaleFactor);
-  const scaledMonthlyRevenue = (data?.monthlyRevenueBillion ?? []).map((v) =>
-    Math.round(v * scaleFactor),
-  );
+  const totalProductsCount = hasRealProducts
+    ? (analyticsQuery.data?.summary.totalProducts ?? allProducts.length)
+    : (data?.summary.totalProducts ?? 0);
+
+  const rawTotalRevBillion = hasRealProducts
+    ? allProducts.reduce((s, p) => s + p.revenueBillion, 0)
+    : (data?.summary.totalRevenueBillion ?? 0);
+
+  const totalRevenue = Math.round(rawTotalRevBillion * periodScale * 100) / 100;
+  const totalCustomers = hasRealProducts
+    ? allProducts.reduce((s, p) => s + p.customers, 0)
+    : (data?.summary.totalCustomers ?? 0);
+  const totalMrr = Math.round(((rawTotalRevBillion * 1000) / 12) * 10) / 10;
+  const totalArr = Math.round(rawTotalRevBillion * 100) / 100;
+
+  const isLoading = mockQuery.isLoading || (canReadAll && analyticsQuery.isLoading);
 
   return (
     <Page
       title={t("title")}
       titleIcon={Cloud}
       actions={
-        <div className="flex flex-wrap items-center gap-2.5">
-          <FilterPillSelect
-            compact
-            icon={Calendar}
-            label={t("periodLabel")}
-            value={year}
-            onChange={handleYearChange}
-            options={YEAR_OPTIONS.map((y) => ({ value: y, label: t("periodYear", { year: y }) }))}
-          />
-          <FilterPillSelect
-            compact
-            label={t("compareLabel")}
-            value={compareYearLabel}
-            options={[
-              { value: compareYearLabel, label: t("periodYear", { year: compareYearLabel }) },
-            ]}
-          />
-        </div>
+        <DashboardPeriodFilter
+          variant="pill"
+          hideLabel
+          modes={MONTH_YEAR_PERIOD_VALUES}
+          params={periodParams}
+          canStepNext={canStepNext}
+          onPeriodChange={setPeriod}
+          onStep={stepPeriod}
+          onSelectMonth={(year, month) => void setPeriodParams({ year, month })}
+          onSelectQuarter={(year, quarter) => void setPeriodParams({ year, quarter })}
+          onSelectYear={(year) => void setPeriodParams({ year })}
+          onGoCurrent={goToCurrent}
+        />
       }
     >
-      <div className="space-y-7">
-        <div className="border-border bg-card flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-2xl border p-3">
-          <div className="flex items-center gap-2.5">
-            <span className="text-muted-foreground text-xs font-semibold">{t("statusLabel")}</span>
-            <Tabs value={status} onValueChange={handleStatusChange}>
-              <TabsList>
-                {STATUS_FILTERS.map((value) => (
-                  <TabsTrigger key={value} value={value} className="px-3">
-                    {t(`status.${value}`)}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <FilterPillSelect
-              compact
-              icon={Building2}
-              label={t("groupFilter")}
-              value={group}
-              onChange={(value) => void setGroup(value === "all" ? null : value)}
-              options={groupOptions}
-            />
-            <FilterPillSelect
-              compact
-              icon={Users}
-              label={t("tierFilter")}
-              value={tier}
-              onChange={handleTierChange}
-              options={CUSTOMER_TIERS.map((value) => ({
-                value,
-                label: t(`tier.${value}`),
-              }))}
-            />
-          </div>
-          <AppSearchInput
-            value={q}
-            placeholder={t("searchPlaceholder")}
-            onDebouncedValueChange={(value) => void setQ(value || null)}
-            className="w-full sm:ml-auto sm:w-64"
-          />
-        </div>
+      {isLoading && <DataCardSkeleton count={6} columns={2} />}
 
-        {mockQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
+      {!isLoading && Boolean(mockQuery.error) && (
+        <ErrorState error={mockQuery.error} onRetry={() => void mockQuery.refetch()} />
+      )}
 
-        {!mockQuery.isLoading && Boolean(mockQuery.error) && (
-          <ErrorState error={mockQuery.error} onRetry={() => void mockQuery.refetch()} />
-        )}
+      {!isLoading && !mockQuery.error && Boolean(data) && (
+        <div className="space-y-7">
+          {/* Section 1: Tổng quan danh mục SaaS */}
+          <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
+            <div className="space-y-5">
+              <div
+                aria-label={t("kpi.label")}
+                className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
+              >
+                <SaasKpiCard
+                  mock={!hasRealProducts}
+                  label={t("kpi.products")}
+                  value={formatNumber(totalProductsCount)}
+                  icon={<Layers aria-hidden />}
+                  iconTone="primary"
+                />
+                <SaasKpiCard
+                  mock
+                  label={t("kpi.customers")}
+                  value={formatNumber(totalCustomers)}
+                  icon={<Users aria-hidden />}
+                  iconTone="info"
+                />
+                <SaasKpiCard
+                  mock={!hasRealProducts}
+                  label={t("kpi.revenue")}
+                  value={t("kpi.billionValue", { value: formatDecimal(totalRevenue) })}
+                  icon={<CircleDollarSign aria-hidden />}
+                  iconTone="success"
+                />
+                <SaasKpiCard
+                  mock
+                  label={t("kpi.mrr")}
+                  value={t("kpi.millionValue", { value: formatDecimal(totalMrr) })}
+                  icon={<Wallet aria-hidden />}
+                  iconTone="primary"
+                />
+                <div className="col-span-2 md:col-span-1">
+                  <SaasKpiCard
+                    mock
+                    label={t("kpi.arr")}
+                    value={t("kpi.billionValue", { value: formatDecimal(totalArr) })}
+                    icon={<BarChart3 aria-hidden />}
+                    iconTone="warning"
+                  />
+                </div>
+              </div>
 
-        {!mockQuery.isLoading && !mockQuery.error && Boolean(data) && (
-          <div className="space-y-7">
-            <section
-              aria-label={t("kpi.label")}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-6"
-            >
-              <SaasKpiCard
-                label={t("kpi.products")}
-                value={formatNumber(data!.summary.totalProducts)}
-                icon={<Layers aria-hidden />}
-                iconTone="primary"
-              />
-              <SaasKpiCard
-                label={t("kpi.customers")}
-                value={formatNumber(totalCustomers)}
-                icon={<Users aria-hidden />}
-                iconTone="info"
-                delta={formatSignedPercent(data!.summary.customerGrowthPercent)}
-                deltaValue={data!.summary.customerGrowthPercent}
-              />
-              <SaasKpiCard
-                label={t("kpi.revenue")}
-                value={t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
-                icon={<CircleDollarSign aria-hidden />}
-                iconTone="success"
-                delta={formatSignedPercent(data!.summary.revenueGrowthPercent)}
-                deltaValue={data!.summary.revenueGrowthPercent}
-              />
-              <SaasKpiCard
-                label={t("kpi.mrr")}
-                value={t("kpi.millionValue", { value: formatNumber(totalMrr) })}
-                icon={<Wallet aria-hidden />}
-                iconTone="primary"
-                delta={formatSignedPercent(data!.summary.mrrGrowthPercent)}
-                deltaValue={data!.summary.mrrGrowthPercent}
-              />
-              <SaasKpiCard
-                label={t("kpi.arr")}
-                value={t("kpi.billionValue", { value: formatNumber(totalArr) })}
-                icon={<BarChart3 aria-hidden />}
-                iconTone="warning"
-                delta={formatSignedPercent(data!.summary.arrGrowthPercent)}
-                deltaValue={data!.summary.arrGrowthPercent}
-              />
-              <SaasKpiCard
-                label={t("kpi.growth")}
-                value={formatSignedPercent(data!.summary.revenueGrowthPercent)}
-                icon={<TrendingUp aria-hidden />}
-                iconTone="success"
-                deltaValue={data!.summary.revenueGrowthPercent}
-                featured
-              />
-            </section>
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                <SectionCard
+                  title={t("chart.productMixTitle")}
+                  titleIcon={PieChart}
+                  mock={!hasRealProducts}
+                  stretch
+                >
+                  <div className="@container my-auto">
+                    <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+                      <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
+                        <DonutChart
+                          fluid
+                          segments={revenueSegments}
+                          size={170}
+                          thickness={32}
+                          showPercent
+                          ariaLabel={t("chart.productMixTitle")}
+                          center={
+                            <>
+                              <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
+                                {t("kpi.billionValue", { value: formatDecimal(totalRevenue) })}
+                              </span>
+                              <span className="text-muted-foreground text-xs">
+                                {t("chart.revenueLabel")}
+                              </span>
+                            </>
+                          }
+                        />
+                      </div>
+                      <div className="w-full min-w-0 flex-1">
+                        <SaasDonutLegend segments={revenueSegments} />
+                      </div>
+                    </div>
+                  </div>
+                </SectionCard>
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock stretch>
+                  <div className="@container my-auto">
+                    <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
+                      <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
+                        <DonutChart
+                          fluid
+                          segments={customerSegments}
+                          size={170}
+                          thickness={32}
+                          showPercent
+                          ariaLabel={t("chart.customerMixTitle")}
+                          center={
+                            <>
+                              <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
+                                {formatNumber(totalCustomers)}
+                              </span>
+                              <span className="text-muted-foreground text-xs">
+                                {t("chart.customerLabel")}
+                              </span>
+                            </>
+                          }
+                        />
+                      </div>
+                      <div className="w-full min-w-0 flex-1">
+                        <SaasDonutLegend segments={customerSegments} />
+                      </div>
+                    </div>
+                  </div>
+                </SectionCard>
+              </div>
+            </div>
+          </OverviewGroup>
+
+          {/* Section 2: Tăng trưởng doanh thu & Phân nhóm khách hàng */}
+          <OverviewGroup title={t("sections.growthAndCustomers")} icon={TrendingUp} tier="primary">
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
               <SaasRevenueGrowthCard
                 labels={MONTH_LABELS}
-                revenueValues={scaledMonthlyRevenue}
+                revenueValues={data!.monthlyRevenueBillion}
                 growthValues={data!.monthlyGrowthPercent}
-                className="lg:col-span-2 xl:col-span-1"
+                className="xl:col-span-7"
               />
 
-              <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} mock stretch>
-                <div className="@container my-auto">
-                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
-                    <div className="w-2/5 max-w-44 min-w-28 shrink">
-                      <DonutChart
-                        fluid
-                        segments={revenueSegments}
-                        size={170}
-                        thickness={32}
-                        showPercent
-                        ariaLabel={t("chart.productMixTitle")}
-                        center={
-                          <>
-                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                              {t("kpi.billionValue", { value: formatNumber(totalRevenue) })}
-                            </span>
-                            <span className="text-muted-foreground text-xs">
-                              {t("chart.revenueLabel")}
-                            </span>
-                          </>
-                        }
-                      />
-                    </div>
-                    <div className="w-full min-w-0 flex-1">
-                      <SaasDonutLegend segments={revenueSegments} />
-                    </div>
+              <SectionCard
+                title={t("customerStatus.title")}
+                titleIcon={Users}
+                mock
+                stretch
+                className="xl:col-span-5"
+              >
+                <dl className="my-auto grid grid-cols-2 gap-3">
+                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
+                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+                      <Users className="text-success size-4 shrink-0" aria-hidden />
+                      {t("customerStatus.active")}
+                    </dt>
+                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
+                      {formatNumber(data!.customerStatus.active)}
+                    </dd>
                   </div>
-                </div>
-              </SectionCard>
 
-              <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock stretch>
-                <div className="@container my-auto">
-                  <div className="flex flex-col items-center gap-4 @min-[18rem]:flex-row">
-                    <div className="w-2/5 max-w-44 min-w-28 shrink">
-                      <DonutChart
-                        fluid
-                        segments={customerSegments}
-                        size={170}
-                        thickness={32}
-                        showPercent
-                        ariaLabel={t("chart.customerMixTitle")}
-                        center={
-                          <>
-                            <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                              {formatNumber(totalCustomers)}
-                            </span>
-                            <span className="text-muted-foreground text-xs">
-                              {t("chart.customerLabel")}
-                            </span>
-                          </>
-                        }
-                      />
-                    </div>
-                    <div className="w-full min-w-0 flex-1">
-                      <SaasDonutLegend segments={customerSegments} />
-                    </div>
+                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
+                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+                      <UserPlus className="text-primary size-4 shrink-0" aria-hidden />
+                      {t("customerStatus.new")}
+                    </dt>
+                    <dd className="text-success mt-3 text-2xl leading-tight font-bold tabular-nums">
+                      +{formatNumber(data!.customerStatus.newCustomers)}
+                    </dd>
                   </div>
-                </div>
+
+                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
+                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+                      <CalendarClock className="text-warning size-4 shrink-0" aria-hidden />
+                      {t("customerStatus.renewal")}
+                    </dt>
+                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
+                      {formatNumber(data!.customerStatus.renewalDue)}
+                    </dd>
+                  </div>
+
+                  <div className="bg-muted/50 flex flex-col justify-between rounded-xl p-3.5">
+                    <dt className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+                      <UserX className="text-destructive size-4 shrink-0" aria-hidden />
+                      {t("customerStatus.churned")}
+                    </dt>
+                    <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
+                      {formatNumber(data!.customerStatus.churned)}
+                    </dd>
+                  </div>
+                </dl>
               </SectionCard>
             </div>
+          </OverviewGroup>
 
-            {filteredProducts.length === 0 ? (
-              <EmptyState title={t("empty.title")} description={t("empty.description")} />
-            ) : (
-              <section
-                aria-label={t("list.label")}
-                className="grid grid-cols-1 gap-4 lg:grid-cols-2"
-              >
-                {filteredProducts.map((product) => (
-                  <SaasProductCard
-                    key={product.id}
-                    product={product}
-                    scaleFactor={scaleFactor}
-                    onOpen={(item) => {
-                      if (canReadDetail) router.push(PATHS.SAAS.DETAIL(item.id));
-                    }}
+          {/* Section 3: Danh sách sản phẩm SaaS */}
+          <OverviewGroup title={t("sections.productList")} icon={Layers} tier="primary">
+            <div className="space-y-4">
+              <div className="border-border bg-card flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-2xl border p-3">
+                <div className="max-w-full overflow-x-auto">
+                  <Tabs value={status} onValueChange={handleStatusChange}>
+                    <TabsList className="w-max">
+                      {STATUS_FILTERS.map((value) => (
+                        <TabsTrigger key={value} value={value} className="px-3 whitespace-nowrap">
+                          {t(`status.${value}`)}
+                        </TabsTrigger>
+                      ))}
+                    </TabsList>
+                  </Tabs>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <FilterPillSelect
+                    compact
+                    icon={Building2}
+                    label={t("groupFilter")}
+                    value={group}
+                    onChange={(value) => void setGroup(value === "all" ? null : value)}
+                    options={groupOptions}
                   />
-                ))}
-              </section>
-            )}
+                  <FilterPillSelect
+                    compact
+                    icon={Users}
+                    label={t("tierFilter")}
+                    value={tier}
+                    onChange={handleTierChange}
+                    options={CUSTOMER_TIERS.map((value) => ({
+                      value,
+                      label: t(`tier.${value}`),
+                    }))}
+                  />
+                </div>
 
-            <SectionCard title={t("customerStatus.title")} titleIcon={Users} mock>
-              <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="border-success/40 bg-success-soft/45 flex flex-col items-start rounded-xl border px-4 py-3">
-                  <dt className="text-success inline-flex items-center gap-2 text-xs font-medium">
-                    <Users className="size-4 shrink-0" aria-hidden />
-                    {t("customerStatus.active")}
-                  </dt>
-                  <dd className="text-foreground mt-2 text-2xl leading-tight font-bold tabular-nums">
-                    {formatNumber(Math.round(data!.customerStatus.active * scaleFactor))}
-                  </dd>
+                <AppSearchInput
+                  value={q}
+                  placeholder={t("searchPlaceholder")}
+                  onDebouncedValueChange={(value) => void setQ(value || null)}
+                  className="w-full sm:ml-auto sm:w-64"
+                />
+              </div>
+
+              {filteredProducts.length === 0 ? (
+                <EmptyState title={t("empty.title")} description={t("empty.description")} />
+              ) : (
+                <div aria-label={t("list.label")} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                  {filteredProducts.map((product) => (
+                    <SaasProductCard
+                      key={product.id}
+                      product={product}
+                      scaleFactor={periodScale}
+                      onOpen={(item) => {
+                        router.push(PATHS.SAAS.DETAIL(item.id));
+                      }}
+                    />
+                  ))}
                 </div>
-                <div className="border-chart-4/40 bg-chart-4/8 flex flex-col items-start rounded-xl border px-4 py-3">
-                  <dt className="text-chart-4 inline-flex items-center gap-2 text-xs font-medium">
-                    <UserPlus className="size-4 shrink-0" aria-hidden />
-                    {t("customerStatus.new")}
-                  </dt>
-                  <dd className="text-foreground mt-2 text-2xl leading-tight font-bold tabular-nums">
-                    +{formatNumber(Math.round(data!.customerStatus.newCustomers * scaleFactor))}
-                  </dd>
-                </div>
-                <div className="border-warning/40 bg-warning-soft/70 flex flex-col items-start rounded-xl border px-4 py-3">
-                  <dt className="text-warning inline-flex items-center gap-2 text-xs font-medium">
-                    <CalendarClock className="size-4 shrink-0" aria-hidden />
-                    {t("customerStatus.renewal")}
-                  </dt>
-                  <dd className="text-foreground mt-2 text-2xl leading-tight font-bold tabular-nums">
-                    {formatNumber(Math.round(data!.customerStatus.renewalDue * scaleFactor))}
-                  </dd>
-                </div>
-                <div className="border-destructive/40 bg-destructive/8 flex flex-col items-start rounded-xl border px-4 py-3">
-                  <dt className="text-destructive inline-flex items-center gap-2 text-xs font-medium">
-                    <UserX className="size-4 shrink-0" aria-hidden />
-                    {t("customerStatus.churned")}
-                  </dt>
-                  <dd className="text-foreground mt-2 text-2xl leading-tight font-bold tabular-nums">
-                    {formatNumber(Math.round(data!.customerStatus.churned * scaleFactor))}
-                  </dd>
-                </div>
-              </dl>
-            </SectionCard>
-          </div>
-        )}
-      </div>
+              )}
+            </div>
+          </OverviewGroup>
+        </div>
+      )}
     </Page>
   );
 };

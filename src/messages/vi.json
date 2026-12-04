@@ -1775,6 +1775,9 @@
       "moduleOther": "Khác",
       "selectModule": "Chọn cả nhóm",
       "clearModule": "Bỏ chọn nhóm",
+      "selectSection": "Chọn cả mục sidebar",
+      "clearSection": "Bỏ chọn mục sidebar",
+      "sidebarHint": "Nhóm theo menu sidebar: tick mục lớn để cấp cả khối, hoặc tick từng dòng quyền bên trong.",
       "matrixModule": "Phân hệ",
       "rowSelected": "{selected}/{total}",
       "actionColumns": {
@@ -1785,20 +1788,42 @@
         "Delete": "Xoá",
         "Export": "Xuất",
         "ExecutiveRead": "Điều hành",
+        "Approve": "Duyệt",
+        "Convert": "Chuyển",
+        "Close": "Đóng",
+        "Sync": "Đồng bộ",
+        "FunnelRead": "Phễu",
+        "DocumentConfirm": "Xác nhận HS",
+        "DocumentCorrect": "Sửa HS",
+        "FinanceUpdate": "Sửa tài chính",
         "all": "Tất cả"
       },
       "modules": {
         "AuditLog": "Nhật ký hệ thống",
-        "Dashboard": "Tổng quan",
+        "Dashboard": "Điều hành / Tổng quan",
+        "Hr": "Nhân sự",
         "Project": "Dự án",
         "Product": "Sản phẩm",
         "Partner": "Đối tác",
         "Industry": "Lĩnh vực",
         "CompanyExpense": "Chi phí doanh nghiệp",
+        "CompanyExpenseCategory": "Nhóm chi phí",
+        "MonthlyMetric": "Số liệu nhập theo tháng",
+        "PlannedExpense": "Dự chi",
+        "PaymentMilestone": "Lịch thu tiền",
+        "SaasSubscription": "Thuê bao SaaS",
+        "OrgUnit": "Sơ đồ tổ chức",
         "Role": "Phân quyền",
         "User": "Tài khoản",
+        "UserGroup": "Nhóm người dùng",
+        "Setting": "Cấu hình hệ thống",
         "Menu": "Menu",
-        "AiAgent": "AI Agent"
+        "AiAgent": "AI Agent",
+        "CrmLead": "Lead CRM",
+        "CrmOpportunity": "Cơ hội CRM",
+        "CrmCustomer": "Khách hàng CRM",
+        "CrmAnalytics": "Phân tích CRM",
+        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số"
       }
     },
     "status": {
@@ -1909,8 +1934,13 @@
     "tierFilter": "Khách hàng",
     "tier": {
       "all": "Tất cả",
-      "key": "Trọng điểm (≥50 KH)",
-      "growing": "Tăng trưởng (<50 KH)"
+      "key": "Trọng điểm (≥20 KH)",
+      "growing": "Tăng trưởng (<20 KH)"
+    },
+    "sections": {
+      "overview": "Tổng quan danh mục SaaS",
+      "growthAndCustomers": "Tăng trưởng doanh thu & Phân nhóm khách hàng",
+      "productList": "Danh sách sản phẩm SaaS"
     },
     "searchPlaceholder": "Tìm sản phẩm...",
     "status": {
@@ -1976,9 +2006,16 @@
     },
     "detail": {
       "pageTitle": "SaaS Detail – Chi tiết sản phẩm",
+      "backToPortfolio": "Danh mục SaaS",
       "productPicker": "Sản phẩm",
       "prev": "Sản phẩm trước",
       "next": "Sản phẩm sau",
+      "sections": {
+        "product360": "Product 360°",
+        "customer360": "Customer 360°",
+        "pnl": "P&L",
+        "cashflow": "Dòng tiền"
+      },
       "heroLabel": "Thông tin tổng quan sản phẩm",
       "versionBadge": "Phiên bản: {version}",
       "kpiFinancialLabel": "Chỉ số tài chính sản phẩm",
@@ -2011,11 +2048,20 @@
       },
       "product360": "Thông tin sản phẩm",
       "fields": {
+        "code": "Mã sản phẩm",
         "group": "Nhóm sản phẩm",
         "pricingModel": "Mô hình doanh thu",
         "currentVersion": "Phiên bản hiện tại",
         "status": "Trạng thái",
         "roadmap": "Lộ trình"
+      },
+      "roadmapCardTitle": "Phiên bản & Lộ trình phát triển",
+      "customerGroupTitle": "Phân nhóm khách hàng (chọn nhóm để lọc)",
+      "customer360ListTitle": "Hồ sơ khách hàng tiêu biểu (Customer 360°)",
+      "customerCard": {
+        "plan": "Gói cước",
+        "expiry": "Hạn thuê bao: {date}",
+        "contact": "Người liên hệ"
       },
       "customer360": "Hồ sơ khách hàng",
       "customer360Fields": {
@@ -2028,10 +2074,31 @@
       "pnlTitle": "PnL – Hiệu quả sản phẩm",
       "pnl": {
         "revenue": "Doanh thu",
+        "totalCost": "Tổng chi phí",
         "directCost": "Chi phí trực tiếp",
         "opex": "Chi phí vận hành",
         "profit": "Lợi nhuận",
         "margin": "Biên lợi nhuận"
+      },
+      "cashflow": {
+        "barTitle": "Thực thu & Thực chi thuê bao 12 tháng",
+        "actualIn": "Thực thu",
+        "actualOut": "Thực chi",
+        "upcomingRenewal": "Gia hạn sắp thu",
+        "docsTitle": "Hồ sơ pháp lý & Chứng từ PDF",
+        "viewPdf": "Xem PDF",
+        "fileCount": "{count} tệp",
+        "activeStatus": "Đang hiệu lực",
+        "confirmedStatus": "Đã nghiệm thu",
+        "reconcilingStatus": "Đang đối soát",
+        "updatedLabel": "Cập nhật",
+        "placeholderHint": "Bản tóm tắt chỉ số chứng từ. Khi kho tài liệu lưu trữ số hóa hoàn tất trên BE, bản scan PDF gốc sẽ hiển thị trực tiếp tại đây.",
+        "docs": {
+          "contract": "Hợp đồng thuê bao – {name}",
+          "addendum": "Phụ lục bảng giá & SLA – {name}",
+          "acceptance": "Biên bản nghiệm thu dịch vụ – {name}",
+          "invoice": "Hóa đơn GTGT & Chứng từ thu – {name}"
+        }
       },
       "revenueTitle": "Doanh thu theo tháng",
       "revenueSubtitle": "Cột: Doanh thu (tỷ đồng) · Đường: Biên lợi nhuận (~{margin}%)",
@@ -2085,6 +2152,11 @@
     "portfolio": {
       "title": "Danh mục dự án",
       "subtitle": "Toàn cảnh danh mục dự án: cơ cấu, tiến độ, tài chính và tình trạng từng dự án.",
+      "sections": {
+        "overview": "Tổng quan danh mục dự án",
+        "pnl": "Hiệu quả tài chính (P&L)",
+        "list": "Danh sách dự án triển khai"
+      },
       "filters": {
         "time": "Thời gian",
         "year": "Năm 2026",
@@ -2153,6 +2225,12 @@
       "prev": "Dự án trước",
       "next": "Dự án kế tiếp",
       "notFound": "Không tìm thấy dự án này.",
+      "sections": {
+        "project360": "Project 360°",
+        "customer360": "Customer 360°",
+        "pnl": "P&L",
+        "cashflow": "Dòng tiền"
+      },
       "head": {
         "client": "Khách hàng: {value}",
         "days": "{start} – {end} ({days} ngày)",
@@ -2186,8 +2264,11 @@
       },
       "p360": {
         "title": "Project 360 – {name}",
+        "cardTitle": "Hồ sơ tổng quan dự án",
         "code": "Mã dự án",
         "name": "Tên dự án",
+        "client": "Khách hàng",
+        "pm": "PM phụ trách",
         "goal": "Mục tiêu",
         "value": "Giá trị hợp đồng",
         "form": "Hình thức",
@@ -2255,6 +2336,11 @@
       },
       "cash": {
         "title": "Dòng tiền dự án",
+        "barTitle": "Thực thu & Thực chi dự án theo tháng",
+        "barAria": "Biểu đồ cột thực thu và thực chi dự án theo tháng",
+        "actualIn": "Thực thu",
+        "actualOut": "Thực chi",
+        "remainingIn": "Còn phải thu",
         "total": "Tổng giá trị",
         "states": {
           "received": "Đã nhận",
@@ -2263,7 +2349,21 @@
         }
       },
       "docs": {
-        "title": "Tài liệu dự án",
+        "title": "Hồ sơ pháp lý & Chứng từ PDF",
+        "viewPdf": "Xem PDF",
+        "fileCount": "{count} tệp",
+        "fileCountLabel": "Số lượng hồ sơ",
+        "signed": "Đã ký",
+        "confirmed": "Đã xác nhận",
+        "reconciling": "Đang đối soát",
+        "updatedLabel": "Cập nhật",
+        "placeholderHint": "Bản tóm tắt hồ sơ pháp lý dự án. Khi tệp scan PDF được đính kèm đầy đủ trên kho chứng từ BE, bản PDF gốc sẽ hiển thị trực tiếp tại đây.",
+        "items": {
+          "contract": "Hợp đồng kinh tế ({code})",
+          "addendum": "Phụ lục hợp đồng ({code})",
+          "sow": "Phạm vi công việc SoW ({code})",
+          "acceptance": "Biên bản nghiệm thu & Hóa đơn ({code})"
+        },
         "types": {
           "contract": "Hợp đồng",
           "appendix": "Phụ lục",
@@ -3081,7 +3181,6 @@
       "hiringCard": "Kế hoạch tuyển dụng",
       "flowCard": "Tuyển mới & nghỉ việc trong tháng",
       "tenureCard": "Cơ cấu thâm niên (cuối tháng)",
-      "departmentCard": "Cơ cấu phòng ban (cuối tháng)",
       "costCard": "Chi phí nhân sự theo tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
@@ -3094,12 +3193,6 @@
         "tenureUnder1": "Thâm niên dưới 1 năm",
         "tenureFrom1To2": "Thâm niên 1 – 2 năm",
         "tenureOver2": "Thâm niên từ 2 năm",
-        "deptKD": "Kinh doanh",
-        "deptSP": "Sản phẩm",
-        "deptCN": "Công nghệ",
-        "deptTK": "Triển khai",
-        "deptVH": "Vận hành",
-        "deptTC": "Tài chính",
         "plannedHires": "Số lượng dự kiến tuyển",
         "hiringNotes": "Ghi chú kế hoạch tuyển",
         "baseSalary": "Lương cơ bản",

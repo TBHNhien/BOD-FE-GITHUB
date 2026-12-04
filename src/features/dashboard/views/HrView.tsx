@@ -1,31 +1,26 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Award, CalendarDays, ChartPie } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Award, CalendarDays, ChartPie, Network, Users } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
-import { orgChartQueries, type OrgChartNode } from "@/features/org-chart";
+import { orgChartQueries, resolveOrgNodeLabel, type OrgChartNode } from "@/features/org-chart";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
+import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { HrDonutCard, type HrDonutRow } from "../components/hr/HrDonutCard";
 import { HrKpiStrip } from "../components/hr/HrKpiStrip";
 import { HrOrgChartCard } from "../components/hr/HrOrgChartCard";
 import {
-  OVERVIEW_UI_PERIOD_VALUES,
+  MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import { hrQueries } from "../queries/hr.queries";
 import type { HrDepartment, HrKpi } from "../types/hr.type";
-import {
-  clampMonth,
-  getBusinessTodayParts,
-  shiftMonth,
-  shiftQuarter,
-} from "../utils/dashboard-period.utils";
+import { clampMonth, getBusinessTodayParts } from "../utils/dashboard-period.utils";
 import { resolveHrPersonnelCost } from "../utils/hr-cost.utils";
 import { deriveExecutiveFinance } from "../utils/profitability.utils";
 
@@ -165,6 +160,14 @@ const buildDivisionRows = (
   };
 };
 
+/** Các phòng dưới từng lãnh đạo của Ban điều hành (lãnh đạo không có phòng con thì tự là một phòng). */
+const orgDepartmentNodes = (roots: readonly OrgChartNode[]): OrgChartNode[] => {
+  const bod = roots.find((node) => node.level === 0) ?? roots[0];
+  return (bod?.children ?? []).flatMap((exec) =>
+    exec.children.length > 0 ? exec.children : [exec],
+  );
+};
+
 const buildLevelRows = (
   baseHeadcount: number,
   labels: Record<"lead" | "senior" | "middle" | "junior" | "fresher", string>,
@@ -192,12 +195,14 @@ const buildLevelRows = (
  */
 export const HrView = () => {
   const t = useTranslations("overview.hr");
-  const tFilters = useTranslations("overview.executive.filters");
-  const tPeriod = useTranslations("dashboard");
   const tTenure = useTranslations("overview.hr.tenures");
+  const locale = useLocale();
   const { can } = usePermissions();
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
-    useDashboardSearchParams({ allowedPeriods: OVERVIEW_UI_PERIOD_VALUES });
+    useDashboardSearchParams({
+      allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
+      defaultPeriod: "year",
+    });
 
   const query = useQuery(hrQueries.detail(filterParams));
   const data = query.data;
@@ -330,42 +335,36 @@ export const HrView = () => {
   const hasRealOrgTree = Boolean(orgTreeQuery.data?.length);
   const orgRoots = hasRealOrgTree ? orgTreeQuery.data : SAMPLE_ORG_ROOTS;
 
-  let compareLabel: string;
-  if (params.period === "month") {
-    const prevM = shiftMonth({ year: params.year, month: activeMonth }, -1);
-    compareLabel = tPeriod("monthLabel", { month: prevM.month, year: prevM.year });
-  } else if (params.period === "quarter") {
-    const prevQ = shiftQuarter({ year: params.year, quarter: params.quarter }, -1);
-    compareLabel = tPeriod("quarterLabel", { quarter: prevQ.quarter, year: prevQ.year });
-  } else {
-    compareLabel = tPeriod("yearLabel", { year: params.year - 1 });
-  }
+  // Cơ cấu theo phòng ban = các phòng trên Org Chart (cùng số người với sơ đồ bên dưới).
+  const orgDepartmentRows: HrDonutRow[] = hasRealOrgTree
+    ? orgDepartmentNodes(orgRoots ?? []).map((node) => ({
+        code: String(node.id),
+        label: resolveOrgNodeLabel(node, locale),
+        headcount: node.subtreeHeadcount,
+      }))
+    : [];
+  const structureRows = orgDepartmentRows.some((row) => row.headcount > 0)
+    ? { rows: orgDepartmentRows.filter((row) => row.headcount > 0), mock: false }
+    : divisionData;
 
   return (
     <Page
       titleIcon={OVERVIEW_ICONS.hr}
       title={t("title")}
       actions={
-        <div className="flex flex-wrap items-center gap-3">
-          <DashboardPeriodFilter
-            variant="pill"
-            hideLabel
-            modes={OVERVIEW_UI_PERIOD_VALUES}
-            params={params}
-            canStepNext={canStepNext}
-            onPeriodChange={setPeriod}
-            onStep={stepPeriod}
-            onSelectMonth={(year, month) => void setParams({ year, month })}
-            onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
-            onSelectYear={(year) => void setParams({ year })}
-            onGoCurrent={goToCurrent}
-          />
-          <FilterPillSelect
-            label={tFilters("compare")}
-            value="previous"
-            options={[{ value: "previous", label: compareLabel }]}
-          />
-        </div>
+        <DashboardPeriodFilter
+          variant="pill"
+          hideLabel
+          modes={MONTH_YEAR_PERIOD_VALUES}
+          params={params}
+          canStepNext={canStepNext}
+          onPeriodChange={setPeriod}
+          onStep={stepPeriod}
+          onSelectMonth={(year, month) => void setParams({ year, month })}
+          onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
+          onSelectYear={(year) => void setParams({ year })}
+          onGoCurrent={goToCurrent}
+        />
       }
     >
       {query.isLoading && <DashboardSkeleton />}
@@ -373,55 +372,59 @@ export const HrView = () => {
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       )}
       {!query.isLoading && !query.error && Boolean(data) && (
-        <div className="space-y-6">
-          {/* Section 1: Thông tin nhân sự & Chỉ số bình quân */}
-          <HrKpiStrip kpis={kpis} />
+        <div className="space-y-7">
+          <OverviewGroup title={t("sections.info")} icon={Users} tier="primary">
+            <HrKpiStrip kpis={kpis} />
+          </OverviewGroup>
 
-          {/* Section 2: Cơ cấu & Phân loại (3 biểu đồ tròn trên cùng một hàng) */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <HrDonutCard
-              titleIcon={ChartPie}
-              sortDesc
-              mock={divisionData.mock}
-              title={t("structure.title")}
-              subtitle={t("structure.subtitle")}
-              centerLabel={t("structure.center")}
-              ariaLabel={t("structure.aria")}
-              rows={divisionData.rows}
-              detail="countPercent"
-            />
-            <HrDonutCard
-              titleIcon={Award}
-              mock
-              title={t("levels.title")}
-              subtitle={t("levels.subtitle")}
-              centerLabel={t("structure.center")}
-              ariaLabel={t("levels.title")}
-              rows={levelRows}
-              palette={LEVEL_COLORS}
-              detail="countPercent"
-            />
-            <HrDonutCard
-              titleIcon={CalendarDays}
-              mock={realTenureSum <= 0}
-              title={t("tenures.title")}
-              subtitle={t("tenures.subtitle")}
-              centerLabel={t("structure.center")}
-              ariaLabel={t("tenures.aria")}
-              rows={tenureRows}
-              palette={TENURE_COLORS}
-              detail="countPercent"
-            />
-          </div>
+          <OverviewGroup title={t("sections.structure")} icon={ChartPie} tier="primary">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <HrDonutCard
+                titleIcon={ChartPie}
+                sortDesc
+                mock={structureRows.mock}
+                title={t("structure.title")}
+                subtitle={t("structure.subtitle")}
+                centerLabel={t("structure.center")}
+                ariaLabel={t("structure.aria")}
+                rows={structureRows.rows}
+                detail="countPercent"
+              />
+              <HrDonutCard
+                titleIcon={Award}
+                mock
+                title={t("levels.title")}
+                subtitle={t("levels.subtitle")}
+                centerLabel={t("structure.center")}
+                ariaLabel={t("levels.title")}
+                rows={levelRows}
+                palette={LEVEL_COLORS}
+                detail="countPercent"
+              />
+              <HrDonutCard
+                titleIcon={CalendarDays}
+                mock={realTenureSum <= 0}
+                title={t("tenures.title")}
+                subtitle={t("tenures.subtitle")}
+                centerLabel={t("structure.center")}
+                ariaLabel={t("tenures.aria")}
+                rows={tenureRows}
+                palette={TENURE_COLORS}
+                detail="countPercent"
+              />
+            </div>
+          </OverviewGroup>
 
-          {/* Section 3: Sơ đồ tổ chức (Org Chart phân theo cơ cấu có số lượng) */}
-          <HrOrgChartCard
-            roots={orgRoots}
-            mock={!hasRealOrgTree}
-            isLoading={canReadOrg && orgTreeQuery.isPending}
-            error={canReadOrg ? orgTreeQuery.error : undefined}
-            onRetry={() => void orgTreeQuery.refetch()}
-          />
+          <OverviewGroup title={t("sections.orgChart")} icon={Network} tier="primary">
+            <HrOrgChartCard
+              roots={orgRoots}
+              title={t("orgChart.cardTitle")}
+              mock={!hasRealOrgTree}
+              isLoading={canReadOrg && orgTreeQuery.isPending}
+              error={canReadOrg ? orgTreeQuery.error : undefined}
+              onRetry={() => void orgTreeQuery.refetch()}
+            />
+          </OverviewGroup>
         </div>
       )}
     </Page>

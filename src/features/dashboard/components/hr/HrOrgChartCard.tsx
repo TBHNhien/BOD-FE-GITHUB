@@ -29,6 +29,7 @@ interface HrOrgChartCardProps {
   error?: unknown;
   onRetry?: () => void;
   mock?: boolean;
+  title?: string;
   className?: string;
 }
 
@@ -73,6 +74,7 @@ export const HrOrgChartCard = ({
   error,
   onRetry,
   mock = false,
+  title,
   className,
 }: HrOrgChartCardProps) => {
   const t = useTranslations("overview.hr");
@@ -171,7 +173,7 @@ export const HrOrgChartCard = ({
     <SectionCard
       mock={mock}
       titleIcon={Network}
-      title={t("orgChart.title")}
+      title={title ?? t("orgChart.title")}
       headerRight={zoomControls}
       className={className}
     >

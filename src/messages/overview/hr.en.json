@@ -86,6 +86,7 @@
   },
   "orgChart": {
     "title": "Organization chart",
+    "cardTitle": "Organization chart",
     "empty": "No organization chart data yet",
     "zoom": {
       "in": "Zoom in",

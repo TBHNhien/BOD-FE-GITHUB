@@ -1,9 +1,9 @@
 "use client";
 
 import { useQueries } from "@tanstack/react-query";
-import { FolderKanban, Layers, MapPin } from "lucide-react";
+import { FolderKanban, Layers, MapPin, PieChart, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { DashboardSkeleton, ErrorState, FilterPillSelect, Page } from "@/shared/components";
+import { DashboardSkeleton, ErrorState, OverviewGroup, Page } from "@/shared/components";
 import { OVERVIEW_ICONS } from "@/shared/config/overview-icons";
 import { DashboardPeriodFilter } from "../components/DashboardPeriodFilter";
 import { StructureDonutCard } from "../components/executive/StructureDonutCard";
@@ -11,21 +11,17 @@ import {
   BusinessCustomerBarCard,
   type CustomerPillarItem,
 } from "../components/general/BusinessCustomerBarCard";
-import { useDashboardSearchParams } from "../hooks/useDashboardSearchParams";
+import {
+  MONTH_YEAR_PERIOD_VALUES,
+  useDashboardSearchParams,
+} from "../hooks/useDashboardSearchParams";
 import { dashboardQueries } from "../queries/dashboard.queries";
 import { generalQueries } from "../queries/general.queries";
 import type { ProjectPortfolioItem, SaasProductItem } from "../types/dashboard.type";
 import type { RevenueStructureItem } from "../types/executive.type";
 import type { SaasTopProductEntry } from "../types/general.type";
-import {
-  clampMonth,
-  getBusinessTodayParts,
-  shiftMonth,
-  type DashboardUiPeriod,
-} from "../utils/dashboard-period.utils";
 
 const BILLION = 1_000_000_000;
-const BUSINESS_PERIOD_MODES: readonly DashboardUiPeriod[] = ["month", "year"];
 
 const DONUT_PALETTE = [
   "var(--chart-1)",
@@ -138,11 +134,9 @@ const buildSaasItems = (
  */
 export const GeneralView = () => {
   const t = useTranslations("overview.general");
-  const tFilters = useTranslations("overview.executive.filters");
-  const tPeriod = useTranslations("dashboard");
   const { params, setParams, setPeriod, filterParams, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams({
-      allowedPeriods: BUSINESS_PERIOD_MODES,
+      allowedPeriods: MONTH_YEAR_PERIOD_VALUES,
       defaultPeriod: "year",
     });
 
@@ -165,15 +159,6 @@ export const GeneralView = () => {
     void portfolioQuery.refetch();
     void mockQuery.refetch();
   };
-
-  const activeMonth = clampMonth(params.month ?? getBusinessTodayParts().month);
-  const compareLabel =
-    params.period === "month"
-      ? (() => {
-          const prev = shiftMonth({ year: params.year, month: activeMonth }, -1);
-          return tPeriod("monthLabel", { month: prev.month, year: prev.year });
-        })()
-      : tPeriod("yearLabel", { year: params.year - 1 });
 
   const scale = params.period === "month" ? 1 / 12 : 1;
   const hasData = Boolean(overview) && Boolean(portfolio) && Boolean(mock);
@@ -231,62 +216,61 @@ export const GeneralView = () => {
       titleIcon={OVERVIEW_ICONS.general}
       title={t("title")}
       actions={
-        <div className="flex flex-wrap items-center gap-3">
-          <DashboardPeriodFilter
-            variant="pill"
-            hideLabel
-            modes={BUSINESS_PERIOD_MODES}
-            params={params}
-            canStepNext={canStepNext}
-            onPeriodChange={setPeriod}
-            onStep={stepPeriod}
-            onSelectMonth={(year, month) => void setParams({ year, month })}
-            onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
-            onSelectYear={(year) => void setParams({ year })}
-            onGoCurrent={goToCurrent}
-          />
-          <FilterPillSelect
-            label={tFilters("compare")}
-            value="previous"
-            options={[{ value: "previous", label: compareLabel }]}
-          />
-        </div>
+        <DashboardPeriodFilter
+          variant="pill"
+          hideLabel
+          modes={MONTH_YEAR_PERIOD_VALUES}
+          params={params}
+          canStepNext={canStepNext}
+          onPeriodChange={setPeriod}
+          onStep={stepPeriod}
+          onSelectMonth={(year, month) => void setParams({ year, month })}
+          onSelectQuarter={(year, quarter) => void setParams({ year, quarter })}
+          onSelectYear={(year) => void setParams({ year })}
+          onGoCurrent={goToCurrent}
+        />
       }
     >
       {isLoading && <DashboardSkeleton />}
       {!isLoading && Boolean(error) && <ErrorState error={error} onRetry={refetchAll} />}
       {!isLoading && !error && hasData && (
-        <div className="space-y-6">
-          {/* Section 1: Doanh thu chi tiết 3 mảng (3 Biểu đồ tròn + Giải thích bên cạnh) */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <StructureDonutCard
-              titleIcon={FolderKanban}
-              title={t("pillars.projectTitle")}
-              centerLabel={t("pillars.centerRevenue")}
-              items={projectDonut.items}
-              colors={DONUT_PALETTE}
-              mock={projectDonut.mock}
-            />
-            <StructureDonutCard
-              titleIcon={Layers}
-              title={t("pillars.saasTitle")}
-              centerLabel={t("pillars.centerRevenue")}
-              items={saasDonut.items}
-              colors={DONUT_PALETTE}
-              mock={saasDonut.mock}
-            />
-            <StructureDonutCard
-              titleIcon={MapPin}
-              title={t("pillars.dxProvinceTitle")}
-              centerLabel={t("pillars.centerRevenue")}
-              items={provinceDonutItems}
-              colors={DONUT_PALETTE}
-              mock
-            />
-          </div>
+        <div className="space-y-7">
+          <OverviewGroup title={t("sections.revenueByPillar")} icon={PieChart} tier="primary">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <StructureDonutCard
+                titleIcon={FolderKanban}
+                title={t("pillars.projectTitle")}
+                centerLabel={t("pillars.centerRevenue")}
+                items={projectDonut.items}
+                colors={DONUT_PALETTE}
+                mock={projectDonut.mock}
+              />
+              <StructureDonutCard
+                titleIcon={Layers}
+                title={t("pillars.saasTitle")}
+                centerLabel={t("pillars.centerRevenue")}
+                items={saasDonut.items}
+                colors={DONUT_PALETTE}
+                mock={saasDonut.mock}
+              />
+              <StructureDonutCard
+                titleIcon={MapPin}
+                title={t("pillars.dxProvinceTitle")}
+                centerLabel={t("pillars.centerRevenue")}
+                items={provinceDonutItems}
+                colors={DONUT_PALETTE}
+                mock
+              />
+            </div>
+          </OverviewGroup>
 
-          {/* Section 2: Phân bổ Khách hàng theo 3 mảng chính (1 Biểu đồ cột) */}
-          <BusinessCustomerBarCard items={customerPillars} mock />
+          <OverviewGroup
+            title={t("sections.customerDistribution")}
+            icon={UsersRound}
+            tier="primary"
+          >
+            <BusinessCustomerBarCard items={customerPillars} mock />
+          </OverviewGroup>
         </div>
       )}
     </Page>
