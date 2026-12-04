@@ -133,7 +133,7 @@ export const ExpenseYearGrid = ({
               maxLength={2000}
               placeholder={t("placeholders.notes")}
               onChange={(event) => onChangeCell(notesCell!.key, { notes: event.target.value })}
-              className="border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring w-full rounded-lg border px-2.5 py-1.5 text-xs outline-none focus-visible:ring-2"
+              className="border-border bg-background text-foreground placeholder:text-muted-foreground/55 focus-visible:ring-ring w-full rounded-lg border px-2.5 py-1.5 text-xs outline-none focus-visible:ring-2"
             />
             {notesInvalid && (
               <p className="text-destructive text-xs font-medium">{t("otherNotesRequired")}</p>

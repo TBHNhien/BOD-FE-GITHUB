@@ -181,8 +181,6 @@ export const ApiRouters = {
     // Ba danh sách: path BFF = path BE 1:1.
     PLANNED_EXPENSES: "/api/planned-expenses",
     PLANNED_EXPENSE_DETAIL: (id: string | number) => `/api/planned-expenses/${id}`,
-    PLANNED_EXPENSE_APPROVE: (id: string | number) => `/api/planned-expenses/${id}/approve`,
-    PLANNED_EXPENSE_REJECT: (id: string | number) => `/api/planned-expenses/${id}/reject`,
     PAYMENT_MILESTONES: "/api/payment-milestones",
     PAYMENT_MILESTONE_DETAIL: (id: string | number) => `/api/payment-milestones/${id}`,
     SUBSCRIPTIONS: "/api/saas-subscriptions",

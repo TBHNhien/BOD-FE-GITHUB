@@ -115,7 +115,7 @@ export const NumericInput = ({
         className={cn("tabular-nums", Boolean(unit) && "pr-14", className)}
       />
       {Boolean(unit) && (
-        <span className="text-muted-foreground pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium">
+        <span className="text-muted-foreground in-[form]:peer-placeholder-shown:text-muted-foreground/45 pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium">
           {unit}
         </span>
       )}

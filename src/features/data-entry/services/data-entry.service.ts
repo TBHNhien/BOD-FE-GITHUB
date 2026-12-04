@@ -72,12 +72,6 @@ export const updatePlannedExpense = (id: number, payload: PlannedExpenseUpsertPa
 export const deletePlannedExpense = (id: number) =>
   callApi<null>(ApiRouters.DATA_ENTRY.PLANNED_EXPENSE_DETAIL(id), undefined, "delete");
 
-export const approvePlannedExpense = (id: number) =>
-  callApi<PlannedExpenseRecord>(ApiRouters.DATA_ENTRY.PLANNED_EXPENSE_APPROVE(id), {}, "post");
-
-export const rejectPlannedExpense = (id: number) =>
-  callApi<PlannedExpenseRecord>(ApiRouters.DATA_ENTRY.PLANNED_EXPENSE_REJECT(id), {}, "post");
-
 /* ── 4. Thu tiền ── */
 
 export const getPaymentMilestones = (

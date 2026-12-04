@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type Ref } from "react";
+import { useRef, useState, type FocusEvent, type Ref } from "react";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { CalendarDays, X } from "lucide-react";
@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { enUS, vi } from "react-day-picker/locale";
 import { Calendar } from "@/shared/ui/calendar";
 import { Input } from "@/shared/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { cn } from "@/shared/utils/cn";
 import {
   DISPLAY_DATE_FORMAT,
@@ -62,9 +62,9 @@ const isWithin = (value: string, minDate?: string, maxDate?: string): boolean =>
   (!minDate || value >= minDate) && (!maxDate || value <= maxDate);
 
 /**
- * Ô ngày định dạng `dd/mm/yyyy` không phụ thuộc ngôn ngữ trình duyệt: gõ tay (tự chèn `/`)
- * hoặc chọn trên lịch (tháng/năm dạng dropdown, nút Hôm nay/Xoá). Giá trị trao đổi `YYYY-MM-DD`,
- * xử lý ngày thuần nên không lệch ngày do múi giờ.
+ * Ô ngày định dạng `dd/mm/yyyy` không phụ thuộc ngôn ngữ trình duyệt: bấm vào ô là mở lịch
+ * (tháng/năm dạng dropdown, nút Hôm nay/Xoá), vẫn gõ tay được (tự chèn `/`). Giá trị trao đổi
+ * `YYYY-MM-DD`, xử lý ngày thuần nên không lệch ngày do múi giờ.
  */
 export const DateInput = ({
   value,
@@ -86,6 +86,10 @@ export const DateInput = ({
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [draftInvalid, setDraftInvalid] = useState(false);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  // Safari không chuyển focus khi bấm nút → đánh dấu đang bấm trong lịch để blur không đóng nhầm.
+  const pointerInCalendar = useRef(false);
 
   const text = draft ?? toDisplay(value);
   const selected = toDate(value);
@@ -124,101 +128,132 @@ export const DateInput = ({
   };
 
   return (
-    <div className={cn("relative", className)}>
-      <Input
-        id={id}
-        name={name}
-        ref={inputRef}
-        type="text"
-        inputMode="numeric"
-        autoComplete="off"
-        placeholder={placeholder ?? t("datePlaceholder")}
-        value={text}
-        disabled={disabled}
-        aria-invalid={Boolean(invalid || draftInvalid)}
-        onChange={(event) => handleTyping(event.target.value)}
-        onBlur={() => {
-          setDraft(null);
-          setDraftInvalid(false);
-          onBlur?.();
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverAnchor asChild>
+        <div ref={fieldRef} className={cn("relative", className)}>
+          <Input
+            id={id}
+            name={name}
+            ref={inputRef}
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder={placeholder ?? t("datePlaceholder")}
+            value={text}
+            disabled={disabled}
+            aria-invalid={Boolean(invalid || draftInvalid)}
+            onChange={(event) => handleTyping(event.target.value)}
+            onClick={() => !disabled && setOpen(true)}
+            onFocus={() => !disabled && setOpen(true)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" || event.key === "Tab") setOpen(false);
+              if (event.key === "ArrowDown" && !disabled) setOpen(true);
+            }}
+            onBlur={(event: FocusEvent<HTMLInputElement>) => {
+              setDraft(null);
+              setDraftInvalid(false);
+              // Đi sang lịch (bấm ngày, đổi tháng) thì giữ mở; rời hẳn ô thì đóng.
+              const toCalendar =
+                pointerInCalendar.current ||
+                Boolean(contentRef.current?.contains(event.relatedTarget as Node | null));
+              if (!toCalendar) setOpen(false);
+              onBlur?.();
+            }}
+            className={cn("bg-background h-9 cursor-pointer pr-16 tabular-nums", inputClassName)}
+          />
+          <div className="absolute inset-y-0 right-1 flex items-center gap-0.5">
+            {Boolean(value) && !disabled && (
+              <AppButton
+                type="button"
+                size="icon-xs"
+                variant="ghost"
+                aria-label={t("clearDate")}
+                onClick={() => choose("")}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <X className="size-3.5" />
+              </AppButton>
+            )}
+            <PopoverTrigger asChild disabled={disabled}>
+              <AppButton
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                aria-label={t("pickDate")}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <CalendarDays className="size-4" />
+              </AppButton>
+            </PopoverTrigger>
+          </div>
+        </div>
+      </PopoverAnchor>
+      <PopoverContent
+        ref={contentRef}
+        align="start"
+        sideOffset={6}
+        collisionPadding={16}
+        className="w-auto rounded-2xl p-2"
+        // Giữ con trỏ trong ô để vẫn gõ tay được khi lịch đang mở.
+        onOpenAutoFocus={(event) => event.preventDefault()}
+        onPointerDownCapture={() => {
+          pointerInCalendar.current = true;
         }}
-        className={cn("bg-background h-9 pr-16 tabular-nums", inputClassName)}
-      />
-      <div className="absolute inset-y-0 right-1 flex items-center gap-0.5">
-        {Boolean(value) && !disabled && (
+        onPointerUpCapture={() => {
+          pointerInCalendar.current = false;
+        }}
+        // Bấm lại vào chính ô ngày không tính là bấm ra ngoài.
+        onInteractOutside={(event) => {
+          if (fieldRef.current?.contains(event.target as Node)) event.preventDefault();
+        }}
+      >
+        <Calendar
+          mode="single"
+          locale={locale === "vi" ? vi : enUS}
+          captionLayout="dropdown"
+          startMonth={new Date(thisYear - YEARS_BACK, 0)}
+          endMonth={new Date(thisYear + YEARS_AHEAD, 11)}
+          defaultMonth={selected ?? toDate(minDate) ?? toDate(today)}
+          selected={selected}
+          disabled={disabledDays}
+          formatters={{
+            formatMonthDropdown: (date) =>
+              locale === "vi"
+                ? `Tháng ${date.getMonth() + 1}`
+                : date.toLocaleString("en", { month: "short" }),
+          }}
+          onSelect={(date) => {
+            choose(date ? dayjs(date).format(URL_DATE_FORMAT) : "");
+            setOpen(false);
+          }}
+        />
+        <div className="border-border/70 flex items-center justify-between gap-2 border-t px-1 pt-2">
           <AppButton
             type="button"
-            size="icon-xs"
-            variant="ghost"
-            aria-label={t("clearDate")}
-            onClick={() => choose("")}
-            className="text-muted-foreground hover:text-foreground"
+            size="sm"
+            variant="outline"
+            disabled={!isWithin(today, minDate, maxDate)}
+            onClick={() => {
+              choose(today);
+              setOpen(false);
+            }}
           >
-            <X className="size-3.5" />
+            {t("today")}
           </AppButton>
-        )}
-        <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger asChild disabled={disabled}>
-            <AppButton
-              type="button"
-              size="icon-sm"
-              variant="ghost"
-              aria-label={t("pickDate")}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <CalendarDays className="size-4" />
-            </AppButton>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-auto rounded-2xl p-2">
-            <Calendar
-              mode="single"
-              locale={locale === "vi" ? vi : enUS}
-              captionLayout="dropdown"
-              startMonth={new Date(thisYear - YEARS_BACK, 0)}
-              endMonth={new Date(thisYear + YEARS_AHEAD, 11)}
-              defaultMonth={selected ?? toDate(minDate) ?? toDate(today)}
-              selected={selected}
-              disabled={disabledDays}
-              formatters={{
-                formatMonthDropdown: (date) =>
-                  locale === "vi"
-                    ? `Tháng ${date.getMonth() + 1}`
-                    : date.toLocaleString("en", { month: "short" }),
-              }}
-              onSelect={(date) => {
-                choose(date ? dayjs(date).format(URL_DATE_FORMAT) : "");
-                setOpen(false);
-              }}
-            />
-            <div className="border-border/70 flex items-center justify-between gap-2 border-t px-1 pt-2">
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={!isWithin(today, minDate, maxDate)}
-                onClick={() => {
-                  choose(today);
-                  setOpen(false);
-                }}
-              >
-                {t("today")}
-              </AppButton>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={!value}
-                onClick={() => {
-                  choose("");
-                  setOpen(false);
-                }}
-              >
-                {t("clearDate")}
-              </AppButton>
-            </div>
-          </PopoverContent>
-        </Popover>
-      </div>
-    </div>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={!value}
+            onClick={() => {
+              choose("");
+              setOpen(false);
+            }}
+          >
+            {t("clearDate")}
+          </AppButton>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 };

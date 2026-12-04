@@ -542,14 +542,6 @@ export const backendPlannedExpenses = {
       body,
       toPlannedExpenseRecord,
     ),
-  decide: (request: Request, id: string, decision: "approve" | "reject") =>
-    writeResponse(
-      request,
-      `${BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSE(id)}/${decision}`,
-      "POST",
-      {},
-      toPlannedExpenseRecord,
-    ),
   remove: (request: Request, id: string) =>
     deleteResponse(request, BackendApiPaths.DATA_ENTRY.PLANNED_EXPENSE(id)),
 };
