@@ -36,7 +36,7 @@ export const SaasKpiCard = ({
   deltaValue = 0,
   invertDelta = false,
   compact = false,
-  mock = true,
+  mock = false,
   featured = false,
 }: SaasKpiCardProps) => {
   const isGood = invertDelta ? deltaValue <= 0 : deltaValue >= 0;

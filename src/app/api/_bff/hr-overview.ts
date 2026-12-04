@@ -1,4 +1,4 @@
-﻿import type { HrDashboardData } from "@/features/dashboard";
+import type { HrDashboardData } from "@/features/dashboard";
 
 type HrKpi = HrDashboardData["kpis"][number];
 type HrDepartment = HrDashboardData["departments"][number];

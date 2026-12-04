@@ -53,8 +53,7 @@ const toShareItems = (
 const buildProjectItems = (
   projects: readonly ProjectPortfolioItem[],
   otherLabel: string,
-  scale: number,
-): { items: RevenueStructureItem[]; mock: boolean } => {
+): RevenueStructureItem[] => {
   const positive = [...projects]
     .filter((p) => p.contractRevenue > 0)
     .sort((a, b) => b.contractRevenue - a.contractRevenue);
@@ -70,18 +69,10 @@ const buildProjectItems = (
     if (restVnd > 0) {
       rows.push({ key: "other-projects", label: otherLabel, valueBillion: restVnd / BILLION });
     }
-    return { items: toShareItems(rows), mock: false };
+    return toShareItems(rows);
   }
-
-  return {
-    mock: true,
-    items: toShareItems([
-      { key: "new-crm", label: "New CRM Enterprise", valueBillion: 5.4 * scale },
-      { key: "project-360", label: "Project 360", valueBillion: 4.2 * scale },
-      { key: "customer-360", label: "Customer 360", valueBillion: 3.6 * scale },
-      { key: "erp-agri", label: "ERP Nông nghiệp số", valueBillion: 2.9 * scale },
-    ]),
-  };
+  // BE trả danh mục dự án nhưng chưa có doanh thu → thẻ rỗng, không bù số mẫu.
+  return [];
 };
 
 const buildSaasItems = (
@@ -89,7 +80,7 @@ const buildSaasItems = (
   entryProducts: readonly SaasTopProductEntry[],
   otherLabel: string,
   scale: number,
-): { items: RevenueStructureItem[]; mock: boolean } => {
+): RevenueStructureItem[] => {
   const bePositive = [...beProducts].filter((p) => p.arr > 0).sort((a, b) => b.arr - a.arr);
   if (bePositive.length > 0) {
     const top = bePositive.slice(0, 4);
@@ -106,31 +97,17 @@ const buildSaasItems = (
         valueBillion: (restVnd * scale) / BILLION,
       });
     }
-    return { items: toShareItems(rows), mock: false };
+    return toShareItems(rows);
   }
 
-  if (entryProducts.length > 0) {
-    return {
-      mock: false,
-      items: toShareItems(
-        entryProducts.slice(0, 5).map((p) => ({
-          key: p.id,
-          label: p.name,
-          valueBillion: (p.arrVnd * scale) / BILLION,
-        })),
-      ),
-    };
-  }
-
-  return {
-    mock: true,
-    items: toShareItems([
-      { key: "mebi-crm", label: "Mebi CRM", valueBillion: 4.8 * scale },
-      { key: "mebi-cdp", label: "Mebi CDP", valueBillion: 3.9 * scale },
-      { key: "mebi-call", label: "Mebi CallCenter", valueBillion: 2.8 * scale },
-      { key: "mebi-hrm", label: "Mebi HRM", valueBillion: 2.1 * scale },
-    ]),
-  };
+  // Không có ARR từ BE → dùng thuê bao đã nhập; cả hai rỗng → thẻ rỗng, không bù số mẫu.
+  return toShareItems(
+    entryProducts.slice(0, 5).map((p) => ({
+      key: p.id,
+      label: p.name,
+      valueBillion: (p.arrVnd * scale) / BILLION,
+    })),
+  );
 };
 
 /**
@@ -193,18 +170,18 @@ export const GeneralView = () => {
   const scale = params.period === "month" ? 1 / 12 : 1;
   const hasData = Boolean(overview) && Boolean(portfolio) && Boolean(mock);
 
-  const projectDonut = hasData
-    ? buildProjectItems(portfolio!.projects, t("pillars.otherProjects"), scale)
-    : { items: [], mock: true };
+  const projectItems = hasData
+    ? buildProjectItems(portfolio!.projects, t("pillars.otherProjects"))
+    : [];
 
-  const saasDonut = hasData
+  const saasItems = hasData
     ? buildSaasItems(
         portfolio!.saasProducts,
         mock!.saasPillar.portfolio.topProducts,
         t("pillars.otherProducts"),
         scale,
       )
-    : { items: [], mock: true };
+    : [];
 
   const provinceDonut = (() => {
     if (!canReadDx) {
@@ -240,18 +217,19 @@ export const GeneralView = () => {
     {
       key: "project",
       label: t("pillars.projectShort"),
-      count: realProjectCount > 0 ? realProjectCount : params.period === "month" ? 14 : 28,
+      count: realProjectCount,
       color: "var(--chart-1)",
     },
     {
       key: "saas",
       label: t("pillars.saasShort"),
-      count: realSaasCustomers > 0 ? realSaasCustomers : params.period === "month" ? 162 : 186,
+      count: realSaasCustomers,
       color: "var(--chart-4)",
     },
     {
       key: "digitalTransformation",
       label: t("pillars.dxShort"),
+      // shortcut: BE chưa có số khách hàng mảng Chuyển đổi số — số mẫu, thẻ giữ viền mock tới khi BE có.
       count: params.period === "month" ? 9 : 19,
       color: "var(--chart-2)",
     },
@@ -287,17 +265,15 @@ export const GeneralView = () => {
                 titleIcon={FolderKanban}
                 title={t("pillars.projectTitle")}
                 centerLabel={t("pillars.centerRevenue")}
-                items={projectDonut.items}
+                items={projectItems}
                 colors={DONUT_PALETTE}
-                mock={projectDonut.mock}
               />
               <StructureDonutCard
                 titleIcon={Layers}
                 title={t("pillars.saasTitle")}
                 centerLabel={t("pillars.centerRevenue")}
-                items={saasDonut.items}
+                items={saasItems}
                 colors={DONUT_PALETTE}
-                mock={saasDonut.mock}
               />
               {!provinceDonut.hide && (
                 <StructureDonutCard

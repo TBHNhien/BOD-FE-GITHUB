@@ -1,3 +1,4 @@
+/** BFF = BE 1:1: GET/POST /api/saas-subscriptions. */
 import type { NextRequest } from "next/server";
 import { backendSubscriptions } from "@/app/api/_bff/data-entry-backend";
 

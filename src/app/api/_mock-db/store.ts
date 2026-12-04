@@ -1,4 +1,4 @@
-﻿import type { AiAlertRule } from "@/features/ai-usage";
+import type { AiAlertRule } from "@/features/ai-usage";
 import type { WorkflowProcess } from "@/features/approval-workflows";
 import type { BodMember } from "./org-chart-bod.type";
 import {

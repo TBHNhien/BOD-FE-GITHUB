@@ -33,79 +33,13 @@ const LEVEL_COLORS = [
   "var(--chart-5)",
 ] as const;
 
-const SAMPLE_ORG_ROOTS: readonly OrgChartNode[] = [
-  {
-    id: 1,
-    code: "BOD",
-    name: "Ban Điều hành (3)",
-    nameEn: "Executive Board (3)",
-    level: 0,
-    parentId: null,
-    headcount: 3,
-    subtreeHeadcount: 64,
-    displayOrder: 1,
-    isActive: true,
-    children: [
-      {
-        id: 2,
-        code: "PROJECT_DIV",
-        name: "Nhóm Dự án",
-        nameEn: "Project Division",
-        level: 1,
-        parentId: 1,
-        headcount: 28,
-        subtreeHeadcount: 28,
-        displayOrder: 1,
-        isActive: true,
-        children: [],
-      },
-      {
-        id: 3,
-        code: "SAAS_DIV",
-        name: "Nhóm SaaS",
-        nameEn: "SaaS Division",
-        level: 1,
-        parentId: 1,
-        headcount: 22,
-        subtreeHeadcount: 22,
-        displayOrder: 2,
-        isActive: true,
-        children: [],
-      },
-      {
-        id: 4,
-        code: "BACKOFFICE",
-        name: "Khối HCNS – Kế toán – Legal",
-        nameEn: "HR – Accounting – Legal",
-        level: 1,
-        parentId: 1,
-        headcount: 11,
-        subtreeHeadcount: 11,
-        displayOrder: 3,
-        isActive: true,
-        children: [],
-      },
-    ],
-  },
-];
-
 /** Gom phòng ban BE về 4 khối chuẩn BOD nếu khớp từ khoá; nếu tất cả đã chuẩn thì giữ nguyên. */
 const buildDivisionRows = (
   departments: readonly HrDepartment[],
   labels: { project: string; saas: string; backoffice: string; bod: string },
-): { rows: HrDonutRow[]; mock: boolean } => {
+): HrDonutRow[] => {
   const totalReal = departments.reduce((sum, d) => sum + d.headcount, 0);
-  if (totalReal <= 0) {
-    return {
-      mock: true,
-      rows: [
-        { code: "project", label: labels.project, headcount: 28 },
-        { code: "saas", label: labels.saas, headcount: 22 },
-        { code: "backoffice", label: labels.backoffice, headcount: 11 },
-        { code: "bod", label: labels.bod, headcount: 3 },
-      ],
-    };
-  }
+  if (totalReal <= 0) return [];
 
   const buckets = { project: 0, saas: 0, backoffice: 0, bod: 0 };
   let matchedAny = false;
@@ -143,21 +77,15 @@ const buildDivisionRows = (
   }
 
   if (!matchedAny) {
-    return {
-      mock: false,
-      rows: departments.map((d) => ({ code: d.code, label: d.name, headcount: d.headcount })),
-    };
+    return departments.map((d) => ({ code: d.code, label: d.name, headcount: d.headcount }));
   }
 
-  return {
-    mock: false,
-    rows: [
-      { code: "project", label: labels.project, headcount: buckets.project },
-      { code: "saas", label: labels.saas, headcount: buckets.saas },
-      { code: "backoffice", label: labels.backoffice, headcount: buckets.backoffice },
-      { code: "bod", label: labels.bod, headcount: buckets.bod },
-    ].filter((r) => r.headcount > 0),
-  };
+  return [
+    { code: "project", label: labels.project, headcount: buckets.project },
+    { code: "saas", label: labels.saas, headcount: buckets.saas },
+    { code: "backoffice", label: labels.backoffice, headcount: buckets.backoffice },
+    { code: "bod", label: labels.bod, headcount: buckets.bod },
+  ].filter((r) => r.headcount > 0);
 };
 
 /** Các phòng dưới từng lãnh đạo của Ban điều hành (lãnh đạo không có phòng con thì tự là một phòng). */
@@ -259,53 +187,36 @@ export const HrView = () => {
 
   const periodMonths = params.period === "month" ? 1 : params.period === "quarter" ? 3 : 12;
   const rawHeadcount = data?.kpis.find((k) => k.key === "headcount")?.value ?? 0;
-  const effectiveHeadcount = rawHeadcount > 0 ? rawHeadcount : 64;
 
-  // Section 1: Thông tin nhân sự (Biến động + Chỉ số bình quân)
+  // Section 1: số BE thật (kể cả 0). Thiếu mẫu số để tính bình quân → "—", không bù số mẫu.
   let kpis: HrKpi[] = [];
   if (data) {
-    const baseKpis: HrKpi[] =
-      rawHeadcount > 0
-        ? data.kpis
-        : [
-            { key: "headcount", value: 64, delta: 6.7, deltaUnit: "percent", mock: true },
-            { key: "hires", value: 6, delta: 20, deltaUnit: "percent", mock: true },
-            { key: "leavers", value: 2, delta: -33.3, deltaUnit: "percent", mock: true },
-            { key: "attritionRate", value: 3.1, delta: -1.4, deltaUnit: "points", mock: true },
-          ];
-
-    const hasRealAvgCost =
-      hrCostResolved.amountVnd !== null && hrCostResolved.amountVnd > 0 && rawHeadcount > 0;
-    const avgMonthlyCostVnd = hasRealAvgCost
-      ? Math.round(hrCostResolved.amountVnd! / rawHeadcount / periodMonths)
-      : 22_500_000;
-
-    const hasRealProductivity = rawHeadcount > 0 && effectiveRevenueVnd > 0;
-    const avgProductivityVnd = hasRealProductivity
-      ? Math.round(effectiveRevenueVnd / rawHeadcount)
-      : Math.round((42_400_000_000 * (periodMonths / 12)) / effectiveHeadcount);
-
+    const costVnd = hrCostResolved.amountVnd;
     kpis = [
-      ...baseKpis,
+      ...data.kpis,
       {
         key: "avgCost",
-        value: avgMonthlyCostVnd,
+        value:
+          costVnd !== null && costVnd > 0 && rawHeadcount > 0
+            ? Math.round(costVnd / rawHeadcount / periodMonths)
+            : null,
         delta: null,
         deltaUnit: "none",
-        mock: !hasRealAvgCost,
       },
       {
         key: "productivity",
-        value: avgProductivityVnd,
+        value:
+          rawHeadcount > 0 && effectiveRevenueVnd > 0
+            ? Math.round(effectiveRevenueVnd / rawHeadcount)
+            : null,
         delta: null,
         deltaUnit: "none",
-        mock: !hasRealProductivity,
       },
     ];
   }
 
   // Section 2: 3 Biểu đồ tròn (Cơ cấu khối · Level · Thâm niên)
-  const divisionData = buildDivisionRows(data?.departments ?? [], {
+  const divisionRows = buildDivisionRows(data?.departments ?? [], {
     project: t("divisions.project"),
     saas: t("divisions.saas"),
     backoffice: t("divisions.backoffice"),
@@ -321,31 +232,24 @@ export const HrView = () => {
     fresher: t("levels.fresher"),
   });
 
-  const realTenureSum = (data?.tenures ?? []).reduce((sum, item) => sum + item.headcount, 0);
-  const tenureRows: HrDonutRow[] =
-    realTenureSum > 0
-      ? data!.tenures.map((row) => ({ ...row, label: tTenure(row.code) }))
-      : [
-          { code: "over2", label: tTenure("over2"), headcount: 26 },
-          { code: "from1to2", label: tTenure("from1to2"), headcount: 23 },
-          { code: "under1", label: tTenure("under1"), headcount: 15 },
-        ];
+  // Thâm niên: BE hr-overview trả → dùng đúng số BE (rỗng thì thẻ hiện trống).
+  const tenureRows: HrDonutRow[] = (data?.tenures ?? []).map((row) => ({
+    ...row,
+    label: tTenure(row.code),
+  }));
 
-  // Section 3: Org Chart (ưu tiên cây BE thật; nếu rỗng dùng cây mẫu 4 khối kèm data-mock)
-  const hasRealOrgTree = Boolean(orgTreeQuery.data?.length);
-  const orgRoots = hasRealOrgTree ? orgTreeQuery.data : SAMPLE_ORG_ROOTS;
+  // Section 3: Org Chart thật; chưa có đơn vị nào thì thẻ hiện "chưa có dữ liệu".
+  const orgRoots = orgTreeQuery.data ?? [];
 
-  // Cơ cấu theo phòng ban = các phòng trên Org Chart (cùng số người với sơ đồ bên dưới).
-  const orgDepartmentRows: HrDonutRow[] = hasRealOrgTree
-    ? orgDepartmentNodes(orgRoots ?? []).map((node) => ({
-        code: String(node.id),
-        label: resolveOrgNodeLabel(node, locale),
-        headcount: node.subtreeHeadcount,
-      }))
-    : [];
-  const structureRows = orgDepartmentRows.some((row) => row.headcount > 0)
-    ? { rows: orgDepartmentRows.filter((row) => row.headcount > 0), mock: false }
-    : divisionData;
+  // Cơ cấu theo phòng ban = các phòng trên Org Chart; không có thì theo phòng ban HRM.
+  const orgDepartmentRows: HrDonutRow[] = orgDepartmentNodes(orgRoots)
+    .map((node) => ({
+      code: String(node.id),
+      label: resolveOrgNodeLabel(node, locale),
+      headcount: node.subtreeHeadcount,
+    }))
+    .filter((row) => row.headcount > 0);
+  const structureRows = orgDepartmentRows.length > 0 ? orgDepartmentRows : divisionRows;
 
   return (
     <Page
@@ -382,12 +286,11 @@ export const HrView = () => {
               <HrDonutCard
                 titleIcon={ChartPie}
                 sortDesc
-                mock={structureRows.mock}
                 title={t("structure.title")}
                 subtitle={t("structure.subtitle")}
                 centerLabel={t("structure.center")}
                 ariaLabel={t("structure.aria")}
-                rows={structureRows.rows}
+                rows={structureRows}
                 detail="countPercent"
               />
               <HrDonutCard
@@ -403,7 +306,6 @@ export const HrView = () => {
               />
               <HrDonutCard
                 titleIcon={CalendarDays}
-                mock={realTenureSum <= 0}
                 title={t("tenures.title")}
                 subtitle={t("tenures.subtitle")}
                 centerLabel={t("structure.center")}
@@ -419,7 +321,6 @@ export const HrView = () => {
             <HrOrgChartCard
               roots={orgRoots}
               title={t("orgChart.cardTitle")}
-              mock={!hasRealOrgTree}
               isLoading={canReadOrg && orgTreeQuery.isPending}
               error={canReadOrg ? orgTreeQuery.error : undefined}
               onRetry={() => void orgTreeQuery.refetch()}

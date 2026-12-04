@@ -56,36 +56,6 @@ const COST_7_COLORS = [
   "var(--muted-foreground)",
 ] as const;
 
-const SAMPLE_OBLIGATIONS_12M: readonly MonthlyAccountingObligation[] = [
-  { label: "T1", salary: 1.32, operations: 0.34, tax: 0.28, insurance: 0.26, other: 0.14 },
-  { label: "T2", salary: 1.34, operations: 0.31, tax: 0.25, insurance: 0.26, other: 0.12 },
-  { label: "T3", salary: 1.38, operations: 0.36, tax: 0.39, insurance: 0.27, other: 0.16 },
-  { label: "T4", salary: 1.4, operations: 0.35, tax: 0.3, insurance: 0.27, other: 0.15 },
-  { label: "T5", salary: 1.42, operations: 0.37, tax: 0.31, insurance: 0.28, other: 0.14 },
-  { label: "T6", salary: 1.45, operations: 0.39, tax: 0.44, insurance: 0.28, other: 0.18 },
-  { label: "T7", salary: 1.46, operations: 0.36, tax: 0.32, insurance: 0.29, other: 0.15 },
-  { label: "T8", salary: 1.48, operations: 0.38, tax: 0.33, insurance: 0.29, other: 0.16 },
-  { label: "T9", salary: 1.5, operations: 0.41, tax: 0.46, insurance: 0.3, other: 0.19 },
-  { label: "T10", salary: 1.52, operations: 0.39, tax: 0.35, insurance: 0.3, other: 0.15 },
-  { label: "T11", salary: 1.54, operations: 0.4, tax: 0.36, insurance: 0.31, other: 0.17 },
-  { label: "T12", salary: 1.62, operations: 0.44, tax: 0.52, insurance: 0.31, other: 0.22 },
-];
-
-const SAMPLE_CASHFLOW_12M: readonly MonthlyCashflowPoint[] = [
-  { label: "T1", cashInBillion: 2.8, cashOutBillion: 2.34 },
-  { label: "T2", cashInBillion: 2.5, cashOutBillion: 2.28 },
-  { label: "T3", cashInBillion: 3.4, cashOutBillion: 2.56 },
-  { label: "T4", cashInBillion: 3.1, cashOutBillion: 2.47 },
-  { label: "T5", cashInBillion: 3.3, cashOutBillion: 2.52 },
-  { label: "T6", cashInBillion: 3.9, cashOutBillion: 2.74 },
-  { label: "T7", cashInBillion: 3.2, cashOutBillion: 2.58 },
-  { label: "T8", cashInBillion: 3.5, cashOutBillion: 2.64 },
-  { label: "T9", cashInBillion: 4.1, cashOutBillion: 2.86 },
-  { label: "T10", cashInBillion: 3.7, cashOutBillion: 2.71 },
-  { label: "T11", cashInBillion: 4.0, cashOutBillion: 2.78 },
-  { label: "T12", cashInBillion: 4.8, cashOutBillion: 3.11 },
-];
-
 const buildObligationsFromRecords = (
   records: readonly CompanyExpenseRecord[],
 ): { months: MonthlyAccountingObligation[]; hasReal: boolean } => {
@@ -189,15 +159,12 @@ export const DashboardView = () => {
     void extraQuery.refetch();
   };
 
-  const periodScale = params.period === "month" ? 1 / 12 : 1;
-
   // ── Section 1: 3 Biểu đồ tròn Tài chính ──
   let pnlFigures: PnlOverviewFigures | null = null;
   let revenueItems: RevenueStructureItem[] = [];
-  let revenueMock = true;
+  let revenueMock = false;
   let costItems: RevenueStructureItem[] = [];
   let costColors: readonly string[] = COST_7_COLORS;
-  let costMock = true;
 
   if (overview && extra) {
     const effectiveFinance = deriveExecutiveFinance(
@@ -215,37 +182,21 @@ export const DashboardView = () => {
     const realCostBillion = effectiveFinance.costVnd / BILLION;
     const hasRealPnl = realRevBillion > 0 || realCostBillion > 0;
 
-    if (hasRealPnl) {
-      const ebt = profitability.profitBeforeTaxBillion ?? realRevBillion - realCostBillion;
-      const tax = profitability.taxAmountBillion ?? Math.max(0, ebt * 0.2);
-      const eat = profitability.profitAfterTaxBillion ?? ebt - tax;
-      const netMargin = realRevBillion > 0 ? (eat / realRevBillion) * 100 : 0;
-      pnlFigures = {
-        revenueBillion: realRevBillion,
-        totalCostBillion: realCostBillion,
-        profitBeforeTaxBillion: ebt,
-        profitAfterTaxBillion: eat,
-        taxBillion: Math.max(0, tax),
-        netMarginPercent: netMargin,
-        mock: profitability.dataStatus !== "actual",
-      };
-    } else {
-      // shortcut: BE/Nhập liệu chưa có phát sinh P&L kỳ này — hiển thị số mẫu chuẩn tỷ lệ kèm data-mock để BOD review bố cục.
-      const rev = Math.round(42.4 * periodScale * 100) / 100;
-      const cost = Math.round(29.6 * periodScale * 100) / 100;
-      const ebt = Math.round((rev - cost) * 100) / 100;
-      const tax = Math.round(ebt * 0.2 * 100) / 100;
-      const eat = Math.round((ebt - tax) * 100) / 100;
-      pnlFigures = {
-        revenueBillion: rev,
-        totalCostBillion: cost,
-        profitBeforeTaxBillion: ebt,
-        profitAfterTaxBillion: eat,
-        taxBillion: tax,
-        netMarginPercent: Math.round((eat / rev) * 1000) / 10,
-        mock: true,
-      };
-    }
+    // Số thật từ BE + Nhập số liệu; kỳ chưa phát sinh thì để 0 (thẻ tự hiện "—"), không bù số mẫu.
+    const ebt = hasRealPnl
+      ? (profitability.profitBeforeTaxBillion ?? realRevBillion - realCostBillion)
+      : 0;
+    const tax = hasRealPnl ? (profitability.taxAmountBillion ?? Math.max(0, ebt * 0.2)) : 0;
+    const eat = hasRealPnl ? (profitability.profitAfterTaxBillion ?? ebt - tax) : 0;
+    pnlFigures = {
+      revenueBillion: realRevBillion,
+      totalCostBillion: realCostBillion,
+      profitBeforeTaxBillion: ebt,
+      profitAfterTaxBillion: eat,
+      taxBillion: Math.max(0, tax),
+      netMarginPercent: realRevBillion > 0 ? (eat / realRevBillion) * 100 : 0,
+      mock: false,
+    };
 
     // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn (SaaS · Dự án · Chuyển đổi số · Khác)
     const ef = extra.enteredFinance;
@@ -283,27 +234,10 @@ export const DashboardView = () => {
           percent: pct(otherVnd),
         },
       ];
-      revenueMock = ef.revenueStatus !== "actual";
-    } else {
-      const scaleB = (v: number) => Math.round(v * periodScale * 100) / 100;
-      revenueItems = [
-        { key: "saas", label: t("revenueSources.saas"), valueBillion: scaleB(13.6), percent: 32 },
-        {
-          key: "project",
-          label: t("revenueSources.project"),
-          valueBillion: scaleB(16.1),
-          percent: 38,
-        },
-        {
-          key: "dx",
-          label: t("revenueSources.digitalTransformation"),
-          valueBillion: scaleB(9.3),
-          percent: 22,
-        },
-        { key: "other", label: t("revenueSources.other"), valueBillion: scaleB(3.4), percent: 8 },
-      ];
-      revenueMock = true;
+      // Chỉ viền cam khi kỳ mới nhập một phần tháng.
+      revenueMock = ef.revenueStatus === "partial";
     }
+    // Kỳ chưa có doanh thu → danh sách rỗng, thẻ hiện "—".
 
     // Biểu đồ 3: Cơ cấu chi phí (7 nhóm chuẩn bảng trắng, ưu tiên số thật từ CompanyExpense nếu có)
     if (hasRealCost && realCost) {
@@ -316,62 +250,21 @@ export const DashboardView = () => {
       costColors = realCost.byCategory.map((c) =>
         resolveExpenseCategoryColor(c.categoryId, c.categoryCode),
       );
-      costMock = false;
-    } else {
-      const scaleB = (v: number) => Math.round(v * periodScale * 100) / 100;
-      costItems = [
-        {
-          key: "hr",
-          label: t("costCategories.personnel"),
-          valueBillion: scaleB(13.0),
-          percent: 44,
-        },
-        { key: "office", label: t("costCategories.office"), valueBillion: scaleB(2.4), percent: 8 },
-        { key: "tax", label: t("costCategories.tax"), valueBillion: scaleB(3.6), percent: 12 },
-        {
-          key: "insurance",
-          label: t("costCategories.insurance"),
-          valueBillion: scaleB(3.0),
-          percent: 10,
-        },
-        {
-          key: "ops",
-          label: t("costCategories.operations"),
-          valueBillion: scaleB(3.2),
-          percent: 11,
-        },
-        {
-          key: "infra",
-          label: t("costCategories.infrastructure"),
-          valueBillion: scaleB(2.7),
-          percent: 9,
-        },
-        { key: "other", label: t("costCategories.other"), valueBillion: scaleB(1.7), percent: 6 },
-      ];
-      costColors = COST_7_COLORS;
-      costMock = true;
     }
+    // Chưa có khoản chi nào trong kỳ (hoặc không có quyền xem chi phí) → thẻ rỗng, không bù số mẫu.
   }
 
-  // ── Section 2: Cột chồng 5 màu 12 tháng ──
-  const derivedObligations = yearExpenseQuery.data
-    ? buildObligationsFromRecords(yearExpenseQuery.data)
-    : { months: [], hasReal: false };
-  const obligationMonths = derivedObligations.hasReal
-    ? derivedObligations.months
-    : SAMPLE_OBLIGATIONS_12M;
+  // ── Section 2: Cột chồng 5 màu 12 tháng — chi phí doanh nghiệp thật (tháng chưa có = 0) ──
+  const obligationMonths = buildObligationsFromRecords(yearExpenseQuery.data ?? []).months;
 
-  // ── Section 3: Dòng tiền Thực thu & Thực chi theo tháng ──
-  const beTrendHasFlow =
-    Boolean(overview?.monthlyTrend.length) &&
-    overview!.monthlyTrend.some((pt) => pt.revenue > 0 || pt.cost > 0);
-  const cashflowPoints: readonly MonthlyCashflowPoint[] = beTrendHasFlow
-    ? overview!.monthlyTrend.map((pt) => ({
-        label: pt.label,
-        cashInBillion: Math.round((pt.revenue / BILLION) * 100) / 100,
-        cashOutBillion: Math.round((pt.cost / BILLION) * 100) / 100,
-      }))
-    : SAMPLE_CASHFLOW_12M;
+  // ── Section 3: Dòng tiền Thực thu & Thực chi theo tháng — xu hướng BE thật (tháng chưa có = 0) ──
+  const cashflowPoints: readonly MonthlyCashflowPoint[] = (overview?.monthlyTrend ?? []).map(
+    (pt) => ({
+      label: pt.label,
+      cashInBillion: Math.round((pt.revenue / BILLION) * 100) / 100,
+      cashOutBillion: Math.round((pt.cost / BILLION) * 100) / 100,
+    }),
+  );
 
   return (
     <Page
@@ -415,7 +308,6 @@ export const DashboardView = () => {
                 centerLabel={t("costStructure.center")}
                 items={costItems}
                 colors={costColors}
-                mock={costMock}
               />
             </div>
           </OverviewGroup>
@@ -423,17 +315,14 @@ export const DashboardView = () => {
           {/* Section 2: Kế toán (Cột chồng 5 màu 12 tháng + Danh sách file PDF BCTC) */}
           <OverviewGroup title={t("groups.accounting")} icon={ReceiptText} tier="primary">
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-              <AccountingObligationsChartCard
-                months={obligationMonths}
-                mock={!derivedObligations.hasReal}
-              />
+              <AccountingObligationsChartCard months={obligationMonths} />
               <AccountingDocumentsCard year={params.year} bctc={extra!.accounting.bctc} />
             </div>
           </OverviewGroup>
 
           {/* Section 3: Dòng tiền (1 Biểu đồ cột Thực thu / Thực chi) */}
           <OverviewGroup title={t("groups.cashflow")} icon={Wallet} tier="primary">
-            <ExecutiveCashflowBarCard points={cashflowPoints} mock={!beTrendHasFlow} />
+            <ExecutiveCashflowBarCard points={cashflowPoints} />
           </OverviewGroup>
         </div>
       )}

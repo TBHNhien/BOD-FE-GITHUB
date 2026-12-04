@@ -57,6 +57,8 @@ export interface ProjectWorkstreamDisplayItem {
   key: string;
   name: string;
   scope: string;
+  /** Nguồn BE: sản phẩm gắn dự án hay giai đoạn dự án (khi chưa gắn sản phẩm). */
+  kind?: "product" | "phase";
 }
 
 export interface ProjectPdfDocItem {
@@ -183,10 +185,25 @@ export const Project360Section = ({
 
         <SectionCard mock={!isRealProject} title={t("workstream.title")} titleIcon={Boxes}>
           <div className="@container">
+            {workstreams[0]?.kind === "phase" && (
+              <p className="text-muted-foreground mb-3 text-xs">{t("workstream.fromPhases")}</p>
+            )}
             <ul className="grid grid-cols-1 gap-3 @min-[22rem]:grid-cols-2 @min-[36rem]:grid-cols-3">
+              {workstreams.length === 0 && (
+                <li className="text-muted-foreground col-span-full py-4 text-center text-sm">
+                  {t("workstream.empty")}
+                </li>
+              )}
               {workstreams.map((w) => (
                 <li key={w.key} className="bg-muted/50 rounded-xl px-3 py-2.5">
-                  <p className="text-foreground text-sm font-semibold">{w.name}</p>
+                  <p className="text-foreground text-sm font-semibold">
+                    {w.kind === "phase" && (
+                      <span className="text-muted-foreground mr-1.5 text-xs font-medium">
+                        {t("workstream.phaseTag")}
+                      </span>
+                    )}
+                    {w.name}
+                  </p>
                   <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{w.scope}</p>
                 </li>
               ))}
@@ -295,13 +312,7 @@ export const CustomerSection = ({ detail }: { detail: PbProjectDetail }) => {
  * Section 3 — P&L:
  * Kết quả Lãi/Lỗ cấp dự án + Biểu đồ Doanh thu – Chi phí – Lợi nhuận + Cơ cấu chi phí.
  */
-export const ProjectFinanceSection = ({
-  detail,
-  hasRealFinance,
-}: {
-  detail: PbProjectDetail;
-  hasRealFinance: boolean;
-}) => {
+export const ProjectFinanceSection = ({ detail }: { detail: PbProjectDetail }) => {
   const t = useTranslations("projectBase.detail");
   const { pnl } = detail;
   const totalCost = detail.costs.reduce((sum, c) => sum + c.amount, 0);
@@ -332,8 +343,9 @@ export const ProjectFinanceSection = ({
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {/* shortcut: chuỗi P&L theo tháng vẫn suy ra từ mẫu (BE chưa trả theo tháng) → thẻ luôn tính là mock. */}
       <SectionCard
-        mock={!hasRealFinance}
+        mock
         className="lg:col-span-7"
         title={t("pnl.title")}
         titleIcon={ChartColumnIncreasing}
@@ -562,6 +574,9 @@ export const ProjectCashflowSection = ({
       </div>
 
       <SectionCard mock={!hasRealPhases} title={t("acceptance.title")} titleIcon={CheckCircle2}>
+        {detail.milestones.length === 0 && (
+          <p className="text-muted-foreground py-4 text-center text-sm">{t("acceptance.empty")}</p>
+        )}
         <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {detail.milestones.map((m, i) => (
             <li key={m.code} className="min-w-0">

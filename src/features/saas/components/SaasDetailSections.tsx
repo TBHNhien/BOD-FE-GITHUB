@@ -104,7 +104,7 @@ export const SaasProduct360Section = ({
   periodScale: number;
 }) => {
   const t = useTranslations("saas");
-  const isMock = !product.isRealProduct;
+  // shortcut: BE chưa có MRR/ARR, phiên bản, người dùng, số khách hàng theo sản phẩm — 2 thẻ này luôn có số mẫu nên luôn gắn mock.
   const packageSegments = toSegments(product.packageMix);
   const industrySegments = toSegments(product.industryMix);
 
@@ -127,7 +127,7 @@ export const SaasProduct360Section = ({
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <SectionCard
-          mock={isMock}
+          mock
           className="xl:col-span-5"
           title={t("detail.product360")}
           titleIcon={Layers}
@@ -234,12 +234,7 @@ export const SaasProduct360Section = ({
             </div>
           </SectionCard>
 
-          <SectionCard
-            title={t("detail.industryTitle")}
-            titleIcon={Building2}
-            mock={isMock}
-            stretch
-          >
+          <SectionCard title={t("detail.industryTitle")} titleIcon={Building2} mock stretch>
             <div className="@container my-auto">
               <div className="flex flex-col items-center gap-4 @min-[23rem]:flex-row">
                 <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-40 @min-[23rem]:min-w-28 @min-[23rem]:shrink">

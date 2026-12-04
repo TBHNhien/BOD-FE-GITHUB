@@ -2330,7 +2330,10 @@
           "integration": "Tích hợp",
           "deploy": "Triển khai",
           "handover": "Bàn giao & Hỗ trợ"
-        }
+        },
+        "empty": "Dự án chưa gắn sản phẩm hay giai đoạn nào.",
+        "fromPhases": "Dự án chưa gắn sản phẩm — đang hiển thị các giai đoạn của dự án.",
+        "phaseTag": "Giai đoạn ·"
       },
       "pnl": {
         "title": "Hiệu Quả Tài Chính Dự Án (PnL)",
@@ -2364,7 +2367,8 @@
           "accepted": "Đã nghiệm thu",
           "inProgress": "Đang thực hiện",
           "pending": "Chưa thực hiện"
-        }
+        },
+        "empty": "Dự án chưa có giai đoạn nghiệm thu."
       },
       "cash": {
         "title": "Dòng Tiền Dự Án",

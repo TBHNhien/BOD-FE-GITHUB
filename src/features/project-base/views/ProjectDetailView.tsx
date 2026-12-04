@@ -232,8 +232,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     const contractVnd =
       toNumber(realOverview?.terms?.contractValue) ||
       toNumber(realDetail.contract?.contractValue) ||
-      toNumber(realDetail.latestFinance?.contractRevenue) ||
-      base.contractValue;
+      toNumber(realDetail.latestFinance?.contractRevenue);
 
     const rawRevVnd =
       toNumber(realOverview?.latestFinance?.recognizedRevenueCumulative) ||
@@ -243,17 +242,25 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       toNumber(realDetail.latestFinance?.actualCostCumulative);
     const hasRealFinance = rawRevVnd > 0 || rawCostVnd > 0;
 
-    const revVnd = Math.round((hasRealFinance ? rawRevVnd : contractVnd * 0.72) * periodScale);
-    const costVnd = Math.round((hasRealFinance ? rawCostVnd : contractVnd * 0.54) * periodScale);
+    // Số BE thật (chưa ghi tài chính = 0), không nội suy từ giá trị hợp đồng.
+    const revVnd = Math.round(rawRevVnd * periodScale);
+    const costVnd = Math.round(rawCostVnd * periodScale);
     const profitVnd = revVnd - costVnd;
     const marginPct = revVnd > 0 ? Math.round((profitVnd / revVnd) * 1000) / 10 : 0;
 
-    const totalHeadcount = realDetail.headcount > 0 ? realDetail.headcount : 18;
+    const totalHeadcount = Math.max(0, realDetail.headcount);
     const baseTeamSum = base.team.reduce((s, r) => s + r.count, 0) || 1;
-    const scaledTeam = base.team.map((r) => ({
-      code: r.code,
-      count: Math.max(1, Math.round((r.count / baseTeamSum) * totalHeadcount)),
-    }));
+    // Chia quân số thật theo tỷ lệ vai trò mẫu bằng phần dư lớn nhất để tổng luôn = headcount BE
+    // (làm tròn từng vai trò khiến 1 người thành 0 ở mọi vai trò).
+    const exactShares = base.team.map((r) => (r.count / baseTeamSum) * totalHeadcount);
+    const teamCounts = exactShares.map(Math.floor);
+    const remaining = totalHeadcount - teamCounts.reduce((s, n) => s + n, 0);
+    exactShares
+      .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+      .sort((a, b) => b.frac - a.frac)
+      .slice(0, remaining)
+      .forEach(({ i }) => (teamCounts[i] += 1));
+    const scaledTeam = base.team.map((r, i) => ({ code: r.code, count: teamCounts[i] }));
 
     const costRatio = contractVnd / (base.contractValue || 1);
     const scaledCosts = base.costs.map((c) => ({
@@ -261,63 +268,55 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       amount: Math.max(1_000_000, Math.round(c.amount * costRatio * periodScale)),
     }));
 
-    const hasRealPhases = realPhases.length > 0;
-    const milestones = hasRealPhases
-      ? realPhases.slice(0, 4).map((ph) => {
-          const alloc = toNumber(ph.latestFinance?.allocatedValue);
-          const fallbackAmt = Math.round(contractVnd / Math.max(1, realPhases.length));
-          const amount = alloc > 0 ? alloc : fallbackAmt;
-          return {
-            code: ph.code || `GD-${ph.sequence}`,
-            title: ph.name,
-            amount,
-            percent: contractVnd > 0 ? Math.round((amount / contractVnd) * 100) : 0,
-            date: formatShortDate(ph.acceptedDate ?? ph.plannedEndDate),
-            state: mapPhaseState(ph.status),
-          };
-        })
-      : base.milestones;
+    const milestones =
+      realPhases.length > 0
+        ? realPhases.slice(0, 4).map((ph) => {
+            const amount = toNumber(ph.latestFinance?.allocatedValue);
+            return {
+              code: ph.code || `GD-${ph.sequence}`,
+              title: ph.name,
+              amount,
+              percent: contractVnd > 0 ? Math.round((amount / contractVnd) * 100) : 0,
+              date: formatShortDate(ph.acceptedDate ?? ph.plannedEndDate),
+              state: mapPhaseState(ph.status),
+            };
+          })
+        : [];
 
     const productItems: ProjectWorkstreamDisplayItem[] = (realDetail.products ?? []).map((p) => ({
       key: `prod-${p.productId}`,
       name: p.productName,
       scope: `${p.productCode} · ${p.relationType}`,
+      kind: "product" as const,
     }));
     const phaseItems: ProjectWorkstreamDisplayItem[] = realPhases.slice(0, 6).map((ph) => ({
       key: `phase-${ph.id}`,
       name: ph.name,
       scope: ph.description ?? `${ph.code} · ${ph.progressPercent}%`,
+      kind: "phase" as const,
     }));
 
-    let workstreams: ProjectWorkstreamDisplayItem[] = base.workstreams.map((w) => ({
-      key: w.code,
-      name: t(`workstream.names.${w.code}`),
-      scope: w.scope,
-    }));
-    if (productItems.length > 0) {
-      workstreams = productItems;
-    } else if (phaseItems.length > 0) {
-      workstreams = phaseItems;
-    }
+    // Sản phẩm gắn dự án, không có thì giai đoạn; cả hai rỗng → thẻ rỗng (không dùng hạng mục mẫu).
+    const workstreams: ProjectWorkstreamDisplayItem[] =
+      productItems.length > 0 ? productItems : phaseItems;
 
-    const clientName = realDetail.customer?.name ?? base.client;
+    const clientName = realDetail.customer?.name ?? "—";
     const seriesScale = (contractVnd || base.contractValue) / (base.contractValue || 1);
 
     const rawReceived = toNumber(realOverview?.latestFinance?.receivedAmountCumulative);
     const rawPaid = toNumber(realOverview?.latestFinance?.paidCostCumulative);
-    const cashReceivedVnd = Math.round(
-      (rawReceived > 0 ? rawReceived : revVnd * 0.85) * periodScale,
-    );
-    const cashPaidVnd = Math.round((rawPaid > 0 ? rawPaid : costVnd * 0.9) * periodScale);
+    const cashReceivedVnd = Math.round(rawReceived * periodScale);
+    const cashPaidVnd = Math.round(rawPaid * periodScale);
 
     const mappedDetail: PbProjectDetail = {
       ...base,
       id: String(realDetail.id),
       code: realDetail.code,
       name: realDetail.name,
-      goal: realDetail.objective || realDetail.description || base.goal,
+      // Trường BE để trống → "—", không mượn giá trị mẫu.
+      goal: realDetail.objective || realDetail.description || "—",
       client: clientName,
-      pm: realDetail.managerName ?? base.pm,
+      pm: realDetail.managerName ?? "—",
       start: formatShortDate(realDetail.startDate),
       end: formatShortDate(realDetail.actualEndDate ?? realDetail.plannedEndDate),
       days: diffDays(realDetail.startDate, realDetail.actualEndDate ?? realDetail.plannedEndDate),
@@ -358,7 +357,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       detail: mappedDetail,
       isRealProject: true,
       hasRealFinance,
-      hasRealPhases,
+      // Giai đoạn lấy từ BE (kể cả rỗng) → thẻ Nghiệm thu là dữ liệu thật.
+      hasRealPhases: true,
       workstreams,
       cashReceivedVnd,
       cashPaidVnd,
@@ -567,10 +567,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
 
           {/* Section 3: P&L */}
           <OverviewGroup title={t("sections.pnl")} icon={Coins} tier="primary">
-            <ProjectFinanceSection
-              detail={merged!.detail}
-              hasRealFinance={merged!.hasRealFinance}
-            />
+            <ProjectFinanceSection detail={merged!.detail} />
           </OverviewGroup>
 
           {/* Section 4: Dòng tiền */}

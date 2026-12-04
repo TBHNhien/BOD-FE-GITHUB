@@ -2330,7 +2330,10 @@
           "integration": "Integration",
           "deploy": "Deployment",
           "handover": "Handover & Support"
-        }
+        },
+        "empty": "No products or phases linked to this project yet.",
+        "fromPhases": "No products linked yet — showing the project phases.",
+        "phaseTag": "Phase ·"
       },
       "pnl": {
         "title": "Project Financial Performance (P&L)",
@@ -2364,7 +2367,8 @@
           "accepted": "Accepted",
           "inProgress": "In progress",
           "pending": "Not started"
-        }
+        },
+        "empty": "This project has no acceptance phases yet."
       },
       "cash": {
         "title": "Project Cash Flow",

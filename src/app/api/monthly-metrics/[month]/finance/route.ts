@@ -1,3 +1,4 @@
+/** BFF tab Tài chính → BE GET /api/monthly-metrics?from&to (section FINANCE), PUT /api/monthly-metrics/{YYYY-MM-01}/FINANCE. */
 import type { NextRequest } from "next/server";
 import { financeSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
 import {

@@ -1,3 +1,4 @@
+/** BFF tab Kế toán → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/BALANCE_SHEET và /CASH_FUND. */
 import type { NextRequest } from "next/server";
 import { accountingSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
 import {

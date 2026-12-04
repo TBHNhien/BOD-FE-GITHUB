@@ -1,4 +1,4 @@
-﻿import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
+import { HR_WORKFORCE_KEYS } from "@/features/data-entry";
 import type {
   HrWorkforceKey,
   AccountingMonthData,

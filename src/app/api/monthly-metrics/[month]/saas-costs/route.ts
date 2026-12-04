@@ -1,3 +1,4 @@
+/** BFF tab SaaS (chi phí) → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/SAAS_COST. */
 import type { NextRequest } from "next/server";
 import { openDataEntry, saasCostSections, saveSections } from "@/app/api/_bff/data-entry-backend";
 import {
