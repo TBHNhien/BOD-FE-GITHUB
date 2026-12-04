@@ -5,8 +5,12 @@ import type {
   CrmCloseLostPayload,
   CrmCloseWonPayload,
   CrmCloseWonResult,
+  CrmConvertLeadToCustomerPayload,
+  CrmConvertLeadToCustomerResult,
+  CrmCreateCustomerPayload,
   CrmCrossSellPayload,
   CrmCustomer360Data,
+  CrmCustomerCreatedResult,
   CrmCustomerPortfolioData,
   CrmCustomerPortfolioParams,
   CrmFunnelData,
@@ -27,6 +31,8 @@ import type {
   CrmOpportunityStagePayload,
   CrmOpportunityUpdatePayload,
   CrmPipelineParams,
+  CrmStatusBreakdownData,
+  CrmUpdateCustomerPayload,
 } from "../types/crm.type";
 
 const toQueryString = (params: object): string => {
@@ -46,6 +52,17 @@ export const crmService = {
   ): Promise<ApiResponse<CrmFunnelData>> =>
     callApi<CrmFunnelData>(
       `${ApiRouters.CRM.FUNNEL}${toQueryString(params)}`,
+      undefined,
+      "get",
+      options,
+    ),
+
+  getStatusBreakdown: (
+    params: CrmFunnelParams,
+    options?: { signal?: AbortSignal },
+  ): Promise<ApiResponse<CrmStatusBreakdownData>> =>
+    callApi<CrmStatusBreakdownData>(
+      `${ApiRouters.CRM.STATUS_BREAKDOWN}${toQueryString(params)}`,
       undefined,
       "get",
       options,
@@ -85,6 +102,16 @@ export const crmService = {
     payload: CrmLeadConvertPayload,
   ): Promise<ApiResponse<CrmLeadConvertResult>> =>
     callApi<CrmLeadConvertResult>(ApiRouters.CRM.LEAD_CONVERT(id), payload, "post"),
+
+  convertLeadToCustomer: (
+    id: string | number,
+    payload: CrmConvertLeadToCustomerPayload,
+  ): Promise<ApiResponse<CrmConvertLeadToCustomerResult>> =>
+    callApi<CrmConvertLeadToCustomerResult>(
+      ApiRouters.CRM.LEAD_CONVERT_TO_CUSTOMER(id),
+      payload,
+      "post",
+    ),
 
   getPipeline: (
     params: CrmPipelineParams,
@@ -162,6 +189,17 @@ export const crmService = {
     options?: { signal?: AbortSignal },
   ): Promise<ApiResponse<CrmCustomer360Data>> =>
     callApi<CrmCustomer360Data>(ApiRouters.CRM.CUSTOMER_360(id), undefined, "get", options),
+
+  createCustomer: (
+    payload: CrmCreateCustomerPayload,
+  ): Promise<ApiResponse<CrmCustomerCreatedResult>> =>
+    callApi<CrmCustomerCreatedResult>(ApiRouters.CRM.CUSTOMERS, payload, "post"),
+
+  updateCustomer: (
+    id: string | number,
+    payload: CrmUpdateCustomerPayload,
+  ): Promise<ApiResponse<null>> =>
+    callApi<null>(ApiRouters.CRM.CUSTOMER_DETAIL(id), payload, "put"),
 
   createCrossSell: (
     customerId: string | number,

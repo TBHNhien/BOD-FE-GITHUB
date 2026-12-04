@@ -1,0 +1,270 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { Building2, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { FormProvider, useForm } from "react-hook-form";
+import { z } from "zod";
+import {
+  AppButton,
+  DatePickerField,
+  FormDrawer,
+  InputField,
+  SelectField,
+  TextareaField,
+} from "@/shared/components";
+import { projectKeys } from "@/features/projects";
+import { ENV } from "@/shared/config/env";
+import { PATHS } from "@/shared/config/paths";
+import { useFormAction } from "@/shared/hooks/use-form-action";
+import { buildRandomCustomerForm } from "../crm.autofill";
+import { crmKeys, useCrmLookups } from "../queries/crm.queries";
+import { crmService } from "../services/crm.service";
+import type { CrmCustomer360Data, CrmCustomerCreatedResult } from "../types/crm.type";
+
+const NONE_VALUE = "__none__";
+
+const customerFormSchema = z.object({
+  name: z.string().trim().min(1),
+  taxCode: z.string().trim().optional(),
+  contactName: z.string().trim().optional(),
+  email: z.string().trim().optional(),
+  phone: z.string().trim().optional(),
+  address: z.string().trim().optional(),
+  notes: z.string().trim().optional(),
+  status: z.enum(["ACTIVE", "INACTIVE"]),
+  onboardedDate: z.string().optional(),
+  industryId: z.string(),
+  ownerUserId: z.string(),
+});
+
+type CustomerFormValues = z.infer<typeof customerFormSchema>;
+
+const toOptionalNumber = (value: string): number | null => {
+  if (!value || value === NONE_VALUE) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+};
+
+const emptyValues = (): CustomerFormValues => ({
+  name: "",
+  taxCode: "",
+  contactName: "",
+  email: "",
+  phone: "",
+  address: "",
+  notes: "",
+  status: "ACTIVE",
+  onboardedDate: "",
+  industryId: NONE_VALUE,
+  ownerUserId: NONE_VALUE,
+});
+
+interface CustomerFormDrawerProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  customer?: CrmCustomer360Data | null;
+  onSaved?: () => void;
+}
+
+export const CustomerFormDrawer = ({
+  open,
+  onOpenChange,
+  customer,
+  onSaved,
+}: CustomerFormDrawerProps) => {
+  const t = useTranslations("crm");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const isEdit = Boolean(customer);
+
+  const { industries, owners } = useCrmLookups({
+    industries: open,
+    owners: open,
+  });
+
+  const form = useForm<CustomerFormValues>({
+    resolver: zodResolver(customerFormSchema),
+    defaultValues: emptyValues(),
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    if (customer) {
+      form.reset({
+        name: customer.name,
+        taxCode: customer.taxCode ?? "",
+        contactName: customer.contactName ?? "",
+        email: customer.email ?? "",
+        phone: customer.phone ?? "",
+        address: customer.address ?? "",
+        notes: customer.notes ?? "",
+        status: customer.status === "INACTIVE" ? "INACTIVE" : "ACTIVE",
+        onboardedDate: customer.onboardedDate ?? "",
+        industryId: customer.industryId ? String(customer.industryId) : NONE_VALUE,
+        ownerUserId: customer.ownerUserId ? String(customer.ownerUserId) : NONE_VALUE,
+      });
+      return;
+    }
+    form.reset(emptyValues());
+  }, [customer, form, open]);
+
+  const invalidateCustomerCaches = () => {
+    void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
+    // Form tạo dự án lấy khách từ GET /projects/lookups — phải làm mới sau CRUD CRM.
+    void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
+  };
+
+  const { submitForm, isPending } = useFormAction<
+    CustomerFormValues,
+    CrmCustomerCreatedResult | null
+  >({
+    form,
+    action: async (values) => {
+      const base = {
+        name: values.name.trim(),
+        taxCode: values.taxCode?.trim() || null,
+        contactName: values.contactName?.trim() || null,
+        email: values.email?.trim() || null,
+        phone: values.phone?.trim() || null,
+        address: values.address?.trim() || null,
+        notes: values.notes?.trim() || null,
+        onboardedDate: values.onboardedDate?.trim() || null,
+        industryId: toOptionalNumber(values.industryId),
+        ownerUserId: toOptionalNumber(values.ownerUserId),
+      };
+
+      if (isEdit && customer) {
+        const res = await crmService.updateCustomer(customer.id, {
+          ...base,
+          status: values.status,
+          partnerType: customer.partnerType || "CUSTOMER",
+        });
+        return {
+          ...res,
+          data: res.result ? { id: customer.id, code: customer.code } : null,
+        };
+      }
+
+      return crmService.createCustomer({
+        ...base,
+        status: values.status,
+        partnerType: "CUSTOMER",
+      });
+    },
+    successMessage: isEdit ? t("customers.updateSuccess") : t("customers.createSuccess"),
+    onSuccess: (data) => {
+      invalidateCustomerCaches();
+      if (isEdit && customer) {
+        void queryClient.invalidateQueries({ queryKey: crmKeys.customer360(customer.id) });
+      }
+      onOpenChange(false);
+      onSaved?.();
+      if (!isEdit && data?.id) {
+        router.push(PATHS.CRM.CUSTOMER_DETAIL(data.id));
+      }
+    },
+  });
+
+  const formId = "crm-customer-form";
+
+  return (
+    <FormDrawer
+      open={open}
+      onOpenChange={onOpenChange}
+      title={isEdit ? t("customers.editTitle") : t("customers.createTitle")}
+      description={isEdit ? customer?.code : undefined}
+      icon={<Building2 className="size-4" aria-hidden />}
+      footer={
+        <>
+          {ENV.IS_LOCAL && !isEdit && (
+            <AppButton
+              type="button"
+              variant="outline"
+              onClick={() => {
+                const sample = buildRandomCustomerForm();
+                form.reset({
+                  ...emptyValues(),
+                  ...sample,
+                  industryId: form.getValues("industryId"),
+                  ownerUserId: form.getValues("ownerUserId"),
+                });
+              }}
+            >
+              <Sparkles className="size-4" aria-hidden />
+              {t("common.autofill")}
+            </AppButton>
+          )}
+          <AppButton type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            {tCommon("cancel")}
+          </AppButton>
+          <AppButton type="submit" form={formId} variant="default" loading={isPending}>
+            {isEdit ? tCommon("save") : t("customers.createSubmit")}
+          </AppButton>
+        </>
+      }
+    >
+      <FormProvider {...form}>
+        <form
+          id={formId}
+          onSubmit={(e) => {
+            e.preventDefault();
+            submitForm();
+          }}
+          className="space-y-4"
+        >
+          <InputField name="name" label={t("customers.fields.name")} required />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <InputField name="taxCode" label={t("customers.fields.taxCode")} />
+            <SelectField
+              name="status"
+              label={t("customers.fields.status")}
+              required
+              options={[
+                { value: "ACTIVE", label: t("customers.statusOptions.ACTIVE") },
+                { value: "INACTIVE", label: t("customers.statusOptions.INACTIVE") },
+              ]}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <InputField name="contactName" label={t("leads.fields.contactName")} />
+            <InputField name="phone" label={t("leads.fields.phone")} />
+          </div>
+          <InputField name="email" label={t("leads.fields.email")} type="email" />
+          <InputField name="address" label={t("customers.fields.address")} />
+          <DatePickerField name="onboardedDate" label={t("customers.fields.onboardedDate")} />
+          {industries.length > 0 && (
+            <SelectField
+              name="industryId"
+              label={t("leads.fields.industry")}
+              options={[
+                { value: NONE_VALUE, label: t("common.noneOption") },
+                ...industries.map((item) => ({
+                  value: String(item.id),
+                  label: item.label,
+                })),
+              ]}
+            />
+          )}
+          {owners.length > 0 && (
+            <SelectField
+              name="ownerUserId"
+              label={t("leads.fields.owner")}
+              options={[
+                { value: NONE_VALUE, label: t("common.selfDefaultOption") },
+                ...owners.map((item) => ({ value: String(item.id), label: item.label })),
+              ]}
+            />
+          )}
+          <TextareaField name="notes" label={t("leads.fields.notes")} rows={3} />
+        </form>
+      </FormProvider>
+    </FormDrawer>
+  );
+};

@@ -14,6 +14,9 @@ export const crmKeys = {
   all: ["crm"] as const,
   funnel: (params: CrmFunnelParams) => [...crmKeys.all, "funnel", params] as const,
   funnelRoot: () => [...crmKeys.all, "funnel"] as const,
+  statusBreakdown: (params: CrmFunnelParams) =>
+    [...crmKeys.all, "status-breakdown", params] as const,
+  statusBreakdownRoot: () => [...crmKeys.all, "status-breakdown"] as const,
   leadsRoot: () => [...crmKeys.all, "leads"] as const,
   leads: (params: CrmLeadListParams) => [...crmKeys.leadsRoot(), params] as const,
   leadDetail: (id: string | number) => [...crmKeys.leadsRoot(), "detail", String(id)] as const,
@@ -38,6 +41,14 @@ export const crmQueries = {
       queryKey: crmKeys.funnel(params),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await crmService.getFunnel(params, { signal })),
+      staleTime: 60_000,
+    }),
+
+  statusBreakdown: (params: CrmFunnelParams) =>
+    queryOptions({
+      queryKey: crmKeys.statusBreakdown(params),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await crmService.getStatusBreakdown(params, { signal })),
       staleTime: 60_000,
     }),
 

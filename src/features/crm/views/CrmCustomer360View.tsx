@@ -9,6 +9,7 @@ import {
   Building2,
   FolderKanban,
   Layers,
+  Pencil,
   Plus,
   TrendingUp,
   UserPlus,
@@ -40,6 +41,7 @@ import {
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmKpiCard, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { CrossSellDrawer } from "../components/CrossSellDrawer";
+import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
 import { crmQueries } from "../queries/crm.queries";
 
 const CUSTOMER_TABS = ["profile", "projects", "saas", "opportunities", "leads"] as const;
@@ -50,8 +52,10 @@ const isCustomerTab = (value: string): value is CustomerTab =>
 
 export const CrmCustomer360View = ({ id }: { id: string }) => {
   const t = useTranslations("crm");
+  const tCommon = useTranslations("common");
   const { can } = usePermissions();
   const [crossSellOpen, setCrossSellOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -110,12 +114,20 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
       titleIcon={Building2}
       breadcrumb={breadcrumb}
       actions={
-        <Can policy="CrmOpportunity.Create">
-          <AppButton variant="default" onClick={() => setCrossSellOpen(true)}>
-            <Plus className="size-4" aria-hidden />
-            {t("customers.crossSellButton")}
-          </AppButton>
-        </Can>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Can policy="CrmCustomer.Update">
+            <AppButton variant="outline" onClick={() => setEditOpen(true)}>
+              <Pencil className="size-4" aria-hidden />
+              {tCommon("edit")}
+            </AppButton>
+          </Can>
+          <Can policy="CrmOpportunity.Create">
+            <AppButton variant="default" onClick={() => setCrossSellOpen(true)}>
+              <Plus className="size-4" aria-hidden />
+              {t("customers.crossSellButton")}
+            </AppButton>
+          </Can>
+        </div>
       }
     >
       <div className="space-y-6">
@@ -388,6 +400,12 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
         onOpenChange={setCrossSellOpen}
         customerId={customer.id}
         customerName={customer.name}
+      />
+      <CustomerFormDrawer
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        customer={customer}
+        onSaved={() => void detailQuery.refetch()}
       />
     </Page>
   );

@@ -138,6 +138,66 @@ export interface CrmLeadConvertResult {
   workflowStep: CrmWorkflowStep;
 }
 
+/** Payload chuyển thẳng Lead → Customer (mọi field optional — `{}` = 1-click). */
+export interface CrmConvertLeadToCustomerPayload {
+  customerName?: string | null;
+  taxCode?: string | null;
+  address?: string | null;
+  opportunityName?: string | null;
+  opportunityType?: CrmOpportunityType;
+  finalValue?: number;
+  closedAt?: string | null;
+  partnerId?: number | null;
+  projectId?: number | null;
+  ownerUserId?: number | null;
+  notes?: string | null;
+}
+
+export interface CrmConvertLeadToCustomerResult {
+  leadId: number;
+  leadCode: string;
+  opportunityId: number;
+  opportunityCode: string;
+  opportunityName: string;
+  stage: "CLOSED_WON";
+  partnerId: number;
+  partnerCode: string;
+  partnerName: string;
+  partnerCreated: boolean;
+  projectId: number | null;
+  finalValue: number;
+  closedAt: string;
+}
+
+export interface CrmStatusCountItem {
+  status: string;
+  label: string;
+  count: number;
+  percentage: number;
+}
+
+export interface CrmOpportunityStageCountItem extends CrmStatusCountItem {
+  totalValue: number;
+}
+
+export interface CrmStatusBreakdownData {
+  fromDate: string | null;
+  toDate: string | null;
+  leads: {
+    total: number;
+    items: readonly CrmStatusCountItem[];
+  };
+  opportunities: {
+    total: number;
+    totalValue: number;
+    items: readonly CrmOpportunityStageCountItem[];
+  };
+  customers: {
+    total: number;
+    items: readonly CrmStatusCountItem[];
+  };
+}
+
 export interface CrmOpportunityListItem {
   id: number;
   code: string;
@@ -289,6 +349,43 @@ export interface CrmCustomerListItem {
   saasProductCount: number;
   openOpportunityCount: number;
   totalRevenue: number;
+  /** Có khi portfolio không lọc cứng `isCustomer`. */
+  isCustomer?: boolean;
+}
+
+export interface CrmCreateCustomerPayload {
+  name: string;
+  partnerType?: string | null;
+  taxCode?: string | null;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  notes?: string | null;
+  status?: string | null;
+  onboardedDate?: string | null;
+  industryId?: number | null;
+  ownerUserId?: number | null;
+}
+
+export interface CrmUpdateCustomerPayload {
+  name: string;
+  partnerType?: string | null;
+  taxCode?: string | null;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  notes?: string | null;
+  status: string;
+  onboardedDate?: string | null;
+  industryId?: number | null;
+  ownerUserId?: number | null;
+}
+
+export interface CrmCustomerCreatedResult {
+  id: number;
+  code: string;
 }
 
 export interface CrmCustomerPortfolioData {
@@ -306,6 +403,8 @@ export interface CrmCustomerPortfolioParams {
   industryId?: number;
   ownerUserId?: number;
   status?: string;
+  /** `true` = chỉ khách hàng CRM (bắt buộc cho màn danh mục KH). */
+  isCustomer?: boolean;
   page?: number;
   pageSize?: number;
 }
@@ -348,6 +447,7 @@ export interface CrmCustomer360Data {
   email: string | null;
   phone: string | null;
   address: string | null;
+  notes?: string | null;
   status: string;
   onboardedDate: string | null;
   industryId?: number | null;

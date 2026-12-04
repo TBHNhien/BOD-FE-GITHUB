@@ -1,4 +1,4 @@
-﻿/** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
+/** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
   AUTH: {
     LOGIN: "/api/auth/login",
@@ -206,15 +206,19 @@ export const ApiRouters = {
   },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
+    STATUS_BREAKDOWN: "/api/crm/analytics/status-breakdown",
     LEADS: "/api/crm/leads",
     LEAD_DETAIL: (id: string | number) => `/api/crm/leads/${id}`,
     LEAD_CONVERT: (id: string | number) => `/api/crm/leads/${id}/convert`,
+    LEAD_CONVERT_TO_CUSTOMER: (id: string | number) => `/api/crm/leads/${id}/convert-to-customer`,
     OPPORTUNITIES: "/api/crm/opportunities",
     OPPORTUNITY_PIPELINE: "/api/crm/opportunities/pipeline",
     OPPORTUNITY_DETAIL: (id: string | number) => `/api/crm/opportunities/${id}`,
     OPPORTUNITY_STAGE: (id: string | number) => `/api/crm/opportunities/${id}/stage`,
     OPPORTUNITY_CLOSE_WON: (id: string | number) => `/api/crm/opportunities/${id}/close-won`,
     OPPORTUNITY_CLOSE_LOST: (id: string | number) => `/api/crm/opportunities/${id}/close-lost`,
+    CUSTOMERS: "/api/crm/customers",
+    CUSTOMER_DETAIL: (id: string | number) => `/api/crm/customers/${id}`,
     CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
     CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
     CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
@@ -318,15 +322,19 @@ export const BackendApiPaths = {
   },
   CRM: {
     FUNNEL: "/api/crm/analytics/funnel",
+    STATUS_BREAKDOWN: "/api/crm/analytics/status-breakdown",
     LEADS: "/api/crm/leads",
     LEAD_DETAIL: (id: string | number) => `/api/crm/leads/${id}`,
     LEAD_CONVERT: (id: string | number) => `/api/crm/leads/${id}/convert`,
+    LEAD_CONVERT_TO_CUSTOMER: (id: string | number) => `/api/crm/leads/${id}/convert-to-customer`,
     OPPORTUNITIES: "/api/crm/opportunities",
     OPPORTUNITY_PIPELINE: "/api/crm/opportunities/pipeline",
     OPPORTUNITY_DETAIL: (id: string | number) => `/api/crm/opportunities/${id}`,
     OPPORTUNITY_STAGE: (id: string | number) => `/api/crm/opportunities/${id}/stage`,
     OPPORTUNITY_CLOSE_WON: (id: string | number) => `/api/crm/opportunities/${id}/close-won`,
     OPPORTUNITY_CLOSE_LOST: (id: string | number) => `/api/crm/opportunities/${id}/close-lost`,
+    CUSTOMERS: "/api/crm/customers",
+    CUSTOMER_DETAIL: (id: string | number) => `/api/crm/customers/${id}`,
     CUSTOMER_PORTFOLIO: "/api/crm/customers/portfolio",
     CUSTOMER_360: (id: string | number) => `/api/crm/customers/${id}/360`,
     CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,

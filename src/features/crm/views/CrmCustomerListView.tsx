@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Calendar, FolderKanban, Layers, TrendingUp } from "lucide-react";
+import { Building2, Calendar, FolderKanban, Layers, Pencil, Plus, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { Can } from "@/shared/auth/Can";
 import {
+  AppButton,
   DataCardSkeleton,
   DataPagination,
   EmptyState,
@@ -18,13 +20,17 @@ import {
   Page,
   StatusBadge,
   TruncatedText,
+  toast,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
+import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
 import { PartnerSectionTabs } from "../components/PartnerSectionTabs";
 import { crmQueries, useCrmLookups } from "../queries/crm.queries";
+import { crmService } from "../services/crm.service";
+import type { CrmCustomer360Data } from "../types/crm.type";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEAR_OPTIONS = [CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2];
@@ -41,6 +47,7 @@ const PORTFOLIO_PARSERS = {
 
 export const CrmCustomerListView = () => {
   const t = useTranslations("crm");
+  const tCommon = useTranslations("common");
   const router = useRouter();
 
   const [params, setParams] = useQueryStates(PORTFOLIO_PARSERS, {
@@ -49,6 +56,9 @@ export const CrmCustomerListView = () => {
   });
 
   const [filterOpen, setFilterOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [editCustomer, setEditCustomer] = useState<CrmCustomer360Data | null>(null);
+  const [editLoadingId, setEditLoadingId] = useState<number | null>(null);
   const [draft, setDraft] = useState({
     industryId: params.industryId ? String(params.industryId) : "",
     ownerUserId: params.ownerUserId ? String(params.ownerUserId) : "",
@@ -67,6 +77,7 @@ export const CrmCustomerListView = () => {
       industryId: params.industryId ?? undefined,
       ownerUserId: params.ownerUserId ?? undefined,
       status: params.status || undefined,
+      isCustomer: true,
       page: params.page,
       pageSize: params.pageSize,
     }),
@@ -104,23 +115,44 @@ export const CrmCustomerListView = () => {
     setFilterOpen(false);
   };
 
+  const openEdit = async (customerId: number) => {
+    setEditLoadingId(customerId);
+    try {
+      const res = await crmService.getCustomer360(customerId);
+      if (!res.result || !res.data) {
+        toast.error(res.message || tCommon("errorDescription"));
+        return;
+      }
+      setEditCustomer(res.data);
+    } finally {
+      setEditLoadingId(null);
+    }
+  };
+
   return (
     <Page
       title={t("customers.title")}
-      subtitle={t("customers.subtitle")}
       titleIcon={Building2}
       actions={
-        <FilterPillSelect
-          compact
-          icon={Calendar}
-          label={t("customers.yearLabel")}
-          value={String(params.year)}
-          onChange={(val) => void setParams({ year: Number(val) || CURRENT_YEAR, page: 1 })}
-          options={YEAR_OPTIONS.map((y) => ({
-            value: String(y),
-            label: t("customers.yearOption", { year: y }),
-          }))}
-        />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <FilterPillSelect
+            compact
+            icon={Calendar}
+            label={t("customers.yearLabel")}
+            value={String(params.year)}
+            onChange={(val) => void setParams({ year: Number(val) || CURRENT_YEAR, page: 1 })}
+            options={YEAR_OPTIONS.map((y) => ({
+              value: String(y),
+              label: t("customers.yearOption", { year: y }),
+            }))}
+          />
+          <Can policy="CrmCustomer.Create">
+            <AppButton variant="default" onClick={() => setCreateOpen(true)}>
+              <Plus className="size-4" aria-hidden />
+              {t("customers.createButton")}
+            </AppButton>
+          </Can>
+        </div>
       }
     >
       <div className="space-y-6">
@@ -177,14 +209,16 @@ export const CrmCustomerListView = () => {
                   className="grid grid-cols-1 gap-4 lg:grid-cols-2"
                 >
                   {items.map((customer) => (
-                    <button
+                    <div
                       key={customer.id}
-                      type="button"
-                      onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
-                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 focus-visible:ring-ring w-full cursor-pointer space-y-3 rounded-2xl border p-5 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2"
+                      className="border-border bg-card hover:border-primary/40 hover:bg-muted/30 space-y-3 rounded-2xl border p-5 shadow-2xs transition-colors"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-0.5">
+                        <button
+                          type="button"
+                          onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
+                          className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer space-y-0.5 text-left outline-none focus-visible:ring-2"
+                        >
                           <p className="text-muted-foreground font-mono text-xs font-medium">
                             {customer.code}
                           </p>
@@ -200,53 +234,72 @@ export const CrmCustomerListView = () => {
                             lines={1}
                             className="text-muted-foreground text-xs"
                           />
+                        </button>
+                        <div className="flex shrink-0 flex-col items-end gap-2">
+                          <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
+                            {customer.status === "ACTIVE" || customer.status === "INACTIVE"
+                              ? t(`customers.statusOptions.${customer.status}`)
+                              : customer.status}
+                          </StatusBadge>
+                          <Can policy="CrmCustomer.Update">
+                            <AppButton
+                              size="sm"
+                              variant="outline"
+                              loading={editLoadingId === customer.id}
+                              onClick={() => void openEdit(customer.id)}
+                            >
+                              <Pencil className="size-3.5" aria-hidden />
+                              {tCommon("edit")}
+                            </AppButton>
+                          </Can>
                         </div>
-                        <StatusBadge tone={resolveCustomerStatusTone(customer.status)}>
-                          {customer.status === "ACTIVE" || customer.status === "INACTIVE"
-                            ? t(`customers.statusOptions.${customer.status}`)
-                            : customer.status}
-                        </StatusBadge>
                       </div>
 
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-muted-foreground text-xs font-medium">
-                          {t("customers.fields.totalRevenue")}
-                        </span>
-                        <span className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">
-                          {formatVndCurrency(customer.totalRevenue)}
-                        </span>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => router.push(PATHS.CRM.CUSTOMER_DETAIL(customer.id))}
+                        className="focus-visible:ring-ring w-full cursor-pointer space-y-3 text-left outline-none focus-visible:ring-2"
+                      >
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-muted-foreground text-xs font-medium">
+                            {t("customers.fields.totalRevenue")}
+                          </span>
+                          <span className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">
+                            {formatVndCurrency(customer.totalRevenue)}
+                          </span>
+                        </div>
 
-                      <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3 text-xs">
-                        <div className="space-y-0.5">
-                          <dt className="text-muted-foreground inline-flex items-center gap-1">
-                            <FolderKanban className="text-primary size-3.5" aria-hidden />
-                            {t("customers.fields.projects")}
-                          </dt>
-                          <dd className="text-foreground text-sm font-semibold tabular-nums">
-                            {formatNumber(customer.projectCount)}
-                          </dd>
-                        </div>
-                        <div className="space-y-0.5">
-                          <dt className="text-muted-foreground inline-flex items-center gap-1">
-                            <Layers className="text-success size-3.5" aria-hidden />
-                            {t("customers.fields.saas")}
-                          </dt>
-                          <dd className="text-foreground text-sm font-semibold tabular-nums">
-                            {formatNumber(customer.saasProductCount)}
-                          </dd>
-                        </div>
-                        <div className="space-y-0.5">
-                          <dt className="text-muted-foreground inline-flex items-center gap-1">
-                            <TrendingUp className="text-warning size-3.5" aria-hidden />
-                            {t("customers.fields.openOpportunities")}
-                          </dt>
-                          <dd className="text-foreground text-sm font-semibold tabular-nums">
-                            {formatNumber(customer.openOpportunityCount)}
-                          </dd>
-                        </div>
-                      </dl>
-                    </button>
+                        <dl className="border-border/70 grid grid-cols-3 gap-3 border-t pt-3 text-xs">
+                          <div className="space-y-0.5">
+                            <dt className="text-muted-foreground inline-flex items-center gap-1">
+                              <FolderKanban className="text-primary size-3.5" aria-hidden />
+                              {t("customers.fields.projects")}
+                            </dt>
+                            <dd className="text-foreground text-sm font-semibold tabular-nums">
+                              {formatNumber(customer.projectCount)}
+                            </dd>
+                          </div>
+                          <div className="space-y-0.5">
+                            <dt className="text-muted-foreground inline-flex items-center gap-1">
+                              <Layers className="text-success size-3.5" aria-hidden />
+                              {t("customers.fields.saas")}
+                            </dt>
+                            <dd className="text-foreground text-sm font-semibold tabular-nums">
+                              {formatNumber(customer.saasProductCount)}
+                            </dd>
+                          </div>
+                          <div className="space-y-0.5">
+                            <dt className="text-muted-foreground inline-flex items-center gap-1">
+                              <TrendingUp className="text-warning size-3.5" aria-hidden />
+                              {t("customers.fields.openOpportunities")}
+                            </dt>
+                            <dd className="text-foreground text-sm font-semibold tabular-nums">
+                              {formatNumber(customer.openOpportunityCount)}
+                            </dd>
+                          </div>
+                        </dl>
+                      </button>
+                    </div>
                   ))}
                 </section>
 
@@ -302,6 +355,16 @@ export const CrmCustomerListView = () => {
           )}
         </div>
       </FilterDrawer>
+
+      <CustomerFormDrawer open={createOpen} onOpenChange={setCreateOpen} />
+      <CustomerFormDrawer
+        open={Boolean(editCustomer)}
+        onOpenChange={(open) => {
+          if (!open) setEditCustomer(null);
+        }}
+        customer={editCustomer}
+        onSaved={() => void portfolioQuery.refetch()}
+      />
     </Page>
   );
 };

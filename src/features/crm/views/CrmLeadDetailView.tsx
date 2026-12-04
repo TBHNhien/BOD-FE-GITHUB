@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowRightLeft,
   BriefcaseBusiness,
+  Building2,
   FileText,
   Pencil,
   Trash2,
@@ -35,6 +36,7 @@ import {
 } from "../constants/crm.constants";
 import { CrmKeyValueList, CrmMissingRecord, formatCrmDate } from "../components/crm-ui";
 import { LeadConvertDrawer } from "../components/LeadConvertDrawer";
+import { LeadConvertToCustomerDrawer } from "../components/LeadConvertToCustomerDrawer";
 import { LeadFormDrawer } from "../components/LeadFormDrawer";
 import { crmKeys, crmQueries } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
@@ -59,6 +61,7 @@ export const CrmLeadDetailView = ({
 
   const [editOpen, setEditOpen] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
+  const [convertToCustomerOpen, setConvertToCustomerOpen] = useState(false);
 
   const detailQuery = useQuery(crmQueries.leadDetail(id));
   const lead = detailQuery.data;
@@ -97,6 +100,7 @@ export const CrmLeadDetailView = ({
   }
 
   const isConverted = lead.status === "CONVERTED";
+  const canConvert = lead.status !== "CONVERTED" && lead.status !== "DISQUALIFIED";
 
   const handleDelete = () => {
     confirmDestructive({
@@ -142,12 +146,22 @@ export const CrmLeadDetailView = ({
                 </AppButton>
               </Can>
             )}
-            <Can policy="CrmLead.Convert">
-              <AppButton variant="default" onClick={() => setConvertOpen(true)}>
-                <ArrowRightLeft className="size-4" aria-hidden />
-                {t("leads.convertButton")}
-              </AppButton>
-            </Can>
+            {canConvert && (
+              <Can policy="CrmLead.Convert">
+                <AppButton variant="outline" onClick={() => setConvertToCustomerOpen(true)}>
+                  <Building2 className="size-4" aria-hidden />
+                  {t("leads.convertToCustomerButton")}
+                </AppButton>
+              </Can>
+            )}
+            {canConvert && (
+              <Can policy="CrmLead.Convert">
+                <AppButton variant="default" onClick={() => setConvertOpen(true)}>
+                  <ArrowRightLeft className="size-4" aria-hidden />
+                  {t("leads.convertButton")}
+                </AppButton>
+              </Can>
+            )}
           </div>
         ) : undefined
       }
@@ -293,6 +307,11 @@ export const CrmLeadDetailView = ({
         />
       )}
       <LeadConvertDrawer open={convertOpen} onOpenChange={setConvertOpen} lead={lead} />
+      <LeadConvertToCustomerDrawer
+        open={convertToCustomerOpen}
+        onOpenChange={setConvertToCustomerOpen}
+        lead={lead}
+      />
     </Page>
   );
 };

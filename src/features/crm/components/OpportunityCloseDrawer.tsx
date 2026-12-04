@@ -18,6 +18,7 @@ import {
   TextareaField,
   toast,
 } from "@/shared/components";
+import { projectKeys } from "@/features/projects";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { crmKeys, useCrmLookups } from "../queries/crm.queries";
@@ -110,6 +111,8 @@ export const OpportunityCloseDrawer = ({
     void queryClient.invalidateQueries({ queryKey: crmKeys.opportunitiesRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
+    void queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() });
+    void queryClient.invalidateQueries({ queryKey: projectKeys.lookups() });
     void queryClient.invalidateQueries({ queryKey: ["partners"] });
   };
 

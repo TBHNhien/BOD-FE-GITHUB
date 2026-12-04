@@ -9,6 +9,7 @@ const ALLOWED_PARAMS = [
   "industryId",
   "ownerUserId",
   "status",
+  "isCustomer",
   "page",
   "pageSize",
 ] as const;

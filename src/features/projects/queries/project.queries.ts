@@ -145,6 +145,8 @@ export const projectQueries = {
       queryKey: projectKeys.lookups(),
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectLookups({ signal })),
       staleTime: 60_000,
+      // Form tạo/sửa cần danh mục khách mới nhất sau khi tạo CRM customer.
+      refetchOnMount: "always",
     }),
   detail: (id: string) =>
     queryOptions({
