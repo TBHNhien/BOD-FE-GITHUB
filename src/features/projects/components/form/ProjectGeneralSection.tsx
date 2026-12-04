@@ -145,7 +145,6 @@ export const ProjectGeneralSection = ({
             name="customerPartnerId"
             label={tFields("customer")}
             options={customerOptions}
-            required={mode === "create" || !project?.customerPartnerId}
             disabled={customerLocked || isReadOnly}
           />
           {customerLocked && (

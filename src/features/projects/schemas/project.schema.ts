@@ -82,15 +82,6 @@ export const projectSchema = z
   .refine((data) => !data.plannedAcceptanceDate || data.plannedAcceptanceDate >= data.startDate, {
     message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
     path: ["plannedAcceptanceDate"],
-  })
-  .superRefine((data, ctx) => {
-    if (data.customerPartnerId === "none" || data.customerPartnerId.trim().length === 0) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Vui lòng chọn khách hàng chính.",
-        path: ["customerPartnerId"],
-      });
-    }
   });
 
 export type ProjectFormValues = z.infer<typeof projectSchema>;
@@ -190,7 +181,10 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
   ...profileFieldsOf(values),
-  customerPartnerId: Number(values.customerPartnerId),
+  customerPartnerId:
+    values.customerPartnerId === "none" || !values.customerPartnerId.trim()
+      ? null
+      : Number(values.customerPartnerId),
   configuration: {
     progressMethod: values.progressMethod.trim(),
     delayWarningDays: values.delayWarningDays,

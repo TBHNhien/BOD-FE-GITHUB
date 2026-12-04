@@ -144,7 +144,8 @@ export interface ProjectProfileWriteFields {
 }
 
 export interface ProjectCreatePayload extends ProjectProfileWriteFields {
-  customerPartnerId: number;
+  /** Không bắt buộc: `null` = tạo dự án chưa có khách hàng, gán sau khi sửa dự án. */
+  customerPartnerId: number | null;
   configuration: ProjectConfiguration;
 }
 
