@@ -112,6 +112,7 @@
     "overviewRisk": "Rủi ro & quyết định",
     "saas": "SaaS",
     "projectBase": "Dự Án",
+    "govDigitalTransform": "Chuyển Đổi Số Nhà Nước",
     "documents": "Tài Liệu (SaaS, Solution)",
     "documentsAi": "Tương Tác AI",
     "subOverview": "Tổng Quan",
@@ -3383,6 +3384,12 @@
     "overviewSubtitle": "Thư viện tài liệu sản phẩm SaaS, danh mục giải pháp đóng gói và bảng giá thương mại.",
     "aiTitle": "Tương Tác AI — Tài Liệu (SaaS, Solution)",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
+    "developingTitle": "Đang Phát Triển",
+    "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
+  },
+  "govDx": {
+    "overviewTitle": "Tổng Quan — Chuyển Đổi Số Nhà Nước",
+    "detailTitle": "Chi Tiết — Chuyển Đổi Số Nhà Nước",
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
   }

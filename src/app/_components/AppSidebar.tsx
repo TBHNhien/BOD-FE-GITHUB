@@ -46,6 +46,7 @@ const NAV_ICON_MAP: Record<NavigationItem["iconName"], typeof TrendingUp> = {
   folder: FolderKanban,
   box: Package,
   layers: Layers,
+  building: Building2,
   file: FileText,
   shield: ShieldCheck,
   users: Users,
@@ -61,6 +62,8 @@ const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   projectDetail: FileText,
   saasOverview: TrendingUp,
   saasDetail: Package,
+  govDxOverview: TrendingUp,
+  govDxDetail: FileText,
   documentsOverview: FileText,
   documentsAi: Sparkles,
   org: Network,
@@ -86,6 +89,8 @@ const NAV_IDLE_ICON_TONE: Record<NavigationItem["iconName"], string> = {
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   box: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   layers:
+    "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
+  building:
     "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   file: "bg-[#fff4ed] text-[#f19768] group-hover:bg-card group-hover:text-[#f53d00] group-hover:shadow-2xs dark:bg-white/5 dark:text-[#ff9b73]",
   shield:

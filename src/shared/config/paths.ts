@@ -29,6 +29,11 @@ export const PATHS = {
     DEFAULT_DETAIL: "/saas/crm-callcenter",
     DETAIL: (id: string | number) => `/saas/${id}`,
   },
+  GOV_DX: {
+    ROOT: "/gov-dx",
+    DEFAULT_DETAIL: "/gov-dx/overview-detail",
+    DETAIL: (id: string | number) => `/gov-dx/${id}`,
+  },
   DOCUMENTS: {
     ROOT: "/documents",
     AI: "/documents/ai",
