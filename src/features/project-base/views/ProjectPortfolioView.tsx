@@ -7,9 +7,6 @@ import {
   Building2,
   ChartColumnIncreasing,
   ChartPie,
-  CheckCircle2,
-  CircleAlert,
-  Clock,
   Coins,
   FolderKanban,
   Layers,
@@ -35,7 +32,6 @@ import {
   DashboardSkeleton,
   ErrorState,
   FilterPillSelect,
-  KpiTile,
   OverviewGroup,
   Page,
   SectionCard,
@@ -197,6 +193,49 @@ export const ProjectPortfolioView = () => {
     ];
   }, [data]);
 
+  const summary = data?.summary ?? {
+    totalProjects: 0,
+    inProgressProjects: 0,
+    completedProjects: 0,
+    delayedProjects: 0,
+    plannedProjects: 0,
+    onHoldProjects: 0,
+    cancelledProjects: 0,
+    averageProfitMarginPercent: 0,
+  };
+  const percentOfTotal = (count: number) =>
+    summary.totalProjects > 0 ? (count / summary.totalProjects) * 100 : 0;
+  const lifecycleRows = (
+    [
+      ["IN_PROGRESS", summary.inProgressProjects, "var(--chart-1)"],
+      ["ACCEPTED", summary.completedProjects, "var(--chart-4)"],
+      ["PLANNED", summary.plannedProjects, "var(--chart-3)"],
+      ["ON_HOLD", summary.onHoldProjects, "var(--chart-2)"],
+      ["CANCELLED", summary.cancelledProjects, "var(--muted-foreground)"],
+    ] as const
+  ).map(([status, count, color]) => ({
+    label: tProjects(`status.${status}`),
+    value: count,
+    color,
+    text: `${count} (${formatDecimal(percentOfTotal(count))}%)`,
+  }));
+  // Vòng biên lợi nhuận: phần lợi nhuận và phần chi phí trên 100% doanh thu (âm thì vẽ 0%).
+  const marginShare = Math.min(100, Math.max(0, summary.averageProfitMarginPercent));
+  const marginRows = [
+    {
+      label: t("portfolio.kpi.marginProfit"),
+      value: marginShare,
+      color: "var(--chart-1)",
+      text: `${formatDecimal(summary.averageProfitMarginPercent)}%`,
+    },
+    {
+      label: t("portfolio.kpi.marginCost"),
+      value: 100 - marginShare,
+      color: "var(--muted-foreground)",
+      text: `${formatDecimal(100 - marginShare)}%`,
+    },
+  ];
+
   return (
     <Page
       titleIcon={FolderKanban}
@@ -252,35 +291,48 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
-              <KpiTile
-                icon={<FolderKanban className="size-4" />}
-                label={t("portfolio.kpi.total")}
-                value={String(data!.summary.totalProjects)}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {/* Trạng thái vòng đời: các nhóm không chồng nhau nên cộng đúng bằng tổng dự án. */}
+              <LegendDonutCard
+                title={t("portfolio.kpi.lifecycleTitle")}
+                titleIcon={FolderKanban}
+                ariaLabel={t("portfolio.kpi.lifecycleTitle")}
+                rows={lifecycleRows}
+                center={
+                  <>
+                    <span className="text-foreground text-lg font-extrabold tabular-nums">
+                      {summary.totalProjects}
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("portfolio.kpi.total")}
+                    </span>
+                  </>
+                }
               />
-              <KpiTile
-                icon={<Clock className="size-4" />}
-                label={t("portfolio.kpi.inProgress")}
-                value={String(data!.summary.inProgressProjects)}
+
+              <LegendDonutCard
+                title={t("portfolio.kpi.avgMargin")}
+                titleIcon={Target}
+                ariaLabel={t("portfolio.kpi.avgMargin")}
+                rows={marginRows}
+                center={
+                  <>
+                    <span
+                      className={cn(
+                        "text-lg font-extrabold tabular-nums",
+                        summary.averageProfitMarginPercent < 0
+                          ? "text-destructive"
+                          : "text-foreground",
+                      )}
+                    >
+                      {formatDecimal(summary.averageProfitMarginPercent)}%
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {t("portfolio.kpi.marginCenter")}
+                    </span>
+                  </>
+                }
               />
-              <KpiTile
-                icon={<CheckCircle2 className="size-4" />}
-                label={t("portfolio.kpi.completed")}
-                value={String(data!.summary.completedProjects)}
-              />
-              <KpiTile
-                icon={<CircleAlert className="size-4" />}
-                label={t("portfolio.kpi.delayed")}
-                value={String(data!.summary.delayedProjects)}
-                accent="warning"
-              />
-              <div className="col-span-2 md:col-span-1">
-                <KpiTile
-                  icon={<Target className="size-4" />}
-                  label={t("portfolio.kpi.avgMargin")}
-                  value={`${formatDecimal(data!.summary.averageProfitMarginPercent)}%`}
-                />
-              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">

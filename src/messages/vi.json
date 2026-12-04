@@ -2192,7 +2192,11 @@
         "inProgress": "Đang triển khai",
         "completed": "Hoàn thành",
         "delayed": "Chậm tiến độ",
-        "avgMargin": "Lợi nhuận TB (%)"
+        "avgMargin": "Lợi nhuận TB (%)",
+        "lifecycleTitle": "Giai đoạn dự án",
+        "marginCenter": "Biên LN TB",
+        "marginProfit": "Lợi nhuận / doanh thu",
+        "marginCost": "Chi phí / doanh thu"
       },
       "sectorCard": {
         "title": "Cơ cấu dự án theo lĩnh vực",
@@ -2222,9 +2226,9 @@
         "profit": "Lợi nhuận"
       },
       "statusCard": {
-        "title": "Tình trạng dự án",
+        "title": "Tình trạng tiến độ",
         "center": "Dự án",
-        "aria": "Tình trạng dự án"
+        "aria": "Tình trạng tiến độ"
       },
       "list": {
         "title": "Danh mục dự án nổi bật",

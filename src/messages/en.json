@@ -2192,7 +2192,11 @@
         "inProgress": "In progress",
         "completed": "Completed",
         "delayed": "Delayed",
-        "avgMargin": "Avg. margin (%)"
+        "avgMargin": "Avg. margin (%)",
+        "lifecycleTitle": "Project stage",
+        "marginCenter": "Avg margin",
+        "marginProfit": "Profit / revenue",
+        "marginCost": "Cost / revenue"
       },
       "sectorCard": {
         "title": "Projects by sector",
@@ -2222,9 +2226,9 @@
         "profit": "Profit"
       },
       "statusCard": {
-        "title": "Project status",
+        "title": "Schedule health",
         "center": "Projects",
-        "aria": "Project status"
+        "aria": "Schedule health"
       },
       "list": {
         "title": "Featured projects",
