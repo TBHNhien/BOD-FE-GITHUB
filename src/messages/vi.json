@@ -3333,7 +3333,9 @@
       "deletedSuccess": "Đã xoá thuê bao SaaS.",
       "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
-    }
+    },
+    "pickMonth": "Chọn tháng nhập liệu",
+    "monthShort": "Tháng {month}"
   },
   "digitalTransformRevenue": {
     "title": "Doanh thu chuyển đổi số theo tỉnh",

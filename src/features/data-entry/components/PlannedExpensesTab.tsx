@@ -3,18 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  CalendarClock,
-  Check,
-  CheckCircle2,
-  Clock,
-  ListChecks,
-  PenLine,
-  Plus,
-  Wallet,
-  X,
-  Zap,
-} from "lucide-react";
+import { CalendarClock, Check, ListChecks, PenLine, Plus, Wallet, X, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -26,7 +15,6 @@ import {
   AppButton,
   DataListView,
   DatePickerField,
-  FilterSelect,
   InputField,
   KpiTile,
   MoneyField,
@@ -37,13 +25,11 @@ import {
   TableSkeleton,
   TruncatedText,
   useConfirm,
-  type StatusTone,
 } from "@/shared/components";
 import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { PLANNED_EXPENSE_STATUSES } from "../constants/data-entry.constants";
+import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshPlannedExpenses } from "../queries/data-entry.queries";
 import {
   plannedExpenseRowSchema,
@@ -52,13 +38,11 @@ import {
   type PlannedExpenseFormValues,
 } from "../schemas/data-entry.schema";
 import {
-  approvePlannedExpense,
   createPlannedExpense,
   deletePlannedExpense,
-  rejectPlannedExpense,
   updatePlannedExpense,
 } from "../services/data-entry.service";
-import type { PlannedExpenseApprovalStatus, PlannedExpenseRecord } from "../types/data-entry.type";
+import type { PlannedExpenseRecord } from "../types/data-entry.type";
 import { buildPlannedExpenseAutofill } from "../utils/data-entry.autofill";
 import { parseYearMonth, toMonthEndDate } from "../utils/data-entry.utils";
 import { useFastEntryForm } from "./use-fast-entry-form";
@@ -70,12 +54,6 @@ interface PlannedExpensesTabProps {
   canDelete: boolean;
   onDirtyChange: (dirty: boolean) => void;
 }
-
-const APPROVAL_TONE: Record<PlannedExpenseApprovalStatus, StatusTone> = {
-  PENDING: "warning",
-  APPROVED: "success",
-  REJECTED: "danger",
-};
 
 interface PlannedExpenseRowEditorProps {
   record: PlannedExpenseRecord | null;
@@ -235,12 +213,10 @@ export const PlannedExpensesTab = ({
   onDirtyChange,
 }: PlannedExpensesTabProps) => {
   const t = useTranslations("dataEntry");
-  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const { confirmDestructive } = useConfirm();
 
   const [scope, setScope] = useState<"month" | "all">("month");
-  const [statusFilter, setStatusFilter] = useState<string>("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [draftKey, setDraftKey] = useState<number | null>(null);
   const draftSeq = useRef(0);
@@ -248,7 +224,6 @@ export const PlannedExpensesTab = ({
   const query = useQuery(
     dataEntryQueries.plannedExpenses({
       month: scope === "month" ? month : "all",
-      status: statusFilter || undefined,
     }),
   );
 
@@ -267,16 +242,11 @@ export const PlannedExpensesTab = ({
 
   useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
 
+  // Dự chi được duyệt ngay khi nhập; khoản bị từ chối trước đây (dữ liệu cũ) không tính vào tổng.
   const kpis = useMemo(() => {
-    const total = items.reduce((sum, item) => sum + (item.amount ?? 0), 0);
-    const approved = items
-      .filter((item) => item.approvalStatus === "APPROVED")
-      .reduce((sum, item) => sum + (item.amount ?? 0), 0);
-    const pending = items
-      .filter((item) => item.approvalStatus === "PENDING")
-      .reduce((sum, item) => sum + (item.amount ?? 0), 0);
-    const approvedPercent = total > 0 ? (approved / total) * 100 : null;
-    return { total, approved, pending, approvedPercent, count: items.length };
+    const counted = items.filter((item) => item.approvalStatus !== "REJECTED");
+    const total = counted.reduce((sum, item) => sum + (item.amount ?? 0), 0);
+    return { total, count: counted.length };
   }, [items]);
 
   const openNewDraft = useCallback(() => {
@@ -284,36 +254,6 @@ export const PlannedExpensesTab = ({
     draftSeq.current += 1;
     setDraftKey(draftSeq.current);
   }, []);
-
-  const requestApprove = (record: PlannedExpenseRecord) =>
-    confirmDestructive({
-      title: t("plannedExpenses.confirmApproveTitle", { title: record.title }),
-      description: t("plannedExpenses.confirmApproveDescription", {
-        amount: record.amount === null ? t("notEntered") : formatVndCurrency(record.amount),
-      }),
-      confirmText: t("plannedExpenses.actions.approve"),
-      cancelText: tCommon("cancel"),
-      onConfirm: async () => {
-        const res = await approvePlannedExpense(record.id);
-        if (handleApiResponse(res, { successMessage: t("plannedExpenses.approvedSuccess") })) {
-          await refreshPlannedExpenses(queryClient);
-        }
-      },
-    });
-
-  const requestReject = (record: PlannedExpenseRecord) =>
-    confirmDestructive({
-      title: t("plannedExpenses.confirmRejectTitle", { title: record.title }),
-      description: t("plannedExpenses.confirmRejectDescription"),
-      confirmText: t("plannedExpenses.actions.reject"),
-      cancelText: tCommon("cancel"),
-      onConfirm: async () => {
-        const res = await rejectPlannedExpense(record.id);
-        if (handleApiResponse(res, { successMessage: t("plannedExpenses.rejectedSuccess") })) {
-          await refreshPlannedExpenses(queryClient);
-        }
-      },
-    });
 
   const requestDelete = (record: PlannedExpenseRecord) =>
     confirmDestructive({
@@ -335,27 +275,12 @@ export const PlannedExpensesTab = ({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <KpiTile
           label={t("plannedExpenses.kpi.total")}
           value={formatVndCurrency(kpis.total)}
           icon={<Wallet />}
           iconTone="primary"
-        />
-        <KpiTile
-          label={t("plannedExpenses.kpi.approved")}
-          value={formatVndCurrency(kpis.approved)}
-          hint={
-            kpis.approvedPercent !== null ? `${formatDecimal(kpis.approvedPercent)}%` : undefined
-          }
-          icon={<CheckCircle2 />}
-          iconTone="success"
-        />
-        <KpiTile
-          label={t("plannedExpenses.kpi.pending")}
-          value={formatVndCurrency(kpis.pending)}
-          icon={<Clock />}
-          iconTone="warning"
         />
         <KpiTile
           label={t("plannedExpenses.kpi.count")}
@@ -390,17 +315,6 @@ export const PlannedExpensesTab = ({
                 {t("plannedExpenses.scopeAll")}
               </AppButton>
             </div>
-            <FilterSelect
-              value={statusFilter}
-              onChange={setStatusFilter}
-              options={PLANNED_EXPENSE_STATUSES.map((s) => ({
-                value: s,
-                label: t(`plannedExpenses.status.${s}`),
-              }))}
-              placeholder={t("plannedExpenses.allStatuses")}
-              allLabel={t("plannedExpenses.allStatuses")}
-              className="w-40"
-            />
             {addButton}
           </div>
         }
@@ -455,9 +369,12 @@ export const PlannedExpensesTab = ({
                         }}
                       />
                       <span className="text-foreground text-sm font-semibold">{record.title}</span>
-                      <StatusBadge tone={APPROVAL_TONE[record.approvalStatus]}>
-                        {t(`plannedExpenses.status.${record.approvalStatus}`)}
-                      </StatusBadge>
+                      {/* Không còn bước duyệt: chỉ đánh dấu khoản bị từ chối trước đây. */}
+                      {record.approvalStatus === "REJECTED" && (
+                        <StatusBadge tone="danger">
+                          {t("plannedExpenses.status.REJECTED")}
+                        </StatusBadge>
+                      )}
                     </div>
                     <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
                       <span>{categoryNames.get(record.categoryId) ?? record.categoryName}</span>
@@ -490,29 +407,6 @@ export const PlannedExpensesTab = ({
                     >
                       {record.amount === null ? t("notEntered") : formatVndCurrency(record.amount)}
                     </p>
-
-                    {canUpdate && record.approvalStatus === "PENDING" && (
-                      <div className="flex items-center gap-1.5">
-                        <AppButton
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          leftIcon={<Check className="text-success size-3.5" />}
-                          onClick={() => requestApprove(record)}
-                        >
-                          {t("plannedExpenses.actions.approve")}
-                        </AppButton>
-                        <AppButton
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          leftIcon={<X className="text-destructive size-3.5" />}
-                          onClick={() => requestReject(record)}
-                        >
-                          {t("plannedExpenses.actions.reject")}
-                        </AppButton>
-                      </div>
-                    )}
 
                     {(canUpdate || canDelete) && (
                       <RowActionsMenu

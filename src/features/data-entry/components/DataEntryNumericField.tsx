@@ -124,7 +124,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
               maxIntegerDigits={resolvedMaxIntegerDigits}
               className={cn(
                 "bg-background h-9 text-right font-medium",
-                !hasValue && "placeholder:text-muted-foreground/75 placeholder:font-normal",
+                !hasValue && "placeholder:text-muted-foreground/55 placeholder:font-normal",
               )}
             />
 

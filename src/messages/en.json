@@ -3333,7 +3333,9 @@
       "deletedSuccess": "Subscription deleted.",
       "emptyTitle": "No SaaS Subscriptions",
       "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share."
-    }
+    },
+    "pickMonth": "Choose entry month",
+    "monthShort": "{month, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}"
   },
   "digitalTransformRevenue": {
     "title": "Digital transformation revenue by province",

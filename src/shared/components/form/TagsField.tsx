@@ -105,7 +105,7 @@ export const TagsField = <TValues extends FieldValues>({
                     field.onBlur();
                   }}
                   placeholder={tags.length === 0 ? placeholder : undefined}
-                  className="placeholder:text-muted-foreground h-6 min-w-40 flex-1 bg-transparent px-1 text-sm outline-none"
+                  className="placeholder:text-muted-foreground/55 h-6 min-w-40 flex-1 bg-transparent px-1 text-sm outline-none"
                 />
               )}
             </div>
