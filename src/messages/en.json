@@ -2195,29 +2195,12 @@
         "status": "Status"
       },
       "kpi": {
-        "total": "Total projects",
-        "inProgress": "In progress",
-        "completed": "Completed",
-        "delayed": "Delayed",
-        "avgMargin": "Avg. Margin (%)",
-        "lifecycleTitle": "Stage",
-        "marginCenter": "Avg margin",
-        "marginProfit": "Profit / revenue",
-        "marginCost": "Cost / revenue",
-        "totalCount": "Total projects"
+        "total": "Total projects"
       },
       "sectorCard": {
         "title": "Sectors",
         "center": "Projects",
         "aria": "Sectors"
-      },
-      "progressCard": {
-        "title": "Overall Delivery Progress",
-        "aria": "Planned vs actual progress by month",
-        "avg": "Avg. progress",
-        "plan": "Plan",
-        "variance": "Variance",
-        "actual": "Actual"
       },
       "financeCard": {
         "title": "Portfolio Financial Overview",
@@ -2234,9 +2217,10 @@
         "profit": "Profit"
       },
       "statusCard": {
-        "title": "Schedule Health",
+        "title": "Status",
         "center": "Projects",
-        "aria": "Schedule health"
+        "aria": "Schedule health",
+        "other": "Other"
       },
       "list": {
         "title": "Featured Projects",
@@ -2250,7 +2234,7 @@
         "noIndustry": "Unassigned"
       },
       "customerCard": {
-        "title": "Projects By Customer",
+        "title": "Customers",
         "others": "Other customers ({count})",
         "none": "No customer yet"
       }

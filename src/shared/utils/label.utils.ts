@@ -7,3 +7,18 @@ export const breakLabelNote = (label: string): string => {
   const match = /^(.*?)\s*(\([^()]{6,}\))\s*$/.exec(label);
   return match ? `${match[1]}\n${match[2]}` : label;
 };
+
+const LEGAL_PREFIX =
+  /^(tổng công ty|công ty|cty|tập đoàn|cổ phần|cp|tnhh|mtv|một thành viên|trách nhiệm hữu hạn)(\s+|$)/iu;
+const LEGAL_SUFFIX = /[\s,]+(jsc|co\.?,?\s*ltd\.?|ltd\.?|corp\.?)$/iu;
+
+/**
+ * Tên công ty ngắn cho biểu đồ: bỏ pháp danh đầu/cuối ("Công ty CP DATT" → "DATT",
+ * "Công ty TNHH MEBI TEST" → "MEBI TEST"). Không còn gì thì trả lại tên gốc.
+ */
+export const shortCompanyName = (name: string): string => {
+  let short = name.trim();
+  while (LEGAL_PREFIX.test(short)) short = short.replace(LEGAL_PREFIX, "");
+  short = short.replace(LEGAL_SUFFIX, "").trim();
+  return short || name.trim();
+};
