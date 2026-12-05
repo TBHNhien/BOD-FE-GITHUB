@@ -2,10 +2,21 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
-import { Building2, Calendar, FolderKanban, Layers, Pencil, Plus, TrendingUp } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  Building2,
+  Calendar,
+  FolderKanban,
+  Layers,
+  Pencil,
+  Plus,
+  Trash2,
+  TrendingUp,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { deletePartner, partnerKeys } from "@/features/partners";
+import { handleApiResponse } from "@/shared/api/handle-api";
 import { Can } from "@/shared/auth/Can";
 import {
   AppButton,
@@ -21,15 +32,16 @@ import {
   StatusBadge,
   TruncatedText,
   toast,
+  useConfirm,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { resolveCustomerStatusTone } from "../constants/crm.constants";
 import { CrmKpiCard } from "../components/crm-ui";
 import { CustomerFormDrawer } from "../components/CustomerFormDrawer";
-import { crmQueries, useCrmLookups } from "../queries/crm.queries";
+import { crmKeys, crmQueries, useCrmLookups } from "../queries/crm.queries";
 import { crmService } from "../services/crm.service";
-import type { CrmCustomer360Data } from "../types/crm.type";
+import type { CrmCustomer360Data, CrmCustomerListItem } from "../types/crm.type";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEAR_OPTIONS = [CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2];
@@ -48,6 +60,8 @@ export const CrmCustomerListView = () => {
   const t = useTranslations("crm");
   const tCommon = useTranslations("common");
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const { confirmDestructive } = useConfirm();
 
   const [params, setParams] = useQueryStates(PORTFOLIO_PARSERS, {
     history: "replace",
@@ -126,6 +140,29 @@ export const CrmCustomerListView = () => {
     } finally {
       setEditLoadingId(null);
     }
+  };
+
+  const requestDelete = (customer: CrmCustomerListItem) => {
+    const projectHint =
+      customer.projectCount > 0
+        ? ` ${t("customers.deleteProjectHint", { count: customer.projectCount })}`
+        : "";
+    confirmDestructive({
+      title: t("customers.deleteTitle", { name: customer.name }),
+      description: `${t("customers.deleteDescription")}${projectHint}`,
+      confirmText: tCommon("delete"),
+      onConfirm: async () => {
+        const res = await deletePartner(customer.id);
+        if (handleApiResponse(res, { successMessage: t("customers.deletedSuccess") })) {
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() }),
+            queryClient.invalidateQueries({ queryKey: crmKeys.statusBreakdownRoot() }),
+            queryClient.invalidateQueries({ queryKey: partnerKeys.all }),
+          ]);
+        }
+      },
+    });
   };
 
   return (
@@ -238,17 +275,29 @@ export const CrmCustomerListView = () => {
                               ? t(`customers.statusOptions.${customer.status}`)
                               : customer.status}
                           </StatusBadge>
-                          <Can policy="CrmCustomer.Update">
-                            <AppButton
-                              size="sm"
-                              variant="outline"
-                              loading={editLoadingId === customer.id}
-                              onClick={() => void openEdit(customer.id)}
-                            >
-                              <Pencil className="size-3.5" aria-hidden />
-                              {tCommon("edit")}
-                            </AppButton>
-                          </Can>
+                          <div className="flex flex-wrap justify-end gap-2">
+                            <Can policy="CrmCustomer.Update">
+                              <AppButton
+                                size="sm"
+                                variant="outline"
+                                loading={editLoadingId === customer.id}
+                                onClick={() => void openEdit(customer.id)}
+                              >
+                                <Pencil className="size-3.5" aria-hidden />
+                                {tCommon("edit")}
+                              </AppButton>
+                            </Can>
+                            <Can policy="Partner.Delete">
+                              <AppButton
+                                size="sm"
+                                variant="outline"
+                                onClick={() => requestDelete(customer)}
+                              >
+                                <Trash2 className="size-3.5" aria-hidden />
+                                {tCommon("delete")}
+                              </AppButton>
+                            </Can>
+                          </div>
                         </div>
                       </div>
 
