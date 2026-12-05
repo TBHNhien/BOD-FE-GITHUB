@@ -31,12 +31,10 @@ const crossSellSchema = z.object({
     .trim()
     .refine((v) => v !== "" && Number(v) >= 0, "Giá trị dự kiến không hợp lệ."),
   probability: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 100,
-      "Xác suất phải từ 0 đến 100%.",
-    ),
+    .number("Xác suất phải từ 0 đến 100%.")
+    .int("Xác suất phải là số nguyên.")
+    .min(0, "Xác suất phải từ 0 đến 100%.")
+    .max(100, "Xác suất phải từ 0 đến 100%."),
   expectedCloseDate: z.string().optional(),
   ownerUserId: z.string(),
   notes: z.string().trim().optional(),
@@ -75,7 +73,7 @@ export const CrossSellDrawer = ({
       name: "",
       opportunityType: "CROSS_SELL",
       expectedValue: "0",
-      probability: "40",
+      probability: 40,
       expectedCloseDate: "",
       ownerUserId: NONE_VALUE,
       notes: "",
@@ -88,7 +86,7 @@ export const CrossSellDrawer = ({
       name: `${customerName} - `,
       opportunityType: "CROSS_SELL",
       expectedValue: "0",
-      probability: "40",
+      probability: 40,
       expectedCloseDate: "",
       ownerUserId: NONE_VALUE,
       notes: "",
@@ -105,7 +103,7 @@ export const CrossSellDrawer = ({
         name: values.name.trim(),
         opportunityType: values.opportunityType,
         expectedValue: Number(values.expectedValue) || 0,
-        probability: Number(values.probability) || 40,
+        probability: values.probability,
         expectedCloseDate: values.expectedCloseDate?.trim() || null,
         ownerUserId: toOptionalNumber(values.ownerUserId),
         notes: values.notes?.trim() || null,

@@ -34,12 +34,10 @@ const convertSchema = z.object({
     .trim()
     .refine((v) => v !== "" && Number(v) >= 0, "Vui lòng nhập giá trị dự kiến hợp lệ."),
   probability: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 100,
-      "Xác suất phải từ 0 đến 100%.",
-    ),
+    .number("Xác suất phải từ 0 đến 100%.")
+    .int("Xác suất phải là số nguyên.")
+    .min(0, "Xác suất phải từ 0 đến 100%.")
+    .max(100, "Xác suất phải từ 0 đến 100%."),
   expectedCloseDate: z.string().optional(),
   partnerId: z.string(),
   ownerUserId: z.string(),
@@ -74,7 +72,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
       opportunityName: "",
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
-      probability: "20",
+      probability: 20,
       expectedCloseDate: "",
       partnerId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
@@ -90,7 +88,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
         : lead.companyName,
       opportunityType: "NEW_BUSINESS",
       expectedValue: "0",
-      probability: "20",
+      probability: 20,
       expectedCloseDate: "",
       partnerId: lead.partnerId ? String(lead.partnerId) : NONE_VALUE,
       ownerUserId: lead.ownerUserId ? String(lead.ownerUserId) : NONE_VALUE,
@@ -113,7 +111,7 @@ export const LeadConvertDrawer = ({ open, onOpenChange, lead }: LeadConvertDrawe
         opportunityName: values.opportunityName?.trim() || null,
         opportunityType: values.opportunityType,
         expectedValue: Number(values.expectedValue) || 0,
-        probability: Number(values.probability) || 20,
+        probability: values.probability,
         expectedCloseDate: values.expectedCloseDate?.trim() || null,
         partnerId: toOptionalNumber(values.partnerId),
         ownerUserId: toOptionalNumber(values.ownerUserId),

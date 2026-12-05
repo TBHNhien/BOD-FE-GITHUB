@@ -35,12 +35,10 @@ const opportunitySchema = z.object({
     .trim()
     .refine((v) => v !== "" && Number(v) >= 0, "Giá trị dự kiến không hợp lệ."),
   probability: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 100,
-      "Xác suất phải từ 0 đến 100%.",
-    ),
+    .number("Xác suất phải từ 0 đến 100%.")
+    .int("Xác suất phải là số nguyên.")
+    .min(0, "Xác suất phải từ 0 đến 100%.")
+    .max(100, "Xác suất phải từ 0 đến 100%."),
   expectedCloseDate: z.string().optional(),
   partnerId: z.string(),
   ownerUserId: z.string(),
@@ -80,7 +78,7 @@ export const OpportunityFormDrawer = ({
       opportunityType: "NEW_BUSINESS",
       stage: "DISCOVERY",
       expectedValue: "0",
-      probability: "20",
+      probability: 20,
       expectedCloseDate: "",
       partnerId: NONE_VALUE,
       ownerUserId: NONE_VALUE,
@@ -100,7 +98,7 @@ export const OpportunityFormDrawer = ({
         opportunityType: opportunity.opportunityType,
         stage: openStage,
         expectedValue: String(opportunity.expectedValue ?? 0),
-        probability: String(opportunity.probability ?? 20),
+        probability: opportunity.probability ?? 20,
         expectedCloseDate: opportunity.expectedCloseDate?.slice(0, 10) ?? "",
         partnerId: opportunity.partnerId ? String(opportunity.partnerId) : NONE_VALUE,
         ownerUserId: opportunity.ownerUserId ? String(opportunity.ownerUserId) : NONE_VALUE,
@@ -112,7 +110,7 @@ export const OpportunityFormDrawer = ({
         opportunityType: "NEW_BUSINESS",
         stage: "DISCOVERY",
         expectedValue: "0",
-        probability: "20",
+        probability: 20,
         expectedCloseDate: "",
         partnerId: NONE_VALUE,
         ownerUserId: NONE_VALUE,
@@ -131,7 +129,7 @@ export const OpportunityFormDrawer = ({
         name: values.name.trim(),
         opportunityType: values.opportunityType,
         expectedValue: Number(values.expectedValue) || 0,
-        probability: Number(values.probability) || 20,
+        probability: values.probability,
         expectedCloseDate: values.expectedCloseDate?.trim() || null,
         partnerId: toOptionalNumber(values.partnerId),
         ownerUserId: toOptionalNumber(values.ownerUserId),

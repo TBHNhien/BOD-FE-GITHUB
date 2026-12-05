@@ -89,7 +89,7 @@ export const buildRandomConvertToCustomerForm = (): {
 export const buildRandomOpportunityForm = (): {
   name: string;
   expectedValue: string;
-  probability: string;
+  probability: number;
   expectedCloseDate: string;
   notes: string;
 } => {
@@ -100,7 +100,7 @@ export const buildRandomOpportunityForm = (): {
   return {
     name: `${getRandomItem(COMPANY_NAMES)} ${suffix} - Giải pháp MebiOS`,
     expectedValue: String(valueBillion * 1_000_000_000),
-    probability: String(getRandomItem([20, 40, 60, 80])),
+    probability: getRandomItem([20, 40, 60, 80]),
     expectedCloseDate: closeDate.toISOString().slice(0, 10),
     notes: "Cơ hội tạo nhanh cho kiểm thử cục bộ.",
   };
