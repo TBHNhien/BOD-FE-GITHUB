@@ -1,8 +1,17 @@
 const BILLION = 1_000_000_000n;
 
-const toWholeVnd = (raw: string | null | undefined): bigint | null => {
-  if (!raw || raw.trim().length === 0) return null;
-  const trimmed = raw.trim();
+type VndRaw = string | number | null | undefined;
+
+const vndText = (raw: VndRaw): string | null => {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "number") return Number.isFinite(raw) ? String(raw) : null;
+  return typeof raw === "string" ? raw : null;
+};
+
+const toWholeVnd = (raw: VndRaw): bigint | null => {
+  const text = vndText(raw);
+  if (!text || text.trim().length === 0) return null;
+  const trimmed = text.trim();
   const negative = trimmed.startsWith("-");
   const whole = trimmed.replace("-", "").split(".")[0] ?? "";
   if (!/^\d+$/.test(whole)) return null;
@@ -20,7 +29,7 @@ export const billionToVndString = (billion: number): string => {
 };
 
 /** Chuỗi decimal đồng → số tỷ, chính xác tới 0,1 tỷ để hiển thị. */
-export const vndStringToBillion = (raw: string | null | undefined): number | null => {
+export const vndStringToBillion = (raw: VndRaw): number | null => {
   const whole = toWholeVnd(raw);
   if (whole === null) return null;
   const negative = whole < 0n;

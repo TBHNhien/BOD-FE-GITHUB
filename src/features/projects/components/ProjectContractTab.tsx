@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FilePenLine, FileText, PenLine, Plus, Save } from "lucide-react";
+import { FilePenLine, FileText, PenLine, Plus, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
@@ -33,6 +33,7 @@ import {
 import { signProjectContract } from "../services/project-dossier.service";
 import { upsertProjectContract } from "../services/project.service";
 import type { ProjectDetail } from "../types/project.type";
+import { buildContractAutofillValues } from "../utils/project-dossier.autofill";
 import { moneyOrDash } from "../utils/project-dossier.utils";
 import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
@@ -59,6 +60,7 @@ export const ProjectContractTab = ({
   const tDossier = useTranslations("projects.dossier");
   const tStatus = useTranslations("projects.contractStatus");
   const tProjects = useTranslations("projects");
+  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const projectId = String(project.id);
   const [isComposing, setIsComposing] = useState(false);
@@ -290,6 +292,16 @@ export const ProjectContractTab = ({
 
             {(canEdit || canSign || canCorrectContract) && (
               <div className="flex flex-wrap items-center gap-3">
+                {canEdit && (
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    leftIcon={<Zap className="text-warning size-4" />}
+                    onClick={() => form.reset(buildContractAutofillValues(project.name))}
+                  >
+                    {tCommon("autofill")}
+                  </AppButton>
+                )}
                 {canCorrectContract && (
                   <AppButton
                     type="button"

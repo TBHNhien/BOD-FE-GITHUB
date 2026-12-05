@@ -8,9 +8,16 @@ export interface DecimalParts {
   fraction: string;
 }
 
+type DecimalRaw = string | number | null | undefined;
+
+const decimalText = (raw: DecimalRaw): string => {
+  if (typeof raw === "number") return Number.isFinite(raw) ? String(raw) : "";
+  return typeof raw === "string" ? raw : "";
+};
+
 /** Nhận cả dấu `.` và `,` làm dấu thập phân; không chấp nhận dấu phân cách hàng nghìn. */
-export const parseDecimalString = (raw: string | null | undefined): DecimalParts | null => {
-  const trimmed = (raw ?? "").trim();
+export const parseDecimalString = (raw: DecimalRaw): DecimalParts | null => {
+  const trimmed = decimalText(raw).trim();
   const match = DECIMAL_PATTERN.exec(trimmed);
   if (!match) return null;
   const integerDigits = match[2] ?? "";
@@ -27,10 +34,7 @@ export const formatDecimalParts = ({ negative, integer, fraction }: DecimalParts
   `${negative ? "-" : ""}${integer}${fraction.length > 0 ? `.${fraction}` : ""}`;
 
 /** Dời dấu thập phân `places` chữ số: dương là nhân 10^n, âm là chia 10^n. */
-export const shiftDecimalString = (
-  raw: string | null | undefined,
-  places: number,
-): string | null => {
+export const shiftDecimalString = (raw: DecimalRaw, places: number): string | null => {
   const parts = parseDecimalString(raw);
   if (!parts) return null;
   if (places === 0) return formatDecimalParts(parts);

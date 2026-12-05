@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { PartnerFormFields } from "../components/PartnerFormFields";
@@ -52,16 +51,14 @@ export const PartnerCreateView = () => {
       ]}
       actions={
         <>
-          {ENV.IS_LOCAL && (
-            <AppButton
-              type="button"
-              variant="outline"
-              leftIcon={<Zap className="text-warning size-4" />}
-              onClick={() => form.reset(buildPartnerAutofillValues(), { keepDefaultValues: false })}
-            >
-              {tCommon("autofill")}
-            </AppButton>
-          )}
+          <AppButton
+            type="button"
+            variant="outline"
+            leftIcon={<Zap className="text-warning size-4" />}
+            onClick={() => form.reset(buildPartnerAutofillValues(), { keepDefaultValues: false })}
+          >
+            {tCommon("autofill")}
+          </AppButton>
           {canList && (
             <AppButton
               type="button"

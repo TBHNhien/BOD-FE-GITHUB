@@ -22,8 +22,6 @@ import {
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { ProjectAcceptancesTab } from "../components/ProjectAcceptancesTab";
-import { ProjectAddendaTab } from "../components/ProjectAddendaTab";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
 import { ProjectFormFields } from "../components/ProjectFormFields";
@@ -32,7 +30,7 @@ import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectOverviewCard } from "../components/ProjectOverviewCard";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectProgressTab } from "../components/ProjectProgressTab";
-import { ProjectSowsTab } from "../components/ProjectSowsTab";
+import { ProjectRecordDocuments } from "../components/ProjectRecordDocuments";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
@@ -227,7 +225,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </TabsContent>
 
             <TabsContent value="addenda" className="mt-4">
-              <ProjectAddendaTab project={query.data!} permissions={dossierPermissions} />
+              <ProjectRecordDocuments projectId={id} type="ADDENDUM" title={tTabs("addenda")} />
             </TabsContent>
 
             <TabsContent value="phases" className="mt-4">
@@ -235,11 +233,15 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </TabsContent>
 
             <TabsContent value="sows" className="mt-4">
-              <ProjectSowsTab project={query.data!} permissions={dossierPermissions} />
+              <ProjectRecordDocuments projectId={id} type="SOW" title={tTabs("sows")} />
             </TabsContent>
 
             <TabsContent value="acceptances" className="mt-4">
-              <ProjectAcceptancesTab project={query.data!} permissions={dossierPermissions} />
+              <ProjectRecordDocuments
+                projectId={id}
+                type="ACCEPTANCE"
+                title={tTabs("acceptances")}
+              />
             </TabsContent>
 
             <TabsContent value="finance" className="mt-4">

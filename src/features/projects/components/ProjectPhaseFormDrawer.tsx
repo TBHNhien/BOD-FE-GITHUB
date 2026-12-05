@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { Layers, Save } from "lucide-react";
+import { Layers, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -32,6 +32,7 @@ import {
   type PhaseFormValues,
 } from "../schemas/project.schema";
 import { createProjectPhase, updateProjectPhase } from "../services/project.service";
+import { buildPhaseAutofillValues } from "../utils/project-dossier.autofill";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
 
 const FORM_ID = "project-phase-form";
@@ -117,6 +118,17 @@ export const ProjectPhaseFormDrawer = ({
       footer={
         canUpdate ? (
           <>
+            {!isEdit && (
+              <AppButton
+                type="button"
+                variant="outline"
+                size="lg"
+                leftIcon={<Zap className="text-warning size-4" />}
+                onClick={() => form.reset(buildPhaseAutofillValues(nextSequence))}
+              >
+                {tCommon("autofill")}
+              </AppButton>
+            )}
             <AppButton
               type="button"
               variant="outline"

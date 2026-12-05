@@ -9,7 +9,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import { resetLogoutGuard } from "@/shared/api/http-client";
 import { useAuthStore } from "@/shared/auth/use-auth-store";
 import { AppButton, BrandMark, InputField } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { cn } from "@/shared/utils/cn";
@@ -336,17 +335,15 @@ export const LoginView = () => {
         </div>
       </div>
 
-      {ENV.IS_LOCAL && (
-        <AppButton
-          type="button"
-          variant="outline"
-          size="sm"
-          leftIcon={<Zap className="text-warning size-3.5" />}
-          onClick={handleLocalAutofill}
-        >
-          {tCommon("autofill")}
-        </AppButton>
-      )}
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        leftIcon={<Zap className="text-warning size-3.5" />}
+        onClick={handleLocalAutofill}
+      >
+        {tCommon("autofill")}
+      </AppButton>
     </div>
   );
 };

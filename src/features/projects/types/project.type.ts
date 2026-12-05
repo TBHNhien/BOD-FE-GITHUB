@@ -127,8 +127,6 @@ export interface ProjectCreatedResult {
 
 /** Trường hồ sơ dùng chung khi tạo / sửa (không gồm khách hàng & cấu hình). */
 export interface ProjectProfileWriteFields {
-  /** `null` = để hệ thống tự sinh mã. */
-  code: string | null;
   name: string;
   description: string | null;
   managerUserId: number | null;
@@ -137,7 +135,6 @@ export interface ProjectProfileWriteFields {
   technologyStack: string;
   objective: string;
   businessValue: string;
-  headcount: number;
   estimatedManMonths: number;
   startDate: string;
   plannedEndDate: string | null;
@@ -160,6 +157,7 @@ export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
 export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;
 
 export interface ProjectProgressWritePayload {
+  reportDate: string;
   progressPercent: number;
   scheduleStatus: ProjectScheduleStatus;
   summary: string;
@@ -210,6 +208,7 @@ export interface ProjectContract {
 }
 
 export interface ProjectContractWritePayload {
+  valueAsOfDate: string;
   contractNumber: string;
   name: string;
   description: string | null;
@@ -302,6 +301,7 @@ export interface ProjectPhase {
 
 export interface ProjectPhaseCreatePayload {
   expectedProjectRevision: number;
+  reportDate: string;
   ownerUserId?: number | null;
   code: string;
   name: string;
@@ -317,7 +317,10 @@ export interface ProjectPhaseCreatePayload {
   acceptedDate?: string | null;
 }
 
-export type ProjectPhaseUpdatePayload = { expectedProjectRevision: number } & Partial<{
+export type ProjectPhaseUpdatePayload = {
+  expectedProjectRevision: number;
+  reportDate?: string;
+} & Partial<{
   ownerUserId: number | null;
   blockerSummary: string | null;
   nextAction: string | null;
@@ -334,6 +337,9 @@ export type ProjectPhaseUpdatePayload = { expectedProjectRevision: number } & Pa
   actualStartDate: string | null;
   actualEndDate: string | null;
   acceptedDate: string | null;
+  allocatedValue: number | null;
+  expectedPaymentDate: string | null;
+  expectedPaymentAmount: number | null;
 }>;
 
 export interface ProjectListQuery {

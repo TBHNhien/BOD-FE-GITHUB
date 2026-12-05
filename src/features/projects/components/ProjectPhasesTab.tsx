@@ -28,7 +28,6 @@ import { deleteProjectPhase } from "../services/project.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
 import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
-import { ProjectAllocationsPanel } from "./ProjectAllocationsPanel";
 import { ProjectPhaseAcceptDrawer } from "./ProjectPhaseAcceptDrawer";
 import { ProjectPhaseFinanceDrawer } from "./ProjectPhaseFinanceDrawer";
 import { ProjectPhaseFormDrawer } from "./ProjectPhaseFormDrawer";
@@ -139,7 +138,6 @@ export const ProjectPhasesTab = ({
               phase.latestFinance?.allocatedValue ?? null,
               phase.latestFinance?.currency ?? "VND",
             );
-            // Phân bổ lại giai đoạn đã huỷ đi qua PUT phase-allocations (Update); còn lại là FinanceUpdate.
             const canRecordFinance =
               phase.status === PROJECT_PHASE_STATUS.CANCELLED ? canUpdate : canFinanceUpdate;
             return (
@@ -275,8 +273,6 @@ export const ProjectPhasesTab = ({
           })}
         </ul>
       )}
-
-      <ProjectAllocationsPanel project={project} canUpdate={canUpdate} />
 
       <ProjectPhaseFormDrawer
         open={editor.open}

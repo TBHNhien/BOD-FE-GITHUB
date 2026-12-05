@@ -130,6 +130,9 @@ export const ApiRouters = {
       acceptanceId: string | number,
       fileId: string | number,
     ) => `/api/projects/${id}/acceptances/${acceptanceId}/files/${fileId}`,
+    DOCUMENTS: (id: string | number) => `/api/projects/${id}/documents`,
+    DOCUMENT: (id: string | number, documentId: string | number) =>
+      `/api/projects/${id}/documents/${documentId}`,
     DOCUMENT_FILES: (id: string | number) => `/api/projects/${id}/document-files`,
     DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
       `/api/projects/${id}/document-files/${fileId}/download`,
@@ -450,6 +453,9 @@ export const BackendApiPaths = {
       acceptanceId: string | number,
       fileId: string | number,
     ) => `/api/projects/${id}/acceptances/${acceptanceId}/files/${fileId}`,
+    DOCUMENTS: (id: string | number) => `/api/projects/${id}/documents`,
+    DOCUMENT: (id: string | number, documentId: string | number) =>
+      `/api/projects/${id}/documents/${documentId}`,
     DOCUMENT_FILES: (id: string | number) => `/api/projects/${id}/document-files`,
     DOCUMENT_FILE_DOWNLOAD: (id: string | number, fileId: string | number) =>
       `/api/projects/${id}/document-files/${fileId}/download`,

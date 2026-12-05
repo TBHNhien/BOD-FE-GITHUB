@@ -9,7 +9,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useResourcePermissions } from "@/shared/auth/use-resource-permissions";
 import { AppButton, Page } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { RoleFormFields } from "../components/RoleFormFields";
@@ -81,16 +80,14 @@ export const RoleCreateView = () => {
       ]}
       actions={
         <>
-          {ENV.IS_LOCAL && (
-            <AppButton
-              type="button"
-              variant="outline"
-              leftIcon={<Zap className="text-warning size-4" />}
-              onClick={handleAutofill}
-            >
-              {tCommon("autofill")}
-            </AppButton>
-          )}
+          <AppButton
+            type="button"
+            variant="outline"
+            leftIcon={<Zap className="text-warning size-4" />}
+            onClick={handleAutofill}
+          >
+            {tCommon("autofill")}
+          </AppButton>
           {canList && (
             <AppButton
               type="button"

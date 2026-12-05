@@ -1,6 +1,7 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
 import { CODE_PATTERN } from "@/shared/config/input-pattern";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import {
   PROJECT_CONTRACT_STATUS_LIST,
   PROJECT_LIFECYCLE_LIST,
@@ -143,7 +144,6 @@ const emptyToNull = (value: string): string | null => {
 };
 
 const profileFieldsOf = (values: ProjectFormValues) => ({
-  code: emptyToNull(values.code),
   name: values.name,
   description: emptyToNull(values.description),
   managerUserId: values.managerUserId === "none" ? null : Number(values.managerUserId),
@@ -152,7 +152,6 @@ const profileFieldsOf = (values: ProjectFormValues) => ({
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
   businessValue: values.businessValue.trim(),
-  headcount: values.headcount,
   estimatedManMonths: values.estimatedManMonths,
   startDate: values.startDate,
   plannedEndDate: emptyToNull(values.plannedEndDate),
@@ -368,6 +367,7 @@ export const toContractWrite = (
   expectedProjectRevision: number,
 ): ProjectContractWritePayload => ({
   expectedProjectRevision,
+  valueAsOfDate: todayInBusinessZone(),
   contractNumber: values.contractNumber.trim(),
   name: values.name.trim(),
   description: emptyToNull(values.description),
@@ -543,6 +543,7 @@ export const toPhaseCreate = (
   expectedProjectRevision: number,
 ): ProjectPhaseCreatePayload => ({
   expectedProjectRevision,
+  reportDate: todayInBusinessZone(),
   code: values.code.trim(),
   name: values.name.trim(),
   sequence: values.sequence,
@@ -648,19 +649,26 @@ export const toPhaseFinanceFormValues = (
 export const toPhaseFinanceWrite = (
   values: PhaseFinanceFormValues,
   expectedProjectRevision: number,
-  expectedPaymentCondition?: string | null,
 ): PhaseFinanceUpdatePayload => ({
   expectedProjectRevision,
-  ...(expectedPaymentCondition !== undefined && { expectedPaymentCondition }),
+  reportDate: todayInBusinessZone(),
   budgetCost: toOptionalApiNumber(values.budgetCost),
   actualCostCumulative: toOptionalApiNumber(values.actualCostCumulative),
   estimatedRemainingCost: toOptionalApiNumber(values.estimatedRemainingCost),
   recognizedRevenueCumulative: toOptionalApiNumber(values.recognizedRevenueCumulative),
   receivedAmountCumulative: toOptionalApiNumber(values.receivedAmountCumulative),
   paidCostCumulative: toOptionalApiNumber(values.paidCostCumulative),
+  notes: emptyToNull(values.notes),
+});
+
+/** Ngày và số tiền dự kiến thu nằm trên Phase, không nằm trong observation tài chính. */
+export const toPhaseExpectedPaymentWrite = (
+  values: Pick<PhaseFinanceFormValues, "expectedPaymentDate" | "expectedPaymentAmount">,
+  expectedProjectRevision: number,
+): ProjectPhaseUpdatePayload => ({
+  expectedProjectRevision,
   expectedPaymentDate: emptyToNull(values.expectedPaymentDate),
   expectedPaymentAmount: toOptionalApiNumber(values.expectedPaymentAmount),
-  notes: emptyToNull(values.notes),
 });
 
 export const cancelledPhaseFinanceSchema = z
@@ -747,6 +755,7 @@ export const toProgressWrite = (
   expectedProjectRevision: number,
 ): ProjectProgressWritePayload => ({
   expectedProjectRevision,
+  reportDate: todayInBusinessZone(),
   progressPercent: Math.round(values.progressPercent * 100) / 100,
   scheduleStatus: values.scheduleStatus,
   summary: values.summary.trim(),

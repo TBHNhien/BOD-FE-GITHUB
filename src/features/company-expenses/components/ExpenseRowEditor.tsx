@@ -7,7 +7,6 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { AppButton, InputField, MoneyField, SelectField } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { MONTHS, yearOptions } from "../constants/company-expense.constants";
 import { refreshCompanyExpenses } from "../queries/company-expense.queries";
@@ -114,7 +113,7 @@ export const ExpenseRowEditor = ({ record, categories, onClose }: ExpenseRowEdit
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {ENV.IS_LOCAL && !isEdit && categories[0] ? (
+          {!isEdit && categories[0] ? (
             <AppButton
               type="button"
               variant="outline"

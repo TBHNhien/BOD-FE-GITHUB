@@ -18,7 +18,6 @@ import {
   SwitchField,
   TextareaField,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { useProjectDossierRefresh } from "../hooks/useProjectDossier";
 import { projectQueries } from "../queries/project.queries";
@@ -172,7 +171,7 @@ export const ProjectAcceptanceFormDrawer = ({
       footer={
         editable ? (
           <>
-            {ENV.IS_LOCAL && !isEdit && (
+            {!isEdit && (
               <AppButton
                 type="button"
                 variant="outline"

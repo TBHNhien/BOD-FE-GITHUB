@@ -7,7 +7,6 @@ import { Save, Workflow, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { AppButton, FormDrawer, InputField } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { workflowKeys } from "../queries/workflow.queries";
 import { createWorkflowSchema, type CreateWorkflowValues } from "../schemas/workflow.schema";
@@ -54,16 +53,14 @@ const CreateBody = ({
         }}
         className="space-y-5"
       >
-        {ENV.IS_LOCAL && (
-          <AppButton
-            type="button"
-            variant="outline"
-            leftIcon={<Zap className="text-warning size-4" />}
-            onClick={() => form.reset(buildWorkflowAutofillValues(), { keepDefaultValues: false })}
-          >
-            {tCommon("autofill")}
-          </AppButton>
-        )}
+        <AppButton
+          type="button"
+          variant="outline"
+          leftIcon={<Zap className="text-warning size-4" />}
+          onClick={() => form.reset(buildWorkflowAutofillValues(), { keepDefaultValues: false })}
+        >
+          {tCommon("autofill")}
+        </AppButton>
         <InputField<CreateWorkflowValues>
           name="customerName"
           label={t("fields.customerName")}

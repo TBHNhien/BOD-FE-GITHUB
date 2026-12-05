@@ -18,7 +18,6 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { projectKeys } from "@/features/projects";
-import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
@@ -169,23 +168,21 @@ export const LeadConvertToCustomerDrawer = ({
       icon={<Building2 className="size-4" aria-hidden />}
       footer={
         <>
-          {ENV.IS_LOCAL && (
-            <AppButton
-              type="button"
-              variant="outline"
-              onClick={() => {
-                const sample = buildRandomConvertToCustomerForm();
-                form.setValue("taxCode", sample.taxCode);
-                form.setValue("address", sample.address);
-                form.setValue("finalValue", sample.finalValue);
-                form.setValue("closedAt", sample.closedAt);
-                form.setValue("notes", sample.notes);
-              }}
-            >
-              <Sparkles className="size-4" aria-hidden />
-              {t("common.autofill")}
-            </AppButton>
-          )}
+          <AppButton
+            type="button"
+            variant="outline"
+            onClick={() => {
+              const sample = buildRandomConvertToCustomerForm();
+              form.setValue("taxCode", sample.taxCode);
+              form.setValue("address", sample.address);
+              form.setValue("finalValue", sample.finalValue);
+              form.setValue("closedAt", sample.closedAt);
+              form.setValue("notes", sample.notes);
+            }}
+          >
+            <Sparkles className="size-4" aria-hidden />
+            {t("common.autofill")}
+          </AppButton>
           <AppButton type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {tCommon("cancel")}
           </AppButton>

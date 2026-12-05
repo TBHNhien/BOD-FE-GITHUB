@@ -26,7 +26,6 @@ import {
   TruncatedText,
   useConfirm,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
@@ -160,7 +159,7 @@ const PlannedExpenseRowEditor = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {ENV.IS_LOCAL && !isEdit && (
+          {!isEdit && (
             <AppButton
               type="button"
               variant="outline"
