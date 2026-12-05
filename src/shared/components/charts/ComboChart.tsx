@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { niceAxisMax, shortenSameYearLabels } from "@/shared/utils/chart-axis.utils";
 import type { ChartAxisKind } from "./chart-axis";
 
 export interface ComboBarSeries {
@@ -22,6 +23,8 @@ interface ComboChartProps {
   lines?: readonly ComboLineSeries[];
   /** Hiển thị số trên trục Y trái (VD đổi VND → tỷ). */
   formatTick?: (value: number) => string;
+  /** Trần cố định của trục Y trái (VD tiến độ % = 100) thay vì tự co theo dữ liệu — tránh mốc lẻ khi số đều 0. */
+  yMax?: number;
   /** Có truyền thì hiện số trên đầu mỗi cột (chuỗi cột đầu tiên). */
   formatBarValue?: (value: number) => string;
   /** Trục Y phải (tùy chọn) — khi khai báo, các đường `lines` vẽ theo thang đo độc lập bên phải. */
@@ -43,10 +46,11 @@ export const ComboChart = ({
   labels,
   bars = [],
   lines = [],
-  formatTick = (value) => String(Math.round(value * 10) / 10),
+  formatTick = (value) => String(Math.round(value * 100) / 100),
+  yMax,
   formatBarValue,
   rightAxis,
-  formatRightTick = (value) => String(Math.round(value * 10) / 10),
+  formatRightTick = (value) => String(Math.round(value * 100) / 100),
   height = 236,
   ariaLabel,
   xAxis,
@@ -64,16 +68,17 @@ export const ComboChart = ({
   const leftValues = hasRightAxis
     ? bars.flatMap((s) => s.values)
     : [...bars, ...lines].flatMap((s) => s.values);
-  const maxVal = Math.max(1, ...leftValues);
+  const maxVal = Math.max(0, ...leftValues);
   const minVal = Math.min(0, ...leftValues);
-  const ceiling = niceCeil(maxVal);
-  const floor = minVal < 0 ? -niceCeil(-minVal) : 0;
+  const ceiling = yMax ?? niceAxisMax(maxVal);
+  const floor = minVal < 0 ? -niceAxisMax(-minVal) : 0;
   const span = Math.max(1, ceiling - floor);
 
   const rightValues = hasRightAxis ? lines.flatMap((s) => s.values) : [];
-  const rightCeiling = hasRightAxis ? niceCeil(Math.max(1, ...rightValues)) : ceiling;
+  const rightCeiling = hasRightAxis ? niceAxisMax(Math.max(0, ...rightValues)) : ceiling;
   const rightMin = hasRightAxis ? Math.min(0, ...rightValues) : floor;
-  const rightFloor = rightMin < 0 ? -niceCeil(-rightMin) : 0;
+  const rightFloor = rightMin < 0 ? -niceAxisMax(-rightMin) : 0;
+  const shownLabels = shortenSameYearLabels(labels);
   const rightSpan = Math.max(1, rightCeiling - rightFloor);
 
   const plotW = WIDTH - PAD.left - PAD.right;
@@ -152,9 +157,9 @@ export const ComboChart = ({
         </text>
       )}
 
-      {labels.map((label, i) => (
+      {shownLabels.map((label, i) => (
         <text
-          key={label}
+          key={labels[i]}
           x={PAD.left + step * i + step / 2}
           y={xAxis === "none" ? height - 9 : height - 40}
           textAnchor="middle"
@@ -224,11 +229,4 @@ export const ComboChart = ({
       ))}
     </svg>
   );
-};
-
-const niceCeil = (value: number): number => {
-  const magnitude = 10 ** Math.floor(Math.log10(Math.max(1e-9, value)));
-  const normalized = value / magnitude;
-  const step = [1, 1.2, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10].find((s) => normalized <= s) ?? 10;
-  return step * magnitude;
 };
