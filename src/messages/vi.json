@@ -2195,29 +2195,12 @@
         "status": "Trạng thái"
       },
       "kpi": {
-        "total": "Tổng dự án",
-        "inProgress": "Đang triển khai",
-        "completed": "Đã hoàn thành",
-        "delayed": "Chậm tiến độ",
-        "avgMargin": "Lợi Nhuận TB (%)",
-        "lifecycleTitle": "Giai Đoạn",
-        "marginCenter": "Biên LN TB",
-        "marginProfit": "Lợi nhuận / doanh thu",
-        "marginCost": "Chi phí / doanh thu",
-        "totalCount": "Tổng số lượng"
+        "total": "Tổng dự án"
       },
       "sectorCard": {
         "title": "Lĩnh Vực",
         "center": "Dự án",
         "aria": "Lĩnh vực"
-      },
-      "progressCard": {
-        "title": "Tiến Độ Triển Khai Tổng Thể",
-        "aria": "Tiến độ kế hoạch và thực tế theo tháng",
-        "avg": "Tiến độ TB",
-        "plan": "Kế hoạch",
-        "variance": "Chênh lệch",
-        "actual": "Thực tế"
       },
       "financeCard": {
         "title": "Tổng Quan Tài Chính Danh Mục",
@@ -2234,9 +2217,10 @@
         "profit": "Lợi nhuận"
       },
       "statusCard": {
-        "title": "Tình Trạng Tiến Độ",
+        "title": "Tình Trạng",
         "center": "Dự án",
-        "aria": "Tình trạng tiến độ"
+        "aria": "Tình trạng tiến độ",
+        "other": "Khác"
       },
       "list": {
         "title": "Danh Mục Dự Án Nổi Bật",
@@ -2250,7 +2234,7 @@
         "noIndustry": "Chưa phân loại"
       },
       "customerCard": {
-        "title": "Dự Án Theo Khách Hàng",
+        "title": "Khách Hàng",
         "others": "Khách hàng khác ({count})",
         "none": "Chưa có khách hàng"
       }

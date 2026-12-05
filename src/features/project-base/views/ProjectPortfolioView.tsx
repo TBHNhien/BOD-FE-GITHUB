@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
+  Activity,
   Building2,
   ChartColumnIncreasing,
   ChartPie,
@@ -10,8 +11,6 @@ import {
   FolderKanban,
   Layers,
   Percent,
-  Target,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -36,6 +35,7 @@ import {
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
 import { PortfolioProjectCard } from "../components/PortfolioProjectCard";
 import {
@@ -69,12 +69,6 @@ const FinanceRow = ({
     </div>
   </div>
 );
-
-const formatSignedPercent = (value: number): string => {
-  const rounded = formatDecimal(value);
-  if (value > 0) return `+${rounded}%`;
-  return `${rounded}%`;
-};
 
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
@@ -128,39 +122,47 @@ export const ProjectPortfolioView = () => {
   };
   const percentOfTotal = (count: number) =>
     summary.totalProjects > 0 ? (count / summary.totalProjects) * 100 : 0;
-  // Giai đoạn: chỉ Tổng · Chậm tiến độ · Đã hoàn thành; phần vòng còn lại (các dự án khác) không ghi chú giải.
-  const restStage = Math.max(
+  const countText = (count: number) => `${count} (${formatDecimal(percentOfTotal(count))}%)`;
+
+  // Chart 1 Tình Trạng (CEO 05/12): Hoàn thành · Đang triển khai · Chậm tiến độ; các trạng thái khác gộp "Khác".
+  // shortcut: BE đếm "chậm" theo ScheduleStatus, độc lập với trạng thái — coi như nằm trong "đang triển khai" và trừ ra
+  // để không đếm trùng; khi BE trả riêng số "đang triển khai đúng hạn" thì dùng thẳng số đó.
+  const onTrackInProgress = Math.max(0, summary.inProgressProjects - summary.delayedProjects);
+  const otherStatus = Math.max(
     0,
-    summary.totalProjects - summary.completedProjects - summary.delayedProjects,
+    summary.totalProjects - summary.completedProjects - onTrackInProgress - summary.delayedProjects,
   );
-  const stageRows = [
+  const statusRows = [
     {
-      label: t("portfolio.kpi.totalCount"),
-      value: 0,
-      text: String(summary.totalProjects),
-      legendOnly: true,
-    },
-    {
-      label: t("portfolio.kpi.delayed"),
-      value: summary.delayedProjects,
-      color: "var(--destructive)",
-      text: `${summary.delayedProjects} (${formatDecimal(percentOfTotal(summary.delayedProjects))}%)`,
-    },
-    {
-      label: t("portfolio.kpi.completed"),
+      label: t("status.completed"),
       value: summary.completedProjects,
       color: "var(--chart-1)",
-      text: `${summary.completedProjects} (${formatDecimal(percentOfTotal(summary.completedProjects))}%)`,
+      text: countText(summary.completedProjects),
     },
     {
-      label: "rest",
-      value: restStage,
-      color: "var(--muted)",
-      text: "",
-      hideInLegend: true,
+      label: t("status.inProgress"),
+      value: onTrackInProgress,
+      color: "var(--chart-4)",
+      text: countText(onTrackInProgress),
     },
+    {
+      label: t("status.delayed"),
+      value: summary.delayedProjects,
+      color: "var(--destructive)",
+      text: countText(summary.delayedProjects),
+    },
+    ...(otherStatus > 0
+      ? [
+          {
+            label: t("portfolio.statusCard.other"),
+            value: otherStatus,
+            color: "var(--muted-foreground)",
+            text: countText(otherStatus),
+          },
+        ]
+      : []),
   ];
-  // Theo khách hàng: 4 khách nhiều dự án nhất, phần còn lại gộp "Khác"; dự án chưa có khách để cuối.
+  // Chart 3 Khách Hàng: tên rút gọn; 4 khách nhiều dự án nhất, còn lại gộp "Khác"; dự án chưa có khách để cuối.
   const CUSTOMER_TOP = 4;
   const customerItems = data?.customerBreakdown ?? [];
   const assignedCustomers = customerItems.filter((item) => item.customerPartnerId !== null);
@@ -169,7 +171,7 @@ export const ProjectPortfolioView = () => {
   const noCustomer = customerItems.find((item) => item.customerPartnerId === null);
   const customerRows = [
     ...assignedCustomers.slice(0, CUSTOMER_TOP).map((item) => ({
-      label: item.name,
+      label: shortCompanyName(item.name),
       value: item.projectCount,
       text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
     })),
@@ -195,22 +197,14 @@ export const ProjectPortfolioView = () => {
       : []),
   ];
 
-  // Vòng biên lợi nhuận: phần lợi nhuận và phần chi phí trên 100% doanh thu (âm thì vẽ 0%).
-  const marginShare = Math.min(100, Math.max(0, summary.averageProfitMarginPercent));
-  const marginRows = [
-    {
-      label: t("portfolio.kpi.marginProfit"),
-      value: marginShare,
-      color: "var(--chart-1)",
-      text: `${formatDecimal(summary.averageProfitMarginPercent)}%`,
-    },
-    {
-      label: t("portfolio.kpi.marginCost"),
-      value: 100 - marginShare,
-      color: "var(--muted-foreground)",
-      text: `${formatDecimal(100 - marginShare)}%`,
-    },
-  ];
+  const totalCenter = (
+    <>
+      <span className="text-foreground text-lg font-extrabold tabular-nums">
+        {summary.totalProjects}
+      </span>
+      <span className="text-muted-foreground text-xs">{t("portfolio.kpi.total")}</span>
+    </>
+  );
 
   return (
     <Page
@@ -244,70 +238,17 @@ export const ProjectPortfolioView = () => {
             icon={FolderKanban}
             tier="primary"
           >
+            {/* Đúng 3 biểu đồ tròn theo CEO 05/12: Tình Trạng · Lĩnh Vực · Khách Hàng (cùng tâm "Tổng dự án"). */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <LegendDonutCard
-                title={t("portfolio.kpi.lifecycleTitle")}
-                titleIcon={FolderKanban}
-                ariaLabel={t("portfolio.kpi.lifecycleTitle")}
-                rows={stageRows}
-                center={
-                  <>
-                    <span className="text-foreground text-lg font-extrabold tabular-nums">
-                      {summary.totalProjects}
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {t("portfolio.kpi.total")}
-                    </span>
-                  </>
-                }
+                title={t("portfolio.statusCard.title")}
+                titleIcon={Activity}
+                ariaLabel={t("portfolio.statusCard.aria")}
+                rows={statusRows}
+                center={totalCenter}
               />
 
               <LegendDonutCard
-                title={t("portfolio.kpi.avgMargin")}
-                titleIcon={Target}
-                ariaLabel={t("portfolio.kpi.avgMargin")}
-                rows={marginRows}
-                center={
-                  <>
-                    <span
-                      className={cn(
-                        "text-lg font-extrabold tabular-nums",
-                        summary.averageProfitMarginPercent < 0
-                          ? "text-destructive"
-                          : "text-foreground",
-                      )}
-                    >
-                      {formatDecimal(summary.averageProfitMarginPercent)}%
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {t("portfolio.kpi.marginCenter")}
-                    </span>
-                  </>
-                }
-              />
-
-              <LegendDonutCard
-                className="md:col-span-2 xl:col-span-1"
-                title={t("portfolio.customerCard.title")}
-                titleIcon={Building2}
-                ariaLabel={t("portfolio.customerCard.title")}
-                rows={customerRows}
-                center={
-                  <>
-                    <span className="text-foreground text-lg font-extrabold tabular-nums">
-                      {summary.totalProjects}
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {t("portfolio.sectorCard.center")}
-                    </span>
-                  </>
-                }
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-              <LegendDonutCard
-                className="xl:col-span-5"
                 title={t("portfolio.sectorCard.title")}
                 titleIcon={ChartPie}
                 ariaLabel={t("portfolio.sectorCard.aria")}
@@ -316,66 +257,17 @@ export const ProjectPortfolioView = () => {
                   value: item.projectCount,
                   text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
                 }))}
-                center={
-                  <>
-                    <span className="text-foreground text-lg font-extrabold tabular-nums">
-                      {data!.summary.totalProjects}
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {t("portfolio.sectorCard.center")}
-                    </span>
-                  </>
-                }
+                center={totalCenter}
               />
 
-              <SectionCard
-                className="xl:col-span-7"
-                title={t("portfolio.progressCard.title")}
-                titleIcon={TrendingUp}
-              >
-                <div className="space-y-3">
-                  <ComboChart
-                    xAxis="month"
-                    yAxis="progress"
-                    ariaLabel={t("portfolio.progressCard.aria")}
-                    labels={data!.overallProgress.monthlyPoints.map((point) => point.label)}
-                    formatTick={(v) => `${Math.round(v)}%`}
-                    yMax={100}
-                    height={216}
-                    lines={[
-                      {
-                        label: t("portfolio.progressCard.plan"),
-                        color: "var(--chart-1)",
-                        values: data!.overallProgress.monthlyPoints.map(
-                          (point) => point.plannedPercent,
-                        ),
-                      },
-                      {
-                        label: t("portfolio.progressCard.actual"),
-                        color: "var(--chart-2)",
-                        values: data!.overallProgress.monthlyPoints.map(
-                          (point) => point.actualPercent,
-                        ),
-                      },
-                    ]}
-                  />
-                  <div className="overflow-x-auto">
-                    <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
-                      <span className="inline-flex shrink-0 items-center gap-1.5">
-                        <span className="bg-chart-1 h-0.5 w-4 rounded-full" />
-                        {t("portfolio.progressCard.plan")} (
-                        {formatDecimal(data!.overallProgress.averagePlannedProgressPercent)}%)
-                      </span>
-                      <span className="inline-flex shrink-0 items-center gap-1.5">
-                        <span className="bg-chart-2 h-0.5 w-4 rounded-full" />
-                        {t("portfolio.progressCard.actual")} (
-                        {formatDecimal(data!.overallProgress.averageActualProgressPercent)}% ·{" "}
-                        {formatSignedPercent(data!.overallProgress.variancePercent)})
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </SectionCard>
+              <LegendDonutCard
+                className="md:col-span-2 xl:col-span-1"
+                title={t("portfolio.customerCard.title")}
+                titleIcon={Building2}
+                ariaLabel={t("portfolio.customerCard.title")}
+                rows={customerRows}
+                center={totalCenter}
+              />
             </div>
           </OverviewGroup>
 
