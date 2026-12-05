@@ -67,6 +67,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
   const canUpdate = can("Project.Update");
   const dossierPermissions = useProjectDossierPermissions();
   const contractSubmitRef = useRef<(() => void) | null>(null);
+  const productLinksSubmitRef = useRef<(() => void) | null>(null);
 
   const [activeTab, setActiveTab] = useQueryState(
     "tab",
@@ -122,6 +123,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     contractSubmitRef.current = submit;
   }, []);
 
+  const bindProductLinksSubmit = useCallback((submit: (() => void) | null) => {
+    productLinksSubmitRef.current = submit;
+  }, []);
+
   const contractLocked = Boolean(query.data?.contract) && query.data?.contract?.status !== "DRAFT";
   const showHeaderSave =
     canUpdate && (activeTab === "info" || (activeTab === "contract" && !contractLocked));
@@ -154,6 +159,10 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               onClick={() => {
                 if (activeTab === "contract") {
                   contractSubmitRef.current?.();
+                  return;
+                }
+                if (productLinksSubmitRef.current) {
+                  productLinksSubmitRef.current();
                   return;
                 }
                 submitForm();
@@ -207,7 +216,11 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                   <ProjectFormFields project={query.data!} />
                 </form>
               </FormProvider>
-              <ProjectLinksPanel project={query.data!} canUpdate={canUpdate} />
+              <ProjectLinksPanel
+                project={query.data!}
+                canUpdate={canUpdate}
+                onBindProductSubmit={bindProductLinksSubmit}
+              />
             </TabsContent>
 
             <TabsContent value="overview" className="mt-4">

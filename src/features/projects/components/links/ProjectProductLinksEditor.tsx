@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { Save, Trash2 } from "lucide-react";
@@ -24,9 +24,11 @@ import { ProjectProductPicker } from "./ProjectProductPicker";
 
 interface ProjectProductLinksEditorProps {
   projectId: string;
+  expectedProjectRevision: number;
   links: readonly ProjectProductLink[];
   canSearchProducts: boolean;
   onClose: () => void;
+  onBindSubmit?: (submit: (() => void) | null) => void;
 }
 
 const toFormValues = (links: readonly ProjectProductLink[]): ProjectProductLinksFormValues => ({
@@ -47,9 +49,11 @@ const toWriteItems = (values: ProjectProductLinksFormValues) =>
 
 export const ProjectProductLinksEditor = ({
   projectId,
+  expectedProjectRevision,
   links,
   canSearchProducts,
   onClose,
+  onBindSubmit,
 }: ProjectProductLinksEditorProps) => {
   const t = useTranslations("projects.links");
   const tRelations = useTranslations("projects.productRelations");
@@ -63,27 +67,30 @@ export const ProjectProductLinksEditor = ({
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
   const watchedItems = useWatch({ control: form.control, name: "items" });
 
-  const relationOptions = useMemo<SelectOption[]>(() => {
-    const options: SelectOption[] = PROJECT_PRODUCT_RELATION_LIST.map((value) => ({
-      value,
-      label: tRelations(value),
-    }));
-    const storedValues = new Set((watchedItems ?? []).map((item) => item.relationType));
-    for (const value of storedValues) {
-      if (value && !isProductRelation(value)) options.push({ value, label: value });
-    }
-    return options;
-  }, [tRelations, watchedItems]);
+  const relationOptions: SelectOption[] = PROJECT_PRODUCT_RELATION_LIST.map((value) => ({
+    value,
+    label: tRelations(value),
+  }));
+  const storedRelations = new Set((watchedItems ?? []).map((item) => item.relationType));
+  for (const value of storedRelations) {
+    if (value && !isProductRelation(value)) relationOptions.push({ value, label: value });
+  }
 
   const { submitForm, isPending } = useFormAction({
     form,
-    action: (values) => replaceProjectProducts(projectId, toWriteItems(values)),
+    action: (values) =>
+      replaceProjectProducts(projectId, toWriteItems(values), expectedProjectRevision),
     successMessage: t("savedProducts"),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true });
       onClose();
     },
   });
+
+  useEffect(() => {
+    onBindSubmit?.(submitForm);
+    return () => onBindSubmit?.(null);
+  }, [onBindSubmit, submitForm]);
 
   const handlePick = (product: ProductRecord) => {
     append({
@@ -144,14 +151,6 @@ export const ProjectProductLinksEditor = ({
           </ul>
         )}
 
-        <div className="border-border/70 border-t pt-4">
-          {canSearchProducts ? (
-            <ProjectProductPicker onPick={handlePick} disabled={isPending} />
-          ) : (
-            <p className="text-muted-foreground text-xs">{t("noProductPermission")}</p>
-          )}
-        </div>
-
         <div className="border-border/70 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="text-muted-foreground text-xs">{t("unsavedHint")}</p>
           <div className="flex items-center gap-2.5">
@@ -162,6 +161,14 @@ export const ProjectProductLinksEditor = ({
               {t("saveLinks")}
             </AppButton>
           </div>
+        </div>
+
+        <div className="border-border/70 border-t pt-4">
+          {canSearchProducts ? (
+            <ProjectProductPicker onPick={handlePick} disabled={isPending} />
+          ) : (
+            <p className="text-muted-foreground text-xs">{t("noProductPermission")}</p>
+          )}
         </div>
       </form>
     </FormProvider>

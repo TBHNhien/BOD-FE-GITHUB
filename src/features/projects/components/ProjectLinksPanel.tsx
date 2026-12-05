@@ -19,7 +19,13 @@ interface ProjectLinksPanelProps {
   canUpdate: boolean;
 }
 
-export const ProjectLinksPanel = ({ project, canUpdate }: ProjectLinksPanelProps) => {
+export const ProjectLinksPanel = ({
+  project,
+  canUpdate,
+  onBindProductSubmit,
+}: ProjectLinksPanelProps & {
+  onBindProductSubmit?: (submit: (() => void) | null) => void;
+}) => {
   const t = useTranslations("projects.links");
   const tProductRelations = useTranslations("projects.productRelations");
   const queryClient = useQueryClient();
@@ -45,9 +51,11 @@ export const ProjectLinksPanel = ({ project, canUpdate }: ProjectLinksPanelProps
         {isEditingProducts ? (
           <ProjectProductLinksEditor
             projectId={projectId}
+            expectedProjectRevision={project.projectRevision ?? 0}
             links={products}
             canSearchProducts={can("Product.ReadAll")}
             onClose={() => setEditingProducts(false)}
+            onBindSubmit={onBindProductSubmit}
           />
         ) : (
           <LinkList
