@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import { AppButton, FormDrawer, MoneyField, SelectField, TextareaField } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { buildRandomDxProvinceYearForm } from "../autofill";
 import { dxRevenueKeys, dxRevenueQueries } from "../queries/digital-transform-revenue.queries";
@@ -159,7 +158,7 @@ export const DxProvinceYearFormDrawer = ({
       icon={<MapPin className="size-4" aria-hidden />}
       footer={
         <>
-          {ENV.IS_LOCAL && !isEdit && (
+          {!isEdit && (
             <AppButton
               type="button"
               variant="outline"

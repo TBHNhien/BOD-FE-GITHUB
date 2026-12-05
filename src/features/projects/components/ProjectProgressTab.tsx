@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -31,6 +32,7 @@ import {
   type ProgressFormValues,
 } from "../schemas/project.schema";
 import { createProgressReport } from "../services/project.service";
+import { buildProgressAutofillValues } from "../utils/project-dossier.autofill";
 import type { ProjectDetail } from "../types/project.type";
 
 const ProgressHistory = ({ projectId }: { projectId: string }) => {
@@ -107,6 +109,7 @@ const ProgressWriteForm = ({ project }: { project: ProjectDetail }) => {
   const t = useTranslations("projects.progressHistory");
   const tSchedule = useTranslations("projects.schedule");
   const tProjects = useTranslations("projects");
+  const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
   const projectId = String(project.id);
   const { can } = usePermissions();
@@ -175,9 +178,19 @@ const ProgressWriteForm = ({ project }: { project: ProjectDetail }) => {
             required
           />
           <TextareaField<ProgressFormValues> name="blockers" label={t("blockers")} rows={3} />
-          <AppButton type="submit" loading={isPending}>
-            {t("save")}
-          </AppButton>
+          <div className="flex flex-wrap items-center gap-3">
+            <AppButton
+              type="button"
+              variant="outline"
+              leftIcon={<Zap className="text-warning size-4" />}
+              onClick={() => form.reset(buildProgressAutofillValues())}
+            >
+              {tCommon("autofill")}
+            </AppButton>
+            <AppButton type="submit" loading={isPending}>
+              {t("save")}
+            </AppButton>
+          </div>
         </FormSection>
       </form>
     </FormProvider>

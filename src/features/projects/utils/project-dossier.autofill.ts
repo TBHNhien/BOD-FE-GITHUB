@@ -1,11 +1,19 @@
+import dayjs from "dayjs";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import { todayInBusinessZone } from "@/shared/utils/date.utils";
+import { todayInBusinessZone, URL_DATE_FORMAT } from "@/shared/utils/date.utils";
+import { PROJECT_PHASE_STATUS } from "../constants/project.constants";
 import {
   SOW_NO_BASIS_ADDENDUM,
   type AcceptanceFormValues,
   type AddendumFormValues,
   type SowFormValues,
 } from "../schemas/project-dossier.schema";
+import type {
+  ContractFormValues,
+  PhaseFinanceFormValues,
+  PhaseFormValues,
+  ProgressFormValues,
+} from "../schemas/project.schema";
 import type { ProjectPhase } from "../types/project.type";
 
 const ADDENDUM_TITLES = [
@@ -21,6 +29,61 @@ const SOW_NAMES = [
   "Tích hợp hệ thống bên thứ ba",
   "Kiểm thử & bàn giao",
 ] as const;
+
+export const buildContractAutofillValues = (projectName: string): ContractFormValues => {
+  const suffix = uniqueSuffix();
+  return {
+    contractNumber: `HD-${suffix}`,
+    name: projectName.trim() || "Hợp đồng triển khai",
+    description: "Hợp đồng mẫu để kiểm tra giá trị.",
+    contractValue: "1500000000",
+    taxAmount: "0",
+    currency: "VND",
+    status: "DRAFT",
+    signedDate: "",
+    effectiveDate: "",
+    expiryDate: "",
+    paymentTerms: "Thanh toán theo đợt bàn giao.",
+    notes: "",
+  };
+};
+
+export const buildPhaseAutofillValues = (sequence: number): PhaseFormValues => {
+  const start = dayjs().startOf("month");
+  return {
+    code: `PH-${String(sequence).padStart(2, "0")}`,
+    name: "Triển khai website",
+    sequence,
+    status: PROJECT_PHASE_STATUS.PLANNED,
+    progressPercent: 0,
+    description: "",
+    notes: "",
+    plannedStartDate: start.format(URL_DATE_FORMAT),
+    plannedEndDate: start.add(4, "month").endOf("month").format(URL_DATE_FORMAT),
+    actualStartDate: "",
+    actualEndDate: "",
+    acceptedDate: "",
+  };
+};
+
+export const buildPhaseFinanceAutofillValues = (): PhaseFinanceFormValues => ({
+  budgetCost: "1000000000",
+  actualCostCumulative: "900000000",
+  estimatedRemainingCost: "100000000",
+  recognizedRevenueCumulative: "1500000000",
+  receivedAmountCumulative: "500000000",
+  paidCostCumulative: "900000000",
+  expectedPaymentDate: dayjs().endOf("year").format(URL_DATE_FORMAT),
+  expectedPaymentAmount: "1000000000",
+  notes: "Số liệu mẫu.",
+});
+
+export const buildProgressAutofillValues = (): ProgressFormValues => ({
+  progressPercent: 30,
+  scheduleStatus: "ON_TRACK",
+  summary: "Đã chốt phạm vi và đang triển khai.",
+  blockers: "",
+});
 
 export const buildAddendumAutofillValues = (): AddendumFormValues => {
   const suffix = uniqueSuffix();

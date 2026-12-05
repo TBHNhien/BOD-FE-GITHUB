@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleDollarSign, Save } from "lucide-react";
+import { CircleDollarSign, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -22,17 +22,22 @@ import {
   PHASE_FINANCE_FORM_DEFAULTS,
   PHASE_FINANCE_FORM_FIELD_MAP,
   phaseFinanceSchema,
-  toCancelledPhaseAllocationWrite,
+  toPhaseExpectedPaymentWrite,
   toPhaseFinanceFormValues,
   toPhaseFinanceWrite,
   type CancelledPhaseFinanceFormValues,
   type PhaseFinanceFormValues,
 } from "../schemas/project.schema";
-import { putPhaseAllocations } from "../services/project-dossier.service";
-import { updatePhaseFinance } from "../services/project.service";
+import { updatePhaseFinance, updateProjectPhase } from "../services/project.service";
 import type { ProjectPhase } from "../types/project.type";
+import { buildPhaseFinanceAutofillValues } from "../utils/project-dossier.autofill";
 import { EM_DASH } from "../utils/project.metrics";
-import { apiMoneyToInput, DEFAULT_CURRENCY, formatProjectMoney } from "../utils/project.money";
+import {
+  apiMoneyToInput,
+  DEFAULT_CURRENCY,
+  formatProjectMoney,
+  inputMoneyToApi,
+} from "../utils/project.money";
 
 const FORM_ID = "project-phase-finance-form";
 
@@ -59,11 +64,6 @@ export const ProjectPhaseFinanceDrawer = ({
   const latest = useQuery({
     ...projectQueries.phaseFinanceLatest(projectId, phaseId),
     enabled: open && Boolean(phase) && !isCancelledAdjust,
-  });
-
-  const allocations = useQuery({
-    ...projectQueries.allocations(projectId),
-    enabled: open && isCancelledAdjust,
   });
 
   const fullForm = useForm<PhaseFinanceFormValues>({
@@ -96,8 +96,23 @@ export const ProjectPhaseFinanceDrawer = ({
 
   const fullAction = useFormAction({
     form: fullForm,
-    action: (values) =>
-      updatePhaseFinance(projectId, phaseId, toPhaseFinanceWrite(values, projectRevision)),
+    action: async (values) => {
+      const finance = await updatePhaseFinance(
+        projectId,
+        phaseId,
+        toPhaseFinanceWrite(values, projectRevision),
+      );
+      if (!finance.result || finance.data == null) return finance;
+      const phase = await updateProjectPhase(
+        projectId,
+        phaseId,
+        toPhaseExpectedPaymentWrite(values, finance.data.projectRevision),
+      );
+      if (!phase.result) {
+        return { ...finance, result: false, message: phase.message, statusCode: phase.statusCode };
+      }
+      return finance;
+    },
     fieldMapping: PHASE_FINANCE_FORM_FIELD_MAP,
     successMessage: t("saved"),
     onSuccess: async () => {
@@ -121,19 +136,17 @@ export const ProjectPhaseFinanceDrawer = ({
   const cancelledAction = useFormAction({
     form: cancelledForm,
     action: (values) =>
-      putPhaseAllocations(
-        projectId,
-        toCancelledPhaseAllocationWrite(values, {
-          phaseId: Number(phaseId),
-          expectedProjectRevision: projectRevision,
-          existingItems: allocations.data?.items ?? [],
-        }),
-      ),
+      updateProjectPhase(projectId, phaseId, {
+        expectedProjectRevision: projectRevision,
+        allocatedValue: values.allocatedValue.trim()
+          ? Number(inputMoneyToApi(values.allocatedValue))
+          : null,
+        notes: values.notes.trim() || null,
+      }),
     successMessage: t("saved"),
     onSuccess: async () => {
       onOpenChange(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: projectKeys.allocations(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.phases(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.finances(projectId) }),
         queryClient.invalidateQueries({ queryKey: projectKeys.financeLatest(projectId) }),
@@ -145,7 +158,6 @@ export const ProjectPhaseFinanceDrawer = ({
   const currency = phase?.latestFinance?.currency ?? DEFAULT_CURRENCY;
   const isPending = fullAction.isPending || cancelledAction.isPending;
   const readOnlyFinance = latest.data ?? phase?.latestFinance ?? null;
-  const submitBlocked = isCancelledAdjust && !allocations.isSuccess;
 
   return (
     <FormDrawer
@@ -156,6 +168,17 @@ export const ProjectPhaseFinanceDrawer = ({
       icon={<CircleDollarSign className="size-4" />}
       footer={
         <>
+          {!isCancelledAdjust && (
+            <AppButton
+              type="button"
+              variant="outline"
+              size="lg"
+              leftIcon={<Zap className="text-warning size-4" />}
+              onClick={() => fullForm.reset(buildPhaseFinanceAutofillValues())}
+            >
+              {tCommon("autofill")}
+            </AppButton>
+          )}
           <AppButton type="button" variant="outline" size="lg" onClick={() => onOpenChange(false)}>
             {tCommon("cancel")}
           </AppButton>
@@ -164,7 +187,6 @@ export const ProjectPhaseFinanceDrawer = ({
             form={FORM_ID}
             size="lg"
             loading={isPending}
-            disabled={submitBlocked}
             leftIcon={<Save className="size-4" />}
           >
             {t("save")}

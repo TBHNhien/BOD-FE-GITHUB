@@ -17,7 +17,6 @@ import {
   SwitchField,
   type SelectOption,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { orgChartQueries, refreshOrgChart } from "../queries/org-chart.queries";
 import {
@@ -191,7 +190,7 @@ const OrgUnitFormBody = ({
           label={t("fields.isActive")}
           description={t("hints.isActive")}
         />
-        {Boolean(ENV.IS_LOCAL && canEdit && !isEdit) && (
+        {Boolean(canEdit && !isEdit) && (
           <AppButton
             type="button"
             variant="outline"

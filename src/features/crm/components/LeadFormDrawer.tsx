@@ -16,7 +16,6 @@ import {
   toast,
   useConfirm,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
   CRM_EDITABLE_LEAD_STATUSES,
@@ -213,7 +212,7 @@ export const LeadFormDrawer = ({ open, onOpenChange, lead, onSaved }: LeadFormDr
       icon={<UserPlus className="size-4" aria-hidden />}
       footer={
         <>
-          {!isEdit && ENV.IS_LOCAL && (
+          {!isEdit && (
             <AppButton type="button" variant="outline" onClick={handleAutofill}>
               <Sparkles className="size-4" aria-hidden />
               {t("common.autofill")}

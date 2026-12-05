@@ -2,7 +2,10 @@ import type { ProductListResult } from "@/features/products";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
-import type { PhaseFinanceUpdatePayload } from "../types/project-dossier.type";
+import type {
+  PhaseFinanceUpdatePayload,
+  ProjectDossierMutationResult,
+} from "../types/project-dossier.type";
 import type {
   ProjectContract,
   ProjectContractWritePayload,
@@ -135,7 +138,7 @@ export const updatePhaseFinance = (
   phaseId: string | number,
   payload: PhaseFinanceUpdatePayload,
 ) =>
-  callApi<ProjectPhaseFinance>(
+  callApi<ProjectDossierMutationResult>(
     ApiRouters.PROJECTS.PHASE_FINANCE_UPDATES(id, phaseId),
     payload,
     "post",

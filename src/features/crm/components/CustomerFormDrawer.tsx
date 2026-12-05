@@ -17,7 +17,6 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { projectKeys } from "@/features/projects";
-import { ENV } from "@/shared/config/env";
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { buildRandomCustomerForm } from "../crm.autofill";
@@ -183,7 +182,7 @@ export const CustomerFormDrawer = ({
       icon={<Building2 className="size-4" aria-hidden />}
       footer={
         <>
-          {ENV.IS_LOCAL && !isEdit && (
+          {!isEdit && (
             <AppButton
               type="button"
               variant="outline"

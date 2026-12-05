@@ -16,7 +16,6 @@ import {
   SelectField,
   TextareaField,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { CRM_OPEN_STAGES, CRM_OPPORTUNITY_TYPES } from "../constants/crm.constants";
 import { buildRandomOpportunityForm } from "../crm.autofill";
@@ -168,7 +167,7 @@ export const OpportunityFormDrawer = ({
       icon={<BriefcaseBusiness className="size-4" aria-hidden />}
       footer={
         <>
-          {!isEdit && ENV.IS_LOCAL && (
+          {!isEdit && (
             <AppButton type="button" variant="outline" onClick={handleAutofill}>
               <Sparkles className="size-4" aria-hidden />
               {t("common.autofill")}

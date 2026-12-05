@@ -31,6 +31,7 @@ import type {
   ProjectContractTerms,
   ProjectContractTermsParams,
   ProjectDossierMutationResult,
+  ProjectDocumentList,
   ProjectOverview,
   ProjectSow,
   SignPreviewResult,
@@ -60,6 +61,9 @@ const postMutation = (url: string, payload: unknown) =>
 
 export const getProjectOverview = (id: Id, options?: RequestOptions) =>
   callApi<ProjectOverview>(ApiRouters.PROJECTS.OVERVIEW(id), undefined, "get", options);
+
+export const getProjectDocuments = (id: Id, options?: RequestOptions) =>
+  callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), undefined, "get", options);
 
 export const signProjectContract = (id: Id, payload: ProjectContractSignPayload) =>
   postMutation(ApiRouters.PROJECTS.CONTRACT_SIGN(id), payload);

@@ -6,7 +6,6 @@ import { ClipboardList, Save, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { AppButton, FormDrawer, InputField } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { useProjectDossierRefresh } from "../hooks/useProjectDossier";
 import {
@@ -67,17 +66,15 @@ export const ProjectSowFormDrawer = ({
       icon={<ClipboardList className="size-4" />}
       footer={
         <>
-          {ENV.IS_LOCAL && (
-            <AppButton
-              type="button"
-              variant="outline"
-              size="lg"
-              leftIcon={<Zap className="text-warning size-4" />}
-              onClick={() => form.reset(buildSowAutofillValues(phases))}
-            >
-              {tCommon("autofill")}
-            </AppButton>
-          )}
+          <AppButton
+            type="button"
+            variant="outline"
+            size="lg"
+            leftIcon={<Zap className="text-warning size-4" />}
+            onClick={() => form.reset(buildSowAutofillValues(phases))}
+          >
+            {tCommon("autofill")}
+          </AppButton>
           <AppButton type="button" variant="outline" size="lg" onClick={() => onOpenChange(false)}>
             {tCommon("cancel")}
           </AppButton>

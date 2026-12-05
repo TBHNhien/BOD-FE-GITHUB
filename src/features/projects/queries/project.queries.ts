@@ -23,6 +23,7 @@ import {
   getPhaseAllocations,
   getPhaseDossier,
   getProjectContractTerms,
+  getProjectDocuments,
   getProjectOverview,
   getSow,
   getSowVersion,
@@ -62,6 +63,7 @@ export const projectKeys = {
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
   productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
   overview: (id: string) => [...projectKeys.detail(id), "overview"] as const,
+  documents: (id: string) => [...projectKeys.detail(id), "documents"] as const,
   contractTerms: (id: string, params: ProjectContractTermsParams) =>
     [...projectKeys.detail(id), "contract-terms", params] as const,
   addenda: (id: string) => [...projectKeys.detail(id), "addenda"] as const,
@@ -236,6 +238,11 @@ export const projectQueries = {
     queryOptions({
       queryKey: projectKeys.overview(id),
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectOverview(id, { signal })),
+    }),
+  documents: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.documents(id),
+      queryFn: async ({ signal }) => unwrapApiResult(await getProjectDocuments(id, { signal })),
     }),
   contractTerms: (id: string, params: ProjectContractTermsParams = {}) =>
     queryOptions({

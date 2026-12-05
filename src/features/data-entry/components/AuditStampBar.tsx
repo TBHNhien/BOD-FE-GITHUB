@@ -3,7 +3,6 @@
 import { Clock, Eraser, Keyboard, PenLine, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, AppTooltip } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { formatDisplayDateTime } from "@/shared/utils/date.utils";
 import type { DataEntryAuditMeta } from "../types/data-entry.type";
 
@@ -71,7 +70,7 @@ export const AuditStampBar = ({ audit, canWrite, onAutofill }: AuditStampBarProp
           <Keyboard aria-hidden className="size-3.5 shrink-0" />
           {t("keyboardHint")}
         </span>
-        {ENV.IS_LOCAL && canWrite && onAutofill && (
+        {canWrite && onAutofill && (
           <AppButton
             type="button"
             variant="outline"

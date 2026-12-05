@@ -12,7 +12,7 @@ export const isVndCurrency = (currency: string | null | undefined): boolean =>
  * nên giá trị form và API cùng một đơn vị — chỉ chuẩn hoá chuỗi (`"20000000000.00"` → `"20000000000"`).
  * `null` → ô trống.
  */
-export const apiMoneyToInput = (raw: string | null | undefined): string =>
+export const apiMoneyToInput = (raw: string | number | null | undefined): string =>
   shiftDecimalString(raw, 0) ?? "";
 
 export const inputMoneyToApi = (input: string): string | null => shiftDecimalString(input, 0);

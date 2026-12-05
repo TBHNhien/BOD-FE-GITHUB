@@ -7,6 +7,34 @@ import type { ProjectContract, ProjectPhase, ProjectPhaseFinance } from "./proje
 
 export type UpdateOrigin = "MANUAL" | "ACCEPTANCE" | "ADDENDUM" | "SYSTEM";
 
+export type ProjectDocumentKind = "CONTRACT" | "ADDENDUM" | "SOW" | "ACCEPTANCE";
+
+export interface ProjectDocumentFile {
+  fileAttachmentId: number;
+  fileName: string;
+  size: number;
+  contentType: string | null;
+  downloadUrl: string;
+}
+
+export interface ProjectDocumentItem {
+  id: number;
+  projectId: number;
+  type: ProjectDocumentKind;
+  displayName: string;
+  documentStatus: string | null;
+  documentDate: string | null;
+  notes: string | null;
+  phaseId: number | null;
+  file: ProjectDocumentFile;
+}
+
+export interface ProjectDocumentList {
+  projectId: number;
+  projectRevision: number;
+  items: ProjectDocumentItem[];
+}
+
 export type DossierDocumentStatus =
   | "DRAFT"
   | "SUBMITTED"
@@ -556,16 +584,13 @@ export interface PhaseReopenPayload extends ExpectedRevisionPayload {
 }
 
 export interface PhaseFinanceUpdatePayload extends ExpectedRevisionPayload {
-  expectedPaymentCondition?: string | null;
+  reportDate: string;
   budgetCost?: number | null;
   actualCostCumulative?: number | null;
   estimatedRemainingCost?: number | null;
   recognizedRevenueCumulative?: number | null;
   receivedAmountCumulative?: number | null;
   paidCostCumulative?: number | null;
-  expectedPaymentDate?: string | null;
-  expectedPaymentAmount?: number | null;
-  recordedAt?: string | null;
   notes?: string | null;
 }
 
