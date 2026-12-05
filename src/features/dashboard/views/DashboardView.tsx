@@ -31,6 +31,9 @@ import { deriveExecutiveFinance, deriveProfitabilityFromEntry } from "../utils/p
 
 const BILLION = 1_000_000_000;
 
+// shortcut: Dòng tiền tạm ẩn (CHRO 05/12/2026) vì BE chưa có số thực thu/thực chi; bật lại khi BE trả dòng tiền thật.
+const SHOW_CASHFLOW_SECTION: boolean = false;
+
 const REVENUE_4_COLORS = [
   "var(--chart-4)",
   "var(--chart-1)",
@@ -279,9 +282,11 @@ export const DashboardView = () => {
           </OverviewGroup>
 
           {/* Section 3: Dòng tiền (Thực thu / Thực chi theo tháng) */}
-          <OverviewGroup title={t("groups.cashflow")} icon={Wallet} tier="primary">
-            <ExecutiveCashflowBarCard points={cashflowPoints} />
-          </OverviewGroup>
+          {SHOW_CASHFLOW_SECTION && (
+            <OverviewGroup title={t("groups.cashflow")} icon={Wallet} tier="primary">
+              <ExecutiveCashflowBarCard points={cashflowPoints} />
+            </OverviewGroup>
+          )}
         </div>
       )}
     </Page>
