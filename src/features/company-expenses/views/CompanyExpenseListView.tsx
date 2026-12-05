@@ -291,7 +291,6 @@ export const CompanyExpenseListView = () => {
                       ),
                     },
                   ]}
-                  formatTick={(value) => String(Math.round(value))}
                 />
               )}
             </SectionCard>

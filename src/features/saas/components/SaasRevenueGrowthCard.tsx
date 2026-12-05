@@ -3,6 +3,7 @@
 import { TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
+import { niceAxisMax } from "@/shared/utils/chart-axis.utils";
 import { formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils";
 
 interface SaasRevenueGrowthCardProps {
@@ -23,14 +24,6 @@ const COLORS = {
   growth: "var(--chart-4)",
 } as const;
 
-const niceCeil = (value: number): number => {
-  const safe = Math.max(0.4, value);
-  const magnitude = 10 ** Math.floor(Math.log10(safe));
-  const normalized = safe / magnitude;
-  const step = [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find((s) => normalized <= s) ?? 10;
-  return Math.round(step * magnitude * 100) / 100;
-};
-
 /** Biểu đồ cột doanh thu + đường tăng trưởng SaaS 12 tháng (2 trục Y, `PAD.top = 46` không đụng nhãn trục). */
 export const SaasRevenueGrowthCard = ({
   labels,
@@ -42,10 +35,11 @@ export const SaasRevenueGrowthCard = ({
   const tAxis = useTranslations("common.chartAxis");
 
   const count = Math.max(1, labels.length);
-  const revCeiling = niceCeil(Math.max(0.4, ...revenueValues));
+  // Sàn 0,4 tỷ → bước nhỏ nhất 0,1 (mốc in 1 chữ số thập phân nên không trùng).
+  const revCeiling = niceAxisMax(Math.max(0.4, ...revenueValues));
   const revTicks = [0, 1, 2, 3, 4].map((i) => Math.round((revCeiling / 4) * i * 100) / 100);
 
-  const growthCeiling = niceCeil(Math.max(10, ...growthValues));
+  const growthCeiling = niceAxisMax(Math.max(10, ...growthValues), { integer: true });
   const growthTicks = [0, 1, 2, 3, 4].map((i) => Math.round((growthCeiling / 4) * i));
 
   const band = PLOT_W / count;

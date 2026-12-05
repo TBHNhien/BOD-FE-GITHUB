@@ -3,6 +3,7 @@
 import { UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SectionCard } from "@/shared/components";
+import { niceAxisMax } from "@/shared/utils/chart-axis.utils";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 
 export interface CustomerPillarItem {
@@ -23,13 +24,6 @@ const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const TICKS = [0, 1, 2, 3, 4];
 
-const niceCeil = (value: number): number => {
-  if (!(value > 0)) return 10;
-  const magnitude = 10 ** Math.floor(Math.log10(Math.max(1e-9, value)));
-  const step = [1, 1.5, 2, 2.5, 3, 4, 5, 8, 10].find((s) => value / magnitude <= s) ?? 10;
-  return step * magnitude;
-};
-
 /**
  * Biểu đồ đường phân bổ Khách hàng (Customer) giữa 3 mảng chính (1.3 Kinh doanh):
  * Dự án · SaaS · Chuyển đổi số — mỗi mảng là một điểm (màu theo mảng), nối bằng một đường.
@@ -46,7 +40,7 @@ export const BusinessCustomerBarCard = ({
   const t = useTranslations("overview.general.customerDistribution");
   const tAxis = useTranslations("common.chartAxis");
 
-  const ceiling = niceCeil(Math.max(1, ...items.map((item) => item.count)));
+  const ceiling = niceAxisMax(Math.max(0, ...items.map((item) => item.count)), { integer: true });
   const n = Math.max(1, items.length);
   const band = PLOT_W / n;
   const cx = (i: number) => PAD.left + band * i + band / 2;

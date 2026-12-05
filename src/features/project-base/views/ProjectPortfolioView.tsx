@@ -340,6 +340,7 @@ export const ProjectPortfolioView = () => {
                     ariaLabel={t("portfolio.progressCard.aria")}
                     labels={data!.overallProgress.monthlyPoints.map((point) => point.label)}
                     formatTick={(v) => `${Math.round(v)}%`}
+                    yMax={100}
                     height={216}
                     lines={[
                       {
