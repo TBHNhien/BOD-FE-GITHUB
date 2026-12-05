@@ -182,8 +182,11 @@ export const createProgressReport = (id: string | number, payload: ProjectProgre
 export const getProjectProducts = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectProductLink[]>(ApiRouters.PROJECTS.PRODUCTS(id), undefined, "get", options);
 
-export const replaceProjectProducts = (id: string | number, items: ProjectProductLinkWriteItem[]) =>
-  callApi<null>(ApiRouters.PROJECTS.PRODUCTS(id), { items }, "put");
+export const replaceProjectProducts = (
+  id: string | number,
+  items: ProjectProductLinkWriteItem[],
+  expectedProjectRevision: number,
+) => callApi<null>(ApiRouters.PROJECTS.PRODUCTS(id), { expectedProjectRevision, items }, "put");
 
 export const getProjectPartners = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectPartnerLink[]>(ApiRouters.PROJECTS.PARTNERS(id), undefined, "get", options);
