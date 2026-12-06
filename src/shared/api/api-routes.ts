@@ -206,7 +206,7 @@ export const ApiRouters = {
     BATCH: "/api/digital-transformation-revenues/batch",
     DETAIL: (id: string | number) => `/api/digital-transformation-revenues/${id}`,
   },
-  /** Phân hệ 6 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
+  /** Phân hệ 7 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
     ORG_CHART: "/api/mock/settings/org-chart",
     WORKFLOWS: "/api/mock/settings/workflows",

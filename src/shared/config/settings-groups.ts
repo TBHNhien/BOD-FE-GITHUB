@@ -13,7 +13,8 @@ export type SettingsTabLabelKey =
   | "partners"
   | "dataEntry"
   | "digitalTransformRevenue"
-  | "audits";
+  | "audits"
+  | "userGuide";
 
 export type SettingsGroupLabelKey =
   | "settingsOrg"
@@ -21,7 +22,8 @@ export type SettingsGroupLabelKey =
   | "settingsAccess"
   | "settingsCatalog"
   | "dataEntry"
-  | "settingsAudit";
+  | "settingsAudit"
+  | "userGuide";
 
 export interface SettingsTab {
   href: string;
@@ -36,9 +38,9 @@ export interface SettingsGroup {
 }
 
 /**
- * Phân hệ 6 — Cấu hình hệ thống, chia menu con theo ảnh sếp (6.2 / 6.3 / 6.6).
+ * Phân hệ 7 — Cấu hình hệ thống, chia menu con theo ảnh sếp (7.2 / 7.3 / 7.6).
  * Mỗi nhóm = 1 menu con trên sidebar; các màn trong nhóm hiện thành tab ở đầu trang.
- * Chưa có màn: 6.1 Tổ chức & Org Chart, 6.4 Workflow & Phê duyệt, 6.5 Tích hợp & Quản trị dữ liệu.
+ * Chưa có màn: 7.1 Tổ chức & Org Chart, 7.4 Workflow & Phê duyệt, 7.5 Tích hợp & Quản trị dữ liệu.
  */
 export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   {
@@ -92,6 +94,14 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     tabs: [
       { href: PATHS.USERS.ROOT, labelKey: "users", policy: "User.ReadAll" },
       { href: PATHS.ROLES.ROOT, labelKey: "roles", policy: "Role.ReadAll" },
+    ],
+  },
+  {
+    // Mục cuối Cấu Hình Hệ Thống. Hướng dẫn nhập liệu nên gate cùng quyền với màn Nhập số liệu.
+    key: "guide",
+    labelKey: "userGuide",
+    tabs: [
+      { href: PATHS.USER_GUIDE.ROOT, labelKey: "userGuide", policy: "CompanyExpense.ReadAll" },
     ],
   },
 ];

@@ -156,6 +156,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
+    // 4. Chuyển Đổi Số Nhà Nước: Tổng Quan | Chi Tiết
     key: "govDx",
     href: PATHS.GOV_DX.ROOT,
     labelKey: "govDigitalTransform",
@@ -177,6 +178,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
+    // 5. BOD Sales (Tài Liệu): Tổng Quan | Tương Tác AI
     // shortcut: BE chưa có policy Document — hiển thị cho mọi tài khoản đã đăng nhập cho tới khi BE cấp quyền.
     key: "documents",
     href: PATHS.DOCUMENTS.ROOT,
@@ -198,6 +200,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     ],
   },
   {
+    // 6. Đối Tác & Khách Hàng: Tổng Quan | Lead | Opty | Customer
     key: "crm",
     href: PATHS.CRM.ROOT,
     labelKey: "crm",
@@ -249,7 +252,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     hidden: true,
   },
   {
-    // 6. Cấu Hình Hệ Thống
+    // 7. Cấu Hình Hệ Thống (chỉ để nhập liệu, đặt cuối sidebar)
     key: "settings",
     href: PATHS.ROLES.ROOT,
     labelKey: "settings",

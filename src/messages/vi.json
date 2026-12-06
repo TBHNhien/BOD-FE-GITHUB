@@ -133,7 +133,8 @@
     "crmPartners": "Đối tác",
     "leads": "Lead",
     "opportunities": "Opty",
-    "workflows": "Quy trình xử lý hồ sơ"
+    "workflows": "Quy trình xử lý hồ sơ",
+    "userGuide": "Hướng dẫn sử dụng"
   },
   "settings": {
     "title": "Cấu Hình Hệ Thống",
@@ -3391,5 +3392,411 @@
     "detailTitle": "Chi Tiết — Chuyển Đổi Số Nhà Nước",
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
+  },
+  "userGuide": {
+    "sections": [
+      {
+        "key": "principles",
+        "title": "Nguyên Tắc Chung",
+        "items": [
+          "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, SaaS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
+          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn, tiến độ), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Doanh thu chuyển đổi số.",
+          "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
+          "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
+          "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
+        ]
+      },
+      {
+        "key": "m1Executive",
+        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Điều Hành",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            [
+              "Tổng Quan P&L – Doanh thu",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → tab Giai đoạn → Ghi tài chính (Doanh thu ghi nhận lũy kế) + Cấu Hình Hệ Thống → Nhập số liệu → Tài chính (4 ô Doanh Thu Theo Nguồn)",
+              "Cộng doanh thu dự án và doanh thu nhập theo tháng"
+            ],
+            [
+              "Tổng Quan P&L – Chi phí",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Tài chính (4 ô Giá Vốn Theo Nguồn) + Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp",
+              "Nếu tab Tài chính của kỳ chưa nhập ô nào, chi phí lấy Chi phí thực tế lũy kế của dự án"
+            ],
+            [
+              "Tổng Quan P&L – Thuế",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
+              "Bỏ trống thì tự tính 20% lợi nhuận trước thuế"
+            ],
+            [
+              "Cơ Cấu Doanh Thu",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Tài chính: Dự án (điều chỉnh) → lát Dự án; SaaS → lát Sản phẩm SaaS; Dịch vụ → lát Chuyển đổi số; Nguồn khác → lát Khác",
+              "Lát Chuyển đổi số lấy từ ô Dịch vụ, không lấy từ Doanh thu chuyển đổi số"
+            ],
+            [
+              "Cơ Cấu Chi Phí",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp",
+              "Mã nhóm quyết định lát: Nhân sự / Hạ tầng (Cloud) / Vận hành / Khác"
+            ],
+            [
+              "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → tab Giai đoạn → Ghi tài chính",
+              "Một tháng trống nếu có bất kỳ dự án nào trong kỳ chưa ghi tài chính tính đến tháng đó"
+            ],
+            [
+              "Hồ Sơ Kế Toán – Báo cáo tài chính Quý 4",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
+              "Các hồ sơ còn lại (BCTC Q3, BHXH, thuế): Số mẫu – chưa có nơi nhập"
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m1Hr",
+        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Nhân Sự",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            [
+              "Tổng Quan Nhân Sự (Hiện hữu / Tuyển mới / Nghỉ việc)",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Quân số tham chiếu, Tuyển mới trong tháng, Nghỉ việc trong tháng",
+              "Chưa nhập thì lấy từ hệ thống HRM. Nhập 1 ô là cả khối dùng số nhập, ô trống tính là 0"
+            ],
+            [
+              "Chi phí nhân sự bình quân (chân thẻ Tổng Quan Nhân Sự)",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng (4 ô)",
+              "= tổng 4 ô ÷ quân số. Không nhập thì lấy nhóm Nhân sự ở Chi phí doanh nghiệp"
+            ],
+            [
+              "Cơ Cấu Phòng Ban",
+              "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Sơ đồ tổ chức → Sửa nhanh nhân sự (Số nhân sự)",
+              "Org chưa có số thì lấy phòng ban từ HRM"
+            ],
+            [
+              "Cơ Cấu Cấp Độ",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → Ban điều hành (BĐH), Quản lý, Nhân viên",
+              "Lấy tháng mới nhất có nhập trong kỳ"
+            ],
+            [
+              "Cơ Cấu Thâm Niên",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Nhân sự → 4 ô thâm niên",
+              "Đã nhập quân số mà chưa nhập thâm niên thì thẻ trống"
+            ],
+            [
+              "Sơ Đồ Tổ Chức",
+              "Cấu Hình Hệ Thống → Tổ chức & Org Chart → Thêm đơn vị / Sửa nhanh nhân sự",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m1General",
+        "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Kinh Doanh",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            [
+              "Mảng Dự Án",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → tab Hợp đồng → Giá trị chưa thuế",
+              "Là giá trị hợp đồng, không phải doanh thu ghi nhận. Hiện 4 dự án lớn nhất, còn lại gộp Khác"
+            ],
+            [
+              "Mảng SaaS",
+              "Cấu Hình Hệ Thống → Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS (Sản phẩm, MRR / tháng, ngày, Trạng thái)",
+              "Chỉ tính thuê bao đang hoạt động, quy ra ARR = MRR × 12"
+            ],
+            [
+              "Chuyển Đổi Số Theo Tỉnh/Thành",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Doanh thu chuyển đổi số → Thêm tỉnh → Doanh thu theo tháng → Lưu 12 tháng",
+              ""
+            ],
+            [
+              "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
+              "Dự án: khách hàng trong Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án; SaaS: thuê bao ở tab SaaS; Chuyển đổi số: tỉnh có doanh thu",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m2Projects",
+        "title": "Phân Hệ 2 · Dự Án",
+        "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            [
+              "Tổng Quan → Tình Trạng",
+              "Quản lý dự án → trạng thái dự án; tab Lịch sử tiến độ → Ghi nhận tiến độ (Chậm tiến độ)",
+              ""
+            ],
+            [
+              "Tổng Quan → Lĩnh Vực",
+              "Quản lý dự án → Thông tin chung → Lĩnh vực triển khai",
+              "Chưa gắn lĩnh vực vào nhóm Chưa phân loại"
+            ],
+            ["Tổng Quan → Khách Hàng", "Quản lý dự án → Thông tin chung → khách hàng", ""],
+            [
+              "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
+              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn → Ghi tài chính",
+              "Chỉ cần một dự án thiếu số là dòng tổng / tháng đó trống"
+            ],
+            [
+              "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm, Nghiệm Thu & Thanh Toán",
+              "Quản lý dự án → Thông tin chung, Sản Phẩm Liên Kết, tab Giai đoạn",
+              ""
+            ],
+            [
+              "Chi Tiết → Hiệu Quả Tài Chính, Thực Thu & Thực Chi",
+              "Quản lý dự án → tab Giai đoạn → Ghi tài chính (doanh thu, chi phí, thực thu, thực chi lũy kế)",
+              "Biểu đồ theo tháng là số mẫu"
+            ],
+            [
+              "Chi Tiết → Cơ Cấu Nhân Sự theo vai trò, Customer 360, Cơ Cấu Chi Phí, Hồ Sơ Pháp Lý",
+              "Số mẫu – chưa có nơi nhập",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m3Saas",
+        "title": "Phân Hệ 3 · SaaS",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            [
+              "Tổng sản phẩm SaaS, Danh Sách Sản Phẩm SaaS (tên, mô tả, nhóm, mô hình giá)",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Sản phẩm",
+              ""
+            ],
+            [
+              "Doanh thu SaaS (lũy kế), Cơ Cấu Doanh Thu SaaS",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án → Sản Phẩm Liên Kết + tab Hợp đồng",
+              "Là giá trị hợp đồng của dự án gắn sản phẩm, không lấy từ thuê bao ở tab SaaS"
+            ],
+            [
+              "Khách hàng sử dụng, Cơ Cấu Khách Hàng, Tình Trạng Khách Hàng, Tăng Trưởng Doanh Thu Theo Tháng",
+              "Số mẫu – chưa có nơi nhập",
+              ""
+            ],
+            [
+              "Trang Chi Tiết sản phẩm",
+              "Số mẫu – chưa có nơi nhập",
+              "Chỉ mã, tên, nhóm, mô hình giá là số thật (nhập ở Sản phẩm)"
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m45Pending",
+        "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước và Phân Hệ 5 · BOD Sales (Tài Liệu)",
+        "items": [
+          "Hai phân hệ đang phát triển, chưa có khối số liệu nào.",
+          "Doanh thu chuyển đổi số theo tỉnh hiện ở Phân hệ 1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành."
+        ]
+      },
+      {
+        "key": "m6Crm",
+        "title": "Phân Hệ 6 · Đối Tác & Khách Hàng",
+        "intro": "Số liệu nhập ngay trên các màn Lead, Opty, Customer của phân hệ này.",
+        "table": {
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
+          "rows": [
+            ["Khách hàng tiềm năng", "Lead → Tạo Lead", "Đếm Lead chưa chuyển đổi"],
+            [
+              "Cơ hội kinh doanh, Cơ Hội Theo Giai Đoạn Bán Hàng, Cơ Cấu Opty",
+              "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; đổi giai đoạn bằng kéo thả",
+              ""
+            ],
+            [
+              "Khách hàng hiện hữu, Danh Mục Khách Hàng",
+              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
+              ""
+            ],
+            [
+              "Giá trị cơ hội dự kiến, Giá trị đã chốt thắng",
+              "Opty → Giá trị dự kiến, Xác suất (%)",
+              "Giá trị đã chốt thắng cộng Giá trị dự kiến, không phải Giá trị chốt cuối"
+            ],
+            ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
+            [
+              "Cơ Cấu Lead, Cơ Cấu Customer (chia theo giai đoạn)",
+              "Tổng là số thật; cách chia là số mẫu",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "reverse",
+        "title": "Tra Ngược: Nhập Ở Đâu Thì Hiện Ở Đâu",
+        "table": {
+          "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
+          "rows": [
+            [
+              "Nhập số liệu → Tài chính → Doanh Thu Theo Nguồn (4 ô)",
+              "1 → Điều Hành → Tổng Quan P&L (Doanh thu) và Cơ Cấu Doanh Thu"
+            ],
+            [
+              "Nhập số liệu → Tài chính → Giá Vốn Theo Nguồn (4 ô)",
+              "1 → Điều Hành → Tổng Quan P&L (Chi phí, Lợi nhuận gộp, Lợi nhuận sau thuế)"
+            ],
+            [
+              "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
+              "1 → Điều Hành → Tổng Quan P&L (lát Thuế)"
+            ],
+            [
+              "Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
+              "1 → Điều Hành → Hồ Sơ Kế Toán → Báo cáo tài chính Quý 4"
+            ],
+            [
+              "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
+              "Chưa hiện ở màn BOD nào"
+            ],
+            [
+              "Nhập số liệu → Nhân sự → Quân số, Tuyển mới, Nghỉ việc",
+              "1 → Nhân Sự → Tổng Quan Nhân Sự"
+            ],
+            [
+              "Nhập số liệu → Nhân sự → 4 ô thâm niên / 3 ô cấp độ",
+              "1 → Nhân Sự → Cơ Cấu Thâm Niên / Cơ Cấu Cấp Độ"
+            ],
+            [
+              "Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng",
+              "1 → Nhân Sự → Tổng Quan Nhân Sự (Chi phí nhân sự bình quân)"
+            ],
+            [
+              "Nhập số liệu → Nhân sự → Giờ đào tạo, Đào tạo bắt buộc, eNPS, Kế hoạch tuyển",
+              "Chưa hiện ở màn BOD nào"
+            ],
+            [
+              "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
+              "1 → Kinh Doanh → Mảng SaaS và Số Lượng Khách Hàng (không hiện ở Phân hệ 3)"
+            ],
+            ["Nhập số liệu → SaaS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
+            [
+              "Doanh thu chuyển đổi số",
+              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Số Lượng Khách Hàng"
+            ],
+            [
+              "Quản lý dự án → Hợp đồng → Giá trị chưa thuế",
+              "1 → Kinh Doanh → Mảng Dự Án; 2 → Dự Án → Tổng Quan Tài Chính Danh Mục; 3 → SaaS → Doanh thu SaaS"
+            ],
+            [
+              "Quản lý dự án → Giai đoạn → Ghi tài chính → Doanh thu ghi nhận lũy kế, Chi phí thực tế lũy kế",
+              "1 → Điều Hành → Doanh Thu Và Chi Phí, Tổng Quan P&L; 2 → Dự Án → Tổng Quan và Chi Tiết"
+            ],
+            [
+              "Quản lý dự án → Giai đoạn → Ghi tài chính → Thực thu, Thực chi lũy kế",
+              "2 → Dự Án → Chi Tiết → Thực Thu & Thực Chi"
+            ],
+            ["Chi phí doanh nghiệp", "1 → Điều Hành → Cơ Cấu Chi Phí và Tổng Quan P&L (Chi phí)"],
+            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"]
+          ]
+        }
+      },
+      {
+        "key": "financeExample",
+        "title": "Ví Dụ: Tab Tài Chính Tháng 11/2026",
+        "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Tài chính.",
+        "table": {
+          "columns": ["Ô nhập", "Giá trị"],
+          "rows": [
+            ["Dự án (điều chỉnh)", "2.000.000.000"],
+            ["SaaS", "350.000.000"],
+            ["Dịch vụ", "120.000.000"],
+            ["Nguồn khác", "0"],
+            ["Giá vốn dự án", "1.200.000.000"],
+            ["Giá vốn SaaS", "90.000.000"],
+            ["Thuế TNDN thực nộp", "50.000.000"]
+          ]
+        },
+        "notes": [
+          "Hiện ở Phân hệ 1 → Điều Hành → Tổng Quan P&L và Cơ Cấu Doanh Thu (lát Dự án 2 tỷ, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu).",
+          "Nếu Nguồn khác lớn hơn 0 thì bắt buộc ghi rõ nội dung khoản đó vào ô Ghi chú."
+        ]
+      },
+      {
+        "key": "hrExample",
+        "title": "Ví Dụ: Tab Nhân Sự Tháng 11/2026",
+        "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Nhân sự.",
+        "table": {
+          "columns": ["Ô nhập", "Giá trị"],
+          "rows": [
+            ["Quân số tham chiếu (người)", "46"],
+            ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
+            ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
+            ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
+            ["Lương cơ bản", "667.000.000"],
+            ["Thưởng & phụ cấp", "110.400.000"],
+            ["BHXH & phúc lợi", "143.405.000"],
+            ["Đào tạo & tuyển dụng", "18.500.000"]
+          ]
+        },
+        "notes": [
+          "Hiện ở Phân hệ 1 → Nhân Sự (chọn tháng 11/2026): Tổng Quan Nhân Sự (Hiện hữu 43, Tuyển mới 3, Nghỉ việc 1), Cơ Cấu Thâm Niên, Cơ Cấu Cấp Độ.",
+          "Tổng 4 mốc thâm niên và tổng 3 cấp độ phải bằng quân số (46); nếu lệch màn hình sẽ cảnh báo.",
+          "Chi phí nhân sự bình quân = 939.305.000 ÷ 46 ≈ 20,4 triệu/người/tháng."
+        ]
+      },
+      {
+        "key": "projectFinance",
+        "title": "Ví Dụ: Ghi Tài Chính Dự Án (Biểu Đồ Doanh Thu Và Chi Phí)",
+        "intro": "Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Phân hệ 2 → Dự Án. Nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
+        "steps": [
+          "Vào Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án, chọn dự án, mở tab Giai đoạn.",
+          "Nếu dự án chưa có giai đoạn, thêm một giai đoạn tên “Tài chính chung” rồi lưu.",
+          "Trên thẻ giai đoạn, bấm “Ghi tài chính”.",
+          "Chọn Ngày báo cáo là ngày cuối tháng muốn ghi (ví dụ 31/10/2026). Không chọn được ngày tương lai.",
+          "Nhập Doanh thu ghi nhận lũy kế và Chi phí thực tế lũy kế tính đến ngày đó, rồi bấm “Ghi nhận bản chụp”.",
+          "Lặp lại cho từng tháng, đi từ tháng cũ đến tháng mới."
+        ],
+        "table": {
+          "columns": ["Ngày báo cáo", "Doanh thu ghi nhận lũy kế", "Chi phí thực tế lũy kế"],
+          "rows": [
+            ["31/10/2026", "300.000.000", "186.000.000"],
+            ["30/11/2026", "480.000.000", "298.000.000"],
+            ["Hôm nay (tháng 12)", "630.000.000", "390.000.000"]
+          ]
+        },
+        "notes": [
+          "Quan trọng: một tháng chỉ hiện cột khi TẤT CẢ dự án đang chạy trong tháng đó đều đã ghi tài chính tính đến tháng đó. Thiếu một dự án là cả tháng trống, ở cả Điều Hành và Dự Án.",
+          "Dự án được tính vào một tháng khi ngày bắt đầu dự án nằm trước hoặc trong tháng đó. Tạo dự án mới có ngày bắt đầu ở các tháng trước thì phải ghi bản chụp cho từng tháng đó.",
+          "Số lũy kế chỉ tăng dần (tháng 11 ≥ tháng 10), nên cột tháng sau luôn cao hơn tháng trước. Mỗi tháng chỉ cần một bản chụp.",
+          "Các ô khác (dự toán, chi phí còn lại, dự kiến thu) không bắt buộc và hiện chưa lên màn BOD nào."
+        ]
+      },
+      {
+        "key": "errors",
+        "title": "Lỗi Thường Gặp",
+        "table": {
+          "columns": ["Thông báo / hiện tượng", "Cách xử lý"],
+          "rows": [
+            [
+              "Yêu cầu ghi lý do điều chỉnh khi lưu tài chính dự án",
+              "Số lũy kế mới nhỏ hơn lần trước. Ghi lý do vào ô Ghi chú rồi lưu lại."
+            ],
+            [
+              "Dữ liệu đã bị người khác thay đổi",
+              "Có người vừa sửa cùng dự án. Tải lại trang rồi nhập lại."
+            ],
+            ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
+            [
+              "Biểu đồ Doanh Thu Và Chi Phí trống một tháng",
+              "Kiểm tra mọi dự án đang chạy đã có bản chụp với ngày thuộc tháng đó chưa, nhất là dự án mới tạo."
+            ],
+            [
+              "Nhập tab Tài chính xong thì Chi phí trong Tổng Quan P&L thay đổi hẳn",
+              "Đúng thiết kế: khi kỳ đã nhập Giá vốn, chi phí = Giá vốn + Chi phí doanh nghiệp, không dùng chi phí dự án nữa."
+            ],
+            [
+              "Bắt buộc nhập ghi chú khi nguồn Khác lớn hơn 0",
+              "Ghi rõ khoản doanh thu hoặc giá vốn khác vào ô Ghi chú."
+            ]
+          ]
+        }
+      }
+    ]
   }
 }

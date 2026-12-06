@@ -133,7 +133,8 @@
     "crmPartners": "Partners",
     "leads": "Lead",
     "opportunities": "Opty",
-    "workflows": "Request workflows"
+    "workflows": "Request workflows",
+    "userGuide": "User guide"
   },
   "settings": {
     "title": "System Settings",
@@ -3391,5 +3392,408 @@
     "detailTitle": "Details — Gov Digital Transformation",
     "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon."
+  },
+  "userGuide": {
+    "sections": [
+      {
+        "key": "principles",
+        "title": "General Rules",
+        "items": [
+          "The first 6 sidebar modules (Finance - Accounting, Projects, SaaS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
+          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance, progress), Company expenses, Products, Organization & Org Chart, Digital transformation revenue.",
+          "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
+          "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
+          "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
+        ]
+      },
+      {
+        "key": "m1Executive",
+        "title": "Module 1 · Finance - Accounting → Executive",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            [
+              "P&L Overview – Revenue",
+              "System Settings → Catalogs → Project management → Phases tab → Record finance (Recognized revenue cumulative) + System Settings → Data entry → Finance (4 Revenue by source fields)",
+              "Project revenue plus monthly entered revenue"
+            ],
+            [
+              "P&L Overview – Cost",
+              "System Settings → Data entry → Finance (4 COGS by source fields) + System Settings → Catalogs → Company expenses",
+              "If the Finance tab has nothing for the period, cost uses projects' Actual cost cumulative"
+            ],
+            [
+              "P&L Overview – Tax",
+              "System Settings → Data entry → Finance → Corporate income tax paid",
+              "Left empty: 20% of profit before tax"
+            ],
+            [
+              "Revenue Structure",
+              "System Settings → Data entry → Finance: Project (adjustment) → Project; SaaS → SaaS products; Service → Digital transformation; Other → Other",
+              "The Digital transformation slice comes from Service, not from Digital transformation revenue"
+            ],
+            [
+              "Cost Structure",
+              "System Settings → Catalogs → Company expenses",
+              "Category code decides the slice: Personnel / Infrastructure (Cloud) / Operations / Other"
+            ],
+            [
+              "Revenue And Cost (Accounting group)",
+              "System Settings → Catalogs → Project management → Phases tab → Record finance",
+              "A month is empty if any project in the period has no finance up to that month"
+            ],
+            [
+              "Accounting Documents – Q4 financial statements",
+              "System Settings → Data entry → Accounting → Balance sheet, Closing status",
+              "Other documents (Q3, social insurance, tax): Sample data – no input yet"
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m1Hr",
+        "title": "Module 1 · Finance - Accounting → HR",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            [
+              "HR Overview (Existing / Hires / Leavers)",
+              "System Settings → Data entry → HR → Reference headcount, Hires, Leavers",
+              "Falls back to HRM when nothing is entered. Entering one field switches the block to entered data; empty fields count as 0"
+            ],
+            [
+              "Average personnel cost (HR Overview footer)",
+              "System Settings → Data entry → HR → Monthly personnel cost (4 fields)",
+              "= sum ÷ headcount. Falls back to the Personnel group of Company expenses"
+            ],
+            [
+              "Department Structure",
+              "System Settings → Organization & Org Chart → Org chart → Quick edit headcount",
+              "Falls back to HRM departments"
+            ],
+            [
+              "Level Structure",
+              "System Settings → Data entry → HR → Executive board, Manager, Staff",
+              "Latest month with data in the period"
+            ],
+            [
+              "Tenure Structure",
+              "System Settings → Data entry → HR → 4 tenure fields",
+              "Empty if headcount is entered but tenure is not"
+            ],
+            [
+              "Org Chart",
+              "System Settings → Organization & Org Chart → Add unit / Quick edit headcount",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m1General",
+        "title": "Module 1 · Finance - Accounting → Business",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            [
+              "Projects",
+              "System Settings → Catalogs → Project management → Contract tab → Value before tax",
+              "Contract value, not recognized revenue. Top 4 projects, the rest grouped as Other"
+            ],
+            [
+              "SaaS",
+              "System Settings → Data entry → SaaS → SaaS subscriptions (Product, MRR / month, dates, Status)",
+              "Active subscriptions only, shown as ARR = MRR × 12"
+            ],
+            [
+              "Digital Transformation By Province",
+              "System Settings → Data entry → Digital transformation revenue → Add province → Monthly revenue → Save 12 months",
+              ""
+            ],
+            [
+              "Customers Across The 3 Main Lines",
+              "Projects: customers in System Settings → Catalogs → Project management; SaaS: subscriptions; Digital transformation: provinces with revenue",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m2Projects",
+        "title": "Module 2 · Projects",
+        "intro": "The Projects menu is read-only. All project data is entered in System Settings → Catalogs → Project management.",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            [
+              "Overview → Status",
+              "Project management → project status; Progress history tab → Record progress (Delayed)",
+              ""
+            ],
+            [
+              "Overview → Industry",
+              "Project management → General info → Industries",
+              "Untagged projects go to Unclassified"
+            ],
+            ["Overview → Customers", "Project management → General info → customer", ""],
+            [
+              "Overview → Portfolio Financials, Revenue – Cost – Profit",
+              "Project management → Contract tab (contract value) + Phases tab → Record finance",
+              "One project without figures leaves the total / that month empty"
+            ],
+            [
+              "Detail → Overview, Workstreams / Products, Acceptance & Payment",
+              "Project management → General info, Linked products, Phases tab",
+              ""
+            ],
+            [
+              "Detail → Financial Performance, Cash In & Out",
+              "Project management → Phases tab → Record finance (revenue, cost, cash in, cash out cumulative)",
+              "Monthly charts are sample data"
+            ],
+            [
+              "Detail → Staffing by role, Customer 360, Cost Structure, Legal Documents",
+              "Sample data – no input yet",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m3Saas",
+        "title": "Module 3 · SaaS",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            [
+              "Total SaaS products, SaaS Product List (name, description, group, pricing model)",
+              "System Settings → Catalogs → Products",
+              ""
+            ],
+            [
+              "SaaS revenue (cumulative), SaaS Revenue Structure",
+              "System Settings → Catalogs → Project management → Linked products + Contract tab",
+              "Contract value of projects linked to the product, not subscriptions"
+            ],
+            [
+              "Customers, Customer Structure, Customer Status, Monthly Revenue Growth",
+              "Sample data – no input yet",
+              ""
+            ],
+            [
+              "Product Detail page",
+              "Sample data – no input yet",
+              "Only code, name, group, pricing model are real (entered in Products)"
+            ]
+          ]
+        }
+      },
+      {
+        "key": "m45Pending",
+        "title": "Module 4 · Government Digital Transformation and Module 5 · BOD Sales (Documents)",
+        "items": [
+          "Both modules are under development and have no data blocks yet.",
+          "Digital transformation revenue by province is shown in Module 1 → Business → Digital Transformation By Province."
+        ]
+      },
+      {
+        "key": "m6Crm",
+        "title": "Module 6 · Partners & Customers",
+        "intro": "Data is entered directly on this module's Lead, Opty and Customer screens.",
+        "table": {
+          "columns": ["Block on screen", "Where to enter", "Notes"],
+          "rows": [
+            ["Potential customers", "Lead → Create lead", "Counts unconverted leads"],
+            [
+              "Opportunities, Opportunities By Stage, Opty Structure",
+              "Opty → Create opportunity, or Lead → Convert to opportunity; change stage by drag and drop",
+              ""
+            ],
+            [
+              "Existing customers, Customer Portfolio",
+              "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
+              ""
+            ],
+            [
+              "Expected opportunity value, Closed-won value",
+              "Opty → Expected value, Probability (%)",
+              "Closed-won sums Expected value, not Final value"
+            ],
+            ["Priority Leads", "Lead → Priority = High", ""],
+            [
+              "Lead Structure, Customer Structure (by stage)",
+              "Totals are real; the split is sample data",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "key": "reverse",
+        "title": "Reverse Lookup: Where You Enter → Where It Shows",
+        "table": {
+          "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
+          "rows": [
+            [
+              "Data entry → Finance → Revenue by source (4 fields)",
+              "1 → Executive → P&L Overview (Revenue) and Revenue Structure"
+            ],
+            [
+              "Data entry → Finance → COGS by source (4 fields)",
+              "1 → Executive → P&L Overview (Cost, Gross profit, Profit after tax)"
+            ],
+            [
+              "Data entry → Finance → Corporate income tax paid",
+              "1 → Executive → P&L Overview (Tax slice)"
+            ],
+            [
+              "Data entry → Accounting → Balance sheet, Closing status",
+              "1 → Executive → Accounting Documents → Q4 financial statements"
+            ],
+            [
+              "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
+              "Not shown on any BOD screen yet"
+            ],
+            ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → HR Overview"],
+            [
+              "Data entry → HR → 4 tenure fields / 3 level fields",
+              "1 → HR → Tenure Structure / Level Structure"
+            ],
+            [
+              "Data entry → HR → Monthly personnel cost",
+              "1 → HR → HR Overview (Average personnel cost)"
+            ],
+            [
+              "Data entry → HR → Training hours, Mandatory training, eNPS, Hiring plan",
+              "Not shown on any BOD screen yet"
+            ],
+            [
+              "Data entry → SaaS → SaaS subscriptions",
+              "1 → Business → SaaS and Customers (not shown in Module 3)"
+            ],
+            ["Data entry → SaaS → Product operating cost", "Not shown on any BOD screen yet"],
+            [
+              "Digital transformation revenue",
+              "1 → Business → Digital Transformation By Province and Customers"
+            ],
+            [
+              "Project management → Contract → Value before tax",
+              "1 → Business → Projects; 2 → Projects → Portfolio Financials; 3 → SaaS → SaaS revenue"
+            ],
+            [
+              "Project management → Phases → Record finance → Recognized revenue, Actual cost cumulative",
+              "1 → Executive → Revenue And Cost, P&L Overview; 2 → Projects → Overview and Detail"
+            ],
+            [
+              "Project management → Phases → Record finance → Cash in, Cash out cumulative",
+              "2 → Projects → Detail → Cash In & Out"
+            ],
+            ["Company expenses", "1 → Executive → Cost Structure and P&L Overview (Cost)"],
+            ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"]
+          ]
+        }
+      },
+      {
+        "key": "financeExample",
+        "title": "Example: Finance Tab, November 2026",
+        "intro": "System Settings → Data entry → pick 11/2026 → Finance tab.",
+        "table": {
+          "columns": ["Field", "Value"],
+          "rows": [
+            ["Project (adjustment)", "2,000,000,000"],
+            ["SaaS", "350,000,000"],
+            ["Service", "120,000,000"],
+            ["Other", "0"],
+            ["Project COGS", "1,200,000,000"],
+            ["SaaS COGS", "90,000,000"],
+            ["Corporate income tax paid", "50,000,000"]
+          ]
+        },
+        "notes": [
+          "Shown in Module 1 → Executive → P&L Overview and Revenue Structure (Project 2 billion, SaaS products 350 million, Digital transformation 120 million).",
+          "If Other is greater than 0, describe it in Notes (required)."
+        ]
+      },
+      {
+        "key": "hrExample",
+        "title": "Example: HR Tab, November 2026",
+        "intro": "System Settings → Data entry → pick 11/2026 → HR tab.",
+        "table": {
+          "columns": ["Field", "Value"],
+          "rows": [
+            ["Reference headcount", "46"],
+            ["Hires / Leavers in the month", "3 / 1"],
+            ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
+            ["Executive board · Manager · Staff", "3 · 7 · 36"],
+            ["Base salary", "667,000,000"],
+            ["Bonus & allowances", "110,400,000"],
+            ["Social insurance & welfare", "143,405,000"],
+            ["Training & recruiting", "18,500,000"]
+          ]
+        },
+        "notes": [
+          "Shown in Module 1 → HR (month 11/2026): HR Overview (Existing 43, Hires 3, Leavers 1), Tenure Structure, Level Structure.",
+          "Tenure buckets and levels must each add up to the headcount (46); a mismatch shows a warning.",
+          "Average personnel cost = 939,305,000 ÷ 46 ≈ 20.4 million per person per month."
+        ]
+      },
+      {
+        "key": "projectFinance",
+        "title": "Example: Recording Project Finance (Revenue And Cost Chart)",
+        "intro": "Shown in Module 1 → Executive → Revenue And Cost and Module 2 → Projects. Entered in System Settings → Catalogs → Project management.",
+        "steps": [
+          "Open System Settings → Catalogs → Project management, pick a project, go to the Phases tab.",
+          "If the project has no phase, add one named “General finance” and save.",
+          "On the phase card, click “Record finance”.",
+          "Pick the Report date as the last day of the month (e.g. 31/10/2026). Future dates are not allowed.",
+          "Enter Recognized revenue cumulative and Actual cost cumulative up to that date, then click “Record snapshot”.",
+          "Repeat for each month, from the oldest to the newest."
+        ],
+        "table": {
+          "columns": ["Report date", "Recognized revenue cumulative", "Actual cost cumulative"],
+          "rows": [
+            ["31/10/2026", "300,000,000", "186,000,000"],
+            ["30/11/2026", "480,000,000", "298,000,000"],
+            ["Today (December)", "630,000,000", "390,000,000"]
+          ]
+        },
+        "notes": [
+          "Important: a month only shows bars when EVERY project running that month has finance up to that month. One missing project empties the month, in both Executive and Projects.",
+          "A project counts in a month once its start date is on or before that month. A new project starting in earlier months needs a snapshot for each of them.",
+          "Cumulative figures only grow, so later bars are taller. One snapshot per month is enough.",
+          "Other fields (budget, remaining cost, expected payment) are optional and not shown on BOD screens yet."
+        ]
+      },
+      {
+        "key": "errors",
+        "title": "Common Errors",
+        "table": {
+          "columns": ["Message / symptom", "What to do"],
+          "rows": [
+            [
+              "Asked for a correction reason when saving project finance",
+              "The new cumulative figure is lower than before. Write the reason in Notes and save again."
+            ],
+            [
+              "Data was changed by someone else",
+              "Someone just edited the same project. Reload and enter again."
+            ],
+            ["Report date cannot be in the future", "Pick today or a past date."],
+            [
+              "Revenue And Cost chart is empty for a month",
+              "Check every running project has a snapshot dated in that month, especially new projects."
+            ],
+            [
+              "Cost in P&L Overview changes completely after entering the Finance tab",
+              "By design: once COGS is entered, cost = COGS + Company expenses instead of project cost."
+            ],
+            [
+              "Notes required when Other is greater than 0",
+              "Describe the other revenue or COGS item in Notes."
+            ]
+          ]
+        }
+      }
+    ]
   }
 }
