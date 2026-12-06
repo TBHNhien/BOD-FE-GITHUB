@@ -8,6 +8,7 @@ import { usePermissions } from "@/shared/auth/use-permissions";
 import { useConfirm } from "@/shared/components";
 import { finalizeNumericText } from "@/shared/utils/numeric-text";
 import {
+  isClosedLifecycleStatus,
   isLifecycleStatus,
   isScheduleStatus,
   LIFECYCLE_COUNT_KEY,
@@ -25,6 +26,11 @@ import type {
   ProjectStatusCounts,
 } from "../types/project.type";
 import { useProjectSearchParams } from "./useProjectSearchParams";
+
+export type PendingStatusChange = {
+  project: ProjectListItem;
+  nextStatus: ProjectLifecycleStatus;
+};
 
 const EMPTY_DRAFT: ProjectFilterDraft = {
   status: "",
@@ -175,28 +181,67 @@ export const useProjectListController = () => {
 
   const canUpdate = can("Project.Update");
   const canDelete = can("Project.Delete");
+  const [pendingStatusChange, setPendingStatusChange] = useState<PendingStatusChange | null>(null);
 
-  const handleQuickStatusChange = useCallback(
-    async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
+  const applyStatusChange = useCallback(
+    async (
+      project: ProjectListItem,
+      nextStatus: ProjectLifecycleStatus,
+      reason: string | null,
+    ): Promise<boolean> => {
       // Mỗi lần chỉ một dự án: chờ BE xong mới cho chuyển tiếp, để số đếm và vị trí thẻ luôn khớp nhau.
-      if (project.status === nextStatus || moving) return;
+      if (project.status === nextStatus || moving) return false;
       setCountsBeforeMove(countsQuery.data);
       setMoving({ project, to: nextStatus });
       try {
         const res = await updateProjectStatus(project.id, {
           status: nextStatus,
           expectedProjectRevision: project.projectRevision ?? 0,
+          reason,
         });
         if (handleApiResponse(res, { successMessage: tProjects("statusMoved") })) {
           // Đợi dữ liệu thật về xong mới mở khoá: thẻ, số đếm đều lấy từ BE.
           await queryClient.invalidateQueries({ queryKey: projectKeys.all });
+          return true;
         }
+        return false;
       } finally {
         setMoving(null);
       }
     },
     [countsQuery.data, moving, queryClient, tProjects],
   );
+
+  const handleQuickStatusChange = useCallback(
+    async (project: ProjectListItem, nextStatus: ProjectLifecycleStatus) => {
+      if (project.status === nextStatus || moving) return;
+      // Dự án đã đóng: hỏi lý do trước (kéo thả hoặc nút chuyển trên Kanban).
+      if (isClosedLifecycleStatus(project.status)) {
+        setPendingStatusChange({ project, nextStatus });
+        return;
+      }
+      await applyStatusChange(project, nextStatus, null);
+    },
+    [applyStatusChange, moving],
+  );
+
+  const confirmPendingStatusChange = useCallback(
+    async (reason: string) => {
+      if (!pendingStatusChange) return false;
+      const ok = await applyStatusChange(
+        pendingStatusChange.project,
+        pendingStatusChange.nextStatus,
+        reason,
+      );
+      if (ok) setPendingStatusChange(null);
+      return ok;
+    },
+    [applyStatusChange, pendingStatusChange],
+  );
+
+  const cancelPendingStatusChange = useCallback(() => {
+    setPendingStatusChange(null);
+  }, []);
 
   const kanbanError = countsQuery.error;
   const kanbanLoading = countsQuery.isLoading;
@@ -235,6 +280,9 @@ export const useProjectListController = () => {
     applyFilterDraft,
     clearFilterDraft,
     handleQuickStatusChange,
+    pendingStatusChange,
+    confirmPendingStatusChange,
+    cancelPendingStatusChange,
     requestDelete,
   };
 };

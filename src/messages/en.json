@@ -680,6 +680,9 @@
     "statusMoved": "Project status updated.",
     "statusMovingTo": "Moving to “{status}”…",
     "statusIncoming": "Receiving project {code}…",
+    "statusChangeReasonTitle": "Enter a status change reason",
+    "statusChangeReasonDescription": "“{name}”: {from} → {to}. Closed projects require a reason.",
+    "statusChangeReasonConfirm": "Confirm status change",
     "dossier": {
       "status": {
         "DRAFT": "Draft",
