@@ -113,7 +113,7 @@
     "saas": "SaaS",
     "projectBase": "Projects",
     "govDigitalTransform": "Gov Digital Transformation",
-    "documents": "Documents (SaaS, Solution)",
+    "documents": "BOD Sales",
     "documentsAi": "AI Interaction",
     "subOverview": "Overview",
     "subDetail": "Details",
@@ -539,6 +539,7 @@
       "timelineShort": "Timeline",
       "actualEndDate": "Actual end date",
       "lifecycleStatus": "Project status",
+      "statusChangeReason": "Status change reason",
       "customer": "Primary customer"
     },
     "status": {
@@ -604,6 +605,10 @@
       "noIndustries": "No industry catalog yet.",
       "industriesLoadError": "Could not load the industry catalog.",
       "lifecycleReadOnly": "Change status from the Kanban board.",
+      "statusChangeReasonPlaceholder": "e.g. Reopen to add a phase and backfill finance snapshots.",
+      "statusChangeReasonHint": "Closed project (accepted / cancelled). Backend requires a reason to change status.",
+      "statusChangeReasonNeedCorrect": "Your account needs Project.DocumentCorrect to reopen a closed project.",
+      "statusChangeReasonRequired": "Please enter a reason for the status change.",
       "addIndustry": "Add industry",
       "industryPlaceholder": "Select industries",
       "industrySearch": "Search industries..."
@@ -1839,7 +1844,7 @@
         "projects": "Projects (Overview · Detail)",
         "products": "SaaS products (Overview · Detail)",
         "aiAgents": "AI Agent",
-        "documents": "Documents (Overview · AI chat)",
+        "documents": "BOD Sales (Overview · AI chat)",
         "crmOverview": "Overview (CRM funnel)",
         "crmLeads": "Lead",
         "crmOpportunities": "Opty",
@@ -3370,9 +3375,9 @@
     }
   },
   "documents": {
-    "overviewTitle": "Overview — Documents (SaaS, Solution)",
+    "overviewTitle": "Overview — BOD Sales",
     "overviewSubtitle": "SaaS product library, packaged solution catalog, and commercial pricing sheets.",
-    "aiTitle": "AI Interaction — Documents (SaaS, Solution)",
+    "aiTitle": "AI Interaction — BOD Sales",
     "aiSubtitle": "AI assistant for client research, solution matching, and proposal preparation.",
     "developingTitle": "Under Development",
     "developingDescription": "This screen is currently under development and will be available soon."

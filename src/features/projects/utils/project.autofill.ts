@@ -43,5 +43,6 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     delayWarningDays: 7,
     notificationEnabled: true,
     status: "PLANNED",
+    statusChangeReason: "",
   };
 };

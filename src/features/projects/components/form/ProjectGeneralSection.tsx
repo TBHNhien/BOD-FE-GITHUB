@@ -16,7 +16,7 @@ import {
 import { IndustryFormDrawer } from "@/features/industries";
 import { Can } from "@/shared/auth/Can";
 import { usePermissions } from "@/shared/auth/use-permissions";
-import { PROJECT_LIFECYCLE_LIST } from "../../constants/project.constants";
+import { isClosedLifecycleStatus, PROJECT_LIFECYCLE_LIST } from "../../constants/project.constants";
 import { projectQueries } from "../../queries/project.queries";
 import type { ProjectFormValues } from "../../schemas/project.schema";
 import type { ProjectDetail } from "../../types/project.type";
@@ -31,8 +31,13 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
   // `/api/projects/lookups` cần Project.ReadAll; thiếu quyền thì dùng dữ liệu đã có trong chi tiết dự án.
   const lookups = useQuery({ ...projectQueries.lookups(), enabled: can("Project.ReadAll") });
   const [isIndustryDrawerOpen, setIndustryDrawerOpen] = useState(false);
-  const { formState } = useFormContext<ProjectFormValues>();
+  const { formState, watch } = useFormContext<ProjectFormValues>();
   const isReadOnly = Boolean(formState.disabled);
+  const selectedStatus = watch("status");
+  const needsStatusReason =
+    Boolean(project) &&
+    isClosedLifecycleStatus(project!.status) &&
+    selectedStatus !== project!.status;
 
   const catalogManagers = (lookups.data?.managers ?? []).map((manager) => ({
     value: String(manager.id),
@@ -188,15 +193,33 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       />
 
       {Boolean(project) && (
-        <SelectField<ProjectFormValues>
-          name="status"
-          label={tFields("lifecycleStatus")}
-          options={PROJECT_LIFECYCLE_LIST.map((status) => ({
-            value: status,
-            label: tStatus(status),
-          }))}
-          required
-        />
+        <div className="space-y-4">
+          <SelectField<ProjectFormValues>
+            name="status"
+            label={tFields("lifecycleStatus")}
+            options={PROJECT_LIFECYCLE_LIST.map((status) => ({
+              value: status,
+              label: tStatus(status),
+            }))}
+            required
+          />
+          {needsStatusReason && (
+            <div className="space-y-1.5">
+              <TextareaField<ProjectFormValues>
+                name="statusChangeReason"
+                label={tFields("statusChangeReason")}
+                rows={3}
+                placeholder={tHints("statusChangeReasonPlaceholder")}
+                required
+              />
+              <p className="text-muted-foreground text-xs">
+                {can("Project.DocumentCorrect")
+                  ? tHints("statusChangeReasonHint")
+                  : tHints("statusChangeReasonNeedCorrect")}
+              </p>
+            </div>
+          )}
+        </div>
       )}
     </FormSection>
   );

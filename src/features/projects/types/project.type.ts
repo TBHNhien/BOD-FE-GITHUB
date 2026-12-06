@@ -168,6 +168,8 @@ export interface ProjectProgressWritePayload {
 export interface ProjectStatusWritePayload {
   status: ProjectLifecycleStatus;
   expectedProjectRevision: number;
+  /** Bắt buộc khi mở khóa dự án ACCEPTED / CANCELLED (BE DocumentCorrect). */
+  reason?: string | null;
 }
 
 export interface ProjectProductLinkWriteItem {

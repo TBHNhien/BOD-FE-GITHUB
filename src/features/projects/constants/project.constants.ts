@@ -40,6 +40,10 @@ export const NEXT_LIFECYCLE: Record<ProjectLifecycleStatus, ProjectLifecycleStat
   CANCELLED: null,
 };
 
+/** Đổi status đi từ các trạng thái này cần lý do (+ quyền DocumentCorrect trên BE). */
+export const isClosedLifecycleStatus = (status: string): boolean =>
+  status === PROJECT_LIFECYCLE.ACCEPTED || status === PROJECT_LIFECYCLE.CANCELLED;
+
 export const LIFECYCLE_COUNT_KEY = {
   PLANNED: "planned",
   IN_PROGRESS: "inProgress",
