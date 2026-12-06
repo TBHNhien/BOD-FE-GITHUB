@@ -105,4 +105,7 @@ export const PATHS = {
   AUDITS: {
     ROOT: "/audits",
   },
+  USER_GUIDE: {
+    ROOT: "/user-guide",
+  },
 } as const;

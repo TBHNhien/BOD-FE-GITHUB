@@ -16,7 +16,7 @@ export interface SettingsSectionPageProps {
 }
 
 /**
- * Khung chung Phân hệ 6 — Cấu hình hệ thống: menu con trên sidebar chọn nhóm (6.2 / 6.3 / 6.6),
+ * Khung chung Phân hệ 7 — Cấu hình hệ thống: menu con trên sidebar chọn nhóm (7.2 / 7.3 / 7.6),
  * tab ở đầu trang chuyển giữa các màn trong nhóm đó. Chỉ hiện tab mà tài khoản có quyền `*.ReadAll`.
  */
 export const SettingsSectionPage = ({

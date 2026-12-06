@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   BrainCircuit,
   BriefcaseBusiness,
   Building2,
@@ -72,6 +73,7 @@ const NAV_CHILD_ICON_MAP: Record<string, typeof TrendingUp> = {
   catalog: Layers,
   dataEntry: FilePenLine,
   audit: ScrollText,
+  guide: BookOpen,
   crmOverview: TrendingUp,
   crmDetail: Building2,
   crmLeads: Users,
