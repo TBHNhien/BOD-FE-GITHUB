@@ -580,6 +580,11 @@ const PHASE_MONEY_FIELDS = [
 
 export const phaseFinanceSchema = z
   .object({
+    // Chuỗi YYYY-MM-DD so sánh được theo thứ tự chữ; BE từ chối ngày tương lai.
+    reportDate: z
+      .string()
+      .min(1, "Vui lòng chọn ngày báo cáo.")
+      .refine((d) => d <= todayInBusinessZone(), "Ngày báo cáo không được ở tương lai."),
     budgetCost: z.string().trim(),
     actualCostCumulative: z.string().trim(),
     estimatedRemainingCost: z.string().trim(),
@@ -610,6 +615,7 @@ export const phaseFinanceSchema = z
 export type PhaseFinanceFormValues = z.infer<typeof phaseFinanceSchema>;
 
 export const PHASE_FINANCE_FORM_DEFAULTS: PhaseFinanceFormValues = {
+  reportDate: "",
   budgetCost: "",
   actualCostCumulative: "",
   estimatedRemainingCost: "",
@@ -622,6 +628,7 @@ export const PHASE_FINANCE_FORM_DEFAULTS: PhaseFinanceFormValues = {
 };
 
 export const PHASE_FINANCE_FORM_FIELD_MAP: Record<string, Path<PhaseFinanceFormValues>> = {
+  ReportDate: "reportDate",
   BudgetCost: "budgetCost",
   ActualCostCumulative: "actualCostCumulative",
   EstimatedRemainingCost: "estimatedRemainingCost",
@@ -636,8 +643,10 @@ export const PHASE_FINANCE_FORM_FIELD_MAP: Record<string, Path<PhaseFinanceFormV
 export const toPhaseFinanceFormValues = (
   latest: ProjectPhaseFinance | null,
 ): PhaseFinanceFormValues => {
-  if (!latest) return PHASE_FINANCE_FORM_DEFAULTS;
+  // Bản chụp mới mặc định ngày hôm nay; người dùng chọn ngày cũ để ghi số cho tháng trước.
+  if (!latest) return { ...PHASE_FINANCE_FORM_DEFAULTS, reportDate: todayInBusinessZone() };
   return {
+    reportDate: todayInBusinessZone(),
     budgetCost: apiMoneyToInput(latest.budgetCost),
     actualCostCumulative: apiMoneyToInput(latest.actualCostCumulative),
     estimatedRemainingCost: apiMoneyToInput(latest.estimatedRemainingCost),
@@ -656,7 +665,7 @@ export const toPhaseFinanceWrite = (
   expectedProjectRevision: number,
 ): PhaseFinanceUpdatePayload => ({
   expectedProjectRevision,
-  reportDate: todayInBusinessZone(),
+  reportDate: values.reportDate,
   budgetCost: toOptionalApiNumber(values.budgetCost),
   actualCostCumulative: toOptionalApiNumber(values.actualCostCumulative),
   estimatedRemainingCost: toOptionalApiNumber(values.estimatedRemainingCost),

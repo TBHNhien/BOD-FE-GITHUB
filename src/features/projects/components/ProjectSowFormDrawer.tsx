@@ -70,6 +70,7 @@ export const ProjectSowFormDrawer = ({
             type="button"
             variant="outline"
             size="lg"
+            className="mr-auto"
             leftIcon={<Zap className="text-warning size-4" />}
             onClick={() => form.reset(buildSowAutofillValues(phases))}
           >

@@ -67,6 +67,7 @@ export const buildPhaseAutofillValues = (sequence: number): PhaseFormValues => {
 };
 
 export const buildPhaseFinanceAutofillValues = (): PhaseFinanceFormValues => ({
+  reportDate: todayInBusinessZone(),
   budgetCost: "1000000000",
   actualCostCumulative: "900000000",
   estimatedRemainingCost: "100000000",
