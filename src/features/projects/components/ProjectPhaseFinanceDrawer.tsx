@@ -15,6 +15,7 @@ import {
   TextareaField,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import { PROJECT_PHASE_STATUS } from "../constants/project.constants";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import {
@@ -90,7 +91,7 @@ export const ProjectPhaseFinanceDrawer = ({
     } else if (phase.latestFinance) {
       fullForm.reset(toPhaseFinanceFormValues(phase.latestFinance));
     } else {
-      fullForm.reset(PHASE_FINANCE_FORM_DEFAULTS);
+      fullForm.reset(toPhaseFinanceFormValues(null));
     }
   }, [cancelledForm, fullForm, isCancelledAdjust, latest.data, latest.isSuccess, open, phase]);
 
@@ -173,6 +174,7 @@ export const ProjectPhaseFinanceDrawer = ({
               type="button"
               variant="outline"
               size="lg"
+              className="mr-auto"
               leftIcon={<Zap className="text-warning size-4" />}
               onClick={() => fullForm.reset(buildPhaseFinanceAutofillValues())}
             >
@@ -231,6 +233,12 @@ export const ProjectPhaseFinanceDrawer = ({
           >
             {latest.isPending && <Skeleton className="h-24 w-full rounded-xl" />}
             <p className="text-muted-foreground text-xs">{t("hint")}</p>
+            <DatePickerField<PhaseFinanceFormValues>
+              name="reportDate"
+              label={t("fields.reportDate")}
+              required
+              maxDate={todayInBusinessZone()}
+            />
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1">
                 <dt className="text-muted-foreground text-xs font-medium">

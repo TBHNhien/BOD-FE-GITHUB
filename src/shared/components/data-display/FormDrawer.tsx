@@ -48,7 +48,7 @@ export const FormDrawer = ({
       <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 
       {Boolean(footer) && (
-        <SheetFooter className="border-border bg-muted/35 flex flex-row items-center justify-end gap-2.5 border-t px-6 py-4">
+        <SheetFooter className="border-border bg-muted/35 flex flex-row flex-wrap items-center justify-end gap-2.5 border-t px-6 py-4">
           {footer}
         </SheetFooter>
       )}

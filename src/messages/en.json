@@ -481,6 +481,7 @@
       "adjustHint": "Send only the recognized allocation and reason. Other amounts are copied from the previous snapshot.",
       "usage": "Spend / budget",
       "fields": {
+        "reportDate": "Report date",
         "allocatedValue": "Allocated contract value",
         "budgetCost": "Budgeted cost",
         "actualCostCumulative": "Actual cumulative cost",

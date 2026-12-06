@@ -481,6 +481,7 @@
       "adjustHint": "Chỉ gửi phân bổ còn được công nhận và lý do. Các khoản khác sao chép từ bản chụp trước.",
       "usage": "Đã chi / dự toán",
       "fields": {
+        "reportDate": "Ngày báo cáo",
         "allocatedValue": "Phân bổ hợp đồng",
         "budgetCost": "Dự toán chi phí",
         "actualCostCumulative": "Chi phí thực tế lũy kế",
