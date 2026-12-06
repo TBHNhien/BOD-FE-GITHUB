@@ -77,6 +77,8 @@ export const projectSchema = z
       .min(0, "Không được âm."),
     notificationEnabled: z.boolean(),
     status: z.enum(PROJECT_LIFECYCLE_LIST, "Vui lòng chọn trạng thái dự án."),
+    /** Chỉ dùng khi mở khóa ACCEPTED/CANCELLED — không gửi trong PUT project. */
+    statusChangeReason: z.string().trim().max(2000, "Lý do tối đa 2000 ký tự."),
   })
   .refine((data) => !data.plannedEndDate || data.plannedEndDate >= data.startDate, {
     message: "Ngày kết thúc dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
@@ -110,6 +112,7 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   delayWarningDays: 7,
   notificationEnabled: true,
   status: "PLANNED",
+  statusChangeReason: "",
 };
 
 export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
@@ -136,6 +139,7 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   "configuration.delayWarningDays": "delayWarningDays",
   "configuration.notificationEnabled": "notificationEnabled",
   Status: "status",
+  Reason: "statusChangeReason",
 };
 
 const emptyToNull = (value: string): string | null => {
@@ -182,6 +186,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
   notificationEnabled:
     record.configuration?.notificationEnabled ?? PROJECT_FORM_DEFAULTS.notificationEnabled,
   status: record.status,
+  statusChangeReason: "",
 });
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({

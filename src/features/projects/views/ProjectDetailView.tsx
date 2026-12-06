@@ -31,6 +31,7 @@ import { ProjectOverviewCard } from "../components/ProjectOverviewCard";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectProgressTab } from "../components/ProjectProgressTab";
 import { ProjectRecordDocuments } from "../components/ProjectRecordDocuments";
+import { isClosedLifecycleStatus } from "../constants/project.constants";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { projectSchema, type ProjectFormValues } from "../schemas/project.schema";
@@ -99,9 +100,16 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
       let revision = current.projectRevision ?? 0;
       let snapshot = current;
       if (values.status !== current.status) {
+        const reason = values.statusChangeReason.trim();
+        if (isClosedLifecycleStatus(current.status) && !reason) {
+          const message = tProjects("hints.statusChangeReasonRequired");
+          form.setError("statusChangeReason", { type: "manual", message });
+          return { result: false, statusCode: 400, message, data: null };
+        }
         const statusRes = await updateProjectStatus(id, {
           status: values.status,
           expectedProjectRevision: revision,
+          reason: reason || null,
         });
         if (!statusRes.result) return statusRes;
         const fresh = await getProjectById(id);
@@ -114,7 +122,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     fieldMapping: PROJECT_FORM_FIELD_MAP,
     successMessage: tProjects("updatedSuccess"),
     onSuccess: async () => {
-      form.reset(form.getValues());
+      form.reset({ ...form.getValues(), statusChangeReason: "" });
       await queryClient.invalidateQueries({ queryKey: projectKeys.all });
     },
   });

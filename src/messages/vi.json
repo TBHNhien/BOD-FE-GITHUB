@@ -113,7 +113,7 @@
     "saas": "SaaS",
     "projectBase": "Dự Án",
     "govDigitalTransform": "Chuyển Đổi Số Nhà Nước",
-    "documents": "Tài Liệu (SaaS, Solution)",
+    "documents": "BOD Sales",
     "documentsAi": "Tương Tác AI",
     "subOverview": "Tổng Quan",
     "subDetail": "Chi Tiết",
@@ -539,6 +539,7 @@
       "timelineShort": "Thời gian",
       "actualEndDate": "Ngày kết thúc thực tế",
       "lifecycleStatus": "Trạng thái dự án",
+      "statusChangeReason": "Lý do điều chỉnh trạng thái",
       "customer": "Khách hàng chính"
     },
     "status": {
@@ -604,6 +605,10 @@
       "noIndustries": "Chưa có danh mục lĩnh vực.",
       "industriesLoadError": "Không tải được danh mục lĩnh vực.",
       "lifecycleReadOnly": "Đổi trạng thái tại bảng Kanban.",
+      "statusChangeReasonPlaceholder": "VD: Mở lại để bổ sung giai đoạn và ghi tài chính tháng thiếu.",
+      "statusChangeReasonHint": "Dự án đã đóng (nghiệm thu / hủy). BE yêu cầu lý do khi đổi trạng thái.",
+      "statusChangeReasonNeedCorrect": "Tài khoản cần quyền Project.DocumentCorrect để mở khóa dự án đã đóng.",
+      "statusChangeReasonRequired": "Vui lòng nhập lý do điều chỉnh trạng thái.",
       "addIndustry": "Thêm lĩnh vực",
       "industryPlaceholder": "Chọn lĩnh vực triển khai",
       "industrySearch": "Tìm lĩnh vực..."
@@ -1839,7 +1844,7 @@
         "projects": "Dự án (Tổng quan · Chi tiết)",
         "products": "Sản phẩm SaaS (Tổng quan · Chi tiết)",
         "aiAgents": "AI Agent",
-        "documents": "Tài liệu (Tổng quan · Tương tác AI)",
+        "documents": "BOD Sales (Tổng quan · Tương tác AI)",
         "crmOverview": "Tổng quan (phễu CRM)",
         "crmLeads": "Lead",
         "crmOpportunities": "Opty",
@@ -3370,9 +3375,9 @@
     }
   },
   "documents": {
-    "overviewTitle": "Tổng Quan — Tài Liệu (SaaS, Solution)",
+    "overviewTitle": "Tổng Quan — BOD Sales",
     "overviewSubtitle": "Thư viện tài liệu sản phẩm SaaS, danh mục giải pháp đóng gói và bảng giá thương mại.",
-    "aiTitle": "Tương Tác AI — Tài Liệu (SaaS, Solution)",
+    "aiTitle": "Tương Tác AI — BOD Sales",
     "aiSubtitle": "Trợ lý AI nghiên cứu khách hàng, gợi ý giải pháp và hỗ trợ xây dựng đề xuất.",
     "developingTitle": "Đang Phát Triển",
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
