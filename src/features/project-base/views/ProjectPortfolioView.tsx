@@ -11,6 +11,7 @@ import {
   FolderKanban,
   Layers,
   Percent,
+  TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -300,6 +301,14 @@ export const ProjectPortfolioView = () => {
                     label={t("portfolio.financeCard.grossProfit")}
                     value={`${formatVndCurrency(data!.financialOverview.grossProfit)} (${formatDecimal(data!.financialOverview.grossMarginPercent)}%)`}
                   />
+                  {data!.financialOverview.missingFinancialDataCount > 0 && (
+                    <p className="text-muted-foreground flex items-center gap-1.5 pt-1 text-xs">
+                      <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
+                      {t("portfolio.financeCard.missingFinance", {
+                        count: data!.financialOverview.missingFinancialDataCount,
+                      })}
+                    </p>
+                  )}
                 </div>
               </SectionCard>
 

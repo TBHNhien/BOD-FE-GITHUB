@@ -68,6 +68,9 @@ export interface FinancialPerformance {
   pnl: number;
   pnlGrowthPercent: number;
   currency: string;
+  /** Số dự án trong kỳ chưa có doanh thu + chi phí lũy kế (tính tại cuối kỳ); BE bỏ qua các dự án này khi cộng tổng. */
+  missingFinancialDataCount: number;
+  isComplete: boolean;
 }
 
 export interface ProfitMargin {

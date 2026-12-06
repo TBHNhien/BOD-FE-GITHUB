@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChartColumn } from "lucide-react";
+import { ChartColumn, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   ComboChart,
@@ -39,6 +39,7 @@ export const AccountingRevenueCostCard = ({ year, month }: { year: number; month
     ),
   );
   const points = query.data?.monthlyTrend ?? [];
+  const missingProjects = query.data?.financialPerformance.missingFinancialDataCount ?? 0;
   const toBillion = (vnd: number) => Math.round((vnd / BILLION) * 100) / 100;
 
   return (
@@ -82,6 +83,12 @@ export const AccountingRevenueCostCard = ({ year, month }: { year: number; month
               ]}
             />
           </div>
+          {missingProjects > 0 && (
+            <p className="text-muted-foreground flex items-center justify-center gap-1.5 text-center text-xs">
+              <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
+              {t("missingFinance", { count: missingProjects })}
+            </p>
+          )}
         </div>
       )}
     </SectionCard>

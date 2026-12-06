@@ -79,6 +79,8 @@ export interface ProjectDashboardFinancialOverview {
   grossProfit: number;
   grossMarginPercent: number;
   currency: string;
+  /** Số dự án trong kỳ chưa có doanh thu + chi phí lũy kế; BE bỏ qua khi cộng tổng. */
+  missingFinancialDataCount: number;
 }
 
 export interface ProjectDashboardFinancialTrendPoint {
