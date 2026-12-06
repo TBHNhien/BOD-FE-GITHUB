@@ -21,6 +21,7 @@ import { PATHS } from "@/shared/config/paths";
 import { ProjectCardList } from "../components/ProjectCardList";
 import { ProjectFilterFields } from "../components/ProjectFilterFields";
 import { ProjectKanbanBoard } from "../components/ProjectKanbanBoard";
+import { ProjectStatusReasonDrawer } from "../components/ProjectStatusReasonDrawer";
 import { useProjectListController } from "../hooks/useProjectListController";
 import type { ProjectListItem } from "../types/project.type";
 
@@ -54,6 +55,9 @@ export const ProjectListView = () => {
     applyFilterDraft,
     clearFilterDraft,
     handleQuickStatusChange,
+    pendingStatusChange,
+    confirmPendingStatusChange,
+    cancelPendingStatusChange,
   } = useProjectListController();
 
   const openDetail = (project: ProjectListItem) => router.push(PATHS.PROJECTS.DETAIL(project.id));
@@ -160,6 +164,13 @@ export const ProjectListView = () => {
       >
         <ProjectFilterFields values={draft} onChange={setDraft} />
       </FilterDrawer>
+
+      <ProjectStatusReasonDrawer
+        project={pendingStatusChange?.project ?? null}
+        nextStatus={pendingStatusChange?.nextStatus ?? null}
+        onClose={cancelPendingStatusChange}
+        onConfirm={confirmPendingStatusChange}
+      />
     </SettingsSectionPage>
   );
 };

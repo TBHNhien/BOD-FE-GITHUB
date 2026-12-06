@@ -10,7 +10,12 @@ import {
   formatSignedBillionVnd,
 } from "@/shared/utils/format.utils";
 import { SCHEDULE_TONE } from "../configs/project.columns";
-import { NEXT_LIFECYCLE, type ProjectLifecycleStatus } from "../constants/project.constants";
+import {
+  isClosedLifecycleStatus,
+  NEXT_LIFECYCLE,
+  PROJECT_LIFECYCLE,
+  type ProjectLifecycleStatus,
+} from "../constants/project.constants";
 import type { ProjectListItem } from "../types/project.type";
 import {
   EM_DASH,
@@ -55,7 +60,10 @@ export const ProjectKanbanCard = ({
   const tMeta = useTranslations("projects.listMeta");
 
   const isMoving = moveTarget !== null;
-  const nextStatus = NEXT_LIFECYCLE[project.status];
+  // Dự án đóng không có bước "tiếp theo" — cho mở lại về Đang triển khai (kèm drawer lý do).
+  const nextStatus = isClosedLifecycleStatus(project.status)
+    ? PROJECT_LIFECYCLE.IN_PROGRESS
+    : NEXT_LIFECYCLE[project.status];
   const figures = readProjectFigures(project);
   const revenue =
     figures.revenueBillion === null ? EM_DASH : formatBillionVnd(figures.revenueBillion);

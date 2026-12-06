@@ -680,6 +680,9 @@
     "statusMoved": "Đã chuyển trạng thái dự án.",
     "statusMovingTo": "Đang chuyển sang “{status}”…",
     "statusIncoming": "Đang nhận dự án {code}…",
+    "statusChangeReasonTitle": "Nhập lý do điều chỉnh trạng thái",
+    "statusChangeReasonDescription": "“{name}”: {from} → {to}. Dự án đã đóng nên BE yêu cầu lý do.",
+    "statusChangeReasonConfirm": "Xác nhận chuyển trạng thái",
     "dossier": {
       "status": {
         "DRAFT": "Nháp",
