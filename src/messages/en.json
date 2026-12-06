@@ -2217,7 +2217,8 @@
         "contract": "Contract value",
         "revenue": "Recognized revenue",
         "cost": "Total cost",
-        "grossProfit": "Gross profit"
+        "grossProfit": "Gross profit",
+        "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete"
       },
       "pnlCard": {
         "title": "Revenue – Cost – Profit",
@@ -3539,7 +3540,7 @@
             [
               "Overview → Portfolio Financials, Revenue – Cost – Profit",
               "Project management → Contract tab (contract value) + Phases tab → Record finance",
-              "One project without figures leaves the total / that month empty"
+              "Projects without figures are skipped; the card shows “N projects have no finance yet”"
             ],
             [
               "Detail → Overview, Workstreams / Products, Acceptance & Payment",
@@ -3758,7 +3759,7 @@
           ]
         },
         "notes": [
-          "In Module 1 → Executive, projects without finance are skipped and the chart shows “N projects have no finance yet”. In Module 2 → Projects, one missing project still empties the total / that month.",
+          "In Module 1 → Executive and Module 2 → Projects, projects without finance are skipped from totals and the screen shows “N projects have no finance yet”.",
           "A project counts in a month once its start date is on or before that month. A new project starting in earlier months needs a snapshot for each of them.",
           "Cumulative figures only grow, so later bars are taller. One snapshot per month is enough.",
           "Other fields (budget, remaining cost, expected payment) are optional and not shown on BOD screens yet."

@@ -2217,7 +2217,8 @@
         "contract": "Giá trị HĐ",
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
-        "grossProfit": "Lợi nhuận gộp"
+        "grossProfit": "Lợi nhuận gộp",
+        "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ"
       },
       "pnlCard": {
         "title": "Doanh Thu – Chi Phí – Lợi Nhuận",
@@ -3539,7 +3540,7 @@
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
               "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn → Ghi tài chính",
-              "Chỉ cần một dự án thiếu số là dòng tổng / tháng đó trống"
+              "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm, Nghiệm Thu & Thanh Toán",
@@ -3761,7 +3762,7 @@
           ]
         },
         "notes": [
-          "Ở Phân hệ 1 → Điều Hành, dự án chưa ghi tài chính được bỏ qua và dưới biểu đồ hiện “N dự án chưa nhập tài chính”. Ở Phân hệ 2 → Dự Án, thiếu một dự án vẫn làm dòng tổng / tháng đó trống.",
+          "Ở Phân hệ 1 → Điều Hành và Phân hệ 2 → Dự Án, dự án chưa ghi tài chính được bỏ qua khi cộng tổng và màn hình hiện “N dự án chưa nhập tài chính” để biết số chưa đủ.",
           "Dự án được tính vào một tháng khi ngày bắt đầu dự án nằm trước hoặc trong tháng đó. Tạo dự án mới có ngày bắt đầu ở các tháng trước thì phải ghi bản chụp cho từng tháng đó.",
           "Số lũy kế chỉ tăng dần (tháng 11 ≥ tháng 10), nên cột tháng sau luôn cao hơn tháng trước. Mỗi tháng chỉ cần một bản chụp.",
           "Các ô khác (dự toán, chi phí còn lại, dự kiến thu) không bắt buộc và hiện chưa lên màn BOD nào."
