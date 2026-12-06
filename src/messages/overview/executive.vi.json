@@ -219,7 +219,8 @@
       "bctc": "Báo cáo tài chính (BCTC)",
       "insurance": "Bảo hiểm xã hội (BHXH)",
       "tax": "Thuế"
-    }
+    },
+    "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ"
   },
   "cashflowSection": {
     "title": "Thực Thu & Thực Chi Theo Tháng",

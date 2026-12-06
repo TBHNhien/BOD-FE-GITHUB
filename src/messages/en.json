@@ -3415,7 +3415,7 @@
             [
               "P&L Overview – Revenue",
               "System Settings → Catalogs → Project management → Phases tab → Record finance (Recognized revenue cumulative) + System Settings → Data entry → Finance (4 Revenue by source fields)",
-              "Project revenue plus monthly entered revenue"
+              "Project revenue plus monthly entered revenue; projects without finance are not counted"
             ],
             [
               "P&L Overview – Cost",
@@ -3440,7 +3440,7 @@
             [
               "Revenue And Cost (Accounting group)",
               "System Settings → Catalogs → Project management → Phases tab → Record finance",
-              "A month is empty if any project in the period has no finance up to that month"
+              "Projects without finance are skipped; a line “N projects have no finance yet” appears under the chart"
             ],
             [
               "Accounting Documents – Q4 financial statements",
@@ -3758,7 +3758,7 @@
           ]
         },
         "notes": [
-          "Important: a month only shows bars when EVERY project running that month has finance up to that month. One missing project empties the month, in both Executive and Projects.",
+          "In Module 1 → Executive, projects without finance are skipped and the chart shows “N projects have no finance yet”. In Module 2 → Projects, one missing project still empties the total / that month.",
           "A project counts in a month once its start date is on or before that month. A new project starting in earlier months needs a snapshot for each of them.",
           "Cumulative figures only grow, so later bars are taller. One snapshot per month is enough.",
           "Other fields (budget, remaining cost, expected payment) are optional and not shown on BOD screens yet."
@@ -3780,8 +3780,8 @@
             ],
             ["Report date cannot be in the future", "Pick today or a past date."],
             [
-              "Revenue And Cost chart is empty for a month",
-              "Check every running project has a snapshot dated in that month, especially new projects."
+              "“N projects have no finance yet” under the Revenue And Cost chart",
+              "N projects in the period have no cumulative revenue and cost, so totals are understated. Record their finance in Project management."
             ],
             [
               "Cost in P&L Overview changes completely after entering the Finance tab",
