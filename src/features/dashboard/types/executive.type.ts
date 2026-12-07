@@ -133,9 +133,12 @@ interface EnteredFinanceFigures {
   enteredRevenueTotalVnd: number | null;
   cogsTotalVnd: number | null;
   taxAmountVnd: number | null;
+  /** Tổng doanh thu / tổng chi phí toàn công ty nhập tay (lưới tổng ở tab Chi phí doanh nghiệp) — nguồn của P&L. */
+  revenueTotalVnd: number | null;
+  costTotalVnd: number | null;
 }
 
-/** Doanh thu, giá vốn, thuế đã nhập cho kỳ này và kỳ trước (đồng). Doanh thu dự án thật từ BE do FE cộng thêm. */
+/** Doanh thu, giá vốn, thuế, số tổng đã nhập cho kỳ này và kỳ trước (đồng). */
 export interface EnteredFinanceRollup extends EnteredFinanceFigures {
   dataStatus: BlockDataStatus;
   revenueStatus: BlockDataStatus;

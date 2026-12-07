@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChartColumnIncreasing, ChartPie, LayoutGrid, Save, Tags } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -54,7 +54,18 @@ const searchParsers = {
 
 type CellPatch = Partial<Pick<ExpenseGridCell, "amount" | "notes">>;
 
-export const CompanyExpenseListView = () => {
+/**
+ * `renderTotals`: lưới Tổng doanh thu – Tổng chi phí (feature data-entry), trang `app` ghép vào —
+ * company-expenses không import data-entry để tránh vòng data-entry → dashboard → company-expenses.
+ */
+export const CompanyExpenseListView = ({
+  renderTotals,
+}: {
+  renderTotals?: (args: {
+    year: number;
+    companyExpenseByMonth: readonly (number | null)[] | null;
+  }) => ReactNode;
+} = {}) => {
   const t = useTranslations("companyExpenses");
   const queryClient = useQueryClient();
   const { can } = usePermissions();
@@ -179,6 +190,16 @@ export const CompanyExpenseListView = () => {
   const byCategory = summary.data?.byCategory ?? [];
   const total = toAmountNumber(summary.data?.totals.totalAmount);
   const monthly = summary.data?.monthlyTrend ?? [];
+  const canReadTotals = can("MonthlyMetric.ReadAll");
+  // Chưa tải xong tổng hợp chi phí thì truyền null để lưới tổng chưa so tổng chi phí (tránh báo lệch sai).
+  const expenseByMonth = summary.isSuccess
+    ? Array.from({ length: 12 }, (_, i) => {
+        const point = monthly.find((p) => Number(p.periodStart.split("-")[1]) === i + 1);
+        return point && point.totals.totalAmount !== null
+          ? toAmountNumber(point.totals.totalAmount)
+          : null;
+      })
+    : null;
   const categoryOptions = (categoriesQuery.data ?? []).map((c) => ({
     value: String(c.id),
     label: c.name,
@@ -329,6 +350,9 @@ export const CompanyExpenseListView = () => {
               </AppButton>
             )}
           </div>
+
+          {/* Tổng doanh thu / tổng chi phí toàn công ty (họp BOD 07/12/2026) — cùng năm với lưới chi phí bên dưới. */}
+          {canReadTotals && renderTotals?.({ year, companyExpenseByMonth: expenseByMonth })}
 
           {gridLoading ? (
             <TableSkeleton rows={6} />

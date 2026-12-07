@@ -10,7 +10,6 @@ export type SettingsTabLabelKey =
   | "projects"
   | "products"
   | "companyExpenses"
-  | "projectRevenueCosts"
   | "partners"
   | "dataEntry"
   | "digitalTransformRevenue"
@@ -60,12 +59,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         href: PATHS.COMPANY_EXPENSES.ROOT,
         labelKey: "companyExpenses",
         policy: "CompanyExpense.ReadAll",
-      },
-      {
-        // Nguồn biểu đồ Doanh Thu Và Chi Phí (1.1) — lưu ở số liệu tháng (MonthlyMetric).
-        href: PATHS.PROJECT_REVENUE_COSTS.ROOT,
-        labelKey: "projectRevenueCosts",
-        policy: "MonthlyMetric.ReadAll",
       },
       { href: PATHS.PARTNERS.ROOT, labelKey: "partners", policy: "Partner.ReadAll" },
     ],

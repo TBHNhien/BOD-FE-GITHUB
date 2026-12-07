@@ -108,7 +108,4 @@ export const PATHS = {
   USER_GUIDE: {
     ROOT: "/user-guide",
   },
-  PROJECT_REVENUE_COSTS: {
-    ROOT: "/project-revenue-costs",
-  },
 } as const;

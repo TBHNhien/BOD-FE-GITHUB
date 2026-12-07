@@ -16,8 +16,8 @@ const REVENUE_COLOR = "var(--chart-1)";
 const COST_COLOR = "var(--chart-2)";
 
 /**
- * Kế toán — "Doanh thu và Chi phí": số dự án nhập tay theo tháng (Danh mục & từ điển → Doanh thu – Chi phí dự án),
- * số phát sinh từng tháng, không cộng dồn. Theo bộ lọc kỳ của trang: Năm → 12 tháng, Tháng → đúng tháng đó.
+ * Kế toán — "Doanh thu và Chi phí": TỔNG toàn công ty nhập tay theo tháng (Danh mục & từ điển → Chi phí doanh nghiệp
+ * → lưới Tổng doanh thu – Tổng chi phí), số phát sinh từng tháng. Theo bộ lọc kỳ: Năm → 12 tháng, Tháng → đúng tháng đó.
  */
 export const AccountingRevenueCostCard = ({
   filterParams,
@@ -26,7 +26,7 @@ export const AccountingRevenueCostCard = ({
 }) => {
   const t = useTranslations("overview.executive.accountingSection");
   const year = filterParams.year ?? new Date().getFullYear();
-  const query = useQuery(dashboardQueries.projectRevenueCosts(year));
+  const query = useQuery(dashboardQueries.revenueCostMonths(year));
 
   const singleMonth =
     filterParams.periodType === DASHBOARD_PERIOD_TYPE.Month ? filterParams.month : undefined;
@@ -52,9 +52,13 @@ export const AccountingRevenueCostCard = ({
               {
                 label: t("revenue"),
                 color: REVENUE_COLOR,
-                values: points.map((p) => toBillion(p.revenue)),
+                values: points.map((p) => toBillion(p.revenueTotal)),
               },
-              { label: t("cost"), color: COST_COLOR, values: points.map((p) => toBillion(p.cost)) },
+              {
+                label: t("cost"),
+                color: COST_COLOR,
+                values: points.map((p) => toBillion(p.costTotal)),
+              },
             ]}
             xAxis="month"
             yAxis="billionVnd"

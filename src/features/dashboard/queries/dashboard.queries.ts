@@ -4,7 +4,7 @@ import {
   getExecutiveCustomerSegments,
   getExecutiveOverview,
   getExecutivePortfolio,
-  getExecutiveProjectRevenueCosts,
+  getExecutiveRevenueCostMonths,
 } from "../services/dashboard.service";
 import type { ExecutiveDashboardFilterParams } from "../types/dashboard.type";
 
@@ -16,8 +16,7 @@ export const dashboardKeys = {
     [...dashboardKeys.all, "portfolio", params] as const,
   customerSegments: (params: ExecutiveDashboardFilterParams) =>
     [...dashboardKeys.all, "customer-segments", params] as const,
-  projectRevenueCosts: (year: number) =>
-    [...dashboardKeys.all, "project-revenue-costs", year] as const,
+  revenueCostMonths: (year: number) => [...dashboardKeys.all, "revenue-cost-months", year] as const,
 };
 
 export const dashboardQueries = {
@@ -39,10 +38,10 @@ export const dashboardQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getExecutiveCustomerSegments(params, { signal })),
     }),
-  projectRevenueCosts: (year: number) =>
+  revenueCostMonths: (year: number) =>
     queryOptions({
-      queryKey: dashboardKeys.projectRevenueCosts(year),
+      queryKey: dashboardKeys.revenueCostMonths(year),
       queryFn: async ({ signal }) =>
-        unwrapApiResult(await getExecutiveProjectRevenueCosts(year, { signal })),
+        unwrapApiResult(await getExecutiveRevenueCostMonths(year, { signal })),
     }),
 };

@@ -1,7 +1,7 @@
 /**
- * BFF lưới "Doanh thu – Chi phí dự án" (Danh mục & từ điển): 12 tháng của một năm.
+ * BFF lưới "Tổng doanh thu – Tổng chi phí" (tab Chi phí doanh nghiệp): 12 tháng của một năm.
  * Đọc BE GET /api/monthly-metrics?from&to, ghi PUT /api/monthly-metrics/{YYYY-MM-01}/FINANCE
- * — chỉ thay revenueProject / cogsProject, giữ nguyên các số khác của tab Tài chính.
+ * — chỉ thay revenueTotal / costTotal, giữ nguyên các số của tab Tài chính.
  */
 import type { NextRequest } from "next/server";
 import { financeSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
@@ -9,8 +9,9 @@ import { buildEmptyFinance } from "@/app/api/_bff/data-entry-model";
 import {
   monthKey,
   parseYear,
-  toProjectRevenueCostYear,
-} from "@/app/api/_bff/project-revenue-costs";
+  toRevenueCostYear,
+  yearRange,
+} from "@/app/api/_bff/revenue-cost-months";
 import {
   normalizeNullableNonNegative,
   okResponse,
@@ -18,18 +19,16 @@ import {
   type MockFieldError,
 } from "../_helpers";
 
-const yearRange = (year: number) => ({ fromMonth: monthKey(year, 1), toMonth: monthKey(year, 12) });
-
 export async function GET(request: NextRequest) {
   const year = parseYear(request.nextUrl.searchParams.get("year"));
   const access = await openDataEntry(request, yearRange(year));
   if (access.kind === "error") return access.response;
-  return okResponse(toProjectRevenueCostYear(access.state, year));
+  return okResponse(toRevenueCostYear(access.state, year));
 }
 
 interface PutBody {
   year?: unknown;
-  months?: { month?: unknown; revenue?: unknown; cost?: unknown }[];
+  months?: { month?: unknown; revenueTotal?: unknown; costTotal?: unknown }[];
 }
 
 export async function PUT(request: NextRequest) {
@@ -44,8 +43,8 @@ export async function PUT(request: NextRequest) {
     }
     return {
       month,
-      revenue: normalizeNullableNonNegative(row.revenue, `revenue-${month}`, errors),
-      cost: normalizeNullableNonNegative(row.cost, `cost-${month}`, errors),
+      revenue: normalizeNullableNonNegative(row.revenueTotal, `revenueTotal-${month}`, errors),
+      cost: normalizeNullableNonNegative(row.costTotal, `costTotal-${month}`, errors),
     };
   });
   if (errors.length > 0) return validationErrorResponse(errors);
@@ -53,26 +52,19 @@ export async function PUT(request: NextRequest) {
   const access = await openDataEntry(request, yearRange(year));
   if (access.kind === "error") return access.response;
 
-  // Ghi lần lượt từng tháng đổi; mỗi tháng giữ nguyên SaaS / dịch vụ / khác / thuế / ghi chú đang lưu.
+  // Ghi lần lượt từng tháng đổi; mỗi tháng giữ nguyên số thành phần / thuế / ghi chú đang lưu.
   for (const { month, revenue, cost } of changes) {
     const key = monthKey(year, month);
     const stored = access.state.financeByMonth[key] ?? buildEmptyFinance(key);
     const failure = await saveSections(
       request,
       key,
-      financeSections({
-        ...stored,
-        revenue: { ...stored.revenue, project: revenue },
-        costOfGoods: { ...stored.costOfGoods, project: cost },
-      }),
+      financeSections({ ...stored, totals: { revenue, cost } }),
     );
     if (failure) return failure;
   }
 
   const fresh = await openDataEntry(request, yearRange(year));
   if (fresh.kind === "error") return fresh.response;
-  return okResponse(
-    toProjectRevenueCostYear(fresh.state, year),
-    "Đã lưu doanh thu – chi phí dự án.",
-  );
+  return okResponse(toRevenueCostYear(fresh.state, year), "Đã lưu tổng doanh thu – chi phí.");
 }

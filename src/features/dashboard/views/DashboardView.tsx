@@ -125,7 +125,7 @@ export const DashboardView = () => {
 
   if (overview && extra) {
     const effectiveFinance = deriveExecutiveFinance(extra, realOpexVnd);
-    const profitability = deriveProfitabilityFromEntry(extra.enteredFinance, realOpexVnd);
+    const profitability = deriveProfitabilityFromEntry(extra.enteredFinance);
 
     const realRevBillion = effectiveFinance.revenueVnd / BILLION;
     const realCostBillion = effectiveFinance.costVnd / BILLION;
@@ -148,7 +148,7 @@ export const DashboardView = () => {
 
     // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn (SaaS · Dự án · Chuyển đổi số · Khác)
     const ef = extra.enteredFinance;
-    // Lát Dự án = hàng Doanh thu dự án ở lưới Doanh thu – chi phí dự án (không cộng doanh thu tính từ Quản lý dự án).
+    // Cơ cấu chia theo các khoản ở Nhập số liệu → Tài chính (lát Dự án = Doanh thu dự án), không theo số tổng.
     const projVnd = ef.revenueProjectAdjVnd ?? 0;
     const saasVnd = ef.revenueSaasVnd ?? 0;
     const dxVnd = ef.revenueServiceVnd ?? 0;

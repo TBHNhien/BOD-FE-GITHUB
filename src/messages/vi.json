@@ -134,8 +134,7 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Quy trình xử lý hồ sơ",
-    "userGuide": "Hướng dẫn sử dụng",
-    "projectRevenueCosts": "Doanh thu – chi phí dự án"
+    "userGuide": "Hướng dẫn sử dụng"
   },
   "settings": {
     "title": "Cấu Hình Hệ Thống",
@@ -3175,7 +3174,7 @@
       "taxNotesCard": "Thuế TNDN & Ghi Chú",
       "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
       "fields": {
-        "revProject": "Dự án (điều chỉnh)",
+        "revProject": "Doanh thu dự án",
         "revSaas": "SaaS",
         "revService": "Dịch vụ",
         "revOther": "Nguồn khác",
@@ -3430,7 +3429,12 @@
       "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
     },
     "pickMonth": "Chọn tháng nhập liệu",
-    "monthShort": "Tháng {month}"
+    "monthShort": "Tháng {month}",
+    "totalMismatch": {
+      "revenue": "Tổng doanh thu T{month} là {total}, các khoản thành phần cộng lại {parts}, chênh {diff}.",
+      "cost": "Tổng chi phí T{month} là {total}, các khoản thành phần cộng lại {parts}, chênh {diff}.",
+      "financeHint": "Số tổng nhập ở Danh mục & từ điển → Chi phí doanh nghiệp. Chỉ nhắc, vẫn lưu được."
+    }
   },
   "digitalTransformRevenue": {
     "title": "Doanh thu chuyển đổi số theo tỉnh",
@@ -3539,13 +3543,18 @@
           "rows": [
             [
               "Tổng Quan P&L – Doanh thu",
-              "Doanh thu dự án (lưới Doanh thu – chi phí dự án) + Nhập số liệu → Tài chính (SaaS, Dịch vụ, Nguồn khác)",
-              "Chỉ lấy số nhập tay; không cộng doanh thu tính từ Quản lý dự án"
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí → hàng Tổng doanh thu",
+              "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
             ],
             [
-              "Tổng Quan P&L – Chi phí",
-              "Chi phí dự án nhập ở Doanh thu – chi phí dự án + Cấu Hình Hệ Thống → Nhập số liệu → Tài chính (Giá vốn SaaS, dịch vụ, khác) + Chi phí doanh nghiệp",
-              "Chi phí = chi phí dự án (lưới) + giá vốn SaaS/dịch vụ/khác + Chi phí doanh nghiệp; không lấy chi phí tính từ Quản lý dự án"
+              "Tổng Quan P&L – Chi phí, Lợi nhuận trước thuế",
+              "Cùng lưới → hàng Tổng chi phí",
+              "Lợi nhuận trước thuế = Tổng doanh thu − Tổng chi phí"
+            ],
+            [
+              "Tổng Quan P&L – Lợi nhuận gộp",
+              "Tổng doanh thu (lưới tổng) − Giá vốn ở Nhập số liệu → Tài chính (Giá vốn dự án, SaaS, dịch vụ, khác)",
+              "Số tổng không tách được giá vốn nên phần gộp lấy giá vốn ở tab Tài chính; chưa nhập giá vốn thì hiện “—”"
             ],
             [
               "Tổng Quan P&L – Thuế",
@@ -3554,8 +3563,8 @@
             ],
             [
               "Cơ Cấu Doanh Thu",
-              "Lát Dự án: hàng Doanh thu dự án ở lưới Doanh thu – chi phí dự án; Nhập số liệu → Tài chính: SaaS → lát Sản phẩm SaaS; Dịch vụ → lát Chuyển đổi số; Nguồn khác → lát Khác",
-              "Lát Chuyển đổi số lấy từ ô Dịch vụ, không lấy từ Doanh thu chuyển đổi số"
+              "Nhập số liệu → Tài chính: Doanh thu dự án → lát Dự án; SaaS → lát Sản phẩm SaaS; Dịch vụ → lát Chuyển đổi số; Nguồn khác → lát Khác",
+              "Chia theo các khoản ở tab Tài chính, không theo số tổng, nên cộng các lát có thể khác Doanh thu ở Tổng Quan P&L"
             ],
             [
               "Cơ Cấu Chi Phí",
@@ -3564,8 +3573,8 @@
             ],
             [
               "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Doanh thu – chi phí dự án",
-              "Số phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó"
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí",
+              "Số tổng phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó"
             ],
             [
               "Hồ Sơ Kế Toán – Báo cáo tài chính Quý 4",
@@ -3668,8 +3677,8 @@
             ],
             [
               "Tổng Quan → Doanh Thu – Chi Phí – Lợi Nhuận",
-              "Danh mục & từ điển → Doanh thu – chi phí dự án",
-              "Số phát sinh từng tháng (giống biểu đồ ở Điều Hành); Lợi nhuận = Doanh thu − Chi phí"
+              "Nhập số liệu → Tài chính → Doanh thu dự án, Giá vốn dự án (từng tháng)",
+              "Số phát sinh từng tháng; Lợi nhuận = Doanh thu − Chi phí"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm, Nghiệm Thu & Thanh Toán",
@@ -3776,16 +3785,16 @@
           "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
           "rows": [
             [
-              "Nhập số liệu → Tài chính → SaaS, Dịch vụ, Nguồn khác",
-              "1 → Điều Hành → Tổng Quan P&L (Doanh thu) và Cơ Cấu Doanh Thu"
+              "Nhập số liệu → Tài chính → Doanh thu dự án, SaaS, Dịch vụ, Nguồn khác",
+              "1 → Điều Hành → Cơ Cấu Doanh Thu; Doanh thu dự án còn hiện ở 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
             ],
             [
-              "Nhập số liệu → Tài chính → Giá vốn SaaS, dịch vụ, khác",
-              "1 → Điều Hành → Tổng Quan P&L (Chi phí, Lợi nhuận gộp, Lợi nhuận sau thuế)"
+              "Nhập số liệu → Tài chính → Giá vốn dự án, SaaS, dịch vụ, khác",
+              "1 → Điều Hành → Tổng Quan P&L (Lợi nhuận gộp); Giá vốn dự án còn hiện ở 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
             ],
             [
-              "Danh mục & từ điển → Doanh thu – chi phí dự án (2 hàng × 12 tháng)",
-              "1 → Điều Hành → Doanh Thu Và Chi Phí, Tổng Quan P&L, Cơ Cấu Doanh Thu (lát Dự án); 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
+              "Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí (2 hàng × 12 tháng)",
+              "1 → Điều Hành → Doanh Thu Và Chi Phí; Tổng Quan P&L (Doanh thu, Chi phí, Lợi nhuận trước / sau thuế)"
             ],
             [
               "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
@@ -3836,7 +3845,10 @@
               "Quản lý dự án → Giai đoạn → Ghi tài chính → Thực thu, Thực chi lũy kế",
               "2 → Dự Án → Chi Tiết → Thực Thu & Thực Chi"
             ],
-            ["Chi phí doanh nghiệp", "1 → Điều Hành → Cơ Cấu Chi Phí và Tổng Quan P&L (Chi phí)"],
+            [
+              "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
+              "1 → Điều Hành → Cơ Cấu Chi Phí; dùng để so lệch với Tổng chi phí, không cộng vào P&L"
+            ],
             ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
             ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
             [
@@ -3853,39 +3865,41 @@
         "table": {
           "columns": ["Ô nhập", "Giá trị"],
           "rows": [
+            ["Doanh thu dự án", "800.000.000"],
             ["SaaS", "350.000.000"],
             ["Dịch vụ", "120.000.000"],
             ["Nguồn khác", "0"],
+            ["Giá vốn dự án", "500.000.000"],
             ["Giá vốn SaaS", "90.000.000"],
             ["Thuế TNDN thực nộp", "50.000.000"]
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Tổng Quan P&L và Cơ Cấu Doanh Thu (lát Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu). Doanh thu và giá vốn dự án nhập ở màn Doanh thu – chi phí dự án.",
+          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu và Chi phí của P&L lấy số tổng ở lưới Tổng Doanh Thu – Tổng Chi Phí.",
           "Nếu Nguồn khác lớn hơn 0 thì bắt buộc ghi rõ nội dung khoản đó vào ô Ghi chú."
         ]
       },
       {
-        "key": "projectRevCostExample",
-        "title": "Ví Dụ: Doanh Thu – Chi Phí Dự Án (Biểu Đồ Doanh Thu Và Chi Phí)",
-        "intro": "Cấu Hình Hệ Thống → Danh mục & từ điển → Doanh thu – chi phí dự án. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí.",
+        "key": "revenueCostTotalsExample",
+        "title": "Ví Dụ: Tổng Doanh Thu – Tổng Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
+        "intro": "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu – Tổng Chi Phí (nằm trên lưới chi phí theo nhóm). Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
         "steps": [
-          "Chọn năm ở ô Năm phía trên lưới.",
-          "Gõ số vào ô của tháng: hàng Doanh thu dự án và hàng Chi phí dự án. Nhập số PHÁT SINH trong tháng, không cộng dồn.",
-          "Ô đã sửa được tô nhạt; bấm “Lưu thay đổi” ở đầu trang (hoặc “Huỷ thay đổi” để bỏ)."
+          "Chọn năm ở ô Năm của trang (dùng chung cho lưới tổng và lưới chi phí).",
+          "Gõ số TỔNG toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu và Tổng chi phí, không cộng dồn.",
+          "Bấm “Lưu tổng” ngay trong thẻ (nút Lưu đầu trang là của lưới chi phí theo nhóm)."
         ],
         "table": {
-          "columns": ["Tháng", "Doanh thu dự án", "Chi phí dự án"],
+          "columns": ["Tháng", "Tổng doanh thu", "Tổng chi phí"],
           "rows": [
-            ["Tháng 10/2026", "1.200.000.000", "750.000.000"],
-            ["Tháng 11/2026", "900.000.000", "600.000.000"],
-            ["Tháng 12/2026", "1.500.000.000", "950.000.000"]
+            ["Tháng 10/2026", "5.000.000.000", "3.200.000.000"],
+            ["Tháng 11/2026", "4.500.000.000", "3.000.000.000"],
+            ["Tháng 12/2026", "6.000.000.000", "4.100.000.000"]
           ]
         },
         "notes": [
-          "Biểu đồ hiện đúng số từng tháng: T10 1,2 tỷ / 0,75 tỷ, T11 0,9 tỷ / 0,6 tỷ, T12 1,5 tỷ / 0,95 tỷ. Rê chuột hoặc chạm vào cột để xem số chi tiết.",
-          "Hai số này không còn nhập ở Nhập số liệu → Tài chính; lưu tab Tài chính không làm mất số đã nhập ở đây.",
-          "Cùng số này hiện ở Phân hệ 1 → Điều Hành (Doanh Thu Và Chi Phí, Tổng Quan P&L, lát Dự án của Cơ Cấu Doanh Thu) và Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận."
+          "Tổng Quan P&L lọc Tháng 10/2026: Doanh thu 5 tỷ, Chi phí 3,2 tỷ, Lợi nhuận trước thuế 1,8 tỷ. Lợi nhuận gộp = 5 tỷ − giá vốn nhập ở tab Tài chính tháng 10 (số tổng không tách được giá vốn).",
+          "Số tổng KHÔNG tự cộng từ tab Tài chính và Chi phí doanh nghiệp. Khi lệch, lưới tổng và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
+          "Lưu tab Tài chính không làm mất số tổng; lưu lưới tổng không làm mất số ở tab Tài chính."
         ]
       },
       {
@@ -3955,11 +3969,15 @@
             ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
             [
               "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
-              "Vào Danh mục & từ điển → Doanh thu – chi phí dự án, chọn đúng năm và nhập số cho tháng đó rồi bấm Lưu thay đổi."
+              "Vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập lưới Tổng Doanh Thu – Tổng Chi Phí rồi bấm “Lưu tổng”."
             ],
             [
-              "Doanh thu / chi phí ở Tổng Quan P&L khác số ở Quản lý dự án",
-              "Đúng thiết kế: P&L chỉ lấy số nhập tay (lưới Doanh thu – chi phí dự án + tab Tài chính + Chi phí doanh nghiệp), không lấy số tính từ Quản lý dự án."
+              "Doanh thu / chi phí ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
+              "Đúng thiết kế: P&L lấy số tổng nhập tay ở lưới Tổng Doanh Thu – Tổng Chi Phí; chỉ Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
+            ],
+            [
+              "Dòng nhắc “Tổng … là X, các khoản thành phần cộng lại Y, chênh Z”",
+              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Nguồn khác (tab Tài chính); thành phần chi phí = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng. Nếu lệch không đúng thực tế thì sửa lại lưới tổng hoặc tab Tài chính."
             ],
             [
               "Bắt buộc nhập ghi chú khi nguồn Khác lớn hơn 0",
@@ -3970,20 +3988,19 @@
       }
     ]
   },
-  "projectRevenueCosts": {
-    "gridTitle": "Doanh Thu – Chi Phí Dự Án Năm {year}",
+  "revenueCostTotals": {
+    "title": "Tổng Doanh Thu – Tổng Chi Phí Năm {year}",
     "itemColumn": "Khoản mục",
     "monthHeader": "Tháng {month}",
     "total": "Tổng năm",
     "rows": {
-      "revenue": "Doanh thu dự án",
-      "cost": "Chi phí dự án"
+      "revenueTotal": "Tổng doanh thu",
+      "costTotal": "Tổng chi phí"
     },
-    "save": "Lưu thay đổi ({count} tháng)",
-    "saveIdle": "Lưu thay đổi",
+    "save": "Lưu tổng ({count} tháng)",
+    "saveIdle": "Lưu tổng",
     "discard": "Huỷ thay đổi",
-    "saved": "Đã lưu doanh thu – chi phí dự án năm {year}.",
-    "yearOption": "Năm {year}",
-    "yearPlaceholder": "Năm"
+    "saved": "Đã lưu tổng doanh thu – chi phí năm {year}.",
+    "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần chi phí = giá vốn ở Nhập số liệu → Tài chính + Chi phí doanh nghiệp của tháng."
   }
 }
