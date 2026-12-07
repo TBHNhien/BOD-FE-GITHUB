@@ -1,46 +1,39 @@
 "use client";
 
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChartColumn, TriangleAlert } from "lucide-react";
+import { ChartColumn } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  ComboChart,
-  ErrorState,
-  SectionCard,
-  Skeleton,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@/shared/components";
+import { ComboChart, ErrorState, SectionCard, Skeleton } from "@/shared/components";
 import { dashboardQueries } from "../../queries/dashboard.queries";
-import { DASHBOARD_PERIOD_TYPE } from "../../types/dashboard.type";
+import {
+  DASHBOARD_PERIOD_TYPE,
+  type ExecutiveDashboardFilterParams,
+} from "../../types/dashboard.type";
 import { SeriesLegend } from "./chart-parts";
 
 const BILLION = 1_000_000_000;
 const REVENUE_COLOR = "var(--chart-1)";
 const COST_COLOR = "var(--chart-2)";
 
-type Range = "quarter" | "year";
-
 /**
- * Kế toán — "Doanh thu và Chi phí" (họp BOD 04/12/2026): 2 cột song song mỗi tháng,
- * lọc riêng Quý (3 tháng của quý chứa tháng đang xem) / Năm (12 tháng).
+ * Kế toán — "Doanh thu và Chi phí": số dự án nhập tay theo tháng (Danh mục & từ điển → Doanh thu – Chi phí dự án),
+ * số phát sinh từng tháng, không cộng dồn. Theo bộ lọc kỳ của trang: Năm → 12 tháng, Tháng → đúng tháng đó.
  */
-export const AccountingRevenueCostCard = ({ year, month }: { year: number; month: number }) => {
+export const AccountingRevenueCostCard = ({
+  filterParams,
+}: {
+  filterParams: ExecutiveDashboardFilterParams;
+}) => {
   const t = useTranslations("overview.executive.accountingSection");
-  const [range, setRange] = useState<Range>("quarter");
+  const year = filterParams.year ?? new Date().getFullYear();
+  const query = useQuery(dashboardQueries.projectRevenueCosts(year));
 
-  const query = useQuery(
-    dashboardQueries.overview(
-      range === "quarter"
-        ? { periodType: DASHBOARD_PERIOD_TYPE.Quarter, year, quarter: Math.ceil(month / 3) }
-        : { periodType: DASHBOARD_PERIOD_TYPE.Year, year },
-    ),
+  const singleMonth =
+    filterParams.periodType === DASHBOARD_PERIOD_TYPE.Month ? filterParams.month : undefined;
+  const points = (query.data?.months ?? []).filter(
+    (m) => singleMonth === undefined || m.month === singleMonth,
   );
-  const points = query.data?.monthlyTrend ?? [];
-  const missingProjects = query.data?.financialPerformance.missingFinancialDataCount ?? 0;
-  const toBillion = (vnd: number) => Math.round((vnd / BILLION) * 100) / 100;
+  const toBillion = (vnd: number | null) => Math.round(((vnd ?? 0) / BILLION) * 100) / 100;
 
   return (
     <SectionCard
@@ -48,21 +41,13 @@ export const AccountingRevenueCostCard = ({ year, month }: { year: number; month
       title={t("revenueCostTitle")}
       // Cao bằng thẻ Hồ sơ bên cạnh, biểu đồ nằm giữa theo chiều dọc.
       centerBody
-      headerRight={
-        <Tabs value={range} onValueChange={(value) => setRange(value as Range)}>
-          <TabsList aria-label={t("rangeAria")}>
-            <TabsTrigger value="quarter">{t("rangeQuarter")}</TabsTrigger>
-            <TabsTrigger value="year">{t("rangeYear")}</TabsTrigger>
-          </TabsList>
-        </Tabs>
-      }
     >
       {query.isLoading && <Skeleton className="h-60 w-full rounded-xl" />}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.isSuccess && (
         <div className="space-y-3 pt-1.5">
           <ComboChart
-            labels={points.map((p) => p.label)}
+            labels={points.map((p) => `T${p.month}`)}
             bars={[
               {
                 label: t("revenue"),
@@ -83,12 +68,6 @@ export const AccountingRevenueCostCard = ({ year, month }: { year: number; month
               ]}
             />
           </div>
-          {missingProjects > 0 && (
-            <p className="text-muted-foreground flex items-center justify-center gap-1.5 text-center text-xs">
-              <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-              {t("missingFinance", { count: missingProjects })}
-            </p>
-          )}
         </div>
       )}
     </SectionCard>

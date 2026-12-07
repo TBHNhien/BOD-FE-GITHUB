@@ -8,6 +8,7 @@ import {
   getHrMonth,
   getPaymentMilestones,
   getPlannedExpenses,
+  getProjectRevenueCosts,
   getRealProductOptions,
   getRealProjectOptions,
   getSaasCostsMonth,
@@ -18,6 +19,8 @@ export const dataEntryKeys = {
   all: ["data-entry"] as const,
   status: (month: string, year: number) => [...dataEntryKeys.all, "status", month, year] as const,
   finance: (month: string) => [...dataEntryKeys.all, "finance", month] as const,
+  projectRevenueCosts: (year: number) =>
+    [...dataEntryKeys.all, "project-revenue-costs", year] as const,
   accounting: (month: string) => [...dataEntryKeys.all, "accounting", month] as const,
   plannedExpenses: (month?: string, status?: string) =>
     [...dataEntryKeys.all, "planned-expenses", month ?? "all", status ?? "all"] as const,
@@ -89,6 +92,12 @@ export const dataEntryQueries = {
       queryKey: dataEntryKeys.status(month, year),
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getDataEntryStatus({ month, year }, { signal })),
+    }),
+  projectRevenueCosts: (year: number) =>
+    queryOptions({
+      queryKey: dataEntryKeys.projectRevenueCosts(year),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectRevenueCosts(year, { signal })),
     }),
   finance: (month: string) =>
     queryOptions({

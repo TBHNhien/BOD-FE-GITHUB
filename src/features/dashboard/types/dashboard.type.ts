@@ -59,6 +59,12 @@ export interface ExecutiveCustomerSegmentsData {
   segments: ExecutiveCustomerSegmentItem[];
 }
 
+/** Doanh thu / chi phí dự án nhập tay theo tháng (đồng, số phát sinh) — nguồn biểu đồ Doanh Thu Và Chi Phí (1.1). */
+export interface ProjectRevenueCostYearData {
+  year: number;
+  months: { month: number; revenue: number | null; cost: number | null }[];
+}
+
 // ===== Screen 1: Overview =====
 export interface FinancialPerformance {
   revenue: number;

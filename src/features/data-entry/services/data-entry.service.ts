@@ -12,6 +12,7 @@ import type {
   HrMonthRecord,
   HrMonthUpsertPayload,
   PaymentMilestoneListResult,
+  ProjectRevenueCostYear,
   PaymentMilestoneRecord,
   PaymentMilestoneUpsertPayload,
   PlannedExpenseListResult,
@@ -30,6 +31,17 @@ export const getDataEntryStatus = (
 ) => callApi<DataEntryStatusResponse>(ApiRouters.DATA_ENTRY.STATUS, params, "get", options);
 
 /* ── 1. Tài chính ── */
+
+export const getProjectRevenueCosts = (year: number, options?: RequestOptions) =>
+  callApi<ProjectRevenueCostYear>(
+    ApiRouters.DATA_ENTRY.PROJECT_REVENUE_COSTS,
+    { year },
+    "get",
+    options,
+  );
+
+export const saveProjectRevenueCosts = (payload: ProjectRevenueCostYear) =>
+  callApi<ProjectRevenueCostYear>(ApiRouters.DATA_ENTRY.PROJECT_REVENUE_COSTS, payload, "put");
 
 export const getFinanceMonth = (month: string, options?: RequestOptions) =>
   callApi<FinanceMonthRecord>(

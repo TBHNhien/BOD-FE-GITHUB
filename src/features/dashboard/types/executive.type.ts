@@ -1,7 +1,7 @@
 import type { BlockDataStatus } from "./dashboard.type";
 
 /**
- * Dữ liệu BỔ SUNG cho màn 1.1 mà BE chưa trả — lấy từ BFF `/api/mock/overview/executive`.
+ * Dữ liệu BỔ SUNG cho màn 1.1 mà BE chưa trả — lấy từ BFF `/api/dashboard/executive/manual-entries` (BE `/api/v1/dashboard/executive/manual-entries`).
  * Khối nào đã có số nhập tay thì BFF ghi đè; `dataStatus` cho biết khối đủ ("actual"), một phần ("partial")
  * hay chưa có ("none"). Số chưa có là `null` (khác 0) và giao diện hiển thị "—".
  */

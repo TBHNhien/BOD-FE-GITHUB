@@ -134,7 +134,8 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Request workflows",
-    "userGuide": "User guide"
+    "userGuide": "User guide",
+    "projectRevenueCosts": "Project revenue & cost"
   },
   "settings": {
     "title": "System Settings",
@@ -3415,13 +3416,13 @@
           "rows": [
             [
               "P&L Overview – Revenue",
-              "System Settings → Catalogs → Project management → Phases tab → Record finance (Recognized revenue cumulative) + System Settings → Data entry → Finance (4 Revenue by source fields)",
-              "Project revenue plus monthly entered revenue; projects without finance are not counted"
+              "Project revenue (Project revenue & cost grid) + Data entry → Finance (SaaS, Service, Other)",
+              "Manual figures only; projects' recognized revenue is not added"
             ],
             [
               "P&L Overview – Cost",
-              "System Settings → Data entry → Finance (4 COGS by source fields) + System Settings → Catalogs → Company expenses",
-              "If the Finance tab has nothing for the period, cost uses projects' Actual cost cumulative"
+              "Project cost entered in Project revenue & cost + System Settings → Data entry → Finance (SaaS, service, other COGS) + Company expenses",
+              "Cost = project cost (grid) + SaaS/service/other COGS + Company expenses; project-management cost is not used"
             ],
             [
               "P&L Overview – Tax",
@@ -3430,7 +3431,7 @@
             ],
             [
               "Revenue Structure",
-              "System Settings → Data entry → Finance: Project (adjustment) → Project; SaaS → SaaS products; Service → Digital transformation; Other → Other",
+              "Project slice: Project revenue row of the Project revenue & cost grid; Data entry → Finance: SaaS → SaaS products; Service → Digital transformation; Other → Other",
               "The Digital transformation slice comes from Service, not from Digital transformation revenue"
             ],
             [
@@ -3440,8 +3441,8 @@
             ],
             [
               "Revenue And Cost (Accounting group)",
-              "System Settings → Catalogs → Project management → Phases tab → Record finance",
-              "Projects without finance are skipped; a line “N projects have no finance yet” appears under the chart"
+              "System Settings → Catalogs → Project revenue & cost",
+              "Monthly amounts, not cumulative. Year filter shows 12 months, Month filter shows that month"
             ],
             [
               "Accounting Documents – Q4 financial statements",
@@ -3538,9 +3539,14 @@
             ],
             ["Overview → Customers", "Project management → General info → customer", ""],
             [
-              "Overview → Portfolio Financials, Revenue – Cost – Profit",
+              "Overview → Portfolio Financials",
               "Project management → Contract tab (contract value) + Phases tab → Record finance",
               "Projects without figures are skipped; the card shows “N projects have no finance yet”"
+            ],
+            [
+              "Overview → Revenue – Cost – Profit",
+              "Catalogs → Project revenue & cost",
+              "Monthly amounts (same as the Executive chart); Profit = Revenue − Cost"
             ],
             [
               "Detail → Overview, Workstreams / Products, Acceptance & Payment",
@@ -3636,12 +3642,16 @@
           "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
           "rows": [
             [
-              "Data entry → Finance → Revenue by source (4 fields)",
+              "Data entry → Finance → SaaS, Service, Other",
               "1 → Executive → P&L Overview (Revenue) and Revenue Structure"
             ],
             [
-              "Data entry → Finance → COGS by source (4 fields)",
+              "Data entry → Finance → SaaS, service, other COGS",
               "1 → Executive → P&L Overview (Cost, Gross profit, Profit after tax)"
+            ],
+            [
+              "Catalogs → Project revenue & cost (2 rows × 12 months)",
+              "1 → Executive → Revenue And Cost, P&L Overview, Revenue Structure (Project slice); 2 → Projects → Revenue – Cost – Profit"
             ],
             [
               "Data entry → Finance → Corporate income tax paid",
@@ -3683,7 +3693,7 @@
             ],
             [
               "Project management → Phases → Record finance → Recognized revenue, Actual cost cumulative",
-              "1 → Executive → Revenue And Cost, P&L Overview; 2 → Projects → Overview and Detail"
+              "2 → Projects → Portfolio Financials, Featured Projects and the Detail page"
             ],
             [
               "Project management → Phases → Record finance → Cash in, Cash out cumulative",
@@ -3701,18 +3711,39 @@
         "table": {
           "columns": ["Field", "Value"],
           "rows": [
-            ["Project (adjustment)", "2,000,000,000"],
             ["SaaS", "350,000,000"],
             ["Service", "120,000,000"],
             ["Other", "0"],
-            ["Project COGS", "1,200,000,000"],
             ["SaaS COGS", "90,000,000"],
             ["Corporate income tax paid", "50,000,000"]
           ]
         },
         "notes": [
-          "Shown in Module 1 → Executive → P&L Overview and Revenue Structure (Project 2 billion, SaaS products 350 million, Digital transformation 120 million).",
+          "Shown in Module 1 → Executive → P&L Overview and Revenue Structure (SaaS products 350 million, Digital transformation 120 million). Project revenue and cost are entered in Project revenue & cost.",
           "If Other is greater than 0, describe it in Notes (required)."
+        ]
+      },
+      {
+        "key": "projectRevCostExample",
+        "title": "Example: Project Revenue – Cost (Revenue And Cost Chart)",
+        "intro": "System Settings → Catalogs → Project revenue & cost. Shown in Module 1 → Executive → Revenue And Cost.",
+        "steps": [
+          "Pick the year above the grid.",
+          "Type into the month cells: the Project revenue row and the Project cost row. Enter the amount INCURRED in that month, not cumulative.",
+          "Edited cells are tinted; click “Save changes” at the top of the page (or “Discard changes”)."
+        ],
+        "table": {
+          "columns": ["Month", "Project revenue", "Project cost"],
+          "rows": [
+            ["10/2026", "1,200,000,000", "750,000,000"],
+            ["11/2026", "900,000,000", "600,000,000"],
+            ["12/2026", "1,500,000,000", "950,000,000"]
+          ]
+        },
+        "notes": [
+          "The chart shows each month as entered: Oct 1.2 / 0.75 billion, Nov 0.9 / 0.6 billion, Dec 1.5 / 0.95 billion. Hover or tap a column for details.",
+          "These two figures are no longer entered in Data entry → Finance; saving the Finance tab keeps what is entered here.",
+          "The same figures appear in Module 1 → Executive (Revenue And Cost, P&L Overview, Project slice of Revenue Structure) and Module 2 → Projects → Revenue – Cost – Profit."
         ]
       },
       {
@@ -3740,8 +3771,8 @@
       },
       {
         "key": "projectFinance",
-        "title": "Example: Recording Project Finance (Revenue And Cost Chart)",
-        "intro": "Shown in Module 1 → Executive → Revenue And Cost and Module 2 → Projects. Entered in System Settings → Catalogs → Project management.",
+        "title": "Example: Recording Project Finance (Projects Screen)",
+        "intro": "Shown in Module 2 → Projects (Portfolio Financials, project cards, Detail page). Entered in System Settings → Catalogs → Project management.",
         "steps": [
           "Open System Settings → Catalogs → Project management, pick a project, go to the Phases tab.",
           "If the project has no phase, add one named “General finance” and save.",
@@ -3759,7 +3790,7 @@
           ]
         },
         "notes": [
-          "In Module 1 → Executive and Module 2 → Projects, projects without finance are skipped from totals and the screen shows “N projects have no finance yet”.",
+          "In Module 2 → Projects, projects without finance are skipped from totals and the finance card shows “N projects have no finance yet”.",
           "A project counts in a month once its start date is on or before that month. A new project starting in earlier months needs a snapshot for each of them.",
           "Cumulative figures only grow, so later bars are taller. One snapshot per month is enough.",
           "Other fields (budget, remaining cost, expected payment) are optional and not shown on BOD screens yet."
@@ -3781,12 +3812,12 @@
             ],
             ["Report date cannot be in the future", "Pick today or a past date."],
             [
-              "“N projects have no finance yet” under the Revenue And Cost chart",
-              "N projects in the period have no cumulative revenue and cost, so totals are understated. Record their finance in Project management."
+              "Revenue And Cost chart is empty or missing a month",
+              "Open Catalogs → Project revenue & cost, pick the year, enter that month and click Save changes."
             ],
             [
-              "Cost in P&L Overview changes completely after entering the Finance tab",
-              "By design: once COGS is entered, cost = COGS + Company expenses instead of project cost."
+              "P&L Overview revenue / cost differ from Project management",
+              "By design: P&L uses manual figures only (Project revenue & cost grid + Finance tab + Company expenses), not project-management figures."
             ],
             [
               "Notes required when Other is greater than 0",
@@ -3796,5 +3827,21 @@
         }
       }
     ]
+  },
+  "projectRevenueCosts": {
+    "gridTitle": "Project Revenue – Cost {year}",
+    "itemColumn": "Item",
+    "monthHeader": "Month {month}",
+    "total": "Year total",
+    "rows": {
+      "revenue": "Project revenue",
+      "cost": "Project cost"
+    },
+    "save": "Save changes ({count} {count, plural, one {month} other {months}})",
+    "saveIdle": "Save changes",
+    "discard": "Discard changes",
+    "saved": "Project revenue and cost for {year} saved.",
+    "yearOption": "Year {year}",
+    "yearPlaceholder": "Year"
   }
 }

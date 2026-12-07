@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryStates } from "nuqs";
 import {
   clampMonth,
+  dashboardQueries,
   DashboardPeriodFilter,
   getBusinessTodayParts,
   MONTH_YEAR_PERIOD_VALUES,
@@ -106,6 +107,17 @@ export const ProjectPortfolioView = () => {
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
   const data = query.data;
+
+  // Biểu đồ Doanh Thu – Chi Phí – Lợi Nhuận: số nhập tay ở lưới Doanh thu – chi phí dự án (giống 1.1), số phát sinh từng tháng.
+  const revCostQuery = useQuery(dashboardQueries.projectRevenueCosts(periodParams.year));
+  const trend = (revCostQuery.data?.months ?? [])
+    .filter((m) => periodParams.period !== "month" || m.month === activeMonth)
+    .map((m) => ({
+      label: `T${m.month}`,
+      revenue: toBillionVnd(m.revenue ?? 0),
+      cost: toBillionVnd(m.cost ?? 0),
+      profit: toBillionVnd((m.revenue ?? 0) - (m.cost ?? 0)),
+    }));
 
   const setFeaturedTab = (tab: FeaturedTabUi) => {
     void setParams({ featuredTab: tab });
@@ -321,25 +333,25 @@ export const ProjectPortfolioView = () => {
                   xAxis="month"
                   yAxis="billionVnd"
                   ariaLabel={t("portfolio.pnlCard.aria")}
-                  labels={data!.financialTrend.map((point) => point.label)}
+                  labels={trend.map((point) => point.label)}
                   height={224}
                   bars={[
                     {
                       label: t("portfolio.pnlCard.revenue"),
                       color: "var(--chart-1)",
-                      values: data!.financialTrend.map((point) => toBillionVnd(point.revenue)),
+                      values: trend.map((point) => point.revenue),
                     },
                     {
                       label: t("portfolio.pnlCard.cost"),
                       color: "var(--chart-2)",
-                      values: data!.financialTrend.map((point) => toBillionVnd(point.cost)),
+                      values: trend.map((point) => point.cost),
                     },
                   ]}
                   lines={[
                     {
                       label: t("portfolio.pnlCard.profit"),
                       color: "var(--chart-4)",
-                      values: data!.financialTrend.map((point) => toBillionVnd(point.profit)),
+                      values: trend.map((point) => point.profit),
                     },
                   ]}
                 />

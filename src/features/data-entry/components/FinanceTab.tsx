@@ -125,12 +125,11 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
 
   const hasPreviousMonthData = useMemo(() => {
     if (!prev) return false;
+    // Số dự án nhập ở lưới Doanh thu – chi phí dự án, không sao chép ở tab này.
     return [
-      prev.revenue.project,
       prev.revenue.saas,
       prev.revenue.service,
       prev.revenue.other,
-      prev.costOfGoods.project,
       prev.costOfGoods.saas,
       prev.costOfGoods.service,
       prev.costOfGoods.other,
@@ -141,11 +140,9 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
   const handleCopyPrevious = useCallback(() => {
     const prevValues = prev
       ? {
-          revProject: nullableNumberToCanonical(prev.revenue.project),
           revSaas: nullableNumberToCanonical(prev.revenue.saas),
           revService: nullableNumberToCanonical(prev.revenue.service),
           revOther: nullableNumberToCanonical(prev.revenue.other),
-          cogsProject: nullableNumberToCanonical(prev.costOfGoods.project),
           cogsSaas: nullableNumberToCanonical(prev.costOfGoods.saas),
           cogsService: nullableNumberToCanonical(prev.costOfGoods.service),
           cogsOther: nullableNumberToCanonical(prev.costOfGoods.other),
@@ -263,18 +260,14 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
               canWrite && (
                 <ClearCardButton
                   title={t("finance.revenueCard")}
-                  onClear={() => clearFields(["revProject", "revSaas", "revService", "revOther"])}
+                  onClear={() => clearFields(["revSaas", "revService", "revOther"])}
                 />
               )
             }
           >
+            {/* Doanh thu / giá vốn dự án nhập ở Danh mục & từ điển → Doanh thu – Chi phí dự án. */}
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<FinanceFormValues>
-                  name="revProject"
-                  label={t("finance.fields.revProject")}
-                  previousValue={prev?.revenue.project ?? null}
-                />
                 <DataEntryNumericField<FinanceFormValues>
                   name="revSaas"
                   label={t("finance.fields.revSaas")}
@@ -301,20 +294,13 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
               canWrite && (
                 <ClearCardButton
                   title={t("finance.cogsCard")}
-                  onClear={() =>
-                    clearFields(["cogsProject", "cogsSaas", "cogsService", "cogsOther"])
-                  }
+                  onClear={() => clearFields(["cogsSaas", "cogsService", "cogsOther"])}
                 />
               )
             }
           >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<FinanceFormValues>
-                  name="cogsProject"
-                  label={t("finance.fields.cogsProject")}
-                  previousValue={prev?.costOfGoods.project ?? null}
-                />
                 <DataEntryNumericField<FinanceFormValues>
                   name="cogsSaas"
                   label={t("finance.fields.cogsSaas")}

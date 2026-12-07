@@ -61,6 +61,19 @@ export interface FinanceMonthData {
   notes: string | null;
 }
 
+/** Một tháng của lưới "Doanh thu – Chi phí dự án" (số phát sinh trong tháng, đồng). Lưu ở FINANCE.revenueProject / cogsProject. */
+export interface ProjectRevenueCostMonth {
+  /** 1–12 */
+  month: number;
+  revenue: number | null;
+  cost: number | null;
+}
+
+export interface ProjectRevenueCostYear {
+  year: number;
+  months: ProjectRevenueCostMonth[];
+}
+
 export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta {
   /** `YYYY-MM-01` */
   periodStart: string;

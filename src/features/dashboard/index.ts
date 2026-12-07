@@ -28,7 +28,7 @@ export type {
   SaasProductItem,
   FeaturedPartner,
 } from "./types/dashboard.type";
-export { dashboardKeys } from "./queries/dashboard.queries";
+export { dashboardKeys, dashboardQueries } from "./queries/dashboard.queries";
 export { HrView } from "./views/HrView";
 export { GeneralView } from "./views/GeneralView";
 export type {
