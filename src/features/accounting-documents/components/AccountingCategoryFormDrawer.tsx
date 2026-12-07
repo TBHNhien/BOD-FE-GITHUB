@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { FolderTree, Save } from "lucide-react";
+import { FolderTree, Save, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { AppButton, FormDrawer, InputField, SwitchField } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
+import { randomInt } from "@/shared/utils/autofill.utils";
 import { refreshAccountingDocuments } from "../queries/accounting-document.queries";
 import {
   ACCOUNTING_CATEGORY_FIELD_MAP,
@@ -23,6 +24,8 @@ import {
 import type { AccountingDocumentCategory } from "../types/accounting-document.type";
 
 const FORM_ID = "accounting-category-form";
+
+const SAMPLE_NAMES = ["Báo cáo kiểm toán", "Hồ sơ ngân hàng", "Hoá đơn đầu vào"] as const;
 
 const CategoryFormBody = ({
   record,
@@ -72,6 +75,23 @@ const CategoryFormBody = ({
         }}
         className="space-y-5"
       >
+        {/* Hiện ở mọi môi trường theo yêu cầu 07/12/2026 (ngoại lệ của quy tắc autofill chỉ Local). */}
+        {!isEdit && (
+          <AppButton
+            type="button"
+            variant="outline"
+            leftIcon={<Sparkles className="size-4" />}
+            onClick={() =>
+              form.reset({
+                name: SAMPLE_NAMES[randomInt(0, SAMPLE_NAMES.length - 1)] ?? SAMPLE_NAMES[0],
+                sortOrder: String(nextSortOrder),
+                isActive: true,
+              })
+            }
+          >
+            {tCommon("autofill")}
+          </AppButton>
+        )}
         <div className="space-y-1.5">
           <p className="text-foreground text-sm font-medium">{t("fields.code")}</p>
           <p className="text-muted-foreground text-sm">

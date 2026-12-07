@@ -34,15 +34,9 @@ const SAMPLE_CUSTOMERS = [
 
 const SAMPLE_PRODUCTS = ["MebiFarm ERP", "MebiVet Cloud", "MebiTrace QR", "MebiPOS"] as const;
 
-/** 12 tháng tổng doanh thu / tổng chi phí mẫu (đồng): doanh thu 3–8 tỷ, chi phí 60–85% doanh thu. */
-export const buildRevenueCostTotalsAutofill = (): { revenue: number; cost: number }[] =>
-  Array.from({ length: 12 }, () => {
-    const revenue = randomInt(30, 80) * 100_000_000;
-    return {
-      revenue,
-      cost: Math.round((revenue * randomInt(60, 85)) / 100 / 1_000_000) * 1_000_000,
-    };
-  });
+/** 12 tháng tổng doanh thu mẫu (đồng): 3–8 tỷ. */
+export const buildRevenueTotalsAutofill = (): number[] =>
+  Array.from({ length: 12 }, () => randomInt(30, 80) * 100_000_000);
 
 export const buildFinanceAutofill = (): FinanceFormValues => ({
   revProject: String(randomInt(4, 15) * 100_000_000),

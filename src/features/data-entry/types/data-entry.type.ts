@@ -59,13 +59,15 @@ export interface FinanceMonthData {
   taxAmount: number | null;
 }
 
-/** Tổng toàn công ty nhập tay theo tháng (FINANCE.revenueTotal / costTotal) — không cộng từ thành phần. */
+/** Tổng doanh thu toàn công ty nhập tay theo tháng (FINANCE.revenueTotal) — không cộng từ thành phần. */
 export interface FinanceTotals {
   revenue: number | null;
-  cost: number | null;
 }
 
-/** Một tháng (đồng, số phát sinh): tổng nhập tay + số dự án + tổng các khoản thành phần để so lệch. */
+/**
+ * Một tháng (đồng, số phát sinh): tổng doanh thu nhập tay + số dự án + tổng các khoản doanh thu thành phần để so lệch.
+ * `costTotal` KHÔNG nhập tay (07/12/2026): BE tự tính = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng, FE chỉ đọc.
+ */
 export interface RevenueCostMonth {
   /** 1–12 */
   month: number;
@@ -75,8 +77,6 @@ export interface RevenueCostMonth {
   costProject: number | null;
   /** Dự án + SaaS + Dịch vụ + Khác ở tab Tài chính; `null` khi chưa nhập khoản nào. */
   revenueParts: number | null;
-  /** Giá vốn 4 mảng ở tab Tài chính (chưa gồm Chi phí doanh nghiệp). */
-  cogsParts: number | null;
 }
 
 export interface RevenueCostYear {
@@ -87,7 +87,7 @@ export interface RevenueCostYear {
 /** Lưu lưới tổng: chỉ các tháng đã sửa. */
 export interface RevenueCostTotalsPayload {
   year: number;
-  months: { month: number; revenueTotal: number | null; costTotal: number | null }[];
+  months: { month: number; revenueTotal: number | null }[];
 }
 
 export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta {

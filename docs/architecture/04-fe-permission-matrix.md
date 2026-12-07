@@ -160,16 +160,16 @@ Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `saasCategoryId` ho�
 | **Lưu nhóm** / kích hoạt / ngừng      | `PUT /company-expense-categories/{id}`                   | `CompanyExpenseCategory.Update`    | form chỉ xem; ẩn mục kích hoạt/ngừng                  |
 | **Xoá nhóm**                          | `DELETE /company-expense-categories/{id}`                | `CompanyExpenseCategory.Delete`    | ẩn mục Xoá                                            |
 
-### Thẻ Tổng Doanh Thu – Tổng Chi Phí (trong tab Chi phí doanh nghiệp)
+### Thẻ Tổng Doanh Thu (trong tab Chi phí doanh nghiệp)
 
 Tab riêng "Doanh thu – chi phí dự án" (`/project-revenue-costs`) đã bỏ 07/12/2026; số dự án nhập lại ở Nhập số liệu → Tài chính.
+Dòng "Tổng chi phí" nhập tay đã bỏ 07/12/2026: BE tự tính `costTotal` từng tháng = Giá vốn (Nhập số liệu → Tài chính) + Chi phí doanh nghiệp của tháng, trả trong feed `manual-entries` — người xem Điều Hành không cần quyền `CompanyExpense.*`.
 
-| Thao tác                                            | API                                                                                            | Policy                    | Khi thiếu quyền                           |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------- |
-| Lưới năm (2 hàng × 12 tháng) + dòng nhắc lệch       | `GET /monthly-metrics?from&to` (BFF `/api/monthly-metrics/revenue-cost-totals`)                | `MonthlyMetric.ReadAll`   | ẩn thẻ                                    |
-| **Lưu tổng** (chỉ FINANCE.revenueTotal / costTotal) | `PUT /monthly-metrics/{YYYY-MM-01}/FINANCE`                                                    | `MonthlyMetric.Update`    | ẩn nút Lưu tổng / Huỷ, lưới chỉ đọc       |
-| Dòng nhắc lệch ở tab Tài chính (phần chi phí DN)    | `GET /company-expenses/summary?year&month`                                                     | `CompanyExpense.ReadAll`  | chỉ so tổng doanh thu, bỏ so tổng chi phí |
-| 1.1 Doanh Thu Và Chi Phí, Phân hệ 2 biểu đồ dự án   | `GET /dashboard/executive/manual-entries` (BFF `/api/dashboard/executive/revenue-cost-months`) | `Dashboard.ExecutiveRead` | thẻ báo lỗi / không có quyền              |
+| Thao tác                                          | API                                                                                            | Policy                    | Khi thiếu quyền                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------- |
+| Lưới năm (1 hàng × 12 tháng) + dòng nhắc lệch     | `GET /monthly-metrics?from&to` (BFF `/api/monthly-metrics/revenue-cost-totals`)                | `MonthlyMetric.ReadAll`   | ẩn thẻ                              |
+| **Lưu tổng** (chỉ FINANCE.revenueTotal)           | `PUT /monthly-metrics/{YYYY-MM-01}/FINANCE`                                                    | `MonthlyMetric.Update`    | ẩn nút Lưu tổng / Huỷ, lưới chỉ đọc |
+| 1.1 Doanh Thu Và Chi Phí, Phân hệ 2 biểu đồ dự án | `GET /dashboard/executive/manual-entries` (BFF `/api/dashboard/executive/revenue-cost-months`) | `Dashboard.ExecutiveRead` | thẻ báo lỗi / không có quyền        |
 
 ## Vai trò — `/roles`
 

@@ -19,12 +19,12 @@ import { cn } from "@/shared/utils/cn";
 import { formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryKeys, dataEntryQueries } from "../queries/data-entry.queries";
 import { saveRevenueCostTotals } from "../services/data-entry.service";
-import { buildRevenueCostTotalsAutofill } from "../utils/data-entry.autofill";
-import { costPartsOf, findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
+import { buildRevenueTotalsAutofill } from "../utils/data-entry.autofill";
+import { findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
 import { TotalMismatchNotice } from "./TotalMismatchNotice";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-const ROWS = ["revenueTotal", "costTotal"] as const;
+const ROWS = ["revenueTotal"] as const;
 type RowKey = (typeof ROWS)[number];
 type CellKey = `${RowKey}-${number}`;
 
@@ -34,25 +34,17 @@ const STICKY_HEAD =
   "sticky left-0 z-30 w-44 min-w-44 bg-muted shadow-[4px_0_8px_-4px_rgba(0,0,0,0.18)]";
 const ROW_COLOR: Record<RowKey, string> = {
   revenueTotal: "var(--chart-1)",
-  costTotal: "var(--chart-2)",
 };
 
 const toText = (value: number | null) => (value === null ? "" : String(value));
 const toNumber = (text: string) => (text.trim() === "" ? null : Number(text));
 
 /**
- * Lưới "Tổng doanh thu – Tổng chi phí" toàn công ty, 12 tháng (số phát sinh trong tháng, nhập tay).
- * Nằm trong tab Chi phí doanh nghiệp; nguồn của 1.1 Doanh Thu Và Chi Phí và Tổng Quan P&L.
- * `companyExpenseByMonth[0..11]`: Chi phí doanh nghiệp từng tháng — cộng với giá vốn để so lệch tổng chi phí.
+ * Lưới "Tổng doanh thu" toàn công ty, 12 tháng (số phát sinh trong tháng, nhập tay).
+ * Nằm trong tab Chi phí doanh nghiệp; nguồn doanh thu của 1.1 Doanh Thu Và Chi Phí và Tổng Quan P&L.
+ * Chi phí tổng không nhập ở đây: = giá vốn (tab Tài chính) + lưới Chi phí năm ngay bên dưới.
  */
-export const RevenueCostTotalsCard = ({
-  year,
-  companyExpenseByMonth,
-}: {
-  year: number;
-  /** `null` khi chưa tải xong Chi phí doanh nghiệp → chưa so tổng chi phí. */
-  companyExpenseByMonth: readonly (number | null)[] | null;
-}) => {
+export const RevenueCostTotalsCard = ({ year }: { year: number }) => {
   const t = useTranslations("revenueCostTotals");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
@@ -78,31 +70,20 @@ export const RevenueCostTotalsCard = ({
   );
 
   // So với số đang gõ (chưa lưu) để thấy lệch ngay.
-  const mismatches = MONTHS.flatMap((month) => {
-    const m = monthOf(month);
-    return [
+  const mismatches = MONTHS.flatMap((month) =>
+    [
       findMismatch(
-        "revenue",
         month,
         toNumber(valueOf("revenueTotal", month)),
-        m?.revenueParts ?? null,
+        monthOf(month)?.revenueParts ?? null,
       ),
-      companyExpenseByMonth
-        ? findMismatch(
-            "cost",
-            month,
-            toNumber(valueOf("costTotal", month)),
-            costPartsOf(m?.cogsParts ?? null, companyExpenseByMonth[month - 1] ?? null),
-          )
-        : null,
-    ].filter((x): x is TotalMismatch => x !== null);
-  });
+    ].filter((x): x is TotalMismatch => x !== null),
+  );
 
   const onSave = async () => {
     const months = dirtyMonths.map((month) => ({
       month,
       revenueTotal: toNumber(valueOf("revenueTotal", month)),
-      costTotal: toNumber(valueOf("costTotal", month)),
     }));
     setSaving(true);
     try {
@@ -120,12 +101,11 @@ export const RevenueCostTotalsCard = ({
 
   // Điền mẫu cả 12 tháng vào ô (chưa lưu) — chỉ hiện ở môi trường local.
   const onAutofill = () => {
-    const sample = buildRevenueCostTotalsAutofill();
     setPatches(
       Object.fromEntries(
-        sample.flatMap(({ revenue, cost }, i) => [
-          [`revenueTotal-${i + 1}`, String(revenue)],
-          [`costTotal-${i + 1}`, String(cost)],
+        buildRevenueTotalsAutofill().map((revenue, i) => [
+          `revenueTotal-${i + 1}`,
+          String(revenue),
         ]),
       ),
     );

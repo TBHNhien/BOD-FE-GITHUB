@@ -1,5 +1,5 @@
 import { ApiRouters } from "@/shared/api/api-routes";
-import { callApi, callBlob } from "@/shared/api/handle-api";
+import { callApi } from "@/shared/api/handle-api";
 import type { RequestOptions } from "@/shared/types/api.type";
 import type {
   AccountingDocument,
@@ -42,10 +42,5 @@ export const updateAccountingDocument = (id: number, payload: FormData) =>
 export const deleteAccountingDocument = (id: number) =>
   callApi<null>(ROUTES.DETAIL(id), undefined, "delete");
 
-export const getAccountingDocumentFile = (id: number) => callBlob(ROUTES.FILE(id));
-
 export const getExecutiveAccountingDocuments = (year: number, options?: RequestOptions) =>
   callApi<AccountingDocumentGroup[]>(ROUTES.EXECUTIVE, { year }, "get", options);
-
-export const getExecutiveAccountingDocumentFile = (id: number) =>
-  callBlob(ROUTES.EXECUTIVE_FILE(id));

@@ -21,6 +21,8 @@ import type {
 export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta {
   periodStart: string;
   totals: FinanceTotals;
+  /** Chi phí tổng của tháng do BE tự tính (giá vốn + Chi phí doanh nghiệp), chỉ có ở feed Điều Hành; không bao giờ ghi lên BE. */
+  costTotal: number | null;
 }
 
 export interface StoredAccountingMonth extends AccountingMonthData, DataEntryAuditMeta {
@@ -66,7 +68,8 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   revenue: { project: null, saas: null, service: null, other: null },
   costOfGoods: { project: null, saas: null, service: null, other: null },
   taxAmount: null,
-  totals: { revenue: null, cost: null },
+  totals: { revenue: null },
+  costTotal: null,
   createdAt: null,
   updatedAt: null,
   updatedBy: null,

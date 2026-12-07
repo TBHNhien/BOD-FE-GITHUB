@@ -3,8 +3,8 @@ export {
   accountingDocumentQueries,
   accountingDocumentKeys,
 } from "./queries/accounting-document.queries";
-export { getExecutiveAccountingDocumentFile } from "./services/accounting-document.service";
-export { ACCOUNTING_STATUS_TONE, openPdfInNewTab } from "./utils/accounting-document.utils";
+export { ACCOUNTING_STATUS_TONE } from "./utils/accounting-document.utils";
+export { PdfPreviewSheet, type PdfPreviewTarget } from "./components/PdfPreviewSheet";
 export type {
   AccountingDocument,
   AccountingDocumentCategory,

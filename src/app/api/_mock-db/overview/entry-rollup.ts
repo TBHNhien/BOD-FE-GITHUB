@@ -400,7 +400,7 @@ const rollupFinanceWindow = (
     taxAmountVnd: sumFlow(taxList).total,
     revenueTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.revenue ?? null))
       .total,
-    costTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.cost ?? null)).total,
+    costTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.costTotal ?? null)).total,
     revenueStatus: totalRev.status,
     cogsStatus: totalCogs.status,
     dataStatus: combineStatuses([totalRev.status, totalCogs.status]),

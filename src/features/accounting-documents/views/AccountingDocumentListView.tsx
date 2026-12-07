@@ -21,7 +21,6 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-  toast,
   useConfirm,
 } from "@/shared/components";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
@@ -36,14 +35,15 @@ import { ACCOUNTING_DOCUMENT_STATUSES } from "../schemas/accounting-document.sch
 import {
   deleteAccountingDocument,
   deleteAccountingDocumentCategory,
-  getAccountingDocumentFile,
 } from "../services/accounting-document.service";
+import { ApiRouters } from "@/shared/api/api-routes";
 import type {
   AccountingDocument,
   AccountingDocumentCategory,
   AccountingDocumentStatus,
 } from "../types/accounting-document.type";
-import { ACCOUNTING_STATUS_TONE, openPdfInNewTab } from "../utils/accounting-document.utils";
+import { ACCOUNTING_STATUS_TONE } from "../utils/accounting-document.utils";
+import { PdfPreviewSheet, type PdfPreviewTarget } from "../components/PdfPreviewSheet";
 
 const TABS = ["documents", "categories"] as const;
 const CURRENT_YEAR = new Date().getFullYear();
@@ -117,10 +117,13 @@ export const AccountingDocumentListView = () => {
   const activeFilterCount = (params.categoryId ? 1 : 0) + (params.status ? 1 : 0);
   const nextSortOrder = categories.reduce((max, c) => Math.max(max, c.sortOrder), 0) + 10;
 
+  const [preview, setPreview] = useState<PdfPreviewTarget | null>(null);
   const viewPdf = (doc: AccountingDocument) =>
-    openPdfInNewTab(() => getAccountingDocumentFile(doc.id)).catch(() =>
-      toast.error(t("openFailed")),
-    );
+    setPreview({
+      title: doc.title,
+      fileName: doc.fileName,
+      url: ApiRouters.ACCOUNTING_DOCUMENTS.FILE(doc.id),
+    });
 
   const removeDocument = (doc: AccountingDocument) =>
     confirmDestructive({
@@ -278,7 +281,7 @@ export const AccountingDocumentListView = () => {
                     variant="outline"
                     size="sm"
                     leftIcon={<Eye className="size-3.5" />}
-                    onClick={() => void viewPdf(doc)}
+                    onClick={() => viewPdf(doc)}
                   >
                     {t("viewPdf")}
                   </AppButton>
@@ -369,6 +372,7 @@ export const AccountingDocumentListView = () => {
         record={docDrawer.record}
         defaultYear={params.year}
       />
+      <PdfPreviewSheet target={preview} onClose={() => setPreview(null)} />
       <AccountingCategoryFormDrawer
         open={catDrawer.open}
         onOpenChange={(open) => setCatDrawer((s) => ({ ...s, open }))}

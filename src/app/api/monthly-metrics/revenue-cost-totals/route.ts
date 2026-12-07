@@ -1,7 +1,7 @@
 /**
- * BFF lưới "Tổng doanh thu – Tổng chi phí" (tab Chi phí doanh nghiệp): 12 tháng của một năm.
+ * BFF lưới "Tổng doanh thu" (tab Chi phí doanh nghiệp): 12 tháng của một năm.
  * Đọc BE GET /api/monthly-metrics?from&to, ghi PUT /api/monthly-metrics/{YYYY-MM-01}/FINANCE
- * — chỉ thay revenueTotal / costTotal, giữ nguyên các số của tab Tài chính.
+ * — chỉ thay revenueTotal, giữ nguyên các số của tab Tài chính.
  */
 import type { NextRequest } from "next/server";
 import { financeSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
 
 interface PutBody {
   year?: unknown;
-  months?: { month?: unknown; revenueTotal?: unknown; costTotal?: unknown }[];
+  months?: { month?: unknown; revenueTotal?: unknown }[];
 }
 
 export async function PUT(request: NextRequest) {
@@ -44,7 +44,6 @@ export async function PUT(request: NextRequest) {
     return {
       month,
       revenue: normalizeNullableNonNegative(row.revenueTotal, `revenueTotal-${month}`, errors),
-      cost: normalizeNullableNonNegative(row.costTotal, `costTotal-${month}`, errors),
     };
   });
   if (errors.length > 0) return validationErrorResponse(errors);
@@ -53,18 +52,18 @@ export async function PUT(request: NextRequest) {
   if (access.kind === "error") return access.response;
 
   // Ghi lần lượt từng tháng đổi; mỗi tháng giữ nguyên số thành phần / thuế / ghi chú đang lưu.
-  for (const { month, revenue, cost } of changes) {
+  for (const { month, revenue } of changes) {
     const key = monthKey(year, month);
     const stored = access.state.financeByMonth[key] ?? buildEmptyFinance(key);
     const failure = await saveSections(
       request,
       key,
-      financeSections({ ...stored, totals: { revenue, cost } }),
+      financeSections({ ...stored, totals: { revenue } }),
     );
     if (failure) return failure;
   }
 
   const fresh = await openDataEntry(request, yearRange(year));
   if (fresh.kind === "error") return fresh.response;
-  return okResponse(toRevenueCostYear(fresh.state, year), "Đã lưu tổng doanh thu – chi phí.");
+  return okResponse(toRevenueCostYear(fresh.state, year), "Đã lưu tổng doanh thu.");
 }

@@ -196,7 +196,6 @@
     "revenue": "Revenue",
     "cost": "Cost",
     "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
-    "openFailed": "Could not open the PDF, try again later.",
     "documentsEmpty": "No accounting documents for {year} yet."
   },
   "cashflowSection": {

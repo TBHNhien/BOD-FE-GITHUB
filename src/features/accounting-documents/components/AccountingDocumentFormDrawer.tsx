@@ -13,7 +13,6 @@ import {
   InputField,
   SelectField,
 } from "@/shared/components";
-import { ENV } from "@/shared/config/env";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatFileSize } from "@/shared/utils/download.utils";
 import {
@@ -35,6 +34,19 @@ import {
 import type { AccountingDocument } from "../types/accounting-document.type";
 
 const FORM_ID = "accounting-document-form";
+
+/** PDF 1 trang hợp lệ (có chữ ký `%PDF-`) để nút Điền nhanh (Local) gửi được lên BE. */
+const buildSamplePdf = (fileName: string): File =>
+  new File(
+    [
+      "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n" +
+        "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n" +
+        "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>endobj\n" +
+        "trailer<</Root 1 0 R>>\n%%EOF\n",
+    ],
+    fileName,
+    { type: "application/pdf" },
+  );
 
 interface FormBodyProps {
   record: AccountingDocument | null;
@@ -96,7 +108,8 @@ const AccountingDocumentFormBody = ({
         }}
         className="space-y-5"
       >
-        {ENV.IS_LOCAL && !isEdit && (
+        {/* Hiện ở mọi môi trường theo yêu cầu 07/12/2026 (ngoại lệ của quy tắc autofill chỉ Local). */}
+        {!isEdit && (
           <AppButton
             type="button"
             variant="outline"
@@ -109,6 +122,7 @@ const AccountingDocumentFormBody = ({
                 periodLabel: `Q4/${defaultYear}`,
                 documentDate: `${defaultYear}-12-02`,
                 status: "RECONCILING",
+                file: buildSamplePdf(`BCTC_Quy_4_${defaultYear}_Mebisoft.pdf`),
               })
             }
           >

@@ -196,7 +196,6 @@
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
-    "openFailed": "Không mở được file PDF, thử lại sau.",
     "documentsEmpty": "Chưa có hồ sơ kế toán năm {year}."
   },
   "cashflowSection": {

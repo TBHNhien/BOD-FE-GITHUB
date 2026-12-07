@@ -20,7 +20,6 @@ import {
   SectionCard,
   useConfirm,
 } from "@/shared/components";
-import { usePermissions } from "@/shared/auth/use-permissions";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
@@ -40,7 +39,7 @@ import {
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
-import { costPartsOf, findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
+import { findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
 import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
 import { TotalMismatchNotice } from "./TotalMismatchNotice";
 import { applyPreviousMonthValues } from "./copy-previous-month";
@@ -125,24 +124,9 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     return { totalRevenue, totalCogs, grossProfit, grossMargin, afterTaxRef };
   }, [watched]);
 
-  // So số đang gõ với tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp).
-  // Chưa có số Chi phí DN (thiếu quyền / đang tải) thì KHÔNG so tổng chi phí — tránh báo lệch sai.
-  const { can } = usePermissions();
-  const expenseQuery = useQuery({
-    ...dataEntryQueries.companyExpenseMonth(month),
-    enabled: can("CompanyExpense.ReadAll"),
-  });
-  const monthNumber = Number(month.slice(5, 7));
+  // So tổng doanh thu đang gõ với Tổng doanh thu nhập ở lưới tổng (tab Chi phí doanh nghiệp).
   const mismatches = [
-    findMismatch("revenue", monthNumber, record?.totals.revenue ?? null, live.totalRevenue),
-    expenseQuery.isSuccess
-      ? findMismatch(
-          "cost",
-          monthNumber,
-          record?.totals.cost ?? null,
-          costPartsOf(live.totalCogs, expenseQuery.data),
-        )
-      : null,
+    findMismatch(Number(month.slice(5, 7)), record?.totals.revenue ?? null, live.totalRevenue),
   ].filter((x): x is TotalMismatch => x !== null);
 
   const prevValues = useMemo(() => (prev ? toFinanceFormValues(prev) : null), [prev]);
@@ -215,21 +199,13 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         }}
         className="space-y-5"
       >
-        {/* Tổng toàn công ty (nhập ở lưới Chi phí DN) — hiện luôn trên tab để so với cộng nguồn. */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <KpiTile
-            label={t("finance.kpi.companyRevenueTotal")}
-            value={formatCurrencyOrDash(record?.totals.revenue ?? null)}
-            icon={<TrendingUp />}
-            iconTone="success"
-          />
-          <KpiTile
-            label={t("finance.kpi.companyCostTotal")}
-            value={formatCurrencyOrDash(record?.totals.cost ?? null)}
-            icon={<TrendingDown />}
-            iconTone="warning"
-          />
-        </div>
+        {/* Tổng doanh thu toàn công ty (nhập ở lưới Chi phí DN) — hiện luôn trên tab để so với cộng nguồn. */}
+        <KpiTile
+          label={t("finance.kpi.companyRevenueTotal")}
+          value={formatCurrencyOrDash(record?.totals.revenue ?? null)}
+          icon={<TrendingUp />}
+          iconTone="success"
+        />
 
         {/* Dải chỉ số tính live từ các ô theo nguồn */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
