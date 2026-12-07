@@ -2399,18 +2399,12 @@
         "type": "Loại: {value}",
         "pm": "PM: {value}"
       },
-      "types": {
-        "deployCustom": "Triển khai & Tùy chỉnh",
-        "platform": "Nền tảng",
-        "rollout": "Nhân rộng"
-      },
       "customer": {
         "title": "Customer 360 – {name}",
-        "strategic": "Khách hàng chiến lược",
         "segment": "Lĩnh vực",
-        "scale": "Quy mô",
         "address": "Trụ sở",
-        "representative": "Đại diện"
+        "representative": "Đại diện",
+        "none": "Dự án chưa gắn khách hàng. Gắn ở Quản lý dự án → Thông tin chung."
       },
       "relation": {
         "title": "Quan Hệ Hợp Tác Với Mebisoft",
@@ -2422,7 +2416,8 @@
       "clientPortfolio": {
         "title": "Danh Mục Dự Án Của {name}",
         "center": "Tổng giá trị",
-        "aria": "Danh mục dự án theo giá trị hợp đồng"
+        "aria": "Danh mục dự án theo giá trị hợp đồng",
+        "noData": "Chưa đủ giá trị hợp đồng để vẽ biểu đồ."
       },
       "p360": {
         "title": "Project 360 – {name}",
@@ -2436,7 +2431,9 @@
         "form": "Hình thức",
         "period": "Thời gian",
         "status": "Trạng thái",
-        "periodValue": "{start} – {end} ({days} ngày)"
+        "periodValue": "{start} – {end} ({days} ngày)",
+        "sales": "Sales phụ trách",
+        "periodNoDays": "{start} – {end}"
       },
       "team": {
         "title": "Cơ Cấu Nhân Sự Dự Án ({count} Nhân Sự)",
@@ -2449,18 +2446,12 @@
           "impl": "Triển khai (Impl)",
           "ops": "Hỗ trợ & Vận hành",
           "pmo": "Quản lý dự án (PMO)"
-        }
+        },
+        "titleNoCount": "Cơ Cấu Nhân Sự Dự Án",
+        "incomplete": "Chưa nhập đủ 6 nhóm vai trò ({known} nhân sự đã nhập). Nhập ở Quản lý dự án → Thông tin chung → Nhân lực."
       },
       "workstream": {
         "title": "Workstream / Sản Phẩm Triển Khai",
-        "names": {
-          "crm": "CRM Core",
-          "callcenter": "CallCenter",
-          "cdp": "CDP",
-          "integration": "Tích hợp",
-          "deploy": "Triển khai",
-          "handover": "Bàn giao & Hỗ trợ"
-        },
         "empty": "Dự án chưa gắn sản phẩm hay giai đoạn nào.",
         "fromPhases": "Dự án chưa gắn sản phẩm — đang hiển thị các giai đoạn của dự án.",
         "phaseTag": "Giai đoạn ·"
@@ -2476,7 +2467,8 @@
         "aria": "Doanh thu, chi phí và lợi nhuận lũy kế theo tháng",
         "revenueLegend": "Doanh thu",
         "costLegend": "Chi phí",
-        "profitLegend": "Lợi nhuận"
+        "profitLegend": "Lợi nhuận",
+        "noData": "Chưa có số tài chính lũy kế trong năm này."
       },
       "costs": {
         "title": "Cơ Cấu Chi Phí",
@@ -2489,16 +2481,19 @@
           "outsource": "Thuê ngoài",
           "operation": "Vận hành",
           "other": "Khác"
-        }
+        },
+        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí.",
+        "notReconciled": "Tổng cơ cấu ({breakdown}) chưa khớp chi phí thực tế ({phase}) hoặc khác ngày báo cáo, nên chưa vẽ biểu đồ."
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",
-        "states": {
-          "accepted": "Đã nghiệm thu",
-          "inProgress": "Đang thực hiện",
-          "pending": "Chưa thực hiện"
+        "empty": "Dự án chưa có giai đoạn nghiệm thu.",
+        "payment": {
+          "NOT_RECEIVED": "Chưa thu",
+          "PARTIAL": "Thu một phần",
+          "COLLECTED": "Đã thu đủ"
         },
-        "empty": "Dự án chưa có giai đoạn nghiệm thu."
+        "overdue": "Quá hạn thu"
       },
       "cash": {
         "title": "Dòng Tiền Dự Án",
@@ -2508,11 +2503,9 @@
         "actualOut": "Thực chi",
         "remainingIn": "Còn phải thu",
         "total": "Tổng giá trị",
-        "states": {
-          "received": "Đã nhận",
-          "upcoming": "Sắp nhận",
-          "remaining": "Còn lại"
-        }
+        "cumulativeNote": "Số lũy kế đến cuối mỗi tháng.",
+        "overCollected": "Thu vượt hợp đồng: {amount}",
+        "noData": "Chưa có số thực thu / thực chi trong năm này."
       },
       "docs": {
         "title": "Hồ Sơ Pháp Lý & Chứng Từ PDF",
@@ -2523,19 +2516,23 @@
         "confirmed": "Đã xác nhận",
         "reconciling": "Đang đối soát",
         "updatedLabel": "Cập nhật",
-        "placeholderHint": "Bản tóm tắt hồ sơ pháp lý dự án. Khi tệp scan PDF được đính kèm đầy đủ trên kho chứng từ BE, bản PDF gốc sẽ hiển thị trực tiếp tại đây.",
-        "items": {
-          "contract": "Hợp đồng kinh tế ({code})",
-          "addendum": "Phụ lục hợp đồng ({code})",
-          "sow": "Phạm vi công việc SoW ({code})",
-          "acceptance": "Biên bản nghiệm thu & Hóa đơn ({code})"
-        },
-        "types": {
-          "contract": "Hợp đồng",
-          "appendix": "Phụ lục",
-          "voucher": "Chứng từ",
-          "other": "Khác"
+        "empty": "Dự án chưa có chứng từ.",
+        "openFailed": "Không mở được file, thử lại sau.",
+        "kind": {
+          "CONTRACT": "HĐ",
+          "ADDENDUM": "PL",
+          "SOW": "SoW",
+          "ACCEPTANCE": "BBNT"
         }
+      },
+      "noData": "Chưa có dữ liệu",
+      "empty": "Chưa có dự án nào để xem. Tạo dự án ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
+      "warnings": {
+        "CONTRACT_MISSING": "Dự án chưa có thông tin hợp đồng.",
+        "CUSTOMER_MISSING": "Dự án chưa gắn khách hàng.",
+        "FINANCE_INCOMPLETE": "Thiếu doanh thu ghi nhận hoặc chi phí thực tế ở một hoặc nhiều giai đoạn.",
+        "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Tổng giá trị phân bổ các giai đoạn chưa khớp hoặc chưa đủ so với giá trị hợp đồng.",
+        "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn."
       }
     }
   },
@@ -3238,12 +3235,15 @@
       },
       "notesRequiredWarning": "Bắt buộc nhập ghi chú khi doanh thu hoặc giá vốn nguồn “Khác” lớn hơn 0.",
       "kpi": {
-        "totalRevenue": "Tổng doanh thu",
-        "totalCogs": "Tổng giá vốn",
+        "companyRevenueTotal": "Tổng doanh thu (toàn công ty)",
+        "companyCostTotal": "Tổng chi phí (toàn công ty)",
+        "totalRevenue": "Cộng doanh thu theo nguồn",
+        "totalCogs": "Cộng giá vốn theo nguồn",
         "grossProfit": "Lợi nhuận gộp",
         "grossMargin": "Biên gộp",
         "afterTaxRef": "Sau thuế (tham khảo)"
-      }
+      },
+      "cardTotal": "Tổng {value}"
     },
     "accounting": {
       "balanceSheetCard": "Bảng Cân Đối Kế Toán",
@@ -3732,19 +3732,34 @@
               "Số phát sinh từng tháng; Lợi nhuận = Doanh thu − Chi phí"
             ],
             [
-              "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm, Nghiệm Thu & Thanh Toán",
-              "Quản lý dự án → Thông tin chung, Sản Phẩm Liên Kết, tab Giai đoạn",
-              ""
+              "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
+              "Quản lý dự án → Thông tin chung (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ), tab Lịch sử tiến độ",
+              "Chưa gắn sản phẩm triển khai thì hiện các giai đoạn"
             ],
             [
-              "Chi Tiết → Hiệu Quả Tài Chính, Thực Thu & Thực Chi",
-              "Quản lý dự án → tab Giai đoạn → Ghi tài chính (doanh thu, chi phí, thực thu, thực chi lũy kế)",
-              "Biểu đồ theo tháng là số mẫu"
+              "Chi Tiết → Cơ Cấu Nhân Sự Dự Án",
+              "Quản lý dự án → Thông tin chung → Nhân lực (6 vai trò: DEV, BA, QA, Triển khai, Hỗ trợ & Vận hành, PMO)",
+              "Chỉ vẽ biểu đồ khi nhập đủ cả 6 vai trò"
             ],
             [
-              "Chi Tiết → Cơ Cấu Nhân Sự theo vai trò, Customer 360, Cơ Cấu Chi Phí, Hồ Sơ Pháp Lý",
-              "Số mẫu – chưa có nơi nhập",
-              ""
+              "Chi Tiết → Customer 360, Quan Hệ Hợp Tác Với Mebisoft, Danh Mục Dự Án Của Khách",
+              "Quản lý dự án → Thông tin chung → Khách hàng; hồ sơ khách ở Đối Tác & Khách Hàng; giá trị HĐ, doanh thu, công nợ (AR) lấy từ các dự án cùng khách trong năm đang lọc",
+              "Một dự án của khách thiếu giá trị HĐ / doanh thu / AR thì ô tổng hiện “Chưa có dữ liệu”. Không cộng gộp khác loại tiền"
+            ],
+            [
+              "Chi Tiết → Hiệu Quả Tài Chính Dự Án (PnL), Thực Thu & Thực Chi",
+              "Quản lý dự án → tab Giai đoạn → Ghi tài chính (doanh thu, chi phí, thực thu, thực chi lũy kế); Còn phải thu = giá trị HĐ − đã thu",
+              "Biểu đồ là số LŨY KẾ tới cuối mỗi tháng. Lọc Tháng = chốt số tới cuối tháng đó"
+            ],
+            [
+              "Chi Tiết → Cơ Cấu Chi Phí",
+              "Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí (6 nhóm)",
+              "Chỉ vẽ khi đủ 6 nhóm, tổng khớp chi phí thực tế lũy kế và cùng ngày báo cáo"
+            ],
+            [
+              "Chi Tiết → Hồ Sơ Pháp Lý & Chứng Từ PDF",
+              "Quản lý dự án → tab Hồ sơ & Tài liệu (Hợp đồng, Phụ lục, SoW, Nghiệm thu) kèm file",
+              "Bấm “Xem PDF” mở file gốc"
             ]
           ]
         }

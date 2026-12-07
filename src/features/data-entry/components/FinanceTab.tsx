@@ -24,7 +24,7 @@ import {
 } from "@/shared/components";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_FINANCE_FORM,
@@ -56,8 +56,9 @@ interface FinanceTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
+/** Số đầy đủ (vd 2.750.000.000 ₫) — không rút tỷ/triệu để copy khớp lưới tổng. */
 const formatCurrencyOrDash = (value: number | null): string =>
-  value === null ? "—" : formatVndCurrency(value);
+  value === null ? "—" : `${formatNumber(value)} ₫`;
 
 export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTabProps) => {
   const t = useTranslations("dataEntry");
@@ -243,7 +244,23 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         }}
         className="space-y-5"
       >
-        {/* Dải chỉ số tính live */}
+        {/* Tổng toàn công ty (nhập ở lưới Chi phí DN) — hiện luôn trên tab để so với cộng nguồn. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <KpiTile
+            label={t("finance.kpi.companyRevenueTotal")}
+            value={formatCurrencyOrDash(record?.totals.revenue ?? null)}
+            icon={<TrendingUp />}
+            iconTone="success"
+          />
+          <KpiTile
+            label={t("finance.kpi.companyCostTotal")}
+            value={formatCurrencyOrDash(record?.totals.cost ?? null)}
+            icon={<TrendingDown />}
+            iconTone="warning"
+          />
+        </div>
+
+        {/* Dải chỉ số tính live từ các ô theo nguồn */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <KpiTile
             label={t("finance.kpi.totalRevenue")}
@@ -285,12 +302,17 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
             titleIcon={TrendingUp}
             title={t("finance.revenueCard")}
             headerRight={
-              canWrite && (
-                <ClearCardButton
-                  title={t("finance.revenueCard")}
-                  onClear={() => clearFields(["revProject", "revSaas", "revService", "revOther"])}
-                />
-              )
+              <div className="flex items-center gap-3">
+                <span className="text-foreground text-sm font-semibold tabular-nums">
+                  {t("finance.cardTotal", { value: formatCurrencyOrDash(live.totalRevenue) })}
+                </span>
+                {canWrite && (
+                  <ClearCardButton
+                    title={t("finance.revenueCard")}
+                    onClear={() => clearFields(["revProject", "revSaas", "revService", "revOther"])}
+                  />
+                )}
+              </div>
             }
           >
             <div className="@container">
@@ -323,14 +345,19 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
             titleIcon={ReceiptText}
             title={t("finance.cogsCard")}
             headerRight={
-              canWrite && (
-                <ClearCardButton
-                  title={t("finance.cogsCard")}
-                  onClear={() =>
-                    clearFields(["cogsProject", "cogsSaas", "cogsService", "cogsOther"])
-                  }
-                />
-              )
+              <div className="flex items-center gap-3">
+                <span className="text-foreground text-sm font-semibold tabular-nums">
+                  {t("finance.cardTotal", { value: formatCurrencyOrDash(live.totalCogs) })}
+                </span>
+                {canWrite && (
+                  <ClearCardButton
+                    title={t("finance.cogsCard")}
+                    onClear={() =>
+                      clearFields(["cogsProject", "cogsSaas", "cogsService", "cogsOther"])
+                    }
+                  />
+                )}
+              </div>
             }
           >
             <div className="@container">

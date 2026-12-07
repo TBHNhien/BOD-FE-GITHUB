@@ -1,4 +1,4 @@
-import { formatBillionVnd, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import { sumNullable } from "./data-entry.utils";
 
 export type TotalKind = "revenue" | "cost";
@@ -30,6 +30,5 @@ export const findMismatch = (
 export const costPartsOf = (cogsParts: number | null, companyExpense: number | null) =>
   sumNullable([cogsParts, companyExpense]);
 
-/** ≥ 0,1 tỷ hiện theo tỷ ("5 tỷ"), nhỏ hơn hiện đủ số đồng để không ra "0 tỷ". */
-export const formatMismatchAmount = (vnd: number): string =>
-  Math.abs(vnd) >= 1e8 ? formatBillionVnd(vnd / 1e9) : formatVndCurrency(vnd);
+/** Luôn hiện đủ đồng (vd 2.750.000.000 ₫) để copy khớp lưới tổng — không rút tỷ/triệu. */
+export const formatMismatchAmount = (vnd: number): string => `${formatNumber(vnd)} ₫`;

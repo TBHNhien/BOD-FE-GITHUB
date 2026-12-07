@@ -31,7 +31,6 @@ export const ApiRouters = {
   },
   PROJECT_BASE: {
     PORTFOLIO: "/api/mock/project-base/portfolio",
-    DETAIL: (id: string) => `/api/mock/project-base/${id}`,
   },
   PROJECTS: {
     ROOT: "/api/projects",

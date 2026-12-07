@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  AlertTriangle,
   Boxes,
   Building2,
   CalendarDays,
@@ -19,7 +20,6 @@ import {
   MapPin,
   Phone,
   Receipt,
-  Star,
   Target,
   UserRound,
   Users,
@@ -28,50 +28,83 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
+  downloadDocumentFile,
+  type ProjectCostCategory,
+  type ProjectOverview,
+  type ProjectResourceRole,
+} from "@/features/projects";
+import {
   AppButton,
   ComboChart,
-  DetailSheet,
   ProgressBar,
   SectionCard,
   StatusBadge,
-  TruncatedText,
+  toast,
   type StatusTone,
 } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
+import { formatDisplayDate } from "@/shared/utils/date.utils";
 import { formatBillionVnd, formatDecimal, formatNumber } from "@/shared/utils/format.utils";
-import type { PbMilestoneState, PbProjectDetail, PbStatus } from "../types/project-base.type";
 import { LegendDonutCard } from "./LegendDonutCard";
 
 const BILLION = 1_000_000_000;
-const vnd = (value: number) => formatNumber(Math.round(value));
-const bn = (value: number, unit: string) => `${formatDecimal(value / BILLION)} ${unit}`;
-const pct = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
+type Money = number | string | null | undefined;
 
-export interface ProjectResolvedFlags {
-  isRealProject: boolean;
-  hasRealFinance: boolean;
-  hasRealPhases: boolean;
-}
+/** Số BE → number; để trống = null (KHÔNG quy về 0). */
+const num = (value: Money): number | null => {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+};
 
-export interface ProjectWorkstreamDisplayItem {
-  key: string;
-  name: string;
-  scope: string;
-  /** Nguồn BE: sản phẩm gắn dự án hay giai đoạn dự án (khi chưa gắn sản phẩm). */
-  kind?: "product" | "phase";
-}
+/** VND hiện theo tỷ như các màn khác; tiền tệ khác hiện đủ số kèm mã. */
+const money = (value: Money, currency: string, empty: string): string => {
+  const n = num(value);
+  if (n === null) return empty;
+  return currency === "VND" ? formatBillionVnd(n / BILLION) : `${formatNumber(n)} ${currency}`;
+};
 
-export interface ProjectPdfDocItem {
-  id: string;
-  title: string;
-  fileName: string;
-  codeBadge: string;
-  updatedAt: string;
-  countLabel: string;
-  statusTone: StatusTone;
-  statusLabel: string;
-  summaryRows: { label: string; value: string }[];
-}
+const ratio = (part: Money, total: Money): number | null => {
+  const p = num(part);
+  const t = num(total);
+  return p !== null && t !== null && t > 0 ? Math.round((p / t) * 100) : null;
+};
+
+const initials = (name: string): string => {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return (words[0] ?? "KH").slice(0, 3).toUpperCase();
+  return words
+    .slice(0, 3)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+};
+
+const ROLE_KEY: Record<ProjectResourceRole, "dev" | "ba" | "qa" | "impl" | "ops" | "pmo"> = {
+  DEV: "dev",
+  BA: "ba",
+  QA: "qa",
+  IMPLEMENTATION: "impl",
+  SUPPORT_OPS: "ops",
+  PMO: "pmo",
+};
+
+const COST_KEY: Record<
+  ProjectCostCategory,
+  "staff" | "infra" | "device" | "outsource" | "operation" | "other"
+> = {
+  PERSONNEL: "staff",
+  INFRA_CLOUD: "infra",
+  EQUIPMENT_IOT: "device",
+  OUTSOURCE: "outsource",
+  OPERATIONS: "operation",
+  OTHER: "other",
+};
+
+/** Số tháng của năm đã có số (tháng tương lai BE trả null) — biểu đồ chỉ vẽ tới tháng chốt. */
+const shownMonths = (overview: ProjectOverview) => {
+  const [asOfYear, asOfMonth] = overview.asOfDate.split("-").map(Number);
+  return overview.monthlyFinance.filter((m) => m.year < asOfYear || m.month <= asOfMonth);
+};
 
 const Mini = ({ icon: Icon, value, label }: { icon: LucideIcon; value: string; label: string }) => (
   <div className="bg-muted/50 flex items-center gap-2.5 rounded-xl px-3 py-2.5">
@@ -92,52 +125,108 @@ const Center = ({ value, label }: { value: string; label: string }) => (
   </>
 );
 
-export const STATUS_TONE: Record<PbStatus, StatusTone> = {
-  inProgress: "success",
-  completed: "info",
-  delayed: "danger",
+const EmptyNote = ({ text }: { text: string }) => (
+  <p className="text-muted-foreground py-6 text-center text-sm leading-relaxed">{text}</p>
+);
+
+const projectTone = (overview: ProjectOverview): StatusTone => {
+  const { status, scheduleStatus } = overview.project;
+  if (status === "ACCEPTED") return "info";
+  if (status === "CANCELLED" || status === "ON_HOLD") return "neutral";
+  if (scheduleStatus === "DELAYED") return "danger";
+  return "success";
+};
+
+/** Cảnh báo dữ liệu từ BE — chỉ thông tin, không chặn xem trang. */
+export const ProjectWarnings = ({ overview }: { overview: ProjectOverview }) => {
+  const t = useTranslations("projectBase.detail.warnings");
+  if (overview.warnings.length === 0) return null;
+  return (
+    <ul
+      role="status"
+      className="border-warning/50 bg-warning-soft/40 space-y-1 rounded-xl border px-3 py-2.5"
+    >
+      {overview.warnings.map((code) => (
+        <li key={code} className="text-foreground flex items-start gap-1.5 text-xs">
+          <AlertTriangle aria-hidden className="text-warning mt-0.5 size-3.5 shrink-0" />
+          {t.has(code) ? t(code) : code}
+        </li>
+      ))}
+    </ul>
+  );
 };
 
 /**
- * Section 1 — Project 360°:
- * Hồ sơ toàn diện dự án + Cơ cấu nhân sự + Phạm vi hạng mục / sản phẩm triển khai.
+ * Section 1 — Project 360°: hồ sơ dự án (`project`, `contract`, `salesAccounts`),
+ * cơ cấu nhân sự 6 vai trò (`resourceBreakdown`), sản phẩm triển khai (`products`, rỗng thì `phases`).
  */
-export const Project360Section = ({
-  detail,
-  workstreams,
-  isRealProject,
-}: {
-  detail: PbProjectDetail;
-  workstreams: readonly ProjectWorkstreamDisplayItem[];
-  isRealProject: boolean;
-}) => {
+export const Project360Section = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
-  const tStatus = useTranslations("projectBase.status");
-  const totalPeople = detail.team.reduce((sum, r) => sum + r.count, 0);
+  const tStatus = useTranslations("projects.status");
+  const tArch = useTranslations("projects.architecture");
+  const { project, contract, resourceBreakdown: team } = overview;
+  const noData = t("noData");
+
+  const start = project.actualStartDate ?? project.startDate;
+  const end = project.actualEndDate ?? project.plannedEndDate;
+  const days =
+    start && end
+      ? Math.max(1, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86_400_000))
+      : null;
+  const progress = num(project.progressPercent);
+  const sales = overview.salesAccounts.map((s) => s.name).filter(Boolean);
+  // Mã hình thức chưa có nhãn (VD IMPLEMENTATION_CUSTOM) thì hiện nguyên mã.
+  const arch = project.architectureType as Parameters<typeof tArch>[0] | null;
+  let archLabel = "—";
+  if (arch) archLabel = tArch.has(arch) ? tArch(arch) : arch;
 
   const fields: { icon: LucideIcon; label: string; value: string }[] = [
-    { icon: FileText, label: t("p360.code"), value: detail.code },
-    { icon: Folder, label: t("p360.name"), value: detail.name },
-    { icon: Building2, label: t("p360.client"), value: detail.client },
-    { icon: UserRound, label: t("p360.pm"), value: detail.pm },
-    { icon: Target, label: t("p360.goal"), value: detail.goal },
-    { icon: Coins, label: t("p360.value"), value: `${vnd(detail.contractValue)} VND` },
-    { icon: Layers, label: t("p360.form"), value: t(`types.${detail.type}`) },
+    { icon: FileText, label: t("p360.code"), value: project.code },
+    { icon: Folder, label: t("p360.name"), value: project.name },
+    { icon: Building2, label: t("p360.client"), value: overview.customer?.name ?? "—" },
+    { icon: UserRound, label: t("p360.pm"), value: project.managerName ?? "—" },
+    { icon: Users, label: t("p360.sales"), value: sales.length > 0 ? sales.join(", ") : "—" },
+    { icon: Target, label: t("p360.goal"), value: project.objective || project.description || "—" },
+    {
+      icon: Coins,
+      label: t("p360.value"),
+      value: contract ? money(contract.contractValue, contract.currency, noData) : noData,
+    },
+    { icon: Layers, label: t("p360.form"), value: archLabel },
     {
       icon: CalendarDays,
       label: t("p360.period"),
-      value: t("p360.periodValue", { start: detail.start, end: detail.end, days: detail.days }),
+      value:
+        days === null
+          ? t("p360.periodNoDays", { start: formatDisplayDate(start), end: formatDisplayDate(end) })
+          : t("p360.periodValue", {
+              start: formatDisplayDate(start),
+              end: formatDisplayDate(end),
+              days,
+            }),
     },
   ];
 
+  const products = overview.products.map((p) => ({
+    key: `prod-${p.productId}`,
+    name: p.name,
+    scope: [p.code, p.description].filter(Boolean).join(" · "),
+    kind: "product" as const,
+  }));
+  const phases = overview.phases.map(({ phase }) => ({
+    key: `phase-${phase.id}`,
+    name: phase.name,
+    scope:
+      num(phase.progressPercent) === null
+        ? phase.code
+        : `${phase.code} · ${formatDecimal(num(phase.progressPercent) ?? 0)}%`,
+    kind: "phase" as const,
+  }));
+  const workstreams = products.length > 0 ? products : phases;
+
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-      <SectionCard
-        mock={!isRealProject}
-        className="xl:col-span-5"
-        title={t("p360.cardTitle")}
-        titleIcon={Folder}
-      >
+      <SectionCard className="xl:col-span-5" title={t("p360.cardTitle")} titleIcon={Folder}>
         <dl className="divide-border divide-y text-sm">
           {fields.map((f) => (
             <div
@@ -159,55 +248,61 @@ export const Project360Section = ({
               {t("p360.status")}
             </dt>
             <dd className="min-w-0 flex-1 space-y-1.5">
-              <StatusBadge tone={STATUS_TONE[detail.status]} dot>
-                {tStatus(detail.status)} ({detail.progress}%)
+              <StatusBadge tone={projectTone(overview)} dot>
+                {tStatus(project.status)}
+                {progress !== null && ` (${formatDecimal(progress)}%)`}
               </StatusBadge>
-              <ProgressBar value={detail.progress} ariaLabel={t("p360.status")} />
+              {progress !== null && <ProgressBar value={progress} ariaLabel={t("p360.status")} />}
             </dd>
           </div>
         </dl>
       </SectionCard>
 
       <div className="space-y-5 xl:col-span-7">
-        {/* shortcut: BE chỉ lưu tổng headcount dự án, chưa tách cơ cấu vai trò DEV/BA/QA — tỷ lệ vai trò đang suy ra từ mẫu chuẩn. */}
-        <LegendDonutCard
-          mock
-          title={t("team.title", { count: totalPeople })}
-          titleIcon={Users}
-          ariaLabel={t("team.aria")}
-          rows={detail.team.map((r) => ({
-            label: t(`team.roles.${r.code}`),
-            value: r.count,
-            text: `${r.count} (${pct(r.count, totalPeople)}%)`,
-          }))}
-          center={<Center value={String(totalPeople)} label={t("team.center")} />}
-        />
+        {team.isComplete && (team.total ?? 0) > 0 ? (
+          <LegendDonutCard
+            title={t("team.title", { count: team.total ?? 0 })}
+            titleIcon={Users}
+            ariaLabel={t("team.aria")}
+            rows={team.items.map((r) => ({
+              label: t(`team.roles.${ROLE_KEY[r.role]}`),
+              value: r.count ?? 0,
+              text: `${r.count ?? 0} (${formatDecimal(num(r.percentage) ?? 0)}%)`,
+            }))}
+            center={<Center value={String(team.total)} label={t("team.center")} />}
+          />
+        ) : (
+          <SectionCard title={t("team.titleNoCount")} titleIcon={Users}>
+            <EmptyNote text={t("team.incomplete", { known: team.knownTotal })} />
+          </SectionCard>
+        )}
 
-        <SectionCard mock={!isRealProject} title={t("workstream.title")} titleIcon={Boxes}>
+        <SectionCard title={t("workstream.title")} titleIcon={Boxes}>
           <div className="@container">
             {workstreams[0]?.kind === "phase" && (
               <p className="text-muted-foreground mb-3 text-xs">{t("workstream.fromPhases")}</p>
             )}
-            <ul className="grid grid-cols-1 gap-3 @min-[22rem]:grid-cols-2 @min-[36rem]:grid-cols-3">
-              {workstreams.length === 0 && (
-                <li className="text-muted-foreground col-span-full py-4 text-center text-sm">
-                  {t("workstream.empty")}
-                </li>
-              )}
-              {workstreams.map((w) => (
-                <li key={w.key} className="bg-muted/50 rounded-xl px-3 py-2.5">
-                  <p className="text-foreground text-sm font-semibold">
-                    {w.kind === "phase" && (
-                      <span className="text-muted-foreground mr-1.5 text-xs font-medium">
-                        {t("workstream.phaseTag")}
-                      </span>
+            {workstreams.length === 0 ? (
+              <EmptyNote text={t("workstream.empty")} />
+            ) : (
+              <ul className="grid grid-cols-1 gap-3 @min-[22rem]:grid-cols-2 @min-[36rem]:grid-cols-3">
+                {workstreams.map((w) => (
+                  <li key={w.key} className="bg-muted/50 rounded-xl px-3 py-2.5">
+                    <p className="text-foreground text-sm font-semibold">
+                      {w.kind === "phase" && (
+                        <span className="text-muted-foreground mr-1.5 text-xs font-medium">
+                          {t("workstream.phaseTag")}
+                        </span>
+                      )}
+                      {w.name}
+                    </p>
+                    {Boolean(w.scope) && (
+                      <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{w.scope}</p>
                     )}
-                    {w.name}
-                  </p>
-                  <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{w.scope}</p>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </SectionCard>
       </div>
@@ -216,49 +311,61 @@ export const Project360Section = ({
 };
 
 /**
- * Section 2 — Customer 360°:
- * Hồ sơ khách hàng sở hữu dự án + Quan hệ hợp tác + Cơ cấu hợp phần triển khai cho KH đó.
+ * Section 2 — Customer 360°: hồ sơ khách hàng (`customer`), quan hệ hợp tác & danh mục dự án
+ * của khách (`customerPortfolio`, cùng loại tiền với dự án đang xem — không cộng khác tiền tệ).
  */
-export const CustomerSection = ({ detail }: { detail: PbProjectDetail }) => {
+export const CustomerSection = ({
+  overview,
+  industryName,
+}: {
+  overview: ProjectOverview;
+  industryName: string | null;
+}) => {
   const t = useTranslations("projectBase.detail");
-  const c = detail.customer;
-  const tRoot = useTranslations("projectBase");
-  const unit = tRoot("unit");
+  const c = overview.customer;
+  const noData = t("noData");
+
+  if (!c) {
+    return (
+      <SectionCard title={t("customer.title", { name: "—" })} titleIcon={Building2}>
+        <EmptyNote text={t("customer.none")} />
+      </SectionCard>
+    );
+  }
+
+  const portfolio = overview.customerPortfolio;
+  const currency = overview.finance.currency;
+  const group =
+    portfolio.byCurrency.find((g) => g.currency === currency) ?? portfolio.byCurrency[0] ?? null;
+  const groupCurrency = group?.currency ?? currency;
+  const total = num(group?.contractValue);
+  const slices = portfolio.items.filter(
+    (p) => p.currency === groupCurrency && (num(p.contractValue) ?? 0) > 0,
+  );
 
   const rows: { icon: LucideIcon; label: string; value: string }[] = [
-    { icon: Layers, label: t("customer.segment"), value: c.segment },
-    { icon: Users, label: t("customer.scale"), value: c.scale },
-    { icon: MapPin, label: t("customer.address"), value: c.address },
-    { icon: UserRound, label: t("customer.representative"), value: c.representative },
-    { icon: Phone, label: "", value: c.phone },
-    { icon: Mail, label: "", value: c.email },
+    { icon: Layers, label: t("customer.segment"), value: industryName ?? "—" },
+    { icon: MapPin, label: t("customer.address"), value: c.address ?? "—" },
+    { icon: UserRound, label: t("customer.representative"), value: c.contactName ?? "—" },
+    { icon: Phone, label: "", value: c.phone ?? "—" },
+    { icon: Mail, label: "", value: c.email ?? "—" },
   ];
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-12">
-      {/* shortcut: BE ProjectDetail mới trả id/code/name của khách hàng, chưa trả quy mô & danh mục hợp phần KH — bổ sung mẫu có data-mock. */}
       <SectionCard
-        mock
         className="lg:col-span-2 xl:col-span-4 2xl:col-span-5"
-        title={t("customer.title", { name: detail.client })}
+        title={t("customer.title", { name: c.name })}
         titleIcon={Building2}
       >
         <div className="@container">
           <div className="flex flex-col gap-4 @min-[24rem]:flex-row">
-            <div className="flex shrink-0 flex-row items-center gap-3 @min-[24rem]:w-28 @min-[24rem]:flex-col @min-[24rem]:items-center @min-[24rem]:gap-2">
-              <span className="border-border bg-muted/60 text-foreground flex size-16 items-center justify-center rounded-2xl border text-xl font-extrabold @min-[24rem]:size-20 @min-[24rem]:text-2xl">
-                {c.short}
-              </span>
-              {c.strategic && (
-                <StatusBadge tone="warning">
-                  <Star aria-hidden className="size-3" />
-                  {t("customer.strategic")}
-                </StatusBadge>
-              )}
-            </div>
+            <span className="border-border bg-muted/60 text-foreground flex size-16 shrink-0 items-center justify-center rounded-2xl border text-xl font-extrabold @min-[24rem]:size-20 @min-[24rem]:text-2xl">
+              {initials(c.name)}
+            </span>
             <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
-              {rows.map((row) => (
-                <li key={`${row.label}-${row.value}`} className="flex items-start gap-2">
+              {rows.map((row, i) => (
+                <li key={`${row.label}-${i}`} className="flex items-start gap-2">
                   <row.icon aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
                   <span className="text-foreground min-w-0 leading-snug wrap-anywhere">
                     {Boolean(row.label) && (
@@ -274,78 +381,106 @@ export const CustomerSection = ({ detail }: { detail: PbProjectDetail }) => {
       </SectionCard>
 
       <SectionCard
-        mock
         className="lg:col-span-1 xl:col-span-4 2xl:col-span-3"
         title={t("relation.title")}
         titleIcon={Layers}
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <Mini icon={Boxes} value={String(c.projectCount)} label={t("relation.projects")} />
-          <Mini icon={Coins} value={bn(c.totalValue, unit)} label={t("relation.totalValue")} />
+          <Mini
+            icon={Boxes}
+            value={String(group?.projectCount ?? portfolio.projectCount)}
+            label={t("relation.projects")}
+          />
+          <Mini
+            icon={Coins}
+            value={money(group?.contractValue, groupCurrency, noData)}
+            label={t("relation.totalValue")}
+          />
           <Mini
             icon={ChartColumnIncreasing}
-            value={bn(c.recognizedRevenue, unit)}
+            value={money(group?.revenue, groupCurrency, noData)}
             label={t("relation.recognizedRevenue")}
           />
-          <Mini icon={Wallet} value={bn(c.receivable, unit)} label={t("relation.receivable")} />
+          <Mini
+            icon={Wallet}
+            value={money(group?.accountsReceivable, groupCurrency, noData)}
+            label={t("relation.receivable")}
+          />
         </div>
       </SectionCard>
 
-      <LegendDonutCard
-        mock
-        className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
-        title={t("clientPortfolio.title", { name: detail.client })}
-        titleIcon={ChartPie}
-        ariaLabel={t("clientPortfolio.aria")}
-        rows={c.projects.map((p) => ({
-          label: p.name,
-          value: p.value,
-          text: `${bn(p.value, unit)} (${pct(p.value, c.totalValue)}%)`,
-        }))}
-        center={<Center value={bn(c.totalValue, unit)} label={t("clientPortfolio.center")} />}
-      />
+      {total !== null && total > 0 && slices.length > 0 ? (
+        <LegendDonutCard
+          className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
+          title={t("clientPortfolio.title", { name: c.name })}
+          titleIcon={ChartPie}
+          ariaLabel={t("clientPortfolio.aria")}
+          rows={slices.map((p) => ({
+            label: p.name,
+            value: num(p.contractValue) ?? 0,
+            text: `${money(p.contractValue, groupCurrency, noData)} (${ratio(p.contractValue, total) ?? 0}%)`,
+          }))}
+          center={
+            <Center
+              value={money(total, groupCurrency, noData)}
+              label={t("clientPortfolio.center")}
+            />
+          }
+        />
+      ) : (
+        <SectionCard
+          className="lg:col-span-1 xl:col-span-4 2xl:col-span-4"
+          title={t("clientPortfolio.title", { name: c.name })}
+          titleIcon={ChartPie}
+        >
+          <EmptyNote text={t("clientPortfolio.noData")} />
+        </SectionCard>
+      )}
     </div>
   );
 };
 
 /**
- * Section 3 — P&L:
- * Kết quả Lãi/Lỗ cấp dự án + Biểu đồ Doanh thu – Chi phí – Lợi nhuận + Cơ cấu chi phí.
+ * Section 3 — P&L: 5 chỉ số (`finance`), biểu đồ lũy kế theo tháng (`monthlyFinance`),
+ * cơ cấu chi phí 6 nhóm (`costBreakdown`, chỉ vẽ khi BE cho `canRenderDonut`).
  */
-export const ProjectFinanceSection = ({ detail }: { detail: PbProjectDetail }) => {
+export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
-  const { pnl } = detail;
-  const totalCost = detail.costs.reduce((sum, c) => sum + c.amount, 0);
+  const { finance, costBreakdown: cb } = overview;
+  const noData = t("noData");
+  const cur = finance.currency;
+
+  const withShare = (value: Money) => {
+    const share = ratio(value, finance.contractRevenue);
+    const text = money(value, cur, noData);
+    return share === null || num(value) === null ? text : `${text} (${share}%)`;
+  };
+  const margin = num(finance.profitMarginPercent);
 
   const rows: { icon: LucideIcon; label: string; value: string; strong?: boolean }[] = [
-    {
-      icon: Layers,
-      label: t("pnl.contract"),
-      value: formatBillionVnd(detail.contractValue / BILLION),
-    },
+    { icon: Layers, label: t("pnl.contract"), value: money(finance.contractRevenue, cur, noData) },
     {
       icon: ChartColumnIncreasing,
       label: t("pnl.revenue"),
-      value: `${formatBillionVnd(pnl.revenue / BILLION)} (${pct(pnl.revenue, detail.contractValue)}%)`,
+      value: withShare(finance.recognizedRevenueCumulative),
     },
+    { icon: Coins, label: t("pnl.cost"), value: withShare(finance.actualCostCumulative) },
+    { icon: Target, label: t("pnl.grossProfit"), value: money(finance.actualPnL, cur, noData) },
     {
-      icon: Coins,
-      label: t("pnl.cost"),
-      value: `${formatBillionVnd(pnl.cost / BILLION)} (${pct(pnl.cost, detail.contractValue)}%)`,
+      icon: Receipt,
+      label: t("pnl.margin"),
+      value: margin === null ? noData : `${formatDecimal(margin)}%`,
+      strong: true,
     },
-    {
-      icon: Target,
-      label: t("pnl.grossProfit"),
-      value: formatBillionVnd(pnl.grossProfit / BILLION),
-    },
-    { icon: Receipt, label: t("pnl.margin"), value: `${formatDecimal(pnl.margin)}%`, strong: true },
   ];
+
+  const months = shownMonths(overview);
+  const toBn = (v: Money) => Math.round(((num(v) ?? 0) / BILLION) * 100) / 100;
+  const hasSeries = months.some((m) => num(m.revenue) !== null || num(m.cost) !== null);
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* shortcut: chuỗi P&L theo tháng vẫn suy ra từ mẫu (BE chưa trả theo tháng) → thẻ luôn tính là mock. */}
       <SectionCard
-        mock
         className="lg:col-span-7"
         title={t("pnl.title")}
         titleIcon={ChartColumnIncreasing}
@@ -365,7 +500,7 @@ export const ProjectFinanceSection = ({ detail }: { detail: PbProjectDetail }) =
                   <dd
                     className={cn(
                       "text-foreground shrink-0 text-sm font-bold tabular-nums",
-                      r.strong && "text-success text-base",
+                      r.strong && margin !== null && "text-success text-base",
                     )}
                   >
                     {r.value}
@@ -377,301 +512,373 @@ export const ProjectFinanceSection = ({ detail }: { detail: PbProjectDetail }) =
               <p className="text-foreground mb-1 text-center text-xs font-semibold">
                 {t("pnl.chartTitle")}
               </p>
-              <ComboChart
-                xAxis="month"
-                yAxis="billionVnd"
-                ariaLabel={t("pnl.aria")}
-                labels={pnl.labels}
-                height={210}
-                bars={[
-                  {
-                    label: t("pnl.revenueLegend"),
-                    color: "var(--chart-1)",
-                    values: pnl.revenueSeries,
-                  },
-                  { label: t("pnl.costLegend"), color: "var(--chart-2)", values: pnl.costSeries },
-                ]}
-                lines={[
-                  {
-                    label: t("pnl.profitLegend"),
-                    color: "var(--chart-4)",
-                    values: pnl.profitSeries,
-                  },
-                ]}
-              />
-              <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
-                {(
-                  [
-                    ["revenueLegend", "var(--chart-1)"],
-                    ["costLegend", "var(--chart-2)"],
-                    ["profitLegend", "var(--chart-4)"],
-                  ] as const
-                ).map(([key, color]) => (
-                  <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
-                    <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
-                    {t(`pnl.${key}`)}
-                  </span>
-                ))}
-              </div>
+              {hasSeries ? (
+                <>
+                  <ComboChart
+                    xAxis="month"
+                    yAxis="billionVnd"
+                    ariaLabel={t("pnl.aria")}
+                    labels={months.map((m) => `T${m.month}`)}
+                    height={210}
+                    bars={[
+                      {
+                        label: t("pnl.revenueLegend"),
+                        color: "var(--chart-1)",
+                        values: months.map((m) => toBn(m.revenue)),
+                      },
+                      {
+                        label: t("pnl.costLegend"),
+                        color: "var(--chart-2)",
+                        values: months.map((m) => toBn(m.cost)),
+                      },
+                    ]}
+                    lines={[
+                      {
+                        label: t("pnl.profitLegend"),
+                        color: "var(--chart-4)",
+                        values: months.map((m) => toBn(m.profit)),
+                      },
+                    ]}
+                  />
+                  <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-4 overflow-x-auto text-xs whitespace-nowrap">
+                    {(
+                      [
+                        ["revenueLegend", "var(--chart-1)"],
+                        ["costLegend", "var(--chart-2)"],
+                        ["profitLegend", "var(--chart-4)"],
+                      ] as const
+                    ).map(([key, color]) => (
+                      <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
+                        <span className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />
+                        {t(`pnl.${key}`)}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <EmptyNote text={t("pnl.noData")} />
+              )}
             </div>
           </div>
         </div>
       </SectionCard>
 
-      {/* shortcut: BE chưa tách chi phí cấp dự án theo 6 nhóm (Nhân sự/Cloud/IoT/Thuê ngoài...) — hiển thị cơ cấu mẫu kèm data-mock. */}
-      <LegendDonutCard
-        mock
-        className="lg:col-span-5"
-        title={`${t("costs.title")} (${formatBillionVnd(totalCost / BILLION)})`}
-        titleIcon={ChartPie}
-        ariaLabel={t("costs.aria")}
-        rows={detail.costs.map((c) => ({
-          label: t(`costs.groups.${c.code}`),
-          value: c.amount,
-          text: `${pct(c.amount, totalCost)}%`,
-        }))}
-        center={<Center value={formatBillionVnd(totalCost / BILLION)} label={t("costs.center")} />}
-      />
+      {cb.canRenderDonut ? (
+        <LegendDonutCard
+          className="lg:col-span-5"
+          title={`${t("costs.title")} (${money(cb.totalBreakdown, cb.currency, noData)})`}
+          titleIcon={ChartPie}
+          ariaLabel={t("costs.aria")}
+          rows={cb.items.map((c) => ({
+            label: t(`costs.groups.${COST_KEY[c.category]}`),
+            value: num(c.amount) ?? 0,
+            text: `${formatDecimal(num(c.percentage) ?? 0)}%`,
+          }))}
+          center={
+            <Center
+              value={money(cb.totalBreakdown, cb.currency, noData)}
+              label={t("costs.center")}
+            />
+          }
+        />
+      ) : (
+        <SectionCard className="lg:col-span-5" title={t("costs.title")} titleIcon={ChartPie}>
+          <EmptyNote
+            text={
+              cb.isComplete
+                ? t("costs.notReconciled", {
+                    breakdown: money(cb.totalBreakdown, cb.currency, noData),
+                    phase: money(cb.phaseTotalCost, cb.currency, noData),
+                  })
+                : t("costs.incomplete")
+            }
+          />
+        </SectionCard>
+      )}
     </div>
   );
 };
 
-const MILESTONE_STYLE: Record<PbMilestoneState, { tone: StatusTone; dot: string; line: string }> = {
-  accepted: { tone: "success", dot: "bg-success text-white", line: "bg-success" },
-  inProgress: { tone: "warning", dot: "bg-warning text-white", line: "bg-border" },
-  pending: { tone: "neutral", dot: "bg-card border-border border-2", line: "bg-border" },
+const PHASE_STYLE: Record<"accepted" | "inProgress" | "pending", { dot: string; line: string }> = {
+  accepted: { dot: "bg-success text-white", line: "bg-success" },
+  inProgress: { dot: "bg-warning text-white", line: "bg-border" },
+  pending: { dot: "bg-card border-border border-2", line: "bg-border" },
+};
+
+const PHASE_TONE: Record<ProjectOverview["phases"][number]["phase"]["status"], StatusTone> = {
+  PLANNED: "neutral",
+  IN_PROGRESS: "warning",
+  PENDING_ACCEPTANCE: "warning",
+  ACCEPTED: "success",
+  ON_HOLD: "neutral",
+  CANCELLED: "danger",
+};
+
+const phaseState = (status: string) => {
+  if (status === "ACCEPTED") return "accepted" as const;
+  if (status === "IN_PROGRESS" || status === "PENDING_ACCEPTANCE") return "inProgress" as const;
+  return "pending" as const;
+};
+
+/** Mở PDF ở tab mới — mở tab trước khi tải để trình duyệt không chặn popup. */
+const openPdf = async (projectId: number, fileId: number) => {
+  const tab = window.open("", "_blank");
+  try {
+    const blob = await downloadDocumentFile(projectId, fileId);
+    const url = URL.createObjectURL(new Blob([blob], { type: blob.type || "application/pdf" }));
+    if (tab) tab.location.href = url;
+    else window.location.assign(url);
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (error) {
+    tab?.close();
+    throw error;
+  }
 };
 
 /**
- * Section 4 — Dòng tiền:
- * Thực thu & Thực chi dự án + Hồ sơ pháp lý PDF (HĐ, PL, SoW, BBNT/Hóa đơn) + Tiến độ các đợt nghiệm thu.
+ * Section 4 — Dòng tiền: thực thu / thực chi lũy kế (`finance`, `monthlyFinance[].finance`),
+ * còn phải thu (`cashCollection`), chứng từ PDF (`documents`), nghiệm thu & thanh toán (`phases`).
  */
-export const ProjectCashflowSection = ({
-  detail,
-  cashInSeries,
-  cashOutSeries,
-  cashReceivedVnd,
-  cashPaidVnd,
-  pdfDocs,
-  hasRealPhases,
-}: {
-  detail: PbProjectDetail;
-  cashInSeries: readonly number[];
-  cashOutSeries: readonly number[];
-  cashReceivedVnd: number;
-  cashPaidVnd: number;
-  pdfDocs: readonly ProjectPdfDocItem[];
-  hasRealPhases: boolean;
-}) => {
+export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
-  const [selectedDoc, setSelectedDoc] = useState<ProjectPdfDocItem | null>(null);
-  const remainingReceivableVnd = Math.max(0, detail.contractValue - cashReceivedVnd);
+  const tPhase = useTranslations("projects.phaseStatus");
+  const tDocStatus = useTranslations("projects.dossier.status");
+  // BE trả chữ tự do hoặc mã (SIGNED…); mã đã có nhãn thì dịch, còn lại hiện nguyên văn.
+  const docStatusLabel = (raw: string) => {
+    const key = raw as Parameters<typeof tDocStatus>[0];
+    return tDocStatus.has(key) ? tDocStatus(key) : raw;
+  };
+  const [openingId, setOpeningId] = useState<number | null>(null);
+  const { finance, cashCollection } = overview;
+  const noData = t("noData");
+  const cur = finance.currency;
+
+  const months = shownMonths(overview);
+  const toBn = (v: Money) => Math.round(((num(v) ?? 0) / BILLION) * 100) / 100;
+  const hasCash = months.some(
+    (m) =>
+      num(m.finance?.receivedAmountCumulative) !== null ||
+      num(m.finance?.paidCostCumulative) !== null,
+  );
+  const overCollected = num(cashCollection.overCollectedAmount);
+  const docs = [...overview.documents].sort((a, b) =>
+    (b.documentDate ?? "").localeCompare(a.documentDate ?? ""),
+  );
+
+  const onView = async (fileId: number) => {
+    setOpeningId(fileId);
+    try {
+      await openPdf(overview.projectId, fileId);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t("docs.openFailed"));
+    } finally {
+      setOpeningId(null);
+    }
+  };
+
+  const kpis = [
+    {
+      label: t("cash.actualIn"),
+      value: money(finance.receivedAmountCumulative, cur, noData),
+      tone: "text-success",
+    },
+    {
+      label: t("cash.actualOut"),
+      value: money(finance.paidCostCumulative, cur, noData),
+      tone: "text-foreground",
+    },
+    {
+      label: t("cash.remainingIn"),
+      value: money(cashCollection.remainingContractAmount, cashCollection.currency, noData),
+      tone: "text-primary",
+    },
+  ];
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {/* shortcut: Chuỗi Thực thu / Thực chi từng tháng cấp dự án chưa có API BE riêng — dựng từ tỷ lệ lũy kế kèm data-mock. */}
-        <SectionCard mock className="xl:col-span-7" title={t("cash.barTitle")} titleIcon={Wallet}>
+        <SectionCard className="xl:col-span-7" title={t("cash.barTitle")} titleIcon={Wallet}>
           <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-              <p className="text-muted-foreground text-xs">{t("cash.actualIn")}</p>
-              <p className="text-success mt-0.5 text-base font-bold tabular-nums">
-                {formatBillionVnd(cashReceivedVnd / BILLION)}
-              </p>
-            </div>
-            <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-              <p className="text-muted-foreground text-xs">{t("cash.actualOut")}</p>
-              <p className="text-foreground mt-0.5 text-base font-bold tabular-nums">
-                {formatBillionVnd(cashPaidVnd / BILLION)}
-              </p>
-            </div>
-            <div className="bg-muted/50 rounded-xl px-3 py-2.5">
-              <p className="text-muted-foreground text-xs">{t("cash.remainingIn")}</p>
-              <p className="text-primary mt-0.5 text-base font-bold tabular-nums">
-                {formatBillionVnd(remainingReceivableVnd / BILLION)}
-              </p>
-            </div>
+            {kpis.map((k) => (
+              <div key={k.label} className="bg-muted/50 rounded-xl px-3 py-2.5">
+                <p className="text-muted-foreground text-xs">{k.label}</p>
+                <p className={cn("mt-0.5 text-base font-bold tabular-nums", k.tone)}>{k.value}</p>
+              </div>
+            ))}
           </div>
+          {overCollected !== null && overCollected > 0 && (
+            <p className="text-warning mb-3 text-xs font-medium">
+              {t("cash.overCollected", { amount: money(overCollected, cur, noData) })}
+            </p>
+          )}
 
-          <ComboChart
-            xAxis="month"
-            yAxis="billionVnd"
-            ariaLabel={t("cash.barAria")}
-            labels={detail.pnl.labels}
-            height={210}
-            bars={[
-              {
-                label: t("cash.actualIn"),
-                color: "var(--chart-2)",
-                values: [...cashInSeries],
-              },
-              {
-                label: t("cash.actualOut"),
-                color: "var(--chart-3)",
-                values: [...cashOutSeries],
-              },
-            ]}
-          />
-
-          <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-xs whitespace-nowrap">
-            <span className="inline-flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-xs" style={{ backgroundColor: "var(--chart-2)" }} />
-              {t("cash.actualIn")}
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-xs" style={{ backgroundColor: "var(--chart-3)" }} />
-              {t("cash.actualOut")}
-            </span>
-          </div>
+          {hasCash ? (
+            <>
+              <ComboChart
+                xAxis="month"
+                yAxis="billionVnd"
+                ariaLabel={t("cash.barAria")}
+                labels={months.map((m) => `T${m.month}`)}
+                height={210}
+                bars={[
+                  {
+                    label: t("cash.actualIn"),
+                    color: "var(--chart-2)",
+                    values: months.map((m) => toBn(m.finance?.receivedAmountCumulative)),
+                  },
+                  {
+                    label: t("cash.actualOut"),
+                    color: "var(--chart-3)",
+                    values: months.map((m) => toBn(m.finance?.paidCostCumulative)),
+                  },
+                ]}
+              />
+              <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-xs whitespace-nowrap">
+                <span className="inline-flex shrink-0 items-center gap-1.5">
+                  <span
+                    className="size-2.5 rounded-xs"
+                    style={{ backgroundColor: "var(--chart-2)" }}
+                  />
+                  {t("cash.actualIn")}
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1.5">
+                  <span
+                    className="size-2.5 rounded-xs"
+                    style={{ backgroundColor: "var(--chart-3)" }}
+                  />
+                  {t("cash.actualOut")}
+                </span>
+              </div>
+              <p className="text-muted-foreground mt-1.5 text-center text-xs">
+                {t("cash.cumulativeNote")}
+              </p>
+            </>
+          ) : (
+            <EmptyNote text={t("cash.noData")} />
+          )}
         </SectionCard>
 
-        <SectionCard
-          mock
-          className="xl:col-span-5"
-          title={t("docs.title")}
-          titleIcon={FileSpreadsheet}
-        >
-          <ul className="divide-border divide-y">
-            {pdfDocs.map((doc) => (
-              <li
-                key={doc.id}
-                className="flex flex-wrap items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                  <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <TruncatedText
-                      text={doc.title}
-                      lines={1}
-                      className="text-foreground text-sm font-medium"
-                    />
-                    <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
-                      <span>{doc.codeBadge}</span>
-                      <span>{doc.countLabel}</span>
-                      <span>{doc.updatedAt}</span>
+        <SectionCard className="xl:col-span-5" title={t("docs.title")} titleIcon={FileSpreadsheet}>
+          {docs.length === 0 ? (
+            <EmptyNote text={t("docs.empty")} />
+          ) : (
+            <ul className="divide-border divide-y">
+              {docs.map((doc) => (
+                <li
+                  key={doc.id}
+                  className="flex flex-wrap items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
+                >
+                  {/* Tên chứng từ và tên file luôn xuống dòng đủ chữ, không cắt "..." (họp BOD 04/12). */}
+                  <div className="flex min-w-0 flex-1 basis-56 items-start gap-2.5">
+                    <FileText aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-foreground text-sm font-medium wrap-break-word">
+                        {doc.displayName}
+                      </p>
+                      <p className="text-muted-foreground mt-0.5 text-xs break-all">
+                        {doc.file.fileName}
+                      </p>
+                      <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
+                        <span>{t(`docs.kind.${doc.type}`)}</span>
+                        <span>{formatDisplayDate(doc.documentDate)}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
-                  <StatusBadge tone={doc.statusTone} dot>
-                    {doc.statusLabel}
-                  </StatusBadge>
-                  <AppButton
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedDoc(doc)}
-                    leftIcon={<Eye className="size-3.5" />}
-                  >
-                    {t("docs.viewPdf")}
-                  </AppButton>
-                </div>
-              </li>
-            ))}
-          </ul>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {Boolean(doc.documentStatus) && (
+                      <StatusBadge tone="info" dot>
+                        {docStatusLabel(doc.documentStatus!)}
+                      </StatusBadge>
+                    )}
+                    <AppButton
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={openingId === doc.file.fileAttachmentId}
+                      onClick={() => void onView(doc.file.fileAttachmentId)}
+                      leftIcon={<Eye className="size-3.5" />}
+                    >
+                      {t("docs.viewPdf")}
+                    </AppButton>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </SectionCard>
       </div>
 
-      <SectionCard mock={!hasRealPhases} title={t("acceptance.title")} titleIcon={CheckCircle2}>
-        {detail.milestones.length === 0 && (
-          <p className="text-muted-foreground py-4 text-center text-sm">{t("acceptance.empty")}</p>
-        )}
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {detail.milestones.map((m, i) => (
-            <li key={m.code} className="min-w-0">
-              <div className="relative mb-2 hidden justify-center lg:flex">
-                {i < detail.milestones.length - 1 && (
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute top-1/2 left-1/2 h-0.5 w-[calc(100%+1rem)] -translate-y-1/2",
-                      MILESTONE_STYLE[m.state].line,
+      <SectionCard title={t("acceptance.title")} titleIcon={CheckCircle2}>
+        {overview.phases.length === 0 ? (
+          <EmptyNote text={t("acceptance.empty")} />
+        ) : (
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {overview.phases.map((row, i) => {
+              const { phase } = row;
+              const state = phaseState(phase.status);
+              const share = num(row.contractSharePercent);
+              const date =
+                phase.acceptedDate ?? phase.expectedAcceptanceDate ?? phase.plannedEndDate;
+              return (
+                <li key={phase.id} className="min-w-0">
+                  <div className="relative mb-2 hidden justify-center lg:flex">
+                    {i < overview.phases.length - 1 && (
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute top-1/2 left-1/2 h-0.5 w-[calc(100%+1rem)] -translate-y-1/2",
+                          PHASE_STYLE[state].line,
+                        )}
+                      />
                     )}
-                  />
-                )}
-                <span
-                  className={cn(
-                    "relative z-10 flex size-6 items-center justify-center rounded-full",
-                    MILESTONE_STYLE[m.state].dot,
-                  )}
-                >
-                  {m.state === "accepted" && <CheckCircle2 aria-hidden className="size-4" />}
-                  {m.state === "inProgress" && <Clock aria-hidden className="size-4" />}
-                </span>
-              </div>
-              <div className="bg-muted/50 flex h-full flex-col justify-between rounded-xl px-3 py-3 text-center">
-                <div>
-                  <p className="text-foreground text-sm font-bold">{m.code}</p>
-                  <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{m.title}</p>
-                </div>
-                <div className="mt-2">
-                  <p className="text-foreground text-sm font-bold tabular-nums">
-                    {vnd(m.amount)} đ
-                  </p>
-                  <p className="text-muted-foreground text-xs tabular-nums">
-                    ({m.percent}% · {m.date})
-                  </p>
-                  <StatusBadge tone={MILESTONE_STYLE[m.state].tone} className="mt-2">
-                    {t(`acceptance.states.${m.state}`)}
-                  </StatusBadge>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </SectionCard>
-
-      <DetailSheet
-        open={Boolean(selectedDoc)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedDoc(null);
-        }}
-        size="half"
-        title={selectedDoc?.title ?? ""}
-        description={selectedDoc ? `${selectedDoc.fileName} (${selectedDoc.codeBadge})` : undefined}
-      >
-        {Boolean(selectedDoc) && (
-          <div className="space-y-5">
-            <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-xs">
-              <span className="text-muted-foreground">
-                {t("docs.updatedLabel")}:{" "}
-                <strong className="text-foreground font-semibold tabular-nums">
-                  {selectedDoc!.updatedAt}
-                </strong>
-              </span>
-              <StatusBadge tone={selectedDoc!.statusTone} dot>
-                {selectedDoc!.statusLabel}
-              </StatusBadge>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="text-muted-foreground text-xs font-medium">{detail.client}</p>
-                  <h3 className="text-foreground mt-0.5 text-base font-bold">
-                    {selectedDoc!.title}
-                  </h3>
-                </div>
-                <StatusBadge tone="info">{selectedDoc!.fileName}</StatusBadge>
-              </div>
-
-              <dl className="divide-border border-border divide-y border-y text-sm">
-                {selectedDoc!.summaryRows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-muted-foreground">{row.label}</dt>
-                    <dd className="text-foreground font-bold tabular-nums">{row.value}</dd>
+                    <span
+                      className={cn(
+                        "relative z-10 flex size-6 items-center justify-center rounded-full",
+                        PHASE_STYLE[state].dot,
+                      )}
+                    >
+                      {state === "accepted" && <CheckCircle2 aria-hidden className="size-4" />}
+                      {state === "inProgress" && <Clock aria-hidden className="size-4" />}
+                    </span>
                   </div>
-                ))}
-              </dl>
-
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                {t("docs.placeholderHint")}
-              </p>
-            </div>
-          </div>
+                  <div className="bg-muted/50 flex h-full flex-col justify-between rounded-xl px-3 py-3 text-center">
+                    <div>
+                      <p className="text-foreground text-sm font-bold">{phase.code}</p>
+                      <p className="text-muted-foreground mt-0.5 text-xs leading-snug">
+                        {phase.name}
+                      </p>
+                    </div>
+                    <div className="mt-2">
+                      <p className="text-foreground text-sm font-bold tabular-nums">
+                        {money(phase.allocatedValue, cur, noData)}
+                      </p>
+                      <p className="text-muted-foreground text-xs tabular-nums">
+                        ({share === null ? "" : `${formatDecimal(share)}% · `}
+                        {formatDisplayDate(date)})
+                      </p>
+                      <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                        <StatusBadge tone={PHASE_TONE[phase.status]}>
+                          {tPhase(phase.status)}
+                        </StatusBadge>
+                        {row.paymentStatus !== "UNKNOWN" && (
+                          <StatusBadge
+                            tone={row.paymentStatus === "COLLECTED" ? "success" : "info"}
+                          >
+                            {t(`acceptance.payment.${row.paymentStatus}`)}
+                          </StatusBadge>
+                        )}
+                        {row.isOverdue && (
+                          <StatusBadge tone="danger">{t("acceptance.overdue")}</StatusBadge>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         )}
-      </DetailSheet>
+      </SectionCard>
     </div>
   );
 };

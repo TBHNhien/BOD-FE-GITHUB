@@ -34,6 +34,7 @@ import type {
   ProjectDocumentList,
   SaveProjectDocumentPayload,
   ProjectOverview,
+  ProjectOverviewQuery,
   ProjectSow,
   SignPreviewResult,
   SowConfirmPayload,
@@ -60,8 +61,11 @@ const withRevisionQuery = (url: string, expectedProjectRevision: number): string
 const postMutation = (url: string, payload: unknown) =>
   callApi<ProjectDossierMutationResult>(url, payload, "post");
 
-export const getProjectOverview = (id: Id, options?: RequestOptions) =>
-  callApi<ProjectOverview>(ApiRouters.PROJECTS.OVERVIEW(id), undefined, "get", options);
+export const getProjectOverview = (
+  id: Id,
+  params: ProjectOverviewQuery = {},
+  options?: RequestOptions,
+) => callApi<ProjectOverview>(ApiRouters.PROJECTS.OVERVIEW(id), { ...params }, "get", options);
 
 export const getProjectDocuments = (id: Id, options?: RequestOptions) =>
   callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), undefined, "get", options);

@@ -2,6 +2,7 @@ export { ProjectListView } from "./views/ProjectListView";
 export { ProjectCreateView } from "./views/ProjectCreateView";
 export { ProjectDetailView } from "./views/ProjectDetailView";
 export { projectQueries, projectKeys } from "./queries/project.queries";
+export { downloadDocumentFile } from "./services/project-dossier.service";
 export type {
   ProjectContractStatus,
   ProjectLifecycleStatus,
@@ -65,6 +66,10 @@ export type {
   ProjectContractTerms,
   ProjectDossierMutationResult,
   ProjectOverview,
+  ProjectOverviewQuery,
+  ProjectCostCategory,
+  ProjectPaymentStatus,
+  ProjectResourceRole,
   ProjectSow,
   SignPreviewResult,
   SowConfirmPayload,
