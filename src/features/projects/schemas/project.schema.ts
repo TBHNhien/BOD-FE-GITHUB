@@ -233,24 +233,22 @@ export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload
   resources: resourcesOf(values),
 });
 
-/** PUT bỏ customerPartnerId/configuration khi đã có; chỉ gửi customer khi gán lần đầu. */
+/** PUT luôn gửi customerPartnerId (kể cả đổi / gỡ khách hàng chính). */
 export const toProjectUpdate = (
   values: ProjectFormValues,
-  current: ProjectDetail,
+  _current: ProjectDetail,
   expectedProjectRevision: number,
-): ProjectUpdatePayload => {
-  const base = {
-    ...profileFieldsOf(values),
-    code: values.code.trim(),
-    expectedProjectRevision,
-    salesUserIds: values.salesUserIds,
-    resources: resourcesOf(values),
-  };
-  if (!current.customerPartnerId && values.customerPartnerId !== "none") {
-    return { ...base, customerPartnerId: Number(values.customerPartnerId) };
-  }
-  return base;
-};
+): ProjectUpdatePayload => ({
+  ...profileFieldsOf(values),
+  code: values.code.trim(),
+  expectedProjectRevision,
+  customerPartnerId:
+    values.customerPartnerId === "none" || !values.customerPartnerId.trim()
+      ? null
+      : Number(values.customerPartnerId),
+  salesUserIds: values.salesUserIds,
+  resources: resourcesOf(values),
+});
 
 /** @deprecated Dùng toProjectCreate / toProjectUpdate. */
 export const toProjectUpsert = toProjectCreate;

@@ -211,7 +211,8 @@ export interface ProjectCreatePayload extends ProjectProfileWriteFields {
 export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
   code: string;
   expectedProjectRevision: number;
-  customerPartnerId?: number;
+  /** Luôn gửi khi lưu form — `null` = bỏ gắn khách hàng chính. */
+  customerPartnerId: number | null;
   configuration?: ProjectConfiguration;
   salesUserIds: number[];
   resources: ProjectResources;
