@@ -16,7 +16,6 @@ import {
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import {
-  NEXT_PHASE_STATUSES,
   PROJECT_LIFECYCLE,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_STATUS_LIST,
@@ -101,13 +100,10 @@ export const ProjectPhaseFormDrawer = ({
     },
   });
 
-  const currentStatus = phase?.status ?? PROJECT_PHASE_STATUS.PLANNED;
-  const allowedStatuses = isEdit
-    ? [currentStatus, ...NEXT_PHASE_STATUSES[currentStatus]]
-    : [PROJECT_PHASE_STATUS.PLANNED];
-  const statusOptions = (isEdit ? PROJECT_PHASE_STATUS_LIST : allowedStatuses)
-    .filter((code) => !isEdit || allowedStatuses.includes(code))
-    .map((code) => ({ value: code, label: tStatus(code) }));
+  const statusOptions = PROJECT_PHASE_STATUS_LIST.map((code) => ({
+    value: code,
+    label: tStatus(code),
+  }));
 
   return (
     <FormDrawer

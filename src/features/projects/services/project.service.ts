@@ -13,6 +13,7 @@ import type {
   ProjectCreatePayload,
   ProjectCreatedResult,
   ProjectDetail,
+  ProjectFinancialDetails,
   ProjectFinanceSnapshot,
   ProjectListItem,
   ProjectListQuery,
@@ -27,6 +28,7 @@ import type {
   ProjectProductLinkWriteItem,
   ProjectProgressReport,
   ProjectProgressWritePayload,
+  SaveProjectFinancialDetailsPayload,
   ProjectStatusCounts,
   ProjectStatusWritePayload,
   ProjectUpdatePayload,
@@ -155,6 +157,19 @@ export const getProjectFinances = (
     "get",
     options,
   );
+
+export const getProjectFinancialDetails = (id: string | number, options?: RequestOptions) =>
+  callApi<ProjectFinancialDetails | null>(
+    ApiRouters.PROJECTS.FINANCIAL_DETAILS(id),
+    undefined,
+    "get",
+    options,
+  );
+
+export const saveProjectFinancialDetails = (
+  id: string | number,
+  payload: SaveProjectFinancialDetailsPayload,
+) => callApi<null>(ApiRouters.PROJECTS.FINANCIAL_DETAILS(id), payload, "post");
 
 export const getLatestProjectFinance = (id: string | number, options?: RequestOptions) =>
   callApi<ProjectFinanceSnapshot | null>(

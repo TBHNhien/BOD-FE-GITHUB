@@ -118,6 +118,8 @@ export interface ProjectDetail extends ProjectListItem {
   configuration: ProjectConfiguration | null;
   products?: ProjectProductLink[];
   partners?: ProjectPartnerLink[];
+  salesUserIds?: number[];
+  resources?: ProjectResources | null;
 }
 
 export interface ProjectCreatedResult {
@@ -135,23 +137,77 @@ export interface ProjectProfileWriteFields {
   technologyStack: string;
   objective: string;
   businessValue: string;
-  estimatedManMonths: number;
   startDate: string;
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
   actualEndDate: string | null;
 }
 
+export interface ProjectResources {
+  dev: number;
+  ba: number;
+  qa: number;
+  implementation: number;
+  supportOps: number;
+  pmo: number;
+}
+
+export const EMPTY_PROJECT_RESOURCES: ProjectResources = {
+  dev: 0,
+  ba: 0,
+  qa: 0,
+  implementation: 0,
+  supportOps: 0,
+  pmo: 0,
+};
+
+export interface ProjectCostLine {
+  category: string;
+  amount: number;
+}
+
+export interface ProjectFinancialDetails {
+  projectRevision?: number | null;
+  costBreakdown?: {
+    reportDate?: string | null;
+    notes?: string | null;
+    items?: { category?: string | null; amount?: number | string | null }[] | null;
+  } | null;
+  accountsReceivable?: {
+    reportDate?: string | null;
+    amount?: number | string | null;
+    notes?: string | null;
+  } | null;
+}
+
+export interface SaveProjectFinancialDetailsPayload {
+  expectedProjectRevision: number;
+  costBreakdown?: {
+    reportDate: string | null;
+    notes: string | null;
+    items: ProjectCostLine[];
+  };
+  accountsReceivable?: {
+    reportDate: string | null;
+    amount: number;
+    notes: string | null;
+  };
+}
+
 export interface ProjectCreatePayload extends ProjectProfileWriteFields {
   /** Không bắt buộc: `null` = tạo dự án chưa có khách hàng, gán sau khi sửa dự án. */
   customerPartnerId: number | null;
   configuration: ProjectConfiguration;
+  salesUserIds: number[];
+  resources: ProjectResources;
 }
 
 export interface ProjectUpdatePayload extends ProjectProfileWriteFields {
   expectedProjectRevision: number;
   customerPartnerId?: number;
   configuration?: ProjectConfiguration;
+  salesUserIds: number[];
+  resources: ProjectResources;
 }
 
 export type ProjectUpsertPayload = ProjectCreatePayload | ProjectUpdatePayload;
@@ -299,6 +355,7 @@ export interface ProjectPhase {
   situationUpdatedAt?: string | null;
   situationUpdatedByUserId?: number | null;
   finalAcceptanceId?: number | null;
+  isGeneralFinance?: boolean;
 }
 
 export interface ProjectPhaseCreatePayload {
@@ -403,6 +460,7 @@ export interface ProjectLookups {
   scheduleStatuses: ProjectScheduleStatus[];
   projectContractStatuses?: ProjectContractStatus[];
   projectPhaseStatuses?: ProjectPhaseStatus[];
+  salesAccounts?: ProjectManagerOption[];
 }
 
 export interface ProjectFilterDraft {

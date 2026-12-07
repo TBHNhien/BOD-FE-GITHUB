@@ -23,14 +23,14 @@ import {
 import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
+import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
 import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
+import { ProjectFinancialDetailsSection } from "../components/ProjectFinancialDetailsSection";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
-import { ProjectOverviewCard } from "../components/ProjectOverviewCard";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
 import { ProjectProgressTab } from "../components/ProjectProgressTab";
-import { ProjectRecordDocuments } from "../components/ProjectRecordDocuments";
 import { isClosedLifecycleStatus } from "../constants/project.constants";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
@@ -43,17 +43,7 @@ import {
   toProjectUpdate,
 } from "../utils/project.form";
 
-const DETAIL_TABS = [
-  "info",
-  "overview",
-  "contract",
-  "addenda",
-  "phases",
-  "sows",
-  "acceptances",
-  "finance",
-  "progress",
-] as const;
+const DETAIL_TABS = ["info", "delivery", "documents"] as const;
 
 export const ProjectDetailView = ({ id }: { id: string }) => {
   const router = useRouter();
@@ -135,9 +125,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
     productLinksSubmitRef.current = submit;
   }, []);
 
-  const contractLocked = Boolean(query.data?.contract) && query.data?.contract?.status !== "DRAFT";
-  const showHeaderSave =
-    canUpdate && (activeTab === "info" || (activeTab === "contract" && !contractLocked));
+  const showHeaderSave = canUpdate && activeTab === "info";
 
   return (
     <Page
@@ -165,10 +153,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
               disabled={!query.data}
               leftIcon={<Save className="size-4" />}
               onClick={() => {
-                if (activeTab === "contract") {
-                  contractSubmitRef.current?.();
-                  return;
-                }
                 if (productLinksSubmitRef.current) {
                   productLinksSubmitRef.current();
                   return;
@@ -203,14 +187,8 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
           >
             <TabsList>
               <TabsTrigger value="info">{tTabs("info")}</TabsTrigger>
-              <TabsTrigger value="overview">{tTabs("overview")}</TabsTrigger>
-              <TabsTrigger value="contract">{tTabs("contract")}</TabsTrigger>
-              <TabsTrigger value="addenda">{tTabs("addenda")}</TabsTrigger>
-              <TabsTrigger value="phases">{tTabs("phases")}</TabsTrigger>
-              <TabsTrigger value="sows">{tTabs("sows")}</TabsTrigger>
-              <TabsTrigger value="acceptances">{tTabs("acceptances")}</TabsTrigger>
-              <TabsTrigger value="finance">{tTabs("finance")}</TabsTrigger>
-              <TabsTrigger value="progress">{tTabs("progress")}</TabsTrigger>
+              <TabsTrigger value="delivery">{tTabs("delivery")}</TabsTrigger>
+              <TabsTrigger value="documents">{tTabs("documents")}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="info" className="mt-4 space-y-4">
@@ -229,51 +207,33 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 canUpdate={canUpdate}
                 onBindProductSubmit={bindProductLinksSubmit}
               />
-            </TabsContent>
-
-            <TabsContent value="overview" className="mt-4">
-              <ProjectOverviewCard projectId={id} />
-            </TabsContent>
-
-            <TabsContent value="contract" className="mt-4">
               <ProjectContractTab
                 project={query.data!}
                 canUpdate={canUpdate}
-                canConfirm={dossierPermissions.canConfirm}
-                canCorrect={dossierPermissions.canCorrect}
                 onBindSubmit={bindContractSubmit}
               />
             </TabsContent>
 
-            <TabsContent value="addenda" className="mt-4">
-              <ProjectRecordDocuments projectId={id} type="ADDENDUM" title={tTabs("addenda")} />
-            </TabsContent>
-
-            <TabsContent value="phases" className="mt-4">
-              <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
-            </TabsContent>
-
-            <TabsContent value="sows" className="mt-4">
-              <ProjectRecordDocuments projectId={id} type="SOW" title={tTabs("sows")} />
-            </TabsContent>
-
-            <TabsContent value="acceptances" className="mt-4">
-              <ProjectRecordDocuments
-                projectId={id}
-                type="ACCEPTANCE"
-                title={tTabs("acceptances")}
-              />
-            </TabsContent>
-
-            <TabsContent value="finance" className="mt-4">
+            <TabsContent value="delivery" className="mt-4 space-y-4">
+              <ProjectProgressTab project={query.data!} canUpdate={canUpdate} />
               <ProjectFinanceTab
                 project={query.data!}
-                onOpenPhases={() => void setActiveTab("phases")}
+                onOpenPhases={() => void setActiveTab("delivery")}
+              />
+              <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
+              <ProjectFinancialDetailsSection
+                projectId={id}
+                projectRevision={query.data!.projectRevision ?? 0}
+                canUpdate={canUpdate}
               />
             </TabsContent>
 
-            <TabsContent value="progress" className="mt-4">
-              <ProjectProgressTab project={query.data!} canUpdate={canUpdate} />
+            <TabsContent value="documents" className="mt-4">
+              <ProjectDocumentsTab
+                projectId={id}
+                projectRevision={query.data!.projectRevision ?? 0}
+                canUpdate={canUpdate}
+              />
             </TabsContent>
           </Tabs>
         </div>

@@ -336,6 +336,8 @@
     "progressLabel": "Progress: {progress}%",
     "tabs": {
       "info": "General Info",
+      "delivery": "Phases & Finance",
+      "documents": "Files & Documents",
       "contract": "Contract",
       "phases": "Phases",
       "finance": "Finance & PnL",
@@ -524,6 +526,7 @@
       "usage": "Use case / delivered value",
       "description": "Description",
       "manager": "Project director",
+      "sales": "Sales owner",
       "industries": "Industry",
       "businessValue": "Delivered value",
       "plannedEndDate": "Planned end date",
@@ -566,6 +569,7 @@
       "schedule": "Schedule",
       "industry": "Industry",
       "manager": "Project director",
+      "sales": "Sales owner",
       "domain": "Domain",
       "minValue": "Minimum value",
       "minRevenue": "Revenue from",
@@ -595,6 +599,79 @@
       "planDescription": "Acceptance date, progress method and delay warning.",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
+    "staffing": {
+      "title": "Staffing",
+      "total": "Total {count} people",
+      "roles": {
+        "dev": "DEV",
+        "ba": "BA",
+        "qa": "QA",
+        "implementation": "Implementation",
+        "supportOps": "Support & ops",
+        "pmo": "PMO"
+      }
+    },
+    "financialDetails": {
+      "costTitle": "Cost Structure",
+      "arTitle": "Accounts Receivable",
+      "reportDate": "As-of date",
+      "notes": "Notes",
+      "arAmount": "Receivable amount",
+      "phaseCostTotal": "Phase cost total {value}",
+      "breakdownTotal": "Structure total {value}",
+      "mismatch": "The cost structure total differs from the phase cost total. You can still save; this figure is only for comparison.",
+      "costSaved": "Cost structure saved.",
+      "arSaved": "Accounts receivable saved.",
+      "categories": {
+        "PERSONNEL": "Personnel",
+        "INFRA_CLOUD": "Infrastructure & cloud",
+        "EQUIPMENT_IOT": "Equipment & IoT",
+        "OUTSOURCE": "Outsourcing",
+        "OPERATIONS": "Operations",
+        "OTHER": "Other"
+      }
+    },
+    "documents": {
+      "add": "Add document",
+      "createTitle": "Add Document",
+      "editTitle": "Edit Document",
+      "filterType": "Type",
+      "allTypes": "All",
+      "emptyTitle": "No Documents Yet",
+      "emptyDescription": "Upload the contract, addenda, SoW or acceptance records into one list.",
+      "fileRequired": "Choose a document file.",
+      "chooseFile": "Choose file",
+      "created": "Document added.",
+      "updated": "Document updated.",
+      "deleted": "Document removed.",
+      "deleteTitle": "Remove document “{name}”?",
+      "deleteDescription": "The document will be removed from this project's file list.",
+      "download": "Download",
+      "downloadFailed": "Could not download the document.",
+      "statusUnset": "Not set",
+      "noDate": "No date",
+      "noPhase": "No related phase",
+      "fields": {
+        "type": "Document type",
+        "file": "File",
+        "displayName": "Display name",
+        "status": "Status",
+        "date": "Document date",
+        "phase": "Related phase",
+        "notes": "Notes"
+      },
+      "types": {
+        "CONTRACT": "Contract",
+        "ADDENDUM": "Addendum",
+        "SOW": "SoW",
+        "ACCEPTANCE": "Acceptance record"
+      },
+      "statuses": {
+        "UNSIGNED": "Unsigned",
+        "SIGNED": "Signed",
+        "RECONCILING": "Reconciling"
+      }
+    },
     "hints": {
       "manMonthsSuggest": "Suggested: {headcount} people × {months} months ≈ {value} MM",
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
@@ -602,6 +679,9 @@
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
       "codeOptional": "Leave blank and the system will generate a code. If you type one: 3–24 characters, uppercase letters, digits, hyphen or underscore.",
       "noManager": "Unassigned",
+      "salesPlaceholder": "Select sales",
+      "salesSearch": "Search sales",
+      "noSales": "No sales accounts",
       "noCustomer": "No customer selected",
       "customerLocked": "Customer cannot change after a contract or finance snapshot exists.",
       "noIndustries": "No industry catalog yet.",
@@ -2170,6 +2250,7 @@
     "unit": "bn",
     "chartUnit": "VND bn",
     "allValue": "All",
+    "salesFilter": "Sales",
     "status": {
       "inProgress": "In progress",
       "completed": "Completed",

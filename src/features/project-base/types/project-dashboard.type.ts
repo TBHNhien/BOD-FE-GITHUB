@@ -18,6 +18,7 @@ export interface ProjectDashboardFilter {
   industryId?: number;
   customerPartnerId?: number;
   managerUserId?: number;
+  salesUserId?: number;
   featuredTab?: ProjectDashboardFeaturedTab;
   featuredLimit?: number;
 }

@@ -336,6 +336,8 @@
     "progressLabel": "Tiến độ: {progress}%",
     "tabs": {
       "info": "Thông tin chung",
+      "delivery": "Giai đoạn & Tài chính",
+      "documents": "Hồ sơ & Tài liệu",
       "contract": "Hợp đồng",
       "phases": "Giai đoạn",
       "finance": "Tài chính & PnL",
@@ -524,6 +526,7 @@
       "usage": "Công dụng / giá trị mang lại",
       "description": "Mô tả",
       "manager": "Giám đốc dự án",
+      "sales": "Sales phụ trách",
       "industries": "Lĩnh vực triển khai",
       "businessValue": "Giá trị mang lại",
       "plannedEndDate": "Ngày kết thúc dự kiến",
@@ -566,6 +569,7 @@
       "schedule": "Tiến độ",
       "industry": "Lĩnh vực",
       "manager": "Giám đốc dự án",
+      "sales": "Sales phụ trách",
       "domain": "Lĩnh vực",
       "minValue": "Giá trị tối thiểu",
       "minRevenue": "Doanh thu từ",
@@ -595,6 +599,79 @@
       "planDescription": "Ngày nghiệm thu, phương thức cập nhật tiến độ và cảnh báo trễ.",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
+    "staffing": {
+      "title": "Cơ Cấu Nhân Sự",
+      "total": "Tổng {count} người",
+      "roles": {
+        "dev": "DEV",
+        "ba": "BA",
+        "qa": "QA",
+        "implementation": "Triển khai",
+        "supportOps": "Hỗ trợ & vận hành",
+        "pmo": "PMO"
+      }
+    },
+    "financialDetails": {
+      "costTitle": "Cơ Cấu Chi Phí",
+      "arTitle": "Công Nợ Phải Thu",
+      "reportDate": "Ngày chốt",
+      "notes": "Ghi chú",
+      "arAmount": "Số tiền công nợ",
+      "phaseCostTotal": "Tổng chi phí giai đoạn {value}",
+      "breakdownTotal": "Tổng cơ cấu {value}",
+      "mismatch": "Tổng cơ cấu chi phí khác tổng chi phí các giai đoạn. Vẫn lưu được; số này chỉ dùng để đối chiếu.",
+      "costSaved": "Đã lưu cơ cấu chi phí.",
+      "arSaved": "Đã lưu công nợ phải thu.",
+      "categories": {
+        "PERSONNEL": "Nhân sự",
+        "INFRA_CLOUD": "Hạ tầng & Cloud",
+        "EQUIPMENT_IOT": "Thiết bị & IoT",
+        "OUTSOURCE": "Thuê ngoài",
+        "OPERATIONS": "Vận hành",
+        "OTHER": "Chi phí khác"
+      }
+    },
+    "documents": {
+      "add": "Thêm tài liệu",
+      "createTitle": "Thêm Tài Liệu",
+      "editTitle": "Sửa Tài Liệu",
+      "filterType": "Loại",
+      "allTypes": "Tất cả",
+      "emptyTitle": "Chưa Có Tài Liệu",
+      "emptyDescription": "Tải hợp đồng, phụ lục, SoW hoặc biên bản nghiệm thu vào danh sách chung.",
+      "fileRequired": "Vui lòng chọn file tài liệu.",
+      "chooseFile": "Chọn file",
+      "created": "Đã thêm tài liệu.",
+      "updated": "Đã cập nhật tài liệu.",
+      "deleted": "Đã gỡ tài liệu.",
+      "deleteTitle": "Gỡ tài liệu “{name}”?",
+      "deleteDescription": "Tài liệu sẽ được gỡ khỏi danh sách hồ sơ của dự án.",
+      "download": "Tải xuống",
+      "downloadFailed": "Không tải được tài liệu.",
+      "statusUnset": "Chưa chọn",
+      "noDate": "Chưa có ngày",
+      "noPhase": "Không gắn giai đoạn",
+      "fields": {
+        "type": "Loại tài liệu",
+        "file": "File",
+        "displayName": "Tên hiển thị",
+        "status": "Tình trạng",
+        "date": "Ngày tài liệu",
+        "phase": "Giai đoạn liên quan",
+        "notes": "Ghi chú"
+      },
+      "types": {
+        "CONTRACT": "Hợp đồng",
+        "ADDENDUM": "Phụ lục",
+        "SOW": "SoW",
+        "ACCEPTANCE": "Biên bản nghiệm thu"
+      },
+      "statuses": {
+        "UNSIGNED": "Chưa ký",
+        "SIGNED": "Đã ký",
+        "RECONCILING": "Đang đối soát"
+      }
+    },
     "hints": {
       "manMonthsSuggest": "Gợi ý: {headcount} nhân sự × {months} tháng ≈ {value} MM",
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
@@ -602,6 +679,9 @@
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
       "codeOptional": "Để trống để hệ thống tự tạo. Nếu nhập: 3–24 ký tự, chữ in hoa, số, gạch ngang hoặc gạch dưới.",
       "noManager": "Chưa phân công",
+      "salesPlaceholder": "Chọn Sales",
+      "salesSearch": "Tìm Sales",
+      "noSales": "Chưa có tài khoản Sales",
       "noCustomer": "Chưa chọn khách hàng",
       "customerLocked": "Không đổi khách hàng sau khi đã có hợp đồng hoặc bản chụp tài chính.",
       "noIndustries": "Chưa có danh mục lĩnh vực.",
@@ -2170,6 +2250,7 @@
     "unit": "tỷ",
     "chartUnit": "Tỷ đồng",
     "allValue": "Tất cả",
+    "salesFilter": "Sales",
     "status": {
       "inProgress": "Đang triển khai",
       "completed": "Hoàn thành",

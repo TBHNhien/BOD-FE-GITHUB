@@ -7,6 +7,7 @@ import {
   PROJECT_LIFECYCLE_LIST,
   PROJECT_PHASE_STATUS,
   PROJECT_PHASE_STATUS_LIST,
+  PROJECT_RESOURCE_ROLES,
   PROJECT_SCHEDULE_LIST,
 } from "../constants/project.constants";
 import {
@@ -21,17 +22,19 @@ import type {
   PhaseAllocationWriteItem,
   PhaseFinanceUpdatePayload,
 } from "../types/project-dossier.type";
-import type {
-  ProjectContract,
-  ProjectContractWritePayload,
-  ProjectCreatePayload,
-  ProjectDetail,
-  ProjectPhase,
-  ProjectPhaseCreatePayload,
-  ProjectPhaseFinance,
-  ProjectPhaseUpdatePayload,
-  ProjectProgressWritePayload,
-  ProjectUpdatePayload,
+import {
+  EMPTY_PROJECT_RESOURCES,
+  type ProjectContract,
+  type ProjectContractWritePayload,
+  type ProjectCreatePayload,
+  type ProjectDetail,
+  type ProjectPhase,
+  type ProjectPhaseCreatePayload,
+  type ProjectPhaseFinance,
+  type ProjectPhaseUpdatePayload,
+  type ProjectProgressWritePayload,
+  type ProjectResources,
+  type ProjectUpdatePayload,
 } from "../types/project.type";
 
 const optionalDate = z.string();
@@ -56,6 +59,21 @@ export const projectSchema = z
     customerPartnerId: z.string(),
     managerUserId: z.string(),
     industryIds: z.array(z.number().int().positive()),
+    salesUserIds: z.array(z.number().int().positive()),
+    resources: z.object({
+      dev: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
+      ba: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
+      qa: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
+      implementation: z
+        .number()
+        .int("Số nhân sự phải là số nguyên.")
+        .min(0, "Số nhân sự không được âm."),
+      supportOps: z
+        .number()
+        .int("Số nhân sự phải là số nguyên.")
+        .min(0, "Số nhân sự không được âm."),
+      pmo: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
+    }),
     architectureType: z.string().trim().max(100, "Kiến trúc tối đa 100 ký tự."),
     technologyStack: z.string().trim().max(1000, "Công nghệ tối đa 1000 ký tự."),
     objective: z.string().trim().max(2000, "Mục tiêu tối đa 2000 ký tự."),
@@ -98,6 +116,8 @@ export const PROJECT_FORM_DEFAULTS: ProjectFormValues = {
   customerPartnerId: "none",
   managerUserId: "none",
   industryIds: [],
+  salesUserIds: [],
+  resources: { ...EMPTY_PROJECT_RESOURCES },
   architectureType: "modular_monolith",
   technologyStack: "",
   objective: "",
@@ -122,6 +142,8 @@ export const PROJECT_FORM_FIELD_MAP: Record<string, Path<ProjectFormValues>> = {
   CustomerPartnerId: "customerPartnerId",
   ManagerUserId: "managerUserId",
   IndustryIds: "industryIds",
+  SalesUserIds: "salesUserIds",
+  Resources: "resources",
   ArchitectureType: "architectureType",
   TechnologyStack: "technologyStack",
   Objective: "objective",
@@ -147,6 +169,14 @@ const emptyToNull = (value: string): string | null => {
   return trimmed.length > 0 ? trimmed : null;
 };
 
+const resourcesOf = (values: ProjectFormValues): ProjectResources => {
+  const resources = { ...EMPTY_PROJECT_RESOURCES };
+  for (const role of PROJECT_RESOURCE_ROLES) {
+    resources[role] = values.resources[role] ?? 0;
+  }
+  return resources;
+};
+
 const profileFieldsOf = (values: ProjectFormValues) => ({
   name: values.name,
   description: emptyToNull(values.description),
@@ -156,7 +186,6 @@ const profileFieldsOf = (values: ProjectFormValues) => ({
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
   businessValue: values.businessValue.trim(),
-  estimatedManMonths: values.estimatedManMonths,
   startDate: values.startDate,
   plannedEndDate: emptyToNull(values.plannedEndDate),
   plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
@@ -187,6 +216,8 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
     record.configuration?.notificationEnabled ?? PROJECT_FORM_DEFAULTS.notificationEnabled,
   status: record.status,
   statusChangeReason: "",
+  salesUserIds: record.salesUserIds ?? [],
+  resources: { ...EMPTY_PROJECT_RESOURCES, ...record.resources },
 });
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
@@ -200,6 +231,8 @@ export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload
     delayWarningDays: values.delayWarningDays,
     notificationEnabled: values.notificationEnabled,
   },
+  salesUserIds: values.salesUserIds,
+  resources: resourcesOf(values),
 });
 
 /** PUT bỏ customerPartnerId/configuration khi đã có; chỉ gửi customer khi gán lần đầu. */
@@ -208,7 +241,12 @@ export const toProjectUpdate = (
   current: ProjectDetail,
   expectedProjectRevision: number,
 ): ProjectUpdatePayload => {
-  const base = { ...profileFieldsOf(values), expectedProjectRevision };
+  const base = {
+    ...profileFieldsOf(values),
+    expectedProjectRevision,
+    salesUserIds: values.salesUserIds,
+    resources: resourcesOf(values),
+  };
   if (!current.customerPartnerId && values.customerPartnerId !== "none") {
     return { ...base, customerPartnerId: Number(values.customerPartnerId) };
   }
