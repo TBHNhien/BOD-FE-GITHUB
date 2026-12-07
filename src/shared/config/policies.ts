@@ -28,6 +28,7 @@ export const POLICY_CATALOG = {
   PlannedExpense: ["ReadAll", "Create", "Update", "Delete", "Approve"] as const,
   PaymentMilestone: ["ReadAll", "Create", "Update", "Delete"] as const,
   SaasSubscription: ["ReadAll", "Create", "Update", "Delete"] as const,
+  SaasCategory: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   Role: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   User: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   AuditLog: ["ReadAll", "Read"] as const,

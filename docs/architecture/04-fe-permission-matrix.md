@@ -134,6 +134,19 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | **Sửa**, **Ngừng sử dụng / Kích hoạt lại** | `PUT /industries/{id}`       | `Industry.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt                 |
 | **Xoá**                                    | `DELETE /industries/{id}`    | `Industry.Delete`  | ẩn mục Xoá                                           |
 
+## Danh mục thẻ SaaS — `/saas-categories`
+
+| Thao tác                      | API                                      | Policy                 | Khi thiếu quyền                                  |
+| ----------------------------- | ---------------------------------------- | ---------------------- | ------------------------------------------------ |
+| Danh sách, tìm, lọc đang dùng | `GET /api/saas-categories`               | `SaasCategory.ReadAll` | ẩn tab Danh mục thẻ SaaS                         |
+| Mở form xem/sửa               | `GET /api/saas-categories/{id}`          | `SaasCategory.Read`    | dùng dữ liệu dòng trong danh sách                |
+| **Thêm danh mục**             | `POST /api/saas-categories`              | `SaasCategory.Create`  | ẩn nút                                           |
+| **Sửa**, bật/tắt              | `PUT /api/saas-categories/{id}`          | `SaasCategory.Update`  | form chỉ xem; ẩn mục ngừng/kích hoạt             |
+| **Xoá mềm**                   | `DELETE /api/saas-categories/{id}`       | `SaasCategory.Delete`  | ẩn mục Xoá                                       |
+| Dropdown trên form thuê bao   | `GET /api/saas-categories?isActive=true` | `SaasCategory.ReadAll` | ẩn ô chọn; giữ `saasCategoryId` đang gắn khi lưu |
+
+Form thuê bao (`SaasSubscription.Create` / `Update`) gửi `saasCategoryId` hoặc `null`, không gửi `planTier`.
+
 ## Chi phí doanh nghiệp — `/company-expenses`
 
 | Thao tác                              | API                                                      | Policy                             | Khi thiếu quyền                                       |

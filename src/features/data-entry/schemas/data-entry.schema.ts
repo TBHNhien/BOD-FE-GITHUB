@@ -2,7 +2,6 @@ import { z } from "zod";
 import {
   CLOSING_STATUSES,
   PAYMENT_MILESTONE_STATUSES,
-  SAAS_PLAN_TIERS,
   SAAS_SUBSCRIPTION_STATUSES,
 } from "../constants/data-entry.constants";
 import { HR_WORKFORCE_KEYS } from "../constants/data-entry.constants";
@@ -452,12 +451,14 @@ export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthU
 
 /* ── 6. SaaS — Thuê bao & Chi phí sản phẩm ── */
 
+export const SAAS_CATEGORY_NONE = "__none__";
+
 export const saasSubscriptionRowSchema = z
   .object({
     productId: z.string(),
     productName: z.string().trim().min(1, "Vui lòng chọn hoặc nhập sản phẩm."),
     customerName: z.string().trim().min(1, "Vui lòng nhập tên khách hàng."),
-    planTier: z.enum(SAAS_PLAN_TIERS),
+    saasCategoryId: z.string(),
     mrr: optionalMoneyString,
     startDate: z
       .string()
@@ -495,7 +496,7 @@ export const toSaasSubscriptionFormValues = (
         productId: record.productId ? String(record.productId) : "",
         productName: record.productName,
         customerName: record.customerName,
-        planTier: record.planTier,
+        saasCategoryId: record.saasCategoryId ? String(record.saasCategoryId) : SAAS_CATEGORY_NONE,
         mrr: nullableNumberToCanonical(record.mrr),
         startDate: record.startDate,
         endDate: record.endDate ?? "",
@@ -507,7 +508,7 @@ export const toSaasSubscriptionFormValues = (
         productId: "",
         productName: "",
         customerName: "",
-        planTier: "PRO",
+        saasCategoryId: SAAS_CATEGORY_NONE,
         mrr: "",
         startDate: defaultStartDate,
         endDate: "",
@@ -522,7 +523,10 @@ export const toSaasSubscriptionPayload = (
   productId: values.productId ? Number(values.productId) : null,
   productName: values.productName.trim(),
   customerName: values.customerName.trim(),
-  planTier: values.planTier,
+  saasCategoryId:
+    values.saasCategoryId && values.saasCategoryId !== SAAS_CATEGORY_NONE
+      ? Number(values.saasCategoryId)
+      : null,
   mrr: canonicalToNullableNumber(values.mrr),
   startDate: values.startDate,
   endDate: values.endDate.trim() || null,

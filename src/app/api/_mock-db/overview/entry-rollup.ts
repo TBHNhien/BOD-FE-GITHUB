@@ -1030,6 +1030,7 @@ export const rollupSaas = (
     starter: { count: 0, mrr: 0 },
   };
   for (const sub of activeAtEnd) {
+    if (!sub.planTier) continue;
     const code = TIER_MAP[sub.planTier];
     tierStats[code].count += 1;
     tierStats[code].mrr += sub.mrr ?? 0;

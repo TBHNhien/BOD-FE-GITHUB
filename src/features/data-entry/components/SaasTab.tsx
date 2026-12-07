@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { saasCategoryQueries } from "@/features/saas-categories";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
@@ -44,7 +45,7 @@ import {
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDisplayDate, formatDisplayDateTime } from "@/shared/utils/date.utils";
 import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { SAAS_PLAN_TIERS, SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
+import { SAAS_SUBSCRIPTION_STATUSES } from "../constants/data-entry.constants";
 import {
   dataEntryQueries,
   refreshSaasCostsMonth,
@@ -52,6 +53,7 @@ import {
 } from "../queries/data-entry.queries";
 import {
   EMPTY_SAAS_COSTS_FORM,
+  SAAS_CATEGORY_NONE,
   saasCostsFormSchema,
   saasSubscriptionRowSchema,
   toSaasCostsFormValues,
@@ -109,7 +111,28 @@ const TIER_TONE: Record<SaasPlanTier, StatusTone> = {
   ENTERPRISE: "warning",
 };
 
+const subscriptionBadgeText = (
+  record: SaasSubscriptionRecord,
+  tierText: (tier: SaasPlanTier) => string,
+  uncategorized: string,
+): string => {
+  if (record.saasCategoryName) return record.saasCategoryName;
+  if (record.planTier) return tierText(record.planTier);
+  return uncategorized;
+};
+
+const subscriptionTierTone = (record: SaasSubscriptionRecord): StatusTone => {
+  if (record.saasCategoryName) return "info";
+  if (record.planTier) return TIER_TONE[record.planTier];
+  return "neutral";
+};
+
 interface ProductOption {
+  id: number;
+  name: string;
+}
+
+interface CategoryOption {
   id: number;
   name: string;
 }
@@ -119,15 +142,43 @@ interface SubscriptionRowEditorProps {
   defaultStartDate: string;
   focusKey: string;
   products: readonly ProductOption[];
+  categories: readonly CategoryOption[];
+  canPickCategory: boolean;
   onClose: () => void;
   onSavedCreateNext?: () => void;
 }
+
+const categorySelectOptions = (
+  categories: readonly CategoryOption[],
+  record: SaasSubscriptionRecord | null,
+  noneLabel: string,
+  retiredLabel: (name: string) => string,
+) => {
+  const options = [
+    { value: SAAS_CATEGORY_NONE, label: noneLabel },
+    ...categories.map((category) => ({ value: String(category.id), label: category.name })),
+  ];
+  if (
+    record?.saasCategoryId != null &&
+    !categories.some((category) => category.id === record.saasCategoryId)
+  ) {
+    const name =
+      record.saasCategoryName ?? record.saasCategoryCode ?? String(record.saasCategoryId);
+    options.splice(1, 0, {
+      value: String(record.saasCategoryId),
+      label: retiredLabel(name),
+    });
+  }
+  return options;
+};
 
 const SubscriptionRowEditor = ({
   record,
   defaultStartDate,
   focusKey,
   products,
+  categories,
+  canPickCategory,
   onClose,
   onSavedCreateNext,
 }: SubscriptionRowEditorProps) => {
@@ -219,15 +270,16 @@ const SubscriptionRowEditor = ({
             required
             placeholder={t("saas.placeholders.customerName")}
           />
-          <SelectField<SaasSubscriptionFormValues>
-            name="planTier"
-            label={t("saas.fields.planTier")}
-            required
-            options={SAAS_PLAN_TIERS.map((tier) => ({
-              value: tier,
-              label: t(`saas.tiers.${tier}`),
-            }))}
-          />
+          {canPickCategory && (
+            <SelectField<SaasSubscriptionFormValues>
+              name="saasCategoryId"
+              label={t("saas.fields.category")}
+              placeholder={t("saas.uncategorized")}
+              options={categorySelectOptions(categories, record, t("saas.uncategorized"), (name) =>
+                t("saas.categoryRetired", { name }),
+              )}
+            />
+          )}
           <MoneyField<SaasSubscriptionFormValues>
             name="mrr"
             label={t("saas.fields.mrr")}
@@ -326,13 +378,22 @@ export const SaasTab = ({
   const draftSeq = useRef(0);
 
   const canReadProducts = can("Product.ReadAll");
+  const canReadCategories = can("SaasCategory.ReadAll");
   const productsQuery = useQuery({
     ...dataEntryQueries.productOptions(),
     enabled: canReadProducts,
   });
+  const categoryQuery = useQuery({
+    ...saasCategoryQueries.list({ isActive: true }),
+    enabled: canReadCategories,
+  });
   const productOptions = useMemo<ProductOption[]>(
     () => (productsQuery.data?.items ?? []).map((p) => ({ id: p.id, name: p.name })),
     [productsQuery.data],
+  );
+  const categoryOptions = useMemo<CategoryOption[]>(
+    () => (categoryQuery.data ?? []).map((category) => ({ id: category.id, name: category.name })),
+    [categoryQuery.data],
   );
 
   const subsQuery = useQuery(dataEntryQueries.subscriptions({ status: statusFilter || undefined }));
@@ -550,6 +611,8 @@ export const SaasTab = ({
                   defaultStartDate={toPeriodStart(month)}
                   focusKey={`sub-draft-${draftKey}`}
                   products={productOptions}
+                  categories={categoryOptions}
+                  canPickCategory={canReadCategories}
                   onClose={() => setDraftKey(null)}
                   onSavedCreateNext={openNewDraft}
                 />
@@ -564,6 +627,8 @@ export const SaasTab = ({
                     defaultStartDate={toPeriodStart(month)}
                     focusKey={`sub-edit-${record.id}`}
                     products={productOptions}
+                    categories={categoryOptions}
+                    canPickCategory={canReadCategories}
                     onClose={() => setEditingId(null)}
                   />
                 </li>
@@ -578,8 +643,12 @@ export const SaasTab = ({
                       <span className="text-foreground text-sm font-semibold">
                         {record.customerName}
                       </span>
-                      <StatusBadge tone={TIER_TONE[record.planTier]}>
-                        {t(`saas.tiers.${record.planTier}`)}
+                      <StatusBadge tone={subscriptionTierTone(record)}>
+                        {subscriptionBadgeText(
+                          record,
+                          (tier) => t(`saas.tiers.${tier}`),
+                          t("saas.uncategorized"),
+                        )}
                       </StatusBadge>
                       <StatusBadge tone={SUB_STATUS_TONE[record.status]}>
                         {t(`saas.status.${record.status}`)}
