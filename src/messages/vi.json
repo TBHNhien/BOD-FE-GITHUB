@@ -3703,9 +3703,14 @@
             ],
             ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
             [
-              "Cơ Cấu Lead, Cơ Cấu Customer (chia theo giai đoạn)",
-              "Tổng là số thật; cách chia là số mẫu",
-              ""
+              "Cơ Cấu Lead",
+              "Lead → Tạo Lead, rồi chọn Trạng thái",
+              "Mới tiếp nhận, Đã liên hệ, Đủ điều kiện, Đã chuyển đổi, Không phù hợp"
+            ],
+            [
+              "Cơ Cấu Customer",
+              "Customer → Thêm khách hàng, hoặc Opty → Chốt thắng, Lead → Chuyển thành Khách hàng",
+              "Đang hoạt động hoặc Ngưng hoạt động"
             ]
           ]
         }
@@ -3774,7 +3779,12 @@
               "2 → Dự Án → Chi Tiết → Thực Thu & Thực Chi"
             ],
             ["Chi phí doanh nghiệp", "1 → Điều Hành → Cơ Cấu Chi Phí và Tổng Quan P&L (Chi phí)"],
-            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"]
+            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
+            ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
+            [
+              "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",
+              "6 → Tổng Quan → Cơ Cấu Customer"
+            ]
           ]
         }
       },

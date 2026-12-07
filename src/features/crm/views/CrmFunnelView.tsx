@@ -120,6 +120,7 @@ export const CrmFunnelView = () => {
   };
 
   const funnelQuery = useQuery(crmQueries.funnel(queryParams));
+  const breakdownQuery = useQuery(crmQueries.statusBreakdown(queryParams));
   const data = funnelQuery.data;
 
   const priorityLeadsQuery = useQuery({
@@ -173,7 +174,7 @@ export const CrmFunnelView = () => {
   const opportunityCount = data?.opportunityCount ?? 0;
   const customerCount = data?.customerCount ?? 0;
 
-  const funnelBase = Math.max(leadCount, 1);
+  const funnelBase = Math.max(leadCount, opportunityCount, customerCount, 1);
   const toFunnelWidth = (count: number) =>
     Math.min(Math.max((count / funnelBase) * 100, FUNNEL_MIN_WIDTH_PCT), 100);
 
@@ -184,7 +185,7 @@ export const CrmFunnelView = () => {
       count: leadCount,
       widthPct: toFunnelWidth(leadCount),
       href: canReadLeads ? PATHS.CRM.LEADS : undefined,
-      barClass: "bg-chart-4 text-primary-foreground",
+      barClass: "bg-chart-1 text-primary-foreground",
     },
     {
       key: "opportunities",
@@ -192,7 +193,7 @@ export const CrmFunnelView = () => {
       count: opportunityCount,
       widthPct: toFunnelWidth(opportunityCount),
       href: canReadOpportunities ? PATHS.CRM.OPPORTUNITIES : undefined,
-      barClass: "bg-chart-3 text-primary-foreground",
+      barClass: "bg-brand text-brand-foreground",
     },
     {
       key: "customers",
@@ -200,7 +201,7 @@ export const CrmFunnelView = () => {
       count: customerCount,
       widthPct: toFunnelWidth(customerCount),
       href: canReadCustomers ? PATHS.CRM.CUSTOMERS : undefined,
-      barClass: "bg-chart-1 text-primary-foreground",
+      barClass: "bg-destructive text-primary-foreground",
     },
   ];
 
@@ -421,7 +422,16 @@ export const CrmFunnelView = () => {
               </SectionCard>
             </div>
 
-            {Boolean(data) && <CrmStatusBreakdownSection data={data!} />}
+            {Boolean(data) && (
+              <CrmStatusBreakdownSection
+                data={data!}
+                leads={breakdownQuery.data?.leads}
+                customers={breakdownQuery.data?.customers}
+                breakdownLoading={breakdownQuery.isLoading}
+                breakdownError={breakdownQuery.error}
+                onRetryBreakdown={() => void breakdownQuery.refetch()}
+              />
+            )}
 
             {canReadLeads && (
               <SectionCard

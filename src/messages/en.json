@@ -3703,9 +3703,14 @@
             ],
             ["Priority Leads", "Lead → Priority = High", ""],
             [
-              "Lead Structure, Customer Structure (by stage)",
-              "Totals are real; the split is sample data",
-              ""
+              "Lead Structure",
+              "Lead → Create lead, then set Status",
+              "New, Contacted, Qualified, Converted, Disqualified"
+            ],
+            [
+              "Customer Structure",
+              "Customer → Add customer, or Opty → Close won, Lead → Convert to customer",
+              "Active or Inactive"
             ]
           ]
         }
@@ -3771,7 +3776,9 @@
               "2 → Projects → Detail → Cash In & Out"
             ],
             ["Company expenses", "1 → Executive → Cost Structure and P&L Overview (Cost)"],
-            ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"]
+            ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"],
+            ["Lead → Status", "6 → Overview → Lead Structure"],
+            ["Customer → Status (Active / Inactive)", "6 → Overview → Customer Structure"]
           ]
         }
       },
