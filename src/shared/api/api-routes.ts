@@ -222,11 +222,9 @@ export const ApiRouters = {
     ROOT: "/api/provinces",
     WARDS: (provinceId: string | number) => `/api/provinces/${provinceId}/wards`,
   },
-  DIGITAL_TRANSFORMATION_REVENUES: {
-    ROOT: "/api/digital-transformation-revenues",
-    SUMMARY: "/api/digital-transformation-revenues/summary",
-    BATCH: "/api/digital-transformation-revenues/batch",
-    DETAIL: (id: string | number) => `/api/digital-transformation-revenues/${id}`,
+  DIGITAL_TRANSFORMATION: {
+    ROOT: "/api/digital-transformation",
+    SUMMARY: "/api/digital-transformation/summary",
   },
   /** Phân hệ 7 — màn cấu hình BE chưa có API: BFF mock `/api/mock/settings/*`. */
   SETTINGS: {
@@ -514,11 +512,9 @@ export const BackendApiPaths = {
     ROOT: "/provinces",
     WARDS: (provinceId: string | number) => `/provinces/${provinceId}/wards`,
   },
-  DIGITAL_TRANSFORMATION_REVENUES: {
-    ROOT: "/api/v1/digital-transformation-revenues",
-    SUMMARY: "/api/v1/digital-transformation-revenues/summary",
-    BATCH: "/api/v1/digital-transformation-revenues/batch",
-    DETAIL: (id: string | number) => `/api/v1/digital-transformation-revenues/${id}`,
+  DIGITAL_TRANSFORMATION: {
+    ROOT: "/api/v1/digital-transformation",
+    SUMMARY: "/api/v1/digital-transformation/summary",
   },
   ROLES: {
     ROOT: "/roles",

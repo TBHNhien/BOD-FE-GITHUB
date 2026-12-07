@@ -161,6 +161,7 @@ export const APP_NAVIGATION: NavigationItem[] = [
     href: PATHS.GOV_DX.ROOT,
     labelKey: "govDigitalTransform",
     iconName: "building",
+    policies: ["DigitalTransformationRevenue.Read"],
     matchPrefixes: [PATHS.GOV_DX.ROOT],
     children: [
       {

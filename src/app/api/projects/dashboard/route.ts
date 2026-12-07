@@ -20,6 +20,8 @@ const FILTER_KEYS = [
   "currency",
   "featuredTab",
   "featuredLimit",
+  "salesUserId",
+  "isDigitalTransformation",
 ] as const;
 
 const buildQuery = (sp: URLSearchParams): string => {

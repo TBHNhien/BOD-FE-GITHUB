@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { forwardBackendJson } from "@/app/api/_bff/forward-backend";
 import { BackendApiPaths } from "@/shared/api/api-routes";
 
-const ALLOWED = ["from", "to", "year", "quarter"] as const;
+const ALLOWED = ["provinceId", "from", "to", "year", "quarter", "asOfDate", "currency"] as const;
 
 const buildQuery = (sp: URLSearchParams): string => {
   const out = new URLSearchParams();
@@ -17,7 +17,7 @@ const buildQuery = (sp: URLSearchParams): string => {
 export async function GET(request: NextRequest) {
   return forwardBackendJson({
     request,
-    backendPath: `${BackendApiPaths.DIGITAL_TRANSFORMATION_REVENUES.SUMMARY}${buildQuery(request.nextUrl.searchParams)}`,
+    backendPath: `${BackendApiPaths.DIGITAL_TRANSFORMATION.SUMMARY}${buildQuery(request.nextUrl.searchParams)}`,
     method: "GET",
   });
 }

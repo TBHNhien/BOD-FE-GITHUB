@@ -77,11 +77,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     tabs: [
       { href: PATHS.DATA_ENTRY.ROOT, labelKey: "dataEntry", policy: "CompanyExpense.ReadAll" },
       {
-        href: PATHS.DIGITAL_TRANSFORMATION_REVENUES.ROOT,
-        labelKey: "digitalTransformRevenue",
-        policy: "DigitalTransformationRevenue.Read",
-      },
-      {
         href: PATHS.ACCOUNTING_DOCUMENTS.ROOT,
         labelKey: "accountingDocuments",
         policy: "AccountingDocument.ReadAll",

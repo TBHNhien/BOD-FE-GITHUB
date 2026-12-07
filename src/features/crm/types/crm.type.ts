@@ -351,10 +351,16 @@ export interface CrmCustomerListItem {
   totalRevenue: number;
   /** Có khi portfolio không lọc cứng `isCustomer`. */
   isCustomer?: boolean;
+  isDigitalTransformation?: boolean;
+  provinceId?: number | null;
+  provinceCode?: string | null;
+  provinceName?: string | null;
 }
 
 export interface CrmCreateCustomerPayload {
   name: string;
+  isDigitalTransformation?: boolean;
+  provinceId?: number | null;
   partnerType?: string | null;
   taxCode?: string | null;
   contactName?: string | null;
@@ -370,6 +376,8 @@ export interface CrmCreateCustomerPayload {
 
 export interface CrmUpdateCustomerPayload {
   name: string;
+  isDigitalTransformation?: boolean;
+  provinceId?: number | null;
   partnerType?: string | null;
   taxCode?: string | null;
   contactName?: string | null;
@@ -454,6 +462,10 @@ export interface CrmCustomer360Data {
   industryName: string | null;
   ownerUserId?: number | null;
   ownerName: string | null;
+  isDigitalTransformation?: boolean;
+  provinceId?: number | null;
+  provinceCode?: string | null;
+  provinceName?: string | null;
   revenueSummary: CrmCustomerRevenueSummary;
   projects: readonly CrmCustomerProjectRef[];
   saasProducts: readonly CrmCustomerSaasRef[];

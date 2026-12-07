@@ -5,7 +5,7 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { FolderKanban, Layers, MapPin, PieChart, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
-  DxProvinceMonthsDrawer,
+  DxProvinceProjectsDrawer,
   dxRevenueQueries,
   fromOverviewPeriod,
 } from "@/features/digital-transform-revenue";
@@ -204,13 +204,12 @@ export const GeneralView = () => {
     return {
       hide: false,
       mock: false,
-      items: toShareItems(
-        provinces.map((p) => ({
-          key: String(p.provinceId),
-          label: p.provinceName,
-          valueBillion: p.revenue / BILLION,
-        })),
-      ),
+      items: provinces.map((p) => ({
+        key: String(p.provinceId),
+        label: p.provinceName,
+        valueBillion: Math.round((p.revenue / BILLION) * 100) / 100,
+        percent: p.percentage,
+      })),
     };
   })();
 
@@ -315,14 +314,17 @@ export const GeneralView = () => {
         </div>
       )}
 
-      <DxProvinceMonthsDrawer
+      <DxProvinceProjectsDrawer
         open={Boolean(drillProvince)}
         onOpenChange={(open) => {
           if (!open) setDrillProvince(null);
         }}
-        provinceId={drillProvince?.id ?? null}
         provinceName={drillProvince?.name ?? ""}
-        periodParams={dxPeriodParams}
+        projects={
+          dxSummaryQuery.data?.provinces.find(
+            (province) => province.provinceId === drillProvince?.id,
+          )?.projects ?? []
+        }
       />
     </Page>
   );

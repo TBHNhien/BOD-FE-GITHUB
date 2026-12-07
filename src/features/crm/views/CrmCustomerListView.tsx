@@ -261,7 +261,11 @@ export const CrmCustomerListView = () => {
                           </h3>
                           <TruncatedText
                             text={
-                              [customer.industryName, customer.ownerName]
+                              [
+                                customer.isDigitalTransformation ? customer.provinceName : null,
+                                customer.industryName,
+                                customer.ownerName,
+                              ]
                                 .filter(Boolean)
                                 .join(" · ") || "—"
                             }

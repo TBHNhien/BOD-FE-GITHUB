@@ -80,6 +80,7 @@ export const ProjectPortfolioView = () => {
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
       featuredTab: params.featuredTab,
       featuredLimit: 12,
+      isDigitalTransformation: false,
       ...(params.salesUserId ? { salesUserId: Number(params.salesUserId) } : {}),
     }),
     [periodParams.period, periodParams.year, activeMonth, params.featuredTab, params.salesUserId],

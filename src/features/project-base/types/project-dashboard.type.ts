@@ -23,6 +23,8 @@ export interface ProjectDashboardFilter {
   currency?: string;
   featuredTab?: ProjectDashboardFeaturedTab;
   featuredLimit?: number;
+  /** `false` tách dự án chuyển đổi số khỏi danh mục dự án doanh nghiệp. */
+  isDigitalTransformation?: boolean;
 }
 
 export interface ProjectDashboardPeriodInfo {

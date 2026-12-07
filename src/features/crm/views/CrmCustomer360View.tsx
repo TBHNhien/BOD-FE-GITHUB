@@ -198,6 +198,14 @@ export const CrmCustomer360View = ({ id }: { id: string }) => {
                     ),
                   },
                   { label: t("customers.fields.partnerType"), value: customer.partnerType || "—" },
+                  ...(customer.isDigitalTransformation
+                    ? [
+                        {
+                          label: t("customers.fields.province"),
+                          value: customer.provinceName || "—",
+                        },
+                      ]
+                    : []),
                   { label: t("customers.fields.taxCode"), value: customer.taxCode || "—" },
                   { label: t("leads.fields.contactName"), value: customer.contactName || "—" },
                   { label: t("leads.fields.email"), value: customer.email || "—" },

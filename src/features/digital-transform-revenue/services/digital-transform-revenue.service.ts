@@ -2,13 +2,10 @@ import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
 import type { ApiResponse, PaginatedData } from "@/shared/types/api.type";
 import type {
-  DxRevenueCreatedResult,
-  DxRevenueItem,
+  DxProjectItem,
   DxRevenueListParams,
   DxRevenuePeriodParams,
   DxRevenueSummary,
-  DxRevenueUpsertPayload,
-  DxRevenueWrite,
   ProvinceOption,
 } from "../types/digital-transform-revenue.type";
 
@@ -43,7 +40,7 @@ export const digitalTransformRevenueService = {
     options?: { signal?: AbortSignal },
   ): Promise<ApiResponse<DxRevenueSummary>> =>
     callApi<DxRevenueSummary>(
-      `${ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.SUMMARY}${toQueryString(params)}`,
+      `${ApiRouters.DIGITAL_TRANSFORMATION.SUMMARY}${toQueryString(params)}`,
       undefined,
       "get",
       options,
@@ -52,63 +49,11 @@ export const digitalTransformRevenueService = {
   getList: (
     params: DxRevenueListParams,
     options?: { signal?: AbortSignal },
-  ): Promise<ApiResponse<DxRevenueItem[]>> =>
-    callApi<DxRevenueItem[]>(
-      `${ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.ROOT}${toQueryString(params)}`,
+  ): Promise<ApiResponse<DxProjectItem[]>> =>
+    callApi<DxProjectItem[]>(
+      `${ApiRouters.DIGITAL_TRANSFORMATION.ROOT}${toQueryString(params)}`,
       undefined,
       "get",
       options,
     ),
-
-  getDetail: (
-    id: string | number,
-    options?: { signal?: AbortSignal },
-  ): Promise<ApiResponse<DxRevenueItem>> =>
-    callApi<DxRevenueItem>(
-      ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.DETAIL(id),
-      undefined,
-      "get",
-      options,
-    ),
-
-  create: (payload: DxRevenueUpsertPayload): Promise<ApiResponse<DxRevenueCreatedResult>> =>
-    callApi<DxRevenueCreatedResult>(
-      ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.ROOT,
-      payload,
-      "post",
-    ),
-
-  update: (id: string | number, payload: DxRevenueUpsertPayload): Promise<ApiResponse<null>> =>
-    callApi<null>(ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.DETAIL(id), payload, "put"),
-
-  remove: (id: string | number): Promise<ApiResponse<null>> =>
-    callApi<null>(ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.DETAIL(id), undefined, "delete"),
-
-  /** Ghi lần lượt từng tháng. Dừng ở lệnh đầu tiên BE từ chối. */
-  applyWrites: async (writes: readonly DxRevenueWrite[]): Promise<ApiResponse<null>> => {
-    for (const write of writes) {
-      let res: ApiResponse<DxRevenueCreatedResult | null>;
-      if (write.op === "create") {
-        res = await callApi<DxRevenueCreatedResult>(
-          ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.ROOT,
-          write.payload,
-          "post",
-        );
-      } else if (write.op === "update") {
-        res = await callApi<null>(
-          ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.DETAIL(write.id),
-          write.payload,
-          "put",
-        );
-      } else {
-        res = await callApi<null>(
-          ApiRouters.DIGITAL_TRANSFORMATION_REVENUES.DETAIL(write.id),
-          undefined,
-          "delete",
-        );
-      }
-      if (!res.result) return { ...res, data: null };
-    }
-    return { data: null, result: true, statusCode: 200, message: "Success" };
-  },
 };

@@ -3017,6 +3017,8 @@
       "crossSellSuccess": "Cross-sell/Upsell opportunity added to the pipeline.",
       "fields": {
         "name": "Customer name",
+        "digitalTransformation": "Digital transformation",
+        "province": "Province",
         "taxCode": "Tax code",
         "status": "Status",
         "partnerType": "Type",
@@ -3480,7 +3482,9 @@
   },
   "digitalTransformRevenue": {
     "title": "Digital transformation revenue by province",
-    "drillTitle": "Monthly breakdown",
+    "drillTitle": "Province projects",
+    "emptyProjectsTitle": "No projects",
+    "emptyProjectsDescription": "This province has no digital-transformation projects in the period.",
     "addProvinceButton": "Add province",
     "addProvinceTitle": "Add province — enter 12 months",
     "addProvinceHint": "Pick one province, enter monthly revenue, then save once.",
@@ -3524,7 +3528,10 @@
     "prev": "Previous province",
     "next": "Next province",
     "notFoundTitle": "Province not found",
-    "notFoundDescription": "This province is not in the sample set. Go back to the overview to pick another.",
+    "notFoundDescription": "This province has no figures in the selected period. Go back to the overview to pick another.",
+    "emptyProjectsTitle": "No projects yet",
+    "emptyProjectsDescription": "Projects appear after a digital-transformation customer is linked to a project.",
+    "projectMeta": "Progress {count}%",
     "emptyTitle": "No revenue in this period",
     "emptyDescription": "Change the month, quarter or year filter to see another period.",
     "monthLabel": "Month {month}/{year}",
@@ -3533,7 +3540,7 @@
       "structure": "Breakdown by province",
       "list": "Provinces",
       "province": "Province revenue",
-      "months": "Revenue by month"
+      "projects": "Province projects"
     },
     "kpi": {
       "totalRevenue": "Total revenue",
@@ -3541,6 +3548,8 @@
       "leader": "Leading province",
       "periodRevenue": "Revenue in period",
       "share": "Share",
+      "contractValue": "Contract value",
+      "collected": "Collected",
       "monthCount": "Months with data"
     },
     "charts": {
@@ -3560,7 +3569,7 @@
       "donut": "Revenue mix by province",
       "rank": "Province revenue ranking",
       "list": "Province list",
-      "monthly": "Monthly revenue of the province",
+      "projects": "Province projects",
       "months": "Entered months"
     }
   },
@@ -3571,7 +3580,7 @@
         "title": "General Rules",
         "items": [
           "The first 6 sidebar modules (Finance - Accounting, Projects, SaaS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
-          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products, Organization & Org Chart, Digital transformation revenue.",
+          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products, Organization & Org Chart, digital-transformation customers.",
           "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
           "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
           "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
@@ -3695,12 +3704,12 @@
             ],
             [
               "Digital Transformation By Province",
-              "System Settings → Data entry → Digital transformation revenue → Add province → Monthly revenue → Save 12 months",
-              ""
+              "Partners & Customers → turn on Digital transformation and pick a province, then Project management → create a project for that customer → Contract and Phases",
+              "Open a slice to see that province's projects. The 12-month grid is gone."
             ],
             [
               "Customers Across The 3 Main Lines",
-              "Projects: customers in System Settings → Catalogs → Project management; SaaS: subscriptions; Digital transformation: provinces with revenue",
+              "Projects: customers that are not digital transformation; SaaS: active subscriptions; Digital transformation: provinces of projects linked to a digital-transformation customer",
               ""
             ]
           ]
@@ -3817,9 +3826,9 @@
         "key": "m4GovDx",
         "title": "Module 4 · Government Digital Transformation",
         "items": [
-          "Overview and Detail are sample data: Total revenue, Provinces with revenue, Leading province, Revenue mix, Revenue by province, Provinces, Revenue in period, Share, Revenue by month.",
-          "When real numbers are connected, enter them in System Settings → Data entry → Digital transformation revenue.",
-          "Province revenue already has real numbers in Module 1 → Business → Digital Transformation By Province."
+          "Total revenue, province count, leading province, mix and province list come from projects of digital-transformation customers.",
+          "Enter them in Partners & Customers: turn on Digital transformation and pick a province. Then create a project for that customer and enter the contract and phases.",
+          "Open a province to see its projects. Open a project to see the project record."
         ]
       },
       {
@@ -3936,8 +3945,8 @@
               "Not shown on any BOD screen yet"
             ],
             [
-              "Digital transformation revenue",
-              "1 → Business → Digital Transformation By Province and Customers"
+              "Customer → Digital transformation + province, then that customer's projects",
+              "1 → Business → Digital Transformation By Province and Customers; 4 → Government Digital Transformation"
             ],
             [
               "Project management → Contract → Value before tax",

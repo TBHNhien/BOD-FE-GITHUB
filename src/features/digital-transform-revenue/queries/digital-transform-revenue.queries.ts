@@ -13,7 +13,6 @@ export const dxRevenueKeys = {
   summary: (params: DxRevenuePeriodParams) => [...dxRevenueKeys.summaryRoot(), params] as const,
   listRoot: () => [...dxRevenueKeys.all, "list"] as const,
   list: (params: DxRevenueListParams) => [...dxRevenueKeys.listRoot(), params] as const,
-  detail: (id: string | number) => [...dxRevenueKeys.all, "detail", String(id)] as const,
 };
 
 export const dxRevenueQueries = {
@@ -42,14 +41,6 @@ export const dxRevenueQueries = {
         );
         return Array.isArray(data) ? data : [];
       },
-      staleTime: 30_000,
-    }),
-
-  detail: (id: string | number) =>
-    queryOptions({
-      queryKey: dxRevenueKeys.detail(id),
-      queryFn: async ({ signal }) =>
-        unwrapApiResult(await digitalTransformRevenueService.getDetail(id, { signal })),
       staleTime: 30_000,
     }),
 };

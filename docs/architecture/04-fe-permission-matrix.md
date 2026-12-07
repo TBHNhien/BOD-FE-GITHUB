@@ -230,23 +230,16 @@ Chỉ đọc — không Create/Update/Delete. List gom theo `(changeSetId, entit
 | Toàn bộ dashboard điều hành       | `GET /dashboard/executive/overview`, `/portfolio` | `Dashboard.ExecutiveRead`                        |
 | Sơ đồ tổ chức trên `/overview/hr` | `GET /api/v1/org-chart?includeInactive=false`     | `OrgUnit.Read` (cross-module; ẩn khối nếu thiếu) |
 
-## Doanh thu chuyển đổi số theo Tỉnh — `/overview/general` (donut) + `/digital-transformation-revenues` (CRUD)
+## Chuyển đổi số — đọc từ dự án, nhập qua khách hàng
 
-| Thao tác trên giao diện                                     | API (BFF → BE)                                        | Policy                                | Khi thiếu quyền               |
-| ----------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------- | ----------------------------- |
-| Donut «Chuyển đổi số theo Tỉnh» trên `/overview/general`    | `GET /api/v1/digital-transformation-revenues/summary` | `DigitalTransformationRevenue.Read`   | ẩn donut; không gọi API       |
-| Danh sách tỉnh đã nhập (`/digital-transformation-revenues`) | `GET /api/v1/digital-transformation-revenues?year=`   | `DigitalTransformationRevenue.Read`   | ẩn tab; route báo thiếu quyền |
-| Dropdown tỉnh (form Thêm)                                   | `GET /provinces?page=1&pageSize=100`                  | (auth)                                | form thiếu option             |
-| **Thêm tỉnh** (chọn 1 tỉnh + các tháng có số)               | `POST /api/v1/digital-transformation-revenues`        | `DigitalTransformationRevenue.Create` | ẩn nút Thêm tỉnh              |
-| **Sửa** tháng đã có                                         | `PUT /api/v1/digital-transformation-revenues/{id}`    | `DigitalTransformationRevenue.Update` | ẩn Sửa / không mở form        |
-| **Sửa** thêm tháng mới / xoá một tháng                      | `POST` tháng mới, `DELETE …/{id}` tháng bị xoá số     | `Create` / `Delete`                   | BE trả 403 nếu thiếu quyền    |
-| **Xoá tỉnh trong năm**                                      | `DELETE /api/v1/digital-transformation-revenues/{id}` | `DigitalTransformationRevenue.Delete` | ẩn nút Xoá                    |
+| Thao tác trên giao diện                                                | API (BFF → BE)                                                        | Policy                                      | Khi thiếu quyền  |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------- | ---------------- |
+| Donut tỉnh trên `/overview/general`, `/gov-dx`, `/gov-dx/{provinceId}` | `GET /api/v1/digital-transformation/summary`                          | `DigitalTransformationRevenue.Read`         | ẩn menu và donut |
+| Danh sách dự án của tỉnh                                               | `projects[]` trong summary, hoặc `GET /api/v1/digital-transformation` | `DigitalTransformationRevenue.Read`         | —                |
+| Bật cờ chuyển đổi số + chọn tỉnh khi tạo/sửa khách                     | `POST` / `PUT /api/crm/customers`, `GET /provinces`                   | `CrmCustomer.Create` / `CrmCustomer.Update` | ẩn form          |
+| Danh mục dự án doanh nghiệp                                            | `GET /api/projects/dashboard?isDigitalTransformation=false`           | `Project.ReadAll`                           | ẩn menu          |
 
-> Bar «số khách hàng CDSO» trên `/overview/general` và slice DX trên `/` (executive) **chưa** dùng API này — vẫn mock / `SERVICE` monthly metrics (data-gap).
-
-## Chuyển Đổi Số Nhà Nước — `/gov-dx` và `/gov-dx/{provinceId}`
-
-Hai màn BOD đang là số mẫu (`data-mock`), chưa gọi API. Menu Chi Tiết mở tỉnh mẫu `1` (Hồ Chí Minh). Khi nối thật: summary + danh sách tháng, quyền `DigitalTransformationRevenue.Read`.
+Số chuyển đổi số không còn nhập theo tháng. Tạo khách hàng gắn tỉnh, rồi tạo dự án và ghi hợp đồng / giai đoạn như dự án thường.
 
 ## Điều hướng khi thiếu `ReadAll`
 
