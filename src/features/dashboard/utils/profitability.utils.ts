@@ -1,9 +1,8 @@
-import type { BlockDataStatus, FinancialPerformance } from "../types/dashboard.type";
+import type { BlockDataStatus } from "../types/dashboard.type";
 import type {
   EnteredFinanceRollup,
   ExecutiveExtraData,
   ProfitabilitySnapshot,
-  RevenueStructureItem,
 } from "../types/executive.type";
 
 const BILLION = 1e9;
@@ -35,49 +34,28 @@ export interface ExecutiveEffectiveFinance {
 }
 
 /**
- * Kết hợp số THẬT từ BE (`overview.financialPerformance`, `companyExpenseQueries.summary`)
- * với sổ tài chính & lịch thu tiền đã nhập (`extra.enteredFinance`, `extra.cashflowEntry`).
+ * P&L từ số NHẬP TAY (06/12/2026: không còn lấy doanh thu / chi phí dự án tính ở Quản lý dự án):
+ * doanh thu = doanh thu dự án (lưới Doanh thu – chi phí dự án) + SaaS + Dịch vụ + Khác;
+ * chi phí = giá vốn nhập (gồm chi phí dự án ở lưới) + chi phí doanh nghiệp THẬT.
  */
 export const deriveExecutiveFinance = (
-  beFinance: FinancialPerformance,
   extra: ExecutiveExtraData,
   realOpexVnd: number | null,
 ): ExecutiveEffectiveFinance => {
   const ef = extra.enteredFinance;
-  const hasEnteredRevenue = ef.revenueStatus !== "none";
-  const hasEnteredCogs = ef.cogsStatus !== "none";
-  const hasEnteredFinance = hasEnteredRevenue || hasEnteredCogs;
+  const hasEnteredFinance = ef.revenueStatus !== "none" || ef.cogsStatus !== "none";
 
-  const projectAdj = ef.revenueProjectAdjVnd ?? 0;
-  const saasRev = ef.revenueSaasVnd ?? 0;
-  const serviceRev = ef.revenueServiceVnd ?? 0;
-  const otherRev = ef.revenueOtherVnd ?? 0;
-
-  const revenueVnd = hasEnteredRevenue
-    ? beFinance.revenue + projectAdj + saasRev + serviceRev + otherRev
-    : beFinance.revenue;
+  const revenueVnd =
+    (ef.revenueProjectAdjVnd ?? 0) +
+    (ef.revenueSaasVnd ?? 0) +
+    (ef.revenueServiceVnd ?? 0) +
+    (ef.revenueOtherVnd ?? 0);
 
   // Dòng tiền thuần = tiền đã thu (milestones PAID trong kỳ) − chi phí doanh nghiệp THẬT trong kỳ.
   const collectedVnd = extra.cashflowEntry.collectedInPeriodVnd;
   const hasNetCashflow = collectedVnd !== null && realOpexVnd !== null;
   const netCashflowVnd = hasNetCashflow ? collectedVnd - realOpexVnd : null;
   const netCashflowStatus: BlockDataStatus = hasNetCashflow ? "actual" : "none";
-
-  if (!hasEnteredFinance) {
-    return {
-      revenueVnd,
-      revenueGrowthPercent:
-        beFinance.revenueGrowthPercent !== 0 ? beFinance.revenueGrowthPercent : null,
-      costVnd: beFinance.cost,
-      costRatioPercent: beFinance.costRatioPercent,
-      profitVnd: beFinance.pnl,
-      profitGrowthPercent: beFinance.pnlGrowthPercent !== 0 ? beFinance.pnlGrowthPercent : null,
-      netMarginPercent: revenueVnd > 0 ? (beFinance.pnl / revenueVnd) * 100 : 0,
-      netCashflowVnd,
-      netCashflowStatus,
-      hasEnteredFinance: false,
-    };
-  }
 
   const cogsVnd = ef.cogsTotalVnd ?? 0;
   const opexVnd = realOpexVnd ?? 0;
@@ -109,7 +87,7 @@ export const deriveExecutiveFinance = (
     netMarginPercent,
     netCashflowVnd,
     netCashflowStatus,
-    hasEnteredFinance: true,
+    hasEnteredFinance,
   };
 };
 
@@ -119,13 +97,11 @@ export const deriveExecutiveFinance = (
  * Khi chưa nhập giá vốn ⇒ trả `null` + `dataStatus: "none"` (KHÔNG bịa số).
  */
 export const deriveProfitabilityFromEntry = (
-  beProjectRevenueVnd: number,
   enteredFinance: EnteredFinanceRollup,
   realOpexVnd: number | null,
 ): ProfitabilitySnapshot => {
   const cogsVnd = enteredFinance.cogsTotalVnd;
   const totalRevenueVnd =
-    beProjectRevenueVnd +
     (enteredFinance.revenueProjectAdjVnd ?? 0) +
     (enteredFinance.revenueSaasVnd ?? 0) +
     (enteredFinance.revenueServiceVnd ?? 0) +
@@ -192,69 +168,5 @@ export const deriveProfitabilityFromEntry = (
     profitAfterTaxDeltaPercent: calcDeltaPercent(profitAfterTaxVnd, prevPat),
     taxRatePercent,
     taxAmountBillion: taxAmountVnd / BILLION,
-  };
-};
-
-/** Cơ cấu doanh thu 1.1 kết hợp Dự án BE thật + các dòng nhập trong sổ `finance`. */
-export const deriveExecutiveRevenueStructure = (
-  beProjectRevenueVnd: number,
-  enteredFinance: EnteredFinanceRollup,
-  labels: { project: string; saas: string; service: string },
-): { items: RevenueStructureItem[]; dataStatus: BlockDataStatus } => {
-  const hasProject = beProjectRevenueVnd > 0 || enteredFinance.revenueProjectAdjVnd !== null;
-  const projectVnd = hasProject
-    ? beProjectRevenueVnd + (enteredFinance.revenueProjectAdjVnd ?? 0)
-    : null;
-  const saasVnd = enteredFinance.revenueSaasVnd;
-  const hasService =
-    enteredFinance.revenueServiceVnd !== null || enteredFinance.revenueOtherVnd !== null;
-  const serviceVnd = hasService
-    ? (enteredFinance.revenueServiceVnd ?? 0) + (enteredFinance.revenueOtherVnd ?? 0)
-    : null;
-
-  const totalVnd = (projectVnd ?? 0) + (saasVnd ?? 0) + (serviceVnd ?? 0);
-  if (!hasProject && saasVnd === null && !hasService) {
-    return {
-      dataStatus: "none",
-      items: [
-        { key: "project", label: labels.project, valueBillion: null, percent: null },
-        { key: "saas", label: labels.saas, valueBillion: null, percent: null },
-        { key: "service", label: labels.service, valueBillion: null, percent: null },
-      ],
-    };
-  }
-
-  const pct = (val: number | null): number | null => {
-    if (val === null || totalVnd <= 0) return null;
-    return Math.round((val / totalVnd) * 100);
-  };
-
-  let dataStatus: BlockDataStatus = enteredFinance.revenueStatus;
-  if (dataStatus === "none" && beProjectRevenueVnd > 0) {
-    dataStatus = "partial";
-  }
-
-  return {
-    dataStatus,
-    items: [
-      {
-        key: "project",
-        label: labels.project,
-        valueBillion: projectVnd !== null ? projectVnd / BILLION : null,
-        percent: pct(projectVnd),
-      },
-      {
-        key: "saas",
-        label: labels.saas,
-        valueBillion: saasVnd !== null ? saasVnd / BILLION : null,
-        percent: pct(saasVnd),
-      },
-      {
-        key: "service",
-        label: labels.service,
-        valueBillion: serviceVnd !== null ? serviceVnd / BILLION : null,
-        percent: pct(serviceVnd),
-      },
-    ],
   };
 };

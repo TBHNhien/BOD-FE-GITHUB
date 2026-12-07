@@ -210,9 +210,6 @@
       "taxAmount": "Tax payable"
     },
     "revenueCostTitle": "Revenue And Cost",
-    "rangeAria": "Choose the chart range",
-    "rangeQuarter": "Quarter",
-    "rangeYear": "Year",
     "revenue": "Revenue",
     "cost": "Cost",
     "docGroups": {

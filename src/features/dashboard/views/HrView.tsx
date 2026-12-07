@@ -16,7 +16,6 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "../hooks/useDashboardSearchParams";
-import { dashboardQueries } from "../queries/dashboard.queries";
 import { executiveExtraQuery } from "../queries/executive.queries";
 import { hrQueries } from "../queries/hr.queries";
 import type { HrDepartment, HrKpi } from "../types/hr.type";
@@ -137,7 +136,6 @@ export const HrView = () => {
     ...orgChartQueries.tree({ includeInactive: false }),
     enabled: canReadOrg,
   });
-  const overviewQuery = useQuery(dashboardQueries.overview(filterParams));
   const extraQuery = useQuery(executiveExtraQuery(filterParams));
 
   const realCost = expenseSummary.data;
@@ -152,14 +150,9 @@ export const HrView = () => {
     : null;
   const bePersonnelSharePercent = hasRealPersonnel ? (realPersonnel!.sharePercent ?? 0) : null;
 
-  const effectiveRevenueVnd =
-    overviewQuery.data && extraQuery.data
-      ? deriveExecutiveFinance(
-          overviewQuery.data.financialPerformance,
-          extraQuery.data,
-          realTotalExpenseVnd,
-        ).revenueVnd
-      : (overviewQuery.data?.financialPerformance.revenue ?? 0);
+  const effectiveRevenueVnd = extraQuery.data
+    ? deriveExecutiveFinance(extraQuery.data, realTotalExpenseVnd).revenueVnd
+    : 0;
 
   const hrCostResolved = resolveHrPersonnelCost({
     entered: data?.personnelCost,

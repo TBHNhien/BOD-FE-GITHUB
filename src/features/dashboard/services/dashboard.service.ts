@@ -6,6 +6,7 @@ import type {
   ExecutiveDashboardFilterParams,
   ExecutiveOverviewData,
   ExecutivePortfolioData,
+  ProjectRevenueCostYearData,
 } from "../types/dashboard.type";
 
 /** BE nhận query PascalCase (PeriodType, Month, ...). Bỏ trường rỗng để kích hoạt default rules. */
@@ -20,8 +21,6 @@ const toBackendQuery = (
   if (params.month !== undefined) query.Month = params.month;
   if (params.quarter !== undefined) query.Quarter = params.quarter;
   if (params.year !== undefined) query.Year = params.year;
-  // Ô "So với" trên màn hình là kỳ liền trước; mặc định của BE là cùng kỳ năm trước.
-  query.CompareMode = "PreviousPeriod";
   return query;
 };
 
@@ -43,6 +42,14 @@ export const getExecutiveCustomerSegments = (
   callApi<ExecutiveCustomerSegmentsData>(
     ApiRouters.DASHBOARD.CUSTOMER_SEGMENTS,
     toBackendQuery(params),
+    "get",
+    options,
+  );
+
+export const getExecutiveProjectRevenueCosts = (year: number, options?: RequestOptions) =>
+  callApi<ProjectRevenueCostYearData>(
+    ApiRouters.DASHBOARD.PROJECT_REVENUE_COSTS,
+    { year },
     "get",
     options,
   );

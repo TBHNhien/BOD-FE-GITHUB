@@ -240,10 +240,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       monthlyRevenueBillion: [0.2, 0.23, 0.25, 0.27, 0.29, 0.31, 0.33, 0.35, 0.37, 0.39, 0.4, 0.41],
       monthlyMarginPercent: [33, 34, 35, 36, 37, 37.5, 38, 38.5, 39, 39.2, 39.4, 39.5],
       packageMix: [
-        { label: "Enterprise", value: 46 },
-        { label: "Professional", value: 29 },
-        { label: "Standard", value: 17 },
-        { label: "Basic", value: 8 },
+        { label: "Professional", value: 54 },
+        { label: "Standard", value: 31 },
+        { label: "Basic", value: 15 },
       ],
       industryMix: [
         { label: "Nông nghiệp & Thủy sản", value: 32 },
@@ -349,10 +348,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [36, 37, 37.5, 38, 38.6, 39, 39.5, 40, 40.3, 40.7, 41, 41.2],
       packageMix: [
-        { label: "Enterprise", value: 52 },
-        { label: "Professional", value: 30 },
-        { label: "Standard", value: 12 },
-        { label: "Basic", value: 6 },
+        { label: "Professional", value: 63 },
+        { label: "Standard", value: 25 },
+        { label: "Basic", value: 12 },
       ],
       industryMix: [
         { label: "Thương mại & Dịch vụ", value: 34 },
@@ -452,10 +450,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [33, 33.8, 34.4, 35, 35.5, 36, 36.4, 36.8, 37.1, 37.4, 37.6, 37.8],
       packageMix: [
-        { label: "Enterprise", value: 40 },
-        { label: "Professional", value: 34 },
-        { label: "Standard", value: 18 },
-        { label: "Basic", value: 8 },
+        { label: "Professional", value: 57 },
+        { label: "Standard", value: 30 },
+        { label: "Basic", value: 13 },
       ],
       industryMix: [
         { label: "Sản xuất", value: 35 },
@@ -555,10 +552,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [31, 31.8, 32.4, 33, 33.6, 34.1, 34.6, 35, 35.4, 35.8, 36.1, 36.4],
       packageMix: [
-        { label: "Enterprise", value: 60 },
-        { label: "Professional", value: 26 },
-        { label: "Standard", value: 10 },
-        { label: "Basic", value: 4 },
+        { label: "Professional", value: 65 },
+        { label: "Standard", value: 25 },
+        { label: "Basic", value: 10 },
       ],
       industryMix: [
         { label: "Tài chính & Ngân hàng", value: 30 },
@@ -658,10 +654,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [31.5, 32, 32.3, 32.8, 33.1, 33.5, 33.8, 34.1, 34.4, 34.7, 34.9, 35.1],
       packageMix: [
-        { label: "Enterprise", value: 34 },
-        { label: "Professional", value: 36 },
-        { label: "Standard", value: 22 },
-        { label: "Basic", value: 8 },
+        { label: "Professional", value: 55 },
+        { label: "Standard", value: 33 },
+        { label: "Basic", value: 12 },
       ],
       industryMix: [
         { label: "Thương mại & Dịch vụ", value: 48 },
@@ -758,10 +753,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       monthlyRevenueBillion: [0.05, 0.06, 0.07, 0.08, 0.08, 0.09, 0.1, 0.1, 0.11, 0.11, 0.12, 0.13],
       monthlyMarginPercent: [25, 26, 27, 27.8, 28.5, 29.2, 30, 30.8, 31.4, 32, 32.5, 33],
       packageMix: [
-        { label: "Enterprise", value: 42 },
-        { label: "Professional", value: 33 },
-        { label: "Standard", value: 18 },
-        { label: "Basic", value: 7 },
+        { label: "Professional", value: 57 },
+        { label: "Standard", value: 31 },
+        { label: "Basic", value: 12 },
       ],
       industryMix: [
         { label: "Thương mại & Dịch vụ", value: 36 },
@@ -860,10 +854,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [28, 28.8, 29.4, 30, 30.6, 31.3, 32, 32.5, 33, 33.6, 34.1, 34.5],
       packageMix: [
-        { label: "Enterprise", value: 55 },
-        { label: "Professional", value: 28 },
-        { label: "Standard", value: 12 },
-        { label: "Basic", value: 5 },
+        { label: "Professional", value: 62 },
+        { label: "Standard", value: 27 },
+        { label: "Basic", value: 11 },
       ],
       industryMix: [
         { label: "AI & Hạ tầng số", value: 38 },
@@ -962,10 +955,9 @@ export const SAAS_MOCK: SaasMockBundle = {
       ],
       monthlyMarginPercent: [34, 34.6, 35.1, 35.6, 36.1, 36.5, 37, 37.4, 37.8, 38.2, 38.5, 38.8],
       packageMix: [
-        { label: "Enterprise", value: 38 },
-        { label: "Professional", value: 32 },
-        { label: "Standard", value: 20 },
-        { label: "Basic", value: 10 },
+        { label: "Professional", value: 52 },
+        { label: "Standard", value: 32 },
+        { label: "Basic", value: 16 },
       ],
       industryMix: [
         { label: "Thương mại & Dịch vụ", value: 34 },

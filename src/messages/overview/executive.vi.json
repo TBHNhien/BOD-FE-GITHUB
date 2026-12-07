@@ -210,9 +210,6 @@
       "taxAmount": "Số thuế phải nộp"
     },
     "revenueCostTitle": "Doanh Thu Và Chi Phí",
-    "rangeAria": "Chọn khoảng thời gian của biểu đồ",
-    "rangeQuarter": "Quý",
-    "rangeYear": "Năm",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
     "docGroups": {

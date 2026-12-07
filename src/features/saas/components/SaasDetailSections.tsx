@@ -203,7 +203,7 @@ export const SaasProduct360Section = ({
         </SectionCard>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:col-span-7">
-          {/* shortcut: BE chưa tách gói thuê bao (Enterprise/Pro/Standard) — hiển thị cơ cấu gói mẫu kèm data-mock. */}
+          {/* shortcut: BE chưa tách gói thuê bao (Professional/Standard/Basic) — hiển thị cơ cấu gói mẫu kèm data-mock. */}
           <SectionCard title={t("detail.packageTitle")} titleIcon={PieChart} mock stretch>
             <div className="@container my-auto">
               <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">

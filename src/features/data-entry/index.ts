@@ -1,4 +1,5 @@
 export { DataEntryView } from "./views/DataEntryView";
+export { ProjectRevenueCostView } from "./views/ProjectRevenueCostView";
 export { HR_WORKFORCE_KEYS } from "./constants/data-entry.constants";
 export type {
   HrWorkforceKey,
@@ -29,6 +30,8 @@ export type {
   PaymentMilestoneStatus,
   PaymentMilestoneUpsertPayload,
   PersonnelCostData,
+  ProjectRevenueCostMonth,
+  ProjectRevenueCostYear,
   PlannedExpenseApprovalStatus,
   PlannedExpenseListResult,
   PlannedExpenseRecord,

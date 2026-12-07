@@ -1,6 +1,6 @@
 "use client";
 
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { ChartPie, Landmark, ReceiptText, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyExpenseQueries, toAmountNumber } from "@/features/company-expenses";
@@ -69,7 +69,7 @@ const costGroupOf = (categoryCode: string): CostGroup => {
 /**
  * 1.1 Điều hành — 3 Section theo biên bản họp BOD 04/12/2026 (mỗi section một khung card):
  * 1. Tài chính: 3 biểu đồ tròn (Tổng quan P&L, Cơ cấu doanh thu 4 mảng, Cơ cấu chi phí 4 nhóm)
- * 2. Kế toán: Doanh thu và Chi phí (2 cột, lọc Quý/Năm) + Hồ sơ kế toán 3 nhóm (BCTC, BHXH, Thuế)
+ * 2. Kế toán: Doanh thu và Chi phí (2 cột, theo bộ lọc kỳ của trang) + Hồ sơ kế toán 3 nhóm (BCTC, BHXH, Thuế)
  * 3. Dòng tiền: biểu đồ cột Thực thu & Thực chi theo tháng (giữ như cũ — bỏ yêu cầu Chu kỳ dòng tiền)
  */
 export const DashboardView = () => {
@@ -80,9 +80,8 @@ export const DashboardView = () => {
       defaultPeriod: "year",
     });
 
-  const [overviewQuery, portfolioQuery] = useQueries({
-    queries: [dashboardQueries.overview(filterParams), dashboardQueries.portfolio(filterParams)],
-  });
+  // Màn 1.1 chỉ cần overview + số nhập tay; portfolio là của 1.3 Kinh Doanh.
+  const overviewQuery = useQuery(dashboardQueries.overview(filterParams));
   const extraQuery = useQuery(executiveExtraQuery(filterParams));
 
   const { can } = usePermissions();
@@ -108,14 +107,13 @@ export const DashboardView = () => {
     toAmountNumber(realCost!.totals.totalAmount) > 0;
   const realOpexVnd = hasRealCost ? toAmountNumber(realCost!.totals.totalAmount) : null;
 
-  const isLoading = overviewQuery.isLoading || portfolioQuery.isLoading || extraQuery.isLoading;
-  const error = overviewQuery.error ?? portfolioQuery.error ?? extraQuery.error;
+  const isLoading = overviewQuery.isLoading || extraQuery.isLoading;
+  const error = overviewQuery.error ?? extraQuery.error;
   const overview = overviewQuery.data;
   const extra = extraQuery.data;
 
   const refetchAll = () => {
     void overviewQuery.refetch();
-    void portfolioQuery.refetch();
     void extraQuery.refetch();
   };
 
@@ -126,16 +124,8 @@ export const DashboardView = () => {
   let costItems: RevenueStructureItem[] = [];
 
   if (overview && extra) {
-    const effectiveFinance = deriveExecutiveFinance(
-      overview.financialPerformance,
-      extra,
-      realOpexVnd,
-    );
-    const profitability = deriveProfitabilityFromEntry(
-      overview.financialPerformance.revenue,
-      extra.enteredFinance,
-      realOpexVnd,
-    );
+    const effectiveFinance = deriveExecutiveFinance(extra, realOpexVnd);
+    const profitability = deriveProfitabilityFromEntry(extra.enteredFinance, realOpexVnd);
 
     const realRevBillion = effectiveFinance.revenueVnd / BILLION;
     const realCostBillion = effectiveFinance.costVnd / BILLION;
@@ -158,7 +148,8 @@ export const DashboardView = () => {
 
     // Biểu đồ 2: Cơ cấu doanh thu 4 nguồn (SaaS · Dự án · Chuyển đổi số · Khác)
     const ef = extra.enteredFinance;
-    const projVnd = overview.financialPerformance.revenue + (ef.revenueProjectAdjVnd ?? 0);
+    // Lát Dự án = hàng Doanh thu dự án ở lưới Doanh thu – chi phí dự án (không cộng doanh thu tính từ Quản lý dự án).
+    const projVnd = ef.revenueProjectAdjVnd ?? 0;
     const saasVnd = ef.revenueSaasVnd ?? 0;
     const dxVnd = ef.revenueServiceVnd ?? 0;
     const otherVnd = ef.revenueOtherVnd ?? 0;
@@ -276,7 +267,7 @@ export const DashboardView = () => {
           {/* Section 2: Kế toán (Doanh thu và Chi phí 2 cột + Hồ sơ kế toán 3 nhóm) */}
           <OverviewGroup title={t("groups.accounting")} icon={ReceiptText} tier="primary">
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-              <AccountingRevenueCostCard year={params.year} month={activeMonth} />
+              <AccountingRevenueCostCard filterParams={filterParams} />
               <AccountingDocumentsCard year={params.year} bctc={extra!.accounting.bctc} />
             </div>
           </OverviewGroup>

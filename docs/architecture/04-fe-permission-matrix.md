@@ -147,6 +147,14 @@ Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Wo
 | **Lưu nhóm** / kích hoạt / ngừng      | `PUT /company-expense-categories/{id}`                   | `CompanyExpenseCategory.Update`    | form chỉ xem; ẩn mục kích hoạt/ngừng                  |
 | **Xoá nhóm**                          | `DELETE /company-expense-categories/{id}`                | `CompanyExpenseCategory.Delete`    | ẩn mục Xoá                                            |
 
+## Doanh thu – chi phí dự án — `/project-revenue-costs`
+
+| Thao tác                                                    | API                                                                                              | Policy                  | Khi thiếu quyền                  |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------- | -------------------------------- |
+| Lưới năm (2 hàng × 12 tháng)                                | `GET /monthly-metrics?from&to` (BFF `/api/monthly-metrics/project-revenue-costs`)                | `MonthlyMetric.ReadAll` | ẩn tab Doanh thu – chi phí dự án |
+| **Lưu thay đổi** (chỉ FINANCE.revenueProject / cogsProject) | `PUT /monthly-metrics/{YYYY-MM-01}/FINANCE`                                                      | `MonthlyMetric.Update`  | ẩn nút Lưu, lưới chỉ đọc         |
+| Biểu đồ Doanh Thu Và Chi Phí (1.1)                          | `GET /dashboard/executive/manual-entries` (BFF `/api/dashboard/executive/project-revenue-costs`) | quyền xem dashboard     | thẻ báo lỗi / không có quyền     |
+
 ## Vai trò — `/roles`
 
 | Thao tác                            | API                  | Policy                               | Khi thiếu quyền                                                                 |

@@ -19,10 +19,13 @@ export const ApiRouters = {
     OVERVIEW: "/api/dashboard/executive/overview",
     PORTFOLIO: "/api/dashboard/executive/portfolio",
     CUSTOMER_SEGMENTS: "/api/dashboard/executive/customer-segments",
+    /** Biểu đồ Doanh Thu Và Chi Phí (1.1) — số dự án nhập tay theo tháng, quyền xem dashboard. */
+    PROJECT_REVENUE_COSTS: "/api/dashboard/executive/project-revenue-costs",
   },
   /** Phân hệ 1.x — BE chưa có API: toàn bộ đang trỏ về BFF mock `/api/mock/overview/*`. Khi BE xong đổi sang `/api/overview/*`. */
   OVERVIEW: {
-    EXECUTIVE_EXTRA: "/api/mock/overview/executive",
+    /** Số nhập tay của màn 1.1 — BFF gọi BE `/api/v1/dashboard/executive/manual-entries`. */
+    EXECUTIVE_EXTRA: "/api/dashboard/executive/manual-entries",
     HR: "/api/mock/overview/hr",
     GENERAL: "/api/mock/overview/general",
   },
@@ -179,6 +182,8 @@ export const ApiRouters = {
     // Route BFF đặt trùng tên resource BE (BackendApiPaths.DATA_ENTRY) để tra cứu 2 phía khớp nhau.
     // Số liệu tháng: BFF gom các section BE của một tab thành một form → `/api/monthly-metrics/{YYYY-MM}/{tab}`.
     STATUS: "/api/monthly-metrics/status",
+    /** Lưới năm "Doanh thu – Chi phí dự án" (GET ?year, PUT { year, months }). */
+    PROJECT_REVENUE_COSTS: "/api/monthly-metrics/project-revenue-costs",
     FINANCE_MONTH: (month: string) => `/api/monthly-metrics/${month}/finance`,
     ACCOUNTING_MONTH: (month: string) => `/api/monthly-metrics/${month}/accounting`,
     HR_MONTH: (month: string) => `/api/monthly-metrics/${month}/hr`,
