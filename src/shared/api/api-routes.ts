@@ -1,5 +1,16 @@
 /** Đường dẫn nội bộ trên Next.js FE / BFF (trình duyệt gọi vào đây). */
 export const ApiRouters = {
+  ACCOUNTING_DOCUMENTS: {
+    ROOT: "/api/accounting-documents",
+    DETAIL: (id: string | number) => `/api/accounting-documents/${id}`,
+    FILE: (id: string | number) => `/api/accounting-documents/${id}/file`,
+    CATEGORIES: "/api/accounting-document-categories",
+    CATEGORY: (id: string | number) => `/api/accounting-document-categories/${id}`,
+    /** Điều Hành (quyền `Dashboard.ExecutiveRead`). */
+    EXECUTIVE: "/api/dashboard/executive/accounting-documents",
+    EXECUTIVE_FILE: (id: string | number) =>
+      `/api/dashboard/executive/accounting-documents/${id}/file`,
+  },
   AUTH: {
     LOGIN: "/api/auth/login",
     LOGOUT: "/api/auth/logout",
@@ -280,6 +291,16 @@ export const ApiRouters = {
 
 /** Đường dẫn gốc trên Backend .NET API (ghép với BACKEND_API_URL). */
 export const BackendApiPaths = {
+  ACCOUNTING_DOCUMENTS: {
+    ROOT: "/api/accounting-documents",
+    DETAIL: (id: string | number) => `/api/accounting-documents/${id}`,
+    FILE: (id: string | number) => `/api/accounting-documents/${id}/file`,
+    CATEGORIES: "/api/accounting-document-categories",
+    CATEGORY: (id: string | number) => `/api/accounting-document-categories/${id}`,
+    EXECUTIVE: "/api/v1/dashboard/executive/accounting-documents",
+    EXECUTIVE_FILE: (id: string | number) =>
+      `/api/v1/dashboard/executive/accounting-documents/${id}/file`,
+  },
   AUTH: {
     LOGIN: "/auth/login",
     ME: "/auth/me",

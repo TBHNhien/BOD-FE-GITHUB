@@ -135,7 +135,8 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Quy trình xử lý hồ sơ",
-    "userGuide": "Hướng dẫn sử dụng"
+    "userGuide": "Hướng dẫn sử dụng",
+    "accountingDocuments": "Hồ sơ kế toán"
   },
   "settings": {
     "title": "Cấu Hình Hệ Thống",
@@ -1960,7 +1961,8 @@
         "CrmOpportunity": "Cơ hội CRM",
         "CrmCustomer": "Khách hàng CRM",
         "CrmAnalytics": "Phân tích CRM",
-        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số"
+        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số",
+        "AccountingDocument": "Hồ sơ kế toán"
       },
       "areaHint": "Chọn phân hệ bên trái giống menu sidebar, rồi tick từng thao tác hoặc chọn cả nhóm / cả phân hệ.",
       "areasLabel": "Phân hệ",
@@ -3584,9 +3586,9 @@
               "Số tổng phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó"
             ],
             [
-              "Hồ Sơ Kế Toán – Báo cáo tài chính Quý 4",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
-              "Các hồ sơ còn lại (BCTC Q3, BHXH, thuế): Số mẫu – chưa có nơi nhập"
+              "Hồ Sơ Kế Toán",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file PDF). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "Hiện theo Năm đang lọc ở Điều Hành, gom theo danh mục; danh mục chưa có hồ sơ trong năm thì không hiện. Thêm loại hồ sơ mới ở tab Danh mục, không cần sửa code"
             ]
           ]
         }
@@ -3823,9 +3825,10 @@
               "1 → Điều Hành → Tổng Quan P&L (lát Thuế)"
             ],
             [
-              "Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
-              "1 → Điều Hành → Hồ Sơ Kế Toán → Báo cáo tài chính Quý 4"
+              "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
+              "1 → Điều Hành → Hồ Sơ Kế Toán"
             ],
+            ["Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Quỹ Tiền", "Chưa hiện ở màn BOD nào"],
             [
               "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
               "Chưa hiện ở màn BOD nào"
@@ -4015,5 +4018,82 @@
     "discard": "Huỷ thay đổi",
     "saved": "Đã lưu tổng doanh thu – chi phí năm {year}.",
     "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần chi phí = giá vốn ở Nhập số liệu → Tài chính + Chi phí doanh nghiệp của tháng."
+  },
+  "accountingDocuments": {
+    "tabs": {
+      "documents": "Hồ sơ",
+      "categories": "Danh mục"
+    },
+    "createButton": "Thêm hồ sơ",
+    "createTitle": "Thêm hồ sơ kế toán",
+    "editTitle": "Sửa hồ sơ kế toán",
+    "createdSuccess": "Đã thêm hồ sơ kế toán.",
+    "updatedSuccess": "Đã cập nhật hồ sơ kế toán.",
+    "deletedSuccess": "Đã xoá hồ sơ kế toán.",
+    "deleteTitle": "Xoá hồ sơ “{title}”?",
+    "deleteDescription": "Hồ sơ sẽ biến mất khỏi trang này và khối Hồ Sơ Kế Toán ở Điều Hành.",
+    "searchPlaceholder": "Tìm theo tên hồ sơ, nhãn kỳ hoặc tên file...",
+    "yearOption": "Năm {year}",
+    "viewPdf": "Xem PDF",
+    "openFailed": "Không mở được file PDF, thử lại sau.",
+    "pickFile": "Chọn file PDF",
+    "replaceFile": "Thay file PDF",
+    "removeFile": "Bỏ file đã chọn",
+    "currentFile": "File hiện tại: {name} ({size})",
+    "status": {
+      "RECONCILING": "Đang đối soát",
+      "CLOSED": "Đã chốt sổ"
+    },
+    "filters": {
+      "year": "Năm",
+      "category": "Danh mục",
+      "allCategories": "Tất cả danh mục",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "fields": {
+      "category": "Danh mục",
+      "title": "Tên hồ sơ",
+      "year": "Năm hiển thị",
+      "periodLabel": "Nhãn kỳ",
+      "documentDate": "Ngày tài liệu",
+      "status": "Trạng thái",
+      "file": "File PDF"
+    },
+    "placeholders": {
+      "category": "Chọn danh mục",
+      "title": "VD: Báo cáo tài chính Quý 4/2026",
+      "periodLabel": "VD: Q4/2026, T11/2026"
+    },
+    "hints": {
+      "documentDate": "Bỏ trống thì lấy ngày hôm nay.",
+      "file": "Chỉ nhận PDF, tối đa 20 MB."
+    },
+    "categories": {
+      "createButton": "Thêm danh mục",
+      "createTitle": "Thêm danh mục hồ sơ",
+      "editTitle": "Sửa danh mục hồ sơ",
+      "createdSuccess": "Đã thêm danh mục.",
+      "updatedSuccess": "Đã cập nhật danh mục.",
+      "deletedSuccess": "Đã xoá danh mục.",
+      "deleteTitle": "Xoá danh mục “{name}”?",
+      "deleteDescription": "Hồ sơ đã gắn danh mục này vẫn giữ nguyên và vẫn hiện tên danh mục cũ.",
+      "active": "Đang dùng",
+      "inactive": "Tạm ẩn",
+      "sortLabel": "Thứ tự {value}",
+      "fields": {
+        "code": "Mã",
+        "name": "Tên danh mục",
+        "sortOrder": "Thứ tự hiển thị",
+        "isActive": "Đang dùng"
+      },
+      "placeholders": {
+        "name": "VD: Báo cáo kiểm toán"
+      },
+      "hints": {
+        "sortOrder": "Số nhỏ đứng trước ở Điều Hành.",
+        "isActive": "Tắt thì không chọn được khi thêm hồ sơ mới; hồ sơ cũ vẫn hiện."
+      }
+    }
   }
 }

@@ -189,35 +189,15 @@
     "documentsTitle": "Hồ Sơ Kế Toán",
     "viewPdf": "Xem PDF",
     "docStatus": {
-      "closed": "Đã chốt sổ",
-      "reconciling": "Đang đối soát"
-    },
-    "sampleDocs": {
-      "bctcQ4": "Báo cáo tài chính Quý 4/{year}",
-      "bctcQ3": "Báo cáo tài chính Quý 3/{year}",
-      "insuranceNov": "Đối chiếu BHXH tháng 11/{year}",
-      "vatNov": "Tờ khai thuế GTGT tháng 11/{year}",
-      "citYear": "Quyết toán thuế TNDN năm {year}"
-    },
-    "preview": {
-      "updatedLabel": "Cập nhật lần cuối",
-      "totalAssets": "Tổng tài sản",
-      "totalLiabilities": "Nợ phải trả",
-      "equity": "Vốn chủ sở hữu",
-      "placeholderHint": "Khung xem trước bản scan PDF dành cho Ban Điều Hành (chế độ chỉ xem). Khi Backend kết nối kho lưu trữ chứng từ PDF, tài liệu gốc sẽ hiển thị trực tiếp tại đây.",
-      "insuranceAmount": "Số tiền BHXH phải nộp",
-      "insuredPeople": "Số người tham gia",
-      "taxAmount": "Số thuế phải nộp"
+      "RECONCILING": "Đang đối soát",
+      "CLOSED": "Đã chốt sổ"
     },
     "revenueCostTitle": "Doanh Thu Và Chi Phí",
     "revenue": "Doanh thu",
     "cost": "Chi phí",
-    "docGroups": {
-      "bctc": "Báo cáo tài chính (BCTC)",
-      "insurance": "Bảo hiểm xã hội (BHXH)",
-      "tax": "Thuế"
-    },
-    "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ"
+    "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
+    "openFailed": "Không mở được file PDF, thử lại sau.",
+    "documentsEmpty": "Chưa có hồ sơ kế toán năm {year}."
   },
   "cashflowSection": {
     "title": "Thực Thu & Thực Chi Theo Tháng",

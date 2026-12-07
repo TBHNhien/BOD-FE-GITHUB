@@ -189,35 +189,15 @@
     "documentsTitle": "Accounting Documents",
     "viewPdf": "Preview PDF",
     "docStatus": {
-      "closed": "Closed",
-      "reconciling": "Reconciling"
-    },
-    "sampleDocs": {
-      "bctcQ4": "Q4/{year} Financial Statement",
-      "bctcQ3": "Q3/{year} Financial Statement",
-      "insuranceNov": "Social insurance reconciliation Nov/{year}",
-      "vatNov": "VAT return Nov/{year}",
-      "citYear": "Corporate income tax finalization {year}"
-    },
-    "preview": {
-      "updatedLabel": "Last updated",
-      "totalAssets": "Total assets",
-      "totalLiabilities": "Total liabilities",
-      "equity": "Shareholders' equity",
-      "placeholderHint": "Read-only scanned PDF preview pane for the Executive Board. Once Backend connects document storage, the original PDF stream renders directly here.",
-      "insuranceAmount": "Social insurance payable",
-      "insuredPeople": "Insured employees",
-      "taxAmount": "Tax payable"
+      "RECONCILING": "Reconciling",
+      "CLOSED": "Closed"
     },
     "revenueCostTitle": "Revenue And Cost",
     "revenue": "Revenue",
     "cost": "Cost",
-    "docGroups": {
-      "bctc": "Financial statements",
-      "insurance": "Social insurance",
-      "tax": "Tax"
-    },
-    "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete"
+    "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
+    "openFailed": "Could not open the PDF, try again later.",
+    "documentsEmpty": "No accounting documents for {year} yet."
   },
   "cashflowSection": {
     "title": "Monthly Actual Cash In Vs Cash Out",

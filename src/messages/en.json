@@ -135,7 +135,8 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Request workflows",
-    "userGuide": "User guide"
+    "userGuide": "User guide",
+    "accountingDocuments": "Accounting documents"
   },
   "settings": {
     "title": "System Settings",
@@ -1960,7 +1961,8 @@
         "CrmOpportunity": "CRM opportunities",
         "CrmCustomer": "CRM customers",
         "CrmAnalytics": "CRM analytics",
-        "DigitalTransformationRevenue": "Digital transformation revenue"
+        "DigitalTransformationRevenue": "Digital transformation revenue",
+        "AccountingDocument": "Accounting documents"
       },
       "areaHint": "Pick a module on the left, matching the sidebar, then tick single actions or a whole group / module.",
       "areasLabel": "Modules",
@@ -3584,9 +3586,9 @@
               "Monthly totals, not cumulative. Year filter shows 12 months, Month filter shows that month"
             ],
             [
-              "Accounting Documents – Q4 financial statements",
-              "System Settings → Data entry → Accounting → Balance sheet, Closing status",
-              "Other documents (Q3, social insurance, tax): Sample data – no input yet"
+              "Accounting Documents",
+              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF file). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "Follows the Year filter on the Executive screen, grouped by category; a category with no document that year is hidden. Add new document types in the Categories tab, no code change needed"
             ]
           ]
         }
@@ -3823,8 +3825,12 @@
               "1 → Executive → P&L Overview (Tax slice)"
             ],
             [
-              "Data entry → Accounting → Balance sheet, Closing status",
-              "1 → Executive → Accounting Documents → Q4 financial statements"
+              "Data entry → Accounting documents → Add document / Categories",
+              "1 → Executive → Accounting Documents"
+            ],
+            [
+              "Data entry → Accounting → Balance sheet, Cash fund",
+              "Not shown on any BOD screen yet"
             ],
             [
               "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
@@ -4009,5 +4015,82 @@
     "discard": "Discard changes",
     "saved": "Saved total revenue – cost for {year}.",
     "mismatchHint": "A reminder only; you can still save. Cost parts = COGS in Data entry → Finance + Company expenses of the month."
+  },
+  "accountingDocuments": {
+    "tabs": {
+      "documents": "Documents",
+      "categories": "Categories"
+    },
+    "createButton": "Add document",
+    "createTitle": "Add accounting document",
+    "editTitle": "Edit accounting document",
+    "createdSuccess": "Accounting document added.",
+    "updatedSuccess": "Accounting document updated.",
+    "deletedSuccess": "Accounting document deleted.",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteDescription": "It disappears from this page and from Accounting Documents on the Executive screen.",
+    "searchPlaceholder": "Search by title, period label or file name...",
+    "yearOption": "Year {year}",
+    "viewPdf": "View PDF",
+    "openFailed": "Could not open the PDF, try again later.",
+    "pickFile": "Choose PDF file",
+    "replaceFile": "Replace PDF file",
+    "removeFile": "Remove selected file",
+    "currentFile": "Current file: {name} ({size})",
+    "status": {
+      "RECONCILING": "Reconciling",
+      "CLOSED": "Closed"
+    },
+    "filters": {
+      "year": "Year",
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "fields": {
+      "category": "Category",
+      "title": "Title",
+      "year": "Display year",
+      "periodLabel": "Period label",
+      "documentDate": "Document date",
+      "status": "Status",
+      "file": "PDF file"
+    },
+    "placeholders": {
+      "category": "Choose a category",
+      "title": "e.g. Financial statements Q4/2026",
+      "periodLabel": "e.g. Q4/2026, T11/2026"
+    },
+    "hints": {
+      "documentDate": "Leave empty to use today.",
+      "file": "PDF only, up to 20 MB."
+    },
+    "categories": {
+      "createButton": "Add category",
+      "createTitle": "Add document category",
+      "editTitle": "Edit document category",
+      "createdSuccess": "Category added.",
+      "updatedSuccess": "Category updated.",
+      "deletedSuccess": "Category deleted.",
+      "deleteTitle": "Delete category “{name}”?",
+      "deleteDescription": "Documents in this category are kept and still show the old category name.",
+      "active": "Active",
+      "inactive": "Hidden",
+      "sortLabel": "Order {value}",
+      "fields": {
+        "code": "Code",
+        "name": "Category name",
+        "sortOrder": "Display order",
+        "isActive": "Active"
+      },
+      "placeholders": {
+        "name": "e.g. Audit report"
+      },
+      "hints": {
+        "sortOrder": "Lower numbers show first on the Executive screen.",
+        "isActive": "When off, it cannot be picked for new documents; existing documents still show."
+      }
+    }
   }
 }

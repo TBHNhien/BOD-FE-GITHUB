@@ -820,7 +820,7 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
               const date =
                 phase.acceptedDate ?? phase.expectedAcceptanceDate ?? phase.plannedEndDate;
               return (
-                <li key={phase.id} className="min-w-0">
+                <li key={phase.id} className="flex min-w-0 flex-col">
                   <div className="relative mb-2 hidden justify-center lg:flex">
                     {i < overview.phases.length - 1 && (
                       <span
@@ -841,7 +841,7 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                       {state === "inProgress" && <Clock aria-hidden className="size-4" />}
                     </span>
                   </div>
-                  <div className="bg-muted/50 flex h-full flex-col justify-between rounded-xl px-3 py-3 text-center">
+                  <div className="bg-muted/50 flex flex-1 flex-col justify-between rounded-xl px-3 py-3 text-center">
                     <div>
                       <p className="text-foreground text-sm font-bold">{phase.code}</p>
                       <p className="text-muted-foreground mt-0.5 text-xs leading-snug">

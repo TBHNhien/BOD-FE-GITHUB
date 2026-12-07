@@ -310,6 +310,17 @@ Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (
 | Chọn dự án thật ở tab Thu tiền                                  | `GET /api/projects`                                                               | `Project.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên dự án thủ công             |
 | Chọn sản phẩm thật ở tab SaaS                                   | `GET /api/products`                                                               | `Product.ReadAll`                                    | không gọi API; chuyển sang ô nhập tên sản phẩm thủ công          |
 
+## Hồ sơ kế toán — `/accounting-documents` + khối Hồ Sơ Kế Toán ở Điều Hành `/`
+
+| Thao tác trên giao diện                                                | API BE                                                                                           | Policy                       | Khi thiếu quyền                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------- | ---------------------------------- |
+| Mở trang, xem danh sách hồ sơ & tab Danh mục                           | `GET /api/accounting-documents`, `GET /api/accounting-document-categories`                       | `AccountingDocument.ReadAll` | ẩn tab menu, trang báo thiếu quyền |
+| **Xem PDF** ở trang nhập                                               | `GET /api/accounting-documents/{id}/file`                                                        | `AccountingDocument.ReadAll` | (cùng quyền mở trang)              |
+| **Thêm hồ sơ** / **Thêm danh mục**                                     | `POST /api/accounting-documents` (multipart), `POST /api/accounting-document-categories`         | `AccountingDocument.Create`  | ẩn nút Thêm                        |
+| **Sửa hồ sơ** (đổi thông tin, trạng thái, thay PDF) / **Sửa danh mục** | `PUT /api/accounting-documents/{id}` (multipart), `PUT /api/accounting-document-categories/{id}` | `AccountingDocument.Update`  | ẩn mục Sửa                         |
+| **Xoá hồ sơ** / **Xoá danh mục** (xoá mềm)                             | `DELETE /api/accounting-documents/{id}`, `DELETE /api/accounting-document-categories/{id}`       | `AccountingDocument.Delete`  | ẩn mục Xoá                         |
+| Khối Hồ Sơ Kế Toán ở Điều Hành + **Xem PDF**                           | `GET /api/v1/dashboard/executive/accounting-documents?year`, `…/{id}/file`                       | `Dashboard.ExecutiveRead`    | (cùng quyền xem Điều Hành)         |
+
 ## Chưa khớp với BE (cần hỏi BE)
 
 | Mục                   | Hiện trạng                                                                                 | Hệ quả                              |
