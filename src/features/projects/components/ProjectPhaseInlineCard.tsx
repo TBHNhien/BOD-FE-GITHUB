@@ -1,0 +1,397 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Layers, Save, Trash2, Zap } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
+import {
+  AppButton,
+  DatePickerField,
+  InputField,
+  MoneyField,
+  SelectField,
+  StatusBadge,
+  TextareaField,
+} from "@/shared/components";
+import { ENV } from "@/shared/config/env";
+import { useFormAction } from "@/shared/hooks/use-form-action";
+import {
+  PROJECT_PHASE_STATUS,
+  PROJECT_PHASE_WRITE_STATUS_LIST,
+  type ProjectPhaseStatus,
+} from "../constants/project.constants";
+import { projectKeys, projectQueries } from "../queries/project.queries";
+import {
+  canDeletePhase,
+  isLegacyPhase,
+  PHASE_FORM_DEFAULTS,
+  PHASE_FORM_FIELD_MAP,
+  phaseSchema,
+  toPhaseFormValues,
+  toPhaseWrite,
+  type PhaseFormValues,
+} from "../schemas/project.schema";
+import {
+  checkPhaseContractValue,
+  createProjectPhase,
+  updateProjectPhase,
+} from "../services/project.service";
+import type { PhaseContractValueCheck, ProjectDetail, ProjectPhase } from "../types/project.type";
+import { buildPhaseAutofillValues } from "../utils/project-dossier.autofill";
+import { checkMoneyInput, formatProjectMoney, inputMoneyToApi } from "../utils/project.money";
+
+export const PHASE_TONE: Record<
+  ProjectPhaseStatus,
+  "neutral" | "success" | "warning" | "danger" | "info"
+> = {
+  NOT_ACCEPTED: "neutral",
+  UAT: "info",
+  PENDING_ACCEPTANCE: "warning",
+  PARTIALLY_ACCEPTED: "info",
+  ACCEPTED: "success",
+  PLANNED: "neutral",
+  IN_PROGRESS: "info",
+  ON_HOLD: "warning",
+  CANCELLED: "danger",
+};
+
+const moneyOrNull = (input: string): number | null => {
+  const parsed = inputMoneyToApi(input);
+  return parsed === null ? null : Number(parsed);
+};
+
+interface ProjectPhaseInlineCardProps {
+  project: ProjectDetail;
+  /** `null` khi đang thêm giai đoạn mới trực tiếp trên trang. */
+  phase: ProjectPhase | null;
+  projectAccepted: boolean;
+  canUpdate: boolean;
+  canFinanceUpdate: boolean;
+  onDelete?: (phase: ProjectPhase) => void;
+  onCancelCreate?: () => void;
+  onCreated?: () => void;
+}
+
+/**
+ * Thẻ giai đoạn dự án dàn 100% chiều ngang (1 cột), hiển thị và chỉnh sửa trực tiếp
+ * thông tin cơ bản, giá trị tài chính và ngày thực tế (không qua modal).
+ * shortcut: thu/chi theo tháng đã gỡ FE; BE MONTHLY_CASH dọn sau.
+ */
+export const ProjectPhaseInlineCard = ({
+  project,
+  phase,
+  projectAccepted,
+  canUpdate,
+  canFinanceUpdate,
+  onDelete,
+  onCancelCreate,
+  onCreated,
+}: ProjectPhaseInlineCardProps) => {
+  const t = useTranslations("projects.phases");
+  const tStatus = useTranslations("projects.phaseStatus");
+  const tCommon = useTranslations("common");
+  const queryClient = useQueryClient();
+
+  const projectId = String(project.id);
+  const isEdit = phase !== null;
+  const currency = phase?.latestFinance?.currency ?? project.contract?.currency ?? "VND";
+
+  const initialValues = phase ? toPhaseFormValues(phase) : PHASE_FORM_DEFAULTS;
+  const initialContractRef = useRef(initialValues.contractValue);
+
+  const [contractCheck, setContractCheck] = useState<{
+    input: string;
+    phaseId: number | null;
+    data: PhaseContractValueCheck;
+  } | null>(null);
+
+  const form = useForm<PhaseFormValues>({
+    resolver: zodResolver(phaseSchema),
+    disabled: !canUpdate,
+    defaultValues: initialValues,
+  });
+
+  const [watchedStatus, watchedContract, watchedReceived] = useWatch({
+    control: form.control,
+    name: ["status", "contractValue", "receivedAmount"],
+  });
+
+  const lookups = useQuery(projectQueries.lookups());
+  const legacy = isLegacyPhase(phase);
+
+  const currentStatus: ProjectPhaseStatus =
+    watchedStatus ?? phase?.status ?? PROJECT_PHASE_STATUS.NOT_ACCEPTED;
+  const contractValue = watchedContract ?? "";
+
+  // Đồng bộ lại khi BE trả dữ liệu mới mà không làm mất ô người dùng đang gõ dở ở thẻ khác.
+  useEffect(() => {
+    if (!phase) return;
+    const next = toPhaseFormValues(phase);
+    form.reset(next, { keepDirtyValues: true });
+    if (!form.formState.dirtyFields.contractValue) {
+      initialContractRef.current = next.contractValue;
+    }
+  }, [form, phase]);
+
+  // Chỉ gọi API đối chiếu tổng giá trị HĐ khi người dùng thực sự sửa ô Giá trị HĐ giai đoạn.
+  useEffect(() => {
+    if (!canUpdate || !canFinanceUpdate) return;
+    if (contractValue === initialContractRef.current) return;
+    if (contractValue.trim() && checkMoneyInput(contractValue, false)) return;
+
+    const handle = window.setTimeout(() => {
+      void checkPhaseContractValue(projectId, {
+        ...(phase ? { phaseId: phase.id } : {}),
+        contractValue: moneyOrNull(contractValue),
+      }).then((res) => {
+        if (res.result && res.data) {
+          setContractCheck({
+            input: contractValue,
+            phaseId: phase?.id ?? null,
+            data: res.data,
+          });
+        }
+      });
+    }, 400);
+    return () => window.clearTimeout(handle);
+  }, [canFinanceUpdate, canUpdate, contractValue, phase, projectId]);
+
+  const { submitForm, isPending } = useFormAction({
+    form,
+    action: (values) => {
+      const revision = project.projectRevision ?? 0;
+      const payload = toPhaseWrite(values, revision, {
+        includeMoney: canFinanceUpdate,
+        // Thực thu để trống ở Phase mới/legacy = chưa xác nhận: không gửi, không xoá, không đổi mô hình.
+        omitEmptyReceived: !isEdit || legacy,
+      });
+      return isEdit
+        ? updateProjectPhase(projectId, phase.id, payload)
+        : createProjectPhase(projectId, payload);
+    },
+    fieldMapping: PHASE_FORM_FIELD_MAP,
+    successMessage: isEdit ? t("updatedSuccess") : t("createdSuccess"),
+    onSuccess: async (saved) => {
+      if (saved) {
+        const synced = toPhaseFormValues(saved);
+        form.reset(synced);
+        initialContractRef.current = synced.contractValue;
+      }
+      setContractCheck(null);
+      if (!isEdit) onCreated?.();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: projectKeys.phases(projectId) }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.detail(projectId), exact: true }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.financialDetails(projectId) }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.overview(projectId) }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
+      ]);
+    },
+  });
+
+  const visibleContractCheck =
+    contractCheck &&
+    contractCheck.input === contractValue &&
+    contractCheck.phaseId === (phase?.id ?? null)
+      ? contractCheck.data
+      : null;
+
+  // Công nợ Phase = Giá trị HĐ − Thực thu; có thể âm khi thu vượt HĐ, không ép về 0 (BE là nguồn chuẩn).
+  const contractAmount = moneyOrNull(contractValue);
+  const receivedAmount = moneyOrNull(watchedReceived ?? "");
+  const liveReceivable =
+    contractAmount !== null && receivedAmount !== null ? contractAmount - receivedAmount : null;
+  // Phase legacy chưa nhập thực thu mới: giữ số BE tính theo nguồn cũ.
+  const receivable =
+    legacy && liveReceivable === null ? (phase?.phaseReceivableAmount ?? null) : liveReceivable;
+
+  // Danh sách trạng thái lấy từ lookups; Phase legacy giữ nguyên trạng thái cũ của nó để không tự đổi khi tải trang.
+  const writeStatuses = lookups.data?.projectPhaseStatuses ?? PROJECT_PHASE_WRITE_STATUS_LIST;
+  const statusCodes = [...writeStatuses];
+  if (phase && !statusCodes.includes(phase.status)) statusCodes.push(phase.status);
+  const statusOptions = statusCodes.map((code) => ({
+    value: code,
+    label: tStatus(code),
+  }));
+
+  return (
+    <li className="border-border bg-card rounded-2xl border p-5 shadow-2xs">
+      <FormProvider {...form}>
+        <form
+          className="space-y-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (canUpdate) submitForm();
+          }}
+        >
+          {/* Header thẻ giai đoạn */}
+          <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Layers className="text-primary size-4 shrink-0" aria-hidden />
+              {isEdit ? (
+                <span className="text-foreground font-mono text-sm font-bold">
+                  {phase.code} · #{phase.sequence}
+                </span>
+              ) : (
+                <span className="text-foreground text-sm font-bold">{t("createTitle")}</span>
+              )}
+              <StatusBadge tone={PHASE_TONE[currentStatus]} className="whitespace-nowrap">
+                {tStatus(currentStatus)}
+              </StatusBadge>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {!isEdit && canUpdate && ENV.IS_LOCAL && (
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  leftIcon={<Zap className="text-warning size-3.5" />}
+                  onClick={() => form.reset(buildPhaseAutofillValues())}
+                >
+                  {tCommon("autofill")}
+                </AppButton>
+              )}
+              {isEdit && canUpdate && !projectAccepted && canDeletePhase(phase) && (
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  leftIcon={<Trash2 className="size-3.5" />}
+                  onClick={() => onDelete?.(phase)}
+                >
+                  {t("delete")}
+                </AppButton>
+              )}
+            </div>
+          </div>
+
+          {/* 1. Cơ bản */}
+          <section className="space-y-3">
+            <h4 className="text-foreground text-xs font-semibold">{t("groups.basic")}</h4>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+              <div className="md:col-span-8">
+                <InputField<PhaseFormValues> name="name" label={t("fields.name")} required />
+              </div>
+              <div className="md:col-span-4">
+                <SelectField<PhaseFormValues>
+                  name="status"
+                  label={t("fields.status")}
+                  options={statusOptions}
+                  disabled={!canUpdate}
+                  required
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* 2. Giá trị */}
+          <section className="space-y-3">
+            <h4 className="text-foreground text-xs font-semibold">{t("groups.value")}</h4>
+            {canFinanceUpdate ? (
+              <>
+                {legacy && (
+                  <p className="border-warning/50 bg-warning-soft/70 text-foreground rounded-xl border p-3 text-xs font-medium">
+                    {t("legacyNotice")}
+                  </p>
+                )}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <MoneyField<PhaseFormValues>
+                    name="contractValue"
+                    label={t("fields.contractValue")}
+                    currency={currency}
+                  />
+                  <MoneyField<PhaseFormValues>
+                    name="receivedAmount"
+                    label={t("fields.receivedAmount")}
+                    currency={currency}
+                  />
+                  <div className="space-y-1.5">
+                    <p className="text-foreground text-sm font-medium">{t("fields.receivable")}</p>
+                    <div className="border-border bg-muted/40 flex min-h-10 items-center rounded-xl border px-3.5 py-2">
+                      <span className="text-foreground text-sm font-bold tabular-nums">
+                        {formatProjectMoney(receivable, currency) ?? "—"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {Boolean(visibleContractCheck && visibleContractCheck.warnings.length > 0) && (
+                  <div className="border-warning/50 bg-warning-soft/70 space-y-1 rounded-xl border p-3">
+                    {visibleContractCheck!.warnings.map((warning) => (
+                      <p key={warning.code} className="text-foreground text-xs font-medium">
+                        {warning.message}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <dl className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
+                <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
+                  <dt className="text-muted-foreground font-medium">{t("fields.contractValue")}</dt>
+                  <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
+                    {formatProjectMoney(
+                      phase?.contractValue ?? phase?.latestFinance?.allocatedValue ?? null,
+                      currency,
+                    ) ?? t("noData")}
+                  </dd>
+                </div>
+                <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
+                  <dt className="text-muted-foreground font-medium">
+                    {t("fields.receivedAmount")}
+                  </dt>
+                  <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
+                    {formatProjectMoney(phase?.receivedAmount ?? null, currency) ?? t("noData")}
+                  </dd>
+                </div>
+                <div className="bg-muted/40 rounded-xl px-3.5 py-2.5">
+                  <dt className="text-muted-foreground font-medium">{t("fields.receivable")}</dt>
+                  <dd className="text-foreground mt-1 text-sm font-bold tabular-nums">
+                    {formatProjectMoney(phase?.phaseReceivableAmount ?? null, currency) ?? "—"}
+                  </dd>
+                </div>
+              </dl>
+            )}
+          </section>
+
+          {/* 3. Ngày thực tế */}
+          <section className="space-y-3">
+            <h4 className="text-foreground text-xs font-semibold">{t("groups.dates")}</h4>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <DatePickerField<PhaseFormValues>
+                name="actualStartDate"
+                label={t("fields.actualStartDate")}
+              />
+              <DatePickerField<PhaseFormValues>
+                name="actualEndDate"
+                label={t("fields.actualEndDate")}
+              />
+              <DatePickerField<PhaseFormValues>
+                name="acceptedDate"
+                label={t("fields.acceptedDate")}
+              />
+            </div>
+            <p className="text-muted-foreground text-xs">{t("datesHint")}</p>
+            <TextareaField<PhaseFormValues> name="notes" label={t("fields.notes")} rows={2} />
+          </section>
+
+          {canUpdate && (
+            <div className="border-border flex flex-wrap items-center justify-end gap-2 border-t pt-4">
+              {!isEdit && (
+                <AppButton type="button" variant="outline" onClick={onCancelCreate}>
+                  {tCommon("cancel")}
+                </AppButton>
+              )}
+              <AppButton type="submit" loading={isPending} leftIcon={<Save className="size-4" />}>
+                {t("save")}
+              </AppButton>
+            </div>
+          )}
+        </form>
+      </FormProvider>
+    </li>
+  );
+};

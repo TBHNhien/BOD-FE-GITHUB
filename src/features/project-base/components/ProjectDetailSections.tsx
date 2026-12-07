@@ -589,16 +589,7 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
         />
       ) : (
         <SectionCard className="lg:col-span-5" title={t("costs.title")} titleIcon={ChartPie}>
-          <EmptyNote
-            text={
-              cb.isComplete
-                ? t("costs.notReconciled", {
-                    breakdown: money(cb.totalBreakdown, cb.currency, noData),
-                    phase: money(cb.phaseTotalCost, cb.currency, noData),
-                  })
-                : t("costs.incomplete")
-            }
-          />
+          <EmptyNote text={t("costs.incomplete")} />
         </SectionCard>
       )}
     </div>
@@ -612,17 +603,27 @@ const PHASE_STYLE: Record<"accepted" | "inProgress" | "pending", { dot: string; 
 };
 
 const PHASE_TONE: Record<ProjectOverview["phases"][number]["phase"]["status"], StatusTone> = {
+  NOT_ACCEPTED: "neutral",
+  UAT: "warning",
+  PENDING_ACCEPTANCE: "warning",
+  PARTIALLY_ACCEPTED: "info",
+  ACCEPTED: "success",
   PLANNED: "neutral",
   IN_PROGRESS: "warning",
-  PENDING_ACCEPTANCE: "warning",
-  ACCEPTED: "success",
   ON_HOLD: "neutral",
   CANCELLED: "danger",
 };
 
 const phaseState = (status: string) => {
   if (status === "ACCEPTED") return "accepted" as const;
-  if (status === "IN_PROGRESS" || status === "PENDING_ACCEPTANCE") return "inProgress" as const;
+  if (
+    status === "IN_PROGRESS" ||
+    status === "UAT" ||
+    status === "PENDING_ACCEPTANCE" ||
+    status === "PARTIALLY_ACCEPTED"
+  ) {
+    return "inProgress" as const;
+  }
   return "pending" as const;
 };
 
@@ -642,8 +643,8 @@ const openPdf = async (projectId: number, fileId: number) => {
 };
 
 /**
- * Section 4 — Dòng tiền: thực thu / thực chi lũy kế (`finance`, `monthlyFinance[].finance`),
- * còn phải thu (`cashCollection`), chứng từ PDF (`documents`), nghiệm thu & thanh toán (`phases`).
+ * Section 4 — chứng từ PDF (`documents`), nghiệm thu & thanh toán (`phases`).
+ * shortcut: biểu đồ thu/chi theo tháng đã gỡ (FE không còn nhập monthlyCash); BE dọn MONTHLY_CASH sau.
  */
 export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview }) => {
   const t = useTranslations("projectBase.detail");
@@ -655,26 +656,10 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
     return tDocStatus.has(key) ? tDocStatus(key) : raw;
   };
   const [openingId, setOpeningId] = useState<number | null>(null);
-  const { finance, cashCollection } = overview;
+  const { finance } = overview;
   const noData = t("noData");
   const cur = finance.currency;
 
-  const months = shownMonths(overview);
-  const toBn = (v: Money): number | null => {
-    const value = num(v);
-    if (value === null) return null;
-    return Math.round((value / BILLION) * 100) / 100;
-  };
-  const monthReceived = (month: (typeof months)[number]) =>
-    month.receivedAmount !== undefined
-      ? month.receivedAmount
-      : (month.finance?.receivedAmountCumulative ?? null);
-  const monthPaid = (month: (typeof months)[number]) =>
-    month.paidAmount !== undefined ? month.paidAmount : (month.finance?.paidCostCumulative ?? null);
-  const hasCash = months.some(
-    (month) => num(monthReceived(month)) !== null || num(monthPaid(month)) !== null,
-  );
-  const overCollected = num(cashCollection.overCollectedAmount);
   const docs = [...overview.documents].sort((a, b) =>
     (b.documentDate ?? "").localeCompare(a.documentDate ?? ""),
   );
@@ -690,89 +675,10 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
     }
   };
 
-  const kpis = [
-    {
-      label: t("cash.actualIn"),
-      value: money(finance.receivedAmountCumulative, cur, noData),
-      tone: "text-success",
-    },
-    {
-      label: t("cash.actualOut"),
-      value: money(finance.paidCostCumulative, cur, noData),
-      tone: "text-foreground",
-    },
-    {
-      label: t("cash.remainingIn"),
-      value: money(cashCollection.remainingContractAmount, cashCollection.currency, noData),
-      tone: "text-primary",
-    },
-  ];
-
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <SectionCard className="xl:col-span-7" title={t("cash.barTitle")} titleIcon={Wallet}>
-          <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {kpis.map((k) => (
-              <div key={k.label} className="bg-muted/50 rounded-xl px-3 py-2.5">
-                <p className="text-muted-foreground text-xs">{k.label}</p>
-                <p className={cn("mt-0.5 text-base font-bold tabular-nums", k.tone)}>{k.value}</p>
-              </div>
-            ))}
-          </div>
-          {overCollected !== null && overCollected > 0 && (
-            <p className="text-warning mb-3 text-xs font-medium">
-              {t("cash.overCollected", { amount: money(overCollected, cur, noData) })}
-            </p>
-          )}
-
-          {hasCash ? (
-            <>
-              <ComboChart
-                xAxis="month"
-                yAxis="billionVnd"
-                ariaLabel={t("cash.barAria")}
-                labels={months.map((m) => `T${m.month}`)}
-                height={210}
-                bars={[
-                  {
-                    label: t("cash.actualIn"),
-                    color: "var(--chart-2)",
-                    values: months.map((m) => toBn(monthReceived(m))),
-                  },
-                  {
-                    label: t("cash.actualOut"),
-                    color: "var(--chart-3)",
-                    values: months.map((m) => toBn(monthPaid(m))),
-                  },
-                ]}
-              />
-              <div className="text-muted-foreground mt-2 flex flex-nowrap items-center justify-center gap-5 overflow-x-auto text-xs whitespace-nowrap">
-                <span className="inline-flex shrink-0 items-center gap-1.5">
-                  <span
-                    className="size-2.5 rounded-xs"
-                    style={{ backgroundColor: "var(--chart-2)" }}
-                  />
-                  {t("cash.actualIn")}
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1.5">
-                  <span
-                    className="size-2.5 rounded-xs"
-                    style={{ backgroundColor: "var(--chart-3)" }}
-                  />
-                  {t("cash.actualOut")}
-                </span>
-              </div>
-              <p className="text-muted-foreground mt-1.5 text-center text-xs">
-                {t("cash.cumulativeNote")}
-              </p>
-            </>
-          ) : (
-            <EmptyNote text={t("cash.noData")} />
-          )}
-        </SectionCard>
-
-        <SectionCard className="xl:col-span-5" title={t("docs.title")} titleIcon={FileSpreadsheet}>
+      <div className="grid grid-cols-1 gap-5">
+        <SectionCard title={t("docs.title")} titleIcon={FileSpreadsheet}>
           {docs.length === 0 ? (
             <EmptyNote text={t("docs.empty")} />
           ) : (

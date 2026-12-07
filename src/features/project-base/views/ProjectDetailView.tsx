@@ -206,7 +206,7 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             <ProjectFinanceSection overview={overview!} />
           </OverviewGroup>
 
-          {/* Section 4: Dòng tiền */}
+          {/* Section 4: Dòng tiền + chứng từ + Nghiệm thu & thanh toán (biểu đồ tháng đã gỡ). */}
           <OverviewGroup title={t("sections.cashflow")} icon={Wallet} tier="primary">
             <ProjectCashflowSection overview={overview!} />
           </OverviewGroup>

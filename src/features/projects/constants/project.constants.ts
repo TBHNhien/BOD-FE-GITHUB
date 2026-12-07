@@ -127,11 +127,18 @@ export const PROJECT_CONTRACT_STATUS_LIST: readonly ProjectContractStatus[] =
 export const isContractStatus = (value: string): value is ProjectContractStatus =>
   (PROJECT_CONTRACT_STATUS_LIST as readonly string[]).includes(value);
 
+/**
+ * Trạng thái Phase. Năm mã đầu là bộ GHI mới (FE_PROJECT_RECEIPT_FINANCE_CONTRACT);
+ * bốn mã cuối là legacy: Phase cũ vẫn có thể mang chúng, chỉ đọc và hiển thị, FE không tự đổi.
+ */
 export const PROJECT_PHASE_STATUS = {
+  NOT_ACCEPTED: "NOT_ACCEPTED",
+  UAT: "UAT",
+  PENDING_ACCEPTANCE: "PENDING_ACCEPTANCE",
+  PARTIALLY_ACCEPTED: "PARTIALLY_ACCEPTED",
+  ACCEPTED: "ACCEPTED",
   PLANNED: "PLANNED",
   IN_PROGRESS: "IN_PROGRESS",
-  PENDING_ACCEPTANCE: "PENDING_ACCEPTANCE",
-  ACCEPTED: "ACCEPTED",
   ON_HOLD: "ON_HOLD",
   CANCELLED: "CANCELLED",
 } as const;
@@ -141,27 +148,26 @@ export type ProjectPhaseStatus = (typeof PROJECT_PHASE_STATUS)[keyof typeof PROJ
 export const PROJECT_PHASE_STATUS_LIST: readonly ProjectPhaseStatus[] =
   Object.values(PROJECT_PHASE_STATUS);
 
+/** Bộ trạng thái được phép ghi; dùng khi lookups chưa trả danh sách. */
+export const PROJECT_PHASE_WRITE_STATUS_LIST: readonly ProjectPhaseStatus[] = [
+  PROJECT_PHASE_STATUS.NOT_ACCEPTED,
+  PROJECT_PHASE_STATUS.UAT,
+  PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE,
+  PROJECT_PHASE_STATUS.PARTIALLY_ACCEPTED,
+  PROJECT_PHASE_STATUS.ACCEPTED,
+];
+
 export const isPhaseStatus = (value: string): value is ProjectPhaseStatus =>
   (PROJECT_PHASE_STATUS_LIST as readonly string[]).includes(value);
 
-/** Chuyển trạng thái giai đoạn được phép từ trạng thái hiện tại. */
-export const NEXT_PHASE_STATUSES: Record<ProjectPhaseStatus, readonly ProjectPhaseStatus[]> = {
-  PLANNED: [PROJECT_PHASE_STATUS.IN_PROGRESS, PROJECT_PHASE_STATUS.CANCELLED],
-  IN_PROGRESS: [
-    PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE,
-    PROJECT_PHASE_STATUS.ON_HOLD,
-    PROJECT_PHASE_STATUS.CANCELLED,
-  ],
-  PENDING_ACCEPTANCE: [
-    PROJECT_PHASE_STATUS.ACCEPTED,
-    PROJECT_PHASE_STATUS.IN_PROGRESS,
-    PROJECT_PHASE_STATUS.ON_HOLD,
-    PROJECT_PHASE_STATUS.CANCELLED,
-  ],
-  ACCEPTED: [],
-  ON_HOLD: [PROJECT_PHASE_STATUS.IN_PROGRESS, PROJECT_PHASE_STATUS.CANCELLED],
-  CANCELLED: [],
-};
+/** `RECEIPT_NET`: mô hình thực thu chưa VAT; `LEGACY`: số cũ, đọc theo nguồn cũ. */
+export const PROJECT_PHASE_FINANCE_MODE = {
+  RECEIPT_NET: "RECEIPT_NET",
+  LEGACY: "LEGACY",
+} as const;
+
+export type ProjectPhaseFinanceMode =
+  (typeof PROJECT_PHASE_FINANCE_MODE)[keyof typeof PROJECT_PHASE_FINANCE_MODE];
 
 export const PROJECT_FINANCE_SNAPSHOT_SOURCE = {
   PHASE_ROLLUP: "PHASE_ROLLUP",

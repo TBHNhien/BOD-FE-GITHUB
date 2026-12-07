@@ -390,6 +390,11 @@ export const ProjectPortfolioView = () => {
                     ))}
                   </p>
                 </div>
+                {financial?.hasMonthlyCostSource === false && !trendNote && (
+                  <p className="text-muted-foreground mt-2 text-center text-xs">
+                    {t("portfolio.pnlCard.noMonthlyCost")}
+                  </p>
+                )}
               </SectionCard>
             </div>
           </OverviewGroup>

@@ -455,19 +455,14 @@
       "updatedSuccess": "Đã cập nhật giai đoạn dự án.",
       "deletedSuccess": "Đã xoá giai đoạn dự án.",
       "deleteTitle": "Xoá giai đoạn “{name}”?",
-      "deleteDescription": "Chỉ xoá được giai đoạn lập kế hoạch chưa phát sinh ngày hoặc số tiền.",
+      "deleteDescription": "Chỉ xoá được giai đoạn chưa nghiệm thu, chưa phát sinh ngày hoặc số tiền.",
       "deleteConfirm": "Xoá giai đoạn",
       "save": "Lưu giai đoạn",
-      "addMonth": "Thêm tháng",
-      "removeMonth": "Xoá tháng",
-      "emptyCash": "Chưa có tháng thu/chi. Thêm tháng khi đã có ngày bắt đầu thực tế.",
       "noData": "Chưa có dữ liệu",
-      "legacyCash": "Thực thu và thực chi cũ chưa gán tháng. Số này chỉ nằm ở tổng, không đưa vào biểu đồ tháng.",
       "groups": {
         "basic": "Cơ bản",
         "value": "Giá trị",
-        "dates": "Ngày thực tế",
-        "cash": "Thu / chi theo tháng"
+        "dates": "Ngày"
       },
       "fields": {
         "code": "Mã giai đoạn",
@@ -479,51 +474,26 @@
         "notes": "Ghi chú",
         "plannedStartDate": "Bắt đầu kế hoạch",
         "plannedEndDate": "Kết thúc kế hoạch",
-        "actualStartDate": "Bắt đầu thực tế",
-        "actualEndDate": "Kết thúc thực tế",
-        "acceptedDate": "Ngày nghiệm thu",
-        "contractValue": "Giá trị HĐ giai đoạn",
-        "revenue": "Doanh thu",
-        "actualCost": "Chi phí",
-        "profit": "Lợi nhuận",
+        "actualStartDate": "Bắt đầu (tham khảo)",
+        "actualEndDate": "Kết thúc (tham khảo)",
+        "acceptedDate": "Ngày nghiệm thu / nhận tiền",
+        "contractValue": "Giá trị HĐ giai đoạn (chưa VAT)",
         "receivable": "Công nợ giai đoạn",
-        "month": "Tháng",
-        "receivedAmount": "Thực thu",
-        "paidAmount": "Thực chi"
-      }
+        "receivedAmount": "Thực thu (chưa VAT)"
+      },
+      "legacyNotice": "Giai đoạn này còn số tài chính cũ (có thể gồm VAT). Ô Thực thu để trống; nhập Thực thu chưa VAT để chuyển sang mô hình mới, số cũ vẫn được giữ trong lịch sử.",
+      "datesHint": "Ngày bắt đầu và kết thúc chỉ để tham khảo. Ngày nghiệm thu / nhận tiền là mốc nhận toàn bộ Thực thu và quyết định tháng của doanh thu; để trống thì số chỉ nằm trong tổng hiện tại."
     },
     "phaseStatus": {
-      "PLANNED": "Lập kế hoạch",
-      "IN_PROGRESS": "Đang thực hiện",
+      "PLANNED": "Lập kế hoạch (cũ)",
+      "IN_PROGRESS": "Đang thực hiện (cũ)",
       "PENDING_ACCEPTANCE": "Chờ nghiệm thu",
       "ACCEPTED": "Đã nghiệm thu",
-      "ON_HOLD": "Tạm dừng",
-      "CANCELLED": "Đã hủy"
-    },
-    "phaseFinance": {
-      "title": "Ghi Tài Chính Giai Đoạn",
-      "adjustTitle": "Điều Chỉnh Phân Bổ Giai Đoạn Đã Hủy",
-      "record": "Ghi tài chính",
-      "adjust": "Điều chỉnh phân bổ",
-      "save": "Ghi nhận bản chụp",
-      "saved": "Đã ghi nhận bản chụp tài chính giai đoạn.",
-      "hint": "Mỗi lần lưu tạo bản chụp mới. Để trống là chưa biết; nhập 0 là đã xác định bằng 0.",
-      "adjustHint": "Chỉ gửi phân bổ còn được công nhận và lý do. Các khoản khác sao chép từ bản chụp trước.",
-      "usage": "Đã chi / dự toán",
-      "fields": {
-        "reportDate": "Ngày báo cáo",
-        "allocatedValue": "Phân bổ hợp đồng",
-        "budgetCost": "Dự toán chi phí",
-        "actualCostCumulative": "Chi phí thực tế lũy kế",
-        "estimatedRemainingCost": "Chi phí còn lại ước tính",
-        "acceptedAmountCumulative": "Giá trị nghiệm thu lũy kế",
-        "recognizedRevenueCumulative": "Doanh thu ghi nhận lũy kế",
-        "receivedAmountCumulative": "Thực thu lũy kế",
-        "paidCostCumulative": "Thực chi lũy kế",
-        "expectedPaymentDate": "Ngày dự kiến thu",
-        "expectedPaymentAmount": "Số tiền dự kiến thu",
-        "notes": "Ghi chú"
-      }
+      "ON_HOLD": "Tạm dừng (cũ)",
+      "CANCELLED": "Đã hủy (cũ)",
+      "NOT_ACCEPTED": "Chưa nghiệm thu",
+      "UAT": "Đang UAT",
+      "PARTIALLY_ACCEPTED": "Nghiệm thu một phần"
     },
     "milestonesSummary": {
       "step1": "Khởi động dự án & Chốt kiến trúc Lớp Common / Application",
@@ -640,15 +610,10 @@
     },
     "financialDetails": {
       "costTitle": "Cơ Cấu Chi Phí",
-      "arTitle": "Công Nợ Phải Thu",
-      "reportDate": "Ngày chốt",
+      "arTitle": "Công Nợ Phải Thu (tổng các giai đoạn)",
       "notes": "Ghi chú",
-      "arAmount": "Số tiền công nợ",
-      "phaseCostTotal": "Tổng chi phí giai đoạn {value}",
       "breakdownTotal": "Tổng cơ cấu {value}",
-      "mismatch": "Tổng cơ cấu chi phí khác tổng chi phí các giai đoạn. Vẫn lưu được; số này chỉ dùng để đối chiếu.",
       "costSaved": "Đã lưu cơ cấu chi phí.",
-      "arSaved": "Đã lưu công nợ phải thu.",
       "categories": {
         "PERSONNEL": "Nhân sự",
         "INFRA_CLOUD": "Hạ tầng & Cloud",
@@ -656,7 +621,10 @@
         "OUTSOURCE": "Thuê ngoài",
         "OPERATIONS": "Vận hành",
         "OTHER": "Chi phí khác"
-      }
+      },
+      "arUnknown": "Chưa đủ số liệu",
+      "arReadOnlyHint": "Chỉ đọc: BE tổng hợp từ công nợ các giai đoạn (Giá trị HĐ − Thực thu chưa VAT), không gồm dòng chung chưa phân bổ. Nhập ở tab Giai đoạn.",
+      "arPartial": "Mới có số của {known}/{total} giai đoạn nên chưa tính được tổng."
     },
     "documents": {
       "add": "Thêm tài liệu",
@@ -2380,7 +2348,8 @@
         "noData": "Chưa có dữ liệu",
         "currencyGroup": "Tiền tệ {currency}",
         "marginCoverage": "Biên lợi nhuận chỉ tính trên {counted}/{total} dự án đủ số liệu",
-        "unassignedPhases": "{count} giai đoạn chưa kết thúc nên tổng hiện tại có thể khác tổng các tháng trên biểu đồ"
+        "unassignedPhases": "{count} giai đoạn chưa kết thúc nên tổng hiện tại có thể khác tổng các tháng trên biểu đồ",
+        "legacyPhases": "{count} {count, plural, one {giai đoạn còn} other {giai đoạn còn}} số tài chính cũ, cần rà soát và xác nhận thực thu chưa VAT"
       },
       "pnlCard": {
         "title": "Doanh Thu – Chi Phí – Lợi Nhuận",
@@ -2389,7 +2358,8 @@
         "cost": "Chi phí",
         "profit": "Lợi nhuận",
         "noData": "Chưa có số liệu doanh thu – chi phí trong kỳ này.",
-        "multiCurrency": "Danh mục có nhiều loại tiền nên chưa vẽ biểu đồ chung. Xem số liệu theo từng loại tiền ở khối bên trái."
+        "multiCurrency": "Danh mục có nhiều loại tiền nên chưa vẽ biểu đồ chung. Xem số liệu theo từng loại tiền ở khối bên trái.",
+        "noMonthlyCost": "Chi phí theo tháng chưa có nguồn nhập nên biểu đồ chỉ hiện các điểm có số thật."
       },
       "statusCard": {
         "title": "Tình Trạng",
@@ -2504,7 +2474,7 @@
         "costLegend": "Chi phí",
         "profitLegend": "Lợi nhuận",
         "noData": "Chưa có số tài chính lũy kế trong năm này.",
-        "unassigned": "{count} giai đoạn chưa có ngày kết thúc thực tế nên chưa xếp vào tháng nào."
+        "unassigned": "{count} giai đoạn chưa có ngày nghiệm thu / nhận tiền nên chỉ nằm trong tổng hiện tại, chưa xếp vào tháng nào."
       },
       "costs": {
         "title": "Cơ Cấu Chi Phí",
@@ -2518,8 +2488,7 @@
           "operation": "Vận hành",
           "other": "Khác"
         },
-        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí.",
-        "notReconciled": "Tổng cơ cấu ({breakdown}) chưa khớp chi phí thực tế ({phase}) hoặc khác ngày báo cáo, nên chưa vẽ biểu đồ."
+        "incomplete": "Chưa nhập đủ 6 nhóm chi phí. Nhập ở Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí."
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",
@@ -2567,9 +2536,10 @@
       "warnings": {
         "CONTRACT_MISSING": "Dự án chưa có thông tin hợp đồng.",
         "CUSTOMER_MISSING": "Dự án chưa gắn khách hàng.",
-        "FINANCE_INCOMPLETE": "Thiếu doanh thu ghi nhận hoặc chi phí thực tế ở một hoặc nhiều giai đoạn.",
+        "FINANCE_INCOMPLETE": "Thiếu giá trị HĐ, thực thu hoặc chi phí ở một hoặc nhiều giai đoạn.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Tổng giá trị phân bổ các giai đoạn chưa khớp hoặc chưa đủ so với giá trị hợp đồng.",
-        "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn."
+        "GENERAL_FINANCE_UNALLOCATED_ONLY": "Dự án có dòng tài chính chung chưa phân bổ vào giai đoạn.",
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Còn giai đoạn ở mô hình tài chính cũ. Mở tab Giai đoạn để rà soát và nhập Thực thu chưa VAT."
       }
     }
   },
@@ -3802,18 +3772,18 @@
             ["Tổng Quan → Khách Hàng", "Quản lý dự án → Thông tin chung → khách hàng", ""],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục",
-              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn → Ghi tài chính",
-              "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ"
+              "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn (Giá trị HĐ, Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) + tab Tài chính (Cơ cấu chi phí)",
+              "Dự án chưa có số được bỏ qua khi cộng; thẻ hiện “N dự án chưa nhập tài chính” để biết số chưa đủ. Giai đoạn còn số cũ được báo riêng"
             ],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục, Doanh Thu – Chi Phí – Lợi Nhuận",
-              "Quản lý dự án → tab Giai đoạn → Ghi tài chính (doanh thu, chi phí lũy kế); Giá trị HĐ ở tab Hợp đồng",
-              "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Tháng chưa có số để trống, không vẽ thành 0. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
+              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Tài chính (Cơ cấu chi phí 6 nhóm); Giá trị HĐ ở tab Hợp đồng",
+              "KPI và biểu đồ cùng lấy từ một nguồn của BE, không lấy số ở Nhập số liệu. Doanh thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; tháng chưa có số để trống, không vẽ thành 0. Chi phí theo tháng chưa có nguồn nhập nên chỉ hiện điểm có số thật. Nhiều loại tiền thì KPI tách theo từng loại, chưa vẽ biểu đồ chung"
             ],
             [
               "Chi Tiết → Nghiệm Thu & Thanh Toán → Công nợ giai đoạn",
-              "Quản lý dự án → tab Giai đoạn & Tài chính → Sửa giai đoạn → Giá trị HĐ giai đoạn và Doanh thu",
-              "BE tính Giá trị HĐ giai đoạn − Doanh thu. Thiếu một trong hai thì hiện —. Không cộng vào công nợ của dự án hay của khách hàng"
+              "Quản lý dự án → tab Giai đoạn → Sửa giai đoạn → Giá trị HĐ giai đoạn và Thực thu (chưa VAT)",
+              "BE tính Giá trị HĐ giai đoạn − Thực thu; âm khi thu vượt HĐ, không ép về 0. Thiếu một trong hai thì hiện —. Công nợ của dự án và của khách hàng do BE tổng hợp từ công nợ các giai đoạn"
             ],
             [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
@@ -3832,13 +3802,13 @@
             ],
             [
               "Chi Tiết → Hiệu Quả Tài Chính Dự Án (PnL), Thực Thu & Thực Chi",
-              "Quản lý dự án → tab Giai đoạn → Ghi tài chính (doanh thu, chi phí, thực thu, thực chi lũy kế); Còn phải thu = giá trị HĐ − đã thu",
-              "Biểu đồ là số LŨY KẾ tới cuối mỗi tháng. Lọc Tháng = chốt số tới cuối tháng đó"
+              "Quản lý dự án → tab Giai đoạn (Thực thu chưa VAT, Ngày nghiệm thu / nhận tiền) và tab Tài chính (Cơ cấu chi phí); Còn phải thu = giá trị HĐ − thực thu",
+              "Doanh thu và thực thu theo tháng lấy tháng của Ngày nghiệm thu / nhận tiền; giai đoạn thiếu ngày chỉ có trong tổng hiện tại. Thực chi chưa có nguồn nhập nên để trống"
             ],
             [
               "Chi Tiết → Cơ Cấu Chi Phí",
               "Quản lý dự án → tab Tài chính & PnL → Cơ Cấu Chi Phí (6 nhóm)",
-              "Chỉ vẽ khi đủ 6 nhóm, tổng khớp chi phí thực tế lũy kế và cùng ngày báo cáo"
+              "Tổng 6 nhóm là tổng chi phí của dự án, không cộng thêm chi phí giai đoạn. Chỉ vẽ khi đủ 6 nhóm; thiếu nhóm để trống, không coi là 0"
             ],
             [
               "Chi Tiết → Hồ Sơ Pháp Lý & Chứng Từ PDF",
@@ -3985,12 +3955,12 @@
               "1 → Kinh Doanh → Mảng Dự Án; 2 → Dự Án → Tổng Quan Tài Chính Danh Mục; 3 → SaaS → Doanh thu SaaS"
             ],
             [
-              "Quản lý dự án → Giai đoạn → Ghi tài chính → Doanh thu ghi nhận lũy kế, Chi phí thực tế lũy kế",
+              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT), Ngày nghiệm thu / nhận tiền; Tài chính → Cơ cấu chi phí",
               "2 → Dự Án → Tổng Quan Tài Chính Danh Mục, Danh Mục Dự Án Nổi Bật và trang Chi Tiết"
             ],
             [
-              "Quản lý dự án → Giai đoạn → Ghi tài chính → Thực thu, Thực chi lũy kế",
-              "2 → Dự Án → Chi Tiết → Thực Thu & Thực Chi"
+              "Quản lý dự án → Giai đoạn → Thực thu (chưa VAT)",
+              "2 → Dự Án → Chi Tiết → Thực Thu & Công Nợ"
             ],
             [
               "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",

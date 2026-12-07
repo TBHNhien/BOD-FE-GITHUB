@@ -49,9 +49,11 @@ export const DonutChart = ({
     [],
   );
 
+  const holeInsetPercent = ((thickness + 2) / size) * 100;
+
   return (
     <div
-      className={fluid ? "relative w-full" : "relative shrink-0"}
+      className={fluid ? "@container relative w-full" : "@container relative shrink-0"}
       style={fluid ? { maxWidth: size, aspectRatio: "1 / 1" } : { width: size, height: size }}
     >
       <svg
@@ -126,8 +128,8 @@ export const DonutChart = ({
       </svg>
       {Boolean(center) && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden text-center"
-          style={{ padding: thickness }}
+          className="pointer-events-none absolute flex flex-col items-center justify-center overflow-hidden text-center [&>span:first-of-type]:text-[clamp(0.75rem,10.5cqw,1.125rem)] [&>span:first-of-type]:leading-tight [&>span:first-of-type]:whitespace-nowrap [&>span:last-of-type]:max-w-full [&>span:last-of-type]:truncate [&>span:last-of-type]:text-[clamp(0.625rem,7.2cqw,0.75rem)] [&>span:last-of-type]:leading-tight [&>svg]:size-[clamp(0.875rem,11cqw,1.25rem)] [&>svg]:shrink-0"
+          style={{ inset: `${holeInsetPercent}%` }}
         >
           {center}
         </div>

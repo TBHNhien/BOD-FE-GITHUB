@@ -10,7 +10,6 @@ import {
 } from "../schemas/project-dossier.schema";
 import type {
   ContractFormValues,
-  PhaseFinanceFormValues,
   PhaseFormValues,
   ProgressFormValues,
 } from "../schemas/project.schema";
@@ -52,35 +51,15 @@ export const buildPhaseAutofillValues = (): PhaseFormValues => {
   const start = dayjs().startOf("month");
   return {
     name: "Triển khai website",
-    status: PROJECT_PHASE_STATUS.IN_PROGRESS,
+    status: PROJECT_PHASE_STATUS.UAT,
     contractValue: "500000000",
-    revenue: "350000000",
-    actualCost: "220000000",
+    receivedAmount: "350000000",
+    notes: "Giai đoạn mẫu để kiểm tra thực thu chưa VAT.",
     actualStartDate: start.date(15).format(URL_DATE_FORMAT),
     actualEndDate: "",
-    acceptedDate: "",
-    monthlyCash: [
-      {
-        month: start.format("YYYY-MM"),
-        receivedAmount: "100000000",
-        paidAmount: "80000000",
-      },
-    ],
+    acceptedDate: todayInBusinessZone(),
   };
 };
-
-export const buildPhaseFinanceAutofillValues = (): PhaseFinanceFormValues => ({
-  reportDate: todayInBusinessZone(),
-  budgetCost: "1000000000",
-  actualCostCumulative: "900000000",
-  estimatedRemainingCost: "100000000",
-  recognizedRevenueCumulative: "1500000000",
-  receivedAmountCumulative: "500000000",
-  paidCostCumulative: "900000000",
-  expectedPaymentDate: dayjs().endOf("year").format(URL_DATE_FORMAT),
-  expectedPaymentAmount: "1000000000",
-  notes: "Số liệu mẫu.",
-});
 
 export const buildProgressAutofillValues = (): ProgressFormValues => ({
   progressPercent: 30,
