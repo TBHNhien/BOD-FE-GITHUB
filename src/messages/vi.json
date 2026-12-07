@@ -3471,10 +3471,52 @@
     "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
   },
   "govDx": {
-    "overviewTitle": "Tổng Quan — Chuyển Đổi Số Nhà Nước",
-    "detailTitle": "Chi Tiết — Chuyển Đổi Số Nhà Nước",
-    "developingTitle": "Đang Phát Triển",
-    "developingDescription": "Màn hình này đang trong quá trình phát triển và sẽ sớm được cập nhật."
+    "overviewTitle": "Chuyển Đổi Số Nhà Nước",
+    "detailTitle": "Chuyển Đổi Số Nhà Nước",
+    "backToOverview": "Tổng Quan",
+    "pickProvince": "Tỉnh",
+    "prev": "Tỉnh trước",
+    "next": "Tỉnh sau",
+    "notFoundTitle": "Không thấy tỉnh này",
+    "notFoundDescription": "Tỉnh không có trong số mẫu. Quay lại tổng quan để chọn tỉnh khác.",
+    "emptyTitle": "Chưa có doanh thu trong kỳ",
+    "emptyDescription": "Đổi tháng, quý hoặc năm trên bộ lọc để xem kỳ khác.",
+    "monthLabel": "Tháng {month}/{year}",
+    "sections": {
+      "overview": "Tổng quan",
+      "structure": "Cơ cấu theo tỉnh",
+      "list": "Danh sách tỉnh",
+      "province": "Doanh thu tỉnh",
+      "months": "Doanh thu theo tháng"
+    },
+    "kpi": {
+      "totalRevenue": "Tổng doanh thu",
+      "provinceCount": "Số tỉnh có doanh thu",
+      "leader": "Tỉnh dẫn đầu",
+      "periodRevenue": "Doanh thu trong kỳ",
+      "share": "Tỷ trọng",
+      "monthCount": "Số tháng có số"
+    },
+    "charts": {
+      "donutTitle": "Cơ cấu doanh thu",
+      "donutCenter": "Doanh thu",
+      "other": "Khác",
+      "rankTitle": "Doanh thu theo tỉnh",
+      "rankSeries": "Doanh thu",
+      "monthlyTitle": "Doanh thu theo tháng",
+      "monthlySeries": "Doanh thu"
+    },
+    "list": {
+      "coverage": "{count}/{expected} tháng",
+      "partial": "Thiếu tháng"
+    },
+    "aria": {
+      "donut": "Cơ cấu doanh thu theo tỉnh",
+      "rank": "Xếp hạng doanh thu theo tỉnh",
+      "list": "Danh sách tỉnh",
+      "monthly": "Doanh thu theo tháng của tỉnh",
+      "months": "Các tháng đã nhập"
+    }
   },
   "userGuide": {
     "sections": [
@@ -3677,12 +3719,18 @@
         }
       },
       {
-        "key": "m45Pending",
-        "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước và Phân Hệ 5 · BOD Sales (Tài Liệu)",
+        "key": "m4GovDx",
+        "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước",
         "items": [
-          "Hai phân hệ đang phát triển, chưa có khối số liệu nào.",
-          "Doanh thu chuyển đổi số theo tỉnh hiện ở Phân hệ 1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành."
+          "Tổng Quan và Chi Tiết đang là số mẫu: Tổng doanh thu, Số tỉnh có doanh thu, Tỉnh dẫn đầu, Cơ cấu doanh thu, Doanh thu theo tỉnh, Danh sách tỉnh, Doanh thu trong kỳ, Tỷ trọng, Doanh thu theo tháng.",
+          "Khi nối số thật, nhập ở Cấu Hình Hệ Thống → Nhập số liệu → Doanh thu chuyển đổi số.",
+          "Doanh thu theo tỉnh đã có số thật ở Phân hệ 1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành."
         ]
+      },
+      {
+        "key": "m5Docs",
+        "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
+        "items": ["Phân hệ đang phát triển, chưa có khối số liệu nào."]
       },
       {
         "key": "m6Crm",

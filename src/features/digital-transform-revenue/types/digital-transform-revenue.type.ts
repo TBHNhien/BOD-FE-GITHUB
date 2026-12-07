@@ -58,20 +58,7 @@ export interface DxRevenueCreatedResult {
   id: number;
 }
 
-/** PUT /batch — mỗi ô dirty trên lưới Tỉnh × Tháng. */
-export interface DxRevenueBatchItem {
-  provinceId: number;
-  periodStart: string;
-  revenue: number | null;
-  notes?: string | null;
-}
-
-export interface DxRevenueBatchPayload {
-  items: DxRevenueBatchItem[];
-}
-
-export interface DxRevenueBatchResult {
-  createdCount: number;
-  updatedCount: number;
-  deletedCount: number;
-}
+export type DxRevenueWrite =
+  | { op: "create"; payload: DxRevenueUpsertPayload }
+  | { op: "update"; id: number; payload: DxRevenueUpsertPayload }
+  | { op: "delete"; id: number };
