@@ -3538,9 +3538,62 @@
     "sections": {
       "overview": "Tổng quan",
       "structure": "Cơ cấu theo tỉnh",
+      "pnl": "Hiệu quả tài chính",
       "list": "Danh sách tỉnh",
       "province": "Doanh thu tỉnh",
+      "province360": "Tỉnh",
+      "partner360": "Khách hàng",
       "projects": "Dự án của tỉnh"
+    },
+    "detail": {
+      "p360": {
+        "cardTitle": "Hồ sơ tỉnh",
+        "code": "Mã tỉnh",
+        "name": "Tên tỉnh",
+        "partner": "Khách hàng",
+        "partnerCode": "Mã khách hàng",
+        "projectCount": "Số dự án",
+        "period": "Kỳ báo cáo",
+        "cutoff": "Ngày chốt số",
+        "share": "Tỷ trọng doanh thu"
+      },
+      "partner": {
+        "title": "Khách hàng · {name}",
+        "code": "Mã",
+        "province": "Tỉnh",
+        "id": "Mã hệ thống"
+      },
+      "relation": {
+        "title": "Quan hệ hợp tác",
+        "projects": "Số dự án",
+        "contract": "Giá trị hợp đồng",
+        "revenue": "Doanh thu ghi nhận",
+        "collected": "Đã thu"
+      },
+      "portfolio": {
+        "title": "Doanh thu theo dự án",
+        "aria": "Cơ cấu doanh thu các dự án của tỉnh",
+        "center": "Doanh thu",
+        "empty": "Chưa có doanh thu dự án trong kỳ."
+      },
+      "pnl": {
+        "title": "Hiệu quả tài chính tỉnh"
+      },
+      "cash": {
+        "title": "Thu tiền & chi phí",
+        "collected": "Đã thu",
+        "receivable": "Còn phải thu",
+        "cost": "Chi phí thực tế",
+        "share": "Tỷ trọng"
+      }
+    },
+    "projectCard": {
+      "contract": "Hợp đồng",
+      "revenue": "Doanh thu",
+      "cost": "Chi phí",
+      "profit": "Lãi gộp",
+      "collected": "Đã thu {amount}",
+      "noPartner": "Chưa gắn khách"
     },
     "kpi": {
       "totalRevenue": "Tổng doanh thu",
@@ -3551,6 +3604,36 @@
       "contractValue": "Giá trị hợp đồng",
       "collected": "Đã thu",
       "monthCount": "Số tháng có số"
+    },
+    "financeCard": {
+      "title": "Tổng quan tài chính",
+      "contract": "Giá trị hợp đồng",
+      "revenue": "Doanh thu ghi nhận",
+      "cost": "Tổng chi phí",
+      "grossProfit": "Lãi gộp"
+    },
+    "pnlCard": {
+      "title": "Doanh thu – Chi phí – Lợi nhuận",
+      "aria": "Biểu đồ cột doanh thu, chi phí và lợi nhuận theo tháng",
+      "revenue": "Doanh thu",
+      "cost": "Chi phí",
+      "profit": "Lợi nhuận",
+      "noData": "Chưa có số liệu theo tháng trong kỳ đang chọn."
+    },
+    "statusCard": {
+      "title": "Tình trạng",
+      "aria": "Cơ cấu dự án theo tình trạng",
+      "center": "Tổng dự án",
+      "completed": "Hoàn thành",
+      "inProgress": "Đang triển khai",
+      "delayed": "Chậm tiến độ",
+      "other": "Khác"
+    },
+    "customerCard": {
+      "title": "Khách hàng",
+      "aria": "Cơ cấu dự án theo khách hàng",
+      "others": "Khác ({count})",
+      "none": "Chưa gắn khách"
     },
     "charts": {
       "donutTitle": "Cơ cấu doanh thu",
@@ -3590,11 +3673,7 @@
         "key": "m1Executive",
         "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Điều Hành",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
               "Tổng Quan P&L – Doanh thu",
@@ -3643,11 +3722,7 @@
         "key": "m1Hr",
         "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Nhân Sự",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
               "Tổng Quan Nhân Sự (Hiện hữu / Tuyển mới / Nghỉ việc)",
@@ -3686,11 +3761,7 @@
         "key": "m1General",
         "title": "Phân Hệ 1 · Tài Chính - Kế Toán → Kinh Doanh",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
               "Mảng Dự Án",
@@ -3720,27 +3791,15 @@
         "title": "Phân Hệ 2 · Dự Án",
         "intro": "Menu Dự Án chỉ để xem. Mọi số liệu dự án nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án.",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
-            [
-              "Tổng Quan → Tình Trạng",
-              "Quản lý dự án → trạng thái dự án",
-              ""
-            ],
+            ["Tổng Quan → Tình Trạng", "Quản lý dự án → trạng thái dự án", ""],
             [
               "Tổng Quan → Lĩnh Vực",
               "Quản lý dự án → Thông tin chung → Lĩnh vực triển khai",
               "Chưa gắn lĩnh vực vào nhóm Chưa phân loại"
             ],
-            [
-              "Tổng Quan → Khách Hàng",
-              "Quản lý dự án → Thông tin chung → khách hàng",
-              ""
-            ],
+            ["Tổng Quan → Khách Hàng", "Quản lý dự án → Thông tin chung → khách hàng", ""],
             [
               "Tổng Quan → Tổng Quan Tài Chính Danh Mục",
               "Quản lý dự án → tab Hợp đồng (Giá trị HĐ) + tab Giai đoạn → Ghi tài chính",
@@ -3793,11 +3852,7 @@
         "key": "m3Saas",
         "title": "Phân Hệ 3 · SaaS",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
             [
               "Tổng sản phẩm SaaS, Danh Sách Sản Phẩm SaaS (tên, mô tả, nhóm, mô hình giá)",
@@ -3834,26 +3889,16 @@
       {
         "key": "m5Docs",
         "title": "Phân Hệ 5 · BOD Sales (Tài Liệu)",
-        "items": [
-          "Phân hệ đang phát triển, chưa có khối số liệu nào."
-        ]
+        "items": ["Phân hệ đang phát triển, chưa có khối số liệu nào."]
       },
       {
         "key": "m6Crm",
         "title": "Phân Hệ 6 · Đối Tác & Khách Hàng",
         "intro": "Số liệu nhập ngay trên các màn Lead, Opty, Customer của phân hệ này.",
         "table": {
-          "columns": [
-            "Khối trên màn hình",
-            "Nhập ở đâu",
-            "Ghi chú"
-          ],
+          "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
-            [
-              "Khách hàng tiềm năng",
-              "Lead → Tạo Lead",
-              "Đếm Lead chưa chuyển đổi"
-            ],
+            ["Khách hàng tiềm năng", "Lead → Tạo Lead", "Đếm Lead chưa chuyển đổi"],
             [
               "Cơ hội kinh doanh, Cơ Hội Theo Giai Đoạn Bán Hàng, Cơ Cấu Opty",
               "Opty → Tạo cơ hội, hoặc Lead → Chuyển sang Cơ hội; đổi giai đoạn bằng kéo thả",
@@ -3869,11 +3914,7 @@
               "Opty → Giá trị dự kiến, Xác suất (%)",
               "Giá trị đã chốt thắng cộng Giá trị dự kiến, không phải Giá trị chốt cuối"
             ],
-            [
-              "Khách Hàng Tiềm Năng Ưu Tiên",
-              "Lead → Độ ưu tiên = Cao",
-              ""
-            ],
+            ["Khách Hàng Tiềm Năng Ưu Tiên", "Lead → Độ ưu tiên = Cao", ""],
             [
               "Cơ Cấu Lead",
               "Lead → Tạo Lead, rồi chọn Trạng thái",
@@ -3891,10 +3932,7 @@
         "key": "reverse",
         "title": "Tra Ngược: Nhập Ở Đâu Thì Hiện Ở Đâu",
         "table": {
-          "columns": [
-            "Nơi nhập → ô",
-            "Hiện ở (Phân hệ → Màn → Khối)"
-          ],
+          "columns": ["Nơi nhập → ô", "Hiện ở (Phân hệ → Màn → Khối)"],
           "rows": [
             [
               "Nhập số liệu → Tài chính → Doanh thu dự án, SaaS, Dịch vụ, Nguồn khác",
@@ -3916,10 +3954,7 @@
               "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
               "1 → Điều Hành → Hồ Sơ Kế Toán"
             ],
-            [
-              "Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Quỹ Tiền",
-              "Chưa hiện ở màn BOD nào"
-            ],
+            ["Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Quỹ Tiền", "Chưa hiện ở màn BOD nào"],
             [
               "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
               "Chưa hiện ở màn BOD nào"
@@ -3940,10 +3975,7 @@
               "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
               "1 → Kinh Doanh → Mảng SaaS và Số Lượng Khách Hàng (không hiện ở Phân hệ 3)"
             ],
-            [
-              "Nhập số liệu → SaaS → Chi Phí Vận Hành Sản Phẩm",
-              "Chưa hiện ở màn BOD nào"
-            ],
+            ["Nhập số liệu → SaaS → Chi Phí Vận Hành Sản Phẩm", "Chưa hiện ở màn BOD nào"],
             [
               "Khách hàng → Chuyển đổi số + tỉnh, rồi dự án của khách đó",
               "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Số Lượng Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước"
@@ -3964,14 +3996,8 @@
               "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
               "1 → Điều Hành → Cơ Cấu Chi Phí; cộng với Giá vốn thành Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
             ],
-            [
-              "Tổ chức & Org Chart → Số nhân sự",
-              "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"
-            ],
-            [
-              "Lead → Trạng thái",
-              "6 → Tổng Quan → Cơ Cấu Lead"
-            ],
+            ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
+            ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
             [
               "Customer → Trạng thái (Đang hoạt động / Ngưng hoạt động)",
               "6 → Tổng Quan → Cơ Cấu Customer"
@@ -3984,39 +4010,15 @@
         "title": "Ví Dụ: Tab Tài Chính Tháng 11/2026",
         "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Tài chính.",
         "table": {
-          "columns": [
-            "Ô nhập",
-            "Giá trị"
-          ],
+          "columns": ["Ô nhập", "Giá trị"],
           "rows": [
-            [
-              "Doanh thu dự án",
-              "800.000.000"
-            ],
-            [
-              "SaaS",
-              "350.000.000"
-            ],
-            [
-              "Dịch vụ",
-              "120.000.000"
-            ],
-            [
-              "Nguồn khác",
-              "0"
-            ],
-            [
-              "Giá vốn dự án",
-              "500.000.000"
-            ],
-            [
-              "Giá vốn SaaS",
-              "90.000.000"
-            ],
-            [
-              "Thuế TNDN thực nộp",
-              "50.000.000"
-            ]
+            ["Doanh thu dự án", "800.000.000"],
+            ["SaaS", "350.000.000"],
+            ["Dịch vụ", "120.000.000"],
+            ["Nguồn khác", "0"],
+            ["Giá vốn dự án", "500.000.000"],
+            ["Giá vốn SaaS", "90.000.000"],
+            ["Thuế TNDN thực nộp", "50.000.000"]
           ]
         },
         "notes": [
@@ -4041,27 +4043,9 @@
             "Chi phí (BE tự cộng)"
           ],
           "rows": [
-            [
-              "Tháng 10/2026",
-              "5.000.000.000",
-              "1.200.000.000",
-              "2.000.000.000",
-              "3.200.000.000"
-            ],
-            [
-              "Tháng 11/2026",
-              "4.500.000.000",
-              "1.100.000.000",
-              "1.900.000.000",
-              "3.000.000.000"
-            ],
-            [
-              "Tháng 12/2026",
-              "6.000.000.000",
-              "1.600.000.000",
-              "2.500.000.000",
-              "4.100.000.000"
-            ]
+            ["Tháng 10/2026", "5.000.000.000", "1.200.000.000", "2.000.000.000", "3.200.000.000"],
+            ["Tháng 11/2026", "4.500.000.000", "1.100.000.000", "1.900.000.000", "3.000.000.000"],
+            ["Tháng 12/2026", "6.000.000.000", "1.600.000.000", "2.500.000.000", "4.100.000.000"]
           ]
         },
         "notes": [
@@ -4075,43 +4059,16 @@
         "title": "Ví Dụ: Tab Nhân Sự Tháng 11/2026",
         "intro": "Cấu Hình Hệ Thống → Nhập số liệu → chọn tháng 11/2026 → tab Nhân sự.",
         "table": {
-          "columns": [
-            "Ô nhập",
-            "Giá trị"
-          ],
+          "columns": ["Ô nhập", "Giá trị"],
           "rows": [
-            [
-              "Quân số tham chiếu (người)",
-              "46"
-            ],
-            [
-              "Tuyển mới / Nghỉ việc trong tháng",
-              "3 / 1"
-            ],
-            [
-              "Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm",
-              "6 · 6 · 8 · 26"
-            ],
-            [
-              "Ban điều hành (BĐH) · Quản lý · Nhân viên",
-              "3 · 7 · 36"
-            ],
-            [
-              "Lương cơ bản",
-              "667.000.000"
-            ],
-            [
-              "Thưởng & phụ cấp",
-              "110.400.000"
-            ],
-            [
-              "BHXH & phúc lợi",
-              "143.405.000"
-            ],
-            [
-              "Đào tạo & tuyển dụng",
-              "18.500.000"
-            ]
+            ["Quân số tham chiếu (người)", "46"],
+            ["Tuyển mới / Nghỉ việc trong tháng", "3 / 1"],
+            ["Thâm niên: dưới 3 tháng · 3–6 tháng · 6–12 tháng · từ 1 năm", "6 · 6 · 8 · 26"],
+            ["Ban điều hành (BĐH) · Quản lý · Nhân viên", "3 · 7 · 36"],
+            ["Lương cơ bản", "667.000.000"],
+            ["Thưởng & phụ cấp", "110.400.000"],
+            ["BHXH & phúc lợi", "143.405.000"],
+            ["Đào tạo & tuyển dụng", "18.500.000"]
           ]
         },
         "notes": [
@@ -4133,27 +4090,11 @@
           "Lặp lại cho từng tháng, đi từ tháng cũ đến tháng mới."
         ],
         "table": {
-          "columns": [
-            "Ngày báo cáo",
-            "Doanh thu ghi nhận lũy kế",
-            "Chi phí thực tế lũy kế"
-          ],
+          "columns": ["Ngày báo cáo", "Doanh thu ghi nhận lũy kế", "Chi phí thực tế lũy kế"],
           "rows": [
-            [
-              "31/10/2026",
-              "300.000.000",
-              "186.000.000"
-            ],
-            [
-              "30/11/2026",
-              "480.000.000",
-              "298.000.000"
-            ],
-            [
-              "Hôm nay (tháng 12)",
-              "630.000.000",
-              "390.000.000"
-            ]
+            ["31/10/2026", "300.000.000", "186.000.000"],
+            ["30/11/2026", "480.000.000", "298.000.000"],
+            ["Hôm nay (tháng 12)", "630.000.000", "390.000.000"]
           ]
         },
         "notes": [
@@ -4167,10 +4108,7 @@
         "key": "errors",
         "title": "Lỗi Thường Gặp",
         "table": {
-          "columns": [
-            "Thông báo / hiện tượng",
-            "Cách xử lý"
-          ],
+          "columns": ["Thông báo / hiện tượng", "Cách xử lý"],
           "rows": [
             [
               "Yêu cầu ghi lý do điều chỉnh khi lưu tài chính dự án",
@@ -4180,10 +4118,7 @@
               "Dữ liệu đã bị người khác thay đổi",
               "Có người vừa sửa cùng dự án. Tải lại trang rồi nhập lại."
             ],
-            [
-              "Ngày báo cáo không được ở tương lai",
-              "Chọn ngày hôm nay hoặc một ngày đã qua."
-            ],
+            ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
             [
               "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
               "Doanh thu: vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu rồi bấm “Lưu tổng”. Chi phí: nhập Giá vốn ở Nhập số liệu → Tài chính và lưới Chi phí năm."

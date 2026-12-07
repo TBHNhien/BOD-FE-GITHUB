@@ -125,7 +125,10 @@ export const DonutChart = ({
           })}
       </svg>
       {Boolean(center) && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden text-center"
+          style={{ padding: thickness }}
+        >
           {center}
         </div>
       )}

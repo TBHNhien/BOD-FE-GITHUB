@@ -1,16 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import {
-  ChevronLeft,
-  ChevronRight,
-  CircleDollarSign,
-  FolderKanban,
-  MapPin,
-  PieChart,
-} from "lucide-react";
+import { Building2, ChevronLeft, ChevronRight, Coins, FolderKanban, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   DashboardPeriodFilter,
@@ -24,13 +17,17 @@ import {
   EmptyState,
   ErrorState,
   FilterPillSelect,
-  KpiTile,
   OverviewGroup,
   Page,
   PageLoading,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import {
+  GovDxPartnerSection,
+  GovDxProvince360Section,
+  GovDxProvinceFinanceSection,
+} from "../components/GovDxDetailSections";
+import { GovDxProjectCard } from "../components/GovDxProjectCard";
 
 const PERIODS: readonly DashboardUiPeriod[] = ["month", "quarter", "year"];
 
@@ -56,8 +53,11 @@ export const GovDxDetailView = ({ provinceId }: GovDxDetailViewProps) => {
     enabled: can("DigitalTransformationRevenue.Read"),
   });
 
-  const provinces = summaryQuery.data?.provinces ?? [];
+  const summary = summaryQuery.data;
+  const provinces = summary?.provinces ?? [];
   const province = provinces.find((item) => String(item.provinceId) === provinceId);
+  const firstProvinceId = provinces[0]?.provinceId;
+  const needsFirstProvince = summaryQuery.isSuccess && firstProvinceId != null && province == null;
   const orderedIds = provinces.map((item) => item.provinceId);
   const activeIndex = orderedIds.findIndex((id) => String(id) === provinceId);
   const options = provinces.map((item) => ({
@@ -65,6 +65,11 @@ export const GovDxDetailView = ({ provinceId }: GovDxDetailViewProps) => {
     label: item.provinceName,
   }));
   const projects = province?.projects ?? [];
+
+  useEffect(() => {
+    if (!needsFirstProvince || firstProvinceId == null) return;
+    router.replace(PATHS.GOV_DX.DETAIL(firstProvinceId));
+  }, [needsFirstProvince, firstProvinceId, router]);
 
   const goSibling = (offset: -1 | 1) => {
     const next = orderedIds[activeIndex + offset];
@@ -128,42 +133,25 @@ export const GovDxDetailView = ({ provinceId }: GovDxDetailViewProps) => {
         </div>
       }
     >
-      {summaryQuery.isLoading && <PageLoading variant="cards" />}
+      {(summaryQuery.isLoading || needsFirstProvince) && <PageLoading variant="cards" />}
       {summaryQuery.isError && (
         <ErrorState error={summaryQuery.error} onRetry={() => void summaryQuery.refetch()} />
       )}
-      {summaryQuery.isSuccess && !province && (
+      {summaryQuery.isSuccess && !needsFirstProvince && !province && (
         <EmptyState title={t("notFoundTitle")} description={t("notFoundDescription")} />
       )}
-      {summaryQuery.isSuccess && province && (
-        <div className="space-y-6">
-          <OverviewGroup title={t("sections.province")} icon={CircleDollarSign} tier="primary">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <KpiTile
-                icon={<CircleDollarSign />}
-                iconTone="success"
-                label={t("kpi.periodRevenue")}
-                value={formatVndCurrency(province.revenue)}
-              />
-              <KpiTile
-                icon={<PieChart />}
-                iconTone="info"
-                label={t("kpi.share")}
-                value={`${formatDecimal(province.percentage)}%`}
-              />
-              <KpiTile
-                icon={<CircleDollarSign />}
-                iconTone="primary"
-                label={t("kpi.contractValue")}
-                value={formatVndCurrency(province.contractValue)}
-              />
-              <KpiTile
-                icon={<CircleDollarSign />}
-                iconTone="warning"
-                label={t("kpi.collected")}
-                value={formatVndCurrency(province.collectedAmount)}
-              />
-            </div>
+      {summaryQuery.isSuccess && province && summary && (
+        <div className="space-y-7">
+          <OverviewGroup title={t("sections.province360")} icon={MapPin} tier="primary">
+            <GovDxProvince360Section province={province} summary={summary} />
+          </OverviewGroup>
+
+          <OverviewGroup title={t("sections.partner360")} icon={Building2} tier="primary">
+            <GovDxPartnerSection province={province} />
+          </OverviewGroup>
+
+          <OverviewGroup title={t("sections.pnl")} icon={Coins} tier="primary">
+            <GovDxProvinceFinanceSection province={province} />
           </OverviewGroup>
 
           <OverviewGroup title={t("sections.projects")} icon={FolderKanban} tier="primary">
@@ -178,24 +166,7 @@ export const GovDxDetailView = ({ provinceId }: GovDxDetailViewProps) => {
                 className="grid grid-cols-1 gap-4 lg:grid-cols-2"
               >
                 {projects.map((project) => (
-                  <Link
-                    key={project.id}
-                    href={PATHS.PROJECTS.DETAIL(project.id)}
-                    className="border-border bg-card focus-visible:ring-ring block space-y-2 rounded-2xl border p-5 shadow-2xs focus-visible:ring-2 focus-visible:outline-none"
-                  >
-                    <p className="text-muted-foreground font-mono text-xs font-semibold">
-                      {project.code}
-                    </p>
-                    <h3 className="text-foreground text-base font-bold tracking-tight">
-                      {project.name}
-                    </h3>
-                    <p className="text-foreground text-2xl font-extrabold tracking-tight tabular-nums">
-                      {formatVndCurrency(project.revenue)}
-                    </p>
-                    <p className="text-muted-foreground text-xs tabular-nums">
-                      {t("projectMeta", { count: formatNumber(project.progressPercent ?? 0) })}
-                    </p>
-                  </Link>
+                  <GovDxProjectCard key={project.id} project={project} />
                 ))}
               </section>
             )}

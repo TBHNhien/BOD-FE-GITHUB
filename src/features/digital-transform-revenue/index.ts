@@ -1,6 +1,6 @@
 export { DxProvinceProjectsDrawer } from "./components/DxProvinceProjectsDrawer";
 export { dxRevenueKeys, dxRevenueQueries } from "./queries/digital-transform-revenue.queries";
-export { fromOverviewPeriod } from "./utils/dx-period.utils";
+export { fromOverviewPeriod, monthPeriodParams } from "./utils/dx-period.utils";
 export type {
   DxProjectItem,
   DxProvinceSummary,

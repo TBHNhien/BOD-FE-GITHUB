@@ -248,6 +248,7 @@ export const toProjectUpdate = (
 ): ProjectUpdatePayload => {
   const base = {
     ...profileFieldsOf(values),
+    code: values.code.trim(),
     expectedProjectRevision,
     salesUserIds: values.salesUserIds,
     resources: resourcesOf(values),

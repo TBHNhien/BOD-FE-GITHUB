@@ -3538,9 +3538,62 @@
     "sections": {
       "overview": "Overview",
       "structure": "Breakdown by province",
+      "pnl": "Financial performance",
       "list": "Provinces",
       "province": "Province revenue",
+      "province360": "Province",
+      "partner360": "Customer",
       "projects": "Province projects"
+    },
+    "detail": {
+      "p360": {
+        "cardTitle": "Province profile",
+        "code": "Province code",
+        "name": "Province name",
+        "partner": "Customer",
+        "partnerCode": "Customer code",
+        "projectCount": "Projects",
+        "period": "Reporting period",
+        "cutoff": "Cutoff date",
+        "share": "Revenue share"
+      },
+      "partner": {
+        "title": "Customer · {name}",
+        "code": "Code",
+        "province": "Province",
+        "id": "System id"
+      },
+      "relation": {
+        "title": "Partnership",
+        "projects": "Projects",
+        "contract": "Contract value",
+        "revenue": "Recognized revenue",
+        "collected": "Collected"
+      },
+      "portfolio": {
+        "title": "Revenue by project",
+        "aria": "Revenue mix of province projects",
+        "center": "Revenue",
+        "empty": "No project revenue in this period."
+      },
+      "pnl": {
+        "title": "Province P&L"
+      },
+      "cash": {
+        "title": "Collections & cost",
+        "collected": "Collected",
+        "receivable": "Receivable",
+        "cost": "Actual cost",
+        "share": "Share"
+      }
+    },
+    "projectCard": {
+      "contract": "Contract",
+      "revenue": "Revenue",
+      "cost": "Cost",
+      "profit": "Gross profit",
+      "collected": "Collected {amount}",
+      "noPartner": "No customer"
     },
     "kpi": {
       "totalRevenue": "Total revenue",
@@ -3551,6 +3604,36 @@
       "contractValue": "Contract value",
       "collected": "Collected",
       "monthCount": "Months with data"
+    },
+    "financeCard": {
+      "title": "Financial overview",
+      "contract": "Contract value",
+      "revenue": "Recognized revenue",
+      "cost": "Total cost",
+      "grossProfit": "Gross profit"
+    },
+    "pnlCard": {
+      "title": "Revenue – Cost – Profit",
+      "aria": "Column chart of revenue, cost and profit by month",
+      "revenue": "Revenue",
+      "cost": "Cost",
+      "profit": "Profit",
+      "noData": "No monthly figures for the selected period."
+    },
+    "statusCard": {
+      "title": "Status",
+      "aria": "Project mix by status",
+      "center": "Total projects",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "delayed": "Delayed",
+      "other": "Other"
+    },
+    "customerCard": {
+      "title": "Customers",
+      "aria": "Project mix by customer",
+      "others": "Other ({count})",
+      "none": "No customer"
     },
     "charts": {
       "donutTitle": "Revenue mix",
@@ -3590,11 +3673,7 @@
         "key": "m1Executive",
         "title": "Module 1 · Finance - Accounting → Executive",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
               "P&L Overview – Revenue",
@@ -3643,11 +3722,7 @@
         "key": "m1Hr",
         "title": "Module 1 · Finance - Accounting → HR",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
               "HR Overview (Existing / Hires / Leavers)",
@@ -3686,11 +3761,7 @@
         "key": "m1General",
         "title": "Module 1 · Finance - Accounting → Business",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
               "Projects",
@@ -3720,27 +3791,15 @@
         "title": "Module 2 · Projects",
         "intro": "The Projects menu is read-only. All project data is entered in System Settings → Catalogs → Project management.",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
-            [
-              "Overview → Status",
-              "Project management → project status",
-              ""
-            ],
+            ["Overview → Status", "Project management → project status", ""],
             [
               "Overview → Industry",
               "Project management → General info → Industries",
               "Untagged projects go to Unclassified"
             ],
-            [
-              "Overview → Customers",
-              "Project management → General info → customer",
-              ""
-            ],
+            ["Overview → Customers", "Project management → General info → customer", ""],
             [
               "Overview → Portfolio Financials",
               "Project management → Contract tab (contract value) + Phases tab → Record finance",
@@ -3793,11 +3852,7 @@
         "key": "m3Saas",
         "title": "Module 3 · SaaS",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
             [
               "Total SaaS products, SaaS Product List (name, description, group, pricing model)",
@@ -3834,26 +3889,16 @@
       {
         "key": "m5Docs",
         "title": "Module 5 · BOD Sales (Documents)",
-        "items": [
-          "This module is under development and has no data blocks yet."
-        ]
+        "items": ["This module is under development and has no data blocks yet."]
       },
       {
         "key": "m6Crm",
         "title": "Module 6 · Partners & Customers",
         "intro": "Data is entered directly on this module's Lead, Opty and Customer screens.",
         "table": {
-          "columns": [
-            "Block on screen",
-            "Where to enter",
-            "Notes"
-          ],
+          "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
-            [
-              "Potential customers",
-              "Lead → Create lead",
-              "Counts unconverted leads"
-            ],
+            ["Potential customers", "Lead → Create lead", "Counts unconverted leads"],
             [
               "Opportunities, Opportunities By Stage, Opty Structure",
               "Opty → Create opportunity, or Lead → Convert to opportunity; change stage by drag and drop",
@@ -3869,11 +3914,7 @@
               "Opty → Expected value, Probability (%)",
               "Closed-won sums Expected value, not Final value"
             ],
-            [
-              "Priority Leads",
-              "Lead → Priority = High",
-              ""
-            ],
+            ["Priority Leads", "Lead → Priority = High", ""],
             [
               "Lead Structure",
               "Lead → Create lead, then set Status",
@@ -3891,10 +3932,7 @@
         "key": "reverse",
         "title": "Reverse Lookup: Where You Enter → Where It Shows",
         "table": {
-          "columns": [
-            "Input → field",
-            "Shown in (Module → Screen → Block)"
-          ],
+          "columns": ["Input → field", "Shown in (Module → Screen → Block)"],
           "rows": [
             [
               "Data entry → Finance → Project revenue, SaaS, Service, Other",
@@ -3924,10 +3962,7 @@
               "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
               "Not shown on any BOD screen yet"
             ],
-            [
-              "Data entry → HR → Headcount, Hires, Leavers",
-              "1 → HR → HR Overview"
-            ],
+            ["Data entry → HR → Headcount, Hires, Leavers", "1 → HR → HR Overview"],
             [
               "Data entry → HR → 4 tenure fields / 3 level fields",
               "1 → HR → Tenure Structure / Level Structure"
@@ -3940,10 +3975,7 @@
               "Data entry → SaaS → SaaS subscriptions",
               "1 → Business → SaaS and Customers (not shown in Module 3)"
             ],
-            [
-              "Data entry → SaaS → Product operating cost",
-              "Not shown on any BOD screen yet"
-            ],
+            ["Data entry → SaaS → Product operating cost", "Not shown on any BOD screen yet"],
             [
               "Customer → Digital transformation + province, then that customer's projects",
               "1 → Business → Digital Transformation By Province and Customers; 4 → Government Digital Transformation"
@@ -3964,18 +3996,9 @@
               "Company expenses (category grid)",
               "1 → Executive → Cost Structure; added to COGS to make Cost in P&L Overview and the Revenue And Cost chart"
             ],
-            [
-              "Organization & Org Chart → Headcount",
-              "1 → HR → Department Structure, Org Chart"
-            ],
-            [
-              "Lead → Status",
-              "6 → Overview → Lead Structure"
-            ],
-            [
-              "Customer → Status (Active / Inactive)",
-              "6 → Overview → Customer Structure"
-            ]
+            ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"],
+            ["Lead → Status", "6 → Overview → Lead Structure"],
+            ["Customer → Status (Active / Inactive)", "6 → Overview → Customer Structure"]
           ]
         }
       },
@@ -3984,39 +4007,15 @@
         "title": "Example: Finance Tab, November 2026",
         "intro": "System Settings → Data entry → pick 11/2026 → Finance tab.",
         "table": {
-          "columns": [
-            "Field",
-            "Value"
-          ],
+          "columns": ["Field", "Value"],
           "rows": [
-            [
-              "Project revenue",
-              "800,000,000"
-            ],
-            [
-              "SaaS",
-              "350,000,000"
-            ],
-            [
-              "Service",
-              "120,000,000"
-            ],
-            [
-              "Other",
-              "0"
-            ],
-            [
-              "Project COGS",
-              "500,000,000"
-            ],
-            [
-              "SaaS COGS",
-              "90,000,000"
-            ],
-            [
-              "Corporate income tax paid",
-              "50,000,000"
-            ]
+            ["Project revenue", "800,000,000"],
+            ["SaaS", "350,000,000"],
+            ["Service", "120,000,000"],
+            ["Other", "0"],
+            ["Project COGS", "500,000,000"],
+            ["SaaS COGS", "90,000,000"],
+            ["Corporate income tax paid", "50,000,000"]
           ]
         },
         "notes": [
@@ -4041,27 +4040,9 @@
             "Cost (backend adds)"
           ],
           "rows": [
-            [
-              "10/2026",
-              "5,000,000,000",
-              "1,200,000,000",
-              "2,000,000,000",
-              "3,200,000,000"
-            ],
-            [
-              "11/2026",
-              "4,500,000,000",
-              "1,100,000,000",
-              "1,900,000,000",
-              "3,000,000,000"
-            ],
-            [
-              "12/2026",
-              "6,000,000,000",
-              "1,600,000,000",
-              "2,500,000,000",
-              "4,100,000,000"
-            ]
+            ["10/2026", "5,000,000,000", "1,200,000,000", "2,000,000,000", "3,200,000,000"],
+            ["11/2026", "4,500,000,000", "1,100,000,000", "1,900,000,000", "3,000,000,000"],
+            ["12/2026", "6,000,000,000", "1,600,000,000", "2,500,000,000", "4,100,000,000"]
           ]
         },
         "notes": [
@@ -4075,43 +4056,16 @@
         "title": "Example: HR Tab, November 2026",
         "intro": "System Settings → Data entry → pick 11/2026 → HR tab.",
         "table": {
-          "columns": [
-            "Field",
-            "Value"
-          ],
+          "columns": ["Field", "Value"],
           "rows": [
-            [
-              "Reference headcount",
-              "46"
-            ],
-            [
-              "Hires / Leavers in the month",
-              "3 / 1"
-            ],
-            [
-              "Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+",
-              "6 · 6 · 8 · 26"
-            ],
-            [
-              "Executive board · Manager · Staff",
-              "3 · 7 · 36"
-            ],
-            [
-              "Base salary",
-              "667,000,000"
-            ],
-            [
-              "Bonus & allowances",
-              "110,400,000"
-            ],
-            [
-              "Social insurance & welfare",
-              "143,405,000"
-            ],
-            [
-              "Training & recruiting",
-              "18,500,000"
-            ]
+            ["Reference headcount", "46"],
+            ["Hires / Leavers in the month", "3 / 1"],
+            ["Tenure: under 3 months · 3–6 months · 6–12 months · 1 year+", "6 · 6 · 8 · 26"],
+            ["Executive board · Manager · Staff", "3 · 7 · 36"],
+            ["Base salary", "667,000,000"],
+            ["Bonus & allowances", "110,400,000"],
+            ["Social insurance & welfare", "143,405,000"],
+            ["Training & recruiting", "18,500,000"]
           ]
         },
         "notes": [
@@ -4133,27 +4087,11 @@
           "Repeat for each month, from the oldest to the newest."
         ],
         "table": {
-          "columns": [
-            "Report date",
-            "Recognized revenue cumulative",
-            "Actual cost cumulative"
-          ],
+          "columns": ["Report date", "Recognized revenue cumulative", "Actual cost cumulative"],
           "rows": [
-            [
-              "31/10/2026",
-              "300,000,000",
-              "186,000,000"
-            ],
-            [
-              "30/11/2026",
-              "480,000,000",
-              "298,000,000"
-            ],
-            [
-              "Today (December)",
-              "630,000,000",
-              "390,000,000"
-            ]
+            ["31/10/2026", "300,000,000", "186,000,000"],
+            ["30/11/2026", "480,000,000", "298,000,000"],
+            ["Today (December)", "630,000,000", "390,000,000"]
           ]
         },
         "notes": [
@@ -4167,10 +4105,7 @@
         "key": "errors",
         "title": "Common Errors",
         "table": {
-          "columns": [
-            "Message / symptom",
-            "What to do"
-          ],
+          "columns": ["Message / symptom", "What to do"],
           "rows": [
             [
               "Asked for a correction reason when saving project finance",
@@ -4180,10 +4115,7 @@
               "Data was changed by someone else",
               "Someone just edited the same project. Reload and enter again."
             ],
-            [
-              "Report date cannot be in the future",
-              "Pick today or a past date."
-            ],
+            ["Report date cannot be in the future", "Pick today or a past date."],
             [
               "Revenue And Cost chart is empty or missing months",
               "Revenue: go to Catalogs → Company expenses, pick the year, fill the Total Revenue card and click “Save totals”. Cost: enter COGS in Data entry → Finance and the Company expenses year grid."
