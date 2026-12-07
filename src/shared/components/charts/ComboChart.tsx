@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { niceAxisMax, shortenSameYearLabels } from "@/shared/utils/chart-axis.utils";
+import { formatNumber } from "@/shared/utils/format.utils";
 import type { ChartAxisKind } from "./chart-axis";
 
 export interface ComboBarSeries {
@@ -40,8 +42,14 @@ interface ComboChartProps {
 }
 
 const WIDTH = 640;
+const TIP_ROW_H = 22;
 
-/** Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại. */
+const formatTipValue = (value: number) => formatNumber(Math.round(value * 100) / 100);
+
+/**
+ * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại.
+ * Rê chuột, chạm hoặc Tab vào một cột tháng → hộp số chi tiết của mọi chuỗi trong tháng đó.
+ */
 export const ComboChart = ({
   labels,
   bars = [],
@@ -57,6 +65,7 @@ export const ComboChart = ({
   yAxis,
 }: ComboChartProps) => {
   const tAxis = useTranslations("common.chartAxis");
+  const [active, setActive] = useState<number | null>(null);
   const hasRightAxis = Boolean(rightAxis) && lines.length > 0;
   // Có tên trục đứng thì PAD.top >= 44 (chữ đơn vị y=16, dấu nặng/ngoặc tiếng Việt xuống y=20, số tick cao nhất vươn tới y=37 → cách thoáng 17px).
   const PAD = {
@@ -95,13 +104,81 @@ export const ComboChart = ({
     ? [0, 1, 2, 3, 4].map((i) => rightFloor + (rightSpan / 4) * i)
     : [];
 
+  const unit = yAxis === "none" ? "" : tAxis(yAxis);
+  /** Các dòng số của tháng `i`: cột theo trục trái; đường theo trục phải nếu có. */
+  const tipRows = (i: number) => [
+    ...bars.map((s) => ({
+      label: s.label,
+      color: s.color,
+      value: formatTipValue(s.values[i] ?? 0),
+    })),
+    ...lines.map((s) => ({
+      label: s.label,
+      color: s.color,
+      value: hasRightAxis ? formatRightTick(s.values[i] ?? 0) : formatTipValue(s.values[i] ?? 0),
+    })),
+  ];
+  const tipTitle = (i: number) => (unit ? `${labels[i]} · ${unit}` : labels[i]);
+
+  const renderTip = (i: number) => {
+    const rows = tipRows(i);
+    const title = tipTitle(i);
+    const longest = Math.max(title.length, ...rows.map((r) => r.label.length + r.value.length + 3));
+    const w = Math.min(280, Math.max(140, longest * 7.5 + 40));
+    const h = 30 + rows.length * TIP_ROW_H;
+    const cx = PAD.left + step * i + step / 2;
+    // Đặt bên phải nhóm cột; tràn mép phải thì lật sang trái.
+    const right = cx + groupW / 2 + 8;
+    const x = right + w > WIDTH - 2 ? cx - groupW / 2 - 8 - w : right;
+    const y = PAD.top;
+    return (
+      <g pointerEvents="none" aria-hidden>
+        <rect x={x} y={y} width={w} height={h} rx={8} fill="var(--card)" stroke="var(--border)" />
+        <text x={x + 10} y={y + 20} className="fill-foreground text-sm font-semibold">
+          {title}
+        </text>
+        {rows.map((row, r) => {
+          const ry = y + 20 + TIP_ROW_H * (r + 1);
+          return (
+            <g key={row.label}>
+              <rect x={x + 10} y={ry - 9} width={9} height={9} rx={2} fill={row.color} />
+              <text x={x + 25} y={ry} className="fill-muted-foreground text-sm">
+                {row.label}
+              </text>
+              <text
+                x={x + w - 10}
+                y={ry}
+                textAnchor="end"
+                className="fill-foreground text-sm font-semibold tabular-nums"
+              >
+                {row.value}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${height}`}
-      role="img"
+      role="group"
       aria-label={ariaLabel}
       className="mx-auto h-auto w-full max-w-2xl"
+      onPointerLeave={() => setActive(null)}
     >
+      {active !== null && (
+        <rect
+          x={PAD.left + step * active}
+          y={PAD.top}
+          width={step}
+          height={plotH}
+          fill="var(--muted)"
+          opacity={0.6}
+          pointerEvents="none"
+        />
+      )}
       {ticks.map((tick) => (
         <g key={tick}>
           <line
@@ -227,6 +304,30 @@ export const ComboChart = ({
             ))}
         </g>
       ))}
+
+      {/* Vùng bắt hover/chạm/Tab cho từng tháng — trong suốt, nằm trên cột để cả cột thấp cũng dễ trỏ. */}
+      {labels.map((label, i) => (
+        <rect
+          key={`hit-${label}`}
+          x={PAD.left + step * i}
+          y={PAD.top}
+          width={step}
+          height={plotH}
+          fill="transparent"
+          tabIndex={0}
+          role="img"
+          aria-label={`${tipTitle(i)}: ${tipRows(i)
+            .map((r) => `${r.label} ${r.value}`)
+            .join(", ")}`}
+          className="cursor-pointer outline-none"
+          onPointerEnter={() => setActive(i)}
+          onClick={() => setActive(i)}
+          onFocus={() => setActive(i)}
+          onBlur={() => setActive(null)}
+        />
+      ))}
+
+      {active !== null && renderTip(active)}
     </svg>
   );
 };
