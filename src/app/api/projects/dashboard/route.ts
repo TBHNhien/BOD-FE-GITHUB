@@ -16,6 +16,8 @@ const FILTER_KEYS = [
   "industryId",
   "customerPartnerId",
   "managerUserId",
+  "salesUserId",
+  "currency",
   "featuredTab",
   "featuredLimit",
 ] as const;

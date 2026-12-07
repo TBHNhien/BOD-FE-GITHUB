@@ -826,17 +826,22 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
         {overview.phases.length === 0 ? (
           <EmptyNote text={t("acceptance.empty")} />
         ) : (
-          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
             {overview.phases.map((row, i) => {
               const { phase } = row;
               const state = phaseState(phase.status);
               const share = num(row.contractSharePercent);
+              const hasRightConnector = i < overview.phases.length - 1 && (i + 1) % 4 !== 0;
               const date =
-                phase.acceptedDate ?? phase.expectedAcceptanceDate ?? phase.plannedEndDate;
+                phase.acceptedDate ??
+                phase.expectedAcceptanceDate ??
+                phase.plannedEndDate ??
+                phase.actualEndDate ??
+                null;
               return (
                 <li key={phase.id} className="flex min-w-0 flex-col">
                   <div className="relative mb-2 hidden justify-center lg:flex">
-                    {i < overview.phases.length - 1 && (
+                    {hasRightConnector && (
                       <span
                         aria-hidden
                         className={cn(
@@ -864,14 +869,17 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                     </div>
                     <div className="mt-2">
                       <p className="text-foreground text-sm font-bold tabular-nums">
-                        {money(phase.contractValue ?? phase.allocatedValue, cur, noData)}
-                      </p>
-                      <p className="text-muted-foreground text-xs tabular-nums">
-                        {t("acceptance.receivable")}: {money(phase.phaseReceivableAmount, cur, "—")}
+                        {money(phase.contractValue, cur, noData)}
                       </p>
                       <p className="text-muted-foreground text-xs tabular-nums">
                         ({share === null ? "" : `${formatDecimal(share)}% · `}
                         {formatDisplayDate(date)})
+                      </p>
+                      {/* Công nợ RIÊNG của Phase (BE `phaseReceivableAmount`), không phải AR dự án hay AR khách hàng. */}
+                      <p className="text-muted-foreground mt-1 text-xs tabular-nums">
+                        {t("acceptance.receivable", {
+                          amount: money(phase.phaseReceivableAmount, cur, noData),
+                        })}
                       </p>
                       <div className="mt-2 flex flex-wrap justify-center gap-1.5">
                         <StatusBadge tone={PHASE_TONE[phase.status]}>

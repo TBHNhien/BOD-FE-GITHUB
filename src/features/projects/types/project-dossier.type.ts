@@ -279,6 +279,17 @@ export interface ProjectOverview {
     canRenderDonut: boolean;
     items: { category: ProjectCostCategory; amount: Money; percentage: Money }[];
   };
+  /**
+   * AR chung do người dùng báo cho cả Project (`Project AR`) — khác AR của khách hàng
+   * (`customerPortfolio.byCurrency[].accountsReceivable`) và công nợ riêng từng Phase (`phase.phaseReceivableAmount`).
+   * Không tự tính từ HĐ − doanh thu / thực thu; `amount = null` = chưa báo.
+   */
+  accountsReceivable: {
+    amount: Money;
+    currency: string;
+    reportDate: string | null;
+    recordedAt: string | null;
+  };
   cashCollection: {
     currency: string;
     remainingContractAmount: Money;
@@ -292,12 +303,16 @@ export interface ProjectOverview {
       name: string;
       sequence: number;
       status: ProjectPhase["status"];
-      progressPercent: Money;
-      contractValue?: Money;
-      phaseReceivableAmount?: Money;
-      allocatedValue: Money;
-      plannedEndDate: string | null;
-      expectedAcceptanceDate: string | null;
+      /** Giá trị HĐ phân bổ cho Phase (BE đặt tên `contractValue`, nguồn `AllocatedValue`). */
+      contractValue: Money;
+      /** Công nợ riêng của Phase = `contractValue` − doanh thu; BE tính, chỉ đọc, không gửi lại khi lưu. */
+      phaseReceivableAmount: Money;
+      revenue?: Money;
+      /** BE hiện chưa trả tiến độ / ngày kế hoạch của Phase trong overview; giữ tuỳ chọn để nhận khi BE bổ sung. */
+      progressPercent?: Money;
+      plannedEndDate?: string | null;
+      expectedAcceptanceDate?: string | null;
+      actualEndDate?: string | null;
       acceptedDate: string | null;
     };
     collectibleAmount: Money;
