@@ -19,6 +19,8 @@ export interface ProjectDashboardFilter {
   customerPartnerId?: number;
   managerUserId?: number;
   salesUserId?: number;
+  /** Lọc một loại tiền; bỏ trống thì BE trả `MULTI` + `byCurrency` nếu có nhiều loại. */
+  currency?: string;
   featuredTab?: ProjectDashboardFeaturedTab;
   featuredLimit?: number;
 }
@@ -38,7 +40,7 @@ export interface ProjectDashboardSummary {
   plannedProjects: number;
   onHoldProjects: number;
   cancelledProjects: number;
-  averageProfitMarginPercent: number;
+  averageProfitMarginPercent: number | null;
 }
 
 export interface ProjectDashboardIndustryBreakdown {
@@ -61,29 +63,47 @@ export interface ProjectDashboardProgressPoint {
   label: string;
   year: number;
   month: number;
-  plannedPercent: number;
-  actualPercent: number;
+  plannedPercent: number | null;
+  actualPercent: number | null;
 }
 
 export interface ProjectDashboardOverallProgress {
-  averageActualProgressPercent: number;
-  averagePlannedProgressPercent: number;
-  variancePercent: number;
+  averageActualProgressPercent: number | null;
+  averagePlannedProgressPercent: number | null;
+  variancePercent: number | null;
   monthlyPoints: ProjectDashboardProgressPoint[];
 }
 
-export interface ProjectDashboardFinancialOverview {
+/**
+ * P&L danh mục (FE_PROJECT_DASHBOARD_DATA_FIX_CONTRACT §1): mọi số lấy thẳng từ BE, FE không tự tính lại.
+ * `null` = chưa có dữ liệu (khác `0`). Khi có nhiều loại tiền, `currency = "MULTI"`, các tổng là `null`
+ * và số liệu nằm trong `byCurrency` — không cộng gộp các loại tiền.
+ */
+export interface ProjectDashboardFinancialGroup {
+  /** `"MULTI"` khi danh mục có nhiều loại tiền. */
+  currency: string;
   totalContractValue: number | null;
   totalRecognizedRevenue: number | null;
   totalCost: number | null;
-  totalBudgetCost?: number | null;
+  totalBudgetCost: number | null;
   grossProfit: number | null;
   grossMarginPercent: number | null;
-  currency: string;
-  /** Số dự án trong kỳ chưa có doanh thu + chi phí lũy kế; BE bỏ qua khi cộng tổng. */
+  /** Số dự án trong kỳ chưa có doanh thu hoặc chi phí lũy kế; BE bỏ qua khi cộng tổng. */
   missingFinancialDataCount: number;
+  /** Số Phase chưa kết thúc: tổng hiện tại có thể khác tổng biểu đồ theo tháng. */
+  unassignedPhaseCount: number;
+  /** `true` khi mọi dự án đều có đủ doanh thu và chi phí. */
+  isComplete: boolean;
+  marginProjectCount: number;
+  missingMarginProjectCount: number;
 }
 
+export interface ProjectDashboardFinancialOverview extends ProjectDashboardFinancialGroup {
+  /** Có phần tử khi `currency = "MULTI"`, mỗi phần tử một loại tiền. */
+  byCurrency: ProjectDashboardFinancialGroup[];
+}
+
+/** Một tháng của biểu đồ; `null` = tháng chưa tới hoặc chưa có số (không vẽ, không thay bằng 0). */
 export interface ProjectDashboardFinancialTrendPoint {
   label: string;
   year: number;
@@ -133,12 +153,12 @@ export interface ProjectDashboardFeaturedProject {
   startDate: string | null;
   plannedEndDate: string | null;
   actualEndDate: string | null;
-  progressPercent: number;
-  contractValue: number;
-  recognizedRevenue: number;
-  totalCost: number;
-  profit: number;
-  profitMarginPercent: number;
+  progressPercent: number | null;
+  contractValue: number | null;
+  recognizedRevenue: number | null;
+  totalCost: number | null;
+  profit: number | null;
+  profitMarginPercent: number | null;
   currency: string;
 }
 

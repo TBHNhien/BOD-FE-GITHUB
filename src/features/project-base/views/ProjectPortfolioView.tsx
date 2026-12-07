@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,15 +10,11 @@ import {
   Coins,
   FolderKanban,
   Layers,
-  Percent,
-  TriangleAlert,
-  type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import {
   clampMonth,
-  dashboardQueries,
   DashboardPeriodFilter,
   getBusinessTodayParts,
   MONTH_YEAR_PERIOD_VALUES,
@@ -37,43 +33,23 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatDecimal } from "@/shared/utils/format.utils";
 import { shortCompanyName } from "@/shared/utils/label.utils";
 import { LegendDonutCard } from "../components/LegendDonutCard";
+import { PortfolioFinanceGroup } from "../components/PortfolioFinanceGroup";
 import { PortfolioProjectCard } from "../components/PortfolioProjectCard";
-import {
-  FEATURED_TAB_VALUES,
-  toBillionVnd,
-  type FeaturedTabUi,
-} from "../constants/project-dashboard.constants";
+import { FEATURED_TAB_VALUES, type FeaturedTabUi } from "../constants/project-dashboard.constants";
 import { pbQueries } from "../queries/project-base.queries";
-import type { ProjectDashboardFilter } from "../types/project-dashboard.type";
+import type {
+  ProjectDashboardFilter,
+  ProjectDashboardFinancialGroup,
+} from "../types/project-dashboard.type";
+import { toBillionOrNull } from "../utils/project-dashboard.utils";
 
 const filterParsers = {
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
   salesUserId: parseAsString.withDefault(""),
 };
-
-const FinanceRow = ({
-  icon: Icon,
-  label,
-  value,
-  tint,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-  tint?: string;
-}) => (
-  <div className={cn("bg-muted/60 flex items-center gap-3 rounded-xl px-3 py-2.5", tint)}>
-    <Icon aria-hidden className="text-primary size-4 shrink-0" />
-    <div className="min-w-0">
-      <p className="text-muted-foreground text-xs leading-snug">{label}</p>
-      <p className="text-foreground text-base font-bold tabular-nums">{value}</p>
-    </div>
-  </div>
-);
 
 export const ProjectPortfolioView = () => {
   const t = useTranslations("projectBase");
@@ -109,27 +85,33 @@ export const ProjectPortfolioView = () => {
     [periodParams.period, periodParams.year, activeMonth, params.featuredTab, params.salesUserId],
   );
 
-  const portfolioMoney = (value: number | null | undefined) =>
-    value === null || value === undefined
-      ? t("portfolio.financeCard.noData")
-      : formatVndCurrency(value);
-
   const lookups = useQuery(projectQueries.lookups());
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
   const data = query.data;
 
-  // Biểu đồ Doanh Thu – Chi Phí – Lợi Nhuận: số nhập tay ở lưới Doanh thu – chi phí dự án (giống 1.1), số phát sinh từng tháng.
-  // Số dự án nhập ở Nhập số liệu → Tài chính (Doanh thu dự án / Chi phí dự án), từng tháng.
-  const revCostQuery = useQuery(dashboardQueries.revenueCostMonths(periodParams.year));
-  const trend = (revCostQuery.data?.months ?? [])
-    .filter((m) => periodParams.period !== "month" || m.month === activeMonth)
-    .map((m) => ({
-      label: `T${m.month}`,
-      revenue: toBillionVnd(m.revenueProject ?? 0),
-      cost: toBillionVnd(m.costProject ?? 0),
-      profit: toBillionVnd((m.revenueProject ?? 0) - (m.costProject ?? 0)),
-    }));
+  // KPI và biểu đồ Doanh Thu – Chi Phí – Lợi Nhuận cùng lấy từ MỘT response `projects/dashboard`
+  // (FE_PROJECT_DASHBOARD_DATA_FIX_CONTRACT §1): không ghép sổ Executive. Tháng chưa có số giữ `null` → không vẽ.
+  const financial = data?.financialOverview;
+  const financeGroups: ProjectDashboardFinancialGroup[] = [];
+  if (financial) {
+    financeGroups.push(...(financial.byCurrency.length > 0 ? financial.byCurrency : [financial]));
+  }
+  const isMultiCurrency = financial?.currency === "MULTI";
+  const trend = (data?.financialTrend ?? []).map((point) => ({
+    // Nhãn BE trả (T11/2026); ComboChart tự rút gọn về T11 khi cùng một năm.
+    label: point.label,
+    revenue: toBillionOrNull(point.revenue),
+    cost: toBillionOrNull(point.cost),
+    profit: toBillionOrNull(point.profit),
+  }));
+  const hasTrendData = trend.some(
+    (point) => point.revenue !== null || point.cost !== null || point.profit !== null,
+  );
+  // Nhiều loại tiền: BE không có điểm biểu đồ theo từng loại, không cộng gộp → chỉ ghi chú.
+  let trendNote: string | null = null;
+  if (isMultiCurrency) trendNote = t("portfolio.pnlCard.multiCurrency");
+  else if (!hasTrendData) trendNote = t("portfolio.pnlCard.noData");
 
   const setFeaturedTab = (tab: FeaturedTabUi) => {
     void setParams({ featuredTab: tab });
@@ -143,7 +125,7 @@ export const ProjectPortfolioView = () => {
     plannedProjects: 0,
     onHoldProjects: 0,
     cancelledProjects: 0,
-    averageProfitMarginPercent: 0,
+    averageProfitMarginPercent: null,
   };
   const percentOfTotal = (count: number) =>
     summary.totalProjects > 0 ? (count / summary.totalProjects) * 100 : 0;
@@ -345,39 +327,14 @@ export const ProjectPortfolioView = () => {
                 title={t("portfolio.financeCard.title")}
                 titleIcon={Coins}
               >
-                <div className="space-y-2.5">
-                  <FinanceRow
-                    icon={Layers}
-                    label={t("portfolio.financeCard.contract")}
-                    value={portfolioMoney(data!.financialOverview.totalContractValue)}
-                  />
-                  <FinanceRow
-                    icon={ChartColumnIncreasing}
-                    label={t("portfolio.financeCard.revenue")}
-                    value={portfolioMoney(data!.financialOverview.totalRecognizedRevenue)}
-                  />
-                  <FinanceRow
-                    icon={Coins}
-                    label={t("portfolio.financeCard.cost")}
-                    value={portfolioMoney(data!.financialOverview.totalCost)}
-                  />
-                  <FinanceRow
-                    icon={Percent}
-                    label={t("portfolio.financeCard.grossProfit")}
-                    value={
-                      data!.financialOverview.grossProfit === null
-                        ? t("portfolio.financeCard.noData")
-                        : `${formatVndCurrency(data!.financialOverview.grossProfit)} (${formatDecimal(data!.financialOverview.grossMarginPercent ?? 0)}%)`
-                    }
-                  />
-                  {data!.financialOverview.missingFinancialDataCount > 0 && (
-                    <p className="text-muted-foreground flex items-center gap-1.5 pt-1 text-xs">
-                      <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
-                      {t("portfolio.financeCard.missingFinance", {
-                        count: data!.financialOverview.missingFinancialDataCount,
-                      })}
-                    </p>
-                  )}
+                <div className="space-y-3">
+                  {financeGroups.map((group) => (
+                    <PortfolioFinanceGroup
+                      key={group.currency}
+                      group={group}
+                      showCurrency={financeGroups.length > 1}
+                    />
+                  ))}
                 </div>
               </SectionCard>
 
@@ -386,32 +343,36 @@ export const ProjectPortfolioView = () => {
                 title={t("portfolio.pnlCard.title")}
                 titleIcon={ChartColumnIncreasing}
               >
-                <ComboChart
-                  xAxis="month"
-                  yAxis="billionVnd"
-                  ariaLabel={t("portfolio.pnlCard.aria")}
-                  labels={trend.map((point) => point.label)}
-                  height={224}
-                  bars={[
-                    {
-                      label: t("portfolio.pnlCard.revenue"),
-                      color: "var(--chart-1)",
-                      values: trend.map((point) => point.revenue),
-                    },
-                    {
-                      label: t("portfolio.pnlCard.cost"),
-                      color: "var(--chart-2)",
-                      values: trend.map((point) => point.cost),
-                    },
-                  ]}
-                  lines={[
-                    {
-                      label: t("portfolio.pnlCard.profit"),
-                      color: "var(--chart-4)",
-                      values: trend.map((point) => point.profit),
-                    },
-                  ]}
-                />
+                {trendNote ? (
+                  <p className="text-muted-foreground py-10 text-center text-sm">{trendNote}</p>
+                ) : (
+                  <ComboChart
+                    xAxis="month"
+                    yAxis="billionVnd"
+                    ariaLabel={t("portfolio.pnlCard.aria")}
+                    labels={trend.map((point) => point.label)}
+                    height={224}
+                    bars={[
+                      {
+                        label: t("portfolio.pnlCard.revenue"),
+                        color: "var(--chart-1)",
+                        values: trend.map((point) => point.revenue),
+                      },
+                      {
+                        label: t("portfolio.pnlCard.cost"),
+                        color: "var(--chart-2)",
+                        values: trend.map((point) => point.cost),
+                      },
+                    ]}
+                    lines={[
+                      {
+                        label: t("portfolio.pnlCard.profit"),
+                        color: "var(--chart-4)",
+                        values: trend.map((point) => point.profit),
+                      },
+                    ]}
+                  />
+                )}
                 <div className="mt-2 overflow-x-auto">
                   <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
                     {(

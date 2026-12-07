@@ -22,8 +22,8 @@ import type { ProjectLifecycleStatus, ProjectScheduleStatus } from "@/features/p
 import { ProgressBar, StatusBadge, TruncatedText, type StatusTone } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
 import { cn } from "@/shared/utils/cn";
-import { formatVndCurrency } from "@/shared/utils/format.utils";
 import type { ProjectDashboardFeaturedProject } from "../types/project-dashboard.type";
+import { formatProjectMoney, formatProjectPercent } from "../utils/project-dashboard.utils";
 
 const LIFECYCLE_TONE: Record<ProjectLifecycleStatus, StatusTone> = {
   PLANNED: "neutral",
@@ -115,7 +115,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
             lines={1}
             className="text-foreground text-sm font-bold"
           />
-          <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
+          <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
             <span className="inline-flex items-center gap-1">
               <Building2 aria-hidden className="size-3.5" />
               {project.customerName ?? t("portfolio.list.noCustomer")}
@@ -128,19 +128,19 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
               <Layers aria-hidden className="size-3.5 shrink-0" />
               <TruncatedText text={industryLabel} lines={1} />
             </span>
-          </p>
+          </div>
         </div>
       </div>
 
       <div className="mt-3 flex items-center gap-3">
-        <ProgressBar value={project.progressPercent} tone={barTone} ariaLabel={project.name} />
+        <ProgressBar value={project.progressPercent ?? 0} tone={barTone} ariaLabel={project.name} />
         <span
           className={cn(
             "shrink-0 text-sm font-bold tabular-nums",
             delayed || atRisk ? "text-warning" : "text-success",
           )}
         >
-          {project.progressPercent}%
+          {formatProjectPercent(project.progressPercent)}
         </span>
         <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
       </div>
@@ -151,7 +151,7 @@ export const PortfolioProjectCard = ({ project }: { project: ProjectDashboardFea
             <div key={metric.label} className="min-w-0 text-left @min-[28rem]:text-center">
               <metric.icon aria-hidden className="text-primary size-4 @min-[28rem]:mx-auto" />
               <dd className="text-foreground mt-0.5 text-sm font-bold tabular-nums">
-                {formatVndCurrency(metric.value)}
+                {formatProjectMoney(metric.value, project.currency)}
               </dd>
               <dt className="text-muted-foreground text-xs leading-tight">{metric.label}</dt>
             </div>

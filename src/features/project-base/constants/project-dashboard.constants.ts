@@ -21,7 +21,3 @@ export const projectDashboardYearOptions = (): string[] => {
   const current = new Date().getFullYear();
   return Array.from({ length: 6 }, (_, i) => String(current + 1 - i));
 };
-
-export const BILLION_VND = 1_000_000_000;
-
-export const toBillionVnd = (amount: number): number => amount / BILLION_VND;
