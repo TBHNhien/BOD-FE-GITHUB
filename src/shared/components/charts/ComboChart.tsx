@@ -81,14 +81,15 @@ export const ComboChart = ({
   const minVal = Math.min(0, ...leftValues);
   const ceiling = yMax ?? niceAxisMax(maxVal);
   const floor = minVal < 0 ? -niceAxisMax(-minVal) : 0;
-  const span = Math.max(1, ceiling - floor);
+  // Không ép span >= 1: số < 1 tỷ (trần 0,4) sẽ đẩy mốc 0,75/1 lên trên vùng vẽ, đè chữ đơn vị.
+  const span = ceiling - floor || 1;
 
   const rightValues = hasRightAxis ? lines.flatMap((s) => s.values) : [];
   const rightCeiling = hasRightAxis ? niceAxisMax(Math.max(0, ...rightValues)) : ceiling;
   const rightMin = hasRightAxis ? Math.min(0, ...rightValues) : floor;
   const rightFloor = rightMin < 0 ? -niceAxisMax(-rightMin) : 0;
   const shownLabels = shortenSameYearLabels(labels);
-  const rightSpan = Math.max(1, rightCeiling - rightFloor);
+  const rightSpan = rightCeiling - rightFloor || 1;
 
   const plotW = WIDTH - PAD.left - PAD.right;
   const plotH = height - PAD.top - PAD.bottom;
