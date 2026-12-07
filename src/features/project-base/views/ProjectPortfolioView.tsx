@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { parseAsStringLiteral, useQueryStates } from "nuqs";
+import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import {
   clampMonth,
   DashboardPeriodFilter,
@@ -23,10 +23,12 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
+import { projectQueries } from "@/features/projects";
 import {
   ComboChart,
   DashboardSkeleton,
   ErrorState,
+  FilterSelect,
   OverviewGroup,
   Page,
   SectionCard,
@@ -49,6 +51,7 @@ import type { ProjectDashboardFilter } from "../types/project-dashboard.type";
 
 const filterParsers = {
   featuredTab: parseAsStringLiteral(FEATURED_TAB_VALUES).withDefault("ALL"),
+  salesUserId: parseAsString.withDefault(""),
 };
 
 const FinanceRow = ({
@@ -100,9 +103,12 @@ export const ProjectPortfolioView = () => {
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
       featuredTab: params.featuredTab,
       featuredLimit: 12,
+      ...(params.salesUserId ? { salesUserId: Number(params.salesUserId) } : {}),
     }),
-    [periodParams.period, periodParams.year, activeMonth, params.featuredTab],
+    [periodParams.period, periodParams.year, activeMonth, params.featuredTab, params.salesUserId],
   );
+
+  const lookups = useQuery(projectQueries.lookups());
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
   const data = query.data;
@@ -212,19 +218,32 @@ export const ProjectPortfolioView = () => {
       titleIcon={FolderKanban}
       title={t("portfolio.title")}
       actions={
-        <DashboardPeriodFilter
-          variant="pill"
-          hideLabel
-          modes={MONTH_YEAR_PERIOD_VALUES}
-          params={periodParams}
-          canStepNext={canStepNext}
-          onPeriodChange={setPeriod}
-          onStep={stepPeriod}
-          onSelectMonth={(year, month) => void setPeriodParams({ year, month })}
-          onSelectQuarter={(year, quarter) => void setPeriodParams({ year, quarter })}
-          onSelectYear={(year) => void setPeriodParams({ year })}
-          onGoCurrent={goToCurrent}
-        />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <FilterSelect
+            value={params.salesUserId}
+            onChange={(salesUserId) => void setParams({ salesUserId })}
+            allLabel={t("allValue")}
+            placeholder={t("salesFilter")}
+            options={(lookups.data?.salesAccounts ?? []).map((account) => ({
+              value: String(account.id),
+              label: account.name,
+            }))}
+            className="w-full sm:w-52"
+          />
+          <DashboardPeriodFilter
+            variant="pill"
+            hideLabel
+            modes={MONTH_YEAR_PERIOD_VALUES}
+            params={periodParams}
+            canStepNext={canStepNext}
+            onPeriodChange={setPeriod}
+            onStep={stepPeriod}
+            onSelectMonth={(year, month) => void setPeriodParams({ year, month })}
+            onSelectQuarter={(year, quarter) => void setPeriodParams({ year, quarter })}
+            onSelectYear={(year) => void setPeriodParams({ year })}
+            onGoCurrent={goToCurrent}
+          />
+        </div>
       }
     >
       {query.isLoading && <DashboardSkeleton />}

@@ -148,6 +148,19 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
         />
       </div>
 
+      <MultiSelectField<ProjectFormValues>
+        name="salesUserIds"
+        label={tFields("sales")}
+        options={(lookups.data?.salesAccounts ?? []).map((account) => ({
+          value: account.id,
+          label: account.name,
+        }))}
+        loading={lookups.isLoading}
+        placeholder={tHints("salesPlaceholder")}
+        searchPlaceholder={tHints("salesSearch")}
+        emptyText={tHints("noSales")}
+      />
+
       <div className="space-y-2">
         <MultiSelectField<ProjectFormValues>
           name="industryIds"

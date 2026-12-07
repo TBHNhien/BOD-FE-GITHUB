@@ -170,3 +170,31 @@ export const PROJECT_FINANCE_SNAPSHOT_SOURCE = {
 
 export type ProjectFinanceSnapshotSource =
   (typeof PROJECT_FINANCE_SNAPSHOT_SOURCE)[keyof typeof PROJECT_FINANCE_SNAPSHOT_SOURCE];
+
+/** Sáu nhóm cơ cấu chi phí cấp dự án. Mã gửi đúng chuỗi BE nhận ở `costBreakdown.items.category`. */
+export const PROJECT_COST_CATEGORIES = [
+  "PERSONNEL",
+  "INFRA_CLOUD",
+  "EQUIPMENT_IOT",
+  "OUTSOURCE",
+  "OPERATIONS",
+  "OTHER",
+] as const;
+
+export type ProjectCostCategory = (typeof PROJECT_COST_CATEGORIES)[number];
+
+export const PROJECT_RESOURCE_ROLES = [
+  "dev",
+  "ba",
+  "qa",
+  "implementation",
+  "supportOps",
+  "pmo",
+] as const;
+
+export type ProjectResourceRole = (typeof PROJECT_RESOURCE_ROLES)[number];
+
+/** Tình trạng mô tả của tài liệu, không điều khiển quy trình ký. */
+export const PROJECT_DOCUMENT_STATUSES = ["UNSIGNED", "SIGNED", "RECONCILING"] as const;
+
+export type ProjectDocumentStatus = (typeof PROJECT_DOCUMENT_STATUSES)[number];

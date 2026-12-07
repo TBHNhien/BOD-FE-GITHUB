@@ -6,6 +6,7 @@ import {
   getPhaseFinances,
   getProgressReports,
   getProjectById,
+  getProjectFinancialDetails,
   getProjectContract,
   getProjectFinances,
   getProjectLookups,
@@ -60,6 +61,7 @@ export const projectKeys = {
     [...projectKeys.phase(id, phaseId), "finance-latest"] as const,
   finances: (id: string) => [...projectKeys.detail(id), "finances"] as const,
   financeLatest: (id: string) => [...projectKeys.detail(id), "finance-latest"] as const,
+  financialDetails: (id: string) => [...projectKeys.detail(id), "financial-details"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
   productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
   overview: (id: string) => [...projectKeys.detail(id), "overview"] as const,
@@ -243,6 +245,12 @@ export const projectQueries = {
     queryOptions({
       queryKey: projectKeys.documents(id),
       queryFn: async ({ signal }) => unwrapApiResult(await getProjectDocuments(id, { signal })),
+    }),
+  financialDetails: (id: string) =>
+    queryOptions({
+      queryKey: projectKeys.financialDetails(id),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectFinancialDetails(id, { signal })),
     }),
   contractTerms: (id: string, params: ProjectContractTermsParams = {}) =>
     queryOptions({

@@ -1,7 +1,12 @@
 import dayjs from "dayjs";
 import { URL_DATE_FORMAT } from "@/shared/utils/date.utils";
 import { getRandomItem, randomInt, uniqueSuffix } from "@/shared/utils/autofill.utils";
-import { PROJECT_ARCHITECTURE_LIST, TECH_STACK_PRESETS } from "../constants/project.constants";
+import {
+  PROJECT_ARCHITECTURE_LIST,
+  PROJECT_RESOURCE_ROLES,
+  TECH_STACK_PRESETS,
+} from "../constants/project.constants";
+import { EMPTY_PROJECT_RESOURCES } from "../types/project.type";
 import type { ProjectFormValues } from "../schemas/project.schema";
 
 const PROJECT_THEMES = [
@@ -27,6 +32,11 @@ export const buildProjectAutofillValues = (): ProjectFormValues => {
     customerPartnerId: "none",
     managerUserId: "none",
     industryIds: [],
+    salesUserIds: [],
+    resources: PROJECT_RESOURCE_ROLES.reduce(
+      (resources, role) => ({ ...resources, [role]: randomInt(0, 4) }),
+      { ...EMPTY_PROJECT_RESOURCES },
+    ),
     architectureType: getRandomItem(PROJECT_ARCHITECTURE_LIST),
     technologyStack: getRandomItem(TECH_STACK_PRESETS),
     objective:

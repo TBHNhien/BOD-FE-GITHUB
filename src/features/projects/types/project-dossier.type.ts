@@ -35,6 +35,17 @@ export interface ProjectDocumentList {
   items: ProjectDocumentItem[];
 }
 
+export interface SaveProjectDocumentPayload {
+  type: ProjectDocumentKind;
+  fileAttachmentId?: number | null;
+  phaseId?: number | null;
+  displayName?: string | null;
+  documentStatus?: string | null;
+  documentDate?: string | null;
+  notes?: string | null;
+  expectedProjectRevision: number;
+}
+
 export type DossierDocumentStatus =
   | "DRAFT"
   | "SUBMITTED"

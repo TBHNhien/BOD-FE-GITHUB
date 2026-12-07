@@ -32,6 +32,7 @@ import type {
   ProjectContractTermsParams,
   ProjectDossierMutationResult,
   ProjectDocumentList,
+  SaveProjectDocumentPayload,
   ProjectOverview,
   ProjectSow,
   SignPreviewResult,
@@ -64,6 +65,22 @@ export const getProjectOverview = (id: Id, options?: RequestOptions) =>
 
 export const getProjectDocuments = (id: Id, options?: RequestOptions) =>
   callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), undefined, "get", options);
+
+export const createProjectDocument = (id: Id, payload: SaveProjectDocumentPayload) =>
+  callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENTS(id), payload, "post");
+
+export const updateProjectDocument = (
+  id: Id,
+  documentId: Id,
+  payload: SaveProjectDocumentPayload,
+) => callApi<ProjectDocumentList>(ApiRouters.PROJECTS.DOCUMENT(id, documentId), payload, "patch");
+
+export const deleteProjectDocument = (id: Id, documentId: Id, expectedProjectRevision: number) =>
+  callApi<null>(
+    withRevisionQuery(ApiRouters.PROJECTS.DOCUMENT(id, documentId), expectedProjectRevision),
+    undefined,
+    "delete",
+  );
 
 export const signProjectContract = (id: Id, payload: ProjectContractSignPayload) =>
   postMutation(ApiRouters.PROJECTS.CONTRACT_SIGN(id), payload);
@@ -479,6 +496,7 @@ export const uploadDocumentFiles = (
   expectedProjectRevision: number,
 ) => {
   const formData = new FormData();
+  formData.append("OperationId", crypto.randomUUID());
   formData.append("ExpectedProjectRevision", String(expectedProjectRevision));
   for (const file of files) {
     formData.append("Files", file, file.name);

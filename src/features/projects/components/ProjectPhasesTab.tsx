@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, CircleDollarSign, Layers, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
+import { CircleDollarSign, Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import {
@@ -28,10 +28,8 @@ import { deleteProjectPhase } from "../services/project.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
 import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
-import { ProjectPhaseAcceptDrawer } from "./ProjectPhaseAcceptDrawer";
 import { ProjectPhaseFinanceDrawer } from "./ProjectPhaseFinanceDrawer";
 import { ProjectPhaseFormDrawer } from "./ProjectPhaseFormDrawer";
-import { ProjectPhaseReopenDrawer } from "./ProjectPhaseReopenDrawer";
 
 const PHASE_TONE: Record<
   ProjectPhaseStatus,
@@ -47,13 +45,12 @@ const PHASE_TONE: Record<
 
 export const ProjectPhasesTab = ({
   project,
-  permissions: { canUpdate, canConfirm, canCorrect, canFinanceUpdate },
+  permissions: { canUpdate, canFinanceUpdate },
 }: {
   project: ProjectDetail;
   permissions: ProjectDossierPermissions;
 }) => {
   const t = useTranslations("projects.phases");
-  const tDossier = useTranslations("projects.dossier");
   const tStatus = useTranslations("projects.phaseStatus");
   const tFinance = useTranslations("projects.phaseFinance");
   const { confirmDestructive } = useConfirm();
@@ -67,8 +64,6 @@ export const ProjectPhasesTab = ({
     phase: null,
   });
   const [financePhase, setFinancePhase] = useState<ProjectPhase | null>(null);
-  const [acceptingPhase, setAcceptingPhase] = useState<ProjectPhase | null>(null);
-  const [reopeningPhase, setReopeningPhase] = useState<ProjectPhase | null>(null);
 
   const phases = [...(phasesQuery.data ?? [])].sort((a, b) => a.sequence - b.sequence);
   const nextSequence = phases.reduce((max, phase) => Math.max(max, phase.sequence), 0) + 1 || 1;
@@ -241,33 +236,6 @@ export const ProjectPhasesTab = ({
                     )}
                   </div>
                 )}
-
-                {canConfirm && phase.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE && (
-                  <div className="flex flex-wrap gap-2">
-                    <AppButton
-                      type="button"
-                      size="sm"
-                      leftIcon={<BadgeCheck className="size-3.5" />}
-                      onClick={() => setAcceptingPhase(phase)}
-                    >
-                      {tDossier("phaseAccept.button")}
-                    </AppButton>
-                  </div>
-                )}
-
-                {canCorrect && phase.status === PROJECT_PHASE_STATUS.ACCEPTED && (
-                  <div className="flex flex-wrap gap-2">
-                    <AppButton
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      leftIcon={<Undo2 className="size-3.5" />}
-                      onClick={() => setReopeningPhase(phase)}
-                    >
-                      {tDossier("phaseReopen.button")}
-                    </AppButton>
-                  </div>
-                )}
               </li>
             );
           })}
@@ -291,24 +259,6 @@ export const ProjectPhasesTab = ({
         projectId={projectId}
         projectRevision={project.projectRevision ?? 0}
         phase={financePhase}
-      />
-
-      <ProjectPhaseAcceptDrawer
-        open={acceptingPhase !== null}
-        onOpenChange={(open) => {
-          if (!open) setAcceptingPhase(null);
-        }}
-        project={project}
-        phase={acceptingPhase}
-      />
-
-      <ProjectPhaseReopenDrawer
-        open={reopeningPhase !== null}
-        onOpenChange={(open) => {
-          if (!open) setReopeningPhase(null);
-        }}
-        project={project}
-        phase={reopeningPhase}
       />
     </div>
   );
