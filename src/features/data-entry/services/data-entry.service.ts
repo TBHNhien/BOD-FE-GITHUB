@@ -2,7 +2,7 @@ import type { ProductListResult } from "@/features/products";
 import type { ProjectListItem } from "@/features/projects";
 import { ApiRouters } from "@/shared/api/api-routes";
 import { callApi } from "@/shared/api/handle-api";
-import type { ApiResponse, PaginatedData, RequestOptions } from "@/shared/types/api.type";
+import type { PaginatedData, RequestOptions } from "@/shared/types/api.type";
 import type {
   AccountingMonthRecord,
   AccountingMonthUpsertPayload,
@@ -38,22 +38,6 @@ export const getRevenueCostTotals = (year: number, options?: RequestOptions) =>
 
 export const saveRevenueCostTotals = (payload: RevenueCostTotalsPayload) =>
   callApi<RevenueCostYear>(ApiRouters.DATA_ENTRY.REVENUE_COST_TOTALS, payload, "put");
-
-/** Tổng Chi phí doanh nghiệp của 1 tháng — để so lệch ở tab Tài chính (quyền CompanyExpense.ReadAll). */
-export const getCompanyExpenseMonthTotal = async (
-  month: string,
-  options?: RequestOptions,
-): Promise<ApiResponse<number | null>> => {
-  const [year, m] = month.split("-").map(Number);
-  const res = await callApi<{ totals: { totalAmount: number | string | null } }>(
-    ApiRouters.COMPANY_EXPENSES.SUMMARY,
-    { year, month: m },
-    "get",
-    options,
-  );
-  const amount = res.result ? res.data?.totals.totalAmount : null;
-  return { ...res, data: amount === null || amount === undefined ? null : Number(amount) };
-};
 
 export const getFinanceMonth = (month: string, options?: RequestOptions) =>
   callApi<FinanceMonthRecord>(

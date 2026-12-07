@@ -58,18 +58,6 @@ export interface HrHiresLeavers {
   leaversDeltaPercent: number | null;
 }
 
-/** Các chỉ số nhân sự nổi bật; số chưa nhập là `null`. */
-export interface HrHighlights {
-  dataStatus: BlockDataStatus;
-  hiresActual: number;
-  hiresPlan: number | null;
-  trainingHours: number | null;
-  trainingDeltaPercent: number | null;
-  mandatoryTrainingPercent: number | null;
-  enps: number | null;
-  enpsDeltaPoints: number | null;
-}
-
 export interface HrPersonnelCostBreakdownItem {
   key: HrCostCategoryKey;
   amountVnd: number;
@@ -90,7 +78,6 @@ export interface HrDashboardData {
   /** alse khi BE chưa có nhân sự nào được đồng bộ. */
   hasData: boolean;
   hiresLeavers: HrHiresLeavers;
-  highlights: HrHighlights;
   personnelCost: HrPersonnelCostSummary;
   kpis: HrKpi[];
   departments: HrDepartment[];

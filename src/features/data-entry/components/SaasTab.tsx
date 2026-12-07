@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlertTriangle,
   Check,
   CheckCircle2,
   Coins,
@@ -37,7 +36,6 @@ import {
   SelectField,
   StatusBadge,
   TableSkeleton,
-  TextareaField,
   TruncatedText,
   useConfirm,
   type StatusTone,
@@ -99,6 +97,8 @@ interface SaasTabProps {
   canDelete: boolean;
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
+
+const SAAS_COST_KEYS = ["infrastructure", "support", "rnd", "other"] as const;
 
 const SUB_STATUS_TONE: Record<SaasSubscriptionStatus, StatusTone> = {
   ACTIVE: "success",
@@ -438,9 +438,7 @@ export const SaasTab = ({
     const support = canonicalToNullableNumber(watchedCosts.support ?? "");
     const rnd = canonicalToNullableNumber(watchedCosts.rnd ?? "");
     const other = canonicalToNullableNumber(watchedCosts.other ?? "");
-    const total = sumNullable([infrastructure, support, rnd, other]);
-    const warnOtherNote = (other ?? 0) > 0 && (watchedCosts.notes ?? "").trim().length === 0;
-    return { total, warnOtherNote };
+    return { total: sumNullable([infrastructure, support, rnd, other]) };
   }, [watchedCosts]);
 
   const subKpis = useMemo(() => {
@@ -469,7 +467,6 @@ export const SaasTab = ({
           support: nullableNumberToCanonical(prevCost.support),
           rnd: nullableNumberToCanonical(prevCost.rnd),
           other: nullableNumberToCanonical(prevCost.other),
-          notes: prevCost.notes ?? "",
         }
       : null;
 
@@ -742,59 +739,29 @@ export const SaasTab = ({
                     <ClearCardButton
                       title={t("saas.costsCard")}
                       onClear={() => {
-                        costForm.setValue("infrastructure", "", { shouldDirty: true });
-                        costForm.setValue("support", "", { shouldDirty: true });
-                        costForm.setValue("rnd", "", { shouldDirty: true });
-                        costForm.setValue("other", "", { shouldDirty: true });
-                        costForm.setValue("notes", "", { shouldDirty: true });
+                        for (const key of SAAS_COST_KEYS) {
+                          costForm.setValue(key, "", { shouldDirty: true });
+                        }
                       }}
                     />
                   )}
                 </div>
               }
             >
-              <div className="@container space-y-4">
+              <div className="@container">
                 <div className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2 @min-[62rem]:grid-cols-4">
-                  <DataEntryNumericField<SaasCostsFormValues>
-                    name="infrastructure"
-                    label={t("saas.fields.infrastructure")}
-                    previousValue={prevCost?.infrastructure ?? null}
-                  />
-                  <DataEntryNumericField<SaasCostsFormValues>
-                    name="support"
-                    label={t("saas.fields.support")}
-                    previousValue={prevCost?.support ?? null}
-                  />
-                  <DataEntryNumericField<SaasCostsFormValues>
-                    name="rnd"
-                    label={t("saas.fields.rnd")}
-                    previousValue={prevCost?.rnd ?? null}
-                  />
-                  <DataEntryNumericField<SaasCostsFormValues>
-                    name="other"
-                    label={t("saas.fields.other")}
-                    previousValue={prevCost?.other ?? null}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <TextareaField<SaasCostsFormValues>
-                    name="notes"
-                    label={t("saas.fields.costNotes")}
-                    rows={2}
-                    placeholder={t("saas.placeholders.costNotes")}
-                  />
-                  {liveCost.warnOtherNote && (
-                    <p className="text-warning inline-flex items-center gap-1.5 text-xs font-medium">
-                      <AlertTriangle aria-hidden className="size-3.5 shrink-0" />
-                      {t("saas.otherNotesWarning")}
-                    </p>
-                  )}
+                  {SAAS_COST_KEYS.map((key) => (
+                    <DataEntryNumericField<SaasCostsFormValues>
+                      key={key}
+                      name={key}
+                      label={t(`saas.fields.${key}`)}
+                    />
+                  ))}
                 </div>
               </div>
             </SectionCard>
 
             <AuditStampBar
-              audit={costRecord}
               canWrite={canWrite}
               onAutofill={() => {
                 costForm.reset(buildSaasCostsAutofill(), { keepDefaultValues: true });

@@ -268,7 +268,7 @@ export const DashboardView = () => {
           <OverviewGroup title={t("groups.accounting")} icon={ReceiptText} tier="primary">
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
               <AccountingRevenueCostCard filterParams={filterParams} />
-              <AccountingDocumentsCard year={params.year} bctc={extra!.accounting.bctc} />
+              <AccountingDocumentsCard year={params.year} />
             </div>
           </OverviewGroup>
 

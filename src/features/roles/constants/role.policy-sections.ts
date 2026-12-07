@@ -70,7 +70,13 @@ export const POLICY_AREAS: readonly PolicyAreaDef[] = [
       { key: "settingsCatalog", modules: ["Industry", "CompanyExpenseCategory", "CompanyExpense"] },
       {
         key: "dataEntry",
-        modules: ["MonthlyMetric", "PlannedExpense", "PaymentMilestone", "SaasSubscription"],
+        modules: [
+          "MonthlyMetric",
+          "PlannedExpense",
+          "PaymentMilestone",
+          "SaasSubscription",
+          "AccountingDocument",
+        ],
       },
       // shortcut: BE chưa có Workflow.* — màn đang mở theo quyền Role.ReadAll.
       { key: "settingsWorkflow", modules: [] },

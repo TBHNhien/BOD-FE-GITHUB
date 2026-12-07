@@ -9,7 +9,6 @@ import type {
   ExecutiveExtraData,
   GeneralMockData,
   HrDashboardData,
-  HrHighlights,
   HrPersonnelCostBreakdownItem,
   HrPersonnelCostSummary,
   PlannedExpenseItem,
@@ -401,7 +400,7 @@ const rollupFinanceWindow = (
     taxAmountVnd: sumFlow(taxList).total,
     revenueTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.revenue ?? null))
       .total,
-    costTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.cost ?? null)).total,
+    costTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.costTotal ?? null)).total,
     revenueStatus: totalRev.status,
     cogsStatus: totalCogs.status,
     dataStatus: combineStatuses([totalRev.status, totalCogs.status]),
@@ -788,55 +787,13 @@ export const rollupReceivables = (
 export const rollupHr = (
   state: DataEntryState,
   resolved: ResolvedPeriod,
-  hiresActual: number,
-): { highlights: HrHighlights; personnelCost: HrPersonnelCostSummary } => {
+): HrPersonnelCostSummary => {
   const curMonths = resolved.months;
-  const prevMonths = resolved.previous.months;
-
-  const hiresPlanCur = sumFlow(
-    curMonths.map((m) => state.hrByMonth[m]?.hiringPlan.plannedHires ?? null),
-  );
-  const trainingCur = sumFlow(
-    curMonths.map((m) => state.hrByMonth[m]?.metrics.trainingHours ?? null),
-  );
-  const trainingPrev = sumFlow(
-    prevMonths.map((m) => state.hrByMonth[m]?.metrics.trainingHours ?? null),
-  );
-
-  const mandatoryCur = pickStock(
-    curMonths,
-    state.hrByMonth,
-    (rec) => rec.metrics.mandatoryTrainingPercent !== null,
-  );
-  const enpsCur = pickStock(curMonths, state.hrByMonth, (rec) => rec.metrics.enps !== null);
-  const enpsPrev = pickStock(prevMonths, state.hrByMonth, (rec) => rec.metrics.enps !== null);
   const headcountCur = pickStock(
     curMonths,
     state.hrByMonth,
     (rec) => rec.metrics.headcount !== null,
   );
-
-  const mandatoryValue = mandatoryCur.record?.metrics.mandatoryTrainingPercent ?? null;
-  const enpsValue = enpsCur.record?.metrics.enps ?? null;
-  const prevEnpsValue = enpsPrev.record?.metrics.enps ?? null;
-
-  const highlightsStatus = combineStatuses([
-    hiresPlanCur.status,
-    trainingCur.status,
-    mandatoryCur.status,
-    enpsCur.status,
-  ]);
-
-  const highlights: HrHighlights = {
-    dataStatus: highlightsStatus,
-    hiresActual,
-    hiresPlan: hiresPlanCur.total,
-    trainingHours: trainingCur.total,
-    trainingDeltaPercent: calcDeltaPercent(trainingCur.total, trainingPrev.total),
-    mandatoryTrainingPercent: mandatoryValue,
-    enps: enpsValue,
-    enpsDeltaPoints: calcDeltaPoints(enpsValue, prevEnpsValue),
-  };
 
   // Personnel cost rollup (4 categories)
   const salaryFlow = sumFlow(
@@ -904,7 +861,7 @@ export const rollupHr = (
     };
   }
 
-  return { highlights, personnelCost };
+  return personnelCost;
 };
 
 /* ── 6. SaaS rollup (Subscriptions + SaaS Costs) ── */
@@ -1240,7 +1197,7 @@ export const buildExecutiveFromEntry = (
   };
 };
 
-type HrBase = Omit<HrDashboardData, "highlights" | "personnelCost">;
+type HrBase = Omit<HrDashboardData, "personnelCost">;
 
 const HR_LEVEL_KEYS = [
   ["levelExecutive", "executive"],
@@ -1365,7 +1322,7 @@ export const buildHrFromEntry = (
 ): HrDashboardData => {
   const resolved = resolvePeriod(params);
   const base = overlayHrWorkforce(state, resolved, seed);
-  const { highlights, personnelCost } = rollupHr(state, resolved, base.hiresLeavers.hiresCurrent);
+  const personnelCost = rollupHr(state, resolved);
 
   // Cấp bậc là số tồn (Stock): lấy tháng mới nhất trong kỳ có nhập, không cộng dồn các tháng.
   const levelNow = pickStock(resolved.months, state.hrByMonth, (rec) =>
@@ -1377,7 +1334,6 @@ export const buildHrFromEntry = (
     levels: levelNow
       ? HR_LEVEL_KEYS.map(([key, code]) => ({ code, headcount: levelNow[key] ?? 0 }))
       : [],
-    highlights,
     personnelCost,
   };
 };

@@ -14,6 +14,7 @@ export type SettingsTabLabelKey =
   | "partners"
   | "dataEntry"
   | "digitalTransformRevenue"
+  | "accountingDocuments"
   | "audits"
   | "userGuide";
 
@@ -79,6 +80,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         href: PATHS.DIGITAL_TRANSFORMATION_REVENUES.ROOT,
         labelKey: "digitalTransformRevenue",
         policy: "DigitalTransformationRevenue.Read",
+      },
+      {
+        href: PATHS.ACCOUNTING_DOCUMENTS.ROOT,
+        labelKey: "accountingDocuments",
+        policy: "AccountingDocument.ReadAll",
       },
     ],
   },

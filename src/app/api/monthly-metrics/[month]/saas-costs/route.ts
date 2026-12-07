@@ -33,7 +33,6 @@ const buildResponse = (
         support: prev.support,
         rnd: prev.rnd,
         other: prev.other,
-        notes: prev.notes,
       }
     : null,
 });
@@ -68,7 +67,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const support = normalizeNullableNonNegative(body.support, "support", errors);
   const rnd = normalizeNullableNonNegative(body.rnd, "rnd", errors);
   const other = normalizeNullableNonNegative(body.other, "other", errors);
-  const notes = typeof body.notes === "string" && body.notes.trim() ? body.notes.trim() : null;
 
   if (errors.length > 0) return validationErrorResponse(errors);
 
@@ -78,7 +76,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const failure = await saveSections(
     request,
     month,
-    saasCostSections({ infrastructure, support, rnd, other, notes }),
+    saasCostSections({ infrastructure, support, rnd, other }),
   );
   if (failure) return failure;
 

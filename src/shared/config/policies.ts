@@ -24,6 +24,7 @@ export const POLICY_CATALOG = {
   OrgUnit: ["Read", "Create", "Update", "Delete"] as const,
   CompanyExpense: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
   CompanyExpenseCategory: ["ReadAll", "Read", "Create", "Update", "Delete"] as const,
+  AccountingDocument: ["ReadAll", "Create", "Update", "Delete"] as const,
   MonthlyMetric: ["ReadAll", "Update"] as const,
   PlannedExpense: ["ReadAll", "Create", "Update", "Delete", "Approve"] as const,
   PaymentMilestone: ["ReadAll", "Create", "Update", "Delete"] as const,

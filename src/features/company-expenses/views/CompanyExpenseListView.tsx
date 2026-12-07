@@ -55,16 +55,13 @@ const searchParsers = {
 type CellPatch = Partial<Pick<ExpenseGridCell, "amount" | "notes">>;
 
 /**
- * `renderTotals`: lưới Tổng doanh thu – Tổng chi phí (feature data-entry), trang `app` ghép vào —
+ * `renderTotals`: lưới Tổng doanh thu (feature data-entry), trang `app` ghép vào —
  * company-expenses không import data-entry để tránh vòng data-entry → dashboard → company-expenses.
  */
 export const CompanyExpenseListView = ({
   renderTotals,
 }: {
-  renderTotals?: (args: {
-    year: number;
-    companyExpenseByMonth: readonly (number | null)[] | null;
-  }) => ReactNode;
+  renderTotals?: (args: { year: number }) => ReactNode;
 } = {}) => {
   const t = useTranslations("companyExpenses");
   const queryClient = useQueryClient();
@@ -191,15 +188,6 @@ export const CompanyExpenseListView = ({
   const total = toAmountNumber(summary.data?.totals.totalAmount);
   const monthly = summary.data?.monthlyTrend ?? [];
   const canReadTotals = can("MonthlyMetric.ReadAll");
-  // Chưa tải xong tổng hợp chi phí thì truyền null để lưới tổng chưa so tổng chi phí (tránh báo lệch sai).
-  const expenseByMonth = summary.isSuccess
-    ? Array.from({ length: 12 }, (_, i) => {
-        const point = monthly.find((p) => Number(p.periodStart.split("-")[1]) === i + 1);
-        return point && point.totals.totalAmount !== null
-          ? toAmountNumber(point.totals.totalAmount)
-          : null;
-      })
-    : null;
   const categoryOptions = (categoriesQuery.data ?? []).map((c) => ({
     value: String(c.id),
     label: c.name,
@@ -351,8 +339,8 @@ export const CompanyExpenseListView = ({
             )}
           </div>
 
-          {/* Tổng doanh thu / tổng chi phí toàn công ty (họp BOD 07/12/2026) — cùng năm với lưới chi phí bên dưới. */}
-          {canReadTotals && renderTotals?.({ year, companyExpenseByMonth: expenseByMonth })}
+          {/* Tổng doanh thu toàn công ty (họp BOD 07/12/2026) — cùng năm với lưới chi phí bên dưới. */}
+          {canReadTotals && renderTotals?.({ year })}
 
           {gridLoading ? (
             <TableSkeleton rows={6} />

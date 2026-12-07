@@ -19,8 +19,9 @@ const sumKnown = (values: (number | null)[]): number | null =>
   values.some((v) => v !== null) ? values.reduce<number>((sum, v) => sum + (v ?? 0), 0) : null;
 
 /**
- * 12 tháng từ section FINANCE: tổng nhập tay (revenueTotal / costTotal), số dự án (tab Tài chính),
- * và tổng các khoản thành phần để FE so lệch với tổng.
+ * 12 tháng từ section FINANCE: tổng doanh thu nhập tay (revenueTotal), chi phí tổng do BE tự tính
+ * (costTotal = giá vốn + Chi phí doanh nghiệp, chỉ có khi đọc qua feed Điều Hành), số dự án (tab Tài chính),
+ * và tổng các khoản doanh thu thành phần để FE so lệch.
  */
 export const toRevenueCostYear = (state: DataEntryState, year: number): RevenueCostYear => ({
   year,
@@ -29,19 +30,11 @@ export const toRevenueCostYear = (state: DataEntryState, year: number): RevenueC
     return {
       month: i + 1,
       revenueTotal: f?.totals.revenue ?? null,
-      costTotal: f?.totals.cost ?? null,
+      costTotal: f?.costTotal ?? null,
       revenueProject: f?.revenue.project ?? null,
       costProject: f?.costOfGoods.project ?? null,
       revenueParts: f
         ? sumKnown([f.revenue.project, f.revenue.saas, f.revenue.service, f.revenue.other])
-        : null,
-      cogsParts: f
-        ? sumKnown([
-            f.costOfGoods.project,
-            f.costOfGoods.saas,
-            f.costOfGoods.service,
-            f.costOfGoods.other,
-          ])
         : null,
     };
   }),

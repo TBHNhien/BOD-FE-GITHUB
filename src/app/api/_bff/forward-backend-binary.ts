@@ -112,9 +112,21 @@ export const forwardBackendBinary = async (options: {
   }
 
   const headers = new Headers();
-  for (const name of PASSTHROUGH_HEADERS) {
-    const value = upstream.headers.get(name);
-    if (value) headers.set(name, value);
+  const isFetchBlob = request.headers.get("x-bod-blob") === "1";
+
+  if (isFetchBlob) {
+    // Ẩn MIME `application/pdf` & `Content-Disposition: ...pdf` trên đường truyền HTTP thuần
+    // để trình bắt link Windows (IDM Winsock) không chặn response trả về 204 No Content.
+    const realContentType = upstream.headers.get("content-type");
+    if (realContentType) headers.set("x-bod-mime", realContentType);
+    headers.set("content-type", "application/x-bod-data");
+    const contentLength = upstream.headers.get("content-length");
+    if (contentLength) headers.set("content-length", contentLength);
+  } else {
+    for (const name of PASSTHROUGH_HEADERS) {
+      const value = upstream.headers.get(name);
+      if (value) headers.set(name, value);
+    }
   }
   headers.set("Cache-Control", "private, no-store");
 

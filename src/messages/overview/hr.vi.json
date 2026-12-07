@@ -52,15 +52,6 @@
       "year": "Năm này"
     }
   },
-  "highlights": {
-    "title": "Các Chỉ Số Nhân Sự Nổi Bật",
-    "hiring": "Tuyển dụng: {actual} / Kế hoạch {plan}",
-    "training": "Đào tạo & Phát triển",
-    "hours": "{value} giờ",
-    "mandatory": "Tỷ lệ hoàn thành đào tạo bắt buộc",
-    "enps": "Chỉ số gắn kết nhân sự (eNPS)",
-    "points": "+{value} điểm"
-  },
   "delta": {
     "points": "{value} điểm",
     "pointsPercent": "{value} điểm %",

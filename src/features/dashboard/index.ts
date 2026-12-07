@@ -47,7 +47,6 @@ export type {
 export type {
   HrDashboardData,
   HrDepartment,
-  HrHighlights,
   HrPersonnelCostBreakdownItem,
   HrPersonnelCostSummary,
 } from "./types/hr.type";

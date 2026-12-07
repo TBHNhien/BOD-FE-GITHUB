@@ -34,8 +34,8 @@ export interface ExecutiveEffectiveFinance {
 }
 
 /**
- * P&L từ SỐ TỔNG nhập tay (07/12/2026): doanh thu = Tổng doanh thu, chi phí = Tổng chi phí
- * (lưới tổng ở Danh mục & từ điển → Chi phí doanh nghiệp). Không cộng từ các khoản thành phần.
+ * P&L (07/12/2026): doanh thu = Tổng doanh thu nhập tay (thẻ Tổng Doanh Thu ở Chi phí doanh nghiệp);
+ * chi phí = `costTotalVnd` do BE tự tính từng tháng (giá vốn + Chi phí doanh nghiệp), không nhập tay.
  * `realOpexVnd` (Chi phí doanh nghiệp thật) chỉ còn dùng cho dòng tiền thuần.
  */
 export const deriveExecutiveFinance = (
@@ -98,9 +98,9 @@ const taxOf = (entered: number | null, profitBeforeTaxVnd: number) =>
 
 /**
  * Tổng Quan P&L (chốt 07/12/2026):
- * - Doanh thu & Lợi nhuận trước thuế = Tổng doanh thu − Tổng chi phí (số tổng nhập tay).
- * - Biên / Lợi nhuận gộp = Tổng doanh thu − Giá vốn nhập ở tab Tài chính (số tổng không tách được giá vốn);
- *   chưa nhập giá vốn ⇒ `null`.
+ * - Doanh thu = Tổng doanh thu nhập tay; Chi phí = `costTotalVnd` BE tự tính (giá vốn + Chi phí doanh nghiệp).
+ * - Lợi nhuận trước thuế = Doanh thu − Chi phí.
+ * - Biên / Lợi nhuận gộp = Doanh thu − Giá vốn nhập ở tab Tài chính; chưa nhập giá vốn ⇒ `null`.
  * - Thuế = số nhập ở tab Tài chính, chưa nhập thì 20% lợi nhuận trước thuế.
  * Chưa có Tổng doanh thu ⇒ `dataStatus: "none"` (KHÔNG bịa số).
  */

@@ -137,7 +137,11 @@ export const callBlob = async (url: string, options?: RequestOptions): Promise<B
   const response = await httpClient(url, {
     method: "get",
     signal: options?.signal,
-    headers: options?.headers,
+    headers: {
+      Accept: "*/*",
+      "x-bod-blob": "1",
+      ...options?.headers,
+    },
   });
 
   if (!response.ok) {
@@ -151,7 +155,9 @@ export const callBlob = async (url: string, options?: RequestOptions): Promise<B
     throw new Error(message);
   }
 
-  return response.blob();
+  const rawBlob = await response.blob();
+  const realMime = response.headers.get("x-bod-mime");
+  return realMime ? new Blob([rawBlob], { type: realMime }) : rawBlob;
 };
 
 export const unwrapApiResult = <T>(response: ApiResponse<T>): T => {

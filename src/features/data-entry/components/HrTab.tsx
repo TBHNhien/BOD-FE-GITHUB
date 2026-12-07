@@ -3,16 +3,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Award,
-  Banknote,
-  GraduationCap,
-  HeartHandshake,
-  TriangleAlert,
-  UserCheck,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { Award, Banknote, TriangleAlert, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import {
@@ -20,12 +11,10 @@ import {
   ErrorState,
   KpiTile,
   SectionCard,
-  TextareaField,
   useConfirm,
 } from "@/shared/components";
-import { HR_WORKFORCE_KEYS } from "../constants/data-entry.constants";
 import { useFormAction } from "@/shared/hooks/use-form-action";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
+import { formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshHrMonth } from "../queries/data-entry.queries";
 import {
   EMPTY_HR_FORM,
@@ -35,12 +24,11 @@ import {
   type HrFormValues,
 } from "../schemas/data-entry.schema";
 import { saveHrMonth } from "../services/data-entry.service";
-import type { ActiveTabController, HrWorkforceKey } from "../types/data-entry.type";
+import type { ActiveTabController } from "../types/data-entry.type";
 import { buildHrAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
   formatShortMonthLabel,
-  nullableNumberToCanonical,
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
@@ -54,6 +42,21 @@ interface HrTabProps {
   canWrite: boolean;
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
+
+const FLOW_KEYS = ["headcount", "hires", "leavers"] as const;
+const TENURE_KEYS = [
+  "tenureUnder3Months",
+  "tenure3To6Months",
+  "tenure6To12Months",
+  "tenureOver1Year",
+] as const;
+const LEVEL_KEYS = ["levelExecutive", "levelManager", "levelStaff"] as const;
+const COST_KEYS = [
+  "baseSalary",
+  "bonusAllowance",
+  "insuranceWelfare",
+  "trainingRecruiting",
+] as const;
 
 export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => {
   const t = useTranslations("dataEntry");
@@ -96,93 +99,25 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
 
   const watched = useWatch({ control: form.control });
   const live = useMemo(() => {
-    const baseSalary = canonicalToNullableNumber(watched.baseSalary ?? "");
-    const bonusAllowance = canonicalToNullableNumber(watched.bonusAllowance ?? "");
-    const insuranceWelfare = canonicalToNullableNumber(watched.insuranceWelfare ?? "");
-    const trainingRecruiting = canonicalToNullableNumber(watched.trainingRecruiting ?? "");
-    const headcount = canonicalToNullableNumber(watched.headcount ?? "");
-    const plannedHires = canonicalToNullableNumber(watched.plannedHires ?? "");
-    const enps = canonicalToNullableNumber(watched.enps ?? "");
-
-    const levelTotal = sumNullable(
-      [watched.levelExecutive, watched.levelManager, watched.levelStaff].map((v) =>
-        canonicalToNullableNumber(v ?? ""),
-      ),
-    );
-
-    const totalCost = sumNullable([
-      baseSalary,
-      bonusAllowance,
-      insuranceWelfare,
-      trainingRecruiting,
-    ]);
-    const costPerHead =
-      totalCost !== null && headcount !== null && headcount > 0 ? totalCost / headcount : null;
-
-    const share = (amount: number | null) =>
-      totalCost !== null && totalCost > 0 && amount !== null
-        ? `${formatDecimal((amount / totalCost) * 100)}%`
-        : "—";
-
+    const num = (v: string | undefined) => canonicalToNullableNumber(v ?? "");
+    const headcount = num(watched.headcount);
+    const levelTotal = sumNullable(LEVEL_KEYS.map((key) => num(watched[key])));
+    const totalCost = sumNullable(COST_KEYS.map((key) => num(watched[key])));
     return {
       headcount,
       levelTotal,
       // Chỉ nhắc khi đã nhập cả hai phía; không chặn lưu (BE cho phép lệch).
       levelMismatch: levelTotal !== null && headcount !== null && levelTotal !== headcount,
       totalCost,
-      costPerHead,
-      plannedHires,
-      enps,
-      shares: {
-        baseSalary: share(baseSalary),
-        bonusAllowance: share(bonusAllowance),
-        insuranceWelfare: share(insuranceWelfare),
-        trainingRecruiting: share(trainingRecruiting),
-      },
+      costPerHead:
+        totalCost !== null && headcount !== null && headcount > 0 ? totalCost / headcount : null,
     };
   }, [watched]);
 
-  const hasPreviousMonthData = useMemo(() => {
-    if (!prev) return false;
-    return [
-      prev.metrics.trainingHours,
-      prev.metrics.mandatoryTrainingPercent,
-      prev.metrics.enps,
-      prev.metrics.headcount,
-      ...Object.values(prev.metrics.workforce),
-      prev.hiringPlan.plannedHires,
-      prev.personnelCost.baseSalary,
-      prev.personnelCost.bonusAllowance,
-      prev.personnelCost.insuranceWelfare,
-      prev.personnelCost.trainingRecruiting,
-    ].some((v) => v !== null);
-  }, [prev]);
+  const prevValues = useMemo(() => (prev ? toHrFormValues(prev) : null), [prev]);
+  const hasPreviousMonthData = Boolean(prevValues && Object.values(prevValues).some(Boolean));
 
   const handleCopyPrevious = useCallback(() => {
-    const prevValues = prev
-      ? {
-          trainingHours: nullableNumberToCanonical(prev.metrics.trainingHours),
-          mandatoryTrainingPercent: nullableNumberToCanonical(
-            prev.metrics.mandatoryTrainingPercent,
-          ),
-          enps: nullableNumberToCanonical(prev.metrics.enps),
-          headcount: nullableNumberToCanonical(prev.metrics.headcount),
-          ...(Object.fromEntries(
-            HR_WORKFORCE_KEYS.map((key) => [
-              key,
-              nullableNumberToCanonical(prev.metrics.workforce[key]),
-            ]),
-          ) as Record<HrWorkforceKey, string>),
-          plannedHires: nullableNumberToCanonical(prev.hiringPlan.plannedHires),
-          hiringNotes: prev.hiringPlan.notes ?? "",
-          baseSalary: nullableNumberToCanonical(prev.personnelCost.baseSalary),
-          bonusAllowance: nullableNumberToCanonical(prev.personnelCost.bonusAllowance),
-          insuranceWelfare: nullableNumberToCanonical(prev.personnelCost.insuranceWelfare),
-          trainingRecruiting: nullableNumberToCanonical(prev.personnelCost.trainingRecruiting),
-          costNotes: prev.personnelCost.notes ?? "",
-        }
-      : null;
-
     applyPreviousMonthValues({
       form,
       prevValues,
@@ -198,7 +133,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         copiedAll: t("copyPrevCopied", { month: prevMonthLabel }),
       },
     });
-  }, [confirmDestructive, form, prev, prevMonthLabel, t, tCommon]);
+  }, [confirmDestructive, form, prevValues, prevMonthLabel, t, tCommon]);
 
   const isDirty = form.formState.isDirty;
   const lastSavedAt = record?.updatedAt ?? null;
@@ -232,11 +167,23 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }
 
-  const clearFields = (fields: (keyof HrFormValues)[]) => {
+  const clearFields = (fields: readonly (keyof HrFormValues)[]) => {
     for (const key of fields) {
       form.setValue(key, "", { shouldDirty: true });
     }
   };
+
+  const peopleField = (key: keyof HrFormValues) => (
+    <DataEntryNumericField<HrFormValues>
+      key={key}
+      name={key}
+      label={t(`hr.fields.${key}`)}
+      mode="number"
+      unit={t("hr.units.people")}
+      maxFractionDigits={0}
+      maxIntegerDigits={7}
+    />
+  );
 
   return (
     <FormProvider {...form}>
@@ -249,8 +196,7 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
         }}
         className="space-y-5"
       >
-        {/* Dải KPI tính live */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <KpiTile
             label={t("hr.kpi.totalCost")}
             value={live.totalCost === null ? "—" : formatVndCurrency(live.totalCost)}
@@ -260,189 +206,61 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           <KpiTile
             label={t("hr.kpi.costPerHead")}
             value={live.costPerHead === null ? "—" : formatVndCurrency(live.costPerHead)}
-            hint={live.costPerHead === null ? t("hr.noHeadcountHint") : undefined}
             icon={<Users />}
             iconTone="info"
           />
-          <KpiTile
-            label={t("hr.kpi.plannedHires")}
-            value={
-              live.plannedHires === null
-                ? "—"
-                : `${formatNumber(live.plannedHires)} ${t("hr.units.people")}`
-            }
-            icon={<UserPlus />}
-            iconTone="success"
-          />
-          <KpiTile
-            label={t("hr.kpi.enps")}
-            value={live.enps === null ? "—" : `${formatNumber(live.enps)} ${t("hr.units.points")}`}
-            icon={<HeartHandshake />}
-            iconTone={live.enps !== null && live.enps < 0 ? "danger" : "warning"}
-          />
         </div>
 
-        {/* Thẻ 1 (Chỉ số) + Thẻ 2 (Kế hoạch tuyển) */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-          <SectionCard
-            titleIcon={GraduationCap}
-            title={t("hr.metricsCard")}
-            headerRight={
-              canWrite && (
-                <ClearCardButton
-                  title={t("hr.metricsCard")}
-                  onClear={() =>
-                    clearFields(["trainingHours", "mandatoryTrainingPercent", "enps", "headcount"])
-                  }
-                />
-              )
-            }
-          >
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<HrFormValues>
-                  name="trainingHours"
-                  label={t("hr.fields.trainingHours")}
-                  mode="number"
-                  unit={t("hr.units.hours")}
-                  maxFractionDigits={1}
-                  placeholder={t("hr.placeholders.trainingHours")}
-                  previousValue={prev?.metrics.trainingHours ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="mandatoryTrainingPercent"
-                  label={t("hr.fields.mandatoryTrainingPercent")}
-                  mode="number"
-                  unit={t("hr.units.percent")}
-                  maxFractionDigits={1}
-                  maxIntegerDigits={3}
-                  placeholder={t("hr.placeholders.mandatoryTrainingPercent")}
-                  previousValue={prev?.metrics.mandatoryTrainingPercent ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="enps"
-                  label={t("hr.fields.enps")}
-                  mode="number"
-                  unit={t("hr.units.points")}
-                  allowNegative
-                  maxFractionDigits={0}
-                  maxIntegerDigits={3}
-                  placeholder={t("hr.placeholders.enps")}
-                  previousValue={prev?.metrics.enps ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="headcount"
-                  label={t("hr.fields.headcount")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  placeholder={t("hr.placeholders.headcount")}
-                  previousValue={prev?.metrics.headcount ?? null}
-                />
-              </div>
-            </div>
-          </SectionCard>
-
-          <SectionCard
-            titleIcon={UserCheck}
-            title={t("hr.hiringCard")}
-            headerRight={
-              canWrite && (
-                <ClearCardButton
-                  title={t("hr.hiringCard")}
-                  onClear={() => clearFields(["plannedHires", "hiringNotes"])}
-                />
-              )
-            }
-          >
-            <div className="space-y-4">
-              <DataEntryNumericField<HrFormValues>
-                name="plannedHires"
-                label={t("hr.fields.plannedHires")}
-                mode="number"
-                unit={t("hr.units.people")}
-                maxFractionDigits={0}
-                maxIntegerDigits={4}
-                placeholder={t("hr.placeholders.plannedHires")}
-                previousValue={prev?.hiringPlan.plannedHires ?? null}
-              />
-              <TextareaField<HrFormValues>
-                name="hiringNotes"
-                label={t("hr.fields.hiringNotes")}
-                rows={3}
-                placeholder={t("hr.placeholders.hiringNotes")}
-              />
-            </div>
-          </SectionCard>
-        </div>
-
-        {/* Biến động và cơ cấu nhân sự: nguồn của màn Nhân sự 1.2 */}
+        {/* Nguồn của màn Nhân sự 1.2: quân số, tuyển/nghỉ, thâm niên, cấp bậc */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-          <SectionCard titleIcon={Users} title={t("hr.flowCard")}>
+          <SectionCard
+            titleIcon={Users}
+            title={t("hr.flowCard")}
+            headerRight={
+              canWrite && (
+                <ClearCardButton title={t("hr.flowCard")} onClear={() => clearFields(FLOW_KEYS)} />
+              )
+            }
+          >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<HrFormValues>
-                  name="hires"
-                  label={t("hr.fields.hires")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.hires ?? null}
-                />
-                <DataEntryNumericField<HrFormValues>
-                  name="leavers"
-                  label={t("hr.fields.leavers")}
-                  mode="number"
-                  unit={t("hr.units.people")}
-                  maxFractionDigits={0}
-                  maxIntegerDigits={5}
-                  previousValue={prev?.metrics.workforce.leavers ?? null}
-                />
+                {FLOW_KEYS.map(peopleField)}
               </div>
             </div>
           </SectionCard>
-          <SectionCard titleIcon={Users} title={t("hr.tenureCard")}>
+          <SectionCard
+            titleIcon={Users}
+            title={t("hr.tenureCard")}
+            headerRight={
+              canWrite && (
+                <ClearCardButton
+                  title={t("hr.tenureCard")}
+                  onClear={() => clearFields(TENURE_KEYS)}
+                />
+              )
+            }
+          >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {(
-                  [
-                    "tenureUnder3Months",
-                    "tenure3To6Months",
-                    "tenure6To12Months",
-                    "tenureOver1Year",
-                  ] as const
-                ).map((key) => (
-                  <DataEntryNumericField<HrFormValues>
-                    key={key}
-                    name={key}
-                    label={t(`hr.fields.${key}`)}
-                    mode="number"
-                    unit={t("hr.units.people")}
-                    maxFractionDigits={0}
-                    maxIntegerDigits={7}
-                    previousValue={prev?.metrics.workforce[key] ?? null}
-                  />
-                ))}
+                {TENURE_KEYS.map(peopleField)}
               </div>
             </div>
           </SectionCard>
-          <SectionCard titleIcon={Award} title={t("hr.levelCard")}>
+          <SectionCard
+            titleIcon={Award}
+            title={t("hr.levelCard")}
+            headerRight={
+              canWrite && (
+                <ClearCardButton
+                  title={t("hr.levelCard")}
+                  onClear={() => clearFields(LEVEL_KEYS)}
+                />
+              )
+            }
+          >
             <div className="@container space-y-3">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                {(["levelExecutive", "levelManager", "levelStaff"] as const).map((key) => (
-                  <DataEntryNumericField<HrFormValues>
-                    key={key}
-                    name={key}
-                    label={t(`hr.fields.${key}`)}
-                    mode="number"
-                    unit={t("hr.units.people")}
-                    maxFractionDigits={0}
-                    maxIntegerDigits={7}
-                    previousValue={prev?.metrics.workforce[key] ?? null}
-                  />
-                ))}
+                {LEVEL_KEYS.map(peopleField)}
               </div>
               {live.levelMismatch && (
                 <p role="status" className="text-warning flex items-start gap-2 text-xs">
@@ -457,93 +275,29 @@ export const HrTab = ({ month, canWrite, onRegisterController }: HrTabProps) => 
           </SectionCard>
         </div>
 
-        {/* Thẻ 3: Chi phí nhân sự */}
         <SectionCard
           titleIcon={Banknote}
           title={t("hr.costCard")}
           headerRight={
             canWrite && (
-              <ClearCardButton
-                title={t("hr.costCard")}
-                onClear={() =>
-                  clearFields([
-                    "baseSalary",
-                    "bonusAllowance",
-                    "insuranceWelfare",
-                    "trainingRecruiting",
-                    "costNotes",
-                  ])
-                }
-              />
+              <ClearCardButton title={t("hr.costCard")} onClear={() => clearFields(COST_KEYS)} />
             )
           }
         >
-          <div className="@container space-y-4">
+          <div className="@container">
             <div className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-2 @min-[62rem]:grid-cols-4">
-              <DataEntryNumericField<HrFormValues>
-                name="baseSalary"
-                label={t("hr.fields.baseSalary")}
-                previousValue={prev?.personnelCost.baseSalary ?? null}
-              />
-              <DataEntryNumericField<HrFormValues>
-                name="bonusAllowance"
-                label={t("hr.fields.bonusAllowance")}
-                previousValue={prev?.personnelCost.bonusAllowance ?? null}
-              />
-              <DataEntryNumericField<HrFormValues>
-                name="insuranceWelfare"
-                label={t("hr.fields.insuranceWelfare")}
-                previousValue={prev?.personnelCost.insuranceWelfare ?? null}
-              />
-              <DataEntryNumericField<HrFormValues>
-                name="trainingRecruiting"
-                label={t("hr.fields.trainingRecruiting")}
-                previousValue={prev?.personnelCost.trainingRecruiting ?? null}
-              />
+              {COST_KEYS.map((key) => (
+                <DataEntryNumericField<HrFormValues>
+                  key={key}
+                  name={key}
+                  label={t(`hr.fields.${key}`)}
+                />
+              ))}
             </div>
-
-            {live.totalCost !== null && live.totalCost > 0 && (
-              <div className="border-border/80 grid grid-cols-2 gap-3 border-t pt-3 text-xs sm:grid-cols-4">
-                <div>
-                  <span className="text-muted-foreground">{t("hr.fields.baseSalary")}: </span>
-                  <span className="text-foreground font-semibold tabular-nums">
-                    {live.shares.baseSalary}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">{t("hr.fields.bonusAllowance")}: </span>
-                  <span className="text-foreground font-semibold tabular-nums">
-                    {live.shares.bonusAllowance}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">{t("hr.fields.insuranceWelfare")}: </span>
-                  <span className="text-foreground font-semibold tabular-nums">
-                    {live.shares.insuranceWelfare}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">
-                    {t("hr.fields.trainingRecruiting")}:{" "}
-                  </span>
-                  <span className="text-foreground font-semibold tabular-nums">
-                    {live.shares.trainingRecruiting}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <TextareaField<HrFormValues>
-              name="costNotes"
-              label={t("hr.fields.costNotes")}
-              rows={2}
-              placeholder={t("hr.placeholders.costNotes")}
-            />
           </div>
         </SectionCard>
 
         <AuditStampBar
-          audit={record}
           canWrite={canWrite}
           onAutofill={() => {
             const sample = buildHrAutofill();

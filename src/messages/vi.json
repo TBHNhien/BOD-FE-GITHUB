@@ -135,7 +135,8 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Quy trình xử lý hồ sơ",
-    "userGuide": "Hướng dẫn sử dụng"
+    "userGuide": "Hướng dẫn sử dụng",
+    "accountingDocuments": "Hồ sơ kế toán"
   },
   "settings": {
     "title": "Cấu Hình Hệ Thống",
@@ -1960,7 +1961,8 @@
         "CrmOpportunity": "Cơ hội CRM",
         "CrmCustomer": "Khách hàng CRM",
         "CrmAnalytics": "Phân tích CRM",
-        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số"
+        "DigitalTransformationRevenue": "Doanh thu chuyển đổi số",
+        "AccountingDocument": "Hồ sơ kế toán"
       },
       "areaHint": "Chọn phân hệ bên trái giống menu sidebar, rồi tick từng thao tác hoặc chọn cả nhóm / cả phân hệ.",
       "areasLabel": "Phân hệ",
@@ -3185,9 +3187,6 @@
     "notEnteredPlaceholder": "Chưa nhập",
     "clearField": "Đặt ô “{label}” về chưa nhập",
     "clearCard": "Đặt thẻ “{title}” về chưa nhập",
-    "applyPrevValue": "Điền số tháng trước ({value}) cho “{label}”",
-    "prevMonthHint": "Tháng trước: {value}",
-    "prevMonthEmpty": "Tháng trước: chưa nhập",
     "discardTitle": "Có Thay Đổi Chưa Được Lưu",
     "discardDescription": "Bạn đang có số liệu chưa lưu. Nếu chuyển đi ngay bây giờ, các thay đổi vừa nhập sẽ bị mất.",
     "discardConfirm": "Bỏ thay đổi",
@@ -3199,12 +3198,6 @@
       "partial": "Đang nhập dở",
       "empty": "Chưa nhập"
     },
-    "audit": {
-      "created": "Tạo {time}",
-      "updated": "Cập nhật {time}",
-      "updatedBy": "bởi {name}"
-    },
-    "keyboardHint": "Enter: ô tiếp theo · Ctrl+S: lưu · Esc: thoát ô",
     "tabs": {
       "finance": "Tài chính",
       "accounting": "Kế toán",
@@ -3216,7 +3209,6 @@
     "finance": {
       "revenueCard": "Doanh Thu Theo Nguồn",
       "cogsCard": "Giá Vốn Theo Nguồn",
-      "taxNotesCard": "Thuế TNDN & Ghi Chú",
       "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
       "fields": {
         "revProject": "Doanh thu dự án",
@@ -3227,22 +3219,17 @@
         "cogsSaas": "Giá vốn SaaS",
         "cogsService": "Giá vốn dịch vụ",
         "cogsOther": "Giá vốn khác",
-        "taxAmount": "Thuế TNDN thực nộp",
-        "notes": "Ghi chú"
+        "taxAmount": "Thuế TNDN thực nộp"
       },
-      "placeholders": {
-        "notes": "Ghi rõ nội dung nguồn khác hoặc khoản điều chỉnh..."
-      },
-      "notesRequiredWarning": "Bắt buộc nhập ghi chú khi doanh thu hoặc giá vốn nguồn “Khác” lớn hơn 0.",
       "kpi": {
         "companyRevenueTotal": "Tổng doanh thu (toàn công ty)",
-        "companyCostTotal": "Tổng chi phí (toàn công ty)",
         "totalRevenue": "Cộng doanh thu theo nguồn",
         "totalCogs": "Cộng giá vốn theo nguồn",
         "grossProfit": "Lợi nhuận gộp",
         "grossMargin": "Biên gộp",
         "afterTaxRef": "Sau thuế (tham khảo)"
       },
+      "taxCard": "Thuế TNDN",
       "cardTotal": "Tổng {value}"
     },
     "accounting": {
@@ -3262,15 +3249,11 @@
         "longTermLiabilities": "Nợ dài hạn",
         "equity": "Vốn chủ sở hữu",
         "closingStatus": "Trạng thái chốt kỳ",
-        "balanceNotes": "Ghi chú cân đối",
         "bankBalance": "Tiền gửi ngân hàng",
         "cashOnHand": "Tiền mặt tại quỹ",
-        "operatingReserveMonths": "Số tháng dự phòng",
-        "fundNotes": "Ghi chú quỹ tiền"
+        "operatingReserveMonths": "Số tháng dự phòng"
       },
       "placeholders": {
-        "balanceNotes": "Ghi chú chênh lệch hoặc bút toán điều chỉnh kỳ...",
-        "fundNotes": "Ghi chú hạn mức tín dụng, tiền gửi kỳ hạn...",
         "reserveMonths": "VD: 4,5"
       },
       "unitMonths": "tháng",
@@ -3371,18 +3354,13 @@
       "emptyDescription": "Ghi nhận lịch thu theo hợp đồng để tổng hợp dòng tiền và công nợ."
     },
     "hr": {
-      "metricsCard": "Chỉ Số Nhân Sự",
-      "hiringCard": "Kế Hoạch Tuyển Dụng",
-      "flowCard": "Tuyển Mới & Nghỉ Việc Trong Tháng",
+      "flowCard": "Quân Số & Biến Động Trong Tháng",
       "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
       "levelCard": "Cơ Cấu Cấp Bậc (Cuối Tháng)",
       "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
-        "trainingHours": "Tổng giờ đào tạo",
-        "mandatoryTrainingPercent": "Đào tạo bắt buộc",
-        "enps": "Điểm eNPS",
         "headcount": "Quân số tham chiếu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
@@ -3393,36 +3371,18 @@
         "levelExecutive": "Ban điều hành (BĐH)",
         "levelManager": "Quản lý",
         "levelStaff": "Nhân viên",
-        "plannedHires": "Số lượng dự kiến tuyển",
-        "hiringNotes": "Ghi chú kế hoạch tuyển",
         "baseSalary": "Lương cơ bản",
         "bonusAllowance": "Thưởng & phụ cấp",
         "insuranceWelfare": "BHXH & phúc lợi",
-        "trainingRecruiting": "Đào tạo & tuyển dụng",
-        "costNotes": "Ghi chú chi phí nhân sự"
-      },
-      "placeholders": {
-        "trainingHours": "VD: 320",
-        "mandatoryTrainingPercent": "0 – 100",
-        "enps": "-100 đến 100",
-        "headcount": "VD: 92",
-        "plannedHires": "VD: 6",
-        "hiringNotes": "Vị trí trọng tâm cần tuyển trong tháng...",
-        "costNotes": "Khoản thưởng dự án hoặc biến động lương..."
+        "trainingRecruiting": "Đào tạo & tuyển dụng"
       },
       "units": {
-        "hours": "giờ",
-        "percent": "%",
-        "points": "điểm",
         "people": "người"
       },
       "kpi": {
         "totalCost": "Tổng chi phí nhân sự",
-        "costPerHead": "Chi phí bình quân / người",
-        "plannedHires": "Kế hoạch tuyển",
-        "enps": "Chỉ số eNPS"
-      },
-      "noHeadcountHint": "Nhập quân số để tự tính bình quân/người"
+        "costPerHead": "Chi phí bình quân / người"
+      }
     },
     "saas": {
       "subscriptionsCard": "Danh Sách Thuê Bao SaaS",
@@ -3452,14 +3412,12 @@
         "infrastructure": "Hạ tầng & Cloud",
         "support": "Hỗ trợ khách hàng",
         "rnd": "Nghiên cứu & phát triển (R&D)",
-        "other": "Chi phí khác",
-        "costNotes": "Ghi chú chi phí sản phẩm"
+        "other": "Chi phí khác"
       },
       "placeholders": {
         "product": "Chọn hoặc nhập tên sản phẩm...",
         "customerName": "VD: Công ty CP Minh Phát",
-        "notes": "Ghi chú hợp đồng thuê bao...",
-        "costNotes": "Ghi rõ khoản chi phí khác (nếu có)..."
+        "notes": "Ghi chú hợp đồng thuê bao..."
       },
       "kpi": {
         "activeMrr": "Tổng MRR hoạt động",
@@ -3468,7 +3426,6 @@
         "canceledCount": "Đã huỷ",
         "totalMonthlyCost": "Tổng chi phí tháng"
       },
-      "otherNotesWarning": "Nên ghi chú chi tiết khi mục “Chi phí khác” lớn hơn 0.",
       "deleteTitle": "Xoá thuê bao “{customer}”?",
       "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách SaaS. Thao tác không thể hoàn tác.",
       "createdSuccess": "Đã thêm thuê bao SaaS.",
@@ -3483,7 +3440,6 @@
     "monthShort": "Tháng {month}",
     "totalMismatch": {
       "revenue": "Tổng doanh thu T{month} là {total}, các khoản thành phần cộng lại {parts}, chênh {diff}.",
-      "cost": "Tổng chi phí T{month} là {total}, các khoản thành phần cộng lại {parts}, chênh {diff}.",
       "financeHint": "Số tổng nhập ở Danh mục & từ điển → Chi phí doanh nghiệp. Chỉ nhắc, vẫn lưu được."
     }
   },
@@ -3594,18 +3550,18 @@
           "rows": [
             [
               "Tổng Quan P&L – Doanh thu",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí → hàng Tổng doanh thu",
+              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu → hàng Tổng doanh thu",
               "Nhập thẳng số tổng toàn công ty; KHÔNG cộng từ các khoản ở tab Tài chính"
             ],
             [
               "Tổng Quan P&L – Chi phí, Lợi nhuận trước thuế",
-              "Cùng lưới → hàng Tổng chi phí",
-              "Lợi nhuận trước thuế = Tổng doanh thu − Tổng chi phí"
+              "Không nhập tổng: Giá vốn ở Nhập số liệu → Tài chính + lưới Chi phí năm ở Chi phí doanh nghiệp (BE tự cộng)",
+              "Chi phí = Giá vốn + Chi phí doanh nghiệp (BE tự cộng từng tháng); Lợi nhuận trước thuế = Tổng doanh thu − Chi phí"
             ],
             [
               "Tổng Quan P&L – Lợi nhuận gộp",
-              "Tổng doanh thu (lưới tổng) − Giá vốn ở Nhập số liệu → Tài chính (Giá vốn dự án, SaaS, dịch vụ, khác)",
-              "Số tổng không tách được giá vốn nên phần gộp lấy giá vốn ở tab Tài chính; chưa nhập giá vốn thì hiện “—”"
+              "Tổng doanh thu (thẻ Tổng Doanh Thu) − Giá vốn ở Nhập số liệu → Tài chính (Giá vốn dự án, SaaS, dịch vụ, khác)",
+              "Chưa nhập giá vốn thì hiện “—”"
             ],
             [
               "Tổng Quan P&L – Thuế",
@@ -3624,13 +3580,13 @@
             ],
             [
               "Doanh Thu Và Chi Phí (nhóm Kế Toán)",
-              "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí",
-              "Số tổng phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó"
+              "Doanh thu: thẻ Tổng Doanh Thu. Chi phí: Giá vốn (Nhập số liệu → Tài chính) + Chi phí doanh nghiệp của tháng",
+              "Số phát sinh từng tháng, không cộng dồn. Lọc Năm hiện 12 tháng, lọc Tháng hiện đúng tháng đó. Chi phí do BE tự cộng từng tháng"
             ],
             [
-              "Hồ Sơ Kế Toán – Báo cáo tài chính Quý 4",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
-              "Các hồ sơ còn lại (BCTC Q3, BHXH, thuế): Số mẫu – chưa có nơi nhập"
+              "Hồ Sơ Kế Toán",
+              "Cấu Hình Hệ Thống → Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ (chọn Danh mục, Tên hồ sơ, Năm hiển thị, Nhãn kỳ, Ngày tài liệu, Trạng thái, file PDF). VD: Danh mục Báo cáo tài chính (BCTC), Tên “Báo cáo tài chính Quý 4/2026”, Năm 2026, Nhãn kỳ Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "Hiện theo Năm đang lọc ở Điều Hành, gom theo danh mục; danh mục chưa có hồ sơ trong năm thì không hiện. Thêm loại hồ sơ mới ở tab Danh mục, không cần sửa code"
             ]
           ]
         }
@@ -3859,17 +3815,18 @@
               "1 → Điều Hành → Tổng Quan P&L (Lợi nhuận gộp); Giá vốn dự án còn hiện ở 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận"
             ],
             [
-              "Danh mục & từ điển → Chi phí doanh nghiệp → lưới Tổng Doanh Thu – Tổng Chi Phí (2 hàng × 12 tháng)",
-              "1 → Điều Hành → Doanh Thu Và Chi Phí; Tổng Quan P&L (Doanh thu, Chi phí, Lợi nhuận trước / sau thuế)"
+              "Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (1 hàng × 12 tháng)",
+              "1 → Điều Hành → Doanh Thu Và Chi Phí (cột Doanh thu); Tổng Quan P&L (Doanh thu)"
             ],
             [
               "Nhập số liệu → Tài chính → Thuế TNDN thực nộp",
               "1 → Điều Hành → Tổng Quan P&L (lát Thuế)"
             ],
             [
-              "Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Trạng thái chốt kỳ",
-              "1 → Điều Hành → Hồ Sơ Kế Toán → Báo cáo tài chính Quý 4"
+              "Nhập số liệu → Hồ sơ kế toán → Thêm hồ sơ / Danh mục",
+              "1 → Điều Hành → Hồ Sơ Kế Toán"
             ],
+            ["Nhập số liệu → Kế toán → Bảng Cân Đối Kế Toán, Quỹ Tiền", "Chưa hiện ở màn BOD nào"],
             [
               "Nhập số liệu → Kế toán → Quỹ tiền; tab Dự chi; tab Thu tiền",
               "Chưa hiện ở màn BOD nào"
@@ -3885,10 +3842,6 @@
             [
               "Nhập số liệu → Nhân sự → Chi Phí Nhân Sự Theo Tháng",
               "1 → Nhân Sự → Tổng Quan Nhân Sự (Chi phí nhân sự bình quân)"
-            ],
-            [
-              "Nhập số liệu → Nhân sự → Giờ đào tạo, Đào tạo bắt buộc, eNPS, Kế hoạch tuyển",
-              "Chưa hiện ở màn BOD nào"
             ],
             [
               "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
@@ -3913,7 +3866,7 @@
             ],
             [
               "Chi phí doanh nghiệp (lưới chi phí theo nhóm)",
-              "1 → Điều Hành → Cơ Cấu Chi Phí; dùng để so lệch với Tổng chi phí, không cộng vào P&L"
+              "1 → Điều Hành → Cơ Cấu Chi Phí; cộng với Giá vốn thành Chi phí ở Tổng Quan P&L và biểu đồ Doanh Thu Và Chi Phí"
             ],
             ["Tổ chức & Org Chart → Số nhân sự", "1 → Nhân Sự → Cơ Cấu Phòng Ban, Sơ Đồ Tổ Chức"],
             ["Lead → Trạng thái", "6 → Tổng Quan → Cơ Cấu Lead"],
@@ -3941,31 +3894,36 @@
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu và Chi phí của P&L lấy số tổng ở lưới Tổng Doanh Thu – Tổng Chi Phí.",
-          "Nếu Nguồn khác lớn hơn 0 thì bắt buộc ghi rõ nội dung khoản đó vào ô Ghi chú."
+          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu của P&L lấy Tổng doanh thu ở thẻ Tổng Doanh Thu; Chi phí = Giá vốn + Chi phí doanh nghiệp."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
-        "title": "Ví Dụ: Tổng Doanh Thu – Tổng Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
-        "intro": "Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu – Tổng Chi Phí (nằm trên lưới chi phí theo nhóm). Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
+        "title": "Ví Dụ: Tổng Doanh Thu và Chi Phí (Biểu Đồ Doanh Thu Và Chi Phí, Tổng Quan P&L)",
+        "intro": "Doanh thu nhập ở Cấu Hình Hệ Thống → Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu (nằm trên lưới chi phí theo nhóm). Chi phí không nhập tổng: BE tự cộng Giá vốn (Nhập số liệu → Tài chính) với Chi phí doanh nghiệp của tháng. Hiện ở Phân hệ 1 → Điều Hành → Doanh Thu Và Chi Phí và Tổng Quan P&L.",
         "steps": [
-          "Chọn năm ở ô Năm của trang (dùng chung cho lưới tổng và lưới chi phí).",
-          "Gõ số TỔNG toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu và Tổng chi phí, không cộng dồn.",
-          "Bấm “Lưu tổng” ngay trong thẻ (nút Lưu đầu trang là của lưới chi phí theo nhóm)."
+          "Chọn năm ở ô Năm của trang (dùng chung cho thẻ Tổng Doanh Thu và lưới chi phí).",
+          "Gõ số TỔNG doanh thu toàn công ty (mọi mảng) phát sinh trong tháng vào hàng Tổng doanh thu, không cộng dồn, rồi bấm “Lưu tổng” ngay trong thẻ.",
+          "Nhập chi phí từng nhóm ở lưới Chi phí năm bên dưới (nút Lưu đầu trang) và Giá vốn ở Nhập số liệu → Tài chính."
         ],
         "table": {
-          "columns": ["Tháng", "Tổng doanh thu", "Tổng chi phí"],
+          "columns": [
+            "Tháng",
+            "Tổng doanh thu",
+            "Giá vốn (tab Tài chính)",
+            "Chi phí doanh nghiệp (lưới Chi phí năm)",
+            "Chi phí (BE tự cộng)"
+          ],
           "rows": [
-            ["Tháng 10/2026", "5.000.000.000", "3.200.000.000"],
-            ["Tháng 11/2026", "4.500.000.000", "3.000.000.000"],
-            ["Tháng 12/2026", "6.000.000.000", "4.100.000.000"]
+            ["Tháng 10/2026", "5.000.000.000", "1.200.000.000", "2.000.000.000", "3.200.000.000"],
+            ["Tháng 11/2026", "4.500.000.000", "1.100.000.000", "1.900.000.000", "3.000.000.000"],
+            ["Tháng 12/2026", "6.000.000.000", "1.600.000.000", "2.500.000.000", "4.100.000.000"]
           ]
         },
         "notes": [
-          "Tổng Quan P&L lọc Tháng 10/2026: Doanh thu 5 tỷ, Chi phí 3,2 tỷ, Lợi nhuận trước thuế 1,8 tỷ. Lợi nhuận gộp = 5 tỷ − giá vốn nhập ở tab Tài chính tháng 10 (số tổng không tách được giá vốn).",
-          "Số tổng KHÔNG tự cộng từ tab Tài chính và Chi phí doanh nghiệp. Khi lệch, lưới tổng và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
-          "Lưu tab Tài chính không làm mất số tổng; lưu lưới tổng không làm mất số ở tab Tài chính."
+          "Tổng Quan P&L lọc Tháng 10/2026: Doanh thu 5 tỷ, Chi phí 3,2 tỷ (1,2 + 2,0), Lợi nhuận trước thuế 1,8 tỷ. Lợi nhuận gộp = 5 tỷ − giá vốn 1,2 tỷ = 3,8 tỷ.",
+          "Tổng doanh thu KHÔNG tự cộng từ tab Tài chính. Khi lệch, thẻ Tổng Doanh Thu và tab Tài chính hiện dòng nhắc, ví dụ: “Tổng doanh thu T10 là 5 tỷ, các khoản thành phần cộng lại 4 tỷ, chênh 1 tỷ”. Dòng nhắc không chặn lưu.",
+          "Lưu tab Tài chính không làm mất Tổng doanh thu; lưu thẻ Tổng Doanh Thu không làm mất số ở tab Tài chính."
         ]
       },
       {
@@ -4035,19 +3993,15 @@
             ["Ngày báo cáo không được ở tương lai", "Chọn ngày hôm nay hoặc một ngày đã qua."],
             [
               "Biểu đồ Doanh Thu Và Chi Phí trống hoặc thiếu tháng",
-              "Vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập lưới Tổng Doanh Thu – Tổng Chi Phí rồi bấm “Lưu tổng”."
+              "Doanh thu: vào Danh mục & từ điển → Chi phí doanh nghiệp, chọn đúng năm, nhập thẻ Tổng Doanh Thu rồi bấm “Lưu tổng”. Chi phí: nhập Giá vốn ở Nhập số liệu → Tài chính và lưới Chi phí năm."
             ],
             [
-              "Doanh thu / chi phí ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
-              "Đúng thiết kế: P&L lấy số tổng nhập tay ở lưới Tổng Doanh Thu – Tổng Chi Phí; chỉ Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
+              "Doanh thu ở Tổng Quan P&L khác số ở tab Tài chính hoặc Quản lý dự án",
+              "Đúng thiết kế: Doanh thu P&L lấy Tổng doanh thu nhập tay ở thẻ Tổng Doanh Thu; Chi phí = Giá vốn + Chi phí doanh nghiệp; Lợi nhuận gộp dùng giá vốn ở tab Tài chính."
             ],
             [
-              "Dòng nhắc “Tổng … là X, các khoản thành phần cộng lại Y, chênh Z”",
-              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Nguồn khác (tab Tài chính); thành phần chi phí = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng. Nếu lệch không đúng thực tế thì sửa lại lưới tổng hoặc tab Tài chính."
-            ],
-            [
-              "Bắt buộc nhập ghi chú khi nguồn Khác lớn hơn 0",
-              "Ghi rõ khoản doanh thu hoặc giá vốn khác vào ô Ghi chú."
+              "Dòng nhắc “Tổng doanh thu … là X, các khoản thành phần cộng lại Y, chênh Z”",
+              "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Nguồn khác (tab Tài chính). Nếu lệch không đúng thực tế thì sửa lại thẻ Tổng Doanh Thu hoặc tab Tài chính."
             ]
           ]
         }
@@ -4055,18 +4009,97 @@
     ]
   },
   "revenueCostTotals": {
-    "title": "Tổng Doanh Thu – Tổng Chi Phí Năm {year}",
+    "title": "Tổng Doanh Thu Năm {year}",
     "itemColumn": "Khoản mục",
     "monthHeader": "Tháng {month}",
     "total": "Tổng năm",
     "rows": {
-      "revenueTotal": "Tổng doanh thu",
-      "costTotal": "Tổng chi phí"
+      "revenueTotal": "Tổng doanh thu"
     },
     "save": "Lưu tổng ({count} tháng)",
     "saveIdle": "Lưu tổng",
     "discard": "Huỷ thay đổi",
-    "saved": "Đã lưu tổng doanh thu – chi phí năm {year}.",
-    "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần chi phí = giá vốn ở Nhập số liệu → Tài chính + Chi phí doanh nghiệp của tháng."
+    "saved": "Đã lưu tổng doanh thu năm {year}.",
+    "mismatchHint": "Chỉ nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Khác ở Nhập số liệu → Tài chính."
+  },
+  "accountingDocuments": {
+    "tabs": {
+      "documents": "Hồ sơ",
+      "categories": "Danh mục"
+    },
+    "createButton": "Thêm hồ sơ",
+    "createTitle": "Thêm hồ sơ kế toán",
+    "editTitle": "Sửa hồ sơ kế toán",
+    "createdSuccess": "Đã thêm hồ sơ kế toán.",
+    "updatedSuccess": "Đã cập nhật hồ sơ kế toán.",
+    "deletedSuccess": "Đã xoá hồ sơ kế toán.",
+    "deleteTitle": "Xoá hồ sơ “{title}”?",
+    "deleteDescription": "Hồ sơ sẽ biến mất khỏi trang này và khối Hồ Sơ Kế Toán ở Điều Hành.",
+    "searchPlaceholder": "Tìm theo tên hồ sơ, nhãn kỳ hoặc tên file...",
+    "yearOption": "Năm {year}",
+    "viewPdf": "Xem PDF",
+    "pickFile": "Chọn file PDF",
+    "replaceFile": "Thay file PDF",
+    "removeFile": "Bỏ file đã chọn",
+    "currentFile": "File hiện tại: {name} ({size})",
+    "status": {
+      "RECONCILING": "Đang đối soát",
+      "CLOSED": "Đã chốt sổ"
+    },
+    "filters": {
+      "year": "Năm",
+      "category": "Danh mục",
+      "allCategories": "Tất cả danh mục",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "fields": {
+      "category": "Danh mục",
+      "title": "Tên hồ sơ",
+      "year": "Năm hiển thị",
+      "periodLabel": "Nhãn kỳ",
+      "documentDate": "Ngày tài liệu",
+      "status": "Trạng thái",
+      "file": "File PDF"
+    },
+    "placeholders": {
+      "category": "Chọn danh mục",
+      "title": "VD: Báo cáo tài chính Quý 4/2026",
+      "periodLabel": "VD: Q4/2026, T11/2026"
+    },
+    "hints": {
+      "documentDate": "Bỏ trống thì lấy ngày hôm nay.",
+      "file": "Chỉ nhận PDF, tối đa 20 MB."
+    },
+    "categories": {
+      "createButton": "Thêm danh mục",
+      "createTitle": "Thêm danh mục hồ sơ",
+      "editTitle": "Sửa danh mục hồ sơ",
+      "createdSuccess": "Đã thêm danh mục.",
+      "updatedSuccess": "Đã cập nhật danh mục.",
+      "deletedSuccess": "Đã xoá danh mục.",
+      "deleteTitle": "Xoá danh mục “{name}”?",
+      "deleteDescription": "Hồ sơ đã gắn danh mục này vẫn giữ nguyên và vẫn hiện tên danh mục cũ.",
+      "active": "Đang dùng",
+      "inactive": "Tạm ẩn",
+      "sortLabel": "Thứ tự {value}",
+      "fields": {
+        "code": "Mã",
+        "name": "Tên danh mục",
+        "sortOrder": "Thứ tự hiển thị",
+        "isActive": "Đang dùng"
+      },
+      "placeholders": {
+        "name": "VD: Báo cáo kiểm toán"
+      },
+      "hints": {
+        "sortOrder": "Số nhỏ đứng trước ở Điều Hành.",
+        "isActive": "Tắt thì không chọn được khi thêm hồ sơ mới; hồ sơ cũ vẫn hiện."
+      }
+    },
+    "preview": {
+      "openTab": "Mở tab mới",
+      "download": "Tải về"
+    }
   }
 }

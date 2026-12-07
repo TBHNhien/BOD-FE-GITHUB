@@ -16,8 +16,9 @@ const REVENUE_COLOR = "var(--chart-1)";
 const COST_COLOR = "var(--chart-2)";
 
 /**
- * Kế toán — "Doanh thu và Chi phí": TỔNG toàn công ty nhập tay theo tháng (Danh mục & từ điển → Chi phí doanh nghiệp
- * → lưới Tổng doanh thu – Tổng chi phí), số phát sinh từng tháng. Theo bộ lọc kỳ: Năm → 12 tháng, Tháng → đúng tháng đó.
+ * Kế toán — "Doanh thu và Chi phí", số phát sinh từng tháng. Theo bộ lọc kỳ: Năm → 12 tháng, Tháng → đúng tháng đó.
+ * Doanh thu = Tổng doanh thu nhập tay (Danh mục & từ điển → Chi phí doanh nghiệp → thẻ Tổng Doanh Thu);
+ * Chi phí = `costTotal` do BE tự tính từng tháng (giá vốn + Chi phí doanh nghiệp), không nhập tay.
  */
 export const AccountingRevenueCostCard = ({
   filterParams,

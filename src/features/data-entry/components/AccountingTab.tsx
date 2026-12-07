@@ -20,8 +20,6 @@ import {
   KpiTile,
   SectionCard,
   SelectField,
-  StatusBadge,
-  TextareaField,
   useConfirm,
 } from "@/shared/components";
 import { useFormAction } from "@/shared/hooks/use-form-action";
@@ -37,7 +35,7 @@ import {
   type AccountingFormValues,
 } from "../schemas/data-entry.schema";
 import { saveAccountingMonth } from "../services/data-entry.service";
-import type { ActiveTabController, ClosingStatus } from "../types/data-entry.type";
+import type { ActiveTabController } from "../types/data-entry.type";
 import { buildAccountingAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
@@ -57,11 +55,13 @@ interface AccountingTabProps {
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
 
-const CLOSING_TONE: Record<ClosingStatus, "neutral" | "warning" | "success"> = {
-  OPEN: "neutral",
-  CLOSING: "warning",
-  CLOSED: "success",
-};
+const BALANCE_KEYS = [
+  "currentAssets",
+  "nonCurrentAssets",
+  "currentLiabilities",
+  "longTermLiabilities",
+  "equity",
+] as const;
 
 const formatCurrencyOrDash = (value: number | null): string =>
   value === null ? "—" : formatVndCurrency(value);
@@ -166,11 +166,9 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
           currentLiabilities: nullableNumberToCanonical(prev.balanceSheet.currentLiabilities),
           longTermLiabilities: nullableNumberToCanonical(prev.balanceSheet.longTermLiabilities),
           equity: nullableNumberToCanonical(prev.balanceSheet.equity),
-          balanceNotes: prev.balanceSheet.notes ?? "",
           bankBalance: nullableNumberToCanonical(prev.cashFund.bankBalance),
           cashOnHand: nullableNumberToCanonical(prev.cashFund.cashOnHand),
           operatingReserveMonths: nullableNumberToCanonical(prev.cashFund.operatingReserveMonths),
-          fundNotes: prev.cashFund.notes ?? "",
         }
       : null;
 
@@ -228,8 +226,6 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
       form.setValue(key, "", { shouldDirty: true });
     }
   };
-
-  const activeClosing = (watched.closingStatus ?? "OPEN") as ClosingStatus;
 
   return (
     <FormProvider {...form}>
@@ -300,9 +296,6 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
             title={t("accounting.balanceSheetCard")}
             headerRight={
               <div className="flex items-center gap-2">
-                <StatusBadge tone={CLOSING_TONE[activeClosing]}>
-                  {t(`accounting.closingStatus.${activeClosing}`)}
-                </StatusBadge>
                 <span className="text-muted-foreground hidden text-xs tabular-nums sm:inline">
                   {t("accounting.asOfDate", { date: formatDisplayDate(record.asOfDate) })}
                 </span>
@@ -316,7 +309,6 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                         "currentLiabilities",
                         "longTermLiabilities",
                         "equity",
-                        "balanceNotes",
                       ])
                     }
                   />
@@ -324,33 +316,15 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
               </div>
             }
           >
-            <div className="@container space-y-4">
+            <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<AccountingFormValues>
-                  name="currentAssets"
-                  label={t("accounting.fields.currentAssets")}
-                  previousValue={prev?.balanceSheet.currentAssets ?? null}
-                />
-                <DataEntryNumericField<AccountingFormValues>
-                  name="nonCurrentAssets"
-                  label={t("accounting.fields.nonCurrentAssets")}
-                  previousValue={prev?.balanceSheet.nonCurrentAssets ?? null}
-                />
-                <DataEntryNumericField<AccountingFormValues>
-                  name="currentLiabilities"
-                  label={t("accounting.fields.currentLiabilities")}
-                  previousValue={prev?.balanceSheet.currentLiabilities ?? null}
-                />
-                <DataEntryNumericField<AccountingFormValues>
-                  name="longTermLiabilities"
-                  label={t("accounting.fields.longTermLiabilities")}
-                  previousValue={prev?.balanceSheet.longTermLiabilities ?? null}
-                />
-                <DataEntryNumericField<AccountingFormValues>
-                  name="equity"
-                  label={t("accounting.fields.equity")}
-                  previousValue={prev?.balanceSheet.equity ?? null}
-                />
+                {BALANCE_KEYS.map((key) => (
+                  <DataEntryNumericField<AccountingFormValues>
+                    key={key}
+                    name={key}
+                    label={t(`accounting.fields.${key}`)}
+                  />
+                ))}
                 <SelectField<AccountingFormValues>
                   name="closingStatus"
                   label={t("accounting.fields.closingStatus")}
@@ -360,12 +334,6 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                   }))}
                 />
               </div>
-              <TextareaField<AccountingFormValues>
-                name="balanceNotes"
-                label={t("accounting.fields.balanceNotes")}
-                rows={2}
-                placeholder={t("accounting.placeholders.balanceNotes")}
-              />
             </div>
           </SectionCard>
 
@@ -377,28 +345,21 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                 <ClearCardButton
                   title={t("accounting.cashFundCard")}
                   onClear={() =>
-                    clearFields([
-                      "bankBalance",
-                      "cashOnHand",
-                      "operatingReserveMonths",
-                      "fundNotes",
-                    ])
+                    clearFields(["bankBalance", "cashOnHand", "operatingReserveMonths"])
                   }
                 />
               )
             }
           >
-            <div className="@container space-y-4">
+            <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
                 <DataEntryNumericField<AccountingFormValues>
                   name="bankBalance"
                   label={t("accounting.fields.bankBalance")}
-                  previousValue={prev?.cashFund.bankBalance ?? null}
                 />
                 <DataEntryNumericField<AccountingFormValues>
                   name="cashOnHand"
                   label={t("accounting.fields.cashOnHand")}
-                  previousValue={prev?.cashFund.cashOnHand ?? null}
                 />
                 <DataEntryNumericField<AccountingFormValues>
                   name="operatingReserveMonths"
@@ -408,21 +369,13 @@ export const AccountingTab = ({ month, canWrite, onRegisterController }: Account
                   maxFractionDigits={1}
                   maxIntegerDigits={3}
                   placeholder={t("accounting.placeholders.reserveMonths")}
-                  previousValue={prev?.cashFund.operatingReserveMonths ?? null}
                 />
               </div>
-              <TextareaField<AccountingFormValues>
-                name="fundNotes"
-                label={t("accounting.fields.fundNotes")}
-                rows={2}
-                placeholder={t("accounting.placeholders.fundNotes")}
-              />
             </div>
           </SectionCard>
         </div>
 
         <AuditStampBar
-          audit={record}
           canWrite={canWrite}
           onAutofill={() => {
             form.reset(buildAccountingAutofill(), { keepDefaultValues: true });

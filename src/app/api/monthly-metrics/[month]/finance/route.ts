@@ -32,7 +32,6 @@ const buildResponse = (
         revenue: structuredClone(prev.revenue),
         costOfGoods: structuredClone(prev.costOfGoods),
         taxAmount: prev.taxAmount,
-        notes: prev.notes,
       }
     : null,
 });
@@ -75,17 +74,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     other: normalizeNullableNonNegative(cogs.other, "cogsOther", errors),
   };
   const taxAmount = normalizeNullableNonNegative(body.taxAmount, "taxAmount", errors);
-  const notes = typeof body.notes === "string" && body.notes.trim() ? body.notes.trim() : null;
-
-  if (((revenue.other ?? 0) > 0 || (costOfGoods.other ?? 0) > 0) && !notes) {
-    errors.push({
-      field: "notes",
-      message: "Bắt buộc nhập ghi chú khi nguồn “Khác” lớn hơn 0.",
-    });
-  }
-  if (notes && notes.length > 2000) {
-    errors.push({ field: "notes", message: "Ghi chú tối đa 2.000 ký tự." });
-  }
 
   if (errors.length > 0) return validationErrorResponse(errors);
 
@@ -93,12 +81,12 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   if (access.kind === "error") return access.response;
 
   // Số tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp): tab này giữ nguyên số đang lưu, không nhận từ client.
-  const totals = access.state.financeByMonth[month]?.totals ?? { revenue: null, cost: null };
+  const totals = access.state.financeByMonth[month]?.totals ?? { revenue: null };
 
   const failure = await saveSections(
     request,
     month,
-    financeSections({ revenue, costOfGoods, taxAmount, notes, totals }),
+    financeSections({ revenue, costOfGoods, taxAmount, totals }),
   );
   if (failure) return failure;
 

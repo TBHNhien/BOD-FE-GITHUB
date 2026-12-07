@@ -135,7 +135,8 @@
     "leads": "Lead",
     "opportunities": "Opty",
     "workflows": "Request workflows",
-    "userGuide": "User guide"
+    "userGuide": "User guide",
+    "accountingDocuments": "Accounting documents"
   },
   "settings": {
     "title": "System Settings",
@@ -1960,7 +1961,8 @@
         "CrmOpportunity": "CRM opportunities",
         "CrmCustomer": "CRM customers",
         "CrmAnalytics": "CRM analytics",
-        "DigitalTransformationRevenue": "Digital transformation revenue"
+        "DigitalTransformationRevenue": "Digital transformation revenue",
+        "AccountingDocument": "Accounting documents"
       },
       "areaHint": "Pick a module on the left, matching the sidebar, then tick single actions or a whole group / module.",
       "areasLabel": "Modules",
@@ -3185,9 +3187,6 @@
     "notEnteredPlaceholder": "Not entered",
     "clearField": "Clear “{label}” to not entered",
     "clearCard": "Clear all fields in “{title}”",
-    "applyPrevValue": "Fill previous month value ({value}) for “{label}”",
-    "prevMonthHint": "Prev month: {value}",
-    "prevMonthEmpty": "Prev month: not entered",
     "discardTitle": "Unsaved Changes",
     "discardDescription": "You have unsaved changes. Leaving now will discard the values you entered.",
     "discardConfirm": "Discard changes",
@@ -3199,12 +3198,6 @@
       "partial": "In progress",
       "empty": "Not entered"
     },
-    "audit": {
-      "created": "Created {time}",
-      "updated": "Updated {time}",
-      "updatedBy": "by {name}"
-    },
-    "keyboardHint": "Enter: next field · Ctrl+S: save · Esc: blur",
     "tabs": {
       "finance": "Finance",
       "accounting": "Accounting",
@@ -3216,7 +3209,6 @@
     "finance": {
       "revenueCard": "Revenue By Stream",
       "cogsCard": "Cost Of Goods By Stream",
-      "taxNotesCard": "Corporate Tax & Notes",
       "savedSuccess": "Saved finance data for {month}.",
       "fields": {
         "revProject": "Project revenue",
@@ -3227,22 +3219,17 @@
         "cogsSaas": "SaaS COGS",
         "cogsService": "Service COGS",
         "cogsOther": "Other COGS",
-        "taxAmount": "Actual CIT paid",
-        "notes": "Notes"
+        "taxAmount": "Actual CIT paid"
       },
-      "placeholders": {
-        "notes": "Describe other stream details or revenue adjustments..."
-      },
-      "notesRequiredWarning": "Notes are required when “Other” revenue or COGS is greater than 0.",
       "kpi": {
         "companyRevenueTotal": "Company total revenue",
-        "companyCostTotal": "Company total cost",
         "totalRevenue": "Revenue streams sum",
         "totalCogs": "COGS streams sum",
         "grossProfit": "Gross profit",
         "grossMargin": "Gross margin",
         "afterTaxRef": "After tax (ref)"
       },
+      "taxCard": "Corporate Income Tax",
       "cardTotal": "Total {value}"
     },
     "accounting": {
@@ -3262,15 +3249,11 @@
         "longTermLiabilities": "Long-term liabilities",
         "equity": "Equity",
         "closingStatus": "Closing status",
-        "balanceNotes": "Balance sheet notes",
         "bankBalance": "Bank balance",
         "cashOnHand": "Cash on hand",
-        "operatingReserveMonths": "Operating reserve months",
-        "fundNotes": "Cash fund notes"
+        "operatingReserveMonths": "Operating reserve months"
       },
       "placeholders": {
-        "balanceNotes": "Note any reconciling items or adjustments...",
-        "fundNotes": "Note credit lines, term deposits...",
         "reserveMonths": "e.g. 4.5"
       },
       "unitMonths": "months",
@@ -3371,18 +3354,13 @@
       "emptyDescription": "Track contract billing milestones to compute receivables and cashflow."
     },
     "hr": {
-      "metricsCard": "HR Metrics",
-      "hiringCard": "Hiring Plan",
-      "flowCard": "Hires & Leavers This Month",
+      "flowCard": "Headcount & Movement This Month",
       "tenureCard": "Tenure Structure (Month End)",
       "levelCard": "Level Structure (Month End)",
       "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
-        "trainingHours": "Total training hours",
-        "mandatoryTrainingPercent": "Mandatory training",
-        "enps": "eNPS score",
         "headcount": "Reference headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
@@ -3393,36 +3371,18 @@
         "levelExecutive": "Executive board",
         "levelManager": "Managers",
         "levelStaff": "Staff",
-        "plannedHires": "Planned hires",
-        "hiringNotes": "Hiring plan notes",
         "baseSalary": "Base salary",
         "bonusAllowance": "Bonus & allowance",
         "insuranceWelfare": "Insurance & welfare",
-        "trainingRecruiting": "Training & recruiting",
-        "costNotes": "Personnel cost notes"
-      },
-      "placeholders": {
-        "trainingHours": "e.g. 320",
-        "mandatoryTrainingPercent": "0 – 100",
-        "enps": "-100 to 100",
-        "headcount": "e.g. 92",
-        "plannedHires": "e.g. 6",
-        "hiringNotes": "Priority roles for the month...",
-        "costNotes": "Project bonuses or payroll changes..."
+        "trainingRecruiting": "Training & recruiting"
       },
       "units": {
-        "hours": "hrs",
-        "percent": "%",
-        "points": "pts",
         "people": "people"
       },
       "kpi": {
         "totalCost": "Total personnel cost",
-        "costPerHead": "Avg cost / head",
-        "plannedHires": "Planned hires",
-        "enps": "eNPS score"
-      },
-      "noHeadcountHint": "Enter headcount to compute cost per person"
+        "costPerHead": "Avg cost / head"
+      }
     },
     "saas": {
       "subscriptionsCard": "SaaS Subscriptions",
@@ -3452,14 +3412,12 @@
         "infrastructure": "Infrastructure & Cloud",
         "support": "Customer support",
         "rnd": "R&D",
-        "other": "Other costs",
-        "costNotes": "Product cost notes"
+        "other": "Other costs"
       },
       "placeholders": {
         "product": "Select or type product name...",
         "customerName": "e.g. Minh Phat JSC",
-        "notes": "Subscription notes...",
-        "costNotes": "Describe other operating costs (if any)..."
+        "notes": "Subscription notes..."
       },
       "kpi": {
         "activeMrr": "Active MRR",
@@ -3468,7 +3426,6 @@
         "canceledCount": "Canceled",
         "totalMonthlyCost": "Total monthly cost"
       },
-      "otherNotesWarning": "Notes are recommended when “Other costs” is greater than 0.",
       "deleteTitle": "Delete subscription “{customer}”?",
       "deleteDescription": "This subscription will be permanently removed.",
       "createdSuccess": "Subscription added.",
@@ -3483,7 +3440,6 @@
     "monthShort": "{month, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}",
     "totalMismatch": {
       "revenue": "Total revenue for month {month} is {total}, the parts add up to {parts}, a gap of {diff}.",
-      "cost": "Total cost for month {month} is {total}, the parts add up to {parts}, a gap of {diff}.",
       "financeHint": "Totals are entered in Catalogs → Company expenses. A reminder only; you can still save."
     }
   },
@@ -3594,18 +3550,18 @@
           "rows": [
             [
               "P&L Overview – Revenue",
-              "System Settings → Catalogs → Company expenses → Total Revenue – Total Cost grid → Total revenue row",
+              "System Settings → Catalogs → Company expenses → Total Revenue card → Total revenue row",
               "Enter the company-wide total directly; it is NOT summed from the Finance tab"
             ],
             [
               "P&L Overview – Cost, Profit before tax",
-              "Same grid → Total cost row",
-              "Profit before tax = Total revenue − Total cost"
+              "No total to type: COGS in Data entry → Finance + the Company expenses year grid (the backend adds them)",
+              "Cost = COGS + Company expenses (added up per month by the backend); Profit before tax = Total revenue − Cost"
             ],
             [
               "P&L Overview – Gross profit",
-              "Total revenue (totals grid) − COGS in Data entry → Finance (project, SaaS, service, other COGS)",
-              "Totals cannot split out COGS, so gross profit uses the Finance tab COGS; shows “—” until COGS is entered"
+              "Total revenue (Total Revenue card) − COGS in Data entry → Finance (project, SaaS, service, other COGS)",
+              "Shows “—” until COGS is entered"
             ],
             [
               "P&L Overview – Tax",
@@ -3624,13 +3580,13 @@
             ],
             [
               "Revenue And Cost (Accounting group)",
-              "System Settings → Catalogs → Company expenses → Total Revenue – Total Cost grid",
-              "Monthly totals, not cumulative. Year filter shows 12 months, Month filter shows that month"
+              "Revenue: Total Revenue card. Cost: COGS (Data entry → Finance) + Company expenses of the month",
+              "Monthly figures, not cumulative. Year filter shows 12 months, Month filter shows that month. Cost is added up per month by the backend"
             ],
             [
-              "Accounting Documents – Q4 financial statements",
-              "System Settings → Data entry → Accounting → Balance sheet, Closing status",
-              "Other documents (Q3, social insurance, tax): Sample data – no input yet"
+              "Accounting Documents",
+              "System Settings → Data entry → Accounting documents → Add document (Category, Title, Display year, Period label, Document date, Status, PDF file). E.g. Category Financial statements, Title “Financial statements Q4/2026”, Year 2026, Period Q4/2026, file BCTC_Quy_4_2026.pdf",
+              "Follows the Year filter on the Executive screen, grouped by category; a category with no document that year is hidden. Add new document types in the Categories tab, no code change needed"
             ]
           ]
         }
@@ -3859,16 +3815,20 @@
               "1 → Executive → P&L Overview (Gross profit); Project COGS also shows in 2 → Projects → Revenue – Cost – Profit"
             ],
             [
-              "Catalogs → Company expenses → Total Revenue – Total Cost grid (2 rows × 12 months)",
-              "1 → Executive → Revenue And Cost; P&L Overview (Revenue, Cost, Profit before / after tax)"
+              "Catalogs → Company expenses → Total Revenue card (1 row × 12 months)",
+              "1 → Executive → Revenue And Cost (Revenue column); P&L Overview (Revenue)"
             ],
             [
               "Data entry → Finance → Corporate income tax paid",
               "1 → Executive → P&L Overview (Tax slice)"
             ],
             [
-              "Data entry → Accounting → Balance sheet, Closing status",
-              "1 → Executive → Accounting Documents → Q4 financial statements"
+              "Data entry → Accounting documents → Add document / Categories",
+              "1 → Executive → Accounting Documents"
+            ],
+            [
+              "Data entry → Accounting → Balance sheet, Cash fund",
+              "Not shown on any BOD screen yet"
             ],
             [
               "Data entry → Accounting → Cash funds; Planned expenses tab; Collections tab",
@@ -3882,10 +3842,6 @@
             [
               "Data entry → HR → Monthly personnel cost",
               "1 → HR → HR Overview (Average personnel cost)"
-            ],
-            [
-              "Data entry → HR → Training hours, Mandatory training, eNPS, Hiring plan",
-              "Not shown on any BOD screen yet"
             ],
             [
               "Data entry → SaaS → SaaS subscriptions",
@@ -3910,7 +3866,7 @@
             ],
             [
               "Company expenses (category grid)",
-              "1 → Executive → Cost Structure; used to check against Total cost, not added to P&L"
+              "1 → Executive → Cost Structure; added to COGS to make Cost in P&L Overview and the Revenue And Cost chart"
             ],
             ["Organization & Org Chart → Headcount", "1 → HR → Department Structure, Org Chart"],
             ["Lead → Status", "6 → Overview → Lead Structure"],
@@ -3935,31 +3891,36 @@
           ]
         },
         "notes": [
-          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue and Cost use the totals in the Total Revenue – Total Cost grid.",
-          "If Other is greater than 0, describe it in Notes (required)."
+          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue uses Total revenue in the Total Revenue card; Cost = COGS + Company expenses."
         ]
       },
       {
         "key": "revenueCostTotalsExample",
-        "title": "Example: Total Revenue – Total Cost (Revenue And Cost Chart, P&L Overview)",
-        "intro": "System Settings → Catalogs → Company expenses → Total Revenue – Total Cost card (above the category grid). Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
+        "title": "Example: Total Revenue and Cost (Revenue And Cost Chart, P&L Overview)",
+        "intro": "Enter revenue in System Settings → Catalogs → Company expenses → Total Revenue card (above the category grid). Cost has no total to type: the backend adds COGS (Data entry → Finance) and the month's Company expenses. Shown in Module 1 → Executive → Revenue And Cost and P&L Overview.",
         "steps": [
-          "Pick the year in the page Year box (shared by the totals grid and the expense grid).",
-          "Type the company-wide TOTAL (all lines of business) for each month in Total revenue and Total cost, not cumulative.",
-          "Click “Save totals” inside the card (the page Save button belongs to the category grid)."
+          "Pick the year in the page Year box (shared by the Total Revenue card and the expense grid).",
+          "Type the company-wide TOTAL revenue (all lines of business) for each month in the Total revenue row, not cumulative, then click “Save totals” inside the card.",
+          "Enter category costs in the Company expenses year grid below (page Save button) and COGS in Data entry → Finance."
         ],
         "table": {
-          "columns": ["Month", "Total revenue", "Total cost"],
+          "columns": [
+            "Month",
+            "Total revenue",
+            "COGS (Finance tab)",
+            "Company expenses (year grid)",
+            "Cost (backend adds)"
+          ],
           "rows": [
-            ["10/2026", "5,000,000,000", "3,200,000,000"],
-            ["11/2026", "4,500,000,000", "3,000,000,000"],
-            ["12/2026", "6,000,000,000", "4,100,000,000"]
+            ["10/2026", "5,000,000,000", "1,200,000,000", "2,000,000,000", "3,200,000,000"],
+            ["11/2026", "4,500,000,000", "1,100,000,000", "1,900,000,000", "3,000,000,000"],
+            ["12/2026", "6,000,000,000", "1,600,000,000", "2,500,000,000", "4,100,000,000"]
           ]
         },
         "notes": [
-          "P&L Overview for 10/2026: Revenue 5B, Cost 3.2B, Profit before tax 1.8B. Gross profit = 5B − COGS entered in the Finance tab for October (totals cannot split out COGS).",
-          "Totals are NOT summed from the Finance tab and Company expenses. When they differ, the totals grid and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
-          "Saving the Finance tab keeps the totals; saving the totals grid keeps the Finance tab figures."
+          "P&L Overview for 10/2026: Revenue 5B, Cost 3.2B (1.2 + 2.0), Profit before tax 1.8B. Gross profit = 5B − COGS 1.2B = 3.8B.",
+          "Total revenue is NOT summed from the Finance tab. When they differ, the Total Revenue card and the Finance tab show a reminder, e.g. “Total revenue for month 10 is 5B, the parts add up to 4B, a gap of 1B”. It never blocks saving.",
+          "Saving the Finance tab keeps Total revenue; saving the Total Revenue card keeps the Finance tab figures."
         ]
       },
       {
@@ -4029,19 +3990,15 @@
             ["Report date cannot be in the future", "Pick today or a past date."],
             [
               "Revenue And Cost chart is empty or missing months",
-              "Go to Catalogs → Company expenses, pick the year, fill the Total Revenue – Total Cost grid and click “Save totals”."
+              "Revenue: go to Catalogs → Company expenses, pick the year, fill the Total Revenue card and click “Save totals”. Cost: enter COGS in Data entry → Finance and the Company expenses year grid."
             ],
             [
-              "P&L Overview revenue / cost differ from the Finance tab or Project management",
-              "By design: P&L uses the manual totals in the Total Revenue – Total Cost grid; only Gross profit uses Finance tab COGS."
+              "P&L Overview revenue differs from the Finance tab or Project management",
+              "By design: P&L revenue uses the manual Total revenue in the Total Revenue card; Cost = COGS + Company expenses; Gross profit uses Finance tab COGS."
             ],
             [
-              "Reminder “Total … is X, the parts add up to Y, a gap of Z”",
-              "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other (Finance tab); cost parts = 4 COGS lines + Company expenses of the month. If the gap is wrong, fix the totals grid or the Finance tab."
-            ],
-            [
-              "Notes required when Other is greater than 0",
-              "Describe the other revenue or COGS item in Notes."
+              "Reminder “Total revenue … is X, the parts add up to Y, a gap of Z”",
+              "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other (Finance tab). If the gap is wrong, fix the Total Revenue card or the Finance tab."
             ]
           ]
         }
@@ -4049,18 +4006,97 @@
     ]
   },
   "revenueCostTotals": {
-    "title": "Total Revenue – Total Cost {year}",
+    "title": "Total Revenue {year}",
     "itemColumn": "Item",
     "monthHeader": "Month {month}",
     "total": "Year total",
     "rows": {
-      "revenueTotal": "Total revenue",
-      "costTotal": "Total cost"
+      "revenueTotal": "Total revenue"
     },
     "save": "Save totals ({count} months)",
     "saveIdle": "Save totals",
     "discard": "Discard changes",
-    "saved": "Saved total revenue – cost for {year}.",
-    "mismatchHint": "A reminder only; you can still save. Cost parts = COGS in Data entry → Finance + Company expenses of the month."
+    "saved": "Saved total revenue for {year}.",
+    "mismatchHint": "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other in Data entry → Finance."
+  },
+  "accountingDocuments": {
+    "tabs": {
+      "documents": "Documents",
+      "categories": "Categories"
+    },
+    "createButton": "Add document",
+    "createTitle": "Add accounting document",
+    "editTitle": "Edit accounting document",
+    "createdSuccess": "Accounting document added.",
+    "updatedSuccess": "Accounting document updated.",
+    "deletedSuccess": "Accounting document deleted.",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteDescription": "It disappears from this page and from Accounting Documents on the Executive screen.",
+    "searchPlaceholder": "Search by title, period label or file name...",
+    "yearOption": "Year {year}",
+    "viewPdf": "View PDF",
+    "pickFile": "Choose PDF file",
+    "replaceFile": "Replace PDF file",
+    "removeFile": "Remove selected file",
+    "currentFile": "Current file: {name} ({size})",
+    "status": {
+      "RECONCILING": "Reconciling",
+      "CLOSED": "Closed"
+    },
+    "filters": {
+      "year": "Year",
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "fields": {
+      "category": "Category",
+      "title": "Title",
+      "year": "Display year",
+      "periodLabel": "Period label",
+      "documentDate": "Document date",
+      "status": "Status",
+      "file": "PDF file"
+    },
+    "placeholders": {
+      "category": "Choose a category",
+      "title": "e.g. Financial statements Q4/2026",
+      "periodLabel": "e.g. Q4/2026, T11/2026"
+    },
+    "hints": {
+      "documentDate": "Leave empty to use today.",
+      "file": "PDF only, up to 20 MB."
+    },
+    "categories": {
+      "createButton": "Add category",
+      "createTitle": "Add document category",
+      "editTitle": "Edit document category",
+      "createdSuccess": "Category added.",
+      "updatedSuccess": "Category updated.",
+      "deletedSuccess": "Category deleted.",
+      "deleteTitle": "Delete category “{name}”?",
+      "deleteDescription": "Documents in this category are kept and still show the old category name.",
+      "active": "Active",
+      "inactive": "Hidden",
+      "sortLabel": "Order {value}",
+      "fields": {
+        "code": "Code",
+        "name": "Category name",
+        "sortOrder": "Display order",
+        "isActive": "Active"
+      },
+      "placeholders": {
+        "name": "e.g. Audit report"
+      },
+      "hints": {
+        "sortOrder": "Lower numbers show first on the Executive screen.",
+        "isActive": "When off, it cannot be picked for new documents; existing documents still show."
+      }
+    },
+    "preview": {
+      "openTab": "Open in new tab",
+      "download": "Download"
+    }
   }
 }

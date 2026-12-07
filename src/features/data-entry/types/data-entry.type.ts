@@ -44,7 +44,6 @@ export interface FinanceLedgerEntry {
   entryType: FinanceEntryType;
   stream: FinanceStream | null;
   amount: number | null;
-  notes: string | null;
 }
 
 export interface FinanceStreamAmounts {
@@ -58,16 +57,17 @@ export interface FinanceMonthData {
   revenue: FinanceStreamAmounts;
   costOfGoods: FinanceStreamAmounts;
   taxAmount: number | null;
-  notes: string | null;
 }
 
-/** Tổng toàn công ty nhập tay theo tháng (FINANCE.revenueTotal / costTotal) — không cộng từ thành phần. */
+/** Tổng doanh thu toàn công ty nhập tay theo tháng (FINANCE.revenueTotal) — không cộng từ thành phần. */
 export interface FinanceTotals {
   revenue: number | null;
-  cost: number | null;
 }
 
-/** Một tháng (đồng, số phát sinh): tổng nhập tay + số dự án + tổng các khoản thành phần để so lệch. */
+/**
+ * Một tháng (đồng, số phát sinh): tổng doanh thu nhập tay + số dự án + tổng các khoản doanh thu thành phần để so lệch.
+ * `costTotal` KHÔNG nhập tay (07/12/2026): BE tự tính = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng, FE chỉ đọc.
+ */
 export interface RevenueCostMonth {
   /** 1–12 */
   month: number;
@@ -77,8 +77,6 @@ export interface RevenueCostMonth {
   costProject: number | null;
   /** Dự án + SaaS + Dịch vụ + Khác ở tab Tài chính; `null` khi chưa nhập khoản nào. */
   revenueParts: number | null;
-  /** Giá vốn 4 mảng ở tab Tài chính (chưa gồm Chi phí doanh nghiệp). */
-  cogsParts: number | null;
 }
 
 export interface RevenueCostYear {
@@ -89,7 +87,7 @@ export interface RevenueCostYear {
 /** Lưu lưới tổng: chỉ các tháng đã sửa. */
 export interface RevenueCostTotalsPayload {
   year: number;
-  months: { month: number; revenueTotal: number | null; costTotal: number | null }[];
+  months: { month: number; revenueTotal: number | null }[];
 }
 
 export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta {
@@ -117,14 +115,12 @@ export interface BalanceSheetData {
   longTermLiabilities: number | null;
   equity: number | null;
   closingStatus: ClosingStatus;
-  notes: string | null;
 }
 
 export interface CashFundData {
   bankBalance: number | null;
   cashOnHand: number | null;
   operatingReserveMonths: number | null;
-  notes: string | null;
 }
 
 export interface AccountingMonthData {
@@ -210,7 +206,7 @@ export interface PaymentMilestoneListResult {
   total: number;
 }
 
-/* ── 5. Nhân sự — mục HR_METRICS, HIRING_PLAN và PERSONNEL_COST ── */
+/* ── 5. Nhân sự — mục HR_METRICS và PERSONNEL_COST ── */
 
 /** Biến động và cơ cấu nhân sự nhập theo tháng: tuyển, nghỉ (luồng) và thâm niên, phòng ban (tồn cuối tháng). */
 export type HrWorkforceKey =
@@ -226,15 +222,7 @@ export type HrWorkforceKey =
 
 export interface HrMetricsData {
   workforce: Record<HrWorkforceKey, number | null>;
-  trainingHours: number | null;
-  mandatoryTrainingPercent: number | null;
-  enps: number | null;
   headcount: number | null;
-}
-
-export interface HrHiringPlanData {
-  plannedHires: number | null;
-  notes: string | null;
 }
 
 export interface PersonnelCostData {
@@ -242,12 +230,10 @@ export interface PersonnelCostData {
   bonusAllowance: number | null;
   insuranceWelfare: number | null;
   trainingRecruiting: number | null;
-  notes: string | null;
 }
 
 export interface HrMonthData {
   metrics: HrMetricsData;
-  hiringPlan: HrHiringPlanData;
   personnelCost: PersonnelCostData;
 }
 
@@ -312,7 +298,6 @@ export interface SaasCostsMonthData {
   support: number | null;
   rnd: number | null;
   other: number | null;
-  notes: string | null;
 }
 
 export interface SaasCostsMonthRecord extends SaasCostsMonthData, DataEntryAuditMeta {
