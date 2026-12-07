@@ -150,7 +150,6 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           other: pick(finance, "cogsOther"),
         },
         taxAmount: pick(finance, "taxAmount"),
-        notes: finance.notes,
         totals: { revenue: pick(finance, "revenueTotal"), cost: pick(finance, "costTotal") },
         ...auditOf([finance]),
       };
@@ -168,42 +167,34 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
           longTermLiabilities: pick(balance, "longTermLiabilities"),
           equity: pick(balance, "equity"),
           closingStatus: balance?.closingStatus ?? "OPEN",
-          notes: balance?.notes ?? null,
         },
         cashFund: {
           bankBalance: pick(fund, "bankBalance"),
           cashOnHand: pick(fund, "cashOnHand"),
           operatingReserveMonths: pick(fund, "operatingReserveMonths"),
-          notes: fund?.notes ?? null,
         },
         ...auditOf([balance, fund]),
       };
     }
 
     const metrics = sections.HR_METRICS;
-    const hiring = sections.HIRING_PLAN;
     const cost = sections.PERSONNEL_COST;
-    if (metrics || hiring || cost) {
+    if (metrics || cost) {
       state.hrByMonth[month] = {
         ...buildEmptyHr(month),
         metrics: {
-          trainingHours: pick(metrics, "trainingHours"),
-          mandatoryTrainingPercent: pick(metrics, "mandatoryTrainingPercent"),
-          enps: pick(metrics, "enps"),
           headcount: pick(metrics, "headcount"),
           workforce: Object.fromEntries(
             HR_WORKFORCE_KEYS.map((key) => [key, pick(metrics, key)]),
           ) as HrMonthData["metrics"]["workforce"],
         },
-        hiringPlan: { plannedHires: pick(hiring, "plannedHires"), notes: hiring?.notes ?? null },
         personnelCost: {
           baseSalary: pick(cost, "baseSalary"),
           bonusAllowance: pick(cost, "bonusAllowance"),
           insuranceWelfare: pick(cost, "insuranceWelfare"),
           trainingRecruiting: pick(cost, "trainingRecruiting"),
-          notes: cost?.notes ?? null,
         },
-        ...auditOf([metrics, hiring, cost]),
+        ...auditOf([metrics, cost]),
       };
     }
 
@@ -215,7 +206,6 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         support: pick(saasCost, "support"),
         rnd: pick(saasCost, "rnd"),
         other: pick(saasCost, "other"),
-        notes: saasCost.notes,
         ...auditOf([saasCost]),
       };
     }
@@ -379,7 +369,7 @@ export const financeSections = (
       cogsOther: data.costOfGoods.other,
       taxAmount: data.taxAmount,
     },
-    notes: data.notes,
+    notes: null,
   },
 ];
 
@@ -394,17 +384,15 @@ export const accountingSections = ({
     longTermLiabilities: balanceSheet.longTermLiabilities,
     equity: balanceSheet.equity,
   };
-  // "OPEN" là mặc định của form: không có số, không có ghi chú thì coi như chưa nhập gì.
+  // "OPEN" là mặc định của form: không có số thì coi như chưa nhập gì.
   const balanceUntouched =
-    Object.values(balanceValues).every((v) => v === null) &&
-    !balanceSheet.notes &&
-    balanceSheet.closingStatus === "OPEN";
+    Object.values(balanceValues).every((v) => v === null) && balanceSheet.closingStatus === "OPEN";
 
   return [
     {
       section: "BALANCE_SHEET",
       values: balanceValues,
-      notes: balanceSheet.notes,
+      notes: null,
       closingStatus: balanceUntouched ? null : balanceSheet.closingStatus,
     },
     {
@@ -414,27 +402,16 @@ export const accountingSections = ({
         cashOnHand: cashFund.cashOnHand,
         operatingReserveMonths: cashFund.operatingReserveMonths,
       },
-      notes: cashFund.notes,
+      notes: null,
     },
   ];
 };
 
-export const hrSections = ({ metrics, hiringPlan, personnelCost }: HrMonthData): SectionWrite[] => [
+export const hrSections = ({ metrics, personnelCost }: HrMonthData): SectionWrite[] => [
   {
     section: "HR_METRICS",
-    values: {
-      trainingHours: metrics.trainingHours,
-      mandatoryTrainingPercent: metrics.mandatoryTrainingPercent,
-      enps: metrics.enps,
-      headcount: metrics.headcount,
-      ...metrics.workforce,
-    },
+    values: { headcount: metrics.headcount, ...metrics.workforce },
     notes: null,
-  },
-  {
-    section: "HIRING_PLAN",
-    values: { plannedHires: hiringPlan.plannedHires },
-    notes: hiringPlan.notes,
   },
   {
     section: "PERSONNEL_COST",
@@ -444,7 +421,7 @@ export const hrSections = ({ metrics, hiringPlan, personnelCost }: HrMonthData):
       insuranceWelfare: personnelCost.insuranceWelfare,
       trainingRecruiting: personnelCost.trainingRecruiting,
     },
-    notes: personnelCost.notes,
+    notes: null,
   },
 ];
 
@@ -457,7 +434,7 @@ export const saasCostSections = (data: SaasCostsMonthData): SectionWrite[] => [
       rnd: data.rnd,
       other: data.other,
     },
-    notes: data.notes,
+    notes: null,
   },
 ];
 

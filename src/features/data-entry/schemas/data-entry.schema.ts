@@ -9,9 +9,9 @@ import type {
   HrWorkforceKey,
   AccountingMonthRecord,
   AccountingMonthUpsertPayload,
-  FinanceMonthRecord,
+  FinanceMonthData,
   FinanceMonthUpsertPayload,
-  HrMonthRecord,
+  HrMonthData,
   HrMonthUpsertPayload,
   PaymentMilestoneRecord,
   PaymentMilestoneUpsertPayload,
@@ -31,7 +31,6 @@ import {
 
 const NON_NEGATIVE_MONEY_REGEX = /^\d{1,17}(\.\d{1,2})?$/;
 const NON_NEGATIVE_DECIMAL_REGEX = /^\d{1,10}(\.\d{1,2})?$/;
-const SIGNED_INTEGER_REGEX = /^-?\d{1,4}$/;
 const NON_NEGATIVE_INT_REGEX = /^\d{1,7}$/;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -44,30 +43,17 @@ const optionalNotesString = z.string().trim().max(2000, "Ghi chú tối đa 2.00
 
 /* ── 1. Tài chính ── */
 
-export const financeFormSchema = z
-  .object({
-    revProject: optionalMoneyString,
-    revSaas: optionalMoneyString,
-    revService: optionalMoneyString,
-    revOther: optionalMoneyString,
-    cogsProject: optionalMoneyString,
-    cogsSaas: optionalMoneyString,
-    cogsService: optionalMoneyString,
-    cogsOther: optionalMoneyString,
-    taxAmount: optionalMoneyString,
-    notes: optionalNotesString,
-  })
-  .superRefine((v, ctx) => {
-    const revOther = canonicalToNullableNumber(v.revOther) ?? 0;
-    const cogsOther = canonicalToNullableNumber(v.cogsOther) ?? 0;
-    if ((revOther > 0 || cogsOther > 0) && v.notes.trim().length === 0) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["notes"],
-        message: "Bắt buộc nhập ghi chú khi nguồn “Khác” lớn hơn 0.",
-      });
-    }
-  });
+export const financeFormSchema = z.object({
+  revProject: optionalMoneyString,
+  revSaas: optionalMoneyString,
+  revService: optionalMoneyString,
+  revOther: optionalMoneyString,
+  cogsProject: optionalMoneyString,
+  cogsSaas: optionalMoneyString,
+  cogsService: optionalMoneyString,
+  cogsOther: optionalMoneyString,
+  taxAmount: optionalMoneyString,
+});
 
 export type FinanceFormValues = z.infer<typeof financeFormSchema>;
 
@@ -81,10 +67,9 @@ export const EMPTY_FINANCE_FORM: FinanceFormValues = {
   cogsService: "",
   cogsOther: "",
   taxAmount: "",
-  notes: "",
 };
 
-export const toFinanceFormValues = (record: FinanceMonthRecord): FinanceFormValues => ({
+export const toFinanceFormValues = (record: FinanceMonthData): FinanceFormValues => ({
   revProject: nullableNumberToCanonical(record.revenue.project),
   revSaas: nullableNumberToCanonical(record.revenue.saas),
   revService: nullableNumberToCanonical(record.revenue.service),
@@ -94,7 +79,6 @@ export const toFinanceFormValues = (record: FinanceMonthRecord): FinanceFormValu
   cogsService: nullableNumberToCanonical(record.costOfGoods.service),
   cogsOther: nullableNumberToCanonical(record.costOfGoods.other),
   taxAmount: nullableNumberToCanonical(record.taxAmount),
-  notes: record.notes ?? "",
 });
 
 export const toFinanceUpsertPayload = (
@@ -114,24 +98,22 @@ export const toFinanceUpsertPayload = (
     other: canonicalToNullableNumber(values.cogsOther),
   };
   const taxAmount = canonicalToNullableNumber(values.taxAmount);
-  const notes = values.notes.trim() || null;
 
   return {
     periodStart: toPeriodStart(month),
     revenue,
     costOfGoods,
     taxAmount,
-    notes,
     entries: [
-      { entryType: "REVENUE", stream: "PROJECT", amount: revenue.project, notes },
-      { entryType: "REVENUE", stream: "SAAS", amount: revenue.saas, notes },
-      { entryType: "REVENUE", stream: "SERVICE", amount: revenue.service, notes },
-      { entryType: "REVENUE", stream: "OTHER", amount: revenue.other, notes },
-      { entryType: "COST_OF_GOODS", stream: "PROJECT", amount: costOfGoods.project, notes },
-      { entryType: "COST_OF_GOODS", stream: "SAAS", amount: costOfGoods.saas, notes },
-      { entryType: "COST_OF_GOODS", stream: "SERVICE", amount: costOfGoods.service, notes },
-      { entryType: "COST_OF_GOODS", stream: "OTHER", amount: costOfGoods.other, notes },
-      { entryType: "TAX", stream: null, amount: taxAmount, notes },
+      { entryType: "REVENUE", stream: "PROJECT", amount: revenue.project },
+      { entryType: "REVENUE", stream: "SAAS", amount: revenue.saas },
+      { entryType: "REVENUE", stream: "SERVICE", amount: revenue.service },
+      { entryType: "REVENUE", stream: "OTHER", amount: revenue.other },
+      { entryType: "COST_OF_GOODS", stream: "PROJECT", amount: costOfGoods.project },
+      { entryType: "COST_OF_GOODS", stream: "SAAS", amount: costOfGoods.saas },
+      { entryType: "COST_OF_GOODS", stream: "SERVICE", amount: costOfGoods.service },
+      { entryType: "COST_OF_GOODS", stream: "OTHER", amount: costOfGoods.other },
+      { entryType: "TAX", stream: null, amount: taxAmount },
     ],
   };
 };
@@ -145,7 +127,6 @@ export const accountingFormSchema = z.object({
   longTermLiabilities: optionalMoneyString,
   equity: optionalMoneyString,
   closingStatus: z.enum(CLOSING_STATUSES),
-  balanceNotes: optionalNotesString,
   bankBalance: optionalMoneyString,
   cashOnHand: optionalMoneyString,
   operatingReserveMonths: z
@@ -155,7 +136,6 @@ export const accountingFormSchema = z.object({
       (v) => v === "" || NON_NEGATIVE_DECIMAL_REGEX.test(v),
       "Số tháng dự phòng phải là số không âm.",
     ),
-  fundNotes: optionalNotesString,
 });
 
 export type AccountingFormValues = z.infer<typeof accountingFormSchema>;
@@ -167,11 +147,9 @@ export const EMPTY_ACCOUNTING_FORM: AccountingFormValues = {
   longTermLiabilities: "",
   equity: "",
   closingStatus: "OPEN",
-  balanceNotes: "",
   bankBalance: "",
   cashOnHand: "",
   operatingReserveMonths: "",
-  fundNotes: "",
 };
 
 export const toAccountingFormValues = (record: AccountingMonthRecord): AccountingFormValues => ({
@@ -181,11 +159,9 @@ export const toAccountingFormValues = (record: AccountingMonthRecord): Accountin
   longTermLiabilities: nullableNumberToCanonical(record.balanceSheet.longTermLiabilities),
   equity: nullableNumberToCanonical(record.balanceSheet.equity),
   closingStatus: record.balanceSheet.closingStatus,
-  balanceNotes: record.balanceSheet.notes ?? "",
   bankBalance: nullableNumberToCanonical(record.cashFund.bankBalance),
   cashOnHand: nullableNumberToCanonical(record.cashFund.cashOnHand),
   operatingReserveMonths: nullableNumberToCanonical(record.cashFund.operatingReserveMonths),
-  fundNotes: record.cashFund.notes ?? "",
 });
 
 export const toAccountingUpsertPayload = (
@@ -201,13 +177,11 @@ export const toAccountingUpsertPayload = (
     longTermLiabilities: canonicalToNullableNumber(values.longTermLiabilities),
     equity: canonicalToNullableNumber(values.equity),
     closingStatus: values.closingStatus,
-    notes: values.balanceNotes.trim() || null,
   },
   cashFund: {
     bankBalance: canonicalToNullableNumber(values.bankBalance),
     cashOnHand: canonicalToNullableNumber(values.cashOnHand),
     operatingReserveMonths: canonicalToNullableNumber(values.operatingReserveMonths),
-    notes: values.fundNotes.trim() || null,
   },
 });
 
@@ -347,105 +321,51 @@ const EMPTY_WORKFORCE_FORM = Object.fromEntries(
 
 export const hrFormSchema = z.object({
   ...workforceShape,
-  trainingHours: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === "" || NON_NEGATIVE_DECIMAL_REGEX.test(v),
-      "Giờ đào tạo phải là số từ 0 trở lên.",
-    ),
-  mandatoryTrainingPercent: z
-    .string()
-    .trim()
-    .refine((v) => {
-      if (v === "") return true;
-      if (!NON_NEGATIVE_DECIMAL_REGEX.test(v)) return false;
-      const n = Number(v);
-      return n >= 0 && n <= 100;
-    }, "Tỷ lệ đào tạo bắt buộc từ 0 đến 100%."),
-  enps: z
-    .string()
-    .trim()
-    .refine((v) => {
-      if (v === "") return true;
-      if (!SIGNED_INTEGER_REGEX.test(v)) return false;
-      const n = Number(v);
-      return n >= -100 && n <= 100;
-    }, "Điểm eNPS nằm trong khoảng -100 đến 100."),
   headcount: z
     .string()
     .trim()
     .refine((v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v), "Quân số phải là số nguyên từ 0."),
-  plannedHires: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === "" || NON_NEGATIVE_INT_REGEX.test(v),
-      "Số tuyển dự kiến phải là số nguyên từ 0.",
-    ),
-  hiringNotes: optionalNotesString,
   baseSalary: optionalMoneyString,
   bonusAllowance: optionalMoneyString,
   insuranceWelfare: optionalMoneyString,
   trainingRecruiting: optionalMoneyString,
-  costNotes: optionalNotesString,
 });
 
 export type HrFormValues = z.infer<typeof hrFormSchema>;
 
 export const EMPTY_HR_FORM: HrFormValues = {
   ...EMPTY_WORKFORCE_FORM,
-  trainingHours: "",
-  mandatoryTrainingPercent: "",
-  enps: "",
   headcount: "",
-  plannedHires: "",
-  hiringNotes: "",
   baseSalary: "",
   bonusAllowance: "",
   insuranceWelfare: "",
   trainingRecruiting: "",
-  costNotes: "",
 };
 
-export const toHrFormValues = (record: HrMonthRecord): HrFormValues => ({
+export const toHrFormValues = (record: HrMonthData): HrFormValues => ({
   ...(Object.fromEntries(
     HR_WORKFORCE_KEYS.map((key) => [key, nullableNumberToCanonical(record.metrics.workforce[key])]),
   ) as Record<HrWorkforceKey, string>),
-  trainingHours: nullableNumberToCanonical(record.metrics.trainingHours),
-  mandatoryTrainingPercent: nullableNumberToCanonical(record.metrics.mandatoryTrainingPercent),
-  enps: nullableNumberToCanonical(record.metrics.enps),
   headcount: nullableNumberToCanonical(record.metrics.headcount),
-  plannedHires: nullableNumberToCanonical(record.hiringPlan.plannedHires),
-  hiringNotes: record.hiringPlan.notes ?? "",
   baseSalary: nullableNumberToCanonical(record.personnelCost.baseSalary),
   bonusAllowance: nullableNumberToCanonical(record.personnelCost.bonusAllowance),
   insuranceWelfare: nullableNumberToCanonical(record.personnelCost.insuranceWelfare),
   trainingRecruiting: nullableNumberToCanonical(record.personnelCost.trainingRecruiting),
-  costNotes: record.personnelCost.notes ?? "",
 });
 
 export const toHrUpsertPayload = (month: string, values: HrFormValues): HrMonthUpsertPayload => ({
   periodStart: toPeriodStart(month),
   metrics: {
-    trainingHours: canonicalToNullableNumber(values.trainingHours),
-    mandatoryTrainingPercent: canonicalToNullableNumber(values.mandatoryTrainingPercent),
-    enps: canonicalToNullableNumber(values.enps),
     headcount: canonicalToNullableNumber(values.headcount),
     workforce: Object.fromEntries(
       HR_WORKFORCE_KEYS.map((key) => [key, canonicalToNullableNumber(values[key])]),
     ) as HrMonthUpsertPayload["metrics"]["workforce"],
-  },
-  hiringPlan: {
-    plannedHires: canonicalToNullableNumber(values.plannedHires),
-    notes: values.hiringNotes.trim() || null,
   },
   personnelCost: {
     baseSalary: canonicalToNullableNumber(values.baseSalary),
     bonusAllowance: canonicalToNullableNumber(values.bonusAllowance),
     insuranceWelfare: canonicalToNullableNumber(values.insuranceWelfare),
     trainingRecruiting: canonicalToNullableNumber(values.trainingRecruiting),
-    notes: values.costNotes.trim() || null,
   },
 });
 
@@ -540,7 +460,6 @@ export const saasCostsFormSchema = z.object({
   support: optionalMoneyString,
   rnd: optionalMoneyString,
   other: optionalMoneyString,
-  notes: optionalNotesString,
 });
 
 export type SaasCostsFormValues = z.infer<typeof saasCostsFormSchema>;
@@ -550,7 +469,6 @@ export const EMPTY_SAAS_COSTS_FORM: SaasCostsFormValues = {
   support: "",
   rnd: "",
   other: "",
-  notes: "",
 };
 
 export const toSaasCostsFormValues = (record: SaasCostsMonthRecord): SaasCostsFormValues => ({
@@ -558,7 +476,6 @@ export const toSaasCostsFormValues = (record: SaasCostsMonthRecord): SaasCostsFo
   support: nullableNumberToCanonical(record.support),
   rnd: nullableNumberToCanonical(record.rnd),
   other: nullableNumberToCanonical(record.other),
-  notes: record.notes ?? "",
 });
 
 export const toSaasCostsUpsertPayload = (
@@ -576,7 +493,6 @@ export const toSaasCostsUpsertPayload = (
     support,
     rnd,
     other,
-    notes: values.notes.trim() || null,
     entries: [
       { costType: "INFRASTRUCTURE", amount: infrastructure },
       { costType: "SUPPORT", amount: support },

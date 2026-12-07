@@ -66,7 +66,6 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   revenue: { project: null, saas: null, service: null, other: null },
   costOfGoods: { project: null, saas: null, service: null, other: null },
   taxAmount: null,
-  notes: null,
   totals: { revenue: null, cost: null },
   createdAt: null,
   updatedAt: null,
@@ -74,30 +73,15 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
 });
 
 export const toFinanceEntries = (data: FinanceMonthData): FinanceLedgerEntry[] => [
-  { entryType: "REVENUE", stream: "PROJECT", amount: data.revenue.project, notes: data.notes },
-  { entryType: "REVENUE", stream: "SAAS", amount: data.revenue.saas, notes: data.notes },
-  { entryType: "REVENUE", stream: "SERVICE", amount: data.revenue.service, notes: data.notes },
-  { entryType: "REVENUE", stream: "OTHER", amount: data.revenue.other, notes: data.notes },
-  {
-    entryType: "COST_OF_GOODS",
-    stream: "PROJECT",
-    amount: data.costOfGoods.project,
-    notes: data.notes,
-  },
-  { entryType: "COST_OF_GOODS", stream: "SAAS", amount: data.costOfGoods.saas, notes: data.notes },
-  {
-    entryType: "COST_OF_GOODS",
-    stream: "SERVICE",
-    amount: data.costOfGoods.service,
-    notes: data.notes,
-  },
-  {
-    entryType: "COST_OF_GOODS",
-    stream: "OTHER",
-    amount: data.costOfGoods.other,
-    notes: data.notes,
-  },
-  { entryType: "TAX", stream: null, amount: data.taxAmount, notes: data.notes },
+  { entryType: "REVENUE", stream: "PROJECT", amount: data.revenue.project },
+  { entryType: "REVENUE", stream: "SAAS", amount: data.revenue.saas },
+  { entryType: "REVENUE", stream: "SERVICE", amount: data.revenue.service },
+  { entryType: "REVENUE", stream: "OTHER", amount: data.revenue.other },
+  { entryType: "COST_OF_GOODS", stream: "PROJECT", amount: data.costOfGoods.project },
+  { entryType: "COST_OF_GOODS", stream: "SAAS", amount: data.costOfGoods.saas },
+  { entryType: "COST_OF_GOODS", stream: "SERVICE", amount: data.costOfGoods.service },
+  { entryType: "COST_OF_GOODS", stream: "OTHER", amount: data.costOfGoods.other },
+  { entryType: "TAX", stream: null, amount: data.taxAmount },
 ];
 
 export const buildEmptyAccounting = (month: string): StoredAccountingMonth => ({
@@ -110,13 +94,11 @@ export const buildEmptyAccounting = (month: string): StoredAccountingMonth => ({
     longTermLiabilities: null,
     equity: null,
     closingStatus: "OPEN",
-    notes: null,
   },
   cashFund: {
     bankBalance: null,
     cashOnHand: null,
     operatingReserveMonths: null,
-    notes: null,
   },
   createdAt: null,
   updatedAt: null,
@@ -132,22 +114,14 @@ export const emptyWorkforce = (): Record<HrWorkforceKey, number | null> =>
 export const buildEmptyHr = (month: string): StoredHrMonth => ({
   periodStart: `${month}-01`,
   metrics: {
-    trainingHours: null,
-    mandatoryTrainingPercent: null,
-    enps: null,
     headcount: null,
     workforce: emptyWorkforce(),
-  },
-  hiringPlan: {
-    plannedHires: null,
-    notes: null,
   },
   personnelCost: {
     baseSalary: null,
     bonusAllowance: null,
     insuranceWelfare: null,
     trainingRecruiting: null,
-    notes: null,
   },
   createdAt: null,
   updatedAt: null,
@@ -160,7 +134,6 @@ export const buildEmptySaasCosts = (month: string): StoredSaasCostsMonth => ({
   support: null,
   rnd: null,
   other: null,
-  notes: null,
   createdAt: null,
   updatedAt: null,
   updatedBy: null,
@@ -229,10 +202,8 @@ export const computeMonthTabStatus = (state: DataEntryState, month: string): Mon
   const hrRec = state.hrByMonth[month];
   const hr: TabCompletionStatus = hrRec
     ? completionOfNumbers([
-        hrRec.metrics.trainingHours,
-        hrRec.metrics.mandatoryTrainingPercent,
-        hrRec.metrics.enps,
-        hrRec.hiringPlan.plannedHires,
+        hrRec.metrics.headcount,
+        ...Object.values(hrRec.metrics.workforce),
         hrRec.personnelCost.baseSalary,
         hrRec.personnelCost.bonusAllowance,
         hrRec.personnelCost.insuranceWelfare,

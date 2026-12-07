@@ -1,4 +1,4 @@
-/** BFF tab Nhân sự → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/HR_METRICS, /HIRING_PLAN, /PERSONNEL_COST. */
+/** BFF tab Nhân sự → BE GET /api/monthly-metrics?from&to, PUT /api/monthly-metrics/{YYYY-MM-01}/HR_METRICS, /PERSONNEL_COST. */
 import type { NextRequest } from "next/server";
 import { hrSections, openDataEntry, saveSections } from "@/app/api/_bff/data-entry-backend";
 import {
@@ -15,7 +15,6 @@ import {
 import {
   badMonthResponse,
   normalizeNullableNonNegative,
-  normalizeNullableNumber,
   okResponse,
   validationErrorResponse,
   type MockFieldError,
@@ -30,7 +29,6 @@ const buildResponse = (stored: StoredHrMonth, prev: StoredHrMonth | undefined): 
   previousMonth: prev
     ? {
         metrics: structuredClone(prev.metrics),
-        hiringPlan: structuredClone(prev.hiringPlan),
         personnelCost: structuredClone(prev.personnelCost),
       }
     : null,
@@ -57,19 +55,9 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const errors: MockFieldError[] = [];
 
   const m = body.metrics;
-  const h = body.hiringPlan;
   const c = body.personnelCost;
 
   const metrics = {
-    trainingHours: normalizeNullableNonNegative(m?.trainingHours, "trainingHours", errors),
-    mandatoryTrainingPercent: normalizeNullableNumber(
-      m?.mandatoryTrainingPercent,
-      "mandatoryTrainingPercent",
-      0,
-      100,
-      errors,
-    ),
-    enps: normalizeNullableNumber(m?.enps, "enps", -100, 100, errors),
     headcount: normalizeNullableNonNegative(m?.headcount, "headcount", errors),
     workforce: Object.fromEntries(
       HR_WORKFORCE_KEYS.map((key) => [
@@ -77,11 +65,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
         normalizeNullableNonNegative(m?.workforce?.[key], key, errors),
       ]),
     ) as HrMonthUpsertPayload["metrics"]["workforce"],
-  };
-
-  const hiringPlan = {
-    plannedHires: normalizeNullableNonNegative(h?.plannedHires, "plannedHires", errors),
-    notes: typeof h?.notes === "string" && h.notes.trim() ? h.notes.trim() : null,
   };
 
   const personnelCost = {
@@ -93,7 +76,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       "trainingRecruiting",
       errors,
     ),
-    notes: typeof c?.notes === "string" && c.notes.trim() ? c.notes.trim() : null,
   };
 
   if (errors.length > 0) return validationErrorResponse(errors);
@@ -101,11 +83,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const access = await openDataEntry(request, monthRange(month));
   if (access.kind === "error") return access.response;
 
-  const failure = await saveSections(
-    request,
-    month,
-    hrSections({ metrics, hiringPlan, personnelCost }),
-  );
+  const failure = await saveSections(request, month, hrSections({ metrics, personnelCost }));
   if (failure) return failure;
 
   const fresh = await openDataEntry(request, monthRange(month));

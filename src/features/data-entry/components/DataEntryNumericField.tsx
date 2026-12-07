@@ -1,16 +1,11 @@
 "use client";
 
-import { ArrowUpLeft, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext, type FieldValues, type Path } from "react-hook-form";
 import { AppButton, AppTooltip, NumericInput } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import {
-  formatDecimal,
-  formatNumber,
-  formatVndCurrency,
-  formatVndReadable,
-} from "@/shared/utils/format.utils";
+import { formatVndReadable } from "@/shared/utils/format.utils";
 
 export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   name: Path<TValues>;
@@ -23,28 +18,14 @@ export interface DataEntryNumericFieldProps<TValues extends FieldValues> {
   maxFractionDigits?: number;
   maxIntegerDigits?: number;
   placeholder?: string;
-  /** Giá trị tháng trước (`undefined` = không hiện dòng gợi ý; `null` = tháng trước chưa nhập). */
-  previousValue?: number | null;
-  helperText?: string;
 }
-
-const formatPreviousHint = (
-  value: number,
-  mode: "money" | "number",
-  unit?: string,
-  maxFractionDigits = 0,
-): string => {
-  if (mode === "money") return formatVndCurrency(value);
-  const formatted = maxFractionDigits > 0 ? formatDecimal(value) : formatNumber(value);
-  return unit ? `${formatted} ${unit}` : formatted;
-};
 
 /**
  * Ô nhập số chuyên dụng cho màn Nhập số liệu:
  * - Căn phải + `tabular-nums` + phân tách hàng nghìn live
  * - `null` hiện placeholder “Chưa nhập” (tách biệt với `0`)
  * - Nút icon-only đặt về chưa nhập
- * - Dòng gợi ý tháng trước kèm nút icon-only điền nhanh số tháng trước
+ * - Ô tiền có một dòng đọc nhanh (≈ 1,2 tỷ đồng) để soát số chữ số
  */
 export const DataEntryNumericField = <TValues extends FieldValues>({
   name,
@@ -57,15 +38,12 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
   maxFractionDigits,
   maxIntegerDigits,
   placeholder,
-  previousValue,
-  helperText,
 }: DataEntryNumericFieldProps<TValues>) => {
   const t = useTranslations("dataEntry");
   const tCommon = useTranslations("common");
   const { control } = useFormContext<TValues>();
 
   const resolvedUnit = unit ?? (mode === "money" ? "đ" : undefined);
-  const resolvedFractionDigits = maxFractionDigits ?? 0;
   const resolvedMaxIntegerDigits = maxIntegerDigits ?? (mode === "money" ? 17 : 7);
 
   return (
@@ -78,11 +56,6 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
         const canonical = typeof field.value === "string" ? field.value : "";
         const hasValue = canonical !== "";
         const readable = mode === "money" ? formatVndReadable(canonical) : null;
-
-        const formattedPrev =
-          previousValue !== undefined && previousValue !== null
-            ? formatPreviousHint(previousValue, mode, resolvedUnit, resolvedFractionDigits)
-            : null;
 
         return (
           <div className="space-y-1.5" data-field={name}>
@@ -120,7 +93,7 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
               placeholder={placeholder ?? t("notEnteredPlaceholder")}
               unit={resolvedUnit}
               allowNegative={allowNegative}
-              maxFractionDigits={resolvedFractionDigits}
+              maxFractionDigits={maxFractionDigits ?? 0}
               maxIntegerDigits={resolvedMaxIntegerDigits}
               className={cn(
                 "bg-background h-9 text-right font-medium",
@@ -132,42 +105,10 @@ export const DataEntryNumericField = <TValues extends FieldValues>({
               <p className="text-destructive text-xs font-medium">{errorMessage}</p>
             )}
 
-            {!errorMessage && (
-              <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
-                <div className="text-muted-foreground inline-flex min-w-0 items-center gap-1 tabular-nums">
-                  {previousValue !== undefined && (
-                    <>
-                      <span>
-                        {formattedPrev
-                          ? t("prevMonthHint", { value: formattedPrev })
-                          : t("prevMonthEmpty")}
-                      </span>
-                      {formattedPrev && !isDisabled && (
-                        <AppTooltip content={t("applyPrevValue", { value: formattedPrev, label })}>
-                          <AppButton
-                            type="button"
-                            variant="ghost"
-                            size="icon-xs"
-                            tabIndex={-1}
-                            aria-label={t("applyPrevValue", { value: formattedPrev, label })}
-                            onClick={() => field.onChange(String(previousValue))}
-                            className="text-primary hover:bg-accent size-5 shrink-0"
-                          >
-                            <ArrowUpLeft className="size-3.5" />
-                          </AppButton>
-                        </AppTooltip>
-                      )}
-                    </>
-                  )}
-                  {previousValue === undefined && Boolean(helperText) && <span>{helperText}</span>}
-                </div>
-
-                {Boolean(readable) && (
-                  <span className="text-muted-foreground shrink-0 font-medium tabular-nums">
-                    {tCommon("moneyReadable", { value: readable! })}
-                  </span>
-                )}
-              </div>
+            {!errorMessage && Boolean(readable) && (
+              <p className="text-muted-foreground text-right text-xs font-medium tabular-nums">
+                {tCommon("moneyReadable", { value: readable! })}
+              </p>
             )}
           </div>
         );

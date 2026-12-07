@@ -3185,9 +3185,6 @@
     "notEnteredPlaceholder": "Not entered",
     "clearField": "Clear “{label}” to not entered",
     "clearCard": "Clear all fields in “{title}”",
-    "applyPrevValue": "Fill previous month value ({value}) for “{label}”",
-    "prevMonthHint": "Prev month: {value}",
-    "prevMonthEmpty": "Prev month: not entered",
     "discardTitle": "Unsaved Changes",
     "discardDescription": "You have unsaved changes. Leaving now will discard the values you entered.",
     "discardConfirm": "Discard changes",
@@ -3199,12 +3196,6 @@
       "partial": "In progress",
       "empty": "Not entered"
     },
-    "audit": {
-      "created": "Created {time}",
-      "updated": "Updated {time}",
-      "updatedBy": "by {name}"
-    },
-    "keyboardHint": "Enter: next field · Ctrl+S: save · Esc: blur",
     "tabs": {
       "finance": "Finance",
       "accounting": "Accounting",
@@ -3216,7 +3207,6 @@
     "finance": {
       "revenueCard": "Revenue By Stream",
       "cogsCard": "Cost Of Goods By Stream",
-      "taxNotesCard": "Corporate Tax & Notes",
       "savedSuccess": "Saved finance data for {month}.",
       "fields": {
         "revProject": "Project revenue",
@@ -3227,13 +3217,8 @@
         "cogsSaas": "SaaS COGS",
         "cogsService": "Service COGS",
         "cogsOther": "Other COGS",
-        "taxAmount": "Actual CIT paid",
-        "notes": "Notes"
+        "taxAmount": "Actual CIT paid"
       },
-      "placeholders": {
-        "notes": "Describe other stream details or revenue adjustments..."
-      },
-      "notesRequiredWarning": "Notes are required when “Other” revenue or COGS is greater than 0.",
       "kpi": {
         "companyRevenueTotal": "Company total revenue",
         "companyCostTotal": "Company total cost",
@@ -3243,6 +3228,7 @@
         "grossMargin": "Gross margin",
         "afterTaxRef": "After tax (ref)"
       },
+      "taxCard": "Corporate Income Tax",
       "cardTotal": "Total {value}"
     },
     "accounting": {
@@ -3262,15 +3248,11 @@
         "longTermLiabilities": "Long-term liabilities",
         "equity": "Equity",
         "closingStatus": "Closing status",
-        "balanceNotes": "Balance sheet notes",
         "bankBalance": "Bank balance",
         "cashOnHand": "Cash on hand",
-        "operatingReserveMonths": "Operating reserve months",
-        "fundNotes": "Cash fund notes"
+        "operatingReserveMonths": "Operating reserve months"
       },
       "placeholders": {
-        "balanceNotes": "Note any reconciling items or adjustments...",
-        "fundNotes": "Note credit lines, term deposits...",
         "reserveMonths": "e.g. 4.5"
       },
       "unitMonths": "months",
@@ -3371,18 +3353,13 @@
       "emptyDescription": "Track contract billing milestones to compute receivables and cashflow."
     },
     "hr": {
-      "metricsCard": "HR Metrics",
-      "hiringCard": "Hiring Plan",
-      "flowCard": "Hires & Leavers This Month",
+      "flowCard": "Headcount & Movement This Month",
       "tenureCard": "Tenure Structure (Month End)",
       "levelCard": "Level Structure (Month End)",
       "levelMismatch": "Level total ({total} people) differs from reference headcount ({headcount} people). You can still save; double-check if needed.",
       "costCard": "Monthly Personnel Costs",
       "savedSuccess": "Saved HR data for {month}.",
       "fields": {
-        "trainingHours": "Total training hours",
-        "mandatoryTrainingPercent": "Mandatory training",
-        "enps": "eNPS score",
         "headcount": "Reference headcount",
         "hires": "New hires this month",
         "leavers": "Leavers this month",
@@ -3393,36 +3370,18 @@
         "levelExecutive": "Executive board",
         "levelManager": "Managers",
         "levelStaff": "Staff",
-        "plannedHires": "Planned hires",
-        "hiringNotes": "Hiring plan notes",
         "baseSalary": "Base salary",
         "bonusAllowance": "Bonus & allowance",
         "insuranceWelfare": "Insurance & welfare",
-        "trainingRecruiting": "Training & recruiting",
-        "costNotes": "Personnel cost notes"
-      },
-      "placeholders": {
-        "trainingHours": "e.g. 320",
-        "mandatoryTrainingPercent": "0 – 100",
-        "enps": "-100 to 100",
-        "headcount": "e.g. 92",
-        "plannedHires": "e.g. 6",
-        "hiringNotes": "Priority roles for the month...",
-        "costNotes": "Project bonuses or payroll changes..."
+        "trainingRecruiting": "Training & recruiting"
       },
       "units": {
-        "hours": "hrs",
-        "percent": "%",
-        "points": "pts",
         "people": "people"
       },
       "kpi": {
         "totalCost": "Total personnel cost",
-        "costPerHead": "Avg cost / head",
-        "plannedHires": "Planned hires",
-        "enps": "eNPS score"
-      },
-      "noHeadcountHint": "Enter headcount to compute cost per person"
+        "costPerHead": "Avg cost / head"
+      }
     },
     "saas": {
       "subscriptionsCard": "SaaS Subscriptions",
@@ -3452,14 +3411,12 @@
         "infrastructure": "Infrastructure & Cloud",
         "support": "Customer support",
         "rnd": "R&D",
-        "other": "Other costs",
-        "costNotes": "Product cost notes"
+        "other": "Other costs"
       },
       "placeholders": {
         "product": "Select or type product name...",
         "customerName": "e.g. Minh Phat JSC",
-        "notes": "Subscription notes...",
-        "costNotes": "Describe other operating costs (if any)..."
+        "notes": "Subscription notes..."
       },
       "kpi": {
         "activeMrr": "Active MRR",
@@ -3468,7 +3425,6 @@
         "canceledCount": "Canceled",
         "totalMonthlyCost": "Total monthly cost"
       },
-      "otherNotesWarning": "Notes are recommended when “Other costs” is greater than 0.",
       "deleteTitle": "Delete subscription “{customer}”?",
       "deleteDescription": "This subscription will be permanently removed.",
       "createdSuccess": "Subscription added.",
@@ -3884,10 +3840,6 @@
               "1 → HR → HR Overview (Average personnel cost)"
             ],
             [
-              "Data entry → HR → Training hours, Mandatory training, eNPS, Hiring plan",
-              "Not shown on any BOD screen yet"
-            ],
-            [
               "Data entry → SaaS → SaaS subscriptions",
               "1 → Business → SaaS and Customers (not shown in Module 3)"
             ],
@@ -3935,8 +3887,7 @@
           ]
         },
         "notes": [
-          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue and Cost use the totals in the Total Revenue – Total Cost grid.",
-          "If Other is greater than 0, describe it in Notes (required)."
+          "Shows in Module 1 → Executive → Revenue Structure (Project 800M, SaaS products 350M, Digital transformation 120M) and Gross profit in P&L Overview; Project revenue / COGS also show in Module 2 → Projects → Revenue – Cost – Profit. P&L Revenue and Cost use the totals in the Total Revenue – Total Cost grid."
         ]
       },
       {
@@ -4038,10 +3989,6 @@
             [
               "Reminder “Total … is X, the parts add up to Y, a gap of Z”",
               "A reminder only; you can still save. Revenue parts = Project + SaaS + Service + Other (Finance tab); cost parts = 4 COGS lines + Company expenses of the month. If the gap is wrong, fix the totals grid or the Finance tab."
-            ],
-            [
-              "Notes required when Other is greater than 0",
-              "Describe the other revenue or COGS item in Notes."
             ]
           ]
         }

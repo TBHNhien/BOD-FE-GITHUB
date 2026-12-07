@@ -19,7 +19,6 @@ export type {
   FinanceMonthUpsertPayload,
   FinanceStream,
   FinanceStreamAmounts,
-  HrHiringPlanData,
   HrMetricsData,
   HrMonthData,
   HrMonthRecord,

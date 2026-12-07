@@ -52,15 +52,6 @@
       "year": "This year"
     }
   },
-  "highlights": {
-    "title": "Key People Metrics",
-    "hiring": "Hiring: {actual} / Plan {plan}",
-    "training": "Training & Development",
-    "hours": "{value} hours",
-    "mandatory": "Mandatory training completion",
-    "enps": "Employee engagement (eNPS)",
-    "points": "+{value} pts"
-  },
   "delta": {
     "points": "{value} pts",
     "pointsPercent": "{value} pp",

@@ -3185,9 +3185,6 @@
     "notEnteredPlaceholder": "Chưa nhập",
     "clearField": "Đặt ô “{label}” về chưa nhập",
     "clearCard": "Đặt thẻ “{title}” về chưa nhập",
-    "applyPrevValue": "Điền số tháng trước ({value}) cho “{label}”",
-    "prevMonthHint": "Tháng trước: {value}",
-    "prevMonthEmpty": "Tháng trước: chưa nhập",
     "discardTitle": "Có Thay Đổi Chưa Được Lưu",
     "discardDescription": "Bạn đang có số liệu chưa lưu. Nếu chuyển đi ngay bây giờ, các thay đổi vừa nhập sẽ bị mất.",
     "discardConfirm": "Bỏ thay đổi",
@@ -3199,12 +3196,6 @@
       "partial": "Đang nhập dở",
       "empty": "Chưa nhập"
     },
-    "audit": {
-      "created": "Tạo {time}",
-      "updated": "Cập nhật {time}",
-      "updatedBy": "bởi {name}"
-    },
-    "keyboardHint": "Enter: ô tiếp theo · Ctrl+S: lưu · Esc: thoát ô",
     "tabs": {
       "finance": "Tài chính",
       "accounting": "Kế toán",
@@ -3216,7 +3207,6 @@
     "finance": {
       "revenueCard": "Doanh Thu Theo Nguồn",
       "cogsCard": "Giá Vốn Theo Nguồn",
-      "taxNotesCard": "Thuế TNDN & Ghi Chú",
       "savedSuccess": "Đã lưu số liệu tài chính tháng {month}.",
       "fields": {
         "revProject": "Doanh thu dự án",
@@ -3227,13 +3217,8 @@
         "cogsSaas": "Giá vốn SaaS",
         "cogsService": "Giá vốn dịch vụ",
         "cogsOther": "Giá vốn khác",
-        "taxAmount": "Thuế TNDN thực nộp",
-        "notes": "Ghi chú"
+        "taxAmount": "Thuế TNDN thực nộp"
       },
-      "placeholders": {
-        "notes": "Ghi rõ nội dung nguồn khác hoặc khoản điều chỉnh..."
-      },
-      "notesRequiredWarning": "Bắt buộc nhập ghi chú khi doanh thu hoặc giá vốn nguồn “Khác” lớn hơn 0.",
       "kpi": {
         "companyRevenueTotal": "Tổng doanh thu (toàn công ty)",
         "companyCostTotal": "Tổng chi phí (toàn công ty)",
@@ -3243,6 +3228,7 @@
         "grossMargin": "Biên gộp",
         "afterTaxRef": "Sau thuế (tham khảo)"
       },
+      "taxCard": "Thuế TNDN",
       "cardTotal": "Tổng {value}"
     },
     "accounting": {
@@ -3262,15 +3248,11 @@
         "longTermLiabilities": "Nợ dài hạn",
         "equity": "Vốn chủ sở hữu",
         "closingStatus": "Trạng thái chốt kỳ",
-        "balanceNotes": "Ghi chú cân đối",
         "bankBalance": "Tiền gửi ngân hàng",
         "cashOnHand": "Tiền mặt tại quỹ",
-        "operatingReserveMonths": "Số tháng dự phòng",
-        "fundNotes": "Ghi chú quỹ tiền"
+        "operatingReserveMonths": "Số tháng dự phòng"
       },
       "placeholders": {
-        "balanceNotes": "Ghi chú chênh lệch hoặc bút toán điều chỉnh kỳ...",
-        "fundNotes": "Ghi chú hạn mức tín dụng, tiền gửi kỳ hạn...",
         "reserveMonths": "VD: 4,5"
       },
       "unitMonths": "tháng",
@@ -3371,18 +3353,13 @@
       "emptyDescription": "Ghi nhận lịch thu theo hợp đồng để tổng hợp dòng tiền và công nợ."
     },
     "hr": {
-      "metricsCard": "Chỉ Số Nhân Sự",
-      "hiringCard": "Kế Hoạch Tuyển Dụng",
-      "flowCard": "Tuyển Mới & Nghỉ Việc Trong Tháng",
+      "flowCard": "Quân Số & Biến Động Trong Tháng",
       "tenureCard": "Cơ Cấu Thâm Niên (Cuối Tháng)",
       "levelCard": "Cơ Cấu Cấp Bậc (Cuối Tháng)",
       "levelMismatch": "Tổng cấp bậc ({total} người) khác quân số tham chiếu ({headcount} người). Vẫn lưu được, kiểm tra lại nếu cần.",
       "costCard": "Chi Phí Nhân Sự Theo Tháng",
       "savedSuccess": "Đã lưu số liệu nhân sự tháng {month}.",
       "fields": {
-        "trainingHours": "Tổng giờ đào tạo",
-        "mandatoryTrainingPercent": "Đào tạo bắt buộc",
-        "enps": "Điểm eNPS",
         "headcount": "Quân số tham chiếu (người)",
         "hires": "Tuyển mới trong tháng",
         "leavers": "Nghỉ việc trong tháng",
@@ -3393,36 +3370,18 @@
         "levelExecutive": "Ban điều hành (BĐH)",
         "levelManager": "Quản lý",
         "levelStaff": "Nhân viên",
-        "plannedHires": "Số lượng dự kiến tuyển",
-        "hiringNotes": "Ghi chú kế hoạch tuyển",
         "baseSalary": "Lương cơ bản",
         "bonusAllowance": "Thưởng & phụ cấp",
         "insuranceWelfare": "BHXH & phúc lợi",
-        "trainingRecruiting": "Đào tạo & tuyển dụng",
-        "costNotes": "Ghi chú chi phí nhân sự"
-      },
-      "placeholders": {
-        "trainingHours": "VD: 320",
-        "mandatoryTrainingPercent": "0 – 100",
-        "enps": "-100 đến 100",
-        "headcount": "VD: 92",
-        "plannedHires": "VD: 6",
-        "hiringNotes": "Vị trí trọng tâm cần tuyển trong tháng...",
-        "costNotes": "Khoản thưởng dự án hoặc biến động lương..."
+        "trainingRecruiting": "Đào tạo & tuyển dụng"
       },
       "units": {
-        "hours": "giờ",
-        "percent": "%",
-        "points": "điểm",
         "people": "người"
       },
       "kpi": {
         "totalCost": "Tổng chi phí nhân sự",
-        "costPerHead": "Chi phí bình quân / người",
-        "plannedHires": "Kế hoạch tuyển",
-        "enps": "Chỉ số eNPS"
-      },
-      "noHeadcountHint": "Nhập quân số để tự tính bình quân/người"
+        "costPerHead": "Chi phí bình quân / người"
+      }
     },
     "saas": {
       "subscriptionsCard": "Danh Sách Thuê Bao SaaS",
@@ -3452,14 +3411,12 @@
         "infrastructure": "Hạ tầng & Cloud",
         "support": "Hỗ trợ khách hàng",
         "rnd": "Nghiên cứu & phát triển (R&D)",
-        "other": "Chi phí khác",
-        "costNotes": "Ghi chú chi phí sản phẩm"
+        "other": "Chi phí khác"
       },
       "placeholders": {
         "product": "Chọn hoặc nhập tên sản phẩm...",
         "customerName": "VD: Công ty CP Minh Phát",
-        "notes": "Ghi chú hợp đồng thuê bao...",
-        "costNotes": "Ghi rõ khoản chi phí khác (nếu có)..."
+        "notes": "Ghi chú hợp đồng thuê bao..."
       },
       "kpi": {
         "activeMrr": "Tổng MRR hoạt động",
@@ -3468,7 +3425,6 @@
         "canceledCount": "Đã huỷ",
         "totalMonthlyCost": "Tổng chi phí tháng"
       },
-      "otherNotesWarning": "Nên ghi chú chi tiết khi mục “Chi phí khác” lớn hơn 0.",
       "deleteTitle": "Xoá thuê bao “{customer}”?",
       "deleteDescription": "Thuê bao sẽ bị xoá khỏi danh sách SaaS. Thao tác không thể hoàn tác.",
       "createdSuccess": "Đã thêm thuê bao SaaS.",
@@ -3887,10 +3843,6 @@
               "1 → Nhân Sự → Tổng Quan Nhân Sự (Chi phí nhân sự bình quân)"
             ],
             [
-              "Nhập số liệu → Nhân sự → Giờ đào tạo, Đào tạo bắt buộc, eNPS, Kế hoạch tuyển",
-              "Chưa hiện ở màn BOD nào"
-            ],
-            [
               "Nhập số liệu → SaaS → Danh Sách Thuê Bao SaaS",
               "1 → Kinh Doanh → Mảng SaaS và Số Lượng Khách Hàng (không hiện ở Phân hệ 3)"
             ],
@@ -3941,8 +3893,7 @@
           ]
         },
         "notes": [
-          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu và Chi phí của P&L lấy số tổng ở lưới Tổng Doanh Thu – Tổng Chi Phí.",
-          "Nếu Nguồn khác lớn hơn 0 thì bắt buộc ghi rõ nội dung khoản đó vào ô Ghi chú."
+          "Hiện ở Phân hệ 1 → Điều Hành → Cơ Cấu Doanh Thu (lát Dự án 800 triệu, Sản phẩm SaaS 350 triệu, Chuyển đổi số 120 triệu) và Lợi nhuận gộp ở Tổng Quan P&L; Doanh thu / Giá vốn dự án còn hiện ở Phân hệ 2 → Dự Án → Doanh Thu – Chi Phí – Lợi Nhuận. Doanh thu và Chi phí của P&L lấy số tổng ở lưới Tổng Doanh Thu – Tổng Chi Phí."
         ]
       },
       {
@@ -4044,10 +3995,6 @@
             [
               "Dòng nhắc “Tổng … là X, các khoản thành phần cộng lại Y, chênh Z”",
               "Chỉ là nhắc, vẫn lưu được. Thành phần doanh thu = Dự án + SaaS + Dịch vụ + Nguồn khác (tab Tài chính); thành phần chi phí = giá vốn 4 mảng + Chi phí doanh nghiệp của tháng. Nếu lệch không đúng thực tế thì sửa lại lưới tổng hoặc tab Tài chính."
-            ],
-            [
-              "Bắt buộc nhập ghi chú khi nguồn Khác lớn hơn 0",
-              "Ghi rõ khoản doanh thu hoặc giá vốn khác vào ô Ghi chú."
             ]
           ]
         }

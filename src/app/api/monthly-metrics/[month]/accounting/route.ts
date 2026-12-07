@@ -86,7 +86,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     ),
     equity: normalizeNullableNonNegative(bs?.equity, "equity", errors),
     closingStatus,
-    notes: typeof bs?.notes === "string" && bs.notes.trim() ? bs.notes.trim() : null,
   };
 
   const cashFund = {
@@ -97,7 +96,6 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       "operatingReserveMonths",
       errors,
     ),
-    notes: typeof cf?.notes === "string" && cf.notes.trim() ? cf.notes.trim() : null,
   };
 
   if (errors.length > 0) return validationErrorResponse(errors);

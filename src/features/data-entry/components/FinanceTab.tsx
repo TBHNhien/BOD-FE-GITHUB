@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlertTriangle,
   CircleDollarSign,
   FileText,
   Percent,
@@ -19,7 +18,6 @@ import {
   ErrorState,
   KpiTile,
   SectionCard,
-  TextareaField,
   useConfirm,
 } from "@/shared/components";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -39,7 +37,6 @@ import { buildFinanceAutofill } from "../utils/data-entry.autofill";
 import {
   canonicalToNullableNumber,
   formatShortMonthLabel,
-  nullableNumberToCanonical,
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
@@ -55,6 +52,9 @@ interface FinanceTabProps {
   canWrite: boolean;
   onRegisterController: (controller: ActiveTabController | null) => void;
 }
+
+const REVENUE_KEYS = ["revProject", "revSaas", "revService", "revOther"] as const;
+const COGS_KEYS = ["cogsProject", "cogsSaas", "cogsService", "cogsOther"] as const;
 
 /** Số đầy đủ (vd 2.750.000.000 ₫) — không rút tỷ/triệu để copy khớp lưới tổng. */
 const formatCurrencyOrDash = (value: number | null): string =>
@@ -121,10 +121,8 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         ? (grossProfit / totalRevenue) * 100
         : null;
     const afterTaxRef = grossProfit !== null && taxAmount !== null ? grossProfit - taxAmount : null;
-    const needsOtherNote =
-      ((revOther ?? 0) > 0 || (cogsOther ?? 0) > 0) && (watched.notes ?? "").trim().length === 0;
 
-    return { totalRevenue, totalCogs, grossProfit, grossMargin, afterTaxRef, needsOtherNote };
+    return { totalRevenue, totalCogs, grossProfit, grossMargin, afterTaxRef };
   }, [watched]);
 
   // So số đang gõ với tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp).
@@ -147,37 +145,10 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
       : null,
   ].filter((x): x is TotalMismatch => x !== null);
 
-  const hasPreviousMonthData = useMemo(() => {
-    if (!prev) return false;
-    return [
-      prev.revenue.project,
-      prev.revenue.saas,
-      prev.revenue.service,
-      prev.revenue.other,
-      prev.costOfGoods.project,
-      prev.costOfGoods.saas,
-      prev.costOfGoods.service,
-      prev.costOfGoods.other,
-      prev.taxAmount,
-    ].some((v) => v !== null);
-  }, [prev]);
+  const prevValues = useMemo(() => (prev ? toFinanceFormValues(prev) : null), [prev]);
+  const hasPreviousMonthData = Boolean(prevValues && Object.values(prevValues).some(Boolean));
 
   const handleCopyPrevious = useCallback(() => {
-    const prevValues = prev
-      ? {
-          revProject: nullableNumberToCanonical(prev.revenue.project),
-          revSaas: nullableNumberToCanonical(prev.revenue.saas),
-          revService: nullableNumberToCanonical(prev.revenue.service),
-          revOther: nullableNumberToCanonical(prev.revenue.other),
-          cogsProject: nullableNumberToCanonical(prev.costOfGoods.project),
-          cogsSaas: nullableNumberToCanonical(prev.costOfGoods.saas),
-          cogsService: nullableNumberToCanonical(prev.costOfGoods.service),
-          cogsOther: nullableNumberToCanonical(prev.costOfGoods.other),
-          taxAmount: nullableNumberToCanonical(prev.taxAmount),
-          notes: prev.notes ?? "",
-        }
-      : null;
-
     applyPreviousMonthValues({
       form,
       prevValues,
@@ -193,7 +164,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
         copiedAll: t("copyPrevCopied", { month: prevMonthLabel }),
       },
     });
-  }, [confirmDestructive, form, prev, prevMonthLabel, t, tCommon]);
+  }, [confirmDestructive, form, prevValues, prevMonthLabel, t, tCommon]);
 
   const isDirty = form.formState.isDirty;
   const lastSavedAt = record?.updatedAt ?? null;
@@ -227,7 +198,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }
 
-  const clearFields = (fields: (keyof FinanceFormValues)[]) => {
+  const clearFields = (fields: readonly (keyof FinanceFormValues)[]) => {
     for (const key of fields) {
       form.setValue(key, "", { shouldDirty: true });
     }
@@ -309,7 +280,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
                 {canWrite && (
                   <ClearCardButton
                     title={t("finance.revenueCard")}
-                    onClear={() => clearFields(["revProject", "revSaas", "revService", "revOther"])}
+                    onClear={() => clearFields(REVENUE_KEYS)}
                   />
                 )}
               </div>
@@ -317,26 +288,13 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<FinanceFormValues>
-                  name="revProject"
-                  label={t("finance.fields.revProject")}
-                  previousValue={prev?.revenue.project ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="revSaas"
-                  label={t("finance.fields.revSaas")}
-                  previousValue={prev?.revenue.saas ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="revService"
-                  label={t("finance.fields.revService")}
-                  previousValue={prev?.revenue.service ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="revOther"
-                  label={t("finance.fields.revOther")}
-                  previousValue={prev?.revenue.other ?? null}
-                />
+                {REVENUE_KEYS.map((key) => (
+                  <DataEntryNumericField<FinanceFormValues>
+                    key={key}
+                    name={key}
+                    label={t(`finance.fields.${key}`)}
+                  />
+                ))}
               </div>
             </div>
           </SectionCard>
@@ -352,9 +310,7 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
                 {canWrite && (
                   <ClearCardButton
                     title={t("finance.cogsCard")}
-                    onClear={() =>
-                      clearFields(["cogsProject", "cogsSaas", "cogsService", "cogsOther"])
-                    }
+                    onClear={() => clearFields(COGS_KEYS)}
                   />
                 )}
               </div>
@@ -362,72 +318,39 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
-                <DataEntryNumericField<FinanceFormValues>
-                  name="cogsProject"
-                  label={t("finance.fields.cogsProject")}
-                  previousValue={prev?.costOfGoods.project ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="cogsSaas"
-                  label={t("finance.fields.cogsSaas")}
-                  previousValue={prev?.costOfGoods.saas ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="cogsService"
-                  label={t("finance.fields.cogsService")}
-                  previousValue={prev?.costOfGoods.service ?? null}
-                />
-                <DataEntryNumericField<FinanceFormValues>
-                  name="cogsOther"
-                  label={t("finance.fields.cogsOther")}
-                  previousValue={prev?.costOfGoods.other ?? null}
-                />
+                {COGS_KEYS.map((key) => (
+                  <DataEntryNumericField<FinanceFormValues>
+                    key={key}
+                    name={key}
+                    label={t(`finance.fields.${key}`)}
+                  />
+                ))}
               </div>
             </div>
           </SectionCard>
         </div>
 
-        {/* Thuế TNDN & Ghi chú */}
         <SectionCard
           titleIcon={FileText}
-          title={t("finance.taxNotesCard")}
+          title={t("finance.taxCard")}
           headerRight={
             canWrite && (
               <ClearCardButton
-                title={t("finance.taxNotesCard")}
-                onClear={() => clearFields(["taxAmount", "notes"])}
+                title={t("finance.taxCard")}
+                onClear={() => clearFields(["taxAmount"])}
               />
             )
           }
         >
-          <div className="@container">
-            <div className="grid grid-cols-1 gap-4 @min-[36rem]:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-              <DataEntryNumericField<FinanceFormValues>
-                name="taxAmount"
-                label={t("finance.fields.taxAmount")}
-                previousValue={prev?.taxAmount ?? null}
-              />
-              <div className="space-y-1.5">
-                <TextareaField<FinanceFormValues>
-                  name="notes"
-                  label={t("finance.fields.notes")}
-                  required={live.needsOtherNote}
-                  rows={2}
-                  placeholder={t("finance.placeholders.notes")}
-                />
-                {live.needsOtherNote && (
-                  <p className="text-warning inline-flex items-center gap-1.5 text-xs font-medium">
-                    <AlertTriangle aria-hidden className="size-3.5 shrink-0" />
-                    {t("finance.notesRequiredWarning")}
-                  </p>
-                )}
-              </div>
-            </div>
+          <div className="max-w-xs">
+            <DataEntryNumericField<FinanceFormValues>
+              name="taxAmount"
+              label={t("finance.fields.taxAmount")}
+            />
           </div>
         </SectionCard>
 
         <AuditStampBar
-          audit={record}
           canWrite={canWrite}
           onAutofill={() => {
             const sample = buildFinanceAutofill();

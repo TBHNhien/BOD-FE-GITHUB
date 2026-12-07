@@ -51,12 +51,12 @@ const attrition = (leavers: number, headcount: number): number =>
   headcount > 0 ? round1((leavers / headcount) * 100) : 0;
 
 /**
- * Dựng dữ liệu màn 1.2 từ số liệu nhân sự thật của BE. `highlights` và `personnelCost` do
- * phần Nhập số liệu bổ sung ở bước sau; chi phí nhân sự không có số cố định nên để trống.
+ * Dựng dữ liệu màn 1.2 từ số liệu nhân sự thật của BE. `personnelCost` do phần Nhập số liệu
+ * bổ sung ở bước sau.
  */
 export const buildHrFromBackend = (
   be: BackendHrOverview,
-): Omit<HrDashboardData, "highlights" | "personnelCost"> => {
+): Omit<HrDashboardData, "personnelCost"> => {
   const { comparison, summary } = be;
   const headcount = comparison.headcountAtPeriodEnd;
   const hires = summary.newHiresInPeriod;

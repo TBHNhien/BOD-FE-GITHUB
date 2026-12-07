@@ -54,7 +54,6 @@ export const buildFinanceAutofill = (): FinanceFormValues => ({
   cogsService: String(randomInt(1, 3) * 100_000_000),
   cogsOther: "0",
   taxAmount: String(randomInt(1, 3) * 80_000_000),
-  notes: "Điều chỉnh nghiệm thu giai đoạn 2 và thu phụ trợ đào tạo khách hàng.",
 });
 
 export const buildAccountingAutofill = (): AccountingFormValues => {
@@ -71,11 +70,9 @@ export const buildAccountingAutofill = (): AccountingFormValues => {
     longTermLiabilities: String(longTermLiabilities),
     equity: String(equity),
     closingStatus: "CLOSING",
-    balanceNotes: "Đã đối chiếu sổ cái và công nợ phải thu cuối kỳ.",
     bankBalance: String(randomInt(6, 12) * 1_000_000_000),
     cashOnHand: String(randomInt(2, 8) * 100_000_000),
     operatingReserveMonths: String(randomInt(4, 7)),
-    fundNotes: "Bao gồm tiền gửi kỳ hạn 3 tháng tại Vietcombank.",
   };
 };
 
@@ -93,18 +90,12 @@ export const buildHrAutofill = (): HrFormValues => {
     levelExecutive: String(levelExecutive),
     levelManager: String(levelManager),
     levelStaff: String(levelStaff),
-    trainingHours: String(randomInt(180, 420)),
-    mandatoryTrainingPercent: String(randomInt(88, 99)),
-    enps: String(randomInt(35, 68)),
     // Khớp tổng cấp bậc để không bật cảnh báo lệch quân số.
     headcount: String(levelExecutive + levelManager + levelStaff),
-    plannedHires: String(randomInt(3, 8)),
-    hiringNotes: "Ưu tiên tuyển 2 kỹ sư Backend .NET và 2 triển khai dự án.",
     baseSalary: String(randomInt(12, 16) * 100_000_000),
     bonusAllowance: String(randomInt(2, 4) * 100_000_000),
     insuranceWelfare: String(randomInt(2, 3) * 100_000_000),
     trainingRecruiting: String(randomInt(4, 9) * 10_000_000),
-    costNotes: "Bao gồm phụ cấp ăn trưa và thưởng KPI quý.",
   };
 };
 
@@ -155,5 +146,4 @@ export const buildSaasCostsAutofill = (): SaasCostsFormValues => ({
   support: String(randomInt(12, 22) * 10_000_000),
   rnd: String(randomInt(35, 65) * 10_000_000),
   other: String(randomInt(2, 6) * 10_000_000),
-  notes: "Chi phí máy chủ sản phẩm SaaS và bản quyền giám sát hệ thống.",
 });

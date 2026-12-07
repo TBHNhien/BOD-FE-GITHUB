@@ -1,10 +1,9 @@
 "use client";
 
-import { Clock, Eraser, Keyboard, PenLine, Zap } from "lucide-react";
+import { Eraser, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton, AppTooltip } from "@/shared/components";
-import { formatDisplayDateTime } from "@/shared/utils/date.utils";
-import type { DataEntryAuditMeta } from "../types/data-entry.type";
+import { ENV } from "@/shared/config/env";
 
 interface ClearCardButtonProps {
   title: string;
@@ -35,53 +34,29 @@ export const ClearCardButton = ({ title, disabled = false, onClear }: ClearCardB
 };
 
 interface AuditStampBarProps {
-  audit: DataEntryAuditMeta | null | undefined;
   canWrite: boolean;
   onAutofill?: () => void;
 }
 
-/** Dải thông tin tạo/cập nhật, gợi ý phím tắt và nút Điền nhanh (chỉ Local). */
-export const AuditStampBar = ({ audit, canWrite, onAutofill }: AuditStampBarProps) => {
-  const t = useTranslations("dataEntry");
+/**
+ * Nút Điền nhanh cuối form (chỉ Local). Giờ lưu đã hiện ở thanh trên ("Đã lưu lúc …")
+ * nên không lặp lại ở đây.
+ */
+export const AuditStampBar = ({ canWrite, onAutofill }: AuditStampBarProps) => {
   const tCommon = useTranslations("common");
+  if (!ENV.IS_LOCAL || !canWrite || !onAutofill) return null;
 
   return (
-    <div className="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs shadow-2xs">
-      <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
-        {audit?.createdAt ? (
-          <span className="inline-flex items-center gap-1.5">
-            <Clock aria-hidden className="size-3.5 shrink-0" />
-            {t("audit.created", { time: formatDisplayDateTime(audit.createdAt) })}
-          </span>
-        ) : (
-          <span>{t("notEntered")}</span>
-        )}
-        {Boolean(audit?.updatedAt) && (
-          <span className="inline-flex items-center gap-1.5">
-            <PenLine aria-hidden className="size-3.5 shrink-0" />
-            {t("audit.updated", { time: formatDisplayDateTime(audit?.updatedAt) })}
-            {Boolean(audit?.updatedBy) && ` ${t("audit.updatedBy", { name: audit!.updatedBy! })}`}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-muted-foreground hidden items-center gap-1.5 sm:inline-flex">
-          <Keyboard aria-hidden className="size-3.5 shrink-0" />
-          {t("keyboardHint")}
-        </span>
-        {canWrite && onAutofill && (
-          <AppButton
-            type="button"
-            variant="outline"
-            size="sm"
-            leftIcon={<Zap className="text-warning size-3.5" />}
-            onClick={onAutofill}
-          >
-            {tCommon("autofill")}
-          </AppButton>
-        )}
-      </div>
+    <div className="flex justify-end">
+      <AppButton
+        type="button"
+        variant="outline"
+        size="sm"
+        leftIcon={<Zap className="text-warning size-3.5" />}
+        onClick={onAutofill}
+      >
+        {tCommon("autofill")}
+      </AppButton>
     </div>
   );
 };
