@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
-import { BarChart3, CircleDollarSign, MapPin, PieChart, Trophy } from "lucide-react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { Activity, Building2, ChartColumnIncreasing, Coins, MapPin, PieChart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   DashboardPeriodFilter,
@@ -12,25 +12,38 @@ import {
 import {
   dxRevenueQueries,
   fromOverviewPeriod,
+  monthPeriodParams,
   type DxProvinceSummary,
 } from "@/features/digital-transform-revenue";
 import { usePermissions } from "@/shared/auth/use-permissions";
 import {
-  DonutChart,
-  DonutLegend,
+  ComboChart,
   EmptyState,
   ErrorState,
-  KpiTile,
   OverviewGroup,
   Page,
   PageLoading,
   SectionCard,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
-import { GovDxCompareBars } from "../components/GovDxCompareBars";
+import {
+  formatBillionVnd,
+  formatDecimal,
+  formatNumber,
+  formatVndCurrency,
+} from "@/shared/utils/format.utils";
+import { shortCompanyName } from "@/shared/utils/label.utils";
+import { GovDxFinanceSummary } from "../components/GovDxFinanceSummary";
+import { GovDxLegendDonutCard } from "../components/GovDxLegendDonutCard";
+import {
+  buildDxCustomerBreakdown,
+  buildDxStatusBreakdown,
+  collectDxProjects,
+} from "../utils/gov-dx-breakdown.utils";
+import { formatDxTrendLabel, monthsForOverviewPeriod } from "../utils/gov-dx-trend.utils";
 
 const PERIODS: readonly DashboardUiPeriod[] = ["month", "quarter", "year"];
+const BILLION = 1_000_000_000;
 
 const SLICE_COLORS = [
   "var(--chart-1)",
@@ -42,6 +55,8 @@ const SLICE_COLORS = [
 
 const OTHER_COLOR = "var(--muted-foreground)";
 const TOP_SLICE_COUNT = 5;
+
+const toBillion = (amount: number): number => amount / BILLION;
 
 const formatShare = (percentage: number): string =>
   Number.isInteger(percentage) ? `${percentage}%` : `${formatDecimal(percentage)}%`;
@@ -80,26 +95,12 @@ const buildDonutSlices = (
   return slices;
 };
 
-const ChartLegend = ({ label, color }: { label: string; color: string }) => (
-  <div className="mt-2 overflow-x-auto">
-    <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap items-center gap-x-3 text-xs whitespace-nowrap">
-      <span className="inline-flex items-center gap-1.5">
-        <span
-          aria-hidden
-          className="size-2.5 shrink-0 rounded-xs"
-          style={{ backgroundColor: color }}
-        />
-        <span className="text-foreground">{label}</span>
-      </span>
-    </p>
-  </div>
-);
-
 export const GovDxOverviewView = () => {
   const t = useTranslations("govDx");
   const { can } = usePermissions();
   const { params, setParams, setPeriod, goToCurrent, stepPeriod, canStepNext } =
     useDashboardSearchParams({ allowedPeriods: PERIODS, defaultPeriod: "year" });
+  const canRead = can("DigitalTransformationRevenue.Read");
   const summaryQuery = useQuery({
     ...dxRevenueQueries.summary(
       fromOverviewPeriod({
@@ -109,15 +110,134 @@ export const GovDxOverviewView = () => {
         quarter: params.quarter,
       }),
     ),
-    enabled: can("DigitalTransformationRevenue.Read"),
+    enabled: canRead,
+  });
+  const trendMonths = monthsForOverviewPeriod({
+    period: params.period,
+    month: params.month,
+    quarter: params.quarter,
+  });
+  const trendQueries = useQueries({
+    queries: trendMonths.map((month) => ({
+      ...dxRevenueQueries.summary(monthPeriodParams(params.year, month)),
+      enabled: canRead && summaryQuery.isSuccess,
+    })),
   });
   const provinces = summaryQuery.data?.provinces ?? [];
   const totalRevenue = summaryQuery.data?.totalRevenue ?? 0;
+  const totalContractValue = summaryQuery.data?.totalContractValue ?? 0;
+  const totalActualCost = summaryQuery.data?.totalActualCost ?? 0;
   const provinceCount = summaryQuery.data?.provinceCount ?? 0;
-  const leader = provinces[0];
   const slices = buildDonutSlices(provinces, t("charts.other"));
   const hasData = provinceCount > 0;
-  const maxRankRevenue = Math.max(1, ...slices.map((slice) => slice.revenue));
+  const projects = collectDxProjects(provinces);
+  const status = buildDxStatusBreakdown(projects);
+  const customers = buildDxCustomerBreakdown(projects);
+  const percentOfProjects = (count: number) =>
+    status.total > 0 ? (count / status.total) * 100 : 0;
+  const countText = (count: number) => `${count} (${formatDecimal(percentOfProjects(count))}%)`;
+  const statusRows = [
+    {
+      label: t("statusCard.completed"),
+      value: status.completed,
+      color: "var(--chart-1)",
+      text: countText(status.completed),
+    },
+    {
+      label: t("statusCard.inProgress"),
+      value: status.inProgress,
+      color: "var(--chart-4)",
+      text: countText(status.inProgress),
+    },
+    {
+      label: t("statusCard.delayed"),
+      value: status.delayed,
+      color: "var(--destructive)",
+      text: countText(status.delayed),
+    },
+    ...(status.other > 0
+      ? [
+          {
+            label: t("statusCard.other"),
+            value: status.other,
+            color: "var(--muted-foreground)",
+            text: countText(status.other),
+          },
+        ]
+      : []),
+  ];
+  const revenueRows = slices.map((slice) => ({
+    label: slice.label,
+    value: slice.revenue,
+    color: slice.color,
+    text: `${formatVndCurrency(slice.revenue)} (${formatShare(slice.percentage)})`,
+  }));
+  const customerRows = [
+    ...customers.top.map((item) => ({
+      label: shortCompanyName(item.name),
+      value: item.projectCount,
+      text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
+    })),
+    ...(customers.othersProjectCount > 0
+      ? [
+          {
+            label: t("customerCard.others", { count: customers.othersCount }),
+            value: customers.othersProjectCount,
+            color: "var(--chart-5)",
+            text: countText(customers.othersProjectCount),
+          },
+        ]
+      : []),
+    ...(customers.noneCount > 0
+      ? [
+          {
+            label: t("customerCard.none"),
+            value: customers.noneCount,
+            color: "var(--muted-foreground)",
+            text: countText(customers.noneCount),
+          },
+        ]
+      : []),
+  ];
+  const projectsCenter = (
+    <>
+      <span className="text-foreground text-lg font-extrabold tabular-nums">
+        {formatNumber(status.total)}
+      </span>
+      <span className="text-muted-foreground text-xs">{t("statusCard.center")}</span>
+    </>
+  );
+  const revenueCenter = (
+    <>
+      <span className="text-foreground max-w-full text-lg leading-tight font-extrabold tracking-tight break-words tabular-nums">
+        {formatBillionVnd(totalRevenue / BILLION)}
+      </span>
+      <span className="text-muted-foreground text-xs">{t("charts.donutCenter")}</span>
+    </>
+  );
+  const trendLoading = trendQueries.some((query) => query.isLoading || query.isPending);
+  const trend = trendMonths.map((month, index) => {
+    const data = trendQueries[index]?.data;
+    if (!data) {
+      return {
+        label: formatDxTrendLabel(params.year, month),
+        revenue: null as number | null,
+        cost: null as number | null,
+        profit: null as number | null,
+      };
+    }
+    const revenue = toBillion(data.totalRevenue);
+    const cost = toBillion(data.totalActualCost);
+    return {
+      label: formatDxTrendLabel(params.year, month),
+      revenue,
+      cost,
+      profit: revenue - cost,
+    };
+  });
+  const hasTrendData = trend.some(
+    (point) => point.revenue !== null || point.cost !== null || point.profit !== null,
+  );
 
   return (
     <Page
@@ -145,90 +265,116 @@ export const GovDxOverviewView = () => {
       )}
       {summaryQuery.isSuccess && (
         <div className="space-y-6">
-          <OverviewGroup title={t("sections.overview")} icon={CircleDollarSign} tier="primary">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <KpiTile
-                icon={<CircleDollarSign />}
-                iconTone="success"
-                label={t("kpi.totalRevenue")}
-                value={formatVndCurrency(totalRevenue)}
-              />
-              <KpiTile
-                icon={<MapPin />}
-                iconTone="info"
-                label={t("kpi.provinceCount")}
-                value={formatNumber(provinceCount)}
-              />
-              <KpiTile
-                icon={<Trophy />}
-                iconTone="warning"
-                label={t("kpi.leader")}
-                value={leader ? leader.provinceName : "—"}
-                hint={leader ? formatVndCurrency(leader.revenue) : undefined}
-              />
-            </div>
-          </OverviewGroup>
-
-          <OverviewGroup title={t("sections.structure")} icon={PieChart} tier="primary">
+          <OverviewGroup title={t("sections.overview")} icon={PieChart} tier="primary">
             {!hasData ? (
               <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
             ) : (
-              <div className="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-2">
-                <SectionCard className="h-full" title={t("charts.donutTitle")} titleIcon={PieChart}>
-                  <div className="@container">
-                    <div className="flex flex-col items-center justify-center gap-4 @min-[26rem]:flex-row @min-[26rem]:gap-6">
-                      <div className="w-40 max-w-full shrink-0">
-                        <DonutChart
-                          fluid
-                          size={160}
-                          thickness={32}
-                          showPercent
-                          ariaLabel={t("aria.donut")}
-                          segments={slices
-                            .filter((slice) => slice.revenue > 0)
-                            .map((slice) => ({
-                              label: slice.label,
-                              value: slice.revenue,
-                              color: slice.color,
-                            }))}
-                          center={
-                            <>
-                              <span className="text-foreground text-lg font-extrabold tracking-tight tabular-nums">
-                                {formatVndCurrency(totalRevenue)}
-                              </span>
-                              <span className="text-muted-foreground text-xs">
-                                {t("charts.donutCenter")}
-                              </span>
-                            </>
-                          }
-                        />
-                      </div>
-                      <DonutLegend
-                        items={slices.map((slice) => ({
-                          key: slice.key,
-                          label: slice.label,
-                          color: slice.color,
-                          value: formatVndCurrency(slice.revenue),
-                          share: formatShare(slice.percentage),
-                        }))}
-                      />
-                    </div>
-                  </div>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                <GovDxLegendDonutCard
+                  title={t("statusCard.title")}
+                  titleIcon={Activity}
+                  ariaLabel={t("statusCard.aria")}
+                  rows={statusRows}
+                  center={projectsCenter}
+                />
+                <GovDxLegendDonutCard
+                  title={t("charts.donutTitle")}
+                  titleIcon={PieChart}
+                  ariaLabel={t("aria.donut")}
+                  rows={revenueRows.filter((row) => row.value > 0)}
+                  center={revenueCenter}
+                />
+                <GovDxLegendDonutCard
+                  className="md:col-span-2 xl:col-span-1"
+                  title={t("customerCard.title")}
+                  titleIcon={Building2}
+                  ariaLabel={t("customerCard.aria")}
+                  rows={customerRows}
+                  center={projectsCenter}
+                />
+              </div>
+            )}
+          </OverviewGroup>
+
+          <OverviewGroup title={t("sections.pnl")} icon={Coins} tier="primary">
+            {!hasData ? (
+              <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
+            ) : (
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                <SectionCard
+                  className="lg:col-span-5 xl:col-span-4"
+                  title={t("financeCard.title")}
+                  titleIcon={Coins}
+                >
+                  <GovDxFinanceSummary
+                    contractValue={totalContractValue}
+                    revenue={totalRevenue}
+                    cost={totalActualCost}
+                  />
                 </SectionCard>
 
-                <SectionCard className="h-full" title={t("charts.rankTitle")} titleIcon={BarChart3}>
-                  <GovDxCompareBars
-                    split
-                    ariaLabel={t("aria.rank")}
-                    items={slices.map((slice) => ({
-                      key: slice.key,
-                      label: slice.label,
-                      value: formatVndCurrency(slice.revenue),
-                      ratio: (slice.revenue / maxRankRevenue) * 100,
-                      href: slice.key === "other" ? undefined : PATHS.GOV_DX.DETAIL(slice.key),
-                    }))}
-                  />
-                  <ChartLegend label={t("charts.rankSeries")} color="var(--chart-1)" />
+                <SectionCard
+                  className="lg:col-span-7 xl:col-span-8"
+                  title={t("pnlCard.title")}
+                  titleIcon={ChartColumnIncreasing}
+                >
+                  {trendLoading ? (
+                    <PageLoading variant="cards" />
+                  ) : !hasTrendData ? (
+                    <p className="text-muted-foreground py-10 text-center text-sm">
+                      {t("pnlCard.noData")}
+                    </p>
+                  ) : (
+                    <>
+                      <div className="mx-auto max-w-2xl">
+                        <ComboChart
+                          xAxis="month"
+                          yAxis="billionVnd"
+                          ariaLabel={t("pnlCard.aria")}
+                          labels={trend.map((point) => point.label)}
+                          height={224}
+                          bars={[
+                            {
+                              label: t("pnlCard.revenue"),
+                              color: "var(--chart-1)",
+                              values: trend.map((point) => point.revenue),
+                            },
+                            {
+                              label: t("pnlCard.cost"),
+                              color: "var(--chart-2)",
+                              values: trend.map((point) => point.cost),
+                            },
+                          ]}
+                          lines={[
+                            {
+                              label: t("pnlCard.profit"),
+                              color: "var(--chart-4)",
+                              values: trend.map((point) => point.profit),
+                            },
+                          ]}
+                        />
+                      </div>
+                      <div className="mt-2 overflow-x-auto">
+                        <p className="text-muted-foreground mx-auto flex w-fit flex-nowrap justify-center gap-x-5 text-xs whitespace-nowrap">
+                          {(
+                            [
+                              ["revenue", "var(--chart-1)"],
+                              ["cost", "var(--chart-2)"],
+                              ["profit", "var(--chart-4)"],
+                            ] as const
+                          ).map(([key, color]) => (
+                            <span key={key} className="inline-flex shrink-0 items-center gap-1.5">
+                              <span
+                                className="size-2.5 rounded-xs"
+                                style={{ backgroundColor: color }}
+                              />
+                              {t(`pnlCard.${key}`)}
+                            </span>
+                          ))}
+                        </p>
+                      </div>
+                    </>
+                  )}
                 </SectionCard>
               </div>
             )}
