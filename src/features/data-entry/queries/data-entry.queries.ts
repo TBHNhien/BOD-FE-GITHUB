@@ -3,14 +3,15 @@ import { dashboardKeys } from "@/features/dashboard";
 import { unwrapApiResult } from "@/shared/api/handle-api";
 import {
   getAccountingMonth,
+  getCompanyExpenseMonthTotal,
   getDataEntryStatus,
   getFinanceMonth,
   getHrMonth,
   getPaymentMilestones,
   getPlannedExpenses,
-  getProjectRevenueCosts,
   getRealProductOptions,
   getRealProjectOptions,
+  getRevenueCostTotals,
   getSaasCostsMonth,
   getSaasSubscriptions,
 } from "../services/data-entry.service";
@@ -19,8 +20,9 @@ export const dataEntryKeys = {
   all: ["data-entry"] as const,
   status: (month: string, year: number) => [...dataEntryKeys.all, "status", month, year] as const,
   finance: (month: string) => [...dataEntryKeys.all, "finance", month] as const,
-  projectRevenueCosts: (year: number) =>
-    [...dataEntryKeys.all, "project-revenue-costs", year] as const,
+  revenueCostTotals: (year: number) => [...dataEntryKeys.all, "revenue-cost-totals", year] as const,
+  companyExpenseMonth: (month: string) =>
+    [...dataEntryKeys.all, "company-expense-month", month] as const,
   accounting: (month: string) => [...dataEntryKeys.all, "accounting", month] as const,
   plannedExpenses: (month?: string, status?: string) =>
     [...dataEntryKeys.all, "planned-expenses", month ?? "all", status ?? "all"] as const,
@@ -93,11 +95,16 @@ export const dataEntryQueries = {
       queryFn: async ({ signal }) =>
         unwrapApiResult(await getDataEntryStatus({ month, year }, { signal })),
     }),
-  projectRevenueCosts: (year: number) =>
+  revenueCostTotals: (year: number) =>
     queryOptions({
-      queryKey: dataEntryKeys.projectRevenueCosts(year),
+      queryKey: dataEntryKeys.revenueCostTotals(year),
+      queryFn: async ({ signal }) => unwrapApiResult(await getRevenueCostTotals(year, { signal })),
+    }),
+  companyExpenseMonth: (month: string) =>
+    queryOptions({
+      queryKey: dataEntryKeys.companyExpenseMonth(month),
       queryFn: async ({ signal }) =>
-        unwrapApiResult(await getProjectRevenueCosts(year, { signal })),
+        unwrapApiResult(await getCompanyExpenseMonthTotal(month, { signal })),
     }),
   finance: (month: string) =>
     queryOptions({

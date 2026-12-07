@@ -1,15 +1,11 @@
 /**
- * BFF biểu đồ "Doanh Thu Và Chi Phí" (1.1 Điều Hành): 12 tháng doanh thu / chi phí dự án nhập tay
- * của một năm, đọc qua BE GET /api/v1/dashboard/executive/manual-entries (quyền xem dashboard).
+ * BFF 12 tháng doanh thu / chi phí nhập tay của một năm, qua BE GET /api/v1/dashboard/executive/manual-entries
+ * (quyền xem dashboard). 1.1 "Doanh Thu Và Chi Phí" đọc số tổng; Phân hệ 2 "Doanh Thu – Chi Phí – Lợi Nhuận" đọc số dự án.
  */
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { openDashboardEntries } from "@/app/api/_bff/data-entry-backend";
-import {
-  monthKey,
-  parseYear,
-  toProjectRevenueCostYear,
-} from "@/app/api/_bff/project-revenue-costs";
+import { monthKey, parseYear, toRevenueCostYear } from "@/app/api/_bff/revenue-cost-months";
 
 export async function GET(request: NextRequest) {
   const year = parseYear(request.nextUrl.searchParams.get("year"));
@@ -18,7 +14,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     result: true,
-    data: toProjectRevenueCostYear(access.state, year),
+    data: toRevenueCostYear(access.state, year),
     message: "OK",
     statusCode: 200,
   });

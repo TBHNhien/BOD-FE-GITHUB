@@ -6,6 +6,7 @@ import type {
   DataEntryStatusResponse,
   FinanceLedgerEntry,
   FinanceMonthData,
+  FinanceTotals,
   HrMonthData,
   MonthTabStatusMap,
   PaymentMilestoneRecord,
@@ -19,6 +20,7 @@ import type {
 
 export interface StoredFinanceMonth extends FinanceMonthData, DataEntryAuditMeta {
   periodStart: string;
+  totals: FinanceTotals;
 }
 
 export interface StoredAccountingMonth extends AccountingMonthData, DataEntryAuditMeta {
@@ -65,6 +67,7 @@ export const buildEmptyFinance = (month: string): StoredFinanceMonth => ({
   costOfGoods: { project: null, saas: null, service: null, other: null },
   taxAmount: null,
   notes: null,
+  totals: { revenue: null, cost: null },
   createdAt: null,
   updatedAt: null,
   updatedBy: null,

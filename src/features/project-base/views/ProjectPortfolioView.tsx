@@ -115,14 +115,15 @@ export const ProjectPortfolioView = () => {
   const data = query.data;
 
   // Biểu đồ Doanh Thu – Chi Phí – Lợi Nhuận: số nhập tay ở lưới Doanh thu – chi phí dự án (giống 1.1), số phát sinh từng tháng.
-  const revCostQuery = useQuery(dashboardQueries.projectRevenueCosts(periodParams.year));
+  // Số dự án nhập ở Nhập số liệu → Tài chính (Doanh thu dự án / Chi phí dự án), từng tháng.
+  const revCostQuery = useQuery(dashboardQueries.revenueCostMonths(periodParams.year));
   const trend = (revCostQuery.data?.months ?? [])
     .filter((m) => periodParams.period !== "month" || m.month === activeMonth)
     .map((m) => ({
       label: `T${m.month}`,
-      revenue: toBillionVnd(m.revenue ?? 0),
-      cost: toBillionVnd(m.cost ?? 0),
-      profit: toBillionVnd((m.revenue ?? 0) - (m.cost ?? 0)),
+      revenue: toBillionVnd(m.revenueProject ?? 0),
+      cost: toBillionVnd(m.costProject ?? 0),
+      profit: toBillionVnd((m.revenueProject ?? 0) - (m.costProject ?? 0)),
     }));
 
   const setFeaturedTab = (tab: FeaturedTabUi) => {

@@ -348,6 +348,8 @@ interface SingleFinanceWindow {
   enteredRevenueTotalVnd: number | null;
   cogsTotalVnd: number | null;
   taxAmountVnd: number | null;
+  revenueTotalVnd: number | null;
+  costTotalVnd: number | null;
   revenueStatus: BlockDataStatus;
   cogsStatus: BlockDataStatus;
   dataStatus: BlockDataStatus;
@@ -397,6 +399,9 @@ const rollupFinanceWindow = (
     enteredRevenueTotalVnd: totalRev.total,
     cogsTotalVnd: totalCogs.total,
     taxAmountVnd: sumFlow(taxList).total,
+    revenueTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.revenue ?? null))
+      .total,
+    costTotalVnd: sumFlow(months.map((m) => state.financeByMonth[m]?.totals.cost ?? null)).total,
     revenueStatus: totalRev.status,
     cogsStatus: totalCogs.status,
     dataStatus: combineStatuses([totalRev.status, totalCogs.status]),
@@ -421,6 +426,8 @@ export const rollupFinance = (
     enteredRevenueTotalVnd: cur.enteredRevenueTotalVnd,
     cogsTotalVnd: cur.cogsTotalVnd,
     taxAmountVnd: cur.taxAmountVnd,
+    revenueTotalVnd: cur.revenueTotalVnd,
+    costTotalVnd: cur.costTotalVnd,
     previous: {
       revenueProjectAdjVnd: prev.revenueProjectAdjVnd,
       revenueSaasVnd: prev.revenueSaasVnd,
@@ -429,6 +436,8 @@ export const rollupFinance = (
       enteredRevenueTotalVnd: prev.enteredRevenueTotalVnd,
       cogsTotalVnd: prev.cogsTotalVnd,
       taxAmountVnd: prev.taxAmountVnd,
+      revenueTotalVnd: prev.revenueTotalVnd,
+      costTotalVnd: prev.costTotalVnd,
     },
   };
 

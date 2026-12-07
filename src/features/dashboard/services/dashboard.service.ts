@@ -6,7 +6,7 @@ import type {
   ExecutiveDashboardFilterParams,
   ExecutiveOverviewData,
   ExecutivePortfolioData,
-  ProjectRevenueCostYearData,
+  RevenueCostMonthsData,
 } from "../types/dashboard.type";
 
 /** BE nhận query PascalCase (PeriodType, Month, ...). Bỏ trường rỗng để kích hoạt default rules. */
@@ -46,9 +46,9 @@ export const getExecutiveCustomerSegments = (
     options,
   );
 
-export const getExecutiveProjectRevenueCosts = (year: number, options?: RequestOptions) =>
-  callApi<ProjectRevenueCostYearData>(
-    ApiRouters.DASHBOARD.PROJECT_REVENUE_COSTS,
+export const getExecutiveRevenueCostMonths = (year: number, options?: RequestOptions) =>
+  callApi<RevenueCostMonthsData>(
+    ApiRouters.DASHBOARD.REVENUE_COST_MONTHS,
     { year },
     "get",
     options,

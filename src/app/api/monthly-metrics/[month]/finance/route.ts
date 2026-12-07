@@ -62,15 +62,14 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const rev = body.revenue ?? { project: null, saas: null, service: null, other: null };
   const cogs = body.costOfGoods ?? { project: null, saas: null, service: null, other: null };
 
-  // Doanh thu / giá vốn dự án nhập ở lưới "Doanh thu – Chi phí dự án"; tab này giữ nguyên số đang lưu (gán bên dưới).
   const revenue = {
-    project: null as number | null,
+    project: normalizeNullableNonNegative(rev.project, "revProject", errors),
     saas: normalizeNullableNonNegative(rev.saas, "revSaas", errors),
     service: normalizeNullableNonNegative(rev.service, "revService", errors),
     other: normalizeNullableNonNegative(rev.other, "revOther", errors),
   };
   const costOfGoods = {
-    project: null as number | null,
+    project: normalizeNullableNonNegative(cogs.project, "cogsProject", errors),
     saas: normalizeNullableNonNegative(cogs.saas, "cogsSaas", errors),
     service: normalizeNullableNonNegative(cogs.service, "cogsService", errors),
     other: normalizeNullableNonNegative(cogs.other, "cogsOther", errors),
@@ -93,14 +92,13 @@ export async function PUT(request: NextRequest, context: RouteContext) {
   const access = await openDataEntry(request, monthRange(month));
   if (access.kind === "error") return access.response;
 
-  const stored = access.state.financeByMonth[month];
-  revenue.project = stored?.revenue.project ?? null;
-  costOfGoods.project = stored?.costOfGoods.project ?? null;
+  // Số tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp): tab này giữ nguyên số đang lưu, không nhận từ client.
+  const totals = access.state.financeByMonth[month]?.totals ?? { revenue: null, cost: null };
 
   const failure = await saveSections(
     request,
     month,
-    financeSections({ revenue, costOfGoods, taxAmount, notes }),
+    financeSections({ revenue, costOfGoods, taxAmount, notes, totals }),
   );
   if (failure) return failure;
 

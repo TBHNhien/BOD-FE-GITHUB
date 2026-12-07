@@ -22,6 +22,7 @@ import {
   TextareaField,
   useConfirm,
 } from "@/shared/components";
+import { usePermissions } from "@/shared/auth/use-permissions";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { formatDecimal, formatVndCurrency } from "@/shared/utils/format.utils";
 import { dataEntryQueries, refreshFinanceMonth } from "../queries/data-entry.queries";
@@ -42,7 +43,9 @@ import {
   shiftYearMonth,
   sumNullable,
 } from "../utils/data-entry.utils";
+import { costPartsOf, findMismatch, type TotalMismatch } from "../utils/total-mismatch.utils";
 import { AuditStampBar, ClearCardButton } from "./AuditStampBar";
+import { TotalMismatchNotice } from "./TotalMismatchNotice";
 import { applyPreviousMonthValues } from "./copy-previous-month";
 import { DataEntryNumericField } from "./DataEntryNumericField";
 import { useFastEntryForm } from "./use-fast-entry-form";
@@ -123,13 +126,34 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
     return { totalRevenue, totalCogs, grossProfit, grossMargin, afterTaxRef, needsOtherNote };
   }, [watched]);
 
+  // So số đang gõ với tổng nhập ở lưới tổng (tab Chi phí doanh nghiệp).
+  // Chưa có số Chi phí DN (thiếu quyền / đang tải) thì KHÔNG so tổng chi phí — tránh báo lệch sai.
+  const { can } = usePermissions();
+  const expenseQuery = useQuery({
+    ...dataEntryQueries.companyExpenseMonth(month),
+    enabled: can("CompanyExpense.ReadAll"),
+  });
+  const monthNumber = Number(month.slice(5, 7));
+  const mismatches = [
+    findMismatch("revenue", monthNumber, record?.totals.revenue ?? null, live.totalRevenue),
+    expenseQuery.isSuccess
+      ? findMismatch(
+          "cost",
+          monthNumber,
+          record?.totals.cost ?? null,
+          costPartsOf(live.totalCogs, expenseQuery.data),
+        )
+      : null,
+  ].filter((x): x is TotalMismatch => x !== null);
+
   const hasPreviousMonthData = useMemo(() => {
     if (!prev) return false;
-    // Số dự án nhập ở lưới Doanh thu – chi phí dự án, không sao chép ở tab này.
     return [
+      prev.revenue.project,
       prev.revenue.saas,
       prev.revenue.service,
       prev.revenue.other,
+      prev.costOfGoods.project,
       prev.costOfGoods.saas,
       prev.costOfGoods.service,
       prev.costOfGoods.other,
@@ -140,9 +164,11 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
   const handleCopyPrevious = useCallback(() => {
     const prevValues = prev
       ? {
+          revProject: nullableNumberToCanonical(prev.revenue.project),
           revSaas: nullableNumberToCanonical(prev.revenue.saas),
           revService: nullableNumberToCanonical(prev.revenue.service),
           revOther: nullableNumberToCanonical(prev.revenue.other),
+          cogsProject: nullableNumberToCanonical(prev.costOfGoods.project),
           cogsSaas: nullableNumberToCanonical(prev.costOfGoods.saas),
           cogsService: nullableNumberToCanonical(prev.costOfGoods.service),
           cogsOther: nullableNumberToCanonical(prev.costOfGoods.other),
@@ -251,6 +277,8 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
           />
         </div>
 
+        <TotalMismatchNotice mismatches={mismatches} hint={t("totalMismatch.financeHint")} />
+
         {/* Doanh thu & Giá vốn 2 thẻ song song */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           <SectionCard
@@ -260,14 +288,18 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
               canWrite && (
                 <ClearCardButton
                   title={t("finance.revenueCard")}
-                  onClear={() => clearFields(["revSaas", "revService", "revOther"])}
+                  onClear={() => clearFields(["revProject", "revSaas", "revService", "revOther"])}
                 />
               )
             }
           >
-            {/* Doanh thu / giá vốn dự án nhập ở Danh mục & từ điển → Doanh thu – Chi phí dự án. */}
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                <DataEntryNumericField<FinanceFormValues>
+                  name="revProject"
+                  label={t("finance.fields.revProject")}
+                  previousValue={prev?.revenue.project ?? null}
+                />
                 <DataEntryNumericField<FinanceFormValues>
                   name="revSaas"
                   label={t("finance.fields.revSaas")}
@@ -294,13 +326,20 @@ export const FinanceTab = ({ month, canWrite, onRegisterController }: FinanceTab
               canWrite && (
                 <ClearCardButton
                   title={t("finance.cogsCard")}
-                  onClear={() => clearFields(["cogsSaas", "cogsService", "cogsOther"])}
+                  onClear={() =>
+                    clearFields(["cogsProject", "cogsSaas", "cogsService", "cogsOther"])
+                  }
                 />
               )
             }
           >
             <div className="@container">
               <div className="grid grid-cols-1 gap-4 @min-[28rem]:grid-cols-2">
+                <DataEntryNumericField<FinanceFormValues>
+                  name="cogsProject"
+                  label={t("finance.fields.cogsProject")}
+                  previousValue={prev?.costOfGoods.project ?? null}
+                />
                 <DataEntryNumericField<FinanceFormValues>
                   name="cogsSaas"
                   label={t("finance.fields.cogsSaas")}

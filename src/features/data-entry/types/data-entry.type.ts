@@ -61,17 +61,35 @@ export interface FinanceMonthData {
   notes: string | null;
 }
 
-/** Một tháng của lưới "Doanh thu – Chi phí dự án" (số phát sinh trong tháng, đồng). Lưu ở FINANCE.revenueProject / cogsProject. */
-export interface ProjectRevenueCostMonth {
-  /** 1–12 */
-  month: number;
+/** Tổng toàn công ty nhập tay theo tháng (FINANCE.revenueTotal / costTotal) — không cộng từ thành phần. */
+export interface FinanceTotals {
   revenue: number | null;
   cost: number | null;
 }
 
-export interface ProjectRevenueCostYear {
+/** Một tháng (đồng, số phát sinh): tổng nhập tay + số dự án + tổng các khoản thành phần để so lệch. */
+export interface RevenueCostMonth {
+  /** 1–12 */
+  month: number;
+  revenueTotal: number | null;
+  costTotal: number | null;
+  revenueProject: number | null;
+  costProject: number | null;
+  /** Dự án + SaaS + Dịch vụ + Khác ở tab Tài chính; `null` khi chưa nhập khoản nào. */
+  revenueParts: number | null;
+  /** Giá vốn 4 mảng ở tab Tài chính (chưa gồm Chi phí doanh nghiệp). */
+  cogsParts: number | null;
+}
+
+export interface RevenueCostYear {
   year: number;
-  months: ProjectRevenueCostMonth[];
+  months: RevenueCostMonth[];
+}
+
+/** Lưu lưới tổng: chỉ các tháng đã sửa. */
+export interface RevenueCostTotalsPayload {
+  year: number;
+  months: { month: number; revenueTotal: number | null; costTotal: number | null }[];
 }
 
 export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta {
@@ -79,6 +97,8 @@ export interface FinanceMonthRecord extends FinanceMonthData, DataEntryAuditMeta
   periodStart: string;
   entries: FinanceLedgerEntry[];
   previousMonth: FinanceMonthData | null;
+  /** Tổng tháng này ở lưới tổng (tab Chi phí doanh nghiệp) — chỉ đọc ở tab Tài chính, để so lệch. */
+  totals: FinanceTotals;
 }
 
 export interface FinanceMonthUpsertPayload extends FinanceMonthData {

@@ -41,7 +41,7 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
   reverse: ArrowLeftRight,
   financeExample: Landmark,
   hrExample: Users,
-  projectRevCostExample: ChartColumn,
+  revenueCostTotalsExample: ChartColumn,
   projectFinance: FolderKanban,
   errors: TriangleAlert,
 };

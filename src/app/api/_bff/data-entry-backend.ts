@@ -6,6 +6,7 @@ import type {
   ClosingStatus,
   DataEntryAuditMeta,
   FinanceMonthData,
+  FinanceTotals,
   HrMonthData,
   PaymentMilestoneRecord,
   PlannedExpenseRecord,
@@ -150,6 +151,7 @@ const applySheets = (state: DataEntryState, sheets: BackendSheet[]): void => {
         },
         taxAmount: pick(finance, "taxAmount"),
         notes: finance.notes,
+        totals: { revenue: pick(finance, "revenueTotal"), cost: pick(finance, "costTotal") },
         ...auditOf([finance]),
       };
     }
@@ -354,10 +356,16 @@ export const openDashboardEntries = async (
 
 /* ── Ghi theo tháng ── */
 
-export const financeSections = (data: FinanceMonthData): SectionWrite[] => [
+/** PUT thay CẢ section FINANCE → `totals` bắt buộc để lưu tab Tài chính không xoá số tổng (và ngược lại). */
+export const financeSections = (
+  data: FinanceMonthData & { totals: FinanceTotals },
+): SectionWrite[] => [
   {
     section: "FINANCE",
     values: {
+      // Chỉ gửi khi có số: BE chưa có mã này sẽ từ chối cả khoá null; PUT thay cả section nên bỏ khoá = để trống.
+      ...(data.totals.revenue !== null && { revenueTotal: data.totals.revenue }),
+      ...(data.totals.cost !== null && { costTotal: data.totals.cost }),
       revenueProject: data.revenue.project,
       revenueSaas: data.revenue.saas,
       revenueService: data.revenue.service,
