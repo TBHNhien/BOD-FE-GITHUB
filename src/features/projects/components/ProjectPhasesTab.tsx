@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleDollarSign, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { handleApiResponse } from "@/shared/api/handle-api";
 import {
@@ -15,20 +15,13 @@ import {
   useConfirm,
 } from "@/shared/components";
 import { formatDisplayDate } from "@/shared/utils/date.utils";
-import { formatNumber } from "@/shared/utils/format.utils";
-import {
-  PROJECT_LIFECYCLE,
-  PROJECT_PHASE_STATUS,
-  type ProjectPhaseStatus,
-} from "../constants/project.constants";
+import { PROJECT_LIFECYCLE, type ProjectPhaseStatus } from "../constants/project.constants";
 import type { ProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
 import { canDeletePhase } from "../schemas/project.schema";
 import { deleteProjectPhase } from "../services/project.service";
 import type { ProjectDetail, ProjectPhase } from "../types/project.type";
-import { EM_DASH } from "../utils/project.metrics";
 import { formatProjectMoney } from "../utils/project.money";
-import { ProjectPhaseFinanceDrawer } from "./ProjectPhaseFinanceDrawer";
 import { ProjectPhaseFormDrawer } from "./ProjectPhaseFormDrawer";
 
 const PHASE_TONE: Record<
@@ -52,7 +45,6 @@ export const ProjectPhasesTab = ({
 }) => {
   const t = useTranslations("projects.phases");
   const tStatus = useTranslations("projects.phaseStatus");
-  const tFinance = useTranslations("projects.phaseFinance");
   const { confirmDestructive } = useConfirm();
   const queryClient = useQueryClient();
   const projectId = String(project.id);
@@ -63,10 +55,7 @@ export const ProjectPhasesTab = ({
     open: false,
     phase: null,
   });
-  const [financePhase, setFinancePhase] = useState<ProjectPhase | null>(null);
-
   const phases = [...(phasesQuery.data ?? [])].sort((a, b) => a.sequence - b.sequence);
-  const nextSequence = phases.reduce((max, phase) => Math.max(max, phase.sequence), 0) + 1 || 1;
 
   const handleDelete = (phase: ProjectPhase) => {
     confirmDestructive({
@@ -124,17 +113,16 @@ export const ProjectPhasesTab = ({
       ) : (
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {phases.map((phase) => {
-            const usage =
-              phase.latestFinance?.budgetUsagePercent === null ||
-              phase.latestFinance?.budgetUsagePercent === undefined
-                ? null
-                : phase.latestFinance.budgetUsagePercent;
-            const allocated = formatProjectMoney(
-              phase.latestFinance?.allocatedValue ?? null,
-              phase.latestFinance?.currency ?? "VND",
+            const currency = phase.latestFinance?.currency ?? project.contract?.currency ?? "VND";
+            const contractValue = formatProjectMoney(
+              phase.contractValue ?? phase.latestFinance?.allocatedValue ?? null,
+              currency,
             );
-            const canRecordFinance =
-              phase.status === PROJECT_PHASE_STATUS.CANCELLED ? canUpdate : canFinanceUpdate;
+            const actualCost = formatProjectMoney(
+              phase.actualCost ?? phase.latestFinance?.actualCostCumulative ?? null,
+              currency,
+            );
+            const receivable = formatProjectMoney(phase.phaseReceivableAmount ?? null, currency);
             return (
               <li
                 key={phase.id}
@@ -155,35 +143,36 @@ export const ProjectPhasesTab = ({
                 <dl className="grid grid-cols-2 gap-3 text-xs">
                   <div>
                     <dt className="text-muted-foreground font-medium">
-                      {t("fields.progressPercent")}
+                      {t("fields.contractValue")}
                     </dt>
                     <dd className="text-foreground font-semibold tabular-nums">
-                      {formatNumber(phase.progressPercent)}%
+                      {contractValue ?? t("noData")}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-muted-foreground font-medium">{t("planRange")}</dt>
+                    <dt className="text-muted-foreground font-medium">{t("fields.actualCost")}</dt>
                     <dd className="text-foreground font-semibold tabular-nums">
-                      {formatDisplayDate(phase.plannedStartDate) || EM_DASH}
-                      {" → "}
-                      {formatDisplayDate(phase.plannedEndDate) || EM_DASH}
+                      {actualCost ?? t("noData")}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground font-medium">{t("fields.receivable")}</dt>
+                    <dd className="text-foreground font-semibold tabular-nums">
+                      {receivable ?? "—"}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-muted-foreground font-medium">
-                      {tFinance("fields.allocatedValue")}
+                      {t("fields.actualEndDate")}
                     </dt>
                     <dd className="text-foreground font-semibold tabular-nums">
-                      {allocated ?? EM_DASH}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground font-medium">{tFinance("usage")}</dt>
-                    <dd className="text-foreground font-semibold tabular-nums">
-                      {usage === null ? EM_DASH : `${formatNumber(usage)}%`}
+                      {formatDisplayDate(phase.actualEndDate) || t("noData")}
                     </dd>
                   </div>
                 </dl>
+                {phase.cashSource === "LEGACY_UNASSIGNED_TOTAL" && (
+                  <p className="text-muted-foreground text-xs">{t("legacyCash")}</p>
+                )}
 
                 {Boolean(phase.description) && (
                   <TruncatedText
@@ -193,37 +182,18 @@ export const ProjectPhasesTab = ({
                   />
                 )}
 
-                {(canUpdate || canRecordFinance) && (
+                {canUpdate && (
                   <div className="flex flex-wrap gap-2">
-                    {canUpdate && (
-                      <AppButton
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        leftIcon={<Pencil className="size-3.5" />}
-                        onClick={() => setEditor({ open: true, phase })}
-                      >
-                        {t("edit")}
-                      </AppButton>
-                    )}
-                    {canRecordFinance && (
-                      <AppButton
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        leftIcon={<CircleDollarSign className="size-3.5" />}
-                        onClick={() => setFinancePhase(phase)}
-                        disabled={
-                          phase.status === PROJECT_PHASE_STATUS.CANCELLED &&
-                          phase.latestFinance === null
-                        }
-                      >
-                        {phase.status === PROJECT_PHASE_STATUS.CANCELLED
-                          ? tFinance("adjust")
-                          : tFinance("record")}
-                      </AppButton>
-                    )}
-                    {canUpdate && !projectAccepted && canDeletePhase(phase) && (
+                    <AppButton
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      leftIcon={<Pencil className="size-3.5" />}
+                      onClick={() => setEditor({ open: true, phase })}
+                    >
+                      {t("edit")}
+                    </AppButton>
+                    {!projectAccepted && canDeletePhase(phase) && (
                       <AppButton
                         type="button"
                         size="sm"
@@ -247,18 +217,8 @@ export const ProjectPhasesTab = ({
         onOpenChange={(open) => setEditor((prev) => ({ ...prev, open }))}
         project={project}
         phase={editor.phase}
-        nextSequence={nextSequence}
         canUpdate={canUpdate && !(projectAccepted && editor.phase === null)}
-      />
-
-      <ProjectPhaseFinanceDrawer
-        open={financePhase !== null}
-        onOpenChange={(open) => {
-          if (!open) setFinancePhase(null);
-        }}
-        projectId={projectId}
-        projectRevision={project.projectRevision ?? 0}
-        phase={financePhase}
+        canFinanceUpdate={canFinanceUpdate}
       />
     </div>
   );

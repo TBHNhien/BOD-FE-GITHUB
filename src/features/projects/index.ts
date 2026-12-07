@@ -22,6 +22,7 @@ export type {
   ProjectListQuery,
   ProjectLookups,
   ProjectPartnerLink,
+  PhaseContractValueCheck,
   ProjectPhase,
   ProjectPhaseFinance,
   ProjectProductLink,

@@ -59,6 +59,12 @@
     "pickDate": "Pick a date",
     "clearDate": "Clear date",
     "today": "Today",
+    "monthPlaceholder": "mm/yyyy",
+    "pickMonth": "Pick a month",
+    "clearMonth": "Clear month",
+    "thisMonth": "This month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
     "selectPlaceholder": "Select...",
     "removeItem": "Remove {name}",
     "noMatch": "No matches.",
@@ -449,9 +455,20 @@
       "updatedSuccess": "Phase updated.",
       "deletedSuccess": "Phase deleted.",
       "deleteTitle": "Delete phase “{name}”?",
-      "deleteDescription": "Only planned phases with 0% progress and no finance snapshot can be deleted.",
+      "deleteDescription": "Only a planned phase with no dates or amounts can be deleted.",
       "deleteConfirm": "Delete phase",
-      "planRange": "Plan",
+      "save": "Save phase",
+      "addMonth": "Add month",
+      "removeMonth": "Remove month",
+      "emptyCash": "No monthly cash yet. Add a month after the actual start date is set.",
+      "noData": "No data",
+      "legacyCash": "Older receipts and payments are not assigned to a month. They stay in the total and are left off the monthly chart.",
+      "groups": {
+        "basic": "Basics",
+        "value": "Amounts",
+        "dates": "Actual dates",
+        "cash": "Monthly cash"
+      },
       "fields": {
         "code": "Phase code",
         "name": "Phase name",
@@ -464,7 +481,15 @@
         "plannedEndDate": "Planned end",
         "actualStartDate": "Actual start",
         "actualEndDate": "Actual end",
-        "acceptedDate": "Accepted date"
+        "acceptedDate": "Accepted date",
+        "contractValue": "Phase contract value",
+        "revenue": "Revenue",
+        "actualCost": "Cost",
+        "profit": "Profit",
+        "receivable": "Phase receivable",
+        "month": "Month",
+        "receivedAmount": "Received",
+        "paidAmount": "Paid"
       }
     },
     "phaseStatus": {
@@ -598,7 +623,7 @@
       "financeTitle": "Project Finance",
       "financeDescription": "Revenue, cost, delivery timeline and profit (PnL).",
       "planTitle": "Schedule And Settings",
-      "planDescription": "Acceptance date, progress method and delay warning.",
+      "planDescription": "Start, planned end and acceptance dates.",
       "notificationDescription": "Notify when the project passes the configured delay threshold."
     },
     "staffing": {
@@ -679,7 +704,8 @@
       "objectivePlaceholder": "What must the project achieve for the client and for Mebisoft?",
       "usagePlaceholder": "Which problem does the system solve for users, and how well?",
       "descriptionPlaceholder": "Short summary of scope and delivery context.",
-      "codeOptional": "Leave blank and the system will generate a code. If you type one: 3–24 characters, uppercase letters, digits, hyphen or underscore.",
+      "codeOptional": "Up to 100 characters. Letter case is kept as typed.",
+      "codeLocked": "The code cannot be changed after the project is created.",
       "noManager": "Unassigned",
       "salesPlaceholder": "Select sales",
       "salesSearch": "Search sales",
@@ -2341,7 +2367,8 @@
       "sectorCard": {
         "title": "Sectors",
         "center": "Projects",
-        "aria": "Sectors"
+        "aria": "Sectors",
+        "empty": "No data"
       },
       "financeCard": {
         "title": "Portfolio Financial Overview",
@@ -2349,7 +2376,8 @@
         "revenue": "Recognized revenue",
         "cost": "Total cost",
         "grossProfit": "Gross profit",
-        "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete"
+        "missingFinance": "{count} {count, plural, one {project has} other {projects have}} no finance yet, figures are incomplete",
+        "noData": "No data"
       },
       "pnlCard": {
         "title": "Revenue – Cost – Profit",
@@ -2470,7 +2498,8 @@
         "revenueLegend": "Revenue",
         "costLegend": "Cost",
         "profitLegend": "Profit",
-        "noData": "No cumulative finance figures for this year yet."
+        "noData": "No cumulative finance figures for this year yet.",
+        "unassigned": "{count} phases have no actual end date, so they are not placed in a month."
       },
       "costs": {
         "title": "Cost Structure",
@@ -2489,6 +2518,7 @@
       },
       "acceptance": {
         "title": "Acceptance & Payment",
+        "receivable": "Phase receivable",
         "empty": "This project has no acceptance phases yet.",
         "payment": {
           "NOT_RECEIVED": "Not received",
@@ -2505,7 +2535,7 @@
         "actualOut": "Cash out",
         "remainingIn": "Remaining receivable",
         "total": "Total value",
-        "cumulativeNote": "Cumulative to the end of each month.",
+        "cumulativeNote": "Each bar is that month only. Months without a figure are left blank.",
         "overCollected": "Collected above contract: {amount}",
         "noData": "No cash in / cash out figures for this year yet."
       },
@@ -3536,7 +3566,7 @@
         "title": "General Rules",
         "items": [
           "The first 6 sidebar modules (Finance - Accounting, Projects, SaaS, Government Digital Transformation, BOD Sales (Documents), Partners & Customers) are for BOD to read. Data is entered under System Settings (last menu); Partners & Customers is entered directly on its Lead / Opty / Customer screens.",
-          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance, progress), Company expenses, Products, Organization & Org Chart, Digital transformation revenue.",
+          "Main input places: Data entry (monthly figures), Project management (contracts, phase finance), Company expenses, Products, Organization & Org Chart, Digital transformation revenue.",
           "An empty field means unknown; 0 means confirmed zero. Money is entered in VND as plain digits.",
           "Data entry takes amounts incurred in the month. Project finance takes cumulative amounts up to the report date.",
           "Blocks marked “Sample data – no input yet” below show illustrative numbers that cannot be entered yet."
@@ -3666,11 +3696,7 @@
         "table": {
           "columns": ["Block on screen", "Where to enter", "Notes"],
           "rows": [
-            [
-              "Overview → Status",
-              "Project management → project status; Progress history tab → Record progress (Delayed)",
-              ""
-            ],
+            ["Overview → Status", "Project management → project status", ""],
             [
               "Overview → Industry",
               "Project management → General info → Industries",
@@ -3688,8 +3714,13 @@
               "Monthly amounts; Profit = Revenue − Cost"
             ],
             [
+              "Detail → Acceptance & Payment → Phase receivable",
+              "Project management → Phases & finance tab → Edit phase → Phase contract value and Revenue",
+              "The server calculates phase contract value − revenue. If either figure is missing, the line shows —. It is not added to the project or customer receivable"
+            ],
+            [
               "Detail → Project Profile, Workstream / Products",
-              "Project management → General info (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value), Progress history tab",
+              "Project management → General info (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value)",
               "Without linked implementation products, phases are shown"
             ],
             [

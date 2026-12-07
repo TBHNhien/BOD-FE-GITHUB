@@ -98,7 +98,7 @@ export interface ProjectListItem {
   status: ProjectLifecycleStatus;
   scheduleStatus: ProjectScheduleStatus;
   progressPercent: number;
-  startDate: string;
+  startDate: string | null;
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
   actualEndDate: string | null;
@@ -137,7 +137,7 @@ export interface ProjectProfileWriteFields {
   technologyStack: string;
   objective: string;
   businessValue: string;
-  startDate: string;
+  startDate: string | null;
   plannedEndDate: string | null;
   plannedAcceptanceDate: string | null;
   actualEndDate: string | null;
@@ -195,6 +195,8 @@ export interface SaveProjectFinancialDetailsPayload {
 }
 
 export interface ProjectCreatePayload extends ProjectProfileWriteFields {
+  /** Nhập tay khi tạo. PUT sửa dự án không gửi trường này. */
+  code: string;
   /** Không bắt buộc: `null` = tạo dự án chưa có khách hàng, gán sau khi sửa dự án. */
   customerPartnerId: number | null;
   configuration: ProjectConfiguration;
@@ -330,6 +332,43 @@ export interface ProjectPhaseFinanceWritePayload {
   notes?: string | null;
 }
 
+export type PhaseCashSource = "MONTHLY_CASH" | "LEGACY_UNASSIGNED_TOTAL" | "UNKNOWN";
+
+export interface PhaseMonthlyCash {
+  month: string;
+  receivedAmount: string | number | null;
+  paidAmount: string | number | null;
+  recordedAt?: string | null;
+}
+
+export interface PhaseMonthlyCashWrite {
+  month: string;
+  receivedAmount: number | null;
+  paidAmount: number | null;
+}
+
+export interface PhaseContractValueWarning {
+  code: string;
+  message: string;
+}
+
+export interface PhaseContractValueCheck {
+  projectContractValue: string | number | null;
+  totalPhaseContractValue: string | number | null;
+  knownPhaseContractValue: string | number | null;
+  missingPhaseValueCount: number;
+  isExceeded: boolean | null;
+  exceededAmount: string | number | null;
+  warnings: PhaseContractValueWarning[];
+  projectRevision: number;
+  currency: string;
+}
+
+export interface PhaseContractValueCheckPayload {
+  phaseId?: number;
+  contractValue: number | null;
+}
+
 export interface ProjectPhase {
   id: number;
   projectId: number;
@@ -338,7 +377,7 @@ export interface ProjectPhase {
   description: string | null;
   sequence: number;
   status: ProjectPhaseStatus;
-  progressPercent: number;
+  progressPercent?: number | null;
   plannedStartDate: string | null;
   plannedEndDate: string | null;
   actualStartDate: string | null;
@@ -348,6 +387,18 @@ export interface ProjectPhase {
   createdAt: string;
   updatedAt: string;
   latestFinance: ProjectPhaseFinance | null;
+  contractValue?: string | number | null;
+  revenue?: string | number | null;
+  /** Output: giá trị HĐ giai đoạn − doanh thu. Không gửi khi lưu. */
+  phaseReceivableAmount?: string | number | null;
+  actualCost?: string | number | null;
+  profit?: string | number | null;
+  receivedAmount?: string | number | null;
+  paidAmount?: string | number | null;
+  collectibleAmount?: string | number | null;
+  cashSource?: PhaseCashSource | null;
+  monthlyCash?: PhaseMonthlyCash[] | null;
+  contractValueCheck?: PhaseContractValueCheck | null;
   ownerUserId?: number | null;
   blockerSummary?: string | null;
   nextAction?: string | null;
@@ -358,48 +409,29 @@ export interface ProjectPhase {
   isGeneralFinance?: boolean;
 }
 
-export interface ProjectPhaseCreatePayload {
+/** Một lần lưu giai đoạn: thông tin, P&L và bảng tháng đang sửa. */
+export interface ProjectPhaseWritePayload {
   expectedProjectRevision: number;
-  reportDate: string;
-  ownerUserId?: number | null;
-  code: string;
-  name: string;
-  sequence: number;
-  status: ProjectPhaseStatus;
-  progressPercent: number;
-  description?: string | null;
-  notes?: string | null;
-  plannedStartDate?: string | null;
-  plannedEndDate?: string | null;
+  name?: string;
+  status?: ProjectPhaseStatus;
+  contractValue?: number | null;
+  revenue?: number | null;
+  actualCost?: number | null;
   actualStartDate?: string | null;
   actualEndDate?: string | null;
   acceptedDate?: string | null;
+  /** Bỏ field này để giữ tháng cũ. `[]` gỡ hết. Mảng không rỗng thay cả danh sách. */
+  monthlyCash?: PhaseMonthlyCashWrite[];
+  notes?: string | null;
+  /** Trường form tài chính cũ. Form giai đoạn V3 không gửi các field này. */
+  allocatedValue?: number | null;
+  expectedPaymentDate?: string | null;
+  expectedPaymentAmount?: number | null;
 }
 
-export type ProjectPhaseUpdatePayload = {
-  expectedProjectRevision: number;
-  reportDate?: string;
-} & Partial<{
-  ownerUserId: number | null;
-  blockerSummary: string | null;
-  nextAction: string | null;
-  nextActionDueDate: string | null;
-  code: string;
-  name: string;
-  sequence: number;
-  status: ProjectPhaseStatus;
-  progressPercent: number;
-  description: string | null;
-  notes: string | null;
-  plannedStartDate: string | null;
-  plannedEndDate: string | null;
-  actualStartDate: string | null;
-  actualEndDate: string | null;
-  acceptedDate: string | null;
-  allocatedValue: number | null;
-  expectedPaymentDate: string | null;
-  expectedPaymentAmount: number | null;
-}>;
+export type ProjectPhaseCreatePayload = ProjectPhaseWritePayload;
+
+export type ProjectPhaseUpdatePayload = ProjectPhaseWritePayload;
 
 export interface ProjectListQuery {
   q?: string;

@@ -62,7 +62,7 @@ export const readProjectFigures = (
   const forecastPnlBillion = vndStringToBillion(finance?.forecastPnL);
   const marginPercent = calcPlannedMarginPercent(finance?.plannedPnL, finance?.contractRevenue);
   const budgetUsagePercent = finance?.budgetUsagePercent ?? null;
-  const durationMonths = getDurationMonths(project.startDate, acceptanceDateOf(project));
+  const durationMonths = getDurationMonths(project.startDate ?? "", acceptanceDateOf(project));
   const costPerManMonthMillion =
     budgetBillion !== null && project.estimatedManMonths > 0
       ? (budgetBillion / project.estimatedManMonths) * 1000

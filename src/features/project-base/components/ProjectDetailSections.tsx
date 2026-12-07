@@ -216,10 +216,7 @@ export const Project360Section = ({ overview }: { overview: ProjectOverview }) =
   const phases = overview.phases.map(({ phase }) => ({
     key: `phase-${phase.id}`,
     name: phase.name,
-    scope:
-      num(phase.progressPercent) === null
-        ? phase.code
-        : `${phase.code} · ${formatDecimal(num(phase.progressPercent) ?? 0)}%`,
+    scope: phase.code,
     kind: "phase" as const,
   }));
   const workstreams = products.length > 0 ? products : phases;
@@ -475,7 +472,11 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
   ];
 
   const months = shownMonths(overview);
-  const toBn = (v: Money) => Math.round(((num(v) ?? 0) / BILLION) * 100) / 100;
+  const toBn = (v: Money): number | null => {
+    const value = num(v);
+    if (value === null) return null;
+    return Math.round((value / BILLION) * 100) / 100;
+  };
   const hasSeries = months.some((m) => num(m.revenue) !== null || num(m.cost) !== null);
 
   return (
@@ -554,6 +555,11 @@ export const ProjectFinanceSection = ({ overview }: { overview: ProjectOverview 
                       </span>
                     ))}
                   </div>
+                  {(overview.unassignedPhaseCount ?? 0) > 0 && (
+                    <p className="text-muted-foreground mt-2 text-center text-xs">
+                      {t("pnl.unassigned", { count: overview.unassignedPhaseCount ?? 0 })}
+                    </p>
+                  )}
                 </>
               ) : (
                 <EmptyNote text={t("pnl.noData")} />
@@ -654,11 +660,19 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
   const cur = finance.currency;
 
   const months = shownMonths(overview);
-  const toBn = (v: Money) => Math.round(((num(v) ?? 0) / BILLION) * 100) / 100;
+  const toBn = (v: Money): number | null => {
+    const value = num(v);
+    if (value === null) return null;
+    return Math.round((value / BILLION) * 100) / 100;
+  };
+  const monthReceived = (month: (typeof months)[number]) =>
+    month.receivedAmount !== undefined
+      ? month.receivedAmount
+      : (month.finance?.receivedAmountCumulative ?? null);
+  const monthPaid = (month: (typeof months)[number]) =>
+    month.paidAmount !== undefined ? month.paidAmount : (month.finance?.paidCostCumulative ?? null);
   const hasCash = months.some(
-    (m) =>
-      num(m.finance?.receivedAmountCumulative) !== null ||
-      num(m.finance?.paidCostCumulative) !== null,
+    (month) => num(monthReceived(month)) !== null || num(monthPaid(month)) !== null,
   );
   const overCollected = num(cashCollection.overCollectedAmount);
   const docs = [...overview.documents].sort((a, b) =>
@@ -724,12 +738,12 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                   {
                     label: t("cash.actualIn"),
                     color: "var(--chart-2)",
-                    values: months.map((m) => toBn(m.finance?.receivedAmountCumulative)),
+                    values: months.map((m) => toBn(monthReceived(m))),
                   },
                   {
                     label: t("cash.actualOut"),
                     color: "var(--chart-3)",
-                    values: months.map((m) => toBn(m.finance?.paidCostCumulative)),
+                    values: months.map((m) => toBn(monthPaid(m))),
                   },
                 ]}
               />
@@ -850,7 +864,10 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                     </div>
                     <div className="mt-2">
                       <p className="text-foreground text-sm font-bold tabular-nums">
-                        {money(phase.allocatedValue, cur, noData)}
+                        {money(phase.contractValue ?? phase.allocatedValue, cur, noData)}
+                      </p>
+                      <p className="text-muted-foreground text-xs tabular-nums">
+                        {t("acceptance.receivable")}: {money(phase.phaseReceivableAmount, cur, "—")}
                       </p>
                       <p className="text-muted-foreground text-xs tabular-nums">
                         ({share === null ? "" : `${formatDecimal(share)}% · `}

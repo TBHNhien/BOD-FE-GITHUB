@@ -74,6 +74,8 @@ export {
   type FilterPillOption,
 } from "./data-display/FilterPillSelect";
 export { DatePickerField, type DatePickerFieldProps } from "./form/DatePickerField";
+export { MonthInput, type MonthInputProps } from "./form/MonthInput";
+export { MonthPickerField, type MonthPickerFieldProps } from "./form/MonthPickerField";
 export { SwitchField, type SwitchFieldProps } from "./form/SwitchField";
 export { TagsField, type TagsFieldProps } from "./form/TagsField";
 export {

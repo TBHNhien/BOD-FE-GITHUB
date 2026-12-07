@@ -1,6 +1,5 @@
 import type { Path } from "react-hook-form";
 import { z } from "zod";
-import { CODE_PATTERN } from "@/shared/config/input-pattern";
 import { todayInBusinessZone } from "@/shared/utils/date.utils";
 import {
   PROJECT_CONTRACT_STATUS_LIST,
@@ -44,12 +43,8 @@ export const projectSchema = z
     code: z
       .string()
       .trim()
-      .toUpperCase()
-      .max(100, "Mã dự án tối đa 100 ký tự.")
-      .refine(
-        (value) => value === "" || (value.length >= 3 && CODE_PATTERN.test(value)),
-        "Mã dự án chỉ gồm chữ in hoa, số, dấu gạch ngang hoặc gạch dưới (tối thiểu 3 ký tự).",
-      ),
+      .min(1, "Vui lòng nhập mã dự án.")
+      .max(100, "Mã dự án tối đa 100 ký tự."),
     name: z
       .string()
       .trim()
@@ -80,7 +75,7 @@ export const projectSchema = z
     businessValue: z.string().trim().max(2000, "Giá trị mang lại tối đa 2000 ký tự."),
     headcount: z.number().int("Số nhân sự phải là số nguyên.").min(0, "Số nhân sự không được âm."),
     estimatedManMonths: z.number().min(0, "Man-month không được âm."),
-    startDate: z.string().min(1, "Vui lòng chọn ngày khởi động."),
+    startDate: optionalDate,
     plannedEndDate: optionalDate,
     plannedAcceptanceDate: optionalDate,
     actualEndDate: optionalDate,
@@ -98,14 +93,23 @@ export const projectSchema = z
     /** Chỉ dùng khi mở khóa ACCEPTED/CANCELLED — không gửi trong PUT project. */
     statusChangeReason: z.string().trim().max(2000, "Lý do tối đa 2000 ký tự."),
   })
-  .refine((data) => !data.plannedEndDate || data.plannedEndDate >= data.startDate, {
-    message: "Ngày kết thúc dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
-    path: ["plannedEndDate"],
-  })
-  .refine((data) => !data.plannedAcceptanceDate || data.plannedAcceptanceDate >= data.startDate, {
-    message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
-    path: ["plannedAcceptanceDate"],
-  });
+  .refine(
+    (data) => !data.startDate || !data.plannedEndDate || data.plannedEndDate >= data.startDate,
+    {
+      message: "Ngày kết thúc dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
+      path: ["plannedEndDate"],
+    },
+  )
+  .refine(
+    (data) =>
+      !data.startDate ||
+      !data.plannedAcceptanceDate ||
+      data.plannedAcceptanceDate >= data.startDate,
+    {
+      message: "Ngày nghiệm thu dự kiến phải lớn hơn hoặc bằng ngày khởi động.",
+      path: ["plannedAcceptanceDate"],
+    },
+  );
 
 export type ProjectFormValues = z.infer<typeof projectSchema>;
 
@@ -186,7 +190,7 @@ const profileFieldsOf = (values: ProjectFormValues) => ({
   technologyStack: values.technologyStack.trim(),
   objective: values.objective.trim(),
   businessValue: values.businessValue.trim(),
-  startDate: values.startDate,
+  startDate: emptyToNull(values.startDate),
   plannedEndDate: emptyToNull(values.plannedEndDate),
   plannedAcceptanceDate: emptyToNull(values.plannedAcceptanceDate),
   actualEndDate: emptyToNull(values.actualEndDate),
@@ -221,6 +225,7 @@ export const toProjectFormValues = (record: ProjectDetail): ProjectFormValues =>
 });
 
 export const toProjectCreate = (values: ProjectFormValues): ProjectCreatePayload => ({
+  code: values.code.trim(),
   ...profileFieldsOf(values),
   customerPartnerId:
     values.customerPartnerId === "none" || !values.customerPartnerId.trim()
@@ -425,94 +430,56 @@ export const toContractWrite = (
   notes: emptyToNull(values.notes),
 });
 
+const phaseMoneyField = z.string().trim();
+
+const phaseMonthSchema = z.object({
+  month: z.string().trim(),
+  receivedAmount: phaseMoneyField,
+  paidAmount: phaseMoneyField,
+});
+
+const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
+
 export const phaseSchema = z
   .object({
-    code: z
-      .string()
-      .trim()
-      .min(1, "Vui lòng nhập mã giai đoạn.")
-      .max(100, "Mã giai đoạn tối đa 100 ký tự."),
     name: z
       .string()
       .trim()
       .min(1, "Vui lòng nhập tên giai đoạn.")
       .max(200, "Tên giai đoạn tối đa 200 ký tự."),
-    sequence: z.number().int("Thứ tự phải là số nguyên.").min(1, "Thứ tự tối thiểu 1."),
     status: z.enum(PROJECT_PHASE_STATUS_LIST, "Vui lòng chọn trạng thái giai đoạn."),
-    progressPercent: z
-      .number()
-      .min(0, "Tối thiểu 0%.")
-      .max(100, "Tối đa 100%.")
-      .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, {
-        message: "Tối đa 2 chữ số thập phân.",
-      }),
-    description: z.string().trim().max(2000, "Mô tả tối đa 2000 ký tự."),
-    notes: z.string().trim().max(2000, "Ghi chú tối đa 2000 ký tự."),
-    plannedStartDate: optionalDate,
-    plannedEndDate: optionalDate,
+    contractValue: phaseMoneyField,
+    revenue: phaseMoneyField,
+    actualCost: phaseMoneyField,
     actualStartDate: optionalDate,
     actualEndDate: optionalDate,
     acceptedDate: optionalDate,
+    monthlyCash: z.array(phaseMonthSchema),
   })
   .superRefine((values, ctx) => {
-    if (
-      values.plannedStartDate &&
-      values.plannedEndDate &&
-      values.plannedEndDate < values.plannedStartDate
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Ngày kết thúc kế hoạch phải từ ngày bắt đầu trở đi.",
-        path: ["plannedEndDate"],
-      });
-    }
-    if (values.status === PROJECT_PHASE_STATUS.PLANNED) {
-      if (values.progressPercent !== 0) {
+    refineMoneyFields(
+      {
+        contractValue: values.contractValue,
+        revenue: values.revenue,
+        actualCost: values.actualCost,
+      },
+      [
+        { name: "contractValue", required: false },
+        { name: "revenue", required: false },
+        { name: "actualCost", required: false },
+      ],
+      ctx,
+    );
+    const today = todayInBusinessZone();
+    const currentMonth = today.slice(0, 7);
+    for (const field of ["actualStartDate", "actualEndDate", "acceptedDate"] as const) {
+      if (values[field] && values[field] > today) {
         ctx.addIssue({
           code: "custom",
-          message: "Giai đoạn lập kế hoạch phải có tiến độ 0%.",
-          path: ["progressPercent"],
+          message: "Ngày không được ở tương lai.",
+          path: [field],
         });
       }
-      if (values.actualStartDate || values.actualEndDate || values.acceptedDate) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Giai đoạn lập kế hoạch không có ngày thực tế.",
-          path: ["actualStartDate"],
-        });
-      }
-    }
-    if (
-      (values.status === PROJECT_PHASE_STATUS.IN_PROGRESS ||
-        values.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE ||
-        values.status === PROJECT_PHASE_STATUS.ACCEPTED ||
-        values.status === PROJECT_PHASE_STATUS.ON_HOLD) &&
-      !values.actualStartDate
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Vui lòng nhập ngày bắt đầu thực tế.",
-        path: ["actualStartDate"],
-      });
-    }
-    if (
-      values.status === PROJECT_PHASE_STATUS.PENDING_ACCEPTANCE ||
-      values.status === PROJECT_PHASE_STATUS.ACCEPTED
-    ) {
-      if (values.progressPercent !== 100) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Tiến độ phải đạt 100%.",
-          path: ["progressPercent"],
-        });
-      }
-    }
-    if (values.status === PROJECT_PHASE_STATUS.ACCEPTED && !values.acceptedDate) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Vui lòng nhập ngày nghiệm thu.",
-        path: ["acceptedDate"],
-      });
     }
     if (values.actualEndDate && !values.actualStartDate) {
       ctx.addIssue({
@@ -532,79 +499,154 @@ export const phaseSchema = z
         path: ["actualEndDate"],
       });
     }
+    if (
+      values.actualStartDate &&
+      values.acceptedDate &&
+      values.acceptedDate < values.actualStartDate
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Ngày nghiệm thu phải từ ngày bắt đầu thực tế trở đi.",
+        path: ["acceptedDate"],
+      });
+    }
+    if (values.monthlyCash.length > 0 && !values.actualStartDate) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Nhập ngày bắt đầu thực tế trước khi ghi thu/chi theo tháng.",
+        path: ["actualStartDate"],
+      });
+    }
+    const startMonth = values.actualStartDate.slice(0, 7);
+    const endMonth = values.actualEndDate ? values.actualEndDate.slice(0, 7) : currentMonth;
+    const seenMonths = new Set<string>();
+    values.monthlyCash.forEach((row, index) => {
+      if (!MONTH_PATTERN.test(row.month)) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Chọn tháng theo định dạng năm-tháng.",
+          path: ["monthlyCash", index, "month"],
+        });
+      } else if (seenMonths.has(row.month)) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Mỗi tháng chỉ một dòng.",
+          path: ["monthlyCash", index, "month"],
+        });
+      } else {
+        seenMonths.add(row.month);
+        if (values.actualStartDate && (row.month < startMonth || row.month > endMonth)) {
+          ctx.addIssue({
+            code: "custom",
+            message: "Tháng phải nằm trong khoảng thực tế của giai đoạn.",
+            path: ["monthlyCash", index, "month"],
+          });
+        }
+      }
+      for (const field of ["receivedAmount", "paidAmount"] as const) {
+        if (row[field].length === 0) continue;
+        const issue = checkMoneyInput(row[field], false);
+        if (issue) {
+          ctx.addIssue({
+            code: "custom",
+            message: MONEY_ISSUE_MESSAGE[issue],
+            path: ["monthlyCash", index, field],
+          });
+        }
+      }
+      if (row.receivedAmount.length === 0 && row.paidAmount.length === 0) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Nhập thực thu hoặc thực chi. Để 0 nếu đã xác định không phát sinh.",
+          path: ["monthlyCash", index, "receivedAmount"],
+        });
+      }
+    });
   });
 
 export type PhaseFormValues = z.infer<typeof phaseSchema>;
 
 export const PHASE_FORM_DEFAULTS: PhaseFormValues = {
-  code: "",
   name: "",
-  sequence: 1,
   status: PROJECT_PHASE_STATUS.PLANNED,
-  progressPercent: 0,
-  description: "",
-  notes: "",
-  plannedStartDate: "",
-  plannedEndDate: "",
+  contractValue: "",
+  revenue: "",
+  actualCost: "",
   actualStartDate: "",
   actualEndDate: "",
   acceptedDate: "",
+  monthlyCash: [],
 };
 
 export const PHASE_FORM_FIELD_MAP: Record<string, Path<PhaseFormValues>> = {
-  Code: "code",
   Name: "name",
-  Sequence: "sequence",
   Status: "status",
-  ProgressPercent: "progressPercent",
-  Description: "description",
-  Notes: "notes",
-  PlannedStartDate: "plannedStartDate",
-  PlannedEndDate: "plannedEndDate",
+  ContractValue: "contractValue",
+  Revenue: "revenue",
+  ActualCost: "actualCost",
   ActualStartDate: "actualStartDate",
   ActualEndDate: "actualEndDate",
   AcceptedDate: "acceptedDate",
+  MonthlyCash: "monthlyCash",
 };
 
 export const toPhaseFormValues = (phase: ProjectPhase): PhaseFormValues => ({
-  code: phase.code,
   name: phase.name,
-  sequence: phase.sequence,
   status: phase.status,
-  progressPercent: phase.progressPercent,
-  description: phase.description ?? "",
-  notes: phase.notes ?? "",
-  plannedStartDate: phase.plannedStartDate ?? "",
-  plannedEndDate: phase.plannedEndDate ?? "",
+  contractValue: apiMoneyToInput(phase.contractValue ?? phase.latestFinance?.allocatedValue),
+  revenue: apiMoneyToInput(phase.revenue ?? phase.latestFinance?.recognizedRevenueCumulative),
+  actualCost: apiMoneyToInput(phase.actualCost ?? phase.latestFinance?.actualCostCumulative),
   actualStartDate: phase.actualStartDate ?? "",
   actualEndDate: phase.actualEndDate ?? "",
   acceptedDate: phase.acceptedDate ?? "",
+  monthlyCash: (phase.monthlyCash ?? []).map((row) => ({
+    month: row.month,
+    receivedAmount: apiMoneyToInput(row.receivedAmount),
+    paidAmount: apiMoneyToInput(row.paidAmount),
+  })),
 });
+
+const toMonthlyCashWrite = (values: PhaseFormValues) =>
+  values.monthlyCash.map((row) => ({
+    month: row.month,
+    receivedAmount: toOptionalApiNumber(row.receivedAmount),
+    paidAmount: toOptionalApiNumber(row.paidAmount),
+  }));
+
+export const toPhaseWrite = (
+  values: PhaseFormValues,
+  expectedProjectRevision: number,
+  options: { includeMoney: boolean; includeMonthlyCash: boolean },
+): ProjectPhaseCreatePayload => {
+  const payload: ProjectPhaseCreatePayload = {
+    expectedProjectRevision,
+    name: values.name.trim(),
+    status: values.status,
+    actualStartDate: emptyToNull(values.actualStartDate),
+    actualEndDate: emptyToNull(values.actualEndDate),
+    acceptedDate: emptyToNull(values.acceptedDate),
+  };
+  if (options.includeMoney) {
+    payload.contractValue = toOptionalApiNumber(values.contractValue);
+    payload.revenue = toOptionalApiNumber(values.revenue);
+    payload.actualCost = toOptionalApiNumber(values.actualCost);
+  }
+  if (options.includeMonthlyCash) {
+    payload.monthlyCash = toMonthlyCashWrite(values);
+  }
+  return payload;
+};
 
 export const toPhaseCreate = (
   values: PhaseFormValues,
   expectedProjectRevision: number,
-): ProjectPhaseCreatePayload => ({
-  expectedProjectRevision,
-  reportDate: todayInBusinessZone(),
-  code: values.code.trim(),
-  name: values.name.trim(),
-  sequence: values.sequence,
-  status: values.status,
-  progressPercent: Math.round(values.progressPercent * 100) / 100,
-  description: emptyToNull(values.description),
-  notes: emptyToNull(values.notes),
-  plannedStartDate: emptyToNull(values.plannedStartDate),
-  plannedEndDate: emptyToNull(values.plannedEndDate),
-  actualStartDate: emptyToNull(values.actualStartDate),
-  actualEndDate: emptyToNull(values.actualEndDate),
-  acceptedDate: emptyToNull(values.acceptedDate),
-});
+): ProjectPhaseCreatePayload =>
+  toPhaseWrite(values, expectedProjectRevision, {
+    includeMoney: true,
+    includeMonthlyCash: values.monthlyCash.length > 0,
+  });
 
-export const toPhaseUpdate = (
-  values: PhaseFormValues,
-  expectedProjectRevision: number,
-): ProjectPhaseUpdatePayload => toPhaseCreate(values, expectedProjectRevision);
+export const toPhaseUpdate = toPhaseCreate;
 
 const PHASE_MONEY_FIELDS = [
   "budgetCost",
@@ -814,10 +856,21 @@ export const toProgressWrite = (
   blockers: emptyToNull(values.blockers),
 });
 
-export const canDeletePhase = (phase: ProjectPhase): boolean =>
-  phase.status === PROJECT_PHASE_STATUS.PLANNED &&
-  phase.progressPercent === 0 &&
-  phase.actualStartDate === null &&
-  phase.actualEndDate === null &&
-  phase.acceptedDate === null &&
-  phase.latestFinance === null;
+export const canDeletePhase = (phase: ProjectPhase): boolean => {
+  const hasMoney =
+    phase.contractValue != null ||
+    phase.revenue != null ||
+    phase.actualCost != null ||
+    phase.receivedAmount != null ||
+    phase.paidAmount != null ||
+    (phase.monthlyCash?.length ?? 0) > 0 ||
+    phase.latestFinance != null;
+  return (
+    phase.status === PROJECT_PHASE_STATUS.PLANNED &&
+    (phase.progressPercent == null || phase.progressPercent === 0) &&
+    phase.actualStartDate === null &&
+    phase.actualEndDate === null &&
+    phase.acceptedDate === null &&
+    !hasMoney
+  );
+};

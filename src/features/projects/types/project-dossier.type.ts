@@ -265,8 +265,11 @@ export interface ProjectOverview {
     revenue: Money;
     cost: Money;
     profit: Money;
+    receivedAmount?: Money;
+    paidAmount?: Money;
     finance: Pick<ProjectOverviewFinance, "receivedAmountCumulative" | "paidCostCumulative"> | null;
   }[];
+  unassignedPhaseCount?: number;
   costBreakdown: {
     currency: string;
     phaseTotalCost: Money;
@@ -290,6 +293,8 @@ export interface ProjectOverview {
       sequence: number;
       status: ProjectPhase["status"];
       progressPercent: Money;
+      contractValue?: Money;
+      phaseReceivableAmount?: Money;
       allocatedValue: Money;
       plannedEndDate: string | null;
       expectedAcceptanceDate: string | null;

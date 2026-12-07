@@ -109,6 +109,11 @@ export const ProjectPortfolioView = () => {
     [periodParams.period, periodParams.year, activeMonth, params.featuredTab, params.salesUserId],
   );
 
+  const portfolioMoney = (value: number | null | undefined) =>
+    value === null || value === undefined
+      ? t("portfolio.financeCard.noData")
+      : formatVndCurrency(value);
+
   const lookups = useQuery(projectQueries.lookups());
 
   const query = useQuery(pbQueries.dashboard(dashboardFilter));
@@ -281,17 +286,45 @@ export const ProjectPortfolioView = () => {
                 center={totalCenter}
               />
 
-              <LegendDonutCard
+              <SectionCard
+                className="h-full"
                 title={t("portfolio.sectorCard.title")}
                 titleIcon={ChartPie}
-                ariaLabel={t("portfolio.sectorCard.aria")}
-                rows={data!.industryBreakdown.map((item) => ({
-                  label: item.name,
-                  value: item.projectCount,
-                  text: `${item.projectCount} (${formatDecimal(item.percentage)}%)`,
-                }))}
-                center={totalCenter}
-              />
+              >
+                {data!.industryBreakdown.length === 0 ? (
+                  <p className="text-muted-foreground text-xs">{t("portfolio.sectorCard.empty")}</p>
+                ) : (
+                  <ul className="space-y-3" aria-label={t("portfolio.sectorCard.aria")}>
+                    {data!.industryBreakdown.map((item) => {
+                      const maxCount = Math.max(
+                        1,
+                        ...data!.industryBreakdown.map((row) => row.projectCount),
+                      );
+                      return (
+                        <li
+                          key={`${item.industryId ?? "none"}-${item.code}`}
+                          className="space-y-1.5"
+                        >
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span className="text-foreground min-w-0 text-sm leading-snug font-semibold wrap-break-word">
+                              {item.name}
+                            </span>
+                            <span className="text-foreground shrink-0 text-sm font-bold tabular-nums">
+                              {item.projectCount} ({formatDecimal(item.percentage)}%)
+                            </span>
+                          </div>
+                          <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
+                            <div
+                              className="bg-chart-1 h-full rounded-full"
+                              style={{ width: `${(item.projectCount / maxCount) * 100}%` }}
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </SectionCard>
 
               <LegendDonutCard
                 className="md:col-span-2 xl:col-span-1"
@@ -316,22 +349,26 @@ export const ProjectPortfolioView = () => {
                   <FinanceRow
                     icon={Layers}
                     label={t("portfolio.financeCard.contract")}
-                    value={formatVndCurrency(data!.financialOverview.totalContractValue)}
+                    value={portfolioMoney(data!.financialOverview.totalContractValue)}
                   />
                   <FinanceRow
                     icon={ChartColumnIncreasing}
                     label={t("portfolio.financeCard.revenue")}
-                    value={formatVndCurrency(data!.financialOverview.totalRecognizedRevenue)}
+                    value={portfolioMoney(data!.financialOverview.totalRecognizedRevenue)}
                   />
                   <FinanceRow
                     icon={Coins}
                     label={t("portfolio.financeCard.cost")}
-                    value={formatVndCurrency(data!.financialOverview.totalCost)}
+                    value={portfolioMoney(data!.financialOverview.totalCost)}
                   />
                   <FinanceRow
                     icon={Percent}
                     label={t("portfolio.financeCard.grossProfit")}
-                    value={`${formatVndCurrency(data!.financialOverview.grossProfit)} (${formatDecimal(data!.financialOverview.grossMarginPercent)}%)`}
+                    value={
+                      data!.financialOverview.grossProfit === null
+                        ? t("portfolio.financeCard.noData")
+                        : `${formatVndCurrency(data!.financialOverview.grossProfit)} (${formatDecimal(data!.financialOverview.grossMarginPercent ?? 0)}%)`
+                    }
                   />
                   {data!.financialOverview.missingFinancialDataCount > 0 && (
                     <p className="text-muted-foreground flex items-center gap-1.5 pt-1 text-xs">

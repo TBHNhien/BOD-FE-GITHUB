@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
 import { formatDecimal, formatNumber, formatSignedBillionVnd } from "@/shared/utils/format.utils";
-import { LIFECYCLE_TONE, SCHEDULE_TONE } from "../configs/project.columns";
+import { LIFECYCLE_TONE } from "../configs/project.columns";
 import type { ProjectDetail } from "../types/project.type";
 import {
   EM_DASH,
@@ -45,7 +45,6 @@ const SCHEDULE_TEXT: Record<ProjectScheduleState["kind"], string> = {
 
 export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
   const t = useTranslations("projects.health");
-  const tSchedule = useTranslations("projects.schedule");
   const tStatus = useTranslations("projects.status");
   const figures = readProjectFigures(project);
   const schedule = getProjectScheduleState(project);
@@ -105,12 +104,7 @@ export const ProjectHealthStrip = ({ project }: { project: ProjectDetail }) => {
           )}
       </div>
 
-      <dl className="divide-border/70 border-border/70 grid grid-cols-2 divide-x border-t pt-4 lg:border-t-0 lg:pt-0">
-        <Fact label={t("status")}>
-          <StatusBadge tone={SCHEDULE_TONE[project.scheduleStatus]} className="whitespace-nowrap">
-            {tSchedule(project.scheduleStatus)}
-          </StatusBadge>
-        </Fact>
+      <dl className="border-border/70 border-t pt-4 lg:border-t-0 lg:pt-0">
         <Fact
           label={t("schedule")}
           footnote={
