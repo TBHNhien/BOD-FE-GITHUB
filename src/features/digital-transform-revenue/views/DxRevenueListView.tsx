@@ -23,11 +23,7 @@ import { DxProvinceYearFormDrawer } from "../components/DxProvinceYearFormDrawer
 import { dxRevenueKeys, dxRevenueQueries } from "../queries/digital-transform-revenue.queries";
 import { digitalTransformRevenueService } from "../services/digital-transform-revenue.service";
 import { yearPeriodParams } from "../utils/dx-period.utils";
-import {
-  groupRecordsByProvince,
-  toProvinceYearBatchItems,
-  type DxProvinceYearCard,
-} from "../utils/dx-province-year.utils";
+import { groupRecordsByProvince, type DxProvinceYearCard } from "../utils/dx-province-year.utils";
 import type { DxRevenueItem } from "../types/digital-transform-revenue.type";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -84,16 +80,11 @@ export const DxRevenueListView = () => {
       }),
       confirmText: tCommon("delete"),
       onConfirm: async () => {
-        const items = toProvinceYearBatchItems({
-          provinceId: card.provinceId,
-          year,
-          months: Array.from({ length: 12 }, () => ""),
-          notesByMonth: Array.from({ length: 12 }, () => ""),
-          baselineMonths: card.months,
-          baselineNotes: card.notesByMonth,
-        });
-        if (items.length === 0) return;
-        const res = await digitalTransformRevenueService.batchUpsert({ items });
+        const writes = card.recordIds.flatMap((id) =>
+          id == null ? [] : [{ op: "delete" as const, id }],
+        );
+        if (writes.length === 0) return;
+        const res = await digitalTransformRevenueService.applyWrites(writes);
         if (res.result) {
           toast.success(t("deleteProvinceSuccess"));
           void queryClient.invalidateQueries({ queryKey: dxRevenueKeys.listRoot() });
@@ -106,7 +97,7 @@ export const DxRevenueListView = () => {
   };
 
   const createAction = (
-    <Can policy="DigitalTransformationRevenue.Update">
+    <Can policy="DigitalTransformationRevenue.Create">
       <AppButton variant="default" onClick={() => setCreateOpen(true)}>
         <Plus className="size-4" aria-hidden />
         {t("addProvinceButton")}
@@ -180,7 +171,7 @@ export const DxRevenueListView = () => {
                         {tCommon("edit")}
                       </AppButton>
                     </Can>
-                    <Can policy="DigitalTransformationRevenue.Update">
+                    <Can policy="DigitalTransformationRevenue.Delete">
                       <AppButton
                         size="sm"
                         variant="outline"

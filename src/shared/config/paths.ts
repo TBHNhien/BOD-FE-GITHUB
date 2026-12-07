@@ -31,7 +31,7 @@ export const PATHS = {
   },
   GOV_DX: {
     ROOT: "/gov-dx",
-    DEFAULT_DETAIL: "/gov-dx/overview-detail",
+    DEFAULT_DETAIL: "/gov-dx/1",
     DETAIL: (id: string | number) => `/gov-dx/${id}`,
   },
   DOCUMENTS: {

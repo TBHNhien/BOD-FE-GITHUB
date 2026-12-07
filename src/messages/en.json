@@ -3471,10 +3471,52 @@
     "developingDescription": "This screen is currently under development and will be available soon."
   },
   "govDx": {
-    "overviewTitle": "Overview — Gov Digital Transformation",
-    "detailTitle": "Details — Gov Digital Transformation",
-    "developingTitle": "Under Development",
-    "developingDescription": "This screen is currently under development and will be available soon."
+    "overviewTitle": "Government Digital Transformation",
+    "detailTitle": "Government Digital Transformation",
+    "backToOverview": "Overview",
+    "pickProvince": "Province",
+    "prev": "Previous province",
+    "next": "Next province",
+    "notFoundTitle": "Province not found",
+    "notFoundDescription": "This province is not in the sample set. Go back to the overview to pick another.",
+    "emptyTitle": "No revenue in this period",
+    "emptyDescription": "Change the month, quarter or year filter to see another period.",
+    "monthLabel": "Month {month}/{year}",
+    "sections": {
+      "overview": "Overview",
+      "structure": "Breakdown by province",
+      "list": "Provinces",
+      "province": "Province revenue",
+      "months": "Revenue by month"
+    },
+    "kpi": {
+      "totalRevenue": "Total revenue",
+      "provinceCount": "Provinces with revenue",
+      "leader": "Leading province",
+      "periodRevenue": "Revenue in period",
+      "share": "Share",
+      "monthCount": "Months with data"
+    },
+    "charts": {
+      "donutTitle": "Revenue mix",
+      "donutCenter": "Revenue",
+      "other": "Other",
+      "rankTitle": "Revenue by province",
+      "rankSeries": "Revenue",
+      "monthlyTitle": "Revenue by month",
+      "monthlySeries": "Revenue"
+    },
+    "list": {
+      "coverage": "{count}/{expected} months",
+      "partial": "Missing months"
+    },
+    "aria": {
+      "donut": "Revenue mix by province",
+      "rank": "Province revenue ranking",
+      "list": "Province list",
+      "monthly": "Monthly revenue of the province",
+      "months": "Entered months"
+    }
   },
   "userGuide": {
     "sections": [
@@ -3677,12 +3719,18 @@
         }
       },
       {
-        "key": "m45Pending",
-        "title": "Module 4 · Government Digital Transformation and Module 5 · BOD Sales (Documents)",
+        "key": "m4GovDx",
+        "title": "Module 4 · Government Digital Transformation",
         "items": [
-          "Both modules are under development and have no data blocks yet.",
-          "Digital transformation revenue by province is shown in Module 1 → Business → Digital Transformation By Province."
+          "Overview and Detail are sample data: Total revenue, Provinces with revenue, Leading province, Revenue mix, Revenue by province, Provinces, Revenue in period, Share, Revenue by month.",
+          "When real numbers are connected, enter them in System Settings → Data entry → Digital transformation revenue.",
+          "Province revenue already has real numbers in Module 1 → Business → Digital Transformation By Province."
         ]
+      },
+      {
+        "key": "m5Docs",
+        "title": "Module 5 · BOD Sales (Documents)",
+        "items": ["This module is under development and has no data blocks yet."]
       },
       {
         "key": "m6Crm",

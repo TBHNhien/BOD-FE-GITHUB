@@ -12,11 +12,10 @@ import { useFormAction } from "@/shared/hooks/use-form-action";
 import { buildRandomDxProvinceYearForm } from "../autofill";
 import { dxRevenueKeys, dxRevenueQueries } from "../queries/digital-transform-revenue.queries";
 import { digitalTransformRevenueService } from "../services/digital-transform-revenue.service";
-import type { DxRevenueBatchResult } from "../types/digital-transform-revenue.type";
 import {
   emptyDxMonths,
   emptyDxNotes,
-  toProvinceYearBatchItems,
+  toProvinceYearWrites,
   type DxProvinceYearCard,
 } from "../utils/dx-province-year.utils";
 
@@ -24,7 +23,7 @@ const formSchema = z
   .object({
     provinceId: z.string().min(1, "Vui lòng chọn tỉnh/thành phố."),
     months: z.array(z.string()).length(12),
-    notes: z.string().trim().optional(),
+    notes: z.string().trim().max(1000, "Ghi chú tối đa 1000 ký tự.").optional(),
   })
   .superRefine((values, ctx) => {
     if (values.months.every((value) => value.trim() === "")) {
@@ -106,7 +105,7 @@ export const DxProvinceYearFormDrawer = ({
   const baselineMonths = card?.months ?? emptyDxMonths();
   const baselineNotes = card ? card.notesByMonth : emptyDxNotes();
 
-  const { submitForm, isPending } = useFormAction<FormValues, DxRevenueBatchResult | null>({
+  const { submitForm, isPending } = useFormAction<FormValues, null>({
     form,
     action: async (values) => {
       const sharedNotes = values.notes?.trim() || "";
@@ -116,16 +115,17 @@ export const DxProvinceYearFormDrawer = ({
         return baselineNotes[index] ?? "";
       });
 
-      const items = toProvinceYearBatchItems({
+      const writes = toProvinceYearWrites({
         provinceId: Number(values.provinceId),
         year: defaultYear,
         months: values.months,
         notesByMonth,
         baselineMonths,
         baselineNotes,
+        recordIds: card?.recordIds,
       });
 
-      if (items.length === 0) {
+      if (writes.length === 0) {
         return {
           data: null,
           result: false,
@@ -134,7 +134,7 @@ export const DxProvinceYearFormDrawer = ({
         };
       }
 
-      return digitalTransformRevenueService.batchUpsert({ items });
+      return digitalTransformRevenueService.applyWrites(writes);
     },
     successMessage: isEdit ? t("updateSuccess") : t("createSuccess"),
     onSuccess: () => {
