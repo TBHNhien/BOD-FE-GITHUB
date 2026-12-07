@@ -24,13 +24,11 @@ import { PATHS } from "@/shared/config/paths";
 import { useFormAction } from "@/shared/hooks/use-form-action";
 import { ProjectContractTab } from "../components/ProjectContractTab";
 import { ProjectDocumentsTab } from "../components/ProjectDocumentsTab";
-import { ProjectFinanceTab } from "../components/ProjectFinanceTab";
 import { ProjectFinancialDetailsSection } from "../components/ProjectFinancialDetailsSection";
 import { ProjectFormFields } from "../components/ProjectFormFields";
 import { ProjectHealthStrip } from "../components/ProjectHealthStrip";
 import { ProjectLinksPanel } from "../components/ProjectLinksPanel";
 import { ProjectPhasesTab } from "../components/ProjectPhasesTab";
-import { ProjectProgressTab } from "../components/ProjectProgressTab";
 import { isClosedLifecycleStatus } from "../constants/project.constants";
 import { useProjectDossierPermissions } from "../hooks/useProjectDossier";
 import { projectKeys, projectQueries } from "../queries/project.queries";
@@ -215,11 +213,6 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
             </TabsContent>
 
             <TabsContent value="delivery" className="mt-4 space-y-4">
-              <ProjectProgressTab project={query.data!} canUpdate={canUpdate} />
-              <ProjectFinanceTab
-                project={query.data!}
-                onOpenPhases={() => void setActiveTab("delivery")}
-              />
               <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
               <ProjectFinancialDetailsSection
                 projectId={id}

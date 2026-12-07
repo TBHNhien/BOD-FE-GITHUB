@@ -20,6 +20,8 @@ import type {
   ProjectLookups,
   ProjectPartnerLink,
   ProjectPartnerLinkWriteItem,
+  PhaseContractValueCheck,
+  PhaseContractValueCheckPayload,
   ProjectPhase,
   ProjectPhaseCreatePayload,
   ProjectPhaseFinance,
@@ -92,6 +94,16 @@ export const getProjectPhase = (
 
 export const createProjectPhase = (id: string | number, payload: ProjectPhaseCreatePayload) =>
   callApi<ProjectPhase>(ApiRouters.PROJECTS.PHASES(id), payload, "post");
+
+export const checkPhaseContractValue = (
+  id: string | number,
+  payload: PhaseContractValueCheckPayload,
+) =>
+  callApi<PhaseContractValueCheck>(
+    ApiRouters.PROJECTS.PHASE_CONTRACT_VALUE_CHECK(id),
+    payload,
+    "post",
+  );
 
 export const updateProjectPhase = (
   id: string | number,

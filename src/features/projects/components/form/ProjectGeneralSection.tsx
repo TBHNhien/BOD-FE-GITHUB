@@ -111,8 +111,10 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
         <InputField<ProjectFormValues>
           name="code"
           label={tFields("code")}
-          placeholder="VD: HE-THONG-K"
-          helperText={tHints("codeOptional")}
+          placeholder="VD: BOD-2026-01"
+          required={!project}
+          disabled={Boolean(project)}
+          helperText={project ? tHints("codeLocked") : tHints("codeOptional")}
         />
         <InputField<ProjectFormValues>
           name="name"

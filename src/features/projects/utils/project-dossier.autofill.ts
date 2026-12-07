@@ -48,21 +48,24 @@ export const buildContractAutofillValues = (projectName: string): ContractFormVa
   };
 };
 
-export const buildPhaseAutofillValues = (sequence: number): PhaseFormValues => {
+export const buildPhaseAutofillValues = (): PhaseFormValues => {
   const start = dayjs().startOf("month");
   return {
-    code: `PH-${String(sequence).padStart(2, "0")}`,
     name: "Triển khai website",
-    sequence,
-    status: PROJECT_PHASE_STATUS.PLANNED,
-    progressPercent: 0,
-    description: "",
-    notes: "",
-    plannedStartDate: start.format(URL_DATE_FORMAT),
-    plannedEndDate: start.add(4, "month").endOf("month").format(URL_DATE_FORMAT),
-    actualStartDate: "",
+    status: PROJECT_PHASE_STATUS.IN_PROGRESS,
+    contractValue: "500000000",
+    revenue: "350000000",
+    actualCost: "220000000",
+    actualStartDate: start.date(15).format(URL_DATE_FORMAT),
     actualEndDate: "",
     acceptedDate: "",
+    monthlyCash: [
+      {
+        month: start.format("YYYY-MM"),
+        receivedAmount: "100000000",
+        paidAmount: "80000000",
+      },
+    ],
   };
 };
 

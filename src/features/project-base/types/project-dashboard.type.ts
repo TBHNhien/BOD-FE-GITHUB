@@ -73,12 +73,12 @@ export interface ProjectDashboardOverallProgress {
 }
 
 export interface ProjectDashboardFinancialOverview {
-  totalContractValue: number;
-  totalRecognizedRevenue: number;
-  totalCost: number;
+  totalContractValue: number | null;
+  totalRecognizedRevenue: number | null;
+  totalCost: number | null;
   totalBudgetCost?: number | null;
-  grossProfit: number;
-  grossMarginPercent: number;
+  grossProfit: number | null;
+  grossMarginPercent: number | null;
   currency: string;
   /** Số dự án trong kỳ chưa có doanh thu + chi phí lũy kế; BE bỏ qua khi cộng tổng. */
   missingFinancialDataCount: number;
@@ -88,9 +88,9 @@ export interface ProjectDashboardFinancialTrendPoint {
   label: string;
   year: number;
   month: number;
-  revenue: number;
-  cost: number;
-  profit: number;
+  revenue: number | null;
+  cost: number | null;
+  profit: number | null;
 }
 
 export interface ProjectDashboardScheduleHealthItem {
@@ -155,6 +155,9 @@ export interface ProjectDashboardData {
   periodInfo: ProjectDashboardPeriodInfo;
   summary: ProjectDashboardSummary;
   industryBreakdown: ProjectDashboardIndustryBreakdown[];
+  /** Ngành không loại trừ nhau nên luôn vẽ cột, không vẽ donut. */
+  industryChartType?: "BAR";
+  unassignedPhaseCount?: number;
   /** BE cũ chưa trả → không có trường này. */
   customerBreakdown?: ProjectDashboardCustomerBreakdown[];
   overallProgress: ProjectDashboardOverallProgress;

@@ -80,6 +80,8 @@ export const ApiRouters = {
     PHASES: (id: string | number) => `/api/projects/${id}/phases`,
     PHASE: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_CONTRACT_VALUE_CHECK: (id: string | number) =>
+      `/api/projects/${id}/phases/contract-value-check`,
     PHASE_ALLOCATIONS: (id: string | number) => `/api/projects/${id}/phase-allocations`,
     PHASE_ACCEPT: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/accept`,
@@ -424,6 +426,8 @@ export const BackendApiPaths = {
     PHASES: (id: string | number) => `/api/projects/${id}/phases`,
     PHASE: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}`,
+    PHASE_CONTRACT_VALUE_CHECK: (id: string | number) =>
+      `/api/projects/${id}/phases/contract-value-check`,
     PHASE_ALLOCATIONS: (id: string | number) => `/api/projects/${id}/phase-allocations`,
     PHASE_ACCEPT: (id: string | number, phaseId: string | number) =>
       `/api/projects/${id}/phases/${phaseId}/accept`,

@@ -9,13 +9,13 @@ import type { ChartAxisKind } from "./chart-axis";
 export interface ComboBarSeries {
   label: string;
   color: string;
-  values: readonly number[];
+  values: readonly (number | null)[];
 }
 
 export interface ComboLineSeries {
   label: string;
   color: string;
-  values: readonly number[];
+  values: readonly (number | null)[];
   dashed?: boolean;
 }
 
@@ -44,7 +44,13 @@ interface ComboChartProps {
 const WIDTH = 640;
 const TIP_ROW_H = 22;
 
-const formatTipValue = (value: number) => formatNumber(Math.round(value * 100) / 100);
+const finiteNumbers = (values: readonly (number | null)[]): number[] =>
+  values.filter((value): value is number => value !== null && Number.isFinite(value));
+
+const formatTipValue = (value: number | null | undefined) =>
+  value === null || value === undefined || !Number.isFinite(value)
+    ? "—"
+    : formatNumber(Math.round(value * 100) / 100);
 
 /**
  * Cột nhóm + đường (1 hoặc 2 trục Y) thuần SVG. Nhãn trục `text-base`, số trên cột `text-sm` trong viewBox 640 — đủ đọc khi co lại.
@@ -74,9 +80,9 @@ export const ComboChart = ({
     top: yAxis === "none" && (!hasRightAxis || rightAxis === "none") ? 18 : 44,
     bottom: xAxis === "none" ? 32 : 64,
   };
-  const leftValues = hasRightAxis
-    ? bars.flatMap((s) => s.values)
-    : [...bars, ...lines].flatMap((s) => s.values);
+  const leftValues = finiteNumbers(
+    hasRightAxis ? bars.flatMap((s) => s.values) : [...bars, ...lines].flatMap((s) => s.values),
+  );
   const maxVal = Math.max(0, ...leftValues);
   const minVal = Math.min(0, ...leftValues);
   const ceiling = yMax ?? niceAxisMax(maxVal);
@@ -84,7 +90,7 @@ export const ComboChart = ({
   // Không ép span >= 1: số < 1 tỷ (trần 0,4) sẽ đẩy mốc 0,75/1 lên trên vùng vẽ, đè chữ đơn vị.
   const span = ceiling - floor || 1;
 
-  const rightValues = hasRightAxis ? lines.flatMap((s) => s.values) : [];
+  const rightValues = hasRightAxis ? finiteNumbers(lines.flatMap((s) => s.values)) : [];
   const rightCeiling = hasRightAxis ? niceAxisMax(Math.max(0, ...rightValues)) : ceiling;
   const rightMin = hasRightAxis ? Math.min(0, ...rightValues) : floor;
   const rightFloor = rightMin < 0 ? -niceAxisMax(-rightMin) : 0;
@@ -111,12 +117,15 @@ export const ComboChart = ({
     ...bars.map((s) => ({
       label: s.label,
       color: s.color,
-      value: formatTipValue(s.values[i] ?? 0),
+      value: formatTipValue(s.values[i]),
     })),
     ...lines.map((s) => ({
       label: s.label,
       color: s.color,
-      value: hasRightAxis ? formatRightTick(s.values[i] ?? 0) : formatTipValue(s.values[i] ?? 0),
+      value:
+        hasRightAxis && s.values[i] !== null && s.values[i] !== undefined
+          ? formatRightTick(s.values[i])
+          : formatTipValue(s.values[i]),
     })),
   ];
   const tipTitle = (i: number) => (unit ? `${labels[i]} · ${unit}` : labels[i]);
@@ -249,6 +258,7 @@ export const ComboChart = ({
 
       {bars.map((series, s) =>
         series.values.map((v, i) => {
+          if (v === null || !Number.isFinite(v)) return null;
           const x = PAD.left + step * i + step / 2 - groupW / 2 + barW * s;
           const y = v >= 0 ? toY(v) : zeroY;
           return (
@@ -266,45 +276,65 @@ export const ComboChart = ({
       )}
 
       {formatBarValue &&
-        bars[0]?.values.map((v, i) => (
-          <text
-            key={`bar-value-${i}`}
-            x={PAD.left + step * i + step / 2 - groupW / 2 + barW / 2}
-            y={(v >= 0 ? toY(v) : zeroY) - 5}
-            textAnchor="middle"
-            className="fill-foreground text-sm font-semibold tabular-nums"
-          >
-            {formatBarValue(v)}
-          </text>
-        ))}
+        bars[0]?.values.map((v, i) => {
+          if (v === null || !Number.isFinite(v)) return null;
+          return (
+            <text
+              key={`bar-value-${i}`}
+              x={PAD.left + step * i + step / 2 - groupW / 2 + barW / 2}
+              y={(v >= 0 ? toY(v) : zeroY) - 5}
+              textAnchor="middle"
+              className="fill-foreground text-sm font-semibold tabular-nums"
+            >
+              {formatBarValue(v)}
+            </text>
+          );
+        })}
 
-      {lines.map((series) => (
-        <g key={series.label}>
-          <polyline
-            fill="none"
-            stroke={series.color}
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={series.dashed ? "5 4" : undefined}
-            points={series.values
-              .map((v, i) => `${PAD.left + step * i + step / 2},${toLineY(v)}`)
-              .join(" ")}
-          />
-          {!series.dashed &&
-            series.values.map((v, i) => (
-              <circle
-                key={`${series.label}-pt-${i}`}
-                cx={PAD.left + step * i + step / 2}
-                cy={toLineY(v)}
-                r={2.5}
-                fill="var(--card)"
+      {lines.map((series) => {
+        const segments: string[] = [];
+        let current: string[] = [];
+        series.values.forEach((value, index) => {
+          if (value === null || !Number.isFinite(value)) {
+            if (current.length > 0) segments.push(current.join(" "));
+            current = [];
+            return;
+          }
+          current.push(`${PAD.left + step * index + step / 2},${toLineY(value)}`);
+        });
+        if (current.length > 0) segments.push(current.join(" "));
+        return (
+          <g key={series.label}>
+            {segments.map((points) => (
+              <polyline
+                key={points}
+                fill="none"
                 stroke={series.color}
-                strokeWidth={1.5}
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={series.dashed ? "5 4" : undefined}
+                points={points}
               />
             ))}
-        </g>
-      ))}
+            {!series.dashed &&
+              series.values.map((v, i) => {
+                if (v === null || !Number.isFinite(v)) return null;
+                return (
+                  <circle
+                    key={`${series.label}-pt-${i}`}
+                    cx={PAD.left + step * i + step / 2}
+                    cy={toLineY(v)}
+                    r={2.5}
+                    fill="var(--card)"
+                    stroke={series.color}
+                    strokeWidth={1.5}
+                  />
+                );
+              })}
+          </g>
+        );
+      })}
 
       {/* Vùng bắt hover/chạm/Tab cho từng tháng — trong suốt, nằm trên cột để cả cột thấp cũng dễ trỏ. */}
       {labels.map((label, i) => (

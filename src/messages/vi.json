@@ -59,6 +59,12 @@
     "pickDate": "Chọn ngày",
     "clearDate": "Xoá ngày",
     "today": "Hôm nay",
+    "monthPlaceholder": "mm/yyyy",
+    "pickMonth": "Chọn tháng",
+    "clearMonth": "Xoá tháng",
+    "thisMonth": "Tháng này",
+    "previousYear": "Năm trước",
+    "nextYear": "Năm sau",
     "selectPlaceholder": "Chọn...",
     "removeItem": "Gỡ {name}",
     "noMatch": "Không có kết quả phù hợp.",
@@ -449,9 +455,20 @@
       "updatedSuccess": "Đã cập nhật giai đoạn dự án.",
       "deletedSuccess": "Đã xoá giai đoạn dự án.",
       "deleteTitle": "Xoá giai đoạn “{name}”?",
-      "deleteDescription": "Chỉ xoá được giai đoạn còn ở trạng thái lập kế hoạch, tiến độ 0% và chưa có bản chụp tài chính.",
+      "deleteDescription": "Chỉ xoá được giai đoạn lập kế hoạch chưa phát sinh ngày hoặc số tiền.",
       "deleteConfirm": "Xoá giai đoạn",
-      "planRange": "Kế hoạch",
+      "save": "Lưu giai đoạn",
+      "addMonth": "Thêm tháng",
+      "removeMonth": "Xoá tháng",
+      "emptyCash": "Chưa có tháng thu/chi. Thêm tháng khi đã có ngày bắt đầu thực tế.",
+      "noData": "Chưa có dữ liệu",
+      "legacyCash": "Thực thu và thực chi cũ chưa gán tháng. Số này chỉ nằm ở tổng, không đưa vào biểu đồ tháng.",
+      "groups": {
+        "basic": "Cơ bản",
+        "value": "Giá trị",
+        "dates": "Ngày thực tế",
+        "cash": "Thu / chi theo tháng"
+      },
       "fields": {
         "code": "Mã giai đoạn",
         "name": "Tên giai đoạn",
@@ -464,7 +481,15 @@
         "plannedEndDate": "Kết thúc kế hoạch",
         "actualStartDate": "Bắt đầu thực tế",
         "actualEndDate": "Kết thúc thực tế",
-        "acceptedDate": "Ngày nghiệm thu"
+        "acceptedDate": "Ngày nghiệm thu",
+        "contractValue": "Giá trị HĐ giai đoạn",
+        "revenue": "Doanh thu",
+        "actualCost": "Chi phí",
+        "profit": "Lợi nhuận",
+        "receivable": "Công nợ giai đoạn",
+        "month": "Tháng",
+        "receivedAmount": "Thực thu",
+        "paidAmount": "Thực chi"
       }
     },
     "phaseStatus": {
@@ -598,7 +623,7 @@
       "financeTitle": "Tài Chính Dự Án",
       "financeDescription": "Doanh thu, chi phí, thời gian triển khai và lợi nhuận (PnL).",
       "planTitle": "Lịch Trình Và Cấu Hình",
-      "planDescription": "Ngày nghiệm thu, phương thức cập nhật tiến độ và cảnh báo trễ.",
+      "planDescription": "Ngày khởi động, kết thúc và nghiệm thu.",
       "notificationDescription": "Gửi cảnh báo khi dự án vượt số ngày trễ đã cấu hình."
     },
     "staffing": {
@@ -679,7 +704,8 @@
       "objectivePlaceholder": "Dự án cần đạt được điều gì cho khách hàng và cho Mebisoft?",
       "usagePlaceholder": "Hệ thống giúp người dùng giải quyết bài toán gì, hiệu quả ra sao?",
       "descriptionPlaceholder": "Tóm tắt ngắn phạm vi và bối cảnh triển khai.",
-      "codeOptional": "Để trống để hệ thống tự tạo. Nếu nhập: 3–24 ký tự, chữ in hoa, số, gạch ngang hoặc gạch dưới.",
+      "codeOptional": "Tối đa 100 ký tự. Hệ thống giữ nguyên chữ hoa và chữ thường.",
+      "codeLocked": "Mã không đổi sau khi tạo.",
       "noManager": "Chưa phân công",
       "salesPlaceholder": "Chọn Sales",
       "salesSearch": "Tìm Sales",
@@ -2341,7 +2367,8 @@
       "sectorCard": {
         "title": "Lĩnh Vực",
         "center": "Dự án",
-        "aria": "Lĩnh vực"
+        "aria": "Lĩnh vực",
+        "empty": "Chưa có dữ liệu"
       },
       "financeCard": {
         "title": "Tổng Quan Tài Chính Danh Mục",
@@ -2349,7 +2376,8 @@
         "revenue": "Doanh thu ghi nhận",
         "cost": "Tổng chi phí",
         "grossProfit": "Lợi nhuận gộp",
-        "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ"
+        "missingFinance": "{count} dự án chưa nhập tài chính, số liệu chưa đầy đủ",
+        "noData": "Chưa có dữ liệu"
       },
       "pnlCard": {
         "title": "Doanh Thu – Chi Phí – Lợi Nhuận",
@@ -2470,7 +2498,8 @@
         "revenueLegend": "Doanh thu",
         "costLegend": "Chi phí",
         "profitLegend": "Lợi nhuận",
-        "noData": "Chưa có số tài chính lũy kế trong năm này."
+        "noData": "Chưa có số tài chính lũy kế trong năm này.",
+        "unassigned": "{count} giai đoạn chưa có ngày kết thúc thực tế nên chưa xếp vào tháng nào."
       },
       "costs": {
         "title": "Cơ Cấu Chi Phí",
@@ -2489,6 +2518,7 @@
       },
       "acceptance": {
         "title": "Nghiệm Thu & Thanh Toán",
+        "receivable": "Công nợ giai đoạn",
         "empty": "Dự án chưa có giai đoạn nghiệm thu.",
         "payment": {
           "NOT_RECEIVED": "Chưa thu",
@@ -2505,7 +2535,7 @@
         "actualOut": "Thực chi",
         "remainingIn": "Còn phải thu",
         "total": "Tổng giá trị",
-        "cumulativeNote": "Số lũy kế đến cuối mỗi tháng.",
+        "cumulativeNote": "Mỗi cột là số của riêng tháng đó. Tháng chưa có số để trống.",
         "overCollected": "Thu vượt hợp đồng: {amount}",
         "noData": "Chưa có số thực thu / thực chi trong năm này."
       },
@@ -3536,7 +3566,7 @@
         "title": "Nguyên Tắc Chung",
         "items": [
           "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, SaaS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
-          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn, tiến độ), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Doanh thu chuyển đổi số.",
+          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Doanh thu chuyển đổi số.",
           "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
           "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
           "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
@@ -3666,11 +3696,7 @@
         "table": {
           "columns": ["Khối trên màn hình", "Nhập ở đâu", "Ghi chú"],
           "rows": [
-            [
-              "Tổng Quan → Tình Trạng",
-              "Quản lý dự án → trạng thái dự án; tab Lịch sử tiến độ → Ghi nhận tiến độ (Chậm tiến độ)",
-              ""
-            ],
+            ["Tổng Quan → Tình Trạng", "Quản lý dự án → trạng thái dự án", ""],
             [
               "Tổng Quan → Lĩnh Vực",
               "Quản lý dự án → Thông tin chung → Lĩnh vực triển khai",
@@ -3688,8 +3714,13 @@
               "Số phát sinh từng tháng; Lợi nhuận = Doanh thu − Chi phí"
             ],
             [
+              "Chi Tiết → Nghiệm Thu & Thanh Toán → Công nợ giai đoạn",
+              "Quản lý dự án → tab Giai đoạn & Tài chính → Sửa giai đoạn → Giá trị HĐ giai đoạn và Doanh thu",
+              "BE tính Giá trị HĐ giai đoạn − Doanh thu. Thiếu một trong hai thì hiện —. Không cộng vào công nợ của dự án hay của khách hàng"
+            ],
+            [
               "Chi Tiết → Hồ Sơ Tổng Quan, Workstream / Sản Phẩm Triển Khai",
-              "Quản lý dự án → Thông tin chung (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ), tab Lịch sử tiến độ",
+              "Quản lý dự án → Thông tin chung (PM, Sales, mục tiêu, hình thức, thời gian), Sản Phẩm Liên Kết, tab Hợp đồng (Giá trị HĐ)",
               "Chưa gắn sản phẩm triển khai thì hiện các giai đoạn"
             ],
             [
