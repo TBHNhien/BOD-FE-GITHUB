@@ -84,9 +84,6 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
     ...catalogCustomers,
     ...(linkedCustomerOption ? [linkedCustomerOption] : []),
   ];
-  const customerLocked = Boolean(
-    project?.customerPartnerId && (project.contract != null || project.latestFinance != null),
-  );
 
   // Lĩnh vực đang liên kết luôn có nhãn, kể cả khi danh mục rỗng hoặc tải lỗi — không tự gỡ.
   const catalog = lookups.data?.industries ?? [];
@@ -112,9 +109,8 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
           name="code"
           label={tFields("code")}
           placeholder="VD: BOD-2026-01"
-          required={!project}
-          disabled={Boolean(project)}
-          helperText={project ? tHints("codeLocked") : tHints("codeOptional")}
+          required
+          helperText={tHints("codeOptional")}
         />
         <InputField<ProjectFormValues>
           name="name"
@@ -132,17 +128,12 @@ export const ProjectGeneralSection = ({ project }: { project?: ProjectDetail }) 
       />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="space-y-1.5">
-          <SelectField<ProjectFormValues>
-            name="customerPartnerId"
-            label={tFields("customer")}
-            options={customerOptions}
-            disabled={customerLocked || isReadOnly}
-          />
-          {customerLocked && (
-            <p className="text-muted-foreground text-xs">{tHints("customerLocked")}</p>
-          )}
-        </div>
+        <SelectField<ProjectFormValues>
+          name="customerPartnerId"
+          label={tFields("customer")}
+          options={customerOptions}
+          disabled={isReadOnly}
+        />
         <SelectField<ProjectFormValues>
           name="managerUserId"
           label={tFields("manager")}
