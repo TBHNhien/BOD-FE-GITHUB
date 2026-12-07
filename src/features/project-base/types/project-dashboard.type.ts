@@ -98,6 +98,13 @@ export interface ProjectDashboardFinancialGroup {
   isComplete: boolean;
   marginProjectCount: number;
   missingMarginProjectCount: number;
+  /** FE_PROJECT_RECEIPT_FINANCE_CONTRACT: số Phase còn ở mô hình tài chính cũ (số liệu đọc theo nguồn cũ). */
+  legacyFinancePhaseCount?: number;
+  /** Cơ sở doanh thu / nguồn chi phí BE dùng để tổng hợp; chỉ để nhận biết, FE không diễn giải lại. */
+  revenueBasis?: string | null;
+  costSource?: string | null;
+  /** `false`: chưa có nguồn nhập chi phí theo tháng nên biểu đồ chỉ có các điểm có nguồn thật. */
+  hasMonthlyCostSource?: boolean;
 }
 
 export interface ProjectDashboardFinancialOverview extends ProjectDashboardFinancialGroup {

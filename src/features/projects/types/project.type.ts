@@ -3,6 +3,7 @@ import type {
   ProjectContractStatus,
   ProjectFinanceSnapshotSource,
   ProjectLifecycleStatus,
+  ProjectPhaseFinanceMode,
   ProjectPhaseStatus,
   ProjectScheduleStatus,
 } from "../constants/project.constants";
@@ -173,24 +174,28 @@ export interface ProjectFinancialDetails {
     notes?: string | null;
     items?: { category?: string | null; amount?: number | string | null }[] | null;
   } | null;
+  /**
+   * CHỈ ĐỌC: tổng công nợ các Phase thật (không gồm dòng chung chưa phân bổ), BE tổng hợp.
+   * `amount = null` = có Phase chưa đủ số; `knownPhaseCount` cho biết số Phase đã có dữ liệu.
+   */
   accountsReceivable?: {
-    reportDate?: string | null;
     amount?: number | string | null;
+    currency?: string | null;
+    knownPhaseCount?: number | null;
+    phaseCount?: number | null;
+    reportDate?: string | null;
     notes?: string | null;
   } | null;
 }
 
+/** BE chỉ nhận `costBreakdown`; gửi `accountsReceivable` sẽ bị từ chối. */
 export interface SaveProjectFinancialDetailsPayload {
   expectedProjectRevision: number;
-  costBreakdown?: {
-    reportDate: string | null;
+  costBreakdown: {
+    /** Tuỳ chọn, không dùng để phân bổ chi phí vào tháng. */
+    reportDate?: string | null;
     notes: string | null;
     items: ProjectCostLine[];
-  };
-  accountsReceivable?: {
-    reportDate: string | null;
-    amount: number;
-    notes: string | null;
   };
 }
 
@@ -387,9 +392,12 @@ export interface ProjectPhase {
   createdAt: string;
   updatedAt: string;
   latestFinance: ProjectPhaseFinance | null;
+  /** `RECEIPT_NET` (thực thu chưa VAT) hoặc `LEGACY` (số cũ, không tự coi doanh thu cũ là thực thu). */
+  financeMode?: ProjectPhaseFinanceMode | null;
   contractValue?: string | number | null;
+  /** Phase mới: bằng `receivedAmount`. Phase legacy: số doanh thu cũ. */
   revenue?: string | number | null;
-  /** Output: giá trị HĐ giai đoạn − doanh thu. Không gửi khi lưu. */
+  /** Output: giá trị HĐ − thực thu; có thể ÂM khi thu vượt HĐ, không ép về 0. Không gửi khi lưu. */
   phaseReceivableAmount?: string | number | null;
   actualCost?: string | number | null;
   profit?: string | number | null;
@@ -409,24 +417,25 @@ export interface ProjectPhase {
   isGeneralFinance?: boolean;
 }
 
-/** Một lần lưu giai đoạn: thông tin, P&L và bảng tháng đang sửa. */
+/**
+ * Một lần lưu giai đoạn (FE_PROJECT_RECEIPT_FINANCE_CONTRACT). Bỏ field = giữ nguyên, `null` = xoá giá trị.
+ * BE từ chối (không âm thầm bỏ qua) `revenue`, `actualCost`, `paidAmount`, `monthlyCash`, `% tiến độ`,
+ * nên các field đó không còn trong payload.
+ */
 export interface ProjectPhaseWritePayload {
   expectedProjectRevision: number;
   name?: string;
   status?: ProjectPhaseStatus;
+  /** Giá trị HĐ chưa VAT. */
   contractValue?: number | null;
-  revenue?: number | null;
-  actualCost?: number | null;
+  /** Thực thu chưa VAT — một tổng duy nhất cho cả Phase, nhận tại `acceptedDate`. */
+  receivedAmount?: number | null;
+  /** Ngày bắt đầu / kết thúc chỉ để tham khảo, không phân bổ tài chính. */
   actualStartDate?: string | null;
   actualEndDate?: string | null;
+  /** Mốc nhận tiền của toàn bộ thực thu hiện hành; quyết định tháng của doanh thu/thực thu. */
   acceptedDate?: string | null;
-  /** Bỏ field này để giữ tháng cũ. `[]` gỡ hết. Mảng không rỗng thay cả danh sách. */
-  monthlyCash?: PhaseMonthlyCashWrite[];
   notes?: string | null;
-  /** Trường form tài chính cũ. Form giai đoạn V3 không gửi các field này. */
-  allocatedValue?: number | null;
-  expectedPaymentDate?: string | null;
-  expectedPaymentAmount?: number | null;
 }
 
 export type ProjectPhaseCreatePayload = ProjectPhaseWritePayload;

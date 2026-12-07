@@ -28,7 +28,7 @@ interface DonutLegendProps {
 export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps) => (
   <ul
     className={cn(
-      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-4 gap-y-2 text-xs",
+      "grid max-w-full min-w-0 grid-cols-[minmax(0,auto)_auto] items-center gap-x-3 gap-y-2 text-xs",
       className,
     )}
   >
@@ -49,12 +49,12 @@ export const DonutLegend = ({ items, onItemClick, className }: DonutLegendProps)
             <button
               type="button"
               onClick={() => onItemClick(item.key)}
-              className="hover:bg-muted/40 focus-visible:ring-ring -mx-1 inline-flex min-w-0 items-center gap-2 rounded-lg px-1 py-0.5 text-left outline-none focus-visible:ring-2"
+              className="hover:bg-muted/40 focus-visible:ring-ring -mx-1 inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1 py-0.5 text-left outline-none focus-visible:ring-2"
             >
               {label}
             </button>
           ) : (
-            <span className="inline-flex min-w-0 items-center gap-2">{label}</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5">{label}</span>
           )}
           <span className="text-foreground text-right font-semibold whitespace-nowrap tabular-nums">
             {item.value}

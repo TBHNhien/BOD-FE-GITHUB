@@ -455,19 +455,14 @@
       "updatedSuccess": "Phase updated.",
       "deletedSuccess": "Phase deleted.",
       "deleteTitle": "Delete phase “{name}”?",
-      "deleteDescription": "Only a planned phase with no dates or amounts can be deleted.",
+      "deleteDescription": "Only phases that are not accepted and have no dates or amounts can be deleted.",
       "deleteConfirm": "Delete phase",
       "save": "Save phase",
-      "addMonth": "Add month",
-      "removeMonth": "Remove month",
-      "emptyCash": "No monthly cash yet. Add a month after the actual start date is set.",
       "noData": "No data",
-      "legacyCash": "Older receipts and payments are not assigned to a month. They stay in the total and are left off the monthly chart.",
       "groups": {
         "basic": "Basics",
         "value": "Amounts",
-        "dates": "Actual dates",
-        "cash": "Monthly cash"
+        "dates": "Dates"
       },
       "fields": {
         "code": "Phase code",
@@ -479,51 +474,26 @@
         "notes": "Notes",
         "plannedStartDate": "Planned start",
         "plannedEndDate": "Planned end",
-        "actualStartDate": "Actual start",
-        "actualEndDate": "Actual end",
-        "acceptedDate": "Accepted date",
-        "contractValue": "Phase contract value",
-        "revenue": "Revenue",
-        "actualCost": "Cost",
-        "profit": "Profit",
+        "actualStartDate": "Start (reference)",
+        "actualEndDate": "End (reference)",
+        "acceptedDate": "Acceptance / receipt date",
+        "contractValue": "Phase contract value (excl. VAT)",
         "receivable": "Phase receivable",
-        "month": "Month",
-        "receivedAmount": "Received",
-        "paidAmount": "Paid"
-      }
+        "receivedAmount": "Received (excl. VAT)"
+      },
+      "legacyNotice": "This phase still carries old finance figures (they may include VAT). The Received field is left empty; enter the net-of-VAT amount to move it to the new model. The old figures stay in history.",
+      "datesHint": "Start and end dates are for reference only. The acceptance / receipt date is when the whole received amount is booked and decides the revenue month; leave it empty and the amount counts only in the current total."
     },
     "phaseStatus": {
-      "PLANNED": "Planned",
-      "IN_PROGRESS": "In progress",
+      "PLANNED": "Planned (legacy)",
+      "IN_PROGRESS": "In progress (legacy)",
       "PENDING_ACCEPTANCE": "Pending acceptance",
       "ACCEPTED": "Accepted",
-      "ON_HOLD": "On hold",
-      "CANCELLED": "Cancelled"
-    },
-    "phaseFinance": {
-      "title": "Record Phase Finance",
-      "adjustTitle": "Adjust Cancelled Phase Allocation",
-      "record": "Record finance",
-      "adjust": "Adjust allocation",
-      "save": "Record snapshot",
-      "saved": "Phase finance snapshot recorded.",
-      "hint": "Each save creates a new snapshot. Blank means unknown; 0 means known zero.",
-      "adjustHint": "Send only the recognized allocation and reason. Other amounts are copied from the previous snapshot.",
-      "usage": "Spend / budget",
-      "fields": {
-        "reportDate": "Report date",
-        "allocatedValue": "Allocated contract value",
-        "budgetCost": "Budgeted cost",
-        "actualCostCumulative": "Actual cumulative cost",
-        "estimatedRemainingCost": "Estimated remaining cost",
-        "acceptedAmountCumulative": "Accepted amount cumulative",
-        "recognizedRevenueCumulative": "Recognized revenue cumulative",
-        "receivedAmountCumulative": "Received amount cumulative",
-        "paidCostCumulative": "Paid cost cumulative",
-        "expectedPaymentDate": "Expected payment date",
-        "expectedPaymentAmount": "Expected payment amount",
-        "notes": "Notes"
-      }
+      "ON_HOLD": "On hold (legacy)",
+      "CANCELLED": "Cancelled (legacy)",
+      "NOT_ACCEPTED": "Not accepted",
+      "UAT": "In UAT",
+      "PARTIALLY_ACCEPTED": "Partially accepted"
     },
     "milestonesSummary": {
       "step1": "Project Kickoff & Common / Application Layer Architecture Sign-off",
@@ -640,15 +610,10 @@
     },
     "financialDetails": {
       "costTitle": "Cost Structure",
-      "arTitle": "Accounts Receivable",
-      "reportDate": "As-of date",
+      "arTitle": "Receivables (sum of phases)",
       "notes": "Notes",
-      "arAmount": "Receivable amount",
-      "phaseCostTotal": "Phase cost total {value}",
       "breakdownTotal": "Structure total {value}",
-      "mismatch": "The cost structure total differs from the phase cost total. You can still save; this figure is only for comparison.",
       "costSaved": "Cost structure saved.",
-      "arSaved": "Accounts receivable saved.",
       "categories": {
         "PERSONNEL": "Personnel",
         "INFRA_CLOUD": "Infrastructure & cloud",
@@ -656,7 +621,10 @@
         "OUTSOURCE": "Outsourcing",
         "OPERATIONS": "Operations",
         "OTHER": "Other"
-      }
+      },
+      "arUnknown": "Not enough data",
+      "arReadOnlyHint": "Read only: the server sums the phase receivables (contract value − net received), excluding the unallocated general line. Enter them on the Phases tab.",
+      "arPartial": "Only {known}/{total} phases have figures, so the total cannot be calculated yet."
     },
     "documents": {
       "add": "Add document",
@@ -2380,7 +2348,8 @@
         "noData": "No data",
         "currencyGroup": "Currency {currency}",
         "marginCoverage": "Margin is based on only {counted}/{total} projects with complete figures",
-        "unassignedPhases": "{count} {count, plural, one {phase is} other {phases are}} not finished, so the current total can differ from the sum of the months on the chart"
+        "unassignedPhases": "{count} {count, plural, one {phase is} other {phases are}} not finished, so the current total can differ from the sum of the months on the chart",
+        "legacyPhases": "{count} {count, plural, one {phase still has} other {phases still have}} old finance figures; review and confirm the net-of-VAT received amount"
       },
       "pnlCard": {
         "title": "Revenue – Cost – Profit",
@@ -2389,7 +2358,8 @@
         "cost": "Cost",
         "profit": "Profit",
         "noData": "No revenue – cost figures for this period yet.",
-        "multiCurrency": "The portfolio has more than one currency, so no combined chart is drawn. See each currency in the left card."
+        "multiCurrency": "The portfolio has more than one currency, so no combined chart is drawn. See each currency in the left card.",
+        "noMonthlyCost": "There is no input source for monthly cost, so the chart shows only points with real figures."
       },
       "statusCard": {
         "title": "Status",
@@ -2504,7 +2474,7 @@
         "costLegend": "Cost",
         "profitLegend": "Profit",
         "noData": "No cumulative finance figures for this year yet.",
-        "unassigned": "{count} phases have no actual end date, so they are not placed in a month."
+        "unassigned": "{count} {count, plural, one {phase has} other {phases have}} no acceptance / receipt date, so they count only in the current total and not in any month."
       },
       "costs": {
         "title": "Cost Structure",
@@ -2518,8 +2488,7 @@
           "operation": "Operations",
           "other": "Other"
         },
-        "incomplete": "Not all 6 cost groups are entered. Enter them in Project management → Finance & PnL tab → Cost Structure.",
-        "notReconciled": "The breakdown total ({breakdown}) does not match actual cost ({phase}) or its report date, so the chart is hidden."
+        "incomplete": "All 6 cost groups are not entered yet. Enter them in Project management → Finance & PnL tab → Cost structure."
       },
       "acceptance": {
         "title": "Acceptance & Payment",
@@ -2567,9 +2536,10 @@
       "warnings": {
         "CONTRACT_MISSING": "The project has no contract information.",
         "CUSTOMER_MISSING": "The project has no customer.",
-        "FINANCE_INCOMPLETE": "Recognized revenue or actual cost is missing in one or more phases.",
+        "FINANCE_INCOMPLETE": "Contract value, received amount or cost is missing on one or more phases.",
         "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Phase allocations do not add up to the contract value yet.",
-        "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase."
+        "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase.",
+        "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW": "Some phases still use the old finance model. Open the Phases tab to review them and enter the net-of-VAT received amount."
       }
     }
   },
@@ -3802,18 +3772,18 @@
             ["Overview → Customers", "Project management → General info → customer", ""],
             [
               "Overview → Portfolio Financials",
-              "Project management → Contract tab (contract value) + Phases tab → Record finance",
-              "Projects without figures are skipped; the card shows “N projects have no finance yet”"
+              "Project management → Contract tab (contract value) + Phases tab (contract value, received excl. VAT, acceptance / receipt date) + Finance tab (cost structure)",
+              "Projects without figures are skipped; the card shows “N projects have no finance yet”. Phases still on old figures are flagged separately"
             ],
             [
               "Overview → Portfolio Financial Overview, Revenue – Cost – Profit",
-              "Project management → Phases tab → Record finance (cumulative revenue, cost); contract value in the Contract tab",
-              "KPIs and chart share one backend source, not the Data entry figures. A month without figures stays empty, never drawn as 0. With several currencies the KPIs split per currency and no combined chart is drawn"
+              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and Finance tab (6-group cost structure); contract value in the Contract tab",
+              "KPIs and chart share one backend source, not the Data entry figures. Monthly revenue uses the month of the acceptance / receipt date; a month without figures stays empty, never drawn as 0. Monthly cost has no input source yet, so only points with real figures appear. With several currencies the KPIs split per currency and no combined chart is drawn"
             ],
             [
               "Detail → Acceptance & Payment → Phase receivable",
-              "Project management → Phases & finance tab → Edit phase → Phase contract value and Revenue",
-              "The server calculates phase contract value − revenue. If either figure is missing, the line shows —. It is not added to the project or customer receivable"
+              "Project management → Phases tab → Edit phase → Phase contract value and Received (excl. VAT)",
+              "The server calculates phase contract value − received; negative when over-collected, never forced to 0. If either figure is missing, the line shows —. Project and customer receivables are summed by the server from the phase receivables"
             ],
             [
               "Detail → Project Profile, Workstream / Products",
@@ -3832,13 +3802,13 @@
             ],
             [
               "Detail → Project Financial Performance (PnL), Cash In & Cash Out",
-              "Project management → Phases tab → Record finance (cumulative revenue, cost, cash in, cash out); Remaining to collect = contract value − collected",
-              "Charts are CUMULATIVE to the end of each month. Month filter = figures as of the end of that month"
+              "Project management → Phases tab (received excl. VAT, acceptance / receipt date) and Finance tab (cost structure); Remaining to collect = contract value − received",
+              "Monthly revenue and cash-in use the month of the acceptance / receipt date; phases without a date count only in the current total. Cash-out has no input source yet, so it stays empty"
             ],
             [
               "Detail → Cost Structure",
-              "Project management → Finance & PnL tab → Cost Structure (6 groups)",
-              "Drawn only when all 6 groups are entered, the total matches cumulative actual cost and the report dates match"
+              "Project management → Finance & PnL tab → Cost structure (6 groups)",
+              "The 6 groups sum to the project's total cost; phase costs are not added. Drawn only when all 6 are entered; a missing group stays empty, never treated as 0"
             ],
             [
               "Detail → Legal & PDF Documents",
@@ -3985,12 +3955,12 @@
               "1 → Business → Projects; 2 → Projects → Portfolio Financials; 3 → SaaS → SaaS revenue"
             ],
             [
-              "Project management → Phases → Record finance → Recognized revenue, Actual cost cumulative",
+              "Project management → Phases → Received (excl. VAT), acceptance / receipt date; Finance → Cost structure",
               "2 → Projects → Portfolio Financials, Featured Projects and the Detail page"
             ],
             [
-              "Project management → Phases → Record finance → Cash in, Cash out cumulative",
-              "2 → Projects → Detail → Cash In & Out"
+              "Project management → Phases → Received (excl. VAT)",
+              "2 → Projects → Detail → Cash In & Receivables"
             ],
             [
               "Company expenses (category grid)",

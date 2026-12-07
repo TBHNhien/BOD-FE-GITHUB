@@ -174,7 +174,9 @@ export type ProjectOverviewWarning =
   | "CUSTOMER_MISSING"
   | "FINANCE_INCOMPLETE"
   | "PHASE_VALUES_DIFFER_FROM_CONTRACT"
-  | "GENERAL_FINANCE_UNALLOCATED_ONLY";
+  | "GENERAL_FINANCE_UNALLOCATED_ONLY"
+  /** Còn Phase ở mô hình tài chính cũ: cần người dùng rà soát và xác nhận thực thu chưa VAT. */
+  | "LEGACY_PHASE_FINANCE_REQUIRES_REVIEW";
 
 export interface ProjectOverviewFinance {
   contractRevenue: Money;
@@ -272,10 +274,13 @@ export interface ProjectOverview {
   unassignedPhaseCount?: number;
   costBreakdown: {
     currency: string;
-    phaseTotalCost: Money;
+    /** Tổng chi phí Project = tổng đủ sáu nhóm; `null` khi thiếu nhóm (không coi là 0). */
+    projectTotalCost?: Money;
+    /** Đã bỏ: BE trả null, không dùng để đối chiếu với tổng cơ cấu. */
+    phaseTotalCost?: Money;
     totalBreakdown: Money;
     isComplete: boolean;
-    isReconciled: boolean;
+    isReconciled?: boolean;
     canRenderDonut: boolean;
     items: { category: ProjectCostCategory; amount: Money; percentage: Money }[];
   };
@@ -291,6 +296,8 @@ export interface ProjectOverview {
     recordedAt: string | null;
   };
   cashCollection: {
+    /** Cơ sở số tiền: `NET_EXCLUDING_TAX` (thực thu chưa VAT). Dùng nguyên số BE, không tự tính lại. */
+    basis?: string | null;
     currency: string;
     remainingContractAmount: Money;
     overCollectedAmount: Money;
@@ -303,6 +310,8 @@ export interface ProjectOverview {
       name: string;
       sequence: number;
       status: ProjectPhase["status"];
+      /** `RECEIPT_NET` hoặc `LEGACY`; số legacy vẫn đọc theo nguồn cũ. */
+      financeMode?: ProjectPhase["financeMode"];
       /** Giá trị HĐ phân bổ cho Phase (BE đặt tên `contractValue`, nguồn `AllocatedValue`). */
       contractValue: Money;
       /** Công nợ riêng của Phase = `contractValue` − doanh thu; BE tính, chỉ đọc, không gửi lại khi lưu. */
@@ -723,14 +732,9 @@ export interface PhaseReopenPayload extends ExpectedRevisionPayload {
   reason: string;
 }
 
+/** API tài chính Phase riêng chỉ nhận thực thu chưa VAT và ghi chú (FE_PROJECT_RECEIPT_FINANCE_CONTRACT). */
 export interface PhaseFinanceUpdatePayload extends ExpectedRevisionPayload {
-  reportDate: string;
-  budgetCost?: number | null;
-  actualCostCumulative?: number | null;
-  estimatedRemainingCost?: number | null;
-  recognizedRevenueCumulative?: number | null;
-  receivedAmountCumulative?: number | null;
-  paidCostCumulative?: number | null;
+  receivedAmount?: number | null;
   notes?: string | null;
 }
 

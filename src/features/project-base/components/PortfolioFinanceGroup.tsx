@@ -90,6 +90,12 @@ export const PortfolioFinanceGroup = ({
             {t("marginCoverage", { counted: marginCounted, total: marginTotal })}
           </p>
         )}
+        {(group.legacyFinancePhaseCount ?? 0) > 0 && (
+          <p className="flex items-center gap-1.5">
+            <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
+            {t("legacyPhases", { count: group.legacyFinancePhaseCount ?? 0 })}
+          </p>
+        )}
         {group.unassignedPhaseCount > 0 && (
           <p className="flex items-center gap-1.5">
             <TriangleAlert aria-hidden className="text-warning size-3.5 shrink-0" />
