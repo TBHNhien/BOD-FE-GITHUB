@@ -154,46 +154,155 @@ export interface ProjectOverviewContract {
   missingSignedCopy: boolean;
 }
 
-export interface ProjectOverviewTerms {
-  contractValue: string | number | null;
-  taxAmount: string | number | null;
-  currency: string | null;
-  expiryDate: string | null;
-  paymentTerms: string | null;
-  asOfDate: string | null;
-  appliedAddendumIds: number[];
+/* ── GET /api/projects/{id}/overview?year&asOfDate — Chi Tiết Dự Án 360° (BE develop 07/12/2026) ── */
+
+/** Tiền BE trả dạng số; để trống = chưa có số (khác 0). */
+type Money = number | string | null;
+
+export interface ProjectOverviewQuery {
+  year?: number;
+  /** `yyyy-MM-dd`, BE tự chặn không vượt hôm nay. */
+  asOfDate?: string;
 }
 
-export interface ProjectOverviewLatestFinance {
-  recognizedRevenueCumulative: string | number | null;
-  actualCostCumulative: string | number | null;
-  estimatedRemainingCost: string | number | null;
-  receivedAmountCumulative: string | number | null;
-  paidCostCumulative: string | number | null;
-  budgetCost: string | number | null;
-  recordedAt: string | null;
-  termsAsOfDate: string | null;
-  isComplete?: boolean | null;
+export type ProjectResourceRole = "DEV" | "BA" | "QA" | "IMPLEMENTATION" | "SUPPORT_OPS" | "PMO";
+export type ProjectCostCategory =
+  "PERSONNEL" | "INFRA_CLOUD" | "EQUIPMENT_IOT" | "OUTSOURCE" | "OPERATIONS" | "OTHER";
+export type ProjectPaymentStatus = "UNKNOWN" | "NOT_RECEIVED" | "PARTIAL" | "COLLECTED";
+export type ProjectOverviewWarning =
+  | "CONTRACT_MISSING"
+  | "CUSTOMER_MISSING"
+  | "FINANCE_INCOMPLETE"
+  | "PHASE_VALUES_DIFFER_FROM_CONTRACT"
+  | "GENERAL_FINANCE_UNALLOCATED_ONLY";
+
+export interface ProjectOverviewFinance {
+  contractRevenue: Money;
+  recognizedRevenueCumulative: Money;
+  actualCostCumulative: Money;
+  actualPnL: Money;
+  profitMarginPercent: Money;
+  receivedAmountCumulative: Money;
+  paidCostCumulative: Money;
+  netCashFlow: Money;
+  currency: string;
 }
 
 export interface ProjectOverview {
   projectId: number;
-  code: string;
-  name: string;
-  status: ProjectLifecycleStatus;
-  progressPercent: number;
   projectRevision: number;
-  terms: ProjectOverviewTerms | null;
-  acceptedAmount: string | number | null;
-  latestFinance: ProjectOverviewLatestFinance | null;
-  currentForecastPnL: string | number | null;
-  knownAllocatedValue: string | number | null;
-  allocationComplete: boolean;
-  addendumCount: number;
-  sowCount: number;
-  acceptanceCount: number;
-  pendingSignatureCount: number;
-  warnings: string[];
+  asOfDate: string;
+  metadataScope: "CURRENT";
+  project: {
+    id: number;
+    code: string;
+    name: string;
+    description: string | null;
+    objective: string | null;
+    architectureType: string | null;
+    status: ProjectLifecycleStatus;
+    scheduleStatus: string | null;
+    progressPercent: Money;
+    plannedProgressPercent: Money;
+    progressReportDate: string | null;
+    startDate: string | null;
+    plannedEndDate: string | null;
+    actualStartDate: string | null;
+    actualEndDate: string | null;
+    managerName: string | null;
+  };
+  contract: {
+    contractValue: Money;
+    taxAmount: Money;
+    currency: string;
+    expiryDate: string | null;
+    paymentTerms: string | null;
+    asOfDate: string;
+  } | null;
+  salesAccounts: { userId: number; name: string | null }[];
+  resourceBreakdown: {
+    total: number | null;
+    knownTotal: number;
+    isComplete: boolean;
+    items: { role: ProjectResourceRole; count: number | null; percentage: Money }[];
+  };
+  products: { productId: number; code: string; name: string; description: string | null }[];
+  customer: {
+    id: number;
+    code: string | null;
+    name: string;
+    contactName: string | null;
+    email: string | null;
+    phone: string | null;
+    address: string | null;
+    industryId: number | null;
+  } | null;
+  customerPortfolio: {
+    projectCount: number;
+    items: {
+      id: number;
+      code: string;
+      name: string;
+      currency: string;
+      contractValue: Money;
+      revenue: Money;
+      ar: Money;
+    }[];
+    byCurrency: {
+      currency: string;
+      projectCount: number;
+      contractValue: Money;
+      revenue: Money;
+      accountsReceivable: Money;
+      knownARCount: number;
+    }[];
+  };
+  finance: ProjectOverviewFinance;
+  /** 12 tháng của `year`, số LŨY KẾ tới cuối tháng; tháng tương lai = null. */
+  monthlyFinance: {
+    year: number;
+    month: number;
+    revenue: Money;
+    cost: Money;
+    profit: Money;
+    finance: Pick<ProjectOverviewFinance, "receivedAmountCumulative" | "paidCostCumulative"> | null;
+  }[];
+  costBreakdown: {
+    currency: string;
+    phaseTotalCost: Money;
+    totalBreakdown: Money;
+    isComplete: boolean;
+    isReconciled: boolean;
+    canRenderDonut: boolean;
+    items: { category: ProjectCostCategory; amount: Money; percentage: Money }[];
+  };
+  cashCollection: {
+    currency: string;
+    remainingContractAmount: Money;
+    overCollectedAmount: Money;
+  };
+  documents: ProjectDocumentItem[];
+  phases: {
+    phase: {
+      id: number;
+      code: string;
+      name: string;
+      sequence: number;
+      status: ProjectPhase["status"];
+      progressPercent: Money;
+      allocatedValue: Money;
+      plannedEndDate: string | null;
+      expectedAcceptanceDate: string | null;
+      acceptedDate: string | null;
+    };
+    collectibleAmount: Money;
+    receivedAmountCumulative: Money;
+    remainingAmount: Money;
+    paymentStatus: ProjectPaymentStatus;
+    isOverdue: boolean;
+    contractSharePercent: Money;
+  }[];
+  warnings: ProjectOverviewWarning[];
 }
 
 export interface ProjectContractSigner {

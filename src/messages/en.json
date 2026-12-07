@@ -2399,18 +2399,12 @@
         "type": "Type: {value}",
         "pm": "PM: {value}"
       },
-      "types": {
-        "deployCustom": "Deployment & customization",
-        "platform": "Platform",
-        "rollout": "Rollout"
-      },
       "customer": {
         "title": "Customer 360 – {name}",
-        "strategic": "Strategic client",
         "segment": "Sector",
-        "scale": "Size",
         "address": "Headquarters",
-        "representative": "Representative"
+        "representative": "Representative",
+        "none": "This project has no customer yet. Link one in Project management → General info."
       },
       "relation": {
         "title": "Partnership With Mebisoft",
@@ -2422,7 +2416,8 @@
       "clientPortfolio": {
         "title": "{name} Project Portfolio",
         "center": "Total value",
-        "aria": "Projects by contract value"
+        "aria": "Projects by contract value",
+        "noData": "Not enough contract values to draw the chart."
       },
       "p360": {
         "title": "Project 360 – {name}",
@@ -2436,7 +2431,9 @@
         "form": "Engagement",
         "period": "Timeline",
         "status": "Status",
-        "periodValue": "{start} – {end} ({days} days)"
+        "periodValue": "{start} – {end} ({days} days)",
+        "sales": "Sales owner",
+        "periodNoDays": "{start} – {end}"
       },
       "team": {
         "title": "Project Team ({count} People)",
@@ -2449,18 +2446,12 @@
           "impl": "Implementation",
           "ops": "Support & Operations",
           "pmo": "Project management (PMO)"
-        }
+        },
+        "titleNoCount": "Project Team Structure",
+        "incomplete": "Not all 6 roles are entered ({known} people entered). Enter them in Project management → General info → Resources."
       },
       "workstream": {
         "title": "Workstreams / Delivered Products",
-        "names": {
-          "crm": "CRM Core",
-          "callcenter": "CallCenter",
-          "cdp": "CDP",
-          "integration": "Integration",
-          "deploy": "Deployment",
-          "handover": "Handover & Support"
-        },
         "empty": "No products or phases linked to this project yet.",
         "fromPhases": "No products linked yet — showing the project phases.",
         "phaseTag": "Phase ·"
@@ -2476,7 +2467,8 @@
         "aria": "Cumulative revenue, cost and profit by month",
         "revenueLegend": "Revenue",
         "costLegend": "Cost",
-        "profitLegend": "Profit"
+        "profitLegend": "Profit",
+        "noData": "No cumulative finance figures for this year yet."
       },
       "costs": {
         "title": "Cost Structure",
@@ -2489,16 +2481,19 @@
           "outsource": "Outsourcing",
           "operation": "Operations",
           "other": "Other"
-        }
+        },
+        "incomplete": "Not all 6 cost groups are entered. Enter them in Project management → Finance & PnL tab → Cost Structure.",
+        "notReconciled": "The breakdown total ({breakdown}) does not match actual cost ({phase}) or its report date, so the chart is hidden."
       },
       "acceptance": {
         "title": "Acceptance & Payment",
-        "states": {
-          "accepted": "Accepted",
-          "inProgress": "In progress",
-          "pending": "Not started"
+        "empty": "This project has no acceptance phases yet.",
+        "payment": {
+          "NOT_RECEIVED": "Not received",
+          "PARTIAL": "Partly received",
+          "COLLECTED": "Fully received"
         },
-        "empty": "This project has no acceptance phases yet."
+        "overdue": "Payment overdue"
       },
       "cash": {
         "title": "Project Cash Flow",
@@ -2508,11 +2503,9 @@
         "actualOut": "Cash out",
         "remainingIn": "Remaining receivable",
         "total": "Total value",
-        "states": {
-          "received": "Received",
-          "upcoming": "Upcoming",
-          "remaining": "Remaining"
-        }
+        "cumulativeNote": "Cumulative to the end of each month.",
+        "overCollected": "Collected above contract: {amount}",
+        "noData": "No cash in / cash out figures for this year yet."
       },
       "docs": {
         "title": "Legal Documents & PDF Vouchers",
@@ -2523,19 +2516,23 @@
         "confirmed": "Confirmed",
         "reconciling": "Reconciling",
         "updatedLabel": "Updated",
-        "placeholderHint": "Project legal dossier summary. Original scanned PDF attachments from the backend repository will render directly here.",
-        "items": {
-          "contract": "Master contract ({code})",
-          "addendum": "Contract addenda ({code})",
-          "sow": "Statement of Work SoW ({code})",
-          "acceptance": "Acceptance & Invoices ({code})"
-        },
-        "types": {
-          "contract": "Contracts",
-          "appendix": "Appendices",
-          "voucher": "Vouchers",
-          "other": "Other"
+        "empty": "This project has no documents yet.",
+        "openFailed": "Could not open the file, try again later.",
+        "kind": {
+          "CONTRACT": "Contract",
+          "ADDENDUM": "Addendum",
+          "SOW": "SoW",
+          "ACCEPTANCE": "Acceptance"
         }
+      },
+      "noData": "No data yet",
+      "empty": "No project to show yet. Create one in System Settings → Catalogs → Project management.",
+      "warnings": {
+        "CONTRACT_MISSING": "The project has no contract information.",
+        "CUSTOMER_MISSING": "The project has no customer.",
+        "FINANCE_INCOMPLETE": "Recognized revenue or actual cost is missing in one or more phases.",
+        "PHASE_VALUES_DIFFER_FROM_CONTRACT": "Phase allocations do not add up to the contract value yet.",
+        "GENERAL_FINANCE_UNALLOCATED_ONLY": "The project has a general finance line not allocated to any phase."
       }
     }
   },
@@ -3238,12 +3235,15 @@
       },
       "notesRequiredWarning": "Notes are required when “Other” revenue or COGS is greater than 0.",
       "kpi": {
-        "totalRevenue": "Total revenue",
-        "totalCogs": "Total COGS",
+        "companyRevenueTotal": "Company total revenue",
+        "companyCostTotal": "Company total cost",
+        "totalRevenue": "Revenue streams sum",
+        "totalCogs": "COGS streams sum",
         "grossProfit": "Gross profit",
         "grossMargin": "Gross margin",
         "afterTaxRef": "After tax (ref)"
-      }
+      },
+      "cardTotal": "Total {value}"
     },
     "accounting": {
       "balanceSheetCard": "Balance Sheet",
@@ -3732,19 +3732,34 @@
               "Monthly amounts; Profit = Revenue − Cost"
             ],
             [
-              "Detail → Overview, Workstreams / Products, Acceptance & Payment",
-              "Project management → General info, Linked products, Phases tab",
-              ""
+              "Detail → Project Profile, Workstream / Products",
+              "Project management → General info (PM, Sales, objective, architecture, timeline), Linked products, Contract tab (contract value), Progress history tab",
+              "Without linked implementation products, phases are shown"
             ],
             [
-              "Detail → Financial Performance, Cash In & Out",
-              "Project management → Phases tab → Record finance (revenue, cost, cash in, cash out cumulative)",
-              "Monthly charts are sample data"
+              "Detail → Project Team Structure",
+              "Project management → General info → Resources (6 roles: DEV, BA, QA, Implementation, Support & Ops, PMO)",
+              "The chart shows only when all 6 roles are entered"
             ],
             [
-              "Detail → Staffing by role, Customer 360, Cost Structure, Legal Documents",
-              "Sample data – no input yet",
-              ""
+              "Detail → Customer 360, Relationship With Mebisoft, Customer Project Portfolio",
+              "Project management → General info → Customer; customer profile in Partners & Customers; contract value, revenue and AR come from the customer's projects in the selected year",
+              "If one of the customer's projects lacks contract value / revenue / AR, the total shows “No data yet”. Currencies are never mixed"
+            ],
+            [
+              "Detail → Project Financial Performance (PnL), Cash In & Cash Out",
+              "Project management → Phases tab → Record finance (cumulative revenue, cost, cash in, cash out); Remaining to collect = contract value − collected",
+              "Charts are CUMULATIVE to the end of each month. Month filter = figures as of the end of that month"
+            ],
+            [
+              "Detail → Cost Structure",
+              "Project management → Finance & PnL tab → Cost Structure (6 groups)",
+              "Drawn only when all 6 groups are entered, the total matches cumulative actual cost and the report dates match"
+            ],
+            [
+              "Detail → Legal & PDF Documents",
+              "Project management → Documents tab (Contract, Addendum, SoW, Acceptance) with the file",
+              "“Preview PDF” opens the original file"
             ]
           ]
         }

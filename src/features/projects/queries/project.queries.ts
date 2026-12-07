@@ -31,7 +31,11 @@ import {
   getSows,
 } from "../services/project-dossier.service";
 import type { ProjectLifecycleStatus } from "../constants/project.constants";
-import type { DossierListParams, ProjectContractTermsParams } from "../types/project-dossier.type";
+import type {
+  DossierListParams,
+  ProjectContractTermsParams,
+  ProjectOverviewQuery,
+} from "../types/project-dossier.type";
 import type {
   ProjectCountQuery,
   ProjectKanbanFilters,
@@ -64,7 +68,8 @@ export const projectKeys = {
   financialDetails: (id: string) => [...projectKeys.detail(id), "financial-details"] as const,
   progress: (id: string) => [...projectKeys.detail(id), "progress"] as const,
   productOptions: (search: string) => [...projectKeys.all, "product-options", search] as const,
-  overview: (id: string) => [...projectKeys.detail(id), "overview"] as const,
+  overview: (id: string, params: ProjectOverviewQuery = {}) =>
+    [...projectKeys.detail(id), "overview", params] as const,
   documents: (id: string) => [...projectKeys.detail(id), "documents"] as const,
   contractTerms: (id: string, params: ProjectContractTermsParams) =>
     [...projectKeys.detail(id), "contract-terms", params] as const,
@@ -236,10 +241,11 @@ export const projectQueries = {
       getNextPageParam: nextPageOf,
       staleTime: 30_000,
     }),
-  overview: (id: string) =>
+  overview: (id: string, params: ProjectOverviewQuery = {}) =>
     queryOptions({
-      queryKey: projectKeys.overview(id),
-      queryFn: async ({ signal }) => unwrapApiResult(await getProjectOverview(id, { signal })),
+      queryKey: projectKeys.overview(id, params),
+      queryFn: async ({ signal }) =>
+        unwrapApiResult(await getProjectOverview(id, params, { signal })),
     }),
   documents: (id: string) =>
     queryOptions({
