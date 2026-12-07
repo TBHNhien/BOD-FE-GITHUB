@@ -3017,6 +3017,8 @@
       "crossSellSuccess": "Đã tạo cơ hội Cross-sell/Upsell mới trên Pipeline.",
       "fields": {
         "name": "Tên khách hàng",
+        "digitalTransformation": "Chuyển đổi số",
+        "province": "Tỉnh/Thành phố",
         "taxCode": "Mã số thuế",
         "status": "Trạng thái",
         "partnerType": "Phân loại",
@@ -3480,7 +3482,9 @@
   },
   "digitalTransformRevenue": {
     "title": "Doanh thu chuyển đổi số theo tỉnh",
-    "drillTitle": "Chi tiết theo tháng",
+    "drillTitle": "Dự án của tỉnh",
+    "emptyProjectsTitle": "Chưa có dự án",
+    "emptyProjectsDescription": "Tỉnh này chưa có dự án chuyển đổi số trong kỳ.",
     "addProvinceButton": "Thêm tỉnh",
     "addProvinceTitle": "Thêm tỉnh — nhập 12 tháng",
     "addProvinceHint": "Chọn một tỉnh, nhập doanh thu từng tháng, rồi lưu một lần.",
@@ -3524,16 +3528,19 @@
     "prev": "Tỉnh trước",
     "next": "Tỉnh sau",
     "notFoundTitle": "Không thấy tỉnh này",
-    "notFoundDescription": "Tỉnh không có trong số mẫu. Quay lại tổng quan để chọn tỉnh khác.",
+    "notFoundDescription": "Tỉnh không có số trong kỳ này. Quay lại tổng quan để chọn tỉnh khác.",
     "emptyTitle": "Chưa có doanh thu trong kỳ",
     "emptyDescription": "Đổi tháng, quý hoặc năm trên bộ lọc để xem kỳ khác.",
+    "emptyProjectsTitle": "Chưa có dự án",
+    "emptyProjectsDescription": "Dự án của tỉnh này xuất hiện khi khách hàng chuyển đổi số đã được gắn vào một dự án.",
+    "projectMeta": "Tiến độ {count}%",
     "monthLabel": "Tháng {month}/{year}",
     "sections": {
       "overview": "Tổng quan",
       "structure": "Cơ cấu theo tỉnh",
       "list": "Danh sách tỉnh",
       "province": "Doanh thu tỉnh",
-      "months": "Doanh thu theo tháng"
+      "projects": "Dự án của tỉnh"
     },
     "kpi": {
       "totalRevenue": "Tổng doanh thu",
@@ -3541,6 +3548,8 @@
       "leader": "Tỉnh dẫn đầu",
       "periodRevenue": "Doanh thu trong kỳ",
       "share": "Tỷ trọng",
+      "contractValue": "Giá trị hợp đồng",
+      "collected": "Đã thu",
       "monthCount": "Số tháng có số"
     },
     "charts": {
@@ -3560,7 +3569,7 @@
       "donut": "Cơ cấu doanh thu theo tỉnh",
       "rank": "Xếp hạng doanh thu theo tỉnh",
       "list": "Danh sách tỉnh",
-      "monthly": "Doanh thu theo tháng của tỉnh",
+      "projects": "Dự án của tỉnh",
       "months": "Các tháng đã nhập"
     }
   },
@@ -3571,7 +3580,7 @@
         "title": "Nguyên Tắc Chung",
         "items": [
           "6 phân hệ đầu trên thanh bên (Tài Chính - Kế Toán, Dự Án, SaaS, Chuyển Đổi Số Nhà Nước, BOD Sales (Tài Liệu), Đối Tác & Khách Hàng) là màn để BOD xem. Số liệu được nhập ở Cấu Hình Hệ Thống (mục cuối), riêng Đối Tác & Khách Hàng nhập ngay trên màn Lead / Opty / Customer.",
-          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Doanh thu chuyển đổi số.",
+          "Các nơi nhập chính: Nhập số liệu (số theo tháng), Quản lý dự án (hợp đồng, tài chính giai đoạn), Chi phí doanh nghiệp, Sản phẩm, Tổ chức & Org Chart, Khách hàng chuyển đổi số.",
           "Ô để trống nghĩa là chưa có số; nhập 0 nghĩa là đã xác định bằng 0. Tiền nhập theo đồng, gõ số liền (1500000000 hiện 1.500.000.000).",
           "Nhập số liệu là số phát sinh trong tháng. Tài chính dự án là số lũy kế từ đầu dự án đến ngày báo cáo.",
           "Khối ghi “Số mẫu – chưa có nơi nhập” trong các bảng dưới đây là số minh hoạ, chưa nhập được."
@@ -3695,12 +3704,12 @@
             ],
             [
               "Chuyển Đổi Số Theo Tỉnh/Thành",
-              "Cấu Hình Hệ Thống → Nhập số liệu → Doanh thu chuyển đổi số → Thêm tỉnh → Doanh thu theo tháng → Lưu 12 tháng",
-              ""
+              "Đối Tác & Khách Hàng → bật Chuyển đổi số và chọn tỉnh, rồi Quản lý dự án → tạo dự án cho khách đó → Hợp đồng và Giai đoạn",
+              "Bấm một lát để xem dự án của tỉnh. Không còn nhập 12 tháng."
             ],
             [
               "Số Lượng Khách Hàng Giữa 3 Mảng Chính",
-              "Dự án: khách hàng trong Cấu Hình Hệ Thống → Danh mục & từ điển → Quản lý dự án; SaaS: thuê bao ở tab SaaS; Chuyển đổi số: tỉnh có doanh thu",
+              "Dự án: khách hàng không thuộc chuyển đổi số; SaaS: thuê bao đang hoạt động; Chuyển đổi số: số tỉnh của dự án gắn khách hàng chuyển đổi số",
               ""
             ]
           ]
@@ -3817,9 +3826,9 @@
         "key": "m4GovDx",
         "title": "Phân Hệ 4 · Chuyển Đổi Số Nhà Nước",
         "items": [
-          "Tổng Quan và Chi Tiết đang là số mẫu: Tổng doanh thu, Số tỉnh có doanh thu, Tỉnh dẫn đầu, Cơ cấu doanh thu, Doanh thu theo tỉnh, Danh sách tỉnh, Doanh thu trong kỳ, Tỷ trọng, Doanh thu theo tháng.",
-          "Khi nối số thật, nhập ở Cấu Hình Hệ Thống → Nhập số liệu → Doanh thu chuyển đổi số.",
-          "Doanh thu theo tỉnh đã có số thật ở Phân hệ 1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành."
+          "Tổng doanh thu, số tỉnh, tỉnh dẫn đầu, cơ cấu và danh sách tỉnh lấy từ dự án của khách hàng chuyển đổi số.",
+          "Nhập ở Đối Tác & Khách Hàng: bật Chuyển đổi số, chọn tỉnh. Rồi tạo dự án cho khách đó và nhập hợp đồng, giai đoạn.",
+          "Bấm một tỉnh để xem dự án. Bấm một dự án để mở hồ sơ dự án."
         ]
       },
       {
@@ -3936,8 +3945,8 @@
               "Chưa hiện ở màn BOD nào"
             ],
             [
-              "Doanh thu chuyển đổi số",
-              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Số Lượng Khách Hàng"
+              "Khách hàng → Chuyển đổi số + tỉnh, rồi dự án của khách đó",
+              "1 → Kinh Doanh → Chuyển Đổi Số Theo Tỉnh/Thành và Số Lượng Khách Hàng; 4 → Chuyển Đổi Số Nhà Nước"
             ],
             [
               "Quản lý dự án → Hợp đồng → Giá trị chưa thuế",

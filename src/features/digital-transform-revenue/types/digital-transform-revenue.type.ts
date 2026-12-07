@@ -11,54 +11,65 @@ export interface DxRevenuePeriodParams {
   to?: string;
   year?: number;
   quarter?: number;
+  provinceId?: number;
+  asOfDate?: string;
+  currency?: string;
+}
+
+export interface DxProjectItem {
+  id: number;
+  code: string;
+  name: string;
+  provinceId: number;
+  provinceCode: string;
+  provinceName: string;
+  partnerId: number;
+  partnerCode: string;
+  partnerName: string;
+  status: string;
+  scheduleStatus: string;
+  progressPercent: number | null;
+  currency: string;
+  contractValue: number;
+  revenue: number;
+  collectedAmount: number;
+  actualCost: number;
+  startDate: string | null;
+  plannedEndDate: string | null;
+  actualEndDate: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
 }
 
 export interface DxProvinceSummary {
   provinceId: number;
   provinceCode: string;
   provinceName: string;
+  partnerId: number;
+  partnerCode: string;
+  partnerName: string;
   revenue: number;
+  contractValue: number;
+  collectedAmount: number;
+  actualCost: number;
   percentage: number;
-  monthCount: number;
+  projectCount: number;
+  projects: readonly DxProjectItem[];
 }
 
 export interface DxRevenueSummary {
   from: string | null;
   to: string | null;
+  cutoffDate: string;
   totalRevenue: number;
+  totalContractValue: number;
+  totalCollectedAmount: number;
+  totalActualCost: number;
   provinceCount: number;
+  projectCount: number;
   provinces: readonly DxProvinceSummary[];
 }
 
-export interface DxRevenueItem {
-  id: number;
-  provinceId: number;
-  provinceCode: string;
-  provinceName: string;
-  periodStart: string;
-  revenue: number;
-  notes: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-}
-
 export interface DxRevenueListParams extends DxRevenuePeriodParams {
-  provinceId?: number;
   q?: string;
 }
-
-export interface DxRevenueUpsertPayload {
-  provinceId: number;
-  periodStart: string;
-  revenue: number;
-  notes?: string | null;
-}
-
-export interface DxRevenueCreatedResult {
-  id: number;
-}
-
-export type DxRevenueWrite =
-  | { op: "create"; payload: DxRevenueUpsertPayload }
-  | { op: "update"; id: number; payload: DxRevenueUpsertPayload }
-  | { op: "delete"; id: number };

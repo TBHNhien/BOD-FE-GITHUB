@@ -3,17 +3,19 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Building2, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { dxRevenueQueries } from "@/features/digital-transform-revenue";
 import {
   AppButton,
   DatePickerField,
   FormDrawer,
   InputField,
   SelectField,
+  SwitchField,
   TextareaField,
 } from "@/shared/components";
 import { projectKeys } from "@/features/projects";
@@ -26,19 +28,41 @@ import type { CrmCustomer360Data, CrmCustomerCreatedResult } from "../types/crm.
 
 const NONE_VALUE = "__none__";
 
-const customerFormSchema = z.object({
-  name: z.string().trim().min(1),
-  taxCode: z.string().trim().optional(),
-  contactName: z.string().trim().optional(),
-  email: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
-  address: z.string().trim().optional(),
-  notes: z.string().trim().optional(),
-  status: z.enum(["ACTIVE", "INACTIVE"]),
-  onboardedDate: z.string().optional(),
-  industryId: z.string(),
-  ownerUserId: z.string(),
-});
+const customerFormSchema = z
+  .object({
+    name: z.string().trim(),
+    isDigitalTransformation: z.boolean(),
+    provinceId: z.string(),
+    taxCode: z.string().trim().optional(),
+    contactName: z.string().trim().optional(),
+    email: z.string().trim().optional(),
+    phone: z.string().trim().optional(),
+    address: z.string().trim().optional(),
+    notes: z.string().trim().optional(),
+    status: z.enum(["ACTIVE", "INACTIVE"]),
+    onboardedDate: z.string().optional(),
+    industryId: z.string(),
+    ownerUserId: z.string(),
+  })
+  .superRefine((values, ctx) => {
+    if (values.isDigitalTransformation) {
+      if (!values.provinceId || values.provinceId === NONE_VALUE) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["provinceId"],
+          message: "Vui lòng chọn tỉnh/thành phố.",
+        });
+      }
+      return;
+    }
+    if (values.name.trim().length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["name"],
+        message: "Vui lòng nhập tên khách hàng.",
+      });
+    }
+  });
 
 type CustomerFormValues = z.infer<typeof customerFormSchema>;
 
@@ -50,6 +74,8 @@ const toOptionalNumber = (value: string): number | null => {
 
 const emptyValues = (): CustomerFormValues => ({
   name: "",
+  isDigitalTransformation: false,
+  provinceId: NONE_VALUE,
   taxCode: "",
   contactName: "",
   email: "",
@@ -85,17 +111,25 @@ export const CustomerFormDrawer = ({
     industries: open,
     owners: open,
   });
+  const provincesQuery = useQuery({ ...dxRevenueQueries.provinces(), enabled: open });
 
   const form = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
     defaultValues: emptyValues(),
   });
+  const isDigitalTransformation = useWatch({
+    control: form.control,
+    name: "isDigitalTransformation",
+  });
+  const selectedProvinceId = useWatch({ control: form.control, name: "provinceId" });
 
   useEffect(() => {
     if (!open) return;
     if (customer) {
       form.reset({
         name: customer.name,
+        isDigitalTransformation: Boolean(customer.isDigitalTransformation),
+        provinceId: customer.provinceId ? String(customer.provinceId) : NONE_VALUE,
         taxCode: customer.taxCode ?? "",
         contactName: customer.contactName ?? "",
         email: customer.email ?? "",
@@ -112,6 +146,15 @@ export const CustomerFormDrawer = ({
     form.reset(emptyValues());
   }, [customer, form, open]);
 
+  useEffect(() => {
+    if (!isDigitalTransformation) return;
+    const province = (provincesQuery.data ?? []).find(
+      (item) => String(item.id) === selectedProvinceId,
+    );
+    if (!province || form.getValues("name") === province.name) return;
+    form.setValue("name", province.name);
+  }, [form, isDigitalTransformation, provincesQuery.data, selectedProvinceId]);
+
   const invalidateCustomerCaches = () => {
     void queryClient.invalidateQueries({ queryKey: crmKeys.customersRoot() });
     void queryClient.invalidateQueries({ queryKey: crmKeys.funnelRoot() });
@@ -125,9 +168,21 @@ export const CustomerFormDrawer = ({
     CrmCustomerCreatedResult | null
   >({
     form,
+    fieldMapping: {
+      ProvinceId: "provinceId",
+      provinceId: "provinceId",
+      Name: "name",
+    },
     action: async (values) => {
+      const selectedProvince = (provincesQuery.data ?? []).find(
+        (province) => String(province.id) === values.provinceId,
+      );
       const base = {
-        name: values.name.trim(),
+        name: values.isDigitalTransformation
+          ? (selectedProvince?.name ?? values.name.trim())
+          : values.name.trim(),
+        isDigitalTransformation: values.isDigitalTransformation,
+        provinceId: toOptionalNumber(values.provinceId),
         taxCode: values.taxCode?.trim() || null,
         contactName: values.contactName?.trim() || null,
         email: values.email?.trim() || null,
@@ -143,7 +198,9 @@ export const CustomerFormDrawer = ({
         const res = await crmService.updateCustomer(customer.id, {
           ...base,
           status: values.status,
-          partnerType: customer.partnerType || "CUSTOMER",
+          partnerType: values.isDigitalTransformation
+            ? "GOVERNMENT"
+            : customer.partnerType || "CUSTOMER",
         });
         return {
           ...res,
@@ -154,7 +211,7 @@ export const CustomerFormDrawer = ({
       return crmService.createCustomer({
         ...base,
         status: values.status,
-        partnerType: "CUSTOMER",
+        partnerType: values.isDigitalTransformation ? "GOVERNMENT" : "CUSTOMER",
       });
     },
     successMessage: isEdit ? t("customers.updateSuccess") : t("customers.createSuccess"),
@@ -218,7 +275,30 @@ export const CustomerFormDrawer = ({
           }}
           className="space-y-4"
         >
-          <InputField name="name" label={t("customers.fields.name")} required />
+          <SwitchField
+            name="isDigitalTransformation"
+            label={t("customers.fields.digitalTransformation")}
+          />
+          {isDigitalTransformation && (
+            <SelectField
+              name="provinceId"
+              label={t("customers.fields.province")}
+              required
+              options={[
+                { value: NONE_VALUE, label: t("common.noneOption") },
+                ...(provincesQuery.data ?? []).map((province) => ({
+                  value: String(province.id),
+                  label: province.name,
+                })),
+              ]}
+            />
+          )}
+          <InputField
+            name="name"
+            label={t("customers.fields.name")}
+            required={!isDigitalTransformation}
+            disabled={isDigitalTransformation}
+          />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <InputField name="taxCode" label={t("customers.fields.taxCode")} />
             <SelectField

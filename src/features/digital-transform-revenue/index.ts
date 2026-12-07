@@ -1,10 +1,9 @@
-export { DxProvinceMonthsDrawer } from "./components/DxProvinceMonthsDrawer";
-export { DxRevenueListView } from "./views/DxRevenueListView";
+export { DxProvinceProjectsDrawer } from "./components/DxProvinceProjectsDrawer";
 export { dxRevenueKeys, dxRevenueQueries } from "./queries/digital-transform-revenue.queries";
 export { fromOverviewPeriod } from "./utils/dx-period.utils";
 export type {
+  DxProjectItem,
   DxProvinceSummary,
-  DxRevenueItem,
   DxRevenueListParams,
   DxRevenuePeriodParams,
   DxRevenueSummary,
