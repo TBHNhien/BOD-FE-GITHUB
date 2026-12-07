@@ -99,6 +99,7 @@
     "hideSidebar": "Hide sidebar",
     "showSidebar": "Show sidebar",
     "industries": "Industries",
+    "saasCategories": "SaaS plan categories",
     "settings": "System Settings",
     "roles": "Permissions",
     "users": "Accounts",
@@ -1808,6 +1809,53 @@
       "deactivate": "Deactivate"
     }
   },
+  "saasCategories": {
+    "subtitle": "Categories for SaaS subscriptions. The code is generated and never changes.",
+    "createButton": "Add category",
+    "createTitle": "Add Plan Category",
+    "createDescription": "Active categories appear when entering a subscription.",
+    "editTitle": "Edit Plan Category",
+    "searchPlaceholder": "Search by category code or name...",
+    "createdSuccess": "SaaS plan category added.",
+    "updatedSuccess": "SaaS plan category updated.",
+    "deletedSuccess": "SaaS plan category deleted.",
+    "activatedSuccess": "Category reactivated.",
+    "deactivatedSuccess": "Category deactivated.",
+    "deleteTitle": "Delete category “{name}”?",
+    "deleteDescription": "The category leaves the picker for new subscriptions. Existing subscriptions keep this label.",
+    "sortLabel": "Order {order}",
+    "fields": {
+      "code": "Category code",
+      "name": "Category name",
+      "description": "Description",
+      "sortOrder": "Sort order",
+      "isActive": "Active"
+    },
+    "placeholders": {
+      "name": "e.g. Enterprise plan",
+      "description": "Who this category is for.",
+      "sortOrder": "0"
+    },
+    "hints": {
+      "isActive": "Turn off to hide it from new subscriptions. Existing subscriptions keep this category."
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "statusFilter": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "activate": "Reactivate",
+      "deactivate": "Deactivate"
+    }
+  },
   "roles": {
     "title": "Permissions",
     "subtitle": "Manage system roles and attach module policies.",
@@ -3394,6 +3442,7 @@
         "product": "Product",
         "customerName": "Customer",
         "planTier": "Plan tier",
+        "category": "Plan category",
         "mrr": "Monthly MRR",
         "startDate": "Start date",
         "endDate": "End date",
@@ -3426,7 +3475,9 @@
       "updatedSuccess": "Subscription updated.",
       "deletedSuccess": "Subscription deleted.",
       "emptyTitle": "No SaaS Subscriptions",
-      "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share."
+      "emptyDescription": "Add customer subscriptions to compute MRR, ARR, and recurring revenue share.",
+      "uncategorized": "Uncategorized",
+      "categoryRetired": "{name} (Retired)"
     },
     "pickMonth": "Choose entry month",
     "monthShort": "{month, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}",

@@ -99,6 +99,7 @@
     "hideSidebar": "Ẩn thanh bên",
     "showSidebar": "Hiện thanh bên",
     "industries": "Danh mục lĩnh vực",
+    "saasCategories": "Danh mục thẻ SaaS",
     "settings": "Cấu Hình Hệ Thống",
     "roles": "Phân quyền",
     "users": "Tài khoản",
@@ -1808,6 +1809,53 @@
       "deactivate": "Ngừng sử dụng"
     }
   },
+  "saasCategories": {
+    "subtitle": "Phân loại thẻ cho thuê bao SaaS. Mã do hệ thống tạo và không đổi.",
+    "createButton": "Thêm danh mục",
+    "createTitle": "Thêm Danh Mục Thẻ",
+    "createDescription": "Danh mục đang bật sẽ xuất hiện khi nhập thuê bao.",
+    "editTitle": "Chỉnh Sửa Danh Mục Thẻ",
+    "searchPlaceholder": "Tìm theo mã hoặc tên danh mục...",
+    "createdSuccess": "Đã thêm danh mục thẻ SaaS.",
+    "updatedSuccess": "Đã cập nhật danh mục thẻ SaaS.",
+    "deletedSuccess": "Đã xoá danh mục thẻ SaaS.",
+    "activatedSuccess": "Đã kích hoạt lại danh mục.",
+    "deactivatedSuccess": "Đã ngừng sử dụng danh mục.",
+    "deleteTitle": "Xoá danh mục “{name}”?",
+    "deleteDescription": "Danh mục biến khỏi danh sách chọn mới. Thuê bao đã gắn vẫn giữ tên danh mục này.",
+    "sortLabel": "Thứ tự {order}",
+    "fields": {
+      "code": "Mã danh mục",
+      "name": "Tên danh mục",
+      "description": "Mô tả",
+      "sortOrder": "Thứ tự",
+      "isActive": "Đang sử dụng"
+    },
+    "placeholders": {
+      "name": "VD: Gói Doanh nghiệp",
+      "description": "Nhóm khách hàng hoặc cách dùng thẻ này.",
+      "sortOrder": "0"
+    },
+    "hints": {
+      "isActive": "Tắt để ngừng chọn cho thuê bao mới. Thuê bao cũ vẫn giữ danh mục này."
+    },
+    "status": {
+      "active": "Đang sử dụng",
+      "inactive": "Ngừng sử dụng"
+    },
+    "statusFilter": {
+      "active": "Đang sử dụng",
+      "inactive": "Ngừng sử dụng"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "actions": {
+      "activate": "Kích hoạt lại",
+      "deactivate": "Ngừng sử dụng"
+    }
+  },
   "roles": {
     "title": "Phân Quyền",
     "subtitle": "Quản trị vai trò hệ thống và gắn quyền theo từng module.",
@@ -3394,6 +3442,7 @@
         "product": "Sản phẩm",
         "customerName": "Khách hàng",
         "planTier": "Gói dịch vụ",
+        "category": "Danh mục thẻ",
         "mrr": "MRR / tháng",
         "startDate": "Ngày bắt đầu",
         "endDate": "Ngày kết thúc",
@@ -3426,7 +3475,9 @@
       "updatedSuccess": "Đã cập nhật thuê bao SaaS.",
       "deletedSuccess": "Đã xoá thuê bao SaaS.",
       "emptyTitle": "Chưa Có Thuê Bao SaaS Nào",
-      "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại."
+      "emptyDescription": "Thêm thuê bao để tự động tính MRR, ARR và tỷ lệ doanh thu lặp lại.",
+      "uncategorized": "Chưa phân loại",
+      "categoryRetired": "{name} (Ngưng sử dụng)"
     },
     "pickMonth": "Chọn tháng nhập liệu",
     "monthShort": "Tháng {month}",

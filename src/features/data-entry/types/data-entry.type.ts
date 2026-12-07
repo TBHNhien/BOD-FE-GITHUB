@@ -272,7 +272,10 @@ export interface SaasSubscriptionRecord extends DataEntryAuditMeta {
   productId: number | null;
   productName: string;
   customerName: string;
-  planTier: SaasPlanTier;
+  saasCategoryId: number | null;
+  saasCategoryCode: string | null;
+  saasCategoryName: string | null;
+  planTier: SaasPlanTier | null;
   mrr: number | null;
   startDate: string;
   endDate: string | null;
@@ -285,7 +288,7 @@ export interface SaasSubscriptionUpsertPayload {
   productId: number | null;
   productName: string;
   customerName: string;
-  planTier: SaasPlanTier;
+  saasCategoryId: number | null;
   mrr: number | null;
   startDate: string;
   endDate: string | null;

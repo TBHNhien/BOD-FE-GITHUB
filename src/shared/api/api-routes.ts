@@ -165,6 +165,10 @@ export const ApiRouters = {
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
   },
+  SAAS_CATEGORIES: {
+    ROOT: "/api/saas-categories",
+    DETAIL: (id: string | number) => `/api/saas-categories/${id}`,
+  },
   COMPANY_EXPENSES: {
     ROOT: "/api/company-expenses",
     SUMMARY: "/api/company-expenses/summary",
@@ -314,6 +318,10 @@ export const BackendApiPaths = {
     ROOT: "/api/industries",
     MANAGEMENT: "/api/industries/management",
     DETAIL: (id: string | number) => `/api/industries/${id}`,
+  },
+  SAAS_CATEGORIES: {
+    ROOT: "/api/saas-categories",
+    DETAIL: (id: string | number) => `/api/saas-categories/${id}`,
   },
   COMPANY_EXPENSES: {
     ROOT: "/api/company-expenses",

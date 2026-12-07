@@ -1,13 +1,13 @@
 import { getRandomItem, randomInt } from "@/shared/utils/autofill.utils";
-import { SAAS_PLAN_TIERS } from "../constants/data-entry.constants";
-import type {
-  AccountingFormValues,
-  FinanceFormValues,
-  HrFormValues,
-  PaymentMilestoneFormValues,
-  PlannedExpenseFormValues,
-  SaasCostsFormValues,
-  SaasSubscriptionFormValues,
+import {
+  SAAS_CATEGORY_NONE,
+  type AccountingFormValues,
+  type FinanceFormValues,
+  type HrFormValues,
+  type PaymentMilestoneFormValues,
+  type PlannedExpenseFormValues,
+  type SaasCostsFormValues,
+  type SaasSubscriptionFormValues,
 } from "../schemas/data-entry.schema";
 
 const PLANNED_TITLES = [
@@ -141,7 +141,7 @@ export const buildSaasSubscriptionAutofill = (
   productId: firstProduct ? String(firstProduct.id) : "",
   productName: firstProduct ? firstProduct.name : getRandomItem(SAMPLE_PRODUCTS),
   customerName: getRandomItem(SAMPLE_CUSTOMERS),
-  planTier: getRandomItem(SAAS_PLAN_TIERS),
+  saasCategoryId: SAAS_CATEGORY_NONE,
   mrr: String(randomInt(15, 85) * 1_000_000),
   startDate,
   endDate: "",
