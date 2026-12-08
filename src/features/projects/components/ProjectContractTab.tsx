@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, Plus, Save, Zap } from "lucide-react";
+import { FileText, Plus, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { usePermissions } from "@/shared/auth/use-permissions";
@@ -34,7 +34,7 @@ import {
   toContractWrite,
   type ContractFormValues,
 } from "../schemas/project.schema";
-import { upsertProjectContract } from "../services/project.service";
+import { getProjectById, upsertProjectContract } from "../services/project.service";
 import type { ProjectDetail } from "../types/project.type";
 import { buildContractAutofillValues } from "../utils/project-dossier.autofill";
 import { EM_DASH } from "../utils/project.metrics";
@@ -47,7 +47,7 @@ export const ProjectContractTab = ({
 }: {
   project: ProjectDetail;
   canUpdate: boolean;
-  onBindSubmit?: (submit: (() => void) | null) => void;
+  onBindSubmit?: (submit: (() => Promise<boolean>) | null) => void;
 }) => {
   const t = useTranslations("projects.contract");
   const tStatus = useTranslations("projects.contractStatus");
@@ -82,10 +82,16 @@ export const ProjectContractTab = ({
     }
   }, [contractQuery.data, contractQuery.isSuccess, form]);
 
-  const { submitForm, isPending } = useFormAction({
+  const { submitFormAsync } = useFormAction({
     form,
-    action: (values) => {
-      const revision = contractQuery.data?.projectRevision ?? project.projectRevision ?? 0;
+    action: async (values) => {
+      // Lấy revision mới nhất: nút Lưu ở đầu trang lưu hồ sơ dự án trước, revision đã tăng.
+      const fresh = await getProjectById(projectId);
+      const revision =
+        fresh.data?.projectRevision ??
+        contractQuery.data?.projectRevision ??
+        project.projectRevision ??
+        0;
       return upsertProjectContract(projectId, toContractWrite(values, revision));
     },
     fieldMapping: CONTRACT_FORM_FIELD_MAP,
@@ -103,11 +109,13 @@ export const ProjectContractTab = ({
     },
   });
 
+  // Nút Lưu duy nhất ở đầu trang gọi hàm này; hợp đồng chưa sửa thì bỏ qua, không ghi đè.
+  const isDirty = form.formState.isDirty;
   useEffect(() => {
     if (!onBindSubmit) return;
-    onBindSubmit(canEdit ? submitForm : null);
+    onBindSubmit(canEdit ? () => (isDirty ? submitFormAsync() : Promise.resolve(true)) : null);
     return () => onBindSubmit(null);
-  }, [canEdit, onBindSubmit, submitForm]);
+  }, [canEdit, isDirty, onBindSubmit, submitFormAsync]);
 
   const lookupStatuses = (lookupsQuery.data?.projectContractStatuses ?? []).filter(
     isContractStatus,
@@ -176,7 +184,7 @@ export const ProjectContractTab = ({
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (canEdit) submitForm();
+            if (canEdit) void submitFormAsync();
           }}
         >
           <FormSection title={t("formTitle")} icon={<FileText className="size-5" />}>
@@ -269,9 +277,6 @@ export const ProjectContractTab = ({
                     {tCommon("autofill")}
                   </AppButton>
                 )}
-                <AppButton type="submit" loading={isPending} leftIcon={<Save className="size-4" />}>
-                  {t("save")}
-                </AppButton>
               </div>
             )}
           </FormSection>

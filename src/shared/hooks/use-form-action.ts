@@ -46,27 +46,29 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
   skipHighlightFields,
   onSuccess,
 }: UseFormActionOptions<TValues, TResult>) => {
-  const [, dispatchAction, isPending] = useActionState<FormActionState, TValues>(
-    async (_prev, values) => {
-      try {
-        const res = await action(values);
-        const ok = handleApiResponse(res, {
-          form,
-          successMessage,
-          successDescription,
-          fieldMapping,
-          skipHighlightFields,
-        });
-        if (ok) {
-          onSuccess?.(res.data);
-        }
-        return { ok, timestamp: Date.now() };
-      } catch (err) {
-        const message = err instanceof Error ? err.message : "Đã xảy ra lỗi khi gửi biểu mẫu.";
-        toast.error(message);
-        return { ok: false, timestamp: Date.now() };
+  const execute = async (values: TValues): Promise<boolean> => {
+    try {
+      const res = await action(values);
+      const ok = handleApiResponse(res, {
+        form,
+        successMessage,
+        successDescription,
+        fieldMapping,
+        skipHighlightFields,
+      });
+      if (ok) {
+        onSuccess?.(res.data);
       }
-    },
+      return ok;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Đã xảy ra lỗi khi gửi biểu mẫu.";
+      toast.error(message);
+      return false;
+    }
+  };
+
+  const [, dispatchAction, isPending] = useActionState<FormActionState, TValues>(
+    async (_prev, values) => ({ ok: await execute(values), timestamp: Date.now() }),
     { ok: false, timestamp: 0 },
   );
 
@@ -86,8 +88,21 @@ export const useFormAction = <TValues extends FieldValues, TResult = unknown>({
     }, onInvalid)();
   }, [dispatchAction, form, onInvalid]);
 
+  /** Như `submitForm` nhưng chờ được: trả `true` khi hợp lệ và BE lưu thành công (dùng để lưu nối tiếp nhiều form). */
+  const submitFormAsync = () =>
+    new Promise<boolean>((resolve) => {
+      void form.handleSubmit(
+        async (values) => resolve(await execute(values)),
+        (errors) => {
+          onInvalid(errors);
+          resolve(false);
+        },
+      )();
+    });
+
   return {
     submitForm,
+    submitFormAsync,
     isPending,
   };
 };
