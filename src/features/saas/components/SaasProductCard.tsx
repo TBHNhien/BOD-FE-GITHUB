@@ -1,12 +1,24 @@
-import { ArrowUpRight, BarChart3, Layers, Users, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BarChart3, Layers, Users, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge, TruncatedText } from "@/shared/components";
 import type { StatusTone } from "@/shared/components";
 import { cn } from "@/shared/utils/cn";
-import { formatDecimal, formatNumber, formatSignedPercent } from "@/shared/utils/format.utils";
+import { formatNumber, formatSignedPercent, formatVndCurrency } from "@/shared/utils/format.utils";
 import { breakLabelNote } from "@/shared/utils/label.utils";
-import type { SaasProductItem, SaasProductStatus } from "../saas.mock";
+import type { SaasProductStatus } from "../saas.mock";
+import type { SaasPortfolioProductDto } from "../types/saas.type";
 import { SaasProductIcon } from "./SaasProductIcon";
+
+export const mapSaasProductStatus = (raw: string): SaasProductStatus => {
+  const upper = raw.toUpperCase();
+  if (upper.includes("DEV") || upper.includes("DRAFT") || upper.includes("PLAN")) {
+    return "developing";
+  }
+  if (upper.includes("DEPLOY") || upper.includes("BETA") || upper.includes("PILOT")) {
+    return "deploying";
+  }
+  return "active";
+};
 
 const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   active: "success",
@@ -14,21 +26,52 @@ const STATUS_TONE: Record<SaasProductStatus, StatusTone> = {
   developing: "info",
 };
 
-const PRODUCT_ICON_COLOR: Record<string, string> = {
-  "crm-callcenter": "text-success",
-  cdp: "text-chart-5",
-  "kpi-hrm": "text-warning",
-  "data-warehouse": "text-chart-4",
-  "ecommerce-pos": "text-success",
-  "ai-chatbot": "text-chart-4",
-  "context-hub": "text-chart-5",
-  "smart-contract": "text-warning",
+const computeMomGrowth = (monthly: readonly (number | null)[]): number | null => {
+  const nonNull = monthly.filter(
+    (value): value is number => value !== null && Number.isFinite(value),
+  );
+  if (nonNull.length < 2) return null;
+  const cur = nonNull[nonNull.length - 1];
+  const prev = nonNull[nonNull.length - 2];
+  if (prev <= 0) return null;
+  return Math.round(((cur - prev) / prev) * 1000) / 10;
 };
 
-const MiniSparkline = ({ values, ariaLabel }: { values: readonly number[]; ariaLabel: string }) => {
+const MiniSparkline = ({
+  values,
+  ariaLabel,
+  positive = true,
+}: {
+  values: readonly number[];
+  ariaLabel: string;
+  positive?: boolean;
+}) => {
   const w = 96;
   const h = 28;
   const pad = 3;
+  const strokeColor = positive ? "var(--success)" : "var(--destructive)";
+
+  if (values.length < 2) {
+    return (
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label={ariaLabel}
+        className="h-7 w-full max-w-24"
+      >
+        <line
+          x1={pad}
+          x2={w - pad}
+          y1={h / 2}
+          y2={h / 2}
+          stroke="var(--border)"
+          strokeWidth={1.5}
+          strokeDasharray="3 3"
+        />
+      </svg>
+    );
+  }
+
   const min = Math.min(...values);
   const max = Math.max(...values);
   const span = Math.max(0.01, max - min);
@@ -47,11 +90,11 @@ const MiniSparkline = ({ values, ariaLabel }: { values: readonly number[]; ariaL
       aria-label={ariaLabel}
       className="h-7 w-full max-w-24"
     >
-      <polygon points={areaPoints} fill="var(--success)" opacity={0.14} />
+      <polygon points={areaPoints} fill={strokeColor} opacity={0.14} />
       <polyline
         points={points.join(" ")}
         fill="none"
-        stroke="var(--success)"
+        stroke={strokeColor}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -61,58 +104,53 @@ const MiniSparkline = ({ values, ariaLabel }: { values: readonly number[]; ariaL
 };
 
 interface SaasProductCardProps {
-  product: SaasProductItem;
-  scaleFactor?: number;
-  onOpen: (product: SaasProductItem) => void;
+  product: SaasPortfolioProductDto;
+  onOpen: (product: SaasPortfolioProductDto) => void;
 }
 
-/** Thẻ sản phẩm SaaS 5 cột chỉ số (KH · Doanh thu · MRR · ARR · Sparkline tăng trưởng) chuẩn thiết kế BOD. */
-export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProductCardProps) => {
+/** Thẻ sản phẩm SaaS 5 cột chỉ số (KH · Doanh thu · MRR · ARR · Sparkline MoM) từ API thật. */
+export const SaasProductCard = ({ product, onOpen }: SaasProductCardProps) => {
   const t = useTranslations("saas.card");
   const tStatus = useTranslations("saas.status");
 
-  const revenue = Math.round(product.revenueBillion * scaleFactor * 100) / 100;
-  const mrr = Math.round(product.mrrMillion * scaleFactor * 10) / 10;
-  const arr = Math.round(product.arrBillion * 100) / 100;
-  const customers = Math.max(1, Math.round(product.customers));
-  // shortcut: BE chưa có khách hàng/MRR/ARR theo sản phẩm — thẻ luôn có số mẫu nên luôn gắn mock.
-  const isMock = true;
+  const statusKey = mapSaasProductStatus(product.status);
+  const customers = product.customers ?? 0;
+  const revenue = product.revenue ?? 0;
+  const mrr = product.mrr ?? 0;
+  const arr = product.arr ?? 0;
+
+  const sparklineValues = (product.monthlyRevenue ?? []).filter(
+    (v): v is number => v !== null && Number.isFinite(v),
+  );
+  const momGrowth = computeMomGrowth(product.monthlyRevenue ?? []);
+  const isPositive = momGrowth === null || momGrowth >= 0;
 
   return (
     <button
       type="button"
-      data-mock={isMock || undefined}
       onClick={() => onOpen(product)}
-      className={cn(
-        "focus-visible:ring-ring @container w-full cursor-pointer space-y-4 rounded-2xl border p-4 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 sm:p-5",
-        isMock
-          ? "border-warning/90 bg-warning-soft/25 hover:bg-warning-soft/40 border-dashed"
-          : "border-border bg-card hover:bg-muted/40",
-      )}
+      className="focus-visible:ring-ring border-border bg-card hover:bg-muted/40 @container w-full cursor-pointer space-y-4 rounded-2xl border p-4 text-left shadow-2xs transition-colors outline-none focus-visible:ring-2 sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span
-            className={cn(
-              "flex size-9 shrink-0 items-center justify-center sm:size-10",
-              PRODUCT_ICON_COLOR[product.id] ?? "text-primary",
-            )}
-          >
-            <SaasProductIcon productId={product.id} className="size-7 sm:size-8" />
+          <span className="text-primary flex size-9 shrink-0 items-center justify-center sm:size-10">
+            <SaasProductIcon productId={product.code.toLowerCase()} className="size-7 sm:size-8" />
           </span>
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-foreground text-base leading-snug font-bold tracking-tight">
               {product.name}
             </h3>
-            <TruncatedText
-              text={product.description}
-              lines={2}
-              className="text-muted-foreground text-xs leading-relaxed"
-            />
+            {Boolean(product.description) && (
+              <TruncatedText
+                text={product.description ?? ""}
+                lines={2}
+                className="text-muted-foreground text-xs leading-relaxed"
+              />
+            )}
           </div>
         </div>
-        <StatusBadge tone={STATUS_TONE[product.status]} className="shrink-0 whitespace-nowrap">
-          {tStatus(product.status)}
+        <StatusBadge tone={STATUS_TONE[statusKey]} className="shrink-0 whitespace-nowrap">
+          {tStatus(statusKey)}
         </StatusBadge>
       </div>
 
@@ -131,7 +169,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
           <Layers className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {t("billion", { value: formatDecimal(revenue) })}
+              {formatVndCurrency(revenue)}
             </dd>
             <dt className="text-muted-foreground text-xs leading-snug">{t("revenue")}</dt>
           </div>
@@ -141,7 +179,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
           <Wallet className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {t("million", { value: formatDecimal(mrr) })}
+              {formatVndCurrency(mrr)}
             </dd>
             <dt className="text-muted-foreground text-xs leading-snug whitespace-pre-line">
               {breakLabelNote(t("mrr"))}
@@ -153,7 +191,7 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
           <BarChart3 className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0 space-y-0.5">
             <dd className="text-foreground text-sm leading-tight font-bold tabular-nums">
-              {t("billion", { value: formatDecimal(arr) })}
+              {formatVndCurrency(arr)}
             </dd>
             <dt className="text-muted-foreground text-xs leading-snug whitespace-pre-line">
               {breakLabelNote(t("arr"))}
@@ -163,13 +201,28 @@ export const SaasProductCard = ({ product, scaleFactor = 1, onOpen }: SaasProduc
 
         <div className="col-span-2 flex flex-row items-center justify-between gap-2 @min-[32rem]:col-span-1 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
           <MiniSparkline
-            values={product.monthlyRevenueBillion}
+            values={sparklineValues}
+            positive={isPositive}
             ariaLabel={t("shareAria", { name: product.name })}
           />
           <div className="flex items-center gap-1.5 @min-[32rem]:flex-col @min-[32rem]:items-end @min-[32rem]:gap-0.5">
-            <p className="text-success inline-flex items-center gap-0.5 text-xs font-bold tabular-nums">
-              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-              {formatSignedPercent(product.revenueGrowthPercent)}
+            <p
+              className={cn(
+                "inline-flex items-center gap-0.5 text-xs font-bold tabular-nums",
+                momGrowth === null
+                  ? "text-muted-foreground"
+                  : isPositive
+                    ? "text-success"
+                    : "text-destructive",
+              )}
+            >
+              {momGrowth !== null &&
+                (isPositive ? (
+                  <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+                ) : (
+                  <ArrowDownRight className="size-3.5 shrink-0" aria-hidden />
+                ))}
+              {formatSignedPercent(momGrowth, "—")}
             </p>
             <p className="text-muted-foreground text-xs leading-snug @min-[32rem]:text-right">
               {t("vsLastMonth")}

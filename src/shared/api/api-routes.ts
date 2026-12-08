@@ -257,7 +257,8 @@ export const ApiRouters = {
     CUSTOMER_CROSS_SELL: (id: string | number) => `/api/crm/customers/${id}/cross-sell`,
   },
   SAAS: {
-    /** BE chưa có API SaaS Portfolio / Detail 360: gói mock theo quy chuẩn `/api/mock/*`. */
+    PORTFOLIO: "/api/saas/portfolio",
+    PRODUCT_OVERVIEW: (id: string | number) => `/api/saas/products/${id}/overview`,
     MOCK: "/api/mock/saas",
   },
   AI_USAGE: {
@@ -515,6 +516,10 @@ export const BackendApiPaths = {
   DIGITAL_TRANSFORMATION: {
     ROOT: "/api/v1/digital-transformation",
     SUMMARY: "/api/v1/digital-transformation/summary",
+  },
+  SAAS: {
+    PORTFOLIO: "/api/v1/saas/portfolio",
+    PRODUCT_OVERVIEW: (id: string | number) => `/api/v1/saas/products/${id}/overview`,
   },
   ROLES: {
     ROOT: "/roles",

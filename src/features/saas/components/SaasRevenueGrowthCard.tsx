@@ -8,8 +8,11 @@ import { formatDecimal, formatSignedPercent } from "@/shared/utils/format.utils"
 
 interface SaasRevenueGrowthCardProps {
   labels: readonly string[];
-  revenueValues: readonly number[];
-  growthValues: readonly number[];
+  /** Doanh thu từng tháng (tỷ đồng); `null` sau cutoffDate → không vẽ cột. */
+  revenueValues: readonly (number | null)[];
+  /** Tăng trưởng YoY (%); `null` khi năm trước <= 0 hoặc sau cutoffDate → ngắt đường (connectNulls: false). */
+  growthValues: readonly (number | null)[];
+  mock?: boolean;
   className?: string;
 }
 
@@ -24,41 +27,71 @@ const COLORS = {
   growth: "var(--chart-4)",
 } as const;
 
-/** Biểu đồ cột doanh thu + đường tăng trưởng SaaS 12 tháng (2 trục Y, `PAD.top = 46` không đụng nhãn trục). */
+const isFiniteNum = (v: number | null | undefined): v is number =>
+  v !== null && v !== undefined && Number.isFinite(v);
+
+/** Biểu đồ cột doanh thu + đường tăng trưởng YoY 12 tháng (2 trục Y, bỏ qua điểm `null`). */
 export const SaasRevenueGrowthCard = ({
   labels,
   revenueValues,
   growthValues,
+  mock = false,
   className,
 }: SaasRevenueGrowthCardProps) => {
   const t = useTranslations("saas.chart");
   const tAxis = useTranslations("common.chartAxis");
 
   const count = Math.max(1, labels.length);
-  // Sàn 0,4 tỷ → bước nhỏ nhất 0,1 (mốc in 1 chữ số thập phân nên không trùng).
-  const revCeiling = niceAxisMax(Math.max(0.4, ...revenueValues));
+  const finiteRevs = revenueValues.filter(isFiniteNum);
+  const revCeiling = niceAxisMax(Math.max(0.4, ...finiteRevs));
   const revTicks = [0, 1, 2, 3, 4].map((i) => Math.round((revCeiling / 4) * i * 100) / 100);
 
-  const growthCeiling = niceAxisMax(Math.max(10, ...growthValues), { integer: true });
-  const growthTicks = [0, 1, 2, 3, 4].map((i) => Math.round((growthCeiling / 4) * i));
+  const finiteGrowths = growthValues.filter(isFiniteNum);
+  const maxGrowth = Math.max(10, ...finiteGrowths);
+  const minGrowth = Math.min(0, ...finiteGrowths);
+  const growthCeiling = niceAxisMax(maxGrowth, { integer: true });
+  const growthFloor = minGrowth < 0 ? -niceAxisMax(Math.abs(minGrowth), { integer: true }) : 0;
+  const growthSpan = Math.max(1, growthCeiling - growthFloor);
+  const growthTicks = [0, 1, 2, 3, 4].map((i) => Math.round(growthFloor + (growthSpan / 4) * i));
 
   const band = PLOT_W / count;
   const barW = band * 0.56;
   const cx = (i: number) => PAD.left + i * band + band / 2;
-  const yRev = (v: number) => PAD.top + PLOT_H * (1 - v / revCeiling);
-  const yGrowth = (v: number) => PAD.top + PLOT_H * (1 - v / growthCeiling);
+  const yRev = (v: number) => PAD.top + PLOT_H * (1 - Math.max(0, v) / revCeiling);
+  const yGrowth = (v: number) => PAD.top + PLOT_H * (1 - (v - growthFloor) / growthSpan);
 
-  const linePoints = growthValues.map((v, i) => `${cx(i)},${yGrowth(v)}`).join(" ");
-  const lastIndex = growthValues.length - 1;
-  const lastGrowth = lastIndex >= 0 ? growthValues[lastIndex] : 0;
-  const badgeText = formatSignedPercent(lastGrowth);
+  // Tách chuỗi tăng trưởng theo các đoạn liên tiếp khác null (connectNulls: false).
+  const growthSegments: { x: number; y: number }[][] = [];
+  let currentRun: { x: number; y: number }[] = [];
+  growthValues.forEach((v, i) => {
+    if (isFiniteNum(v)) {
+      currentRun.push({ x: cx(i), y: yGrowth(v) });
+    } else if (currentRun.length > 0) {
+      growthSegments.push(currentRun);
+      currentRun = [];
+    }
+  });
+  if (currentRun.length > 0) growthSegments.push(currentRun);
+
+  let lastGrowthIdx = -1;
+  for (let i = growthValues.length - 1; i >= 0; i -= 1) {
+    if (isFiniteNum(growthValues[i])) {
+      lastGrowthIdx = i;
+      break;
+    }
+  }
+  const lastGrowth = lastGrowthIdx >= 0 ? (growthValues[lastGrowthIdx] as number) : null;
+  const badgeText = lastGrowth !== null ? formatSignedPercent(lastGrowth) : "";
   const badgeW = Math.max(52, badgeText.length * 8 + 14);
-  const badgeX = Math.min(cx(lastIndex) - badgeW / 2, W - PAD.right - badgeW);
-  const badgeY = Math.max(PAD.top - 18, yGrowth(lastGrowth) - 28);
+  const badgeX =
+    lastGrowthIdx >= 0
+      ? Math.max(PAD.left, Math.min(cx(lastGrowthIdx) - badgeW / 2, W - PAD.right - badgeW))
+      : PAD.left;
+  const badgeY = lastGrowth !== null ? Math.max(PAD.top - 18, yGrowth(lastGrowth) - 28) : PAD.top;
 
   return (
     <SectionCard
-      mock
+      mock={mock}
       stretch
       titleIcon={TrendingUp}
       title={t("revenueTitle")}
@@ -106,18 +139,21 @@ export const SaasRevenueGrowthCard = ({
         })}
 
         {labels.map((label, i) => {
-          const value = revenueValues[i] ?? 0;
-          const barTop = yRev(value);
+          const value = revenueValues[i];
+          const hasBar = isFiniteNum(value) && value > 0;
+          const barTop = hasBar ? yRev(value) : PAD.top + PLOT_H;
           return (
             <g key={label}>
-              <rect
-                x={cx(i) - barW / 2}
-                y={barTop}
-                width={barW}
-                height={Math.max(1, PAD.top + PLOT_H - barTop)}
-                rx={3}
-                fill={COLORS.revenue}
-              />
+              {hasBar && (
+                <rect
+                  x={cx(i) - barW / 2}
+                  y={barTop}
+                  width={barW}
+                  height={Math.max(2, PAD.top + PLOT_H - barTop)}
+                  rx={3}
+                  fill={COLORS.revenue}
+                />
+              )}
               <text
                 x={cx(i)}
                 y={H - 14}
@@ -137,37 +173,56 @@ export const SaasRevenueGrowthCard = ({
           {tAxis("percent")}
         </text>
 
-        {growthValues.length > 0 && (
+        {finiteGrowths.length > 0 && (
           <>
-            <polyline
-              points={linePoints}
-              fill="none"
-              stroke={COLORS.growth}
-              strokeWidth={2.5}
-              strokeLinejoin="round"
-            />
-            {growthValues.map((v, i) => (
-              <circle
-                key={labels[i] ?? i}
-                cx={cx(i)}
-                cy={yGrowth(v)}
-                r={3.5}
-                fill="var(--card)"
-                stroke={COLORS.growth}
-                strokeWidth={2}
-              />
-            ))}
+            {growthSegments
+              .filter((run) => run.length > 1)
+              .map((run, runIdx) => (
+                <polyline
+                  key={`run-${runIdx}`}
+                  points={run.map((p) => `${p.x},${p.y}`).join(" ")}
+                  fill="none"
+                  stroke={COLORS.growth}
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              ))}
+            {growthValues.map((v, i) =>
+              isFiniteNum(v) ? (
+                <circle
+                  key={labels[i] ?? i}
+                  cx={cx(i)}
+                  cy={yGrowth(v)}
+                  r={3.5}
+                  fill="var(--card)"
+                  stroke={COLORS.growth}
+                  strokeWidth={2}
+                />
+              ) : null,
+            )}
 
-            <rect x={badgeX} y={badgeY} width={badgeW} height={20} rx={5} fill={COLORS.growth} />
-            <text
-              x={badgeX + badgeW / 2}
-              y={badgeY + 10}
-              textAnchor="middle"
-              dominantBaseline="central"
-              className="fill-white text-xs font-bold tabular-nums"
-            >
-              {badgeText}
-            </text>
+            {lastGrowth !== null && (
+              <>
+                <rect
+                  x={badgeX}
+                  y={badgeY}
+                  width={badgeW}
+                  height={20}
+                  rx={5}
+                  fill={COLORS.growth}
+                />
+                <text
+                  x={badgeX + badgeW / 2}
+                  y={badgeY + 10}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="fill-white text-xs font-bold tabular-nums"
+                >
+                  {badgeText}
+                </text>
+              </>
+            )}
           </>
         )}
       </svg>

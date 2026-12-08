@@ -26,8 +26,6 @@ import {
   MONTH_YEAR_PERIOD_VALUES,
   useDashboardSearchParams,
 } from "@/features/dashboard";
-import { productQueries, type ProductAnalyticsItem } from "@/features/products";
-import { usePermissions } from "@/shared/auth/use-permissions";
 import {
   AppSearchInput,
   DataCardSkeleton,
@@ -43,15 +41,15 @@ import {
   TabsTrigger,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
-import { formatDecimal, formatNumber } from "@/shared/utils/format.utils";
+import { formatDecimal, formatNumber, formatVndCurrency } from "@/shared/utils/format.utils";
 import { SaasDonutLegend, type SaasDonutLegendItem } from "../components/SaasDonutLegend";
 import { SaasKpiCard } from "../components/SaasKpiCard";
-import { SaasProductCard } from "../components/SaasProductCard";
+import { mapSaasProductStatus, SaasProductCard } from "../components/SaasProductCard";
 import { SaasRevenueGrowthCard } from "../components/SaasRevenueGrowthCard";
 import { saasQueries } from "../queries/saas.queries";
-import type { SaasProductItem, SaasProductStatus } from "../saas.mock";
 
 const BILLION = 1_000_000_000;
+const UNGROUPED_KEY = "__ungrouped__";
 const STATUS_FILTERS = ["all", "active", "deploying", "developing"] as const;
 type StatusFilter = (typeof STATUS_FILTERS)[number];
 
@@ -75,54 +73,50 @@ const CHART_COLORS = [
   "var(--warning)",
 ] as const;
 
-const MONTH_LABELS = Array.from({ length: 12 }, (_, index) => `T${index + 1}`);
+const normalizeSearch = (raw: string): string =>
+  raw
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
 
-const mapBeProductStatus = (raw: string): SaasProductStatus => {
-  const upper = raw.toUpperCase();
-  if (upper.includes("DEV") || upper.includes("DRAFT") || upper.includes("PLAN")) {
-    return "developing";
-  }
-  if (upper.includes("DEPLOY") || upper.includes("BETA") || upper.includes("PILOT")) {
-    return "deploying";
-  }
-  return "active";
+const buildDonutSegments = (
+  entries: readonly { label: string; value: number; sharePercent: number }[],
+  otherLabel: string,
+): SaasDonutLegendItem[] => {
+  const positive = [...entries].filter((e) => e.value > 0).sort((a, b) => b.value - a.value);
+  if (positive.length === 0) return [];
+
+  const sliced =
+    positive.length > 8
+      ? [
+          ...positive.slice(0, 8),
+          {
+            label: otherLabel,
+            value: positive.slice(8).reduce((s, e) => s + e.value, 0),
+            sharePercent:
+              Math.round(positive.slice(8).reduce((s, e) => s + e.sharePercent, 0) * 10) / 10,
+          },
+        ]
+      : positive;
+
+  return sliced.map((item, index) => ({
+    label: item.label,
+    value: item.value,
+    color: CHART_COLORS[index % CHART_COLORS.length],
+    displayValue: `${formatDecimal(item.sharePercent)}%`,
+  }));
 };
 
 /**
- * Sản phẩm BE: các trường BE có (tên, mô tả, nhóm, giá, doanh thu HĐ, tăng trưởng) lấy đúng số BE, kể cả rỗng/0.
- * `template` chỉ lấp các chỉ số BE chưa có API (khách hàng, MRR/ARR, roadmap…) — thẻ sản phẩm vẫn gắn mock.
- */
-const mapBeAnalyticsItemToSaas = (
-  item: ProductAnalyticsItem,
-  template: SaasProductItem,
-): SaasProductItem => {
-  const revenueBillion = Math.round((item.contractRevenue / BILLION) * 100) / 100;
-  return {
-    ...template,
-    id: String(item.id),
-    code: item.code,
-    name: item.name,
-    description: item.description ?? "",
-    group: item.industries[0]?.name ?? "—",
-    status: mapBeProductStatus(item.status),
-    pricingModel: item.pricingModel ?? "—",
-    revenueBillion,
-    revenueGrowthPercent: item.revenueGrowthPercent ?? 0,
-    isRealProduct: true,
-  };
-};
-
-/**
- * 3.1 SaaS Portfolio – Tổng quan danh mục sản phẩm SaaS:
- * - Bộ lọc Tháng – Năm thống nhất (bỏ so sánh năm)
- * - Nối dữ liệu thật từ `GET /api/products/analytics` khi tài khoản có quyền `Product.ReadAll`, fallback mẫu có `data-mock`
- * - Phân tách 3 Section rõ ràng: Tổng quan danh mục · Tăng trưởng & Phân nhóm KH · Danh sách sản phẩm.
+ * 3.1 SaaS Portfolio – Tổng quan danh mục sản phẩm SaaS (`GET /api/v1/saas/portfolio`):
+ * - Bộ lọc Tháng – Năm thống nhất (`periodType=Month|Year`)
+ * - 3 Section: Tổng quan danh mục · Tăng trưởng & Phân nhóm KH · Danh sách sản phẩm (lọc client-side).
  */
 export const SaasPortfolioView = () => {
   const router = useRouter();
   const t = useTranslations("saas");
-  const { can } = usePermissions();
-  const canReadAll = can("Product.ReadAll");
 
   const {
     params: periodParams,
@@ -159,42 +153,16 @@ export const SaasPortfolioView = () => {
 
   const activeMonth = clampMonth(periodParams.month ?? getBusinessTodayParts().month);
 
-  const analyticsQuery = useQuery({
-    ...productQueries.analytics({
+  const portfolioQuery = useQuery(
+    saasQueries.portfolio({
       periodType: periodParams.period === "month" ? "Month" : "Year",
       year: periodParams.year,
       ...(periodParams.period === "month" ? { month: activeMonth } : {}),
     }),
-    enabled: canReadAll,
-  });
+  );
 
-  const mockQuery = useQuery(saasQueries.mock());
-  const data = mockQuery.data;
-
-  const periodScale = periodParams.period === "month" ? 1 / 12 : 1;
-
-  // BE đã trả danh sách (kể cả rỗng) → chỉ dùng sản phẩm BE; chỉ khi không có quyền/không gọi được mới dùng mẫu.
-  const beLoaded = canReadAll && analyticsQuery.isSuccess;
-
-  const allProducts: readonly SaasProductItem[] = useMemo(() => {
-    const mockProducts = data?.products ?? [];
-    if (!beLoaded) return mockProducts;
-    const beItems = analyticsQuery.data?.products ?? [];
-    if (beItems.length === 0 || mockProducts.length === 0) return [];
-
-    const mapped = beItems.map((beItem, idx) =>
-      mapBeAnalyticsItemToSaas(beItem, mockProducts[idx % mockProducts.length]),
-    );
-    const totalRev = mapped.reduce((s, p) => s + p.revenueBillion, 0);
-    const totalCust = mapped.reduce((s, p) => s + p.customers, 0);
-    return mapped.map((p) => ({
-      ...p,
-      revenueSharePercent: totalRev > 0 ? Math.round((p.revenueBillion / totalRev) * 100) : 0,
-      customerSharePercent: totalCust > 0 ? Math.round((p.customers / totalCust) * 100) : 0,
-    }));
-  }, [beLoaded, data?.products, analyticsQuery.data?.products]);
-
-  const hasRealProducts = beLoaded;
+  const data = portfolioQuery.data;
+  const allProducts = useMemo(() => data?.products ?? [], [data?.products]);
 
   const handleStatusChange = (value: string) => {
     if (isStatusFilter(value)) void setStatus(value);
@@ -204,64 +172,88 @@ export const SaasPortfolioView = () => {
     if (isCustomerTier(value)) void setTier(value);
   };
 
-  const groupOptions = [
-    { value: "all", label: t("allGroups") },
-    ...Array.from(new Set(allProducts.map((item) => item.group))).map((item) => ({
-      value: item,
-      label: item,
-    })),
-  ];
+  const groupOptions = useMemo(() => {
+    const namedGroups = Array.from(
+      new Set(allProducts.map((item) => item.group).filter((g): g is string => Boolean(g))),
+    ).sort((a, b) => a.localeCompare(b, "vi"));
+    const hasUngrouped = allProducts.some((item) => !item.group);
 
-  const normalizedQuery = q.trim().toLowerCase();
-  const filteredProducts = allProducts.filter((item) => {
-    if (status !== "all" && item.status !== status) return false;
-    if (group !== "all" && item.group !== group) return false;
-    if (tier === "key" && item.customers < 20) return false;
-    if (tier === "growing" && item.customers >= 20) return false;
-    if (
-      normalizedQuery &&
-      !item.name.toLowerCase().includes(normalizedQuery) &&
-      !item.description.toLowerCase().includes(normalizedQuery) &&
-      !item.code.toLowerCase().includes(normalizedQuery)
-    ) {
-      return false;
-    }
-    return true;
-  });
+    return [
+      { value: "all", label: t("allGroups") },
+      ...namedGroups.map((item) => ({ value: item, label: item })),
+      ...(hasUngrouped ? [{ value: UNGROUPED_KEY, label: t("ungrouped") }] : []),
+    ];
+  }, [allProducts, t]);
 
-  const revenueSegments: SaasDonutLegendItem[] = allProducts
-    .filter((item) => item.revenueSharePercent > 0)
-    .slice(0, 8)
-    .map((item, index) => ({
-      label: item.name,
-      value: item.revenueSharePercent,
-      color: CHART_COLORS[index % CHART_COLORS.length],
-      displayValue: `${formatNumber(item.revenueSharePercent)}%`,
-    }));
+  const normalizedQuery = normalizeSearch(q.trim());
+  const filteredProducts = useMemo(
+    () =>
+      allProducts.filter((item) => {
+        if (status !== "all" && mapSaasProductStatus(item.status) !== status) return false;
+        if (group !== "all") {
+          if (group === UNGROUPED_KEY ? Boolean(item.group) : item.group !== group) return false;
+        }
+        const custCount = item.customers ?? 0;
+        if (tier === "key" && custCount < 20) return false;
+        if (tier === "growing" && custCount >= 20) return false;
+        if (normalizedQuery) {
+          const hay = normalizeSearch(`${item.name} ${item.code} ${item.description ?? ""}`);
+          if (!hay.includes(normalizedQuery)) return false;
+        }
+        return true;
+      }),
+    [allProducts, group, normalizedQuery, status, tier],
+  );
 
-  const customerSegments: SaasDonutLegendItem[] = allProducts.slice(0, 8).map((item, index) => ({
-    label: item.name,
-    value: item.customerSharePercent,
-    color: CHART_COLORS[index % CHART_COLORS.length],
-    displayValue: `${formatNumber(item.customerSharePercent)}%`,
-  }));
+  const revenueSegments = useMemo(
+    () =>
+      buildDonutSegments(
+        allProducts.map((p) => ({
+          label: p.name,
+          value: p.revenue ?? 0,
+          sharePercent: p.revenueSharePercent ?? 0,
+        })),
+        t("other"),
+      ),
+    [allProducts, t],
+  );
 
-  const totalProductsCount = hasRealProducts
-    ? (analyticsQuery.data?.summary.totalProducts ?? 0)
-    : (data?.summary.totalProducts ?? 0);
+  const customerSegments = useMemo(
+    () =>
+      buildDonutSegments(
+        allProducts.map((p) => ({
+          label: p.name,
+          value: p.customers ?? 0,
+          sharePercent: p.customerSharePercent ?? 0,
+        })),
+        t("other"),
+      ),
+    [allProducts, t],
+  );
 
-  const rawTotalRevBillion = hasRealProducts
-    ? allProducts.reduce((s, p) => s + p.revenueBillion, 0)
-    : (data?.summary.totalRevenueBillion ?? 0);
+  const monthlyLabels = useMemo(
+    () =>
+      (data?.monthlyTrend ?? []).length > 0
+        ? data!.monthlyTrend.map((point) => `T${point.month}`)
+        : Array.from({ length: 12 }, (_, idx) => `T${idx + 1}`),
+    [data],
+  );
 
-  const totalRevenue = Math.round(rawTotalRevBillion * periodScale * 100) / 100;
-  const totalCustomers = hasRealProducts
-    ? allProducts.reduce((s, p) => s + p.customers, 0)
-    : (data?.summary.totalCustomers ?? 0);
-  const totalMrr = Math.round(((rawTotalRevBillion * 1000) / 12) * 10) / 10;
-  const totalArr = Math.round(rawTotalRevBillion * 100) / 100;
+  const monthlyRevenueBillion = useMemo(
+    () =>
+      (data?.monthlyTrend ?? []).map((point) =>
+        point.revenue !== null ? Math.round((point.revenue / BILLION) * 1000) / 1000 : null,
+      ),
+    [data],
+  );
 
-  const isLoading = mockQuery.isLoading || (canReadAll && analyticsQuery.isLoading);
+  const monthlyGrowthPercent = useMemo(
+    () => (data?.monthlyTrend ?? []).map((point) => point.growthPercent),
+    [data],
+  );
+
+  const summary = data?.summary;
+  const customerStatus = data?.customerStatus;
 
   return (
     <Page
@@ -283,13 +275,13 @@ export const SaasPortfolioView = () => {
         />
       }
     >
-      {isLoading && <DataCardSkeleton count={6} columns={2} />}
+      {portfolioQuery.isLoading && <DataCardSkeleton count={6} columns={2} />}
 
-      {!isLoading && Boolean(mockQuery.error) && (
-        <ErrorState error={mockQuery.error} onRetry={() => void mockQuery.refetch()} />
+      {!portfolioQuery.isLoading && Boolean(portfolioQuery.error) && (
+        <ErrorState error={portfolioQuery.error} onRetry={() => void portfolioQuery.refetch()} />
       )}
 
-      {!isLoading && !mockQuery.error && Boolean(data) && (
+      {!portfolioQuery.isLoading && !portfolioQuery.error && Boolean(data) && (
         <div className="space-y-7">
           {/* Section 1: Tổng quan danh mục SaaS */}
           <OverviewGroup title={t("sections.overview")} icon={Cloud} tier="primary">
@@ -299,38 +291,33 @@ export const SaasPortfolioView = () => {
                 className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
               >
                 <SaasKpiCard
-                  mock={!hasRealProducts}
                   label={t("kpi.products")}
-                  value={formatNumber(totalProductsCount)}
+                  value={formatNumber(summary?.totalProducts ?? 0)}
                   icon={<Layers aria-hidden />}
                   iconTone="primary"
                 />
                 <SaasKpiCard
-                  mock
                   label={t("kpi.customers")}
-                  value={formatNumber(totalCustomers)}
+                  value={formatNumber(summary?.totalCustomers ?? 0)}
                   icon={<Users aria-hidden />}
                   iconTone="info"
                 />
                 <SaasKpiCard
-                  mock={!hasRealProducts}
                   label={t("kpi.revenue")}
-                  value={t("kpi.billionValue", { value: formatDecimal(totalRevenue) })}
+                  value={formatVndCurrency(summary?.totalRevenue ?? 0)}
                   icon={<CircleDollarSign aria-hidden />}
                   iconTone="success"
                 />
                 <SaasKpiCard
-                  mock
                   label={t("kpi.mrr")}
-                  value={t("kpi.millionValue", { value: formatDecimal(totalMrr) })}
+                  value={formatVndCurrency(summary?.mrr ?? 0)}
                   icon={<Wallet aria-hidden />}
                   iconTone="primary"
                 />
                 <div className="col-span-2 md:col-span-1">
                   <SaasKpiCard
-                    mock
                     label={t("kpi.arr")}
-                    value={t("kpi.billionValue", { value: formatDecimal(totalArr) })}
+                    value={formatVndCurrency(summary?.arr ?? 0)}
                     icon={<BarChart3 aria-hidden />}
                     iconTone="warning"
                   />
@@ -338,12 +325,7 @@ export const SaasPortfolioView = () => {
               </div>
 
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <SectionCard
-                  title={t("chart.productMixTitle")}
-                  titleIcon={PieChart}
-                  mock={!hasRealProducts}
-                  stretch
-                >
+                <SectionCard title={t("chart.productMixTitle")} titleIcon={PieChart} stretch>
                   <div className="@container my-auto">
                     <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
@@ -357,7 +339,7 @@ export const SaasPortfolioView = () => {
                           center={
                             <>
                               <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
-                                {t("kpi.billionValue", { value: formatDecimal(totalRevenue) })}
+                                {formatVndCurrency(summary?.totalRevenue ?? 0)}
                               </span>
                               <span className="text-muted-foreground text-xs">
                                 {t("chart.revenueLabel")}
@@ -367,13 +349,17 @@ export const SaasPortfolioView = () => {
                         />
                       </div>
                       <div className="min-w-0">
-                        <SaasDonutLegend segments={revenueSegments} />
+                        {revenueSegments.length > 0 ? (
+                          <SaasDonutLegend segments={revenueSegments} />
+                        ) : (
+                          <p className="text-muted-foreground text-xs">{t("noData")}</p>
+                        )}
                       </div>
                     </div>
                   </div>
                 </SectionCard>
 
-                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} mock stretch>
+                <SectionCard title={t("chart.customerMixTitle")} titleIcon={Users} stretch>
                   <div className="@container my-auto">
                     <div className="flex flex-col items-center justify-center gap-4 @min-[23rem]:flex-row @min-[23rem]:gap-6">
                       <div className="w-36 shrink-0 @min-[23rem]:w-2/5 @min-[23rem]:max-w-44 @min-[23rem]:min-w-28 @min-[23rem]:shrink">
@@ -387,7 +373,7 @@ export const SaasPortfolioView = () => {
                           center={
                             <>
                               <span className="text-foreground text-base font-extrabold tracking-tight tabular-nums">
-                                {formatNumber(totalCustomers)}
+                                {formatNumber(summary?.totalCustomers ?? 0)}
                               </span>
                               <span className="text-muted-foreground text-xs">
                                 {t("chart.customerLabel")}
@@ -397,7 +383,11 @@ export const SaasPortfolioView = () => {
                         />
                       </div>
                       <div className="min-w-0">
-                        <SaasDonutLegend segments={customerSegments} />
+                        {customerSegments.length > 0 ? (
+                          <SaasDonutLegend segments={customerSegments} />
+                        ) : (
+                          <p className="text-muted-foreground text-xs">{t("noData")}</p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -410,16 +400,15 @@ export const SaasPortfolioView = () => {
           <OverviewGroup title={t("sections.growthAndCustomers")} icon={TrendingUp} tier="primary">
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
               <SaasRevenueGrowthCard
-                labels={MONTH_LABELS}
-                revenueValues={data!.monthlyRevenueBillion}
-                growthValues={data!.monthlyGrowthPercent}
+                labels={monthlyLabels}
+                revenueValues={monthlyRevenueBillion}
+                growthValues={monthlyGrowthPercent}
                 className="xl:col-span-7"
               />
 
               <SectionCard
                 title={t("customerStatus.title")}
                 titleIcon={Users}
-                mock
                 stretch
                 className="xl:col-span-5"
               >
@@ -430,7 +419,7 @@ export const SaasPortfolioView = () => {
                       {t("customerStatus.active")}
                     </dt>
                     <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(data!.customerStatus.active)}
+                      {formatNumber(customerStatus?.active ?? 0)}
                     </dd>
                   </div>
 
@@ -440,7 +429,7 @@ export const SaasPortfolioView = () => {
                       {t("customerStatus.new")}
                     </dt>
                     <dd className="text-success mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      +{formatNumber(data!.customerStatus.newCustomers)}
+                      +{formatNumber(customerStatus?.newCustomers ?? 0)}
                     </dd>
                   </div>
 
@@ -450,7 +439,7 @@ export const SaasPortfolioView = () => {
                       {t("customerStatus.renewal")}
                     </dt>
                     <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(data!.customerStatus.renewalDue)}
+                      {formatNumber(customerStatus?.renewalDue ?? 0)}
                     </dd>
                   </div>
 
@@ -460,7 +449,7 @@ export const SaasPortfolioView = () => {
                       {t("customerStatus.churned")}
                     </dt>
                     <dd className="text-foreground mt-3 text-2xl leading-tight font-bold tabular-nums">
-                      {formatNumber(data!.customerStatus.churned)}
+                      {formatNumber(customerStatus?.churned ?? 0)}
                     </dd>
                   </div>
                 </dl>
@@ -522,7 +511,6 @@ export const SaasPortfolioView = () => {
                     <SaasProductCard
                       key={product.id}
                       product={product}
-                      scaleFactor={periodScale}
                       onOpen={(item) => {
                         router.push(PATHS.SAAS.DETAIL(item.id));
                       }}

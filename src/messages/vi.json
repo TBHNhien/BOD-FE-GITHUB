@@ -2118,6 +2118,9 @@
     "statusLabel": "Trạng thái:",
     "groupFilter": "Nhóm sản phẩm",
     "allGroups": "Tất cả nhóm",
+    "ungrouped": "Chưa phân nhóm",
+    "other": "Khác",
+    "noData": "Chưa có dữ liệu",
     "tierFilter": "Khách hàng",
     "tier": {
       "all": "Tất cả",
