@@ -92,16 +92,12 @@ Khi thiếu quyền: **ẩn** thao tác (thêm, xoá, ngừng sử dụng, lưu)
 | Chọn **người phụ trách** theo tên         | `GET /users`                  | `User.ReadAll`                             | không gọi; hiện ô nhập ID                                 |
 | Nút **Thêm lĩnh vực** trong form          | `POST /industries`            | `Industry.Create` **và** form đang cho sửa | ẩn                                                        |
 
-## Đối tác — CRM xem `/crm/partners` + CRUD `/partners`
+## Đối tác — CRM chỉ xem `/crm/partners`
 
 | Thao tác                                              | API                              | Policy                                | Khi thiếu quyền             |
 | ----------------------------------------------------- | -------------------------------- | ------------------------------------- | --------------------------- |
 | Danh sách CRM (chỉ xem)                               | `GET /partners`                  | `Partner.ReadAll`                     | ẩn tab CRM                  |
-| Danh sách CRUD (`/partners`, tab Danh mục)            | `GET /partners`                  | `Partner.ReadAll`                     | ẩn tab Cấu hình             |
 | Chi tiết (kèm khối Sản phẩm sử dụng / Dự án tham gia) | `GET /partners/{id}`             | `Partner.Read`                        | báo thiếu quyền             |
-| **Thêm đối tác** (chỉ `/partners`)                    | `POST /partners`                 | `Partner.Create`                      | ẩn nút / trang              |
-| **Lưu thay đổi** (chỉ `/partners`)                    | `PUT /partners/{id}`             | `Partner.Update`                      | form chỉ xem trên CRM       |
-| **Xoá** (chỉ `/partners`)                             | `DELETE /partners/{id}`          | `Partner.Delete`                      | ẩn nút                      |
 | Bộ lọc Sản phẩm / Dự án                               | `GET /products`, `GET /projects` | `Product.ReadAll` / `Project.ReadAll` | ẩn từng bộ lọc              |
 | Tên sản phẩm / dự án thành link sang chi tiết         | —                                | `Product.Read` / `Project.Read`       | hiện chữ thường, không link |
 
@@ -121,7 +117,7 @@ Nút **Lưu** của form Thông tin chỉ hiện ở tab Thông tin.
 
 ## Cấu hình hệ thống — nhóm menu + tab theo `SETTINGS_GROUPS`
 
-Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Workflow / Audit). Nhóm **Danh mục** gồm Lĩnh vực, Dự án, Sản phẩm, Chi phí DN, **Lead** (`/leads`), **Cơ hội** (`/opportunities`), **Đối tác** (`/partners`) — CRUD. Các màn danh sách dùng `SettingsSectionPage` + tab theo nhóm. CRM (`/crm/leads`, `/crm/opportunities`, `/crm/partners`) chỉ xem cho BOD (ẩn Tạo / Sửa / Xoá; Cơ hội vẫn giữ Close Won/Lost).
+Sidebar **Cấu hình hệ thống** gom các nhóm (Org / Access / Catalog / Workflow / Audit). Nhóm **Danh mục** gồm Lĩnh vực, Dự án, Sản phẩm, Chi phí DN, **Lead** (`/leads`), **Cơ hội** (`/opportunities`), Các màn danh sách dùng `SettingsSectionPage` + tab theo nhóm. CRM (`/crm/leads`, `/crm/opportunities`, `/crm/partners`) chỉ xem cho BOD (ẩn Tạo / Sửa / Xoá; Cơ hội vẫn giữ Close Won/Lost).
 
 ## Lĩnh vực — `/industries`
 
@@ -259,9 +255,9 @@ Toàn bộ dữ liệu đi qua `GET /api/mock/saas` (BE chưa có API SaaS Portf
 
 Hai màn hình placeholder ("Đang phát triển") khi BE chưa cấp policy `Document.*`; hiển thị cho mọi tài khoản đã đăng nhập.
 
-## Đối Tác & Khách Hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`, `/partners`)
+## Đối Tác & Khách Hàng — CRM xem (`/crm/*`) + CRUD Cấu hình (`/leads`, `/opportunities`)
 
-Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (`/crm`), **Lead** (`/crm/leads`), **Opty** (`/crm/opportunities`), **Customer** (`/crm/customers`). CRUD Lead/Opty nằm dưới CRM; **Đối tác** CRUD vẫn ở Cấu hình «Danh mục» (`/partners`). Route cũ `/leads`, `/opportunities` redirect sang `/crm/*`. Menu CRM hiện khi có ≥1 quyền list tương ứng.
+Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (`/crm`), **Lead** (`/crm/leads`), **Opty** (`/crm/opportunities`), **Customer** (`/crm/customers`). CRUD Lead/Opty nằm dưới CRM; **Đối tác** chỉ xem ở `/crm/partners`; không còn tab Đối tác trong Cấu hình (đã gỡ 08/12/2026). Route cũ `/leads`, `/opportunities` redirect sang `/crm/*`. Menu CRM hiện khi có ≥1 quyền list tương ứng.
 
 | Thao tác trên giao diện                                       | API (BFF → BE)                                           | Policy                                                                   | Khi thiếu quyền                                                   |
 | ------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
@@ -280,8 +276,6 @@ Menu sidebar **Đối Tác & Khách Hàng** gồm 4 mục con: **Tổng Quan** (
 | **Chốt thắng / Đóng thất bại** (cả CRM & Cấu hình)            | `POST /close-won`, `POST /close-lost`                    | `CrmOpportunity.Close`                                                   | ẩn 2 nút                                                          |
 | Đối tác CRM (`/crm/partners`, chỉ xem)                        | `GET /partners`                                          | `Partner.ReadAll`                                                        | ẩn tab Đối tác CRM                                                |
 | Chi tiết Đối tác CRM (`/crm/partners/{id}`, chỉ xem)          | `GET /partners/{id}`                                     | `Partner.Read`                                                           | route báo thiếu quyền                                             |
-| Đối tác CRUD (`/partners`)                                    | `GET /partners`                                          | `Partner.ReadAll`                                                        | ẩn tab Đối tác trong Cấu hình                                     |
-| **Tạo / Sửa / Xoá Đối tác** (chỉ `/partners`)                 | `POST` / `PUT` / `DELETE /partners…`                     | `Partner.Create` / `Update` / `Delete`                                   | ẩn nút tương ứng                                                  |
 | Danh mục Khách hàng (`/crm/customers`)                        | `GET /api/crm/customers/portfolio`                       | `CrmCustomer.ReadAll`                                                    | ẩn tab Khách hàng; route báo thiếu quyền                          |
 | Hồ sơ Khách hàng 360 (`/crm/customers/{id}`)                  | `GET /api/crm/customers/{id}/360`                        | `CrmCustomer.Read`                                                       | bấm thẻ không điều hướng; route báo thiếu quyền                   |
 | **Thêm / Sửa** khách hàng (`code` gửi kèm khi sửa mã)         | `POST /api/crm/customers`, `PUT /api/crm/customers/{id}` | `CrmCustomer.Create` / `CrmCustomer.Update`                              | ẩn nút Thêm / Sửa. `400` mã rỗng; `409` trùng mã → toast `detail` |

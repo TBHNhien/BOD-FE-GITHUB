@@ -24,7 +24,6 @@ export type NavLabelKey =
   | "roles"
   | "users"
   | "ai"
-  | "partners"
   | "digitalTransformRevenue"
   | "audits"
   | "overviewExecutive"

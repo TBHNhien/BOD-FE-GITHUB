@@ -11,7 +11,6 @@ export type SettingsTabLabelKey =
   | "projects"
   | "products"
   | "companyExpenses"
-  | "partners"
   | "dataEntry"
   | "digitalTransformRevenue"
   | "accountingDocuments"
@@ -67,7 +66,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
         labelKey: "companyExpenses",
         policy: "CompanyExpense.ReadAll",
       },
-      { href: PATHS.PARTNERS.ROOT, labelKey: "partners", policy: "Partner.ReadAll" },
     ],
   },
   {

@@ -96,7 +96,6 @@
     "products": "Sản phẩm",
     "crm": "Đối Tác & Khách Hàng",
     "ai": "AI",
-    "partners": "Đối tác",
     "systemStable": "Hệ thống ổn định",
     "uptimeWindow": "Uptime trong 30 ngày",
     "userRole": "Ban điều hành",
@@ -343,8 +342,8 @@
     "progressSaved": "Đã ghi nhận báo cáo tiến độ.",
     "progressLabel": "Tiến độ: {progress}%",
     "tabs": {
-      "info": "Thông tin chung",
-      "delivery": "Giai đoạn & Tài chính",
+      "info": "Thông tin chung & Tài chính",
+      "delivery": "Giai đoạn",
       "documents": "Hồ sơ & Tài liệu",
       "contract": "Hợp đồng",
       "phases": "Giai đoạn",

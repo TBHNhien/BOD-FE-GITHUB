@@ -96,7 +96,6 @@
     "products": "Products",
     "crm": "Partners & Customers",
     "ai": "AI",
-    "partners": "Partners",
     "systemStable": "System Operational",
     "uptimeWindow": "30-day uptime",
     "userRole": "Executive Board",
@@ -343,8 +342,8 @@
     "progressSaved": "Progress report recorded.",
     "progressLabel": "Progress: {progress}%",
     "tabs": {
-      "info": "General Info",
-      "delivery": "Phases & Finance",
+      "info": "General Info & Finance",
+      "delivery": "Phases",
       "documents": "Files & Documents",
       "contract": "Contract",
       "phases": "Phases",

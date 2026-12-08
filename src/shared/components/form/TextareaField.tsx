@@ -11,7 +11,7 @@ export interface TextareaFieldProps<TValues extends FieldValues> extends Omit<
   "name"
 > {
   name: Path<TValues>;
-  label: string;
+  label?: string;
   required?: boolean;
 }
 
@@ -36,10 +36,12 @@ export const TextareaField = <TValues extends FieldValues>({
 
         return (
           <div className="space-y-1.5" data-field={name}>
-            <Label htmlFor={name} className="text-foreground text-sm font-medium">
-              {label}
-              {required && <span className="text-destructive ml-0.5">*</span>}
-            </Label>
+            {Boolean(label) && (
+              <Label htmlFor={name} className="text-foreground text-sm font-medium">
+                {label}
+                {required && <span className="text-destructive ml-0.5">*</span>}
+              </Label>
+            )}
             <Textarea
               {...rest}
               id={name}

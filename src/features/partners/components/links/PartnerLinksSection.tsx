@@ -61,7 +61,7 @@ export const PartnerLinksSection = ({
               ? tRelations(link.relationType)
               : link.relationType,
             notes: link.notes,
-            href: canOpenPartner ? PATHS.PARTNERS.DETAIL(link.partnerId) : undefined,
+            href: canOpenPartner ? PATHS.CRM.PARTNER_DETAIL(link.partnerId) : undefined,
           }))}
         />
       )}

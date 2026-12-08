@@ -220,15 +220,15 @@ export const ProjectDetailView = ({ id }: { id: string }) => {
                 canUpdate={canUpdate}
                 onBindSubmit={bindContractSubmit}
               />
-            </TabsContent>
-
-            <TabsContent value="delivery" className="mt-4 space-y-4">
-              <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
               <ProjectFinancialDetailsSection
                 projectId={id}
                 projectRevision={query.data!.projectRevision ?? 0}
                 canUpdate={canUpdate}
               />
+            </TabsContent>
+
+            <TabsContent value="delivery" className="mt-4 space-y-4">
+              <ProjectPhasesTab project={query.data!} permissions={dossierPermissions} />
             </TabsContent>
 
             <TabsContent value="documents" className="mt-4">

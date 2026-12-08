@@ -1,16 +1,11 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { handleApiResponse } from "@/shared/api/handle-api";
-import { usePermissions } from "@/shared/auth/use-permissions";
-import { useConfirm } from "@/shared/components";
+import { useQuery } from "@tanstack/react-query";
 import type { PartnerSortBy, SortDirection } from "../constants/partner.constants";
-import { partnerKeys, partnerQueries } from "../queries/partner.queries";
-import { deletePartner } from "../services/partner.service";
+import { partnerQueries } from "../queries/partner.queries";
 import { usePartnerUiStore } from "../stores/usePartnerUiStore";
-import type { PartnerFilterDraft, PartnerListItem } from "../types/partner.type";
+import type { PartnerFilterDraft } from "../types/partner.type";
 import { usePartnerSearchParams } from "./usePartnerSearchParams";
 
 const EMPTY_DRAFT: PartnerFilterDraft = {
@@ -37,11 +32,6 @@ export const PARTNER_SORT_PRESETS = [
 }[];
 
 export const usePartnerListController = () => {
-  const queryClient = useQueryClient();
-  const tPartners = useTranslations("partners");
-  const { can } = usePermissions();
-  const { confirmDestructive } = useConfirm();
-
   const { params, setParams, activeFilterCount } = usePartnerSearchParams();
   const isFilterDrawerOpen = usePartnerUiStore((s) => s.isFilterDrawerOpen);
   const setFilterDrawerOpen = usePartnerUiStore((s) => s.setFilterDrawerOpen);
@@ -107,23 +97,6 @@ export const usePartnerListController = () => {
     [setParams],
   );
 
-  const handleRequestDelete = useCallback(
-    (record: PartnerListItem) => {
-      confirmDestructive({
-        onConfirm: async () => {
-          const res = await deletePartner(record.id);
-          if (handleApiResponse(res, { successMessage: tPartners("deletedSuccess") })) {
-            await queryClient.invalidateQueries({ queryKey: partnerKeys.all });
-          }
-        },
-      });
-    },
-    [confirmDestructive, queryClient, tPartners],
-  );
-
-  const canUpdate = can("Partner.Update");
-  const canDelete = can("Partner.Delete");
-
   return {
     params,
     setParams,
@@ -132,8 +105,6 @@ export const usePartnerListController = () => {
     items: query.data?.items ?? [],
     activeSortId,
     handleSortChange,
-    canUpdate,
-    canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draft,
@@ -144,6 +115,5 @@ export const usePartnerListController = () => {
     openFilterDrawer,
     applyFilterDraft,
     clearFilterDraft,
-    handleRequestDelete,
   };
 };

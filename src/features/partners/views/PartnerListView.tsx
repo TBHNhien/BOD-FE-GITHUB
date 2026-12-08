@@ -2,18 +2,15 @@
 
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Handshake, Plus } from "lucide-react";
+import { Handshake } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Can } from "@/shared/auth/Can";
 import {
-  AppButton,
   DataListView,
   DataPagination,
   FilterDrawer,
   FilterSelect,
   FilterToolbar,
   Page,
-  SettingsSectionPage,
   TableSkeleton,
 } from "@/shared/components";
 import { PATHS } from "@/shared/config/paths";
@@ -22,20 +19,11 @@ import { PartnerFilterFields } from "../components/PartnerFilterFields";
 import { PARTNER_SORT_PRESETS, usePartnerListController } from "../hooks/usePartnerListController";
 import type { PartnerListItem } from "../types/partner.type";
 
-export type PartnerListMode = "view" | "manage";
-
-export const PartnerListView = ({
-  mode = "view",
-  topSlot,
-}: {
-  mode?: PartnerListMode;
-  topSlot?: ReactNode;
-}) => {
+/** Danh sách đối tác chỉ để xem (Đối Tác & Khách Hàng → Đối tác); không còn màn thêm/sửa/xoá trong Cấu Hình Hệ Thống. */
+export const PartnerListView = ({ topSlot }: { topSlot?: ReactNode }) => {
   const router = useRouter();
   const tPartners = useTranslations("partners");
   const tSort = useTranslations("partners.sort");
-
-  const canManage = mode === "manage";
 
   const {
     params,
@@ -45,8 +33,6 @@ export const PartnerListView = ({
     items,
     activeSortId,
     handleSortChange,
-    canUpdate,
-    canDelete,
     isFilterDrawerOpen,
     setFilterDrawerOpen,
     draft,
@@ -55,27 +41,10 @@ export const PartnerListView = ({
     openFilterDrawer,
     applyFilterDraft,
     clearFilterDraft,
-    handleRequestDelete,
   } = usePartnerListController();
 
-  const allowUpdate = canManage && canUpdate;
-  const allowDelete = canManage && canDelete;
-
   const openDetail = (partner: PartnerListItem) =>
-    router.push(
-      canManage ? PATHS.PARTNERS.DETAIL(partner.id) : PATHS.CRM.PARTNER_DETAIL(partner.id),
-    );
-
-  const createButton = canManage ? (
-    <Can policy="Partner.Create">
-      <AppButton
-        leftIcon={<Plus className="size-4" />}
-        onClick={() => router.push(PATHS.PARTNERS.CREATE)}
-      >
-        {tPartners("createButton")}
-      </AppButton>
-    </Can>
-  ) : undefined;
+    router.push(PATHS.CRM.PARTNER_DETAIL(partner.id));
 
   const sortSelect = (
     <FilterSelect
@@ -98,7 +67,6 @@ export const PartnerListView = ({
         isEmpty={items.length === 0}
         onRetry={() => void query.refetch()}
         loadingFallback={<TableSkeleton rows={6} />}
-        emptyAction={createButton}
         toolbar={
           <FilterToolbar
             searchValue={params.q}
@@ -119,36 +87,10 @@ export const PartnerListView = ({
           />
         }
       >
-        <PartnerCardList
-          items={items}
-          canUpdate={allowUpdate}
-          canDelete={allowDelete}
-          onOpenDetail={openDetail}
-          onDelete={handleRequestDelete}
-        />
+        <PartnerCardList items={items} onOpenDetail={openDetail} />
       </DataListView>
     </div>
   );
-
-  if (canManage) {
-    return (
-      <>
-        <SettingsSectionPage actions={createButton}>{content}</SettingsSectionPage>
-        <FilterDrawer
-          open={isFilterDrawerOpen}
-          onOpenChange={setFilterDrawerOpen}
-          hasActiveDraft={hasActiveDraft}
-          onClear={clearFilterDraft}
-          onApply={applyFilterDraft}
-        >
-          <PartnerFilterFields
-            values={draft}
-            onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
-          />
-        </FilterDrawer>
-      </>
-    );
-  }
 
   return (
     <>
