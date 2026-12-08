@@ -698,10 +698,6 @@ export const ProjectCashflowSection = ({ overview }: { overview: ProjectOverview
                       <p className="text-muted-foreground mt-0.5 text-xs break-all">
                         {doc.file.fileName}
                       </p>
-                      <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
-                        <span>{t(`docs.kind.${doc.type}`)}</span>
-                        <span>{formatDisplayDate(doc.documentDate)}</span>
-                      </div>
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
